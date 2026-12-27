@@ -12,6 +12,7 @@ trap 'exit 1' TERM INT HUP
 work=$(cd "$work" && pwd)
 mkdir -p "$work/src/modules" "$work/bin" "$work/apps" "$work/tracks/sub"
 cp "$here/tools_ui.lm2" "$here/../playlist.lm2" "$here/tests/tools.lm2" "$here/tests/calculator.lm2" "$work/src/modules/"
+cat "$here/audio/enabled.lm2" >> "$work/src/modules/tools_ui.lm2"
 printf '%s\n' 'CommanderCheck.start\run()' > "$work/program.lm2"
 "$tool" "$here/../../validation/native/recipe.lm2" "$work/src" "$work/program.lm2" "$work/bin"
 . "$root/tools/lmx_dev/target_row.sh"

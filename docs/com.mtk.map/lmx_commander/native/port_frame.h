@@ -23,6 +23,7 @@ typedef struct {
     size_t capacity, used, room;
 } NcFrame;
 static NcFrame nc_frame;
+static int nc_plain;
 
 static void nc_frame_close(void) {
     free(nc_frame.cells);
@@ -141,8 +142,31 @@ static void nc_sgr(int role,int light) {
         snprintf(buf,sizeof buf,"\033[%u;%um",(f&8?90:30)+(f&7),40+(b&7));
     nc_emit(buf,(int)strlen(buf));
 }
+/* TERM=dumb has no cursor addressing or colour. Keep both panels and
+   mark the active selection in the padding of its numbered row. */
+static void nc_present_plain(const NcFrame *f) {
+    for (int y=0;y<f->rows;++y) {
+        const NcCell *row=f->cells+y*f->cols;
+        int end=f->cols;
+        while (end>0 && !row[end-1].len) --end;
+        if (!end) continue;
+        for (int x=0;x<end;++x) {
+            const NcCell *p=row+x;
+            if (!p->width) continue;
+            if (p->start && p->role==41) {
+                putchar('>');
+                if (p->len==1 && f->text[p->off]==' ') continue;
+            }
+            if (p->len) fwrite(f->text+p->off,1,p->len,stdout);
+            else putchar(' ');
+        }
+        putchar('\n');
+    }
+    fflush(stdout);
+}
 static void nc_present(const NcFrame *f) {
     char seq[64];
+    if (nc_plain) { nc_present_plain(f); return; }
 #ifdef NC_COMPARE
     nc_compare_begin(f);
 #endif

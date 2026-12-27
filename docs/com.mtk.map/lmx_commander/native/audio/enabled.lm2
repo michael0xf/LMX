@@ -1,0 +1,127 @@
+    # Appended to CommanderTools for the SDL window and the null-device test.
+    backend:
+        return: int
+        audio:
+            return: 1
+    # Pin the checked file until the streaming decoder and device have both
+    # stopped. The L2 shelf owns all three resources as one playback session.
+    device:
+        shelf :@Shelf
+        name :@char
+        return: int
+        start:
+            fd :int launcher\open(c.dirfd(shelf\folder) name)
+            if: fd < 0
+                return: -1
+            engine :@c.ma_engine (cast: (@c.ma_engine) c.calloc(1U sizeof(c.ma_engine)))
+            sound :@c.ma_sound (cast: (@c.ma_sound) c.calloc(1U sizeof(c.NcAudio)))
+            if: engine != 0 && sound != 0 && c.ma_engine_init(0 engine) = c.MA_SUCCESS
+                flags :int c.MA_SOUND_FLAG_STREAM | c.MA_SOUND_FLAG_NO_SPATIALIZATION
+                if: c.nc_audio_open(engine fd flags sound) = c.MA_SUCCESS
+                    if: c.ma_sound_start(sound) = c.MA_SUCCESS
+                        shelf\descriptor := fd
+                        shelf\engine := engine
+                        shelf\audio := sound
+                        return: 0
+                    c.nc_audio_close(sound)
+                c.ma_engine_uninit(engine)
+            c.free(sound)
+            c.free(engine)
+            c.close(fd)
+            return: -1
+    playback:
+        shelf :@Shelf
+        return: int
+        stop:
+            if: shelf\audio != 0
+                c.nc_audio_close(shelf\audio)
+                c.ma_engine_uninit(shelf\engine)
+                c.close(shelf\descriptor)
+                c.free(shelf\audio)
+                c.free(shelf\engine)
+                shelf\audio := 0
+                shelf\engine := 0
+                shelf\descriptor := -1
+            return: 0
+    clock:
+        sound :@
+        duration :int
+        return: int
+        milliseconds:
+            t :float 0.0f
+            rc :int 0
+            if: duration != 0
+                rc := c.ma_sound_get_length_in_seconds(sound @t)
+            else:
+                rc := c.ma_sound_get_cursor_in_seconds(sound @t)
+            if: rc = c.MA_SUCCESS && t >= 0.0f && t < 2147483.0f
+                return: (cast: (int) (t * 1000.0f + 0.5f))
+            return: 0
+    player:
+        handle :@
+        action :int
+        value :int
+        return: int
+        # 0 tick, 1 play index, 2 pause/resume, 3/4 seek by one second,
+        # 5/6 previous/next, 7 stop, 8 seek to second. End of list stops.
+        step:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0 || shelf\music = 0 || action < 0 || action > 8
+                return: -1
+            active :@ shelf\audio
+            if: action = 0
+                if: active = 0 || shelf\stopped || c.ma_sound_at_end(active) = 0
+                    return: 0
+                action := 6
+            if: action = 1 && (value < 0 || value >= shelf\size)
+                return: -1
+            if: active = 0 && action != 1 && action != 7
+                return: -1
+            if: action = 2
+                result :int 0
+                if: shelf\stopped
+                    result := c.ma_sound_start(active)
+                else:
+                    result := c.ma_sound_stop(active)
+                if: result != c.MA_SUCCESS
+                    return: -1
+                shelf\stopped := 1 - shelf\stopped
+                return: 0
+            if: action = 3 || action = 4 || action = 8
+                lengthMs :int clock\milliseconds(active 1)
+                position :int 0
+                if: action = 8
+                    if: value < 0 || value > 2147483
+                        return: -1
+                    position := value * 1000
+                    if: lengthMs > 0 && position > lengthMs
+                        return: -1
+                else:
+                    now :int clock\milliseconds(active 0)
+                    jump :int -1
+                    if: action = 4
+                        jump := 1
+                    position := MixaPlaylist\position\step(now lengthMs jump)
+                if: position >= 0
+                    return: c.ma_sound_seek_to_second(active ((cast: (float) position) / 1000.0f))
+                if: action = 3
+                    action := 5
+                else:
+                    action := 6
+            if: action = 5 || action = 6
+                direction :int -1
+                if: action = 6
+                    direction := 1
+                value := MixaPlaylist\select\next(shelf\size shelf\selected direction 0 0)
+                if: value < 0
+                    action := 7
+            playback\stop(shelf)
+            shelf\stopped := 0
+            shelf\selected := -1
+            if: action = 7
+                return: 0
+            name :@char CommanderTools\entry\file(handle value)
+            if: device\start(shelf name) != 0
+                return: -1
+            shelf\selected := value
+            return: 0

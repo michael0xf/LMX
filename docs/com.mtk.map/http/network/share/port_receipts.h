@@ -1,5 +1,8 @@
 #ifndef NC_SHARE_RECEIPTS_H
 #define NC_SHARE_RECEIPTS_H
+#ifndef _WIN32
+#include "../../../lmx_commander/ports/rename_exclusive.h"
+#endif
 /* One serial owner, one private uploads/ directory, 32 independent slots.
    The envelope identifies the *file*, including on interrupted replacement.
    The caller validates its own version and digest before applying a payload.
@@ -203,11 +206,7 @@ static int ncr_replace(const char *from,const char *to,int exists) {
     if (!ncr_attached()) return 0;
     int rc;
     if (exists) rc=renameat(ncr_dir,from,ncr_dir,to);
-#ifdef __APPLE__
-    else rc=renameatx_np(ncr_dir,from,ncr_dir,to,RENAME_EXCL);
-#else
-    else rc=renameat2(ncr_dir,from,ncr_dir,to,RENAME_NOREPLACE);
-#endif
+    else rc=nc_rename_exclusive(ncr_dir,from,ncr_dir,to);
     return !rc && !fsync(ncr_dir);
 }
 #endif

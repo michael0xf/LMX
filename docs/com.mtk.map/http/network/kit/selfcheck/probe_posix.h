@@ -79,6 +79,8 @@ static int sc_spawn(int slot,int tty,const char *rel,const char *home,
         env[7]=channel; env[8]=endpoint;
         env[9]="LMX_TREE_IP=127.0.0.1"; env[10]="LMX_TREE_MODE=panel";
     }
+    /* Only Commander's panel is attached to the plain terminal. */
+    if (slot==3) env[1]="TERM=dumb";
     if (tty) pid=forkpty(&pt,NULL,NULL,&size);
     else {
         if (pipe(in)) return 0;

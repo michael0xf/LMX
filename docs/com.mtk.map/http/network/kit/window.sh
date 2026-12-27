@@ -38,7 +38,7 @@ fi
 stage=$(mktemp -d "$(dirname "$dest")/.window.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' INT TERM HUP
-mkdir "$stage/bin"
+mkdir "$stage/window"
 if [ -n "${SDL_RUNTIME:-}" ]; then
     [ -z "${SDL3_NATIVE:-}" ] || fail 'Set either SDL_RUNTIME or SDL3_NATIVE.'
     runtime=$SDL_RUNTIME
@@ -53,17 +53,17 @@ else
     sh "$gui/$font.sh" "$runtime"
     sh "$gui/build_image.sh" "$runtime"
 fi
-sh "$here/runtime.sh" "$runtime" "$stage/bin"
+sh "$here/runtime.sh" "$runtime" "$stage/window"
 case $mode in
     copy)
-        cp "$2/$exe" "$2/lmx_commander.lmx" "$stage/bin/" ;;
+        cp "$2/$exe" "$2/lmx_commander.lmx" "$stage/window/" ;;
     build)
-        NC_SDL=1 sh "$native/build.sh" "$3" "$stage/bin" ;;
+        NC_SDL=1 sh "$native/build.sh" "$3" "$stage/window" ;;
 esac
 # A copy-only installation can be made without the LMX compiler.
 checker=${TOOL:-}
 if [ "$mode" = build ]; then checker=$3; fi
-set -- "$stage/bin"
+set -- "$stage/window"
 if [ "$mode" = runtime ]; then set -- "$@" --runtime; fi
 if [ "$TARGET" = linux ] && [ -n "$checker" ]; then
     sh "$here/check_window.sh" "$checker" "$@"
@@ -71,17 +71,18 @@ else
     "${PYTHON:-python3}" -B "$here/check_window.py" "$@"
 fi
 if [ "$mode" != runtime ]; then
-    install_license() {
-        if [ -e "$kit/licenses/$2" ]; then
-            cmp "$vendor/$1" "$kit/licenses/$2" || fail "Existing license differs: $2"
+    # Generate the same notices as a kit built with its window from the
+    # outset. Keep the terminal's notices in place when adding the window.
+    sh "$here/licenses.sh" "$stage" "$TARGET"
+    for name in SDL3.txt HIDAPI.txt yuv2rgb.txt stb.txt libwebp.txt libwebp-PATENTS.txt miniaudio.txt NOTICES.txt; do
+        label=$name
+        if [ "$name" = NOTICES.txt ]; then label=window-NOTICES.txt; fi
+        if [ -e "$kit/licenses/$label" ]; then
+            cmp "$stage/licenses/$name" "$kit/licenses/$label" || fail "Existing license differs: $label"
         else
-            cp "$vendor/$1" "$kit/licenses/$2"
+            cp "$stage/licenses/$name" "$kit/licenses/$label"
         fi
-    }
-    install_license sdl3/LICENSE.txt SDL3.txt
-    install_license stb/LICENSE stb.txt
-    install_license libwebp/COPYING libwebp.txt
-    install_license libwebp/PATENTS libwebp-PATENTS.txt
+    done
 fi
-mv "$stage/bin" "$dest"
+mv "$stage/window" "$dest"
 echo "Ready: $dest"

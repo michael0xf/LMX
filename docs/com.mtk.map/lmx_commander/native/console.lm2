@@ -60,7 +60,8 @@ NcConsole:
             c.nc_capture(@original)
             Screen\keys := keys
             NcConsole\device\geometry()
-            c.fputs("\033[?1049h\033[?7l\033[?1000h\033[?1006h" c.stdout)
+            if: c.nc_plain = 0
+                c.fputs("\033[?1049h\033[?7l\033[?1000h\033[?1006h" c.stdout)
             return: 1
         leave:
             c.nc_frame_close()

@@ -12,9 +12,7 @@
 #ifndef st_mtim
 #define st_mtim st_mtimespec
 #endif
-#define nc_rename_exclusive(a,b,c,d) renameatx_np(a,b,c,d,RENAME_EXCL)
-#else
-#define nc_rename_exclusive(a,b,c,d) renameat2(a,b,c,d,RENAME_NOREPLACE)
 #endif
+#include "../ports/rename_exclusive.h"
 typedef struct stat CmdFsStat;
 #endif

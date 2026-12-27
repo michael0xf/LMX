@@ -4,8 +4,10 @@
 #include <stdio.h>
 #include <string.h>
 #ifdef _WIN32
+#define SC_PLAIN 0
 #include "probe_win.h"
 #else
+#define SC_PLAIN 1
 #include "probe_posix.h"
 #endif
 

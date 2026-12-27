@@ -19,7 +19,7 @@ umask 022
 cd "$root"
 case "$(uname -s):$(uname -m)" in
     Linux:x86_64)
-        targets="linux win"; hostcc=${HOSTCC:-${CC:-tcc}}
+        targets="linux win"; MUSL_CC=${MUSL_CC:-musl-gcc}; hostcc=${HOSTCC:-${CC:-tcc}}
         if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
             export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
         fi ;;
@@ -30,13 +30,16 @@ case "$(uname -s):$(uname -m)" in
 esac
 if [ -n "${RELEASE_TARGET:-}" ]; then
     case "$targets:$RELEASE_TARGET" in
-        "linux win:linux"|"linux win:win"|mac:mac) targets=$RELEASE_TARGET ;;
+        "linux win:linux"|"linux win:win"|"linux win:static"|mac:mac) targets=$RELEASE_TARGET ;;
         *) echo 'Unavailable target on this host.' >&2; exit 2 ;;
     esac
 fi
 case " $targets " in
-    *" linux "*) command -v readelf >/dev/null || { echo 'Install readelf (binutils).' >&2; exit 2; } ;;
+    *" linux "*|*" static "*) command -v readelf >/dev/null || { echo 'Install readelf (binutils).' >&2; exit 2; } ;;
 esac
+if [ "$targets" = static ]; then
+    command -v "$MUSL_CC" >/dev/null || { echo 'Install musl-gcc or set MUSL_CC.' >&2; exit 2; }
+fi
 for required in zip unzip "$hostcc"; do
     command -v "$required" >/dev/null || { echo "Missing build command: $required" >&2; exit 2; }
 done
@@ -64,16 +67,32 @@ trap 'exit 1' HUP INT TERM
 mkdir "$stage/out"
 sh "$here/portability/build.sh" "$tool" "$stage/guard"
 for target in $targets; do
+    platform=$target
     case "$target" in
+        static) system=linux-musl-x86_64; cc=$MUSL_CC; suffix=; platform=linux ;;
         linux) system=linux-x86_64; cc=$hostcc; suffix= ;;
         win) system=windows-x64; cc=${WINDOWS_CC:-x86_64-win32-tcc}; suffix=.exe ;;
         mac) system=macos-$(uname -m); cc=$hostcc; suffix= ;;
     esac
+    unset LMX_KIT_NO_ATOMIC
+    if [ "$platform" = linux ]; then
+        set --
+        if [ "$target" = static ]; then set -- -static; fi
+        if "$cc" "$@" -std=c99 "$here/portability/atomics.c" -o "$stage/link" 2>"$stage/link.log"; then
+            export LMX_KIT_NO_ATOMIC=1
+        elif [ "$target" = static ]; then
+            cat "$stage/link.log" >&2
+            echo "The static compiler must provide the atomic operations." >&2
+            exit 2
+        else
+            echo "Using libatomic for $cc" >&2
+        fi
+    fi
     name="LMX-Commander-$LMX_KIT_VERSION-$system.zip"
     echo "Building $name"
     mkdir "$stage/$target"
     dir=$stage/$target/LMX-Commander
-    LMX_KIT_CC="$cc" LMX_KIT_TARGET="$target" TARGET="$target" CC="$here/release-cc.sh" \
+    LMX_KIT_CC="$cc" LMX_KIT_TARGET="$target" TARGET="$platform" CC="$here/release-cc.sh" \
         sh "$here/build.sh" "$tool" "$dir"
     sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$target" "$dir"
     (

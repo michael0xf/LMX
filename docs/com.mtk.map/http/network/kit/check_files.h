@@ -2,7 +2,7 @@
    The hash list is compiled into the launcher. Nothing is read from PATH,
    the caller's working directory, or a live profile. */
 #include <sodium/crypto_hash_sha256.h>
-#ifdef __linux__
+#ifdef KIT_NEEDS_LIBATOMIC
 # include <dlfcn.h>
 #endif
 struct kit_file { const char *name; const char *sha256; };
@@ -44,7 +44,7 @@ static void verify_files(const char *dir) {
                 file_error(item,strstr(item->name,".lmx") ? "Damaged or mismatched LMX graph" :
                            "Damaged or mismatched component");
     }
-#ifdef __linux__
+#ifdef KIT_NEEDS_LIBATOMIC
     void *atomic=dlopen("libatomic.so.1",RTLD_NOW|RTLD_LOCAL);
     if (!atomic) stop("System library libatomic.so.1 is missing. Install the libatomic runtime.");
     dlclose(atomic);

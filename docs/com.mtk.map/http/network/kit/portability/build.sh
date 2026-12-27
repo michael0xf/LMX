@@ -10,7 +10,20 @@ mkdir "$work"
 work=$(cd "$work" && pwd -P)
 unset C99_TARGET TARGET
 export LC_ALL=C
-CC=${HOSTCC:-${CC:-tcc}}
+case $(uname -s) in
+    Darwin) CC=${HOSTCC:-${CC:-clang}} ;;
+    Linux)
+        cc=${HOSTCC:-${CC:-tcc}}
+        unset LMX_KIT_NO_ATOMIC
+        if "$cc" -std=c99 "$here/atomics.c" -o "$work/link" 2>"$work/link.log"; then
+            export LMX_KIT_NO_ATOMIC=1
+        elif [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
+            export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
+        fi
+        export LMX_KIT_CC="$cc" LMX_KIT_TARGET=linux
+        CC=$here/../release-cc.sh ;;
+    *) echo 'Run the checker on Linux or macOS.' >&2; exit 2 ;;
+esac
 export CC
 sh lmx-dev/libraries/check/build.sh "$tool" "$work/driver" \
     'Dependencies.start\run()' "$here/dependencies.lm2"

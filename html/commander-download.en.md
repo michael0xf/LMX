@@ -15,7 +15,7 @@ Open two folders side by side, copy a file or invite someone to work on a docume
 | Mac with Apple silicon | `macos-arm64.zip` | `./mix check` | `./mix` |
 | Mac with an Intel processor | `macos-x86_64.zip` | `./mix check` | `./mix` |
 
-Linux requires glibc 2.35 or later and `libatomic.so.1`. Tested on Ubuntu 22.04, Debian 12 and Debian 13.
+Use `linux-x86_64.zip` with glibc 2.35 or later. For systems without glibc, choose `linux-musl-x86_64.zip`, which includes its own C runtime. On a basic terminal (`TERM=dumb`), Commander prints panels line by line. No graphical desktop, window fonts or sound card are required.
 
 **On a Mac** you need macOS 11.0 or later. The programs in the kit have no Apple Developer ID signature. If macOS cannot verify the developer on first launch, check the program name and the archive checksum against the release page. If you trust the source, go to System Settings → Privacy & Security and click [Open Anyway](https://support.apple.com/guide/mac-help/mh40616/mac) for that program. In [macOS 11 and 12](https://support.apple.com/guide/mac-help/mh40616/11.0/mac/11.0), look under System Preferences → Security & Privacy → General. Run `./mix check` again.
 

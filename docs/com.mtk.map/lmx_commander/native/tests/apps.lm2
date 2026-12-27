@@ -1,4 +1,5 @@
 include: "<string.h>"
+include: "<stdlib.h>"
 include: "<unistd.h>"
 include: "<sys/stat.h>"
 
@@ -30,6 +31,12 @@ AppsCheck:
             check.screen\step("\033" "Результат  2.3")
             check.screen\step("\033" side)
             check.screen\step("\033y" "Калькулятор")
+            silent :@char c.getenv("CHECK_SILENT")
+            if: silent = 0 || silent[0] = 0
+                check.screen\step("\033[B\033[B\r" "Audio playback requires the window edition")
+                check.line\has(0 other)
+                check.screen\step("\033" side)
+                return
             check.screen\step("\033[B\033[B\r" "Enter Play")
             check.screen\step("\r" "0:00/0:06")
             check.line\has(0 other)

@@ -11,7 +11,13 @@ v=$root/third_party/lmx_c99_compact/vendor
 . "$here/digest.sh"
 case "$LMX_KIT_VERSION" in ''|*[!A-Za-z0-9._-]*) exit 2 ;; esac
 case "$TARGET" in
-    linux) suffix=; set -- -ldl -pthread ;;
+    linux)
+        suffix=
+        set -- -pthread
+        for bin in "$kit"/check/lmx "$kit"/pair/mix-pair "$kit"/client/lmx "$kit"/tree/lmx "$kit"/terminal/lmx_commander; do
+            needed=$(readelf -Wd "$bin")
+            case "$needed" in *"[libatomic.so.1]"*) set -- -DKIT_NEEDS_LIBATOMIC -ldl -pthread; break ;; esac
+        done ;;
     win) suffix=.exe; set -- -municode -lws2_32 "$here/../win/pins_advapi32.def" ;;
     mac) suffix=; set -- -D_DARWIN_C_SOURCE ;;
     *) exit 2 ;;

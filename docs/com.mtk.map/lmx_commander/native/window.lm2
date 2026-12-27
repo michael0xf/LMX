@@ -1848,6 +1848,9 @@ NcWindow:
             p\count += CommanderTools\rows\count(p\provider) - 1
             return: shift\move(p 10)
         player:
+            if: CommanderTools\backend\audio() = 0
+                State\note := "Audio playback requires the window edition"
+                return: 1
             handle :@ CommanderTools\list\open(NcDirectory\location\base(p\folder) 2)
             if: CommanderTools\rows\count(handle) = 0
                 CommanderTools\rows\close(handle)

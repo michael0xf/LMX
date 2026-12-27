@@ -8,6 +8,7 @@
 #include <sys/ioctl.h>
 #include <poll.h>
 #include "assets.h"
+#include "port_frame.h"
 #define nc_drives 0
 #define nc_conpty_available() 0
 
@@ -25,7 +26,7 @@ static void nc_quit_signal(int sig) { nc_stopped = sig; }
 static void nc_restore(void) {
     if (!nc_raw) return;
     nc_raw = 0;
-    fputs("\033[?1006l\033[?1000l\033[m\033[?25h\033[?7h\033[?1049l", stdout);
+    if (!nc_plain) fputs("\033[?1006l\033[?1000l\033[m\033[?25h\033[?7h\033[?1049l", stdout);
     fflush(stdout);
     tcsetattr(0, TCSANOW, &nc_saved);
 }
@@ -34,6 +35,8 @@ static void nc_capture(const struct termios *original) {
     /* The C.UTF-8 locale is not present on every release of macOS. */
     if (MB_CUR_MAX < 4) setlocale(LC_CTYPE, "UTF-8");
 #endif
+    const char *term=getenv("TERM");
+    nc_plain = term && !strcmp(term,"dumb");
     nc_saved = *original;
     nc_raw = 1;
     atexit(nc_restore);

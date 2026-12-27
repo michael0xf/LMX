@@ -1,0 +1,24 @@
+    # The terminal has no playback session. Closing a list, reading the
+    # clock or asking to play never opens a track or probes a driver.
+    backend:
+        return: int
+        audio:
+            return: 0
+    playback:
+        shelf :@Shelf
+        return: int
+        stop:
+            return: 0
+    clock:
+        sound :@
+        duration :int
+        return: int
+        milliseconds:
+            return: 0
+    player:
+        handle :@
+        action :int
+        value :int
+        return: int
+        step:
+            return: -1

@@ -34,8 +34,6 @@ notice() {
         END { if (!found) exit 1 }
     ' "$1" || { echo "Missing notice in $1" >&2; exit 1; }
 }
-# The header being compiled is newer than the separate miniaudio LICENSE.
-notice miniaudio/miniaudio.h '^This software is available as a choice' '^SOFTWARE[.]' > "$dest/miniaudio.txt"
 s=libsodium/src/libsodium
 {
     notice "$s/crypto_hash/sha256/cp/hash_sha256_cp.c" 'Copyright.*Colin Percival' 'SUCH DAMAGE'
@@ -50,6 +48,8 @@ s=libsodium/src/libsodium
 
 # Optional developer kits can carry an SDL window alongside the terminal.
 if [ -d "$kit/window" ]; then
+    # The header being compiled is newer than the separate miniaudio LICENSE.
+    notice miniaudio/miniaudio.h '^This software is available as a choice' '^SOFTWARE[.]' > "$dest/miniaudio.txt"
     cp sdl3/LICENSE.txt "$dest/SDL3.txt"
     cp sdl3/src/hidapi/LICENSE-orig.txt "$dest/HIDAPI.txt"
     cp sdl3/src/video/yuv2rgb/LICENSE "$dest/yuv2rgb.txt"

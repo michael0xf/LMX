@@ -1,5 +1,8 @@
 #ifndef NC_SHARE_POSIX_H
 #define NC_SHARE_POSIX_H
+#ifndef _WIN32
+#include "../../../lmx_commander/ports/rename_exclusive.h"
+#endif
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <dirent.h>
@@ -101,11 +104,7 @@ static int ncs_delete(NcsDir *d,const char *name,const NcsMark *m) {
     return !unlinkat(d->fd,name,m->directory?AT_REMOVEDIR:0);
 }
 static int ncs_move(NcsDir *src,const char *from,NcsDir *dst,const char *to) {
-#ifdef __APPLE__
-    return !renameatx_np(src->fd,from,dst->fd,to,RENAME_EXCL);
-#else
-    return !renameat2(src->fd,from,dst->fd,to,RENAME_NOREPLACE);
-#endif
+    return !nc_rename_exclusive(src->fd,from,dst->fd,to);
 }
 /* Only a complete staging name from the owner journal is valid. Never
  * discover or discard a transfer by scanning the directory for prefixes. */

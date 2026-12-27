@@ -15,10 +15,11 @@
 sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
 ```
 
-* На Linux x86-64 нужны TinyCC (`tcc`, `x86_64-win32-tcc`), libatomic
-  и `readelf` из Binutils.
-  Получатся архивы для Linux x86-64 и Windows x64. Имена компиляторов
-  можно задать в `HOSTCC` и `WINDOWS_CC`, путь к libatomic в `ATOMIC`.
+* На Linux x86-64 нужны TinyCC (`tcc`, `x86_64-win32-tcc`) и Binutils
+  (`readelf`, `objdump`). Получатся архивы для Linux x86-64 и Windows x64.
+  Имена компиляторов можно задать в `HOSTCC` и `WINDOWS_CC`. Если
+  [проба компоновки](portability/atomics.c) показывает, что компилятору
+  нужна libatomic, путь к ней можно задать в `ATOMIC`.
 * На Mac нужны инструменты командной строки Xcode с Clang.
   Получится архив для процессора этого Mac. Для всех программ в комплекте
   сборщик устанавливает `MACOSX_DEPLOYMENT_TARGET=11.0`.
@@ -27,6 +28,19 @@ sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
   к исходникам без пробелов. В распакованном комплекте программ для
   сборки нет. Для проверки одной цели задайте `RELEASE_TARGET=linux`,
   `RELEASE_TARGET=win` или, на Mac, `RELEASE_TARGET=mac`.
+
+Для компьютера без glibc соберите отдельный статический архив. На машине
+сборки дополнительно нужен `musl-gcc`, его путь можно задать в `MUSL_CC`.
+Распакованным программам не требуются ни этот компилятор, ни установленная musl.
+
+```sh
+RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
+```
+
+Перед упаковкой [проверка на LMX](portability/README.md) собирает C пакетов
+в режиме C99 и проверяет импорты всех шести программ. В терминальном архиве
+нет SDL3, проигрывателя и библиотек шрифтов. При `TERM=dumb` в Unix
+Commander выводит панели построчно, без цвета и перемещения курсора.
 
 Имя архива включает версию и платформу. По умолчанию версия состоит
 из `g` и первых 12 знаков текущей ревизии Git. Её можно заменить
@@ -67,8 +81,8 @@ for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; do
 настоящие программы из комплекта. Отдельная проверка для разработчика
 `sh docs/com.mtk.map/http/network/kit/selfcheck/negative.sh "$TOOL" "$KIT"`
 на Unix убирает клиент и портит граф в частной копии распакованного
-комплекта `KIT`. На Linux она также имитирует недоступность libatomic
-в частной папке. Во всех случаях проверяются код 2 и имя файла.
+комплекта `KIT`. Если программа зависит от libatomic, в Linux проверяется
+и отказ при недоступной библиотеке. Во всех случаях проверяются код 2 и имя файла.
 
 ## Сборка для разработчика
 

@@ -1,5 +1,6 @@
 #ifndef LMX_COMMANDER_PORT_APPS_H
 #define LMX_COMMANDER_PORT_APPS_H
+#if defined(NC_GUI) || defined(LMX_TEST_AUDIO)
 
 /* Reopen only the descriptor pinned and checked in L2. */
 #if defined(__APPLE__)
@@ -9,7 +10,7 @@
 #endif
 
 /* Build miniaudio once with just the enabled codecs and backends.
- * Device lifetime and all filesystem access are in tools_ui.lm2. */
+ * Device lifetime and all filesystem access are in audio/enabled.lm2. */
 #define MA_NO_WAV
 #define MA_NO_FLAC
 #define MA_NO_ENCODING
@@ -33,5 +34,6 @@ static ma_result nc_audio_open(ma_engine *engine, int fd, int flags, ma_sound *s
     return ma_sound_init_from_file(engine,path,flags,NULL,NULL,sound);
 }
 #define nc_audio_close ma_sound_uninit
+#endif
 #endif
 #endif

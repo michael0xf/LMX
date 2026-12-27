@@ -18,15 +18,25 @@ KitProbe:
                     c.fputs("Cannot clear the temporary check directory.\n" c.stderr)
                 c.exit(2)
     terminal:
+        plain:
+            if: c.SC_PLAIN
+                guard\verify(c.strchr(c.sc_expect(3 "" 0) 27) = 0 "drawing plain rows without terminal escape sequences")
         show:
             original :@char "Left/first.txt"
             content :@char "Two panels\n"
             guard\verify((check.file\write(original content c.strlen(content)) && check.file\write("Right/second.txt" "" 0U)) "creating two temporary files")
             guard\verify(c.sc_start(3 1 "terminal/lmx_commander" "Panel" 0 0 0 0) "starting Commander in a private terminal")
             guard\verify((c.sc_expect(3 "first.txt" 0) != 0 && c.sc_expect(3 "second.txt" 0) != 0) "drawing the left and right panels")
+            terminal\plain()
             guard\verify((c.sc_send(3 "\033[B\033[15~") && c.sc_expect(3 "Y Confirm" 0) != 0) "opening the F5 copy dialog")
+            terminal\plain()
             guard\verify((c.sc_send(3 "y") && c.sc_expect(3 "Done" 0) != 0) "confirming the copy")
             guard\verify((check.file\same(original content c.strlen(content)) && check.file\same("Right/first.txt" content c.strlen(content))) "matching both files byte for byte")
+            terminal\plain()
+            if: c.SC_PLAIN
+                guard\verify((c.sc_send(3 "\033y") && c.sc_expect(3 "MP3" 0) != 0) "opening the tools menu")
+                guard\verify((c.sc_send(3 "\033[B\033[B\r") && c.sc_expect(3 "Audio playback requires" 0) != 0) "reporting unavailable playback")
+                terminal\plain()
             guard\verify(c.sc_stop(3 1) "closing Commander")
     pair:
         run:

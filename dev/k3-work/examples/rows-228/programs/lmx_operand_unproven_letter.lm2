@@ -1,0 +1,33 @@
+# lmx_operand_unproven_letter (examples, 228)
+# lmx-operator-228; refuse_reassign; section 67 (WALK-NOTES-20261222): x :lmx @Lo228S, then x := @Lo228T (another target), then x + 1
+Lo228S: 2 + 3
+Lo228T: 3 + 4
+Probe:
+    return: int
+    run:
+        x :lmx @Lo228S
+        x := @Lo228T
+        sum :int x + 1
+        return: sum
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

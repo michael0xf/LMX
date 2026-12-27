@@ -148,3 +148,209 @@ lay("""            conditioned:
 if crlf:
     t = t.replace("\n", "\r\n")
 open(p, "w", newline="").write(t)
+
+# THE TRANSLATOR (walk.lm2, layout.lm2): where the method's text proves what a local `lmx` holds (bare-local's proof, state_cell_model_to_int_told\unsure), the operand `x`, `x@` of a
+# numeric operator is translated as the atom of `@Name` that x's declaration writes, so the block is grouped there; else the refusal stands, as before
+pl = pathlib.Path(sys.argv[1]) / "layout.lm2"
+pw = pathlib.Path(sys.argv[1]) / "walk.lm2"
+
+
+def lay_in(path, pairs):
+    s = open(path, newline="").read()
+    r = "\r\n" in s
+    if r:
+        s = s.replace("\r\n", "\n")
+    for old, new in pairs:
+        assert s.count(old) == 1, (path.name, old[:90], s.count(old))
+        s = s.replace(old, new)
+    if r:
+        s = s.replace("\n", "\r\n")
+    open(path, "w", newline="").write(s)
+
+
+lay_in(pl, [("""            held_count :size_t, held_room :size_t, held_serial :size_t
+""", """            held_count :size_t, held_room :size_t, held_serial :size_t
+            # the operands of `lmx` that stand for the block they point at: the slot written, and the cell translated in its place
+            unfold_from :@@, unfold_to :@@
+            unfold_count :size_t, unfold_room :size_t
+""")])
+
+lay_in(pw, [
+("""                        side := side + 1U
+                outcome :int Walk\\state_slot_out_to_int\\type(state operands left)
+                if: outcome = 0
+                    outcome := Walk\\state_slot_out_to_int\\type(state operands + 1U right)
+""", """                        side := side + 1U
+                first_at :@@ operands
+                second_at :@@ operands + 1U
+                if: length(holder) = 2U && kind != Operations\\kinds\\assignment
+                    if: kind != Operations\\kinds\\comparison || Walk\\lmx_text_to_int\\among(name "= !=") = 0
+                        first_at := Walk\\state_slot_to_ref_ref_unfolded\\of(state operands)
+                        second_at := Walk\\state_slot_to_ref_ref_unfolded\\of(state operands + 1U)
+                    else:
+                        # `=` and `!=` keep a pointer against 0 or a pointer; against a written number other than 0 the link is its target
+                        if: Printer\\arena_place\\field(arena operands + 1U) = Printer\\field\\literal && Walk\\state_slot_to_int\\written_zero(state operands + 1U) = 0
+                            first_at := Walk\\state_slot_to_ref_ref_unfolded\\of(state operands)
+                        if: Printer\\arena_place\\field(arena operands) = Printer\\field\\literal && Walk\\state_slot_to_int\\written_zero(state operands) = 0
+                            second_at := Walk\\state_slot_to_ref_ref_unfolded\\of(state operands + 1U)
+                outcome :int Walk\\state_slot_out_to_int\\type(state first_at left)
+                if: outcome = 0
+                    outcome := Walk\\state_slot_out_to_int\\type(state second_at right)
+"""),
+("""                held :@WalkType Walk\\state_to_ref_type\\cell(state)
+                outcome :int Walk\\state_slot_out_to_int\\type(state (cast: (@@) holder\\storage) held)
+                if: outcome = 0 && (kind = Operations\\kinds\\arithmetic""", """                held :@WalkType Walk\\state_to_ref_type\\cell(state)
+                only_at :@@ (cast: (@@) holder\\storage)
+                if: kind = Operations\\kinds\\arithmetic || kind = Operations\\kinds\\bitwise || kind = Operations\\kinds\\logical
+                    only_at := Walk\\state_slot_to_ref_ref_unfolded\\of(state only_at)
+                outcome :int Walk\\state_slot_out_to_int\\type(state only_at held)
+                if: outcome = 0 && (kind = Operations\\kinds\\arithmetic"""),
+("""                outcome :int Walk\\state_slot_out_to_int\\type(state operands tested)
+""", """                outcome :int Walk\\state_slot_out_to_int\\type(state Walk\\state_slot_to_ref_ref_unfolded\\of(state operands) tested)
+"""),
+("""            node:
+                # a call that was taken out before the statement: its value is held in a local
+                taken :size_t 0U
+""", """            node:
+                unfolded_at :size_t 0U
+                while: unfolded_at < state\\unfold_count
+                    if: state\\unfold_from[unfolded_at] = (cast: (@) slot)
+                        slot := (cast: (@@) state\\unfold_to[unfolded_at])
+                        break
+                    unfolded_at := unfolded_at + 1U
+                # a call that was taken out before the statement: its value is held in a local
+                taken :size_t 0U
+"""),
+("""                if: Walk\\state_into_to_int\\find(state @met) = 1 && met\\cell != 0
+                    answer := Walk\\state_bare_step_to_int\\kind(state met\\cell)
+                state\\wanted := kept_wanted
+""", """                if: Walk\\state_into_to_int\\find(state @met) = 1 && met\\cell != 0
+                    answer := Walk\\state_bare_step_to_int\\kind(state met\\cell)
+                # a step through a link (TYPE lmx): the field is found by name while the program runs, whatever the link holds
+                if: answer = 0
+                    state\\wanted := Names\\arena_slot\\lookup(arena cell)
+                    state\\found := 0
+                    if: Walk\\state_to_int\\find(state) = 1 && state\\found = Types\\arena_to_ref_lmx\\lmx_pointer(arena)
+                        answer := 1
+                state\\wanted := kept_wanted
+"""),
+("""                headed :int Walk\\state_slot_to_int_entry\\indexed(state operands)
+                at :size_t 0U
+                if: headed != 0
+                    at := 1U
+                while: at < length(holder)
+                    if: Printer\\arena_place\\field(arena operands + at) != Printer\\field\\atom
+                        return: 0
+                    at := at + 1U
+                if: headed != 0
+                    return: 1
+""", """                headed :int Walk\\state_slot_to_int_entry\\indexed(state operands)
+                at :size_t 0U
+                if: headed != 0
+                    at := 1U
+                # `x@\\a` of a link is `x\\a`: its atom stands for the head, and it is written so
+                if: headed = 0 && Printer\\arena_place\\field(arena operands) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena operands) "var@") != 0
+                    over :@KernelLmx (cast: (@KernelLmx) operands@)
+                    if: length(over) = 1U && Printer\\arena_place\\field(arena (cast: (@@) over\\storage)) = Printer\\field\\atom && Walk\\state_bare_step_to_int\\of_step(state (cast: (@@) over\\storage)) != 0
+                        if: Walk\\state_slot_slot_to_int\\mapped(state operands (cast: (@@) over\\storage)) != 0
+                            return: 0
+                        operands := (cast: (@@) over\\storage)
+                        at := 1U
+                while: at < length(holder)
+                    if: Printer\\arena_place\\field(arena ((cast: (@@) holder\\storage) + at)) != Printer\\field\\atom
+                        return: 0
+                    at := at + 1U
+                if: headed != 0
+                    return: 1
+"""),
+("""        state_slot_text_to_int:
+""", """        state_slot_to_ref_ref_unfolded:
+            state :@WalkState
+            slot :@@
+            return: @@
+            # an operand of a numeric operator: the atom of `@Name` that the declaration of the local `lmx` x writes, for `x` or `x@` whose target the text of the method proves; else slot
+            of:
+                arena :@KernelArena state\\arena
+                read :@@ slot
+                if: Printer\\arena_place\\field(arena read) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena read) "var@") != 0
+                    over :@KernelLmx (cast: (@KernelLmx) read@)
+                    if: length(over) != 1U
+                        return: slot
+                    read := (cast: (@@) over\\storage)
+                if: Printer\\arena_place\\field(arena read) != Printer\\field\\atom
+                    return: slot
+                name :@KernelLmx Names\\arena_slot\\lookup(arena read)
+                kept_wanted :@KernelLmx state\\wanted
+                kept_found :@KernelLmx state\\found
+                state\\wanted := name
+                state\\found := 0
+                met :c.NameHit sys.c\\zero(c.NameHit)
+                met\\level := 2
+                atom :@@ 0
+                if: name != 0 && Walk\\state_to_int\\find(state) = 1 && state\\found = Types\\arena_to_ref_lmx\\lmx_pointer(arena)
+                    state\\found := 0
+                    declared_at :@@ 0
+                    if: Walk\\state_into_to_int\\find(state @met) = 1
+                        declared_at := met\\cell
+                    if: declared_at != 0 && Printer\\arena_place\\field(arena declared_at) = Printer\\field\\declaration
+                        declaration :@KernelLmx (cast: (@KernelLmx) declared_at@)
+                        if: length(declaration) >= 3U
+                            value :@@ (cast: (@@) declaration\\storage) + 2U
+                            if: Printer\\arena_place\\field(arena value) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena value) "@") != 0
+                                aimed :@KernelLmx (cast: (@KernelLmx) value@)
+                                model :@KernelLmx Walk\\state_written_value_to_ref_lmx\\of(state declaration value 0U)
+                                if: length(aimed) = 1U && model != 0 && Walk\\state_cell_model_to_int_told\\unsure(state declared_at model) = 0
+                                    atom := (cast: (@@) aimed\\storage)
+                state\\wanted := kept_wanted
+                state\\found := kept_found
+                if: atom = 0 || Printer\\arena_place\\field(arena atom) != Printer\\field\\atom
+                    return: slot
+                if: Walk\\state_slot_slot_to_int\\mapped(state slot atom) != 0
+                    return: slot
+                return: atom
+        ---
+        state_slot_slot_to_int:
+            state :@WalkState
+            from :@@
+            to :@@
+            return: int
+            # the cell at from is translated as the cell at to; 0, or 2 where memory is short
+            mapped:
+                at :size_t 0U
+                while: at < state\\unfold_count
+                    if: state\\unfold_from[at] = (cast: (@) from)
+                        return: 0
+                    at := at + 1U
+                if: state\\unfold_count = state\\unfold_room
+                    wider :size_t state\\unfold_room * 2U + 8U
+                    froms :@@ (cast: (@@) Memory\\count_size\\allocate(wider sizeof(@)))
+                    tos :@@ (cast: (@@) Memory\\count_size\\allocate(wider sizeof(@)))
+                    if: froms = 0 || tos = 0
+                        Memory\\address\\free(froms)
+                        Memory\\address\\free(tos)
+                        return: 2
+                    at := 0U
+                    while: at < state\\unfold_count
+                        froms[at] := state\\unfold_from[at]
+                        tos[at] := state\\unfold_to[at]
+                        at := at + 1U
+                    Memory\\address\\free(state\\unfold_from)
+                    Memory\\address\\free(state\\unfold_to)
+                    state\\unfold_from := froms
+                    state\\unfold_to := tos
+                    state\\unfold_room := wider
+                state\\unfold_from[state\\unfold_count] := (cast: (@) from)
+                state\\unfold_to[state\\unfold_count] := (cast: (@) to)
+                state\\unfold_count := state\\unfold_count + 1U
+                return: 0
+        ---
+        state_slot_text_to_int:
+"""),
+])
+
+# the refusal names the way out: the field by its step (WALK-NOTES Section 67)
+s = open(pw, newline="").read()
+old_words = 'Walk\\state_form_to_int\\note(state "lmx" "The TYPE `lmx` (a link) in this operation is not written yet.")'
+assert s.count(old_words) == 3, s.count(old_words)
+s = s.replace(old_words, 'Walk\\state_form_to_int\\note(state "lmx" "The TYPE `lmx` (a link) in this operation is not written yet: name the field by its step, as `x\\\\a + 1`.")')
+open(pw, "w", newline="").write(s)

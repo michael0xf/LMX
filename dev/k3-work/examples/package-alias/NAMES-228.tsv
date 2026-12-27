@@ -1,0 +1,217 @@
+name	path	files	tool	words
+types	RxTypes\types		0	C
+names	RxNames\names		11	the name is not declared FxKernel | in lmx_library\RxNames\names
+signature	RxSignature\signature		11	the name is not declared FxKernel | in lmx_library\RxSignature\signature
+`->`	FxToTokens\`->`		11	`->` takes its inputs on the left and in one group on the right, the last TYPE the result (LMX_semantics :1778) 1 | in Probe\run
+curry	FxLambda\lambda		11	the name is not declared FxKernel | in lmx_library\FxLambda\lambda
+apply	FxApply\apply		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+partial	FxPartial\partial		11	the name is not declared FxKernel | in lmx_library\FxPartial\partial
+uncurry	FxUncurry\uncurry		11	the name is not declared FxKernel | in lmx_library\FxUncurry\uncurry
+flip	FxFlip\flip		11	the name is not declared FxKernel | in lmx_library\FxFlip\flip
+compose	FxCompose\compose		11	the name is not declared FxKernel | in lmx_library\FxCompose\compose
+identity	FxIdentity\identity		11	the call gives more actuals than the method has inputs T | in Probe\run
+map	FxMap\map		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+filter	FxFilter\filter		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+foldl	FxFold\fold		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+zip	FxZip\zip		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+zipWith	FxZipWith\zipWith		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+scanl	FxScan\scan		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+bind	FxBind\bind		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+traverse	FxTraverse\traverse		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+memoize	FxMemo\memo		11	the name is not declared FxKernel | in lmx_library\FxMemo\memo
+fix	FxFix\fix		11	the name is not declared FxKernel | in lmx_library\FxFix\fix
+select	RxSelect\select		11	the name is not declared FxKernel | in lmx_library\FxSeqSelection\copySelected
+omit	RxOmit\omit		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+rename	RxRename\rename		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in Probe\run
+reorder	RxReorder\reorder		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+project	RxProject\project		11	the name is not declared FxKernel | in lmx_library\FxSeqSelection\copySelected
+defaults	RxDefaults\defaults		0	C
+diff	RxDiff\diff		15	copy of an empty group in code RxSlotPatch | in lmx_library\RxDiff\diff
+patch	RxPatch\patch		15	an Array actual that is no named Array source | in Probe\run
+bindFields	RxBindFields\bindFields		11	a failure of the method called is neither caught nor declared in the throws of the caller ReceiverParent | in Probe\run
+derive	RxDerive\derive		0	C
+transpose	FxTranspose\transpose		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+groupBy	FxGroupBy\groupBy		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+lazy	FxLazy\lazy		11	the name is not declared FxKernel | in lmx_library\FxLazy\lazy
+force	FxForce\force		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+once	FxOnce\once		11	the name is not declared FxKernel | in lmx_library\FxOnce\once
+repeat	FxRepeat\repeat		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+runUntil	FxUntil\runUntil		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+retryCall	FxRetry\retryCall		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+bracket	FxAround\around		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+recover	FxRecover\recover		11	the name is not declared FxKernel | in lmx_library\FxRecover\recover
+adapter	FxAdapter\adapter		11	the name is not declared FxKernel | in lmx_library\FxAdapter\adapter
+permute	FxPermute\permute		11	the name is not declared FxKernel | in lmx_library\FxPermute\permute
+overload	FxOverload\overload		11	an Array is no address: the address of the Array is written, @a values | in lmx_library\FxSlice\slice
+predicate	FxPredicate\predicate		11	the name is not declared FxKernel | in lmx_library\FxPredicate\predicate
+guard	FxGuard\guard		11	the name is not declared FxKernel | in lmx_library\FxContract\contract
+trace	FxTrace\trace		11	the name is not declared FxKernel | in lmx_library\FxTrace\trace
+contract	FxContract\contract		11	the name is not declared FxKernel | in lmx_library\FxContract\contract
+composeData	RxComposeData\composeData		11	a failure of the method called is neither caught nor declared in the throws of the caller ReceiverParent | in Probe\run
+record	FxRecordOperands\record		0	C
+some	FxSome\some		0	C
+none	FxNone\none		0	C
+ok	FxOk\ok		0	C
+err	FxErr\err		0	C
+list	FxList\list		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+done	FxDone\done		0	C
+more	FxMore\more		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in Probe\run
+trampoline	FxTrampoline\trampoline		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+range	FxSeqRange\range		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+slice	FxSeqSlice\slice		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+reverse	FxSeqReverse\reverse		11	the name is not declared FxKernel | in lmx_library\FxSeqReverse\reverse
+concat	FxSeqConcat\concat		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+compress	FxSeqCompress\compress		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+any	FxSeqAny\any		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+all	FxSeqAll\all		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+index	FxSeqIndex\index		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+count	FxSeqCount\count		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+replaceRange	FxSeqReplaceRange\replaceRange		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+splice	FxSeqSplice\splice		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+append	FxSeqAppend\append		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+insert	FxSeqInsert\insert		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+deleteAt	FxSeqDeleteAt\deleteAt		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+literal	RxLiteral\literal		15	throws entry (a method that declares failures as an entry of the unit) probe | in lmx_library\RxLiteral\literal
+oneOf	RxMembers\oneOf		15	throws entry (a method that declares failures as an entry of the unit) probe | in lmx_library\RxClassMake\make
+noneOf	RxMembers\noneOf		15	throws entry (a method that declares failures as an entry of the unit) probe | in lmx_library\RxClassMake\make
+within	RxWithin\within		15	throws entry (a method that declares failures as an entry of the unit) probe | in lmx_library\RxWithin\within
+satisfy	RxSatisfy\satisfy		15	a call through a field of a method that takes a place of an owner above it satisfy | in Probe\run
+boundaryOf	RxBoundaryOf\boundaryOf		15	a call through a field of a method that takes a place of an owner above it boundaryOf | in Probe\run
+sameAs	RxSameAs\sameAs		15	throws entry (a method that declares failures as an entry of the unit) probe | in lmx_library\RxSameAs\sameAs
+then	RxSequence\then		11	the name is not declared emptyPattern | in lmx_library\RxSequence\then
+choice	RxChoice\choice		11	the name is not declared neverPattern | in lmx_library\RxChoice\choice
+repeated	RxRepeated\repeated		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atomic	RxAtomic\atomic		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxAtomicOpen\open
+capture	RxCapture\capture		11	the conversion table has no route from the TYPE of the value to the TYPE of the place state\name | in lmx_library\RxCaptureOpen\open
+ahead	RxAhead\ahead		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` backward | in lmx_library\RxLookProbe\probe
+notAhead	RxNotAhead\notAhead		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` backward | in lmx_library\RxLookProbe\probe
+behind	RxBehind\behind		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` backward | in lmx_library\RxLookProbe\probe
+notBehind	RxNotBehind\notBehind		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` backward | in lmx_library\RxLookProbe\probe
+utf8Text	RxUtf8Text\utf8Text		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxTextViewMake\make
+byteText	RxByteText\byteText		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxTextViewMake\make
+matchAt	RxMatchAt\matchAt		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+wholeMatch	RxWholeMatch\wholeMatch		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+find	RxFind\find		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+eachMatch	RxEachMatch\eachMatch		11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+contains	RxContains\contains		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+hasPrefix	RxHasPrefix\hasPrefix		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+hasSuffix	RxHasSuffix\hasSuffix		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+matches	RxMatches\matches		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+matchedSpan	RxMatchedSpan\matchedSpan		0	C
+matchedValue	RxMatchedValue\matchedValue		15	a call through a field of a method that takes a place of an owner above it matchedValue | in Probe\run
+captureSpans	RxCaptureSpans\captureSpans		11	an Array is no address: the address of the Array is written, @a spans | in lmx_library\RxCaptureSpans\captureSpans
+lastCapture	RxLastCapture\lastCapture		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+captureValue	RxCaptureValue\captureValue		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` prepared | in lmx_library\RxCaptureValue\captureValue
+captureValues	RxCaptureValues\captureValues		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` prepared | in lmx_library\RxCaptureValues\captureValues
+replaceFirst	RxReplaceFirst\replaceFirst		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxReplaceFirst\replaceFirst
+replace	RxReplace\replace		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+split	RxSplit\split		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` begin | in lmx_library\RxSplit\split
+times	RxRepeatOperands\times		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atLeast	RxRepeatOperands\atLeast		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atMost	RxRepeatOperands\atMost		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+optional	RxOptionalOperand\optional		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+findFirst	FxFindFirst\findFirst		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+allOf	FxAllOf\allOf		11	the name is not declared FxKernel | in lmx_library\FxAllOf\allOf
+equalFields	FxEqualFields\equalFields		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+retryPost	FxRetryPost\retryPost		15	a call through a field of a method that takes a place of an owner above it retryPost | in Probe\run
+between	FxBetween\between		11	a failure of the method called is neither caught nor declared in the throws of the caller RangeArity | in Probe\run
+iterateUntilStop	FxIterateUntilStop\iterateUntilStop		11	the name is not declared FxKernel | in lmx_library\FxIterateUntilStop\iterateUntilStop
+sort	FxSort\sort		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+unique	FxUnique\unique		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+take	FxStdCut\take		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+drop	FxStdCut\drop		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+splitAt	FxStdCut\splitAt		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+takeWhile	FxStdPrefix\takeWhile		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+dropWhile	FxStdPrefix\dropWhile		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+span	FxStdPrefix\span		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+partition	FxStdPartition\partition		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqPush\append
+enumerate	FxStdEnumerate\enumerate		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+windows	FxStdWindows\windows		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+chunks	FxStdChunks\chunks		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+intersperse	FxStdIntersperse\intersperse		11	the name is not declared FxKernel | in lmx_library\FxStdIntersperse\intersperse
+join	FxStdJoin\join		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+unzip	FxStdUnzip\unzip		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+foldr	FxStdRightFold\foldr		11	the name is not declared FxKernel | in lmx_library\FxSeqReverse\reverse
+scanr	FxStdRightFold\scanr		11	the name is not declared FxKernel | in lmx_library\FxSeqReverse\reverse
+filterMap	FxStdMaybeMap\filterMap		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapWhile	FxStdMaybeMap\mapWhile		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+findMap	FxStdMaybeMap\findMap		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapAccumL	FxStdMapAccum\mapAccumL		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapAccumR	FxStdMapAccum\mapAccumR		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+groupAdjacent	FxStdGroupAdjacent\groupAdjacent		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+replicate	FxStdReplicate\replicate		15	a call through a field of a method that takes a place of an owner above it replicate | in Probe\run
+cycle	FxStdCycle\cycle		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+starmap	FxStdStarMap\starmap		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+zipLongest	FxStdZipLongest\zipLongest		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+collect	FxStdCollect\collect		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqPush\append
+includes	FxStdMembership\includes		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+adjoin	FxStdAdjoin\adjoin		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+union	FxStdSets\union		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+intersection	FxStdSets\intersection		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+difference	FxStdSets\difference		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+symmetricDifference	FxStdSets\symmetricDifference		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+isSubset	FxStdSubset\isSubset		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapOption	FxMapOption\mapOption		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+filterOption	FxFilterOption\filterOption		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+orElse	FxOrElse\orElse		0	C
+orElseGet	FxOrElseGet\orElseGet		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+orElseOption	FxOrElseOption\orElseOption		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+foldOption	FxFoldOption\foldOption		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+flattenOption	FxFlattenOption\flattenOption		0	C
+mapResult	FxMapResult\mapResult		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+mapErr	FxMapErr\mapErr		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+orElseResult	FxOrElseResult\orElseResult		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+foldResult	FxFoldResult\foldResult		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+attempt	FxAttemptResult\attempt		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+tap	FxTap\tap		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+findField	FxFindField\findField		11	the name is not declared FxKernel | in lmx_library\RxNames\names
+hasField	FxHasField\hasField		11	the call gives more actuals than the method has inputs occurrence | in lmx_library\FxHasField\hasField
+getField	FxGetField\getField		11	the call gives more actuals than the method has inputs occurrence | in lmx_library\FxGetField\getField
+assoc	FxAssoc\assoc		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+pairlis	FxPairlis\pairlis		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+getProperty	FxGetProperty\getProperty		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+setProperty	FxSetProperty\setProperty		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+removeProperty	FxRemoveProperty\removeProperty		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+getProperties	FxGetProperties\getProperties		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+asOperand	FxAsOperand\asOperand		11	the conversion table has no route from the TYPE of the actual to the TYPE of the input template | in Probe\run
+mismatch	FxMismatch\mismatch		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+searchSequence	FxSearchSequence\searchSequence		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+substitute	FxSubstitute\substitute		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+indexOf	FxIndexOf\indexOf		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+lastIndexOf	FxLastIndexOf\lastIndexOf		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+compare	FxCompare\compare		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` elementType | in lmx_library\FxCompare\compare
+trim	FxTrim\trim		11	return: value in a method whose group describes no result return | in lmx_library\FxTrim\trim
+trimStart	FxTrimStart\trim		11	return: value in a method whose group describes no result return | in lmx_library\FxTrimStart\trim
+trimEnd	FxTrimEnd\trim		11	return: value in a method whose group describes no result return | in lmx_library\FxTrimEnd\trim
+padLeft	FxPadLeft\pad		11	return: value in a method whose group describes no result return | in lmx_library\FxPadLeft\pad
+padRight	FxPadRight\pad		11	return: value in a method whose group describes no result return | in lmx_library\FxPadRight\pad
+translate	FxTranslate\translate		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+format	FxFormat\format		11	the library of this method is not among the components of the build (packages: number): number.bigint 0 | in Probe\run
+parse	FxParse\parse		11	the library of this method is not among the components of the build (packages: number): number.bigint result | in lmx_library\FxParse\parse
+removePrefix	FxRemovePrefix\remove		11	return: value in a method whose group describes no result return | in lmx_library\FxRemovePrefix\remove
+removeSuffix	FxRemoveSuffix\remove		11	return: value in a method whose group describes no result return | in lmx_library\FxRemoveSuffix\remove
+sum	FxSum\sum		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+product	FxProduct\product		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+minimum	FxMinimum\minimum		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+maximum	FxMaximum\maximum		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+argMin	FxArgMin\argMin		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+argMax	FxArgMax\argMax		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+extrema	FxExtrema\extrema		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+min	FxMin\min		15	an operation whose operands only a conversion joins | in lmx_library\FxNumericPair\choose
+max	FxMax\max		15	an operation whose operands only a conversion joins | in lmx_library\FxNumericPair\choose
+minMax	FxMinMax\minMax		15	an operation whose operands only a conversion joins < | in lmx_library\FxMinMax\minMax
+clamp	FxClamp\clamp		11	a failure of the method called is neither caught nor declared in the throws of the caller NumericDomain | in Probe\run
+sign	FxSign\sign		15	an operation whose operands only a conversion joins - | in lmx_library\FxSign\sign
+gcd	FxGcd\gcd		11	the library of this method is not among the components of the build (packages: number): number.bigint < | in lmx_library\FxGcd\gcd
+lcm	FxLcm\lcm		11	the library of this method is not among the components of the build (packages: number): number.bigint = | in lmx_library\FxLcm\lcm
+divMod	FxDivMod\divMod		11	a failure of the method called is neither caught nor declared in the throws of the caller NumericDomain | in Probe\run
+type	FxValueType\type		15	A call of a method reached through a path is not written yet. type | in Probe\run
+arrayView	RxArrayView\arrayView		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+element	RxElement\element		15	throws entry (a method that declares failures as an entry of the unit) probe | in lmx_library\RxElement\element
+equals	FxEquals\equals		11	the name is not declared FxKernel | in lmx_library\FxValueSame\test
+pipe	FxPipe\pipe		11	a named block that has no value stands where a value is due FxSeqRead | in lmx_library\FxPipe\pipe
+retry	FxRetryValue\retry		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+fill	FxArrayFill\fill		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+lowerBound	FxLowerBound\lowerBound		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+last	FxSeqLast\last		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapMany	FxMapMany\mapMany		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get

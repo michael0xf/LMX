@@ -1,0 +1,31 @@
+# lmx_book_step_letter (examples, 228)
+# M_link; book; book 11.1 A link and a pointer of type lmx, dereference of a typed pointer
+Box:
+    a :int 5
+Probe:
+    return: int
+    run:
+        x :lmx @Box
+        return: x@\a
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

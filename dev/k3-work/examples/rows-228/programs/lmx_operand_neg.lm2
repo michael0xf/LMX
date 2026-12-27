@@ -1,0 +1,9 @@
+# lmx_operand_neg (examples, 228)
+# lmx-operator-228; lmx_neg; section 67 (WALK-NOTES-20261222): -x with x :lmx @Lo228S
+Lo228S: 2 + 3
+Probe:
+    return: int
+    run:
+        x :lmx @Lo228S
+        sum :int -x
+        return: sum

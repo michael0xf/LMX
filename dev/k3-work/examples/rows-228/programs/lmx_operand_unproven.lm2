@@ -1,0 +1,11 @@
+# lmx_operand_unproven (examples, 228)
+# lmx-operator-228; refuse_reassign; section 67 (WALK-NOTES-20261222): x :lmx @Lo228S, then x := @Lo228T (another target), then x + 1
+Lo228S: 2 + 3
+Lo228T: 3 + 4
+Probe:
+    return: int
+    run:
+        x :lmx @Lo228S
+        x := @Lo228T
+        sum :int x + 1
+        return: sum

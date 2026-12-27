@@ -1,0 +1,26 @@
+# examples' rows for 228, over dev/k3-work/opus/join227. Programs: rows-228/programs/.
+field_no_value_int	../programs/field_no_value_int.lm2	Probe\run	1	s1414/01a: the field the Model states without a value
+field_no_value_int_letter	../programs/field_no_value_int_letter.lm2	-	1	s1414/01a: the field the Model states without a value (the interpreter, by a letter)
+field_no_value_array	../programs/field_no_value_array.lm2	Probe\run	0	s1414/01b
+field_no_value_array_letter	../programs/field_no_value_array_letter.lm2	-	0	s1414/01b (the interpreter, by a letter)
+field_no_value_after	../programs/field_no_value_after.lm2	Probe\run	1	s1419/01a: the field stands second
+field_no_value_after_letter	../programs/field_no_value_after_letter.lm2	-	1	s1419/01a: the field stands second (the interpreter, by a letter)
+field_no_value_absent	../programs/field_no_value_absent.lm2	Probe\run	0	s1419/01b: no such field
+field_no_value_absent_letter	../programs/field_no_value_absent_letter.lm2	-	0	s1419/01b: no such field (the interpreter, by a letter)
+package_alias_root	../programs/package_alias_root.lm2	Probe\run	7	a signature alias with a bare `@` result, used as a field TYPE
+package_alias_root_letter	../programs/package_alias_root_letter.lm2	-	7	a signature alias with a bare `@` result, used as a field TYPE (the interpreter, by a letter)
+lmx_book_step	../programs/lmx_book_step.lm2	Probe\run	5	book 11.1: x@\a of a link
+lmx_book_step_letter	../programs/lmx_book_step_letter.lm2	-	5	book 11.1: x@\a of a link (the interpreter, by a letter)
+lmx_step_after_store	../programs/lmx_step_after_store.lm2	Probe\run	9	the step is found by name: after x := @Other the other block answers
+lmx_step_after_store_letter	../programs/lmx_step_after_store_letter.lm2	-	9	the step is found by name: after x := @Other the other block answers (the interpreter, by a letter)
+lmx_step_sum	../programs/lmx_step_sum.lm2	Probe\run	6	a step through a link under an operator
+lmx_step_sum_letter	../programs/lmx_step_sum_letter.lm2	-	6	a step through a link under an operator (the interpreter, by a letter)
+lmx_operand_mul	../programs/lmx_operand_mul.lm2	Probe\run	10	x * 2 is S * 2
+lmx_operand_mul_letter	../programs/lmx_operand_mul_letter.lm2	-	10	x * 2 is S * 2 (the interpreter, by a letter)
+lmx_operand_eq	../programs/lmx_operand_eq.lm2	Probe\run	1	x = 5 is S = 5
+lmx_operand_eq_letter	../programs/lmx_operand_eq_letter.lm2	-	1	x = 5 is S = 5 (the interpreter, by a letter)
+lmx_operand_neg	../programs/lmx_operand_neg.lm2	Probe\run	251	-x is -S
+lmx_operand_neg_letter	../programs/lmx_operand_neg_letter.lm2	-	251	-x is -S (the interpreter, by a letter)
+lmx_operand_declarations	../programs/lmx_operand_declarations.lm2	Probe\run	refused:11 a named block that has no value	a block of declarations has no value
+lmx_operand_unproven	../programs/lmx_operand_unproven.lm2	Probe\run	refused:15 The TYPE `lmx` (a link) in this operation is not written yet	the target is not proven: the translator refuses, naming the step
+lmx_operand_unproven_letter	../programs/lmx_operand_unproven_letter.lm2	-	8	the target is not proven: the translator refuses, naming the step (the interpreter, by a letter)

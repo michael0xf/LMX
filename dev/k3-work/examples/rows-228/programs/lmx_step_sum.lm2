@@ -1,0 +1,8 @@
+# lmx_step_sum (examples, 228)
+Box:
+    a :int 5
+Probe:
+    return: int
+    run:
+        x :lmx @Box
+        return: x\a + 1

@@ -1,0 +1,6 @@
+owner_direct_caught	../programs/owner_direct_caught.lm2	OwnerDirectCaught\run	7	a method of an owner called by a stranger fails below a `catch: interpreter:`: the failure lands there (opus)
+owner_direct_under_catch	../programs/owner_direct_under_catch.lm2	OwnerDirectUnderCatch\run	refused:15 a method called from outside its owner stands itself under	the same call straight under the catch: not written yet, told by words
+owner_direct_record_after	../programs/owner_direct_record_after.lm2	OwnerDirectRecordAfter\run	113	after the landing a stranger finds no record of the frame that was left: 40 of the graph and 3
+owner_direct_twice	../programs/owner_direct_twice.lm2	OwnerDirectTwice\run	144	three landings in turn
+owner_direct_and_address	../programs/owner_direct_and_address.lm2	OwnerDirectAndAddress\run	7	the address of the same method is taken beside the call: the call goes by its own function
+owner_direct_answer	../programs/owner_direct_answer.lm2	OwnerDirectAnswer\run	142	no failure: the stranger below finds the working place, 40 and 100 and 2

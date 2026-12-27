@@ -1,0 +1,50 @@
+# the address of the same method is taken beside the call: the call goes by its own function
+FrBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        broken:
+            base := base + 100
+            y :int FrAside\pass\on(by)
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: y + target[0]
+FrAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: FrBox\inner\raise(x)
+FrKeep:
+    target :@
+    return: int
+    given:
+        return: target != 0
+OwnerDirectAndAddress:
+    Calls:
+        by :int
+        return: int
+        guarded:
+            x :int FrBox\outer\broken(by)
+            return: x
+    return: int
+    run:
+        x :int 0
+        if: FrKeep\given(@(FrBox\outer\broken)) = 0
+            return: 1
+        ---
+            x := OwnerDirectAndAddress\Calls\guarded(1)
+            catch:
+                interpreter:
+                    x := 7
+        ---
+        return: x
+end: OwnerDirectAndAddress

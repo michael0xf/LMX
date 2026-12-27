@@ -1,0 +1,30 @@
+# root_need_directives.lm2 (coder, 27 December 2026): the heads `include:` and `os:` read no place of the root
+include: "<stddef.h>"
+os:
+    default:
+        include: "<stdio.h>"
+One :: (n :int; return: int)
+Lib:
+    helpers:
+        os:
+            default:
+                include: "<string.h>"
+        add:
+            n :int
+            return: int
+            it:
+                return: n + n
+    twice:
+        n :int
+        return: int
+        it:
+            return: Lib\helpers\add\it(n)
+RootNeedDirectives:
+    return: int
+    run:
+        first :@One @(Lib\twice\it)
+        if: first(21) != 42
+            return: 1
+        return: (cast: (int) (k != 6))
+k :int 5
+k := k + 1

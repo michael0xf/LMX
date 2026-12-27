@@ -1,0 +1,27 @@
+# root_need_data.lm2 (coder, 27 December 2026): a path into data at the root reads that data, not the places beside it
+include: "<stddef.h>"
+One :: (n :int; return: int)
+Table:
+    inner:
+        a :int 1
+        b :int 2
+Cfg:
+    c :int 40 + 2
+Shape:
+    w :int 3
+    h :int
+RootNeedData:
+    return: int
+    sum:
+        n :int
+        return: int
+        it:
+            return: n + Table\inner\a + Table\inner\b + Cfg\c + Shape\w
+    run:
+        first :@One @(RootNeedData\sum\it)
+        if: first(10) != 58
+            return: 1
+        return: (cast: (int) (k != 6 || j != 7))
+k :int 5
+j :int 7
+k := k + 1

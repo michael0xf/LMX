@@ -186,3 +186,6 @@ Over 225 (677f60eed): apply_rootowner.py + apply_threadfree.py, 245 of 245, gene
 
 ## 27 December, 05:17
 apply_ownwords.py (f8d304669, over join226 which holds rootowner): laid by opus into 226; probes done (scratch prg/ow_*.lm2). Left for 227: a path call's named argument `x\it(k := 1)` still takes the root place; the ring of two root lines (translate_own_initial). Pre-existing refusals: label named as a root place; `S: k 1` with copy(@S) inside a body.
+
+## 27 December, 05:58
+226 waited on the `every` rule: heads `include:`/`os:` met a child of the root and marked every root place (seen by a print in scan on sonnet's t_root_slot). apply_rootneed.py (over the join with ownwords; rows rootneed-rows.tsv) mends it, narrows `every` to a method standing in the owner, keeps the owner's own declarations as places. Building (scratch rngen.sh, then g323.sh for t_root_slot); hash to opus when equal and rows right.

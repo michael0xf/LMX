@@ -38,6 +38,7 @@ sed -e 's/ulimit -v \$((1212 \* 1024)) && //g' \
     -e '/^sh "\$HERE\/win32_check\.sh"/,/"held_bytes=/c\
 true' \
     -e '/^result() {/s/; }$/; [ "$1" != PASS ] || mac_trim "$folder"; }/' \
+    -e "s|sed -i 's/^recipe:|perl -pi -e 's/^recipe:|g" \
     "$ROOT/tools/lmx_dev/acceptance_by_tool_wsl.sh" > "$WORK/driver.sh" || exit 2
 # a passed case keeps only what tools/lmx_dev/own_judge.sh reads: the line of its C that says it is whole, and what it wrote to stderr
 cat > "$WORK/bin/mac_trim" <<'TRIM'

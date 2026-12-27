@@ -1,30 +1,39 @@
-# Verify LMX 226 downloads
+# Verify LMX 226-r2 downloads
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](https://michael0xf.github.io/LMX/)
 
-Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/226/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
+Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/226-r2/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-226-linux-x86_64.zip -sigfile LMX-Commander-226-linux-x86_64.zip.sig
+openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-226-r2-linux-x86_64.zip -sigfile LMX-Commander-226-r2-linux-x86_64.zip.sig
 ```
 
 Look for `Signature Verified Successfully`. If verification fails, do not run the program. Sizes refer to the ZIP files, using 1 MB = 1,000,000 bytes.
 
-[SHA-256 checksums](downloads/226/SHA256SUMS) · [Checksum file signature](downloads/226/SHA256SUMS.sig)
+[SHA-256 checksums](downloads/226-r2/SHA256SUMS) · [Checksum file signature](downloads/226-r2/SHA256SUMS.sig)
 
 | Program | ZIP | Signature |
 |---|---|---|
-| Commander, window and terminal | [Linux x86-64 · 12.86 MB](downloads/226/LMX-Commander-Window-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Commander-Window-226-linux-x86_64.zip.sig) |
-| Commander, terminal | [Windows x64 · 7.89 MB](downloads/226/LMX-Commander-226-windows-x64.zip) | [.sig](downloads/226/LMX-Commander-226-windows-x64.zip.sig) |
-| Commander, terminal | [Linux x86-64 · 8.29 MB](downloads/226/LMX-Commander-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Commander-226-linux-x86_64.zip.sig) |
-| Commander, terminal | [Linux ARM64 · 10.18 MB](downloads/226/LMX-Commander-226-linux-arm64.zip) | [.sig](downloads/226/LMX-Commander-226-linux-arm64.zip.sig) |
-| MP3 player | [Windows x64 · 0.85 MB](downloads/226/LMX-Player-226-windows-x64.zip) | [.sig](downloads/226/LMX-Player-226-windows-x64.zip.sig) |
-| MP3 player | [Linux x86-64 · 0.91 MB](downloads/226/LMX-Player-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Player-226-linux-x86_64.zip.sig) |
-| Embedded kernel with the module loader API | [Windows x64 · 2.54 MB](downloads/226/LMX-Embedded-226-windows-x64.zip) | [.sig](downloads/226/LMX-Embedded-226-windows-x64.zip.sig) |
-| Embedded kernel with the module loader API | [Linux x86-64 · 2.39 MB](downloads/226/LMX-Embedded-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Embedded-226-linux-x86_64.zip.sig) |
-| Module loader | [Windows x64 · 1.40 MB](downloads/226/LMX-Loader-226-windows-x64.zip) | [.sig](downloads/226/LMX-Loader-226-windows-x64.zip.sig) |
-| Module loader | [Linux x86-64 · 1.50 MB](downloads/226/LMX-Loader-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Loader-226-linux-x86_64.zip.sig) |
-| LMX Tool translator | [Windows x64 · 3.51 MB](downloads/226/LMX-Tool-226-windows-x64.zip) | [.sig](downloads/226/LMX-Tool-226-windows-x64.zip.sig) |
-| LMX Tool translator | [Linux x86-64 · 3.59 MB](downloads/226/LMX-Tool-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Tool-226-linux-x86_64.zip.sig) |
+| Commander, window and terminal | [Linux x86-64 · 17.10 MB](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip.sig) |
+| Commander, terminal | [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
+| MP3 player | [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
+| Embeddable kernel | [Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
+| LMX Tool translator | [Linux x86-64 · 3.55 MB](downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip.sig) |
+
+Both Commander editions were built with GCC. They include SQLite and clients for MySQL, PostgreSQL and MongoDB. Configure your own server and account details.
 
 Use `mix about` in Commander or `lmx about` in the translator for the full MIT license and author contact details.
+
+## Translator and GCC
+
+On Linux x86-64 you can install the translator with GCC from Commander. The first command fetches the signed catalogue. The second previews the installation plan. The third confirms the download. The installer reuses a matching version of GCC installed through this manager.
+
+GCC 15.2.0-1 is distributed separately under GPL-3.0-or-later. The GCC download for Linux x86-64 is 172.16 MB. Commander and the embeddable library run without it.
+
+```sh
+./mix install list --online --yes
+./mix install add lmx-tool 226-r2 --online
+./mix install add lmx-tool 226-r2 --online --yes
+```
+
+[Release 226 archive for Windows x64 and Linux](verify-downloads-226.en.md)

@@ -30,8 +30,9 @@
 10. [Чат с агентом](read.html?doc=chat&lang=ru) — как задать вопрос о том, что сейчас на панели.
 11. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
-13. <a id="downloads"></a>**Скачать LMX 226** (ZIP) · [Подписи и контрольные суммы](verify-downloads.ru.md)
-    - Commander в окне и в терминале — [Linux x86-64 · 12,86 МБ](downloads/226/LMX-Commander-Window-226-linux-x86_64.zip)
-    - Commander в терминале — [Windows x64 · 7,89 МБ](downloads/226/LMX-Commander-226-windows-x64.zip) · [Linux x86-64 · 8,29 МБ](downloads/226/LMX-Commander-226-linux-x86_64.zip) · [Linux ARM64 · 10,18 МБ](downloads/226/LMX-Commander-226-linux-arm64.zip)
-    - MP3-плеер — [Windows x64 · 0,85 МБ](downloads/226/LMX-Player-226-windows-x64.zip) · [Linux x86-64 · 0,91 МБ](downloads/226/LMX-Player-226-linux-x86_64.zip)
+13. <a id="downloads"></a>**Скачать LMX 226-r2** (ZIP) · [Подписи и контрольные суммы](verify-downloads.ru.md)
+    - Commander в окне и в терминале — [Linux x86-64 · 17,10 МБ](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip)
+    - Commander в терминале — [Linux x86-64 · 10,30 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip)
+    - MP3-плеер — [Linux x86-64 · 0,84 МБ](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip)
+    - [Архив 226 для Windows x64 и Linux](verify-downloads-226.ru.md) · Commander только с SQLite
 14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

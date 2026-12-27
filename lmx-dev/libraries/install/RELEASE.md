@@ -24,12 +24,12 @@ sh docs/com.mtk.map/lmx_commander/native/player/release.sh "$TOOL" out-player
 
 ## Подписанные программы на сайте
 
-Для версии 226 программы доступны в [списке загрузок](https://michael0xf.github.io/LMX/?lang=ru#downloads), библиотека, загрузчик и переводчик — в конце [статьи о языке](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru). Отдельные подписи и открытый ключ находятся [рядом с архивами](../../../html/downloads/226/). При установке загрузчик читает проверенный каталог и сверяет SHA-256 скачанного файла.
+Выпуск 226-r2 для Linux x86-64 собран GCC. [Программы](https://michael0xf.github.io/LMX/?lang=ru#downloads) находятся на главной странице, единственная [встраиваемая библиотека](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru) в конце статьи о языке. [Проверка подписи и установка транслятора с GCC](../../../html/verify-downloads.ru.md). Предыдущие [архивы 226](../../../html/verify-downloads-226.ru.md) сохранили свои адреса. При установке загрузчик проверяет подпись списка и SHA-256 загруженного файла.
 
 Чтобы подготовить следующий выпуск на Linux или в WSL, поместите все проверенные ZIP в одну папку. Укажите новый номер версии и номер списка больше опубликованного. Сборка программ должна использовать открытый ключ проекта и последний подписанный список. Команда выполняется в корне проекта. Для подписи издателю нужен OpenSSL 3. Приложениям он не требуется.
 
 ```sh
-LMX_VERSION=227 LMX_SERIAL=4 sh lmx-dev/libraries/install/sign-site.sh \
+LMX_VERSION=227 LMX_SERIAL=7 sh lmx-dev/libraries/install/sign-site.sh \
   "$HOME/.config/lmx/LMX-Ed25519-private.pem" out-227 dist-227/*.zip
 (cd out-227 && sha256sum -c SHA256SUMS)
 ```
@@ -47,7 +47,7 @@ LMX_VERSION=227 LMX_SERIAL=4 sh lmx-dev/libraries/install/sign-site.sh \
 [Одна команда](prepare.sh) собирает материалы из рабочего дерева, считает размеры и SHA-256 и готовит точные байты для подписи. Понадобятся Git, POSIX shell, обычные утилиты, zip, unzip и CMake от 3.26 с генератором сборки. Архивы C99 готовятся без компилятора. Путь к новому каталогу идёт первым. Далее перечисляют уже проверенные ZIP готовых программ. Если их опустить, в списке останутся исходники и внешние инструменты.
 
 ```sh
-LMX_VERSION=226 LMX_SERIAL=4 LMX_DATE=2026-12-27 \
+LMX_VERSION=226 LMX_SERIAL=7 LMX_DATE=2026-12-27 \
   sh lmx-dev/libraries/install/prepare.sh out-226 \
   dist/LMX-Commander-226-linux-x86_64.zip \
   dist/LMX-Player-226-linux-x86_64.zip

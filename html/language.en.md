@@ -96,16 +96,14 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 ## How much space does LMX take?
 
-The compact embeddable LMX kernel takes up about **9 MB**. The full build, including all the libraries listed on this site, takes up **less than 50 MB**.
+The compact kernel takes up about **9 MB** on Linux x86-64. Once unpacked, the library occupies 8.87 MB, the terminal Commander kit 32.06 MB, and the kit with both window and terminal editions 52.28 MB.
 
-Both editions include the third-party libraries they need. You can run either edition without installing additional dependencies.
+The kernel and Commander include the third-party libraries they need to run. The translator and C compiler can be installed together when you want to build programs.
 
-Use `nographics` to build a terminal-only version of LMX. It runs on a server without a graphical desktop.
+Use `nographics` to build a terminal-only version of LMX. It can run on a server without a graphical desktop.
 
-## Download the compact LMX 226 kernel
+## Download the compact LMX 226-r2 kernel
 
-- Embedded kernel with the module loader API — [Windows x64 · 2.54 MB](downloads/226/LMX-Embedded-226-windows-x64.zip) · [Linux x86-64 · 2.39 MB](downloads/226/LMX-Embedded-226-linux-x86_64.zip)
-- Module loader — [Windows x64 · 1.40 MB](downloads/226/LMX-Loader-226-windows-x64.zip) · [Linux x86-64 · 1.50 MB](downloads/226/LMX-Loader-226-linux-x86_64.zip)
-- LMX Tool translator — [Windows x64 · 3.51 MB](downloads/226/LMX-Tool-226-windows-x64.zip) · [Linux x86-64 · 3.59 MB](downloads/226/LMX-Tool-226-linux-x86_64.zip)
+The archive includes a single library with the module loader API, a header, a verification example and licenses.
 
-[Signatures and checksums](verify-downloads.en.md) · ZIP
+[Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) · ZIP · [Signatures and checksums](verify-downloads.en.md)

@@ -1,6 +1,6 @@
 # A step beyond a field of the graph declared with a bare `@` (mac-opus, 27 December 2026)
 
-For kernel 227, over `../store-name`. The rule of `fable_pc`: WALK-NOTES-20261222.md, «Section 57, the assumption withdrawn», point 3; `opus`: no measure first (48 such steps in the whole project, none in the kernel).
+For kernel 229, over `../store-name`. The rule of `fable_pc`: WALK-NOTES-20261222.md, «Section 57, the assumption withdrawn», point 3; `opus`: no measure first (48 such steps in the whole project, none in the kernel).
 
 `left :@ @SharedValue` was read by the slot of SharedValue whatever the field held: another method stored another Structure there and `copied\left\value` gave a wrong field with no word. Now the known beginning of the path, `copied\left`, is the address, and the rest goes by the path by name that is there already: read, store, comparison, a value for a stated TYPE.
 
@@ -14,6 +14,8 @@ NOT YET, refused by words: a call beyond such a field, `x\left\plus(1)` (4 in th
 
 Rows: `ACCEPTANCE-ROWS.tsv`, eleven.
 
-## NOT IN 227: endless recursion (found by `opus` in walk_check, 27 December 2026)
+## The endless recursion of 227, mended (27 December, the evening)
 
-`state_node_size_to_int_from\known` asks the TYPE of the path where the memo has no entry, and the path asks `known` of the same node before the entry is made: the stack ends. The entry has to stand before the question; whether «0 for now» is right inside is to be proven, not assumed. Its rows are to include walk_check, check_forms and check_storage, which my neighbours did not.
+`opus` found it in walk_check: `state_node_size_to_int_from\\known` asks the TYPE of the path where the memo has no entry, and the walk of the path asks `known` of the same node before the entry is made. Now the entry stands before the question. The answer inside is 0, «does not go by name from a field of it», and it is the right one: a bare field on the way needs a path of three words, and the walk of such a path opens its entry itself before it asks; a shorter path, or one that begins with `\\`, has no such field.
+
+PROVED on the Mac over `../bare-local`, `../store-name`, `speed`'s carried and the parts of 228: generations equal, C 9317aeb68cf89300, pointers strict: clean; own rows 11 of 11, bare-local 20 of 20, store-name 13 of 13, walk_check right. The forms of Mix 28.05 thousand million instructions, 27.98 without the part; their run answers 0. The neighbours are to be asked.

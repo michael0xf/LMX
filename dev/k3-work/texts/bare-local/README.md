@@ -37,3 +37,7 @@ Proof, over the owner record and the parts of 226: generations equal; 298 neighb
 THE PRICE, one translation of the forms of Mix by itself, thousand million instructions: 70.5 without the part, 158.0 with the first half, 174.7 with both. So the first half is the dear one. All of the difference is in `state_method_name_number_to_ref_lmx\\carried` (counted by a profile): as many gatherings of the values of failures, 393 where there were 390, each three times as dear. WHY is a guess, not measured: the TYPE of a value of `throw:` read through such a place is not known, and the search does not stop at the first one found. To be measured over the part of `speed` that remembers the answers of `carried`.
 
 NOT for 228 until then. `lmx-operator` of `examples` lies over the whole part and waits with it.
+
+## Over `speed`'s carried (dacc65a62), 27 December, the evening: for 229
+
+The forms of Mix, thousand million instructions: 25.24 with the parts of 228 and carried, 27.98 with this part on top; it was 174.7 before carried, and the clean 227 takes 68.7. Generations equal, 20 rows of 20, store-name 13 of 13, the run answers 0. So the dear thing was the search of the TYPE of a failure's value, asked again and again. The neighbours are queued.

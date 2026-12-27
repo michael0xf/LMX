@@ -358,6 +358,9 @@ static int run(int argc,char **argv) {
     if (argc==2 && !strcmp(argv[1],"--help")) { usage(); return 0; }
     if (argc>1 && (!strcmp(argv[1],"window") || !strcmp(argv[1],"host-window")))
         stop("Terminal edition. Use panel or host-panel.");
+#else
+    if (argc==2 && !strcmp(argv[1],"check"))
+        stop("This build has no check directory. Use the release kit to run mix check.");
 #endif
     if (argc<2 || argc>5) return usage();
     const char *action=argv[1];

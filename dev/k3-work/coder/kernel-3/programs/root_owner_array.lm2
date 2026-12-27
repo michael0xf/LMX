@@ -1,17 +1,16 @@
-# root_owner_array.lm2 (coder, 26 December 2026): a method writes a root Array and through a root pointer (plan 33)
+# root_owner_array.lm2 (coder, 26 December 2026): a method writes an element of a root Array, another reads it, and the root sees it (plan 33)
 xs :[3]int [1 2 3]
-n :int 0
-p :@int @n
 m:
     return: int
     set:
         xs[1] := 8
-        p@ := 6
         return: 0
+    get:
+        return: xs[1]
 Probe:
     return: int
     run:
-        if: xs[1] != 8 || n != 6
+        if: m\get() != 8 || xs[1] != 8
             return: 1
         return: 0
 r :int m\set()

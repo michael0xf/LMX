@@ -1,0 +1,22 @@
+# `\k := 9` changes the cell of the root itself; while the code of the root runs, a bare `k` reads the root's place, which keeps 5, and `\k` reads the cell (LMX_semantics 17.3.4, 17.3.9)
+k :int 5
+RootSlot:
+    import: @layout
+    return: int
+    run:
+        if: RootSlot\turn() != 55
+            return: 1
+        if: RootSlot\seen() != 5
+            return: 2
+        if: RootSlot\source() != 9
+            return: 3
+        return: 0
+    turn:
+        first :int k
+        \k := 9
+        second :int k
+        return: first * 10 + second
+    seen:
+        return: k
+    source:
+        return: \k

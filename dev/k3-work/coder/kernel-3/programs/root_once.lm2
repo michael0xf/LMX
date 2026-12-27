@@ -1,0 +1,25 @@
+# one place for the root's activation: an address of it and a write through it change the root's place, which the next method reads; a nearer local is its own
+k :int 5
+RootOnce:
+    import: @layout
+    return: int
+    run:
+        if: RootOnce\pointed() != 9
+            return: 1
+        if: RootOnce\seen() != 9
+            return: 2
+        if: RootOnce\nearer() != 7
+            return: 3
+        if: RootOnce\seen() != 9
+            return: 4
+        return: 0
+    pointed:
+        p :@int @k
+        p@ := 9
+        return: k
+    nearer:
+        k :int 1
+        k := 7
+        return: k
+    seen:
+        return: k

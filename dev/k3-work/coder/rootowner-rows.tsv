@@ -2,4 +2,11 @@ root_owner_read	../programs/root_owner_read.lm2	Probe\run	0	a method sees a root
 root_owner_write	../programs/root_owner_write.lm2	Probe\run	0	a method writes a root place and the root sees it
 root_owner_nested	../programs/root_owner_nested.lm2	Probe\run	0	a method calls a method that writes a root place
 root_owner_shadow	../programs/root_owner_shadow.lm2	Probe\run	0	a local of the same name is not the root place
-root_owner_array	../programs/root_owner_array.lm2	Probe\run	0	a method writes a root Array and through a root pointer
+root_owner_pointer	../programs/root_owner_pointer.lm2	Probe\run	0	a method writes through a root pointer
+interpreter_root_owner	interpreter_root_owner.lm2	InterpreterRootOwner\run	0	interpreted from the text
+root_owner_array	../programs/root_owner_array.lm2	Probe\run	0	a method writes a root Array
+root_owner_computed	../programs/root_owner_computed.lm2	Probe\run	0	a value computed at a root declaration
+root_write	../programs/root_write.lm2	RootWrite\run	0	a method writes a root place; the next method reads it
+root_once	../programs/root_once.lm2	RootOnce\run	0	a write through an address of a root place is seen by the next method
+root_slot	../programs/root_slot.lm2	RootSlot\run	0	`\k` writes the cell; a bare `k` keeps the root place
+root_owner_graph	../programs/root_owner_graph.lm2	RootOwnerGraph\run	0	the root place holds 10, the cell of the graph 5

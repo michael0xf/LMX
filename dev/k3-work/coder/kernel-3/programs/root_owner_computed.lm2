@@ -1,0 +1,12 @@
+# root_owner_computed.lm2 (coder, 26 December 2026): a value the root computes at the declaration is seen by a method (plan 33)
+m:
+    return: int
+    get:
+        return: 7
+x :int m\get()
+Probe:
+    return: int
+    run:
+        if: x != 7
+            return: 1
+        return: 0

@@ -1,0 +1,15 @@
+# root_owner_pointer.lm2 (coder, 26 December 2026): a method writes through a pointer of the root, and the root place it points to is seen (plan 33)
+n :int 0
+p :@int @n
+m:
+    return: int
+    set:
+        p@ := 6
+        return: 0
+Probe:
+    return: int
+    run:
+        if: n != 6
+            return: 1
+        return: 0
+r :int m\set()

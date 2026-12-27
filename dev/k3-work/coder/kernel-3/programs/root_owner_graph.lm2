@@ -1,0 +1,23 @@
+# root_owner_graph.lm2 (coder, 26 December 2026): while the code of the root runs, a method writes the root's place and the next method and the root read it (10);
+# the cell of the graph still holds 5, as `\k` reads it (plan 33; fable_pc)
+k :int 5
+RootOwnerGraph:
+    import: @layout
+    return: int
+    run:
+        if: RootOwnerGraph\change() != 10
+            return: 1
+        if: RootOwnerGraph\seen() != 10
+            return: 2
+        if: RootOwnerGraph\source() != 5
+            return: 3
+        if: k != 10
+            return: 4
+        return: 0
+    change:
+        k := 10
+        return: k
+    seen:
+        return: k
+    source:
+        return: \k

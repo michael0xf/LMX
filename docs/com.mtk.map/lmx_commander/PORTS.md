@@ -48,7 +48,7 @@
 
 ## Когда обход и путь расходятся
 
-В исходном [FSync.java](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/FSync.java#L224) `isSelect2` поднимается от родителя. Если первой встретилась исключённая папка, возвращает `null`. Затем [cc2, строки 694–698](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/FSync.java#L694) создаёт отдельное задание с `src.getName()`. [CopyAction.newAction](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/FSync.java#L970) при обычном обходе пропускает исключённую папку. [Проверка Java](../validation/temporary/clearshell_probe.py) извлекает исходные методы, использует оригинальные Array и HTable и проверяет очередь до Android-обработчика.
+В исходном [FSync.java](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/FSync.java#L224) `isSelect2` поднимается от родителя. Если первой встретилась исключённая папка, возвращает `null`. Затем [cc2, строки 694–698](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/FSync.java#L694) создаёт отдельное задание с `src.getName()`. [CopyAction.newAction](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/FSync.java#L970) при обычном обходе пропускает исключённую папку. [Проверка Java](../validation/temporary/clearshell_probe.lm2) извлекает исходные методы, использует оригинальные Array и HTable и проверяет очередь до Android-обработчика.
 
 | Выбрано | В очереди Java | После исправления |
 | --- | --- | --- |

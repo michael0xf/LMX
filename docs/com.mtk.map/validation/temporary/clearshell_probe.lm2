@@ -1,0 +1,75 @@
+# Extract only the original ClearShell selection and queue methods.
+# The template supplies the Android stubs and the Java assertions.
+ClearShellProbe:
+    extract:
+        source :@char
+        name :@char
+        method :int
+        out :@c.FILE
+        copy:
+            begin :@char c.strstr(source name)
+            if: begin = 0
+                HostInput.problem\fail(name)
+            end :@char c.strchr(begin 10)
+            if: method
+                end := c.strchr(begin 123)
+                if: end = 0
+                    HostInput.problem\fail(name)
+                depth :int 1
+                end := end + 1U
+                while: depth != 0 && end != 0 && end[0] != 0
+                    if: end[0] = '/' && end[1] = '/'
+                        end := c.strchr(end 10)
+                    else:
+                        depth += (end[0] = 123) - (end[0] = 125)
+                        end := end + 1U
+                if: depth != 0
+                    HostInput.problem\fail(name)
+            if: end = 0 || c.fprintf(out "%.*s\n" (cast: (int) (end - begin)) begin) < 0
+                HostInput.problem\fail(name)
+    start:
+        return: int
+        run:
+            root :@char c.getenv("CLEAR_SOURCE")
+            if: root = 0 || c.getenv("CLEAR_TEMPLATE") = 0
+                return: 2
+            path :[4096]char
+            if: c.snprintf(@path[0] 4096U "%s/com/mtk/shell/FSync.java" root) >= 4096
+                return: 2
+            source :@char HostInput.file\read(@path[0])
+            template :@char HostInput.file\read(c.getenv("CLEAR_TEMPLATE"))
+            out :@c.FILE c.fopen("FSync.java" "wx")
+            if: out = 0
+                return: 1
+            rest :@char template
+            while: rest != 0
+                line :@char c.strsep(@rest "\n")
+                if: c.strncmp(line "// field " 9U) = 0
+                    extract\copy(source line + 9U 0 out)
+                else:
+                    if: c.strncmp(line "// method " 10U) = 0
+                        extract\copy(source line + 10U 1 out)
+                    else:
+                        c.fprintf(out "%s\n" line)
+            c.free(source)
+            c.free(template)
+            if: c.fclose(out) != 0
+                return: 1
+            compiler :@c.cJSON c.cJSON_Parse("[\"java\",\"-m\",\"jdk.compiler/com.sun.tools.javac.Main\",\"-proc:none\",\"-sourcepath\"]")
+            c.cJSON_AddItemToArray(compiler c.cJSON_CreateString(root))
+            c.cJSON_AddItemToArray(compiler c.cJSON_CreateString("-d"))
+            c.cJSON_AddItemToArray(compiler c.cJSON_CreateString("."))
+            c.cJSON_AddItemToArray(compiler c.cJSON_CreateString("FSync.java"))
+            built :@char check.command\run(compiler 0 60000U 0)
+            c.cJSON_Delete(compiler)
+            if: built = 0
+                return: 1
+            c.free(built)
+            args :@c.cJSON c.cJSON_Parse("[\"java\",\"-cp\",\".\",\"FSync\"]")
+            result :@char check.command\run(args 0 30000U 0)
+            c.cJSON_Delete(args)
+            if: result = 0
+                return: 1
+            c.fputs(result c.stdout)
+            c.free(result)
+            return: 0

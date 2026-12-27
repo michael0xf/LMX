@@ -1,0 +1,10 @@
+# f6_03; array_expression tests: test_depth_zero_is_maximum_and_positive_two_matches (depth 0)
+# contract: ARRAY_EXPRESSIONS.ru.md section 3: depth 0 selects all axes (the componentwise result); pending by fable_pc for the depth form
+F6_03:
+    return: int
+    run:
+        a :[2][2]int [[1 2] [3 4]]
+        b :[2][2]int [[5 6] [7 8]]
+        c :[2][2]int (a .(0)* b)
+        return: c[0][1]
+end: F6_03

@@ -1,5 +1,5 @@
 # f3_04; ternary_slices_reference_test.py: test_only_selected_arm_runs_once
-# contract: 004_conditional_receiver: `?:`(0, Unselected\fail(), 42) is 42
+# contract: 004_conditional_receiver in a root that catches nothing: refused by LMX_semantics.en:1813 (the translator words are the same as f3_03)
 Unselected:
     return: int
     fail:

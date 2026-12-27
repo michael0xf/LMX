@@ -1,5 +1,5 @@
 # f5_08; array_storage_reference_test.py: test_bad_flat_and_partial_coordinate_access
-# contract: ARRAY_STORAGE.ru.md section 3 (a partial coordinate is an Array, not a scalar): m[1] used as an int is refused
+# contract: ARRAY_STORAGE.ru.md section 3, first row of the table: arr[k] is one linear index from 0 to length-1, also when rank>1; m[1] is the element 2
 F5_08:
     return: int
     run:

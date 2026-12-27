@@ -71,6 +71,60 @@ ConditionalReceiver:
 end: ConditionalReceiver
 """
 
+EX003B = """Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+
+LazyConditional:
+    return: int
+    run:
+        throws: copy(@(Unselected\\fail\\throws))
+        return: 1 ? 42 : Unselected\\fail()
+
+Caller:
+    return: int
+    go:
+        value :int
+        value := LazyConditional\\run()
+        catch:
+            NotChosen:
+                return: 7
+        return: value
+    return: int
+    run:
+        return: Caller\\go()
+end: Caller
+"""
+
+EX004B = """Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+
+ConditionalReceiver:
+    return: int
+    run:
+        throws: copy(@(Unselected\\fail\\throws))
+        return: `?:`(0, Unselected\\fail(), 42)
+
+Caller:
+    return: int
+    go:
+        value :int
+        value := ConditionalReceiver\\run()
+        catch:
+            NotChosen:
+                return: 7
+        return: value
+    return: int
+    run:
+        return: Caller\\go()
+end: Caller
+"""
+
 EX005 = """OverlapReverse:
     return: int
     run:
@@ -236,8 +290,10 @@ CASES = [
     ('f3_02a', 'test_omitted_stop_is_not_minus_one', '002: nums[::-1] is [6 5 4 3 2 1 0]; element 0 is 6', '6', slice_one('Sl02a', '[::-1]', 0)),
     ('f3_02b', 'test_omitted_stop_is_not_minus_one', '002: nums[:-1:-1] is empty; the declaration is accepted, and 42 marks that', '42', EMPTY_SLICE),
     ('f3_02c', 'test_omitted_stop_is_not_minus_one', '002: nums[100:-100:-2] is [6 4 2 0]; element 1 is 4', '4', slice_one('Sl02c', '[100:-100:-2]', 1)),
-    ('f3_03', 'test_only_selected_arm_runs_once', '003_lazy_conditional: 1 ? 42 : Unselected\\fail() is 42', '42', EX003),
-    ('f3_04', 'test_only_selected_arm_runs_once', '004_conditional_receiver: `?:`(0, Unselected\\fail(), 42) is 42', '42', EX004),
+    ('f3_03', 'test_only_selected_arm_runs_once', '003_lazy_conditional in a root that catches nothing: refused by LMX_semantics.en:1813 (the interpreter answers 42: owed by the interpreter, 229)', 'refusal', EX003),
+    ('f3_03b', 'test_only_selected_arm_runs_once', '003 with a method between the root and run, the caller catches after its call (LMX_semantics.en:1813): 42 on both roads', '42', EX003B),
+    ('f3_04', 'test_only_selected_arm_runs_once', '004_conditional_receiver in a root that catches nothing: refused by LMX_semantics.en:1813 (the translator words are the same as f3_03)', 'refusal', EX004),
+    ('f3_04b', 'test_only_selected_arm_runs_once', '004 with a caller that catches after its call (LMX_semantics.en:1813): 42 on both roads', '42', EX004B),
     ('f3_05', 'test_overlap_assignment_no_resize_and_preflight', '005_overlap_reverse: [6 5 4 3 2 1 0]; checksum 654', '654', EX005),
     ('f3_06', 'contract example only', '006_group_rotation: (a b c) := (b c a) gives (2 3 1); checksum 231', '231', EX006),
     ('f3_07', 'contract example only', '007_pointer_neighbor: (p - 1)@ on values[1] is 10', '10', EX007),

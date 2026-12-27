@@ -1,0 +1,10 @@
+# f6_05; array_expression tests: test_depth_exceeding_rank_is_diagnostic_not_clipped
+# contract: ARRAY_EXPRESSIONS.ru.md section 3 and OPERATOR_DEPTH: a depth above the rank is a diagnostic, not a clip; pending by fable_pc
+F6_05:
+    return: int
+    run:
+        a :[2][2]int [[1 2] [3 4]]
+        b :[2][2]int [[5 6] [7 8]]
+        c :[2][2]int (a .(3)* b)
+        return: c[0][1]
+end: F6_05

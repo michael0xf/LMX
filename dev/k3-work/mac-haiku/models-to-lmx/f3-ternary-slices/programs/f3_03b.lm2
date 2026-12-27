@@ -1,0 +1,27 @@
+# f3_03b; ternary_slices_reference_test.py: test_only_selected_arm_runs_once
+# contract: 003 with a method between the root and run, the caller catches after its call (LMX_semantics.en:1813): 42 on both roads
+Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+
+LazyConditional:
+    return: int
+    run:
+        throws: copy(@(Unselected\fail\throws))
+        return: 1 ? 42 : Unselected\fail()
+
+Caller:
+    return: int
+    go:
+        value :int
+        value := LazyConditional\run()
+        catch:
+            NotChosen:
+                return: 7
+        return: value
+    return: int
+    run:
+        return: Caller\go()
+end: Caller

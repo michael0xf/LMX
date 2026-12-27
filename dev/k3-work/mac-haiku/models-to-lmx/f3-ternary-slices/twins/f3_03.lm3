@@ -1,5 +1,5 @@
 # f3_03; ternary_slices_reference_test.py: test_only_selected_arm_runs_once
-# contract: 003_lazy_conditional: 1 ? 42 : Unselected\fail() is 42
+# contract: 003_lazy_conditional in a root that catches nothing: refused by LMX_semantics.en:1813 (the interpreter answers 42: owed by the interpreter, 229)
 Unselected:
     return: int
     fail:

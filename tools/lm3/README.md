@@ -50,13 +50,14 @@ between. Build it once with the kernel tool, then start it with seven words and 
 The words are, in order: the case's folder; its first file's name; the library's folder or `-`; the rows file (`<SOURCES>.packages`) or `-`;
 the machine row (`linux`, `mac`, `win` or `default`); the C libraries' folder (`LMX_LIBRARIES`) or `-`; N, the number of packages (0 when none);
 then N pairs, each a package's folder and its name. The names of the closure come on standard output, sorted, one a line; a refusal of a
-package stops the run with code 2 and its words on standard error. The refusals of the case itself (a missing folder, no entry, no root code)
-are not in the program yet: `tools/lmx_dev/prepare_case.sh` gives them, and the shell scripts stay as they are until kernel 223.
+package stops the run with code 2 and its words on standard error. The refusals of the case itself (a missing folder, no entry, no root code, a target of another shape) are the shell's, with their words, in
+`tools/lmx_dev/prepare_case.sh`, the one file of the preparation (26 December); the program gives its own words for the closure and the packages.
 
-The closure tool named by `LMX_CASE_CLOSURE` (the Astra provider, called `PROVIDER --case-closure FOLDER FIRST [LIBRARY]`) was checked for the
-argument order: `tools/lm3/case/closure_row.sh PROVIDER` runs four cases, with and without the library word, and compares its words and its
-exit code with `tools/lmx_dev/case_closure.py` for the same arguments. All four are the same. No shifted argument was found; the order the
-shell passes (folder, first file, library) is the order the provider reads.
+THE CLOSURE JUDGE (26 December): `tools/lm3/case/judge_closures.sh` takes the closure of the 1360 tests and programs of kernel-3 by the
+program, one stream, and compares it by cmp with the kept list `tools/lm3/case/CLOSURES-20261226.tsv`; `--write` renews the list on purpose.
+The former Python closure (`tools/lmx_dev/case_closure.py`, retired 26 December) and its comparison (`closure_row.sh`) are gone.
+`LMX_CASE_CLOSURE` (the Astra provider, called `PROVIDER --case-closure FOLDER FIRST [LIBRARY]`) still gives the closure of a case without
+packages; its argument order was checked against the old Python on four cases (26 December): all four the same.
 
 ## Start a script
 

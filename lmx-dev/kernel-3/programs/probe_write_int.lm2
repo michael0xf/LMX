@@ -1,0 +1,15 @@
+# the write through `source :@`; 40
+Set:
+    target :@
+    int: index value
+    return: int
+    at:
+        target[index] := value
+        return: 0
+Probe:
+    return: int
+    run:
+        a :[]int [5 6 7]
+        Set\at(@a 1 40)
+        return: a[1]
+end: Probe

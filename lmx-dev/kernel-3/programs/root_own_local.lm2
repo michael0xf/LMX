@@ -1,0 +1,36 @@
+# a place `k` stands at the root of the program, and methods hold a `k` of their own: a local, a local inside a loop, an input, a field of the owner. None of them reads
+# the root's: the address of each fits a signature that names its own inputs alone
+One :: (n :int; return: int)
+RootOwnLocal:
+    return: int
+    own:
+        n :int
+        return: int
+        local:
+            k :int n
+            k := k + 1
+            return: k
+        looped:
+            i :int 0
+            while: i < n
+                k :int i
+                i := k + 1
+            return: i
+    taken:
+        k :int
+        return: int
+        input:
+            return: k + 1
+    held:
+        k :int 1
+        n :int
+        return: int
+        field:
+            return: k + n
+    return: int
+    run:
+        first :@One @(RootOwnLocal\own\local)
+        second :@One @(RootOwnLocal\own\looped)
+        third :@One @(RootOwnLocal\taken\input)
+        return: first(2) + second(3) + third(2)
+k :int 5

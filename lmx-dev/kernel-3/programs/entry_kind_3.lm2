@@ -1,0 +1,20 @@
+EkSet:
+    target :@
+    given :@
+    return: int
+    at:
+        target[0] := given
+        return: 0
+    none:
+        target[0] := 0
+        return: 0
+Ek3:
+    return: int
+    run:
+        x :int 4
+        y :int 9
+        a :[]@ [@y @y]
+        EkSet\at(@a @x)
+        p :@int a[0]
+        return: p@
+end: Ek3

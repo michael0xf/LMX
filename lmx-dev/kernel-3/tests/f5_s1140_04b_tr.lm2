@@ -1,0 +1,12 @@
+# form F5 row: the book program s1140/04b as it is (dev/k3-work/astra-web/books/s1140/04b.lm2); its call leaves out the input y.
+Receive:
+    x :lmx
+    y :lmx
+    required: y
+    return: int
+    check:
+        return: x = (int -> int)
+Probe:
+    return: int
+    run:
+        return: Receive\check(int -> (int int))

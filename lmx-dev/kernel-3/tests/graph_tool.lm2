@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # coder: the proof of the tool of the author (kernel/graph_tool.lm2), in two builds, with what it costs. The first is GraphToolCheck\make: it

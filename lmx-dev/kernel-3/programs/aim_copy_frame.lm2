@@ -1,0 +1,13 @@
+# LMX_semantics 14.3: a copy of a Structure that has a `return:` and a method, made while the frame has its own x: the field of the copy is 1
+Example:
+    x :int 1
+    return: int
+    sample:
+        x := 8
+        saved :@ (copy(@Example))
+        return: saved\x
+Probe:
+    return: int
+    run:
+        return: Example\sample()
+end: Probe

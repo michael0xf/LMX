@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Check of the statement printer (L1EmitStmt, kernel/l1_emit_stmt.lm2) on exact texts: the lines of statements at the

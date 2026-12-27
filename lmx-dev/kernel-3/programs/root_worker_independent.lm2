@@ -1,0 +1,34 @@
+# root_worker_independent.lm2 (coder, 26 December 2026): a name that independent cuts off is not available in a worker: no answer comes
+k :int 5
+Seen:
+    a :int 0
+    first:
+        value :int
+        accept:
+            Seen\a := value
+independent:
+    Taker:
+        peek:
+            x :int
+            return: int
+            it:
+                return: x + k
+Probe:
+    turns :int 0
+    return: int
+    run:
+        Probe\turns := Probe\turns + 1
+        if: Seen\a != 0
+            return: 1
+        if: Probe\turns > 20
+            return: 0
+        if: Probe\turns = 1
+            worker :@ sys.thread(@Taker)
+            post:
+                ask:
+                    worker\peek\it(100)
+                answer:
+                    Seen\first\accept
+        if: Seen\a = 0
+            sys.endturn()
+        return: 0

@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # const_table_refused.lm2 (mac-haiku, 23 December 2026): the case of the file-scope constant table with a cell that is something else,

@@ -21,6 +21,8 @@ ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 STANDING=/home/mtk/k3-tool/lmx
 if [ "$lmx_host" = Darwin ]; then
     TCC=$LMX_MAC_TCC TCC_LIBDIR= STANDING=$HOME/.local/opt/lmx-mac-tool/lmx
+    # the preparation program's build (prepare_program.sh, a child of this script) takes the compiler from the environment (26 December)
+    export TCC TCC_LIBDIR
 fi
 W=$(mktemp -d /tmp/lmx-tool-check.XXXXXX) || exit 2
 trap 'rm -rf "$W"' EXIT
@@ -36,6 +38,8 @@ if [ -f "$seed" ]; then
         lmx_target "$(dirname "$seed")/lmx.build" "$ATOMIC"
         lmx_cc "$TCC" "$TCC_LIBDIR" "$seed" "$W/lmx" "$CFLAGS" $LIBS || { echo "the seed does not compile"; exit 3; }
         [ -z "$text" ] || cp "$text" "$cache/lmx.lmx" || exit 2
+        # the companions a build of a program takes from beside the tool (build.sh refuses a tool without its .c and lmx.build; 26 December)
+        cp "$seed" "$cache/lmx.c" && cp "$(dirname "$seed")/lmx.build" "$cache/lmx.build" || exit 2
         mv "$W/lmx" "$cache/lmx" || exit 2
     fi
     TOOL=$cache/lmx
@@ -43,7 +47,7 @@ else
     TOOL=$STANDING
 fi
 [ -x "$TOOL" ] || { echo "there is no tool: no seed/linux/lmx.c in the checkout and no $TOOL"; exit 3; }
-sh "$here/prepare_case.sh" "$CHECKOUT/lmx-dev/kernel-3" "$W/sources" "$FILE" "$ENTRY"
+env -u LMX_PREPARE LMX_PREPARE_TOOL=$TOOL sh "$here/prepare_case.sh" "$CHECKOUT/lmx-dev/kernel-3" "$W/sources" "$FILE" "$ENTRY"
 prepared=$?
 [ "$prepared" = 0 ] || exit "$prepared"
 mkdir -p "$W/product" || exit 2

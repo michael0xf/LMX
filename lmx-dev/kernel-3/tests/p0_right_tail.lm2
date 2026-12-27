@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Source fixture for the editable right-tail graph of the Reader. This tests parsing and

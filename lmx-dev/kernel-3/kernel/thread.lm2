@@ -39,7 +39,7 @@ immutable:
                     return: 0
                 # a Thread the program makes reads the methods of the kernel in the graph of the product, as its maker does (Calls product_graph)
                 own\program_graph := arena\program_graph
-                graph :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena own structure 0)
+                graph :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy_free(arena own structure 0)
                 if: graph = 0
                     Ownership\arena\release(own)
                     return: 0

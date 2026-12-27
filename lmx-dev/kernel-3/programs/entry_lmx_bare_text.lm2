@@ -1,0 +1,14 @@
+# a text into an entry through `:@`
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElBareText:
+    return: int
+    run:
+        p :@ @ElRec
+        p[0] := "xy"
+        return: 1
+end: ElBareText

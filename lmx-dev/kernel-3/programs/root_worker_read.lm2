@@ -1,0 +1,34 @@
+# root_worker_read.lm2 (coder, 26 December 2026): a letter to a worker reads a place of the root from the graph (5), not from the frame of the root (9)
+k :int 5
+Seen:
+    sum :int 0
+    take:
+        value :int
+        accept:
+            Seen\sum := value
+Taker:
+    read:
+        x :int
+        return: int
+        it:
+            return: x + k
+Probe:
+    turns :int 0
+    return: int
+    run:
+        Probe\turns := Probe\turns + 1
+        if: Probe\turns > 400
+            return: 9
+        if: Probe\turns = 1
+            worker :@ sys.thread(@Taker)
+            post:
+                ask:
+                    worker\read\it(100)
+                answer:
+                    Seen\take\accept
+        if: Seen\sum = 0
+            sys.endturn()
+        if: Seen\sum != 105
+            return: 2
+        return: 0
+k := 9

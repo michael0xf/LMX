@@ -1,0 +1,11 @@
+# a name in `required:` that is no input of the group is refused
+R:
+    x :int
+    required: z
+    return: int
+    check:
+        return: x
+RequiredStrange:
+    return: int
+    run:
+        return: R\check(5)

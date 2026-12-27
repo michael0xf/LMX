@@ -1,0 +1,11 @@
+# `b[1]@` is what the record holds
+Body:
+    x :int 3
+    n :int 4
+EntryValueAt:
+    return: int
+    run:
+        b :@ @Body
+        x :int b[1]@
+        return: x
+end: EntryValueAt

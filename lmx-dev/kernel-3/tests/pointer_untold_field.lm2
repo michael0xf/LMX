@@ -1,0 +1,15 @@
+# an address that tells no Model, stored into a field of the graph behind a path: refused (the field keeps no layout)
+A:
+    x :int 0
+    y :int 0
+B:
+    y :int 7
+    x :int 4
+Hold:
+    p :@A 0
+Probe:
+    return: int
+    run:
+        raw :@ @B
+        Hold\p := raw
+        return: Hold\p\x

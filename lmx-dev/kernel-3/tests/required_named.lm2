@@ -1,0 +1,12 @@
+# `required: a` in DATA marks the input it names: a call that leaves it out is refused (LMX_semantics :2460; s1140/04b)
+R:
+    x :int
+    y :int
+    required: y
+    return: int
+    check:
+        return: x
+RequiredNamed:
+    return: int
+    run:
+        return: R\check(5)

@@ -423,7 +423,7 @@ sys_thread_two	sys_thread_two.lm2	SysThreadTwo\run	7	two makings, two Threads; t
 native_rows_check	native_rows_check.lm2	NativeRowsCheck\run	0	the rows of the native table bound to their methods by path at a start; a path to nothing binds nothing
 bell	bell.lm2	BellCheck\run	0	the bell of the platform: a ring is kept, a wait ends by its time
 root_read	../programs/root_read.lm2	RootRead\run	0	a method reads a declaration of the root
-root_write	../programs/root_write.lm2	RootWrite\run	0	a bare write to a root declaration changes the activation's own place; the graph keeps its value (17.3.4)
+root_write	../programs/root_write.lm2	RootWrite\run	0	a method writes a root place; the next method reads it
 root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
 keep_count	keep_count.lm2	KeepCount\run	3	a count written by \count lives across three turns of the root (LMX_semantics 17.7)
 keep_bare	keep_bare.lm2	KeepBare\run	1	a local of a turn begins anew in the next one
@@ -438,8 +438,8 @@ required_missing	required_missing.lm2	RequiredMissing\run	16	book 17.3.10: the i
 exchange_loop	exchange_loop.lm2	ExchangeLoop\run	0	a thousand letters there and back, the microseconds of one exchange
 common_table	common_table.lm2	CommonTableCheck\run	0	the table of common TYPEs: decimal with decimal and int; no row with double; machine pairs computed
 refused_no_common_type	refused_no_common_type.lm2	RefusedNoCommonType\run	refused:11 there is no common TYPE for these two in RefusedNoCommonType\take\go	decimal + double: there is no common TYPE for these two
-root_once	../programs/root_once.lm2	RootOnce\run	0	an address of the place, a write through it, a nearer local
-root_slot	../programs/root_slot.lm2	RootSlot\run	0	`\k` is the source cell: 5 and 5 in the call that writes it, 9 in the next (17.3.9)
+root_once	../programs/root_once.lm2	RootOnce\run	0	a write through an address of a root place is seen by the next method
+root_slot	../programs/root_slot.lm2	RootSlot\run	0	`\k` writes the cell; a bare `k` keeps the root place
 two_threads	two_threads.lm2	TwoThreads\turn	0	a program makes a Thread by sys.thread and asks it by post:
 post_refused	post_refused.lm2	PostRefused\run	refused:11 answer: leads to a method that is not there in PostRefused\run	an answer: that leads to no method is refused before anything leaves
 sljit_wide	sljit_wide.lm2	SljitWide\run	0	packages: sljit; SLJIT slice 2b: methods over long and pointers from the graph of their L1, C and SLJIT (and the interpreter for numbers)
@@ -493,8 +493,8 @@ catalogue_calls_start	catalogue_calls_start.lm2	CatalogueCallsStart\run	0	the pr
 rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	the interpreter calls kernel methods by their rows
 kw_dot	../programs/kw_dot.lm2	KwDot\run	refused:11 the place is immutable: nothing writes it in KwDot\run	by the dot
 kw_dot_compound	../programs/kw_dot_compound.lm2	KwDotCompound\run	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	a compound write by the dot
-kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBare\run	the step status under Thread names no declared place: the sentence of that step is printed (the write under immutable by the backslash path is not reached)
-kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBareCompound\run	the step status under Thread names no declared place: the sentence of that step is printed (the compound write under immutable by the backslash path is not reached)
+kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:11 the place is immutable: nothing writes it	a place of the kernel under `immutable` is written by the backslash path: the rule refuses
+kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:11 the place is immutable: nothing writes it	a compound write of a place of the kernel under `immutable`: the rule refuses
 at_group_input	at_group_input.lm2	AtGroupInput\run	0	`@: x` alone in a group is an input
 lmx_field	lmx_field.lm2	LmxField\run	0	a field of the TYPE lmx: nothing, compared with 0; takes @Structure and is compared with it
 post_catch_values	post_catch_values.lm2	PostCatchValues\turn	0	the values of a failure that comes back from a post, in their order
@@ -558,7 +558,7 @@ root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, brea
 root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no pass, break, nested, two beside each other with an i of their own
 root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
 root_until_call	root_until_call.lm2	RootCall\run	refused:11 until closes no block bump in RootCall\run	a call is not taken as a loop body
-bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in BareThreadPath\run	the step status under Thread names no declared place: the sentence of that step is printed (the bare path to a kernel group is not reached)
+bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	0	a constant of the kernel's Thread is read by the backslash path
 power_fold	power_fold.lm2	PowerFold\run	0	packages: number; ** of written numbers folded, the fold and the run agree; **= of a place once
 power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of written numbers needs no library
 power_real	power_real.lm2	PowerReal\run	0	packages: number; ** with a floating exponent: C pow, powf, powl
@@ -2206,8 +2206,8 @@ interpreter_field_slot	interpreter_field_slot.lm2	InterpreterFieldSlot\run	0	the
 path_read_kinds	../programs/path_read_kinds.lm2	PathReadKinds\run	13	a field, a member of a group and a field of a nested Structure by the name: read and stored, 4 + 3 + 6
 path_read_address	../programs/path_read_address.lm2	PathReadAddress\run	61	the address of a place four steps down, a store through it seen by the path: 60 + 1
 path_read_loop	../programs/path_read_loop.lm2	PathReadLoop\run	2	a deep place changed in a loop: 2 + 300, the last two digits
-pointer_index_field	../programs/pointer_index_field.lm2	PointerIndexField\run	refused:15	`b[1]\n` for a pointer to one Structure: refused by words; it gave C that does not build
-pointer_index_value	../programs/pointer_index_value.lm2	PointerIndexValue\run	refused:15	the same without a field
+pointer_index_field	../programs/pointer_index_field.lm2	PointerIndexField\run	refused:11 the entry that the index takes is a scalar	`b[1]` is the entry 1, an int record: a scalar has no fields (226); 225 refused the form
+pointer_index_value	../programs/pointer_index_value.lm2	PointerIndexValue\run	1	`b[1]` is an address everywhere: a cast makes a number of that address, the one of the record itself; what the record holds is `b[1]@`
 pointer_index_array	../programs/pointer_index_array.lm2	PointerIndexArray\run	94	the control: an element of an Array of Structures is read and stored by its field, 90 + 4
 storage_two_names	../programs/storage_two_names.lm2	StorageTwoNames\run	33	one Array under two names in a loop: a store through one is read through the other, 1 2 4 8 16 and the 2 of the third turn
 storage_resized_inside	../programs/storage_resized_inside.lm2	StorageResizedInside\run	45	a loop that resizes its Array takes no address before it: 0 + 1 + ... + 9
@@ -2287,15 +2287,15 @@ bare_beside_integer	../programs/bare_beside_integer.lm2	BareBesideInteger\run	11
 bare_beside_floating	../programs/bare_beside_floating.lm2	BareBesideFloating\run	15	a double field beside 2.4, 2.5 and 3, an unsigned byte beside 199
 bare_beside_typed	../programs/bare_beside_typed.lm2	BareBesideTyped\run	112	beside a long place the int field widens: above 5, and 5 + 7
 bare_beside_narrower	../programs/bare_beside_narrower.lm2	BareBesideNarrower\run	abort	a longlong field beside an int place would lose: the words name the field and both TYPEs
-bare_beside_bare	../programs/bare_beside_bare.lm2	BareBesideBare\run	refused:15	two values found by name in one operation: nothing states a TYPE
+bare_beside_bare	../programs/bare_beside_bare.lm2	BareBesideBare\run	abort	two found values in a result: the result states the TYPE now, and the short field is not of it; the words name the field and both TYPEs
 bare_beside_zero	../programs/bare_beside_zero.lm2	BareBesideZero\run	1	a Structure found by name is an address and not 0
 bare_input_positive	../programs/bare_input_positive.lm2	BareInputPositive\run	1	s1406/01a of the book check: `item\n > 0` through an input `:@`
 bare_beside_unsigned	../programs/bare_beside_unsigned.lm2	BareBesideUnsigned\run	213	an unsigned byte fits an int beside it: 200 + 5; an unsigned int fits a longlong: 7 + 1
 float_into_int	float_into_int.lm2	FloatIntoInt\run	refused:11 the conversion table has no route from double to int32_t	s0221/01b
 float_into_int_interpreted	float_into_int_interpreted.lm2	-	1	the same interpreted: the post is refused with the same words
 written_fraction	written_fraction.lm2	WrittenFraction\run	refused:11 the conversion table has no route from a written number with a fraction to int	x := 1.5
-written_fraction_declared	written_fraction_declared.lm2	WrittenFractionDeclared\run	refused:9 1.5 has a fraction	x :int 1.5
-written_no_number	written_no_number.lm2	WrittenNoNumber\run	refused:9 08 is no number	s0056/01d
+written_fraction_declared	written_fraction_declared.lm2	WrittenFractionDeclared\run	refused:11 the conversion table has no route from a written number with a fraction to int	x :int 1.5, refused where it is read
+written_no_number	written_no_number.lm2	WrittenNoNumber\run	refused:11 a written number is no number	the sister of s0056/01d: the value is read
 written_no_number_operand	written_no_number_operand.lm2	WrittenNoNumberOperand\run	refused:11 a written number is no number	x := 12abc
 written_whole_numbers	written_whole_numbers.lm2	WrittenWholeNumbers\run	0	what stays: whole numbers, floating places, cast:, free numbers in data
 broadcast_times	../programs/broadcast_times.lm2	BROADCAST_TIMES\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
@@ -2361,3 +2361,155 @@ merge_copy_independent	../programs/merge_copy_independent.lm2	MERGE_COPY_INDEPEN
 merge_copy_one_source	../programs/merge_copy_one_source.lm2	MERGE_COPY_ONE_SOURCE\run	3	examples: one source with no qualifier: a copy, as before
 merge_copy_one_independent	../programs/merge_copy_one_independent.lm2	MERGE_COPY_ONE_INDEPENDENT\run	0	examples: one source, one qualifier: copied
 ro_unwritten	../programs/ro_unwritten.lm2	Probe\run	5	Arrays with no written value, never read, only their length, one element read: no constant
+root_owner_read	../programs/root_owner_read.lm2	Probe\run	0	a method sees a root place assigned after start
+root_owner_write	../programs/root_owner_write.lm2	Probe\run	0	a method writes a root place and the root sees it
+root_owner_nested	../programs/root_owner_nested.lm2	Probe\run	0	a method calls a method that writes a root place
+root_owner_shadow	../programs/root_owner_shadow.lm2	Probe\run	0	a local of the same name is not the root place
+root_owner_pointer	../programs/root_owner_pointer.lm2	Probe\run	0	a method writes through a root pointer
+interpreter_root_owner	interpreter_root_owner.lm2	InterpreterRootOwner\run	0	interpreted from the text
+root_owner_array	../programs/root_owner_array.lm2	Probe\run	0	a method writes a root Array
+root_owner_computed	../programs/root_owner_computed.lm2	Probe\run	0	a value computed at a root declaration
+root_owner_graph	../programs/root_owner_graph.lm2	RootOwnerGraph\run	0	the root place holds 10, the cell of the graph 5
+root_letter_read	../programs/root_letter_read.lm2	Probe\run	0	a letter finds no frame of the root
+root_letter_write	../programs/root_letter_write.lm2	Probe\run	0	the write stays in the letter
+root_worker_read	../programs/root_worker_read.lm2	Probe\run	0	a worker reads a root place from the graph
+root_worker_write	../programs/root_worker_write.lm2	Probe\run	0	the write stays in the letter of a worker
+root_worker_array	../programs/root_worker_array.lm2	Probe\run	0	a worker reads a root Array
+root_worker_independent	../programs/root_worker_independent.lm2	Probe\run	0	independent cuts the name in a worker
+imported_signature	imported_signature.lm2	Probe\run	0	the name of a signature of an imported source is a TYPE (:2970)
+imported_model	imported_model.lm2	Probe\run	0	a model, its signature and an implementation imported together (:2995)
+pointer_untold_field	pointer_untold_field.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	an address that tells no Model, stored into a field of the graph through a path: the field keeps no layout (item 29a)
+pointer_untold_element	pointer_untold_element.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	the same into an element of an Array of pointers to the Model
+pointer_told_stores	pointer_told_stores.lm2	Probe\run	12	the same places take an address that tells its Model, and 0; a local takes one that tells none, as before
+start_full	../programs/start_asking.lm2	-	56	whole: start: full; the asking program
+start_plain_full	../programs/start_plain.lm2	StartPlain\run	7	whole: start: full; a program the rule would start by its own text is written whole
+start_no_word	../programs/start_asking.lm2	-	56	whole: no word, the walk finds it asks
+start_compact_asks	../programs/start_asking.lm2	-	refused:15 the recipe says start: compact, and here the program asks the graph of the kernel in BookDriver\start	start: compact; refused by words
+start_compact	../programs/start_plain.lm2	StartPlain\run	7	own: start: compact;
+sys_descriptor	../programs/sys_descriptor.lm2	SysDescriptor\run	110	sys.descriptor of a system TYPE gives the description itself
+sys_descriptor_interpreted	../programs/sys_descriptor_interpreted.lm2	-	110	the same on the interpreter
+sys_indexof	../programs/sys_indexof.lm2	SysIndexof\run	120	sys.indexof: a plain field and a Structure, with and without the occurrence
+sys_indexof_absent	../programs/sys_indexof_absent.lm2	SysIndexofAbsent\run	16	sys.indexof of a field that stands nowhere in the parent stops by words
+sys_indexof_interpreted	../programs/sys_indexof_interpreted.lm2	-	120	sys.indexof on the interpreter
+arrow_values	arrow_values.lm2	ArrowValues\run	0	`->` as a value, s1140/04a 05a 05b
+arrow_values_interpreted	arrow_values_interpreted.lm2	-	0	the same interpreted
+required_named	required_named.lm2	RequiredNamed\run	refused:11 the call does not supply a required input	s1140/04b: a name in `required:`
+required_before	required_before.lm2	RequiredBefore\run	refused:11 the call does not supply a required input	a mark before its declaration
+required_strange	required_strange.lm2	RequiredStrange\run	refused:11 `required:` names no input of this group	a mark that names nothing
+group_values	group_values.lm2	GroupValues\run	0	groups as data: s0115/01a, s0536/02a, s0652, s1198
+group_values_interpreted	group_values_interpreted.lm2	-	0	the same interpreted
+group_numeric_refused	group_numeric_refused.lm2	GroupNumericRefused\run	refused:15 A group of several parts used where one operand is expected	a numeric consumer refuses a group
+written_default_read	written_default_read.lm2	WrittenDefaultRead\run	refused:11 a written number is no number	a declared value read at a call that gives none
+written_default_fraction	written_default_fraction.lm2	WrittenDefaultFraction\run	refused:11 the conversion table has no route from a written number with a fraction	a fraction into an int place, read
+written_default_unread	written_default_unread.lm2	WrittenDefaultUnread\run	5	a value no method reads stops nothing
+written_no_number_interpreted	written_no_number_interpreted.lm2	-	1	the same read through a letter is refused
+signature_values	signature_values.lm2	SignatureValues\run	0	one signature for every way of writing it
+signature_values_interpreted	signature_values_interpreted.lm2	-	0	the same interpreted
+satisfies_signature_no_method	satisfies_signature_no_method.lm2	SatisfiesNoMethod\run	refused:11 `satisfies` of a signature takes a method by `@`	a signature is compared with a method
+satisfies_s1548_01_a	satisfies_s1548_01_a.lm2	Satisfies_s1548_01_a\run	0	book s1548/01a: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s1548_01_b	satisfies_s1548_01_b.lm2	Satisfies_s1548_01_b\run	11	book s1548/01b: expected 11 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s1548_02_a	satisfies_s1548_02_a.lm2	Satisfies_s1548_02_a\run	1	book s1548/02a: expected 1 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s1548_02_b	satisfies_s1548_02_b.lm2	Satisfies_s1548_02_b\run	0	book s1548/02b: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s2922_02_a	satisfies_s2922_02_a.lm2	Satisfies_s2922_02_a\run	10	book s2922/02a: expected 10 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s2922_02_b	satisfies_s2922_02_b.lm2	Satisfies_s2922_02_b\run	11	book s2922/02b: expected 11 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s3145_01_a	satisfies_s3145_01_a.lm2	Satisfies_s3145_01_a\run	1	book s3145/01a: expected 1 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_s3145_01_b	satisfies_s3145_01_b.lm2	Satisfies_s3145_01_b\run	0	book s3145/01b: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
+satisfies_test_throws	satisfies_test_throws.lm2	SatisfiesTestThrows\run	10	a check that throws: the ordinary catch takes it, no success
+satisfies_test_throws_interpreted	satisfies_test_throws_interpreted.lm2	SatisfiesTestThrowsInterpreted\run	0	the interpreter: the ordinary catch takes the throw, no success
+lifted_calls	lifted_calls.lm2	LiftedCalls\run	0	a failing call inside a larger expression: temporaries before the statement, the catch of the statement
+slot_type_s2177_05a	slot_type_s2177_05a.lm2	SlotTypeS2177A\run	17	book s2177/05a: a raw view puts another record into the slot; type(S\x) reads it
+slot_type_s2177_05b	slot_type_s2177_05b.lm2	SlotTypeS2177B\run	7	book s2177/05b: without the write the TYPEs differ
+slot_type_fields_differ	slot_type_fields_differ.lm2	SlotTypeFieldsDiffer\run	0	the TYPEs of an int field and a double field differ, read at run
+aim_copy_frame	../programs/aim_copy_frame.lm2	Probe\run	1	LMX_semantics 14.3: a copy of a Structure that has a `return:` and a method, made while the frame has its own x: the field of the copy is 1
+aim_copy_graph	../programs/aim_copy_graph.lm2	Probe\run	8	the same after a write into the graph: 8
+aim_merge_store	../programs/aim_merge_store.lm2	Probe\run	3	a merge of a Structure with a method is stored into by its field, the source stays 3
+cast_entry	../programs/cast_entry.lm2	CastEntry\run	4	a cast of what an entry holds: `b[1]@` is 4
+cast_entry_real	../programs/cast_entry_real.lm2	CastEntryReal\run	3	the entry is a double: read as one, then cut as C does
+cast_named	../programs/cast_named.lm2	CastNamed\run	7	a field found by name while the program runs
+cast_named_long	../programs/cast_named_long.lm2	CastNamedLong\run	5	the low bits stay, as in C: 4294967301 is 5
+cast_named_real	../programs/cast_named_real.lm2	CastNamedReal\run	3	a double field: -3.9 is -3
+cast_named_up	../programs/cast_named_up.lm2	CastNamedUp\run	7	an int field made a double, in a wider expression: 7 / 2.0 * 2
+cast_named_bool	../programs/cast_named_bool.lm2	CastNamedBool\run	10	a bool is 1 where the value is not 0
+cast_named_beside	../programs/cast_named_beside.lm2	CastNamedBeside\run	6	the cast names its result, so arithmetic goes on: the way out where the field is no int
+cast_named_grouped	../programs/cast_named_grouped.lm2	CastNamedGrouped\run	7	brackets about the field change nothing
+cast_named_loop	../programs/cast_named_loop.lm2	CastNamedLoop\run	35	the same read many times, the TYPE of the field kept
+cast_named_sum	../programs/cast_named_sum.lm2	CastNamedSum\run	refused:15 nothing states the TYPE	what stands under a cast as an operation is named by nothing: refused by words
+copy_path_shared	../programs/copy_path_shared.lm2	Probe\run	7	s2499/02a: a copy shares the records of its source, a write into the source is seen by the path of the copy
+copy_path_other	../programs/copy_path_other.lm2	Probe\run	8	s2499/02b: the other field
+merge_path_last	../programs/merge_path_last.lm2	Probe\run	refused:15 a path into a Structure written as a `merge`	s2542/01a, due 9: the result of a merge is composed once a frame and shared by its uses, which is not written yet; a read of the source would change after a store
+copy_path_store	../programs/copy_path_store.lm2	Cps\run	33	a store by the path of a copy goes into the shared record
+found_plus_literal	../programs/found_plus_literal.lm2	FoundPlusLiteral\run	8	an int field and a number at an int place
+found_plus_found	../programs/found_plus_found.lm2	FoundPlusFound\run	72	two found values under the place that states the TYPE
+found_divided	../programs/found_divided.lm2	FoundDivided\run	9	a division, a remainder, a shift, a sign: -3 + (3 << 2)
+found_wider_place	../programs/found_wider_place.lm2	FoundWiderPlace\run	abort	an int field at a long place: the interpreter would compute in int, so the words ask for a place of its TYPE
+found_mixed	../programs/found_mixed.lm2	FoundMixed\run	abort	one of the two is a long
+found_nearer	../programs/found_nearer.lm2	FoundNearer\run	24	the nearer one, k, states int; the place widens the result
+found_double	../programs/found_double.lm2	FoundDouble\run	5	a double field at a double place
+found_returned	../programs/found_returned.lm2	FoundReturned\run	2	a result states the TYPE too
+found_unstated	../programs/found_unstated.lm2	FoundUnstated\run	refused:15 nothing states the TYPE	nothing states a TYPE: refused at translation
+found_compared	../programs/found_compared.lm2	FoundCompared\run	1	the other side of a comparison states it
+entry_path_two	../programs/entry_path_two.lm2	EntryPathTwo\run	38	`p@\x` is the field of the Structure, 3; `p[0]\x` that of its entry 0, 8
+entry_path_bare	../programs/entry_path_bare.lm2	EntryPathBare\run	9	the same through a bare pointer, the index computed: 8 + 1
+entry_path_scalar	../programs/entry_path_scalar.lm2	EntryPathScalar\run	refused:11 the entry that the index takes is a scalar	entry 0 is an int, which has no fields: refused at translation
+entry_path_scalar_run	../programs/entry_path_scalar_run.lm2	EntryPathScalarRun\run	abort	the same with a computed index: the words come at run
+entry_path_deep	../programs/entry_path_deep.lm2	EntryPathDeep\run	16	two steps beyond the entry, a comparison too
+entry_value_plain	../programs/entry_value_plain.lm2	EntryValuePlain\run	refused:11 the conversion table has no route	an address goes to no place of an int: the value is written `b[1]@`
+entry_value_at	../programs/entry_value_at.lm2	EntryValueAt\run	4	`b[1]@` is what the record holds
+deref_result	../programs/deref_result.lm2	DEREF_RESULT\run	7	examples: `return: a@` of a pointer to an Array gives that Array: elements and length
+deref_result_copy	../programs/deref_result_copy.lm2	DEREF_RESULT_COPY\run	1	examples: the result is copied by the receiver: the source changed later does not change it
+f5_s0115_02b_tr	f5_s0115_02b_tr.lm2	Probe\run	8	translator road of s0115/02b: the book's value 8 (forms-224.tsv); red while the form is not written
+f5_s0115_02b_in	f5_s0115_02b_in.lm2	F5Row1In\check	0	interpreter road of s0115/02b: gives the book's value 8; red while the form is not interpreted
+f5_s2402_02a_tr	f5_s2402_02a_tr.lm2	Probe\run	77	translator road of s2402/02a: the book's value 77 (forms-224.tsv); red while the form is not written
+f5_s2402_02a_in	f5_s2402_02a_in.lm2	F5Row2In\check	0	interpreter road of s2402/02a: gives the book's value 77; red while the form is not interpreted
+f5_s2402_02b_tr	f5_s2402_02b_tr.lm2	Probe\run	0	translator road of s2402/02b: the book's value 0 (forms-224.tsv); red while the form is not written
+f5_s2402_02b_in	f5_s2402_02b_in.lm2	F5Row3In\check	0	interpreter road of s2402/02b: gives the book's value 0; red while the form is not interpreted
+f5_s1140_04a_tr	f5_s1140_04a_tr.lm2	Probe\run	1	translator road of s1140/04a: the book's value 1 (forms-224.tsv); red while the form is not written
+f5_s1140_04a_in	f5_s1140_04a_in.lm2	F5Row5In\check	0	interpreter road of s1140/04a: gives the book's value 1; red while the form is not interpreted
+f5_s1140_05a_tr	f5_s1140_05a_tr.lm2	Probe\run	1	translator road of s1140/05a: the book's value 1 (forms-224.tsv); red while the form is not written
+f5_s1140_05a_in	f5_s1140_05a_in.lm2	F5Row6In\check	0	interpreter road of s1140/05a: gives the book's value 1; red while the form is not interpreted
+f5_s1140_05b_tr	f5_s1140_05b_tr.lm2	Probe\run	0	translator road of s1140/05b: the book's value 0 (forms-224.tsv); red while the form is not written
+f5_s1140_05b_in	f5_s1140_05b_in.lm2	F5Row7In\check	0	interpreter road of s1140/05b: gives the book's value 0; red while the form is not interpreted
+f5_s1140_04b_tr	f5_s1140_04b_tr.lm2	Probe\run	refused:11 the call does not supply a required input y	refusal of a missing required input (book s1140/04b)
+silent_path_argument	../programs/silent_path_argument.lm2	-	refused:11 a call that gives no value is used as a value	a field of a pointer as the argument of a call: 225 stopped without a reason (14); the words now are its own fault (mac-haiku)
+cast_direct	../programs/cast_direct.lm2	Probe\run	0	packages: check; a cast written in the argument list of a call of C is typed as the cast says, not as its operand (226; 225's C did not build)
+cast_place	../programs/cast_place.lm2	Probe\run	0	packages: check; the same cast put into a place first: the control
+root_own_local	../programs/root_own_local.lm2	RootOwnLocal\run	9	a method with a local, a loop's local, an input and a field of its owner that bear the name of a place of the root: none reads the root (226)
+root_need_directives	../programs/root_need_directives.lm2	RootNeedDirectives\run	0	the heads include: and os: read no place of the root
+root_need_data	../programs/root_need_data.lm2	RootNeedData\run	0	a path into data at the root reads that data, not its neighbours
+entry_kind_1	../programs/entry_kind_1.lm2	Ek1\run	abort	an address written by an index through a pointer that holds `[]int`: stops by words, the neighbours stay
+entry_kind_2	../programs/entry_kind_2.lm2	Ek2\run	abort	the same over a scalar of the graph
+entry_kind_3	../programs/entry_kind_3.lm2	Ek3\run	4	over `[]@`: the address is stored
+entry_kind_4	../programs/entry_kind_4.lm2	Ek4\run	6	a written 0 is the null address
+entry_kind_6	../programs/entry_kind_6.lm2	Ek6\run	abort	a read over `[]char`
+probe_write_int	../programs/probe_write_int.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number has no route to an entry
+probe_write_double	../programs/probe_write_double.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	the same, `[]double`
+probe_read_int	../programs/probe_read_int.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	the value of an entry is an address
+probe_read_pointer	../programs/probe_read_pointer.lm2	Probe\run	9	the stored address of `[]@`
+probe_read_structure	../programs/probe_read_structure.lm2	Probe\run	3	the second field of a Structure
+sys_indexof_book	../programs/sys_indexof_book.lm2	IdxBook\run	0	sys.indexof: the book's examples, 5, 2 and 1
+sys_indexof_book_interpreted	../programs/sys_indexof_book_interpreted.lm2	-	0	the same on the interpreter
+sys_indexof_names	../programs/sys_indexof_names.lm2	IdxNames\run	0	sys.indexof: the name of a declaration, equal twins, other TYPEs
+sys_indexof_names_interpreted	../programs/sys_indexof_names_interpreted.lm2	-	0	the same on the interpreter
+sys_indexof_nearer	../programs/sys_indexof_nearer.lm2	IdxNear\run	16	a declaration names the nearer Structure: the outer one does not stand there
+sys_indexof_path	../programs/sys_indexof_path.lm2	IdxPath\run	16	a declared reference written as a path stops by words
+entry_kind_text	../programs/entry_kind_text.lm2	Tx1\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text has no record before its characters: no route to an entry
+entry_kind_array	../programs/entry_kind_array.lm2	Tx2\run	7	the address of a declared Array is that of a record: stored
+root_order_chain	../programs/root_order_chain.lm2	RootOrderChain\run	0	a statement of the root comes after the places it needs
+root_order_translate	root_order_translate.lm2	RootOrderTranslate\run	0	the order of need by sys.translate: a ring refused by words, a chain written
+root_order_interp	root_order_interp.lm2	RootOrderInterp\run	0	the same by the interpreter
+entry_lmx_link_number	../programs/entry_lmx_link_number.lm2	ElLinkNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number into an entry through `:lmx`
+entry_lmx_link_text	../programs/entry_lmx_link_text.lm2	ElLinkText\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text into an entry through `:lmx`
+entry_lmx_link_address	../programs/entry_lmx_link_address.lm2	ElLinkAddress\run	9	the address of a Structure into an entry through `:lmx`: it stands there
+entry_lmx_link_array	../programs/entry_lmx_link_array.lm2	ElLinkArray\run	7	the address of a declared Array through `:lmx`: stored
+entry_lmx_bare_number	../programs/entry_lmx_bare_number.lm2	ElBareNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number into an entry through `:@`
+entry_lmx_bare_text	../programs/entry_lmx_bare_text.lm2	ElBareText\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text into an entry through `:@`
+entry_lmx_bare_address	../programs/entry_lmx_bare_address.lm2	ElBareAddress\run	9	the address of a Structure into an entry through `:@`: it stands there
+entry_lmx_bare_array	../programs/entry_lmx_bare_array.lm2	ElBareArray\run	7	the address of a declared Array through `:@`: stored
+entry_lmx_model_number	../programs/entry_lmx_model_number.lm2	ElModelNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number into an entry through `:@ElRec`
+entry_lmx_model_text	../programs/entry_lmx_model_text.lm2	ElModelText\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text into an entry through `:@ElRec`
+entry_lmx_model_address	../programs/entry_lmx_model_address.lm2	ElModelAddress\run	9	the address of a Structure into an entry through `:@ElRec`: it stands there
+entry_lmx_model_array	../programs/entry_lmx_model_array.lm2	ElModelArray\run	7	the address of a declared Array through `:@ElRec`: stored
+entry_lmx_link_past	../programs/entry_lmx_link_past.lm2	ElLinkPast\run	abort	an index equal to the length through `:lmx` stops by words
+entry_lmx_link_step	../programs/entry_lmx_link_step.lm2	ElLinkStep\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`p[0] += 1` moves no address in the graph
+entry_lmx_group_number	../programs/entry_lmx_group_number.lm2	ElGroupNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	the group form asks it too
+entry_lmx_link_more	../programs/entry_lmx_link_more.lm2	ElLinkMore\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`++p[1]` moves no address in the graph

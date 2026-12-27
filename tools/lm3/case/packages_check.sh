@@ -67,7 +67,7 @@ nosemi=$(grep -c '^NOSEMI' "$WORK/packages.tsv")
 table_rows=$(wc -l < "$WORK/packages.tsv")
 if [ "$nosemi" != 0 ]; then echo "$nosemi note(s) without a semicolon" >&2; exit 2; fi
 
-# the pairs file of a row: each package's folder as the caller names it (PACKAGES/NAME, not canonical, as prepare_case_new.sh sends it)
+# the pairs file of a row: each package's folder as the caller names it (PACKAGES/NAME, not canonical, as prepare_case.sh sends it)
 # and its name; PCOUNT is their number
 make_pairs() {
     : > "$3"

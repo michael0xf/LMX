@@ -1,4 +1,4 @@
-# one place an activation: an address of it, a write through it and a nearer local change no cell of the root
+# one place for the root's activation: an address of it and a write through it change the root's place, which the next method reads; a nearer local is its own
 k :int 5
 RootOnce:
     import: @layout
@@ -6,11 +6,11 @@ RootOnce:
     run:
         if: RootOnce\pointed() != 9
             return: 1
-        if: RootOnce\seen() != 5
+        if: RootOnce\seen() != 9
             return: 2
         if: RootOnce\nearer() != 7
             return: 3
-        if: RootOnce\seen() != 5
+        if: RootOnce\seen() != 9
             return: 4
         return: 0
     pointed:

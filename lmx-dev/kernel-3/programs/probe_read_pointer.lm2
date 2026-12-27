@@ -1,0 +1,15 @@
+# the same over []@: the stored address comes, read through it; 9
+Get:
+    source :@
+    int: index
+    return: @
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        x :int 9
+        a :[]@ [@x]
+        p :@int Get\read(@a 0)
+        return: p@
+end: Probe

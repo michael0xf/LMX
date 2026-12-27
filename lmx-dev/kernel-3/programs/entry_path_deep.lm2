@@ -1,0 +1,15 @@
+# two steps beyond the entry, a comparison too
+Rec:
+    y :int 1
+    In:
+        Deep:
+            x :int 6
+EntryPathDeep:
+    return: int
+    run:
+        p :@ @Rec
+        x :int p[1]\Deep\x
+        if: p[1]\Deep\x > 5
+            x := x + 10
+        return: x
+end: EntryPathDeep

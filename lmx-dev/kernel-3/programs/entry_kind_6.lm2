@@ -1,0 +1,13 @@
+EkG:
+    target :@
+    return: int
+    at:
+        t :[]char "abcdefgh"
+        c :@char target[0]
+        return: 0
+Ek6:
+    return: int
+    run:
+        t :[]char "abcdefghijk"
+        return: EkG\at(@t)
+end: Ek6

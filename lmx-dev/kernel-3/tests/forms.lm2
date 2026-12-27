@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # The printers of P2 on the forms that P5 writes (design/stage-3-translator/P5-LOWERING.md, section 7, requests H1 to H6): each

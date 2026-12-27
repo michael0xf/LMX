@@ -1,0 +1,11 @@
+# a cast of what an entry holds: `b[1]@` is 4
+Body:
+    x :int 3
+    n :int 4
+    d :double 3.75
+CastEntry:
+    return: int
+    run:
+        b :@Body @Body
+        return: (cast: (int) b[1]@)
+end: CastEntry

@@ -1,0 +1,6 @@
+# the first operand of a `satisfies` of a signature is a method
+SatisfiesNoMethod:
+    x :int
+    return: int
+    run:
+        return: satisfies(@x (int -> int))

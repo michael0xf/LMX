@@ -1,11 +1,13 @@
 #!/bin/sh
-# What the translation of two large programs costs a new tool, against the tool of the last release. Run before every release:
+# What the translation of two large programs and of an empty one costs a new tool, against the tool of the last release. Run before every release:
 #   sh tools/lmx_dev/translate_cost.sh OLD_TOOL NEW_TOOL [LIMIT]
 # OLD_TOOL and NEW_TOOL are the files `lmx` of two tools built by one C compiler with one set of flags, each of the SECOND generation or later: a tool of the first
 # translates the text of the kernel anew, and its figure says nothing. LIMIT is the greatest ratio of new to old, 1.25 where it is left out.
-# One line a program: name, unit, old, new, ratio, ok or SLOW. The unit is instructions where the machine counts them (perf on Linux, time -l on macOS), else
+# One line a program: name, unit, old, new, ratio, ok or SLOW; the empty program's line has `bytes`, old, new and ratio of its lmx.c before the last word. The unit is instructions where the machine counts them (perf on Linux, time -l on macOS), else
 # user seconds. Nothing is compiled. Exit 0: both within the limit; 1: one is not; 2: not measured.
-# Why: kernel 224 was released with every row green and took ten times as long as 223 over the services.
+# Why: kernel 224 was released with every row green and took ten times as long as 223 over the services. The empty program (`return: 0`) is translated by each tool with its OWN
+# kernel (its recipe names no `components`): its instructions are held to LIMIT and the bytes of its C to 1.05, so that no share makes every small product larger in silence
+# (223 to 225: 6288977 to 6805734 bytes, 1.08, which no other line shows).
 set -u
 [ $# -ge 2 ] && [ -x "$1" ] && [ -x "$2" ] || { echo "translate_cost.sh OLD_TOOL NEW_TOOL [LIMIT]" >&2; exit 2; }
 full() { echo "$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"; }
@@ -68,4 +70,19 @@ for name in astra_mcp commander; do
     [ $got -le 1 ] || { echo "$name: no figure" >&2; exit 2; }
     [ $got = 0 ] || result=1
 done
+
+STAGE=$WORK/empty; export STAGE; mkdir "$STAGE" "$STAGE/src" || exit 2
+printf 'recipe:\n    product: "lmx.c"\n    checks:\n' > "$STAGE/recipe.lm2"
+printf 'E:\n    return: int\n    run:\n        return: 0\nE\\run()\n' > "$STAGE/program.lm2"
+for side in old new; do
+    tool=$OLD; [ $side = old ] || tool=$NEW
+    measured "$tool" "$STAGE" "$STAGE/$side" || { echo "empty: not translated by the $side tool" >&2; tail -n 3 "$STAGE/$side.err" >&2; exit 2; }
+done
+{ cat "$STAGE/old.figure" "$STAGE/new.figure"; wc -c < "$STAGE/old/lmx.c"; wc -c < "$STAGE/new/lmx.c"; } | awk -v limit="$LIMIT" '
+    NR==1{unit=$1; old=$2} NR==2{new=$2; if ($1 != unit) exit 2} NR==3{was=$1} NR==4{is=$1}
+    END{if (old <= 0 || was <= 0) exit 2; r=new/old; b=is/was; slow=(r > limit || b > 1.05)
+        printf "empty\t%s\t%s\t%s\t%.2f\tbytes\t%d\t%d\t%.2f\t%s\n", unit, old, new, r, was, is, b, (slow ? "SLOW" : "ok"); exit slow}'
+got=$?
+[ $got -le 1 ] || { echo "empty: no figure" >&2; exit 2; }
+[ $got = 0 ] || result=1
 exit $result

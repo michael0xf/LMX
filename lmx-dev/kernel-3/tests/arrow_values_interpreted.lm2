@@ -1,0 +1,52 @@
+Receive:
+    x :lmx
+    return: int
+    check:
+        return: x = (int -> int)
+Make:
+    return: lmx
+    give:
+        return: (int -> (int int))
+Check:
+    return: int
+    run:
+        if: Receive\check((int -> int)) != 1
+            return: 1
+        if: Receive\check((int -> (int int))) != 0
+            return: 2
+        a :lmx (int -> int)
+        b :lmx `->`(tokens := (int int))
+        if: a != b
+            return: 3
+        c :lmx `->`(tokens := (int int int))
+        if: a = c
+            return: 4
+        if: Make\give() != c
+            return: 5
+        if: (int -> (int -> int)) = (int -> (int int))
+            return: 6
+        if: (int -> int) = (double -> int)
+            return: 7
+        return: 0
+Out:
+    done :int 0
+    r :int 9
+Ask:
+    sel :int
+    take:
+        Out\r := Check\run()
+        Out\done := 1
+Main:
+    turns :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Main\turns := Main\turns + 1
+        if: Main\turns = 1
+            post:
+                ask:
+                    me\Ask\take(1)
+        if: Main\turns < 400 && Out\done = 0
+            sys.endturn()
+        return: (cast: (int) (Out\done != 1 || Out\r != 0))
+Main\go()

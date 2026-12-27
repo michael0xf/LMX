@@ -1,0 +1,23 @@
+# the author's example (LMX_semantics :2995-3012): a model, its signature and an implementation exposed together
+include: "<stddef.h>"
+Library:
+    PrioritiesTemplate:
+        n :int
+        return: int
+    PrioritySignature :: @PrioritiesTemplate
+    Priorities:
+        n :int
+        return: int
+        lookup:
+            return: n + 1
+    end: Priorities
+Use:
+    import: @Library
+    return: int
+    run:
+        p :@PrioritySignature @(Priorities\lookup)
+        return: p(4) - 5
+Probe:
+    return: int
+    run:
+        return: Use\run()

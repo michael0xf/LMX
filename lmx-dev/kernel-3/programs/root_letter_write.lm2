@@ -1,0 +1,37 @@
+# root_letter_write.lm2 (coder, 26 December 2026): what a letter writes in a place of the root stays in its own call; the next letter begins from the graph (5)
+k :int 5
+Held:
+    first :int 0
+    second :int 0
+    look:
+        v :int
+        put:
+            k := 10
+            Held\first := v + k
+    peek:
+        v :int
+        take:
+            Held\second := v + k
+Probe:
+    n :int 0
+    return: int
+    run:
+        me :@ Thread.ref_lmx\current()
+        Probe\n := Probe\n + 1
+        if: Probe\n > 400
+            return: 9
+        if: Probe\n = 1
+            post:
+                ask:
+                    me\Held\look\put(100)
+            post:
+                ask:
+                    me\Held\peek\take(200)
+        if: Held\second = 0
+            sys.endturn()
+        if: Held\first != 110
+            return: 2
+        if: Held\second != 205
+            return: 3
+        return: 0
+k := 9

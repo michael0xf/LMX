@@ -3,7 +3,7 @@
 # tools/lm3/lm3.lm2 into the product OUT with the kernel tool TOOL.
 # Sources, each taken by git archive:
 #   - the commit written in COMMIT beside the tool, for the kernel tree (lmx-dev/kernel-3), the kernel's tools (tools/lmx_dev: packages.sh,
-#     target_row.sh, prepare_case.sh, case_closure.py), the vendored libraries (third_party/lmx_c99_compact/vendor), the crypto package
+#     target_row.sh, prepare_case.sh, prepare_program.sh), the vendored libraries (third_party/lmx_c99_compact/vendor), the crypto package
 #     (lmx-dev/libraries/crypto) and the cJSON package (tools/lm3/pkg/json) with values.lm2 (lmx-dev/libraries/door/json). The crypto package
 #     has the SHA-256 lines from 7c4fa9e4a on (05ae3c39d had none), so it comes from the commit as the rest of the kernel does.
 #   - the runner (tools/lm3/lm3.lm2) from LM3_REV (default HEAD), so a committed runner is the one built. LM3_TREE=1 takes the runner and the json
@@ -168,9 +168,24 @@ else
     PKGS="crypto json"
 fi
 
-printf '%s\n' "== prepare_case.sh, entry $ENTRY, packages ${PKGS:-none}"
-# A whole-unit build treats the runner as kernel code and emits an empty C-door table.
-LMX_CASE_WAY=short LMX_PACKAGES="${LM3_PACKAGE_DIR:-$T/pkg}" LMX_CASE_PACKAGES="$PKGS" sh "$TOOLS/prepare_case.sh" "$K3" "$T/case/sources" "$PROG" "$ENTRY" 2> "$T/prepare.err" || { echo "prepare failed:" >&2; cat "$T/prepare.err" >&2; exit 3; }
+if [ -n "${LM3_PROGRAM:-}" ]; then
+    # THE PROGRAM'S OWN SOURCES (26 December 2026): a program of its own is built without prepare_case.sh, which takes the preparation program from
+    # its build (LMX_PREPARE, tools/lmx_dev/prepare_program.sh) and would recurse. Its closure is its own file and case.lm2 beside it; the closure
+    # judge (tools/lm3/case/judge_closures.sh) checks that. It takes no packages; sources.packages is empty, as prepare_case.sh leaves it.
+    [ -z "$PKGS" ] || { echo "LM3_PROGRAM takes no packages: $PKGS" >&2; exit 2; }
+    printf '%s\n' "== program's own sources: $(basename "$PROG") and case.lm2 (test), entry $ENTRY"
+    mkdir -p "$T/case/sources/test" || exit 2
+    cp "$PROG" "$(dirname "$PROG")/case.lm2" "$T/case/sources/test/" || exit 2
+    printf '%s()\n' "$ENTRY" > "$T/case/sources/program.lm2" || exit 2
+    printf 'recipe:\n    program: test\n    product: "lmx.c"\n    checks:\n' > "$T/case/sources/recipe.lm2" || exit 2
+    : > "$T/case/sources.packages" || exit 2
+else
+    printf '%s\n' "== prepare_case.sh, entry $ENTRY, packages ${PKGS:-none}"
+    # the preparation program of this build: LMX_PREPARE, else the kept one, built by this build's tool first (prepare_case.sh asks prepare_program.sh)
+    export LMX_REPO="$REPO" LMX_PREPARE_TOOL="${LMX_PREPARE_TOOL:-$TOOL}"
+    # A whole-unit build treats the runner as kernel code and emits an empty C-door table.
+    LMX_CASE_WAY=short LMX_PACKAGES="${LM3_PACKAGE_DIR:-$T/pkg}" LMX_CASE_PACKAGES="$PKGS" sh "$TOOLS/prepare_case.sh" "$K3" "$T/case/sources" "$PROG" "$ENTRY" 2> "$T/prepare.err" || { echo "prepare failed:" >&2; cat "$T/prepare.err" >&2; exit 3; }
+fi
 
 echo "== tool, four arguments"
 ( cd "$T/case" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$T/case/sources/recipe.lm2" "$T/case/sources" "$T/case/sources/program.lm2" "$T/case/product" > "$T/case/tool.out" 2> "$T/case/tool.err" )
@@ -198,7 +213,11 @@ else
     . "$TOOLS/target_row.sh" || exit 2
     lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
     packages_apply "$T/case/sources.packages"
-    if [ "$CCUSE" = tcc ]; then
+    if [ "$CCUSE" = tcc ] && [ "$(uname -s)" = Darwin ]; then
+        # macOS: host.sh's lmx_cc gives the Mac build its shims (mac_shim.h, the old atomic forms, no libatomic); a direct TinyCC call has none (26 December)
+        echo "== flags (target_row.sh, packages.sh) and TinyCC for macOS (host.sh lmx_cc)"
+        ( here=$TOOLS && . "$TOOLS/host.sh" && lmx_cc "$TCC" "$TCC_LIBDIR" "$T/case/product/lmx.c" "$T/case/product/lmx" "$CFLAGS" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
+    elif [ "$CCUSE" = tcc ]; then
         echo "== flags (target_row.sh, packages.sh) and TinyCC"
         ( ulimit -v $((1212 * 1024)) && exec timeout 600 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$T/case/product/lmx" "$T/case/product/lmx.c" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
     else

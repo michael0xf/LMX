@@ -1,0 +1,10 @@
+# the same for a fraction into an integer place: it never turns into 1 in silence
+R:
+    a :int 1.5
+    return: int
+    check:
+        return: a
+WrittenDefaultFraction:
+    return: int
+    run:
+        return: R\check()

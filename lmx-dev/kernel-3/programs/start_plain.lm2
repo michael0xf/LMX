@@ -1,0 +1,5 @@
+# a program that asks nothing of the kernel: in compact mode it starts by its own text
+StartPlain:
+    return: int
+    run:
+        return: 7

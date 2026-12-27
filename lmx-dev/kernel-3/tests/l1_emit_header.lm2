@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Check of the phase P2 header unit writer (L1EmitHeader, kernel/l1_emit_header.lm2). The parser header p0 is written in the new

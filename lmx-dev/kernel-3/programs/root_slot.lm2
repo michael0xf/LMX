@@ -1,4 +1,4 @@
-# `\k := 9` changes the cell of the root itself; the place an activation filled at its head keeps its value, the next activation reads the new one (LMX_semantics :3583, :3694)
+# `\k := 9` changes the cell of the root itself; while the code of the root runs, a bare `k` reads the root's place, which keeps 5, and `\k` reads the cell (LMX_semantics 17.3.4, 17.3.9)
 k :int 5
 RootSlot:
     import: @layout
@@ -6,7 +6,7 @@ RootSlot:
     run:
         if: RootSlot\turn() != 55
             return: 1
-        if: RootSlot\seen() != 9
+        if: RootSlot\seen() != 5
             return: 2
         if: RootSlot\source() != 9
             return: 3

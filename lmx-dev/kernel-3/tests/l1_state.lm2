@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Check of the phase P2 state (L1State, kernel/l1_state.lm2): the TYPE names of the kernel's closed table, the unknown

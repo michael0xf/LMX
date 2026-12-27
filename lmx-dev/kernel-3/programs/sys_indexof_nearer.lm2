@@ -1,0 +1,11 @@
+# a nearer Structure of the name is the one a declaration names: the outer one does not stand there
+IdxNearOne:
+    n :int 7
+IdxNearGroup:
+    IdxNearOne:
+        n :int 7
+    c :lmx @IdxNearOne
+IdxNear:
+    return: int
+    run:
+        return: (cast: (int) sys.indexof(@IdxNearOne @IdxNearGroup))

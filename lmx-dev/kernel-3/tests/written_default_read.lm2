@@ -1,0 +1,10 @@
+# a declared value that the method reads where the call gives none
+R:
+    a :int 08
+    return: int
+    check:
+        return: a
+WrittenDefaultRead:
+    return: int
+    run:
+        return: R\check()

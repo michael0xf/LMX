@@ -1,0 +1,47 @@
+# one signature for every way of writing it: `->`, a `::` name, `signature(@m)`, `type(x)`, `satisfies(@m S)` (LMX_semantics :1805, :4067)
+G:
+    n :int
+    return: int
+    go:
+        return: n + 1
+S :: (int: a; return: int)
+A :: int -> int
+R:
+    f :@S
+    return: int
+    check:
+        if: type(f) != (int -> int)
+            return: 1
+        if: signature(f) != S
+            return: 2
+        return: 0
+SignatureValues:
+    return: int
+    run:
+        a :lmx (int -> int)
+        if: signature(@G\go) != a
+            return: 1
+        if: signature(@(G\go)) != a
+            return: 2
+        if: type(@G\go) != a
+            return: 3
+        if: S != a
+            return: 4
+        if: A != a
+            return: 5
+        b :lmx S
+        if: b != a
+            return: 6
+        if: S = (double -> int)
+            return: 7
+        if: satisfies(@G\go S) != 1
+            return: 8
+        if: satisfies(@(G\go) (int -> int)) != 1
+            return: 9
+        if: satisfies(@(G\go) (double -> int)) != 0
+            return: 10
+        if: satisfies(@(G\go) (int -> (int int))) != 0
+            return: 11
+        if: R\check(@(G\go)) != 0
+            return: 12
+        return: 0

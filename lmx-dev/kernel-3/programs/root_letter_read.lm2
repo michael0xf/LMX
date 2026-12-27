@@ -1,0 +1,26 @@
+# root_letter_read.lm2 (coder, 26 December 2026): a letter to the own Thread runs between the turns, where no code of the root runs: the place begins from the graph (5), not from the root's 9
+k :int 5
+Held:
+    good :int 0
+    look:
+        v :int
+        take:
+            Held\good := v + k
+Probe:
+    n :int 0
+    return: int
+    run:
+        me :@ Thread.ref_lmx\current()
+        Probe\n := Probe\n + 1
+        if: Probe\n > 400
+            return: 9
+        if: Probe\n = 1
+            post:
+                ask:
+                    me\Held\look\take(100)
+        if: Held\good = 0
+            sys.endturn()
+        if: Held\good != 105
+            return: 2
+        return: 0
+k := 9

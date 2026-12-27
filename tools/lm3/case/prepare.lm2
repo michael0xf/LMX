@@ -1,15 +1,18 @@
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
-# THE PREPARE PROGRAM (helper, 26 December 2026; the packages added by helper A, 26 December 2026): one start for the closure of a case, as
-# tools/lmx_dev/case_closure.py gives it (module case.lm2), and for the package rows of the case (tools/lmx_dev/packages.sh, module Packages).
-# Standard input, one word a line, in this order: 1. the folder of the case; 2. the first file's name; 3. the library's folder (or - for none);
-# 4. the rows file, the path of <SOURCES>.packages (or - when the case has no packages); 5. the machine's row: linux, mac, win or default;
-# 6. the folder of the C libraries, LMX_LIBRARIES (or - when unset); 7. N, the number of packages (0 when none); 8. then N pairs, each the
-# package's folder (any path: the program takes it as cd folder && pwd gives it, Canon\canonical) and its name. The packages are written first, as prepare_case.sh writes them before its
-# closure: a refusal stops the run with 2 and its words on standard error. Then the closure prints the names it takes, sorted, one a line, on
-# standard output, and returns the module's code (0 on success). It lives here, not in kernel-3/tests, so prepare_case.sh makes it a program
-# of its own (program:, not the kernel's code): its product is own, with no kernel_end in its lmx.c.
+# THE PREPARE PROGRAM (helper, 26 December 2026; the packages added by helper A, 26 December 2026): one start for the closure of a case (module
+# case.lm2; the former tools/lmx_dev/case_closure.py, retired 26 December 2026, and its kept list tools/lm3/case/CLOSURES-20261226.tsv), and for the
+# package rows of the case (tools/lmx_dev/packages.sh, module Packages). Every refusal of the program is its own words on standard error.
+# Standard input, one LINE a field (26 December: a path may hold a space, so each line is read whole, up to its newline), in this order: 1. the folder
+# of the case; 2. the first file's name; 3. the library's folder (or - for none); 4. the rows file, the path of <SOURCES>.packages (or - when the case
+# has no packages); 5. the machine's row: linux, mac, win or default; 6. the folder of the C libraries, LMX_LIBRARIES (or - when unset); 7. the kernel's folder,
+# kernel-3/kernel (or - when none: a name the kernel declares at its root is never taken from the case's folder, 26 December); 8. N, the number of
+# packages (0 when none); 9. then N pairs, each the package's folder (any path: the program takes it as cd folder && pwd gives it,
+# Canon\canonical) and its name. The packages are written first, as prepare_case.sh writes them before its closure: a refusal stops the run with
+# 2 and its words on standard error. Then the closure prints the names it takes, sorted, one a line, on standard output, and returns the module's
+# code (0 on success). It lives here, not in kernel-3/tests, so prepare_case.sh makes it a program of its own (program:, not the kernel's code):
+# its product is own, with no kernel_end in its lmx.c.
 Prepare:
     return: int
     run:
@@ -18,16 +21,47 @@ Prepare:
         folder :@char c.malloc(8193U)
         first :@char c.malloc(8193U)
         library :@char c.malloc(8193U)
-        if: c.scanf("%8192s" folder) != 1 || c.scanf("%8192s" first) != 1 || c.scanf("%8192s" library) != 1
+        if: c.scanf("%8192[^\n]" folder) != 1
+            c.fprintf(c.stderr "prepare: the standard input is short: the folder of the case is missing\n")
             return: 2
+        c.scanf("%*1[\n]")
+        if: c.scanf("%8192[^\n]" first) != 1
+            c.fprintf(c.stderr "prepare: the standard input is short: the first file's name is missing\n")
+            return: 2
+        c.scanf("%*1[\n]")
+        if: c.scanf("%8192[^\n]" library) != 1
+            c.fprintf(c.stderr "prepare: the standard input is short: the library's folder (or -) is missing\n")
+            return: 2
+        c.scanf("%*1[\n]")
         if: library[0] = '-' && library[1] = '\0'
             library[0] := '\0'
         rows :@char c.malloc(8193U)
         machine :@char c.malloc(8193U)
         libdir :@char c.malloc(8193U)
+        kernelw :@char c.malloc(8193U)
         npword :@char c.malloc(8193U)
-        if: c.scanf("%8192s" rows) != 1 || c.scanf("%8192s" machine) != 1 || c.scanf("%8192s" libdir) != 1 || c.scanf("%8192s" npword) != 1
+        if: c.scanf("%8192[^\n]" rows) != 1
+            c.fprintf(c.stderr "prepare: the standard input is short: the rows file (or -) is missing\n")
             return: 2
+        c.scanf("%*1[\n]")
+        if: c.scanf("%8192[^\n]" machine) != 1
+            c.fprintf(c.stderr "prepare: the standard input is short: the machine's row is missing\n")
+            return: 2
+        c.scanf("%*1[\n]")
+        if: c.scanf("%8192[^\n]" libdir) != 1
+            c.fprintf(c.stderr "prepare: the standard input is short: the C libraries' folder (or -) is missing\n")
+            return: 2
+        c.scanf("%*1[\n]")
+        if: c.scanf("%8192[^\n]" kernelw) != 1
+            c.fprintf(c.stderr "prepare: the standard input is short: the kernel's folder (or -) is missing\n")
+            return: 2
+        c.scanf("%*1[\n]")
+        if: kernelw[0] = '-' && kernelw[1] = '\0'
+            kernelw[0] := '\0'
+        if: c.scanf("%8192[^\n]" npword) != 1
+            c.fprintf(c.stderr "prepare: the standard input is short: the count of packages is missing\n")
+            return: 2
+        c.scanf("%*1[\n]")
         if: rows[0] = '-' && rows[1] = '\0'
             rows[0] := '\0'
         if: libdir[0] = '-' && libdir[1] = '\0'
@@ -52,8 +86,14 @@ Prepare:
         pkgname :@char c.malloc(8193U)
         pidx :size_t zero
         while: pidx < npn
-            if: c.scanf("%8192s" pkgdir) != 1 || c.scanf("%8192s" pkgname) != 1
+            if: c.scanf("%8192[^\n]" pkgdir) != 1
+                c.fprintf(c.stderr "prepare: the standard input is short: a package's folder is missing\n")
                 return: 2
+            c.scanf("%*1[\n]")
+            if: c.scanf("%8192[^\n]" pkgname) != 1
+                c.fprintf(c.stderr "prepare: the standard input is short: a package's name is missing\n")
+                return: 2
+            c.scanf("%*1[\n]")
             pkgcanon :@char Canon\canonical(pkgdir)
             if: pkgcanon = 0
                 c.fprintf(c.stderr "packages: no folder %s\n" pkgdir)
@@ -62,5 +102,8 @@ Prepare:
             if: pkgres != 0
                 return: pkgres
             pidx := pidx + one
-        result :int Case\closure(folder first library)
+        # a kernel folder's case with packages has no closure: prepare_case.sh sends - for its first file, and only its rows are written
+        if: first[0] = '-' && first[1] = '\0'
+            return: 0
+        result :int Case\closure(folder first library kernelw)
         return: result

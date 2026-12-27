@@ -3,20 +3,29 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<ctype.h>"
 include: "<unistd.h>"
-# THE CLOSURE OF A CASE (helper, 26 December 2026): tools/lmx_dev/case_closure.py written in LMX, the module of tools/lm3/case/prepare.lm2.
-# Case\closure(folder first library) prints the names that the case takes, sorted by strcmp, one a line, and returns 0. The rules, in case_closure.py's order:
+# THE CLOSURE OF A CASE (helper, 26 December 2026): the former tools/lmx_dev/case_closure.py (retired 26 December 2026), written in LMX, the module of tools/lm3/case/prepare.lm2.
+# Case\closure(folder first library kernel) prints the names that the case takes, sorted by strcmp, one a line, and returns 0. The rules, in case_closure.py's order
+# (26 December: kernel is the kernel's folder or empty; a name the kernel declares at its root is never taken from the folder; the kernel's files are never taken):
 # text mode (CRLF and a lone CR are LF); a line whose first non-blank character is # is dropped (blanks here: space and tab); the kept lines are joined by LF;
 # a string literal on one line becomes "" (one match at a time; a backslash escapes the byte after it); a head is a line of spaces, a name, a colon and blanks;
 # a module is a head with an upper-case first letter whose heads above are all modifiers (const context required immutable independent uninit), the other
 # heads are inner; a name is an identifier not preceded by an identifier character and directly followed by a backslash; the closure starts at the first
 # file, pops a stack LIFO, and takes the owner (the first file) of each module the current file names, when the module is no inner head of the current file
 # and no taken file defines it, in the order of the modules' first definitions.
+# A CLASH (26 December, opus): a module that two or more files of the folder declare at their root is not taken by name order. The first line of the
+# case's first file names the file it takes, as `# with: FILE;` (FILE declares the module). No such line, or two declarers named, is a refusal by
+# words on standard error (exit 2) naming the declaring files; the closure is not printed then. Only a clash the closure needs is refused.
+# WHEN A FILE IS TAKEN (26 December, the review): every root name it declares is checked first. A kernel name is refused by words (a kernel name is never taken
+# from the folder); a clash name is accepted only if the first line names that file, and two taken files never declare the same clash name (refused by words).
+# A NAME AFTER A DOT (26 December, opus): `pkg.Name\` is the member Name of the package pkg, which the case's packages bring; the folder takes nothing for it.
+# A name the case declares itself, as a field (`Name :@ (`, `Name :type`) or a root head, is not a use of another file (the field rule above).
 # All text of the case is kept in one buffer (bytes_all); names and heads are offsets into it, so no array of pointers is used.
 # The folder's files come first (sorted by strcmp), then the library's as ../name (sorted), as case_closure.py's dictionary order.
 Case:
     folder :@char
     first :@char
     library :@char
+    kernel :@char
     return: int
     closure:
         one :size_t 1U
@@ -53,7 +62,22 @@ Case:
         stind :@size_t c.calloc(stcap 8U)
         stmod :@size_t c.calloc(stcap 8U)
         path :[8192]char
-        if: keys = 0 || bytes_all = 0 || htab = 0 || rword = 0
+        # 26 December (opus): declcnt counts the folder's and the library's files that declare a word at the root (distinct files), kernword is 1 where a
+        # kernel file of the kernel folder declares it (the kernel has the name: no other file is taken for it); withbuf and wkey hold the first line's
+        # `with: FILE;` list (folder files), msgb is the words of a refusal
+        declast :@size_t c.calloc(wcap 8U)
+        declcnt :@size_t c.calloc(wcap 8U)
+        kernword :@size_t c.calloc(wcap 8U)
+        clashcnt :@size_t c.calloc(wcap 8U)
+        withbuf :@char c.malloc(4096U)
+        wkey :@size_t c.calloc(64U 8U)
+        msgb :@char c.malloc(8192U)
+        nwith :size_t zero
+        wbl :size_t zero
+        fkey :size_t maxfiles
+        kstart :size_t maxfiles
+        if: keys = 0 || bytes_all = 0 || htab = 0 || rword = 0 || declast = 0 || declcnt = 0 || kernword = 0 || clashcnt = 0 || withbuf = 0 || wkey = 0 || msgb = 0
+            c.fprintf(c.stderr "case: no memory for the names, the text or the tables of the case\n")
             return: 2
         # the names: the folder's *.lm2 as they are, then the library's as ../name; each group is sorted by strcmp (insertion sort)
         nkeys :size_t zero
@@ -103,6 +127,27 @@ Case:
                     sc := sc - one
                 keyoff[sc] := holdb
                 sb := sb + one
+        # the kernel folder's *.lm2 come last as kernel/name (26 December): they are never taken; they only declare the names the kernel has
+        kstart := nkeys
+        if: kernel[0] != '\0'
+            kdir :@ sys.platform\path\open_directory(kernel)
+            if: kdir != 0
+                km :@char sys.platform\directory_to_ref_char\next_name(kdir)
+                while: km != 0
+                    kl :size_t c.strlen(km)
+                    if: kl >= 4U && km[kl - 4U] = '.' && km[kl - 3U] = 'l' && km[kl - 2U] = 'm' && km[kl - 1U] = '2' && nkeys < maxfiles && kbl + kl + 8U < keycap
+                        c.snprintf(keys + kbl keycap - kbl "kernel/%s" km)
+                        keyoff[nkeys] := kbl
+                        kbl := kbl + kl + 8U
+                        nkeys := nkeys + one
+                    km := sys.platform\directory_to_ref_char\next_name(kdir)
+                sys.platform\directory\close(kdir)
+        fkey := maxfiles
+        fxk :size_t zero
+        while: fxk < nkeys
+            if: c.strcmp(keys + keyoff[fxk] first) = 0
+                fkey := fxk
+            fxk := fxk + one
         if: nkeys = zero
             c.printf("%s\n" first)
             return: 0
@@ -113,11 +158,65 @@ Case:
             if: k < nfold
                 c.snprintf(@path[0] 8192U "%s/%s" folder (keys + keyoff[k]))
             else:
-                c.snprintf(@path[0] 8192U "%s/%s" library (keys + keyoff[k] + 3U))
+                if: k < kstart
+                    c.snprintf(@path[0] 8192U "%s/%s" library (keys + keyoff[k] + 3U))
+                else:
+                    c.snprintf(@path[0] 8192U "%s/%s" kernel (keys + keyoff[k] + 7U))
             rc :size_t zero
             raw :@char sys.platform\path_out_count\read(@path[0] @rc)
             if: raw = 0
                 rc := zero
+            # the first line of the case's first file may name the files it takes for a clash: `# with: FILE;` (26 December, opus). Each FILE is a
+            # file of the folder; one that is not is a refusal by words. A name is written once.
+            if: k = fkey && raw != 0
+                wpx :size_t zero
+                while: wpx < rc && (raw[wpx] = ' ' || raw[wpx] = '\t')
+                    wpx := wpx + one
+                if: wpx < rc && raw[wpx] = '#'
+                    wpx := wpx + one
+                    while: wpx < rc && (raw[wpx] = ' ' || raw[wpx] = '\t')
+                        wpx := wpx + one
+                    if: wpx + 5U <= rc && c.memcmp(raw + wpx "with:" 5U) = 0
+                        wpx := wpx + 5U
+                        wendx :size_t wpx
+                        while: wendx < rc && raw[wendx] != '\n' && raw[wendx] != '\r'
+                            wendx := wendx + one
+                        while: wpx < wendx
+                            while: wpx < wendx && (raw[wpx] = ' ' || raw[wpx] = '\t' || raw[wpx] = ';')
+                                wpx := wpx + one
+                            if: wpx < wendx
+                                tsx :size_t wpx
+                                while: wpx < wendx && raw[wpx] != ';' && raw[wpx] != ' ' && raw[wpx] != '\t'
+                                    wpx := wpx + one
+                                tlx :size_t wpx - tsx
+                                if: wbl + tlx + one > 4096U
+                                    c.fprintf(c.stderr "case: the with: list of the first line is too long\n")
+                                    return: 2
+                                c.memcpy(withbuf + wbl raw + tsx tlx)
+                                withbuf[wbl + tlx] := '\0'
+                                wfx :size_t nkeys
+                                kfx :size_t zero
+                                while: kfx < kstart
+                                    if: wfx = nkeys && c.strcmp(keys + keyoff[kfx] withbuf + wbl) = 0
+                                        wfx := kfx
+                                    kfx := kfx + one
+                                if: wfx = nkeys
+                                    c.fprintf(c.stderr "case: the with: list of the first line names %s, which is not a file of the folder or the library\n" (withbuf + wbl))
+                                    return: 2
+                                dupx :size_t zero
+                                dix :size_t zero
+                                while: dix < nwith
+                                    if: wkey[dix] = wfx
+                                        dupx := one
+                                    dix := dix + one
+                                # a repeat is not stored, so it counts toward no limit: the count of names is checked for the stored ones only (26 December, review)
+                                if: dupx = zero
+                                    if: nwith >= 64U
+                                        c.fprintf(c.stderr "case: the with: list of the first line names more than 64 files\n")
+                                        return: 2
+                                    wkey[nwith] := wfx
+                                    nwith := nwith + one
+                                    wbl := wbl + tlx + one
             if: alen + rc + two > codecap
                 c.puts("case: the text is too large")
                 return: 2
@@ -259,6 +358,12 @@ Case:
                             defw[ndefs] := w
                             defown[ndefs] := k
                             ndefs := ndefs + one
+                        if: k >= kstart
+                            kernword[w] := one
+                        else:
+                            if: declast[w] != k + one
+                                declast[w] := k + one
+                                declcnt[w] := declcnt[w] + one
                         rword[nrec] := w
                         rown[nrec] := one
                         nrec := nrec + one
@@ -269,6 +374,47 @@ Case:
                     stind[sp] := ind
                     stmod[sp] := mod
                     sp := sp + one
+                # a FIELD this file declares (`Name :type`, at any depth, an upper-case name: the name a module would have) is a name of the file
+                # as an inner group is (opus, 26 December): a reference to it takes no neighbour's file. It is recorded as an inner name (rown 0)
+                if: ok2 != one && ws < le2 && bytes_all[ws] >= 'A' && bytes_all[ws] <= 'Z' && we < le2
+                    fcp :size_t we
+                    while: fcp < le2 && (bytes_all[fcp] = ' ' || bytes_all[fcp] = '\t')
+                        fcp := fcp + one
+                    ftp :size_t fcp + one
+                    while: ftp < le2 && (bytes_all[ftp] = ' ' || bytes_all[ftp] = '\t')
+                        ftp := ftp + one
+                    if: fcp < le2 && bytes_all[fcp] = ':' && ftp < le2
+                        if: nwords >= wcap || nrec >= reccap
+                            c.puts("case: too many heads")
+                            return: 2
+                        fwl :size_t we - ws
+                        fhsh :size_t zero
+                        fhi :size_t zero
+                        while: fhi < fwl
+                            fhsh := fhsh * 31U + (cast: (size_t) bytes_all[ws + fhi])
+                            fhi := fhi + one
+                        fslot :size_t fhsh & (htcap - one)
+                        ffound :size_t zero
+                        fprobe :size_t one
+                        while: fprobe = one
+                            if: htab[fslot] = zero
+                                fprobe := zero
+                            else:
+                                fcand :size_t htab[fslot] - one
+                                if: wlen[fcand] = fwl && c.memcmp(bytes_all + wpos[fcand] bytes_all + ws fwl) = 0
+                                    ffound := fcand + one
+                                    fprobe := zero
+                                else:
+                                    fslot := (fslot + one) & (htcap - one)
+                        if: ffound = zero
+                            wpos[nwords] := ws
+                            wlen[nwords] := fwl
+                            htab[fslot] := nwords + one
+                            nwords := nwords + one
+                            ffound := nwords
+                        rword[nrec] := ffound - one
+                        rown[nrec] := zero
+                        nrec := nrec + one
                 if: le2 >= fe
                     more2 := zero
                 else:
@@ -296,6 +442,9 @@ Case:
         while: r < rend[fk]
             if: rown[r] = one
                 seenw[rword[r]] := one
+                # the first file's clash names are counted too: a second taken file that declares one is refused (26 December, review)
+                if: declcnt[rword[r]] >= two
+                    clashcnt[rword[r]] := clashcnt[rword[r]] + one
             r := r + one
         cur :size_t zero
         cs :size_t zero
@@ -315,7 +464,7 @@ Case:
             ce := cs + codelen[cur]
             q := cs
             while: q < ce
-                if: ((bytes_all[q] >= 'A' && bytes_all[q] <= 'Z') || (bytes_all[q] >= 'a' && bytes_all[q] <= 'z') || bytes_all[q] = '_') && (q = cs || !((bytes_all[q - one] >= 'A' && bytes_all[q - one] <= 'Z') || (bytes_all[q - one] >= 'a' && bytes_all[q - one] <= 'z') || (bytes_all[q - one] >= '0' && bytes_all[q - one] <= '9') || bytes_all[q - one] = '_'))
+                if: ((bytes_all[q] >= 'A' && bytes_all[q] <= 'Z') || (bytes_all[q] >= 'a' && bytes_all[q] <= 'z') || bytes_all[q] = '_') && (q = cs || !((bytes_all[q - one] >= 'A' && bytes_all[q - one] <= 'Z') || (bytes_all[q - one] >= 'a' && bytes_all[q - one] <= 'z') || (bytes_all[q - one] >= '0' && bytes_all[q - one] <= '9') || bytes_all[q - one] = '_')) && (q = cs || bytes_all[q - one] != '.')
                     e2 := q
                     while: e2 < ce && ((bytes_all[e2] >= 'A' && bytes_all[e2] <= 'Z') || (bytes_all[e2] >= 'a' && bytes_all[e2] <= 'z') || (bytes_all[e2] >= '0' && bytes_all[e2] <= '9') || bytes_all[e2] = '_')
                         e2 := e2 + one
@@ -344,9 +493,71 @@ Case:
             d := zero
             while: d < ndefs
                 dw :size_t defw[d]
-                if: namest[dw] = cur + one && innerst[dw] != cur + one && seenw[dw] = zero
+                if: namest[dw] = cur + one && innerst[dw] != cur + one && seenw[dw] = zero && kernword[dw] = zero
                     dk :size_t defown[d]
+                    if: declcnt[dw] >= two
+                        # a name two or more files of the folder declare at the root is not taken by name order (26 December, opus): the first line
+                        # of the case names the one it takes (`# with: FILE;`, FILE declares it); none or two is a refusal by words, and nothing is printed
+                        dk := maxfiles
+                        ncw :size_t zero
+                        wi :size_t zero
+                        while: wi < nwith
+                            wf :size_t wkey[wi]
+                            rr :size_t rbeg[wf]
+                            hitw :size_t zero
+                            while: rr < rend[wf]
+                                if: rword[rr] = dw && rown[rr] = one
+                                    hitw := one
+                                rr := rr + one
+                            if: hitw = one
+                                dk := wf
+                                ncw := ncw + one
+                            wi := wi + one
+                        if: ncw != one
+                            msgb[0] := '\0'
+                            mk :size_t zero
+                            while: mk < nkeys
+                                mr :size_t rbeg[mk]
+                                mh :size_t zero
+                                while: mr < rend[mk]
+                                    if: rword[mr] = dw && rown[mr] = one
+                                        mh := one
+                                    mr := mr + one
+                                if: mh = one && c.strlen(msgb) < 7000U
+                                    c.strcat(msgb keys + keyoff[mk])
+                                    c.strcat(msgb " ")
+                                mk := mk + one
+                            if: ncw = zero
+                                c.fprintf(c.stderr "case: the name %.*s is declared at the root by the files %s, and the first line of the case names none of them: write # with: FILE; there, FILE one of them\n" (cast: (int) wlen[dw]) (bytes_all + wpos[dw]) msgb)
+                            else:
+                                c.fprintf(c.stderr "case: the name %.*s is declared at the root by the files %s, and the first line of the case names more than one of them: name one\n" (cast: (int) wlen[dw]) (bytes_all + wpos[dw]) msgb)
+                            return: 2
                     if: seen[dk] = zero
+                        # 26 December (review of the clash rule): before a file is taken, each root name it declares is checked. A kernel name is never
+                        # taken from the folder: a file that declares one is a refusal by words. A clash name is taken only from a file the first line names,
+                        # and two taken files never declare the same clash name. The first line's with-list is the one choice the case makes.
+                        named :size_t zero
+                        ni :size_t zero
+                        while: ni < nwith
+                            if: wkey[ni] = dk
+                                named := one
+                            ni := ni + one
+                        r := rbeg[dk]
+                        while: r < rend[dk]
+                            if: rown[r] = one
+                                tw :size_t rword[r]
+                                if: kernword[tw] = one
+                                    c.fprintf(c.stderr "case: the file %s declares the name %.*s at its root, and the kernel declares it too: a kernel name is never taken from the folder\n" (keys + keyoff[dk]) (cast: (int) wlen[tw]) (bytes_all + wpos[tw]))
+                                    return: 2
+                                if: declcnt[tw] >= two
+                                    if: named = zero
+                                        c.fprintf(c.stderr "case: the file %s declares the name %.*s at its root with other files, and the first line of the case does not name it: write # with: %s; there\n" (keys + keyoff[dk]) (cast: (int) wlen[tw]) (bytes_all + wpos[tw]) (keys + keyoff[dk]))
+                                        return: 2
+                                    clashcnt[tw] := clashcnt[tw] + one
+                                    if: clashcnt[tw] >= two
+                                        c.fprintf(c.stderr "case: two files the case takes declare the name %.*s at its root: the first line of the case names one of them only\n" (cast: (int) wlen[tw]) (bytes_all + wpos[tw]))
+                                        return: 2
+                            r := r + one
                         seen[dk] := one
                         outl[nout] := dk
                         nout := nout + one

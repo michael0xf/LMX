@@ -1,0 +1,18 @@
+EkSet:
+    target :@
+    given :@
+    return: int
+    at:
+        target[0] := given
+        return: 0
+    none:
+        target[0] := 0
+        return: 0
+Ek4:
+    return: int
+    run:
+        y :int 9
+        a :[]@ [@y @y]
+        EkSet\none(@a 0)
+        return: (cast: (int) (a[0] = 0)) + 5
+end: Ek4

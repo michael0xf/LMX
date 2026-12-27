@@ -3868,6 +3868,19 @@ SljitUnit:
                 thunk_count := ((cast: (@size_t) c.lm_program_thunk_count))@
             graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
             return: Calls\row_thunks_count_actuals_result_failure_graph\call((cast: (@KernelNativeRow) row) thunks thunk_count actuals result failure (cast: (@) graph))
+        # the same call where the first actual is the graph: the thunk takes it beside the values
+        called_graph:
+            of_row :@c.lm_native_row (cast: (@c.lm_native_row) row)
+            kernel :@c.lm_native_row (cast: (@c.lm_native_row) c.lm_native_rows)
+            kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+            thunks :@@ (cast: (@@) c.lm_native_thunks)
+            thunk_count :size_t ((cast: (@size_t) c.lm_native_thunk_count))@
+            if: of_row < kernel || of_row >= kernel + kernel_count
+                thunks := (cast: (@@) c.lm_program_thunks)
+                thunk_count := ((cast: (@size_t) c.lm_program_thunk_count))@
+            values :@@ actuals
+            graph :@KernelLmx ((cast: (@@KernelLmx) values[0]))@
+            return: Calls\row_thunks_count_actuals_result_failure_graph\call((cast: (@KernelNativeRow) row) thunks thunk_count (values + 1) result failure (cast: (@) graph))
     ---
     # the linker of the unit (SljitEmit\link): a call of a method of the graph. -1 where the frame is no such call, 0 written, 15 not written
     call:
@@ -3979,7 +3992,18 @@ SljitUnit:
             Memory\address\free(word)
             if: row = 0
                 return: SljitRefusal\reason\told(s n "a call of a compiled method that has no row")
-            if: row\takes != 0U
+            # whether the prototype states the graph first, the hidden first formal of a method that takes it in the unit's walk
+            graphed :int 0
+            stated_cells :@@ (cast: (@@) declared\storage)
+            k_stated :size_t 0U
+            while: k_stated < length(declared)
+                if: SljitEmit\cell_of\floating(stated_cells + k_stated) != 0
+                    first_name :@KernelLmx Names\arena_slot\lookup(arena stated_cells + k_stated)
+                    if: first_name != 0 && Printer\arena_name_word\equals(arena first_name "lm0_graph") != 0
+                        graphed := 1
+                    break
+                k_stated := k_stated + 1U
+            if: row\takes != 0U && (graphed = 0 || (row\takes & 6U) != 0U)
                 return: SljitRefusal\reason\told(s n "a call of a compiled method that takes an owner")
             base :size_t (cast: (size_t) unit[9])
             need :size_t count * 2U + 2U
@@ -4023,6 +4047,8 @@ SljitUnit:
             c.sljit_get_local_base(s[0], c.SLJIT_R2, 0, answer)
             c.sljit_get_local_base(s[0], c.SLJIT_R3, 0, answer + 8)
             helper :@SljitUnit\Out @(SljitUnit\out\called)
+            if: graphed != 0
+                helper := @(SljitUnit\out\called_graph)
             shape :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_32) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 3) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 4)
             if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) (cast: (@) helper))) != 0
                 return: 16

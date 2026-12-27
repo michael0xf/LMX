@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Check of the expression printer (L1EmitExpr, kernel/l1_emit_expr.lm2) on exact expected texts: the expressions whose text the

@@ -1,0 +1,27 @@
+# the same places take an address that tells its Model, and 0; a local takes an address that tells none, as before
+A:
+    x :int 0
+    y :int 0
+B:
+    x :int 4
+    y :int 7
+Hold:
+    p :@A 0
+Probe:
+    return: int
+    run:
+        raw :@ @B
+        kept :@A raw
+        Hold\p := 0
+        Hold\p := @B
+        ps :[2]@A
+        ps[1] := @B
+        q :@A ps[1]
+        return: kept\x + Hold\p\x + q\x
+Given:
+    return: int
+    pick:
+        return: @A
+        return: @B
+    run:
+        return: 0

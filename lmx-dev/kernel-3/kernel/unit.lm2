@@ -829,14 +829,14 @@ immutable:
                     while: Walk\size_t_to_ref_char\carried(at_module) != 0
                         word_of :@char Walk\size_t_to_ref_char\carried(at_module)
                         at_module := at_module + 1U
-                        held_module :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena root word_of)
+                        held_module :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena state root word_of)
                         if: held_module != 0 && Walk\state_holder_depth_to_int\marked(state held_module 1) != 0
                             return: 1
                     at_module := 0U
                     while: Walk\size_t_to_ref_char_group\carried(at_module) != 0
                         group_of :@char Walk\size_t_to_ref_char_group\carried(at_module)
                         at_module := at_module + 1U
-                        held_group :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena root group_of)
+                        held_group :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena state root group_of)
                         if: held_group != 0 && Walk\state_holder_depth_to_int\marked(state held_group 0) != 0
                             return: 1
                     state\callee := 0
@@ -2044,9 +2044,11 @@ immutable:
                             return: 1
                     # the places of the owners above the group are its hidden formals: `x :@int` for the `x :int 3` of the group x, which the method of a nested group writes through (the walk passes them, hidden)
                     up :@KernelLmx holder\parent
-                    while: up != 0 && up\parent != 0 && up != state\code_root
+                    while: up != 0 && ((up\parent != 0 && up != state\code_root) || (up = state\code_root && Walk\state_node_root_to_int\kernel_cell(state holder) = 0 && Walk\state_root_place_to_size_t\next(state 0U) != (cast: (size_t) -1)))
                         above :@KernelLmx 0
-                        if: Walk\state_node_to_int\os_level(state up) = 0
+                        if: up = state\code_root
+                            above := up
+                        if: up != state\code_root && Walk\state_node_to_int\os_level(state up) = 0
                             above := Unit\state_holder_to_ref_lmx\printed(state up)
                         if: above != 0
                             if: Walk\state_holder_up_text_to_int\hidden(state holder up state\unit 8U) != 0
@@ -2382,6 +2384,22 @@ immutable:
                         if: noted = 0 || arena\free_names = 0 || Collection\arena_set_value\add(arena (cast: (@KernelSet) arena\free_names) (cast: (@) noted)) != 0
                             return: 1
                     n := n + 1U
+                # the recipe's start mode: full holds the kernel's whole graph; compact refuses a program that would need it, at the first of its methods that asks
+                if: arena\start_mode = 1
+                    own := 0
+                if: arena\start_mode = 2 && own = 0
+                    asker :@KernelLmx state\code_root
+                    n := 1U
+                    while: n < count && asker = state\code_root
+                        if: asked[n] != 0 && kernel[n] = 0
+                            asker := (cast: (@KernelLmx) state\reach[n - 1U])
+                        n := n + 1U
+                    refusal :@LowerText LowerOut\to_ref_text\new()
+                    if: refusal = 0 || LowerOut\text_word_to_int\add(refusal "the recipe says start: compact, and here the program asks the graph of the kernel") != 0
+                        return: 1
+                    if: Unit\arena_refused_text_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) refusal asker) != 0
+                        return: 1
+                    LowerOut\text_to_int\release(refusal)
                 arena\own_candidate := own
                 Memory\address\free(asked)
                 Memory\address\free(kernel)

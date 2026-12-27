@@ -1,0 +1,11 @@
+# a declared reference written as a path is not told yet: words, never skipped in silence
+IdxPathOne:
+    inner:
+        n :int 7
+IdxPathGroup:
+    a :int 2
+    c :lmx @(IdxPathOne\inner)
+IdxPath:
+    return: int
+    run:
+        return: (cast: (int) sys.indexof(@(IdxPathOne\inner) @IdxPathGroup))

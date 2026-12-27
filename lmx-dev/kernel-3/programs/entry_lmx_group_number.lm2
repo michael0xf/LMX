@@ -1,0 +1,14 @@
+# the group form asks it too
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElGroupNumber:
+    return: int
+    run:
+        p :@ @ElRec
+        (p[0] p[1]) := (7 @ElNew)
+        return: 1
+end: ElGroupNumber

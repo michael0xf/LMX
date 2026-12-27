@@ -1,0 +1,10 @@
+Tx2:
+    return: int
+    run:
+        n :int 1
+        t :[]char "abc"
+        a :[]@ [@n @n]
+        p :@ @a
+        p[0] := @t
+        return: (cast: (int) (a[0] = @t)) + 6
+end: Tx2

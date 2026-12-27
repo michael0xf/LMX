@@ -1,0 +1,16 @@
+# the same over a Structure seen as an Array: its second field; 3
+Record:
+    first :int 8
+    second :int 3
+Get:
+    source :@
+    int: index
+    return: @
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        p :@int Get\read(@Record 1)
+        return: p@
+end: Probe

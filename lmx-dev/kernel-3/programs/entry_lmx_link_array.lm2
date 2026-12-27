@@ -1,0 +1,15 @@
+# the address of a declared Array through `:lmx`: stored
+ElRec:
+    head :int 4
+    Inner:
+        x :int 5
+ElNew:
+    x :int 8
+ElLinkArray:
+    return: int
+    run:
+        t :[]char "abc"
+        p :lmx @ElRec
+        p[1] := @t
+        return: (cast: (int) (p[1] = @t)) + 6
+end: ElLinkArray

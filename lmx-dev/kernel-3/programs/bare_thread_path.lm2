@@ -1,7 +1,5 @@
-# 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
-# a form is not written yet: path_level status in BareThreadPath\run (exit 15). The question below is NOT reached: whether the bare path to a kernel
-# group (Thread is a TYPE; the group is reached by the dot) is refused stays open. No book phrase was found for it. OBSTRUCTED; exit 15 kept.
-# slice 4: `Thread` is a TYPE the language gives a program; the kernel's group of methods is reached by the dot, never by the bare path
+# a program reads a constant of the kernel's `Thread` by the backslash path: the value of `Thread\status\ok` is 0
+# (up to 225 the preparation of the case took tests/dot_own_thread.lm2, whose own `Thread` answered instead: exit 15)
 BareThreadPath:
     return: int
     run:

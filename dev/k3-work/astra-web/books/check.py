@@ -51,7 +51,8 @@ PACKAGES = {f'{pair}{suffix}.lm2': 'number'
 
 
 def prepare_packages(folder, packages):
-    env = dict(os.environ, LMX_CASE_WAY='short', LMX_CASE_PACKAGES=packages)
+    # the preparation program of this check is built by the tool under check (prepare_program.sh, LMX_PREPARE_TOOL), not by the shared tool (26 December)
+    env = dict(os.environ, LMX_CASE_WAY='short', LMX_CASE_PACKAGES=packages, LMX_PREPARE_TOOL=str(TOOL))
     env.setdefault('LMX_LIBRARIES', str(Path('third_party/lmx_c99_compact/vendor').resolve()))
     # prepare_case.sh copies the package modules and resolves their C rows.
     return sp.check_output([

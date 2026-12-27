@@ -7,8 +7,10 @@
     line. A line at that depth of another shape (a hyphen, a trailing comment) is not skipped: the preparation stops with its words.
     Before the fix a name with a digit, an underscore or a capital was skipped silently.
 
-The tests run under Git Bash, as test_packages.py does. A python3 is needed only for a case file of a test folder (the closure of its
-modules, case_closure.py): a shim named python3 runs the Python of this test run.
+The preparation is one file, prepare_case.sh (26 December): a case of a test folder is prepared by the preparation program, which is a
+product of the kernel tool and runs where that tool runs. LMX_PREPARE names it (tools/lmx_dev/prepare_program.sh builds or keeps it); without
+it every test is skipped with that reason. The closure of a case is the program's own: case_closure.py is retired, and its kept list is judged
+by tools/lm3/case/judge_closures.sh. Run under WSL with LMX_PREPARE set; under Git Bash on Windows a Linux program cannot run.
 """
 import os
 import pathlib
@@ -19,17 +21,7 @@ import tempfile
 import unittest
 
 TOOLS = pathlib.Path(__file__).resolve().parent.parent
-PY = sys.executable.replace('\\', '/')
-
-
-def repo_closure_script():
-    """case_closure.py of the checkout: the folder tools/lmx_dev of the nearest parent folder that holds it (the tools of this folder
-    do not carry it; the preparation takes it beside itself)."""
-    for folder in pathlib.Path(__file__).resolve().parents:
-        candidate = folder / 'tools' / 'lmx_dev' / 'case_closure.py'
-        if candidate.is_file():
-            return candidate
-    return None
+PROGRAM = os.environ.get('LMX_PREPARE', '')
 
 
 def repo_kernel_recipe():
@@ -61,11 +53,17 @@ def find_git_bash():
 BASH = find_git_bash()
 GIT_TOOLS = git_usr_bin(BASH) if BASH else ''
 SH = os.path.join(GIT_TOOLS, 'sh.exe') if GIT_TOOLS and os.path.isfile(os.path.join(GIT_TOOLS, 'sh.exe')) else None
+if os.name != 'nt':
+    # under WSL the program is a Linux product and the shell is the system's sh
+    SH = shutil.which('sh')
+    GIT_TOOLS = ''
 
 
 def setUpModule():
-    if not (BASH and SH and GIT_TOOLS):
-        raise unittest.SkipTest('Git Bash (bash and sh with usr/bin beside them) is not on PATH')
+    if not PROGRAM or not os.path.isfile(PROGRAM):
+        raise unittest.SkipTest('LMX_PREPARE names no preparation program (build or keep it: tools/lmx_dev/prepare_program.sh)')
+    if not SH:
+        raise unittest.SkipTest('no sh: run under WSL, or under Git Bash on Windows (bash and sh with usr/bin beside them)')
 
 
 def fwd(path):
@@ -92,29 +90,26 @@ class Preparation(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = pathlib.Path(self.temp.name)
-        self.shim = self.root / 'shim'
-        self.shim.mkdir()
-        (self.shim / 'python3').write_text('#!/bin/sh\nexec "%s" "$@"\n' % PY, encoding='utf-8', newline='\n')
         self.kernel = self.root / 'lmx-dev' / 'kernel-3'
         (self.kernel / 'kernel').mkdir(parents=True)
         (self.kernel / 'kernel' / 'dummy.lm2').write_text('Dummy:\n', encoding='utf-8', newline='\n')
         self.sources = self.root / 'case' / 'sources'
-        # the tools the preparation takes beside itself: this folder's prepare_case.sh and packages.sh, and the checkout's case_closure.py
+        # the tools the preparation takes beside itself: this folder's prepare_case.sh and packages.sh (the program comes by LMX_PREPARE)
         self.tools = self.root / 'tools'
         self.tools.mkdir()
         for name in ('prepare_case.sh', 'packages.sh'):
             shutil.copy(TOOLS / name, self.tools / name)
-        closure = repo_closure_script()
-        self.assertIsNotNone(closure, 'case_closure.py of the checkout is not found beside this test')
-        shutil.copy(closure, self.tools / 'case_closure.py')
 
     def prepare(self, case_file, entry, recipe=None):
         if recipe is not None:
             (self.kernel / 'recipe.lm2').write_text(recipe, encoding='utf-8', newline='\n')
         env = dict(os.environ)
-        env['PATH'] = os.pathsep.join([fwd(self.shim), GIT_TOOLS, env.get('PATH', '')])
+        env['LMX_PREPARE'] = fwd(PROGRAM)
         env['LMX_DEV_TOOLS'] = fwd(self.tools)
         env.pop('LMX_CASE_PACKAGES', None)
+        env.pop('LMX_CASE_CLOSURE', None)
+        if GIT_TOOLS:
+            env['PATH'] = os.pathsep.join([GIT_TOOLS, env.get('PATH', '')])
         return subprocess.run([SH, fwd(self.tools / 'prepare_case.sh'), fwd(self.kernel), fwd(self.sources), fwd(case_file), entry],
                               env=env, capture_output=True, text=True, timeout=600)
 
@@ -189,6 +184,21 @@ class CheckoutKernelRecipe(Preparation):
         for i in names:
             self.assertEqual(lines[i + 1], '            sources: "x.c"', 'the sources line right after ' + lines[i].strip())
         self.assertEqual(sum(1 for line in lines if line.strip().startswith('sources:')), len(names))
+
+
+class PathsWithSpaces(Preparation):
+    """The program reads each input line whole (26 December): a folder whose path holds a space is one field, not two."""
+
+    def test_a_case_folder_with_a_space_is_one_field_of_the_program_input(self):
+        folder = self.kernel / 'my tests'
+        folder.mkdir()
+        case = folder / 'case.lm2'
+        case.write_text('Watchdog:\n', encoding='utf-8', newline='\n')
+        result = self.prepare(case, 'Watchdog\\run', recipe=KERNEL_RECIPE_TARGETS)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        program = (self.sources / 'program.lm2').read_text(encoding='utf-8')
+        self.assertEqual(program, 'Watchdog\\run()\n', 'the root line of the entry')
+        self.assertTrue((self.sources / 'test' / 'case.lm2').is_file(), 'the case file is taken from the folder with a space')
 
 
 if __name__ == '__main__':

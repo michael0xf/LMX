@@ -461,6 +461,51 @@ immutable:
                 c.fputs(spelled c.stderr)
                 Platform\text\abort("\n")
                 return: 0
+            # the same under a `cast:` to a number, a machine cast and no admission: the value is read in its own TYPE and converted as C does, and no table is asked (WALK-NOTES section 65)
+            valued_cast:
+                if: kept_type@ != 0 && slot_of@ != 0 && (cast: (@) Records\value\type_of((cast: (@byte) slot_of@))) = kept_type@
+                    return: slot_of@
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                into :@KernelLmx Types\arena_spelled_description\get(arena spelled)
+                from :@KernelLmx 0
+                if: slot_of@ != 0
+                    from := Records\value\type_of((cast: (@byte) slot_of@))
+                if: from != 0 && from = into
+                    kept_type@ := (cast: (@) from)
+                    return: slot_of@
+                if: from != 0 && into != 0
+                    if: Names\arena_from_value_into_place\converted(arena from slot_of@ into place) = 0
+                        return: place
+                c.fputs("a cast to a number of a found value that is no number: " c.stderr)
+                c.fwrite(bytes 1U count c.stderr)
+                c.fputs(", the cast to " c.stderr)
+                c.fputs(spelled c.stderr)
+                Platform\text\abort("\n")
+                return: 0
+            # the same under arithmetic whose place states the TYPE: the interpreter computes in the TYPE of the field, so the field is read where that is the stated one, and no route is asked
+            valued_exact:
+                if: kept_type@ != 0 && slot_of@ != 0 && (cast: (@) Records\value\type_of((cast: (@byte) slot_of@))) = kept_type@
+                    return: slot_of@
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                into :@KernelLmx Types\arena_spelled_description\get(arena spelled)
+                from :@KernelLmx 0
+                if: slot_of@ != 0
+                    from := Records\value\type_of((cast: (@byte) slot_of@))
+                if: from != 0 && from = into
+                    kept_type@ := (cast: (@) from)
+                    return: slot_of@
+                c.fputs("arithmetic with a found value is done in its own TYPE, and the place states another; take it into a place of its TYPE first: " c.stderr)
+                c.fwrite(bytes 1U count c.stderr)
+                c.fputs(", of " c.stderr)
+                from_name :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena from)
+                if: from_name != 0
+                    c.fwrite((cast: (@char) from_name\storage) 1U length(from_name) c.stderr)
+                else:
+                    c.fputs("a TYPE of the program" c.stderr)
+                c.fputs(", the place " c.stderr)
+                c.fputs(spelled c.stderr)
+                Platform\text\abort("\n")
+                return: 0
         ---
         # A FIELD FOUND BY NAME BESIDE A LITERAL: the literal takes the TYPE of the field, and the comparison gives an int (LMX_semantics 9.1.4). sign: 0 `=`, 1 `!=`, 2 `<`, 3 `>`, 4 `<=`, 5 `>=`;
         # the literal is given as an integer and as a floating number, written_real 1 where it is written as the second

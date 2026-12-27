@@ -50,6 +50,12 @@ BASH = find_git_bash()
 GIT_TOOLS = git_usr_bin(BASH) if BASH else ''
 SH = os.path.join(GIT_TOOLS, 'sh.exe') if GIT_TOOLS and os.path.isfile(os.path.join(GIT_TOOLS, 'sh.exe')) else None
 # Git Bash keeps sed, tr, grep, awk and cp in usr/bin; that folder leads the PATH of every run
+if os.name != 'nt' and os.environ.get('LMX_PREPARE'):
+    # under WSL the preparation program is a Linux product (26 December): the same tests run with the system's bash and sh, which carry
+    # sed, tr, grep, awk and cp themselves; without LMX_PREPARE the module is skipped as before
+    BASH = shutil.which('bash')
+    GIT_TOOLS = ''
+    SH = shutil.which('sh')
 
 # packages_apply on a set of flags: the values before the call are kept, the rows of the file are added
 APPLY_SCRIPT = ("CFLAGS='-O2 -DOLD'; LIBS='-lm'; LMX_CSOURCES='kernel.c'; "
@@ -58,9 +64,10 @@ APPLY_SCRIPT = ("CFLAGS='-O2 -DOLD'; LIBS='-lm'; LMX_CSOURCES='kernel.c'; "
 
 
 def setUpModule():
-    # the tests run only under Git Bash: when bash has no usr/bin beside it (the WSL launcher, say), nothing is run
-    if not (BASH and SH and os.path.isdir(GIT_TOOLS)):
-        raise unittest.SkipTest('Git Bash (bash and sh with usr/bin beside them) is not on PATH')
+    # the tests run only under Git Bash: when bash has no usr/bin beside it (the WSL launcher, say), nothing is run; under WSL with LMX_PREPARE
+    # the system's bash and sh are the ones above (26 December), and GIT_TOOLS is empty there
+    if not (BASH and SH) or (os.name == 'nt' and not os.path.isdir(GIT_TOOLS)):
+        raise unittest.SkipTest('Git Bash (bash and sh with usr/bin beside them) is not on PATH; under WSL set LMX_PREPARE')
 
 
 def fwd(path):
@@ -339,6 +346,10 @@ class PrepareCaseWithPackages(unittest.TestCase):
     """prepare_case.sh with the packages of a case (LMX_CASE_PACKAGES): the rows, the modules and the recipe."""
 
     def setUp(self):
+        # the rows of a case's packages are written by the preparation program now (26 December): the test needs it, and a program is
+        # built only under WSL (tools/lmx_dev/prepare_program.sh), so without LMX_PREPARE this class is skipped, not failed
+        if not os.environ.get('LMX_PREPARE'):
+            self.skipTest('LMX_PREPARE names no preparation program (build or keep it with tools/lmx_dev/prepare_program.sh, under WSL)')
         self.root = tempfile.mkdtemp(prefix='prepare-case-test-')
         self.kernel3 = os.path.join(self.root, 'kernel-3')
         self.kernel = os.path.join(self.kernel3, 'kernel')

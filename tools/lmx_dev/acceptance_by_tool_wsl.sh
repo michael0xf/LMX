@@ -18,14 +18,17 @@
 #        Without cases: every line of the table. --jobs N runs N cases at once (default 8; one tool run holds about 200 MiB, and none starts while less than 1200 MiB are free).
 #        --env-launch: the tool is a generation 1 (built by the Python bootstrap), which takes the four launch values from LMX_TOOL_* and not from its arguments.
 # Output: one line for each case — `case | PASS`, `case | FAIL exit N, expected M`, `case | TCC <first line>`, `case | REFUSED <first line the tool said>`,
+# `case | PREPARE <first line of the preparation's own refusal>` (26 December: a refusal of the preparation is never the translator's REFUSED),
 #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
 #        output of the case).
 #        LMX_KEEP=0 in the environment: a green case keeps its verdict, its outputs and one line of its class (product/lmx.c holds only the line that says
 #        kernel_end — a whole start — or nothing, a start by its own text); its product, sources and built files go as soon as it is judged. A red case
 #        keeps everything. For a table whose folder is only read for its sum (a whole table kept in full is some 8 GB).
 # Exit: 0 where every case that can run PASSED (N/A cases are counted apart); 1 otherwise; 2 a wrong call.
-# PREPARE (26 December, Opus): the cases are prepared by the prepare program of tools/lm3/case, built once per table by this tool (TinyCC).
-#        LMX_CASE_PREPARE=old keeps prepare_case.sh, and so does a table whose build fails. The first line of results.tsv says which way it was.
+# PREPARE (26 December, Opus): the cases are prepared by the prepare program of tools/lm3/case, built once per table by this tool (TinyCC), kept by
+#        tools/lmx_dev/prepare_program.sh. A table whose build fails gives way to the shared tool, then to the seed's tool; there is no other way of
+#        preparing a case (the former prepare_case.sh with case_closure.py is merged into prepare_case.sh, and case_closure.py is retired).
+#        The first line of results.tsv says which tool built the program.
 # the count of the jobs below (jobs -rp) is bash's: under sh it is always 0, and every case of the table would start at once (23 December: it took the whole machine down)
 [ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 set -u
@@ -93,32 +96,24 @@ export PREPARE
 export TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 export TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
-# THE PREPARE PROGRAM OF THE TABLE (26 December, Opus): tools/lm3/case is built ONCE per table by this tool (the tool translates the program's
-# text; TinyCC compiles it: build.sh in program mode with CC=tcc), and every case is prepared by it through prepare_case_new.sh. The old way,
-# prepare_case.sh with case_closure.py, stays for a table whose build fails and for LMX_CASE_PREPARE=old. A refusal of a case is the old way's
-# words and code in both. The head of results.tsv says which way prepared the table.
-PREP=old
-PREP_NEW=${LMX_PREPARE_SRC:-$HERE/../lm3/case}/prepare_case_new.sh
+# THE PREPARE PROGRAM OF THE TABLE (26 December, Opus; the one way, 26 December): tools/lm3/case is built ONCE per table by the table's tool
+# (tools/lmx_dev/prepare_program.sh: build.sh in program mode with CC=tcc; kept by key). A tool that cannot build it gives way to the shared tool, then
+# to the seed's tool; the note says which one built it, and that is the first line of results.tsv. Every case is prepared by prepare_case.sh with
+# LMX_PREPARE set to this program: a refusal of a case is the program's own words and code.
+PREP=program
 PREP_PROG=$OUT/prepare/prepare-program
-PREP_NOTE="old prepare_case.sh (LMX_CASE_PREPARE=old)"
-if [ "${LMX_CASE_PREPARE:-}" != old ]; then
-    PREP_NOTE="old prepare_case.sh (no prepare program beside tools/lmx_dev: $PREP_NEW)"
-    if [ -f "$PREP_NEW" ] && [ -f "${PREP_NEW%/*}/prepare.lm2" ] && [ -f "${PREP_NEW%/*}/../build.sh" ]; then
-        mkdir -p "$OUT/prepare" || exit 2
-        pb0=$(date +%s)
-        LM3_SOURCES="$CHECKOUT" LM3_PROGRAM="${PREP_NEW%/*}/prepare.lm2" LM3_ENTRY='Prepare\run' CC=tcc TCC="$TCC" TCC_LIBDIR="$TCC_LIBDIR" \
-            sh "${PREP_NEW%/*}/../build.sh" "$TOOL" "$PREP_PROG" > "$OUT/prepare/build.log" 2>&1
-        pbrc=$?
-        pb1=$(date +%s)
-        if [ "$pbrc" = 0 ] && [ -x "$PREP_PROG" ]; then
-            PREP=program
-            PREP_NOTE="program $(sha256sum "$PREP_PROG" | cut -c1-16) (TinyCC; built from tools/lm3/case by the tool $(sha256sum "$TOOL" | cut -c1-16) in $((pb1 - pb0)) s; the refusals are the old way's)"
-        else
-            PREP_NOTE="old prepare_case.sh (the prepare program did not build, exit $pbrc: $(grep -m1 . "$OUT/prepare/build.log" | cut -c1-120))"
-        fi
-    fi
+mkdir -p "$OUT/prepare" || exit 2
+pb0=$(date +%s)
+PREP_KEPT=$(sh "$HERE/prepare_program.sh" "$TOOL" 2> "$OUT/prepare/prepare-program.note")
+pbrc=$?
+pb1=$(date +%s)
+if [ "$pbrc" != 0 ] || [ -z "$PREP_KEPT" ] || [ ! -x "$PREP_KEPT" ]; then
+    echo "=== prepare: NO PREPARE PROGRAM (exit $pbrc): $(tail -n 1 "$OUT/prepare/prepare-program.note" | cut -c1-200)" >&2
+    exit 2
 fi
-export PREP PREP_NEW PREP_PROG PREP_NOTE
+cp "$PREP_KEPT" "$PREP_PROG" && cp "$PREP_KEPT.lmx" "$PREP_PROG.lmx" || exit 2
+PREP_NOTE="program $(sha256sum "$PREP_PROG" | cut -c1-16) ($(tail -n 1 "$OUT/prepare/prepare-program.note" | cut -c1-200); table $((pb1 - pb0)) s)"
+export PREP PREP_PROG PREP_NOTE
 echo "=== prepare: $PREP_NOTE"
 # the switches and libraries: the lmx.build beside the tool, of the product that built it
 . "$HERE/target_row.sh"
@@ -137,15 +132,11 @@ name="$1"; file="$2"; entry="$3"; expected="$4"
 LMX_CASE_PACKAGES=
 case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;; esac
 export LMX_CASE_PACKAGES
-# the preparation of a case: through the prepare program (prepare_case_new.sh, LMX_PREPARE) or the old way (prepare_case.sh), as the table decided
+# the preparation of a case: prepare_case.sh with LMX_PREPARE set to the table's program (26 December: the one way)
 prep() {
     # the wall time of each preparation goes to prepare.ms beside the case (26 December: the summary sums it by package and other rows)
     p0=$(date +%s%N)
-    if [ "$PREP" = program ]; then
-        env -u LMX_CASE_CLOSURE LMX_PREPARE="$PREP_PROG" LMX_DEV_TOOLS="$HERE" sh "$PREP_NEW" "$@"
-    else
-        sh "$PREPARE" "$@"
-    fi
+    env -u LMX_CASE_CLOSURE LMX_PREPARE="$PREP_PROG" LMX_DEV_TOOLS="$HERE" sh "$PREPARE" "$@"
     p_rc=$?
     echo "$(( ($(date +%s%N) - p0) / 1000000 ))" >> "$OUT/$name/prepare.ms"
     return $p_rc
@@ -180,11 +171,18 @@ by_path=""
 case "$expected" in
     path:*) by_path=1; expected="${expected#path:}" ;;
 esac
-if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
+# a row whose file is not in the checkout is a preparation's input refusal (26 December: the preparation checks the file; the table says PREPARE)
+if [ ! -f "$SOURCES/tests/$file" ]; then result "PREPARE no file tests/$file in the checkout"; exit 0; fi
 # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
 # a case that could not be prepared is told as a red: without its line only the sum of the table would show that it is missing
-not_prepared() { cat "$folder/prepare.err" >&2; result "REFUSED not prepared: $(grep -m1 . "$folder/prepare.err" | cut -c1-200)"; }
+# a refusal of the PREPARATION (26 December, opus): the table says `PREPARE <words>`, the preparation's own first line; never REFUSED, which is the translator's
+not_prepared() { cat "$folder/prepare.err" >&2; words=$(grep -m1 . "$folder/prepare.err" | cut -c1-200); result "PREPARE ${words:-no words from the preparation}"; }
 prep "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
+# a row whose note says `start: full;` or `start: compact;` gives its recipe that start mode
+case "${5:-}" in
+    *"start: full;"*) sed -i 's/^recipe:$/recipe:\n    start: full/' "$folder/sources/recipe.lm2" ;;
+    *"start: compact;"*) sed -i 's/^recipe:$/recipe:\n    start: compact/' "$folder/sources/recipe.lm2" ;;
+esac
 if [ "$ENVLAUNCH" = 1 ]; then
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
 else
@@ -354,6 +352,7 @@ wait
 grep -v '^#' "$OUT/results.tsv" | awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }'
 pass=$(awk -F'\t' '$2 == "PASS"' "$OUT/results.tsv" | wc -l)
 refused=$(awk -F'\t' '$2 ~ /^REFUSED/' "$OUT/results.tsv" | wc -l)
+prepared=$(awk -F'\t' '$2 ~ /^PREPARE/' "$OUT/results.tsv" | wc -l)
 tccfail=$(awk -F'\t' '$2 ~ /^TCC/' "$OUT/results.tsv" | wc -l)
 failed=$(awk -F'\t' '$2 ~ /^FAIL/ && $2 !~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
 own=$(awk -F'\t' '$2 ~ /^FAIL the translator/' "$OUT/results.tsv" | wc -l)
@@ -361,6 +360,8 @@ na=$(awk -F'\t' '$2 ~ /^N\/A/' "$OUT/results.tsv" | wc -l)
 known=$(awk -F'\t' '$2 ~ /^KNOWN RED/' "$OUT/results.tsv" | wc -l)
 echo "--- what the tool refused, every first line once with its count:"
 awk -F'\t' '$2 ~ /^REFUSED/ { sub(/^REFUSED /, "", $2); print $2 }' "$OUT/results.tsv" | sed 's/ in .*//' | sort | uniq -c | sort -rn | head -40
+echo "--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:"
+awk -F'\t' '$2 ~ /^PREPARE/ { sub(/^PREPARE /, "", $2); print $2 }' "$OUT/results.tsv" | sed 's/ in .*//' | sort | uniq -c | sort -rn | head -40
 # the win32 branches: the tool's own C and that of the cases that reach an `os:` branch, compiled and linked, not run
 sh "$HERE/win32_check.sh" "$OUT" "tool=$(dirname "$TOOL")/lmx.c" "callback=$OUT/callback/product/lmx.c" "executor_mail=$OUT/executor_mail/product/lmx.c" \
     "held_bytes=$OUT/held_bytes/product/lmx.c" "deadline_expiry=$OUT/deadline_expiry/product/lmx.c"
@@ -377,7 +378,7 @@ while IFS= read -r prow; do
     esac
 done < "$LIST"
 echo "=== prepare ($PREP): $n_p rows with packages $(awk "BEGIN { printf \"%.1f\", $tot_p / 1000 }") s; $n_o other rows $(awk "BEGIN { printf \"%.1f\", $tot_o / 1000 }") s"
-echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable; the translator's own fault: $own"
+echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $prepared refused by the preparation; $known known red; $na not applicable; the translator's own fault: $own"
 # the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
 numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')
 echo "refusals told by the number alone: $numonly"

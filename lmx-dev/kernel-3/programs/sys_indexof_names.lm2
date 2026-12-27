@@ -1,0 +1,28 @@
+# the name of a declaration is resolved by the kernel's lookup; two Structures of equal content are two; a reference of another TYPE counts too
+IdxNamesOne:
+    n :int 7
+IdxNamesOther:
+    x :int 1
+    c :lmx @IdxNamesOne
+IdxNamesTwo:
+    n :int 7
+IdxNamesTwins:
+    a :lmx @IdxNamesTwo
+    b :lmx @IdxNamesOne
+    c :lmx @IdxNamesTwo
+IdxNamesTypes:
+    a :int 2
+    c :@ @IdxNamesOne
+    d :@IdxNamesOne @IdxNamesOne
+IdxNames:
+    return: int
+    run:
+        if: sys.indexof(@IdxNamesOne @IdxNamesOther) != 1U
+            return: 1
+        if: sys.indexof(@IdxNamesOne @IdxNamesTwins) != 1U
+            return: 2
+        if: sys.indexof(@IdxNamesOne 0 @IdxNamesTypes) != 1U
+            return: 3
+        if: sys.indexof(@IdxNamesOne 1 @IdxNamesTypes) != 2U
+            return: 4
+        return: 0

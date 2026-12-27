@@ -24,7 +24,7 @@ NAME = "kernel-tool"
 PHASES = {"static": "kernel tool translation (the C is not kept)", "translate": "kernel tool C translation"}
 KERNEL3 = "lmx-dev/kernel-3"
 SCRIPT = "tools/lmx_dev/tool_check_wsl.sh"
-SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.py",
+SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/prepare_program.sh",
            "tools/lmx_dev/host.sh")
 SUFFIXES = (".lm2", ".lm3", ".lmx")
 TIMEOUT = 960.0

@@ -1,0 +1,7 @@
+# form F5 row: the book program s2402/02a as it is (dev/k3-work/astra-web/books/s2402/02a.lm2).
+Probe:
+    return: int
+    run:
+        x :int 3
+        y :int (x := 7)
+        return: 10 * x + y

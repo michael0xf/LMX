@@ -1,0 +1,15 @@
+TxSet:
+    target :@
+    given :@char
+    return: int
+    at:
+        target[0] := given
+        return: 0
+Tx1:
+    return: int
+    run:
+        n :int 1
+        a :[]@ [@n @n]
+        TxSet\at(@a "xy")
+        return: 0
+end: Tx1

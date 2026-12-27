@@ -1,0 +1,13 @@
+# a probe library: two methods, one of them with a word not written yet, and a face of constants as src/public.lmx has
+Impl:
+    return: int
+    seven:
+        return: 7
+Broken:
+    return: int
+    bad:
+        return: hasPrefix("ab" "a")
+fun:
+    const:
+        hasSeven :@ @(Impl\seven)
+        hasBad :@ @(Broken\bad)

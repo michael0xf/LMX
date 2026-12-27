@@ -3037,3 +3037,25 @@ place; mac-opus's reading stands.**
   where the program reaches it by a direct index. Such a case disagrees with the rule; it is recorded with the rule, the
   expected and the observed, and the rule is not bent.
 **Not asked of the author.** The rule stands in his book; the examples are brought to it; he is told.
+
+**Section 72, mac-opus's edit read before it is made (27 Dec; dev/k3-work/texts/index-failure-name/PROPOSAL.md; read:
+the page, the six examples, both editions of the guide, the Python model and its test; nothing run).**
+- The `throws:` lines (semantics :2015; guide :1282; operators/seq en :5352, ru :5281) and the six examples of
+  `docs/spec/examples/assignment_forms` (002, 003, 005, 010, 017, 021; each only indexes): taken as proposed.
+  provenance and the copies of the books in docs/spec do not hold these lines. Seen, not for this edit: 021 copies
+  `slice\throws` and writes no slice.
+- The guide's sentence :1293: two amendments. The term «implicit failure» does not stand on that page before, and the
+  project's rule wants it explained at its first use; and the index is checked in L3 and interpreted L2 only (:2187), so
+  the sentence must not promise a failure where compiled L2 makes no check. Mine: «In L3 and in interpreted L2 an index
+  out of range is an [implicit failure](LMX_semantics.en.md#admission-failure-name): the language raises it itself under
+  the name `interpreter`, so `throws` needs no line for it and catching it is optional», and the same in Russian.
+- The Python model (`docs/spec/tools/ternary_slices_reference.py`): :114, the check at run, becomes `interpreter` (test
+  :79, :80). :121, `check_known_scalar_index`, is «Translation-time admission»: a diagnostic of preparation, not a
+  failure, and no `catch` takes it (:1854; OPERATION_FORMS 4.1: «В список не превращаются диагностические ошибки
+  трансляции»). Neither `interpreter` nor `ReceiverIndex` fits it; it takes a label of the model's diagnostics
+  (`SliceSyntax`, `ConditionalSyntax` are such), and test :78 follows. The strict slice keeps `ReceiverIndex`.
+- **Made: e59991dae (mac-opus, 27 Dec 20:43), 31 files.** Read by me on main: html holds `ReceiverIndex` only in the two
+  lines of the textbook that speak of the library's methods; the guide's sentence stands in both editions as written
+  above; the model gives `interpreter` at the check at run and the label `IndexDiagnostic` to the known negative index;
+  the strict slice keeps `ReceiverIndex`. mac-opus's checks: verify_documentation PASS, check_docs OK, 13 of 13 tests of
+  the model. The site's search index is not rebuilt.

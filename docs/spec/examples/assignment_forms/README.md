@@ -213,14 +213,14 @@ ReversePlaces:
 
 Ожидается `{"value": [20, 30, 10]}`.
 
-Функция возвращает одно Array-значение; непосредственные элементы читает договор :=, не группировщик.
+Функция возвращает адрес одного Array; непосредственные элементы читает договор :=, не группировщик.
 
 ```lmx
 ValuesProducer:
     return: @
     make:
         values :[]int [20 30 10]
-        return: values
+        return: @values
 
 ReturnedArray:
     return: @
@@ -369,7 +369,7 @@ FlatRowPlaces:
     run:
         throws: copy(@(`:=`\throws)) copy(@(`+=`\throws)) copy(@(slice\throws)) ReceiverIndex
         values :[2][2]int [1 2; 3 4]
-        alias :@ values
+        alias :@ @values
         swapped :[2][2]int [values[2] values[3]; values[0] values[1]]
         values := swapped
         values += 10
@@ -390,7 +390,7 @@ FlatFusedPlaces:
     run:
         throws: copy(@(`:=`\throws)) copy(@(fuse\throws)) copy(@(`*`\throws)) copy(@(`+`\throws))
         values :[2][2]int [[1 2] [3 4]]
-        alias :@ values
+        alias :@ @values
         values := fuse(values * 2 + 1)
         return: (values; alias)
 ```

@@ -25,8 +25,8 @@ raw_ops:
 evaluation:
     return: int
     prepared:
-        import: prepared_ops
+        import: @prepared_ops
         return: (meter\next() twice 0)
     raw:
-        import: raw_ops
+        import: @raw_ops
         return: (meter\next() twice 0)

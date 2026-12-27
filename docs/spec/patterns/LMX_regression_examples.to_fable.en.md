@@ -945,10 +945,10 @@ numeric_ops:
 arithmetic:
     return: int
     precedence:
-        import: numeric_ops
+        import: @numeric_ops
         return: 30 subtract 4 * 3
     association:
-        import: numeric_ops
+        import: @numeric_ops
         return: 30 subtract 4 subtract 3
 ```
 
@@ -979,7 +979,7 @@ several_ops:
 several:
     return: int
     demo:
-        import: several_ops
+        import: @several_ops
         return: 2 weighted (3 5 7)
 ```
 
@@ -1049,10 +1049,10 @@ raw_ops:
 evaluation:
     return: int
     prepared:
-        import: prepared_ops
+        import: @prepared_ops
         return: (meter\next() twice 0)
     raw:
-        import: raw_ops
+        import: @raw_ops
         return: (meter\next() twice 0)
 ```
 
@@ -1092,10 +1092,10 @@ selection_ops:
 selection:
     return: int
     first:
-        import: selection_ops
+        import: @selection_ops
         return: 1 select_value (19 meter\next())
     second:
-        import: selection_ops
+        import: @selection_ops
         return: 0 select_value (meter\next() 23)
 ```
 
@@ -1129,7 +1129,7 @@ origin:
     n :int
     return: int
     read:
-        import: origin_ops
+        import: @origin_ops
         return: (0 original n)
 ```
 
@@ -1160,7 +1160,7 @@ reference_ops:
 references:
     return: int
     demo:
-        import: reference_ops
+        import: @reference_ops
         selected :@ (17 keep_left 99)
         return: selected@
 ```

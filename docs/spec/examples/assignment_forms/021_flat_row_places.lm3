@@ -3,7 +3,7 @@ FlatRowPlaces:
     run:
         throws: copy(@(`:=`\throws)) copy(@(`+=`\throws)) copy(@(slice\throws)) ReceiverIndex
         values :[2][2]int [1 2; 3 4]
-        alias :@ values
+        alias :@ @values
         swapped :[2][2]int [values[2] values[3]; values[0] values[1]]
         values := swapped
         values += 10

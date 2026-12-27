@@ -11,5 +11,5 @@ several_ops:
 several:
     return: int
     demo:
-        import: several_ops
+        import: @several_ops
         return: 2 weighted (3 5 7)

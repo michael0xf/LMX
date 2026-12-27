@@ -10831,7 +10831,7 @@ FxSeqProbeSpliceDense:
         FxSeqProbeEqualInts\check(oldMiddle, (2; 3))
         FxSeqProbeEqualInts\check(overlap, (1; 1; 2; 3; 4; 4))
         text :[]char "abcd"
-        textAlias :@ text
+        textAlias :@ @text
         removedText :[]char FxSeqSplice\splice(text 1 3 "XY")
         textAlias[0] := 'A'
         sys.assert(text[0] = 'A')
@@ -10926,7 +10926,7 @@ FxSeqProbeSpliceBadInsert:
     run:
         throws: copy(@(FxThrows\mutationfixture))
         values :[]int [1 2 3]
-        alias :@ values
+        alias :@ @values
         # A valid first inserted value must not commit before the bad second.
         FxSeqSplice\splice(values, 0, 2, (7; "bad"))
         return: 0
@@ -10944,7 +10944,7 @@ FxSeqProbeSpliceBadBounds:
     run:
         throws: copy(@(FxThrows\mutationfixture))
         values :[]char "abc"
-        alias :@ values
+        alias :@ @values
         FxSeqSplice\splice(values begin end "X")
         return: 0
         catch:

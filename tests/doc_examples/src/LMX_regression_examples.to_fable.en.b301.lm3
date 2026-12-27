@@ -19,8 +19,8 @@ selection_ops:
 selection:
     return: int
     first:
-        import: selection_ops
+        import: @selection_ops
         return: 1 select_value (19 meter\next())
     second:
-        import: selection_ops
+        import: @selection_ops
         return: 0 select_value (meter\next() 23)

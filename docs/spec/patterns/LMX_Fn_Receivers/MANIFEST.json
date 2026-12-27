@@ -272,8 +272,8 @@
     },
     {
       "path": "LMX_Receivers.lmx",
-      "bytes": 393213,
-      "sha256": "4912aeda42fbd372032f3c3bd4cac1212c57bc7d198c30eeb7abd7c8bdc01001"
+      "bytes": 403901,
+      "sha256": "7b9ae57e0dca3551789e98a41648eddd518a6f4b29b1805bc4405579bc9d868a"
     },
     {
       "path": "OPERATOR_REGISTRATION_MIGRATION.md",
@@ -357,8 +357,8 @@
     },
     {
       "path": "examples/sequence_examples.lmx",
-      "bytes": 17326,
-      "sha256": "dbf08ee016e92986fabc0ca97ac62c24953887cb4627349ff64016eea0256a90"
+      "bytes": 17329,
+      "sha256": "9d928acb6f97bff1b10e677fcff14f84a20aad1d90194da6e54ab323466ea0a9"
     },
     {
       "path": "examples/structure_examples.lmx",

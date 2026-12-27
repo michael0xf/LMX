@@ -1035,7 +1035,7 @@ Provider:
 ImportProbe:
     return: int
     run:
-        import: Provider
+        import: @Provider
         int:
             value := 99
             original := read()

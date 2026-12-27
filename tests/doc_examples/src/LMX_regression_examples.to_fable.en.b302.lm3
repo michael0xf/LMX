@@ -18,5 +18,5 @@ origin:
     n :int
     return: int
     read:
-        import: origin_ops
+        import: @origin_ops
         return: (0 original n)

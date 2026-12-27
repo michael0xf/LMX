@@ -9,6 +9,6 @@ reference_ops:
 references:
     return: int
     demo:
-        import: reference_ops
+        import: @reference_ops
         selected :@ (17 keep_left 99)
         return: selected@

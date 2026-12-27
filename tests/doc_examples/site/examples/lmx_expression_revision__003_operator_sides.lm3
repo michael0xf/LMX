@@ -12,7 +12,7 @@ operators:
 Example:
     return: []int
     run:
-        import: operators
+        import: @operators
         int:
             prefix := `acceleration`8
             suffix := 8`acceleration`

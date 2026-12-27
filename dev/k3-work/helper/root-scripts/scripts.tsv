@@ -6,6 +6,16 @@ r_after_c	r_after_c.lm2	-	0	-	last root statement is a C call: compiled 0; inter
 r_two_three	r_two_three.lm2	-	3	value:3	the last root statement is a call: its value
 r_assign_last	r_assign_last.lm2	-	0	value:0	the last root statement is an assignment: no value, exit 0
 root_call_control	root_call_control.lm2	-	7	value:7	control: a call that is a statement of the root gives its value
-root_cond_stmt	root_cond_stmt.lm2	-	0	-	item 2: a conditional as a root statement; compiled exit is 0; interpreter refuses by words, not yet a row
+root_cond_stmt	root_cond_stmt.lm2	-	2	value:2	item 2: a conditional as a root statement is an expression; the chosen branch gives 2 (opus, 27 December); the interpreter refused it by words before
 root_cfile	root_cfile.lm2	-	0	-	item 3: a C TYPE place at the root with C calls; compiled writes x.txt; the interpreter dumps at the root (LM3), no row until it refuses by words
 probe_local_cfile	probe_local_cfile.lm2	main\run	0	-	item 3 probe: a C TYPE local inside a method: refused by words at c.fopen (right as it is); compiled row only
+form_sum	form_sum.lm2	-	5	value:5	2 + 3 as the last root line: an expression, its value nobody took is the exit value
+form_name	form_name.lm2	-	7	value:7	a bare name as the last root line (x :int 7): an expression, its value is the exit value
+form_paren	form_paren.lm2	-	2	value:2	a parenthesized call as the last root line: an expression
+form_double	form_double.lm2	-	refused:11	-	a bare literal at the root (2.5, "abc") has no TYPE by its look; a refusal in words stays (opus, 27 December); a row so that a later change shows itself
+form_text	form_text.lm2	-	refused:11	-	a bare literal at the root (2.5, "abc") has no TYPE by its look; a refusal in words stays (opus, 27 December); a row so that a later change shows itself
+form_tern	form_tern.lm2	-	2	value:2	the ternary as the last root line: an expression; the chosen branch Two gives 2 (item 2)
+form_decl	form_decl.lm2	-	0	value:0	a declaration as the last root line gives none: 0
+form_while	form_while.lm2	-	0	value:0	a loop as the last root line gives none: 0
+probe_decl_double	probe_decl_double.lm2	-	refused:11	-	probe: the declaration n :int d with d :double 2.5 is refused by the table (no route from double to int); the root row of form_double answers the same (opus, 27 December)
+call_double	call_double.lm2	-	0	value:0	a call giving a double as the last root line: no route to int (the same question as the declaration, opus 27 December): exit 0

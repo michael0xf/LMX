@@ -1,0 +1,5 @@
+Half:
+    return: double
+    run:
+        return: 2.5
+Half\run()

@@ -17,7 +17,7 @@
  },
  "M1:53": {
   "kind": "form",
-  "note": "form: a named argument does not supply an ordinary method input on kernel 227 (words: \"does not supply a required input\"), so the omitted-side programs f1_nil_a, f1_nil_b, f1_nil_c are refused on both roads before their answer; the value of nil is not observed"
+  "note": "form: nil is given only by a registered operator form (LMX_semantics.en.md:648; sys.operators). The ordinary-call parts are covered by f1_nil_a (refusal, both roads), f1_nil_b (refusal, both roads; the contract says only \"remains uninitialized\", LMX_semantics.en.md:1603) and f1_nil_c (0, both roads)"
  },
  "M1:60": {
   "kind": "form",
@@ -329,7 +329,7 @@
  },
  "M2:267": {
   "kind": "form",
-  "note": "form: a named argument does not supply an ordinary method input on kernel 227 (words: \"does not supply a required input\"), so the omitted-side programs f1_nil_a, f1_nil_b, f1_nil_c are refused on both roads before their answer; the value of nil is not observed (run in the M1 folder; haiku does not touch 267)"
+  "note": "form: nil is given only by a registered operator form (LMX_semantics.en.md:648; sys.operators). The ordinary-call parts are covered by f1_nil_a (refusal, both roads), f1_nil_b (refusal, both roads; the contract says only \"remains uninitialized\", LMX_semantics.en.md:1603) and f1_nil_c (0, both roads); the same programs live in the M1 folder, haiku does not touch 267"
  },
  "M2:278": {
   "kind": "draft:form",

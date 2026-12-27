@@ -1,13 +1,13 @@
-# f1_nil_b; operand_depth_reference_test.py: test_left_absence_and_right_identity_are_preserved (required omitted side)
-# contract: OPERATOR_DEPTH.en.md:30 (remains unsupplied for required) with ARRAY_STORAGE.en.md:21 ("an unfilled required place is an error"): left is required and omitted, so the call is refused
-Nil:
+# f1_nil_b; operand_depth_reference_test.py: test_left_absence_and_right_identity_are_preserved (ordinary call, omitted side without required)
+# contract: LMX_semantics.en.md:1603: "If no permitted source supplies a value, a primitive input remains uninitialized": left is omitted and not required; the contract does not say what reading it gives, so the answer is recorded
+NmG:
     left :int
     right :int
-    required: left
     return: int
     apply:
         return: left
+Nm2:
     return: int
     run:
-        return: Nil\apply(right := 5)
-end: Nil
+        return: NmG\apply(right := 5)
+end: Nm2

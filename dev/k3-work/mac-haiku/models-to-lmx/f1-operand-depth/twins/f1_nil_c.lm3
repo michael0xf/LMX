@@ -1,12 +1,13 @@
-# f1_nil_c; operand_depth_reference_test.py: test_left_absence_and_right_identity_are_preserved (explicit zero supplies the required side)
-# contract: LMX_semantics.en.md:1230: "Zero and explicit nil count as supplied values": left := 0 supplies left, so required passes, and the value is 0
-Nil:
+# f1_nil_c; operand_depth_reference_test.py: test_left_absence_and_right_identity_are_preserved (ordinary call, explicit zero supplies the required side)
+# contract: LMX_semantics.en.md:648: "A written numeric 0 is a supplied value"; LMX_semantics.en.md:1230: "Zero and explicit nil count as supplied values": left := 0 supplies left, so required passes and the answer is 0
+NmG:
     left :int
     right :int
     required: left
     return: int
     apply:
         return: left
+Nm2:
     return: int
     run:
-        return: Nil\apply(left := 0, right := 5)
+        return: NmG\apply(left := 0, right := 5)

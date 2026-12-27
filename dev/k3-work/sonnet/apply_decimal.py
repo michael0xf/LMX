@@ -78,12 +78,13 @@ once('''                typed@ := element
                     c.sljit_emit_op1(s[0], SljitEmit\\move\\of(loadKind), c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_R0), 0)
                 return: 0
 ''')
-once('''            if: sized = 0 || (sized >= 6 && sized <= 8)
-                return: 15
-            element@ := under
-''', '''            if: sized = 0 || (sized >= 6 && sized <= 8) || sized = 14
-                return: 15
-            element@ := under
+# an element of 16 bytes: its address, the step of its size
+once('''            if: sized = 11 || sized = 12
+                shift := 1
+''', '''            if: sized = 11 || sized = 12
+                shift := 1
+            if: sized = 14
+                shift := 4
 ''')
 after('''                        sort :int SljitEmit\\kind\\held(stood_at)
                         if: sort = 0 || (sort >= 6 && sort <= 8)

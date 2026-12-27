@@ -1,0 +1,110 @@
+== chunk r01: 50 programs
+стало верно	g0011/01b.lm2	221: иначе (exp отказ результат 5 не отвечает требованию @int)	222: так (exp отказ результат 5 не отвечает требованию @int)	TR Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the re	IN нет ответа a call of a post was not made: the conversion table has no route from the TYPE 	решение Опуса (26 Дек.): отказ на обоих путях с причиной ожидания; слова ожидания не даны (читает ведущий)
+так по решению (otherwise)	g0577/04b.lm2	221: иначе (exp отказ при завершении тела значение не возвращено)	222: так (exp отказ при завершении тела значение не возвращено)	TR собран без запуска	IN нет ответа a call of a post was not made: a call that gives no value is used as a value	
+так по решению (otherwise)	g0596/01b.lm2	221: иначе (exp 3)	222: так (exp 3)	TR 3	IN 3	
+так по решению (otherwise)	g0690/01a.lm2	221: иначе (exp 2)	222: так (exp 2)	TR 2	IN 2	
+стало верно	g0710/01a.lm2	221: иначе (exp 14)	222: так (exp 14)	TR 14	IN 14	
+прочее	g0771/01a.lm2	221: не написано (exp 5)	222: не написано (exp 5)	TR 5	IN нет ответа a call of a post was not made: an index of this form is not interpreted yet	
+прочее	g0771/01b.lm2	221: не написано (exp 4)	222: не написано (exp 4)	TR 4	IN нет ответа a call of a post was not made: an index of this form is not interpreted yet	
+прочее	g1004/01a.lm2	221: не написано (exp 8)	222: не написано (exp 8)	TR 8	IN нет ответа a call of a post was not made: an index of this form is not interpreted yet	
+прочее	g1004/01b.lm2	221: не написано (exp 4)	222: не написано (exp 4)	TR 4	IN нет ответа a call of a post was not made: an index of this form is not interpreted yet	
+стало верно	o-types0229/01a.lm2	221: иначе (exp 99)	222: так (exp 99)	TR 99	IN 99	программа исправлена в books/
+стало верно	s0115/02b.lm2	221: не написано (exp 8)	222: так (exp 8)	TR 8	IN 8	
+стало верно	s0273/01a.lm2	221: не написано (exp 3)	222: так (exp 3)	TR 3	IN 3	
+стало верно	s0273/01b.lm2	221: не написано (exp 8)	222: так (exp 8)	TR 8	IN 8	
+прочее	s0296/01b.lm2	221: не написано (exp отказ поле x не является прямым полем S)	222: иначе (exp отказ поле x не является прямым полем S)	TR собран без запуска	IN 10	
+== chunk r02: 50 programs
+стало верно	s0387/01b.lm2	221: иначе (exp 0)	222: так (exp 0)	TR 0	IN 0	
+другие слова отказа	s0476/03b.lm2	221: иначе (exp отказ одноимённым методам read требуется номер вхождения)	222: ? (exp отказ одноимённым методам read требуется номер вхождения)	TR Tool 11 the name is declared more than once at this level; write (i)name read in Probe\run	IN нет ответа a call of a post was not made: the name is declared more than once at this leve	
+не написано по правилу «not … yet» (ответы те же)	s0618/01a.lm2	221: иначе (exp 84)	222: не написано (exp 84)	TR Tool 15	IN Tool 15	
+не написано по правилу «not … yet» (ответы те же)	s0618/01b.lm2	221: иначе (exp 84)	222: не написано (exp 84)	TR Tool 15	IN Tool 15	
+другие слова отказа	s0710/01a.lm2	221: не написано (exp 19)	222: не написано (exp 19)	TR Tool 15 This operator sign in an expression is not written yet. [*] in Probe\run	IN нет ответа a call of a post was not made: a statement of this form is not interpreted yet	
+прочее	s0710/01b.lm2	221: не написано (exp отказ двусторонняя операция [*] не принимает скаляры)	222: не написано (exp отказ двусторонняя операция [*] не принимает скаляры)	TR собран без запуска	IN нет ответа a call of a post was not made: a statement of this form is not interpreted yet	
+прочее	s0710/02a.lm2	221: не написано (exp 32)	222: не написано (exp 32)	TR 0	IN нет ответа a call of a post was not made: a value that is no number is not interpreted yet	
+прочее	s0710/02b.lm2	221: не написано (exp отказ размеры осей обхода не совпадают)	222: не написано (exp отказ размеры осей обхода не совпадают)	TR собран без запуска	IN нет ответа a call of a post was not made: a value that is no number is not interpreted yet	
+стало верно	s0726/01a.lm2	221: иначе (exp 1)	222: так (exp 1)	TR 1	IN 1	
+стало верно	s0726/01b.lm2	221: иначе (exp 0)	222: так (exp 0)	TR 0	IN 0	
+стало верно	s0896/03b.lm2	221: ? (exp отказ имя later ещё не видно)	222: так (exp 5)	TR 5 · Tool	IN 5 · Tool	ожидание 5 (проба)
+== chunk r03: 50 programs
+прочее	s0983/02a.lm2	221: иначе (exp 7)	222: иначе (exp 7)	TR 7	IN нет ответа a call of a post was not made: the running program holds no machine code of a m	
+стало верно	s0983/02b.lm2	221: иначе (exp отказ у фактического родителя const нет описания результата)	222: так (exp отказ у фактического родителя const нет описания результата)	TR Tool 11 return: value in a method whose group describes no result return in D\const\Inner 	IN нет ответа a call of a post was not made: the running program holds no machine code of a m	
+стало верно	s1081/01a.lm2	221: иначе (exp 6)	222: так (exp 6)	TR 6	IN 6	
+другие слова отказа	s1081/01b.lm2	221: иначе (exp отказ различаются размеры массива у цели указателя сигнатуры)	222: не написано (exp отказ различаются размеры массива у цели указателя сигнатуры)	TR Tool 11 the method does not satisfy the signature of the place: at the input a the signatu	IN нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet	
+прочее	s1110/02b.lm2	221: не написано (exp отказ порядок типов входов не совпадает с сигнатурой)	222: не написано (exp отказ порядок типов входов не совпадает с сигнатурой)	TR Tool 11 the method does not satisfy the signature of the place: at the input number 1 the 	IN нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet	
+стало верно	s1268/01a.lm2	221: не написано (exp 12)	222: так (exp 12)	TR 12	IN 12	
+стало верно	s1268/01b.lm2	221: не написано (exp 6)	222: так (exp 6)	TR 6	IN 6	
+стало верно	s1268/02a.lm2	221: не написано (exp 6)	222: так (exp 6)	TR 6	IN 6	
+прочее	s1406/01a.lm2	221: иначе (exp 1)	222: не написано (exp 1)	TR Tool 15 The TYPE `lmx` (a link) in this operation is not written yet. 0 in Check\positive	IN 1	
+прочее	s1406/01b.lm2	221: иначе (exp 0)	222: не написано (exp 0)	TR Tool 15 The TYPE `lmx` (a link) in this operation is not written yet. 0 in Check\positive	IN 0	
+не написано по правилу «not … yet» (ответы те же)	s1414/01a.lm2	221: иначе (exp 1)	222: не написано (exp 1)	TR Tool 15 a field with no value behind a pointer x in Use\read	IN 1	
+не написано по правилу «not … yet» (ответы те же)	s1414/01b.lm2	221: иначе (exp 0)	222: не написано (exp 0)	TR Tool 15 a field with no value behind a pointer x in Use\read	IN 0	
+не написано по правилу «not … yet» (ответы те же)	s1419/01a.lm2	221: иначе (exp 1)	222: не написано (exp 1)	TR Tool 15 a field with no value behind a pointer x in Use\read	IN 1	
+не написано по правилу «not … yet» (ответы те же)	s1419/01b.lm2	221: иначе (exp 0)	222: не написано (exp 0)	TR Tool 15 a field with no value behind a pointer x in Use\read	IN 0	
+другие слова отказа	s1430/01a.lm2	221: не написано (exp 8)	222: не написано (exp 8)	TR Tool 15 a field with no value behind a pointer x in Probe\run	IN нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @A	
+== chunk r04: 50 programs
+так по решению (otherwise)	s1636/02b.lm2	221: ? (exp отказ запись в постоянную привязку n)	222: так (exp отказ запись в постоянную привязку n)	TR Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) n in const\D	IN нет ответа a call of a post was not made: the binding is const: nothing writes it by name 	
+стало верно	s1696/03a.lm2	221: не написано (exp 22)	222: так (exp 22)	TR 22	IN 22	
+стало верно	s1696/04a.lm2	221: не написано (exp 2)	222: так (exp 2)	TR 2	IN 2	
+другие слова отказа	s1696/04b.lm2	221: не написано (exp отказ у retry нет блока retryable)	222: ? (exp отказ у retry нет блока retryable)	TR Tool 11 retry requires a retryable block around it (LMX_semantics :1744) retry in Probe\ru	IN нет ответа a call of a post was not made: retry requires a retryable block around it (LMX_	
+так по решению (otherwise)	s1785/01b.lm2	221: ? (exp отказ для Invalid нет catch и объявления throws)	222: так (exp отказ для Invalid нет catch и объявления throws)	TR Tool 11 a failure of the method called is neither caught nor declared in the throws of the	IN нет ответа a call of a post was not made: a failure of the method called is neither caught	
+так по решению (otherwise)	s1801/02b.lm2	221: ? (exp отказ два обработчика Lost на одном уровне)	222: так (exp отказ два обработчика Lost на одном уровне)	TR Tool 11 a second handler of one failure at the level of one block Lost in Probe\run	IN нет ответа a call of a post was not made: a second handler of one failure at the level of 	
+стало верно	s1888/01a.lm2	221: не написано (exp 12)	222: так (exp 12)	TR 12	IN 12	
+стало верно	s1888/01b.lm2	221: не написано (exp 22)	222: так (exp 22)	TR 22	IN 22	
+стало верно	s1888/02a.lm2	221: не написано (exp 34)	222: так (exp 34)	TR 34	IN 34	
+стало верно	s1888/02b.lm2	221: не написано (exp 37)	222: так (exp 37)	TR 37	IN 37	
+стало верно	s1888/03a.lm2	221: не написано (exp 17)	222: так (exp 17)	TR 17	IN 17	
+стало верно	s1888/03b.lm2	221: не написано (exp 19)	222: так (exp 19)	TR 19	IN 19	
+прочее	s1913/01a.lm2	221: не написано (exp 1)	222: не написано (exp 1)	TR 1	IN нет ответа a call of a post was not made: the address of what is no place of an activation	
+стало верно	s1913/01b.lm2	221: иначе (exp 2)	222: так (exp 2)	TR 2	IN 2	
+другие слова отказа	s1941/01b.lm2	221: ? (exp отказ элемент lmx требует адреса структуры в арене)	222: ? (exp отказ элемент lmx требует адреса структуры в арене)	TR Tool 11 an element of an Array of lmx must address a value of the arena; this is the addre	IN нет ответа a call of a post was not made: a pointer place takes a pointer of its TYPE or 0	иначе — неверный C TinyCC вместо отказа; слова отказа — в 223 (sonnet): спросить снова
+так по решению (otherwise)	s2046/02b.lm2	221: ? (exp отказ interpreter при нарушении заданного размера массива)	222: так (exp отказ interpreter при нарушении заданного размера массива)	TR Tool 11 the Array does not take that shape: its written extents and the source's differ va	IN нет ответа a call of a post was not made: the Array does not take that shape: its written 	
+стало верно	s2113/01a.lm2	221: иначе (exp 0)	222: так (exp 0)	TR 0	IN 0	
+стало верно	s2113/02a.lm2	221: не написано (exp 1)	222: так (exp 1)	TR 1	IN 1	иначе — дефект интерпретатора (the arena of the Thread, как у s0726); исправлено в 223 (Опус): спросить снова
+стало верно	s2113/03a.lm2	221: не написано (exp 3)	222: так (exp 3)	TR 3	IN 3	иначе — дефект интерпретатора (the arena of the Thread, как у s0726); исправлено в 223 (Опус): спросить снова
+другие слова отказа	s2113/04a.lm2	221: не написано (exp 3)	222: не написано (exp 3)	TR Tool 11 the sys operations are not written in this slice (section 7l) at the name \	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+другие слова отказа	s2113/04b.lm2	221: не написано (exp отказ interpreter при выходе за границы массива)	222: не написано (exp отказ interpreter при выходе за границы массива)	TR Tool 11 the sys operations are not written in this slice (section 7l) at the name \	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+так по решению (otherwise)	s2148/01b.lm2	221: ? (exp отказ interpreter при выходе линейного индекса за границы массива)	222: так (exp отказ interpreter при выходе линейного индекса за границы массива)	TR собран без запуска	IN 0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interprete	
+стало верно	s2177/01b.lm2	221: не написано (exp 0)	222: так (exp 0)	TR 0	IN 0	
+== chunk r05: 50 programs
+стало верно	s2177/02b.lm2	221: не написано (exp 0)	222: так (exp 0)	TR 0	IN 0	
+другие слова отказа	s2207/01a.lm2	221: не написано (exp 2)	222: не написано (exp 2)	TR Tool 11 the sys operations are not written in this slice (section 7l) at the name \	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+другие слова отказа	s2207/01b.lm2	221: не написано (exp 1)	222: не написано (exp 1)	TR Tool 11 the sys operations are not written in this slice (section 7l) at the name \	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+стало верно	s2311/01a.lm2	221: иначе (exp 4)	222: так (exp 4)	TR 4	IN 4	
+стало верно	s2327/01a.lm2	221: не написано (exp 1)	222: так (exp 1)	TR 1	IN 1	иначе — дефект интерпретатора (the arena of the Thread, как у s2113/02a); переводчик даёт 1 верно; спросить снова на 223
+другие слова отказа	s2344/01a.lm2	221: не написано (exp 2)	222: не написано (exp 2)	TR Tool 11 the sys operations are not written in this slice (section 7l) at the name \	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+другие слова отказа	s2344/01b.lm2	221: не написано (exp 3)	222: не написано (exp 3)	TR Tool 11 the sys operations are not written in this slice (section 7l) at the name \	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+другие слова отказа	s2344/02a.lm2	221: не написано (exp 3)	222: не написано (exp 3)	TR Tool 11 the sys operations are not written in this slice (section 7l) at the name \	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+другие слова отказа	s2344/02b.lm2	221: не написано (exp отказ у дескриптора нет поля capacity)	222: не написано (exp отказ у дескриптора нет поля capacity)	TR Tool 11 the sys operations are not written in this slice (section 7l) at the name \	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+не написано по правилу «not … yet» (ответы те же)	s2402/01b.lm2	221: так (exp отказ слева от присваивания нет доступного для записи места)	222: не написано (exp отказ слева от присваивания нет доступного для записи места)	TR Tool 11 the name selects no place: a number or an address is no place x in Probe\run	IN нет ответа a call of a post was not made: a write to what is no place of an activation is 	переводчик: отказ верный («the name selects no place»); интерпретатору нужно то же слово (список для fifth)
+стало верно	s2402/02a.lm2	221: не написано (exp 77)	222: так (exp 77)	TR 77	IN 77	
+стало верно	s2402/02b.lm2	221: не написано (exp 0)	222: так (exp 0)	TR 0	IN 0	
+так по решению (otherwise)	s2408/03a.lm2	221: ? (exp отказ изменение immutable)	222: так (exp отказ изменение immutable)	TR Tool 11 the place is immutable: nothing writes it (LMX_semantics :1548) x in Probe\run	IN нет ответа a call of a post was not made: the place is immutable: nothing writes it (LMX_s	
+прочее	s2560/01a.lm2	221: не написано (exp 1)	222: иначе (exp 1)	TR 0 · Tool	IN 0 · Tool	
+стало верно	s2560/01b.lm2	221: не написано (exp 0)	222: так (exp 0)	TR 0 · Tool	IN 0 · Tool	
+прочее	s2560/01c.lm2	221: не написано (exp 1)	222: иначе (exp 1)	TR 0 · Tool	IN 0 · Tool	
+стало верно	s2560/01d.lm2	221: не написано (exp 0)	222: так (exp 0)	TR 0 · Tool	IN 0 · Tool	
+== chunk r06: 50 programs
+стало верно	s2922/01a.lm2	221: не написано (exp 1)	222: так (exp 1)	TR 1	IN 1	
+стало верно	s2922/01b.lm2	221: иначе (exp 0)	222: так (exp 0)	TR 0	IN 0	
+стало верно	s2922/01c.lm2	221: иначе (exp 36)	222: так (exp 36)	TR 36	IN 36	
+стало верно	s2922/01d.lm2	221: иначе (exp 35)	222: так (exp 35)	TR 35	IN 35	
+прочее	s2986/01a.lm2	221: иначе (exp 2)	222: иначе (exp переводчик: не написано; интерпретатор: 2)	TR 2	IN нет ответа a call of a post was not made: the address of what is no place of an activation	пара: переводчик — «не написано» (поправка Opus 26 Дек.), интерпретатор — число (LMX_semantics :1540)
+прочее	s2986/01b.lm2	221: иначе (exp 2)	222: иначе (exp переводчик: не написано; интерпретатор: 2)	TR 2	IN нет ответа a call of a post was not made: the address of what is no place of an activation	пара: переводчик — «не написано» (поправка Opus 26 Дек.), интерпретатор — число (LMX_semantics :1540)
+другие слова отказа	s3001/01a.lm2	221: иначе (exp 7)	222: не написано (exp переводчик: не написано; интерпретатор: 7)	TR Tool 15 the sys operations are not written in this slice doc in Probe\run	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	пара: переводчик — «не написано» (поправка Opus 26 Дек.), интерпретатор — число (LMX_semantics :1540)
+другие слова отказа	s3001/01b.lm2	221: не написано (exp отказ required, в этом вызове не передан явный аргумент a)	222: не написано (exp отказ required, в этом вызове не передан явный аргумент a)	TR Tool 15 the sys operations are not written in this slice doc in Probe\run	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+стало верно	s3020/01a.lm2	221: непроверяемо (exp неверная программа (нет canonical_chunk_size), см. 01c)	222: так (exp 11)	TR 11	IN 11	программа исправлена в books/; ожидание 11 по исправленной программе
+== chunk r07: 19 programs
+стало верно	s3020/01b.lm2	221: непроверяемо (exp неверная программа (нет canonical_chunk_size), см. 01d)	222: так (exp 10)	TR 10	IN 10	программа исправлена в books/; ожидание 10 по исправленной программе
+другие слова отказа	s3085/02a.lm2	221: не написано (exp 9)	222: не написано (exp 9)	TR Tool 15 This kind of path step is not written yet. read in Probe\run	IN нет ответа a call of a post was not made: a call of what is not one method of the program 	
+прочее	s3085/02b.lm2	221: не написано (exp 3)	222: иначе (exp 3)	TR TinyCC 1 bin/lmx.c:155556: error: struct or union expected	IN 3	
+прочее	s3320/02a.lm2	221: иначе (exp 2)	222: иначе (exp переводчик: не написано; интерпретатор: 2)	TR 2	IN нет ответа a call of a post was not made: a path that names no one value is not interprete	пара: переводчик — «не написано» (поправка Opus 26 Дек.), интерпретатор — число (LMX_semantics :1540)
+прочее	s3320/02b.lm2	221: иначе (exp 1)	222: иначе (exp переводчик: не написано; интерпретатор: 1)	TR 1	IN нет ответа a call of a post was not made: a path that names no one value is not interprete	пара: переводчик — «не написано» (поправка Opus 26 Дек.), интерпретатор — число (LMX_semantics :1540)
+другие слова отказа	s3387/01a.lm2	221: иначе (exp 1)	222: не написано (exp переводчик: не написано; интерпретатор: 1)	TR Tool 15 The TYPE `lmx` (a link) in this operation is not written yet. 0 in Local\deliver	IN нет ответа a call of a post was not made: a path that names no one value is not interprete	пара: переводчик — «не написано» (поправка Opus 26 Дек.), интерпретатор — число (LMX_semantics :1540)
+прочее	s3387/01b.lm2	221: иначе (exp 0)	222: не написано (exp переводчик: не написано; интерпретатор: 0)	TR Tool 15 The TYPE `lmx` (a link) in this operation is not written yet. 0 in Local\deliver	IN 0	пара: переводчик — «не написано» (поправка Opus 26 Дек.), интерпретатор — число (LMX_semantics :1540)
+вердикт 221 устарел (ответы те же)	s3527/01a.lm2	221: не написано (exp 22)	222: иначе (exp 22)	TR 22	IN нет ответа a call of a post was not made: a call of a function of C that the program's own	
+вердикт 221 устарел (ответы те же)	s3527/01b.lm2	221: не написано (exp 11)	222: иначе (exp 11)	TR 11	IN нет ответа a call of a post was not made: a call of a function of C that the program's own	
+прочее	s3611/04a.lm2	221: не написано (exp 1)	222: иначе (exp 1)	TR TinyCC 1 bin/lmx.c:155547: error: struct or union expected	IN нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @	
+прочее	s3611/04b.lm2	221: не написано (exp 8)	222: иначе (exp 8)	TR TinyCC 1 bin/lmx.c:155547: error: struct or union expected	IN нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @	
+другие слова отказа	s3921/03a.lm2	221: не написано (exp 0)	222: не написано (exp 0)	TR Tool 15 warning: a number that is no literal comes to a pointer place and is taken as an a	IN нет ответа a call of a post was not made: a named block of several expressions in an opera	
+другие слова отказа	s3921/04a.lm2	221: не написано (exp 1)	222: не написано (exp 1)	TR Tool 15 warning: a number that is no literal comes to a pointer place and is taken as an a	IN нет ответа a call of a post was not made: a path through a call that gives no pointer to a	
+другие слова отказа	s3921/04b.lm2	221: не написано (exp 0)	222: не написано (exp 0)	TR Tool 15 warning: a number that is no literal comes to a pointer place and is taken as an a	IN нет ответа a call of a post was not made: a named block of several expressions in an opera	

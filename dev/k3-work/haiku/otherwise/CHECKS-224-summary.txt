@@ -1,0 +1,12 @@
+CLASS A, refusal on 223 became a WRONG answer on 224: 5 — s2560/01a.lm2, s2560/01c.lm2, s3085/02b.lm2, s3611/04a.lm2, s3611/04b.lm2
+CLASS R, regression (было так, стало не так): 0
+CLASS B, refusal on 223 became a RIGHT number (translator expectation out of date): 4 — s2986/01a.lm2, s2986/01b.lm2, s3320/02a.lm2, s3320/02b.lm2
+rows compared (answered on both 223 and 224): 319; not yet answered on 224: 0
+223 verdicts: {'не написано': 251, 'так': 37, 'иначе': 28, '?': 3}
+224 verdicts: {'иначе': 26, 'не написано': 240, 'так': 50, '?': 3}
+unchanged: 291
+changes:
+  не написано → иначе: 9
+  не написано → так: 8
+  иначе → не написано: 6
+  иначе → так: 5

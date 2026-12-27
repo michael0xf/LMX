@@ -1,0 +1,3 @@
+program	expected	note
+cast_direct.lm2	0	the cast (cast: (@c.CheckStat) @u) written directly in the argument list of c.fstat (no socket); the bug form of Astra-2's connect-cast.lm2 (her letter Ц5, 26 Dec 20:56)
+cast_place.lm2	0	the same cast put into a place first, p :@c.CheckStat (cast: …), then c.fstat(1 p): the working form (control)

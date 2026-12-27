@@ -1,0 +1,169 @@
+file	line	head	var	access(read|write)	line_text
+src/array_expression_ops.lmx	53	context	allocate	read	return: FxApply\apply(operation := context\allocate, args := (context; layout))
+src/array_expression_ops.lmx	63	heldContext	layout	read	out := FxArrayResultTree\make(heldContext heldContext\layout)
+src/array_expression_ops.lmx	64	heldContext	count	read	return: FxArrayExpressionFill\fill(context := heldContext, target := out, cell := heldCell, count := heldContext\count, writer := heldContext\write, v
+src/array_expression_ops.lmx	64	heldContext	write	read	return: FxArrayExpressionFill\fill(context := heldContext, target := out, cell := heldCell, count := heldContext\count, writer := heldContext\write, v
+src/array_expression_ops.lmx	80	heldContext	inputs	read	values := FxSeqAllocate\make([]@, length(heldContext\inputs))
+src/array_expression_ops.lmx	82	heldContext	inputs	read	while: j < length(heldContext\inputs)
+src/array_expression_ops.lmx	83	heldContext	inputs	read	@: input := heldContext\inputs[j], value := input\value
+src/array_expression_ops.lmx	96	context	kernel	read	return: FxApply\apply(context\kernel, FxArrayInputsAt\at(context, index, reader := context\read))
+src/array_expression_ops.lmx	96	context	read	read	return: FxApply\apply(context\kernel, FxArrayInputsAt\at(context, index, reader := context\read))
+src/array_expression_ops.lmx	103	context	singleResult	read	if: context\singleResult != 0
+src/array_expression_ops.lmx	119	heldContext	hasResult	read	if: heldContext\hasResult = 0
+src/array_expression_ops.lmx	120	heldContext	base	read	FxApply\apply(heldContext\base heldInputs)
+src/array_expression_ops.lmx	122	heldContext	base	read	return: FxApply\apply(heldContext\base heldInputs)
+src/array_expression_ops.lmx	132	heldContext	read	read	inputs :@ FxArrayInputsAt\at(heldContext, heldIndex, reader := heldContext\read)
+src/array_expression_ops.lmx	133	heldContext	root	read	return: FxArrayDepthBase\apply(heldContext\root inputs)
+src/array_expression_ops.lmx	146	heldContext	frame	read	frame := FxApply\apply(operation := heldContext\frame, args := (heldContext; (record(heldDepth)); heldInputs))
+src/array_expression_ops.lmx	147	frame	singleResult	read	if: frame\singleResult != 0
+src/array_expression_ops.lmx	148	frame	read	read	return: FxArrayDepthBase\apply(heldContext, FxArrayInputsAt\at(frame, 0, reader := frame\read))
+src/array_expression_ops.lmx	149	frame	root	write	frame\root := heldContext
+src/array_expression_ops.lmx	150	heldContext	hasResult	read	if: heldContext\hasResult = 0
+src/array_expression_ops.lmx	151	frame	count	read	return: FxArrayExpressionFill\fill(frame, heldContext, @(FxArrayDepthCell\at), frame\count, 0)
+src/array_expression_ops.lmx	174	heldContext	hasReduction	read	if: heldContext\hasReduction = 0
+src/array_expression_ops.lmx	175	heldContext	term	read	return: FxApply\apply(operation := heldContext\term, args := (heldContext; (record(heldIndex)); (record(0))))
+src/array_expression_ops.lmx	176	heldContext	start	read	state :@ FxApply\apply(operation := heldContext\start, args := (heldContext; (record(heldIndex))))
+src/array_expression_ops.lmx	178	heldContext	reductionCount	read	while: k < heldContext\reductionCount
+src/array_expression_ops.lmx	179	heldContext	hasStop	read	if: heldContext\hasStop != 0
+src/array_expression_ops.lmx	180	heldContext	stop	read	stopped :@ FxApply\apply(heldContext\stop, FxOne\make(state))
+src/array_expression_ops.lmx	184	heldContext	term	read	term :@ FxApply\apply(operation := heldContext\term, args := (heldContext; (record(heldIndex)); (record(k))))
+src/array_expression_ops.lmx	186	heldContext	mapToState	read	state\value := FxApply\apply(heldContext\mapToState, FxOne\make(term))
+src/array_expression_ops.lmx	189	heldContext	reduce	read	state\value := FxApply\apply(heldContext\reduce, FxTwo\make(state\value term))
+src/array_expression_ops.lmx	192	heldContext	empty	read	return: FxApply\apply(heldContext\empty, FxOne\make(state))
+src/array_expression_ops.lmx	193	heldContext	finish	read	return: FxApply\apply(heldContext\finish, FxOne\make(state\value))
+src/array_expression_ops.lmx	200	context	singleResult	read	if: context\singleResult != 0
+src/array_expression_ops.lmx	231	context	cloneInitial	read	state\value := FxApply\apply(context\cloneInitial, FxOne\make(context\initial))
+src/array_expression_ops.lmx	231	context	initial	read	state\value := FxApply\apply(context\cloneInitial, FxOne\make(context\initial))
+src/array_expression_ops.lmx	306	heldContext	count	read	accepted := FxSeqAllocate\make([]@, heldContext\count)
+src/array_expression_ops.lmx	308	heldContext	count	read	while: i < heldContext\count
+src/array_expression_ops.lmx	309	heldContext	readRhs	read	value :@ FxApply\apply(operation := heldContext\readRhs, args := (heldContext; captured; (record(i))))
+src/array_expression_ops.lmx	310	heldContext	admit	read	accepted[i] := FxApply\apply(operation := heldContext\admit, args := (heldContext; (record(i)); value))
+src/array_expression_ops.lmx	313	heldContext	count	read	while: i < heldContext\count
+src/array_expression_ops.lmx	314	heldContext	write	read	FxApply\apply(operation := heldContext\write, args := (heldContext; (record(i)); accepted[i]))
+src/array_expression_ops.lmx	316	heldContext	target	read	return: heldContext\target
+src/array_expression_ops.lmx	331	context	singleResult	read	if: context\singleResult != 0
+src/array_expression_ops.lmx	332	context	cell	read	return: FxApply\apply(context\cell, FxTwo\make(context, (record(0))))
+src/array_expression_ops.lmx	333	context	cell	read	return: FxArrayBuild\build(context context\cell)
+src/array_expression_ops.lmx	359	heldContext	identity	read	return: FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))
+src/array_expression_ops.lmx	361	heldContext	copyValue	read	return: FxApply\apply(operation := heldContext\copyValue, args := (heldContext; heldMatrix))
+src/array_expression_ops.lmx	364	heldContext	identity	read	unit :@ FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))
+src/array_expression_ops.lmx	365	heldContext	solve	read	base := FxApply\apply(operation := heldContext\solve, args := (heldContext; heldMatrix; unit))
+src/array_expression_ops.lmx	374	heldContext	multiply	read	result := FxApply\apply(operation := heldContext\multiply, args := (heldContext; result; base))
+src/array_expression_ops.lmx	378	heldContext	multiply	read	base := FxApply\apply(operation := heldContext\multiply, args := (heldContext; base; base))
+src/adapter_frames.lmx	181	frame	inputTypes	read	sys.resize(out, length(frame\inputTypes))
+src/adapter_frames.lmx	202	frame	failures	read	return: FxKernel\enter(frame frame\failures)
+src/adapter_frames.lmx	283	frame	inputTypes	read	sys.resize(out, length(frame\inputTypes))
+src/regex/combinators.lmx	74	frame	previous	write	frame\previous := heldPrevious
+src/regex/combinators.lmx	75	frame	index	write	frame\index := heldIndex
+src/regex/combinators.lmx	76	frame	cursor	write	frame\cursor := RxOpen\open(heldParts[heldIndex], heldSource, heldCandidate\position, heldCandidate\captures)
+src/regex/combinators.lmx	100	frame	cursor	read	cursor := frame\cursor
+src/regex/combinators.lmx	103	frame	previous	read	heldState\top := frame\previous
+src/regex/combinators.lmx	106	frame	index	read	if: frame\index + 1 = length(heldState\parts)
+src/regex/combinators.lmx	108	frame	index	read	heldState\top := RxSequenceFrameMake\make(heldState\source, heldState\parts, frame\index + 1, candidate, frame)
+src/regex/combinators.lmx	201	frame	previous	write	frame\previous := previous
+src/regex/combinators.lmx	202	frame	candidate	write	frame\candidate := candidate
+src/regex/combinators.lmx	203	frame	count	write	frame\count := count
+src/regex/combinators.lmx	204	frame	lastWasEmpty	write	frame\lastWasEmpty := lastWasEmpty
+src/regex/combinators.lmx	227	frame	count	read	mayStop :int (frame\count >= config\minimum)
+src/regex/combinators.lmx	228	frame	stopReturned	read	if: config\order = stopFirst && mayStop && frame\stopReturned = 0
+src/regex/combinators.lmx	229	frame	stopReturned	write	frame\stopReturned := 1
+src/regex/combinators.lmx	230	frame	candidate	read	return: FxSome\some(value := frame\candidate)
+src/regex/combinators.lmx	231	frame	extendFinished	read	mayExtend :int (frame\extendFinished = 0)
+src/regex/combinators.lmx	232	frame	count	read	if: config\bounded != 0 && frame\count >= config\maximum
+src/regex/combinators.lmx	236	frame	lastWasEmpty	read	if: frame\lastWasEmpty != 0 && mayStop
+src/regex/combinators.lmx	239	frame	cursor	read	if: frame\cursor = 0
+src/regex/combinators.lmx	240	frame	cursor	write	frame\cursor := RxOpen\open(config\pattern heldState\source frame\candidate\position frame\candidate\captures)
+src/regex/combinators.lmx	240	frame	candidate	read	frame\cursor := RxOpen\open(config\pattern heldState\source frame\candidate\position frame\candidate\captures)
+src/regex/combinators.lmx	240	frame	candidate	read	frame\cursor := RxOpen\open(config\pattern heldState\source frame\candidate\position frame\candidate\captures)
+src/regex/combinators.lmx	241	frame	cursor	read	@: cursor := frame\cursor, next := cursor()
+src/regex/combinators.lmx	244	frame	candidate	read	didNotMove :int (child\position = frame\candidate\position)
+src/regex/combinators.lmx	245	frame	count	read	heldState\top := RxRepeatFrameMake\make(frame, child, frame\count + 1, didNotMove)
+src/regex/combinators.lmx	247	frame	extendFinished	write	frame\extendFinished := 1
+src/regex/combinators.lmx	248	frame	stopReturned	read	if: config\order = extendFirst && mayStop && frame\stopReturned = 0
+src/regex/combinators.lmx	249	frame	stopReturned	write	frame\stopReturned := 1
+src/regex/combinators.lmx	250	frame	candidate	read	return: FxSome\some(value := frame\candidate)
+src/regex/combinators.lmx	251	frame	previous	read	heldState\top := frame\previous
+LMX_Receivers.lmx	543	frame	inputTypes	read	sys.resize(out, length(frame\inputTypes))
+LMX_Receivers.lmx	564	frame	failures	read	return: FxKernel\enter(frame frame\failures)
+LMX_Receivers.lmx	645	frame	inputTypes	read	sys.resize(out, length(frame\inputTypes))
+LMX_Receivers.lmx	1898	context	allocate	read	return: FxApply\apply(operation := context\allocate, args := (context; layout))
+LMX_Receivers.lmx	1908	heldContext	layout	read	out := FxArrayResultTree\make(heldContext heldContext\layout)
+LMX_Receivers.lmx	1909	heldContext	count	read	return: FxArrayExpressionFill\fill(context := heldContext, target := out, cell := heldCell, count := heldContext\count, writer := heldContext\write, v
+LMX_Receivers.lmx	1909	heldContext	write	read	return: FxArrayExpressionFill\fill(context := heldContext, target := out, cell := heldCell, count := heldContext\count, writer := heldContext\write, v
+LMX_Receivers.lmx	1925	heldContext	inputs	read	values := FxSeqAllocate\make([]@, length(heldContext\inputs))
+LMX_Receivers.lmx	1927	heldContext	inputs	read	while: j < length(heldContext\inputs)
+LMX_Receivers.lmx	1928	heldContext	inputs	read	@: input := heldContext\inputs[j], value := input\value
+LMX_Receivers.lmx	1941	context	kernel	read	return: FxApply\apply(context\kernel, FxArrayInputsAt\at(context, index, reader := context\read))
+LMX_Receivers.lmx	1941	context	read	read	return: FxApply\apply(context\kernel, FxArrayInputsAt\at(context, index, reader := context\read))
+LMX_Receivers.lmx	1948	context	singleResult	read	if: context\singleResult != 0
+LMX_Receivers.lmx	1964	heldContext	hasResult	read	if: heldContext\hasResult = 0
+LMX_Receivers.lmx	1965	heldContext	base	read	FxApply\apply(heldContext\base heldInputs)
+LMX_Receivers.lmx	1967	heldContext	base	read	return: FxApply\apply(heldContext\base heldInputs)
+LMX_Receivers.lmx	1977	heldContext	read	read	inputs :@ FxArrayInputsAt\at(heldContext, heldIndex, reader := heldContext\read)
+LMX_Receivers.lmx	1978	heldContext	root	read	return: FxArrayDepthBase\apply(heldContext\root inputs)
+LMX_Receivers.lmx	1991	heldContext	frame	read	frame := FxApply\apply(operation := heldContext\frame, args := (heldContext; (record(heldDepth)); heldInputs))
+LMX_Receivers.lmx	1992	frame	singleResult	read	if: frame\singleResult != 0
+LMX_Receivers.lmx	1993	frame	read	read	return: FxArrayDepthBase\apply(heldContext, FxArrayInputsAt\at(frame, 0, reader := frame\read))
+LMX_Receivers.lmx	1994	frame	root	write	frame\root := heldContext
+LMX_Receivers.lmx	1995	heldContext	hasResult	read	if: heldContext\hasResult = 0
+LMX_Receivers.lmx	1996	frame	count	read	return: FxArrayExpressionFill\fill(frame, heldContext, @(FxArrayDepthCell\at), frame\count, 0)
+LMX_Receivers.lmx	2019	heldContext	hasReduction	read	if: heldContext\hasReduction = 0
+LMX_Receivers.lmx	2020	heldContext	term	read	return: FxApply\apply(operation := heldContext\term, args := (heldContext; (record(heldIndex)); (record(0))))
+LMX_Receivers.lmx	2021	heldContext	start	read	state :@ FxApply\apply(operation := heldContext\start, args := (heldContext; (record(heldIndex))))
+LMX_Receivers.lmx	2023	heldContext	reductionCount	read	while: k < heldContext\reductionCount
+LMX_Receivers.lmx	2024	heldContext	hasStop	read	if: heldContext\hasStop != 0
+LMX_Receivers.lmx	2025	heldContext	stop	read	stopped :@ FxApply\apply(heldContext\stop, FxOne\make(state))
+LMX_Receivers.lmx	2029	heldContext	term	read	term :@ FxApply\apply(operation := heldContext\term, args := (heldContext; (record(heldIndex)); (record(k))))
+LMX_Receivers.lmx	2031	heldContext	mapToState	read	state\value := FxApply\apply(heldContext\mapToState, FxOne\make(term))
+LMX_Receivers.lmx	2034	heldContext	reduce	read	state\value := FxApply\apply(heldContext\reduce, FxTwo\make(state\value term))
+LMX_Receivers.lmx	2037	heldContext	empty	read	return: FxApply\apply(heldContext\empty, FxOne\make(state))
+LMX_Receivers.lmx	2038	heldContext	finish	read	return: FxApply\apply(heldContext\finish, FxOne\make(state\value))
+LMX_Receivers.lmx	2045	context	singleResult	read	if: context\singleResult != 0
+LMX_Receivers.lmx	2076	context	cloneInitial	read	state\value := FxApply\apply(context\cloneInitial, FxOne\make(context\initial))
+LMX_Receivers.lmx	2076	context	initial	read	state\value := FxApply\apply(context\cloneInitial, FxOne\make(context\initial))
+LMX_Receivers.lmx	2151	heldContext	count	read	accepted := FxSeqAllocate\make([]@, heldContext\count)
+LMX_Receivers.lmx	2153	heldContext	count	read	while: i < heldContext\count
+LMX_Receivers.lmx	2154	heldContext	readRhs	read	value :@ FxApply\apply(operation := heldContext\readRhs, args := (heldContext; captured; (record(i))))
+LMX_Receivers.lmx	2155	heldContext	admit	read	accepted[i] := FxApply\apply(operation := heldContext\admit, args := (heldContext; (record(i)); value))
+LMX_Receivers.lmx	2158	heldContext	count	read	while: i < heldContext\count
+LMX_Receivers.lmx	2159	heldContext	write	read	FxApply\apply(operation := heldContext\write, args := (heldContext; (record(i)); accepted[i]))
+LMX_Receivers.lmx	2161	heldContext	target	read	return: heldContext\target
+LMX_Receivers.lmx	2176	context	singleResult	read	if: context\singleResult != 0
+LMX_Receivers.lmx	2177	context	cell	read	return: FxApply\apply(context\cell, FxTwo\make(context, (record(0))))
+LMX_Receivers.lmx	2178	context	cell	read	return: FxArrayBuild\build(context context\cell)
+LMX_Receivers.lmx	2204	heldContext	identity	read	return: FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))
+LMX_Receivers.lmx	2206	heldContext	copyValue	read	return: FxApply\apply(operation := heldContext\copyValue, args := (heldContext; heldMatrix))
+LMX_Receivers.lmx	2209	heldContext	identity	read	unit :@ FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))
+LMX_Receivers.lmx	2210	heldContext	solve	read	base := FxApply\apply(operation := heldContext\solve, args := (heldContext; heldMatrix; unit))
+LMX_Receivers.lmx	2219	heldContext	multiply	read	result := FxApply\apply(operation := heldContext\multiply, args := (heldContext; result; base))
+LMX_Receivers.lmx	2223	heldContext	multiply	read	base := FxApply\apply(operation := heldContext\multiply, args := (heldContext; base; base))
+LMX_Receivers.lmx	5908	frame	previous	write	frame\previous := heldPrevious
+LMX_Receivers.lmx	5909	frame	index	write	frame\index := heldIndex
+LMX_Receivers.lmx	5910	frame	cursor	write	frame\cursor := RxOpen\open(heldParts[heldIndex], heldSource, heldCandidate\position, heldCandidate\captures)
+LMX_Receivers.lmx	5934	frame	cursor	read	cursor := frame\cursor
+LMX_Receivers.lmx	5937	frame	previous	read	heldState\top := frame\previous
+LMX_Receivers.lmx	5940	frame	index	read	if: frame\index + 1 = length(heldState\parts)
+LMX_Receivers.lmx	5942	frame	index	read	heldState\top := RxSequenceFrameMake\make(heldState\source, heldState\parts, frame\index + 1, candidate, frame)
+LMX_Receivers.lmx	6035	frame	previous	write	frame\previous := previous
+LMX_Receivers.lmx	6036	frame	candidate	write	frame\candidate := candidate
+LMX_Receivers.lmx	6037	frame	count	write	frame\count := count
+LMX_Receivers.lmx	6038	frame	lastWasEmpty	write	frame\lastWasEmpty := lastWasEmpty
+LMX_Receivers.lmx	6061	frame	count	read	mayStop :int (frame\count >= config\minimum)
+LMX_Receivers.lmx	6062	frame	stopReturned	read	if: config\order = stopFirst && mayStop && frame\stopReturned = 0
+LMX_Receivers.lmx	6063	frame	stopReturned	write	frame\stopReturned := 1
+LMX_Receivers.lmx	6064	frame	candidate	read	return: FxSome\some(value := frame\candidate)
+LMX_Receivers.lmx	6065	frame	extendFinished	read	mayExtend :int (frame\extendFinished = 0)
+LMX_Receivers.lmx	6066	frame	count	read	if: config\bounded != 0 && frame\count >= config\maximum
+LMX_Receivers.lmx	6070	frame	lastWasEmpty	read	if: frame\lastWasEmpty != 0 && mayStop
+LMX_Receivers.lmx	6073	frame	cursor	read	if: frame\cursor = 0
+LMX_Receivers.lmx	6074	frame	cursor	write	frame\cursor := RxOpen\open(config\pattern heldState\source frame\candidate\position frame\candidate\captures)
+LMX_Receivers.lmx	6074	frame	candidate	read	frame\cursor := RxOpen\open(config\pattern heldState\source frame\candidate\position frame\candidate\captures)
+LMX_Receivers.lmx	6074	frame	candidate	read	frame\cursor := RxOpen\open(config\pattern heldState\source frame\candidate\position frame\candidate\captures)
+LMX_Receivers.lmx	6075	frame	cursor	read	@: cursor := frame\cursor, next := cursor()
+LMX_Receivers.lmx	6078	frame	candidate	read	didNotMove :int (child\position = frame\candidate\position)
+LMX_Receivers.lmx	6079	frame	count	read	heldState\top := RxRepeatFrameMake\make(frame, child, frame\count + 1, didNotMove)
+LMX_Receivers.lmx	6081	frame	extendFinished	write	frame\extendFinished := 1
+LMX_Receivers.lmx	6082	frame	stopReturned	read	if: config\order = extendFirst && mayStop && frame\stopReturned = 0
+LMX_Receivers.lmx	6083	frame	stopReturned	write	frame\stopReturned := 1
+LMX_Receivers.lmx	6084	frame	candidate	read	return: FxSome\some(value := frame\candidate)
+LMX_Receivers.lmx	6085	frame	previous	read	heldState\top := frame\previous

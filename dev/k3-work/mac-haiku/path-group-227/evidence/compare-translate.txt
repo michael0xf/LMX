@@ -1,0 +1,15 @@
+variants: base 228, after 228; in both 228; only one side 0
+translate today on 225 (status 0 and C on the base): 11
+translation answers equal before and after, all variants: 228 of 228
+translate today and still translate after: 11 of 11
+TRANSLATES defaults RxDefaults\defaults
+TRANSLATES derive RxDerive\derive
+TRANSLATES done FxDone\done
+TRANSLATES err FxErr\err
+TRANSLATES flattenOption FxFlattenOption\flattenOption
+TRANSLATES matchedSpan RxMatchedSpan\matchedSpan
+TRANSLATES none FxNone\none
+TRANSLATES ok FxOk\ok
+TRANSLATES orElse FxOrElse\orElse
+TRANSLATES record FxRecordOperands\record
+TRANSLATES some FxSome\some

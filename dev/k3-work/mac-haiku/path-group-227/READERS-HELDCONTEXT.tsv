@@ -1,0 +1,38 @@
+line_in_src (origin/main afedf3d30)	group	method	field	binding_line	line_text	decision
+63	FxArrayBuild	build	layout	61	out := FxArrayResultTree\make(heldContext heldContext\layout)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+64	FxArrayBuild	build	count	61	return: FxArrayExpressionFill\fill(context := heldContext, target := out, cell := heldCell, count := heldContext\count, writer := heldContext\write, validate := 0)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+64	FxArrayBuild	build	write	61	return: FxArrayExpressionFill\fill(context := heldContext, target := out, cell := heldCell, count := heldContext\count, writer := heldContext\write, validate := 0)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+80	FxArrayInputsAt	at	inputs	76	values := FxSeqAllocate\make([]@, length(heldContext\inputs))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+82	FxArrayInputsAt	at	inputs	76	while: j < length(heldContext\inputs)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+83	FxArrayInputsAt	at	inputs	76	@: input := heldContext\inputs[j], value := input\value	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+119	FxArrayDepthBase	apply	hasResult	118	if: heldContext\hasResult = 0	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+120	FxArrayDepthBase	apply	base	118	FxApply\apply(heldContext\base heldInputs)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+122	FxArrayDepthBase	apply	base	118	return: FxApply\apply(heldContext\base heldInputs)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+132	FxArrayDepthCell	at	read	130	inputs :@ FxArrayInputsAt\at(heldContext, heldIndex, reader := heldContext\read)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+133	FxArrayDepthCell	at	root	130	return: FxArrayDepthBase\apply(heldContext\root inputs)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+146	FxArrayDepth	apply	frame	142	frame := FxApply\apply(operation := heldContext\frame, args := (heldContext; (record(heldDepth)); heldInputs))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+150	FxArrayDepth	apply	hasResult	142	if: heldContext\hasResult = 0	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+174	FxArrayIndexedCell	at	hasReduction	172	if: heldContext\hasReduction = 0	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+175	FxArrayIndexedCell	at	term	172	return: FxApply\apply(operation := heldContext\term, args := (heldContext; (record(heldIndex)); (record(0))))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+176	FxArrayIndexedCell	at	start	172	state :@ FxApply\apply(operation := heldContext\start, args := (heldContext; (record(heldIndex))))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+178	FxArrayIndexedCell	at	reductionCount	172	while: k < heldContext\reductionCount	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+179	FxArrayIndexedCell	at	hasStop	172	if: heldContext\hasStop != 0	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+180	FxArrayIndexedCell	at	stop	172	stopped :@ FxApply\apply(heldContext\stop, FxOne\make(state))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+184	FxArrayIndexedCell	at	term	172	term :@ FxApply\apply(operation := heldContext\term, args := (heldContext; (record(heldIndex)); (record(k))))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+186	FxArrayIndexedCell	at	mapToState	172	state\value := FxApply\apply(heldContext\mapToState, FxOne\make(term))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+189	FxArrayIndexedCell	at	reduce	172	state\value := FxApply\apply(heldContext\reduce, FxTwo\make(state\value term))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+192	FxArrayIndexedCell	at	empty	172	return: FxApply\apply(heldContext\empty, FxOne\make(state))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+193	FxArrayIndexedCell	at	finish	172	return: FxApply\apply(heldContext\finish, FxOne\make(state\value))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+306	FxArrayAssignPrepared	assign	count	303	accepted := FxSeqAllocate\make([]@, heldContext\count)	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+308	FxArrayAssignPrepared	assign	count	303	while: i < heldContext\count	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+309	FxArrayAssignPrepared	assign	readRhs	303	value :@ FxApply\apply(operation := heldContext\readRhs, args := (heldContext; captured; (record(i))))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+310	FxArrayAssignPrepared	assign	admit	303	accepted[i] := FxApply\apply(operation := heldContext\admit, args := (heldContext; (record(i)); value))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+313	FxArrayAssignPrepared	assign	count	303	while: i < heldContext\count	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+314	FxArrayAssignPrepared	assign	write	303	FxApply\apply(operation := heldContext\write, args := (heldContext; (record(i)); accepted[i]))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+316	FxArrayAssignPrepared	assign	target	303	return: heldContext\target	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+359	FxMatrixPower	power	identity	356	return: FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+361	FxMatrixPower	power	copyValue	356	return: FxApply\apply(operation := heldContext\copyValue, args := (heldContext; heldMatrix))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+364	FxMatrixPower	power	identity	356	unit :@ FxApply\apply(operation := heldContext\identity, args := (heldContext; heldMatrix))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+365	FxMatrixPower	power	solve	356	base := FxApply\apply(operation := heldContext\solve, args := (heldContext; heldMatrix; unit))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+374	FxMatrixPower	power	multiply	356	result := FxApply\apply(operation := heldContext\multiply, args := (heldContext; result; base))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt
+378	FxMatrixPower	power	multiply	356	base := FxApply\apply(operation := heldContext\multiply, args := (heldContext; base; base))	not edited; the owner (context) is untyped, so the Structure is chosen by the caller: doubt

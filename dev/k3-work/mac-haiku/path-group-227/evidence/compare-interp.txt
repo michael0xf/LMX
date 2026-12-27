@@ -1,0 +1,13 @@
+interpreter answers: base 228, after 228; equal before and after: 228 of 228
+methods that translate today on 225: 11; their interpreter answers equal before and after: 11 of 11
+TRANSLATING defaults RxDefaults\defaults: interpreter base ('1', 'lm3: the run is not returned and known') after ('1', 'lm3: the run is not returned and known')
+TRANSLATING derive RxDerive\derive: interpreter base ('1', 'lm3: the run is not returned and known') after ('1', 'lm3: the run is not returned and known')
+TRANSLATING done FxDone\done: interpreter base ('0', '1') after ('0', '1')
+TRANSLATING err FxErr\err: interpreter base ('0', '1') after ('0', '1')
+TRANSLATING flattenOption FxFlattenOption\flattenOption: interpreter base ('1', 'a dereference of a null pointer') after ('1', 'a dereference of a null pointer')
+TRANSLATING matchedSpan RxMatchedSpan\matchedSpan: interpreter base ('1', 'a dereference of a null pointer') after ('1', 'a dereference of a null pointer')
+TRANSLATING none FxNone\none: interpreter base ('0', '1') after ('0', '1')
+TRANSLATING ok FxOk\ok: interpreter base ('0', '1') after ('0', '1')
+TRANSLATING orElse FxOrElse\orElse: interpreter base ('1', 'a dereference of a null pointer') after ('1', 'a dereference of a null pointer')
+TRANSLATING record FxRecordOperands\record: interpreter base ('0', '1') after ('0', '1')
+TRANSLATING some FxSome\some: interpreter base ('0', '1') after ('0', '1')

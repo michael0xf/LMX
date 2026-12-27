@@ -1,0 +1,3 @@
+reference dev/k3-work/mac-haiku/path-group-227/evidence/reach-after225.tsv: 32 variants
+dev/k3-work/mac-haiku/path-group-227/evidence/reach-mut-owner225.tsv: compared 32, answers changed in 0
+dev/k3-work/mac-haiku/path-group-227/evidence/reach-mut-cursor225.tsv: compared 32, answers changed in 0

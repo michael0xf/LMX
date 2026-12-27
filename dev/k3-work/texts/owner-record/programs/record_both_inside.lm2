@@ -1,0 +1,32 @@
+# the same, called by a method that stands in the owner of the level above and hands its place on. Due 12
+BothBox:
+    base :int 40
+    outer:
+        by :int
+        inner:
+            x :int
+            return: int
+            raise:
+                by := by + x
+                return: by
+        return: int
+        twice:
+            base := base + 1
+            first :int BothAside\pass\on(1)
+            second :int BothAside\pass\on(1)
+            return: (second - first) * 10 + first - 5 + base - 40
+    enter:
+        return: int
+        go:
+            return: BothBox\outer\twice(5)
+BothAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: BothBox\outer\inner\raise(x)
+RecordBothInside:
+    return: int
+    run:
+        return: BothBox\enter\go()
+end: RecordBothInside

@@ -478,10 +478,12 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 if: taken != 0
                     return: taken
                 if: entered != 0
-                    if: text\used != handed_from || Walk\state_holder_to_int_faults\any(state Walk\method_group_to_ref_lmx\of(state state\callee)) != 0 || Walk\state_callee_to_int\guarded(state state\callee) != 0
+                    if: text\used != handed_from || Walk\state_callee_to_int\guarded(state state\callee) != 0
                         state\wanted := Names\arena_address\lookup(arena (cast: (@) state\callee))
-                        return: Walk\state_form_to_int\note(state "a method called back from outside its owner that can fail, takes a place by context: or stands under a catch" 0)
-                    return: 0
+                        return: Walk\state_form_to_int\note(state "a method called back from outside its owner that takes a place by context: or stands under a `catch: interpreter`" 0)
+                    if: Walk\state_holder_to_int_faults\declares(state state\callee) = 0
+                        return: 0
+                    return: Walk\state_slot_passed_text_to_int\fault(state slot passed text)
 """),
 (r"""                            LowerOut\text_to_int\release(held_text)
                             LowerOut\text_to_int\release(line_text)
@@ -497,7 +499,32 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                             if: forwarded != 0
 """),
 (r"""        state_entry_text_to_int:
-""",r"""        state_node_text_to_int_path:
+""",r"""        # THE WHOLE HEADER of the functions of a group, as the unit writes it (kernel/unit.lm2 state_holder_key_to_int data): the inputs, the places of the owners above, the places of the caller's context, the
+        # places of a failure
+        state_group_text_to_int_entire:
+            state :@WalkState
+            group :@KernelLmx
+            text :@LowerText
+            return: int
+            # 0 written, 1 refused, 2 where memory is short
+            written:
+                outcome :int Walk\state_holder_text_to_int\own(state group text 8U)
+                up :@KernelLmx group\parent
+                while: outcome = 0 && up != 0 && ((up\parent != 0 && up != state\code_root) || (up = state\code_root && Walk\state_node_root_to_int\kernel_cell(state group) = 0 && Walk\state_root_place_to_size_t\next(state 0U) != (cast: (size_t) -1)))
+                    if: up = state\code_root || Walk\state_node_to_int\os_level(state up) = 0
+                        outcome := Walk\state_holder_up_text_to_int\hidden(state group up text 8U)
+                    up := up\parent
+                if: outcome = 0
+                    outcome := Walk\state_holder_size_text_size_to_int\context_taken(state group 0U text 8U)
+                if: outcome = 0 && Walk\state_holder_to_int_faults\any(state group) != 0
+                    outcome := Walk\state_group_text_to_int_entire\failing(state group text)
+                return: outcome
+            failing:
+                if: LowerOut\text_word_to_int\add(text "        lm_f :@size_t\n") != 0
+                    return: 2
+                return: Walk\state_group_text_to_int_values\formals(state group text)
+        ---
+        state_node_text_to_int_path:
             state :@WalkState
             node :@KernelLmx
             text :@LowerText
@@ -930,7 +957,7 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 if: state\holes != 0 && LowerOut\text_word_to_int\add(text "\001H\001") != 0
                     return: 2
                 header_from :size_t text\used
-                headed :int Walk\state_holder_text_to_int\own(state group text 8U)
+                headed :int Walk\state_group_text_to_int_entire\written(state group text)
                 if: headed != 0
                     return: headed
                 header_to :size_t text\used
@@ -1002,6 +1029,8 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                     if: (seek = header_from || text\bytes[seek - 1U] = '\n') && Memory\left_right_count\compare(text\bytes + seek "        return: " 16U) = 0
                         answered_at := seek
                     seek := seek + 1U
+                # behind the places of owners, of a context and of a failure, as the call gives it
+                answered_at := text\used
                 tail_line :@LowerText LowerOut\to_ref_text\new()
                 if: tail_line = 0 || LowerOut\text_bytes_count_to_int\add(tail_line text\bytes + answered_at text\used - answered_at) != 0
                     return: 2
@@ -1090,6 +1119,51 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 LowerOut\text_to_int\release(call)
                 LowerOut\text_to_int\release(result)
                 return: 0
+"""),
+(r"""                if: slot = 0
+                    return: Walk\state_form_to_int\note(state "throws entry (a method that declares failures as an entry of the unit)" 0)
+""",r"""                # the entry of a method that can fail hands on the places that its caller gave
+                if: slot = 0 && state\record_making != 0
+                    if: LowerOut\text_word_to_int\add(text "lm_f") != 0
+                        return: 2
+                    handed :c.FailureValues sys.c\zero(c.FailureValues)
+                    gathered :int Walk\state_group_values_to_int\gathered(state Walk\method_group_to_ref_lmx\of(state callee) @handed)
+                    one :size_t 0U
+                    while: gathered = 0 && one < handed\count
+                        if: LowerOut\text_word_to_int\add(text ", lm_f_") != 0 || LowerOut\text_number_to_int\write(text one + 1U) != 0
+                            gathered := 2
+                        one := one + 1U
+                    Walk\state_values_to_int\release(state @handed)
+                    return: gathered
+                if: slot = 0
+                    return: Walk\state_form_to_int\note(state "throws entry (a method that declares failures as an entry of the unit)" 0)
+"""),
+(r"""                headed :int Walk\state_holder_text_to_int\own(state group text 8U)
+                if: headed != 0
+                    return: headed
+                call :@LowerText LowerOut\to_ref_text\new()
+                made :@LowerText LowerOut\to_ref_text\new()
+                if: call = 0 || made = 0
+                    return: 2
+                returns :int""",r"""                headed :int Walk\state_holder_text_to_int\own(state group text 8U)
+                if: headed != 0
+                    return: headed
+                # a method that can fail is called through its entry by a call and never by an address (the reference refuses): the places of the failure come last
+                if: Walk\state_holder_to_int_faults\declares(state method) != 0
+                    headed := Walk\state_group_text_to_int_entire\failing(state group text)
+                    if: headed != 0
+                        return: headed
+                call :@LowerText LowerOut\to_ref_text\new()
+                made :@LowerText LowerOut\to_ref_text\new()
+                if: call = 0 || made = 0
+                    return: 2
+                returns :int"""),
+(r"""                if: general != 0 && Walk\state_entry_to_int\keep(state named_method) != 0
+""",r"""                if: general != 0 && Walk\state_holder_to_int_faults\declares(state named_method) != 0
+                    outcome := Walk\state_form_to_int\note(state "throws entry (a method that declares failures as an entry of the unit)" 0)
+                    general := 0
+                    refused_here := 1
+                if: general != 0 && Walk\state_entry_to_int\keep(state named_method) != 0
 """)])
 edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                                     failed := Interpreter\head_label_slot_open_kind_to_int\listed(head label cells + at 0 its_kind)

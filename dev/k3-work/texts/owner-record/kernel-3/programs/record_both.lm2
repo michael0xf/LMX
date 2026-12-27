@@ -1,0 +1,28 @@
+# the active method holds an input of its own that a stranger asks for, and takes a place of the level above: 6, then 7, and 41. Due 12
+BothBox:
+    base :int 40
+    outer:
+        by :int
+        inner:
+            x :int
+            return: int
+            raise:
+                by := by + x
+                return: by
+        return: int
+        twice:
+            base := base + 1
+            first :int BothAside\pass\on(1)
+            second :int BothAside\pass\on(1)
+            return: (second - first) * 10 + first - 5 + base - 40
+BothAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: BothBox\outer\inner\raise(x)
+RecordBoth:
+    return: int
+    run:
+        return: BothBox\outer\twice(5)
+end: RecordBoth

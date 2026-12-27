@@ -7,7 +7,11 @@ record_inputs	../programs/record_inputs.lm2	RecordInputs\run	17	the inputs are n
 record_own	../programs/record_own.lm2	RecordOwn\run	55	the method of the owner itself is active and does not read the place: 45, then 50. Due 55
 record_own_reads	../programs/record_own_reads.lm2	RecordOwnReads\run	57	the method of the owner itself writes the place, a stranger calls back, and the method reads what was written. Due 57
 record_turn	../programs/record_turn.lm2	RecordTurn\run	40	sys.endturn leaves an activation of the owner: the next turn finds no record and takes the place from the graph. Due 40
-record_thrown	../programs/record_thrown.lm2	RecordThrown\run	refused:15 a method called back from outside its owner that can fail	a throw leaves two activations below the catch: the record of the owner is gone with them, so the search after it takes the place from the graph. Due 40
+record_thrown	../programs/record_thrown.lm2	RecordThrown\run	40	a throw leaves two activations below the catch: the record of the owner is gone with them, so the search after it takes the place from the graph. Due 40
 record_address	../programs/record_address.lm2	RecordAddress\run	55	the owner gives the address of its method to a stranger, who calls it twice: 45, then 50
 entry_own_through	../programs/entry_own_through.lm2	EntryOwnThrough\run	67	a method receives the address of a method that takes a place of an outer level, and calls it while the owner is active: 6, then 7
 record_compiled_owner	record_compiled_owner.lm2	RecordCompiledOwner\run	7	the interpreter inside a compiled owner says that it does not reach its place, and takes no copy (40 before)
+record_both	../programs/record_both.lm2	RecordBoth\run	12	the active method holds an input of its own that a stranger asks for, and takes a place of the level above: 6, then 7, and 41. Due 12
+record_both_inside	../programs/record_both_inside.lm2	RecordBothInside\run	12	the same, called by a method that stands in the owner of the level above and hands its place on. Due 12
+record_failing	../programs/record_failing.lm2	RecordFailing\run	52	the method that a stranger calls back can fail, and hands a value with the failure: it writes the place of the active owner first, the owner catches, and reads what was written. Due 45 + 7 = 52
+guarded_place	../programs/guarded_place.lm2	GuardedPlace\run	42	a call under `catch: interpreter` of a method that takes a place of the level above

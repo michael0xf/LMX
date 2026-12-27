@@ -1,0 +1,34 @@
+# the method that a stranger calls back can fail, and hands a value with the failure: it writes the place of the active owner first, the owner catches, and reads what was written. Due 45 + 7 = 52
+FailingBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            throws: TooMuch
+            base := base + x
+            if: base > 44
+                throw: TooMuch(7)
+            return: base
+    outer:
+        by :int
+        return: int
+        tried:
+            catch:
+                over :int
+                TooMuch:
+                    return: base + over
+            base := base + 0
+            return: FailingAside\pass\on(by)
+FailingAside:
+    pass:
+        x :int
+        return: int
+        on:
+            throws: TooMuch
+            return: FailingBox\inner\raise(x)
+RecordFailing:
+    return: int
+    run:
+        return: FailingBox\outer\tried(5)
+end: RecordFailing

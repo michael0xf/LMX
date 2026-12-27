@@ -143,6 +143,9 @@ CODE = r'''        # 1 where the byte may stand in a name
                                 deep := deep + 1U
                         if: label = 0 || Records\value\type_of((cast: (@byte) label)) != Types\arena_to_ref_lmx\characters(arena) || length(label) = 0U
                             continue
+                        # type, length and parent are the kernel's words: the program writes them, the library does not give them
+                        if: Printer\arena_name_word\equals(arena label "type") != 0 || Printer\arena_name_word\equals(arena label "length") != 0 || Printer\arena_name_word\equals(arena label "parent") != 0
+                            continue
                         declared :int (cast: (int) (kind = Printer\field\declaration || kind = Printer\field\record))
                         if: declared = 0 && kind = Printer\field\frame && level < 2U && structured != 0
                             inner_cells :@@ (cast: (@@) value\storage)

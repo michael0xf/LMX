@@ -1,0 +1,14 @@
+# the same method over a []double: the value is taken as the element's TYPE; 2
+Set:
+    target :@
+    int: index value
+    return: int
+    at:
+        target[index] := value
+        return: 0
+Probe:
+    return: int
+    run:
+        a :[]double [0.5 0.5]
+        Set\at(a 1 2)
+        return: (cast: (int) a[1])

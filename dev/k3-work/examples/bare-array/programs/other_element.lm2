@@ -1,0 +1,13 @@
+# an Array of int where []char is asked: stopped with words
+Std:
+    items :@
+    return: @
+    pick:
+        return: items
+Probe:
+    return: int
+    run:
+        t :[]int [1 2 3]
+        p :@ Std\pick(t)
+        r :[]char p@
+        return: (cast: (int) length(r))

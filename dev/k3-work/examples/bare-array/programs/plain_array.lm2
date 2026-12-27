@@ -1,0 +1,11 @@
+Std:
+    items :[]char
+    return: []char
+    pick:
+        return: items
+Probe:
+    return: int
+    run:
+        t :[]char "abc"
+        r :[]char Std\pick(t)
+        return: (cast: (int) length(r))

@@ -1,0 +1,17 @@
+# `p@` of a bare `@` where the result states []char: the record is that Array (opus, 27 December); 3
+Std:
+    items :@
+    return: @
+    pick:
+        return: items
+Text:
+    items :[]char
+    return: []char
+    take:
+        return: (Std\pick(items))@
+Probe:
+    return: int
+    run:
+        t :[]char "abc"
+        r :[]char Text\take(t)
+        return: (cast: (int) length(r))

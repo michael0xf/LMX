@@ -1,0 +1,13 @@
+# [3]int asked and four given: stopped with words
+Std:
+    items :@
+    return: @
+    pick:
+        return: items
+Probe:
+    return: int
+    run:
+        t :[]int [1 2 3 4]
+        p :@ Std\pick(t)
+        r :[3]int p@
+        return: r[0]

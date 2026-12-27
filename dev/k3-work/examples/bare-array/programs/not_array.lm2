@@ -1,0 +1,13 @@
+# the record behind the pointer is an int, not an Array: stopped with words
+Std:
+    items :@
+    return: @
+    pick:
+        return: items
+Probe:
+    return: int
+    run:
+        n :int 5
+        p :@ Std\pick(@n)
+        r :[]char p@
+        return: (cast: (int) length(r))

@@ -8,7 +8,7 @@ old = '''                record :@byte Interpreter\\state_type_value_to_ref_byte
                 if: record = 0
                     return: Interpreter\\state_rule_to_int\\refuse(state "a place of this TYPE is not interpreted yet")
 '''
-new = '''                record :@byte Interpreter\\state_type_value_to_ref_byte_handed\\place(state type state\\answer)
+new = '''                record :@byte Interpreter\\state_type_value_to_ref_byte\\record(state type state\\answer)
                 if: record = 0 && Interpreter\\state_type_value_to_int_route\\modeled(state type state\\answer) != 0
                     target :uintptr_t (cast: (uintptr_t) state\\answer\\magnitude)
                     record := Records\\arena_description_source\\write(state\\arena type @target)
@@ -34,7 +34,20 @@ new = old + '''            # 1 where TYPE is a pointer to a Structure and value 
                     return: 0
                 wanted_fields :@KernelTypeFields (cast: (@KernelTypeFields) wanted\\storage)
                 given_fields :@KernelTypeFields (cast: (@KernelTypeFields) given\\storage)
-                return: (cast: (int) (wanted_fields\\family = Types\\arena_to_ref_lmx\\structure(arena) && given_fields\\family = Types\\arena_to_ref_lmx\\structure(arena)))
+                if: wanted_fields\\family != Types\\arena_to_ref_lmx\\structure(arena) || given_fields\\family != Types\\arena_to_ref_lmx\\structure(arena)
+                    return: 0
+                # a Structure with `return:` is the signature of a method, whose places are judged by their inputs; a Model has none
+                model :@KernelLmx (cast: (@KernelLmx) (wanted_fields\\target)@)
+                if: model = 0
+                    return: 0
+                members :@@ (cast: (@@) model\\storage)
+                k :size_t 0U
+                while: k < length(model)
+                    named :@KernelLmx Names\\arena_slot\\lookup(arena members + k)
+                    if: named != 0 && Printer\\arena_name_word\\equals(arena named "return") != 0
+                        return: 0
+                    k := k + 1U
+                return: 1
 '''
 assert s.count(old) == 1, s.count(old)
 s = s.replace(old, new)

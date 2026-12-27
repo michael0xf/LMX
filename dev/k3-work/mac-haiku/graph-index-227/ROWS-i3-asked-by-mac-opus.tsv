@@ -5,5 +5,5 @@ LEN_a	3	stop	a value read through a step by name is not written yet: list	3	tran
 LEN_b	4	stop	a value read through a step by name is not written yet: list	4	translator: words, not silent; interpreter ok
 WIDX_a	9	refusal	a form that is not written, and the walk names no rule of it	9	translator: words, not silent; interpreter ok
 WIDX_b	9	refusal	a form that is not written, and the walk names no rule of it	9	translator: words, not silent; interpreter ok
-LEAD_a	3	refusal	(words on i3 not quoted; clean 226 says: a leading backslash to what is no place value)	3	translator: words, not silent; interpreter ok
-LEAD_b	5	refusal	(words on i3 not quoted; clean 226 says: a leading backslash to what is no place value)	5	translator: words, not silent; interpreter ok
+LEAD_a	3	refusal	the conversion table has no route from the TYPE of the value to the TYPE of the result IxPair	3	translator: words, not silent; interpreter ok
+LEAD_b	5	refusal	the conversion table has no route from the TYPE of the value to the TYPE of the result IxPair	5	translator: words, not silent; interpreter ok

@@ -13,8 +13,10 @@ No row answers silently: the translator refuses or stops in words on all eight, 
 | LEN_b | 4 | stop: the same words | 4 | words; interpreter ok |
 | WIDX_a | 9 | refusal: "a form that is not written, and the walk names no rule of it" | 9 | words; interpreter ok |
 | WIDX_b | 9 | refusal: the same words | 9 | words; interpreter ok |
-| LEAD_a | 3 | refusal (words on i3 not quoted); clean 226 refuses with "a leading backslash to what is no place value" | 3 | words; interpreter ok |
-| LEAD_b | 5 | refusal, as LEAD_a | 5 | words; interpreter ok |
+| LEAD_a | 3 | refusal: "the conversion table has no route from the TYPE of the value to the TYPE of the result IxPair" | 3 | words; interpreter ok |
+| LEAD_b | 5 | refusal: "the conversion table has no route from the TYPE of the value to the TYPE of the result IxPair" | 5 | words; interpreter ok |
+
+For comparison, the clean 226 (mac-opus) refuses LEAD_a and LEAD_b with: "a leading backslash to what is no place value".
 
 ## Not results of the kernel
 

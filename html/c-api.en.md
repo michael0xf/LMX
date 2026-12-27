@@ -144,7 +144,21 @@ The full build of LMX Commander bundles the LMX modules. Compilers and Python ar
 <a id="optional"></a>
 ## Optional functions
 
-The embeddable library, including the kernel and loader, takes up about **9 MB**. All the libraries in the LMX catalog together take up less than **50 MB**, including [satellite orbit calculations](operators/orbit.en.md) and [netCDF-5 (CDF-5) support](operators/document-netcdf.en.md).
+### How much does a comma weigh?
+
+I’m scratching my head. I need to read a report, find the departments that sent fewer than five letters and print a barcode label for each of them. I ask an agent for help. The agent thinks for a moment and suggests downloading a gigabyte.
+
+“What’s in it?”
+
+“Everything we need.”
+
+“How much of that do we already have?”
+
+For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
+
+Embedded LMX takes up about **9 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
+
+Even if you download every library in the LMX catalog, the complete set takes up **less than 50 MB**. That includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 ### Finding a function in the catalog
 

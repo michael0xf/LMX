@@ -17,11 +17,13 @@ new = '''                record :@byte Interpreter\\state_type_value_to_ref_byte
 '''
 assert s.count(old) >= 1, s.count(old)
 s = s.replace(old, new)
-old = '''            none:
-                arena :@KernelArena state\\arena
-                if: type = 0 || value\\type = 0 || Interpreter\\state_type_to_int\\pointered(state value\\type) = 0 || Interpreter\\state_type_to_int\\pointered(state type) != 0
+old = '''        state_type_value_to_int_route:
+            state :@InterpreterState
+            type :@KernelLmx
+            value :@StaticValue
+            return: int
 '''
-new = '''            # 1 where TYPE is a pointer to a Structure and value is the address of a Structure: a declared `@Model` place takes it
+new = old + '''            # 1 where TYPE is a pointer to a Structure and value is the address of a Structure: a declared `@Model` place takes it
             modeled:
                 arena :@KernelArena state\\arena
                 if: type = 0 || value\\type = 0 || Interpreter\\state_type_to_int\\pointered(state type) = 0 || Interpreter\\state_type_to_int\\pointered(state value\\type) = 0
@@ -33,7 +35,7 @@ new = '''            # 1 where TYPE is a pointer to a Structure and value is the
                 wanted_fields :@KernelTypeFields (cast: (@KernelTypeFields) wanted\\storage)
                 given_fields :@KernelTypeFields (cast: (@KernelTypeFields) given\\storage)
                 return: (cast: (int) (wanted_fields\\family = Types\\arena_to_ref_lmx\\structure(arena) && given_fields\\family = Types\\arena_to_ref_lmx\\structure(arena)))
-''' + old
+'''
 assert s.count(old) == 1, s.count(old)
 s = s.replace(old, new)
 open(p, 'w', encoding='utf-8', newline='').write(s)

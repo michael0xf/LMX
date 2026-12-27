@@ -1,0 +1,10 @@
+model_candidate_scrambled	model_candidate_scrambled.lm2	Probe\run	8	a local declared with a Structure of another layout reads the fields by their names
+model_candidate_more	model_candidate_more.lm2	Probe\run	1	the candidate has a field the Model lacks, written through the view
+model_candidate_more_kept	model_candidate_more_kept.lm2	Probe\run	0	the same field, read back from the candidate
+model_candidate_written	model_candidate_written.lm2	Probe\run	1	a write through the view reaches the candidate
+model_candidate_written_kept	model_candidate_written_kept.lm2	Probe\run	0	the candidate after the write
+model_candidate_only_x	model_candidate_only_x.lm2	Probe\run	32	a candidate without a field the program does not ask for
+model_candidate_handed	model_candidate_handed.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	a view of another layout handed to an input of the Model is refused
+model_candidate_pointer_other	model_candidate_pointer_other.lm2	PointerOther\run	0	the row pointer_other of refused_rows_a, admitted by slice 1a
+model_candidate_extra	model_candidate_extra.lm2	Probe\run	refused:11 the Model of this pointer has no field of this name	a view names only the fields of its Model
+model_candidate_missing	model_candidate_missing.lm2	Probe\run	refused:11 the Structure that this pointer was declared with has no field of this name	a field the Structure of the view lacks

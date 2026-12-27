@@ -1,0 +1,17 @@
+# plan 29, slice 1a: a view of another layout handed to an input of the Model is refused (tier 3 is not written)
+Model:
+    x :int 0
+    y :int 0
+Other:
+    y :int 7
+    x :int 4
+Probe:
+    return: int
+    asked:
+        given :@Model
+        return: int
+        get:
+            return: given\x
+    run:
+        p :@Model @Other
+        return: asked\get(p)

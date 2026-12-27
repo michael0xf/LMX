@@ -1,0 +1,12 @@
+# a local `:@Model` declared with a Structure of another layout reads the field of that Structure by its name: n = 5 of Other, the run returns 0 (html/LMX_semantics.en.md:1823, :1476); plan 29, slice 1a, the row `pointer_other`
+PointerOther:
+    import: @layout
+    Model:
+        n :int 3
+    Other:
+        extra :int 1
+        n :int 5
+    return: int
+    run:
+        a :@Model @Other
+        return: a\n - 5

@@ -1,0 +1,10 @@
+# plan 29, slice 1a: a local declared with a Structure of another layout reads the fields by their names (from html of the book, s1430 01a)
+A:
+    x :int
+Item:
+    x :int 8
+Probe:
+    return: int
+    run:
+        p :@A @Item
+        return: p\x

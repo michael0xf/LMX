@@ -1,0 +1,162 @@
+include: "<port_operations.h>"
+
+# A tiny reference tree for each tag on each side. Bit 0 is inside/ and
+# its descendants, bit 1 is ignore.txt, bit 2 is the loose sibling file.
+MachineGroup:
+    tree:
+        root :@char
+        tag :@char
+        mask :int
+        create :int
+        return: int
+        check:
+            base :[128]char
+            inside :[128]char
+            empty :[128]char
+            part :[128]char
+            ignore :[128]char
+            loose :[128]char
+            c.snprintf(@base[0] 128U "%s/%s" root tag)
+            c.snprintf(@inside[0] 128U "%s/inside" @base[0])
+            c.snprintf(@empty[0] 128U "%s/empty" @inside[0])
+            c.snprintf(@part[0] 128U "%s/piece.bin" @inside[0])
+            c.snprintf(@ignore[0] 128U "%s/ignore.txt" @base[0])
+            c.snprintf(@loose[0] 128U "%s.txt" @base[0])
+            data :[18000]char
+            MachineConsole.pattern\fill(@data[0] 17920)
+            c.strcpy(@data[17920] tag)
+            n :size_t 17920U + c.strlen(tag)
+            if: create
+                if: c.mkdir(@base[0] 448) || c.mkdir(@inside[0] 448) || c.mkdir(@empty[0] 448)
+                    return: 0
+                return: check.file\write(@part[0] @data[0] n) && Panels.file\put(@ignore[0] "keep this here") && ((mask & 4) = 0 || Panels.file\put(@loose[0] tag))
+            if: (mask & 1) && (MachineConsole.directory\count(@inside[0]) != 2 || MachineConsole.directory\count(@empty[0]) != 0 || check.file\same(@part[0] @data[0] n) = 0)
+                return: 0
+            if: (mask & 2) && Panels.file\same(@ignore[0] "keep this here") = 0
+                return: 0
+            if: (mask & 4) && Panels.file\same(@loose[0] tag) = 0
+                return: 0
+            return: MachineConsole.directory\count(@base[0]) = (mask & 1) + ((mask & 2) / 2)
+    snapshot:
+        masks :@int
+        create :int
+        return: int
+        check:
+            tags :[]@char ["fetch" "take" "send" "move" "upload" "put" "download" "get"]
+            roots :[]@char ["Left" "share"]
+            side :int 0
+            while: side < 2
+                count :int 0
+                i :int 0
+                while: i < 8
+                    mask :int masks[(side * 8) + i]
+                    if: mask
+                        count += 1 + (mask / 4)
+                        if: tree\check(roots[side] tags[i] mask create) = 0
+                            c.fprintf(c.stderr "Incorrect subtree %s/%s mask %d\n" roots[side] tags[i] mask)
+                            return: 0
+                    i += 1
+                if: MachineConsole.directory\count(roots[side]) != count
+                    return: 0
+                side += 1
+            return: 1
+    transfer:
+        tag :@char
+        far :int
+        toggle :int
+        group :int
+        key :@char
+        ask:
+            size :int 17934 + (cast: (int) c.strlen(tag))
+            if: group
+                loose :[64]char
+                c.snprintf(@loose[0] 64U "%s.txt" tag)
+                size := 17920 + 2 * (cast: (int) c.strlen(tag))
+                MachineConsole.select\press(@loose[0] far 0 toggle "\033[2~" "1 selected")
+                if: c.strcmp(tag "fetch") = 0
+                    MachineConsole.press\wait("\025" "Ins Mark")
+                    MachineConsole.select\press(@loose[0] far 0 0 "\033[2~" "1 selected")
+                MachineConsole.select\press(tag far 0 0 "\033[2~" "2 selected")
+                MachineConsole.press\wait("\r" "ignore.txt")
+                MachineConsole.entry\find("inside" far 1)
+                MachineConsole.select\press("ignore.txt" far 1 0 "\033[2~" "2 selected")
+                MachineConsole.entry\find("ignore.txt" far 0)
+                MachineConsole.press\wait("\033[H\r" @loose[0])
+                MachineConsole.entry\find(tag far 1)
+                MachineConsole.entry\find(@loose[0] far 1)
+                MachineConsole.press\wait(key "Y Confirm")
+            else:
+                MachineConsole.select\press(tag far 0 toggle key "Y Confirm")
+            text :[64]char
+            c.snprintf(@text[0] 64U "2 files  %d bytes" size)
+            check.line\has(0 @text[0])
+    folder:
+        path :@char
+        data :@char
+        return: int
+        complete:
+            prefix :[64]char
+            c.snprintf(@prefix[0] 64U "%s/one.txt" path)
+            if: Panels.file\same(@prefix[0] "complete\n") = 0
+                return: 0
+            c.snprintf(@prefix[0] 64U "%s/two.bin" path)
+            if: check.file\same(@prefix[0] data 409600U) = 0
+                return: 0
+            c.snprintf(@prefix[0] 64U "%s/three.txt" path)
+            return: Panels.file\same(@prefix[0] "next\n") && MachineConsole.directory\count(path) = 3
+    start:
+        return: int
+        run:
+            tags :[]@char ["fetch" "take" "send" "move" "upload" "put" "download" "get"]
+            sides :[]int [1 1 0 0 0 0 1 1]
+            keys :[]@char ["\033[15~" "\033[17~"]
+            masks :[]int [0 0 7 7 3 3 0 0 7 7 0 0 0 0 3 3]
+            if: MachineConsole.session\prepare() = 0 || snapshot\check(@masks[0] 1) = 0 || MachineConsole.session\browse() = 0
+                return: 1
+            i :int 0
+            previous :int 1
+            while: i < 8 && check.terminal\failed() = 0
+                transfer\ask(tags[i] sides[i] (sides[i] != previous) (i < 4) keys[i % 2])
+                previous := sides[i]
+                Panels.expect\that(snapshot\check(@masks[0] 0) "Premature group operation" tags[i])
+                MachineConsole.press\wait("y" "Done")
+                check.line\lacks(0 " selected ")
+                selected :int 3
+                if: i < 4
+                    selected := 5
+                masks[((1 - previous) * 8) + i] := selected
+                if: i % 2
+                    masks[(previous * 8) + i] -= selected
+                Panels.expect\that(snapshot\check(@masks[0] 0) && MachineConsole.directory\count("Right") = 0 "Incorrect transfer" tags[i])
+                i += 1
+            return: 0
+        restart:
+            data :[409600]char
+            MachineConsole.pattern\fill(@data[0] 409600)
+            if: MachineConsole.session\prepare() = 0 || Panels.file\put("Left/one.txt" "complete\n") = 0 || check.file\write("Left/two.bin" @data[0] 409600U) = 0 || Panels.file\put("Left/three.txt" "next\n") = 0 || MachineConsole.session\browse() = 0
+                return: 1
+            MachineConsole.select\press("one.txt" 0 0 1 "\033[2~" "1 selected")
+            MachineConsole.select\press("two.bin" 0 0 0 "\033[2~" "2 selected")
+            MachineConsole.select\press("three.txt" 0 0 0 "\033[2~" "3 selected")
+            MachineConsole.press\wait("\033[15~" "Y Confirm")
+            check.line\has(0 "3 files  409614 bytes")
+            if: MachineConsole.directory\count("share") != 0 || MachineRetry.upload\begin(1) = 0 || check.child\kill(0) = 0
+                return: 1
+            MachineConsole.press\wait("" "R Retry")
+            first :@char "share/one.txt"
+            original :c.CheckStat
+            partial :c.CheckStat
+            if: Panels.file\same(first "complete\n") = 0 || c.stat(first @original) || c.access("share/two.bin" c.F_OK) = 0 || c.access("share/three.txt" c.F_OK) = 0 || MachineRetry.partial\prefix(@data[0] 16384 409600 @partial) = 0
+                return: 1
+            if: MachineConsole.session\restart() = 0
+                return: 1
+            MachineConsole.press\wait("r" "Done")
+            check.line\lacks(0 " selected ")
+            after :c.CheckStat
+            second :c.CheckStat
+            if: folder\complete("share" @data[0]) = 0 || folder\complete("Left" @data[0]) = 0 || c.stat(first @after) || c.stat("share/two.bin" @second)
+                return: 1
+            a :c.timespec original\st_mtim
+            b :c.timespec after\st_mtim
+            Panels.expect\that(original\st_ino = after\st_ino && a\tv_sec = b\tv_sec && a\tv_nsec = b\tv_nsec && partial\st_ino = second\st_ino "Retry replaced a file" first)
+            return: 0

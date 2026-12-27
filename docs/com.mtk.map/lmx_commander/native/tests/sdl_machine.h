@@ -1,4 +1,4 @@
-/* tests/machine_sdl.py supplies a real, independent WWM owner. Wait for
+/* tests/machine.sh sdl supplies a real, independent WWM owner. Wait for
  * the next frame after each asynchronous action, not a fixed time delay. */
 static void nc_test_machine(void) {
     static int stage;

@@ -1,0 +1,41 @@
+MachineChecks:
+    selected:
+        name :@char
+        return: int
+        run:
+            if: c.strcmp(name "machine") = 0
+                return: MachineFile.start\run()
+            if: c.strcmp(name "changed") = 0
+                return: MachineChanged.start\run()
+            if: c.strcmp(name "retry") = 0
+                return: MachineRetry.start\verify()
+            if: c.strcmp(name "restart") = 0
+                return: MachineRetry.start\restart()
+            if: c.strcmp(name "terminal") = 0
+                return: MachinePaired.start\run()
+            if: c.strcmp(name "sdl") = 0
+                return: MachineWindow.start\run()
+            if: c.strcmp(name "group") = 0
+                return: MachineGroup.start\run()
+            if: c.strcmp(name "group_restart") = 0
+                return: MachineGroup.start\restart()
+            if: c.strcmp(name "wait") = 0
+                return: MachineWait.start\navigate()
+            if: c.strcmp(name "wait_copy") = 0
+                return: MachineWait.start\copy()
+            c.fprintf(c.stderr "Unknown machine test %s\n" name)
+            return: 2
+    start:
+        return: int
+        run:
+            name :@char c.getenv("CHECK_CASE")
+            if: name = 0
+                return: 2
+            rc :int selected\run(name)
+            failed :int check.terminal\close()
+            check.children\stop()
+            if: failed || rc
+                c.fprintf(c.stderr "FAIL Commander %s\n" name)
+                return: 1
+            c.printf("PASS Commander %s\n" name)
+            return: 0

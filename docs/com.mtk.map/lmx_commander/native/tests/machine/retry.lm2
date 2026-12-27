@@ -1,0 +1,122 @@
+include: "<glob.h>"
+include: "<check_pty.h>"
+
+MachineRetry:
+    parts:
+        pattern :@char
+        return: int
+        none:
+            files :c.glob_t sys.c\zero(c.glob_t)
+            rc :int c.glob(pattern 0 0 @files)
+            c.globfree(@files)
+            return: rc = c.GLOB_NOMATCH
+    partial:
+        data :@char
+        minimum :int
+        length :int
+        info :@c.CheckStat
+        return: int
+        prefix:
+            files :c.glob_t sys.c\zero(c.glob_t)
+            ok :int c.glob("share/.lmx-part-*" 0 0 @files) = 0 && files\gl_pathc = 1U
+            if: ok
+                paths :@@char files\gl_pathv
+                ok := c.stat(paths[0] info) = 0 && info\st_size >= minimum && info\st_size < length && check.file\same(paths[0] data (cast: (size_t) info\st_size))
+            c.globfree(@files)
+            return: ok
+    # Observe the frame as it is drawn. Waiting for the usual idle period
+    # here can miss the whole transfer on a fast machine.
+    upload:
+        grouped :int
+        return: int
+        begin:
+            if: check.terminal\failed()
+                return: 0
+            PseudoTerminal.input\send("y")
+            end :size_t Clock\size_t\now() + 60000U
+            while: Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0 && PseudoTerminal.read\poll(10) >= 0
+                line :[32769]char
+                i :int 1
+                while: i <= 24
+                    PseudoTerminal.frame\render(i @line[0])
+                    i += 1
+                    if: c.strstr(@line[0] "Esc Cancel") = 0
+                        continue
+                    if: grouped
+                        mark :@char c.strstr(@line[0] "1/3 files")
+                        if: mark != 0 && c.atoi(mark + 9) >= 16393 && c.strstr(mark "/409614 bytes") != 0
+                            return: 1
+                    else:
+                        suffix :@char c.strstr(@line[0] " bytes")
+                        if: suffix != 0 && suffix > @line[0]
+                            start :@char suffix
+                            while: start > @line[0] && start[-1] >= 48 && start[-1] <= 57
+                                start -= 1
+                            if: c.atoi(start) >= 10
+                                return: 1
+            PseudoTerminal.failure\report("No upload progress before deadline" "Esc Cancel")
+            return: 0
+    start:
+        return: int
+        verify:
+            data :[245760]char
+            MachineConsole.pattern\fill(@data[0] 245760)
+            source :@char "share/before.txt"
+            if: MachineConsole.owner\start(0 0) = 0 || check.file\write("Left/payload.bin" @data[0] 245760U) = 0 || Panels.file\put(source "complete\n") = 0 || MachineConsole.session\open() = 0
+                return: 1
+            MachineConsole.press\wait("" "payload.bin")
+            MachineConsole.press\wait("\033[1;3Q" "Places")
+            MachineConsole.press\wait("\033[F\r" "Directory listing not allowed")
+            MachineConsole.rights\change("see")
+            MachineConsole.press\wait("\r" "before.txt")
+            MachineConsole.press\wait("\033[H\033[B\033OR" "Reading files not allowed")
+            MachineConsole.press\wait("\033[19~" "Writing files not allowed")
+            MachineConsole.press\wait("\033v" "Starting programs not allowed")
+            MachineConsole.rights\change("see read")
+            MachineConsole.press\wait("\033OR" "complete")
+            MachineConsole.press\wait("\033OS" "Writing files not allowed")
+            MachineConsole.press\wait("\033" "before.txt")
+            Panels.expect\that(Panels.file\same(source "complete\n") "Changed on refused access" source)
+            MachineConsole.rights\change("see read write")
+            MachineConsole.press\wait("\033[H\033[B\033OS" "Edit  ")
+            MachineConsole.press\wait("X" "Edit *")
+            MachineConsole.press\wait("\033OQ" "SAVE")
+            if: Panels.file\put(source "other writer\n") = 0
+                return: 1
+            MachineConsole.press\wait("y" "File changed")
+            check.line\has(0 "R Retry")
+            MachineConsole.press\wait("\033" "Edit *")
+            MachineConsole.press\wait("\033" "Y Confirm")
+            MachineConsole.press\wait("y" "before.txt")
+            Panels.expect\that(Panels.file\same(source "other writer\n") && parts\none(".lmx-part-*") "Lost concurrent edit or leaked temp" source)
+            MachineConsole.press\wait("\t\033[H\033[B\033[15~" "Y Confirm")
+            if: upload\begin(0) = 0
+                return: 1
+            MachineConsole.rights\change("see read")
+            MachineConsole.press\wait("" "R Retry")
+            check.line\has(0 "Writing files not allowed")
+            dest :@char "share/payload.bin"
+            info :c.CheckStat
+            Panels.expect\that(c.access(dest c.F_OK) != 0 && partial\prefix(@data[0] 1 245760 @info) "Expected one unpublished prefix" dest)
+            MachineConsole.rights\change("see read write")
+            MachineConsole.press\wait("r" "Done")
+            Panels.expect\that(check.file\same(dest @data[0] 245760U) && parts\none("share/.lmx-part-*") "Incorrect resumed upload" dest)
+            return: 0
+        restart:
+            data :[409600]char
+            MachineConsole.pattern\fill(@data[0] 409600)
+            if: MachineConsole.session\prepare() = 0 || check.file\write("Left/data.bin" @data[0] 409600U) = 0 || MachineConsole.session\browse() = 0
+                return: 1
+            check.line\has(0 "data.bin")
+            MachineConsole.press\wait("\t\033[H\033[B\033[15~" "Y Confirm")
+            if: upload\begin(0) = 0 || check.child\kill(0) = 0
+                return: 1
+            MachineConsole.press\wait("" "R Retry")
+            dest :@char "share/data.bin"
+            info :c.CheckStat
+            Panels.expect\that(c.access(dest c.F_OK) != 0 && partial\prefix(@data[0] 16384 409600 @info) "Missing partial after owner exit" dest)
+            if: MachineConsole.session\restart() = 0
+                return: 1
+            MachineConsole.press\wait("r" "Done")
+            Panels.expect\that(check.file\same(dest @data[0] 409600U) && parts\none("share/.lmx-part-*") "Incorrect upload after owner restart" dest)
+            return: 0

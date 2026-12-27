@@ -1,0 +1,27 @@
+MachineWindow:
+    start:
+        return: int
+        run:
+            old :[32768]char
+            saved :[32768]char
+            MachineFile.fixture\make(@old[0] @saved[0] "SDL-728" "# правка")
+            if: MachineConsole.session\prepare() = 0 || Panels.file\put("Left/near.txt" "") = 0 || Panels.file\put("Right/local.txt" "") = 0 || Panels.file\put("share/order.lmx" @old[0]) = 0
+                return: 1
+            vars :@c.cJSON c.cJSON_CreateObject()
+            port :[16]char
+            c.snprintf(@port[0] 16U "%d" MachineConsole.session\port())
+            c.cJSON_AddStringToObject(vars "LMX_TREE_PORT" @port[0])
+            c.cJSON_AddStringToObject(vars "LMX_TREE_CLIENT" c.getenv("CHECK_CLIENT"))
+            c.cJSON_AddStringToObject(vars "LMX_LEFT" "Left")
+            c.cJSON_AddStringToObject(vars "LMX_RIGHT" "Right")
+            c.cJSON_AddStringToObject(vars "HOME" c.getenv("CHECK_WORK"))
+            c.cJSON_AddStringToObject(vars "TMPDIR" c.getenv("CHECK_WORK"))
+            c.cJSON_AddStringToObject(vars "PATH" "/usr/bin:/bin")
+            c.cJSON_AddStringToObject(vars "LC_ALL" "C.UTF-8")
+            c.cJSON_AddStringToObject(vars "SDL_VIDEO_DRIVER" "dummy")
+            c.cJSON_AddStringToObject(vars "LMX_SDL_MACHINE" "1")
+            ok :int MachineSession.path\add(vars "LMX_TREE_CHANNEL" "identities/alice") && check.program\start(1 c.getenv("CHECK_COMMANDER") vars) && check.child\finish(1)
+            c.cJSON_Delete(vars)
+            if: ok = 0 || Panels.file\same("share/order.lmx" @saved[0]) = 0 || Panels.file\same("Left/order.lmx" @saved[0]) = 0
+                return: 1
+            return: MachineConsole.directory\count("Right") != 1 || Panels.file\same("Right/local.txt" "") = 0 || MachineRetry.parts\none(".lmx-part-*") = 0

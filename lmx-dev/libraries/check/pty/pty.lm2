@@ -406,12 +406,19 @@ PseudoTerminal:
         text :@char
         minimum :int
         wait:
+            ms :size_t 7000U
+            if: Device\steps = 0
+                ms := 30000U
+            timed\wait(keys text minimum ms)
+    timed:
+        keys :@char
+        text :@char
+        minimum :int
+        ms :size_t
+        wait:
             if: Device\rc
                 return
             Device\steps += 1
-            ms :size_t 7000U
-            if: Device\steps = 1
-                ms := 30000U
             end :size_t (Clock\size_t\now() + ms)
             output\send(keys end)
             while: Device\rc = 0 && Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0

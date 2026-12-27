@@ -134,18 +134,27 @@ Commander запрашивает только имя сеанса. Нажмит�
 
 ## Проверка сборки
 
-Проверки запускаются из этого каталога в Linux или macOS. Переменные
-`CMD` и `TREE` указывают на исполняемые файлы Commander и владельца
-дерева Mix. Для проверки окна используйте тестовую сборку
-[gui/check.sh](gui/check.sh). Данные и ключи создаются заново
-во временных каталогах. Служба слушает локальный адрес.
+Запускайте из этого каталога на Linux или macOS. В переменных TOOL, CMD
+и TREE укажите исполняемые файлы переводчика, Commander и владельца
+дерева Mix. Для окна нужна отдельная тестовая сборка [gui/check.sh](gui/check.sh).
+Каждая проверка получает новый каталог и две временные пары ключей.
+Владелец слушает локальный адрес. Запуск без списка выполняет девять
+сценариев терминала. Окно запускается отдельно.
 
-```sh
-python3 -B tests/machine.py "$CMD" "$TREE"
-python3 -B tests/machine_retry.py "$CMD" "$TREE"
-python3 -B tests/machine_group.py "$CMD" "$TREE"
-python3 -B tests/machine_changed.py "$CMD" "$TREE"
-python3 -B tests/machine_wait.py "$CMD" "$TREE"
-python3 -B tests/machine_terminal.py "$CMD" "$TREE"
-python3 -B tests/machine_sdl.py "$CAPTURES/bin/lmx_commander" "$TREE"
-```
+    sh tests/machine.sh "$TOOL" "$CMD" "$TREE"
+    sh tests/machine.sh "$TOOL" "$CAPTURES/bin/lmx_commander" "$TREE" sdl
+
+Последними аргументами можно выбрать несколько сценариев.
+
+| Сценарий | Что проверяется |
+| --- | --- |
+| machine | F3, правка UTF-8 и CRLF, F5–F8 в обе стороны |
+| changed | F6 после подмены папки или уже опубликованной копии |
+| retry, restart | Отзыв доступа и перезапуск владельца в середине F5 |
+| group, group_restart | Перенос группы с исключениями и возобновление на втором файле |
+| terminal | Alt+V, отключение, возврат, псевдонимы программ и отзыв доступа |
+| wait, wait_copy | Навигация и отмена при задержке ответа владельца |
+| sdl | Окно с настоящим владельцем и сверкой байтов после F4 и F5 |
+
+Для terminal используется /usr/bin/cat. Можно передать в CHECK_ECHO
+абсолютный путь к собранной тестовой программе tests/machine_echo.c.

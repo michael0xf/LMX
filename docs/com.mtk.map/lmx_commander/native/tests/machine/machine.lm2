@@ -1,0 +1,75 @@
+# One upload crosses a 16 KiB boundary, including CRLF and multibyte text.
+MachineFile:
+    fixture:
+        old :@char
+        saved :@char
+        id :@char
+        prefix :@char
+        make:
+            c.snprintf(old 32768U "order:\r\n    id: \"%s\"\r\n" id)
+            i :int 0
+            while: i < 560
+                c.strcat(old "# line of text for a transfer\r\n")
+                i += 1
+            c.snprintf(saved 32768U "%s\r\n%s" prefix old)
+    sides:
+        mask :int
+        text :@char
+        check:
+            near :@char "Left/order.lmx"
+            far :@char "share/order.lmx"
+            Panels.expect\that((c.access(near c.F_OK) = 0) = (mask & 1) "Unexpected local state" near)
+            Panels.expect\that((c.access(far c.F_OK) = 0) = (mask / 2) "Unexpected remote state" far)
+            if: text != 0 && (mask & 1)
+                Panels.expect\that(Panels.file\same(near text) "Local bytes differ" near)
+            if: text != 0 && mask >= 2
+                Panels.expect\that(Panels.file\same(far text) "Remote bytes differ" far)
+    move:
+        keys :@char
+        before :int
+        after :int
+        saved :@char
+        confirm:
+            MachineConsole.press\wait(keys "Y Confirm")
+            sides\check(before 0)
+            MachineConsole.press\wait("y" "Done")
+            sides\check(after saved)
+    start:
+        return: int
+        run:
+            old :[32768]char
+            saved :[32768]char
+            fixture\make(@old[0] @saved[0] "PTY-718" "# запись")
+            path :@char "share/order.lmx"
+            if: MachineConsole.session\prepare() = 0 || Panels.file\put(path @old[0]) = 0 || MachineConsole.session\browse() = 0
+                return: 1
+            ScreenRows.content\both(0 "order.lmx" "/demo/Left")
+            MachineConsole.press\wait("\033[H\033[B\033OR" "PTY-718")
+            Panels.expect\that(ScreenRows.portion\has(24 62 "PTY-718") "Expected preview in left pane" path)
+            MachineConsole.press\wait("\033" "/demo/Left")
+            MachineConsole.press\wait("\033[H\033[B\033OS" "Edit  ")
+            MachineConsole.press\wait("# запись\r" "Edit *")
+            MachineConsole.press\wait("\033OQ" "SAVE")
+            Panels.expect\that(Panels.file\same(path @old[0]) "Premature publication" path)
+            MachineConsole.press\wait("y" "Saved")
+            Panels.expect\that(Panels.file\same(path @saved[0]) "F4/F2 published wrong bytes" path)
+            MachineConsole.press\wait("\033" "/demo/Left")
+            # Bit 0 is Left, bit 1 is the owner. Check both before and after Y.
+            move\confirm("\033[H\033[B\033[15~" 2 3 @saved[0])
+            move\confirm("\033[H\033[B\033[19~" 3 1 @saved[0])
+            move\confirm("\t\033[H\033[B\033[15~" 1 3 @saved[0])
+            move\confirm("\033[H\033[B\033[19~" 3 2 @saved[0])
+            move\confirm("\t\033[H\033[B\033[17~" 2 1 @saved[0])
+            move\confirm("\t\033[H\033[B\033[17~" 1 2 @saved[0])
+            move\confirm("\t\033[H\033[B\033[19~" 2 0 @saved[0])
+            MachineConsole.press\wait("\033[18~" "Destination")
+            MachineConsole.press\wait("box\r" "Y Confirm")
+            Panels.expect\that(c.access("share/box" c.F_OK) != 0 "Premature mkdir" "box")
+            MachineConsole.press\wait("Y" "Done")
+            Panels.expect\that(MachineConsole.directory\count("share/box") = 0 && c.access("Left/box" c.F_OK) != 0 "Wrong directory" "box")
+            MachineConsole.press\wait("\033[H\033[B\r" "desk:/box")
+            MachineConsole.press\wait("\033[H\r" "box")
+            MachineConsole.press\wait("\033[H\033[B\033[19~" "Y Confirm")
+            MachineConsole.press\wait("Y" "Done")
+            Panels.expect\that(MachineConsole.directory\count("share") = 0 && MachineConsole.directory\count("Left") = 0 && MachineConsole.directory\count("Right") = 0 "Leftover files" "F8")
+            return: 0

@@ -84,6 +84,8 @@ MachineSession:
         reconnect:
             return: check.child\finish(1) && start\panel()
         open:
+            return: start\prepare() && node\start(0 0) > 0 && start\panel()
+        prepare:
             work :@char c.getenv("CHECK_WORK")
             exe :@char c.getenv("CHECK_EXE")
             client :@char c.getenv("CHECK_CLIENT")
@@ -93,14 +95,29 @@ MachineSession:
             if: identity\make("identities/root") = 0 || identity\make("identities/alice") = 0 || pin\copy("identities/root/public" "identities/root/1.pub") = 0 || pin\copy("identities/root/public" "identities/alice/1.pub") = 0 || pin\copy("identities/alice/public" "identities/root/2.pub") = 0
                 c.fputs("Cannot prepare the two temporary machine identities.\n" c.stderr)
                 return: 0
+            return: 1
+    # Also used by the Commander PTY checks. A restart may ask for the
+    # original port. An optional test program is visible only to the node.
+    node:
+        port :int
+        program :@char
+        return: int
+        start:
+            exe :@char c.getenv("CHECK_EXE")
+            number :[16]char
             env :@c.cJSON c.cJSON_CreateObject()
             c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
             c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
             c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "desk")
             c.cJSON_AddStringToObject(env "LMX_TREE_ROLES" "os---")
+            if: port > 0
+                c.snprintf(@number[0] 16U "%d" port)
+                c.cJSON_AddStringToObject(env "LMX_WWM_PORT" @number[0])
+            if: program != 0
+                c.cJSON_AddStringToObject(env "LMX_SHARE_PROGRAM" program)
             ok :int path\add(env "LMX_TREE_CHANNEL" "identities/root") && path\add(env "LMX_SHARE_ROOT" "share") && path\add(env "LMX_SHARE_POLICY" "rights.lmx") && check.program\start(0 exe env)
             c.cJSON_Delete(env)
             if: ok = 0
                 return: 0
             State\port := check.child\port(0)
-            return: State\port > 0 && start\panel()
+            return: State\port

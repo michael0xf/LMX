@@ -1,0 +1,135 @@
+include: "<signal.h>"
+include: "<fcntl.h>"
+
+# Each round uses one HTTP connection. Only the driver reads the PTY.
+# Forward opaque bytes to the real owner, withholding its reply in round 2.
+MachineWait:
+    import: @layout
+    State:
+        listener :int -1
+    ---
+    hold:
+        action :int
+        client :int
+        return: int
+        check:
+            if: action = 1
+                PseudoTerminal.timed\wait("\t\033[H\033[B\033[B\033[A\r" "left-live.txt" 1 2000U)
+                ScreenRows.content\only(0 "right-stays.txt" "wrong.txt")
+                Panels.expect\that(Loopback.socket\ready(client 0) = 0 "Request ended before Esc" "Places")
+                PseudoTerminal.timed\wait("\033" "Cancelled" 1 2000U)
+                ScreenRows.content\both(0 "left-live.txt" "right-stays.txt")
+                check.line\lacks(0 "Places")
+            if: action = 2
+                PseudoTerminal.timed\wait("\t\033[H\033[B\r" "inside.txt" 1 2000U)
+                ScreenRows.content\only(0 "payload.bin" "Y Confirm")
+                Panels.expect\that(Loopback.socket\ready(client 0) = 0 "F5 request abandoned" "payload.bin")
+            if: action = 3
+                Panels.expect\that(MachineRetry.parts\none("Left/Subfolder/.lmx-part-*") = 0 && c.access("Left/Subfolder/payload.bin" c.F_OK) != 0 "Expected pending download" "Subfolder")
+                PseudoTerminal.timed\wait("\t\033[H\r" "Subfolder" 1 2000U)
+                ScreenRows.content\only(0 "Esc Cancel" "inside.txt")
+                PseudoTerminal.timed\wait("\033" "Cancelled" 1 2000U)
+            return: check.terminal\failed() = 0
+    exchange:
+        client :int
+        server :int
+        action :int
+        return: int
+        relay:
+            if: client < 0 || server < 0 || c.fcntl(client c.F_SETFL c.O_NONBLOCK) || c.fcntl(server c.F_SETFL c.O_NONBLOCK)
+                return: 0
+            block :[65536]char
+            end :size_t Clock\size_t\now() + 4000U
+            while: Loopback.socket\ready(server 0) = 0
+                if: Clock\deadline_now_to_int\passed(end Clock\size_t\now())
+                    return: 0
+                if: Loopback.socket\ready(client 5) = 1
+                    n :int (cast: (int) c.read(client @block[0] 65536U))
+                    if: n <= 0 || CheckLocal.send\all(server @block[0] (cast: (size_t) n) end) = 0
+                        return: 0
+            received :int 0
+            while: Loopback.socket\ready(server 4000) = 1
+                count :int (cast: (int) c.read(server @block[0] 65536U))
+                if: count <= 0
+                    return: received && count = 0
+                if: received = 0 && action
+                    if: hold\check(action client) = 0
+                        return: 0
+                    if: action != 2
+                        return: 1
+                received := 1
+                if: CheckLocal.send\all(client @block[0] (cast: (size_t) count) (Clock\size_t\now() + 4000U)) = 0
+                    return: 0
+            return: 0
+    step:
+        keys :@char
+        text :@char
+        action :int
+        wait:
+            if: check.terminal\failed()
+                return
+            PseudoTerminal.input\send(keys)
+            rounds :int 0
+            end :size_t Clock\size_t\now() + 30000U
+            while: Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0
+                if: Loopback.socket\ready(State\listener 0) = 1
+                    client :int c.accept(State\listener 0 0)
+                    server :int Loopback.remote\connect(MachineConsole.session\port())
+                    rounds += 1
+                    stop :int 0
+                    if: rounds = 2
+                        stop := action
+                    ok :int exchange\relay(client server stop)
+                    c.close(client)
+                    c.close(server)
+                    if: ok = 0
+                        PseudoTerminal.failure\report("Owner round failed" text)
+                        return
+                    if: stop = 1 || stop = 3
+                        return
+                update :int PseudoTerminal.read\poll(20)
+                if: update < 0
+                    break
+                if: update = 0 && rounds >= 2 && check.occurrences\count(0 text)
+                    return
+            PseudoTerminal.failure\report("Did not reach the expected frame through the relay" text)
+    start:
+        return: int
+        open:
+            port :int 0
+            State\listener := Loopback.listener\open(@port)
+            return: State\listener >= 0 && MachineConsole.terminal\connect(port 160 30)
+        navigate:
+            if: MachineConsole.owner\start("see read" 0) = 0 || c.mkdir("Left/Alpha" 448) || c.mkdir("Left/Beta" 448) || Panels.file\put("Left/Alpha/left-live.txt" "") = 0 || Panels.file\put("Left/Beta/wrong.txt" "") = 0 || Panels.file\put("Right/right-stays.txt" "") = 0 || start\open() = 0
+                return: 1
+            check.screen\step("" "right-stays.txt")
+            ScreenRows.content\both(0 "Alpha" "Beta")
+            check.line\lacks(0 "left-live.txt")
+            step\wait("\033[1;3Q" "Cancelled" 1)
+            step\wait("\033[1;3Q" "desk" 0)
+            ScreenRows.content\both(0 "Places" "left-live.txt")
+            c.close(State\listener)
+            return: 0
+        copy:
+            source :@char "share/payload.bin"
+            original :@char "Left/payload.bin"
+            redirected :@char "Left/Subfolder/payload.bin"
+            data :[35072]char
+            MachineConsole.pattern\fill(@data[0] 35072)
+            if: MachineConsole.owner\start("see read" 0) = 0 || c.mkdir("Left/Subfolder" 448) || Panels.file\put("Left/Subfolder/inside.txt" "") = 0 || check.file\write(source @data[0] 35072U) = 0 || start\open() = 0
+                return: 1
+            check.screen\step("" "Subfolder")
+            step\wait("\033[1;3Q" "desk" 0)
+            step\wait("\033[F\r" "payload.bin" 0)
+            step\wait("\033[H\033[B\033[15~" "Y Confirm" 2)
+            ScreenRows.content\only(0 "/Left/payload.bin" "/Subfolder/payload.bin")
+            Panels.expect\that(c.access(original c.F_OK) && c.access(redirected c.F_OK) "Premature publication" original)
+            step\wait("y" "Done" 0)
+            check.line\has(0 "inside.txt")
+            Panels.expect\that(check.file\same(source @data[0] 35072U) && check.file\same(original @data[0] 35072U) && c.access(redirected c.F_OK) "Wrong target after navigation" original)
+            step\wait("\t\033[H\033[B\033[15~" "Y Confirm" 0)
+            check.line\has(0 "/Subfolder/payload.bin")
+            step\wait("y" "Cancelled" 3)
+            Panels.expect\that(MachineConsole.directory\count("Left/Subfolder") = 1 && Panels.file\same("Left/Subfolder/inside.txt" "") && check.file\same(source @data[0] 35072U) && check.file\same(original @data[0] 35072U) "Incorrect cleanup after Esc" original)
+            c.close(State\listener)
+            return: 0

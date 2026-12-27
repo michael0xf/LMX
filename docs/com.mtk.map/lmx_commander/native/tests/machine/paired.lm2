@@ -1,0 +1,83 @@
+MachinePaired:
+    command:
+        keys :@char
+        title :@char
+        press:
+            PseudoTerminal.timed\wait(keys title 1 20000U)
+            check.line\has(0 "local.txt")
+    panel:
+        keys :@char
+        back:
+            command\press(keys "remote.txt")
+            ScreenRows.content\only(0 "desk:/" "Alt+D Detach")
+    echo:
+        keys :@char
+        marker :@char
+        title :@char
+        check:
+            text :[96]char
+            count :int 2
+            c.strcpy(@text[0] marker)
+            if: c.getenv("CHECK_ECHO") != 0
+                count := 1
+                c.snprintf(@text[0] 96U "reply:%s" marker)
+            PseudoTerminal.timed\wait(keys @text[0] count 20000U)
+            ScreenRows.content\both(0 title "local.txt")
+            Panels.expect\that(check.occurrences\count(0 @text[0]) = count "Unexpected echo count" marker)
+    aliases:
+        path :@char
+        allow :int
+        return: int
+        set:
+            policy :[12288]char
+            header :@char "message:\n    id: \"exports\"\n    expression:\n        share:\n            slot2: \"see launch\"\n            programs:\n"
+            row :@char "                program:\n                    name: \"%s\"\n                    path: \"%s\"\n                    members: \"%s\"\n"
+            c.strcpy(@policy[0] header)
+            if: allow
+                c.snprintf(@policy[c.strlen(@policy[0])] 4608U row "echo" path "slot2")
+            c.snprintf(@policy[c.strlen(@policy[0])] 4608U row "hidden" path "slot3")
+            return: Panels.file\put("rights.next" @policy[0]) && c.rename("rights.next" "rights.lmx") = 0
+    start:
+        return: int
+        run:
+            path :@char c.getenv("CHECK_ECHO")
+            if: path = 0
+                path := "/usr/bin/cat"
+            if: c.strlen(path) > 4095U || c.strpbrk(path "\r\n\"") != 0 || c.access(path c.X_OK) || MachineConsole.owner\start("see launch" path) = 0
+                return: 1
+            if: Panels.file\put("Left/local.txt" "") = 0 || Panels.file\put("share/remote.txt" "") = 0 || MachineConsole.terminal\connect(MachineConsole.session\port() 160 24) = 0
+                return: 1
+            check.screen\step("" "local.txt")
+            command\press("\033[1;3Q" "Places")
+            panel\back("\033[F\r")
+            command\press("\033v\r" "main / Root")
+            echo\check("paired-first\r" "paired-first" "main / Root")
+            panel\back("\033d")
+            echo\check("\033v\r" "paired-first" "main / Root")
+            echo\check("paired-second\r" "paired-second" "main / Root")
+            if: c.getenv("CHECK_ECHO") = 0
+                Panels.expect\that(check.occurrences\count(0 "paired-first") = 2 "Lost first echo" "main")
+            else:
+                check.line\has(0 "reply:paired-first")
+            panel\back("\033q")
+            command\press("\033v\r" "main / Root")
+            echo\check("fresh-line\r" "fresh-line" "main / Root")
+            check.line\lacks(0 "paired-first")
+            check.line\lacks(0 "paired-second")
+            panel\back("\033q")
+            if: aliases\set(path 1) = 0
+                return: 1
+            command\press("\033v" "Program/session")
+            ScreenRows.content\only(0 "echo" "hidden")
+            check.line\lacks(0 path)
+            panel\back("hidden/main\r")
+            command\press("\033vecho/work\r" "echo/work / Root")
+            echo\check("paired-alias\r" "paired-alias" "echo/work / Root")
+            panel\back("\033d")
+            echo\check("\033vecho/work\r" "paired-alias" "echo/work / Root")
+            if: aliases\set(path 0) = 0
+                return: 1
+            command\press("" "Program not allowed")
+            panel\back("\033")
+            command\press("\033v" "No programs available")
+            return: 0

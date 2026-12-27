@@ -1,0 +1,38 @@
+MachineChanged:
+    start:
+        return: int
+        run:
+            branch :@char "share/A/B"
+            source :@char "share/note.bin"
+            copy :@char "Left/note.bin"
+            if: MachineConsole.session\prepare() = 0 || c.mkdir("share/A" 448) || c.mkdir(branch 448) || Panels.file\put("share/A/B/x" "child") = 0 || Panels.file\put("share/A/sibling" "also selected") = 0 || Panels.file\put(source "original") = 0 || MachineConsole.session\browse() = 0
+                return: 1
+            # +A -A/B +A/B/x. A path needed to reach x becomes a file.
+            MachineConsole.select\press("A" 1 0 0 "\033[2~" "1 selected")
+            MachineConsole.press\wait("\r" "sibling")
+            MachineConsole.select\press("B" 1 1 0 "\033[2~" "1 selected")
+            MachineConsole.press\wait("\r" "desk:/A/B")
+            MachineConsole.select\press("x" 1 0 0 "\033[2~" "2 selected")
+            MachineConsole.press\wait("\033[H\r" "sibling")
+            MachineConsole.press\wait("\033[H\r" "note.bin")
+            if: c.rename(branch "aside") || Panels.file\put(branch "replacement") = 0
+                return: 1
+            MachineConsole.press\wait("\033[17~" "Cannot prepare group")
+            check.line\lacks(0 "Y Confirm")
+            Panels.expect\that(MachineConsole.directory\count("Left") = 0 && MachineConsole.directory\count("share") = 2 && MachineConsole.directory\count("share/A") = 2 "Unexpected entries after rejected move" branch)
+            Panels.expect\that(Panels.file\same(branch "replacement") && Panels.file\same("share/A/sibling" "also selected") && Panels.file\same(source "original") && Panels.file\same("aside/x" "child") "F6 changed source" branch)
+            # Publish locally, refuse remote deletion, then replace the copy.
+            MachineConsole.press\wait("\025" "Ins Mark")
+            MachineConsole.select\press("note.bin" 1 0 0 "\033[17~" "Y Confirm")
+            MachineConsole.rights\change("see read")
+            MachineConsole.press\wait("y" "R Retry")
+            check.line\has(0 "Writing files not allowed")
+            Panels.expect\that(Panels.file\same(source "original") && Panels.file\same(copy "original") "Expected both copies before retry" copy)
+            if: c.rename(copy "old-copy") || Panels.file\put(copy "changed!") = 0
+                return: 1
+            MachineConsole.rights\change("see read write")
+            MachineConsole.press\wait("r" "Cannot verify destination")
+            check.line\has(0 "R Retry")
+            MachineConsole.press\wait("\033" "desk:/")
+            Panels.expect\that(Panels.file\same(source "original") && Panels.file\same(copy "changed!") "Retry lost one of the files" copy)
+            return: 0

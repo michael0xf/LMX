@@ -1,0 +1,153 @@
+include: "<dirent.h>"
+include: "<errno.h>"
+include: "<glob.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<check_pty.h>"
+
+MachineConsole:
+    import: @layout
+    State:
+        port :int 0
+    ---
+    owner:
+        rights :@char
+        program :@char
+        return: int
+        start:
+            if: MachineSession.start\prepare() = 0 || Panels.test\prepare() = 0 || MachineSession.policy\set(rights) = 0
+                return: 0
+            State\port := MachineSession.node\start(0 program)
+            return: State\port > 0
+    session:
+        return: int
+        prepare:
+            return: owner\start("see read write" 0)
+        port:
+            return: State\port
+        open:
+            return: terminal\connect(State\port 124 24)
+        browse:
+            if: session\open() = 0
+                return: 0
+            press\wait("" "/demo/Left")
+            press\wait("\033[1;3Q" "Places")
+            press\wait("\033[F\r" "desk:/")
+            return: check.terminal\failed() = 0
+        restart:
+            return: MachineSession.node\start(State\port 0) = State\port
+    terminal:
+        port :int
+        columns :int
+        rows :int
+        return: int
+        connect:
+            root :@char c.getenv("CHECK_WORK")
+            channel :[4096]char
+            client :[4096]char
+            tmp :[4096]char
+            number :[64]char
+            if: c.snprintf(@channel[0] 4096U "LMX_TREE_CHANNEL=%s/identities/alice" root) >= 4096 || c.snprintf(@client[0] 4096U "LMX_TREE_CLIENT=%s" c.getenv("CHECK_CLIENT")) >= 4096
+                return: 0
+            c.snprintf(@tmp[0] 4096U "TMPDIR=%s" root)
+            c.snprintf(@number[0] 64U "LMX_TREE_PORT=%d" port)
+            extra :[5]@char
+            extra[0] := @channel[0]
+            extra[1] := @client[0]
+            extra[2] := @tmp[0]
+            extra[3] := @number[0]
+            extra[4] := "LMX_TREE_IP=127.0.0.1"
+            if: Panels.program\start(c.getenv("CHECK_COMMANDER") @extra[0] 5) = 0
+                return: 0
+            check.window\resize(columns rows)
+            return: 1
+    press:
+        keys :@char
+        text :@char
+        wait:
+            PseudoTerminal.timed\wait(keys text 1 60000U)
+    # Count hidden entries too. Missing or unreadable is never an empty folder.
+    directory:
+        path :@char
+        return: int
+        count:
+            dir :@c.DIR c.opendir(path)
+            if: dir = 0
+                return: -1
+            n :int 0
+            while: 1
+                c.errno := 0
+                item :@c.dirent c.readdir(dir)
+                if: item = 0
+                    if: c.errno != 0
+                        n := -1
+                    break
+                if: c.strcmp(item\d_name ".") != 0 && c.strcmp(item\d_name "..") != 0
+                    n += 1
+            c.closedir(dir)
+            return: n
+    pattern:
+        bytes :@char
+        count :int
+        fill:
+            i :int 0
+            while: i < count
+                bytes[i] := (cast: (char) (i & 255))
+                i += 1
+    # Scan the displayed number on the requested side; no assumption about
+    # directory traversal or collation order. All selectable names are ASCII.
+    entry:
+        name :@char
+        far :int
+        marked :int
+        return: int
+        find:
+            line :[32769]char
+            row :int 1
+            while: row <= 24 && check.terminal\failed() = 0
+                PseudoTerminal.frame\render(row @line[0])
+                row += 1
+                panel :@char @line[0]
+                if: far
+                    if: c.strlen(panel) <= 62U
+                        continue
+                    panel := @line[62]
+                else:
+                    line[62] := 0
+                number :@char panel + c.strspn(panel " *")
+                index :int c.atoi(number)
+                if: index < 1 || index > 24
+                    continue
+                leaf :@char number + c.strspn(number "0123456789")
+                leaf := leaf + c.strspn(leaf " */")
+                if: c.strncmp(name leaf c.strlen(name)) = 0
+                    rest :@char leaf + c.strlen(name)
+                    if: c.strlen(rest) = c.strspn(rest " ")
+                        observed :int c.strchr(panel 42) != 0
+                        Panels.expect\that(observed = marked "Unexpected selection mark" name)
+                        return: index
+            PseudoTerminal.failure\report("Missing panel entry" name)
+            return: 0
+    select:
+        name :@char
+        far :int
+        marked :int
+        switch :int
+        key :@char
+        label :@char
+        press:
+            index :int entry\find(name far marked)
+            keys :[128]char
+            c.strcpy(@keys[0] "\033[H")
+            if: switch
+                c.strcpy(@keys[0] "\t\033[H")
+            while: index > 1
+                c.strcat(@keys[0] "\033[B")
+                index -= 1
+            MachineConsole.press\wait(c.strcat(@keys[0] key) label)
+    rights:
+        words :@char
+        change:
+            Panels.expect\that(MachineSession.policy\set(words) "Failed to change rights" words)

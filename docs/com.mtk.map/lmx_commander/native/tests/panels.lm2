@@ -38,6 +38,13 @@ Panels:
         count :int
         return: int
         start:
+            return: program\start(c.getenv("CHECK_EXE") items count)
+    program:
+        exe :@char
+        items :@@char
+        count :int
+        return: int
+        start:
             home :[4096]char
             c.strcpy(@home[0] "HOME=")
             if: c.getcwd(@home[5] 4091U) = 0
@@ -57,7 +64,7 @@ Panels:
             while: i < count
                 env[7 + i] := items[i]
                 i += 1
-            pid :int PseudoTerminal.child\connect(c.getenv("CHECK_EXE") env)
+            pid :int PseudoTerminal.child\connect(exe env)
             if: pid < 0
                 PseudoTerminal.failure\report("Cannot start Commander, check the absolute path CHECK_EXE" c.strerror(c.errno))
                 check.terminal\close()

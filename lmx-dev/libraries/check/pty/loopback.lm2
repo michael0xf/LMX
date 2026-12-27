@@ -1,0 +1,47 @@
+include: "<check_pty.h>"
+include: "<fcntl.h>"
+include: "<unistd.h>"
+
+# Real ephemeral port on IPv4 loopback. Keep the listener in the driver,
+# including when the tested application spawns further processes.
+Loopback:
+    listener:
+        port :@int
+        return: int
+        open:
+            fd :int c.socket(c.AF_INET c.SOCK_STREAM 0)
+            if: fd < 0
+                return: -1
+            local :c.CheckIPv4 sys.c\zero(c.CheckIPv4)
+            local\sin_family := c.AF_INET
+            addr :@c.CheckAddress (cast: (@c.CheckAddress) @local)
+            size :c.socklen_t sizeof(local)
+            if: c.inet_pton(c.AF_INET "127.0.0.1" @(local\sin_addr)) = 1 && c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) = 0 && c.bind(fd addr size) = 0 && c.listen(fd 4) = 0 && c.getsockname(fd addr @size) = 0
+                port[0] := c.ntohs(local\sin_port)
+                return: fd
+            c.close(fd)
+            return: -1
+    remote:
+        port :int
+        return: int
+        connect:
+            fd :int c.socket(c.AF_INET c.SOCK_STREAM 0)
+            if: fd < 0
+                return: -1
+            target :c.CheckIPv4 sys.c\zero(c.CheckIPv4)
+            target\sin_family := c.AF_INET
+            target\sin_port := c.htons(port)
+            addr :@c.CheckAddress (cast: (@c.CheckAddress) @target)
+            if: c.inet_pton(c.AF_INET "127.0.0.1" @(target\sin_addr)) = 1 && c.connect(fd addr sizeof(target)) = 0
+                return: fd
+            c.close(fd)
+            return: -1
+    socket:
+        fd :int
+        ms :int
+        return: int
+        ready:
+            event :c.CheckEvent sys.c\zero(c.CheckEvent)
+            event\fd := fd
+            event\events := c.POLLIN
+            return: c.poll(@event 1U ms)

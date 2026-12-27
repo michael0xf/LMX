@@ -1,0 +1,47 @@
+# root_call_interp.lm2 (haiku, 27 December 2026): a root group called by its bare name, interpreter road (the pattern of array_address_interp.lm2).
+# The example gives the value 0: the last method, Probe, returns 0 when its checks hold. A result taken from a procedure, `return: bare()` and
+# `n :int bare()`, is refused; the expected refusal words are the placeholder WORDS until the kernel's refusal words are written in.
+include: "<stddef.h>"
+include: "<string.h>"
+RootCallInterp:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        words :@char
+        return: int
+        # 1 where the last method of the text gives the value, or is refused by the words
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: words = 0
+                right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+                if: right = 0 && rule != 0
+                    Platform\text\line(rule)
+                Memory\address\free(value)
+                return: right
+            Memory\address\free(value)
+            if: rule != 0
+                Platform\text\line(rule)
+            return: (cast: (int) (flow != Interpreter\flows\returned && rule != 0 && c.strcmp(rule words) = 0))
+    return: int
+    run:
+        if: RootCallInterp\text_expected\gives("seen :int 0\nx :int 5\nC:\n    \\seen := x\nProbe:\n    return: int\n    run:\n        x := 9\n        C()\n        if: \\seen != 9\n            return: 1\n        C(x := 12)\n        if: \\seen != 12\n            return: 2\n        if: x != 9\n            return: 3\n        if: \\x != 5\n            return: 4\n        return: 0\n", (cast: (ulonglong) 0) 0) = 0
+            return: 1
+        if: RootCallInterp\text_expected\gives("seen :int 0\nbare:\n    \\seen := 1\nProbe:\n    return: int\n    run:\n        return: bare()\n", (cast: (ulonglong) 0) "a call that gives no value is used as a value: its parent, the root, has no result description") = 0
+            return: 2
+        if: RootCallInterp\text_expected\gives("seen :int 0\nbare:\n    \\seen := 1\nProbe:\n    return: int\n    run:\n        n :int bare()\n        return: n\n", (cast: (ulonglong) 0) "a call that gives no value is used as a value: its parent, the root, has no result description") = 0
+            return: 3
+        return: 0

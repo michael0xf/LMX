@@ -238,3 +238,21 @@ Delta now also skips an input of an automatic TYPE (`value :T`, is_type); ptrgen
 
 ## 27 December, 14:12
 Base now WSL /tmp/k3-tree-opus-j227b (0d2f0eff4). Build bobqc7gfj: three 228 shares (call+callstatic / parent / post) with rows. Share each as soon as green. Then probe prg/cf_18 (book 7.2.2 example, expect 12), cf_19 (call(code) of an input pointer with no signature).
+
+## 27 December, 14:41
+Three 228 shares on main 64c1a7e65. Fourth (opus): root group called by bare name: apply_rootcall.py (lookup goes to the root; a taken result refused: "... its parent, the root, has no result description"), rows rootcall-rows.tsv (haiku's tests from dev/k3-work/haiku/root-call, words filled). Confirming build of all four over /tmp/k3-tree-opus-j227c running (bd1denal3, scratch g228gen.sh, /tmp/k3-coder-228c).
+
+## 27 December, 15:06
+Fourth share: lookup to the root makes the unit write the root as module and group, which have no name: apply_rootcall.py now names them lm_program__root / root and skips the root's DATA as inputs (walk printed/chain, unit groupkey/data). Building (g228gen.sh). Fifth (opus, after bare()): call(code)/code() of a bare `@`: share input filling and result conversion with the interpreter (interpreter.lm2 by_row), no interpreter carried into the program; check reach before and after.
+
+## 27 December, 15:46
+apply_rootcall.py: also the need table counts a method at the root whose body is only `:=`/`+=` (UnitDeclarations is_method does not). Queued rebuild b80jndr01. mac asked for the same input filling for letters: agreed, I write it once in calls.lm2 after bare() (places from DATA, by-name filling, void** actuals, result into StaticValue; no InterpreterState/frame; takes 4 not mine); send mac the signatures first.
+
+## 27 December, 16:06
+bare() share, three further mends in apply_rootcall.py: the unnamed text given to sys.translate is a root too; the interpreter fills a root method's input from the caller's value (was from the graph, 5 instead of 9); the interpreter's words for a value taken from a root procedure name the reason. Rebuilding (g228gen.sh). Expect 13/13, then share that apply with its rows and report; then mac/opus fifth share: signatures first to mac (bridge:session_01L8Cxszd47hRsbqco4QUKbD).
+
+## 27 December, 16:14
+227 released (7098bae00): BASE set to it. bare() at 12/13 over the j227c kernel (same bytes); interpreter `n :int bare()` refused at the declaration now; rebuilding (g228gen.sh). Then share apply_rootcall.py + rows; then the fifth share: signatures of the shared filling to mac first.
+
+## 27 December, 16:25
+opus: plan A for the fifth share. Slice 1: (1) void** actuals from places (placing what was given by name/position, each through the conversion table to the input's TYPE), (3) result by TYPE; a left-out computed input, a target without machine code, `context:` refused by words; `required:` checked by the caller; a constant default read from DATA only if the direct call does so. Slice 2: the mask of left-out inputs in the row and thunk. No interpreter carried into programs (check reach). mac builds the letter on (1)+(3): calls.lm2, filled 0/1/2. Before that: bare() (rebuild blgdx217k).

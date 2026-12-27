@@ -1,0 +1,3 @@
+root_call_procedure	../programs/root_call_procedure.lm2	Probe\run	0	a root group called by its bare name runs as a procedure (LMX_semantics 17.3.9)
+root_call_translate	root_call_translate.lm2	RootCallTranslate\run	0	the same under sys.translate; a result taken from a root method is refused with its reason
+root_call_interp	root_call_interp.lm2	RootCallInterp\run	0	the same by the interpreter

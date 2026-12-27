@@ -85,8 +85,15 @@ LMX_MIX_CLIENT="$app" LMX_MIX_KEYS="$work/1" LMX_MIX_MODE=client \
 Для проверки с двумя экземплярами Commander на отдельном временном документе выполните из корня проекта следующую команду.
 
 ```sh
-python3 -B docs/com.mtk.map/http/shared/secure/tests/network.py "$app" "$D/bin/lmx_commander"
+TOOL="$TOOL" python3 -B docs/com.mtk.map/http/shared/secure/tests/network.py "$app" "$D/bin/lmx_commander"
 ```
+
+[Проверка двух панелей](tests/shared.sh) запускает [сценарий L2](tests/shared.lm2)
+с отдельными терминалами владельца и читателя. В [строках сценария](tests/shared.jsonl)
+знак `$` обозначает номер читателя. Проверяются выдача и отзыв доступа через
+меню и предложения агента, отмена, изменение размера окна при подтверждении
+и повторный отказ читателю после отзыва. Для отдельного вызова нужен новый
+тестовый документ на loopback с ячейкой `Shared note`.
 
 ## Граница системного порта
 

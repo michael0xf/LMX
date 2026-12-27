@@ -1,0 +1,105 @@
+# Two independent PTYs on one loopback document. The agent can propose,
+# but confirmation always comes from the owner's keyboard.
+SharedPanels:
+    window:
+        slot :int
+        return: int
+        open:
+            client :[4096]char
+            keys :[4096]char
+            pipe :[4096]char
+            origin :[128]char
+            port :[64]char
+            name :@char c.getenv("CHECK_OWNER")
+            if: slot = 1
+                name := c.getenv("CHECK_READER")
+            if: c.snprintf(@client[0] 4096U "LMX_MIX_CLIENT=%s" c.getenv("CHECK_CLIENT")) >= 4096 || c.snprintf(@keys[0] 4096U "LMX_MIX_KEYS=%s" name) >= 4096 || c.snprintf(@pipe[0] 4096U "LMX_COMMANDER_PIPE=%s/local" c.getenv("CHECK_WORK")) >= 4096
+                return: 0
+            c.snprintf(@origin[0] 128U "LMX_MIX_IP=%s" c.getenv("CHECK_IP"))
+            c.snprintf(@port[0] 64U "LMX_MIX_PORT=%s" c.getenv("CHECK_PORT"))
+            vars :[]@char [@client[0] @keys[0] @origin[0] @port[0] "LMX_MIX_MODE=client" @pipe[0]]
+            return: TerminalSet.slot\select(slot) && Panels.variables\start(@vars[0] (6 - slot))
+    agent:
+        row :@c.cJSON
+        who :int
+        return: int
+        verify:
+            reply :[262146]char
+            request :[1024]char
+            header :[96]char
+            status :@char row\next\valuestring
+            op :@char row\next\next\valuestring
+            fields :@c.cJSON row\next\next\next
+            n :int c.snprintf(@request[0] 1024U "message:\n    op: \"%s\"\n%s\n" op fields\valuestring)
+            c.snprintf(@header[0] 96U "reply:\n    status: \"%s\"\n" status)
+            if: n <= 0 || n >= 1024 || CheckLocal.request\run("local/reply" "local/request" @request[0] n 0U "" "" @reply[0] 262146U) = 0 || c.strncmp(@reply[0] @header[0] c.strlen(@header[0])) != 0
+                c.fprintf(c.stderr "Expected %s for %s\n" status op)
+                return: 0
+            if: fields\next != 0 && c.strstr(@reply[0] fields\next\valuestring) = 0
+                c.fprintf(c.stderr "Missing %s in %s\n" fields\next\valuestring op)
+                return: 0
+            if: c.strcmp(status "pending") = 0
+                if: check.occurrences\count(0 "F2 Confirm") = 0
+                    PseudoTerminal.timed\wait("" "F2 Confirm" 1 32000U)
+                check.line\has(0 "Agent")
+                c.snprintf(@header[0] 96U "#%d" who)
+                check.line\has(0 @header[0])
+            return: check.terminal\failed() = 0
+    action:
+        row :@c.cJSON
+        who :int
+        return: int
+        run:
+            mode :@char row\valuestring
+            if: TerminalSet.slot\select(c.strcmp(mode "reader") = 0) = 0
+                return: 0
+            if: c.strcmp(mode "agent") = 0
+                return: agent\verify(row who)
+            if: c.strcmp(mode "resize") = 0
+                check.window\resize(row\next\valueint row\next\next\valueint)
+                PseudoTerminal.timed\wait("" row\next\next\next\valuestring 1 32000U)
+                return: check.terminal\failed() = 0
+            keys :@char row\next\valuestring
+            if: c.strcmp(keys "<grant>") = 0
+                sequence :@char "\033[B\033[B\033[B\033[15~"
+                keys := sequence + (5 - who) * 3
+            PseudoTerminal.timed\wait(keys row\next\next\valuestring 1 32000U)
+            mark :@c.cJSON row\next\next\next
+            while: mark != 0
+                if: mark\valuestring[0] = '!'
+                    check.line\lacks(0 mark\valuestring + 1U)
+                else:
+                    check.line\has(0 mark\valuestring)
+                mark := mark\next
+            return: check.terminal\failed() = 0
+    start:
+        return: int
+        run:
+            who :int c.atoi(c.getenv("CHECK_SUBJECT"))
+            if: who < 2 || who > 5 || c.strncmp(c.getenv("CHECK_IP") "127." 4U) != 0 || Panels.test\prepare() = 0 || Panels.file\put("Left/start.txt" "") = 0
+                return: 1
+            if: window\open(0) = 0
+                return: 1
+            ok :int window\open(1)
+            line :[4096]char
+            index :int 0
+            while: ok && c.fgets(@line[0] 4096 c.stdin) != 0
+                index += 1
+                at :@char c.strchr(@line[0] '$')
+                while: at != 0
+                    at[0] := (cast: (char) (48 + who))
+                    at := c.strchr(at '$')
+                row :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
+                ok := c.cJSON_GetArraySize(row) >= 3 && action\run(row\child who)
+                c.cJSON_Delete(row)
+            if: ok = 0 || index != 37 || c.ferror(c.stdin)
+                c.fprintf(c.stderr "Shared Commander failed at line %d\n" index)
+                ok := 0
+            if: TerminalSet.slot\select(1) = 0 || check.terminal\close() != 0
+                ok := 0
+            if: TerminalSet.slot\select(0) = 0 || check.terminal\close() != 0
+                ok := 0
+            if: ok = 0
+                return: 1
+            c.puts("PASS: shared Mix, role, two clients, keyboard and agent proposals, denial after revoke")
+            return: 0

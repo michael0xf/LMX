@@ -11,6 +11,7 @@ include: "<glob.h>"
 MixTest:
     import: @layout
     State:
+        header :[109]char
         lastMove :int 4200
         refused :int -1
         stamps :[128]double
@@ -313,6 +314,9 @@ MixTest:
                         return: 0
             if: journal\verify(active) = 0
                 return: 0
+            if: State\header[0] != 0
+                if: bitmap\expand(msg turn) = 0 || bitmap\expand(expected turn) = 0
+                    return: 0
             label :[48]char
             append :int c.cJSON_IsTrue(MixSession.field\get(info "append"))
             if: turn > 0 || append
@@ -478,6 +482,102 @@ MixTest:
                     j += 1
                 n += 1
             return: 1
+    # Each reader has a separate request stream and an explicit ready line.
+    # A phase ends before the owner is taken down, even on a failed request.
+    reader:
+        return: int
+        run:
+            MixSession\State\port := c.atoi(c.getenv("WATCH_PORT"))
+            request :@c.cJSON c.cJSON_Parse("\173\"op\":\"members\",\"path\":\"0\"}")
+            i :int 0
+            while: c.access("watch.stop" c.F_OK) != 0
+                id :[64]char
+                c.snprintf(@id[0] 64U "watch%s_%d" c.getenv("WATCH_NAME") i)
+                result :@c.cJSON MixSession.invoke\exchange("root" request @id[0])
+                list :@c.cJSON MixSession.field\get(result "people")
+                index :int 0
+                while: index < c.cJSON_GetArraySize(list)
+                    name :@char MixSession.string\get(c.cJSON_GetArrayItem(list index) "name")
+                    if: name != 0 && c.strcmp(name "root") = 0
+                        break
+                    index += 1
+                ok :int c.cJSON_IsTrue(MixSession.field\get(result "ok")) && index < c.cJSON_GetArraySize(list)
+                c.cJSON_Delete(result)
+                if: ok = 0
+                    return: 1
+                if: i = 0
+                    c.puts("ready")
+                    c.fflush(c.stdout)
+                i += 1
+                c.poll(0 0U 20)
+            c.cJSON_Delete(request)
+            c.fprintf(c.stderr "%s checked %d member lists\n" c.getenv("WATCH_NAME") i)
+            return: i = 0
+    watch:
+        phase :@char
+        return: int
+        change:
+            if: c.getenv("CHECK_READERS") = 0
+                return: 1
+            count :int c.atoi(c.getenv("CHECK_READERS"))
+            if: count < 0 || count > 4
+                return: 0
+            if: phase != 0
+                c.unlink("watch.stop")
+            else:
+                if: check.file\write("watch.stop" "" 0U) = 0
+                    return: 0
+            i :int 1
+            while: i <= count
+                if: phase != 0
+                    env :@c.cJSON c.cJSON_CreateObject()
+                    tag :[48]char
+                    c.snprintf(@tag[0] 48U "%s_%d" phase i)
+                    c.cJSON_AddStringToObject(env "WATCH_NAME" @tag[0])
+                    c.snprintf(@tag[0] 48U "%d" MixSession.owner\port())
+                    c.cJSON_AddStringToObject(env "WATCH_PORT" @tag[0])
+                    started :int check.program\start(i c.getenv("CHECK_RUNNER") env)
+                    c.cJSON_Delete(env)
+                    if: started = 0
+                        return: 0
+                    line :@char check.read\line(i 20000)
+                    if: line = 0 || c.strcmp(line "ready") != 0
+                        return: 0
+                else:
+                    if: check.child\finish(i) = 0
+                        return: 0
+                i += 1
+            return: 1
+    # Uncompressed 1024 x 342 BGR bitmap. A block can cross a row or pixel.
+    bitmap:
+        obj :@c.cJSON
+        turn :int
+        return: int
+        expand:
+            part :@c.cJSON MixSession.field\get(obj "part")
+            if: part = 0
+                return: 1
+            n :int part\valueint + turn
+            if: n < 0 || n > 128
+                return: 0
+            c.cJSON_SetNumberValue(part n)
+            hex :@char MixSession.string\get(obj "hex")
+            if: hex = 0 || c.strcmp(hex "bmp") != 0
+                return: sample\expand(obj "hex" 0)
+            data :[16385]char
+            i :int 0
+            while: i < 16384 && n * 16384 + i < 2101356
+                off :int n * 16384 + i - 108
+                if: off < 0
+                    data[i] := State\header[off + 108]
+                else:
+                    color :@char "0500ff"
+                    if: off % 6144 >= 3072
+                        color := "32e60c"
+                    data[i] := color[off % 6]
+                i += 1
+            data[i] := 0
+            return: c.cJSON_ReplaceItemInObjectCaseSensitive(obj "hex" c.cJSON_CreateString(@data[0]))
     start:
         return: int
         suite:
@@ -493,6 +593,11 @@ MixTest:
             if: c.cJSON_IsTrue(MixSession.field\get(setupRow "panel"))
                 c.cJSON_Delete(setupRow)
                 return: MachineCheck.sequence\run(n)
+            header :@char MixSession.string\get(setupRow "bmp")
+            if: header != 0
+                if: c.strlen(header) != 108U
+                    return: 1
+                c.strcpy(@(State\header[0]) header)
             ready :int MixSession.setup\open(setupRow)
             c.cJSON_Delete(setupRow)
             if: ready = 0
@@ -506,6 +611,10 @@ MixTest:
                 edits :@c.cJSON MixSession.field\get(c.cJSON_GetArrayItem(row 3) "edits")
                 if: edits = 0
                     edits := MixSession.field\get(c.cJSON_GetArrayItem(row 3) "repeat")
+                options :@c.cJSON c.cJSON_GetArrayItem(row 3)
+                phase :@char MixSession.string\get(options "readers")
+                if: phase != 0 && watch\change(phase) = 0
+                    return: 1
                 rc :int 1
                 if: c.cJSON_IsObject(row)
                     rc := group\run(row i + 2)
@@ -530,6 +639,8 @@ MixTest:
                             rc := step\run(copy turn i + 2)
                             c.cJSON_Delete(copy)
                             turn += 1
+                if: c.cJSON_IsTrue(MixSession.field\get(options "stop")) && watch\change(0) = 0
+                    rc := 0
                 c.cJSON_Delete(row)
                 if: rc = 0
                     return: 1
@@ -542,6 +653,8 @@ MixTest:
             c.printf("PASS %d case rows\n" n)
             return: 0
         run:
+            if: c.getenv("WATCH_NAME") != 0 && c.getenv("WATCH_PORT") != 0
+                return: reader\run()
             code :int start\suite()
             check.children\stop()
             c.cJSON_Delete((cast: (@c.cJSON) MixSession\State\owner))

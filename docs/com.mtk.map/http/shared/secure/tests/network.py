@@ -214,8 +214,8 @@ def main():
             c.restart()
             cursor, rev = seed(c)
             if len(sys.argv) == 3:
-                driver = Path(__file__).resolve().parents[4] / 'lmx_commander/native/tests/shared.py'
-                run([sys.executable, '-B', driver, str(Path(sys.argv[2]).resolve()), c.exe,
+                driver = Path(__file__).resolve().parents[4] / 'lmx_commander/native/tests/shared.sh'
+                run(['sh', driver, str(Path(sys.argv[2]).resolve()), c.exe,
                      c.keys[1], c.keys[2], IP, str(c.port), '2'], check=True, timeout=240)
             rev = authority(c, cursor, rev)
             print('PASS six clients, delegation, withdrawal, reissue, receipts and write-only ticket')

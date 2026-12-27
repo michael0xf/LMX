@@ -8,3 +8,5 @@ For kernel 227, over the four of 226 (index-entry, aim-callable, copy-path, foun
 - `(cast: (int) (doc\a + doc\b))`: under the cast stands an operation, whose TYPE nothing names. Refused at translation as before; the interpreter computes it.
 - A cast to a pointer is not touched here.
 - A found value that is no number fails at the access, by words.
+
+Proved over the four of 226 on 677f60eed: generations equal, C 6327fdb1b5e1194e; the kernel before the part by the new tool is the same C but for the signature line; cost 1.00 and 1.00; 79 rows of 81, the two being the changed expectations of `../found-arith` and `../index-entry`. Ten of the eleven programs give one answer on both roads; in `cast_named_sum` compiled code refuses and the interpreter gives 7.

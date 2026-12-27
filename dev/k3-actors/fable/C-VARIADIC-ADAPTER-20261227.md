@@ -76,3 +76,29 @@ words. The compiled road: the C of every program byte for byte as before.
 
 No rule changes: the adapter of a C symbol «defines arguments, result, and ownership», and `...` already comes to
 it as one Array. He is told that `printf` of any shape will work in a script.
+
+## Two choices of the writing, and one caution for each (27 December, later; Opus; sonnet writes it; D, mine)
+
+Accepted by Opus. sonnet writes the adapter with two choices of its own:
+1. **The declaration is a written call.** LMX has no declaration of a C function, so the line of the doors' list,
+   `c.printf(fmt va)` with `va` of the TYPE `[]lmx` last, is the binding: it says that the argument before `va` is
+   a printf format. No table of names.
+2. **The finished text goes to the function once.** Each conversion is formatted into a buffer by `snprintf`, and
+   the function itself gets the whole text by `"%s"`; its count and its bounds stay its own.
+Nothing in the book speaks against either. Each has one case that must not pass in silence:
+- **To 2: a zero byte.** `c.printf("%s%c" name 0)` writes the name and one zero byte and counts it; sent as `"%s"`
+  of the whole, the function stops at the zero. So where a piece gives a zero byte the text goes in parts, each
+  part by `"%s"` and each zero by `"%c"`, and the count is the sum; for the functions that write into a buffer the
+  same with the place advanced, or words. Never an output that is shorter without a word.
+- **To 1: `varargs :[]lmx` is the form of EVERY C `...` (20.1), not of this family.** So the promise is a meaning
+  of that list, made by whoever writes the line, and the list's own description says so. A line written so by
+  mistake (`c.execl(path arg0 va)`) is not walked in silence: a count that does not fit is refused by words both
+  ways — fewer arguments than conversions, which C leaves undefined, and more, which C ignores and we do not.
+Rows: `%c` given 0 in the middle, on a stream and in `snprintf`; too few arguments; too many.
+
+**Settled with sonnet the same hour.** A zero byte that a `%c` gives is refused by words on every function of the
+family: the line of the door does not say whether the function writes to a stream or into a buffer, and a mark
+for that is not worth a form. The condition was «never shorter without a word», and a refusal keeps it; the words
+name the way out (`c.putchar(0)`, `c.fwrite`). Parts on a stream are not built; a script that needs them reopens
+it by a count. A count of arguments that does not fit is refused both ways, and the promise of a line with
+`varargs :[]lmx` goes into the description of the doors' list.

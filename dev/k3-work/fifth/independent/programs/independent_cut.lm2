@@ -1,0 +1,11 @@
+# a name that stands outside of an `independent` block is not read from inside it (LMX_semantics, independent): refused by words
+CutShell:
+    n :int 9
+    independent: CutPart:
+        return: int
+        read:
+            return: n
+CutProbe:
+    return: int
+    run:
+        return: CutShell\independent\CutPart\read()

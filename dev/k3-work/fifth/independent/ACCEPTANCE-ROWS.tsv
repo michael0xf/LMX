@@ -1,0 +1,4 @@
+independent_own	../programs/independent_own.lm2	OwnProbe\run	15	own fields, own Structures and `\x` inside an independent block
+independent_own_interpreted	../programs/independent_own_interpreted.lm2	-	15	the same on the interpreter
+independent_cut	../programs/independent_cut.lm2	CutProbe\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a name of the former surroundings is refused
+independent_cut_interpreted	../programs/independent_cut_interpreted.lm2	-	126	the interpreter refuses it too

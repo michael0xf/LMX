@@ -108,3 +108,5 @@ dev/script_ports/** -text
 seed/** -text
 # the output of one run of a test, with the control bytes its sources hold
 dev/k3-work/haiku/parser_random/*.txt -text
+# requests that a fuzzer makes on purpose with bytes that are no text
+dev/k3-work/cloud-opus-3/fuzz/seeds4/binary.http -text

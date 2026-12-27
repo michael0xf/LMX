@@ -7,7 +7,7 @@ and ran the checks. The decisions are the executor's answers Р172 and Р174 in
 
 ## The norm
 
-The author, 2026-11-23 ([journal](../../../LMX_blog/2026-11-23.md#one-parser-everywhere)): one parser everywhere;
+The author, 2026-11-23 (journal): one parser everywhere;
 the inside of the brackets of a path is read by the same parser and computed by the same general expression.
 
 ## What was wrong

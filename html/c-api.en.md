@@ -2,7 +2,22 @@
 
 You can use all LMX capabilities in your application. In particular, you can [launch an LMX microservice](read.html?doc=microservice&lang=en) directly from the embeddable library, store data in LMX format, and more.
 
-[Fields](#fields) · [LMX tables](#tables) · [Mix documents](#mix) · [Document operations](#recipes) · [Networking and the loader](#loader) · [Optional functions](#optional) · [Calling a method](#methods) · [Library catalog](#catalog) · [Python](#python)
+[Library](#availability) · [Fields](#fields) · [LMX tables](#tables) · [Calling from Python](#python-client) · [C function reference](#abi) · [Value kinds](#kind-codes) · [Error codes](#status-codes) · [Loader](#loader)
+
+[Mix documents](#mix) · [Document operations](#recipes) · [Networking](#network) · [Optional functions](#optional) · [Calling a method](#methods) · [Microservice](#service) · [Library catalog](#catalog) · [Calling Python](#python)
+
+<a id="availability"></a>
+## Choosing a library
+
+[LMX-Embedded with ABI 1 · Linux x86-64 · 2.43 MB](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip) · ZIP · [Signature and checksum](verify-downloads.en.md#abi1)
+
+The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
+
+For document access, choose an [LMX-Embedded kit](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/SDK.md) that includes `lmx.h`. Look for `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. Use the header and library from the same version for your application’s architecture. The older 226 and 226-r2 kits have `_loader` in the library name and provide only the [two loader functions](#loader-api).
+
+The `226-abi1-preview1` Linux kit uses one library for both clients. Both C and Python clients read, update and write the document on the GCC build. The [lifetime test](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/tests/lifetime.c) ran 10,000 cycles of opening a context, working with values and releasing resources.
+
+The kernel can work with LMX documents and tables as soon as you open a context. Reading data requires no extra modules or network access. [Optional functions](#optional) are covered separately.
 
 <a id="fields"></a>
 ## Reading and updating fields
@@ -39,6 +54,10 @@ The result is `count: 1`. The call to `lmx_open(LMX_ABI_1)` creates context `c`.
 <a id="tables"></a>
 ## LMX tables
 
+Once `lmx_read` returns, the LMX table is already in memory. The kernel reader has built the document graph. Its `columns` field holds column descriptions and `rows` holds cells in row order. Your application can immediately read a cell, find matching rows or sum a column. No database server is required, and there are no additional modules to install or load.
+
+The [C example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/tests/table.c) looks up a field by its key, sums a column and checks the results after reading the document back.
+
 This table comes from the harvest report in the [LMX grammar](read.html?doc=grammar&lang=en#one-notation-for-data-and-marks).
 
 ```lmx
@@ -71,6 +90,8 @@ if (!region || lmx_view(region, &p, &n) != LMX_OK)
 
 ### Selecting rows and summing a column
 
+In `226-abi1-preview1` the kernel provides all eight [table operations](#table-calls). C programs call `lmx_do`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) uses a `Table` object backed by the same library.
+
 `lmx_do` takes a context, an operation name, an input value and options. `table.open` checks the table structure and maps column names to indices without copying rows. To calculate the total harvest, pass the column name `tons` in the options for `table.sum`.
 
 ```c
@@ -93,8 +114,391 @@ The `double` variable `total` now holds the total harvest of **52.55 tonnes**.
 
 [Tables and queries by example](read.html?doc=guide&lang=en#tables-and-registries) · [Indexed access](operators/seq.en.md#base-array-access) · [Arrays and lists](reading/arrays-lists.en.md#reading-content).
 
+<a id="table-calls"></a>
+### Table operation arguments
+
+The call takes the form `lmx_do(c, operation, input, options)`. First pass the document’s `table` field as `input`. Then use the resulting table as `input`. You can prepare the `options` structure with `lmx_read`. Row indices start at zero.
+
+| Name | What to pass | Result for the harvest report |
+| --- | --- | --- |
+| `table.open` | The `table` field and `NULL` for options | A table with four rows and five columns. An incomplete row or a duplicate column name prevents opening the table. |
+| `table.cell` | The table, `row: 1` and `column: "tons"` | The number `8.75`. The row index must be in bounds. |
+| `table.column` | The table and `column: "tons"` | An array of values in row order, `12.50, 8.75, 10.00, 21.30`. |
+| `table.sum` | The table and `column: "tons"` | The sum `52.55`. An empty table gives zero. The column must contain numbers of the same kind. |
+| `table.find` | The table and `key: 2` | A list of matching row indices, here just `1`. The text `"2"` and number `2` are distinct keys. |
+| `table.where` | The table, `column: "tons"`, `op: "ge"` and `value: 10.00` | Indices `0, 2, 3`. The comparison `ge` means “greater than or equal to”. |
+| `table.select` | The table and `rows: 0 2 3` | A new table containing the three selected rows. The optional `columns` parameter supplies column names in the desired order. Omit it to keep all columns. |
+| `table.order` | The table and `column: "tons"` | Row indices `1, 2, 0, 3` in ascending order of yield. For descending order set `descending` to Boolean true. |
+
+The comparisons for `table.where` are `eq` (equal), `lt` (less than), `le` (at most), `gt` (greater than) and `ge` (at least). To check the sum for the matching rows, the Python example passes their indices from `table.where` to `table.select`. The original table remains unchanged.
+
+<a id="python-client"></a>
+## Calling LMX from Python
+
+In the [ctypes example](c-api/example.py), Python 3.11 or later calls C functions directly. With the `lmx` package from the [ABI 1 kit](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/SDK.md), you can update the same counter as follows.
+
+```python
+import lmx
+
+with lmx.Context() as c:
+    with c.read("count: 0\n") as doc:
+        doc["count"] += 1
+        print(doc.dumps())
+```
+
+The result is `count: 1`. The package loads the same shared library as a C application. A field with a single numeric value behaves like a Python number.
+
+<a id="abi"></a>
+## C function reference · ABI 1
+
+The [lmx.h header](c-api/lmx.h) declares 31 functions. Choose a task below or see the [complete example](c-api/example.c). The header supports C90 and later. In C++, the functions have C linkage. Windows uses the `__cdecl` calling convention. The signatures below omit the `LMX_API` and `LMX_CALL` macros.
+
+| Task | Functions |
+| --- | --- |
+| [Context and lifetime](#abi-context) | [`lmx_abi`](#lmx_abi) · [`lmx_open`](#lmx_open) · [`lmx_close`](#lmx_close) · [`lmx_release`](#lmx_release) |
+| [Diagnostics](#abi-diagnostics) | [`lmx_status`](#lmx_status) · [`lmx_error`](#lmx_error) · [`lmx_diagnostic`](#lmx_diagnostic) |
+| [Reading and writing a document](#abi-document) | [`lmx_read`](#lmx_read) · [`lmx_write`](#lmx_write) |
+| [Inspecting a document and finding fields](#abi-lookup) | [`lmx_kind`](#lmx_kind) · [`lmx_count`](#lmx_count) · [`lmx_key`](#lmx_key) · [`lmx_at`](#lmx_at) · [`lmx_get`](#lmx_get) · [`lmx_nth`](#lmx_nth) |
+| [Getting numbers, text or bytes](#abi-read-value) | [`lmx_as_long`](#lmx_as_long) · [`lmx_as_double`](#lmx_as_double) · [`lmx_view`](#lmx_view) |
+| [Creating values](#abi-constructors) | [`lmx_new`](#lmx_new) · [`lmx_long`](#lmx_long) · [`lmx_double`](#lmx_double) · [`lmx_bool`](#lmx_bool) · [`lmx_text`](#lmx_text) · [`lmx_bytes`](#lmx_bytes) |
+| [Editing a document](#abi-edits) | [`lmx_put_long`](#lmx_put_long) · [`lmx_put`](#lmx_put) · [`lmx_append`](#lmx_append) · [`lmx_erase`](#lmx_erase) |
+| [Named operations](#abi-dispatch) | [`lmx_do`](#lmx_do) |
+| [Module methods](#methods) | [`lmx_bind`](#lmx_bind) · [`lmx_invoke`](#lmx_invoke) |
+
+### Reading the reference
+
+A context of type `lmx_ctx *` holds the state of library calls. Make library calls in sequence and use one thread per context. A handle of type `lmx_val *` lets you work with a value without knowing its internal representation.
+
+- Release every returned `lmx_val *` exactly once with [`lmx_release`](#lmx_release), including lookup results. Calls borrow their arguments for the duration of the call.
+- If a function returning `lmx_val *` gives you `NULL`, check [`lmx_status`](#lmx_status) and [`lmx_error`](#lmx_error). A successful call with no useful result returns an `LMX_NULL` handle.
+- Functions that report status return `LMX_OK` on success. On failure they return an [error code](#status-codes) and leave output variables unchanged.
+- Pass names as NUL-terminated UTF-8 unless the call takes an explicit length. Measure buffer lengths in bytes. You can pass `NULL` as the input buffer address only when the length is zero.
+
+<a id="abi-context"></a>
+### Context and lifetime
+
+<a id="lmx_abi"></a>
+#### `lmx_abi` · Check the ABI version
+
+`unsigned long lmx_abi(void)`
+
+Before opening a context, compare the result with `LMX_ABI_1`. This function takes no arguments, returns `1UL` for ABI 1 and has no error result. If the versions differ, load a matching library. When resolving functions by name, first check that the library exports `lmx_abi`.
+
+<a id="lmx_open"></a>
+#### `lmx_open` · Open a context
+
+`lmx_ctx *lmx_open(unsigned long abi)`
+
+Pass the ABI version you expect in `abi`, here `LMX_ABI_1`. The returned context `c` holds the library state for your calls and the most recent diagnostic. An incompatible version or failure to create the context returns `NULL`. There is no context to query for details in that case.
+
+<a id="lmx_close"></a>
+#### `lmx_close` · Close a context
+
+`int lmx_close(lmx_ctx *c)`
+
+Pass the open context `c`. After `LMX_OK`, the pointer is invalid. Outstanding handles, including diagnostic snapshots, cause `LMX_BUSY` and leave the context open. Release them and try closing it again.
+
+<a id="lmx_release"></a>
+#### `lmx_release` · Release a handle
+
+`void lmx_release(lmx_val *v)`
+
+Pass `v` once, even if the value is stale. This drops your reference, returns no result and preserves the last diagnostic. Passing `NULL` does nothing. If you release a document before a field obtained from it, that field still keeps the document alive.
+
+[Back to the function list](#abi)
+
+<a id="abi-diagnostics"></a>
+### Diagnostics
+
+<a id="lmx_status"></a>
+#### `lmx_status` · Read the status code
+
+`int lmx_status(lmx_ctx *c)`
+
+If a call returns `NULL` instead of a value, ask `c` for the [last operation’s status](#status-codes). Success is `LMX_OK`. Passing `NULL` as `c` returns `LMX_ARGUMENT`. Reading the code leaves it intact. Save it before trying another operation, which will replace it.
+
+<a id="lmx_error"></a>
+#### `lmx_error` · Read the error message
+
+`const char *lmx_error(lmx_ctx *c)`
+
+To report a failure, ask `c` for its NUL-terminated UTF-8 message. The context owns the string. Copy it before the next operation or before closing `c`. Do not free it. Use `lmx_status` to check for success. Passing `NULL` as the context gives the message `Invalid context`.
+
+<a id="lmx_diagnostic"></a>
+#### `lmx_diagnostic` · Save diagnostic details
+
+`lmx_val *lmx_diagnostic(lmx_ctx *c)`
+
+For logging or highlighting an error, request an independent snapshot of the diagnostic in `c`. It contains `code`, `message`, `operation` and, when known, `path`, `line`, `column`, `offset`, `module`, `reason`. Lines and columns start at one. Byte offsets start at zero. If allocation fails, the function returns `NULL` and preserves the original code and message.
+
+[Back to the function list](#abi)
+
+<a id="abi-document"></a>
+### Reading and writing a document
+
+<a id="lmx_read"></a>
+#### `lmx_read` · Read a document from memory
+
+`lmx_val *lmx_read(lmx_ctx *c, const void *p, size_t n)`
+
+Supply context `c`, address `p` and the exact byte length `n` of the UTF-8 document. For example, `count: 0\n` occupies nine bytes excluding the C terminator. The result is the document root. Reading neither executes code nor opens files named in the text. Syntax errors return `NULL` with `LMX_PARSE`. Use `lmx_diagnostic(c)` to locate the error.
+
+<a id="lmx_write"></a>
+#### `lmx_write` · Serialize a document
+
+`lmx_val *lmx_write(lmx_val *v)`
+
+Pass the value `v` to obtain a handle to its UTF-8 representation in LMX. Use `lmx_view` to access the bytes and length. The writer preserves the data. Original spacing and comments may change. If LMX cannot represent a value, for example an external resource, the result is `NULL` with `LMX_FORMAT`.
+
+[Back to the function list](#abi)
+
+<a id="abi-lookup"></a>
+### Inspecting a document and finding fields
+
+<a id="lmx_kind"></a>
+#### `lmx_kind` · Identify the kind of a value
+
+`int lmx_kind(lmx_val *v, int *kind)`
+
+Pass `v` and the address of an `int` named `kind`. On `LMX_OK`, it holds one of the [kind codes](#kind-codes). The field `count: 0` is an `LMX_STRUCT` containing one numeric literal. A stale handle gives `LMX_STALE`. Passing `NULL` for `kind` gives `LMX_ARGUMENT`.
+
+<a id="lmx_count"></a>
+#### `lmx_count` · Count entries
+
+`int lmx_count(lmx_val *v, size_t *n)`
+
+For a structure or array `v`, pass the address of a `size_t` counter `n`. On `LMX_OK`, it holds the number of entries, including repeated and unnamed ones. An empty container has zero entries. A scalar gives `LMX_TYPE`. Use `lmx_view` for the byte length of text.
+
+<a id="lmx_key"></a>
+#### `lmx_key` · Get an entry’s name
+
+`lmx_val *lmx_key(lmx_val *v, size_t index)`
+
+When iterating over `v`, supply the zero-based `index`. A named entry returns a text handle. An unnamed entry returns an `LMX_NULL` handle. Release either result. An index outside the container returns `NULL` with `LMX_RANGE`.
+
+<a id="lmx_at"></a>
+#### `lmx_at` · Get an entry by position
+
+`lmx_val *lmx_at(lmx_val *v, size_t index)`
+
+Supply container `v` and a zero-based `index`. The result is a handle to the value at that position, whether named or unnamed. The last entry of a nonempty container has index `n - 1`. An invalid index returns `NULL` with `LMX_RANGE`. A scalar gives `LMX_TYPE`.
+
+<a id="lmx_get"></a>
+#### `lmx_get` · Find a unique field
+
+`lmx_val *lmx_get(lmx_val *v, const char *key)`
+
+Pass `v` and a NUL-terminated UTF-8 name `key`. Dots and backslashes in the name are literal. A single match returns the field. No match returns `NULL` with `LMX_NOT_FOUND`. Multiple matches give `LMX_AMBIGUOUS`.
+
+<a id="lmx_nth"></a>
+#### `lmx_nth` · Choose one occurrence of a name
+
+`lmx_val *lmx_nth(lmx_val *v, const char *key, size_t bytes, size_t occurrence)`
+
+To select a field in `v`, pass its name `key`, the name’s byte length `bytes` and the zero-based `occurrence`. Only matching fields count. For example, `lmx_nth(v, "tag", 3, 1)` returns the second `tag` field. A missing occurrence returns `NULL` with `LMX_NOT_FOUND`.
+
+[Back to the function list](#abi)
+
+<a id="abi-read-value"></a>
+### Getting numbers, text or bytes
+
+<a id="lmx_as_long"></a>
+#### `lmx_as_long` · Read an integer
+
+`int lmx_as_long(lmx_val *v, long *out)`
+
+Pass `v` and the address of a `long` variable `out`. On `LMX_OK`, it holds the integer from the value itself or from the field’s sole literal. An `LMX_BOOL` yields 0 or 1. The text `"42"` and the field `count: 0 1` give `LMX_TYPE`. A value outside `LONG_MIN` through `LONG_MAX` gives `LMX_RANGE`.
+
+<a id="lmx_as_double"></a>
+#### `lmx_as_double` · Read a floating-point number
+
+`int lmx_as_double(lmx_val *v, double *out)`
+
+Pass `v` and the address of a `double` variable `out`. On `LMX_OK`, it holds the number from the value or the field’s sole literal. An integer must be exactly representable as a `double`. Conversion requiring rounding gives `LMX_RANGE`. Text and unevaluated expressions give `LMX_TYPE`.
+
+<a id="lmx_view"></a>
+#### `lmx_view` · Access the bytes of a value
+
+`int lmx_view(lmx_val *v, const void **p, size_t *bytes)`
+
+For text, binary data or a field containing one text literal, pass `v` and the addresses of a pointer `p` and a length `bytes`. On `LMX_OK`, they describe a read-only span. It can be empty and need not end in NUL. The span remains valid until `lmx_release(v)`, even if the document changes. Do not free it separately. An unsuitable kind gives `LMX_TYPE`. A fresh request on a stale field gives `LMX_STALE`.
+
+[Back to the function list](#abi)
+
+<a id="abi-constructors"></a>
+### Creating values
+
+<a id="lmx_new"></a>
+#### `lmx_new` · Create an empty value
+
+`lmx_val *lmx_new(lmx_ctx *c, int kind)`
+
+In context `c`, choose a `kind`. Use `LMX_STRUCT` for an empty structure, `LMX_ARRAY` for a growable array or `LMX_NULL` for an explicit null value. Other kinds require specific constructors. An unsupported kind returns `NULL` with `LMX_TYPE`. Allocation failure gives `LMX_MEMORY`.
+
+<a id="lmx_long"></a>
+#### `lmx_long` · Create an integer
+
+`lmx_val *lmx_long(lmx_ctx *c, long x)`
+
+To pass a number as an argument or add it to an array, supply context `c` and a `long` value `x`. The result is an `LMX_INTEGER` handle. Check the range before casting a wider number to `long`. Allocation failure returns `NULL` with `LMX_MEMORY`.
+
+<a id="lmx_double"></a>
+#### `lmx_double` · Create a floating-point value
+
+`lmx_val *lmx_double(lmx_ctx *c, double x)`
+
+Supply `c` and a `double` value `x`, such as `8.75`. The result is an `LMX_REAL` handle. Infinity and `NaN` (not a number) return `NULL` with `LMX_RANGE`. Allocation failure returns `NULL` with `LMX_MEMORY`.
+
+<a id="lmx_bool"></a>
+#### `lmx_bool` · Create a Boolean
+
+`lmx_val *lmx_bool(lmx_ctx *c, int x)`
+
+Supply context `c` and pass exactly 0 or 1 in `x`. The result is an `LMX_BOOL` handle. Any other number returns `NULL` with `LMX_ARGUMENT`. Use `lmx_kind` to distinguish a Boolean from an integer with the same numerical value.
+
+<a id="lmx_text"></a>
+#### `lmx_text` · Copy text
+
+`lmx_val *lmx_text(lmx_ctx *c, const char *s, size_t n)`
+
+Pass `c`, address `s` and the UTF-8 byte count `n`. For example, `lmx_text(c, "кот", 6)` copies three letters when the C string uses UTF-8. The `LMX_TEXT` handle owns a copy, including any NULs within the span. Invalid UTF-8 or a nonzero length with `s == NULL` returns `NULL` with `LMX_ARGUMENT`.
+
+<a id="lmx_bytes"></a>
+#### `lmx_bytes` · Copy binary data
+
+`lmx_val *lmx_bytes(lmx_ctx *c, const void *p, size_t n)`
+
+Supply `c`, address `p` and length `n`. The resulting `LMX_BYTES` handle owns an exact copy of all bytes, with no encoding check. Calling `lmx_bytes(c, NULL, 0)` creates an empty buffer. A null `p` with a nonzero length returns `NULL` with `LMX_ARGUMENT`.
+
+[Back to the function list](#abi)
+
+<a id="abi-edits"></a>
+### Editing a document
+
+In these calls, `key` names one field. An edit either succeeds in full or leaves the previous version intact. After success the document root and the edited container remain usable. Other handles into the previous version report `LMX_STALE`. Release them and look up the entries again.
+
+<a id="lmx_put_long"></a>
+#### `lmx_put_long` · Set an integer field
+
+`int lmx_put_long(lmx_val *v, const char *key, long x)`
+
+Set field `key` in structure `v` to the `long` value `x`. For example, `lmx_put_long(doc, "count", 1)` changes `count: 0` to `count: 1` in place. A missing field is added at the end. Success gives `LMX_OK`. Multiple matches give `LMX_AMBIGUOUS`.
+
+<a id="lmx_put"></a>
+#### `lmx_put` · Set a field to a value
+
+`int lmx_put(lmx_val *v, const char *key, lmx_val *value)`
+
+Pass structure `v`, name `key` and a `value` from the same context. On `LMX_OK`, a copy replaces the existing field at its original position or appears at the end of the structure. You still own the `value` handle. Repeated names give `LMX_AMBIGUOUS`. A different context gives `LMX_CONTEXT`.
+
+<a id="lmx_append"></a>
+#### `lmx_append` · Append an entry
+
+`int lmx_append(lmx_val *v, const char *key, lmx_val *value)`
+
+Supply container `v`, name `key` and `value`. On `LMX_OK`, the container ends with a new entry holding a copy of the value. A structure can have repeated names. For an unnamed entry pass `NULL` as `key`. A different context, an incompatible element type or an attempt to grow a fixed-size array causes failure.
+
+<a id="lmx_erase"></a>
+#### `lmx_erase` · Remove an entry by position
+
+`int lmx_erase(lmx_val *v, size_t index)`
+
+Pass container `v` and a zero-based `index`. On `LMX_OK`, only this occurrence is removed. Subsequent entries move down one index. An out-of-bounds index gives `LMX_RANGE`. The container must permit removal.
+
+[Back to the function list](#abi)
+
+<a id="abi-dispatch"></a>
+### Named operations
+
+A named operation takes a single call to `lmx_do`. The set of available names depends on the build.
+
+<a id="lmx_do"></a>
+#### `lmx_do` · Run a named operation
+
+`lmx_val *lmx_do(lmx_ctx *c, const char *operation, lmx_val *input, lmx_val *options)`
+
+Pass context `c`, the name `operation` and two values from that context, `input` and `options`. The name selects an operation such as [`table.sum`](#table-calls). Pass `NULL` to omit an argument or an `LMX_NULL` handle for an explicit null value. The operation determines the result. On failure the function returns `NULL`. Check for an unavailable operation (`LMX_UNAVAILABLE`), denied access (`LMX_DENIED`) or an unsuitable value (`LMX_TYPE`).
+
+[Back to the function list](#abi)
+
+<a id="kind-codes"></a>
+### Value kinds
+
+| Code | Meaning |
+| --- | --- |
+| `LMX_NULL` (1) | An explicit null value with a valid handle. |
+| `LMX_BOOL` (2) | Boolean. |
+| `LMX_INTEGER` (3) | Integer. |
+| `LMX_REAL` (4) | Real number. |
+| `LMX_TEXT` (5) | UTF-8 text. |
+| `LMX_BYTES` (6) | Arbitrary bytes. |
+| `LMX_STRUCT` (7) | Structure with ordered entries. |
+| `LMX_ARRAY` (8) | Array of elements. |
+| `LMX_LINK` (9) | Link to a node in the data graph. |
+| `LMX_METHOD` (10) | Method bound to an owner. |
+| `LMX_RESOURCE` (11) | Resource with its own lifetime, such as an open session. |
+| `LMX_OTHER` (12) | A node without a more specific ABI 1 code. |
+
+[Back to the function list](#abi)
+
+<a id="status-codes"></a>
+### Status and error codes
+
+| Code | What happened |
+| --- | --- |
+| `LMX_OK` (0) | The operation succeeded. |
+| `LMX_NOT_FOUND` (1) | The requested name or occurrence was not found. |
+| `LMX_TYPE` (2) | The operation cannot accept this kind of value. |
+| `LMX_RANGE` (3) | A number or index is outside the supported range. |
+| `LMX_PARSE` (4) | The input document could not be parsed. |
+| `LMX_AMBIGUOUS` (5) | A unique match was required, but several were found. |
+| `LMX_STALE` (6) | The document changed. Obtain a fresh handle. |
+| `LMX_BUSY` (7) | The context is busy or live handles prevent closing. |
+| `LMX_LIMIT` (8) | A configured limit such as size or depth was exceeded. |
+| `LMX_MEMORY` (9) | Memory allocation failed. |
+| `LMX_CONTEXT` (10) | The values belong to different contexts. |
+| `LMX_DENIED` (11) | Permission to perform this action was denied. |
+| `LMX_UNAVAILABLE` (12) | No implementation of the operation or method is available. |
+| `LMX_FORMAT` (13) | The target format cannot represent the data. |
+| `LMX_IO` (14) | An input, output or network operation failed. |
+| `LMX_FOREIGN` (15) | Code in another language raised an exception. |
+| `LMX_CANCELLED` (16) | The operation was cancelled. |
+| `LMX_UNKNOWN_OUTCOME` (17) | The response was lost. Check whether the action took effect before retrying. |
+| `LMX_ARGUMENT` (18) | A call argument is invalid. |
+| `LMX_CONFLICT` (19) | The starting revision or the agreed plan has changed. |
+
+[Back to the function list](#abi)
+
+<a id="loader"></a>
+## Built-in loader
+
+The distribution includes the LMX kernel, a loader with built-in [libcurl](operators/net.en.md) and tools to verify and unpack files.
+
+<a id="loader-api"></a>
+### The two loader functions
+
+These functions are declared in [lmx_loader.h](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/lmx_loader.h). Call them one at a time. Both return zero on success and a nonzero value on failure. Messages go to the application’s standard output and error streams.
+
+<a id="lmx_loader_check"></a>
+#### `lmx_loader_check` · Check the module list
+
+`int lmx_loader_check(void)`
+
+This function takes no arguments and verifies the built-in signed module list. The library contains everything needed for this check. If it fails, read the loader’s diagnostic before installing modules.
+
+<a id="lmx_loader_apply"></a>
+#### `lmx_loader_apply` · Inspect or change an installation
+
+`int lmx_loader_apply(const char *action, const char *name, const char *version, const char *folder, int online, int consent)`
+
+The `action` argument selects what to do. Pass NUL-terminated UTF-8 strings. For example, `lmx_loader_apply("list", NULL, NULL, NULL, 0, 0)` displays the local list. Replace `"list"` with `"about"` to display the author information and license.
+
+For installation (`"add"`) and removal (`"remove"`), supply `name` and `version`. Use `folder` for a directory containing installation files, or `NULL` if no directory is needed. First preview the plan with `consent = 0`. Once the user agrees, repeat the call with `consent = 1`. Network access requires both `online = 1` and `consent = 1`. A missing required argument causes failure. Installing a module does not run it.
+
 <a id="mix"></a>
 ## Mix documents
+
+The `mix.*` operations define how the kernel should expose markup through the C API. Ordinary field access with `lmx_read` works independently of these operations.
 
 A Mix document stores data and markup together. Marks define ranges that can overlap. In this frame description, the first two fields are bold and the last two are blue.
 
@@ -121,6 +525,8 @@ These operations run locally. A cell can itself hold a document. Its [cell addre
 <a id="recipes"></a>
 ## Document operations
 
+The names below describe additional `lmx_do` operations. Each requires support in your build.
+
 - **Settings.** `path.get` selects a value by a sequence of names and indices. `data.overlay` applies user settings over shared defaults, and `data.origin` identifies the source of a value. [Configuration files](reading/configuration.en.md#reading-content).
 - **Validation.** `schema.check` returns paths to missing fields and values of the wrong type. `data.pick` retains the specified fields.
 - **Changes.** `data.diff` compares two revisions. `data.patch` checks the original values and applies the changes or reports the path to a conflict. `data.invert` builds the reverse patch.
@@ -129,15 +535,15 @@ These operations run locally. A cell can itself hold a document. Its [cell addre
 - **Tables.** `table.index` builds a key index. `table.join` joins the table to a field directory, `table.group` groups rows by crop and `table.transpose` swaps rows and columns.
 - **Reuse.** `plan.make` saves a sequence of operations and their options. `plan.run` applies the sequence to another document with the same field names.
 
-<a id="loader"></a>
-## Networking and the loader
+<a id="network"></a>
+## Networking and installation through `lmx_do`
 
-The distribution includes the LMX kernel, a loader with built-in [libcurl](operators/net.en.md) and tools to verify and unpack files.
+The names below describe extensions for networking and module management. Each call requires the corresponding implementation in the library.
 
 - `http.get` returns the status code, headers and response body. Check the status code before parsing the document. `http.download` writes the data to a file with a size limit. [HTTP](reading/http.en.md#reading-content).
 - `module.list` lists available versions for the selected platform. `module.plan` reports the source, installation directory, dependencies and download size. The local list is sufficient to prepare a plan.
 - `module.apply` executes an approved installation plan. The loader verifies the signature on the list and checks the file size and checksum. It can retrieve files from GitHub, a GitLab mirror or a local directory. [Checksums](reading/checksums.en.md#reading-content).
-- `module.find` locates an installed version, `module.attach` attaches the module and `module.detach` detaches it.
+- `module.find` is intended to locate an installed version. Loading by absolute path and unloading are available through [`module.attach` and `module.detach`](#module-lifetime).
 
 The full build of LMX Commander bundles the LMX modules. Compilers and Python are separate installations. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
 
@@ -160,9 +566,45 @@ Embedded LMX takes up about **9 MB**, including the kernel graph and the loader.
 
 Even if you download every library in the LMX catalog, the complete set takes up **less than 50 MB**. That includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
+<a id="sqlite"></a>
+### Getting the SQLite version number
+
+You need SQLite when working with an SQLite database. The LMX kernel handles the [harvest table](#tables) on its own, without SQLite. Here we use the SQLite version query to demonstrate how to call a function in a separate module.
+
+First build the module from a trusted copy of the LMX sources. The [build script](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/build.sh) uses the [bindings generator](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/generate.py) to turn registry entries into code that calls the selected functions. The generator currently supports one profile, C functions with a fixed number of `int` arguments and an `int` result. This example selects one function with no arguments, `sqlite3_libversion_number`.
+
+On Linux, run the two commands below from the repository root. The build uses GCC and Python 3. Choose a fresh output directory that only you can write to. The second command compares the result with the version number in the SQLite header.
+
+```sh
+sh lmx-dev/libraries/api/bindings/build.sh /tmp/lmx-sqlite
+sh lmx-dev/libraries/api/bindings/check.sh /tmp/lmx-sqlite
+```
+
+**Load only code you trust.** The embeddable library does not include `lmx_sqlite.so`. You select this local native module by its absolute path. Setting `consent` authorizes loading it directly into your application’s process. Its code runs with the same permissions as your application.
+
+Start Python 3.11 or later in the unpacked LMX kit directory containing the `lmx` package and `liblmx.so`. The `module.attach` operation returns a handle to the module. Use that handle to look up and call its method.
+
+```python
+import lmx
+
+with lmx.Context() as c:
+    with c.do("module.attach", "/tmp/lmx-sqlite/lmx_sqlite.so", {"consent": True}) as owner:
+        with owner.bind(r"db.sql.sqlite3\libversion_number") as version, version() as result:
+            print(result.as_long())
+```
+
+For SQLite 3.54.1 the program prints `3054001`. The generator automatically adds the standard alias `r"db.sql\libversion_number"` because the registry selects SQLite as the default implementation. Replace the name in `owner.bind` with this alias and compare the result. As the `with` blocks end, Python releases the result, method, module and context in that order.
+
+<a id="module-lifetime"></a>
+### Loading and unloading a module
+
+In C, call `lmx_do(c, "module.attach", path, options)`. Use `lmx_text` to create `path` from the absolute path of the library. The `options` structure must contain a `consent` field set to the value of `lmx_bool(c, 1)`. Missing consent gives `LMX_DENIED`. A relative path gives `LMX_ARGUMENT`. Success returns an `owner` handle of kind `LMX_RESOURCE`.
+
+While a method handle is live, `lmx_do(c, "module.detach", owner, NULL)` returns `NULL` with `LMX_BUSY`. Release the methods and try again. After unloading, release both the returned `LMX_NULL` handle and `owner`. You can also release all handles as in the Python example. The last reference keeps the module loaded until you release it.
+
 ### Finding a function in the catalog
 
-The LMX kernel handles table operations directly. To find an additional function such as a satellite orbit calculator, search for `orbit`.
+The catalog search contract defines separate `catalog.*` operations. The following query shows how to find an orbit calculator in a build that supports this search.
 
 ```c
 query = lmx_text(c, "orbit", 5);
@@ -176,9 +618,11 @@ if (!offers) goto error;
 <a id="methods"></a>
 ### Calling a method
 
+In the [SQLite example](#sqlite), `owner.bind` calls the C function `lmx_bind`, and `version()` calls `lmx_invoke`. You can look up a method once and reuse it for multiple calls.
+
 The [operator reference](operators.html?lang=en) describes library calls from LMX. A C or Python application uses the same [adapter](operators.en.md#adapter-use) to access a function by its LMX name. The adapter handles type conversions and argument order.
 
-Once you attach the [toy example module](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/toy/toy.lm2), you can call `decimal\half\of` to halve an integer.
+The following example illustrates the contract for calling a method from an LMX source module. In the [toy example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/toy/toy.lm2), `decimal\half\of` halves an integer. This requires support for executing LMX source modules, which the SQLite module does not provide.
 
 ```c
 half = lmx_bind(toy, "decimal\\half\\of");
@@ -189,9 +633,34 @@ five = lmx_invoke(half, 1, &ten, NULL);
 if (!five) goto error;
 ```
 
-`lmx_bind` looks up the method in the specified module. `lmx_invoke` takes the method handle, the number of positional arguments, an array of those arguments and a structure of named arguments. This call returns `5`. You can reuse the method handle for subsequent calls.
+This call has one positional argument and no named arguments. The expected result for the integer `10` is `5`. Reusing the same method handle with `12` gives `6`.
 
 [Methods and arguments](operators/call.en.md#base-call-forms) · [Message passing](operators/message.en.md#base-message-operations) · [Events and waiting](reading/events-async.en.md#reading-content).
+
+<a id="lmx_bind"></a>
+#### `lmx_bind` · Look up a method on an owner
+
+`lmx_val *lmx_bind(lmx_val *owner, const char *name)`
+
+Supply the attached module handle `owner` and a method name `name`. Use the full name, standard alias or registry ID. Lookup does not run the method. The resulting `LMX_METHOD` handle keeps the module loaded. A missing method returns `NULL` with `LMX_UNAVAILABLE`. Multiple matches give `LMX_AMBIGUOUS`.
+
+<a id="lmx_invoke"></a>
+#### `lmx_invoke` · Call a bound method
+
+`lmx_val *lmx_invoke(lmx_val *method, size_t argc, lmx_val *const *argv, lmx_val *named)`
+
+Pass `method` from `lmx_bind`, a positional argument count `argc` and an array of handles `argv`. The `int` profile takes integer arguments. For a method without arguments, use `lmx_invoke(method, 0, NULL, NULL)`. Always pass `NULL` for `named` in this profile. That parameter is reserved for named arguments in other profiles.
+
+Success returns an integer handle. Failure returns `NULL`. A wrong argument count or any named arguments give `LMX_ARGUMENT`. An unsuitable value kind gives `LMX_TYPE`. An integer outside the range of `int` gives `LMX_RANGE`.
+
+[Back to the function list](#abi)
+
+<a id="service"></a>
+### Launching an LMX microservice
+
+Your application controls startup. Under the [method contract](#methods), it attaches the service module, looks up the module’s startup method with `lmx_bind` and calls it with `lmx_invoke`. The module defines the method name and parameters. This requires a build that can attach modules and call their methods. Reading the service description with `lmx_read` only returns data.
+
+The [order service example](read.html?doc=microservice&lang=en#run) shows how to build and run the service as a standalone program, place an order and check the response.
 
 ### Examples of optional operations
 
@@ -354,24 +823,9 @@ Each task links to the relevant [language operators](operators.html?lang=en). Ea
 </details>
 
 <a id="python"></a>
-## LMX and Python
+## Calling Python from C and LMX
 
-### Calling LMX from Python
-
-The `lmx` package loads the same shared library as a C application. A field with a single numeric value behaves like a Python number.
-
-```python
-import lmx
-
-with lmx.Context() as c:
-    with c.read("count: 0\n") as doc:
-        doc["count"] += 1
-        print(doc.dumps())
-```
-
-The result is `count: 1`. The [ctypes example](c-api/example.py) shows how to call the library directly from Python and pass buffer addresses and sizes.
-
-### Calling Python from C and LMX
+This reverses the direction of the [Python client example](#python-client). This scenario requires the `python.*` operations and support for session methods. A Python program calling the LMX library directly does not require either.
 
 1. To install an interpreter, select a version in the loader and pass the approved plan to `python.install` (`installPython`). Skip this step if you use an external interpreter.
 2. Open a session with `python.open` (`openPython`). The session holds the available names and references to Python objects.

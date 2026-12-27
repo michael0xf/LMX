@@ -1,4 +1,37 @@
 {
-  global: lmx_loader_check; lmx_loader_apply;
+  global:
+    lmx_abi;
+    lmx_append;
+    lmx_as_double;
+    lmx_as_long;
+    lmx_at;
+    lmx_bind;
+    lmx_bool;
+    lmx_bytes;
+    lmx_close;
+    lmx_count;
+    lmx_diagnostic;
+    lmx_do;
+    lmx_double;
+    lmx_erase;
+    lmx_error;
+    lmx_get;
+    lmx_invoke;
+    lmx_key;
+    lmx_kind;
+    lmx_loader_apply;
+    lmx_loader_check;
+    lmx_long;
+    lmx_new;
+    lmx_nth;
+    lmx_open;
+    lmx_put;
+    lmx_put_long;
+    lmx_read;
+    lmx_release;
+    lmx_status;
+    lmx_text;
+    lmx_view;
+    lmx_write;
   local: *;
 };

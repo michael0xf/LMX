@@ -1,4 +1,4 @@
-# Проверка загрузок LMX 226-r2
+# Проверка загрузок LMX
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [Сайт LMX](https://michael0xf.github.io/LMX/)
 
@@ -9,6 +9,15 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-2
 ```
 
 При успешной проверке OpenSSL выведет `Signature Verified Successfully`. При ошибке не запускайте программу. Размеры на сайте указаны для ZIP, 1 МБ равен 1 000 000 байт.
+
+<a id="abi1"></a>
+## Встраиваемая библиотека 226-abi1-preview1
+
+[LMX-Embedded с API 1 · Linux x86-64 · 2,43 МБ](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip) · [.sig](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip.sig) · [Открытый ключ](downloads/226-abi1-preview1/LMX-Ed25519.pem)
+
+[SHA-256](downloads/226-abi1-preview1/SHA256SUMS) · [Подпись списка](downloads/226-abi1-preview1/SHA256SUMS.sig)
+
+## LMX 226-r2
 
 [Контрольные суммы SHA-256](downloads/226-r2/SHA256SUMS) · [Подпись списка](downloads/226-r2/SHA256SUMS.sig)
 

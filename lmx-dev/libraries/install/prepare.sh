@@ -150,6 +150,9 @@ for dir in "$lib"/*; do
     entry=$dir/$name.lm2
     needs=-
     case "$name" in
+        # The C host and its bindings belong to the Embedded SDK, built
+        # by install/compact. They have no standalone api.lm2 entry.
+        api) continue ;;
         catalogue|service) needs=db@$version ;;
         check) needs=$(dep cjson) ;;
         crypto) needs=$(dep libsodium) ;;
@@ -161,7 +164,8 @@ for dir in "$lib"/*; do
         wwm) needs="door@$version,$(dep cjson),$(dep dyad),$(dep llhttp)" ;;
     esac
     if [ "$name" = install ]; then
-        source_zip "$name" "$entry" "$needs" "$dir/" tools/lmx_dev/about.sh tools/lmx_dev/tool_main.c
+        source_zip "$name" "$entry" "$needs" "$dir/" "$lib/api/" html/c-api/ \
+            tools/lmx_dev/about.sh tools/lmx_dev/tool_main.c
     else
         source_zip "$name" "$entry" "$needs" "$dir/"
     fi

@@ -96,13 +96,19 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 ## How much space does LMX take?
 
-The compact kernel takes up about **9 MB** on Linux x86-64. Once unpacked, the library occupies 8.87 MB, the terminal Commander kit 32.06 MB, and the kit with both window and terminal editions 52.28 MB.
+The compact kernel takes up about **9 MB** on Linux x86-64. Once unpacked, the 226-r2 library occupies 8.87 MB, the terminal Commander kit 32.06 MB, and the kit with both window and terminal editions 52.28 MB.
 
 The kernel and terminal Commander run without installing additional libraries. The window edition uses the system font libraries FreeType, HarfBuzz and Fontconfig. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
 
 Use `nographics` to build a terminal-only version of LMX. It can run on a server without a graphical desktop.
 
-## Download the compact LMX 226-r2 kernel
+## Download the compact LMX kernel
+
+**Preview 226-abi1-preview1.** The archive contains one 8.91 MB library, headers, C examples and a Python package. The [embedded library API](c-api.en.md) lets you read and edit documents, work with LMX tables and attach modules.
+
+[LMX-Embedded with ABI 1 · Linux x86-64 · 2.43 MB](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip) · ZIP · [Signature and checksum](verify-downloads.en.md#abi1)
+
+### Loader from release 226-r2
 
 The archive includes a single library with the module loader API, a header, a verification example and licenses.
 

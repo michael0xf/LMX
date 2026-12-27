@@ -1,0 +1,129 @@
+
+# ABI 1 table operations. Look through a column in the caller's graph.
+# The bridge supplies cells by row number. Only row numbers are reordered.
+tableRows:
+    shape:
+        width :size_t
+        cells :size_t
+        return: int
+        check:
+            if: width = 0U || cells % width != 0U
+                return: 13
+            return: 0
+    ---
+    scan:
+        column :@
+        count :size_t
+        operation :int
+        rows :@size_t
+        used :@size_t
+        return: int
+        matching:
+            i :size_t 0U
+            used[0] := 0U
+            while: i < count
+                # The index just past the rows denotes the search key.
+                relation :int c.li_compare(column i count)
+                if: relation = 2 && operation != 0
+                    return: 2
+                if: relation = 0 && (operation = 0 || operation = 1 || operation = 3 || operation = 5) || relation = -1 && (operation = 2 || operation = 3) || relation = 1 && (operation = 4 || operation = 5)
+                    rows[used[0]] := i
+                    used[0] := used[0] + 1U
+                i := i + 1U
+            return: 0
+    ---
+    aggregate:
+        column :@
+        count :size_t
+        kind :@int
+        total :@long
+        sum :@double
+        return: int
+        add:
+            i :size_t 0U
+            total[0] := 0
+            sum[0] := 0.0
+            kind[0] := 3
+            while: i < count
+                part :long 0
+                fraction :double 0.0
+                current :int c.li_number(column i @part @fraction)
+                if: current < 0
+                    return: 3
+                if: current != 3 && current != 4 || i != 0U && current != kind[0]
+                    return: 2
+                kind[0] := current
+                if: current = 3
+                    if: part > 0 && total[0] > c.LONG_MAX - part || part < 0 && total[0] < c.LONG_MIN - part
+                        return: 3
+                    total[0] := total[0] + part
+                if: current = 4
+                    sum[0] := sum[0] + fraction
+                    if: c.isfinite(sum[0]) = 0
+                        return: 3
+                i := i + 1U
+            return: 0
+    ---
+    order:
+        column :@
+        count :size_t
+        descending :int
+        rows :@size_t
+        work :@size_t
+        return: int
+        stable:
+            i :size_t 0U
+            while: i < count
+                rows[i] := i
+                i := i + 1U
+            width :size_t 1U
+            while: width < count
+                start :size_t 0U
+                while: start < count
+                    middle :size_t start + width
+                    if: middle > count
+                        middle := count
+                    limit :size_t middle + width
+                    if: limit > count
+                        limit := count
+                    left :size_t start
+                    right :size_t middle
+                    i := start
+                    while: i < limit
+                        take :int right = limit
+                        if: left < middle && right < limit
+                            relation :int c.li_compare(column rows[left] rows[right])
+                            if: relation = 2
+                                return: 2
+                            take := relation = 0 || descending = 0 && relation < 0 || descending != 0 && relation > 0
+                        if: take != 0
+                            work[i] := rows[left]
+                            left := left + 1U
+                        if: take = 0
+                            work[i] := rows[right]
+                            right := right + 1U
+                        i := i + 1U
+                    start := limit
+                i := 0U
+                while: i < count
+                    rows[i] := work[i]
+                    i := i + 1U
+                width := width * 2U
+            return: 0
+    ---
+    # The same dispatcher serves clients of any language.
+    request:
+        job :@
+        count :size_t
+        return: int
+        execute:
+            mode :int c.li_mode(job)
+            if: mode = 1
+                return: shape\check(c.li_width(job) count)
+            if: mode = 2
+                return: scan\matching(job count c.li_op(job) c.li_rows(job) c.li_used(job))
+            if: mode = 3
+                return: aggregate\add(job count c.li_sum_kind(job) c.li_total(job) c.li_sum(job))
+            if: mode = 4
+                return: order\stable(job count c.li_op(job) c.li_rows(job) c.li_work(job))
+            return: 12

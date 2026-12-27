@@ -20,8 +20,11 @@ if [ "$target" != "$host" ]; then
     [ "$target" = win ] || exit 2
     cc=x86_64-win32-tcc
 fi
+if [ "$mode" = sdk ]; then
+    cc=gcc
+    if [ "$target" != "$host" ]; then cc=x86_64-w64-mingw32-gcc; fi
+fi
 if [ "$mode" = sdk ] && [ "$target" != win ]; then
-    if [ "$host" = linux ]; then cc=cc; fi
     export LMX_INSTALL_CC=${CC:-$cc}
     cc=$here/compact/pic.sh
 else
@@ -46,7 +49,7 @@ if [ "$mode" = loader ] || [ "$mode" = sdk ]; then
     sh tools/lmx_dev/about.sh "$out/lmx_about.h"
     cat "$here/compact/start.lm2" >>"$out/src/install/install.lm2"
     if [ "$mode" = sdk ]; then
-        cat "$here/compact/sdk.lm2" >>"$out/src/install/install.lm2"
+        cat "$here/compact/sdk.lm2" "$lib/api/table.lm2" >>"$out/src/install/install.lm2"
         printf '%s\n' 'install.hostRequest\serve()' > "$out/program.lm2"
     else
         printf '%s\n' 'install.standalone\run()' > "$out/program.lm2"
@@ -86,6 +89,7 @@ if [ "$mode" = loader ] || [ "$mode" = sdk ]; then
     binary=$out/product/lmx-loader$suffix
 fi
 if [ "$mode" = sdk ]; then
+    sh "$lib/api/kernel.sh" "$out/product/lmx.c" "$out/lmx_kernel_api.h"
     unit=$here/compact/host.c
     . "$here/compact/sdk.sh"
 fi

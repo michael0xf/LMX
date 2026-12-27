@@ -2,6 +2,10 @@
 #include "lmx.h"
 #include <limits.h>
 #include <stdio.h>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 
 int main(void)
 {
@@ -13,6 +17,10 @@ int main(void)
     long count;
     int rc = 1;
 
+#ifdef _WIN32
+    /* Write exactly the UTF-8 bytes returned by LMX, including LF. */
+    if (_setmode(_fileno(stdout), _O_BINARY) == -1) return 2;
+#endif
     if (lmx_abi() != LMX_ABI_1) return 2;
     c = lmx_open(LMX_ABI_1);
     if (c == NULL) return 2;

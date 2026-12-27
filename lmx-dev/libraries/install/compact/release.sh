@@ -156,11 +156,15 @@ for item in $products; do
             select_cc "$sdk_compiler"
             sh "$here/../build.sh" "$tool" "$stage/sdk" sdk
             case $TARGET in
-                linux) dll=liblmx_loader.so ;;
-                mac) dll=liblmx_loader.dylib ;;
-                win) dll=lmx_loader.dll; cp "$stage/sdk/product/lmx_loader.def" "$sdk/" ;;
+                linux) dll=liblmx.so ;;
+                mac) dll=liblmx.dylib ;;
+                win) dll=lmx.dll; cp "$stage/sdk/product/lmx.def" "$stage/sdk/product/liblmx.dll.a" "$sdk/" ;;
             esac
-            cp "$stage/sdk/product/$dll" "$stage/sdk/product/check$suffix" "$here/lmx_loader.h" "$here/check.c" "$sdk/"
+            for file in "$dll" "check$suffix" check.c lmx_loader.h lmx.h lmx_module.h example.c example.py table.c exports.txt; do
+                cp "$stage/sdk/product/$file" "$sdk/"
+            done
+            mkdir "$sdk/lmx"
+            cp "$stage/sdk/product/lmx/"*.py "$sdk/lmx/"
             notices "$sdk"
             cp "$here/SDK.md" "$sdk/README.md"
             archive "$sdk" "$sdk/$dll" "$sdk/check$suffix"

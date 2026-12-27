@@ -4,6 +4,8 @@
 hostRequest:
     return: int
     serve:
+        if: c.li_job() != 0
+            return: tableRows\request\execute(c.li_job() c.li_count(c.li_job()))
         if: c.li_arg(0) = 0
             return: standalone\verify()
         if: c.strcmp(c.li_arg(0) "about") = 0

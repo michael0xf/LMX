@@ -23,18 +23,18 @@ done
 test -f LMX-Loader/TEST-ONLY.txt && test -f LMX-Embedded/TEST-ONLY.txt || exit 2
 suffix=
 export HOME="$stage/home"
+sh "$here/check_sdk.sh" "$PWD/LMX-Embedded"
 case $(uname -s) in
-    Linux) cc=cc; set -- -L. '-Wl,-rpath,$ORIGIN' -llmx_loader ;;
-    Darwin) cc=clang; set -- -L. -llmx_loader ;;
+    Linux) set -- -L. '-Wl,-rpath,$ORIGIN' -llmx ;;
+    Darwin) set -- -L. -llmx ;;
     MINGW*|MSYS*|CYGWIN*)
-        suffix=.exe; cc=tcc; set -- lmx_loader.def
+        suffix=.exe; set -- liblmx.dll.a
         export USERPROFILE="$(cygpath -w "$HOME")"
         root=$(cygpath -w "$root") ;;
     *) exit 2 ;;
 esac
 cp "LMX-Loader/lmx-loader$suffix" "$stage/only/renamed$suffix"
 (cd "$stage/only"; PATH='' "./renamed$suffix" check)
-PATH='' "LMX-Embedded/check$suffix"
 PATH='' "LMX-Tool/check$suffix"
 [ ! -e .lmx-tool-check ] && [ ! -e "$HOME/.lmx-modules" ] || exit 1
 mv LMX-Tool/lmx.lmx saved
@@ -45,7 +45,7 @@ if PATH='' "LMX-Tool/check$suffix"; then echo 'Existing scratch directory accept
 rmdir .lmx-tool-check
 cd LMX-Embedded
 cp "$here/api_example.c" .
-"${SDK_CC:-$cc}" -std=c99 api_example.c "$@" -o "example$suffix"
-PATH='' "./example$suffix" "$root"
+"${SDK_CC:-${CC:-gcc}}" -std=c99 api_example.c "$@" -o "loader-example$suffix"
+PATH='' "./loader-example$suffix" "$root"
 [ ! -e "$HOME/.lmx-modules/toy@1" ]
 echo 'PASS: standalone loader, Tool translation and refusals, repeated SDK calls.'

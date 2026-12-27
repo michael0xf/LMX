@@ -92,7 +92,13 @@ test("both editions render a stable project list and the language page links bac
   for (const lang of ["ru", "en"]) {
     const index = render("index", lang);
     assert.match(index, /<p><span id="md-project-documents"><\/span><strong>[^<]+<\/strong><\/p>\s*<ol>/);
-    const contents = links(index.split('id="md-project-documents"')[1]);
+    // Downloads is one section. Links to individual builds and older
+    // releases inside its nested list do not add project documents.
+    const sections = index.split('id="md-project-documents"')[1].split("</ol>")[0]
+      .replace(/<ul>[\s\S]*?<\/ul>/g, "");
+    assert.equal(sections.match(/<li>/g).length, 14);
+    assert.ok(sections.includes('<li><span id="md-downloads">'));
+    const contents = links(sections);
     assert.equal(contents.length, 13);
     assert.deepEqual(contents.slice(0, 4).map(route), ["language", "commander", "agents", "microservice"]);
     assert.equal(contents.filter(link => route(link) === "commander").length, 1);
@@ -135,8 +141,35 @@ test("both C API guides show native LMX tables before optional modules", () => {
     for (const fragment of ["columns:", "rows:", "lmx_at", "table.open", "table.sum", "lmx_write"]) {
       assert.ok(tables.includes(fragment), `${lang} #tables ${fragment}`);
     }
-    assert.doesNotMatch(page.slice(0, optional), /\b(csv|json|toy)\b/i, lang);
+    // Include filenames and link targets in this check, not only visible text.
+    assert.doesNotMatch(page.slice(0, optional), /mp3|csv|json|sqlite|\btoy\b/i, lang);
+    for (const id of ["fields", "python-client", "abi", "lmx_do", "loader-api"]) {
+      assert.ok(anchor(id) >= 0 && anchor(id) < optional, lang + " #" + id);
+    }
+    for (const id of ["sqlite", "lmx_bind", "lmx_invoke", "service", "python"]) {
+      assert.ok(anchor(id) > optional, lang + " #" + id);
+    }
     assert.ok(anchor("methods") > optional && anchor("catalog") > optional, lang);
+  }
+});
+
+test("each C API function has a link, a target and its header signature in both editions", () => {
+  const render = documentRenderer();
+  const header = readFileSync(new URL("../../html/c-api/lmx.h", import.meta.url), "utf8");
+  const entries = Array.from(header.matchAll(/^LMX_API ([^;]+?LMX_CALL (lmx_\w+)\([^;]*\));/gm));
+  assert.equal(entries.length, 31);
+  for (const lang of ["ru", "en"]) {
+    const page = render("c-api", lang);
+    const reference = page.slice(page.indexOf('id="md-abi"'));
+    const index = reference.split("</table>")[0];
+    for (const [, declaration, name] of entries) {
+      const signature = declaration.replace("LMX_CALL ", "").replace(/\s+/g, " ");
+      assert.ok(index.includes('href="#' + name + '"'), lang + " link to " + name);
+      const sections = reference.split('id="md-' + name + '"');
+      assert.equal(sections.length, 2, lang + " anchor for " + name);
+      const detail = sections[1].split('<span id="md-')[0];
+      assert.ok(detail.includes("<code>" + signature + "</code>"), lang + " " + signature);
+    }
   }
 });
 

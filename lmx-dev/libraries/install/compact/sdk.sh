@@ -1,25 +1,70 @@
 # Sourced by ../build.sh after the target package rows have been applied.
+# Keep the ABI manifest independent of the generated kernel and check it
+# against both public headers before compiling the shared object.
+sdk=$out/product
+api=$here/../../../html/c-api
+cp "$api/lmx.h" "$api/example.c" "$api/example.py" \
+    "$here/compact/lmx_loader.h" "$here/compact/check.c" "$sdk/"
+cp "$here/../api/bindings/lmx_module.h" "$here/../api/tests/table.c" "$sdk/"
+mkdir -p "$sdk/lmx"
+cp "$here/../api/python/lmx/"*.py "$sdk/lmx/"
+sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$here/compact/exports.map" >"$sdk/exports.txt"
+{
+    sed -n 's/^LMX_API .*LMX_CALL \(lmx_[A-Za-z0-9_]*\)(.*/\1/p' "$sdk/lmx.h"
+    sed -n 's/^LI_API int \(lmx_loader_[A-Za-z0-9_]*\)(.*/\1/p' "$sdk/lmx_loader.h"
+} >"$out/prototypes"
+LC_ALL=C sort -u "$out/prototypes" >"$out/public"
+[ "$(wc -l <"$out/public")" -eq 33 ] && cmp "$out/public" "$sdk/exports.txt" || {
+    echo 'Expected the 31 ABI 1 functions and both loader exports.' >&2
+    exit 1
+}
 case "$target" in
     linux)
-        dll=liblmx_loader.so
-        set -- -shared -Wl,-z,defs "-Wl,--version-script=$here/compact/exports.map" ;;
+        dll=liblmx.so
+        set -- -shared -ldl -Wl,-z,defs "-Wl,--version-script=$here/compact/exports.map" ;;
     mac)
-        dll=liblmx_loader.dylib
+        dll=liblmx.dylib
+        sed 's/^/_/' "$sdk/exports.txt" >"$out/exports.mac"
         set -- -dynamiclib "-Wl,-install_name,@loader_path/$dll" \
-            -Wl,-exported_symbol,_lmx_loader_check -Wl,-exported_symbol,_lmx_loader_apply ;;
+            "-Wl,-exported_symbols_list,$out/exports.mac" ;;
     win)
-        dll=lmx_loader.dll
-        set -- -shared ;;
+        dll=lmx.dll
+        { printf '%s\n' 'LIBRARY lmx.dll' EXPORTS; cat "$sdk/exports.txt"; } >"$sdk/lmx.def"
+        set -- -shared "$sdk/lmx.def" "-Wl,--out-implib,$sdk/liblmx.dll.a" ;;
 esac
-binary=$out/product/$dll
+set -- -I"$sdk" "$@"
+binary=$sdk/$dll
 vf="$vf -DSODIUM_STATIC"
-sdk_check() {
+sdk_exports() {
+    # Inspect the linked binary, including cross-built DLLs. A linker can
+    # silently accept a version script entry for an absent definition.
+    export LC_ALL=C
     case "$target" in
-        linux) set -- -L"$out/product" '-Wl,-rpath,$ORIGIN' -llmx_loader ;;
-        mac) set -- -L"$out/product" -llmx_loader ;;
+        linux)
+            nm -D -g --defined-only -P "$binary" >"$out/symbols"
+            awk '{print $1}' "$out/symbols" >"$out/exported" ;;
+        mac)
+            nm -gUj "$binary" >"$out/symbols"
+            sed 's/^_//' "$out/symbols" >"$out/exported" ;;
         win)
-            printf '%s\n' 'LIBRARY lmx_loader.dll' EXPORTS lmx_loader_check lmx_loader_apply >"$out/product/lmx_loader.def"
-            set -- "$out/product/lmx_loader.def" ;;
+            dump=$("$cc" -print-prog-name=objdump)
+            "$dump" -p "$binary" >"$out/symbols"
+            awk '/^\[Ordinal\/Name Pointer\] Table/ { names=1; next }
+                 names && /^$/ { exit }
+                 names && /^[[:space:]]*\[/ { print $NF }' "$out/symbols" >"$out/exported" ;;
     esac
-    "$cc" -std=c99 "$here/compact/check.c" "$@" -o "$out/product/check$suffix"
+    sort "$out/exported" >"$out/exported.sorted"
+    cmp "$sdk/exports.txt" "$out/exported.sorted" || {
+        echo "Unexpected export list in $binary" >&2
+        exit 1
+    }
+}
+sdk_check() {
+    sdk_exports
+    case "$target" in
+        linux) set -- -L"$sdk" '-Wl,-rpath,$ORIGIN' -llmx ;;
+        mac) set -- -L"$sdk" -llmx ;;
+        win) set -- "$sdk/liblmx.dll.a" ;;
+    esac
+    "$cc" -std=c99 "$sdk/check.c" "$@" -o "$sdk/check$suffix"
 }

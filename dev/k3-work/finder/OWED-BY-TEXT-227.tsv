@@ -1,0 +1,298 @@
+id	occurrences	roads	locations	words	lmx_term	table_row_226	table_programs	lmx_form_read	book_sentence	verdict	candidate
+1	1	translator	arrays.lm2:710	lmx: merge: a later source that carries code is not written yet\n	merge	-	0				
+2	1	translator	arrays.lm2:712	lmx: merge: a name that two fields of the model or of one source bear is not written yet\n	merge	-	0				
+3	1	translator	arrays.lm2:714	lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet\n	merge	group 53 F003	1				
+4	1	translator	calls.lm2:62	the method %s is called by its address in a Thread with a graph of its own: machine code that reads such a graph is not written yet\n	address	-	0				
+5	3	interpreter	interpreter.lm2:248 interpreter.lm2:318 interpreter.lm2:9380	the place of a caller beyond the machine code that began this run is not interpreted yet	call	-	0				
+6	1	interpreter	interpreter.lm2:251	an Array filled from the place of the caller is not interpreted yet	Array	-	0				
+7	1	interpreter	interpreter.lm2:313	an Array of the caller declared without context: is not interpreted yet	context	-	0				
+8	1	interpreter	interpreter.lm2:323	a name of a block under context: that no caller has is not interpreted yet	context	-	0				
+9	4	interpreter	interpreter.lm2:1028 interpreter.lm2:5092 interpreter.lm2:5098 interpreter.lm2:5207	an index of this form is not interpreted yet	index	group 11 F009	4				
+10	5	interpreter	interpreter.lm2:1030 interpreter.lm2:1616 interpreter.lm2:1691 interpreter.lm2:1727 interpreter.lm2:1816	a path through a pointer to no Structure is not interpreted yet	Structure	-	0				
+11	1	interpreter	interpreter.lm2:1042	a field of a record whose layout is not known is not interpreted yet	-	-	0				
+12	1	interpreter	interpreter.lm2:1050	an index of what is no pointer in a path is not interpreted yet	pointer	-	0				
+13	5	interpreter	interpreter.lm2:1058 interpreter.lm2:3614 interpreter.lm2:5064 interpreter.lm2:5175 interpreter.lm2:5242	an index that is no integer is not interpreted yet	index	-	0				
+14	7	interpreter	interpreter.lm2:1063 interpreter.lm2:4270 interpreter.lm2:4277 interpreter.lm2:4282 interpreter.lm2:4286 interpreter.lm2:4360 interpreter.lm2:5069	arithmetic on a pointer is not interpreted yet	pointer	-	0				
+15	2	interpreter	interpreter.lm2:1194 interpreter_post.lm2:410	a named argument of this form is not interpreted yet	named	-	0	f(x := 1)  (named argument of this form)	"LMX_semantics.en.md:646 ""Pass an explicit operation depth as the last ordinary argument `depth := val`"""	promised	yes: book sentence, promised
+16	1	interpreter	interpreter.lm2:1309	a value of another TYPE than the call states for it is not interpreted yet	call	-	0				
+17	4	interpreter;translator	interpreter.lm2:1390 interpreter.lm2:6227 interpreter.lm2:6261 native_rows.lm2:502	a call of what is not one method of the program is not interpreted yet	call	group 4 F017	10				
+18	1	interpreter	interpreter.lm2:1595	a computed step after a step that runs is not interpreted yet	-	-	0				
+19	1	interpreter	interpreter.lm2:1629	a path through a call that gives no pointer to a record of C is not interpreted yet	pointer	group 52 F019	1				
+20	1	interpreter	interpreter.lm2:1684	a path from an expression that is no pointer to a record of C is not interpreted yet	pointer	-	0				
+21	1	interpreter	interpreter.lm2:1733	a path of one step is not interpreted yet	path	-	0				
+22	4	interpreter	interpreter.lm2:1748 interpreter.lm2:1779 interpreter.lm2:1786 interpreter.lm2:1834	a path whose Structure is not found is not interpreted yet	Structure	group 27 F022	2				
+23	1	interpreter	interpreter.lm2:1761	an index other than 0 of a pointer to a Structure is not interpreted yet	Structure	-	0				
+24	1	interpreter	interpreter.lm2:1808	a path through a place that holds no pointer is not interpreted yet	pointer	-	0				
+25	21	interpreter	interpreter.lm2:1894 interpreter.lm2:2060 interpreter.lm2:6608 interpreter.lm2:6619 interpreter.lm2:6699 interpreter.lm2:6746 interpreter.lm2:6758 interpreter.lm2:6839 interpreter.lm2:8424 interpreter.lm2:8450 interpreter.lm2:8458 interpreter.lm2:9128 interpreter.lm2:9178 interpreter.lm2:9185 interpreter.lm2:9198 interpreter.lm2:9207 interpreter.lm2:9259 interpreter.lm2:9345 interpreter.lm2:11107 interpreter.lm2:11110 interpreter.lm2:11128	a place of this TYPE is not interpreted yet	-	group 2 F025	24				
+26	1	interpreter	interpreter.lm2:1980	a path into a Structure written as a merge is not interpreted yet: take it into the frame first	merge	group 30 F026	2				
+27	2	interpreter	interpreter.lm2:1984 interpreter.lm2:5116	a path that names no one value is not interpreted yet	path	group 7 F027	6				
+28	1	interpreter	interpreter.lm2:2409	an operation of this sign on a floating value is not interpreted yet	floating	-	0				
+29	1	interpreter	interpreter.lm2:3237	a value that is no integer is not interpreted yet	-	-	0				
+30	2	interpreter	interpreter.lm2:3276 interpreter.lm2:7826	a write into a place of this TYPE is not interpreted yet	-	group 2 F025	24				
+31	2	interpreter	interpreter.lm2:3285 interpreter.lm2:7837	a value of this TYPE into a floating place is not interpreted yet	floating	-	0				
+32	1	interpreter	interpreter.lm2:3299	a floating value into a place of an integer TYPE is not interpreted yet	floating	-	0				
+33	2	interpreter	interpreter.lm2:3381 interpreter.lm2:7000	an address of this form is not interpreted yet	address	group 37 F033	1				
+34	2	interpreter;translator	interpreter.lm2:3413 walk.lm2:21417	a `yield` in a scope with `finally:` is not written yet	yield	-	0				
+35	1	interpreter	interpreter.lm2:3415	a stop in a scope with `finally:` is not written yet	finally:	-	0				
+36	1	interpreter	interpreter.lm2:3498	a value that is no Array where an Array is wanted is not interpreted yet	Array	-	0				
+37	1	interpreter	interpreter.lm2:3500	an Array of other elements is not interpreted yet	Array	-	0				
+38	2	interpreter	interpreter.lm2:3616 interpreter.lm2:5202	an index of what is no Array of a system TYPE or of pointers is not interpreted yet	Array	-	0				
+39	1	interpreter	interpreter.lm2:3826	a list of lists as the value of an Array is not interpreted yet	Array	-	0				
+40	1	interpreter	interpreter.lm2:3872	an item of another TYPE in a list of Structures is not interpreted yet	Structure	-	0				
+41	2	interpreter	interpreter.lm2:3978 interpreter.lm2:3982	an assignment between Arrays of different TYPEs is not interpreted yet	Array	-	0				
+42	2	interpreter	interpreter.lm2:4312 interpreter.lm2:4332	a comparison of unlike pointers is not interpreted yet	pointer	-	0				
+43	1	interpreter	interpreter.lm2:4492	a returned group with a value of this TYPE is not interpreted yet	group	-	0				
+44	2	interpreter	interpreter.lm2:4543 interpreter.lm2:8305	an until: of this form is not interpreted yet	until:	-	0	until: n > 100  (until: of this form)	"LMX_semantics.en.md:1771 ""until: n > 100"""	promised: the book shows the form	yes: book sentence, promised
+45	8	interpreter;translator	interpreter.lm2:4638 interpreter.lm2:7728 walk.lm2:25868 walk.lm2:25890 walk.lm2:25896 walk.lm2:25920 walk.lm2:26164 walk.lm2:26170	A `yield` of this form is not written yet.	yield	-	0	x := yield (form not named in the message; yield of a value in an expression)	"LMX_semantics.en.md:1933 ""`yield` returns a produced value while suspending its activation."""	promised in general; the refused forms are not listed in the book	yes: book sentence, partly promised (general promise)
+46	1	interpreter	interpreter.lm2:4709	a number of an occurrence that is no natural number is not interpreted yet	occurrence	-	0				
+47	1	interpreter	interpreter.lm2:4722	an occurrence that the activation does not have is not interpreted yet	occurrence	-	0				
+48	2	interpreter	interpreter.lm2:4742 interpreter.lm2:4749	a change of the parent of what is no pointer to a Structure is not interpreted yet	Structure	-	0				
+49	1	interpreter	interpreter.lm2:4792	sys.indexof: the parent declares a reference that is not one written name of a Structure: this is not written yet	sys.indexof	-	0				
+50	1	interpreter	interpreter.lm2:4821	type@ through a bare pointer is not interpreted yet	type@	-	0				
+51	1	interpreter	interpreter.lm2:4886	a move of a field to a fractional index is not interpreted yet	index	-	0				
+52	1	interpreter	interpreter.lm2:4938	a parent of what is no pointer to a Structure is not interpreted yet	Structure	-	0				
+53	1	interpreter	interpreter.lm2:5025	a merge of a later source that carries code is not interpreted yet	merge	-	0				
+54	1	interpreter	interpreter.lm2:5027	a merge of a name that two fields of the model or of one source bear is not interpreted yet	merge	-	0				
+55	1	interpreter	interpreter.lm2:5038	an alignment of this TYPE is not interpreted yet	-	-	0				
+56	1	interpreter	interpreter.lm2:5057	an index of an expression that gives no pointer is not interpreted yet	pointer	-	0				
+57	2	interpreter	interpreter.lm2:5138 interpreter.lm2:5610	a name that no place of the method has is not interpreted yet	-	group 51 F053	1				
+58	1	interpreter	interpreter.lm2:5213	an index of an Array whose inner extent is open is not interpreted yet	Array	-	0				
+59	1	interpreter	interpreter.lm2:5362	a throw: of this form is not interpreted yet	throw:	-	0				
+60	2	interpreter	interpreter.lm2:5453 interpreter.lm2:6804	a statement of this form is not interpreted yet	statement	-	0				
+61	1	interpreter	interpreter.lm2:5496	this signature is not interpreted yet	signature	-	0				
+62	1	interpreter	interpreter.lm2:5589	a name of C that has no row of its value is not interpreted yet	-	-	0				
+63	1	interpreter	interpreter.lm2:5657	a value that is no number is not interpreted yet	-	group 8 F059	5				
+64	1	interpreter	interpreter.lm2:5668	an expression of this form is not interpreted yet	-	-	0				
+65	1	interpreter	interpreter.lm2:5702	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	conditional	group 23 F061	2				
+66	4	interpreter	interpreter.lm2:5709 interpreter.lm2:6299 interpreter.lm2:8886 interpreter.lm2:9321	a written number with a fraction is decimal, which the interpreter does not hold yet	decimal	-	0	x := 1.5  (a written number with a fraction, interpreter)	"LMX_semantics.en.md:177 ""x := 1.5""; :179 ""margin :[3]double [1.5 2.5 3.5]"""	promised: the book shows the form	yes: book sentence, promised
+67	3	interpreter	interpreter.lm2:5716 interpreter.lm2:5719 interpreter.lm2:5724	a conditional between these TYPEs is not interpreted yet	conditional	-	0				
+68	1	interpreter	interpreter.lm2:5757	an assignment of this kind inside an expression is not interpreted yet	assignment	-	0				
+69	1	interpreter	interpreter.lm2:5761	an operation of this sign is not interpreted yet	-	-	0				
+70	1	interpreter	interpreter.lm2:5831	this form of satisfies is not interpreted yet	satisfies	-	0				
+71	1	interpreter	interpreter.lm2:5854	sys.descriptor of a value is not interpreted yet	sys.descriptor	group 5 F066	9				
+72	1	interpreter	interpreter.lm2:5857	sys.descriptor of what is no system TYPE is not interpreted yet	sys.descriptor	-	0				
+73	1	interpreter	interpreter.lm2:5961	a length of what is no Array and no pointer to a Structure is not interpreted yet	length	-	0				
+74	2	interpreter	interpreter.lm2:6001 interpreter.lm2:6916	a path of one step to what the graph does not declare is not interpreted yet	path	-	0				
+75	2	interpreter	interpreter.lm2:6115 interpreter.lm2:6210	a call through a field of machine code that is no method of this program is not interpreted yet	call	-	0				
+76	2	interpreter;translator	interpreter.lm2:6168 walk.lm2:25866	A `yield` in a body handed to another method is not written yet.	yield	-	0				
+77	1	interpreter	interpreter.lm2:6331	a sizeof of this form is not interpreted yet	sizeof	-	0				
+78	2	interpreter	interpreter.lm2:6397 interpreter.lm2:6506	a sizeof of what is no system TYPE and no pointer is not interpreted yet	sizeof	-	0				
+79	1	interpreter	interpreter.lm2:6477	a sizeof of an assignment or an increment is not interpreted yet	sizeof	-	0				
+80	1	interpreter	interpreter.lm2:6483	a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet	sizeof	-	0				
+81	1	interpreter	interpreter.lm2:6485	a sizeof of an expression with a call or a path is not interpreted yet	sizeof	-	0				
+82	1	interpreter	interpreter.lm2:6495	a sizeof of a written number with a fraction is not interpreted yet	sizeof	-	0				
+83	1	interpreter	interpreter.lm2:6498	a sizeof of a value whose TYPE is not told is not interpreted yet	sizeof	-	0				
+84	2	interpreter	interpreter.lm2:6519 interpreter.lm2:6525	a cast of this form is not interpreted yet	cast	-	0				
+85	3	interpreter	interpreter.lm2:6543 interpreter.lm2:6546 interpreter.lm2:6600	a cast to this TYPE is not interpreted yet	cast	-	0	(cast: T) x  (cast to this TYPE, interpreter)	LMX_semantics.en.md:1530 (as above)	weak	weak: book sentence names no form
+86	5	interpreter	interpreter.lm2:6671 interpreter.lm2:6796 interpreter.lm2:6823 interpreter.lm2:9111 interpreter.lm2:9269	a declaration of this form is not interpreted yet	declaration	-	0				
+87	1	interpreter	interpreter.lm2:6872	a write to an Array of an outer level is not interpreted yet	Array	-	0				
+88	1	interpreter	interpreter.lm2:6894	a write to what is no place of an activation is not interpreted yet	-	group 47 F083	1				
+89	1	interpreter	interpreter.lm2:6921	a target of this form is not interpreted yet	-	-	0				
+90	1	interpreter	interpreter.lm2:7011	the address of what is no place of an activation is not interpreted yet	address	-	0				
+91	2	interpreter	interpreter.lm2:7105 interpreter.lm2:7137	the address of what a path does not reach is not interpreted yet	path	-	0				
+92	5	interpreter	interpreter.lm2:7166 interpreter.lm2:7169 interpreter.lm2:7189 interpreter.lm2:7249 interpreter.lm2:7281	an assignment of this form is not interpreted yet	assignment	-	0				
+93	2	interpreter	interpreter.lm2:7320 interpreter.lm2:7323	an assignment to a Structure of this form is not interpreted yet	Structure	-	0				
+94	1	interpreter	interpreter.lm2:7367	an assignment to an Array of this form is not interpreted yet	Array	-	0				
+95	1	interpreter	interpreter.lm2:7411	an assignment of this sign is not interpreted yet	assignment	-	0				
+96	1	interpreter	interpreter.lm2:7448	a step of this form is not interpreted yet	-	-	0				
+97	1	interpreter	interpreter.lm2:7541	an if: of this form is not interpreted yet	if:	-	0				
+98	3	interpreter	interpreter.lm2:7567 interpreter.lm2:7575 interpreter.lm2:7603	an each: of this form is not interpreted yet	each:	-	0	each: (item :int) numbers  (each: of this form)	"LMX_semantics.en.md:1727; operators/basic.en.md:203 ""each: (item :int) numbers"""	promised: the book shows the form	yes: book sentence, promised
+99	1	interpreter	interpreter.lm2:7587	an each: over what is no Array is not interpreted yet	each:	-	0	each: over a value that is no Array	LMX_semantics.en.md:1727 (each: over an Array)	not owed: the book says each: runs over an Array, so the refusal agrees with it	
+100	1	interpreter	interpreter.lm2:7591	an each: over what is no Array of a system TYPE or of pointers is not interpreted yet	each:	-	0				
+101	8	interpreter;translator	interpreter.lm2:7628 interpreter.lm2:7696 interpreter.lm2:8331 interpreter.lm2:8396 walk.lm2:25899 walk.lm2:25906 walk.lm2:26173 walk.lm2:26180	A `yield` in the body of `for:`, `each:` or `until:` is not written yet.	yield	-	0	for: / each: / until: body containing yield	"LMX_semantics.en.md:1717 ""An iterator produces an element with `yield`"""	promised in general; loop-body yield not named	yes: book sentence, partly promised (general promise)
+102	1	interpreter	interpreter.lm2:7638	a while: of this form is not interpreted yet	while:	-	0				
+103	1	interpreter	interpreter.lm2:7669	a for: of this form is not interpreted yet	for:	-	0				
+104	1	interpreter	interpreter.lm2:7681	a decimal as a condition of for: is not interpreted yet	for:	-	0				
+105	1	interpreter	interpreter.lm2:7707	a required: of this form in the code is not interpreted yet	required:	-	0				
+106	2	interpreter	interpreter.lm2:7713 interpreter.lm2:9065	a required input past the sixty-fourth is not interpreted yet	-	-	0				
+107	2	interpreter;translator	interpreter.lm2:7725 walk.lm2:25864	A `yield` outside the code of a method is not written yet.	yield	-	0				
+108	2	interpreter;translator	interpreter.lm2:7745 walk.lm2:25914	A `yield` of a value that is no scalar of a system TYPE is not written yet.	yield	-	0				
+109	1	interpreter	interpreter.lm2:7765	a return: of this form is not interpreted yet	return:	group 34 F104	1				
+110	1	interpreter	interpreter.lm2:7776	a return: with a value where the group describes no result is not interpreted yet	return:	group 35 F105	1				
+111	1	interpreter	interpreter.lm2:7841	a floating value returned where an integer is due is not interpreted yet	floating	-	0				
+112	1	interpreter	interpreter.lm2:7967	a named block of several expressions in an operation is not interpreted yet	named	group 22 F107	3				
+113	2	interpreter;translator	interpreter.lm2:8260 walk.lm2:9671	an else: with no if: before it is not written yet	if:	-	0				
+114	1	interpreter	interpreter.lm2:8349	a `finally:` in the body of this form of `until:` is not written yet	finally:	-	0				
+115	1	interpreter	interpreter.lm2:8359	an else: with no if: before it is not interpreted yet	if:	-	0				
+116	1	interpreter	interpreter.lm2:8447	a place of a catch with a value of its own is not interpreted yet	-	-	0				
+117	1	interpreter	interpreter.lm2:8784	a method whose group describes no integer result is not interpreted yet	group	group 25 F111	2				
+118	1	interpreter	interpreter.lm2:8881	an automatic TYPE that no argument of its block brings is not interpreted yet	block	-	0				
+119	1	interpreter	interpreter.lm2:9980	a name that a copy or merge gives otherwise than as one value is not interpreted yet	merge	-	0				
+120	1	interpreter	interpreter.lm2:10010	an Array that a copy or merge gives is not interpreted yet	merge	-	0				
+121	2	interpreter	interpreter_post.lm2:263 interpreter_post.lm2:272	a timeout: other than `ms: time` is not interpreted yet	timeout	-	0				
+122	1	interpreter	interpreter_post.lm2:342	an answer of a post: by a path that does not begin at the root is not interpreted yet	post:	-	0				
+123	1	interpreter	interpreter_post.lm2:344	a post: to a method that stands in no group is not interpreted yet	post:	-	0				
+124	1	translator	l1_emit_expr.lm2:52	a character, string, hexadecimal, octal or floating literal is not written in this slice	decimal	-	0				
+125	1	translator	l1_emit_expr.lm2:55	a number of this TYPE is not written in this slice: only decimal integers of the C integer TYPEs	decimal	-	0				
+126	1	translator	l1_emit_expr.lm2:79	a cast TYPE that is not one system TYPE name is not written in this slice	cast	-	0				
+127	1	translator	l1_emit_fn.lm2:53	a method of os: whose branches declare different signatures is not written yet	os:	-	0				
+128	1	shared(names)	names.lm2:384	a value read through a step by name is not written yet: 	-	-	0				
+129	1	translator	native_rows.lm2:278	a call through a place that holds a method which takes places of the levels around it, where the call does not know them, is not written yet for compiled code	call	-	0				
+130	1	translator	native_rows.lm2:284	a call through a field of a method that has no machine code in this program is not written yet for compiled code	call	-	0				
+131	1	translator	native_rows.lm2:570	a call of C with this many actuals in its actuals is not interpreted yet	call	-	0				
+132	2	translator	native_rows.lm2:638 native_rows.lm2:879	an argument of a call of C of this TYPE is not interpreted yet	call	-	0				
+133	1	translator	native_rows.lm2:779	a value of this TYPE from a call of C is not interpreted yet	call	-	0				
+134	2	translator	records.lm2:287 records.lm2:303	an index through a pointer that holds no Structure and no Array of addresses is not written yet	Array	-	0				
+135	2	translator	records.lm2:490 records.lm2:528	sys.indexof: the parent declares a reference that is not one written name of a Structure: this is not written yet\n	sys.indexof	-	0				
+136	1	translator	records.lm2:547	sys.descriptor of what is no system TYPE is not written yet\n	sys.descriptor	-	0				
+137	2	translator	unit.lm2:368 unit.lm2:388	an include of a file is not written yet	include	-	0				
+138	1	translator	unit.lm2:1163	a method under a named branch of os: that has no method of its path under default: is not written yet	os:	-	0				
+139	1	translator	walk.lm2:416	This word of the language is not written yet.	word	group 12 F128	4				
+140	3	translator	walk.lm2:419 walk.lm2:427 walk.lm2:27285	A call of a method reached through a path is not written yet.	path	group 6 F129	7				
+141	1	translator	walk.lm2:809	The address of a place of the caller's context is not written yet.	context	-	0				
+142	1	translator	walk.lm2:811	A reference to a method that is hidden here is not written yet.	-	-	0				
+143	1	translator	walk.lm2:814	The entry of a method named by a path is not written yet.	path	-	0				
+144	3	translator	walk.lm2:2979 walk.lm2:9829 walk.lm2:9844	An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.	Array	-	0	xs :[]int  (an Array of scalars declared in this form)	"LMX_semantics.en.md:113 ""`[]int` holds `int` values"""	promised: the book names []int	yes: book sentence, promised
+145	2	translator	walk.lm2:2989 walk.lm2:10019	An element of an Array written in a list is not written yet in this position.	Array	-	0				
+146	11	translator	walk.lm2:3196 walk.lm2:4593 walk.lm2:14763 walk.lm2:14852 walk.lm2:27983 walk.lm2:28034 walk.lm2:31471 walk.lm2:33599 walk.lm2:33651 walk.lm2:35473 walk.lm2:35550	Reading this place of the graph through a path is not written yet.	path	-	0	m\f where f is a field of a model read by a library call (a path read of the graph)	"LMX_semantics.en.md:1417 ""An access to `x\y` checks `x` and the used nested field `y`."""	promised: path reads exist; the refused form is not named in the book	yes: book sentence, partly promised (general promise)
+147	7	translator	walk.lm2:3514 walk.lm2:9621 walk.lm2:30228 walk.lm2:30263 walk.lm2:30407 walk.lm2:31747 walk.lm2:31899	A depth or index path that names no place of the graph is not written yet.	depth	-	0	x.(2) or x[i] path naming no place of the graph (depth or index path)	"LMX_semantics.en.md:713 ""Depth belongs to one operation or call."""	weak: depth modifier is on calls, the refused path form is not in the book	weak: book sentence names no form
+148	7	translator	walk.lm2:3999 walk.lm2:4074 walk.lm2:4094 walk.lm2:4148 walk.lm2:4167 walk.lm2:4193 walk.lm2:4217	A group assignment whose place TYPE cannot be read is not written yet.	group	-	0	A := B  (group assignment whose place TYPE is not readable)	"LMX_semantics.en.md:2498 ""A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields"""	promised	yes: book sentence, promised
+149	1	translator	walk.lm2:4277	A member of a group written without a label is not written yet.	group	-	0				
+150	4	translator	walk.lm2:4600 walk.lm2:14776 walk.lm2:33451 walk.lm2:33620	The TYPE of this place of the graph is not written yet.	-	-	0				
+151	4	translator	walk.lm2:5431 walk.lm2:9781 walk.lm2:9786 walk.lm2:30724	This form of Array declaration is not written yet.	Array	-	0	xs :[...] (Array declaration form not written)	LMX_semantics.en.md:113 and :2125 (element type of an Array)	weak: the form is not named	weak: book sentence names no form
+152	1	translator	walk.lm2:5882	an Array of a bare `@` whose element is no system TYPE is not written yet	Array	-	0				
+153	3	translator	walk.lm2:9688 walk.lm2:13013 walk.lm2:13035	The TYPE of a context name is not written yet here.	context	-	0				
+154	1	translator	walk.lm2:9789	The canonical type of this Array is not written yet.	Array	-	0				
+155	1	translator	walk.lm2:9854	The axes of this Array are not written yet for this declaration.	Array	-	0				
+156	4	translator	walk.lm2:9856 walk.lm2:9858 walk.lm2:10432 walk.lm2:10459	This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.	Array	-	0	Array routine (axes, fill, known extent or opening) for a declaration	LMX_semantics.en.md:748 (shape from the array type); :302 fill	weak: routine names not promised per declaration	weak: book sentence names no form
+157	1	translator	walk.lm2:9917	An index or a slice given as the value of an Array is not written yet.	Array	-	0				
+158	1	translator	walk.lm2:10257	A slice given to an Array of a written extent is not written yet.	Array	-	0				
+159	1	translator	walk.lm2:10359	An axis whose extent is a computed value is not written yet here.	-	-	0				
+160	1	translator	walk.lm2:10415	An Array of pointers to Arrays with written elements is not written yet in this declaration.	Array	-	0				
+161	1	translator	walk.lm2:10618	An empty square block [] is not written in this form.	square	-	0				
+162	1	translator	walk.lm2:10630	A square block whose item is a Structure value is written only as the reference @Name with one value; this item is not written in this form.	Structure	-	0				
+163	1	translator	walk.lm2:10641	The TYPE of this Array is not one the translator writes yet, so its square block is not written in this form.	Array	-	0				
+164	1	translator	walk.lm2:10657	A named item of this square block has no plain name the translator reads (name := [...]); it is not written in this form.	square	-	0				
+165	1	translator	walk.lm2:10842	A statement that is a bare word is not written yet.	statement	group 16 F148	3				
+166	1	translator	walk.lm2:10937	a pointer to a Structure that declares a result and holds a method is not written yet	Structure	-	0				
+167	1	translator	walk.lm2:10940	A record written as text is not written yet.	-	-	0				
+168	1	translator	walk.lm2:10999	A statement that is a square region is not written yet.	square	-	0				
+169	1	translator	walk.lm2:11001	A statement with a depth is not written yet.	depth	-	0				
+170	1	translator	walk.lm2:11003	A disabled statement is not written yet.	statement	-	0				
+171	1	translator	walk.lm2:11005	A statement that is a literal is not written yet.	statement	group 9 F154	4				
+172	1	translator	walk.lm2:11006	A statement that is a field is not written yet.	statement	-	0				
+173	1	translator	walk.lm2:11023	A `required` actual is not written yet in this position.	-	-	0				
+174	1	translator	walk.lm2:11070	an L2: block in a registry (layout, tls, prototype) is not written yet	block	-	0				
+175	1	translator	walk.lm2:11204	Returning the address of a local is not written yet.	address	-	0				
+176	4	translator	walk.lm2:11219 walk.lm2:19812 walk.lm2:29838 walk.lm2:31942	a field read through a bare pointer, whose Structure is not named at the place, is not written yet	Structure	-	0				
+177	1	translator	walk.lm2:11404	An `if:` with no body is not written yet.	if:	-	0				
+178	1	translator	walk.lm2:11685	The head of this frame is not written yet.	frame	-	0				
+179	1	translator	walk.lm2:11722	A block member written without a label is not written yet.	block	-	0				
+180	1	translator	walk.lm2:11850	A declaration written with this few parts is not written yet.	declaration	-	0				
+181	1	translator	walk.lm2:11854	A declaration with no name here is not written yet.	declaration	-	0				
+182	1	translator	walk.lm2:11981	An Array of Structures is not written in this declaration form.	Array	group 38 -	1				
+183	1	translator	walk.lm2:11982	The head of this declaration is not written yet.	declaration	-	0				
+184	9	translator	walk.lm2:12457 walk.lm2:12501 walk.lm2:12513 walk.lm2:12536 walk.lm2:12554 walk.lm2:12692 walk.lm2:12735 walk.lm2:12751 walk.lm2:17095	The TYPE of this method's header or result is not written yet.	-	-	0	method :Unknown  (a header or result whose TYPE is not written)	"LMX_semantics.en.md:448 ""Computed declaration types"": T describes the type of arg and the result"	partly promised: computed result types; this header form not named	yes: book sentence, partly promised
+185	1	translator	walk.lm2:13011	A chain of contexts (a name taken from an outer caller through several calls) is not written yet.	context	-	0				
+186	1	translator	walk.lm2:15766	The running Thread's own graph is not written yet for a signature that is no general one.	signature	-	0				
+187	2	translator	walk.lm2:15787 walk.lm2:15802	The lexical entry of a block call is not written yet.	call	-	0				
+188	3	translator	walk.lm2:15958 walk.lm2:16039 walk.lm2:16727	A context name written in this form is not written yet.	context	-	0				
+189	2	translator	walk.lm2:16030 walk.lm2:16711	A member of a context used as a name is not written yet.	context	-	0				
+190	1	translator	walk.lm2:18758	This single declaration is not written yet in this position.	declaration	-	0				
+191	3	translator	walk.lm2:18760 walk.lm2:18818 walk.lm2:29139	A declaration written as a value in this position is not written yet.	declaration	group 18 F173	3				
+192	1	translator	walk.lm2:18769	A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet.	index	-	0				
+193	1	translator	walk.lm2:18772	A string mark operand is not written yet in this position.	mark	-	0				
+194	2	translator	walk.lm2:18774 walk.lm2:29120	A mark operand (`@` or a similar mark) is not written yet in this position.	mark	-	0				
+195	2	translator	walk.lm2:18776 walk.lm2:29126	A skipped operand is not written yet in this position.	-	-	0				
+196	2	translator	walk.lm2:18778 walk.lm2:29124	A disabled operand is not written yet in this position.	-	-	0				
+197	3	translator	walk.lm2:18779 walk.lm2:18785 walk.lm2:29333	A field named as an operand is not written yet in this position.	named	-	0				
+198	3	translator	walk.lm2:18789 walk.lm2:29337 walk.lm2:29346	An occurrence `(i)name` of a name that no local declares is not written yet in a method.	occurrence	-	0	(i)name  (an occurrence of a name that no local declares)	"LMX_semantics.en.md:902 ""uses `(i)name` when more than one declaration"""	promised for the case of several declarations	yes: book sentence, promised
+199	2	translator	walk.lm2:18809 walk.lm2:18821	An unnamed operand without a TYPE is not written yet.	named	-	0				
+200	1	translator	walk.lm2:18812	An unnamed text operand is not written yet.	named	-	0				
+201	1	translator	walk.lm2:18814	An unnamed spelled operand is not written yet.	named	-	0				
+202	1	translator	walk.lm2:18815	An unnamed record operand is not written yet.	named	-	0				
+203	1	translator	walk.lm2:18868	A numbered row of this operand (outside rows 1 to 6) is not written yet.	-	-	0				
+204	1	translator	walk.lm2:18881	A floating-point operand is not written yet in this position.	floating	-	0				
+205	1	translator	walk.lm2:18908	An integer operand that is too large for the number table is not written yet.	-	-	0				
+206	5	translator	walk.lm2:18922 walk.lm2:19042 walk.lm2:19284 walk.lm2:19687 walk.lm2:29303	A name that is not declared here is not written yet.	-	group 21 F187	3				
+207	2	translator	walk.lm2:18958 walk.lm2:29309	A name whose TYPE is not known here is not written yet.	-	-	0				
+208	1	translator	walk.lm2:19085	A group that holds several values here is not written yet.	group	-	0				
+209	1	translator	walk.lm2:19129	A frame with an unnamed operand is not written yet.	frame	-	0				
+210	2	translator	walk.lm2:19144 walk.lm2:30247	A path used in this way is not written yet.	path	-	0				
+211	4	translator	walk.lm2:19269 walk.lm2:19341 walk.lm2:27152 walk.lm2:27543	A square suffix `[..]` on a path step, with this number of steps, is not written yet.	path	-	0				
+212	1	translator	walk.lm2:19272	The base of this index base[i] names no place here, so the index is not written yet.	index	-	0				
+213	5	translator	walk.lm2:19330 walk.lm2:19433 walk.lm2:27584 walk.lm2:29379 walk.lm2:29500	Indexing an Array whose shape (axes) is not known here is not written yet.	Array	-	0	xs[i] where xs :[3]int has no known axes (Array indexing, axes unknown)	"LMX_semantics.en.md:748 ""The shape gives the extent of each axis. It follows from the array type"""	promised in general	yes: book sentence, partly promised (general promise)
+214	1	translator	walk.lm2:19413	An index of what a call gives is not written yet.	index	-	0				
+215	3	translator	walk.lm2:19446 walk.lm2:29669 walk.lm2:29740	A frame call with this number of arguments is not written yet.	frame	group 39 F196	1				
+216	2	translator	walk.lm2:19519 walk.lm2:19536	A call whose lexical parent is needed here is not written yet.	call	group 14 F197	4				
+217	1	translator	walk.lm2:19523	The parent of what an input holds is not written yet.	-	-	0				
+218	4	translator	walk.lm2:19591 walk.lm2:19597 walk.lm2:19602 walk.lm2:19612	A cast of this form is not written yet.	cast	-	0	(cast: T) x  (cast of this form)	"LMX_semantics.en.md:1530 ""a type that does not fit in a cast"""	weak: casts exist; no cast example in the book	weak: book sentence names no form
+219	1	translator	walk.lm2:19666	A path that starts at the address of a pointer is not written yet.	pointer	-	0				
+220	2	translator	walk.lm2:19721 walk.lm2:20103	The depth modifier (depth:) of a path is not written in this position.	depth	-	0				
+221	1	translator	walk.lm2:19848	A path that ends on a head word names no value: the path is not written yet.	path	-	0				
+222	1	translator	walk.lm2:19876	The end of this path is not written yet.	path	group 50 F202	1				
+223	1	translator	walk.lm2:19881	A step into a Structure in this position is not written yet.	Structure	-	0				
+224	2	translator	walk.lm2:19899 walk.lm2:20036	This operator sign in an expression is not written yet.	-	group 41 F204	6				
+225	3	translator	walk.lm2:19947 walk.lm2:20091 walk.lm2:20181	An operator applied to a whole Array is not written yet.	Array	group 29 F205	2				
+226	3	translator	walk.lm2:19967 walk.lm2:20093 walk.lm2:20183	The TYPE `lmx` (a link) in this operation is not written yet.	lmx	-	0	x = link  (TYPE lmx, a link, in an operation other than = and !=)	"LMX_semantics.en.md:105 ""A link is a mention of a Structure by its name""; :1952 ""A link and a pointer of type lmx"""	partly promised	yes: book sentence, partly promised
+227	2	translator	walk.lm2:20058 walk.lm2:20127	This operator sign in a prefix or suffix position is not written yet.	-	-	0				
+228	1	translator	walk.lm2:20146	A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet.	Array	-	0				
+229	1	translator	walk.lm2:20203	A `?:` whose two arms have different scalar types is not written yet.	-	-	0				
+230	1	translator	walk.lm2:21421	a leap to a label past a `finally:` is not written yet	finally:	-	0				
+231	1	translator	walk.lm2:21432	a `finally:` of this form is not written yet	finally:	-	0				
+232	1	translator	walk.lm2:21434	a `finally:` in the root of a file is not written yet	finally:	-	0				
+233	1	translator	walk.lm2:21442	a `finally:` in a method with `until:` is not written yet	finally:	-	0				
+234	1	translator	walk.lm2:21453	a stop in a program with `finally:` is not written yet	finally:	-	0				
+235	1	translator	walk.lm2:21458	a failure in a scope with `finally:` is not written yet	finally:	-	0				
+236	1	translator	walk.lm2:21460	a stop in a method with `finally:` is not written yet	finally:	-	0				
+237	1	translator	walk.lm2:21463	more than 32 scopes with `finally:` one inside another are not written yet	finally:	-	0				
+238	2	translator	walk.lm2:21526 walk.lm2:21546	a `return:` of this form past a `finally:` is not written yet	finally:	-	0				
+239	1	translator	walk.lm2:22424	a name a piece reads of its caller and then declares is not written in this slice	call	-	0				
+240	2	translator	walk.lm2:25870 walk.lm2:26145	A `yield` in a method that holds a `catch:` is not written yet.	yield	-	0				
+241	4	translator	walk.lm2:25873 walk.lm2:25882 walk.lm2:26147 walk.lm2:26156	A `yield` in a method that has to do with a `context:` place is not written yet.	yield	-	0				
+242	3	translator	walk.lm2:25929 walk.lm2:26186 walk.lm2:26190	A `yield` in a method of so many names is not written yet.	yield	-	0				
+243	2	translator	walk.lm2:25993 walk.lm2:26206	A `yield` in a method that names a place of an owner above its group is not written yet.	yield	-	0				
+244	2	translator	walk.lm2:25996 walk.lm2:26209	A `yield` in a method that takes the address of one of its places is not written yet.	yield	-	0				
+245	2	translator	walk.lm2:25999 walk.lm2:26212	A `yield` where a place that is no scalar of a system TYPE is seen is not written yet.	yield	-	0				
+246	2	translator	walk.lm2:26012 walk.lm2:26224	A `yield` where a local hides a place of the same name is not written yet.	yield	-	0				
+247	1	translator	walk.lm2:26740	A name after a head word names no place of that head here: the path is not written yet.	path	-	0				
+248	1	translator	walk.lm2:26742	A name after a head word names several places of that head here: the path is not written yet.	path	-	0				
+249	1	translator	walk.lm2:26744	A name after a head word names a place whose TYPE is not known here: the path is not written yet.	path	-	0				
+250	1	translator	walk.lm2:26860	A name met on a path through a record or a declaration names no place of that container here: the path is not written yet.	path	-	0				
+251	1	translator	walk.lm2:26862	A name met on a path through a record or a declaration names several places of that container here: the path is not written yet.	path	-	0				
+252	1	translator	walk.lm2:26864	A name met on a path through a record or a declaration names a place whose TYPE is not known here: the path is not written yet.	path	-	0				
+253	1	translator	walk.lm2:26872	A path steps into a value that is not a Structure here: the path is not written yet.	Structure	-	0				
+254	2	translator	walk.lm2:26882 walk.lm2:26886	An unnamed path step is not written yet.	path	-	0				
+255	1	translator	walk.lm2:26890	A path into a computed value is not written yet.	path	-	0				
+256	1	translator	walk.lm2:27091	A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet.	Structure	group 10 F226	4				
+257	1	translator	walk.lm2:27092	A step names one declared place whose TYPE is not known here, and no TYPE word of a declaring block: the path is not written yet.	path	-	0				
+258	1	translator	walk.lm2:27179	This kind of path step is not written yet.	path	group 17 F228	7				
+259	1	translator	walk.lm2:27302	A call of a callable reached by a step is not written yet in this position.	call	-	0				
+260	2	translator	walk.lm2:27329 walk.lm2:27508	Steps taken from the result of a call (a field behind a returned value) are not written yet.	call	-	0				
+261	1	translator	walk.lm2:27546	An index named by a name in a path is not written yet.	index	-	0				
+262	1	translator	walk.lm2:27561	An index of a member of a path is not written yet.	index	-	0				
+263	1	translator	walk.lm2:27580	An index of a held value in a path is not written yet.	index	-	0				
+264	1	translator	walk.lm2:27587	An index of an element of a path is not written yet.	index	-	0				
+265	1	translator	walk.lm2:28045	A name in a one-line (flat) path is not written yet.	path	-	0				
+266	1	translator	walk.lm2:29067	The address of a place (`@place`) in this position is not written yet.	address	group 54 -	2				
+267	3	translator	walk.lm2:29118 walk.lm2:29362 walk.lm2:29476	A square operand (an index or an Array) is not written yet in this position.	Array	-	0				
+268	1	translator	walk.lm2:29122	A depth operand in this position is not written yet.	depth	-	0				
+269	1	translator	walk.lm2:29128	A comment written as an operand is not written yet.	-	-	0				
+270	1	translator	walk.lm2:29130	A literal operand is not written yet in this position.	literal	-	0				
+271	1	translator	walk.lm2:29131	A form operand is not written yet in this position.	-	-	0				
+272	1	translator	walk.lm2:29461	An index with an outside value (not a size) is not written yet.	index	group 45 F241	1				
+273	1	translator	walk.lm2:29495	Indexing a whole Array by several axes at once is not written yet.	Array	-	0				
+274	1	translator	walk.lm2:29529	A group of several parts used where one operand is expected is not written yet.	group	group 33 F243	1				
+275	1	translator	walk.lm2:29639	type@ through a bare pointer is not written yet	type@	-	0				
+276	1	translator	walk.lm2:29646	type@ to a value of this TYPE is not written yet	type@	-	0				
+277	1	translator	walk.lm2:29649	A call of type@ is not written yet: the Records library method is missing.	type@	-	0				
+278	3	translator	walk.lm2:29683 walk.lm2:29718 walk.lm2:35371	The TYPE of this call's result is not written yet in this position.	call	-	0				
+279	1	translator	walk.lm2:29886	This form of satisfies is not written yet.	satisfies	-	0				
+280	1	translator	walk.lm2:29926	A call of sys.changeParent is not written yet: the Records library method change_parent is missing.	sys.changeParent	-	0				
+281	1	translator	walk.lm2:29940	A call of sys.indexof is not written yet: the Records library method is missing.	sys.indexof	-	0				
+282	1	translator	walk.lm2:29951	A call of sys.descriptor is not written yet: the Records library method is missing.	sys.descriptor	-	0				
+283	1	translator	walk.lm2:29963	A call of moveField is not written yet: the Records library method move_field_to_int is missing.	moveField	-	0				
+284	1	translator	walk.lm2:30011	The TYPE named by this cast is not written yet.	cast	-	0				
+285	1	translator	walk.lm2:30179	A frame call in a one-line path is not written yet.	path	-	0				
+286	1	translator	walk.lm2:30181	A frame with an unnamed text operand is not written yet.	frame	-	0				
+287	1	translator	walk.lm2:30260	A dereference (postfix `@`) of this path is not written yet.	path	-	0				
+288	2	translator	walk.lm2:30413 walk.lm2:30855	A call whose target is not set here is not written yet.	call	-	0				
+289	2	translator	walk.lm2:31191 walk.lm2:31217	The source of this input's initial value is not written yet.	-	-	0				
+290	1	translator	walk.lm2:31392	A foreign TYPE that is hidden from the program is not written yet.	-	-	0				
+291	2	translator	walk.lm2:31874 walk.lm2:31887	This path step is not written yet.	path	-	0				
+292	1	translator	walk.lm2:33576	A cell of the graph at this place is not written yet.	-	-	0				
+293	1	translator	walk.lm2:33596	A place of the graph with no value and no TYPE is not written yet.	-	-	0				
+294	1	translator	walk.lm2:35341	The TYPE of a pointer to an Array of this shape, as a value, is not written yet.	Array	-	0				
+295	1	translator	walk.lm2:35351	The TYPE of a pointer to an Array of a computed extent, as a value, is not written yet.	Array	-	0				
+296	1	translator	walk.lm2:35365	The TYPE of a pointer to this, as a value, is not written yet.	pointer	-	0				
+note	100	-	-	comment lines that name the phrase (not messages the kernel prints); not listed above	-	-	-	-	-	-	-

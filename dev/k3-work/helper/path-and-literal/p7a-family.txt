@@ -1,0 +1,8 @@
+s2499/02a.lm2	7	7
+s2499/02b.lm2	8	8
+s2542/01a.lm2	Tool 15 a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` y in Probe\run	нет ответа a call of a post was not made: a path into a Structure written as a merge is not interpreted yet: take it into the frame first
+s0405/01a.lm2	Tool 15 This kind of path step is not written yet. int in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0405/01b.lm2	Tool 15 This kind of path step is not written yet. int in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0536/03a.lm2	8	8
+s0536/03b.lm2	18	18
+s3320/02a.lm2	2	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet

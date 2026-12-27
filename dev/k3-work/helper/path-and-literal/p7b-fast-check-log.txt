@@ -1,0 +1,35 @@
+=== the generations of /tmp/k3-helper-p7/tree
+the commit: none
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 be7c86e489a1c6baf3a2d9c4ab24bc68da81999ca84a1d90feebdac7b7abe3cf), the kernel of main d52cb02c7; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 0, the greatest resident set 585420 KiB, 66.84 s
+every method is walked, for: the program has no C and text of its own beside it
+tool: text: 0 bytes taken as stored, 6066745 written
+tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 15668 KiB, 0.46 s
+--- product 2, by product 1: exit 0, the greatest resident set 590600 KiB, 143.15 s
+every method is walked, for:
+the C beside the program was written by another kernel
+tool: text: 0 bytes taken as stored, 6066745 written
+--- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 15712 KiB, 0.32 s
+--- product 3, by product 2: exit 0, the greatest resident set 569868 KiB, 155.00 s
+every method is walked, for:
+the program is the tool itself
+tool: text: 0 bytes taken as stored, 6066745 written
+a/2: C f902f02446a72b1c5f7dda594e8cf77a04dba13dfe547f32d82860acbcf4dcd3 (6982729 bytes), text da4fcd21d2db9f2955c8327517ac2dd3cd55e1bfac1027c9243e7de549acdf44 (6066745 bytes)
+b/3: C 287cb18ae11c1395fe439997eef69a831d7187f76cfd3558db8bf95b429c1216 (6982729 bytes), text da4fcd21d2db9f2955c8327517ac2dd3cd55e1bfac1027c9243e7de549acdf44 (6066745 bytes)
+b/4: C 287cb18ae11c1395fe439997eef69a831d7187f76cfd3558db8bf95b429c1216 (6982729 bytes), text da4fcd21d2db9f2955c8327517ac2dd3cd55e1bfac1027c9243e7de549acdf44 (6066745 bytes)
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 2
+=== GENERATIONS EQUAL
+=== prepare: program c08e0e49d030fddc (prepare program c08e0e49d030fddc kept (key 44807bd2ab66910a, built by the given tool); table 0 s)
+=== the acceptance by the tool: /tmp/k3-coder-fast-helper-p7/generations/tool-gcc/lmx (ea9da0b40de8574a…); the sources: /tmp/k3-helper-p7/tree/lmx-dev/kernel-3 (102 files of the kernel); 3 cases; 8 at once
+cond_untaken_other         | PASS
+cond_untaken_taken         | PASS
+interpreter_check          | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 3 other rows 3.5 s
+=== 3 of 3 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+refusals told by the number alone: 0
+exit 0
+FAST-DONE

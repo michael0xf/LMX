@@ -1,0 +1,12 @@
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -1907,7 +1907,8 @@
+                             wanted := (cast: (longlong) state\answer\magnitude)
+                     while: at < length(base)
+                         if: group_head = 0
+-                            if: Printer\arena_place\field(arena cells + at) = Printer\field\record && Names\arena_slot\lookup(arena cells + at) = last
++                            # a Structure written by its header (`Row:`) is a group as well as a record: the last name of a path finds either (helper, 27 December)
++                            if: (Printer\arena_place\field(arena cells + at) = Printer\field\record || Printer\arena_place\field(arena cells + at) = Printer\field\group || Printer\arena_place\field(arena cells + at) = Printer\field\frame) && Names\arena_slot\lookup(arena cells + at) = last
+                                 found := cells + at
+                                 count := count + 1U
+                         else:

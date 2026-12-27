@@ -10,5 +10,5 @@ Probe:
     return: int
     run:
         a :[]double [0.5 0.5]
-        Set\at(a 1 2)
+        Set\at(@a 1 2)
         return: (cast: (int) a[1])

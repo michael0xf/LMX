@@ -10,5 +10,5 @@ Probe:
     run:
         x :int 9
         a :[]@ [@x]
-        p :@int Get\read(a 0)
+        p :@int Get\read(@a 0)
         return: p@

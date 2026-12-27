@@ -9,4 +9,4 @@ Probe:
     return: int
     run:
         a :[]int [5 6 7]
-        return: Get\read(a 1)
+        return: Get\read(@a 1)

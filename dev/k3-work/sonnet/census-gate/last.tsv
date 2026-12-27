@@ -114,7 +114,7 @@ t_returned_cell	right
 t_root_for_forms	right	
 t_root_group_three	right	
 t_root_int_write	right	
-t_root_slot	other	REFUSED the tool's exit 15: A reference to a method that is hidden here is not written yet
+t_root_slot	right	
 t_root_turns_three	right	
 t_rows_interpreted	refused by the emitter	the name c.lm_native_rows
 t_running_endless	right	

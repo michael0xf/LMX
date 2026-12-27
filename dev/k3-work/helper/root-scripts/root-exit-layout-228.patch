@@ -1,0 +1,12 @@
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -905,6 +905,9 @@
+             joining :@InterpreterFrame
+             declare_into :@InterpreterFrame
+             supplied :@StaticValue
++            # the cell of the root's own statement that runs now (helper, 27 December; the mark that the statement form asks before it copies a call's answer as
++            # the root's exit value); 0 when no root statement runs; set by the statements loop only
++            root_statement :@@
+             # a `throw:` written in a piece that the receiver does not take: the frame the piece is written in, past whose handlers the failure leaves
+             skip_to :@InterpreterFrame
+             # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system

@@ -1,0 +1,37 @@
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -5296,7 +5296,8 @@
+                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && (Printer\arena_name_word\equals(arena word "@") != 0 || Types\arena_spelling\system(arena word) != 0 || Interpreter\state_block_to_ref_lmx\viewing(state slot) != 0)
+                     return: blocked()
+                 # the last evaluated expression of a root gives the file its exit value (html/LMX_semantics 17.1): a call written there keeps its answer as the root's result
+-                if: (what = Builder\cells\call || (what = Builder\cells\operation && Printer\arena_name_word\equals(arena word "\\") != 0)) && state\frame != 0 && state\frame\rooted != 0
++                # a call that is the root's own statement keeps its answer as the root's result (helper, 27 December: the mark, not a walk of the cells)
++                if: (what = Builder\cells\call || (what = Builder\cells\operation && Printer\arena_name_word\equals(arena word "\\") != 0)) && state\root_statement != 0 && slot = state\root_statement
+                     said :int called()
+                     if: said = Interpreter\flows\next && state\answer\state != Static\states\none
+                         Memory\destination_source_count\copy(state\result state\answer sizeof(StaticValue))
+@@ -8149,6 +8150,11 @@
+                         at := at + 1U
+                         continue
+                     what :int Builder\list_place_to_int\cell(state\list cells + at)
++                    # the root's own statement (LMX_semantics 17.1; docs/DECISIONS.md#root-exit-value): before it runs, the exit value is none, and its cell is the mark
++                    # that the statement form asks before it copies a call's answer; a block or an actual inside it is another cell and never has the mark
++                    if: state\frame != 0 && state\frame\rooted != 0 && code = state\running_method
++                        Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
++                        state\root_statement := cells + at
+                     flow :int Interpreter\flows\next
+                     if: what = Builder\cells\word_else
+                         if: taken < 0
+@@ -8201,6 +8207,12 @@
+                         return: Interpreter\flows\next
+                     if: flow != Interpreter\flows\next
+                         return: flow
++                    # after the root's own statement that is not a call or a path (an `if:`, a `while:`, a declaration, a store), the exit value is none again,
++                    # whatever a nested call wrote into state\result; the mark goes
++                    if: state\frame != 0 && state\frame\rooted != 0 && code = state\running_method
++                        if: what != Builder\cells\call && (what != Builder\cells\operation || Printer\arena_name_word\equals(state\arena Names\arena_slot\lookup(state\arena cells + at) "\\") = 0)
++                            Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
++                        state\root_statement := 0
+                     at := at + 1U
+                 return: Interpreter\flows\next
+         ---

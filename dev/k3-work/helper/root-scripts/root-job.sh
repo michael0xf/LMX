@@ -12,6 +12,8 @@ NAME=helper-root
 rm -rf /tmp/k3-helper-root && mkdir -p "$T" || exit 2
 tar -x -f "$TAR" -C "$T" || exit 2
 cp "$PATCHED" "$T/lmx-dev/kernel-3/kernel/interpreter.lm2" || exit 2
+# the layout of the state (the mark of the root's own statement, item 1 for 228): the candidate's layout.lm2, when given as the third argument
+if [ -n "${3:-}" ]; then cp "$3" "$T/lmx-dev/kernel-3/kernel/layout.lm2" || exit 2; fi
 cp "$ROWS/untaken-taken.lm2" "$T/lmx-dev/kernel-3/tests/cond_untaken_taken.lm2" || exit 2
 cp "$ROWS/untaken-other.lm2" "$T/lmx-dev/kernel-3/tests/cond_untaken_other.lm2" || exit 2
 cp "$ROWS/common-name-0.lm2" "$T/lmx-dev/kernel-3/tests/cond_common_0.lm2" || exit 2

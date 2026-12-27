@@ -7,5 +7,6 @@ Two:
     return: int
     run:
         return: 2
+Two\run()
 if: Sum\run(100) = 5050
     Two\run()

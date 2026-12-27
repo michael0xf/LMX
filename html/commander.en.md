@@ -4,7 +4,7 @@ LMX Commander is a two-panel file manager with a command line. To copy a file, o
 
 The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 
-[Download and start](commander-download.en.md) · [API for agents](agents.en.md) · [Using the terminal](#native) · [Shared Mix document](#wwm) · [Another computer](#remote) · [HTTP service example](#service)
+[Download and start](commander-download.en.md) · [API for agents](agents.en.md) · [Using the terminal](#native) · [Root directories](#roots) · [LMX Tools](read.html?doc=tools&lang=en) · [Shared Mix document](#wwm) · [Another computer](#remote) · [HTTP service example](#service)
 
 <a id="native"></a>
 ## Using the Linux terminal
@@ -53,6 +53,17 @@ The current panel highlights the row under the cursor in turquoise. On the left,
 | F4 | Edit | F9 | Open the top menu |
 | F5 | Copy | F10 | Exit the current workspace |
 
+<a id="roots"></a>
+## Drives and root directories
+
+**Alt+F1** opens **Places · Roots** on the left and **Alt+F2** opens it on the right. The first entry, **Local /**, opens the root of the local file system. The list also includes drives, mount points, your home directory, standard user folders, [directory bookmarks](#bookmarks) and [available computers](#remote). On Linux, Commander also reads the paths in `user-dirs.dirs`.
+
+Open Downloads from this list and press **Backspace**. You return to the list of roots. Now open Downloads from your home directory. The same key takes you home and leaves the cursor on Downloads.
+
+You can also go up one level by choosing `..`. At the root of a drive, either method returns you to the list of roots. If the command line contains text, **Backspace** deletes the character to the left of the cursor.
+
+The list refreshes when you open it and once a minute afterwards. Press **Ctrl+R** to refresh it immediately. Each panel has its own cursor. Connecting a drive leaves the cursor on the same entry.
+
 <a id="selection"></a>
 ## Copying a group of files
 
@@ -93,7 +104,7 @@ In the terminal, press **Ctrl+G**, type the text and press **Tab** to list match
 
 To find a filename, choose **Find names** in a panel menu. Press **Enter** to search the current directory or **Tab** to include both directories. Selecting a result moves the cursor to its name. Press **Enter** again to open it. You can also use **Ctrl+G** to find a menu entry by its caption.
 
-The header of each panel records the [navigation history](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/trail.txt), including menu choices. **Ctrl+B** goes back one step and **Ctrl+F** goes forward. After a step back, the later entries remain available in a lighter colour. Opening a different document from that point replaces the rest of the path.
+The header of each panel records the [navigation history](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/trail.txt), including menu choices. **Ctrl+B** goes back one step. When you go up a level with `..`, the branch you just left appears in a different colour in the header. Press **Ctrl+F** to follow it again. Opening another directory or document replaces the rest of the path.
 
 [![After returning to the directory, reply.lmx remains in the panel header.](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)
 
@@ -173,7 +184,7 @@ To include a [photograph](https://github.com/michael0xf/LMX/blob/main/docs/com.m
 <a id="remote"></a>
 ## Another computer in the other panel
 
-The print shop has [shared a directory](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md#отдельный-режим-обмена-папками) with you. Which notice are they about to print? Press **Alt+F2**, select the shop’s machine under **Places** and press **Enter**. Its directory opens on the right. Move to `afisha.txt` and press **F3**.
+The print shop has [shared a directory](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md#отдельный-режим-обмена-папками) with you. Which notice are they about to print? Press **Alt+F2**, select the shop’s machine in the [list of roots](#roots) and press **Enter**. Its directory opens on the right. Move to `afisha.txt` and press **F3**.
 
 [![The directory on desk appears on the right. Its copy of the notice on the left says 18:00, Hall 3.](../docs/com.mtk.map/lmx_commander/lmx-commander-remote.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-remote.png)
 
@@ -181,7 +192,9 @@ All is well. The concert starts at six. Press **Esc** to return to your local di
 
 Mark several files and directories with **Insert**. If the connection drops, reconnect and press **R** in the same window. Commander resumes the interrupted file. While waiting for a reply, you can select the next group in the local panel without changing the destination of the transfer in progress.
 
-**Alt+F1** opens a machine on the left. **Ctrl+R** refreshes the listing, **Esc** returns the panel to local files. If the owner permits you to [run programs](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/MACHINES.md#терминал), **Alt+V** lists them. **Alt+D** brings back the file list and leaves the program running. To return to it, enter the same session name.
+**Ctrl+R** refreshes the file list. **Esc** returns the panel to local files. At the root of a shared directory, **Backspace** returns you to **Places** with the cursor on the same computer.
+
+If the owner permits you to [run programs](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/MACHINES.md#терминал), **Alt+V** lists them. **Alt+D** brings back the file list and leaves the program running. To return to it, enter the same session name.
 
 <a id="terminal"></a>
 ## Command line and terminals
@@ -196,11 +209,9 @@ Type `echo LMX` and hide the panels before pressing **Enter**. Compare the posit
 
 In command-line mode **Enter** submits the text from the beginning of the line to the cursor. You can continue editing the rest of the line. The first command starts a program. Subsequent lines go to its standard input while it runs. Output and error messages appear in the common log.
 
+In the terminal, **Commands → Operation plans** lists the plans you confirmed. Each operation reports its outcome when it finishes. **Share → Copy path to terminal** inserts the selected filename into an empty command line, quoting it for the shell.
+
 A program that controls its own screen and cursor runs in a separate terminal. When you switch to another program, the first terminal continues to update its display. Press **Ctrl+O** to return to the panels.
-
-To try a separate terminal, choose **Tools → Processes → Terminal · cat -n**. Type two lines, pressing **Enter** after each one. The terminal echoes the input and the program prints each line with its number.
-
-[![The cat program numbers two lines in its own terminal.](../docs/com.mtk.map/lmx_commander/lmx-commander-child.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-child.png)
 
 In the terminal type `pty cat -n` and press **Enter**. Type `A17` and press **Enter** again. The [process screen](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/pty.txt) shows your input followed by the numbered response.
 
@@ -215,7 +226,7 @@ Press **Ctrl+O**, then **Alt+T**. Select `cat -n` from the [sessions list](https
 <a id="bookmarks"></a>
 ## Bookmarks and switching programs
 
-**Alt+B** saves the path in the current panel. Both panels share a bookmark list. To open the same directory on the right, bookmark it on the left, press **Tab**, then **Alt+T** and select the saved path.
+**Alt+B** bookmarks the current directory or, while viewing a file, the file itself. Both panels share a bookmark list. To open the same directory on the right, bookmark it on the left, press **Tab**, then **Alt+T** and select the saved path. Directory bookmarks also appear in the [list of roots](#roots).
 
 **Alt+T** and **Terminals** open the same list. The first two entries switch between panels. Running programs follow in launch order, then bookmarks in the order you added them. Selecting a program switches to its screen. Selecting a bookmark opens the directory or file in the panel from which you invoked the list. **Delete** removes the bookmark and leaves the file intact.
 
@@ -224,57 +235,7 @@ Press **Ctrl+O**, then **Alt+T**. Select `cat -n` from the [sessions list](https
 Choose **Sort** from the panel menu to sort the list by name. The first two entries stay in place. **Original order** restores the previous sequence.
 
 <a id="tools"></a>
-## Tools menu
-
-Select a panel and press **Alt+Y** or click **Tools** on the top row. Move the cursor to the program name and press **Enter**. To open a second program in the other panel, press **Tab** and choose **Tools** again.
-
-[![Tools is open on the left. The LMX directory remains visible on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
-
-### Applications
-
-In the [terminal list](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/applications.txt), the name of a Linux launcher is followed by its icon name in brackets. **Enter** displays the launcher details without executing its `Exec` field.
-
-Built-in applications come first, followed by shortcuts from the computer. Each entry has an icon and a name. Press **Enter** on a built-in program to open it in the same panel. On a system shortcut, **Enter** displays the application details.
-
-The illustration shows Linux application icons below the built-in programs. To find an application in a long list, type part of its name in the search box.
-
-[![Internal commands and Linux applications with their icons.](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)
-
-### Calculator
-
-Enter `0.1+0.2` and press **Enter**. The [panel title](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/calculator.txt) shows `0.3`. Select the first row, append `+2` and press **Enter** again to get `2.3`.
-
-Leave the application list on the left. On the right choose **Tools → Calculator**. Suppose two items cost 120 and 80 and delivery adds 15 percent. Enter `(120+80)*1.15` and press **Enter**. The right panel shows the total including delivery.
-
-Choose **Continue with result** to use the total in the next calculation. To correct a price, choose **Edit expression**. **New expression** clears the input line.
-
-[![The result 230.00 and the original expression in the right panel.](../docs/com.mtk.map/lmx_commander/lmx-commander-calculator.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-calculator.png)
-
-### MP3 player
-
-In the terminal, open the directory of recordings, press **Alt+Y** and choose **MP3-плеер**. Select a track and press **Enter**. The playback controls appear at the bottom of the [panel](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/player.txt). Press **Space** to pause or **Ctrl+X** to stop.
-
-```text
-= 2.mp3                 [*----------] 0:00/0:06
-```
-
-In the graphical window, choose **Tools → MP3 player → Open directory**. The player starts with the first MP3 file and continues in filename order. It skips subdirectories. To start at a different track, move the cursor to it and press **Enter**.
-
-One control line above the list shows the filename, position slider, elapsed time and total duration. In the illustration, 12 seconds of a 30-second track have elapsed.
-
-[![MP3 playback on the right. A single line shows the filename, slider and time 0:12 / 0:30.](../docs/com.mtk.map/lmx_commander/lmx-commander-player.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-player.png)
-
-**Space** pauses and resumes playback. Drag the slider to a position or use **←** and **→** to move one second at a time. The comma and period keys select the previous and next tracks. Press **Tab** to work in the other panel while playback continues.
-
-### Notepad, archives and processes
-
-In **Notepad**, press **Insert** and type a line. **Enter** stores it and **Esc** cancels the edit. Open Notepad on the other panel as well. Both panels share the notes and each keeps its own cursor position. The notes are discarded when you quit Commander.
-
-To inspect an archive, place the cursor on a ZIP file and choose **Tools → ZIP archives**. The panel lists its contents without extracting the files.
-
-In the terminal, **Commands → Operation plans** lists the plans you confirmed. Each operation reports its outcome when it finishes. **Share → Copy path to terminal** inserts the selected filename into an empty command line, quoting it for the shell.
-
-Use **Processes** to enter a command, review the command history and terminal output, open a [separate terminal](#terminal) or return to a [running program](#bookmarks).
+The [LMX Tools](read.html?doc=tools&lang=en) menu (**Alt+Y**) has six entries — [Applications](read.html?doc=tools&lang=en#applications), [Calculator](read.html?doc=tools&lang=en#calculator), [MP3 player](read.html?doc=tools&lang=en#player), [Notepad](read.html?doc=tools&lang=en#notes), [ZIP archives](read.html?doc=tools&lang=en#archives) and [Processes](read.html?doc=tools&lang=en#processes). The application list includes [LMX Paint](read.html?doc=paint&lang=en), [Database navigator](read.html?doc=db-navigator&lang=en), [SSH terminal](read.html?doc=ssh&lang=en), [LMX IDE](read.html?doc=ide&lang=en), [LMX Math](read.html?doc=math&lang=en) and [Agent chat](read.html?doc=chat&lang=en).
 
 <a id="portrait"></a>
 ## Panels in portrait orientation

@@ -90,12 +90,26 @@ test("both editions render a stable project list and the language page links bac
     assert.equal(contents.length, 13);
     assert.deepEqual(contents.slice(0, 4).map(route), ["language", "commander", "agents", "microservice"]);
     assert.equal(contents.filter(link => route(link) === "commander").length, 1);
+    const apps = ["paint", "db-navigator", "ssh", "ide", "math", "chat"];
+    assert.deepEqual(contents.slice(4, 10).map(route), ["tools", ...apps.slice(1)]);
+    assert.ok(!contents.some(link => route(link) === "paint"));
+    const tools = render("tools", lang);
+    const commander = render("commander", lang);
+    for (const app of apps) {
+      const link = 'href="read.html?doc=' + app + '&amp;lang=' + lang + '"';
+      assert.ok(tools.includes(link), link);
+      assert.ok(commander.includes(link), link);
+    }
+    for (const section of ["applications", "calculator", "player", "notes", "archives", "processes"]) {
+      assert.ok(commander.includes('href="read.html?doc=tools&amp;lang=' + lang + '#' + section + '"'), section);
+      assert.ok(tools.includes('id="md-' + section + '"'), section);
+    }
     const language = links(render("language", lang).split("<ol>").at(-1));
     assert.deepEqual(language.map(route), ["grammar", "semantics", "guide",
       `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "index.html"]);
     assert.equal(language.at(-1).hash, "#project-documents");
     // the repository link (item 8) leads outside the site and carries no lang
-    for (const link of [...contents.slice(0, 4), ...language.filter(item => item.hostname !== "github.com")]) assert.equal(link.searchParams.get("lang"), lang);
+    for (const link of [...contents.slice(0, 10), ...language.filter(item => item.hostname !== "github.com")]) assert.equal(link.searchParams.get("lang"), lang);
   }
 });
 
@@ -140,23 +154,27 @@ test("relative source links use the reader but HTML navigation and external repo
   ]) assert.equal(api.linkUrl(href, source), href);
 });
 
-test("both Commander editions open the full-size figures at their published URLs", () => {
+test("Commander and LMX Tools open full-size figures in both languages", () => {
   const api = routing();
   for (const lang of ["en", "ru"]) {
-    const source = new URL("html/commander." + lang + ".md", api.site);
-    const article = readFileSync(new URL("../../html/commander." + lang + ".md", import.meta.url), "utf8");
-    const pictures = [...article.matchAll(/\[!\[[^\]]*\]\(\.\.\/([^)]*\.png)\)\]\(\.\.\/\1\)/g)];
-    const names = pictures.map(match => match[1].split("/").pop());
-    assert.equal(names[0], "lmx-commander-files.png");
-    assert.deepEqual(names.slice(-2), ["lmx-commander.png", "lmx-commander-vertical.png"]);
-    assert.ok(pictures.at(-2).index > article.indexOf('<a id="document">'));
-    for (const tool of ["tools", "apps", "calculator", "player"]) {
-      assert.ok(names.includes("lmx-commander-" + tool + ".png"));
-    }
-    for (const [, path] of pictures) {
-      const file = readFileSync(new URL("../../" + path, import.meta.url));
-      assert.equal(file.readUInt32BE(0), 0x89504e47);
-      assert.equal(api.linkUrl("../" + path, source), new URL(path, api.site).href);
+    for (const page of ["commander", "tools"]) {
+      const source = new URL('html/' + page + '.' + lang + '.md', api.site);
+      const article = readFileSync(new URL("../../html/" + page + "." + lang + ".md", import.meta.url), "utf8");
+      const pictures = [...article.matchAll(/\[!\[[^\]]*\]\(\.\.\/([^)]*\.png)\)\]\(\.\.\/\1\)/g)];
+      const names = pictures.map(match => match[1].split("/").pop());
+      if (page === "commander") {
+        assert.equal(names[0], "lmx-commander-files.png");
+        assert.deepEqual(names.slice(-2), ["lmx-commander.png", "lmx-commander-vertical.png"]);
+        assert.ok(pictures.at(-2).index > article.indexOf('<a id="document">'));
+      }
+      for (const tool of ["tools", "apps", "calculator", "player"]) {
+        assert.equal(names.includes("lmx-commander-" + tool + ".png"), page === "tools");
+      }
+      for (const [, path] of pictures) {
+        const file = readFileSync(new URL("../../" + path, import.meta.url));
+        assert.equal(file.readUInt32BE(0), 0x89504e47);
+        assert.equal(api.linkUrl("../" + path, source), new URL(path, api.site).href);
+      }
     }
   }
 });

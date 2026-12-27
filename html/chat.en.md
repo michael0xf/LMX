@@ -46,7 +46,7 @@ The conversation shows tool calls and their results. You can follow an operation
 <a id="player"></a>
 ## What happens forty seconds in?
 
-Open the [MP3 player](commander.en.md#tools) in the graphical window, play one of your recordings and press **Alt+A**. Playback continues. Mark the beginning and end of the passage you have in mind and ask a question.
+Open the [MP3 player](read.html?doc=tools&lang=en#player) in the graphical window, play one of your recordings and press **Alt+A**. Playback continues. Mark the beginning and end of the passage you have in mind and ask a question.
 
 > Where else in this directory can I find a rhythm like this? Let me hear the passage you find right after this one.
 

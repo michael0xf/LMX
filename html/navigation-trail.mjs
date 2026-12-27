@@ -2,7 +2,7 @@
 /** Explicit ancestor links carried by each URL. No browser-history or storage inference. */
 import {parseRepositorySource} from './source-links.mjs';
 import {COMPACT_CONTEXT_PREFIX, encodeTrailTuples, decodeTrailTuples,
-  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs?v=61';
+  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs?v=62';
 
 export const NAVIGATION_TRAIL_PARAM = 'trail';
 export const CURRENT_ARRIVAL_PARAM = 'arrival';
@@ -13,7 +13,7 @@ const ENTRY_FILES = {
   index:'html/index.html', patterns:'html/patterns.html',
   examples:'html/examples.html', operators:'html/operators.html',
   language:'html/read.html', agents:'html/read.html', microservice:'html/read.html',
-  'paint':'html/read.html', 'db-navigator':'html/read.html', 'ssh':'html/read.html',
+  tools:'html/read.html', 'paint':'html/read.html', 'db-navigator':'html/read.html', 'ssh':'html/read.html',
   'ide':'html/read.html', 'math':'html/read.html', 'chat':'html/read.html',
   grammar:'html/read.html', semantics:'html/read.html', guide:'html/read.html', commander:'html/read.html',
 };
@@ -125,7 +125,7 @@ export function canonicalViewerReference(value, {htmlDir, language, patternDocum
   }
   let source;
   try {
-    const legacy = /^(?:index|introduction|catalog|language|agents|microservice|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const legacy = /^(?:index|introduction|catalog|language|agents|microservice|tools|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
     source = /^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc) || !refs.length && (doc.startsWith('operators/') || legacy)
       ? new URL(doc, config.html) : new URL(doc, config.site);
   } catch { return null; }

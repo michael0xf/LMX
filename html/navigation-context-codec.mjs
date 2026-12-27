@@ -13,6 +13,7 @@ const RESERVED = /[~;|!\u0000-\u001f\u007f]/;
 const CAPTIONS = new Map(Object.entries({
   'project-documents.en':'Project documents LMX', 'project-documents.ru':'Документы проекта LMX',
   'language.en':'The LMX language', 'language.ru':'Язык LMX',
+  'tools.en':'LMX Tools', 'tools.ru':'LMX Tools',
   'paint.en':'LMX Paint', 'paint.ru':'LMX Paint',
   'db-navigator.en':'Database navigator', 'db-navigator.ru':'Навигатор по базам данных',
   'ssh.en':'SSH terminal', 'ssh.ru':'Терминал SSH',
@@ -86,10 +87,10 @@ const REFERENCES = new Map();
 for (const language of ['en', 'ru']) {
   for (const [alias, name] of Object.entries({intro:'index', operators:'operators', patterns:'patterns',
     language:'language', commander:'commander', agents:'agents', microservice:'microservice',
-    'paint':'paint', 'db-navigator':'db-navigator', 'ssh':'ssh', 'ide':'ide', 'math':'math', 'chat':'chat',
+    tools:'tools', 'paint':'paint', 'db-navigator':'db-navigator', 'ssh':'ssh', 'ide':'ide', 'math':'math', 'chat':'chat',
     examples:'examples', grammar:'grammar', semantics:'semantics', guide:'guide'})) {
     const ref = ['language', 'commander', 'agents', 'microservice',
-      'paint', 'db-navigator', 'ssh', 'ide', 'math', 'chat', 'grammar', 'semantics', 'guide'].includes(name) ? readerReference(name, language)
+      'tools', 'paint', 'db-navigator', 'ssh', 'ide', 'math', 'chat', 'grammar', 'semantics', 'guide'].includes(name) ? readerReference(name, language)
       : 'html/' + name + '.html?lang=' + language;
     REFERENCES.set(alias + '.' + language, ref);
   }

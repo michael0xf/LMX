@@ -22,7 +22,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
 2. [LMX Commander](read.html?doc=commander&lang=en) — a two-pane file manager whose workspace is itself an LMX document.
 3. [API for agents](read.html?doc=agents&lang=en) — connect an agent to an application and request a change.
 4. [Building a microservice](read.html?doc=microservice&lang=en) — from an order structure to a running HTTP service backed by a database.
-5. [LMX Paint](read.html?doc=paint&lang=en) — edit a picture at actual size and under a magnifying glass.
+5. [LMX Tools](read.html?doc=tools&lang=en) — touch up a picture under a magnifying glass, play a recording or look inside an archive.
 6. [Database navigator](read.html?doc=db-navigator&lang=en) — compare a MySQL table with a MongoDB collection side by side.
 7. [SSH terminal](read.html?doc=ssh&lang=en) — use a remote shell and full-screen programs.
 8. [LMX IDE](read.html?doc=ide&lang=en) — inspect a running program and change the values of its variables.

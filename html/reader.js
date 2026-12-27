@@ -36,6 +36,7 @@
     language: ["html/read.html", "html/language", "The LMX language", "Язык LMX"],
     agents: ["html/read.html", "html/agents", "API for agents", "API для агентов"],
     microservice: ["html/read.html", "html/microservice", "Building a microservice", "Создание микросервиса"],
+    tools: ["html/read.html", "html/tools", "LMX Tools", "LMX Tools"],
     "paint": ["html/read.html", "html/paint", "LMX Paint", "LMX Paint"],
     "db-navigator": ["html/read.html", "html/db-navigator", "Database navigator", "Навигатор по базам данных"],
     "ssh": ["html/read.html", "html/ssh", "SSH terminal", "Терминал SSH"],
@@ -170,7 +171,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=61", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=62", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -366,7 +367,7 @@
     // README files. Keep the explicit old html-relative routes working too.
     const pinned = address.searchParams.has("ref");
     const explicit = /^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc);
-    const legacyName = /^(index|introduction|catalog|language|agents|microservice|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const legacyName = /^(index|introduction|catalog|language|agents|microservice|tools|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
     const url = new URL(doc, explicit || !pinned && (doc.startsWith("operators/") || legacyName) ? htmlDir : site);
     if (!pinned && url.href.startsWith(htmlDir.href)) {
       const retired = /^(?:catalog|introduction)\.(en|ru)\.md$/.exec(url.pathname.slice(htmlDir.pathname.length));
@@ -448,6 +449,10 @@
     "microservice": [
       "Build an HTTP service for orders in LMX and store the orders in SQLite.",
       "Как создать на LMX HTTP-сервис для приёма заказов и хранить заказы в SQLite."
+    ],
+    tools: [
+      "LMX Tools — applications in the two panes of LMX Commander.",
+      "LMX Tools — встроенные приложения LMX Commander."
     ],
     "paint": [
       "LMX Paint — edit a picture at actual size and under a magnifying glass.",
@@ -580,7 +585,7 @@
       }
       return textReaderUrl(url, lang).href;
     }
-    if (/\/commander\.(?:ru|en)\.md$/.test(source.pathname) && /\.png$/i.test(url.pathname)) return url.href;
+    if (/\/(?:commander|tools)\.(?:ru|en)\.md$/.test(source.pathname) && /\.png$/i.test(url.pathname)) return url.href;
     if (url.href.startsWith(htmlDir.href) || url.pathname === new URL("index.html", site).pathname) return url.href;
     // Other project files retain their canonical repository links.
     return "https://github.com/michael0xf/LMX/blob/main/" + url.href.slice(site.href.length);
@@ -924,7 +929,7 @@
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
       for (const image of section.querySelectorAll("img")) {
         const url = new URL(image.getAttribute("src"), source);
-        if (key === "commander") image.classList.add("commander-figure");
+        if (key === "commander" || key === "tools") image.classList.add("commander-figure");
         if (/\/(?:reading\/images|figures)\/[^/]+\.svg$/i.test(url.pathname)) {
           // Cancel the relative src from innerHTML before the first paint can
           // commit a 0-height box, then restore after the size is known.

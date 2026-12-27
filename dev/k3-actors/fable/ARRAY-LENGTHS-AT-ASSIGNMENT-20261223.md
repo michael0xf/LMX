@@ -195,6 +195,11 @@ So the interpreter does what the book says, and the translator hands the actual'
 mend: the place of an Array formal keeps its declared description and takes the actual's elements and count only.
 The two programs are its rows. After it the strides of `m[i][j]` are the formal's, known at translation, and a
 `[][]` formal is diagnosed there (accepted by mac-numbers).
-**Owed for (b):** `sys.descriptor(type(a))` is refused by the translator today («sys operations are not written in
-this slice»), though `sys.descriptor(a)` works; so no compiled program can read an axis yet. That is the piece
-before `math.linear`.
+**Owed for (b), corrected by mac-numbers after he ran it (a8ef2d0be):** `sys.descriptor` is written on NEITHER
+road, of a TYPE or of the Array itself: the translator says «sys operations are not written in this slice», the
+interpreter «not one method of the program», and two rows of the acceptance (f04_k2_s2113_04a, s2207_01a) expect
+that refusal. That is the released 225. In the tree of 226 `sys.descriptor(TypeRef)` of a SYSTEM TYPE is written on both roads
+(fifth, 6d172a92e; `records.lm2`, `described_to_ref_lmx`, which I read: «the canonical system description itself;
+a value of TYPE lmx that is no system TYPE stops by words»). What is still owed there: the header's addresses of
+an instance, and the description of an Array's TYPE, which is what holds the axes. So no program reads an axis
+yet, and that remainder is the piece before `math.linear` (mac-numbers writes it over 226).

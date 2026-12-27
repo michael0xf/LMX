@@ -257,3 +257,9 @@ and run by its receiver; examples wrote those forms and says whether gate AE01 a
 
 **The order, by the names that wait:** the index through a reference to an Array known at run (161 and 82), the
 base form `call` with `catch:` (137), `signature` (139) and `satisfies` (88), then the callables.
+
+**A correction to this section (27 December, later; mac-numbers' run on the released 225, not mine):**
+`sys.descriptor` is written on neither road there. In the tree of 226 it is written for a system TYPE on both
+roads (fifth, 6d172a92e); the header's addresses and an Array's TYPE are still owed. So `arrayInfo`, which the table of 25 December marks «L + K» by `type`, `length`,
+`sys.descriptor`, waits for that form too; `length` and `type` are there. See
+ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md, the last lines.

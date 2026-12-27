@@ -1,4 +1,4 @@
-# control: the write with the declared target :[]int and the plain array actual a (no @): 31
+# control: the write with the declared target :[]int and the plain array actual a (no @): 30 (an own array of the call: the write is not seen by the caller, LMX_semantics 17.2)
 Set:
     target :[]int
     int: index

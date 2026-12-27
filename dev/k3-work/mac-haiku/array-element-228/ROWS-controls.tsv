@@ -1,3 +1,4 @@
 program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
 K_read_value	37	answer	37	answer	37	ok	ok
-K_write_value	31	answer	30	answer	30	WRONG	WRONG
+K_write_value	30	answer	30	answer	30	ok	ok
+K_write_pointer	31	answer	31	answer	31	ok	ok

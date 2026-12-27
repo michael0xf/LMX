@@ -31,4 +31,5 @@ C_char_to_int	63
 K_read_declared	37
 K_write_declared	31
 K_read_value	37
-K_write_value	31
+K_write_value	30
+K_write_pointer	31

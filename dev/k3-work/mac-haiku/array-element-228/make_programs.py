@@ -258,8 +258,12 @@ items += [
 items += [
     ('K_read_value', 'control: the read with the declared source :[]int and the plain array actual a (no @): 37', 37,
      fill(READ, T='int', LIT='[10 20 37 40]').replace('source :@', 'source :[]int').replace(r'Get\read(@a 2)', r'Get\read(a 2)')),
-    ('K_write_value', 'control: the write with the declared target :[]int and the plain array actual a (no @): 31', 31,
+    ('K_write_value', 'control: the write with the declared target :[]int and the plain array actual a (no @): 30 (an own array of the call: the write is not seen by the caller, LMX_semantics 17.2)', 30,
      fill(WRITE, T='int', LIT3='[5 6 7]', NEW='40', O0=5, O2=7, NV=40).replace('target :@', 'target :[]int').replace(r'Set\at(@a 1 v)', r'Set\at(a 1 v)')),
+]
+items += [
+    ('K_write_pointer', 'control: the write through the pointer input target :@[]int, called with @a: 31 and a[1] = 40 (LMX_semantics 17.2: a pointer input refers to a shared target)', 31,
+     fill(WRITE, T='int', LIT3='[5 6 7]', NEW='40', O0=5, O2=7, NV=40).replace('target :@', 'target :@[]int')),
 ]
 expected_lines = ['program\texpected']
 for name, note, exp, text in items:

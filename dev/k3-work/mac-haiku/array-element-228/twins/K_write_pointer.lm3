@@ -1,0 +1,16 @@
+# control: the write through the pointer input target :@[]int, called with @a: 31 and a[1] = 40 (LMX_semantics 17.2: a pointer input refers to a shared target)
+Set:
+    target :@[]int
+    int: index
+    int: value
+    return: int
+    at:
+        target[index] := value
+        return: 0
+Probe:
+    return: int
+    run:
+        a :[]int [5 6 7]
+        v :int 40
+        Set\at(@a 1 v)
+        return: 10 * ((cast: (int) ((cast: (int) a[0]) = 5)) + 2 * (cast: (int) ((cast: (int) a[2]) = 7))) + (cast: (int) ((cast: (int) a[1]) = 40))

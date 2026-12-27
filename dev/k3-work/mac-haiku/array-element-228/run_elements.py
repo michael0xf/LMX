@@ -65,7 +65,7 @@ def verdict(exp, kind, value):
         return 'ok' if isinstance(exp, int) and int(value) == exp else 'WRONG'
     if kind in ('stop', 'words', 'refusal'):
         if exp == 'stop':
-            return 'ok' if kind in ('stop', 'words') else 'refusal'
+            return 'ok' if kind == 'stop' else 'refusal'
         if exp == 'refusal':
             return 'ok' if kind in ('refusal', 'words') else 'stop'
         return kind

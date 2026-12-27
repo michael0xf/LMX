@@ -596,7 +596,11 @@ static int describe_write(Nav *n)
     const char *alias = t->alias ? t->alias : "";
     const char *oid = t->oid ? " ObjectId -> hex" : "";
     int len;
-    if (t->source_count) {
+    if (op == LMX_CELLS_CLEAR) {
+        len = snprintf(n->question, sizeof n->question,
+                       "Set %d marked cell(s) to NULL in %d row(s) of %s / %s?",
+                       t->source_count, t->count, base, table);
+    } else if (t->source_count) {
         const char *clear = move ? ", clear marked cells to NULL" : "";
         if (t->targets)
             len = snprintf(n->question, sizeof n->question,
@@ -661,7 +665,8 @@ static int finish_write(Nav *n)
         clear_marks(n);
         lmnav_refresh(target, n == target ? n->source : target->focus);
         if (refresh_source && target != n) lmnav_refresh(n, n->source);
-        error(n, !ok ? msg : move ? "Moved" : op == LMX_ROWS_EDIT ? "Saved" :
+        error(n, !ok ? msg : move ? "Moved" : op == LMX_CELLS_CLEAR ? "Marked cells set to NULL" :
+                 op == LMX_ROWS_EDIT ? "Saved" :
                  op == LMX_ROWS_DELETE ? "Deleted" : "Copied");
     }
     return ok;
@@ -720,7 +725,7 @@ static int collect_cells(Nav *panel, LmxTransfer *t, int source)
         LmxRow *r = &rows[*total - 1];
         LmxEdit *e = r->edits + r->edit_count++;
         e->column = at;
-        e->value.type = SQLITE_NULL; /* Source clear for F6. */
+        e->value.type = SQLITE_NULL; /* F6 clears after a move, F8 clears in place. */
         if (!i) t->marked_column = r->names[at];
         else if (strcmp(t->marked_column, r->names[at])) t->marked_column = "(multiple columns)";
     }
@@ -729,8 +734,13 @@ static int collect_cells(Nav *panel, LmxTransfer *t, int source)
 
 static int prepare(Nav *n, Nav *peer, int op, int row, int col, int as_null, int async)
 {
-    Nav *target = op == LMX_ROWS_EDIT || op == LMX_ROWS_DELETE ? n : peer;
+    /* Both F8 and Delete arrive as a delete request. Decide here, before
+       collecting any rows, so invalid marks can never fall back to DELETE. */
+    if (op == LMX_ROWS_DELETE && n->cell_count) op = LMX_CELLS_CLEAR;
+    int clearing = op == LMX_CELLS_CLEAR;
+    Nav *target = op == LMX_ROWS_EDIT || op == LMX_ROWS_DELETE || clearing ? n : peer;
     n->cell = op == LMX_CELL_MOVE || op == LMX_CELL_COPY;
+    if (clearing && !n->cell_count) return error(n, "Mark cells to clear");
     /* Enter + Insert returns to the grid. Explicit source marks still
        select a cell transfer, even if the cursor has since moved. */
     if (n->cell_count && op == LMX_ROWS_COPY) op = LMX_CELL_COPY;
@@ -746,7 +756,7 @@ static int prepare(Nav *n, Nav *peer, int op, int row, int col, int as_null, int
     int cell = op == LMX_CELL_MOVE || op == LMX_CELL_COPY;
     if (cell && n->cell_count && target->cell_count)
         return error(n, "Mark individual cells on one side only");
-    if (cell && n->cell_count && lmnav_marked(n))
+    if ((cell || clearing) && n->cell_count && lmnav_marked(n))
         return error(n, "Choose either source rows or individual cells");
     if (cell && target->cell_count && lmnav_marked(target))
         return error(n, "Choose either destination rows or individual cells");
@@ -756,7 +766,7 @@ static int prepare(Nav *n, Nav *peer, int op, int row, int col, int as_null, int
     t->from = s;
     t->to = d;
     t->action = op;
-    if (cell && n->cell_count) {
+    if ((cell || clearing) && n->cell_count) {
         if (!collect_cells(n, t, 1)) {
             lmdb_dispose_transfer(t);
             return error(n, "Cannot read marked source cells");
@@ -826,6 +836,7 @@ char *lmnav_question(void *handle) { return ((Nav *)handle)->question; }
 char *lmnav_decision(void *handle)
 {
     LmxTransfer *t = ((Nav *)handle)->plan;
+    if (t && t->action == LMX_CELLS_CLEAR) return "Y Set to NULL, keep rows   N / Esc Cancel";
     if (t && (t->action == LMX_ROWS_MOVE || t->action == LMX_CELL_MOVE)) {
         if (!t->from->session.base || !t->to->session.base)
             return t->action == LMX_CELL_MOVE ?

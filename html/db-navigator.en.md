@@ -82,7 +82,13 @@ With no destination marks, Commander inserts two rows. The first supplies `item`
 
 In the grid, **Insert** marks rows on the current page. With no source marks, the row under the cursor is used. If you mark individual source cells, only those cells are transferred. Marks on the other panel do not change what **F5** and **F6** do in the grid. Columns match by name and may appear in a different order. If the entire primary key matches, Commander asks before overwriting the record. Additional fields at the destination keep their values. A row move with **F6** removes the source records after the destination write succeeds.
 
-**F4** opens the cell editor. **Ctrl+U** clears the text, **Ctrl+N** toggles `NULL` and **Enter** previews the change. **F8** or **Delete** removes rows. Updates and deletions need an unambiguous record identity. Primary keys are protected from edits. **Y** confirms the operation. **N** or **Esc** cancels it.
+**F4** opens the cell editor. **Ctrl+U** clears the text, **Ctrl+N** toggles `NULL` and **Enter** previews the change.
+
+If individual cells are marked on the active panel, **F8** or **Delete** asks to set them to `NULL`. The rows and all other fields stay intact. If any selected field cannot be cleared, the entire group stays unchanged.
+
+With only rows marked, **F8** and **Delete** ask to remove those rows. With no marks in the grid, they act on the row under the cursor. If both rows and cells are marked on the active panel, Commander asks you to keep one kind of mark. Marks on the other panel have no effect on clearing or deletion.
+
+Updates and deletions need an unambiguous record identity. Primary keys are protected from edits. **Y** confirms the operation. **N** or **Esc** cancels it.
 
 ### Checks before writing
 

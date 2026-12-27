@@ -275,6 +275,50 @@ DbPanels:
             record\expect("Left/left.db" "SELECT count(*)=1 AND id=3 AND label='orange' FROM source")
             panels\untouched()
             return: check.terminal\close()
+    clearCells:
+        return: int
+        run:
+            if: fixture\start("clear-cells") = 0
+                return: 1
+            panels\pair()
+            # Mark three cells on two rows, then move off both rows.
+            # A mark on the other panel cannot affect a local clear.
+            check.screen\step("\t\r\033[2~\t\033[C\033[C\r\033[2~\033[C\r\033[2~\033[B\033[D\r\033[2~\033[F" "3 cells")
+            check.line\has(0 "F8 Set marked cells to NULL")
+            check.screen\step("\033[19~" "Set 3 marked cell(s) to NULL in 2 row(s)")
+            check.line\lacks(0 "Delete 1 row")
+            check.screen\step("n" "Cancelled")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=20 AND sum(payload=x'00ff')=1 FROM source")
+            # Mixing whole rows and cells must never fall back to DELETE.
+            check.screen\step("\033[2~\033[19~" "either source rows")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=20 FROM source")
+            check.screen\step("\033[2~\033[19~" "Set 3 marked cell(s) to NULL")
+            check.screen\step("y" "Marked cells set to NULL")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(id=1 AND label='green' AND qty IS NULL AND payload IS NULL AND note='')=1 AND sum(id=2 AND label='blue' AND qty IS NULL AND payload=x'' AND note IS NULL)=1 AND sum(id=3 AND qty=3 AND note='чай')=1 FROM source")
+            panels\untouched()
+            # Delete has the same meaning, including from a cell view.
+            check.screen\step("\033[F\033[C\033[C\r\033[2~\033[H\r\033[3~" "Set 1 marked cell(s) to NULL")
+            check.screen\step("y" "Marked cells set to NULL")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(id=3 AND note IS NULL AND label='orange' AND qty=3)=1 FROM source")
+            panels\untouched()
+            return: check.terminal\close()
+    clearRefusal:
+        return: int
+        run:
+            if: fixture\start("clear-refusal") = 0
+                return: 1
+            panels\pair()
+            # A second marked cell cannot be cleared. The first one
+            # must remain intact, even when it is in a different row.
+            check.screen\step("\033[C\033[C\r\033[2~\033[B\033[D\r\033[2~\033[19~" "NOT NULL")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=20 AND sum(label='blue')=1 FROM source")
+            check.screen\step("\r\033[2~\033[D\r\033[2~\033[3~" "Primary keys")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=20 FROM source")
+            check.screen\step("\r\033[2~\033[19~" "Set 1 marked cell(s) to NULL")
+            Panels.expect\that(sql\run("Left/left.db" "UPDATE source SET qty=50 WHERE id=1") "Unexpected write lock" "Clear cells")
+            check.screen\step("y" "Database changed")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=70 FROM source")
+            return: check.terminal\close()
     changed:
         return: int
         run:
@@ -455,6 +499,8 @@ DbPanels:
         return: int
         run:
             if: copy\run() || modify\run() || changed\run() || pages\run()
+                return: 1
+            if: clearCells\run() || clearRefusal\run()
                 return: 1
             if: moveRows\run() || cells\run() || names\run()
                 return: 1

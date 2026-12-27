@@ -118,7 +118,8 @@ static int stage(LmxTransfer *t, LmxChange *c, LmxPage *p, int op,
                  const LmxRow *rows, int count, int column, const LmxCell *v)
 {
     int rc;
-    const int *columns = c == &t->removal ? t->src_columns : t->dst_columns;
+    const int *columns = c == &t->removal || t->action == LMX_CELLS_CLEAR ?
+                         t->src_columns : t->dst_columns;
     if (p->session.base) {
         if (op == LMX_ROWS_EDIT && count > 1)
             return lmx_rows_edit(p->session.base, p->q.path[0], rows, count, columns[0], v,
@@ -148,6 +149,14 @@ static int stage(LmxTransfer *t, LmxChange *c, LmxPage *p, int op,
     }
 #endif
     return refuse(t, "Refresh the connection first");
+}
+
+/* F8 and the source half of a cell move use the same checked edits.
+   Per-row edit lists carry all selected columns, including sparse marks. */
+static int stage_clear(LmxTransfer *t, LmxChange *change, const LmxRow *rows, int count)
+{
+    for (int i = 0; i < count; ++i) t->empty[i].type = SQLITE_NULL;
+    return stage(t, change, t->from, LMX_ROWS_EDIT, rows, count, t->column, t->empty);
 }
 
 static int current(LmxTransfer *t)
@@ -249,6 +258,8 @@ static int review(LmxTransfer *t)
     const LmxRow *rows = t->selected;
     int shared[PAGE_ROWS] = {0}, extra[PAGE_ROWS] = {0};
     if (!current(t)) return 0;
+    if (op == LMX_CELLS_CLEAR)
+        return stage_clear(t, &t->destination, rows, count) && current(t);
     if (s->session.base && d->session.base)
         t->same_file = same_file(s->session.base, d->session.base);
     int same_table = t->same_file && !strcmp(s->q.path[0], d->q.path[0]);
@@ -318,10 +329,10 @@ static int review(LmxTransfer *t)
         }
     }
     if (moving && remaining) {
-        int cell = t->action == LMX_CELL_MOVE;
-        for (int i = 0; i < t->count; ++i) t->empty[i].type = SQLITE_NULL;
-        if (!stage(t, &t->removal, s, cell ? LMX_ROWS_EDIT : LMX_ROWS_DELETE,
-                   remove, remaining, t->column, cell ? t->empty : NULL)) return 0;
+        if (t->action == LMX_CELL_MOVE) {
+            if (!stage_clear(t, &t->removal, remove, remaining)) return 0;
+        } else if (!stage(t, &t->removal, s, LMX_ROWS_DELETE, remove, remaining,
+                          t->column, NULL)) return 0;
     }
     int rc = stage(t, &t->destination, d, op, rows, count, col,
                    op == LMX_ROWS_EDIT ? (t->targets ? t->values : &t->value) : NULL);

@@ -3,7 +3,7 @@
 #include "page.h"
 #include "rows.h"
 
-enum { LMX_ROWS_MOVE = 4, LMX_CELL_COPY = 5, LMX_CELL_MOVE = 6 };
+enum { LMX_ROWS_MOVE = 4, LMX_CELL_COPY = 5, LMX_CELL_MOVE = 6, LMX_CELLS_CLEAR = 7 };
 typedef struct {
     LmxPlan *local;
 #ifdef LMX_NAV_SERVERS

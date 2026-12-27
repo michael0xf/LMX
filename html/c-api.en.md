@@ -1,6 +1,8 @@
 # Embeddable library API
 
-LMX stores settings, tables and documents with markup in a single format. C and Python applications use the same library. You can embed it in an editor, a data processing application or a microservice.
+You can use all LMX capabilities in your application. In particular, you can [launch an LMX microservice](read.html?doc=microservice&lang=en) directly from the embeddable library, store data in LMX format, and more.
+
+**Using LMX to describe data.** To change a setting, simply find the field by name, assign a new value and save the document. In a table, you can select rows by key and sum a column; in a Mix document, you can set a bookmark and copy a fragment together with its annotations.
 
 [Fields](#fields) · [LMX tables](#tables) · [Mix documents](#mix) · [Document operations](#recipes) · [Networking and the loader](#loader) · [Optional functions](#optional) · [Calling a method](#methods) · [Library catalog](#catalog) · [Python](#python)
 

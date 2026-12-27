@@ -92,3 +92,4 @@ one-road			нет ответа a call of a post was not made: a call of a functi
 one-road			нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way: 	11	1	s3527/01b.lm2				road that fails: interpreter fails; the other road answers the expected value
 one-road			нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @	1	1	s3611/04a.lm2				road that fails: interpreter fails; the other road answers the expected value
 one-road			нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @	8	1	s3611/04b.lm2				road that fails: interpreter fails; the other road answers the expected value
+note			translator_place of groups without a form code (no NOT-WRITTEN-226 form) was found by git grep at 677f60eed (225 kernel); the groups themselves come from the 226 books (cmp226)					

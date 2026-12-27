@@ -28,11 +28,11 @@ N=docs/com.mtk.map/http/network
 T=docs/com.mtk.map/lmx_commander/native/tests
 TREE=/tmp/mix-build/tree/product/lmx
 python3 -B "$N/check_collaboration_images.py" "$TREE"
-python3 -B "$T/live_images.py" /tmp/mix-build/commander/lmx_commander "$TREE"
-python3 -B "$T/live_images.py" "$HOME/commander-captures/bin/lmx_commander" "$TREE" --sdl
+sh "$T/live.sh" "$TOOL" /tmp/mix-build/commander/lmx_commander "$TREE" images
+sh "$T/live.sh" "$TOOL" "$HOME/commander-captures/bin/lmx_commander" "$TREE" --sdl images
 ```
 
-[Проверка владельца](check_collaboration_images.py) отправляет ошибочную контрольную сумму, проверяет отказ в чтении незавершённой картинки, затем повторяет финальную часть с верной суммой. После перезапуска она сверяет все 1 050 678 байт BMP. Отдельно проверяется размер ответов на обычную правку. [Проверка редакторов](../../lmx_commander/native/tests/live_images.py) удаляет исходный файл до открытия документа вторым участником. В окне проверяются цвета двух пикселей на поверхности SDL3 и положение изображения между строками. В обоих режимах проверяется отзыв права во время просмотра.
+[Проверка владельца](check_collaboration_images.py) отправляет ошибочную контрольную сумму, проверяет отказ в чтении незавершённой картинки, затем повторяет финальную часть с верной суммой. После перезапуска она сверяет все 1 050 678 байт BMP. Отдельно проверяется размер ответов на обычную правку. [Проверка редакторов](../../lmx_commander/native/tests/live/images.jsonl) удаляет исходный файл до открытия документа вторым участником. В окне проверяются цвета двух пикселей на поверхности SDL3 и положение изображения между строками. В обоих режимах проверяется отзыв права во время просмотра.
 
 ### Нагрузка и диагностика разрыва
 

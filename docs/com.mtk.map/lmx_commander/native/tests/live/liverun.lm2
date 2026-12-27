@@ -1,0 +1,157 @@
+LiveChecks:
+    member:
+        expected :@c.cJSON
+        reply :@c.cJSON
+        return: int
+        verify:
+            people :@c.cJSON MixSession.field\get(reply "people")
+            person :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(expected 0))
+            mask :@c.cJSON c.cJSON_GetArrayItem(expected 1)
+            if: person = 0 || c.cJSON_IsArray(people) = 0 || c.cJSON_IsNumber(mask) = 0
+                return: 0
+            item :@c.cJSON people\child
+            while: item != 0
+                name :@char MixSession.string\get(item "name")
+                if: name != 0 && c.strcmp(name person) = 0
+                    return: c.cJSON_Compare(mask MixSession.field\get(item "mask") 1)
+                item := item\next
+            return: mask\valueint = 0
+    query:
+        actor :@char
+        message :@c.cJSON
+        fields :@c.cJSON
+        number :int
+        return: int
+        verify:
+            id :[32]char
+            c.snprintf(@id[0] 32U "editor%d" number)
+            c.cJSON_AddStringToObject(message "id" @id[0])
+            reply :@c.cJSON MixSession.invoke\exchange(actor message @id[0])
+            if: reply = 0 || c.cJSON_IsObject(fields) = 0
+                c.cJSON_Delete(reply)
+                return: 0
+            part :@c.cJSON fields\child
+            ok :int 1
+            while: part != 0
+                if: c.strcmp(part\string "quotes") = 0
+                    ok := EditorFiles.quotes\verify(reply)
+                    if: ok = 0
+                        break
+                    part := part\next
+                    continue
+                if: c.strcmp(part\string "member") = 0
+                    ok := member\verify(part reply)
+                    if: ok = 0
+                        break
+                    part := part\next
+                    continue
+                if: check.answer\same(part\string number part MixSession.field\get(reply part\string)) = 0
+                    ok := 0
+                    break
+                part := part\next
+            c.cJSON_Delete(reply)
+            return: ok
+    receipts:
+        return: int
+        fill:
+            request :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(request "op" "receiptStatus")
+            status :@c.cJSON MixSession.invoke\exchange("root" request "current")
+            count :@c.cJSON MixSession.field\get(status "used")
+            n :int -1
+            if: c.cJSON_IsNumber(count)
+                n := count\valueint
+            c.cJSON_Delete(status)
+            c.cJSON_Delete(request)
+            if: n < 0 || n >= 4096
+                return: 0
+            node :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(node "op" "node")
+            while: n < 4096
+                id :[32]char
+                c.snprintf(@id[0] 32U "fill%d" n)
+                reply :@c.cJSON MixSession.invoke\exchange("root" node @id[0])
+                ok :int c.cJSON_IsTrue(MixSession.field\get(reply "ok"))
+                c.cJSON_Delete(reply)
+                if: ok = 0
+                    break
+                n += 1
+            c.cJSON_Delete(node)
+            return: n = 4096
+    row:
+        data :@c.cJSON
+        number :int
+        return: int
+        run:
+            actor :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(data 0))
+            keys :@c.cJSON c.cJSON_GetArrayItem(data 1)
+            expected :@c.cJSON c.cJSON_GetArrayItem(data 2)
+            absent :@c.cJSON c.cJSON_GetArrayItem(data 3)
+            if: actor = 0 || keys = 0
+                return: 0
+            if: c.cJSON_IsObject(keys)
+                return: query\verify(actor keys expected number)
+            if: c.cJSON_IsString(keys) && c.strcmp(keys\valuestring "@fill") = 0
+                return: receipts\fill()
+            if: c.strcmp(actor "client") = 0 && c.cJSON_IsString(keys) && c.strcmp(keys\valuestring "@finish") = 0
+                MixSession\State\agent := 0
+                return: check.child\finish(1)
+            i :int 0
+            while: i < 4 && c.strcmp(actor Editor.person\name(i)) != 0
+                i += 1
+            if: i >= 4
+                return: 0
+            if: c.cJSON_IsString(keys) && c.strcmp(keys\valuestring "@close") = 0
+                return: Editor.actor\close(i)
+            if: Editor.actor\open(i) = 0
+                return: 0
+            if: c.cJSON_IsString(keys) && keys\valuestring[0] = 64
+                op :@char keys\valuestring
+                if: c.strcmp(op "@hide") = 0 || c.strncmp(op "@redeem " 8U) = 0
+                    return: EditorInvite.action\run(op expected)
+                if: c.strcmp(op "@image") = 0 || c.strncmp(op "@mark " 6U) = 0
+                    if: Editor\State\window = 0
+                        return: 1
+                    return: (expected = 0 || Editor.page\wait(expected 0 0)) && CheckSdl.event\send(op + 1)
+                return: EditorFiles.action\run(op c.cJSON_GetStringValue(expected) c.cJSON_GetStringValue(absent))
+            return: Editor.step\run(keys expected absent)
+    start:
+        return: int
+        suite:
+            line :[32768]char
+            if: c.fgets(@line[0] 32768 c.stdin) = 0
+                return: 1
+            fixture :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
+            count :@c.cJSON MixSession.field\get(fixture "steps")
+            if: c.cJSON_IsNumber(count) = 0 || count\valueint < 1 || MixSession.setup\open(fixture) = 0
+                c.cJSON_Delete(fixture)
+                return: 1
+            n :int count\valueint
+            c.cJSON_Delete(fixture)
+            i :int 0
+            while: i < n
+                i += 1
+                if: c.fgets(@line[0] 32768 c.stdin) = 0
+                    return: 1
+                data :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
+                ok :int row\run(data (i + 1))
+                c.cJSON_Delete(data)
+                if: ok = 0
+                    c.fprintf(c.stderr "Failed live editor line %d: %s" (i + 1) @line[0])
+                    return: 1
+            return: c.fgetc(c.stdin) != c.EOF || c.ferror(c.stdin)
+        run:
+            rc :int start\suite()
+            i :int 4
+            while: i > 0
+                i -= 1
+                if: Editor\State\started[i]
+                    if: rc
+                        TerminalSet.slot\select(i)
+                        PseudoTerminal.failure\report("Closing after failed step" Editor.person\name(i))
+                    if: Editor.actor\close(i) = 0
+                        rc := 1
+            check.children\stop()
+            if: rc = 0
+                c.printf("PASS live Commander %s\n" c.getenv("CHECK_CASE"))
+            return: rc

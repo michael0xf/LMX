@@ -8,11 +8,10 @@ from machine_console import ENTER, Terminal
 from mix_session import KEYS, session
 from check_editor import ESC, F2, F4, F5, TREE, press, visible, wait_frame
 from live import F7, F9, UNDO, view
-from live_files import CLEAR, F3
-from live_documents import F6
 from test_keys import commander_client
 
 FIND, HOME, END, DELETE = '\x06', '\033[1;5H', '\033[1;5F', '\033[3~'
+CLEAR, F3, F6 = '\025', '\033OR', '\033[17~'
 MIB = 1024 * 1024
 
 

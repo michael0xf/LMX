@@ -1,6 +1,6 @@
-"""Run the same live editor scenario with two real SDL3 event loops.
+"""SDL event helper for remaining Python clients. Other cases use tests/live.sh.
 
-python3 -B gui/check_live.py CAPTURES/bin/lmx_commander TREE/product/lmx [--daily|--large]
+python3 -B gui/check_live.py CAPTURES/bin/lmx_commander TREE/product/lmx --offline|--large
 Use the test build produced by gui/check.sh, including its runtime libraries.
 """
 from pathlib import Path
@@ -113,18 +113,10 @@ class Sdl:
 
 
 if __name__ == '__main__':
-    if not __debug__ or len(sys.argv) < 3 or sys.argv[3:] not in ([], ['--daily'], ['--large']):
+    if not __debug__ or len(sys.argv) != 4 or sys.argv[3] not in ('--large', '--offline'):
         raise SystemExit(__doc__)
-    exe, tree = (Path(p).resolve() for p in sys.argv[1:3])
-    if sys.argv[3:] == ['--large']:
-        import live_large
-        live_large.check(exe, tree, terminal=Sdl)
-    elif sys.argv[3:]:
-        import live_documents, live_files, live_images, live_offline
-        for scenario in (live_documents, live_files, live_images, live_offline):
-            scenario.check(exe, tree, terminal=Sdl)
-        print('PASS SDL3 invitations, local files, embedded images and offline edits')
+    if sys.argv[3] == '--large':
+        import live_large as scenario
     else:
-        from live import check
-        check(exe, tree, terminal=Sdl)
-        print('PASS SDL3 shared editors, owner window and peer caret pixels')
+        import live_offline as scenario
+    scenario.check(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), terminal=Sdl)

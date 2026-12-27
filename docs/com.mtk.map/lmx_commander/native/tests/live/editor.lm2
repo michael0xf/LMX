@@ -1,0 +1,192 @@
+include: "<check_pty.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+include: "<string.h>"
+include: "<regex.h>"
+include: "<cJSON.h>"
+
+# The same named keys, text input and frame observations for each real
+# editor. Leading '=' denotes literal text. Each participant owns a folder.
+Editor:
+    import: @layout
+    State:
+        started :[4]int
+        window :int 0
+    ---
+    view:
+        return: @char
+        frame:
+            if: State\window = 0
+                return: ScreenRows.page\copy(20)
+            if: CheckSdl.event\send("frame") = 0
+                return: 0
+            file :@c.FILE c.fopen("sdl.frame" "rb")
+            if: file = 0
+                return: 0
+            data :@char (cast: (@char) c.malloc(65537U))
+            if: data = 0
+                c.fclose(file)
+                return: 0
+            n :size_t c.fread(data 1U 65536U file)
+            ok :int c.feof(file) && c.ferror(file) = 0
+            if: c.fclose(file) != 0 || ok = 0
+                c.free(data)
+                return: 0
+            i :size_t 0U
+            j :size_t 0U
+            while: i < n
+                if: data[i] = 10
+                    while: j && (data[j - 1U] = 32 || data[j - 1U] = 13)
+                        j -= 1U
+                data[j] := data[i]
+                j += 1U
+                i += 1U
+            data[j] := 0
+            return: data
+    needle:
+        text :@char
+        pattern :@char
+        return: int
+        match:
+            if: pattern[0] != 126
+                return: c.strstr(text pattern) != 0
+            rx :c.regex_t
+            if: c.regcomp(@rx (pattern + 1) (c.REG_EXTENDED | c.REG_NOSUB)) != 0
+                return: -1
+            found :int c.regexec(@rx text 0U 0 0) = 0
+            c.regfree(@rx)
+            return: found
+    words:
+        text :@char
+        terms :@c.cJSON
+        wanted :int
+        return: int
+        match:
+            if: terms = 0
+                return: 1
+            term :@c.cJSON terms
+            if: c.cJSON_IsArray(terms)
+                term := terms\child
+            while: term != 0
+                if: c.cJSON_IsString(term) = 0 || needle\match(text term\valuestring) != wanted
+                    return: 0
+                if: term = terms
+                    break
+                term := term\next
+            return: 1
+    page:
+        expected :@c.cJSON
+        absent :@c.cJSON
+        fresh :int
+        return: int
+        wait:
+            end :size_t Clock\size_t\now() + 60000U
+            while: 1
+                if: State\window = 0
+                    if: Clock\deadline_now_to_int\passed(end Clock\size_t\now())
+                        break
+                    update :int PseudoTerminal.read\poll(80)
+                    if: update < 0
+                        break
+                    if: update || (fresh && PseudoTerminal\Device\changed = 0)
+                        continue
+                body :@char view\frame()
+                if: body = 0
+                    return: 0
+                if: words\match(body expected 1) && words\match(body absent 0)
+                    PseudoTerminal\Device\changed := 0
+                    c.free(body)
+                    return: 1
+                if: Clock\deadline_now_to_int\passed(end Clock\size_t\now())
+                    c.fprintf(c.stderr "Last frame:\n%s\n" body)
+                    c.free(body)
+                    return: 0
+                c.free(body)
+            return: 0
+    key:
+        name :@char
+        bytes :@char
+        return: int
+        send:
+            if: name = 0 || name[0] = 0
+                return: 0
+            if: State\window
+                if: name[0] != 61
+                    return: CheckSdl.event\send(name)
+                command :[4096]char
+                return: c.snprintf(@command[0] 4096U "text %s" (name + 1)) < 4096 && CheckSdl.event\send(@command[0])
+            if: name[0] = 61
+                if: c.strlen(bytes) + c.strlen(name) > 4096U
+                    return: 0
+                c.strcat(bytes (name + 1))
+                return: 1
+            names :[]@char ["F2" "F3" "F4" "F5" "F6" "F7" "F8" "F9" "F10" "Alt+N" "Escape" "Return" "Up" "Down" "Left" "Right" "Home" "End" "Backspace" "Ctrl+Z" "Ctrl+Y" "Ctrl+U" "Tab"]
+            codes :[]@char ["\033OQ" "\033OR" "\033OS" "\033[15~" "\033[17~" "\033[18~" "\033[19~" "\033[20~" "\033[21~" "\033n" "\033" "\r" "\033[A" "\033[B" "\033[D" "\033[C" "\033[H" "\033[F" "\177" "\032" "\031" "\025" "\t"]
+            i :int 0
+            while: i < 23
+                if: c.strcmp(name names[i]) = 0 && c.strlen(bytes) + c.strlen(codes[i]) < 4096U
+                    c.strcat(bytes codes[i])
+                    return: 1
+                i += 1
+            return: 0
+    step:
+        keys :@c.cJSON
+        expected :@c.cJSON
+        absent :@c.cJSON
+        return: int
+        run:
+            bytes :[4096]char
+            bytes[0] := 0
+            item :@c.cJSON keys
+            if: c.cJSON_IsArray(keys)
+                item := keys\child
+            while: item != 0 && c.cJSON_IsNull(keys) = 0
+                if: key\send(c.cJSON_GetStringValue(item) @bytes[0]) = 0
+                    return: 0
+                if: item = keys
+                    break
+                item := item\next
+            if: bytes[0] != 0
+                PseudoTerminal.input\send(@bytes[0])
+            return: expected = 0 || page\wait(expected absent bytes[0] != 0)
+    person:
+        index :int
+        return: @char
+        name:
+            actors :[]@char ["alice" "bob" "root" "agent"]
+            return: actors[index]
+    actor:
+        index :int
+        return: int
+        select:
+            return: TerminalSet.slot\select(index) && c.chdir(c.getenv("CHECK_WORK")) = 0 && c.chdir(person\name(index)) = 0
+        open:
+            if: State\started[index]
+                return: actor\select(index)
+            name :@char person\name(index)
+            if: TerminalSet.slot\select(index) = 0 || Panels.folder\prepare(name) = 0 || EditorFiles.fixture\start() = 0
+                return: 0
+            client :[4096]char
+            port :[64]char
+            key :[96]char
+            tmp :[4096]char
+            if: c.snprintf(@client[0] 4096U "LMX_TREE_CLIENT=%s" c.getenv("CHECK_CLIENT")) >= 4096 || c.snprintf(@tmp[0] 4096U "TMPDIR=%s/%s" c.getenv("CHECK_WORK") name) >= 4096
+                return: 0
+            c.snprintf(@port[0] 64U "LMX_TREE_PORT=%d" MixSession.owner\port())
+            c.snprintf(@key[0] 96U "LMX_TREE_TOKEN=%s" MixSession.token\get(name))
+            vars :[]@char ["LMX_WWM_LOCAL=1" "LMX_TREE_IP=127.0.0.1" @client[0] @port[0] @key[0] @tmp[0] "SDL_VIDEO_DRIVER=dummy" "LMX_SDL_EDITOR=1"]
+            State\window := c.getenv("CHECK_SDL") != 0
+            if: Panels.program\start(c.getenv("CHECK_COMMANDER") @vars[0] (6 + 2 * State\window)) = 0
+                return: 0
+            State\started[index] := 1
+            return: 1
+        close:
+            if: State\started[index] = 0
+                return: 1
+            if: actor\select(index) = 0
+                return: 0
+            State\started[index] := 0
+            if: State\window && check.terminal\failed() = 0 && CheckSdl.event\send("F10") = 0
+                PseudoTerminal.failure\report("SDL did not quit" person\name(index))
+            return: check.terminal\close() = 0

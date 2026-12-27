@@ -143,7 +143,7 @@ T="$B/tree/product/lmx"
 sh "$N/checks/run.sh" "$TOOL" "$(mktemp -d)/check" "$T" || exit 1
 python3 -B "$N/check_collaboration_images.py" "$T" || exit 1
 python3 -B "$N/check_collaboration_random.py" "$T" --steps 360 --seed 751 --replay
-python3 -B "$C/tests/live.py" "$B/commander/lmx_commander" "$T"
+sh "$C/tests/live.sh" "$TOOL" "$B/commander/lmx_commander" "$T" live
 python3 -B "$C/tests/live_random.py" "$B/commander/lmx_commander" "$T" --seed 221 --rounds 12
 ```
 
@@ -151,7 +151,7 @@ python3 -B "$C/tests/live_random.py" "$B/commander/lmx_commander" "$T" --seed 22
 значения. После каждого шага она сравнивает две редакторские копии,
 прочитанный агентом фрагмент и номер редакции с ожидаемым состоянием.
 Второй прогон начинает с нового владельца и сравнивает весь ход работы.
-[Два терминала](../../lmx_commander/native/tests/live.py) и
+[Два терминала](../../lmx_commander/native/tests/live/live.jsonl) и
 [окна SDL3](../../lmx_commander/native/gui/README.md) проверяют клавиши,
 подписи и содержимое экрана.
 [Случайный прогон в терминалах](../../lmx_commander/native/tests/live_random.py)

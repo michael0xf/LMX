@@ -155,16 +155,16 @@ CC=tcc sh "$G/check.sh" "$TOOL" "$OUT" "$HOME/commander-captures"
 
 ### Общий документ Mix в окнах Commander
 
-[Проверка в SDL3](check_live.py) открывает один документ в двух окнах
+[Проверка в SDL3](../tests/live.sh) открывает один документ в двух окнах
 Commander через Alt+N и F4. Владелец документа работает отдельным процессом
-на локальной машине. [Сценарий](../tests/live.py) общий для терминала и SDL3.
+на локальной машине. [Сценарий](../tests/live/live.jsonl) общий для терминала и SDL3.
 В окне проверка дополнительно читает цвет клетки под чужим курсором прямо
 с поверхности SDL3 до и после правки строкой выше.
 
-С ключом `--daily` в конце команды тот же драйвер проверяет создание
+Сценарии documents, files и images проверяют создание
 документа, смену имени, одноразовый код, отзыв прав, импорт и сохранение
-файла с точностью до байта, вставку изображения и работу при обрыве связи.
-После F3 сверяются цвета на месте изображения. Пока связи нет, редактор
+файла с точностью до байта и вставку изображения.
+После F3 сверяются цвета на месте изображения. В отдельной проверке работы без сети редактор
 принимает ввод. При возвращении проверяются публикация без F2, ответ
 на повтор запроса с тем же номером и сохранение черновика при пересечении
 правок.
@@ -188,17 +188,11 @@ Commander через Alt+N и F4. Владелец документа работ
 ```sh
 NET="$HOME/mix-window-test"
 CC=tcc sh docs/com.mtk.map/http/network/build.sh "$TOOL" "$NET" tree
-python3 -B "$G/check_live.py" "$HOME/commander-captures/bin/lmx_commander" "$NET/tree/product/lmx"
+sh "$G/../tests/live.sh" "$TOOL" "$HOME/commander-captures/bin/lmx_commander" "$NET/tree/product/lmx" --sdl live documents files images
+python3 -B "$G/check_live.py" "$HOME/commander-captures/bin/lmx_commander" "$NET/tree/product/lmx" --offline
 ```
 
-На Windows сохраните соседние папки `tree` и `client` из
-[сборки владельца](../../../http/network/win/OWNERS.md#сборка). Например,
-если они лежат в `C:\mix-win64`, а файлы тестовой сборки окна в
-`C:\commander-captures\bin`, выполните из корня проекта в cmd
-
-```bat
-py -3 -B docs\com.mtk.map\lmx_commander\native\gui\check_live.py C:\commander-captures\bin\lmx_commander.exe C:\mix-win64\tree\product\lmx.exe
-```
+Драйвер использует POSIX PTY, в том числе для запуска оконной программы.
 
 Окна используют виртуальный экран `dummy`. В каждом процессе
 [тестовый код](editor_test.h) передаёт события клавиатуры и ввод текста

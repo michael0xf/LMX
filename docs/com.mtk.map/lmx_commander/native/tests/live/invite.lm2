@@ -1,0 +1,42 @@
+EditorInvite:
+    import: @layout
+    Codes:
+        old :[27]char
+        current :[27]char
+    ---
+    action:
+        op :@char
+        expected :@c.cJSON
+        return: int
+        run:
+            if: c.strncmp(op "@redeem " 8U) = 0
+                code :@char @(Codes\current[0])
+                if: c.strcmp(op "@redeem old") = 0
+                    code := @(Codes\old[0])
+                if: c.strlen(code) != 26U
+                    return: 0
+                input :[32]char
+                c.snprintf(@input[0] 32U "=%s" code)
+                keys :@c.cJSON c.cJSON_CreateArray()
+                c.cJSON_AddItemToArray(keys c.cJSON_CreateString(@input[0]))
+                c.cJSON_AddItemToArray(keys c.cJSON_CreateString("Return"))
+                ok :int Editor.step\run(keys expected 0)
+                c.cJSON_Delete(keys)
+                return: ok
+            body :@char Editor.view\frame()
+            if: body = 0
+                return: 0
+            code :@char c.strstr(body "\n0-")
+            ok :int code != 0 && c.strspn((code + 3) "0123456789abcdef") = 24U && code[27] = 10
+            if: ok
+                c.memcpy(@(Codes\old[0]) @(Codes\current[0]) 27U)
+                c.memcpy(@(Codes\current[0]) (code + 1) 26U)
+            c.free(body)
+            if: ok = 0 || c.strcmp(@(Codes\old[0]) @(Codes\current[0])) = 0
+                return: 0
+            key :@c.cJSON c.cJSON_CreateString("Escape")
+            absent :@c.cJSON c.cJSON_CreateString(@(Codes\current[0]))
+            ok := Editor.step\run(key expected absent)
+            c.cJSON_Delete(key)
+            c.cJSON_Delete(absent)
+            return: ok

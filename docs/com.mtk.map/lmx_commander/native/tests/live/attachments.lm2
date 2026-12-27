@@ -1,0 +1,72 @@
+include: "<glob.h>"
+include: "<stdint.h>"
+
+# The two uncompressed colours observed by the SDL surface check. A complete
+# 1024 x 342 BMP crosses the one MiB boundary of the image transfer.
+EditorFiles:
+    fixture:
+        return: int
+        bitmap:
+            bytes :@char (cast: (@char) c.calloc(1050678U 1U))
+            if: bytes = 0
+                return: 0
+            c.memcpy(bytes "BM\066\010\020\000\000\000\000\000\066\000\000\000\050\000\000\000\000\004\000\000\126\001\000\000\001\000\030\000\000\000\000\000\000\010\020\000" 38U)
+            i :size_t 54U
+            while: i < 1050678U
+                if: ((i - 54U) % 3072U) < 1536U
+                    c.memcpy((bytes + i) "\005\000\377" 3U)
+                else:
+                    c.memcpy((bytes + i) "\062\346\014" 3U)
+                i += 3U
+            ok :int check.file\write("Left/photo.bmp" bytes 1050678U)
+            c.free(bytes)
+            return: ok
+        start:
+            if: c.strcmp(c.getenv("CHECK_CASE") "files") != 0
+                return: Panels.file\put("Left/start.txt" "")
+            quotes :[18000]char
+            c.memset(@quotes[0] 34 18000U)
+            return: Panels.file\put("Left/empty.txt" "") && check.file\write("Left/bad.txt" "file\000tail" 9U) && check.file\write("Left/quotes.txt" @quotes[0] 18000U)
+        clean:
+            matches :c.glob_t sys.c\zero(c.glob_t)
+            rc :int c.glob("Left/.lmx-part-*" 0 0 @matches)
+            c.globfree(@matches)
+            return: rc = c.GLOB_NOMATCH
+    quotes:
+        reply :@c.cJSON
+        return: int
+        verify:
+            cells :@c.cJSON MixSession.field\get(reply "cells")
+            text :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(cells 0))
+            if: text = 0 || c.strlen(text) != c.strspn(text "\"")
+                return: 0
+            if: c.cJSON_IsTrue(MixSession.field\get(reply "large"))
+                n :@c.cJSON MixSession.field\get(reply "bytes")
+                first :@c.cJSON MixSession.field\get(reply "beginByte")
+                last :@c.cJSON MixSession.field\get(reply "endByte")
+                return: n != 0 && first != 0 && last != 0 && n\valueint = 18000 && first\valueint = 0 && last\valueint > 0 && last\valueint <= 18000 && last\valueint = (cast: (int) c.strlen(text))
+            return: c.cJSON_GetArraySize(cells) = 1 && c.strlen(text) = 18000U
+    action:
+        op :@char
+        name :@char
+        text :@char
+        return: int
+        run:
+            if: c.strcmp(op "@bitmap") = 0
+                return: fixture\bitmap()
+            if: c.strcmp(op "@clean") = 0
+                return: fixture\clean()
+            path :[128]char
+            if: name = 0 || name[0] = 46 || c.strchr(name 47) != 0 || c.snprintf(@path[0] 128U "Left/%s" name) >= 128
+                return: 0
+            if: c.strcmp(op "@unlink") = 0
+                return: c.unlink(@path[0]) = 0
+            if: text = 0
+                return: 0
+            if: c.strcmp(op "@put") = 0
+                return: Panels.file\put(@path[0] text)
+            if: c.strcmp(text "@quotes") = 0
+                quotes :[18000]char
+                c.memset(@quotes[0] 34 18000U)
+                return: check.file\same(@path[0] @quotes[0] 18000U)
+            return: Panels.file\same(@path[0] text)

@@ -1,0 +1,2 @@
+big_literal	big_literal.lm2	BigLiteral\run	0	packages: number; a whole number past 2^64 is a bigint
+big_literal_interpreted	big_literal_interpreted.lm2	-	0	packages: number; the same interpreted

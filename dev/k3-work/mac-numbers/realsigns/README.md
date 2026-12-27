@@ -7,3 +7,4 @@
 - `**` of a real takes a whole exponent (the product of n factors, `number.power`); a floating exponent stays refused, as `decimal ** fraction`.
 - Still refused after this: a number past 2^64 without a TYPE; `decimal ** fraction`; context methods of `real` and `decimal` (B07). The old names `Decimal\`, `Real\` in the promise programs P14 are gone since 211; the value checks are the two rows.
 - Rows: `real_decimal_signs`, `real_decimal_signs_interpreted` (`packages: number`). On the Mac over 225: generations 2 and 3 equal, both pass.
+- `programs/interpreter_decimal_refused.lm2` asked for a refusal of `d % 2`; `apply.py` changes that case to `d & 1`, which a decimal never takes. 81 rows about numbers pass with that change.

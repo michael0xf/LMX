@@ -224,6 +224,12 @@ edit(K / "interpreter_numbers.lm2", [(
                         return: 1
                     reals :[]@char''', 1)])
 
+# the program that asked for a refusal of `%` on a decimal asks it of `&`, which a decimal never takes
+edit(tree / "lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2", [(
+    '''            d := d % 2
+''', '''            d := d & 1
+''', 1)])
+
 if (here / "ACCEPTANCE-ROWS.tsv").exists():
     shutil.copytree(here / "tests", tree / "lmx-dev/kernel-3/tests", dirs_exist_ok=True)
     table = tree / "tools/lmx_dev/acceptance_cases.tsv"

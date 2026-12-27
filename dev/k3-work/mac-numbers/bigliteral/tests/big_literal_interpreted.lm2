@@ -1,0 +1,37 @@
+Out:
+    done :int 0
+    r :int 99
+Ask:
+    sel :int
+    take:
+        Out\r := Check\run()
+        Out\done := 1
+Check:
+    return: int
+    run:
+        if: 123456789012345678901234567890 % 1000 != 890
+            return: 1
+        n := 123456789012345678901234567890
+        if: n % 1000 != 890
+            return: 2
+        if: n - 123456789012345678901234567889 != 1
+            return: 3
+        if: 18446744073709551616 - 18446744073709551615 != 1
+            return: 4
+        if: 0xFFFFFFFFFFFFFFFFFF % 2 != 1
+            return: 5
+        return: 0
+Main:
+    turns :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Main\turns := Main\turns + 1
+        if: Main\turns = 1
+            post:
+                ask:
+                    me\Ask\take(1)
+        if: Main\turns < 400 && Out\done = 0
+            sys.endturn()
+        return: (cast: (int) (Out\done != 1 || Out\r != 0))
+Main\go()

@@ -15,6 +15,10 @@ tar -x -f "$TAR" -C "$T" || exit 2
 # found exactly once in the release's files (opus: no whole files). APPLY=1 applies them; a control runs with APPLY unset (the kernel of the tar as it is).
 # PATCHED and the later arguments are no longer copied over the kernel: they are ignored.
 if [ "${APPLY:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_exit.py" "$T" || exit 2; fi
+# the conditional at the root (TERN=1, on top of APPLY=1): its own script over the tree that apply_root_exit.py has laid (opus: a separate share)
+if [ "${TERN:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_ternary.py" "$T" || exit 2; fi
+# every case of the table of scripts (the names of scripts.tsv) plus the conditional and interpreter rows of the base
+NAMES="cond_untaken_taken cond_untaken_other interpreter_check $(tr -d '\r' < "$ROOTS/scripts.tsv" | tail -n +2 | cut -f1 | tr '\n' ' ')"
 cp "$ROWS/untaken-taken.lm2" "$T/lmx-dev/kernel-3/tests/cond_untaken_taken.lm2" || exit 2
 cp "$ROWS/untaken-other.lm2" "$T/lmx-dev/kernel-3/tests/cond_untaken_other.lm2" || exit 2
 cp "$ROWS/common-name-0.lm2" "$T/lmx-dev/kernel-3/tests/cond_common_0.lm2" || exit 2
@@ -24,4 +28,4 @@ if grep -q cond_untaken_taken "$T/tools/lmx_dev/acceptance_cases.tsv"; then echo
 python3 -B "$ROOTS/make_rows.py" "$T" || exit 2
 echo "candidate interpreter sha256: $(sha256sum "$T/lmx-dev/kernel-3/kernel/interpreter.lm2" | cut -c1-64)"
 rm -rf /tmp/k3-coder-fast-$NAME
-LMX_CASE_WAY=short bash "$T/tools/lmx_dev/fast_check_wsl.sh" "$NAME" "$T" - cond_untaken_taken cond_untaken_other interpreter_check r_if_c r_after_c r_if_body r_if_sum_body r_two_three r_assign_last root_call_control root_cond_stmt root_cfile probe_local_cfile form_sum form_name form_paren form_double form_text form_tern form_decl form_while probe_decl_double call_double
+LMX_CASE_WAY=short bash "$T/tools/lmx_dev/fast_check_wsl.sh" "$NAME" "$T" - $NAMES

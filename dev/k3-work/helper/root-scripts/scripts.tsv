@@ -19,3 +19,8 @@ form_decl	form_decl.lm2	-	0	value:0	a declaration as the last root line gives no
 form_while	form_while.lm2	-	0	value:0	a loop as the last root line gives none: 0
 probe_decl_double	probe_decl_double.lm2	-	refused:11	-	probe: the declaration n :int d with d :double 2.5 is refused by the table (no route from double to int); the root row of form_double answers the same (opus, 27 December)
 call_double	call_double.lm2	-	0	value:0	a call giving a double as the last root line: no route to int (the same question as the declaration, opus 27 December): exit 0
+form_incr_post	form_incr_post.lm2	-	7	value:7	x++ as the last root line gives the prior value (book 17.1 and the table of the updates, :2472): x = 7 gives 7
+form_incr_pre	form_incr_pre.lm2	-	8	value:8	++x as the last root line gives the new stored value: x = 7 gives 8
+form_addassign	form_addassign.lm2	-	0	value:0	x += 1 as the last root line has the value behavior of a := a + b (LMX_semantics :2481): an assignment gives none, exit 0
+form_tern_fail	form_tern_fail.lm2	-	refused:11	-	a ternary as the last root line whose branch calls a method with a declared failure (throws: Stop) that the root does not catch: refused by words (a caller provides catch or declares outward throws, else the call is rejected; LMX_semantics, recoverable failure)
+form_fail_plain	form_fail_plain.lm2	-	refused:11	-	the control of form_tern_fail: the same uncaught declared failure as the plain last root line: refused by words

@@ -9,25 +9,41 @@ whose value nobody took. An assignment, a declaration, a condition (`if:`), a lo
   227 release) by three steps, each looking for its anchors exactly once (a step that does not find them stops the run, and nothing is written):
   `p1d_patch.py` (the mark of the root's own statement, and its field in layout.lm2), `p1g_interp.py` (the parenthesized call, the clear that keeps the
   value of an expression, the answer of an expression that is no call), `p1h_walk.py` (the translator's `return:` for the root's last expression, and the
-  route into int asked as a declaration asks it).
-- `root-job.sh TAR` — the check of the rows: TAR is a complete tree (lmx-dev with libraries, tools, third_party, seed, src); with `APPLY=1` the candidate is
-  applied by apply_root_exit.py; with APPLY unset it is the control (the kernel of the tar as it is).
-- `scripts.tsv` — one line per script: the expected exit (`exit`), the interpreter value (`interp`: `value:N`, or `-` for no interpreter row).
+  route into int asked as a declaration asks it). Shared on main as 2ba786cfd.
+- `apply_root_ternary.py TREE` — the conditional at the root, on a tree where apply_root_exit.py lies (two places, each found once): the conditional
+  `c ? a : b` is an unnamed frame of operation usage 4, so the flag set by name never reached it; the last root cell of usage 4 gets the flag, and the
+  statement writer sends a usage-4 frame through the expression writer (opus: a share of its own).
+- `root-job.sh TAR` — the check of the rows: TAR is a complete tree (lmx-dev with libraries, tools, third_party, seed, src). `APPLY=1` lays
+  apply_root_exit.py; `APPLY=1 TERN=1` also lays apply_root_ternary.py; with APPLY unset it is the control (the kernel of the tar as it is). The named
+  cases are every row of scripts.tsv plus the two conditional rows and interpreter_check.
+- `scripts.tsv` — one line per script: the expected exit (`exit`; `refused:11` for a refusal by words), the interpreter value (`interp`: `value:N`, or
+  `-` for no interpreter row).
 - `make_rows.py` — writes the scripts into the tree's tests and their rows into the acceptance table and the interpreter check.
 - The root scripts (`r_*`, `root_*`, `form_*`, `call_double`, `probe_decl_double`, `probe_local_cfile`).
 
-## State (27 December, evening)
+## State (27 December, 19:00)
 
-Compiled road (the translator, walk p1h4; before the identity of the TYPE was added, the same results):
-- `2 + 3` (5), `x` (7), `(Two\run())` (2), `call_double` (0), a declaration (0), a loop (0): PASS.
-- **The ternary `Sum\run(100) = 5050 ? Two\run() : Three\run()` (form_tern, root_cond_stmt): exit 0, 2 expected.** Still open. The translator writes the
-  conditional as a C statement without `return` (`chosen` is called from the form `framed` of state_slot_text_to_int, walk.lm2 around 31052 of the joined
-  copy) — the root's last expression does not reach the writer with the flag. A separate small share, when the rest is green (opus).
-- `2.5` and `"abc"` as a bare line of the root: refused in words, as the table of the refusal says (refused:11) — by opus's decision (no TYPE by the look
-  of a literal). `probe_decl_double` (`n :int d` with `d :double 2.5`): refused by the table (no route from double to int).
+Measured on the complete 227 tree (full-227-v3.tar: lmx-dev, tools, third_party from opus's clean tree; seed and src from 7098bae00). Both runs:
+GENERATIONS EQUAL, the prepare program built by the given tool.
 
-Interpreter road (interpreter p1g on the root candidate): not verified on the 227 release yet; the check of today ran on a tree of mine that mixed the
-release with files of an older joint tree, and that tree does not take the 227 kernel (product 2 exit 70). The control of the clean release runs now.
+| case | expected | control (2ba786cfd) | candidate (2ba786cfd + ternary) |
+| --- | --- | --- | --- |
+| form_tern | 2 | exit 0, FAIL | 2, PASS |
+| root_cond_stmt | 2 | exit 0, FAIL | 2, PASS |
+| form_tern_fail | refused:11 | PASS | PASS |
+| form_fail_plain | refused:11 | PASS | PASS |
+| form_incr_post (`x++`) | 7 | PASS | PASS |
+| form_addassign (`x += 1`) | 0 | PASS | PASS |
+| form_incr_pre (`++x`) | 8 | exit 0, FAIL | exit 0, FAIL |
+| interpreter_check | 0 | exit 1, FAIL | exit 1, FAIL |
 
-Open: the expression forms of `x++`, `++x` (the value: prior, new) and `+=` (no value) — not written; the length of a Structure through a path with a
-comment (item 7, p7e) — not verified.
+- Candidate: 26 of 28 PASS. The two reds are one owed item: `++x` (the prefix form, new stored value). The translator gives 0 for it, and the
+  interpreter gives 0 too ("another value: 0" in its run.out); interpreter_check fails on that one case only. The `x++` and `+=` cases pass in both.
+- The ternary red is gone with the second script; the control shows the same two rows red without it (exit 0 where 2 is expected).
+- The walk after the ternary: sha256 e9e8076e027261fc57902ccf0bb23ae1a409e8a44e562239ff75d4a3a0dc9b9f (the tree of the candidate run); interpreter
+  444e790c3ed3481a702a756eb9960cac3f9126a3fedb4fb4be0e2e870bcab22d; layout 1c3aeeea6ab35420a317d452b9e6db0476611c532ee8fbe0a8b8259b461a0196.
+- The two refusal rows of the table (`form_double`, `form_text`) and `probe_decl_double` stay refused by words, as opus decided.
+
+Not done: the book statements check (books-job.sh) stopped at row 197 of 711 on a preparation error (`no such file or no kernel folder` from
+prepare_case.sh); the 196 rows before it are written to its out.tsv. That is a fault of the books layout I packed, not a verdict on the translator.
+`(a) := 5` as a statement (opus: for 229). Item 7 (p7e) — not verified.

@@ -13,16 +13,26 @@ For kernel 227, over the parts of 226: index-entry, aim-callable, copy-path, fou
 
 ## Proof
 
-Generations equal, C 15df81435b1dff0a. The kernel before the part gives the same C by the new tool but for the signature line. No owner of the kernel has a doubtful call, 0 links; cost of translation 1.01 and 1.01. Rows: 251 of 252, those of Threads, turns, letters and lanes among them; the one is `entered_helper`, 12 now (`ACCEPTANCE-CHANGED.tsv`). Twelve programs right in the interpreter. On this last form, both slices: astra_mcp and the Commander hold no link and no function around a method, and no line of a program differs but the kernel's own; the interpreter on a program with no doubtful call, 20 000 calls: 28.82 and 28.75 thousand million instructions before, 28.94 and 28.90 after.
+The last form, over the kernel of 226 as it stood that morning (225 with index-entry, aim-callable, copy-path, found-arith, cast-found, then coder's `apply_rootowner.py`, `apply_threadfree.py`, `apply_ownwords.py` of f8d304669). To be repeated over the commit of 226 when it is out.
+
+- Generations 2 and 3 are equal, C 2c70f6a0d7821981. The kernel holds no link, so its own C is the C it had but for the head line.
+- 363 rows asked, 362 as before. The one that differs is `entered_helper`: a refusal before, 12 now (ACCEPTANCE-CHANGED.tsv).
+- The rows of ACCEPTANCE-ROWS.tsv are right on both roads; twenty twins by the interpreter.
+- The cost of a translation: 1.02 for astra_mcp, 1.01 for the Commander, in instructions; the limit is 1.25.
 
 ## Refused by words, not written
 
-- A method so called that can fail (`throws`), takes a place by `context:`, or stands under a `catch: interpreter`: `record_thrown`, compiled. The interpreter answers 40.
+- A method called back from outside its owner that takes a place by `context:`, or stands under a `catch: interpreter`.
 - A method so called that takes a place of another owner above the caller too.
+
+## Added since the first form
+
+- The function around a method, and the one around a guarded call, carry the whole header: the inputs, the places of the owners above, of the context and of a failure. Before, `record_both` gave C that does not build, and so did `guarded_place` in 225 without this part.
+- A method called back that can fail (`throws`) hands its failure and its values on: `record_thrown` 40, `record_failing` 52.
+- A local that bears the name of the owner's place stands apart from it in the interpreter: `record_local`, `record_local_single` 58, `local_alone` 3, `local_after` 43. It reads the bits `masks` of the table of needs as coder's part fills them.
 
 ## Known
 
-- Two programs of a local that bears the name of the place, `programs/record_local.lm2` and `record_local_single.lm2`, 58: compiled code is right on the first, the interpreter answers 8 on the single form in silence and refuses the other by B5. coder mends the cause (`apply_ownwords.py`, the scan of the places a method reads); they become rows when that is laid.
 - `entry_own_through` stands in `programs/` with a signature of its own name; the older text in `../entries/open` gives its Structure to `Calls\Host`, which 225 refuses for another reason.
 - An address of a method that itself needs a place of an owner, KEPT in a variable, is refused by words as in 225; handed to a call, it is right.
 - `record_turn` was asked of compiled code alone.

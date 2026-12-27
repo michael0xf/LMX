@@ -1,0 +1,12 @@
+# a thunk of snprintf and of getcwd in the C of a product: the platform's own cc must build it with the switches of lmx.build (opus, 27 December 2026)
+include: "<stdio.h>"
+include: "<unistd.h>"
+SwitchThunk:
+    import: @layout
+    return: int
+    run:
+        buf :[64]char
+        n :int c.snprintf(@buf[0] 64U "%d" 5)
+        c.getcwd(@buf[0] 64U)
+        return: n - 1
+end: SwitchThunk

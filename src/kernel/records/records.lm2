@@ -548,6 +548,33 @@ immutable:
                     c.exit(16)
                 return: value
         ---
+        # `type@(p)` of a program: follow the depth pointers of the chain, 0 (nil) on a null at any step; the TYPE of the end: by the system name where it is given, else the one
+        # the value at the end carries (an Array's header; a Structure is its own TYPE)
+        through_to_ref_lmx:
+            value :@
+            depth :size_t
+            word :@char
+            bytes :size_t
+            return: @KernelLmx
+            followed:
+                at :@ value
+                level :size_t 0U
+                while: level < depth
+                    if: at = 0
+                        return: 0
+                    level := level + 1U
+                    if: level < depth
+                        at := ((cast: (@@) at))[0]
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    return: 0
+                if: bytes != 0U
+                    return: Types\arena_bytes_description\get(arena word bytes)
+                described :@KernelLmx Records\value\type_of((cast: (@byte) at))
+                if: described = Types\arena_to_ref_lmx\structure(arena)
+                    return: (cast: (@KernelLmx) at)
+                return: described
+        ---
         item_owner_to_int:
             item :@KernelLmx
             owner :@KernelLmx

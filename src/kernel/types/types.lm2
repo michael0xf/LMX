@@ -316,8 +316,8 @@ immutable:
                     return: 1
                 if: system() != 0
                     return: 1
-                # `bigint` (opus, 24 December): its cell holds the reference to an immutable Array of uint32_t; the description takes the family of a pointer after it was linked with no target, so no
-                # search of the pointers by their target finds it
+                # `bigint` (opus, 24 December): its cell holds the reference to an immutable Array of uint32_t; the description takes the family of a pointer and the target of the limbs. A search of a
+                # ready TYPE by its structure passes it by, for it holds the class of its numbers (`numeric`) and a pointer made for such a search holds none (item_to_int matches)
                 uint32_slot :@@ Types\arena_spelled\slot(arena "uint32_t")
                 bigint_slot :@@ Types\arena_spelled\slot(arena "bigint")
                 if: uint32_slot = 0 || bigint_slot = 0
@@ -1826,6 +1826,9 @@ immutable:
                     if: fields\family != family || (fields\bytes)@ != bytes || (fields\alignment)@ != alignment || (fields\target)@ != target || (cast: (@KernelLmx) (fields\requirements)@) != requirements || (cast: (@KernelLmx) (fields\rank)@) != rank
                         return: 0
                     if: template != 0 || (fields\template)@ != 0
+                        return: 0
+                    # a row with a TYPE name of its own is no answer to a search by structure: `bigint` is a pointer by family and target and holds its numeric class
+                    if: family = arena_to_ref_lmx\pointer(arena) && (fields\numeric)@ != 0
                         return: 0
                     return: left_right\equal((cast: (@KernelLmx) (fields\axes)@) shape)
                 ---

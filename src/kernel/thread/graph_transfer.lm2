@@ -931,6 +931,19 @@ immutable:
                     if: kind = Printer\field\record || kind = Printer\field\string_mark
                         at := at + 1U
                         continue
+                    # of a declaration only the value reads: its head is a TYPE and its name is its own
+                    if: kind = Printer\field\declaration
+                        parts :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        if: parts != 0 && Records\value\type_of((cast: (@byte) parts)) = Types\arena_to_ref_lmx\structure(arena) && length(parts) >= 3U
+                            valued :@@ (cast: (@@) parts\storage) + (length(parts) - 1U)
+                            if: Printer\arena_place\field(arena valued) = Printer\field\atom
+                                if: Names\arena_slot\lookup(arena valued) != 0 && GraphTransfer\free_name\noted(arena Names\arena_slot\lookup(arena valued) stack stacked free found) != 0
+                                    return: 1
+                            else:
+                                if: GraphTransfer\free_scan\names(arena (cast: (@KernelLmx) valued@) stack stacked free found depth + 1U) != 0
+                                    return: 1
+                        at := at + 1U
+                        continue
                     if: label != 0 && (kind = Printer\field\atom || GraphTransfer\free_name\reading(arena label) != 0) && GraphTransfer\free_name\noted(arena label stack stacked free found) != 0
                         return: 1
                     child :@KernelLmx (cast: (@KernelLmx) (cells + at)@)

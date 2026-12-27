@@ -101,6 +101,10 @@ WalkCheck:
                 result := 5
             Memory\address\free(reference)
             Memory\address\free(owned)
+            row := 0U
+            while: row < stats[15]
+                Memory\address\free(forms[row])
+                row := row + 1U
             Memory\address\free(stats)
             Memory\address\free(forms)
             Memory\address\free(counts)
@@ -286,7 +290,12 @@ WalkCheck:
             if: row >= stats[15]
                 if: capacity <= stats[15]
                     return: 1
-                forms[row] := (cast: (@) form)
+                copy :@char (cast: (@char) Memory\count_size\allocate(size + 1U 1U))
+                if: copy = 0
+                    return: 1
+                Memory\destination_source_count\copy(copy form size)
+                copy[size] := 0
+                forms[row] := (cast: (@) copy)
                 counts[row] := 0U
                 stats[15] := stats[15] + 1U
             counts[row] := counts[row] + 1U

@@ -1,0 +1,46 @@
+# a decimal raised to a decimal that is no whole number literal (LMX_semantics :2466): the power of the library in decimal128. packages: number
+DecimalFraction:
+    return: int
+    run:
+        x :decimal 4
+        y :decimal 0
+        y := x ** 0.5
+        if: y != 2
+            return: 1
+        y := x ** 1.5
+        if: y != 8
+            return: 2
+        y := x ** -0.5
+        if: y != 0.5
+            return: 3
+        half :decimal 0.5
+        y := x ** half
+        if: y != 2
+            return: 4
+        two :decimal 2
+        y := two ** 0.5
+        # the square root of two to 34 digits: the library's power is within one unit of the last place
+        low :decimal 1.414213562373095048801688724209697
+        high :decimal 1.414213562373095048801688724209699
+        if: y < low || y > high
+            return: 5
+        y := 4
+        y **= 0.5
+        if: y != 2
+            return: 6
+        y := 16
+        y **= half
+        if: y != 4
+            return: 7
+        y := x ** 2.0
+        if: y != 16
+            return: 8
+        y := x ** 3 + two ** -1
+        if: y != 64.5
+            return: 9
+        # a negative number to a fraction is no number, as C's pow says: it equals nothing, itself included
+        minus :decimal -4
+        y := minus ** 0.5
+        if: y = y
+            return: 10
+        return: 0

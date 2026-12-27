@@ -1,0 +1,142 @@
+# with: sljit_emit.lm2;
+include: "<stddef.h>"
+
+SljitDecimal:
+    add:
+        left :decimal
+        right :decimal
+        return: decimal
+        run:
+            return: left + right
+    ---
+    scale:
+        value :decimal
+        times :int
+        return: decimal
+        run:
+            return: value * times
+    ---
+    less:
+        a :decimal
+        b :decimal
+        return: int
+        run:
+            if: a < b
+                return: 1
+            return: 0
+    ---
+    same:
+        a :decimal
+        b :decimal
+        return: int
+        run:
+            if: a = b
+                return: 1
+            return: 0
+    ---
+    local_copy:
+        return: int
+        run:
+            x :decimal 2.5
+            y :decimal x
+            x := y + 1.25
+            if: x != 3.75 || y != 2.5
+                return: 1
+            return: 0
+    ---
+    check:
+        return: int
+        run:
+            a :decimal 0.1
+            b :decimal 0.2
+            third :decimal 0.3
+            if: SljitDecimal\local_copy\run() != 0
+                return: 1
+            if: SljitDecimal\less\run(a b) != 1 || SljitDecimal\less\run(b a) != 0
+                return: 2
+            total :decimal SljitDecimal\add\run(a b)
+            if: total != third
+                return: 3
+            nested :decimal SljitDecimal\add\run(SljitDecimal\add\run(a b) third)
+            if: nested != 0.6
+                return: 4
+            scaled :decimal SljitDecimal\scale\run(third 2)
+            if: scaled != 0.6
+                return: 5
+            if: SljitDecimal\same\run(total third) != 1 || SljitDecimal\same\run(a b) != 0
+                return: 6
+            return: 0
+
+SljitTime:
+    import: @layout
+    # the unit's own root method: it calls the entry with every formal filled as the static start fills them
+    ShapeEntry:
+        thread :@
+        own :@
+        return: int
+    Entry :: @ShapeEntry
+    # a program that ends its turn (`sys.endturn()`) begins again at the first line of the root, and that is this method: the code and the graph made once are kept
+    kept_code :@ 0
+    kept_graph :@ 0
+    return: int
+    judged:
+        again :@Entry SljitTime\kept_code
+        answered :int again((cast: (@) Thread\ref_lmx\current()), SljitTime\kept_graph)
+        if: answered != 0
+            c.printf("SLJIT-OTHER %d\n" answered)
+            return: 7
+        c.printf("SLJIT-SAME\n")
+        return: 0
+    run:
+        if: SljitTime\kept_code != 0
+            return: SljitTime\judged()
+        c_answer :int SljitDecimal\check\run()
+        if: c_answer != 0
+            c.printf("C-OTHER %d\n" c_answer)
+            return: 8
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "include: \"<stddef.h>\"\nSljitDecimal:\n    add:\n        left :decimal\n        right :decimal\n        return: decimal\n        run:\n            return: left + right\n    ---\n    scale:\n        value :decimal\n        times :int\n        return: decimal\n        run:\n            return: value * times\n    ---\n    less:\n        a :decimal\n        b :decimal\n        return: int\n        run:\n            if: a < b\n                return: 1\n            return: 0\n    ---\n    same:\n        a :decimal\n        b :decimal\n        return: int\n        run:\n            if: a = b\n                return: 1\n            return: 0\n    ---\n    local_copy:\n        return: int\n        run:\n            x :decimal 2.5\n            y :decimal x\n            x := y + 1.25\n            if: x != 3.75 || y != 2.5\n                return: 1\n            return: 0\n    ---\n    check:\n        return: int\n        run:\n            a :decimal 0.1\n            b :decimal 0.2\n            third :decimal 0.3\n            if: SljitDecimal\\local_copy\\run() != 0\n                return: 1\n            if: SljitDecimal\\less\\run(a b) != 1 || SljitDecimal\\less\\run(b a) != 0\n                return: 2\n            total :decimal SljitDecimal\\add\\run(a b)\n            if: total != third\n                return: 3\n            nested :decimal SljitDecimal\\add\\run(SljitDecimal\\add\\run(a b) third)\n            if: nested != 0.6\n                return: 4\n            scaled :decimal SljitDecimal\\scale\\run(third 2)\n            if: scaled != 0.6\n                return: 5\n            if: SljitDecimal\\same\\run(total third) != 1 || SljitDecimal\\same\\run(a b) != 0\n                return: 6\n            return: 0\nSljitDecimal\\check\\run()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        before :long (cast: (long) c.clock())
+        made :@KernelLmx sys.translate(graph)
+        c.printf("SLJIT-TIME translated in %ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
+        c.fflush(c.stdout)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U
+            items :@@ (cast: (@@) answer\errors\storage)
+            refusal :@KernelLmx (cast: (@KernelLmx) items[0])
+            said :@SysDiagnosticFields (cast: (@SysDiagnosticFields) refusal\storage)
+            why :@char Tool\word\text(said\rule)
+            c.printf("SLJIT-REFUSED %s\n" why)
+            return: 4
+        if: answer\l1 = 0
+            return: 4
+        # CENSUS_L1=<file> in the environment: the text of the unit is written there
+        wanted_file :@char c.getenv("CENSUS_L1")
+        if: wanted_file != 0
+            text_file :@c.FILE c.fopen(wanted_file "wb")
+            if: text_file != 0
+                c.fwrite((cast: (@) (answer\l1)\storage) 1U length(answer\l1) text_file)
+                c.fclose(text_file)
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        fault :int 0
+        before := (cast: (long) c.clock())
+        code :@ SljitUnit\compile\made(lowered, "R0\\R0\\R0", @fault)
+        c.printf("SLJIT-TIME machine code in %ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
+        c.fflush(c.stdout)
+        if: code = 0 || fault != 0
+            c.printf("SLJIT-NOCODE %d\n" fault)
+            return: 6
+        SljitTime\kept_graph := (cast: (@) graph)
+        SljitTime\kept_code := code
+        before := (cast: (long) c.clock())
+        outcome :int SljitTime\judged()
+        c.printf("SLJIT-TIME ran in %ld ms\n" ((cast: (long) c.clock()) - before) / 1000L)
+        return: outcome

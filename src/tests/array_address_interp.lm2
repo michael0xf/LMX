@@ -1,0 +1,49 @@
+# array_address_interp.lm2 (coder, 27 December 2026): an Array named without @ is refused by words, interpreter road
+include: "<stddef.h>"
+include: "<string.h>"
+ArrayAddressInterp:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        words :@char
+        return: int
+        # 1 where the last method of the text gives the value, or is refused by the words
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: words = 0
+                right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+                if: right = 0 && rule != 0
+                    Platform\text\line(rule)
+                Memory\address\free(value)
+                return: right
+            Memory\address\free(value)
+            if: rule != 0
+                Platform\text\line(rule)
+            return: (cast: (int) (flow != Interpreter\flows\returned && rule != 0 && c.strcmp(rule words) = 0))
+    return: int
+    run:
+        if: ArrayAddressInterp\text_expected\gives("Get:\n    source :@\n    int: index\n    return: int\n    read:\n        return: 1\nP:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        return: Get\\read(a 1)\n", (cast: (ulonglong) 0) "an Array is no address: the address of the Array is written, @a") = 0
+            return: 1
+        if: ArrayAddressInterp\text_expected\gives("Get:\n    source :@[]int\n    int: index\n    return: int\n    read:\n        return: 1\nP:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        return: Get\\read(a 1)\n", (cast: (ulonglong) 0) "an Array is no address: the address of the Array is written, @a") = 0
+            return: 2
+        if: ArrayAddressInterp\text_expected\gives("P:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        p :@ a\n        return: 1\n", (cast: (ulonglong) 0) "an Array is no address: the address of the Array is written, @a") = 0
+            return: 3
+        if: ArrayAddressInterp\text_expected\gives("Get:\n    source :@[]int\n    int: index\n    return: int\n    read:\n        return: source[index]\nP:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        u :@[]int @a\n        later :@[]int\n        later := u\n        w :@[]int u\n        return: Get\\read(later 1) * 100 + Get\\read(w 2)\n", (cast: (ulonglong) 607) 0) = 0
+            return: 4
+        if: ArrayAddressInterp\text_expected\gives("P:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        b :[]int [1 1 1]\n        later :@[]int @b\n        later := a\n        a[0] := 9\n        return: later[0] * 10 + b[0]\n", (cast: (ulonglong) 55) 0) = 0
+            return: 5
+        return: 0

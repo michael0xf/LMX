@@ -443,6 +443,10 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_edited_to_int\twice()
         # the values of a failure that left the started method, for the caller that asks for them
         failed := failed + InterpreterCheck\text_thrown_to_int\values()
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        y :int 5\n        flag :int 1\n        value :int flag ? (x := 4) : (y := 9)\n        return: x * 100 + y * 10 + value" 454 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        y :int 5\n        flag :int 0\n        value :int flag ? (x := 4) : (y := 9)\n        return: x * 100 + y * 10 + value" 99 0 "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("n :int 3\n        flag :int 0\n        value :decimal flag ? 1.5 : n\n        return: (cast: (int) (value = 3))" 0 "a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet" "" 0 0)
+        failed := failed + InterpreterCheck\text_value_rule_to_int\one("n :int 3\n        flag :int 1\n        value :decimal flag ? 1.5 : n\n        return: (cast: (int) (value = 3))" 0 "a written number with a fraction is decimal, which the interpreter does not hold yet" "" 0 0)
         Platform\text_code\line("interpreter check: failed " failed)
         if: failed != 0
             return: 1

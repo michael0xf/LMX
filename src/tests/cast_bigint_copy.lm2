@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# `cast:` converts no `bigint`, `decimal` or `real` to a number or from one (they are no machine TYPE): refused, not a cast of the address
+BgRec:
+    n :bigint 37
+
+CastBigintCopy:
+    return: int
+    run:
+        p :@BgRec @BgRec
+        x :bigint p\n
+        return: (cast: (int) x)

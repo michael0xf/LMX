@@ -994,6 +994,43 @@ immutable:
                 return: 0
         ---
         # a new Array of the shape and elements of the source, in the arena of the current Thread: an Array input of an open extent takes the extent of the actual
+        # THE ARRAY BEHIND A BARE `@` where a position states `[]T`: the record is asked once an access; an Array of one axis whose element TYPE is spelled `element`, of `extent` elements where
+        # that is not 0, comes back; anything else stops by words that name the position
+        record_element_extent_place_to_ref_lmx:
+            record :@
+            element :@char
+            extent :size_t
+            place :@char
+            return: @KernelLmx
+            admitted:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                found :@char "no record"
+                spelled :@KernelLmx 0
+                count :size_t 0U
+                if: arena != 0 && record != 0 && Arena\arena_address\held_record(arena (cast: (@byte) record)) != 0
+                    from :@KernelLmx Records\value\type_of((cast: (@byte) record))
+                    found := "no Array"
+                    if: from != 0
+                        fields :@KernelTypeFields (cast: (@KernelTypeFields) from\storage)
+                        if: fields\family = Types\arena_to_ref_lmx\characters(arena) && fields\target != 0 && (fields\target)@ != 0 && fields\axes != 0 && (fields\axes)@ != 0
+                            found := "an Array of other axes"
+                            if: length((cast: (@KernelLmx) (fields\axes)@)) = 1U
+                                found := "an Array of another element TYPE"
+                                spelled := Types\arena_type_to_ref_lmx\system_name(arena (cast: (@KernelLmx) (fields\target)@))
+                                count := length((cast: (@KernelLmx) record))
+                                if: spelled != 0 && length(spelled) = Memory\text\measure(element) && Memory\left_right_count\compare((cast: (@char) spelled\storage) element length(spelled)) = 0
+                                    if: extent = 0U || count = extent
+                                        return: (cast: (@KernelLmx) record)
+                                    found := "an Array of another length"
+                c.fputs("lmx: `p@`: " c.stderr)
+                c.fputs(place c.stderr)
+                c.fputs(" takes an Array of " c.stderr)
+                c.fputs(element c.stderr)
+                c.fputs(", the record behind the pointer is " c.stderr)
+                c.fputs(found c.stderr)
+                Platform\text\abort("\n")
+                return: 0
+        ---
         source_to_ref_lmx:
             source :@KernelLmx
             return: @KernelLmx

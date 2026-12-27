@@ -163,6 +163,7 @@ immutable:
                 result\exponent := 0
                 result\magnitude := 0ULL
                 result\floating := 2
+                result\slot := 0
                 result\type := taken
                 result\floated := value
                 Memory\address\free(room)
@@ -225,6 +226,39 @@ immutable:
                 big :int Types\arena_type_to_int\bigint_cell(arena type)
                 actuals :[2]@
                 binary :int Types\arena_type_to_int\real_cell(arena type)
+                # a numeral of more digits than a machine value holds is taken from its TEXT, as the translator takes it, never through a double; the sign is the value's own
+                if: big = 0 && value\floating = 2 && value\slot != 0
+                    spelling :@KernelLmx Names\arena_slot\lookup(arena value\slot)
+                    if: spelling != 0 && length(spelling) != 0U
+                        bytes :@char (cast: (@char) spelling\storage)
+                        written_minus :int (cast: (int) (bytes[0] = '-'))
+                        minus :int (cast: (int) (value\floated < (cast: (ldouble) 0)))
+                        copied :@char (cast: (@char) Memory\count_size\allocate(length(spelling) + 2U 1U))
+                        if: copied = 0
+                            return: Interpreter\flows\memory
+                        at :size_t 0U
+                        skip :size_t 0U
+                        if: minus != 0 && written_minus = 0
+                            copied[0] := '-'
+                            at := 1U
+                        if: minus = 0 && written_minus != 0
+                            skip := 1U
+                        Memory\destination_source_count\copy(copied + at, bytes + skip, length(spelling) - skip)
+                        copied[at + length(spelling) - skip] := '\0'
+                        actuals[0] := (cast: (@) @copied)
+                        @char: from_text := "text_to_decimal"
+                        if: binary != 0
+                            from_text := "text_to_real"
+                        taken_made :@byte (cast: (@byte) Memory\count_size\allocate(1U Types\item\bytes(type)))
+                        if: taken_made = 0
+                            Memory\address\free(copied)
+                            return: Interpreter\flows\memory
+                        taking :int InterpreterNumbers\state_module_group_method\called(state module from_text "from" @actuals[0] (cast: (@) taken_made))
+                        Memory\address\free(copied)
+                        if: taking = Interpreter\flows\next
+                            taking := InterpreterNumbers\type_cell_value_to_int\held(type taken_made value)
+                        Memory\address\free(taken_made)
+                        return: taking
                 if: binary != 0 && (value\type != 0 || value\floating = 2)
                     return: InterpreterNumbers\state_rule_to_int\refuse(state "no row of the conversion table for these TYPEs: real")
                 # an integer of any machine TYPE goes into bigint exactly: by its digits, as a written number does
@@ -354,14 +388,16 @@ immutable:
                         method := "multiply"
                     if: Printer\arena_name_word\equals(arena word "/") != 0
                         method := "divide"
-                    if: big != 0 && Printer\arena_name_word\equals(arena word "%") != 0
+                    if: Printer\arena_name_word\equals(arena word "%") != 0
                         method := "remainder"
                     if: big != 0 && Printer\arena_name_word\equals(arena word "**") != 0
                         group := "left_int_to_bigint"
                         method := "power"
-                    if: big = 0 && binary = 0 && Printer\arena_name_word\equals(arena word "**") != 0
+                    if: big = 0 && Printer\arena_name_word\equals(arena word "**") != 0
                         module := "number\\power"
                         group := "case_decimal"
+                        if: binary != 0
+                            group := "case_real"
                         method := "by"
                     if: method = 0
                         group := "left_right_to_int"
@@ -382,6 +418,12 @@ immutable:
                     return: InterpreterNumbers\state_rule_to_int\refuse(state no_row)
                 flow :int InterpreterNumbers\state_type_value_to_int\placed(state type left)
                 powering :int (cast: (int) (Printer\arena_name_word\equals(arena word "**") != 0))
+                # a decimal raised to a decimal or to a fraction written there: the library's power, the right side taken to decimal as of any sign
+                if: powering != 0 && big = 0 && binary = 0 && right != 0 && (right\floating != 0 || (right\type != 0 && Types\arena_type_to_int\decimal_cell(arena right\type) != 0))
+                    module := "number\\decimal"
+                    group := "left_right_to_decimal"
+                    method := "power"
+                    powering := 0
                 exponent_int :int 0
                 if: flow = Interpreter\flows\next && right != 0 && powering = 0
                     flow := InterpreterNumbers\state_type_value_to_int\placed(state type right)
@@ -479,8 +521,8 @@ immutable:
                 if: roots\real_written != 0
                     written := written | 4
                 if: (written & 1) != 0
-                    pairs :[]@char ["left_right_to_decimal" "add" "left_right_to_decimal" "subtract" "left_right_to_decimal" "multiply" "left_right_to_decimal" "divide" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "int_to_decimal" "from" "text_to_decimal" "from" "value_to_decimal" "negate"]
-                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\decimal" (cast: (@@) @pairs[0]) 26U) != 0
+                    pairs :[]@char ["left_right_to_decimal" "add" "left_right_to_decimal" "subtract" "left_right_to_decimal" "multiply" "left_right_to_decimal" "divide" "left_right_to_decimal" "remainder" "left_right_to_decimal" "power" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "int_to_decimal" "from" "text_to_decimal" "from" "value_to_decimal" "negate" "quantize" "run" "round" "half_even" "round" "half_up" "round" "down" "round" "up" "round" "floor" "round" "ceiling"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\decimal" (cast: (@@) @pairs[0]) 44U) != 0
                         return: 1
                     # `**` of a decimal in the interpreter is the branch of number.power (no mark tells of the sign, so it comes with the TYPE)
                     raised :[]@char ["decimal" "by"]
@@ -491,8 +533,11 @@ immutable:
                     if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\bigint" (cast: (@@) @wholes[0]) 28U) != 0
                         return: 1
                 if: (written & 4) != 0
-                    reals :[]@char ["left_right_to_real" "add" "left_right_to_real" "subtract" "left_right_to_real" "multiply" "left_right_to_real" "divide" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "text_to_real" "from" "value_to_real" "negate"]
-                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\real" (cast: (@@) @reals[0]) 24U) != 0
+                    raised_real :[]@char ["real" "by"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\power\\case" (cast: (@@) @raised_real[0]) 2U) != 0
+                        return: 1
+                    reals :[]@char ["left_right_to_real" "add" "left_right_to_real" "subtract" "left_right_to_real" "multiply" "left_right_to_real" "divide" "left_right_to_real" "remainder" "left_right_to_int" "less" "left_right_to_int" "equal" "left_right_to_int" "not_equal" "left_right_to_int" "less_or_equal" "left_right_to_int" "greater" "left_right_to_int" "greater_or_equal" "text_to_real" "from" "value_to_real" "negate"]
+                    if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\real" (cast: (@@) @reals[0]) 26U) != 0
                         return: 1
                 if: raised != 0
                     branches :[]@char ["float" "by" "double" "by" "ldouble" "by"]

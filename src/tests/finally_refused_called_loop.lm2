@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# the loop is in a method that is called from the scope: refused until slice 4
+FinallyRefusedCalledLoop:
+    return: int
+    Calls:
+        return: int
+        inner:
+            i :int 0
+            while: i < 3
+                i := i + 1
+            return: i
+        middle:
+            return: FinallyRefusedCalledLoop\Calls\inner()
+    run:
+        x :int 0
+        finally:
+            x := 1
+        x := FinallyRefusedCalledLoop\Calls\middle()
+        return: x
+end: FinallyRefusedCalledLoop

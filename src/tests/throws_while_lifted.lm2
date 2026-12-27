@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+# A failing call in the condition of a `while:` (texts, forms/4-THROWS-CATCH.md; a refusal until 27 December 2026): computed at the head of the body on every
+# turn; three turns, then the throw is caught: 103
+ThrowsWhileState:
+    left :int 3
+
+ThrowsWhileLifted:
+    return: int
+    Source:
+        return: int
+        read:
+            throws: Unavailable
+            if: ThrowsWhileState\left = 0
+                throw: Unavailable()
+            return: ThrowsWhileState\left
+    run:
+        int: count := 0
+        ---
+            while: Source\read() > 0
+                count := count + 1
+                ThrowsWhileState\left := ThrowsWhileState\left - 1
+            catch:
+                Unavailable:
+                    count := count + 100
+        ---
+        return: count
+end: ThrowsWhileLifted

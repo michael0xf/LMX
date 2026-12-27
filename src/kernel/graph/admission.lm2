@@ -7,7 +7,7 @@ include: "<stddef.h>"
 # the value and the name, not how they were written.
 immutable:
     Admission:
-        import: @layout @numbers
+        import: @layout
         arena_type_literal_negate:
             arena :@KernelArena
             type :@KernelLmx

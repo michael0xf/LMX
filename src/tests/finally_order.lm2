@@ -1,0 +1,119 @@
+include: "<stddef.h>"
+
+# finally, slice 1 (opus, 27 December 2026; html LMX_semantics, 10.2): registration when reached, innermost scope first, each scope in reverse order, the
+# result kept before the actions, an exit of an action takes the place of that of the scope and the other actions still run; break and continue. 0 = all so
+FinallyOrder:
+    return: int
+    St:
+        trace :int 0
+        kept :int 0
+    Calls:
+        return: int
+        two:
+            finally:
+                FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 1
+            finally:
+                FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 2
+            FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 9
+            return: FinallyOrder\St\trace
+        nested:
+            finally:
+                FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 1
+            if: FinallyOrder\St\kept = 0
+                finally:
+                    FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 2
+                return: 7
+            return: 8
+        held:
+            finally:
+                FinallyOrder\St\kept := 7
+            return: FinallyOrder\St\kept
+        unreached:
+            if: FinallyOrder\St\trace >= 0
+                return: 3
+            finally:
+                FinallyOrder\St\trace := 0 - 1
+            return: 4
+        replaced:
+            finally:
+                FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 1
+            finally:
+                return: 2
+            return: 1
+        element:
+            a :[1]int [5]
+            finally:
+                a[0] := 7
+            return: a[0]
+        branches:
+            if: FinallyOrder\St\trace < 0
+                return: 0
+            else:
+                finally:
+                    FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 3
+                FinallyOrder\St\trace := 1
+            ---
+                finally:
+                    FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 4
+                FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 2
+            ---
+            return: FinallyOrder\St\trace
+    Quiet:
+        act:
+            finally:
+                FinallyOrder\St\trace := FinallyOrder\St\trace * 10 + 5
+            FinallyOrder\St\trace := 1
+    run:
+        int: x := 0, i := 0, n := 0, t := 0
+        ---
+            x := FinallyOrder\Calls\two()
+            if: x != 9 || FinallyOrder\St\trace != 921
+                return: 1
+            FinallyOrder\St\trace := 0
+            x := FinallyOrder\Calls\nested()
+            if: x != 7 || FinallyOrder\St\trace != 21
+                return: 2
+            x := FinallyOrder\Calls\held()
+            if: x != 0 || FinallyOrder\St\kept != 7
+                return: 3
+            FinallyOrder\St\trace := 0
+            x := FinallyOrder\Calls\unreached()
+            if: x != 3 || FinallyOrder\St\trace != 0
+                return: 4
+            x := FinallyOrder\Calls\replaced()
+            if: x != 2 || FinallyOrder\St\trace != 1
+                return: 5
+            x := FinallyOrder\Calls\element()
+            if: x != 5
+                return: 7
+            FinallyOrder\St\trace := 0
+            x := FinallyOrder\Calls\branches()
+            if: x != 1324
+                return: 8
+            FinallyOrder\Quiet\act()
+            if: FinallyOrder\St\trace != 15
+                return: 9
+            while: i < 4
+                i := i + 1
+                finally:
+                    n := n * 10 + i
+                if: i = 2
+                    continue
+                if: i = 3
+                    break
+                t := t + 1
+            if: i != 3 || n != 123 || t != 1
+                return: 6
+            int: j := 0, m := 0, again := 0
+            while: j < 2
+                j := j + 1
+                finally:
+                    m := m * 10 + j
+                if: j = 1 && again = 0
+                    again := 1
+                    redo
+            if: j != 2 || m != 12
+                return: 10
+        ---
+        return: 0
+end: FinallyOrder

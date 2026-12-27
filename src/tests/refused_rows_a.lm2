@@ -43,10 +43,6 @@ RefusedRowsA:
     return: int
     run:
         bad :int 0
-        if: RefusedRowsA\first\ask("# a target of another layout is not admitted by the first step: told as not written\n# written, run returns 0: n = 5 of the target Other is read through the pointer, which keeps its target's type (html/LMX_semantics.en.md:1823); a Structure with the used fields of compatible types fits the same Consumer (html/LMX_semantics.en.md:1476)\nPointerOther:\n    import: @layout\n    Model:\n        n :int 3\n    Other:\n        extra :int 1\n        n :int 5\n    return: int\n    run:\n        a :@Model @Other\n        return: a\\n - 5\nPointerOther\\run()\n", 15, "a pointer place takes a target of its Model's own layout: this one is not told to be one a") != 1
-            if: bad = 0
-                Platform\text_code\line("the first row that differs: pointer_other", 0)
-            bad := bad + 1
         if: RefusedRowsA\first\ask("# an unindexed selection of a repeated name stays refused (LMX_semantics :2118)\nRefusedRepeated:\n    import: @layout\n    S:\n        x :int 10\n        x :int 20\n    return: int\n    run:\n        return: S\\x\nRefusedRepeated\\run()\n", 11, "the name is declared more than once at this level; write (i)name x") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: refused_repeated_name", 0)

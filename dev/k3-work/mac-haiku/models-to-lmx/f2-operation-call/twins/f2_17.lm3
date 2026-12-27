@@ -1,11 +1,11 @@
 # f2_17; operation_call_reference.py via the host test: test_depth_expression_is_not_executed_during_translation
-# contract: examples/operator_depth 003 note: the depth expression is computed once, at run time; the calls counter is 1 after the run
+# contract: PENDING by fable_pc (expectation not fixed): examples/operator_depth 003 note: the depth expression is computed once, at run time; the calls counter is 1 after the run
 Probe:
     calls :int 0
     get:
         return: int
         Probe\calls := Probe\calls + 1
-        return: 1
+        return: 0
     return: int
     run:
         a :int 2

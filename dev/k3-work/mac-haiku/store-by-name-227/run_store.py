@@ -116,6 +116,8 @@ def road_b(name):
 
 
 def verdict(exp, kind, value, road):
+    if kind == 'not run':
+        return 'not run'
     if exp == 'refusal/record':
         exp = 'refusal' if road == 'T' else 'record'
     if exp == 'record':
@@ -142,8 +144,12 @@ def verdict(exp, kind, value, road):
 names = sys.argv[4].split(',') if len(sys.argv) > 4 else sorted(EXP)
 print('\t'.join(['program', 'expected', 'translator kind', 'translator value', 'interpreter kind',
                  'interpreter value', 'verdict translator', 'verdict interpreter']))
+SKIP_A = {n for n in os.environ.get('MT_SKIP_COMPILED', '').split(',') if n}
 for name in names:
-    ak, av = road_a(name)
+    if name in SKIP_A:
+        ak, av = 'not run', 'compiled road not run: out of range by the book, LMX_semantics.en.md:3574'
+    else:
+        ak, av = road_a(name)
     bk, bv = road_b(name)
     print('\t'.join([name, str(EXP[name]), ak, av, bk, bv, verdict(EXP[name], ak, av, 'T'),
                      verdict(EXP[name], bk, bv, 'I')]), flush=True)

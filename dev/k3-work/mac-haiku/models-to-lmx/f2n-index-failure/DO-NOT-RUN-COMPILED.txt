@@ -1,0 +1,10 @@
+DO NOT RUN THESE PROGRAMS ON THE COMPILED ROAD.
+
+The ten programs ix_*_var_* and ix_*_lit_* index past the end of a two-element Array (cells[i] or cells[5]).
+On the compiled road (native L2) the book adds no check: such a write goes past the Array (LMX_semantics.en.md:3574,
+"Checks and the C boundary"). A compiled run of them was made once, before this rule, on 27 December 2026 (15:26 and 15:38),
+and is not to be repeated.
+
+Run them on the interpreter road only, with run_store.py and MT_SKIP_COMPILED naming every program of this folder:
+  MT_SKIP_COMPILED=<all ix_ names, comma-separated> MT_FOLDER=dev/k3-work/mac-haiku/models-to-lmx/f2n-index-failure python3 -B ...
+The interpreter checks the index: with catch: interpreter: it returns 99, without a catcher it refuses in words.

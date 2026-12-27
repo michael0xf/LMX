@@ -1,0 +1,7 @@
+# f1p_10_written_branch; file 1 case f1_10 with a branch that is written: 1 ? 42 : (5 + 6) is 42 (example 005 with the
+# depth form replaced by a written sum, to see whether the refusal comes only from the unwritten .(...)+)
+Probe:
+    chosen :int (1 ? 42 : (5 + 6))
+    return: int
+    run:
+        return: chosen

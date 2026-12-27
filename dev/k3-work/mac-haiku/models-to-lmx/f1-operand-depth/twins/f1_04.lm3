@@ -1,5 +1,5 @@
 # f1_04; operand_depth_reference_test.py: test_ready_zero_one_and_large_values_are_numbers (depth 2)
-# contract: README.md: depth 2 selects the numbers; scalar 1 .(2)+ 2 is 3
+# contract: PENDING by fable_pc (expectation not fixed): OPERATOR_DEPTH.ru.md:77: a positive d requires d<=K, and d>K is an error, not clipping; the operands are scalars (K=0), so 1 .(2)+ 2 is an error (reading to confirm)
 Probe:
     return: int
     run:

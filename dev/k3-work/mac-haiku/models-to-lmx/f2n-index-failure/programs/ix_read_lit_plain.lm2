@@ -1,0 +1,14 @@
+# ix_read_lit_plain; book LMX_semantics.en.md:2137 (an index out of range fails with the implicit interpreter failure, in
+# L3, the L2 interpreter and compiled L2); form read, index lit (the number 5),
+# with no catcher
+include: "<stddef.h>"
+
+IxReadLitPlain:
+    import: @layout
+    return: int
+    run:
+        cells :[2]int [3 11]
+        i :int 5
+        value :int cells[5]
+        return: value
+end: IxReadLitPlain

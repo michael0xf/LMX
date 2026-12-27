@@ -1,5 +1,5 @@
 # f2_11; operation_call_reference.py via the host test: test_attached_depth_does_not_become_a_dot_name
-# contract: OPERATION_FORMS.md:274 (no depth is extracted from an identifier); scalar: ++x with depth 3 stores 8 and returns 8
+# contract: PENDING by fable_pc (expectation not fixed): OPERATOR_DEPTH.ru.md:77: d<=K; x is a scalar (K=0), so the positive depth 3 is an error (reading to confirm)
 Probe:
     return: int
     run:

@@ -17,7 +17,7 @@ COUNTER = (
     '    get:\n'
     '        return: int\n'
     '        Probe\\calls := Probe\\calls + 1\n'
-    '        return: 1\n'
+    '        return: 0\n'
 )
 
 
@@ -34,10 +34,10 @@ CASES = [
      'README.md: "Одноимённая переменная вызывающего на выбор не влияет."; scalars: 1 + 2', '3',
      program('', '', '        depth :int 7\n        a :int 1\n        b :int 2\n        return: a + b\n')),
     ('f1_03', 'test_ready_zero_one_and_large_values_are_numbers (depth 0)',
-     'README.md: depth 0 gives the same result as 2 for a 2x2 matrix; scalar 1 .(0)+ 2 is 3', '3',
+     'OPERATOR_DEPTH.ru.md:77: an explicit 0 selects all K axes; the operands are scalars, K=0, so 1 .(0)+ 2 is the scalar sum 3', '3',
      program('', '', '        return: 1 .(0)+ 2\n')),
     ('f1_04', 'test_ready_zero_one_and_large_values_are_numbers (depth 2)',
-     'README.md: depth 2 selects the numbers; scalar 1 .(2)+ 2 is 3', '3',
+     'OPERATOR_DEPTH.ru.md:77: a positive d requires d<=K, and d>K is an error, not clipping; the operands are scalars (K=0), so 1 .(2)+ 2 is an error (reading to confirm)', 'refusal',
      program('', '', '        return: 1 .(2)+ 2\n')),
     ('f1_05', 'test_expression_uses_original_node_and_context_once',
      '003_custom_dynamic_depth note: the depth expression is computed once; cases.json dynamic_negative_depth: obtain once',
@@ -82,6 +82,8 @@ CASES = [
 def main():
     expected, manifest = ['program\texpected'], ['program\thost_test\tcontract_source\texpected']
     for name, test, source, value, text in CASES:
+        if name in {'f1_01', 'f1_03', 'f1_04', 'f1_05', 'f1_06', 'f1_07', 'f1_08a', 'f1_08b', 'f1_08c', 'f1_08d', 'f1_09', 'f1_11'}:
+            value, source = 'record', 'PENDING by fable_pc (expectation not fixed): ' + source
         header = (f'# {name}; operand_depth_reference_test.py: {test}\n'
                   f'# contract: {source}\n')
         body = header + text

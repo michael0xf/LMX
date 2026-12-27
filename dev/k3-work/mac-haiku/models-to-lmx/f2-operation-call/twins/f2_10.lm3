@@ -1,5 +1,5 @@
 # f2_10; operation_call_reference.py via the host test: test_invalid_depth_does_not_read_place
-# contract: examples/operator_depth cases.json negative_depth: a negative depth is a diagnostic, no write
+# contract: PENDING by fable_pc (expectation not fixed): examples/operator_depth cases.json negative_depth: a negative depth is a diagnostic, no write
 Probe:
     return: int
     run:

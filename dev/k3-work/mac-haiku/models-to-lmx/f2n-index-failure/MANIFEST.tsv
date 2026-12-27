@@ -1,0 +1,22 @@
+program	form	index	catch	contract	expected
+ix_read_var_catch	read	var	catch	LMX_semantics.en.md:2137	99
+ix_read_var_plain	read	var	plain	LMX_semantics.en.md:2137	refusal
+ix_read_lit_catch	read	lit	catch	LMX_semantics.en.md:2137	99
+ix_read_lit_plain	read	lit	plain	LMX_semantics.en.md:2137	refusal
+ix_write_var_catch	write	var	catch	LMX_semantics.en.md:2137	99
+ix_write_var_plain	write	var	plain	LMX_semantics.en.md:2137	refusal
+ix_write_lit_catch	write	lit	catch	LMX_semantics.en.md:2137	99
+ix_write_lit_plain	write	lit	plain	LMX_semantics.en.md:2137	refusal
+ix_compound_var_catch	compound	var	catch	LMX_semantics.en.md:2137	99
+ix_compound_var_plain	compound	var	plain	LMX_semantics.en.md:2137	refusal
+ix_compound_lit_catch	compound	lit	catch	LMX_semantics.en.md:2137	99
+ix_compound_lit_plain	compound	lit	plain	LMX_semantics.en.md:2137	refusal
+ix_incr_var_catch	incr	var	catch	LMX_semantics.en.md:2137	99
+ix_incr_var_plain	incr	var	plain	LMX_semantics.en.md:2137	refusal
+ix_incr_lit_catch	incr	lit	catch	LMX_semantics.en.md:2137	99
+ix_incr_lit_plain	incr	lit	plain	LMX_semantics.en.md:2137	refusal
+ix_addr_var_catch	addr	var	catch	LMX_semantics.en.md:2137	99
+ix_addr_var_plain	addr	var	plain	LMX_semantics.en.md:2137	refusal
+ix_addr_lit_catch	addr	lit	catch	LMX_semantics.en.md:2137	99
+ix_addr_lit_plain	addr	lit	plain	LMX_semantics.en.md:2137	refusal
+f1p_10_written_branch	-	-	-	examples/expression_slices 005, with the other branch written	42

@@ -1,5 +1,5 @@
 # f2_14; operation_call_reference.py via the host test: test_place_failure_has_no_read_or_write
-# contract: OPERATION_FORMS.md:181 (a place is resolved before any read): cells[5] is outside the array
+# contract: LMX_semantics.en.md:2137 (an index out of range fails with the implicit interpreter failure, in L3, the L2 interpreter and compiled L2); cells[5]++ is outside the array and no catcher takes it
 Probe:
     return: int
     run:

@@ -1,5 +1,5 @@
 # f1_08c; operand_depth_reference_test.py: test_invalid_value_has_no_implicit_conversion (empty)
-# contract: cases.json empty_depth: 1 .()+ 2; a missing expression is not the default depth
+# contract: PENDING by fable_pc (expectation not fixed): cases.json empty_depth: 1 .()+ 2; a missing expression is not the default depth
 Probe:
     return: int
     run:

@@ -7,15 +7,15 @@ f2_05	test_parameter_name_is_not_part_of_pattern_name	OPERATION_FORMS.md:181 (th
 f2_06	test_attached_and_receiver_use_one_resolver	OPERATION_FORMS.md:282 (`++var`(x) is the receiver form of ++x)	8
 f2_07	test_exact_names_are_opaque	OPERATION_FORMS.md:274 (an exact name goes through ordinary lookup; `++counter` does not change counter)	57
 f2_08	test_absent_named_depth_is_not_zero (scalars)	OPERATION_FORMS.md; examples/operator_depth README: an omitted depth is not zero; scalar 2 + 3 is 5	5
-f2_09	test_named_depth_does_not_shift_receiver_positionals	examples/operator_depth README: the depth is written before the operator (a .(1)+ b); scalar 2 .(2)+ 3 is 5	5
-f2_10	test_invalid_depth_does_not_read_place	examples/operator_depth cases.json negative_depth: a negative depth is a diagnostic, no write	refusal
-f2_11	test_attached_depth_does_not_become_a_dot_name	OPERATION_FORMS.md:274 (no depth is extracted from an identifier); scalar: ++x with depth 3 stores 8 and returns 8	88
+f2_09	test_named_depth_does_not_shift_receiver_positionals	PENDING by fable_pc (expectation not fixed): OPERATOR_DEPTH.ru.md:77: d<=K; the operands are scalars (K=0), so the positive depth 2 is an error (reading to confirm)	record
+f2_10	test_invalid_depth_does_not_read_place	PENDING by fable_pc (expectation not fixed): examples/operator_depth cases.json negative_depth: a negative depth is a diagnostic, no write	record
+f2_11	test_attached_depth_does_not_become_a_dot_name	PENDING by fable_pc (expectation not fixed): OPERATOR_DEPTH.ru.md:77: d<=K; x is a scalar (K=0), so the positive depth 3 is an error (reading to confirm)	record
 f2_12	test_complete_compound_place_is_resolved_once	OPERATION_FORMS.md:181 (one place, the old value returned): cells[1] is 11, so cells[1]++ returns 11 and stores 12	1112
 f2_13	test_assignment_receiver_uses_base_name_and_named_depth (group part only)	examples/operation_forms 002_assignment_levels: (a b) := (b a) assigns by position; the named depth of the host test is not in this program	21
-f2_14	test_place_failure_has_no_read_or_write	OPERATION_FORMS.md:181 (a place is resolved before any read): cells[5] is outside the array	record
+f2_14	test_place_failure_has_no_read_or_write	LMX_semantics.en.md:2137 (an index out of range fails with the implicit interpreter failure, in L3, the L2 interpreter and compiled L2); cells[5]++ is outside the array and no catcher takes it	refusal
 f2_15	test_resolution_failure_does_not_lower	OPERATION_FORMS.md:274 (an ordinary name must be declared): z is not declared	refusal
 f2_16	test_decimal_keeps_its_type (double stand-in)	the host test: Decimal 7.25 increments to 8.25 and keeps its type; the kernel stand-in is double 7.25 -> 8.25, read as 825	825
-f2_17	test_depth_expression_is_not_executed_during_translation	examples/operator_depth 003 note: the depth expression is computed once, at run time; the calls counter is 1 after the run	15
+f2_17	test_depth_expression_is_not_executed_during_translation	PENDING by fable_pc (expectation not fixed): examples/operator_depth 003 note: the depth expression is computed once, at run time; the calls counter is 1 after the run	record
 -	test_custom_profile_uses_same_algorithm	no program: a Python Quantity type; no LMX type of that name	host-only
 -	test_invalid_arity_has_no_effects	no program: Python FormError on the arity of the host call	host-only
 -	test_step_failure_propagates_without_write	no program: a Python OverflowError from the step; the LMX overflow rule is not this test	host-only

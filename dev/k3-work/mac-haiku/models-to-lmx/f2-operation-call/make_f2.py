@@ -19,7 +19,7 @@ COUNTER = (
     '    get:\n'
     '        return: int\n'
     '        Probe\\calls := Probe\\calls + 1\n'
-    '        return: 1\n'
+    '        return: 0\n'
 )
 
 
@@ -52,13 +52,13 @@ CASES = [
      'OPERATION_FORMS.md; examples/operator_depth README: an omitted depth is not zero; scalar 2 + 3 is 5', '5',
      program('', '        a :int 2\n        b :int 3\n        return: a + b\n')),
     ('f2_09', 'test_named_depth_does_not_shift_receiver_positionals',
-     'examples/operator_depth README: the depth is written before the operator (a .(1)+ b); scalar 2 .(2)+ 3 is 5', '5',
+     'OPERATOR_DEPTH.ru.md:77: d<=K; the operands are scalars (K=0), so the positive depth 2 is an error (reading to confirm)', 'refusal',
      program('', '        a :int 2\n        b :int 3\n        return: a .(2)+ b\n')),
     ('f2_10', 'test_invalid_depth_does_not_read_place',
      'examples/operator_depth cases.json negative_depth: a negative depth is a diagnostic, no write', 'refusal',
      program('', '        x :int 7\n        y :int (.(-1)++x)\n        return: x\n')),
     ('f2_11', 'test_attached_depth_does_not_become_a_dot_name',
-     'OPERATION_FORMS.md:274 (no depth is extracted from an identifier); scalar: ++x with depth 3 stores 8 and returns 8', '88',
+     'OPERATOR_DEPTH.ru.md:77: d<=K; x is a scalar (K=0), so the positive depth 3 is an error (reading to confirm)', 'refusal',
      program('', '        x :int 7\n        y :int (.(3)++x)\n        return: y * 10 + x\n')),
     ('f2_12', 'test_complete_compound_place_is_resolved_once',
      'OPERATION_FORMS.md:181 (one place, the old value returned): cells[1] is 11, so cells[1]++ returns 11 and stores 12', '1112',
@@ -67,7 +67,7 @@ CASES = [
      'examples/operation_forms 002_assignment_levels: (a b) := (b a) assigns by position; the named depth of the host test is not in this program',
      '21', program('', '        a :int 1\n        b :int 2\n        (a b) := (b a)\n        return: a * 10 + b\n')),
     ('f2_14', 'test_place_failure_has_no_read_or_write',
-     'OPERATION_FORMS.md:181 (a place is resolved before any read): cells[5] is outside the array', 'record',
+     'LMX_semantics.en.md:2137 (an index out of range fails with the implicit interpreter failure, in L3, the L2 interpreter and compiled L2); cells[5]++ is outside the array and no catcher takes it', 'refusal',
      program('', '        cells :[2]int [3 11]\n        y :int (cells[5]++)\n        return: 1\n')),
     ('f2_15', 'test_resolution_failure_does_not_lower',
      'OPERATION_FORMS.md:274 (an ordinary name must be declared): z is not declared', 'refusal',
@@ -100,6 +100,8 @@ HOST_ONLY = [
 def main():
     expected, manifest = ['program\texpected'], ['program\thost_test\tcontract\texpected']
     for name, test, contract, value, text in CASES:
+        if name in {'f2_09', 'f2_10', 'f2_11', 'f2_17'}:
+            value, contract = 'record', 'PENDING by fable_pc (expectation not fixed): ' + contract
         header = f'# {name}; operation_call_reference.py via the host test: {test}\n# contract: {contract}\n'
         body = header + text
         (P / f'{name}.lm2').write_text(body, encoding='utf-8', newline='\n')

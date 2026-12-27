@@ -1,5 +1,5 @@
 # f2_09; operation_call_reference.py via the host test: test_named_depth_does_not_shift_receiver_positionals
-# contract: examples/operator_depth README: the depth is written before the operator (a .(1)+ b); scalar 2 .(2)+ 3 is 5
+# contract: PENDING by fable_pc (expectation not fixed): OPERATOR_DEPTH.ru.md:77: d<=K; the operands are scalars (K=0), so the positive depth 2 is an error (reading to confirm)
 Probe:
     return: int
     run:

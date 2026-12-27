@@ -1,0 +1,16 @@
+# ix_compound_lit_catch; book LMX_semantics.en.md:2137 (an index out of range fails with the implicit interpreter failure, in
+# L3, the L2 interpreter and compiled L2); form compound, index lit (the number 5),
+# under a catch of interpreter (the handler returns 99)
+include: "<stddef.h>"
+
+IxCompoundLitCatch:
+    import: @layout
+    return: int
+    run:
+        cells :[2]int [3 11]
+        i :int 5
+        cells[5] += 1
+        catch:
+            interpreter:
+                return: 99
+        return: 1

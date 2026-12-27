@@ -1,5 +1,5 @@
 # f1_01; operand_depth_reference_test.py: test_custom_integer_is_not_given_standard_map_semantics_by_transport
-# contract: cases.json negative_depth: return: 1 .(-1)+ 2 is refused (standard Map profile of +)
+# contract: PENDING by fable_pc (expectation not fixed): cases.json negative_depth: return: 1 .(-1)+ 2 is refused (standard Map profile of +)
 Probe:
     return: int
     run:

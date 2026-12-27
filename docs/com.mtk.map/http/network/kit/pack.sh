@@ -5,7 +5,6 @@ set -eu
 [ "$#" = 2 ] || exit 2
 here=$(cd "$(dirname "$0")" && pwd -P)
 root=$(cd "$here/../../../../.." && pwd -P)
-v=$root/third_party/lmx_c99_compact/vendor
 out=$1
 src=$2
 cc=${CC:-tcc}
@@ -28,19 +27,18 @@ application "$src/pair" mix-pair pair
 application "$src/net/tree/product" lmx tree
 application "$src/net/client" lmx client
 application "$src/terminal" lmx_commander terminal
-mkdir "$tmp/licenses"
-for name in libsodium llhttp dyad cjson miniaudio miniz libvterm; do
-    cp "$v/$name/LICENSE" "$tmp/licenses/$name.txt"
-done
-cp "$v/decnumber/ICU-license.html" "$tmp/licenses/"
+if [ -n "${LMX_KIT_VERSION:-}" ]; then
+    application "$src/check" lmx check
+    sh "$here/finish.sh" "$tmp" "$src/net/client"
+    mv "$tmp"/* "$out/"
+    echo "Ready: $out/mix$suffix"
+    exit 0
+fi
 if [ -d "$src/window" ]; then
     application "$src/window" lmx_commander window
     sh "$here/runtime.sh" "$src/window" "$tmp/window"
-    cp "$v/sdl3/LICENSE.txt" "$tmp/licenses/SDL3.txt"
-    cp "$v/stb/LICENSE" "$tmp/licenses/stb.txt"
-    cp "$v/libwebp/COPYING" "$tmp/licenses/libwebp.txt"
-    cp "$v/libwebp/PATENTS" "$tmp/licenses/libwebp-PATENTS.txt"
 fi
+sh "$here/licenses.sh" "$tmp" "$TARGET"
 # Keep end-user links valid in an extracted, offline kit. Test instructions
 # and links to source modules stay in the repository.
 mkdir "$tmp/mcp"

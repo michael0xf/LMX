@@ -26,7 +26,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 sh "$network/pair/build.sh" "$tool" "$work/pair"
 if [ "$TARGET" = win ]; then
-    sh "$network/win/owners.sh" "$tool" "$work/net"
+    sh "$network/win/owners.sh" "$tool" "$work/net" tree
 else
     sh "$network/build.sh" "$tool" "$work/net" tree
     sh "$network/client.sh" "$tool" "$work/net/client"
@@ -36,5 +36,9 @@ if [ "$#" = 3 ]; then
     mkdir "$work/window"
     sh "$here/runtime.sh" "$3" "$work/window"
     NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
+fi
+if [ -n "${LMX_KIT_VERSION:-}" ]; then
+    [ "$#" = 2 ] || { echo 'Release kits use the terminal edition.' >&2; exit 2; }
+    sh "$here/selfcheck/build.sh" "$tool" "$work/check"
 fi
 sh "$here/pack.sh" "$2" "$work"

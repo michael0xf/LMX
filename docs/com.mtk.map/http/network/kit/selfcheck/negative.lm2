@@ -32,6 +32,15 @@ KitFailures:
             graph :@char "../Kit with spaces/terminal/lmx_commander.lmx"
             if: c.rename(client "../removed") != 0 || output\mentions("client/lmx") = 0 || c.rename("../removed" client) != 0
                 return: 1
+            if: c.getenv("CHECK_ATOMIC") != 0
+                # Stand in for an unavailable runtime only in this private test.
+                # No writes to /usr or the supplied installation.
+                stub :@c.FILE c.fopen("libatomic.so.1" "wb")
+                if: stub = 0 || c.fclose(stub) != 0 || c.setenv("LD_LIBRARY_PATH" "." 1) != 0
+                    return: 1
+                if: output\mentions("libatomic.so.1") = 0 || c.unlink("libatomic.so.1") != 0 || c.unsetenv("LD_LIBRARY_PATH") != 0
+                    return: 1
+                c.puts("PASS unavailable libatomic diagnosed before start")
             file :@c.FILE c.fopen(graph "r+b")
             if: file = 0
                 return: 1

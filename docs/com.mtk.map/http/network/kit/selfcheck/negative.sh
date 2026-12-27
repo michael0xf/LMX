@@ -15,4 +15,6 @@ sh lmx-dev/libraries/check/build.sh "$tool" "$work/driver" 'KitFailures.start\ru
 cp -R "$kit" "$work/Kit with spaces"
 mkdir "$work/empty"
 cd "$work/empty"
+unset CHECK_ATOMIC
+if [ "$(uname -s)" = Linux ]; then export CHECK_ATOMIC=1; fi
 CHECK_MIX="$work/Kit with spaces/mix" "$work/driver/product/lmx"

@@ -80,7 +80,7 @@ command:
         c.free(buf)
         # A byte block from process need not have a trailing NUL.
         if: used != 0U && c.memchr(out 0 used) != 0
-            c.fprintf(c.stderr "Expected text on stdout, got a zero byte.\n")
+            c.fprintf(c.stderr "%s" "Expected text on stdout, got a zero byte.\n")
             c.free(out)
             return: 0
         text :@char (cast: (@char) c.realloc(out used + 1U))
@@ -203,7 +203,7 @@ answer:
         else:
             c.fprintf(c.stderr "%s line %d expected %.500s\n" label line a)
         if: b = 0
-            c.fprintf(c.stderr "No complete JSON reply.\n")
+            c.fprintf(c.stderr "%s" "No complete JSON reply.\n")
         else:
             c.fprintf(c.stderr "Received %.500s\n" b)
         c.cJSON_free(a)

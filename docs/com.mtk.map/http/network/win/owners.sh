@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build Windows clients, the WWM owner, orders and stock together.
 set -eu
-[ "$#" = 2 ] || { echo 'usage: sh win/owners.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
+[ "$#" = 2 ] || { [ "$#" = 3 ] && [ "$3" = tree ]; } || { echo 'usage: sh win/owners.sh TOOL NEW_DIRECTORY [tree]' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 network=$here/..
 root=$(cd "$network/../../../.." && pwd)
@@ -15,11 +15,17 @@ case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*) compiler=${CC:-tcc} ;;
     *) compiler=${CC:-x86_64-win32-tcc} ;;
 esac
-BUILD_NETWORK_TEST=1 CC="$compiler" sh "$here/build.sh" "$tool" "$out/client"
-sh "$lib/service/generator/build.sh" "$tool" "$out/generator"
-generator=$out/generator/product/lmx
-if [ -f "$generator.exe" ]; then generator=$generator.exe; fi
-for kind in tree orders stock; do
+if [ "$#" = 3 ]; then
+    kinds=tree
+    BUILD_NETWORK_TEST=0 CC="$compiler" sh "$here/build.sh" "$tool" "$out/client"
+else
+    kinds="tree orders stock"
+    BUILD_NETWORK_TEST=1 CC="$compiler" sh "$here/build.sh" "$tool" "$out/client"
+    sh "$lib/service/generator/build.sh" "$tool" "$out/generator"
+    generator=$out/generator/product/lmx
+    if [ -f "$generator.exe" ]; then generator=$generator.exe; fi
+fi
+for kind in $kinds; do
     src=$out/model-$kind
     mkdir "$src"
     cp "$lib/wwm/"*.lm2 "$src/"

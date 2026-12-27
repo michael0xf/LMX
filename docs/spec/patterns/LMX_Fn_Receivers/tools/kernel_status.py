@@ -89,7 +89,8 @@ def has_definition(c_file, path):
     start = re.escape(json.dumps(f'lm_program__{group}\\')[1:-1])
     end = re.escape(json.dumps('\\' + method.strip('`'))[1:-1])
     return any(
-        f'/*@ definition {symbol}*/' in source
+        # the kernel ends the mark in three ways: `SYM*/`, `SYM graph*/`, `SYM free*/`
+        re.search(r'/\*@ definition ' + symbol + r'(?: \w+)?\*/', source)
         for symbol in re.findall(r'\{(\w+), \d+, "' + start + r'[^"\\]+' + end + '"', source)
     )
 

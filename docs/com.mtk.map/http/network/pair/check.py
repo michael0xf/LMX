@@ -1,10 +1,8 @@
-"""Two isolated foreground consoles and fresh, private test identities."""
+"""Windows consoles and DPAPI. Use pair/check.sh on Linux and macOS."""
 from contextlib import contextmanager
 import json
-import os
 from pathlib import Path
 import re
-import select
 import socket
 import subprocess as sp
 import sys
@@ -14,40 +12,11 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from test_keys import WINDOWS, client_exe, make_keys, system_env
 
-if WINDOWS:
-    from win_console import Console
-else:
-    import pty
+if not WINDOWS:
+    raise SystemExit('Use pair/check.sh TOOL MIX_PAIR [TREE CLIENT] on Linux or macOS')
+from win_console import Console
 
 IP = '127.0.0.1'
-
-
-class Screen:
-    def __init__(self, process, fd):
-        self.process = process
-        self.fd = fd
-        self.out = b''
-
-    def expect(self, pattern):
-        end = time.monotonic() + 15
-        while True:
-            match = re.search(pattern, self.out)
-            if match:
-                self.out = self.out[match.end():]
-                return match
-            assert select.select([self.fd], [], [], max(0, end-time.monotonic()))[0], pattern
-            try:
-                data = os.read(self.fd, 4096)
-            except OSError as error:
-                raise AssertionError((pattern, self.out)) from error
-            assert data, pattern
-            self.out += data
-
-    def answer(self, value):
-        os.write(self.fd, value+b'\n')
-
-    def exited(self, status):
-        assert self.process.wait(timeout=10) == status, (self.out, self.process.returncode)
 
 
 class WindowsScreen:
@@ -78,24 +47,8 @@ class WindowsScreen:
 
 @contextmanager
 def run(exe, *args):
-    if WINDOWS:
-        with Console([exe, *args]) as console:
-            yield WindowsScreen(console)
-        return
-    master, slave = pty.openpty()
-    try:
-        with sp.Popen([exe, *args], stdin=slave, stdout=slave, stderr=slave) as child:
-            try:
-                os.close(slave)
-                slave = -1
-                yield Screen(child, master)
-            finally:
-                if child.poll() is None:
-                    child.kill()
-    finally:
-        if slave >= 0:
-            os.close(slave)
-        os.close(master)
+    with Console([exe, *args]) as console:
+        yield WindowsScreen(console)
 
 
 def pair(exe, server, guest, slot='2', fail='', ip=IP):
@@ -160,14 +113,9 @@ def check(exe, base):
     expected = {p: p.read_bytes() for d in (a, b) for p in d.iterdir()}
     assert {p.name for p in a.iterdir()} == {'secret', 'public', '1.pub', '2.pub'}
     assert {p.name for p in b.iterdir()} == {'secret', 'public', '1.pub'}
-    if WINDOWS:
-        # DPAPI binds every blob to a slot name. Re-pairing reads the
-        # protected pins, then the live snapshot verifies their use.
-        assert all(32 < len(blob) <= 4096 for blob in expected.values())
-    else:
-        assert expected[a/'1.pub'] == expected[b/'1.pub'] == expected[a/'public']
-        assert expected[a/'2.pub'] == expected[b/'public']
-        assert all(p.stat().st_mode & 0o777 == 0o600 for p in expected)
+    # DPAPI binds every blob to a slot name. Re-pairing reads the
+    # protected pins, then the live snapshot verifies their use.
+    assert all(32 < len(blob) <= 4096 for blob in expected.values())
     pair(exe, a, b)
     pair(exe, a, c, fail='pin')
     pair(exe, a, b, slot='3', fail='duplicate')
@@ -193,7 +141,7 @@ def verify_tree(exe, a, b):
 
 if __name__ == '__main__':
     if not __debug__ or len(sys.argv) not in (2, 3):
-        raise SystemExit('usage: python3 -B pair/check.py MIX_PAIR [TREE_OWNER]')
+        raise SystemExit('usage: py -3 -B pair/check.py MIX_PAIR [TREE_OWNER]')
     with TemporaryDirectory() as scratch:
         tool = Path(sys.argv[1]).resolve()
         base = Path(scratch).resolve()

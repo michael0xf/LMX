@@ -1,0 +1,125 @@
+include: "<dirent.h>"
+include: "<check_pty.h>"
+include: "<sys/wait.h>"
+
+KitScreen:
+    panel:
+        slot :int
+        port :int
+        mode :@char
+        home :@char
+        return: int
+        open:
+            if: mode = 0 || home = 0 || TerminalSet.slot\select(slot) = 0 || Panels.folder\prepare(mode) = 0 || Panels.file\put("Left/start.txt" "") = 0
+                return: 0
+            profile :[4096]char
+            base :[4096]char
+            number :[12]char
+            root :@char c.getenv("CHECK_WORK")
+            if: c.snprintf(@profile[0] 4096U "LMX_KIT_HOME=%s" home) >= 4096 || c.snprintf(@base[0] 4096U "HOME=%s/%s" root mode) >= 4096
+                return: 0
+            c.snprintf(@number[0] 12U "%d" port)
+            nil :@char 0
+            env :[]@char [@profile[0] @base[0] "PATH=/usr/bin:/bin" "TERM=xterm-256color" "LMX_LEFT=Left" "LMX_RIGHT=Right" c.CHECK_LANG nil]
+            argv :[]@char [c.getenv("CHECK_PAIR") mode "127.0.0.1" @number[0] nil]
+            started :int PseudoTerminal.command\connect(argv[0] @argv[0] @env[0]) > 0
+            return: c.chdir(root) = 0 && started
+    # On Linux a kit may include a separate SDL distribution. Its launcher
+    # must use all three local libraries and remain alive with dummy video.
+    window:
+        port :int
+        home :@char
+        return: int
+        smoke:
+            system :c.CheckUname sys.c\zero(c.CheckUname)
+            folder :@char c.getenv("CHECK_WINDOW")
+            if: c.uname(@system) != 0
+                return: 0
+            if: c.strcmp(system\sysname "Linux") != 0 || c.access(folder c.F_OK) != 0
+                return: 1
+            root :@char c.getenv("CHECK_WORK")
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_KIT_HOME" home)
+            c.cJSON_AddStringToObject(env "HOME" root)
+            c.cJSON_AddStringToObject(env "PATH" "/usr/bin:/bin")
+            c.cJSON_AddStringToObject(env "LMX_LEFT" root)
+            c.cJSON_AddStringToObject(env "LMX_RIGHT" root)
+            c.cJSON_AddStringToObject(env "SDL_VIDEO_DRIVER" "dummy")
+            number :[12]char
+            c.snprintf(@number[0] 12U "%d" port)
+            nil :@char 0
+            args :[]@char [c.getenv("CHECK_PAIR") "window" "127.0.0.1" @number[0] nil]
+            started :int ProcessLive.command\open(5 args[0] @args[0] env)
+            c.cJSON_Delete(env)
+            if: started = 0
+                return: 0
+            pid :int ProcessLive\Slots\pid[5]
+            path :[64]char
+            c.snprintf(@path[0] 64U "/proc/%d/maps" pid)
+            i :int 0
+            while: i < 100
+                maps :@c.FILE c.fopen(@path[0] "r")
+                if: maps = 0
+                    return: 0
+                found :int 0
+                buf :[8192]char
+                while: c.fgets(@buf[0] 8192 maps) != 0
+                    line :@char c.strstr(@buf[0] folder)
+                    if: line != 0
+                        line := line + c.strlen(folder)
+                        if: c.strcmp(line "/libncfont.so\n") = 0
+                            found := found | 1
+                        if: c.strcmp(line "/libnc_image.so\n") = 0
+                            found := found | 2
+                        if: c.strcmp(line "/libSDL3.so.0\n") = 0
+                            found := found | 4
+                c.fclose(maps)
+                if: found = 7
+                    c.poll(0 0U 400)
+                    status :int 0
+                    return: c.waitpid(pid @status c.WNOHANG) = 0 && check.child\kill(5)
+                c.poll(0 0U 50)
+                i += 1
+            return: 0
+    extra:
+        action :@char
+        port :int
+        row :@c.cJSON
+        return: int
+        run:
+            a :@c.cJSON c.cJSON_GetArrayItem(row 1)
+            b :@c.cJSON c.cJSON_GetArrayItem(row 2)
+            d :@c.cJSON c.cJSON_GetArrayItem(row 3)
+            if: c.strcmp(action "panel") = 0
+                return: panel\open(a\valueint port c.cJSON_GetStringValue(b) c.cJSON_GetStringValue(d))
+            if: c.strcmp(action "close") = 0
+                return: TerminalSet.slot\select(a\valueint) && check.terminal\close() = 0
+            if: c.strcmp(action "key") = 0
+                if: TerminalSet.slot\select(a\valueint) = 0
+                    return: 0
+                key :@char c.cJSON_GetStringValue(b)
+                if: key != 0 && key[0] = 64
+                    return: EditorInvite.action\run(key d)
+                return: Editor.step\run(b d c.cJSON_GetArrayItem(row 4))
+            path :@char c.cJSON_GetStringValue(a)
+            if: path = 0
+                return: 0
+            if: c.strcmp(action "window") = 0
+                return: window\smoke(port path)
+            if: c.strcmp(action "missing") = 0
+                return: c.access(path c.F_OK) != 0 && c.errno = c.ENOENT
+            if: c.strcmp(action "empty") = 0
+                dir :@c.DIR c.opendir(path)
+                if: dir = 0
+                    return: 0
+                entry :@c.dirent c.readdir(dir)
+                while: entry != 0 && (c.strcmp(entry\d_name ".") = 0 || c.strcmp(entry\d_name "..") = 0)
+                    entry := c.readdir(dir)
+                c.closedir(dir)
+                return: entry = 0
+            data :@char c.cJSON_GetStringValue(b)
+            if: data = 0
+                return: 0
+            if: c.strcmp(action "write") = 0
+                return: Panels.file\put(path data)
+            return: c.strcmp(action "same") = 0 && Panels.file\same(path data)

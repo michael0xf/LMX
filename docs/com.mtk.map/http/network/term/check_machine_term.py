@@ -1,6 +1,5 @@
-"""A real PTY or ConPTY outlives one authenticated Commander client."""
+"""ConPTY on Windows. Use term/check_network.sh on Linux and macOS."""
 from pathlib import Path
-from shutil import which
 from tempfile import TemporaryDirectory
 import os
 import subprocess
@@ -12,14 +11,14 @@ from check_machine import network, panel, policy
 
 
 def test(exe, base, fixture=None):
-    if os.name == 'nt' and not fixture:
+    if os.name != 'nt' and not fixture:
+        raise SystemExit('Use term/check_network.sh TOOL TREE CLIENT terminal on Linux or macOS')
+    if not fixture:
         fixture = base / 'machine_echo.exe'
         source = Path(__file__).resolve().parents[3] / 'lmx_commander/native/tests/machine_echo.c'
         subprocess.run([os.environ.get('CC') or 'tcc', source, '-o', fixture],
                        check=True, timeout=60)
-    program = fixture or which('cat')
-    assert program
-    with network(exe, base, str(Path(program).resolve())) as (_, doc, config):
+    with network(exe, base, str(Path(fixture).resolve())) as (_, doc, config):
         with panel(exe, config) as ask:
             spec = dict(name='editor', rows=24, cols=80)
             policy(doc, 'see read write')
@@ -50,15 +49,11 @@ def test(exe, base, fixture=None):
                 assert reply['ok'] and not reply['gap'] and reply['offset'] == len(data), reply
                 data += bytes.fromhex(reply['data'])
                 assert len(data) == reply['next']
-                if (b'reply:still here' in data if fixture else data.count(b'still here') >= 2):
+                if b'reply:still here' in data:
                     break
                 assert reply['alive'], reply
                 time.sleep(.01)
-            if fixture:
-                assert data.count(b'reply:still here') == 1, (reply, data)
-            else:
-                # One echo from the terminal driver and one from cat.
-                assert data.count(b'still here') == 2, data
+            assert data.count(b'reply:still here') == 1, (reply, data)
             policy(doc, 'see')
             assert not ask('termPoll', offset=len(data), **active)['ok']
             policy(doc, 'launch')

@@ -188,7 +188,7 @@ done
 ```sh
 N=docs/com.mtk.map/http/network
 T="$KIT/tree/lmx"
-python3 -B "$N/kit/check_keyboard.py" "$KIT"
+sh "$N/kit/check.sh" "$TOOL" "$KIT" keyboard
 for seed in 35 84 117; do
     python3 -B "$N/check_collaboration_link.py" "$T" --seed "$seed" --steps 1000 || exit 1
 done

@@ -1,0 +1,166 @@
+include: "meeting.lm2"
+include: "mcp_probe.lm2"
+
+KitCheck:
+    import: @layout
+    State:
+        port :int 0
+        peers :@ 0
+    ---
+    field:
+        obj :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(obj key)
+    text:
+        obj :@c.cJSON
+        key :@char
+        return: @char
+        get:
+            return: c.cJSON_GetStringValue(field\get(obj key))
+    # Replace fixture names with the three distinct identities just paired.
+    names:
+        item :@c.cJSON
+        return: int
+        resolve:
+            label :@char text\get(item "subject")
+            if: label = 0
+                return: 1
+            peer :@char text\get((cast: (@c.cJSON) State\peers) label)
+            return: peer != 0 && c.cJSON_ReplaceItemInObjectCaseSensitive(item "subject" c.cJSON_CreateString(peer))
+        remember:
+            people :@c.cJSON field\get(item "people")
+            if: people = 0
+                return: 1
+            ids :@c.cJSON (cast: (@c.cJSON) State\peers)
+            person :@c.cJSON people\child
+            while: person != 0
+                contact :@char text\get(person "contact")
+                if: contact != 0
+                    name :@char text\get(person "name")
+                    if: name = 0 || c.strlen(name) != 32U || text\get(ids contact) != 0
+                        return: 0
+                    used :@c.cJSON ids\child
+                    while: used != 0
+                        if: c.strcmp(used\valuestring name) = 0
+                            return: 0
+                        used := used\next
+                    c.cJSON_AddStringToObject(ids contact name)
+                    c.cJSON_ReplaceItemInObjectCaseSensitive(person "name" c.cJSON_CreateString(contact))
+                person := person\next
+            return: c.cJSON_GetArraySize(ids) = 3
+    step:
+        row :@c.cJSON
+        line :int
+        return: int
+        run:
+            op :@c.cJSON c.cJSON_GetArrayItem(row 0)
+            a :@c.cJSON c.cJSON_GetArrayItem(row 1)
+            b :@c.cJSON c.cJSON_GetArrayItem(row 2)
+            d :@c.cJSON c.cJSON_GetArrayItem(row 3)
+            if: a = 0
+                return: 0
+            if: c.cJSON_IsNumber(op)
+                slot :int op\valueint
+                if: slot >= 3
+                    if: b = 0
+                        return: CheckMcp.notify\send(slot a)
+                    rpc :@c.cJSON check.dialog\json(slot a 60000)
+                    fields :@c.cJSON field\get(b "structuredContent")
+                    valid :int CheckMcp.rpc\verify(rpc b (fields != 0) line)
+                    if: valid && fields != 0
+                        valid := check.answer\same("agent" line fields field\get(field\get(rpc "result") "structuredContent"))
+                    c.cJSON_Delete(rpc)
+                    return: valid
+                if: names\resolve(a) = 0 || names\resolve(b) = 0
+                    return: 0
+                reply :@c.cJSON check.dialog\json(slot a 60000)
+                entry :@c.cJSON c.cJSON_GetArrayItem(field\get(b "entries") 0)
+                actual :@c.cJSON c.cJSON_GetArrayItem(field\get(reply "entries") 0)
+                ok :int MachineCheck.version\expand(entry actual) && names\remember(reply) && check.answer\same("panel" line b reply)
+                c.cJSON_Delete(reply)
+                return: ok
+            action :@char c.cJSON_GetStringValue(op)
+            if: action = 0
+                return: 0
+            if: c.strcmp(action "pair") = 0
+                return: c.cJSON_IsString(a) && c.cJSON_IsString(b) && c.cJSON_IsString(d) && Meeting.pair\run(a\valuestring b\valuestring 0 "" d\valuestring)
+            if: c.strcmp(action "client") = 0
+                number :[12]char
+                c.snprintf(@number[0] 12U "%d" State\port)
+                c.cJSON_AddStringToObject(b "LMX_TREE_PORT" @number[0])
+                exe :@char c.getenv("CHECK_CLIENT")
+                if: a\valueint < 3
+                    return: check.program\start(a\valueint exe b)
+                nil :@char 0
+                argv :[]@char [c.getenv("CHECK_PYTHON") "-I" "-B" c.getenv("CHECK_ADAPTER") exe nil]
+                return: ProcessLive.command\open(a\valueint argv[0] @argv[0] b)
+            if: c.strcmp(action "start") = 0
+                restart :[12]char
+                required :int 0
+                c.snprintf(@restart[0] 12U "%d" State\port)
+                args :[8]@char
+                args[0] := c.getenv("CHECK_PAIR")
+                i :int 0
+                if: c.cJSON_IsArray(a) = 0 || c.cJSON_GetArraySize(a) > 6
+                    return: 0
+                while: i < c.cJSON_GetArraySize(a)
+                    args[i + 1] := c.cJSON_GetStringValue(c.cJSON_GetArrayItem(a i))
+                    if: args[i + 1] = 0
+                        return: 0
+                    if: c.strcmp(args[i + 1] "@port") = 0
+                        required := State\port
+                        args[i + 1] := @restart[0]
+                    i += 1
+                args[i + 1] := 0
+                if: ProcessLive.command\open(0 args[0] @args[0] b) = 0
+                    return: 0
+                if: d != 0
+                    return: ProcessLive.completion\wait(0 d\valueint (d\valueint != 0))
+                State\port := check.child\port(0)
+                return: State\port > 0 && (required = 0 || required = State\port)
+            if: c.strcmp(action "stop") = 0
+                n :int a\valueint
+                first :int 1
+                if: c.cJSON_IsNumber(b)
+                    first := b\valueint
+                while: n >= first
+                    if: check.child\finish(n) = 0
+                        return: 0
+                    n -= 1
+                return: check.child\kill(0)
+            return: KitScreen.extra\run(action State\port row)
+    start:
+        return: int
+        suite:
+            root :@char c.getenv("CHECK_WORK")
+            if: c.chdir(root) != 0
+                return: 1
+            State\peers := c.cJSON_CreateObject()
+            header :@c.cJSON CheckLocal.table\read(root)
+            total :@c.cJSON field\get(header "steps")
+            if: c.cJSON_IsNumber(total) = 0 || total\valueint <= 0
+                return: 1
+            n :int total\valueint
+            c.cJSON_Delete(header)
+            i :int 0
+            while: i < n
+                row :@c.cJSON CheckLocal.table\read(root)
+                ok :int step\run(row i + 2)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Kit check failed at line %d\n" i + 2)
+                    return: 1
+                i += 1
+            if: c.fgetc(c.stdin) != c.EOF || c.ferror(c.stdin)
+                return: 1
+            c.printf("PASS %d kit steps\n" n)
+            return: 0
+        run:
+            rc :int start\suite()
+            Transcript.cleanup\stop(1)
+            Transcript.cleanup\stop(0)
+            check.children\stop()
+            c.cJSON_Delete((cast: (@c.cJSON) State\peers))
+            return: rc

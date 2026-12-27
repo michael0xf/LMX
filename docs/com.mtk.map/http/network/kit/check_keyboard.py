@@ -1,4 +1,4 @@
-"""Two real Commander terminals and two MCP servers on paired channels."""
+"""Windows kit test. Use kit/check.sh TOOL KIT keyboard on Linux and macOS."""
 from contextlib import ExitStack
 from pathlib import Path
 import subprocess
@@ -85,6 +85,6 @@ def check(folder, base, stack):
 
 if __name__ == '__main__':
     if not __debug__ or len(sys.argv) != 2:
-        raise SystemExit('usage: python3 -B kit/check_keyboard.py FOLDER')
+        raise SystemExit('usage: py -3 -B kit/check_keyboard.py FOLDER')
     with TemporaryDirectory() as scratch, ExitStack() as cleanup:
         check(Path(sys.argv[1]).resolve(), Path(scratch).resolve(), cleanup)

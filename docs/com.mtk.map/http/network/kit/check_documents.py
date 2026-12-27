@@ -1,4 +1,4 @@
-"""Exercise the shipped launchers, pairing, journal, panel and MCP stdio."""
+"""Windows kit test. Use kit/check.sh TOOL KIT documents on Linux and macOS."""
 from contextlib import contextmanager
 from pathlib import Path
 import json
@@ -9,10 +9,10 @@ from tempfile import TemporaryDirectory
 
 # Keep the two existing scripts named check.py independently runnable.
 kit = runpy.run_path(str(Path(__file__).with_name('check.py')))
-from test_keys import WINDOWS, line, system_env
+from test_keys import line, system_env
 
 IP = kit['IP']
-EXE = '.exe' if WINDOWS else ''
+EXE = '.exe'
 
 
 @contextmanager
@@ -136,6 +136,6 @@ def verify(folder, work):
 
 if __name__ == '__main__':
     if not __debug__ or len(sys.argv) != 2:
-        raise SystemExit('usage: python3 -B kit/check_documents.py FOLDER')
+        raise SystemExit('usage: py -3 -B kit/check_documents.py FOLDER')
     with TemporaryDirectory() as scratch:
         verify(Path(sys.argv[1]).resolve(), Path(scratch).resolve())

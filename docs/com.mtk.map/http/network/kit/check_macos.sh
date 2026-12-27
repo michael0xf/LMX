@@ -10,9 +10,8 @@ export TARGET=mac CC=${CC:-clang}
 sh "$here/build.sh" "$@"
 kit=$(cd "$2" && pwd -P)
 tree="$kit/tree/lmx"
-"$python" -B "$here/check_documents.py" "$kit"
-"$python" -B "$here/check_keyboard.py" "$kit"
-"$python" -B "$here/check.py" "$kit"
+tool=$(realpath "$1")
+(cd "$network/../../../.." && sh "$here/check.sh" "$tool" "$kit" documents keyboard files)
 if [ "$#" = 3 ]; then
     if [ "${MIX_SHOW_WINDOW:-0}" = 1 ]; then
         "$python" -B "$here/check_window.py" "$kit/window" --open
@@ -20,7 +19,10 @@ if [ "$#" = 3 ]; then
         "$python" -B "$here/check_window.py" "$kit/window"
     fi
 fi
-sh "$network/checks/run.sh" "$1" "$(mktemp -d)/check" "$tree" text documents images
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' INT HUP TERM
+(cd "$network/../../../.." && sh "$network/checks/run.sh" "$tool" "$work/check" "$tree" text documents images)
 if [ "${MIX_CHECK_SDK:-0}" = 1 ]; then
     "$python" -B "$network/mcp/check_sdk.py" "$tree"
 fi

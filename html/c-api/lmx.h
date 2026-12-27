@@ -1,4 +1,4 @@
-/* LMX embedding interface, ABI 1. Contract draft. See ../LMX_C_API.ru.md.
+/* LMX embedding interface, ABI 1.
  * C90 callers, native C calling convention. No dependency on Python headers.
  * Every non-null lmx_val result owns one reference, including lookups.
  * Release it exactly once. No value is represented by a null pointer.

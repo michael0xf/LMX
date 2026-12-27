@@ -1,4 +1,4 @@
-"""Python 3.11+. Run python example.py /absolute/path/liblmx.so against the proposed ABI."""
+"""Python 3.11+. Run python example.py /absolute/path/liblmx.so to increment the counter."""
 
 import ctypes as C
 import sys

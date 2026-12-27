@@ -4,7 +4,7 @@ A program needs to remember how many letters it has printed. One variable should
 
 You could ask Accounting to tell you in advance what they’ll want next Friday. Or you could put the counter in an LMX document from the start.
 
-This is a proposal for an API, the set of functions your application uses to work with a library. We’ll start with five calls. You’re welcome to open the [C header file](https://github.com/michael0xf/LMX/blob/main/docs/tasks/lmx_c_api/lmx.h) now, though you won’t need it just yet.
+The LMX API is the set of library functions you can use to work with a document from C or Python. The [C header file](c-api/lmx.h) lists them all. For our counter we’ll need just five.
 
 [Fields](#fields) · [Tables and CSV](#tables) · [Mix documents](#mix) · [Working with documents](#recipes) · [Calling a method](#methods) · [Networking and the loader](#loader) · [Optional functions](#optional) · [Library catalog](#catalog) · [Python](#python)
 
@@ -34,7 +34,7 @@ text = lmx_write(doc);
 if (!text) goto error;
 ```
 
-We get `count: 1`. The 9 in the first call is the number of bytes, including the newline. In the [complete C example](https://github.com/michael0xf/LMX/blob/main/docs/tasks/lmx_c_api/example.c), `sizeof` does the counting for us.
+We get `count: 1`. The 9 in the first call is the number of bytes, including the newline. In the [complete C example](c-api/example.c), `sizeof` does the counting for us.
 
 We can now answer another question, too. Was there a counter in the first place? If the field is missing, `lmx_get` returns a null pointer and `lmx_status(c)` returns `LMX_NOT_FOUND`. Zero, an empty string and an empty structure (`count:`) give three different results. In all three cases the field is there. [Telling a missing value from zero](operators/maybe.en.md) · [Looking up a name](reading/maps-hashes.en.md#reading-content).
 
@@ -196,7 +196,7 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-The experimental build of embedded LMX takes up [about 8 MB](https://github.com/michael0xf/LMX/blob/main/lmx-dev/review/astra/27-Dec-2026/commander-sizes.ru.md), including the kernel graph and the loader. What else you need to download depends on the job.
+Embedded LMX takes up about **8 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
 
 Even if you download every library in the LMX catalog, budget **50 MB at most** for the complete set. That includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
@@ -399,7 +399,7 @@ with lmx.Context() as c:
         print(doc.dumps())
 ```
 
-Here a scalar field reads like an ordinary Python number. The [ctypes version](https://github.com/michael0xf/LMX/blob/main/docs/tasks/lmx_c_api/example.py) shows how Python’s standard library passes addresses, numbers and string lengths to the LMX library. You can see everything the wrapper does on a single page.
+Here a scalar field reads like an ordinary Python number. The [ctypes version](c-api/example.py) shows how Python’s standard library passes addresses, numbers and string lengths to the LMX library. You can see everything the wrapper does on a single page.
 
 ### A C or LMX program calls Python
 

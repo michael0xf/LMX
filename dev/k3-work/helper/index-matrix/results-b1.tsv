@@ -1,0 +1,25 @@
+# prepare: program 06eb99af1bf9d6de (prepare program 06eb99af1bf9d6de kept (key 250f11ce26ebf1e3, built by the given tool); table 0 s)
+ix_bare_int6_beyond_last	FAIL exit 134, expected 0
+ix_bare_int6_beyond_length	FAIL exit 134, expected 0
+ix_bare_int6_beyond_minus1	FAIL exit 134, expected 0
+ix_bare_int6_beyond_zero	FAIL exit 139, expected 0
+ix_bare_int6_read_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ix_bare_int6_read_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ix_bare_int6_read_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ix_bare_int6_read_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ix_bare_int6_write_address_last	PASS
+ix_bare_int6_write_address_length	FAIL exit 134, expected 0
+ix_bare_int6_write_address_minus1	FAIL exit 134, expected 0
+ix_bare_int6_write_address_zero	PASS
+ix_bare_int6_write_double_last	TCC /tmp/k3-coder-ix/out/ix_bare_int6_write_double_last/product/lmx.c:165560: error: cannot convert 'long double' to 'void *'
+ix_bare_int6_write_double_length	TCC /tmp/k3-coder-ix/out/ix_bare_int6_write_double_length/product/lmx.c:165560: error: cannot convert 'long double' to 'void *'
+ix_bare_int6_write_double_minus1	TCC /tmp/k3-coder-ix/out/ix_bare_int6_write_double_minus1/product/lmx.c:165560: error: cannot convert 'long double' to 'void *'
+ix_bare_int6_write_double_zero	TCC /tmp/k3-coder-ix/out/ix_bare_int6_write_double_zero/product/lmx.c:165560: error: cannot convert 'long double' to 'void *'
+ix_bare_int6_write_int_last	PASS
+ix_bare_int6_write_int_length	FAIL exit 134, expected 0
+ix_bare_int6_write_int_minus1	FAIL exit 134, expected 0
+ix_bare_int6_write_int_zero	PASS
+ix_bare_int6_write_text_last	PASS
+ix_bare_int6_write_text_length	FAIL exit 134, expected 0
+ix_bare_int6_write_text_minus1	FAIL exit 134, expected 0
+ix_bare_int6_write_text_zero	PASS

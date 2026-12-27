@@ -1,0 +1,24 @@
+ix_bare_int6_read_zero	ix_bare_int6_read_zero.lm2	Probe\run	0	holder local, the bare void pointer; int6; read p[i]; index 0
+ix_bare_int6_read_last	ix_bare_int6_read_last.lm2	Probe\run	0	holder local, the bare void pointer; int6; read p[i]; index 5
+ix_bare_int6_read_length	ix_bare_int6_read_length.lm2	Probe\run	0	holder local, the bare void pointer; int6; read p[i]; index 6
+ix_bare_int6_read_minus1	ix_bare_int6_read_minus1.lm2	Probe\run	0	holder local, the bare void pointer; int6; read p[i]; index -1
+ix_bare_int6_beyond_zero	ix_bare_int6_beyond_zero.lm2	Probe\run	0	holder local, the bare void pointer; int6; read a step beyond p[i]: field x; index 0
+ix_bare_int6_beyond_last	ix_bare_int6_beyond_last.lm2	Probe\run	0	holder local, the bare void pointer; int6; read a step beyond p[i]: field x; index 5
+ix_bare_int6_beyond_length	ix_bare_int6_beyond_length.lm2	Probe\run	0	holder local, the bare void pointer; int6; read a step beyond p[i]: field x; index 6
+ix_bare_int6_beyond_minus1	ix_bare_int6_beyond_minus1.lm2	Probe\run	0	holder local, the bare void pointer; int6; read a step beyond p[i]: field x; index -1
+ix_bare_int6_write_int_zero	ix_bare_int6_write_int_zero.lm2	Probe\run	0	holder local, the bare void pointer; int6; write the int 7; index 0
+ix_bare_int6_write_int_last	ix_bare_int6_write_int_last.lm2	Probe\run	0	holder local, the bare void pointer; int6; write the int 7; index 5
+ix_bare_int6_write_int_length	ix_bare_int6_write_int_length.lm2	Probe\run	0	holder local, the bare void pointer; int6; write the int 7; index 6
+ix_bare_int6_write_int_minus1	ix_bare_int6_write_int_minus1.lm2	Probe\run	0	holder local, the bare void pointer; int6; write the int 7; index -1
+ix_bare_int6_write_double_zero	ix_bare_int6_write_double_zero.lm2	Probe\run	0	holder local, the bare void pointer; int6; write the double 2.5; index 0
+ix_bare_int6_write_double_last	ix_bare_int6_write_double_last.lm2	Probe\run	0	holder local, the bare void pointer; int6; write the double 2.5; index 5
+ix_bare_int6_write_double_length	ix_bare_int6_write_double_length.lm2	Probe\run	0	holder local, the bare void pointer; int6; write the double 2.5; index 6
+ix_bare_int6_write_double_minus1	ix_bare_int6_write_double_minus1.lm2	Probe\run	0	holder local, the bare void pointer; int6; write the double 2.5; index -1
+ix_bare_int6_write_address_zero	ix_bare_int6_write_address_zero.lm2	Probe\run	0	holder local, the bare void pointer; int6; write an address; index 0
+ix_bare_int6_write_address_last	ix_bare_int6_write_address_last.lm2	Probe\run	0	holder local, the bare void pointer; int6; write an address; index 5
+ix_bare_int6_write_address_length	ix_bare_int6_write_address_length.lm2	Probe\run	0	holder local, the bare void pointer; int6; write an address; index 6
+ix_bare_int6_write_address_minus1	ix_bare_int6_write_address_minus1.lm2	Probe\run	0	holder local, the bare void pointer; int6; write an address; index -1
+ix_bare_int6_write_text_zero	ix_bare_int6_write_text_zero.lm2	Probe\run	0	holder local, the bare void pointer; int6; write a text; index 0
+ix_bare_int6_write_text_last	ix_bare_int6_write_text_last.lm2	Probe\run	0	holder local, the bare void pointer; int6; write a text; index 5
+ix_bare_int6_write_text_length	ix_bare_int6_write_text_length.lm2	Probe\run	0	holder local, the bare void pointer; int6; write a text; index 6
+ix_bare_int6_write_text_minus1	ix_bare_int6_write_text_minus1.lm2	Probe\run	0	holder local, the bare void pointer; int6; write a text; index -1

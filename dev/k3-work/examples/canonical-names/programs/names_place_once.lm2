@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        items :[2]int [3 11]
+        n :int 0
+        y :int `var++`(items[n++])
+        return: y * 1000 + items[0] * 100 + n

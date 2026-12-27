@@ -1,0 +1,11 @@
+Tools:
+    v :int 0
+    return: int
+    `var++`:
+        return: v + 100
+    use:
+        return: `var++`(1)
+Probe:
+    return: int
+    run:
+        return: Tools\use()

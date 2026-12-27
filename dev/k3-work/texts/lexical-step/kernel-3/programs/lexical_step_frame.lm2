@@ -1,0 +1,13 @@
+# a local of the same name in the frame is not asked
+LsOut:
+    x :int 4
+    LsIn:
+        return: int
+        read:
+            x :int 1
+            return: \x * 10 + x
+Ls5:
+    return: int
+    run:
+        return: LsOut\LsIn\read()
+end: Ls5

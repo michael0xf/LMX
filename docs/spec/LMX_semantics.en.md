@@ -423,7 +423,7 @@ Modifiers and control forms retain their written nesting, so paths through `cont
 
 ### Lexical scope and the current call
 
-A leading `\` selects the lexical scope above the running method: `\field`. It remains the same throughout the call, including nested control bodies. The names `node` and `up` themselves are ordinary user names.
+A leading `\` selects the lexical scope above the running method: `\field`. It remains the same throughout the call, including nested control bodies. The names `node` and `up` themselves are ordinary user names. The name after the leading `\` is found as a free name is: in the scope above the method, then in each enclosing scope up to the root; the frame of the call is not asked. The steps after it are steps of an ordinary path.
 
 Plain `field := value` addresses the place selected by the [binding rules](#binding-places). A declaration owned by the current call belongs to its frame; a name not declared there may refer to a lexically bound place in an outer frame. Writing a nested call's own argument does not rewrite the caller's argument merely because the methods share a header.
 

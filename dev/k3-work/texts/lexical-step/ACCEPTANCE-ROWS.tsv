@@ -1,0 +1,5 @@
+lexical_step_outward	../programs/lexical_step_outward.lm2	Ls1\run	4	the scope above has no such name: the next one has it
+lexical_step_nearest	../programs/lexical_step_nearest.lm2	Ls2\run	7	both levels have the name: the nearest
+lexical_step_store	../programs/lexical_step_store.lm2	Ls3\run	99	a store by the leading backslash, read back by it and by the path from the root
+lexical_step_absent	../programs/lexical_step_absent.lm2	Ls4\run	refused:15 A step names no Structure, no declared place	no level has the name: words
+lexical_step_frame	../programs/lexical_step_frame.lm2	Ls5\run	41	a local of the same name in the frame is not asked

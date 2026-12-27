@@ -1,0 +1,12 @@
+# no level has the name: words
+LsOut:
+    x :int 4
+    LsIn:
+        return: int
+        read:
+            return: \absent
+Ls4:
+    return: int
+    run:
+        return: LsOut\LsIn\read()
+end: Ls4

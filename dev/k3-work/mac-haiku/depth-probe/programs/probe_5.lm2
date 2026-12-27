@@ -1,0 +1,25 @@
+# probe 5 (not caught): f declares throws: NotChosen and throws it when x > 0; Caller\go does not catch it and declares it
+Probe:
+    Callee:
+        return: int
+        f:
+            x :int
+            depth :int 0
+            throws: NotChosen
+            if: x > 0
+                throw: NotChosen()
+            return: x
+    Caller:
+        return: int
+        go:
+            throws: copy(@(Probe\Callee\f\throws))
+            return: .(2)Probe\Callee\f(1)
+        return: int
+        run:
+            throws: copy(@(Caller\go\throws))
+            return: Caller\go()
+    return: int
+    run:
+        throws: copy(@(Caller\run\throws))
+        return: Caller\run()
+end: Probe

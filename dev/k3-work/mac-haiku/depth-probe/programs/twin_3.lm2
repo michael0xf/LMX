@@ -1,0 +1,21 @@
+# probe 3: Owner calls Stranger\call; Stranger calls Owner\f back; f reads the place n of its owner (9), the active owner's place
+Probe:
+    Owner:
+        n :int 9
+        return: int
+        f:
+            x :int
+            depth :int 0
+            return: x + n
+        return: int
+        go:
+            return: Probe\Stranger\call(1)
+    Stranger:
+        return: int
+        call:
+            x :int
+            return: Probe\Owner\f(x, depth := 2)
+    return: int
+    run:
+        return: Probe\Owner\go()
+end: Probe

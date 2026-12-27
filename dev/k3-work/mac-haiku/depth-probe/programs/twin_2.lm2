@@ -1,0 +1,22 @@
+# probe 2: f takes k as a context: input; the caller Caller\go declares context: k with default 3; the root field k is 9 and is not read
+Probe:
+    k :int 9
+    Callee:
+        return: int
+        f:
+            x :int
+            depth :int 0
+            context: k :int
+            return: x + k
+    Caller:
+        return: int
+        go:
+            context: k :int 3
+            return: Probe\Callee\f(1, depth := 2)
+        return: int
+        run:
+            return: Caller\go()
+    return: int
+    run:
+        return: Caller\run()
+end: Probe

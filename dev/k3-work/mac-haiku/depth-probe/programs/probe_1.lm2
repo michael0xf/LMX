@@ -1,0 +1,22 @@
+# probe 1: f reads k, the root field of Probe set above (k := 9); the caller Caller\go has its own k of the same name (3)
+Probe:
+    k :int 9
+    Callee:
+        return: int
+        f:
+            x :int
+            depth :int 0
+            return: x + k
+    Caller:
+        return: int
+        go:
+            k :int 3
+            return: .(2)Probe\Callee\f(1)
+        return: int
+        run:
+            return: Caller\go()
+    return: int
+    run:
+        k := 9
+        return: Caller\run()
+end: Probe

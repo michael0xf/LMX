@@ -1,0 +1,27 @@
+# probe 4 (caught): f declares throws: NotChosen and throws it when x > 0; Caller\go catches NotChosen after the depth call
+Probe:
+    Callee:
+        return: int
+        f:
+            x :int
+            depth :int 0
+            throws: NotChosen
+            if: x > 0
+                throw: NotChosen()
+            return: x
+    Caller:
+        return: int
+        go:
+            value :int
+            value := Probe\Callee\f(1, depth := 2)
+            catch:
+                NotChosen:
+                    return: 7
+            return: value
+        return: int
+        run:
+            return: Caller\go()
+    return: int
+    run:
+        return: Caller\run()
+end: Probe

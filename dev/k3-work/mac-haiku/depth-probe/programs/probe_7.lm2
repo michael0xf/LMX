@@ -1,0 +1,25 @@
+# probe 7: the depth call is the first actual of Pair\add; the second actual is 5
+Probe:
+    Callee:
+        return: int
+        h:
+            x :int
+            depth :int 0
+            return: x + 1
+    Pair:
+        return: int
+        add:
+            a :int
+            b :int
+            return: a + b
+    Outer:
+        return: int
+        go:
+            return: Probe\Pair\add(.(2)Probe\Callee\h(1), 5)
+        return: int
+        run:
+            return: Outer\go()
+    return: int
+    run:
+        return: Outer\run()
+end: Probe

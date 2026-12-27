@@ -1,0 +1,26 @@
+# probe 6: the depth call is run once per pass of a while loop; the total is summed over the passes
+Probe:
+    Callee:
+        return: int
+        h:
+            x :int
+            depth :int 0
+            return: x + 1
+    Loop:
+        return: int
+        go:
+            i :int 0
+            total :int 0
+            step :int 0
+            while: i < 2
+                step := Probe\Callee\h(i, depth := 2)
+                total := total + step
+                i := i + 1
+            return: total
+        return: int
+        run:
+            return: Loop\go()
+    return: int
+    run:
+        return: Loop\run()
+end: Probe

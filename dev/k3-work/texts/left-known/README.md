@@ -8,4 +8,6 @@ Proven: generations equal, C ab9f4c34b0f2c6e6; three rows, 7 each.
 
 NOT SHOWN on a released kernel: the three programs end on 226 as well. The endless passes were seen with `../owner-record` alone, whose calls through an entry have no record; there the program of `opus` (a place with no value, eight lines) stood for ever and with this it ends. So the rows here guard what is right today, and the row that proves the cure belongs to owner-record.
 
-Not run: the neighbours.
+Measured with this part, by the third generation: one translation of the forms of Mix 68.8 thousand million instructions, exit 0; the eight lines of `opus` 6.8. The released 226 takes 284 and 11.3: the candidate of 227 is that much cheaper by the work of others, so the parts of 228 are to be held to these figures and not to those of 226.
+
+The neighbours are queued.

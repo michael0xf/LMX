@@ -87,7 +87,7 @@ test("both editions render a stable project list and the language page links bac
     const index = render("index", lang);
     assert.match(index, /<p><span id="md-project-documents"><\/span><strong>[^<]+<\/strong><\/p>\s*<ol>/);
     const contents = links(index.split('id="md-project-documents"')[1]);
-    assert.equal(contents.length, 7);
+    assert.equal(contents.length, 13);
     assert.deepEqual(contents.slice(0, 4).map(route), ["language", "commander", "agents", "microservice"]);
     assert.equal(contents.filter(link => route(link) === "commander").length, 1);
     const language = links(render("language", lang).split("<ol>").at(-1));

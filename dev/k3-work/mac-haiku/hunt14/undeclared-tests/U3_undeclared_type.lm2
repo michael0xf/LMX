@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        x :Missing 0
+        return: 1
+Probe\run()

@@ -1,0 +1,4 @@
+program	exit	first line of the tool
+S0_control_path_not_argument	0	tool: text: 5673892 bytes taken as stored, 198 written
+S1_path_as_call_argument	0	tool: text: 5673892 bytes taken as stored, 273 written
+S2_control_plain_argument	0	tool: text: 5673892 bytes taken as stored, 225 written

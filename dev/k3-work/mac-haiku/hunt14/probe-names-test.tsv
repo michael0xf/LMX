@@ -1,0 +1,5 @@
+program	exit	first line of the tool
+V0_control_plain	11	return: value in a method whose group describes no result return [in Holder\make]
+V1_throws_undeclared	11	return: value in a method whose group describes no result return [in Holder\make]
+V2_body_undeclared	11	return: value in a method whose group describes no result return [in Holder\make]
+V3_throws_two_undeclared	11	return: value in a method whose group describes no result return [in Holder\make]

@@ -1,0 +1,10 @@
+Holder:
+    make:
+        throws: Missing Other
+        return: 1
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(Holder\make)
+        return: method != 0
+AstraKernelStatus\run()

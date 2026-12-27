@@ -1,0 +1,13 @@
+Other:
+    x :int 1
+Holder:
+    return: int
+    m:
+        throws: Other
+        return: 1
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(Holder\m)
+        return: method != 0
+AstraKernelStatus\run()

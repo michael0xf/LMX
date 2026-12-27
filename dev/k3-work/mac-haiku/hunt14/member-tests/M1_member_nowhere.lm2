@@ -1,0 +1,12 @@
+Empty:
+Holder:
+    return: int
+    p :@Empty
+    m:
+        return: (cast: (int) p\missing)
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(Holder\m)
+        return: method != 0
+AstraKernelStatus\run()

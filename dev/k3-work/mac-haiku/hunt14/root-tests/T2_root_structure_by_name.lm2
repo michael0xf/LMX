@@ -1,0 +1,7 @@
+Body:
+    a :int 10
+Probe:
+    return: int
+    run:
+        return: Body\a
+Probe\run()

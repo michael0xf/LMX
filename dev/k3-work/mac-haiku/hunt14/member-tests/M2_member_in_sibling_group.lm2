@@ -1,0 +1,14 @@
+Other:
+    arrayType :int 1
+Empty:
+Holder:
+    return: int
+    p :@Empty
+    m:
+        return: (cast: (int) p\arrayType)
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(Holder\m)
+        return: method != 0
+AstraKernelStatus\run()

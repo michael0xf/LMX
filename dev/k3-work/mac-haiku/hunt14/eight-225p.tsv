@@ -1,0 +1,9 @@
+case	exit	silent14	C beside line	blocks	the path's own reasons	output
+FxProfileRange_range	11	no	no	12	L1Unit prints the unit as the walk left it, without the methods the walk refused | a field with no value behind a pointer direction	/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/eight-225p/FxProfileRange_range.out
+FxSeqConcat_concat	11	no	no	5	L1Unit prints the unit as the walk left it, without the methods the walk refused | A field named as an operand is not written yet in this position. parts	/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/eight-225p/FxSeqConcat_concat.out
+FxStdJoin_join	11	no	no	11	-	/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/eight-225p/FxStdJoin_join.out
+FxTextJoin_join	15	no	no	2	an Array result from a value that is no Array var@	/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/eight-225p/FxTextJoin_join.out
+FxStdCycle_cycle	11	no	no	8	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength	/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/eight-225p/FxStdCycle_cycle.out
+FxTextCycle_cycle	15	no	no	2	an Array result from a value that is no Array var@	/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/eight-225p/FxTextCycle_cycle.out
+FxTextPad_padLeft	15	no	no	2	an Array result from a value that is no Array var@	/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/eight-225p/FxTextPad_padLeft.out
+FxTextPad_padRight	15	no	no	2	an Array result from a value that is no Array var@	/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/eight-225p/FxTextPad_padRight.out

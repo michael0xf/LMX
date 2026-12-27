@@ -1,0 +1,4 @@
+program	exit	first line of the tool
+T0_probe_only	0	tool: text: 5673892 bytes taken as stored, 45 written
+T1_root_structure_unused	0	tool: text: 5673892 bytes taken as stored, 65 written
+T2_root_structure_by_name	0	tool: text: 5673892 bytes taken as stored, 70 written

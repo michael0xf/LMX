@@ -1,0 +1,22 @@
+FxThrows:
+    traversal:
+        SequenceSize
+FxSeqAllocate:
+    arrayType :lmx
+    count :int
+    return: @
+    make:
+        throws: FxKernelFailure FxTypeToken SequenceSize
+        @: out := (arrayType: []), info := FxSeqInfo\get(out)
+FxRangeProfile:
+FxProfileRange:
+    profile :@FxRangeProfile
+    range:
+        throws: copy(@(FxThrows\traversal)) FxPredicate SequenceElement SequenceStep
+        @: out := FxSeqAllocate\make(profile\arrayType 0), current := start
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(FxProfileRange\range)
+        return: method != 0
+AstraKernelStatus\run()

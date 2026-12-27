@@ -1,0 +1,13 @@
+check	exit	first line of the tool
+shortest	11	every method is walked, for:
+arg_S0_control_path_not_argument	0	every method is walked, for:
+arg_S1_path_as_call_argument	0	every method is walked, for:
+arg_S2_control_plain_argument	0	every method is walked, for:
+FxProfileRange_range	11	every method is walked, for:
+FxSeqConcat_concat	11	every method is walked, for:
+FxStdJoin_join	11	every method is walked, for:
+FxTextJoin_join	15	every method is walked, for:
+FxStdCycle_cycle	11	every method is walked, for:
+FxTextCycle_cycle	15	every method is walked, for:
+FxTextPad_padLeft	15	every method is walked, for:
+FxTextPad_padRight	15	every method is walked, for:

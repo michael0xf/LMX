@@ -1,0 +1,41 @@
+name	exit unpatched	exit patched	product equal	words unpatched	words patched
+field_path_null	0	0	no	tool: text: 5896322 bytes taken as stored, 259 written	tool: text: 5897282 bytes taken as stored, 259 written
+fromlmx_step_refused	0	0	no	tool: text: 5896322 bytes taken as stored, 331 written	tool: text: 5897282 bytes taken as stored, 331 written
+array_group_call	0	0	no	tool: text: 5896322 bytes taken as stored, 257 written	tool: text: 5897282 bytes taken as stored, 257 written
+interpreter_signature_field	0	0	no	tool: text: 5896322 bytes taken as stored, 3531 written	tool: text: 5897282 bytes taken as stored, 3531 written
+address_of_group_with_method	0	0	no	tool: text: 5896322 bytes taken as stored, 185 written	tool: text: 5897282 bytes taken as stored, 185 written
+yield_reference_refused	0	0	no	tool: text: 5896322 bytes taken as stored, 307 written	tool: text: 5897282 bytes taken as stored, 307 written
+choose_kept_type	0	0	no	tool: text: 5896322 bytes taken as stored, 776 written	tool: text: 5897282 bytes taken as stored, 776 written
+path_field_and_method	0	0	no	tool: text: 5896322 bytes taken as stored, 190 written	tool: text: 5897282 bytes taken as stored, 190 written
+step_absent	0	0	no	tool: text: 5896322 bytes taken as stored, 200 written	tool: text: 5897282 bytes taken as stored, 200 written
+bare_call	0	0	no	tool: text: 5896322 bytes taken as stored, 110 written	tool: text: 5897282 bytes taken as stored, 110 written
+interpreter_signatures	0	0	no	tool: text: 5896322 bytes taken as stored, 6951 written	tool: text: 5897282 bytes taken as stored, 6951 written
+address_of_method_group	0	0	no	tool: text: 5896322 bytes taken as stored, 258 written	tool: text: 5897282 bytes taken as stored, 258 written
+reference_text	0	0	no	tool: text: 5896322 bytes taken as stored, 4942 written	tool: text: 5897282 bytes taken as stored, 4942 written
+choose_operation	0	0	no	tool: text: 5896322 bytes taken as stored, 942 written	tool: text: 5897282 bytes taken as stored, 942 written
+path_read_address	0	0	no	tool: text: 5896322 bytes taken as stored, 245 written	tool: text: 5897282 bytes taken as stored, 245 written
+step_length	0	0	no	tool: text: 5896322 bytes taken as stored, 240 written	tool: text: 5897282 bytes taken as stored, 240 written
+block_computed_call	0	0	no	tool: text: 5896322 bytes taken as stored, 235 written	tool: text: 5897282 bytes taken as stored, 235 written
+sig_default_signature	0	0	no	tool: text: 5896322 bytes taken as stored, 279 written	tool: text: 5897282 bytes taken as stored, 279 written
+block_computed_method	0	0	no	tool: text: 5896322 bytes taken as stored, 217 written	tool: text: 5897282 bytes taken as stored, 217 written
+choose_type	0	0	no	tool: text: 5896322 bytes taken as stored, 1597 written	tool: text: 5897282 bytes taken as stored, 1597 written
+path_read_kinds	0	0	no	tool: text: 5896322 bytes taken as stored, 330 written	tool: text: 5897282 bytes taken as stored, 330 written
+step_two	0	0	no	tool: text: 5896322 bytes taken as stored, 462 written	tool: text: 5897282 bytes taken as stored, 462 written
+book_call132_default	0	0	no	tool: text: 5896322 bytes taken as stored, 359 written	tool: text: 5897282 bytes taken as stored, 359 written
+signature_aliases	0	0	no	tool: text: 5896322 bytes taken as stored, 834 written	tool: text: 5897282 bytes taken as stored, 834 written
+path_field_and_method_2	0	0	no	tool: text: 5896322 bytes taken as stored, 190 written	tool: text: 5897282 bytes taken as stored, 190 written
+choose_uint_or_ulong	0	0	no	tool: text: 5896322 bytes taken as stored, 384 written	tool: text: 5897282 bytes taken as stored, 384 written
+path_read_loop	0	0	no	tool: text: 5896322 bytes taken as stored, 261 written	tool: text: 5897282 bytes taken as stored, 261 written
+step_find	0	0	no	tool: text: 5896322 bytes taken as stored, 781 written	tool: text: 5897282 bytes taken as stored, 781 written
+fr_caller	0	0	no	tool: text: 5896322 bytes taken as stored, 130 written	tool: text: 5897282 bytes taken as stored, 130 written
+signature_array_result	0	0	no	tool: text: 5896322 bytes taken as stored, 319 written	tool: text: 5897282 bytes taken as stored, 319 written
+refused_dot_package_method	0	0	no	tool: text: 5896322 bytes taken as stored, 124 written	tool: text: 5897282 bytes taken as stored, 124 written
+refused_choose_operation	0	0	no	tool: text: 5896322 bytes taken as stored, 505 written	tool: text: 5897282 bytes taken as stored, 505 written
+path_through_root	0	0	no	every method is walked, for: | the graph has no text to compare | tool: text: 0 bytes taken as stored, 5897200 written	every method is walked, for: | the graph has no text to compare | tool: text: 0 bytes taken as stored, 5898160 written
+step_find_missing	0	0	no	tool: text: 5896322 bytes taken as stored, 441 written	tool: text: 5897282 bytes taken as stored, 441 written
+fr_calls	0	0	no	tool: text: 5896322 bytes taken as stored, 331 written	tool: text: 5897282 bytes taken as stored, 331 written
+signature_array_result_call	0	0	no	tool: text: 5896322 bytes taken as stored, 231 written	tool: text: 5897282 bytes taken as stored, 231 written
+root_method_bare	0	0	no	every method is walked, for: | the graph has no text to compare | tool: text: 0 bytes taken as stored, 5896653 written	every method is walked, for: | the graph has no text to compare | tool: text: 0 bytes taken as stored, 5897613 written
+alias_path_root	0	0	no	tool: text: 5896322 bytes taken as stored, 511 written	tool: text: 5897282 bytes taken as stored, 511 written
+step_names_modifier	0	0	no	tool: text: 5896322 bytes taken as stored, 188 written	tool: text: 5897282 bytes taken as stored, 188 written
+root_call	0	0	no	tool: text: 5896322 bytes taken as stored, 521 written	tool: text: 5897282 bytes taken as stored, 521 written

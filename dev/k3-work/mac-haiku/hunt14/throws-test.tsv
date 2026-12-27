@@ -1,0 +1,6 @@
+program	exit	first line of the tool
+X0_control_no_throws	0	tool: text: 5673892 bytes taken as stored, 135 written
+X1_throws_undeclared	0	tool: text: 5673892 bytes taken as stored, 152 written
+X2_throws_two_like_make	0	tool: text: 5673892 bytes taken as stored, 173 written
+X3_throws_declared_group	0	tool: text: 5673892 bytes taken as stored, 170 written
+X4_throws_copy_of_undeclared_path	15	throws list (what is copied is no list and no method of the program)

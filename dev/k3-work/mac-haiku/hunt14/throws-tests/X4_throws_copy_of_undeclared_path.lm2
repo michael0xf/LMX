@@ -1,0 +1,11 @@
+Holder:
+    return: int
+    m:
+        throws: copy(@(Missing\traversal))
+        return: 1
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(Holder\m)
+        return: method != 0
+AstraKernelStatus\run()

@@ -1,0 +1,4 @@
+variant	code	first line of the tool
+W0 as minimized (empty FxRangeProfile)	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+W1 FxRangeProfile with arrayType :@ (the library's)	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+W2 FxRangeProfile with arrayType :lmx	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0

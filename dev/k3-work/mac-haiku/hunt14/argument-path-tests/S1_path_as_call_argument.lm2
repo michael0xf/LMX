@@ -1,0 +1,19 @@
+Box:
+    value :int 1
+Take:
+    return: int
+    value :int
+    count :int
+    make:
+        return: count
+Holder:
+    return: int
+    p :@Box
+    m:
+        return: Take\make(p\value 0)
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(Holder\m)
+        return: method != 0
+AstraKernelStatus\run()

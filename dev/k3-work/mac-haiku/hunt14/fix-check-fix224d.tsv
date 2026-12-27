@@ -1,0 +1,13 @@
+check	exit	first line of the tool
+shortest	11	a call that gives no value is used as a value make [in FxProfileRange\range]
+arg_S0_control_path_not_argument	0	tool: text: 5674852 bytes taken as stored, 198 written
+arg_S1_path_as_call_argument	0	tool: text: 5674852 bytes taken as stored, 273 written
+arg_S2_control_plain_argument	0	tool: text: 5674852 bytes taken as stored, 225 written
+FxProfileRange_range	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength [in FxSeqPush\append]
+FxSeqConcat_concat	11	the name is not declared FxKernel [in FxSeqInfo\get]
+FxStdJoin_join	11	the name is not declared FxKernel [in FxSeqInfo\get]
+FxTextJoin_join	15	an Array result from a value that is no Array var@ [in FxTextJoin\join]
+FxStdCycle_cycle	11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength [in FxStdCycle\cycle]
+FxTextCycle_cycle	15	an Array result from a value that is no Array var@ [in FxTextCycle\cycle]
+FxTextPad_padLeft	15	an Array result from a value that is no Array var@ [in FxTextPad\padLeft]
+FxTextPad_padRight	15	an Array result from a value that is no Array var@ [in FxTextPad\padRight]

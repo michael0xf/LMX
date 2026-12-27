@@ -1,0 +1,13 @@
+check	exit	first line of the tool
+shortest	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+arg_S0_control_path_not_argument	0	tool: text: 5674869 bytes taken as stored, 198 written
+arg_S1_path_as_call_argument	0	tool: text: 5674869 bytes taken as stored, 273 written
+arg_S2_control_plain_argument	0	tool: text: 5674869 bytes taken as stored, 225 written
+FxProfileRange_range	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+FxSeqConcat_concat	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+FxStdJoin_join	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+FxTextJoin_join	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+FxStdCycle_cycle	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+FxTextCycle_cycle	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+FxTextPad_padLeft	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+FxTextPad_padRight	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0

@@ -1,0 +1,7 @@
+program	exit	first line of the tool
+K0_control_int_type	15	A call of a method reached through a path is not written yet. int [in Holder\m]
+K1_value_name_as_type	15	a form that is not written, and the walk names no rule of it out [in Holder\m]
+K2_undeclared_type	15	A call of a method reached through a path is not written yet. kind [in Holder\m]
+I1_input_renamed	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+S1_step_renamed	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+A1_both_renamed	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0

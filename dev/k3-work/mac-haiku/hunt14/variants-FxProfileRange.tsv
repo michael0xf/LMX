@@ -1,0 +1,7 @@
+variant	code	first line of the tool
+A base, as minimized	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+B the cast to a type word	11	a call that gives no value is used as a value make [in FxProfileRange\range]
+C the make call with literals	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+D no info of the Array	14	the translator stopped without a reason and wrote no unit (a fault of the translator, or no memory) [in the root of the file: the code of the root, R0
+E no throws of make	11	a call that gives no value is used as a value make [in FxProfileRange\range]
+F no copy in the throws of range	11	a call that gives no value is used as a value make [in FxProfileRange\range]

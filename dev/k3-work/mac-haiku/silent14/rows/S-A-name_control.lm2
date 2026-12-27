@@ -1,0 +1,22 @@
+FxSeqAllocate:
+    kind :lmx
+    count :int
+    return: @
+    make:
+        @: out := (kind: [])
+FxRangeProfile:
+    arrayType :@
+    direction :int
+    advance :@, order :@, validate :@
+FxProfileRange:
+    @: start stop step
+    profile :@FxRangeProfile
+    return: @
+    range:
+        @: out := FxSeqAllocate\make(profile\arrayType 0), current := start
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(FxProfileRange\range)
+        return: method != 0
+AstraKernelStatus\run()

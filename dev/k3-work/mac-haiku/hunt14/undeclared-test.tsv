@@ -1,0 +1,5 @@
+program	exit	first line of the tool
+U0_control_known_name	0	tool: text: 5673892 bytes taken as stored, 70 written
+U1_undeclared_name	11	the name is not declared Missing [in Probe\run]
+U2_undeclared_path	11	the name is not declared Missing [in Probe\run]
+U3_undeclared_type	11	the TYPE of the place names nothing Missing [in Probe\run]

@@ -1,0 +1,26 @@
+FxThrows:
+    traversal:
+        SequenceSize
+FxSeqAllocate:
+    arrayType :lmx
+    count :int
+    return: @
+    make:
+        @: out := (arrayType: [])
+FxRangeProfile:
+    arrayType :@
+    direction :int
+    advance :@, order :@, validate :@
+FxProfileRange:
+    @: start stop step
+    profile :@FxRangeProfile
+    return: @
+    range:
+        throws: copy(@(FxThrows\traversal))
+        @: out := FxSeqAllocate\make(profile\arrayType 0), current := start
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(FxProfileRange\range)
+        return: method != 0
+AstraKernelStatus\run()

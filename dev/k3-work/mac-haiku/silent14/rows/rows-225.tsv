@@ -1,0 +1,11 @@
+program	tool	exit	silent14	labels	first reason
+S-A_shape	unpatched225	15	no	FxProfileRange\range, FxSeqAllocate\make	places : no memory for the list of places
+S-A_shape	patched225	15	no	FxProfileRange\range, FxSeqAllocate\make	a field with no value behind a pointer arrayType
+S-A-plain_control	unpatched225	15	no	FxSeqAllocate\make	places : no memory for the list of places
+S-A-plain_control	patched225	15	no	FxSeqAllocate\make	an operation whose operands only a conversion joins
+S-A-name_control	unpatched225	15	no	FxProfileRange\range, FxSeqAllocate\make	places : no memory for the list of places
+S-A-name_control	patched225	15	no	FxProfileRange\range, FxSeqAllocate\make	a field with no value behind a pointer arrayType
+S-B_shape_with_throws	unpatched225	15	no	FxProfileRange\range, FxThrows\traversal, FxSeqAllocate\make	places : no memory for the list of places
+S-B_shape_with_throws	patched225	15	no	FxProfileRange\range, FxThrows\traversal, FxSeqAllocate\make	a field with no value behind a pointer arrayType
+M_ddmin_minimal	unpatched225	14	yes	the root of the file: the code of the root, R0	places : no memory for the list of places
+M_ddmin_minimal	patched225	11	no	FxProfileRange\range, FxThrows\traversal	a call that gives no value is used as a value make

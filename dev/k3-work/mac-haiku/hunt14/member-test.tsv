@@ -1,0 +1,4 @@
+program	exit	first line of the tool
+M0_control_member_in_group	0	tool: text: 5673892 bytes taken as stored, 206 written
+M1_member_nowhere	15	a field with no value behind a pointer missing [in Holder\m]
+M2_member_in_sibling_group	15	a field with no value behind a pointer arrayType [in Holder\m]

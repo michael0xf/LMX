@@ -1,0 +1,7 @@
+{"count":6,"root":false}
+[{"jsonrpc":"2.0","method":"initialize","id":1,"params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}},{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}}}}]
+[{"jsonrpc":"2.0","method":"notifications/initialized"},null]
+[{"jsonrpc":"2.0","method":"tools/call","id":2,"params":{"name":"service_status","arguments":{}}},{"jsonrpc":"2.0","id":2,"result":{"isError":false,"structuredContent":{"server":{"implementation":"astra-mcp-stdlib","stale":false,"backend":{"module":"tools.lmx_dev.worker"}},"sourceChecks":{"executesProgram":false}}}},"status"]
+[{"jsonrpc":"2.0","method":"tools/call","id":3,"params":{"name":"get_spec_rule","arguments":{"topic":"types.admission","max_chars":80000}}},{"jsonrpc":"2.0","id":3,"result":{"isError":false,"structuredContent":{"status":"found"}}},"digest"]
+[{"jsonrpc":"2.0","method":"tools/call","id":5,"params":{"name":"check_doc_examples","arguments":{"files":["html/language.en.md"]}}},{"jsonrpc":"2.0","id":5,"result":{"isError":false,"structuredContent":{"parser":"lmx-dev/js-parser","total":2,"execution":"completed"}}}]
+[{"jsonrpc":"2.0","method":"tools/call","id":4,"params":{"name":"check_docs_edit","arguments":{"files":["tools/astra_mcp/README.md"],"report_id":"not-a-valid-report-id"}}},{"jsonrpc":"2.0","id":4,"result":{"isError":true,"structuredContent":{"message":"Invalid documentation report ID"}}}]

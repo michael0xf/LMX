@@ -1,0 +1,13 @@
+{
+  "reportId": "20261208-000000-0123456789ab",
+  "result": "rejected",
+  "fixture": true,
+  "items": [
+    {
+      "message": "fixture refusal — не PASS"
+    },
+    {
+      "message": "next"
+    }
+  ]
+}

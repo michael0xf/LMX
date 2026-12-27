@@ -1,0 +1,134 @@
+include: "<cJSON.h>"
+include: "<poll.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# Exercise the installed Python entry point from a foreign working directory.
+# Compare declared fields. Status can include machine-local data and timestamps.
+AstraStdio:
+    field:
+        obj :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(obj key)
+    payload:
+        data :@c.cJSON
+        return: int
+        status:
+            source :@c.cJSON field\get(data "sourceChecks")
+            busy :@c.cJSON field\get(source "pipelineBusy")
+            actual :@c.cJSON field\get(data "pipelineBusy")
+            if: field\get(field\get(data "worker") "codeSha256") = 0 || c.cJSON_IsBool(actual) = 0
+                return: 0
+            if: (busy = 0 && c.cJSON_IsTrue(actual)) || (busy != 0 && c.cJSON_Compare(actual busy 1) = 0)
+                return: 0
+            slots :@c.cJSON field\get(source "slots")
+            reported :@c.cJSON field\get(data "slots")
+            if: slots != 0
+                return: c.cJSON_Compare(slots reported 1)
+            reason :@c.cJSON field\get(source "reason")
+            value :@c.cJSON field\get(reported "unavailable")
+            if: c.cJSON_GetArraySize(reported) != 1
+                return: 0
+            return: (reason = 0 && c.cJSON_IsNull(value)) || c.cJSON_Compare(reason value 1)
+        digest:
+            text :@char c.cJSON_GetStringValue(field\get(data "text"))
+            hash :@char c.cJSON_GetStringValue(field\get(data "sectionHash"))
+            if: text = 0 || hash = 0 || c.strlen(hash) != 64U
+                return: 0
+            args :@c.cJSON c.cJSON_Parse(c.getenv("CHECK_SHA"))
+            got :@char check.command\run(args text 5000U 0)
+            c.cJSON_Delete(args)
+            ok :int got != 0 && c.strncmp(got hash 64U) = 0 && got[64] = 32
+            c.free(got)
+            return: ok
+    request:
+        msg :@c.cJSON
+        return: int
+        send:
+            if: c.cJSON_IsString(msg)
+                raw :@char msg\valuestring
+                if: c.strcmp(raw "<FF>") = 0
+                    raw := "\377"
+                return: check.send\line(0 raw)
+            text :@char c.cJSON_PrintUnformatted(msg)
+            ok :int check.send\line(0 text)
+            c.cJSON_free(text)
+            return: ok
+    step:
+        row :@c.cJSON
+        line :int
+        return: int
+        run:
+            n :int c.cJSON_GetArraySize(row)
+            msg :@c.cJSON c.cJSON_GetArrayItem(row 0)
+            want :@c.cJSON c.cJSON_GetArrayItem(row 1)
+            tag :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 2))
+            if: (n != 2 && n != 3) || (n = 3 && tag = 0) || request\send(msg) = 0
+                return: 0
+            if: c.cJSON_IsNull(want)
+                if: tag = 0
+                    return: 1
+                if: c.strcmp(tag "worker-started") != 0 && c.strcmp(tag "worker-stopped") != 0
+                    return: 0
+                i :int 0
+                while: i < 200 && c.access(tag c.F_OK) != 0
+                    c.poll(0 0U 10)
+                    i += 1
+                return: c.access(tag c.F_OK) = 0
+            response :@char check.read\line(0 10000)
+            if: response = 0
+                return: 0
+            got :@c.cJSON c.cJSON_ParseWithOpts(response 0 1)
+            ok :int CheckMcp.compare\matches(want got)
+            if: ok && tag != 0
+                content :@c.cJSON field\get(field\get(got "result") "structuredContent")
+                ok := (c.strcmp(tag "status") = 0 && payload\status(content)) || (c.strcmp(tag "digest") = 0 && payload\digest(content)) || (c.strcmp(tag "exact") = 0 && c.cJSON_Compare(want got 1))
+            if: ok = 0
+                check.answer\same("stdio" line want got)
+            c.cJSON_Delete(got)
+            return: ok
+    start:
+        return: int
+        run:
+            input :[8192]char
+            if: c.fgets(@input[0] 8192 c.stdin) = 0
+                return: 1
+            header :@c.cJSON c.cJSON_ParseWithOpts(@input[0] 0 1)
+            count :@c.cJSON field\get(header "count")
+            temp :@c.cJSON field\get(header "root")
+            if: c.cJSON_IsNumber(count) = 0 || count\valueint <= 0 || c.cJSON_IsBool(temp) = 0
+                return: 1
+            n :int count\valueint
+            python :@char c.getenv("CHECK_PYTHON")
+            entry :@char c.getenv("CHECK_ENTRY")
+            root :@char c.getenv("CHECK_WORK")
+            if: python = 0 || entry = 0 || root = 0 || c.chdir(root) != 0
+                return: 1
+            nil :@char 0
+            args :[]@char [python "-E" "-s" "-S" "-B" "-X" "utf8" entry "--root" root nil]
+            if: c.cJSON_IsFalse(temp)
+                args[8] := 0
+            c.cJSON_Delete(header)
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "PATH" c.getenv("PATH"))
+            ok :int ProcessLive.command\open(0 python @args[0] env)
+            c.cJSON_Delete(env)
+            i :int 0
+            while: ok && i < n
+                if: c.fgets(@input[0] 8192 c.stdin) = 0
+                    break
+                row :@c.cJSON c.cJSON_ParseWithOpts(@input[0] 0 1)
+                ok := step\run(row i + 2)
+                c.cJSON_Delete(row)
+                i += 1
+            # No notifications, debug text or cancelled replies after EOF.
+            ok := ok && i = n && c.fgetc(c.stdin) = c.EOF && c.ferror(c.stdin) = 0 && ProcessLive.limit\wait(0 0 1 5000)
+            check.children\stop()
+            if: ok = 0
+                c.fprintf(c.stderr "stdio check failed near line %d\n" i + 1)
+                return: 1
+            c.printf("PASS %d stdio requests\n" n)
+            return: 0

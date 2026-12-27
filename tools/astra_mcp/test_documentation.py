@@ -60,11 +60,11 @@ class DocumentationTests(unittest.TestCase):
                 path = f"html/microservice.{lang}.md"
                 article = (ROOT / path).read_text(encoding="utf-8")
                 samples = re.findall(r"^```(lm2|lmx|sql)\n(.*?)^```$", article, re.M | re.S)
-                self.assertEqual([kind for kind, _ in samples], ["lm2", "lm2", "sql", "lmx"])
+                self.assertEqual([kind for kind, _ in samples], ["lmx", "lm2", "lm2", "sql", "lmx"])
                 for kind, sample in samples:
                     self.assertIn(sample.strip(), description if kind == "lmx" else source)
                 result = check_examples(ROOT, [path])
-                self.assertEqual((result["total"], result["result"]), (3, "accepted"))
+                self.assertEqual((result["total"], result["result"]), (4, "accepted"))
 
     def test_foreign_fences_are_not_validated_as_lmx(self):
         text = "~~~python\na-b\n~~~\n\n~~~lmx\ni :int (2 + 2)\n~~~\n"

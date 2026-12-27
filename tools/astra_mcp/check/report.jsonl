@@ -1,0 +1,4 @@
+{"count":3,"root":true}
+[{"jsonrpc":"2.0","method":"initialize","id":1,"params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}},{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}}}}]
+[{"jsonrpc":"2.0","method":"notifications/initialized"},null]
+[{"jsonrpc":"2.0","method":"tools/call","id":2,"params":{"name":"check_docs_edit","arguments":{"report_id":"20261208-000000-0123456789ab","limit":1}}},{"jsonrpc":"2.0","id":2,"result":{"isError":false,"structuredContent":{"result":"rejected","fixture":true,"truncated":true,"totalItems":2}}}]

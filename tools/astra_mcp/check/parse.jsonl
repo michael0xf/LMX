@@ -1,0 +1,7 @@
+{"count":6,"root":false}
+["{not-json}",{"jsonrpc":"2.0","id":null,"error":{"code":-32700}}]
+["<FF>",{"jsonrpc":"2.0","id":null,"error":{"code":-32700}}]
+[{"jsonrpc":"2.0","method":"initialize","id":1,"params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}},{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}}}}]
+[{"jsonrpc":"2.0","method":"notifications/initialized"},null]
+[{"jsonrpc":"2.0","method":"notifications/progress","params":{}},null]
+[{"jsonrpc":"2.0","method":"ping","id":"проверка"},{"jsonrpc":"2.0","id":"проверка","result":{}},"exact"]

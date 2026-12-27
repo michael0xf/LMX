@@ -224,144 +224,92 @@ class ProtocolTests(unittest.IsolatedAsyncioTestCase):
 
 
 class SubprocessTests(unittest.IsolatedAsyncioTestCase):
-    async def launch(self, root=None):
-        options = ["--root", str(root)] if root else []
-        process = await asyncio.create_subprocess_exec(sys.executable, "-E", "-s", "-S", "-B", "-X", "utf8",
-                    str(ENTRY), *options, cwd=tempfile.gettempdir(), stdin=asyncio.subprocess.PIPE,
-                    stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
-        self.processes.append(process)
-        return process
+    """Same cases as check/protocol.lm2 for Windows and unittest without a Tool."""
 
-    def setUp(self):
-        self.processes = []
+    cases = ENTRY.parent / "check"
 
-    async def asyncTearDown(self):
-        for process in self.processes:
-            if process.stdin and not process.stdin.is_closing():
-                process.stdin.close()
-            try:
-                await asyncio.wait_for(process.wait(), 5)
-            except asyncio.TimeoutError:
-                process.kill()
-                await process.wait()
+    def expect(self, want, got):
+        if isinstance(want, dict):
+            self.assertIsInstance(got, dict)
+            for key, value in want.items():
+                self.expect(value, got[key])
+        else:
+            self.assertIs(type(got), type(want))
+            self.assertEqual(got, want)
 
-    async def send(self, process, message):
-        process.stdin.write(json.dumps(message, ensure_ascii=False).encode("utf-8") + b"\n")
+    async def step(self, process, root, row):
+        msg, want, *flags = row
+        tag = flags[0] if flags else None
+        if isinstance(msg, str):
+            raw = b'\xff' if msg == '<FF>' else msg.encode()
+        else:
+            raw = json.dumps(msg, ensure_ascii=False).encode()
+        process.stdin.write(raw + b'\n')
         await process.stdin.drain()
+        if want is None:
+            if tag:
+                self.assertIn(tag, ("worker-started", "worker-stopped"))
+                for _ in range(200):
+                    if (root / tag).exists():
+                        break
+                    await asyncio.sleep(.01)
+                self.assertTrue((root / tag).exists(), tag)
+            return
+        reply = json.loads((await asyncio.wait_for(process.stdout.readline(), 10)).decode())
+        self.expect(want, reply)
+        if tag == "exact":
+            self.assertEqual(reply, want)
+        if tag == "status":
+            status = reply["result"]["structuredContent"]
+            source = status["sourceChecks"]
+            self.assertIn("codeSha256", status["worker"])
+            self.assertIs(status["pipelineBusy"], source.get("pipelineBusy", False))
+            self.assertEqual(status["slots"], source.get("slots", {"unavailable": source.get("reason")}))
+        if tag == "digest":
+            exact = reply["result"]["structuredContent"]
+            self.assertEqual(hashlib.sha256(exact["text"].encode()).hexdigest(), exact["sectionHash"])
 
-    async def receive(self, process):
-        raw = await asyncio.wait_for(process.stdout.readline(), 10)
-        self.assertTrue(raw, "server exited without a protocol response")
-        return json.loads(raw.decode("utf-8"))
-
-    async def ready(self, process):
-        await self.send(process, initialize())
-        self.assertEqual((await self.receive(process))["result"]["protocolVersion"], VERSIONS[0])
-        await self.send(process, {"jsonrpc": "2.0", "method": "notifications/initialized"})
-
-    async def call(self, process, name, args, request_id):
-        await self.send(process, {"jsonrpc": "2.0", "id": request_id, "method": "tools/call",
-                                  "params": {"name": name, "arguments": args}})
-        reply = await self.receive(process)
-        self.assertEqual(reply["id"], request_id)
-        return reply["result"]
+    async def scenario(self, name):
+        header, *rows = map(json.loads, (self.cases / (name + ".jsonl")).read_text(encoding="utf-8").splitlines())
+        self.assertEqual(header["count"], len(rows))
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            if name == "report":
+                report = (self.cases / "report.json").read_bytes()
+                path = root / "build/lmx_dev/docs-checks" / json.loads(report)["reportId"] / "report.json"
+                path.parent.mkdir(parents=True)
+                path.write_bytes(report)
+            if name == "cancel":
+                path = root / "tools/lmx_dev/worker.py"
+                path.parent.mkdir(parents=True)
+                path.write_bytes((self.cases / "worker.txt").read_bytes())
+            options = ["--root", str(root)] if header["root"] else []
+            process = await asyncio.create_subprocess_exec(
+                sys.executable, "-E", "-s", "-S", "-B", "-X", "utf8", str(ENTRY), *options,
+                cwd=root, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
+                stderr=asyncio.subprocess.DEVNULL)
+            try:
+                for row in rows:
+                    await self.step(process, root, row)
+                process.stdin.close()
+                self.assertEqual(await asyncio.wait_for(process.wait(), 5), 0)
+                self.assertEqual(await asyncio.wait_for(process.stdout.read(), 5), b"")
+            finally:
+                if process.returncode is None:
+                    process.kill()
+                    await process.wait()
 
     async def test_real_status_and_exact_rule_without_site_packages_from_foreign_cwd(self):
-        process = await self.launch()
-        await self.ready(process)
-        result = await self.call(process, "service_status", {}, 2)
-        self.assertFalse(result["isError"])
-        payload = result["structuredContent"]
-        self.assertEqual(payload["server"]["implementation"], "astra-mcp-stdlib")
-        self.assertEqual(payload["server"]["backend"]["module"], "tools.lmx_dev.worker")
-        self.assertIn("sourceChecks", payload)
-        self.assertIn("codeSha256", payload["worker"])
-        # Runner.status mirrors the source pipeline and capacity of this machine.
-        source = payload["sourceChecks"]
-        self.assertIs(payload["pipelineBusy"], source.get("pipelineBusy", False))
-        self.assertEqual(payload["slots"], source.get("slots", {"unavailable": source.get("reason")}))
-        self.assertFalse(source["executesProgram"])
-        self.assertFalse(payload["server"]["stale"])
-        found = await self.call(process, "get_spec_rule", {"topic": "types.admission", "max_chars": 80000}, 3)
-        exact = found["structuredContent"]
-        self.assertEqual(exact["status"], "found")
-        self.assertEqual(hashlib.sha256(exact["text"].encode()).hexdigest(), exact["sectionHash"])
-        examples = await self.call(process, "check_doc_examples", {"files": ["html/language.en.md"]}, 5)
-        self.assertFalse(examples["isError"])
-        current = examples["structuredContent"]
-        self.assertEqual(current["parser"], "lmx-dev/js-parser")
-        self.assertEqual(current["total"], 2)
-        self.assertEqual(current["execution"], "completed")
-        refusal = await self.call(process, "check_docs_edit", {"files": ["tools/astra_mcp/README.md"],
-                                  "report_id": "not-a-valid-report-id"}, 4)
-        self.assertTrue(refusal["isError"])
-        self.assertEqual(refusal["structuredContent"]["message"], "Invalid documentation report ID")
-        process.stdin.close()
-        self.assertEqual(await asyncio.wait_for(process.wait(), 5), 0)
+        await self.scenario("live")
 
     async def test_parse_errors_do_not_kill_stdio_and_notifications_are_silent(self):
-        process = await self.launch()
-        process.stdin.write(b'{not-json}\n\xff\n')
-        await process.stdin.drain()
-        for _ in range(2):
-            self.assertEqual((await self.receive(process))["error"]["code"], -32700)
-        await self.ready(process)
-        await self.send(process, {"jsonrpc": "2.0", "method": "notifications/progress", "params": {}})
-        await self.send(process, {"jsonrpc": "2.0", "id": "проверка", "method": "ping"})
-        self.assertEqual(await self.receive(process), {"jsonrpc": "2.0", "id": "проверка", "result": {}})
+        await self.scenario("parse")
 
     async def test_actual_docs_backend_reads_fixture_report_without_running_validators(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            report_id = "20261208-000000-0123456789ab"
-            path = root / "build/lmx_dev/docs-checks" / report_id / "report.json"
-            path.parent.mkdir(parents=True)
-            path.write_text(json.dumps({"reportId": report_id, "result": "rejected", "fixture": True,
-                                        "items": [{"message": "fixture refusal — не PASS"}, {"message": "next"}]}), encoding="utf-8")
-            process = await self.launch(root)
-            await self.ready(process)
-            result = await self.call(process, "check_docs_edit", {"report_id": report_id, "limit": 1}, 2)
-            self.assertFalse(result["isError"])
-            payload = result["structuredContent"]
-            self.assertEqual(payload["result"], "rejected")
-            self.assertTrue(payload["fixture"])
-            self.assertTrue(payload["truncated"])
-            self.assertEqual(payload["totalItems"], 2)
+        await self.scenario("report")
 
     async def test_owned_worker_stop_file_cancellation_and_stdout_isolation(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            worker = root / "tools/lmx_dev/worker.py"
-            worker.parent.mkdir(parents=True)
-            marker = root / "worker-stopped"
-            worker.write_text(
-                'import json,sys,time\nfrom pathlib import Path\n'
-                'r=json.loads(sys.stdin.buffer.read())\n'
-                'print("fixture debug stdout",flush=True)\n'
-                'Path(r["root"],"worker-started").write_text("yes")\n'
-                'while not Path(r["stopFile"]).exists(): time.sleep(.02)\n'
-                'Path(r["root"],"worker-stopped").write_text("yes")\n'
-                'print(json.dumps({"ok":True,"payload":{"stopped":True}}))\n', encoding="utf-8")
-            process = await self.launch(root)
-            await self.ready(process)
-            await self.send(process, {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "service_status"}})
-            for _ in range(200):
-                if (root / "worker-started").exists():
-                    break
-                await asyncio.sleep(.01)
-            self.assertTrue((root / "worker-started").exists())
-            await self.send(process, {"jsonrpc": "2.0", "id": 3, "method": "ping"})
-            self.assertEqual((await self.receive(process))["id"], 3)
-            await self.send(process, {"jsonrpc": "2.0", "method": "notifications/cancelled", "params": {"requestId": 2}})
-            for _ in range(200):
-                if marker.exists():
-                    break
-                await asyncio.sleep(.01)
-            self.assertTrue(marker.exists(), "the owned worker did not receive stopFile cancellation")
-            process.stdin.close()
-            self.assertEqual(await asyncio.wait_for(process.wait(), 5), 0)
-            self.assertEqual(await process.stdout.read(), b"", "cancelled worker/debug output escaped onto MCP stdout")
-
+        await self.scenario("cancel")
 
 if __name__ == "__main__":
     unittest.main()

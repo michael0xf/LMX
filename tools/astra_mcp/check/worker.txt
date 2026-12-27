@@ -1,0 +1,17 @@
+# Fixture for the Python module the backend starts to receive stopFile.
+import json
+from pathlib import Path
+import sys
+import time
+
+request = json.loads(sys.stdin.buffer.read())
+print("fixture debug stdout", flush=True)
+root = Path(request["root"])
+(root / "worker-started").write_text("yes")
+end = time.monotonic() + 10
+while not Path(request["stopFile"]).exists():
+    if time.monotonic() > end:
+        raise SystemExit(1)
+    time.sleep(.02)
+(root / "worker-stopped").write_text("yes")
+print(json.dumps({"ok": True, "payload": {"stopped": True}}))

@@ -1,0 +1,16 @@
+apply_tree.py C:/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/join228test C:/Nyasha_Planet/worktrees/join228/tools/lm3
+lmx-dev/kernel-3/kernel/builder.lm2 [text_char_used_to_size_t] lines 2213-2225 (13 lines, 2 comment lines)
+lmx-dev/kernel-3/kernel/builder.lm2 [text_word_used_to_size_t] lines 2226-2241 (16 lines, 0 comment lines)
+lmx-dev/kernel-3/kernel/builder.lm2 [text_number_used_to_size_t] lines 2242-2259 (18 lines, 0 comment lines)
+lmx-dev/kernel-3/kernel/collection.lm2 [state_index] lines 611-621 (11 lines, 1 comment lines)
+lmx-dev/kernel-3/kernel/conversion_index.lm2 [head_index] lines 127-129 (3 lines, 0 comment lines)
+lmx-dev/kernel-3/kernel/conversion_index.lm2 [arena_head_index_row] lines 130-134 (5 lines, 0 comment lines)
+lmx-dev/kernel-3/kernel/exchange.lm2 [arena_to_ulong] lines 119-123 (5 lines, 1 comment lines)
+lmx-dev/kernel-3/kernel/modifiers.lm2 [arena_head_children] lines 92-108 (17 lines, 1 comment lines)
+lmx-dev/kernel-3/kernel/operand.lm2 [left_right_allowed_to_int] lines 32-45 (14 lines, 2 comment lines)
+lmx-dev/kernel-3/kernel/tool.lm2 [arena_errors_missing] lines 1458-1473 (16 lines, 1 comment lines)
+lmx-dev/kernel-3/kernel/types.lm2 [arena_word_lmx_to_int] lines 758-776 (19 lines, 4 comment lines)
+lmx-dev/kernel-3/kernel/walk.lm2 [state_route_to_int] lines 6369-6376 (8 lines, 2 comment lines)
+lmx-dev/kernel-3/kernel/walk.lm2 [state_places_local] lines 8697-8709 (13 lines, 1 comment lines)
+methods: 13; lines removed: 158 (code 143, comments 15)
+groups emptied and removed: none

@@ -1,0 +1,25 @@
+# prepare: program fbb0ca102e48008f (prepare program fbb0ca102e48008f kept (key 7e0908c562e8ac9a, built by the given tool); table 0 s)
+ix_bare_int6_beyond_last	FAIL exit 134, expected 0
+ix_bare_int6_beyond_length	FAIL exit 134, expected 0
+ix_bare_int6_beyond_minus1	FAIL exit 134, expected 0
+ix_bare_int6_beyond_zero	FAIL exit 134, expected 0
+ix_bare_int6_read_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ix_bare_int6_read_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ix_bare_int6_read_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ix_bare_int6_read_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE got
+ix_bare_int6_write_address_last	FAIL exit 134, expected 0
+ix_bare_int6_write_address_length	FAIL exit 134, expected 0
+ix_bare_int6_write_address_minus1	FAIL exit 134, expected 0
+ix_bare_int6_write_address_zero	FAIL exit 134, expected 0
+ix_bare_int6_write_double_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+ix_bare_int6_write_double_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+ix_bare_int6_write_double_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+ix_bare_int6_write_double_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+ix_bare_int6_write_int_last	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+ix_bare_int6_write_int_length	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+ix_bare_int6_write_int_minus1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+ix_bare_int6_write_int_zero	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the place
+ix_bare_int6_write_text_last	FAIL exit 134, expected 0
+ix_bare_int6_write_text_length	FAIL exit 134, expected 0
+ix_bare_int6_write_text_minus1	FAIL exit 134, expected 0
+ix_bare_int6_write_text_zero	FAIL exit 134, expected 0

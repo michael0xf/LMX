@@ -415,3 +415,23 @@ contract of those rows:
 
 The common TYPE of a pair is another table and is not touched: `decimal` with `double` has no row there, and the
 program writes the conversion — by a place of the TYPE it chooses.
+
+## A written number in a branch of a conditional (27 December; Opus, for 228; D, mine; nothing run)
+
+`value :decimal flag ? 1.5 : n`, `n` an `int`. Opus's rule: each branch is a value that fills the place, not an
+operand of the other, so a branch that is a written number is read by the TYPE of the place, as `value :decimal
+1.5` is.
+**Nothing in the book speaks against it, and two sentences speak for it.** Semantics :215: «When a direct
+initializer has a known destination type, the builder reads the original spelling under the admission rules and
+creates the destination's value record». The contract, `docs/spec/TERNARY_AND_SLICES.en.md:12`: «The result is the
+selected arm's whole ordinary value … The receiving requirement admits the actual result normally; differing arm
+types do not silently become int or double». It differs from `value :decimal 1.5 + n`, where `1.5` is an operand
+of `+` and takes its TYPE beside the `int`.
+**The second half of his rule is mended.** He went on: «then the two TYPEs by the table of pairs; no row, refused».
+The table of pairs gives the common TYPE of two OPERANDS (:640); the branches are not operands of each other, by
+his own first half. Each branch is admitted by the place, through the CONVERSION table, exactly as it would be
+alone: `value :decimal n` decides the branch `n` of the first program, `value :real n` of the second. A
+conditional must not be refused where the same value written alone is admitted.
+The table of pairs comes in only where no position states a TYPE for the conditional (it stands as an operand
+beside an untyped one, or fills an automatic `T`): then the two branches must give one TYPE, by a row of that
+table, and without a row it is refused by words. That is the contract's «do not silently become int or double».

@@ -1,38 +1,39 @@
 # Шаг по имени через место на ядре 227b: матрица на переводчике и на интерпретаторе
 
-mac-haiku, 27 декабря 2026, по поручению mac-opus (пункты 1–5 его письма; база — `dev/k3-work/texts/bare-local`, прочитана первой). Инструмент `build/texts/mc/n4/lmx`, папка ядра `build/texts/mc/k227b` — только чтение; копии на время прогона удалены. Ядро не менялось.
+mac-haiku, 27 декабря 2026, по поручению mac-opus (пункты 1–5 его письма; база — `dev/k3-work/texts/bare-local`, прочитана первой; S3–S6 — по его письму о удержанном поиске). Инструмент `build/texts/mc/n4/lmx`, папка ядра `build/texts/mc/k227b` — только чтение; копии на время прогона удалены. Ядро не менялось.
 
 ## Что здесь
 
-- `make_programs.py` — 63 программы (59 строк и четыре строки с `packages: number`) с двойниками для интерпретатора; ожидания в `EXPECTED.tsv`.
-- `run_steps.py`, `run_steps.sh` — прогон 59 строк двумя дорогами; `run_pkg.py` и `run_case_pkg.py` — четыре строки с пакетом.
-- `build_lm3_number.sh` — сборка раннера с пакетом `number` (копия сборки с `PKGS="crypto json number"`).
-- `ROWS.tsv` (59 строк), `ROWS-pkg.tsv` (4 строки с пакетом).
+- `make_programs.py` — 63 программы (59 строк и четыре строки с `packages: number`); `make_held.py` — S3–S6 (67 программ всего) с двойниками для интерпретатора; ожидания в `EXPECTED.tsv`.
+- `run_steps.py`, `run_steps.sh` — прогон двумя дорогами; `run_pkg.py`, `run_case_pkg.py` — строки с пакетом `number`; `build_lm3_number.sh` — сборка раннера с пакетом.
+- `ROWS.tsv` (59), `ROWS-pkg.tsv` (4), `ROWS-held.tsv` (4).
 
 ## Ядро и инструменты
 
-- 227b: `build/texts/mc/k227b`, инструмент `build/texts/mc/n4/lmx`; LM3 из частей 227b (`build/mac-haiku/lm3-runner-227b`, раннер 340d114cf) и с пакетом (`build/mac-haiku/lm3-runner-227n`). Компилятор — Apple clang 17.0.0.
+- 227b: `build/texts/mc/k227b`, инструмент `build/texts/mc/n4/lmx`; LM3 из частей 227b (`build/mac-haiku/lm3-runner-227b`) и с пакетом (`build/mac-haiku/lm3-runner-227n`). Компилятор — Apple clang 17.0.0.
 
 ## Ожидания
 
 - R_* — чтение поля каждого вида через четыре места: L — местная из вызова, Z — `:@ 0` с присваиванием, I — вход, E — элемент `[]@`: 37.
-- Q1–Q9 — где стоит чтение: объявление 37, `return` 37, аргумент вызова 37, сравнение 1, рядом с литералом 37, рядом с другим чтением 37, индекс `xs[поле]` (поле 2) 30, голое условие `if:` — 1 (ветка берётся; по письму mac-opus перевод — отказ словами), `while:` 4.
-- S1, S2 — поле найдено раз, место указывает на другую Structure с тем же полем на другом номере: 35.
+- Q1–Q9 — где стоит чтение: объявление, `return`, аргумент вызова, сравнение, рядом с литералом, рядом с другим чтением, индекс (поле 2): 37, 37, 37, 1, 37, 37, 30; голое условие `if:` — 1 (ветка берётся; перевод — отказ словами); `while:` — 4.
+- S1, S2 — поле найдено раз, место указывает на другую Structure с полем на другом номере: 35. Вид записан (`o :@ @RecA`); пометка «ждёт fable_pc».
+- S3, S4 — то же с неизвестным видом (`o :@ 0`, затем `o := @RecA` и `o := @RecB`): 35.
+- S5, S6 — цикл, место меняется на каждом шаге, чтение в одной строке: два шага 35, четыре шага 3+5+3+5 = 16.
 - F1–F3 — поля нет; указатель 0; указатель на не-Structure: остановка словами.
 - W_* — запись `p\n := 9` по каждому виду: 9.
 - R_bigint_*_pkg — с пакетом `number` (пятая колонка `packages: number`): 37.
 
 ## Итоги
 
-- Молчаливый неверный ответ на переводчике: S1_int_slots — 31 вместо 35. Второе чтение после перехода места взяло поле `pad` второй Structure: смещение поля взято от первой. Переводчик проверен дважды, результат тот же. Сообщено mac-opus сразу.
-- Молчаливый неверный ответ на интерпретаторе: все строки `bigint` (R_bigint_E/I/L/Z и четыре с пакетом) — 0 вместо 37. По письму mac-opus это дефект ядра, не связанный с шагом по имени; передан mac-numbers. Пакет `number` на `main` сегодня не даёт приведения ни на одной дороге (переводчик с пакетом: те же слова; интерпретатор с пакетом: 0).
-- Авария: S2_pointer_slots — переводчик падает сигналом SIGSEGV (-11) на том же переходе.
-- Запись (W_*) не собирается в C: `lvalue casts are not supported` (W_int, проверено).
-- Остальное — отказы словами там, где «ещё не написано», и верные ответы интерпретатора на чтения. Переводчик: верные ответы на L, Z и I для большинства видов; на E — отказ словами.
+- Молчаливый неверный ответ на переводчике: S1_int_slots — 31 вместо 35. Аварийный сигнал на S2_pointer_slots (-11). По письму mac-opus причина — записанный вид: перевод берёт номер поля из первой Structure сразу, без поиска по имени, и позднее положенное не проверяет. Решение fable_pc (WALK-NOTES, раздел 57) — ждём; S1 и S2 оставлены с ожиданием 35.
+- Неизвестный вид (S3, S4) и цикл (S5, S6): ответ верен на обеих дорогах — удержанный поиск по имени срабатывает там, где вид не записан.
+- Молчаливый неверный ответ на интерпретаторе: все строки `bigint` (R_bigint_E/I/L/Z и четыре с пакетом) — 0 вместо 37. По письму mac-opus это дефект ядра; передан mac-numbers. Пакет `number` на `main` сегодня не даёт приведения ни на одной дороге.
+- Запись (W_*) не собирается в C — известно, следующая часть mac-opus.
+- Остальное — отказы словами там, где «ещё не написано», и верные ответы интерпретатора на чтения.
 
-Итог по вердиктам: переводчик — ok 28, refusal 19, stop 7, WRONG 1, CRASH 1, C не собрался 7; интерпретатор — ok 46, refusal 3, words 6, WRONG 8.
+Итог по вердиктам (67 строк): переводчик — ok 32, refusal 19, stop 7, WRONG 1, CRASH 1, C не собрался 7; интерпретатор — ok 50, refusal 3, words 6, WRONG 8.
 
-## Таблица (63 строки)
+## Таблица (67 строк)
 
 | программа | ожидание | переводчик | интерпретатор | вердикт (переводчик / интерпретатор) | пометка |
 |---|---|---|---|---|---|
@@ -84,24 +85,28 @@ mac-haiku, 27 декабря 2026, по поручению mac-opus (пункт�
 | R_size_t_I | 37 | 37 | 37 | ok / ok |  |
 | R_size_t_L | 37 | 37 | 37 | ok / ok |  |
 | R_size_t_Z | 37 | 37 | 37 | ok / ok |  |
-| S1_int_slots | 35 | 31 | 35 | WRONG / ok | молчаливый неверный ответ на переводчике: смещение поля взято от первой Structure |
-| S2_pointer_slots | 35 | crash: -11 | 35 | CRASH / ok | переводчик падает сигналом SIGSEGV (-11) на том же переходе |
-| W_array | 9 | refusal: a field read through a bare pointer, whose Structure is not named at t | 9 | refusal / ok | C не собирается: lvalue cast в присваивании (проверено на W_int) |
-| W_bigint | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | words: the library of this method is not among the components of the build (p | C не собрался / words | C не собирается: lvalue cast в присваивании (проверено на W_int) |
-| W_char | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается: lvalue cast в присваивании (проверено на W_int) |
-| W_double | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается: lvalue cast в присваивании (проверено на W_int) |
-| W_inner | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается: lvalue cast в присваивании (проверено на W_int) |
-| W_int | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается: lvalue cast в присваивании (проверено на W_int) |
-| W_pointer | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается: lvalue cast в присваивании (проверено на W_int) |
-| W_pointerint | 9 | refusal: warning: a number that is no literal comes to a pointer place and is t | words: a path that names no one value is not interpreted yet | refusal / words | переводчик: предупреждение о числе без литерала и отказ |
-| W_size_t | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается: lvalue cast в присваивании (проверено на W_int) |
+| S1_int_slots | 35 | 31 | 35 | WRONG / ok | ждёт fable_pc: вид записан (`o :@ @RecA`), номер поля взят из RecA при переводе; переводчик молча 31 |
+| S2_pointer_slots | 35 | crash: -11 | 35 | CRASH / ok | ждёт fable_pc: тот же вид записан; переводчик падает сигналом -11 |
+| W_array | 9 | refusal: a field read through a bare pointer, whose Structure is not named at t | 9 | refusal / ok | C не собирается (lvalue cast): следующая часть mac-opus |
+| W_bigint | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | words: the library of this method is not among the components of the build (p | C не собрался / words | C не собирается (lvalue cast): следующая часть mac-opus |
+| W_char | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается (lvalue cast): следующая часть mac-opus |
+| W_double | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается (lvalue cast): следующая часть mac-opus |
+| W_inner | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается (lvalue cast): следующая часть mac-opus |
+| W_int | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается (lvalue cast): следующая часть mac-opus |
+| W_pointer | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается (lvalue cast): следующая часть mac-opus |
+| W_pointerint | 9 | refusal: warning: a number that is no literal comes to a pointer place and is t | words: a path that names no one value is not interpreted yet | refusal / words | C не собирается (lvalue cast): следующая часть mac-opus |
+| W_size_t | 9 | error: FileNotFoundError: [Errno 2] No such file or directory: './lmx' | 9 | C не собрался / ok | C не собирается (lvalue cast): следующая часть mac-opus |
 | R_bigint_E_pkg | 37 | refusal: a step through a bare `@` with no written value of a known model: decl | 0 | refusal / WRONG | packages: number; интерпретатор 0; mac-numbers |
 | R_bigint_I_pkg | 37 | stop: a cast to a number of a found value that is no number: n, the cast to  | 0 | stop / WRONG | packages: number; интерпретатор 0; mac-numbers |
 | R_bigint_L_pkg | 37 | stop: a cast to a number of a found value that is no number: n, the cast to  | 0 | stop / WRONG | packages: number; интерпретатор 0; mac-numbers |
 | R_bigint_Z_pkg | 37 | stop: a cast to a number of a found value that is no number: n, the cast to  | 0 | stop / WRONG | packages: number; интерпретатор 0; mac-numbers |
+| S3_int_slots_unknown | 35 | 35 | 35 | ok / ok | неизвестный вид (`o :@ 0`): ответ верен на обеих дорогах |
+| S4_pointer_slots_unknown | 35 | 35 | 35 | ok / ok | неизвестный вид (`o :@ 0`): ответ верен на обеих дорогах |
+| S5_loop_two_steps | 35 | 35 | 35 | ok / ok | цикл, место меняется на каждом шаге, чтение в одной строке: верно на обеих дорогах |
+| S6_loop_four_steps | 16 | 16 | 16 | ok / ok | цикл, место меняется на каждом шаге, чтение в одной строке: верно на обеих дорогах |
 
-Вердикты: `ok` — совпало с ожиданием (для остановки и отказа — любые слова того же рода); `refusal` — отказ, где ждали число или остановку; `stop` — остановка словами, где ждали число; `words` — слова отказа интерпретатора, где ждали число; `WRONG` — молчаливый неверный ответ; `CRASH` — сигнал; `C не собрался` — clang не собрал C.
+Вердикты: `ok` — совпало с ожиданием (для остановки и отказа — слова того же рода); `refusal` — отказ, где ждали число или остановку; `stop` — остановка словами, где ждали число; `words` — слова отказа интерпретатора, где ждали число; `WRONG` — молчаливый неверный ответ; `CRASH` — сигнал; `C не собрался` — clang не собрал C.
 
 ## Повторный прогон
 
-`sh dev/k3-work/mac-haiku/step-by-name-227/run_steps.sh` (59 строк) и `python3 -B dev/k3-work/mac-haiku/step-by-name-227/run_pkg.py …` (четыре строки с пакетом) — из корня через окно памяти. Нужны копия папки 227b, копия инструмента `n4` и раннеры: их сейчас нет (удалены по поручению; для повтора — новые от mac-opus).
+`sh dev/k3-work/mac-haiku/step-by-name-227/run_steps.sh` (59 строк), `run_pkg.py` (четыре строки с пакетом) и `run_steps.py … S3_int_slots_unknown,S4_pointer_slots_unknown,S5_loop_two_steps,S6_loop_four_steps` — из корня через окно памяти. Нужны копия папки 227b, копия инструмента `n4` и раннеры; их сейчас нет (удалены по поручению; для повтора — новые от mac-opus).

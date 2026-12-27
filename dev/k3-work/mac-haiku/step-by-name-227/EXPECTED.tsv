@@ -62,3 +62,7 @@ R_bigint_L_pkg	37
 R_bigint_Z_pkg	37
 R_bigint_I_pkg	37
 R_bigint_E_pkg	37
+S3_int_slots_unknown	35
+S4_pointer_slots_unknown	35
+S5_loop_two_steps	35
+S6_loop_four_steps	16

@@ -1,0 +1,23 @@
+# a loop of two steps, the place changes on each step, the read in one line: first * 10 + second: 35
+RecA:
+    pad :int 1
+    n :int 3
+RecB:
+    n :int 5
+    pad :int 1
+Probe:
+    return: int
+    run:
+        o :@ 0
+        acc :int 0
+        i :int 0
+        flip :int 0
+        while: i < 2
+            if: flip = 0
+                o := @RecA
+            if: flip = 1
+                o := @RecB
+            acc := acc * 10 + o\n
+            flip := 1 - flip
+            i := i + 1
+        return: acc

@@ -1,0 +1,5 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+S3_int_slots_unknown	35	answer	35	answer	35	ok	ok
+S4_pointer_slots_unknown	35	answer	35	answer	35	ok	ok
+S5_loop_two_steps	35	answer	35	answer	35	ok	ok
+S6_loop_four_steps	16	answer	16	answer	16	ok	ok

@@ -1,0 +1,21 @@
+# the same with a pointer field: RecA.n -> TgtA (3), RecB.n -> TgtB (5) at another slot: 35
+RecA:
+    pad :int 1
+    n :@ @TgtA
+RecB:
+    n :@ @TgtB
+    pad :int 1
+TgtA:
+    t :int 3
+TgtB:
+    t :int 5
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @RecA
+        first :int o\n\t
+        o := @RecB
+        second :int o\n\t
+        return: first * 10 + second
+end: Probe

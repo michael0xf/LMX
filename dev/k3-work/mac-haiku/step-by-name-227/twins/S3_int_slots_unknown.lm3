@@ -1,0 +1,16 @@
+# the unknown kind: o :@ 0, then o := @RecA and o := @RecB; the field n at another slot in RecB: 35
+RecA:
+    pad :int 1
+    n :int 3
+RecB:
+    n :int 5
+    pad :int 1
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @RecA
+        first :int o\n
+        o := @RecB
+        second :int o\n
+        return: first * 10 + second

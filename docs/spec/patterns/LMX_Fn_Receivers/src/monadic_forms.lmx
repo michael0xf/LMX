@@ -51,7 +51,7 @@ FxResultBindOperand:
         return: FxBindResult\bind(input := left@, next := right@)
 
 MonadBindings:
-    import: FxBind FxBindResult FxMaybeBindOperand FxResultBindOperand
+    import: @FxBind @FxBindResult @FxMaybeBindOperand @FxResultBindOperand
 
 ArrayBinding:
     const: bind :@ FxAsOperand\asOperand(@(FxListBind\bind), @(FxOperatorTemplates\binary))

@@ -9058,8 +9058,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/LMX_Receivers.lmx",
-      "bytes": 403894,
-      "sha256": "7c1021c3e5de81085bc44cc4090586975334b11caa92cc8d5407bea2fc619c81"
+      "bytes": 403898,
+      "sha256": "41f2961911ad7e8fa7006f51683a85de30af426ff12855e33101725946b7d357"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/MANIFEST.json",
@@ -9283,8 +9283,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/src/monadic_forms.lmx",
-      "bytes": 1422,
-      "sha256": "2b1869285a8e5e10ef5b8eb2d0f6847eee7041cc9b3e22927e622c1d5830a1c0"
+      "bytes": 1426,
+      "sha256": "d04f361361410a7d94f0a8951b84aa33176dd16e1dea10268c04a55e30cac24e"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/src/operation_forms.lmx",

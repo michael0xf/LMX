@@ -1,0 +1,15 @@
+# the bare condition if: read takes the branch when the field is not zero: 1; the translation refuses by words (not written yet)
+Rec:
+    n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        if: o\n
+            return: 1
+        return: 2
+end: Probe

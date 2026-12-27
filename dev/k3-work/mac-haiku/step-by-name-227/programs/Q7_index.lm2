@@ -1,0 +1,14 @@
+# the read as an index: xs[read] with the field 2 gives xs[2] = 30
+Rec:
+    n :int 2
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        xs :[]int [10 20 30 40 50]
+        return: xs[o\n]
+end: Probe

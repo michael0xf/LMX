@@ -1,0 +1,13 @@
+# the read beside a literal: read + 5 - 5 is 37
+Rec:
+    n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        return: o\n + 5 - 5
+end: Probe

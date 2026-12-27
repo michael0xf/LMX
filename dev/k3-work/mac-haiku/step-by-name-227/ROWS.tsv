@@ -1,0 +1,60 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+F1_field_absent	stop	stop	the record that the pointer aims at has no field of this name: missing	words	a path that names no one value is not interpreted yet	ok	refusal
+F2_null_pointer	stop	stop	a dereference of a null pointer	words	a dereference of a null pointer	ok	refusal
+F3_scalar_pointer	stop	stop	the record that the pointer aims at has no field of this name: n	words	a path through a pointer to no Structure is not interpreted yet	ok	refusal
+Q1_declaration	37	answer	37	answer	37	ok	ok
+Q2_return	37	answer	37	answer	37	ok	ok
+Q3_call_argument	37	answer	37	answer	37	ok	ok
+Q4_comparison	1	answer	1	answer	1	ok	ok
+Q5_beside_literal	37	answer	37	answer	37	ok	ok
+Q6_beside_read	37	answer	37	answer	37	ok	ok
+Q7_index	30	refusal	an operation whose operands only a conversion joins xs[ | in Probe\run | tool: exit 15 | 	answer	30	refusal	ok
+Q8_condition	1	stop	a value read through a step by name is not written yet: n	answer	1	stop	ok
+Q9_while	4	answer	4	answer	4	ok	ok
+R_array_E	37	refusal	An index of a member of a path is not written yet. n[ | in Probe\run | tool: exit 15 | 	answer	37	refusal	ok
+R_array_I	37	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet p | in Get\take | tool: exit 15 | 	answer	37	refusal	ok
+R_array_L	37	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet o | in Probe\run | tool: exit 15 | 	answer	37	refusal	ok
+R_array_Z	37	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet o | in Probe\run | tool: exit 15 | 	answer	37	refusal	ok
+R_bigint_E	37	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	0	refusal	WRONG
+R_bigint_I	37	stop	a cast to a number of a found value that is no number: n, the cast to int	answer	0	stop	WRONG
+R_bigint_L	37	stop	a cast to a number of a found value that is no number: n, the cast to int	answer	0	stop	WRONG
+R_bigint_Z	37	stop	a cast to a number of a found value that is no number: n, the cast to int	answer	0	stop	WRONG
+R_char_E	37	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	37	refusal	ok
+R_char_I	37	answer	37	answer	37	ok	ok
+R_char_L	37	answer	37	answer	37	ok	ok
+R_char_Z	37	answer	37	answer	37	ok	ok
+R_double_E	37	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	37	refusal	ok
+R_double_I	37	answer	37	answer	37	ok	ok
+R_double_L	37	answer	37	answer	37	ok	ok
+R_double_Z	37	answer	37	answer	37	ok	ok
+R_inner_E	37	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` inner | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	37	refusal	ok
+R_inner_I	37	answer	37	answer	37	ok	ok
+R_inner_L	37	answer	37	answer	37	ok	ok
+R_inner_Z	37	answer	37	answer	37	ok	ok
+R_int_E	37	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	37	refusal	ok
+R_int_I	37	answer	37	answer	37	ok	ok
+R_int_L	37	answer	37	answer	37	ok	ok
+R_int_Z	37	answer	37	answer	37	ok	ok
+R_pointer_E	37	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	37	refusal	ok
+R_pointer_I	37	answer	37	answer	37	ok	ok
+R_pointer_L	37	answer	37	answer	37	ok	ok
+R_pointer_Z	37	answer	37	answer	37	ok	ok
+R_pointerint_E	37	refusal	a computed step after a step that runs Rec | in Probe\run | tool: exit 15 | 	words	a computed step after a step that runs is not interpreted yet	refusal	words
+R_pointerint_I	37	refusal	A name that is not declared here is not written yet. n | in Get\take | tool: exit 15 | 	words	a name that no place of the method has is not interpreted yet	refusal	words
+R_pointerint_L	37	refusal	A name that is not declared here is not written yet. n | in Probe\run | tool: exit 15 | 	words	a name that no place of the method has is not interpreted yet	refusal	words
+R_pointerint_Z	37	refusal	A name that is not declared here is not written yet. n | in Probe\run | tool: exit 15 | 	words	a name that no place of the method has is not interpreted yet	refusal	words
+R_size_t_E	37	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	37	refusal	ok
+R_size_t_I	37	answer	37	answer	37	ok	ok
+R_size_t_L	37	answer	37	answer	37	ok	ok
+R_size_t_Z	37	answer	37	answer	37	ok	ok
+S1_int_slots	35	answer	31	answer	35	WRONG	ok
+S2_pointer_slots	35	crash	-11	answer	35	CRASH	ok
+W_array	9	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet o | in Probe\run | tool: exit 15 | 	answer	9	refusal	ok
+W_bigint	9	error	FileNotFoundError: [Errno 2] No such file or directory: './lmx'	words	the library of this method is not among the components of the build (packages: number): number.bigint	C не собрался	words
+W_char	9	error	FileNotFoundError: [Errno 2] No such file or directory: './lmx'	answer	9	C не собрался	ok
+W_double	9	error	FileNotFoundError: [Errno 2] No such file or directory: './lmx'	answer	9	C не собрался	ok
+W_inner	9	error	FileNotFoundError: [Errno 2] No such file or directory: './lmx'	answer	9	C не собрался	ok
+W_int	9	error	FileNotFoundError: [Errno 2] No such file or directory: './lmx'	answer	9	C не собрался	ok
+W_pointer	9	error	FileNotFoundError: [Errno 2] No such file or directory: './lmx'	answer	9	C не собрался	ok
+W_pointerint	9	refusal	warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it, native L2 does not: o\n in run | A name that is not declared here is not written yet. n | in Probe\run | tool: exit 15 | 	words	a path that names no one value is not interpreted yet	refusal	words
+W_size_t	9	error	FileNotFoundError: [Errno 2] No such file or directory: './lmx'	answer	9	C не собрался	ok

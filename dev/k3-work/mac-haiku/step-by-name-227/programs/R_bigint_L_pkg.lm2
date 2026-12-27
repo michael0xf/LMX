@@ -1,0 +1,13 @@
+# the bigint field read through place L with the package number (the fifth column packages: number): 37
+Rec:
+    n :bigint 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        return: (cast: (int) o\n)
+end: Probe

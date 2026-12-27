@@ -1,0 +1,13 @@
+# the read as the value of a declaration: 37
+Rec:
+    n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        x :int o\n
+        return: x

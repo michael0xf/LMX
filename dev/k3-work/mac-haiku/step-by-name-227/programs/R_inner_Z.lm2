@@ -1,0 +1,11 @@
+# read: the field inner through the place Z (L local from a call, Z zero then assigned, I input, E element of []@): 37
+Rec:
+    inner:
+        n :int 37
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        return: o\inner\n
+end: Probe

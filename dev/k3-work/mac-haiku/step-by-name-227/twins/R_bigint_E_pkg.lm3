@@ -1,0 +1,8 @@
+# the bigint field read through place E with the package number (the fifth column packages: number): 37
+Rec:
+    n :bigint 37
+Probe:
+    return: int
+    run:
+        a :[]@ [@Rec]
+        return: (cast: (int) a[0]\n)

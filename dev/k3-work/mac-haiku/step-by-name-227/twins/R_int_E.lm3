@@ -1,0 +1,8 @@
+# read: the field int through the place E (L local from a call, Z zero then assigned, I input, E element of []@): 37
+Rec:
+    n :int 37
+Probe:
+    return: int
+    run:
+        a :[]@ [@Rec]
+        return: a[0]\n

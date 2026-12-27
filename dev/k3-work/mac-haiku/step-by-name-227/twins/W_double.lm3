@@ -1,0 +1,13 @@
+# write: p\n := 9 for the field double (place L): 9 read back
+Rec:
+    n :double 37.0
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        o\n := 9.0
+        return: (cast: (int) o\n)

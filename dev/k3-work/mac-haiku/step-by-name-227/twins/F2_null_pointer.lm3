@@ -1,0 +1,8 @@
+# a null pointer, then the field behind it: a stop with words is expected
+Rec:
+    n :int 37
+Probe:
+    return: int
+    run:
+        o :@ 0
+        return: o\n

@@ -1,0 +1,10 @@
+# the bigint field read through place Z with the package number (the fifth column packages: number): 37
+Rec:
+    n :bigint 37
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        return: (cast: (int) o\n)
+end: Probe

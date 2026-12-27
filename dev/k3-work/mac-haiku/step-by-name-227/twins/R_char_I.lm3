@@ -1,0 +1,12 @@
+# read: the field char through the place I (L local from a call, Z zero then assigned, I input, E element of []@): 37
+Rec:
+    n :char 37
+Get:
+    p :@
+    return: int
+    take:
+        return: (cast: (int) p\n)
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)

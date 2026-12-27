@@ -1,0 +1,13 @@
+# the read beside another such read: (read) + (read) - 37 is 37
+Rec:
+    n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        return: (o\n) + (o\n) - 37
+end: Probe

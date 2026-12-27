@@ -1,0 +1,12 @@
+# the bigint field read through place I with the package number (the fifth column packages: number): 37
+Rec:
+    n :bigint 37
+Get:
+    p :@
+    return: int
+    take:
+        return: (cast: (int) p\n)
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)

@@ -1,0 +1,10 @@
+# read: the field array through the place Z (L local from a call, Z zero then assigned, I input, E element of []@): 37
+Rec:
+    n :[]int [37 1 2]
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        return: o\n[0]
+end: Probe

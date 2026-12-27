@@ -1,0 +1,12 @@
+# a pointer to a scalar field (no Structure behind it), then the field behind it: a stop with words
+Mk3:
+    return: @
+    n :int 5
+    make:
+        return: @n
+Probe:
+    return: int
+    run:
+        o :@ Mk3\make()
+        return: o\n
+end: Probe

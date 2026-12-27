@@ -1,0 +1,18 @@
+# the read as a call argument, Id\f(read): 37
+Rec:
+    n :int 37
+Id:
+    v :int
+    return: int
+    f:
+        return: v
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        return: Id\f(o\n)
+end: Probe

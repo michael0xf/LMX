@@ -1,0 +1,15 @@
+# the field n found in RecA (slot 2), then the place points to RecB (n at slot 1): the second read takes RecB: 35
+RecA:
+    pad :int 1
+    n :int 3
+RecB:
+    n :int 5
+    pad :int 1
+Probe:
+    return: int
+    run:
+        o :@ @RecA
+        first :int o\n
+        o := @RecB
+        second :int o\n
+        return: first * 10 + second

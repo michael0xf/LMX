@@ -1,0 +1,13 @@
+# the read in return: 37
+Rec:
+    n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        return: o\n
+end: Probe

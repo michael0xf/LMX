@@ -1,0 +1,12 @@
+# read: the field array through the place I (L local from a call, Z zero then assigned, I input, E element of []@): 37
+Rec:
+    n :[]int [37 1 2]
+Get:
+    p :@
+    return: int
+    take:
+        return: p\n[0]
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)

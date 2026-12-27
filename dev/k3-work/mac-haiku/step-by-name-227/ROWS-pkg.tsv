@@ -1,0 +1,5 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+R_bigint_E_pkg	37	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` n | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	0	refusal	WRONG
+R_bigint_I_pkg	37	stop	a cast to a number of a found value that is no number: n, the cast to int	answer	0	stop	WRONG
+R_bigint_L_pkg	37	stop	a cast to a number of a found value that is no number: n, the cast to int	answer	0	stop	WRONG
+R_bigint_Z_pkg	37	stop	a cast to a number of a found value that is no number: n, the cast to int	answer	0	stop	WRONG

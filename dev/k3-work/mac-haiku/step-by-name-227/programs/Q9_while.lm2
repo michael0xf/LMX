@@ -1,0 +1,15 @@
+# the read in a while condition: 37 < 3 is false, the body is not run, 4
+Rec:
+    n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        while: o\n < 3
+            return: 5
+        return: 4
+end: Probe

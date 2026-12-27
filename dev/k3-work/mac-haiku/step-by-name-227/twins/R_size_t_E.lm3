@@ -1,0 +1,8 @@
+# read: the field size_t through the place E (L local from a call, Z zero then assigned, I input, E element of []@): 37
+Rec:
+    n :size_t 37
+Probe:
+    return: int
+    run:
+        a :[]@ [@Rec]
+        return: (cast: (int) a[0]\n)

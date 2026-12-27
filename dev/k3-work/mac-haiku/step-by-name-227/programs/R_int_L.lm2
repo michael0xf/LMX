@@ -1,0 +1,13 @@
+# read: the field int through the place L (L local from a call, Z zero then assigned, I input, E element of []@): 37
+Rec:
+    n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        return: o\n
+end: Probe

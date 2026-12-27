@@ -1,0 +1,13 @@
+# the read in a comparison: 1 when it equals 37
+Rec:
+    n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        return: (cast: (int) (o\n = 37))
+end: Probe

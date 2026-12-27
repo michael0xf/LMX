@@ -1,0 +1,12 @@
+# read: the field pointerint through the place Z (L local from a call, Z zero then assigned, I input, E element of []@): 37
+Rec:
+    n :@int @Tgt\t
+Tgt:
+    t :int 37
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        return: o\n@
+end: Probe

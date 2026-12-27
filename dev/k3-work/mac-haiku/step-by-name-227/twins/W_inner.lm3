@@ -1,0 +1,14 @@
+# write: p\n := 9 for the field inner (place L): 9 read back
+Rec:
+    inner:
+        n :int 37
+Mk:
+    return: @
+    make:
+        return: @Rec
+Probe:
+    return: int
+    run:
+        o :@ Mk\make()
+        o\inner\n := 9
+        return: o\inner\n

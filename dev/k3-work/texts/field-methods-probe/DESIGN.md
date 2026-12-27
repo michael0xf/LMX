@@ -1,5 +1,9 @@
 # The methods that only a field names are tried apart (mac-opus, 27 December 2026)
 
+**The rule on which all stands (fable_pc): only S writes and judges; P says no more than whom `listed` is to pass over. A mistake of P can then give no wrong code: it costs a pass, or takes the machine code from a method that could have had it. The second is silent, and the section «What fable_pc added» closes it.**
+
+`opus`: yes. `fable_pc`: accepted, with five remarks before the code (dev/k3-actors/fable/FIELD-METHODS-PROBE-20261227.md).
+
 For kernel 228, second of my order (`opus`): in place of «remember the place before them and go back to it». A design, nothing is written yet.
 
 ## What happens today
@@ -14,7 +18,7 @@ The inventory of mac-finder (`dev/k3-work/mac-finder/walk-mark-228`, 42130c4b8):
 
 1. The program is walked as today up to the call of `listed`. This state, S, is not touched by what follows.
 2. If the program has methods named by fields and S has not reached them all, a second state P is opened. Its list begins with the methods of S (method and bound TYPE, by the same numbers), taken as written: a call of one of them is answered and nothing is walked for it. Then come the methods of the fields that S has not reached and that are not left out. P walks only those and what they bring.
-3. The refused ones of P, with those that ask for them, go to `arena\aimed_left`; P is released. If any was added, a new P is opened. If a pass of P leaves the list as it was and still has a refused one, `aimed_none` is set, as in `../left-known`.
+3. The refused ones of P, with those that ask for them, go to `arena\aimed_left`; P is released. If any was added, a new P is opened. P itself never sets `aimed_none` (below, 4).
 4. S goes on: `listed` puts on its list the methods that are not left out, and writes them.
 
 The main text is written once. What P writes is never read.
@@ -38,3 +42,13 @@ It is what the kernel does today: a repeated pass releases the whole state and k
 - The C of a program with refused ones: equal to that of today's last pass.
 - One translation of the forms of Mix not dearer than 68.8 thousand million instructions, the eight lines 6.8 (the candidate of 227 with `left-known`), and 10 % at most.
 - Equal generations; walk_check, check_forms, check_storage; the rows of `left-known`, each under a limit of time.
+
+## What fable_pc added (27 December 2026)
+
+1. **A refusal does depend on S, by the pointer to the graph.** `listed` takes the address of every method of a field, and `addressed` closes `reads_graph` over the calls by groups. P has no groups for the methods of S, so it would answer «takes no pointer» where S says yes. P is given, for every method of S, its CLOSED answer, and for every group of S (node, TYPE, prototypes or bodies) whether it takes the pointer. The other direction, a method of a field that makes a group of S take the pointer, P does not see; S meets it, at the price of today.
+2. **P does not go to the assembly.** `judged` writes into the arena (`free_names`, `own_candidate`): run in P it could name a kernel method free of the graph that is not, and the product would carry a wrong mark in silence. `needs` and `fill` write the state alone and may run.
+3. **P leaves the arena as it found it**, but for `aimed_left` and the names interned. A check and not a promise: the nine other words the walk writes (`aimed_again`, `aimed_none`, `free_names`, `own_candidate`, `own_product`, `spelled_names`, `spelled_count`, `spelled_room`, `ready`) are compared before and after, and a difference is a refusal that names the field.
+4. **P never sets `aimed_none`.** It adds to `aimed_left` only what was refused while a method of P was being written, and those that ask for it. At any other stop P gives no answer and S goes on: if the stop is real, S meets it. The names passed over are printed under a key, and the judge compares that LIST with the last pass of today's kernel over the whole table, the forms of Mix, the Commander and astra_mcp: a list names the method, the C does not.
+5. **The price where nothing is refused** is not nothing: the methods of fields are written twice. First the numbers: how many methods stand from `aimed_from` to `reach_count`, and P's part of the instructions, for the Commander, astra_mcp, the kernel's own text and the forms of Mix. If it is much (`opus`: above 5 %), the first pass writes them itself as today, and P is opened only by a pass begun after a refusal.
+
+On lm_shape_32: it is the form of a native ROW (native_thunks.lm2), and the words are those of L1Headers: a row was made for a method whose header names a TYPE with no declaration in the unit. Whose number 32 is, and whether its TYPE was declared for a method that the last pass left out, is to be looked at.

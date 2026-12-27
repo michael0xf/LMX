@@ -1,4 +1,4 @@
-/* Two independent SDL processes coordinate with check_live.py. Read one
+/* SDL processes coordinate with the editor test driver. Read one
    request only after the preceding event and its text have been consumed.
    Removing the request acknowledges that the output file has been closed.
    No Commander state is touched or exported apart from the rendered frame. */

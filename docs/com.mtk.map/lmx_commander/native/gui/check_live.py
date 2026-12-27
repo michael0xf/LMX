@@ -67,12 +67,6 @@ class Sdl:
             self.event(_KEYS[key])
             keys = keys[len(key):]
 
-    def check_marker(self, row, column):
-        self.event(f'mark {row} {column}')
-
-    def check_image(self):
-        self.event('image')
-
     def frame(self):
         self.event('frame')
         text = (self.tmp / 'sdl.frame').read_text(encoding='utf-8')

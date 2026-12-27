@@ -3,7 +3,6 @@ from time import monotonic
 
 TREE, ESC, DOWN = '\033n', '\033', '\033[B'
 F2, F4, F5, END = '\033OQ', '\033OS', '\033[15~', '\033[F'
-F10 = '\033[21~'
 
 
 def wait_frame(term, expected, absent, timeout, *, sent=False):

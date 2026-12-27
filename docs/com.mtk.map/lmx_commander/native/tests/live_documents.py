@@ -1,9 +1,10 @@
 """Invitation helpers for the keyboard kit. See live/documents.jsonl."""
 import re
 
-from live import F8
 from machine_console import ENTER
+from live import F8
 from check_editor import ESC, press
+
 
 def issue(owner, level):
     press(owner, F8, 'Create code')

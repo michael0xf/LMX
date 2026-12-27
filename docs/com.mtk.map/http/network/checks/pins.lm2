@@ -1,0 +1,77 @@
+include: "transcript.lm2"
+PinCheck:
+    confirm:
+        slot :@char
+        prompt :@char
+        answer :@char
+        replace :int
+        code :int
+        return: int
+        run:
+            app :@char c.getenv("CHECK_EXE")
+            nil :@char 0
+            args :[]@char [app nil]
+            env :[]@char ["LMX_MIX_MODE=pin" "LMX_MIX_KEYS=." slot nil]
+            if: Transcript.start\open(0 app @args[0] @env[0]) = 0 || Transcript.prompt\read(0 prompt) = 0
+                return: 0
+            if: replace
+                fd :int c.open("public" c.O_RDONLY)
+                next :[32]char
+                if: fd < 0 || c.read(fd @next[0] 32U) != 32 || c.close(fd) != 0 || check.file\write("candidate" @next[0] 32U) = 0
+                    return: 0
+            return: (answer = 0 || Transcript.answer\send(0 answer)) && Transcript.child\finish(0 code)
+    invoke:
+        command :@char
+        argument :@char
+        code :int
+        return: @char
+        read:
+            args :@c.cJSON c.cJSON_Parse(command)
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(argument))
+            if: code >= 0
+                c.cJSON_AddItemToArray(args c.cJSON_CreateString(c.getenv("CHECK_EXE")))
+            out :@char check.command\run(args "YES\n" 10000U (code > 0))
+            c.cJSON_Delete(args)
+            return: out
+    peer:
+        home :@char
+        remote :@char
+        path :@char
+        slot :@char
+        saved :@char
+        return: int
+        verify:
+            if: c.chdir(home) != 0 || MachineSession.pin\copy(path "candidate") = 0
+                return: 0
+            fp :@char invoke\read("[\"env\",\"-i\",\"LMX_MIX_MODE=fingerprint\"]" remote 0)
+            digest :@char invoke\read("[\"b2sum\",\"-l\",\"128\"]" path -1)
+            pipe :@char invoke\read("[\"env\",\"-i\",\"LMX_MIX_MODE=pin\",\"LMX_MIX_KEYS=.\"]" slot 1)
+            ok :int fp != 0 && digest != 0 && pipe != 0 && c.strlen(fp) = 33U && fp[32] = 10 && c.strncmp(fp digest 32U) = 0
+            c.free(pipe)
+            c.free(digest)
+            if: ok = 0
+                c.free(fp)
+                return: 0
+            fp[32] := 0
+            ok := confirm\run(slot fp "NO" 0 1) && c.access(saved c.F_OK) != 0 && confirm\run(slot fp "YES" 1 0)
+            c.free(fp)
+            data :[32]char
+            fd :int c.open(path c.O_RDONLY)
+            if: ok = 0 || fd < 0 || c.read(fd @data[0] 32U) != 32 || c.close(fd) != 0
+                return: 0
+            if: CheckLocal.node\verify(saved c.S_IFREG 384) = 0 || check.file\same(saved @data[0] 32U) = 0 || confirm\run(slot "key changed" 0 0 1) = 0 || check.file\same(saved @data[0] 32U) = 0
+                return: 0
+            if: check.file\write("candidate" @data[0] 32U) = 0 || confirm\run(slot "Already pinned" 0 0 0) = 0 || c.chmod("candidate" 420) != 0
+                return: 0
+            other :@char "LMX_MIX_SLOT=3"
+            return: confirm\run(other "unavailable" 0 0 1) && c.unlink("candidate") = 0 && c.symlink(path "candidate") = 0 && confirm\run(other "unavailable" 0 0 1) && c.access("3.pub" c.F_OK) != 0 && c.chdir("..") = 0
+    start:
+        return: int
+        run:
+            ok :int c.chdir(c.getenv("CHECK_WORK")) = 0 && MachineSession.identity\make("a") && MachineSession.identity\make("b")
+            ok := ok && peer\verify("a" "LMX_MIX_KEYS=../b" "../b/public" "LMX_MIX_SLOT=2" "2.pub") && peer\verify("b" "LMX_MIX_KEYS=../a" "../a/public" "LMX_MIX_SLOT=1" "1.pub")
+            Transcript.cleanup\stop(0)
+            check.children\stop()
+            if: ok
+                c.puts("PASS two-way pin, fingerprint, keyboard, cancellation, replacement, modes and symlink")
+            return: ok = 0

@@ -3,17 +3,17 @@ from contextlib import contextmanager
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from machine_console import ENTER, Terminal
-from check_editor import TREE, DOWN, END, ESC, F2, F4, press, visible
+from machine_console import Terminal
+from check_editor import TREE, ESC, F4, press
 from test_keys import commander_client
 
-UNDO, REDO, LEFT, UP, BACK = '\032', '\031', '\033[D', '\033[A', '\x7f'
+UNDO = '\032'
 F7, F8 = '\033[18~', '\033[19~'
 F9 = '\033[20~'
 
 
 @contextmanager
-def view(exe, tree, port, token, terminal):
+def view(exe, tree, port, token, terminal=Terminal):
     with TemporaryDirectory() as folder:
         root = Path(folder)
         (root / 'Left').mkdir()

@@ -121,3 +121,7 @@ misses. Nothing reads them.
 - The collector's live counts and the count of name rows for kept.lm2 unchanged.
 - Measured, both machines, against speed's numbers after the reorder and the hand C: bytes a node (527 before),
   misses and seconds for the list, the tree and the n bodies.
+
+## Closed (speed, 26 December)
+
+Closed for Arrays: the second pass of the names (speed/listtree/apply.py) already laid an instance of Node in one piece, 256 -> 80 bytes, header, table and cells back to back (addresses measured); a piece for `copy` only if a program shows the need (opus).

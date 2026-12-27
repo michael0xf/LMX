@@ -1,0 +1,15 @@
+# item 6: o\link\n := 9 through a link that is :@ (two steps): 39
+Rec:
+    before :int 5
+    link :@ @Inner
+    after :int 7
+Inner:
+    n :int 2
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        o\link\n := 9
+        return: 10 * (cast: (int) (o\before = 5)) + 20 * (cast: (int) (o\after = 7)) + (cast: (int) o\link\n)
+end: Probe

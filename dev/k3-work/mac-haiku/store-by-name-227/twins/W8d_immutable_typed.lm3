@@ -1,0 +1,13 @@
+# item 8, typed place: a store into an immutable field must refuse
+Rec:
+    before :int 5
+    immutable:
+        n :int 2
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@Rec
+        o := @Rec
+        o\immutable\n := 9
+        return: 0

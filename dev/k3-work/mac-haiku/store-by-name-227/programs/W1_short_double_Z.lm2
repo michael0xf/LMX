@@ -1,0 +1,14 @@
+# item 1: a double into an integer field: no route in the table, refused
+Rec:
+    before :int 5
+    n :short 2
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        d :double 9.0
+        o\n := d
+        return: 10 * (cast: (int) (o\before = 5)) + 20 * (cast: (int) (o\after = 7)) + (cast: (int) o\n)
+end: Probe

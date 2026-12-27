@@ -1,0 +1,12 @@
+# item 4: arr := 9 fills every element (the language rule): the sum of the three reads 27 (9 + 9 + 9)
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        o\arr := 9
+        return: (cast: (int) o\arr[0]) + (cast: (int) o\arr[1]) + (cast: (int) o\arr[2])

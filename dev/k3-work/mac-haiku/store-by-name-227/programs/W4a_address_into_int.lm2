@@ -1,0 +1,14 @@
+# item 4: an address into an int field: a stop with words
+Rec:
+    before :int 5
+    n :int 2
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        x :int 9
+        o\n := @x
+        return: 0
+end: Probe

@@ -1,0 +1,13 @@
+# item 9: (p\a p\b) := (1 2): translation refuses today; the interpreter answer is recorded
+Rec:
+    before :int 5
+    a :int 0
+    b :int 0
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        (o\a o\b) := (1 2)
+        return: (cast: (int) o\a) * 10 + (cast: (int) o\b)

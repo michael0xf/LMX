@@ -1,0 +1,16 @@
+# item 8, input place: the store through the input reads back 9
+Rec:
+    before :int 5
+    const:
+        n :int 2
+    after :int 7
+Get:
+    p :@
+    return: int
+    take:
+        p\const\n := 9
+        return: (cast: (int) p\const\n)
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)

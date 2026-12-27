@@ -1,0 +1,15 @@
+# item 8: a field of a Structure under immutable: (o\immutable\sub\k := 9, unknown place): must refuse
+Sub:
+    k :int 1
+Rec:
+    before :int 5
+    immutable:
+        sub :Sub
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        o\immutable\sub\k := 9
+        return: 0

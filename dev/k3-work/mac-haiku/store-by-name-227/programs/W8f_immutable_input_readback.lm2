@@ -1,0 +1,17 @@
+# item 8 readback through the input: 9 = written silently, 2 = dropped silently
+Rec:
+    before :int 5
+    immutable:
+        n :int 2
+    after :int 7
+Get:
+    p :@
+    return: int
+    take:
+        p\immutable\n := 9
+        return: (cast: (int) p\immutable\n)
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)
+end: Probe

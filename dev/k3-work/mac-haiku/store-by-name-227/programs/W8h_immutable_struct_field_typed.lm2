@@ -1,0 +1,16 @@
+# item 8, typed place: the same store into the Structure under immutable: must refuse
+Sub:
+    k :int 1
+Rec:
+    before :int 5
+    immutable:
+        sub :Sub
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@Rec
+        o := @Rec
+        o\immutable\sub\k := 9
+        return: 0
+end: Probe

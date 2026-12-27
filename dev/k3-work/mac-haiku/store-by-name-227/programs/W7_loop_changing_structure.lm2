@@ -1,0 +1,21 @@
+# item 7: a loop of four steps, the place changes on each step, o\n := i + 1: RecA holds 3, RecB holds 4: 34
+RecA:
+    n :int 0
+RecB:
+    n :int 0
+Probe:
+    return: int
+    run:
+        o :@ 0
+        i :int 0
+        flip :int 0
+        while: i < 4
+            if: flip = 0
+                o := @RecA
+            if: flip = 1
+                o := @RecB
+            o\n := i + 1
+            flip := 1 - flip
+            i := i + 1
+        return: RecA\n * 10 + RecB\n
+end: Probe

@@ -1,0 +1,14 @@
+# item 3: a field :@int gets the address of a double: a refusal (the TYPE is no int)
+Rec:
+    before :int 5
+    n :@int 0
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        d :double 9.0
+        o\n := @d
+        return: 0
+end: Probe

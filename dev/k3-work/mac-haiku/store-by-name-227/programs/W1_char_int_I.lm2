@@ -1,0 +1,17 @@
+# item 1: a field char gets an int through the input p of a method; 39
+Rec:
+    before :int 5
+    n :char 2
+    after :int 7
+Get:
+    p :@
+    return: int
+    take:
+        v :int 9
+        p\n := v
+        return: 10 * (cast: (int) (p\before = 5)) + 20 * (cast: (int) (p\after = 7)) + (cast: (int) p\n)
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)
+end: Probe

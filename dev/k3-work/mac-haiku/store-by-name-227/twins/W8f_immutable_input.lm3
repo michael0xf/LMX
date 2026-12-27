@@ -1,0 +1,16 @@
+# item 8, input place: a store into an immutable field through the input must refuse
+Rec:
+    before :int 5
+    immutable:
+        n :int 2
+    after :int 7
+Get:
+    p :@
+    return: int
+    take:
+        p\immutable\n := 9
+        return: 0
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)

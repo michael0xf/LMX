@@ -1,0 +1,13 @@
+# item 5: the place is a pointer to a scalar (no Structure behind it): a stop with words
+Mk3:
+    return: @
+    n :int 5
+    make:
+        return: @n
+Probe:
+    return: int
+    run:
+        o :@ Mk3\make()
+        o\n := 9
+        return: 0
+end: Probe

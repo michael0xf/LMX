@@ -1,0 +1,14 @@
+# item 2: a double variable 2.7 into the int field: recorded
+Rec:
+    before :int 5
+    n :int 2
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        d :double 2.7
+        o\n := d
+        return: 10 * (cast: (int) (o\before = 5)) + 20 * (cast: (int) (o\after = 7)) + (cast: (int) o\n)
+end: Probe

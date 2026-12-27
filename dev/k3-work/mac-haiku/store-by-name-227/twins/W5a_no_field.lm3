@@ -1,0 +1,12 @@
+# item 5: the field nope is not in Rec: a stop with words
+Rec:
+    before :int 5
+    n :int 2
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        o\nope := 9
+        return: 0

@@ -1,0 +1,13 @@
+# item 3: a :@int field gets the address of an int: 31 = neighbours and the test that the field is the address of x
+Rec:
+    before :int 5
+    n :@int 0
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        x :int 9
+        o\n := @x
+        return: 10 * (cast: (int) (o\before = 5)) + 20 * (cast: (int) (o\after = 7)) + (cast: (int) (o\n = @x))

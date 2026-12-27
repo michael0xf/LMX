@@ -1,0 +1,15 @@
+# item 4: a number into a field that is a Structure: a stop with words
+Rec:
+    before :int 5
+    sub :Sub
+    after :int 7
+Sub:
+    k :int 1
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        o\sub := 9
+        return: 0
+end: Probe

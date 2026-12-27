@@ -1,0 +1,11 @@
+# item 5: the place is 0 (o :@ 0 and no o := @Rec): a stop with words
+Rec:
+    before :int 5
+    n :int 2
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o\n := 9
+        return: 0

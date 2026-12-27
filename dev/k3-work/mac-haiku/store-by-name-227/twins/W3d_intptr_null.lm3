@@ -1,0 +1,12 @@
+# item 3: a field :@int gets 0: 31
+Rec:
+    before :int 5
+    n :@int 0
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        o\n := 0
+        return: 10 * (cast: (int) (o\before = 5)) + 20 * (cast: (int) (o\after = 7)) + (cast: (int) (o\n = 0))

@@ -223,6 +223,10 @@ lay('walk.lm2', '''                if: Printer\\arena_name_word\\equals(arena na
 ''', '''                if: Printer\\arena_name_word\\equals(arena name "satisfies") != 0 && Walk\\state_name_to_ref_lmx\\structure(state name) = 0
                     checks :@KernelLmx Walk\\state_holder_to_ref_lmx_checks\\built(state holder)
                     if: checks != 0
+                        # where the `satisfies` is the whole of the value, its one check is the whole of it too: a check that can fail is then tested after
+                        # the statement, as any call that is a whole value is
+                        if: state\\fault_value = slot
+                            state\\fault_value := (cast: (@@) checks\\storage)
                         return: Walk\\state_slot_text_to_int\\node(state (cast: (@@) checks\\storage) text)
                     answered :int Walk\\state_holder_to_int_satisfies\\asked(state holder)
 ''')

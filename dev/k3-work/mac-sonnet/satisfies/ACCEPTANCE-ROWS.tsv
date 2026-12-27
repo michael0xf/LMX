@@ -7,5 +7,6 @@ satisfies_s2922_02_a	satisfies_s2922_02_a.lm2	Satisfies_s2922_02_a\run	10	book s
 satisfies_s2922_02_b	satisfies_s2922_02_b.lm2	Satisfies_s2922_02_b\run	11	book s2922/02b: expected 11 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
 satisfies_s3145_01_a	satisfies_s3145_01_a.lm2	Satisfies_s3145_01_a\run	1	book s3145/01a: expected 1 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
 satisfies_s3145_01_b	satisfies_s3145_01_b.lm2	Satisfies_s3145_01_b\run	0	book s3145/01b: expected 0 (forms-224.tsv); 224 translator: refused 15: This form of satisfies is not written yet. satisfies | in 
-satisfies_test_throws	satisfies_test_throws.lm2	SatisfiesTestThrows\run	refused:15 throws expression (a call that can fail inside a larger expression)	a check that throws: the compiler does not lift the call to a statement yet
+satisfies_test_throws	satisfies_test_throws.lm2	SatisfiesTestThrows\run	10	a check that throws: the ordinary catch takes it, no success
 satisfies_test_throws_interpreted	satisfies_test_throws_interpreted.lm2	SatisfiesTestThrowsInterpreted\run	0	the interpreter: the ordinary catch takes the throw, no success
+lifted_calls	lifted_calls.lm2	LiftedCalls\run	0	a failing call inside a larger expression: temporaries before the statement, the catch of the statement

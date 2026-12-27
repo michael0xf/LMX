@@ -1,0 +1,396 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# The reference text consists of three independent strings. The model knows
+# neither page boundaries nor the owner's history representation. Positive
+# change numbers index immutable words. 1..3 are the initial values.
+MixModel:
+    import: @layout
+    State:
+        words :[48160]char
+        current :[3]int
+        line :[1204]int
+        previous :[1204]int
+        history :[4804]int
+        depth :[4]int
+        text :[256]char
+        revision :int 0
+        step :int 0
+        serial :int 0
+        role :int 1
+        revoked :int -1
+        pending :int 0
+        stale :int 0
+        proposal :int 0
+        draft :int 0
+        retry :int 0
+        cursor :[2]@char
+        msg :@ 0
+        reply :@ 0
+    ---
+    require:
+        good :int
+        what :@char
+        check:
+            if: good = 0
+                raw :@char c.cJSON_PrintUnformatted((cast: (@c.cJSON) State\reply))
+                c.fprintf(c.stderr "Step %d, revision %d, request %d: expected %s, received %s\n" State\step State\revision State\serial what raw)
+                check.children\stop()
+                c.exit(1)
+    word:
+        n :int
+        return: @char
+        get:
+            return: @(State\words[n * 40])
+    name:
+        i :int
+        return: @char
+        actor:
+            names :[]@char ["alice" "bob" "agent" "root"]
+            return: names[i]
+        role:
+            roles :[]@char ["read" "suggest" "edit"]
+            return: roles[i]
+    text:
+        return: @char
+        render:
+            c.snprintf(@(State\text[0]) 256U "a :[]char \"%s\173note}\"\nb :[]char \"%s\"\nc :[]char \"%s\"" word\get(State\current[0]) word\get(State\current[1]) word\get(State\current[2]))
+            return: @(State\text[0])
+    position:
+        change :int
+        return: int
+        begin:
+            source :@char text\render()
+            at :@char c.strstr(source word\get(State\previous[change]))
+            require\check(at != 0 "unique model word")
+            return: (cast: (int) (at - source))
+        end:
+            return: position\begin(change) + (cast: (int) c.strlen(word\get(State\previous[change])))
+    request:
+        actor :int
+        op :@char
+        return: @c.cJSON
+        make:
+            msg :@c.cJSON c.cJSON_CreateObject()
+            State\msg := msg
+            c.cJSON_AddStringToObject(msg "op" op)
+            if: actor < 2 && State\cursor[actor] != 0
+                c.cJSON_AddStringToObject(msg "cursor" State\cursor[actor])
+            else:
+                if: c.strcmp(op "create") != 0
+                    c.cJSON_AddStringToObject(msg "path" "0")
+            return: msg
+        edit:
+            msg :@c.cJSON request\make(actor op)
+            c.cJSON_AddNumberToObject(msg "baseRevision" State\revision)
+            return: msg
+    send:
+        actor :int
+        error :@char
+        return: @c.cJSON
+        ask:
+            id :[24]char
+            State\serial += 1
+            c.snprintf(@id[0] 24U "mix%d" State\serial)
+            msg :@c.cJSON (cast: (@c.cJSON) State\msg)
+            c.cJSON_Delete((cast: (@c.cJSON) State\reply))
+            reply :@c.cJSON MixSession.invoke\exchange(name\actor(actor) msg @id[0])
+            State\reply := reply
+            if: error = 0
+                require\check(c.cJSON_IsTrue(MixSession.field\get(reply "ok")) MixSession.string\get(msg "op"))
+            else:
+                got :@char MixSession.string\get(reply "error")
+                require\check(c.cJSON_IsFalse(MixSession.field\get(reply "ok")) && got != 0 && c.strcmp(got error) = 0 error)
+            if: c.strcmp(MixSession.string\get(msg "op") "presence") != 0
+                query :@char c.cJSON_PrintUnformatted(msg)
+                c.printf("%d %s %s\n" State\step name\actor(actor) query)
+                c.free(query)
+            c.cJSON_Delete(msg)
+            return: reply
+    publish:
+        actor :int
+        change :int
+        apply:
+            k :int State\line[change]
+            require\check(State\current[k] = State\previous[change] "unchanged original")
+            State\current[k] := change
+            State\revision += 1
+            if: actor < 2
+                State\history[actor * 1201 + State\depth[actor]] := change
+                State\depth[actor] += 1
+                State\depth[actor + 2] := 0
+            if: State\pending && State\line[State\pending] = k
+                State\stale := 1
+    write:
+        actor :int
+        change :int
+        op :@char
+        delayed :int
+        run:
+            msg :@c.cJSON request\make(actor op)
+            c.cJSON_AddNumberToObject(msg "baseRevision" (State\revision - delayed))
+            c.cJSON_AddNumberToObject(msg "beginByte" position\begin(change))
+            c.cJSON_AddNumberToObject(msg "endByte" position\end(change))
+            c.cJSON_AddStringToObject(msg "text" word\get(change))
+            offer :int c.strcmp(op "propose") = 0
+            if: actor < 2 && (delayed || actor = State\revoked)
+                issue :@char "denied"
+                if: delayed
+                    issue := "staleRevision"
+                send\ask(actor issue)
+                State\draft := change
+                State\retry := actor
+            else:
+                if: actor = 2 && (State\role = 0 || (offer = 0 && State\role != 2))
+                    send\ask(actor "denied")
+                else:
+                    result :@c.cJSON send\ask(actor 0)
+                    if: offer
+                        State\pending := change
+                        State\proposal := number\get(result "proposalId")
+                        State\stale := 0
+                    else:
+                        publish\apply(actor change)
+    number:
+        obj :@c.cJSON
+        key :@char
+        return: int
+        get:
+            value :@c.cJSON MixSession.field\get(obj key)
+            require\check(c.cJSON_IsNumber(value) key)
+            return: value\valueint
+    match:
+        obj :@c.cJSON
+        key :@char
+        value :@char
+        text:
+            got :@char MixSession.string\get(obj key)
+            require\check(got != 0 && c.strcmp(got value) = 0 key)
+    person:
+        actor :int
+        accept :int
+        decide:
+            op :@char "reject"
+            if: accept
+                op := "accept"
+            msg :@c.cJSON request\edit(actor op)
+            c.cJSON_AddNumberToObject(msg "proposalId" State\proposal)
+            if: accept && State\stale
+                send\ask(actor "staleProposal")
+            else:
+                send\ask(actor 0)
+                if: accept
+                    publish\apply(actor State\pending)
+                State\pending := 0
+                State\stale := 0
+        reverse:
+            # Here the second argument selects redo.
+            src :int actor + 2 * accept
+            dest :int actor + 2 * (1 - accept)
+            op :@char "undo"
+            empty :@char "nothingToUndo"
+            if: accept
+                op := "redo"
+                empty := "nothingToRedo"
+            request\edit(actor op)
+            if: State\depth[src] = 0
+                send\ask(actor empty)
+            else:
+                edit :int State\history[src * 1201 + State\depth[src] - 1]
+                k :int State\line[edit]
+                before :int State\previous[edit]
+                after :int edit
+                if: accept
+                    before := edit
+                    after := State\previous[edit]
+                if: State\current[k] != after
+                    issue :@c.cJSON send\ask(actor "overlap")
+                    match\text(issue "current" word\get(State\current[k]))
+                    match\text(issue "before" word\get(before))
+                    match\text(issue "after" word\get(after))
+                else:
+                    send\ask(actor 0)
+                    State\depth[src] -= 1
+                    State\history[dest * 1201 + State\depth[dest]] := edit
+                    State\depth[dest] += 1
+                    State\current[k] := before
+                    State\revision += 1
+                    if: State\pending && State\line[State\pending] = k
+                        State\stale := 1
+    grant:
+        actor :int
+        role :int
+        set:
+            msg :@c.cJSON request\make(3 "setRole")
+            c.cJSON_AddStringToObject(msg "subject" name\actor(actor))
+            c.cJSON_AddStringToObject(msg "role" name\role(role))
+            send\ask(3 0)
+    turn:
+        return: int
+        run:
+            if: State\draft != 0
+                if: State\revoked >= 0
+                    grant\set(State\revoked 2)
+                    State\revoked := -1
+                else:
+                    write\run(State\retry State\draft "edit" 0)
+                    State\draft := 0
+                return: 1
+            who :int TestChoices.choice\below(2)
+            k :int TestChoices.choice\below(3)
+            change :int State\step + 3
+            State\line[change] := k
+            State\previous[change] := State\current[k]
+            letters :[]@char ["x" "y" "а" "б"]
+            letter :@char letters[TestChoices.choice\below(4)]
+            times :int 1 + TestChoices.choice\below(12)
+            value :@char word\get(change)
+            c.snprintf(value 40U "v%04d" State\step)
+            while: times > 0
+                c.strcat(value letter)
+                times -= 1
+            if: State\revoked >= 0
+                write\run(State\revoked change "edit" 0)
+                return: 1
+            n :int TestChoices.choice\below(100)
+            if: n < 6
+                State\revoked := who
+                grant\set(who 0)
+                return: 1
+            if: n < 15
+                role :int TestChoices.choice\below(2)
+                if: role >= State\role
+                    role += 1
+                State\role := role
+                grant\set(2 role)
+                if: State\pending && role = 0
+                    State\stale := 1
+                return: 1
+            if: State\pending && (n < 52 || State\stale)
+                person\decide(who TestChoices.choice\below(3) != 0)
+                return: 1
+            if: n < 36
+                write\run(2 change "propose" 0)
+                return: 1
+            if: n < 49
+                write\run(2 change "patch" 0)
+                return: 1
+            if: n < 69
+                person\reverse(who n >= 62)
+                return: 1
+            write\run(who change "edit" (State\revision > 0 && n >= 95))
+            return: 1
+    snapshot:
+        doc :@c.cJSON
+        verify:
+            cells :@c.cJSON MixSession.field\get(doc "cells")
+            buf :[256]char
+            buf[0] := 0
+            i :int 0
+            while: i < c.cJSON_GetArraySize(cells)
+                part :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(cells i))
+                require\check(part != 0 && c.strlen(@buf[0]) + c.strlen(part) < 255U "text page")
+                if: i > 0
+                    c.strcat(@buf[0] "\n")
+                c.strcat(@buf[0] part)
+                i += 1
+            require\check(number\get(doc "revision") = State\revision && c.strcmp(@buf[0] text\render()) = 0 "model snapshot")
+    presence:
+        actor :int
+        restart :int
+        verify:
+            query :@c.cJSON request\edit(actor "presence")
+            c.cJSON_AddNumberToObject(query "caret" 0)
+            state :@c.cJSON send\ask(actor 0)
+            mask :int 3
+            if: State\revoked = actor
+                mask := 1
+            require\check(number\get(state "mask") = mask "editor mask")
+            if: restart
+                people :@c.cJSON MixSession.field\get(state "people")
+                i :int 0
+                found :int 0
+                masks :[]int [1 9 3]
+                while: i < c.cJSON_GetArraySize(people)
+                    row :@c.cJSON c.cJSON_GetArrayItem(people i)
+                    user :@char MixSession.string\get(row "name")
+                    if: user != 0 && c.strcmp(user "agent") = 0
+                        found := number\get(row "mask") = masks[State\role]
+                    i += 1
+                require\check(found "agent mask after restart")
+            offer :@c.cJSON MixSession.field\get(state "proposal")
+            id :int State\pending
+            if: mask = 1 || id = 0
+                require\check(offer = 0 "no visible proposal")
+            else:
+                stale :@c.cJSON MixSession.field\get(offer "stale")
+                require\check(number\get(offer "proposalId") = State\proposal && c.cJSON_IsBool(stale) && c.cJSON_IsTrue(stale) = State\stale "proposal id and state")
+                match\text(offer "before" word\get(State\previous[id]))
+                match\text(offer "after" word\get(id))
+                if: State\stale = 0
+                    require\check(number\get(offer "beginByte") = position\begin(id) && number\get(offer "endByte") = position\end(id) "proposal byte range")
+    inspect:
+        restart :int
+        all:
+            i :int 0
+            while: i < 2
+                request\make(i "snapshot")
+                snapshot\verify(send\ask(i 0))
+                i += 1
+            size :int (cast: (int) c.strlen(text\render()))
+            msg :@c.cJSON request\make(2 "fragment")
+            c.cJSON_AddNumberToObject(msg "beginByte" 0)
+            c.cJSON_AddNumberToObject(msg "endByte" size)
+            piece :@c.cJSON send\ask(2 0)
+            match\text(piece "text" text\render())
+            require\check(number\get(piece "revision") = State\revision && number\get(piece "bytes") = size && number\get(piece "beginByte") = 0 && number\get(piece "endByte") = size "agent fragment")
+            presence\verify(0 restart)
+            if: restart || State\revoked >= 0
+                presence\verify(1 restart)
+    start:
+        return: int
+        run:
+            seed :uint32_t (cast: (uint32_t) c.strtoul(c.getenv("CHECK_SEED") 0 10))
+            TestChoices.seed\start(seed)
+            steps :int c.atoi(c.getenv("CHECK_STEPS"))
+            restart :int c.getenv("CHECK_RESTART") != 0
+            fixture :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(fixture "roles" "agent=suggest,alice=edit,bob=edit")
+            if: restart
+                c.cJSON_AddStringToObject(fixture "compact" "default")
+            require\check(steps > restart && steps <= 1200 && MixSession.setup\open(fixture) "model setup")
+            c.cJSON_Delete(fixture)
+            i :int 0
+            while: i < 3
+                State\current[i] := i + 1
+                c.snprintf(word\get(i + 1) 40U "start%c" (65 + i))
+                i += 1
+            msg :@c.cJSON request\make(3 "create")
+            c.cJSON_AddStringToObject(msg "profile" "lmx")
+            c.cJSON_AddStringToObject(msg "text" text\render())
+            c.cJSON_AddNumberToObject(msg "pageBytes" 49)
+            snapshot\verify(send\ask(3 0))
+            i := 0
+            while: i < 2
+                request\make(i "open")
+                opened :@c.cJSON send\ask(i 0)
+                snapshot\verify(opened)
+                cursor :@char MixSession.string\get(opened "cursor")
+                require\check(cursor != 0 "cursor")
+                State\cursor[i] := c.strdup(cursor)
+                i += 1
+            while: State\step < steps
+                State\step += 1
+                turn\run()
+                inspect\all(0)
+                if: restart && State\step = steps / 2
+                    require\check(MixSession.owner\start() "restart")
+                    inspect\all(1)
+                c.printf("step=%d revision=%d role=%d revoked=%d pending=%d stale=%d draft=%d %s\n" State\step State\revision State\role State\revoked State\pending State\stale State\draft text\render())
+                if: State\step % 100 = 0
+                    c.fprintf(c.stderr "step=%d revision=%d\n" State\step State\revision)
+            check.children\stop()
+            c.fprintf(c.stderr "PASS %d steps, revision=%d\n" steps State\revision)
+            return: 0

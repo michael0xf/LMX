@@ -141,12 +141,12 @@ py -3 -B docs\com.mtk.map\http\network\demo_collaboration.py C:\mix\window\lmx_c
 C=docs/com.mtk.map/lmx_commander/native
 T="$B/tree/product/lmx"
 sh "$N/checks/run.sh" "$TOOL" "$(mktemp -d)/check" "$T" || exit 1
-python3 -B "$N/check_collaboration_random.py" "$T" --steps 360 --seed 751 --replay
+sh "$N/checks/model.sh" "$TOOL" "$T" --steps 360 --seed 751 --replay
 sh "$C/tests/live.sh" "$TOOL" "$B/commander/lmx_commander" "$T" live
 CHECK_SEED=221 CHECK_ROUNDS=12 sh "$C/tests/live.sh" "$TOOL" "$B/commander/lmx_commander" "$T" random
 ```
 
-[Модель](check_collaboration_random.py) независимо меняет три именованных
+[Модель](checks/model.lm2) независимо меняет три именованных
 значения. После каждого шага она сравнивает две редакторские копии,
 прочитанный агентом фрагмент и номер редакции с ожидаемым состоянием.
 Второй прогон начинает с нового владельца и сравнивает весь ход работы.
@@ -166,7 +166,7 @@ CHECK_SEED=221 CHECK_ROUNDS=12 sh "$C/tests/live.sh" "$TOOL" "$B/commander/lmx_c
 
 ```sh
 for seed in 35 84 117; do
-    python3 -B "$N/check_collaboration_random.py" "$T" --steps 1000 --seed "$seed" --restart --replay || exit 1
+    sh "$N/checks/model.sh" "$TOOL" "$T" --steps 1000 --seed "$seed" --restart --replay || exit 1
 done
 ```
 

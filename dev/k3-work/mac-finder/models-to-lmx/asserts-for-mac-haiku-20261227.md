@@ -13,14 +13,15 @@ with self.assertRaises(ShapeDiagnostic):
 ```
 
 - Вход: три уровня групп (`G` внутри `G` внутри `G`), листья 1, 2, 3, 4.
-- `ints(region, rank=2, axes=(None, 2))` идёт в `typed_initializer(..., rank=2, axes=(None, 2))` (`docs/spec/tools/array_storage_reference.py:248`).
+- В вызове `ints(nested, axes=(None, 2))` нет `rank`: `rank=2` — умолчание хелпера `ints` (строка 17). Далее `typed_initializer(..., rank=2, axes=(None, 2))` (`docs/spec/tools/array_storage_reference.py:248`).
 - Ожидается `ShapeDiagnostic`, а не `RankDiagnostic`.
-- Текст спецификации: `docs/spec/ARRAY_STORAGE.en.md:679–683`. Пункт 2 начинается строкой 679: на ранге один открываются анонимные структуры в один поток; на большем ранге список дочерних структур даёт одну ось; остаток проверяется по произведению известных размеров.
+- Правило договора: `docs/spec/ARRAY_STORAGE.en.md:679–686` (пункт 2 начинается строкой 679; строки 684–686 — правила глубины: остаток, произведение известных размеров, явные границы структуры).
+- Назначение от mac-haiku: host-only. Автору решить, нарушает ли группа в последней оси явную границу (682–686). Отказ в `array_storage_reference.py:280–281` договором не описан.
 - Тест не говорит, какой из этих шагов даёт отказ. Видно только, что исключение `ShapeDiagnostic`.
 
 ## 2. test_left_absence_and_right_identity_are_preserved
 
-Файл: `docs/spec/validation/operand_depth_reference_test.py`, строки 53–59.
+Файл: `docs/spec/validation/operand_depth_reference_test.py`, строки 53–58.
 
 ```python
 right = [1, 2, 3]
@@ -33,7 +34,7 @@ self.assertEqual(actuals.depth, 2)
 - Пропущенная левая сторона — это значение `ABSENT` (sentinel), а не `None`/`nil`. Проверка: `assertIs(actuals.actuals[1], ABSENT)`.
 - Правая сторона — тот же объект `right` (тождество, не копия). Проверка: `assertIs(actuals.actuals[2], right)`.
 - Глубина 2: `assertEqual(actuals.depth, 2)`.
-- Номер строки проверки: 53 — определение метода, 55 — assert на `ABSENT`, 56 — на `right`, 57 — на глубину.
+- Номера строк: 53 — определение метода, 55 — вызов `prepareInvocation`, 56 — assert на `ABSENT`, 57 — на `right`, 58 — на глубину. Диапазон 53–58; строка 59 пустая.
 - Расхождение с текстом: `docs/spec/OPERATION_FORMS.md:253` говорит «объявленная, но пропущенная сторона получает `nil`». Тест проверяет `ABSENT`. Это уже отмечено в `files-1-2.tsv`.
 
 ## 3. test_duplicate_depth_rejected_before_value_request
@@ -68,6 +69,13 @@ with self.assertRaisesRegex(FormError, "duplicate argument: depth"):
 - `tensor.fuse(...) == 50`.
 
 Вывод: `fuse` даёт тот же скаляр 50, что и `evaluate`, для выражения с группой `(2+3)`.
+
+## Поправка от mac-haiku (проверено Workflow wuf4x5nvk, share fdbde275c)
+
+- Пункт 2: ABSENT-assert на строке 56, right на 57, depth на 58 (исправлено выше). Вопрос автору: nil или ABSENT для пропущенной стороны (`OPERATION_FORMS.md:253` против `operation_call_reference.py:85` и `92`). Назначение: вопрос автору.
+- Пункт 1: назначение host-only, автор решает про явную границу в последней оси (682–686).
+- Пункт 3: назначение owed, форма «повторный depth до вычисления выражения» (`html/LMX_semantics.en.md:1226`).
+- Пункт 4: назначение owed только по `fuse`; значение 50 покрыто `f4_07` на обоих путях, `fuse` на строке 226 не записан.
 
 ## Что не проверено
 

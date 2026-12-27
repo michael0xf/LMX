@@ -1,0 +1,9 @@
+# m2_220a (test_invalid_arity_has_no_effects, zero actuals); contract: OPERATION_FORMS.md:255 (an error at intake of the current actual stops the later effects)
+# expected, written before the run: refused (a FormError of the canonical update with no actual; the words are recorded after the run)
+Probe:
+    return: int
+    run:
+        counter :int 7
+        `++var`()
+        return: counter
+end: Probe

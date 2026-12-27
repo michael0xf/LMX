@@ -4,13 +4,13 @@
 
 ## Итог: шаги `p\b` через указатель в поле группы с головой
 
-| Папка | Файлов | Шагов | Что |
-|---|---:|---:|---|
-| `lmx-dev/kernel-3/kernel` | 102 | **0** | ядро |
-| `lmx-dev/kernel-3/programs` | 507 | 5 | программы-примеры `block_computed_behind`, `field_path_null`… (`q\x`, `b\b`) |
-| `lmx-dev/kernel-3/tests` | 1492 | 6 | `block_pointer_call`, `block_pointer_field` (`p\b`) |
-| `src/tests` (копия) | — | 6 | те же файлы, копия самосборки |
-| `lmx-dev/libraries`, `docs/com.mtk.map`, `tools/lm3`, `tools/lmx_dev`, `tools/astra_mcp`, `docs/runtime_server`, `docs/core_catalog`, `html/`, `docs/spec`, `tests/doc_examples` | — | **0** | ни одного |
+| Папка | Шагов | Что |
+|---|---:|---|
+| `lmx-dev/kernel-3/kernel` | **0** | ядро |
+| `lmx-dev/kernel-3/programs` | 5 | программы-примеры `block_computed_behind`, `field_path_null`… (`q\x`, `b\b`) |
+| `lmx-dev/kernel-3/tests` | 6 | `block_pointer_call`, `block_pointer_field` (`p\b`) |
+| `src/tests` (копия) | 6 | те же файлы, копия самосборки |
+| `lmx-dev/libraries`, `docs/com.mtk.map`, `tools/lm3`, `tools/lmx_dev`, `tools/astra_mcp`, `docs/runtime_server`, `docs/core_catalog`, `html/`, `docs/spec`, `tests/doc_examples` | **0** |
 
 **В работающем коде вне тестов и программ ядра шагов нет.** Все шаги — в тестах и программах `kernel-3` и в копии `src/tests`. Программ, которые работают вне ядра (mix, lmx_commander, pair, loader), шагов нет.
 

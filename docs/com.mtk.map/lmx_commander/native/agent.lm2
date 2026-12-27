@@ -84,6 +84,7 @@ NcAgent:
         question :@char
         prior :@char
         reply :@char
+        pretty :int
         return: @char
         build:
             root :@c.cJSON c.cJSON_CreateObject()
@@ -95,18 +96,19 @@ NcAgent:
                 ok := reply != 0 && message\add(messages "user" prior) && message\add(messages "assistant" reply)
             json :@char 0
             if: ok && message\add(messages "user" question) && c.cJSON_AddStringToObject(root "model" modelName) != 0 && c.cJSON_AddBoolToObject(root "stream" 1) != 0
-                json := c.cJSON_PrintUnformatted(root)
+                if: pretty
+                    json := c.cJSON_Print(root)
+                else:
+                    json := c.cJSON_PrintUnformatted(root)
             c.cJSON_Delete(root)
             return: json
     request:
         id :int
-        question :@char
-        prior :@char
-        reply :@char
+        json :@char
         return: int
         start:
             turn :@Turn slot\ensure(id)
-            if: turn = 0 || turn\stream != 0 || question = 0 || question[0] = 0
+            if: turn = 0 || turn\stream != 0
                 return: 0
             turn\used := 0U
             turn\lengthOfLine := 0U
@@ -116,10 +118,8 @@ NcAgent:
             if: endpoint = 0 || endpoint[0] = 0 || modelName = 0 || modelName[0] = 0
                 c.strcpy(turn\answer "No agent profile")
                 return: 0
-            json :@char payload\build(modelName question prior reply)
             if: json != 0
                 turn\stream := c.nc_talk_start(endpoint json)
-                c.free(json)
             if: turn\stream = 0
                 c.strcpy(turn\answer "Cannot start request")
                 return: 0

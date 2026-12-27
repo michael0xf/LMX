@@ -18,6 +18,8 @@ NcWindow:
         chatPending :@ 0
         chatCount :int 0
         chatChoice :int -1
+        chatPreview :@char 0
+        previewTop :int 0
         resumeNotes :int 0
         machine :@ 0
         rootPath :@char 0
@@ -2642,7 +2644,7 @@ NcWindow:
                     return: 1
                 dialog := (cast: (@Conversation) dialog\older)
             return: 0
-    # Rows zero and one are the new-conversation and binding commands.
+    # The first three rows are commands.
     # The remaining rows belong to this page, newest first.
     chatList:
         p :@Page
@@ -2650,7 +2652,7 @@ NcWindow:
         return: @Conversation
         at:
             dialog :@Conversation (cast: (@Conversation) p\chatFirst)
-            while: dialog != 0 && index > 2
+            while: dialog != 0 && index > 3
                 dialog := (cast: (@Conversation) dialog\older)
                 index -= 1
             return: dialog
@@ -2681,7 +2683,7 @@ NcWindow:
             row :int 0
             dialog :@Conversation chatList\at(p top)
             label :[512]char
-            while: row < height && top + row <= p\chatCount + 1
+            while: row < height && top + row <= p\chatCount + 2
                 color :int 40
                 if: top + row = p\chatChoice
                     color := 41
@@ -2693,7 +2695,9 @@ NcWindow:
                     if: current\document != 0U
                         actionName := "Снять привязку"
                     NcConsole\line\put(p\y + row + 1 p\x p\w color actionName)
-                if: top + row > 1
+                if: top + row = 2
+                    NcConsole\line\put(p\y + row + 1 p\x p\w color "Что видит агент")
+                if: top + row > 2
                     title :@char dialog\draft
                     if: dialog\count > 0
                         messages :@@char dialog\messages
@@ -2711,6 +2715,85 @@ NcWindow:
                 row += 1
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Enter Open   Esc Back")
             return: 1
+    # Both actions use the same explicit input selection. The only
+    # difference in the JSON body is indentation for local reading.
+    chatPayload:
+        p :@Page
+        pretty :int
+        return: @char
+        build:
+            dialog :@Conversation (cast: (@Conversation) p\chatCurrent)
+            modelName :@char NcAgent\view\model(p\chatId)
+            if: modelName = 0
+                modelName := ""
+            prior :@char 0
+            reply :@char 0
+            if: dialog\attach >= 0
+                messages :@@char dialog\messages
+                prior := messages[dialog\attach * 2]
+                reply := messages[dialog\attach * 2 + 1]
+            return: NcAgent\payload\build(modelName dialog\draft prior reply pretty)
+    chatBody:
+        p :@Page
+        row :int
+        bottom :int
+        answer :@char
+        top :int
+        return: int
+        draw:
+            # Treat chat content as untrusted plain text. Split lines before
+            # wrapping in display cells through the normal console writer.
+            reply :@char c.strdup(answer)
+            if: reply != 0
+                rest :@char reply
+                skipped :int 0
+                while: row < bottom && rest[0] != 0
+                    end :@char c.strchr(rest '\n')
+                    if: end != 0
+                        end[0] := 0
+                    while: row < bottom
+                        part :@char rest
+                        cells :int NcConsole\span\cells(@rest part p\w 0)
+                        if: skipped < top && (rest[0] != 0 || end != 0)
+                            skipped += 1
+                        else:
+                            NcConsole\line\put(row p\x p\w 40 part)
+                            row += 1
+                        if: rest[0] = 0
+                            break
+                    if: end = 0
+                        break
+                    rest := end + 1
+                top := skipped
+                c.free(reply)
+            return: top
+    chatPreview:
+        p :@Page
+        return: int
+        open:
+            json :@char chatPayload\build(p 1)
+            if: json = 0
+                State\note := "Cannot preview request"
+                return: 0
+            # cJSON escapes tabs in strings. Only indentation uses real tabs.
+            it :@char json
+            while: it[0] != 0
+                if: it[0] = 9
+                    it[0] := 32
+                it += 1
+            p\chatPreview := json
+            p\previewTop := 0
+            return: 1
+        close:
+            c.free(p\chatPreview)
+            p\chatPreview := 0
+            return: 1
+        paint:
+            NcConsole\line\put(p\y p\x p\w 1 "Что видит агент")
+            bottom :int p\y + p\h - 1
+            p\previewTop := chatBody\draw(p (p\y + 1) bottom p\chatPreview p\previewTop)
+            NcConsole\line\put(bottom p\x p\w 46 "Esc Back   PgUp/Dn Scroll   F3 Zoom")
+            return: 1
     chatPanel:
         p :@Page
         source :@Page
@@ -2721,6 +2804,7 @@ NcWindow:
                 return: 1
             if: source != 0 && source = State\reader
                 chatBinding\resume(p)
+            chatPreview\close(p)
             p\chatFrom := source
             p\chatFull := State\full
             p\chat := 1
@@ -2741,6 +2825,7 @@ NcWindow:
             p\chatFrom := 0
             return: 1
         release:
+            chatPreview\close(p)
             NcAgent\response\release(p\chatId)
             dialog :@Conversation (cast: (@Conversation) p\chatFirst)
             while: dialog != 0
@@ -2795,12 +2880,10 @@ NcWindow:
                 c.free(answer)
                 State\note := "Cannot store question and answer"
                 return: 1
-            prior :@char 0
-            reply :@char 0
-            if: dialog\attach >= 0
-                prior := messages[dialog\attach * 2]
-                reply := messages[dialog\attach * 2 + 1]
-            if: NcAgent\request\start(p\chatId question prior reply) = 0
+            json :@char chatPayload\build(p 0)
+            started :int NcAgent\request\start(p\chatId json)
+            c.free(json)
+            if: started = 0
                 c.free(question)
                 c.free(answer)
                 State\note := NcAgent\view\text(p\chatId)
@@ -2818,6 +2901,8 @@ NcWindow:
         paint:
             if: p\chatChoice >= 0
                 return: conversation\menu(p)
+            if: p\chatPreview != 0
+                return: chatPreview\paint(p)
             dialog :@Conversation (cast: (@Conversation) p\chatCurrent)
             id :int p\chatId
             selected :int (p = side\get(State\side))
@@ -2857,31 +2942,7 @@ NcWindow:
                     answer := NcAgent\view\text(id)
                 else:
                     answer := messages[dialog\selected * 2 + 1]
-            # Treat the reply as untrusted plain text. Split lines before
-            # wrapping in display cells through the normal console writer.
-            reply :@char c.strdup(answer)
-            if: reply != 0
-                rest :@char reply
-                skipped :int 0
-                while: row < bottom && rest[0] != 0
-                    end :@char c.strchr(rest '\n')
-                    if: end != 0
-                        end[0] := 0
-                    while: row < bottom
-                        part :@char rest
-                        cells :int NcConsole\span\cells(@rest part p\w 0)
-                        if: skipped < dialog\top && (rest[0] != 0 || end != 0)
-                            skipped += 1
-                        else:
-                            NcConsole\line\put(row p\x p\w 40 part)
-                            row += 1
-                        if: rest[0] = 0
-                            break
-                    if: end = 0
-                        break
-                    rest := end + 1
-                dialog\top := skipped
-                c.free(reply)
+            dialog\top := chatBody\draw(p row bottom answer dialog\top)
             text :@char dialog\draft
             at :int (cast: (int) c.strlen(text)) - dialog\suffix
             last :char text[at]
@@ -2919,12 +2980,12 @@ NcWindow:
                 return: 1
             if: k = 1101 && p\chatChoice > 0
                 p\chatChoice -= 1
-            if: k = 1102 && p\chatChoice < p\chatCount + 1
+            if: k = 1102 && p\chatChoice < p\chatCount + 2
                 p\chatChoice += 1
             if: k = 1105
                 p\chatChoice := 0
             if: k = 1106
-                p\chatChoice := p\chatCount + 1
+                p\chatChoice := p\chatCount + 2
             if: k = 13
                 if: p\chatChoice = 0
                     if: conversation\create(p) = 0
@@ -2932,13 +2993,33 @@ NcWindow:
                         return: 1
                 if: p\chatChoice = 1 && chatBinding\toggle(p) = 0
                     return: 1
-                if: p\chatChoice > 1
+                if: p\chatChoice = 2 && chatPreview\open(p) = 0
+                    return: 1
+                if: p\chatChoice > 2
                     p\chatCurrent := chatList\at(p p\chatChoice)
                 p\chatChoice := -1
+            return: 1
+        preview:
+            if: k = 27 || k = 1002 || k = 1397
+                return: chatPreview\close(p)
+            if: k = 1003
+                State\full := 1 - State\full
+            if: k = 1101 && p\previewTop > 0
+                p\previewTop -= 1
+            if: k = 1102
+                p\previewTop += 1
+            if: k = 1103
+                p\previewTop -= p\h - 2
+            if: k = 1104
+                p\previewTop += p\h - 2
+            if: k = 1105 || p\previewTop < 0
+                p\previewTop := 0
             return: 1
         press:
             if: p\chatChoice >= 0
                 return: chatKey\pick(p k)
+            if: p\chatPreview != 0
+                return: chatKey\preview(p k)
             dialog :@Conversation (cast: (@Conversation) p\chatCurrent)
             if: k = 27
                 if: p\chatPending = dialog
@@ -3194,7 +3275,7 @@ NcWindow:
                 NcConsole\line\put(prompt 0 w 4 State\note)
             focused :@Page side\get(State\side)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\chat
-                if: focused\chatChoice >= 0
+                if: focused\chatChoice >= 0 || focused\chatPreview != 0
                     NcConsole\cursor\finish(-1 0)
                     return: 1
                 NcConsole\cursor\finish((focused\y + focused\h - 2) (focused\x + focused\chatCaret))

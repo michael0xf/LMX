@@ -121,7 +121,7 @@ ChatHistory:
             check.screen\step("\033[6~" "Ответ два")
             check.screen\step("\033OS" "F4 Attach")
             check.screen\step("\033[5~\033OSдальше" "? дальше")
-            check.screen\step("\033OQ\033[B\033[B\r" "? черновик")
+            check.screen\step("\033OQ\033[B\033[B\033[B\r" "? черновик")
             check.line\lacks(0 "F4 Detach")
             check.screen\step("\033OQ" "Новый разговор")
             check.screen\step("\033" "? черновик")
@@ -201,5 +201,67 @@ ChatBindingCheck:
             check.screen\step("\033OQ\033[B\r" "Откройте документ")
             check.screen\step("\033" "? draft")
             Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Reopening sent a request" "chat")
+            c.close(listener)
+            return: check.terminal\close()
+
+# The preview is local, read-only and limited to the same input as Send.
+ChatPreviewCheck:
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "private-body") = 0
+                return: 1
+            port :int 0
+            listener :int Loopback.listener\open(@port)
+            if: listener < 0
+                return: 1
+            url :[128]char
+            c.snprintf(@url[0] 128U "LMX_CHAT_URL=http://127.0.0.1:%d/chat" port)
+            extra :[2]@char
+            extra[0] := @url[0]
+            extra[1] := "LMX_CHAT_MODEL=local"
+            if: Panels.variables\start(@extra[0] 2) = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033[B\033OR" "View  ")
+            check.screen\step("\033a\033OQ\033[B\r" "Связан · Left.txt")
+            check.screen\step("Первый\r" "Esc Stop")
+            first :int ChatStream.server\receive(listener "Первый")
+            Panels.expect\that(first >= 0 "Missing initial question" "chat")
+            ChatProtocol.answer\finish(first "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{\"choices\":[{\"message\":{\"content\":\"Ответ один\"}}]}")
+            check.screen\step("" "Ответ один")
+            check.window\resize(96 30)
+            check.screen\step("\033ORкот!\033[D\033OQ" "Что видит агент")
+            check.screen\step("\033[B\033[B\r" "\"messages\"")
+            check.line\has(0 "\"кот!\"")
+            check.line\has(0 "\"local\"")
+            check.line\lacks(0 "Первый")
+            check.line\lacks(0 "Ответ один")
+            check.line\lacks(0 "Left.txt")
+            check.line\lacks(0 "private-body")
+            check.line\lacks(0 "127.0.0.1")
+            check.screen\step("\rX\033" "? кот!")
+            check.screen\step("ы\033OS" "+1  F4 Detach")
+            check.line\has(0 "? коты!")
+            check.screen\step("\033OQ\033[B\033[B\r" "\"assistant\"")
+            check.line\has(0 "\"Первый\"")
+            check.line\has(0 "\"Ответ один\"")
+            check.line\has(0 "\"коты!\"")
+            check.line\has(0 "\"stream\"")
+            check.line\lacks(0 "Left.txt")
+            check.line\lacks(0 "private-body")
+            check.window\resize(72 12)
+            check.screen\step("" "\"messages\"")
+            check.screen\step("\033[6~" "\"коты!\"")
+            check.screen\step("\033[5~" "\"messages\"")
+            check.screen\step("\033OQ" "? коты!")
+            check.line\has(0 "+1  F4 Detach")
+            Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Preview sent a request" "chat")
+            check.screen\step("\r" "Esc Stop")
+            second :int ChatStream.server\receive(listener "{\"messages\":[{\"role\":\"user\",\"content\":\"Первый\"},{\"role\":\"assistant\",\"content\":\"Ответ один\"},{\"role\":\"user\",\"content\":\"коты!\"}],\"model\":\"local\",\"stream\":true}")
+            Panels.expect\that(second >= 0 "Request differed from preview" "chat")
+            ChatProtocol.answer\finish(second "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{\"choices\":[{\"message\":{\"content\":\"Готово\"}}]}")
+            check.screen\step("" "Готово")
+            check.line\lacks(0 "F4 Detach")
             c.close(listener)
             return: check.terminal\close()

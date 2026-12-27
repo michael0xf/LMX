@@ -180,3 +180,6 @@ Laid for 226: ac5a67a1f (apply_rootowner.py over a705e6c4e; root owner, Arrays, 
 
 ## 26 December, 23:05
 Laid: apply_threadfree.py over 224 + apply_rootowner.py (ac5a67a1f): a worker's copy takes the cells above S that S's methods read by a free name; 235 of 235 (rows with sys.thread and rows with a place of the root). Letters to the own Thread stood already (58f051093). Page ROOT-OWNER.md. Next by opus' earlier word: step after a call or a group `a\f(3)\g(7)`, `(copy(S))\x`; six book programs s1406/s1414/s1419.
+
+## 27 December, 01:12
+Over 225 (677f60eed): apply_rootowner.py + apply_threadfree.py, 245 of 245, generations equal, kernel C as the 225 tool writes it. Next: instruction table (scratch meas/run5.sh -> README.md); apply_threadpath.py (sys.thread(@G\Taker) bare path, pointer path refused; NOT finished: bare path still "The end of this path is not written yet"); then the step after a call.

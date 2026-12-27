@@ -48,7 +48,7 @@ SCAN='''        # THE NAMES THE METHODS OF A COPIED STRUCTURE READ FROM ABOVE IT
                     if: kind = Printer\\field\\record || kind = Printer\\field\\string_mark
                         at := at + 1U
                         continue
-                    if: label != 0 && GraphTransfer\\free_name\\noted(arena label stack stacked free found) != 0
+                    if: label != 0 && (kind = Printer\\field\\atom || GraphTransfer\\free_name\\reading(arena label) != 0) && GraphTransfer\\free_name\\noted(arena label stack stacked free found) != 0
                         return: 1
                     child :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
                     if: kind != Printer\\field\\atom && child != 0 && Records\\value\\type_of((cast: (@byte) child)) = Types\\arena_to_ref_lmx\\structure(arena)
@@ -73,6 +73,13 @@ SCAN='''        # THE NAMES THE METHODS OF A COPIED STRUCTURE READ FROM ABOVE IT
             free :@@KernelLmx
             found :@size_t
             return: int
+            reading:
+                if: Printer\\arena_name\\composite(arena name) != 0
+                    return: 1
+                if: Records\\value\\type_of((cast: (@byte) name)) != Types\\arena_to_ref_lmx\\characters(arena) || length(name) < 2U
+                    return: 0
+                tail :char ((cast: (@char) name\\storage))[length(name) - 1U]
+                return: (cast: (int) (tail = '[' || tail = '@'))
             noted:
                 base :@KernelLmx name
                 steps :size_t 0U
@@ -114,20 +121,8 @@ SCAN='''        # THE NAMES THE METHODS OF A COPIED STRUCTURE READ FROM ABOVE IT
             carried:
                 if: graph = 0 || graph\\parent = 0 || Records\\value\\type_of((cast: (@byte) graph)) != Types\\arena_to_ref_lmx\\structure(arena)
                     return: 0
-                holds :int 0
-                over :@KernelLmx graph\\parent
-                while: over != 0 && holds = 0
-                    held :@@ (cast: (@@) over\\storage)
-                    index :size_t 0U
-                    while: index < length(over) && holds = 0
-                        sort :int Printer\\arena_place\\field(arena held + index)
-                        holds := (cast: (int) (sort = Printer\\field\\record || sort = Printer\\field\\declaration))
-                        index := index + 1U
-                    over := over\\parent
-                if: holds = 0
-                    return: 0
-                stack :@@KernelLmx (cast: (@@KernelLmx) Memory\\count_size\\allocate(4096U sizeof(@)))
-                free :@@KernelLmx (cast: (@@KernelLmx) Memory\\count_size\\allocate(4096U sizeof(@)))
+                stack :@@KernelLmx (cast: (@@KernelLmx) Memory\\bytes\\allocate(4096U * sizeof(@)))
+                free :@@KernelLmx (cast: (@@KernelLmx) Memory\\bytes\\allocate(4096U * sizeof(@)))
                 stacked :size_t 0U
                 found :size_t 0U
                 failed :int (cast: (int) (stack = 0 || free = 0))

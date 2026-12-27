@@ -21,6 +21,10 @@ A letter finds no active frame, so the method begins a place of its own from the
 - To a worker (`sys.thread(@S)`) the root's cells were not in the copy: the owners above S are links that hold only what the copy holds already. `apply_threadfree.py`: `copy_free` also copies, by the same map, the cells above S that the methods of S read by a free name (the nearest of each name; `independent` stops the search). Copies for letters and `copy` are untouched. Rows `root_worker_*`.
 - Found, not mine: `sys.thread(@G\Taker)` is refused (a call of a method reached through a path); `independent:` on a declaration does not cut a name for a direct call.
 
+## Where a place is a plain C value (for a composed `merge` held in an owner's places, plan of 227)
+- A place of the root is a C local of R0; a method gets its address: `KernelLmx *` for an Array, else the C spelling of the TYPE (`int *`, `KernelLmx **`). The type and so the size are fixed where the header is written (`unit.lm2`, `state_holder_up_text_to_int\hidden`) and where the call passes the address (`walk.lm2`, the call writer's `hidden:`).
+- It is filled when R0's statement runs, in the order of the root's statements, not at the first access. A place composed at its first access needs its own test of filling there.
+
 ## Two traps
 - The names a program writes are gathered by going down frames, groups, brackets and declarations only. Going into records as well never ends.
 - The header must not ask `printed` of the root: that prints the whole program once for each method. The first build did not finish in 30 minutes, and only the second product, which runs native code, showed it.

@@ -96,9 +96,23 @@ Conditions for both:
   before; equal generations prove nothing here (the tool is built full);
 - a product judged «whole», and every build with `start: full`, is byte for byte what it is today.
 
-The published compact build (the loader of modules, Astra-2's task Э) is point 2 plus the loader. What such a
-product cannot do itself it gets as a module; the interpreter and the translator are separate actors, and another
-Thread is reached only through `post`. That is the direction, not a part of this work.
+**Which build this page speaks of (the author, 27 December, to Astra-2;
+[decision](../../../docs/DECISIONS.md#published-compact-build-has-the-loader)).** Two builds are published for a
+platform: the full LMX Commander, and the embeddable LMX with the loader, which gives «язык со всеми возможностями»
+and so holds the translator and the interpreter. «Сборка вообще без всего — это опция уже полного инструментария»:
+the build with nothing in it is made on the spot by a developer who has a C compiler, and is not published. THIS
+page is that local build: a product of the toolkit, and what we build every day. So:
+- `start: compact` names the local product only. Both published builds are `start: full`.
+- Points 1 to 4 stand as written, for that product. The published embeddable LMX is not cut by reach and has the
+  interpreter by what it is.
+- Step 2 (the incoming call and the turn of a Thread answered natively) serves the native Threads of the published
+  builds too; the cut of step 1 does not touch them.
+- My earlier sentence here, «the published compact build is point 2 plus the loader», was written before his words
+  and is withdrawn.
+- Two texts still call the mode with nothing «встраиваемое ядро»: the decision
+  [#kernel-start-has-two-modes](../../../docs/DECISIONS.md#kernel-start-has-two-modes) and the contract's paragraph
+  `#start-modes`. Since today «встраиваемый» is the published build that holds everything; the mode with nothing
+  is the developer's local product. Both are mended (Opus, mac-opus), or the word names two opposite things.
 
 ## Not asked of the author
 

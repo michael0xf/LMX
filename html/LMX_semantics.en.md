@@ -3163,7 +3163,7 @@ Outgoing letters remain staged during a turn. A successful boundary publishes th
 <a id="lifecycle"></a>
 ### 15.9. Completion and supervision
 
-For an executing Message, only user code sets `success`. The system neither sets it to 1 nor resets it to 0, including on failure. `success = 1` is sufficient to stop the Thread at the end of the turn, and the main algorithm receives no further turn. Local child maintenance may finish according to the implementation. A plain letter is the separate case: delivery sets its `success = 1`.
+For an executing Message, user code sets `success`. The system does so in one case: a Thread that ends because its main algorithm came to its end, with no failure, ends with `success = 1`. The root of a program ends so. The system never resets it to 0, including on failure. `success = 1` is sufficient to stop the Thread at the end of the turn, and the main algorithm receives no further turn. Local child maintenance may finish according to the implementation. A plain letter is the separate case: delivery sets its `success = 1`.
 
 An empty inbox is not success. During execution, `running = 0` may be a stop request; one flag does not prove that storage is safe to hand off.
 
@@ -3644,7 +3644,7 @@ The root's last evaluated expression supplies the file's exit value. It is the v
 
 The way back is the same. A program that has something to report sends the stub a final Message, and the stub gives the exit value in it to the operating system. Another actor can start the program and receive its result exactly as the stub does.
 
-Neither step is an obligation. A minimal program does not handle the first Message and sends no final one. The stub then relies on the common flag [`success`](#addressing) and on the root's exit value, and itself returns the code accepted in its system.
+Neither step is an obligation. A minimal program does not handle the first Message and sends no final one. The stub then relies on the common flag [`success`](#lifecycle) and on the root's exit value, and itself returns the code accepted in its system.
 
 <a id="retained-data-frame"></a>
 ### 17.2. Common headers and call-owned places

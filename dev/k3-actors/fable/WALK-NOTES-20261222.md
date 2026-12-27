@@ -2646,3 +2646,56 @@ book. It does not; two profiles are written, and that sentence is of the other o
 - **g0771 is another sentence:** `values[flag ? 1 : 2:6]`, expected lengths 5 and 4. Grammar :783: «the semantic
   analysis pairs the first colon with `?` and reads the second as the slice separator». By finder's table of 226
   neither road answers it (the translator's C does not compile). Both owe it; it is not a question of bounds.
+
+**Section 67, a variable of TYPE `lmx` under an operator (27 Dec; mac-opus, the forms of owed-227; D, mine; nothing run).**
+`Box: a :int 5`, `x :lmx @Box`, `sum :int x + 1`. mac-opus read «A variable of type `lmx` is a typed pointer, not
+a link» and «a directly supplied pointer retains its value» as: the variable is a pointer like any other, `x + 1`
+is refused, the contents are taken by `x@ + 1`. **Not so: the read of the variable is an expression of TYPE `lmx`,
+and under an operator it is its target.**
+- 11.2 (:1976): «Typed pointers to structural data support their target's operations: an Array pointer can be
+  indexed and a callable pointer can be called … Access through the pointer preserves the target's type and group
+  or Array boundaries». An operator is one more operation of the target; index and call need no `@` either
+  (section 65).
+- The table of 11.1, row 1: «A link (the bare `Struct`), or an expression returning `lmx` | An operator follows
+  its template; the Structure's contents are grouped within their own region». An operator sees the TYPE and the
+  value of its operand, not how the operand is written: a call that returns `lmx` and a variable that holds the
+  same address cannot answer differently. 11.2 calls the values of `[]lmx` «link values».
+- «not a link» says what the variable HAS: a place of its own, so `@x` is that place and `x := @Other` stores.
+  «A directly supplied pointer retains its value» speaks of a place that takes a pointer (an input of TYPE `lmx`
+  or `@`, `p := ptr`): the address is handed over and nothing is unfolded. Which of the two happens is said by the
+  receiving place: an operand input of the operator's template that is `lmx` takes the pointer, a numeric one
+  takes the grouped contents.
+- No arithmetic of the address in either reading (16.1: «they do not acquire arbitrary numeric address
+  arithmetic»).
+**The roads.** The interpreter does it at run. Compiled: where the method's own text proves the target (a CODE
+local, no other store, its address not taken — the proof of section 57), the translator groups the target's
+contents as for the bare `Box`; where the target is known only at run, the contents are an expression the
+translation has not seen, and compiled code does not call the interpreter: refused by words at translation, the
+words naming the step by name (`x\a + 1`).
+**The row:** `x + 1`, `Box + 1` and `x@ + 1` answer alike on the interpreter, whatever `Box + 1` answers on that
+kernel (I did not run it and do not assert 6).
+
+**Section 68, the leading `\` where the scope above holds no such name (27 Dec; mac-opus; D, mine; nothing run).**
+`Outer: x :int 4`, inside it `Inner: return: int`, `read: return: \x`. The translator has searched outward since
+23 December (`walk.lm2:19313`: «the lexical scope above holds the name, or the one above that, up to the root»);
+no sentence of the book or of DECISIONS says it. **It is right: the search goes outward, the nearest level first,
+up to the root.**
+- 13.2: «A leading `\` selects the lexical scope above the running method»; the contract's row C16: «`\` выбирает
+  лексическую область». A scope, not a Structure: a name is found in a scope as a free name is, :3979 «A
+  lexically bound free name accesses the outer owner's actual place directly».
+- The author, 25 December, of the ways to write the graph: «для записи в граф нужен лексический переход. Надёжнее
+  всего его делать через первый `\`», and the third way, «через лексическое окружение», is the bare first name
+  that the frame does not declare. The first is the third made unconditional: it does not ask the frame. Were it
+  one level deep, there would be no sure way to a field of an outer level once the frame declares the ancestor's
+  name.
+- The general rule that covers both: THE FIRST NAME OF A PATH IS FOUND LEXICALLY, EVERY LATER STEP IS A WRITTEN
+  FIELD OF WHAT STANDS BEFORE IT. In `\x\y` the first name is `x`; the leading `\` says only where its search
+  begins (above the method, the frame not asked). `y` absent is the refusal of any path.
+- The nearest holds (:3789 «The lookup keeps that nearest place: it does not search farther for a writable
+  name»): `\x := 5` where the nearest `x` has no payload is refused as :2456 says, not carried to an outer `x`.
+  No `x` on any level: words.
+**One sentence for 13.2, both editions (a consequence, no rule changes; the author is told):** «The name after
+the leading `\` is found as a free name is: in the scope above the method, then in each enclosing scope up to the
+root; the frame of the call is not asked. The steps after it are steps of an ordinary path.»
+**Rows, both roads:** the example gives 4; `x` in both `Inner` and `Outer` — the nearer; `\x := 9` and a read
+after it; `\absent` — words; `\Outer\x` from a method whose DATA declares `Outer`.

@@ -1,7 +1,7 @@
 # list and bintree of cloud-sonnet-3: the C by hand, the shared tool (223), the tool with mac-opus' parts; gcc -O2, processor seconds; answers compared
 R=/mnt/c/Nyasha_Planet/LMX; P=$R/dev/k3-work/cloud-sonnet-3/programs; M=/tmp/k3-speed-lt; ulimit -s 524288
 rm -rf "${M:?}"; mkdir -p $M
-NEW=/tmp/k3-coder-fast-speed-lt/generations/b/3/lmx; OLD=/home/mtk/k3-tool/lmx
+NEW=/tmp/k3-coder-fast-speed-pl/generations/b/3/lmx
 for n in list bintree; do
   /usr/bin/gcc -O2 -w $P/$n.c -o $M/$n.c.bin || exit 1
   for k in old new; do

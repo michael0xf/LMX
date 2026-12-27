@@ -1,11 +1,11 @@
 # index behind a bare field, the field unchanged: copied\left\list[1] (the index is 0-based)
-Target:
+IxTarget:
     list :[3]int [10 20 30]
-Pair:
-    left :@ @Target
+IxPair:
+    left :@ @IxTarget
 Probe:
     return: int
     run:
-        copied :@ (copy(@Pair))
+        copied :@ (copy(@IxPair))
         return: copied\left\list[1]
 end: Probe

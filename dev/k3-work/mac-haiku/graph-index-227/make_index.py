@@ -4,7 +4,7 @@
 #   IDX  an index behind a bare field:            copied\left\list[1]
 #   LEN  length of that array:                    length(copied\left\list)
 #   WIDX an element write behind a bare field:    copied\left\list[1] := 9, then read back
-#   LEAD a path that begins with a backslash:     \Pair\left\value
+#   LEAD a path that begins with a backslash:     \IxPair\left\value
 # The book (html/LMX_semantics.en.md) gives the expected values: the index is 0-based (reference[0] and destination[0] := source[0] at
 # lines 2020-2021 and 2199; 0 <= k < length(array) at line 2187); length(array) is the total element count (2183); a[i] selects an
 # array element (2273); a leading backslash selects the lexical scope above the running method (2344), and a path that begins with it
@@ -19,26 +19,26 @@ P, TW = M / 'programs', M / 'twins'
 P.mkdir(parents=True, exist_ok=True)
 TW.mkdir(parents=True, exist_ok=True)
 
-TARGET = r'''Target:
+TARGET = r'''IxTarget:
     list :[3]int [10 20 30]
 '''
-OTHER = r'''OtherA:
+OTHER = r'''IxOther:
     list :[4]int [40 50 60 70]
 '''
-PAIR = r'''Pair:
-    left :@ @Target
+PAIR = r'''IxPair:
+    left :@ @IxTarget
 '''
-RETARGET = r'''Retarget:
-    p :@Pair
+RETARGET = r'''IxRetarget:
+    p :@IxPair
     return: int
     take:
-        p\left := @OtherA
+        p\left := @IxOther
         return: 0
 '''
-TARGET_V = r'''Target:
+TARGET_V = r'''IxTarget:
     value :int 3
 '''
-OTHER_V = r'''OtherA:
+OTHER_V = r'''IxOther:
     value :int 5
 '''
 
@@ -60,21 +60,21 @@ def add(name, note, expected, text):
 
 
 add('IDX_a', 'index behind a bare field, the field unchanged: copied\\left\\list[1] (the index is 0-based)', 20,
-    prog(TARGET + PAIR, ['copied :@ (copy(@Pair))', r'return: copied\left\list[1]']))
-add('IDX_b', 'index behind a bare field, another method stored OtherA in the field: copied\\left\\list[1] after the retarget', 50,
-    prog(TARGET + OTHER + PAIR + RETARGET, ['copied :@ (copy(@Pair))', r'Retarget\take(copied)', r'return: copied\left\list[1]']))
+    prog(TARGET + PAIR, ['copied :@ (copy(@IxPair))', r'return: copied\left\list[1]']))
+add('IDX_b', 'index behind a bare field, another method stored IxOther in the field: copied\\left\\list[1] after the retarget', 50,
+    prog(TARGET + OTHER + PAIR + RETARGET, ['copied :@ (copy(@IxPair))', r'IxRetarget\take(copied)', r'return: copied\left\list[1]']))
 add('LEN_a', 'length behind a bare field, the field unchanged: length(copied\\left\\list) (book 2183: the total element count)', 3,
-    prog(TARGET + PAIR, ['copied :@ (copy(@Pair))', r'return: length(copied\left\list)']))
-add('LEN_b', 'length behind a bare field, another method stored OtherA: length(copied\\left\\list) after the retarget', 4,
-    prog(TARGET + OTHER + PAIR + RETARGET, ['copied :@ (copy(@Pair))', r'Retarget\take(copied)', r'return: length(copied\left\list)']))
+    prog(TARGET + PAIR, ['copied :@ (copy(@IxPair))', r'return: length(copied\left\list)']))
+add('LEN_b', 'length behind a bare field, another method stored IxOther: length(copied\\left\\list) after the retarget', 4,
+    prog(TARGET + OTHER + PAIR + RETARGET, ['copied :@ (copy(@IxPair))', r'IxRetarget\take(copied)', r'return: length(copied\left\list)']))
 add('WIDX_a', 'element write behind a bare field, the field unchanged: copied\\left\\list[1] := 9, then read back', 9,
-    prog(TARGET + PAIR, ['copied :@ (copy(@Pair))', r'copied\left\list[1] := 9', r'return: copied\left\list[1]']))
-add('WIDX_b', 'element write behind a bare field, another method stored OtherA: the write goes to OtherA, then read back', 9,
-    prog(TARGET + OTHER + PAIR + RETARGET, ['copied :@ (copy(@Pair))', r'Retarget\take(copied)', r'copied\left\list[1] := 9', r'return: copied\left\list[1]']))
-add('LEAD_a', 'a path that begins with a backslash, the field unchanged: \\Pair\\left\\value', 3,
-    prog(TARGET_V + PAIR, [r'return: \Pair\left\value']))
-add('LEAD_b', 'a path that begins with a backslash, another method stored OtherA in the graph field: \\Pair\\left\\value after the retarget', 5,
-    prog(TARGET_V + OTHER_V + PAIR + RETARGET, [r'Retarget\take(@Pair)', r'return: \Pair\left\value']))
+    prog(TARGET + PAIR, ['copied :@ (copy(@IxPair))', r'copied\left\list[1] := 9', r'return: copied\left\list[1]']))
+add('WIDX_b', 'element write behind a bare field, another method stored IxOther: the write goes to IxOther, then read back', 9,
+    prog(TARGET + OTHER + PAIR + RETARGET, ['copied :@ (copy(@IxPair))', r'IxRetarget\take(copied)', r'copied\left\list[1] := 9', r'return: copied\left\list[1]']))
+add('LEAD_a', 'a path that begins with a backslash, the field unchanged: \\IxPair\\left\\value', 3,
+    prog(TARGET_V + PAIR, [r'return: \IxPair\left\value']))
+add('LEAD_b', 'a path that begins with a backslash, another method stored IxOther in the graph field: \\IxPair\\left\\value after the retarget', 5,
+    prog(TARGET_V + OTHER_V + PAIR + RETARGET, [r'IxRetarget\take(@IxPair)', r'return: \IxPair\left\value']))
 
 expected_lines = ['program\texpected']
 for name, note, expected, text in items:

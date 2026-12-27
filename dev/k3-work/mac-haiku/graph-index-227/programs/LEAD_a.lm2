@@ -1,10 +1,10 @@
-# a path that begins with a backslash, the field unchanged: \Pair\left\value
-Target:
+# a path that begins with a backslash, the field unchanged: \IxPair\left\value
+IxTarget:
     value :int 3
-Pair:
-    left :@ @Target
+IxPair:
+    left :@ @IxTarget
 Probe:
     return: int
     run:
-        return: \Pair\left\value
+        return: \IxPair\left\value
 end: Probe

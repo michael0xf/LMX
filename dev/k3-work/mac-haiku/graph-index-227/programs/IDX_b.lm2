@@ -1,20 +1,20 @@
-# index behind a bare field, another method stored OtherA in the field: copied\left\list[1] after the retarget
-Target:
+# index behind a bare field, another method stored IxOther in the field: copied\left\list[1] after the retarget
+IxTarget:
     list :[3]int [10 20 30]
-OtherA:
+IxOther:
     list :[4]int [40 50 60 70]
-Pair:
-    left :@ @Target
-Retarget:
-    p :@Pair
+IxPair:
+    left :@ @IxTarget
+IxRetarget:
+    p :@IxPair
     return: int
     take:
-        p\left := @OtherA
+        p\left := @IxOther
         return: 0
 Probe:
     return: int
     run:
-        copied :@ (copy(@Pair))
-        Retarget\take(copied)
+        copied :@ (copy(@IxPair))
+        IxRetarget\take(copied)
         return: copied\left\list[1]
 end: Probe

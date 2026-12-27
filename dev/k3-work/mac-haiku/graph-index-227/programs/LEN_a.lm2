@@ -1,11 +1,11 @@
 # length behind a bare field, the field unchanged: length(copied\left\list) (book 2183: the total element count)
-Target:
+IxTarget:
     list :[3]int [10 20 30]
-Pair:
-    left :@ @Target
+IxPair:
+    left :@ @IxTarget
 Probe:
     return: int
     run:
-        copied :@ (copy(@Pair))
+        copied :@ (copy(@IxPair))
         return: length(copied\left\list)
 end: Probe

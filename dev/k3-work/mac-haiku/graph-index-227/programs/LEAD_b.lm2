@@ -1,19 +1,19 @@
-# a path that begins with a backslash, another method stored OtherA in the graph field: \Pair\left\value after the retarget
-Target:
+# a path that begins with a backslash, another method stored IxOther in the graph field: \IxPair\left\value after the retarget
+IxTarget:
     value :int 3
-OtherA:
+IxOther:
     value :int 5
-Pair:
-    left :@ @Target
-Retarget:
-    p :@Pair
+IxPair:
+    left :@ @IxTarget
+IxRetarget:
+    p :@IxPair
     return: int
     take:
-        p\left := @OtherA
+        p\left := @IxOther
         return: 0
 Probe:
     return: int
     run:
-        Retarget\take(@Pair)
-        return: \Pair\left\value
+        IxRetarget\take(@IxPair)
+        return: \IxPair\left\value
 end: Probe

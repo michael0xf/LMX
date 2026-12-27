@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# no row of the conversion table joins a library number and a C number: refused, not a cast of the address
+BgRec:
+    n :bigint 37
+
+CastBigintCopy:
+    return: int
+    run:
+        p :@BgRec @BgRec
+        x :bigint p\n
+        return: (cast: (int) x)

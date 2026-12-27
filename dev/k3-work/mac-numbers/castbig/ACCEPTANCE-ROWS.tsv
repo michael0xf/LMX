@@ -1,0 +1,4 @@
+cast_bigint_field	cast_bigint_field.lm2	CastBigintField\run	refused:15 no row of the conversion table for these TYPEs: bigint	packages: number; a bigint is not cast to an int
+cast_bigint_copy	cast_bigint_copy.lm2	CastBigintCopy\run	refused:15 no row of the conversion table for these TYPEs: bigint	packages: number; a bigint is not cast to an int
+cast_real_local	cast_real_local.lm2	CastRealLocal\run	refused:15 no row of the conversion table for these TYPEs: real	packages: number; a real is not cast to an int
+cast_interpreted	cast_interpreted.lm2	CastInterpreted\run	0	packages: number; the same refusals interpreted

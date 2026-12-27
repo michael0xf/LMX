@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+# no row of the conversion table joins a library number and a C number: refused, not a cast of the address
+CastRealLocal:
+    return: int
+    run:
+        x :real 37
+        return: (cast: (int) x)

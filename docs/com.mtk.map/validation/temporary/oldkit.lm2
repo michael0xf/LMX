@@ -1,0 +1,185 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+# Only the preserved L1 sources are translated. The POSIX providers, ABI
+# accessors and the cancellation case are verbatim fixture inputs.
+OldKit:
+    fn:
+        s :@char
+        return: int
+        is:
+            return: c.strncmp(s "fn:" 3U) = 0 || c.strncmp(s "sub:" 4U) = 0
+    header:
+        out :@c.FILE
+        lines :@char
+        emit:
+            mode :int 0
+            while: lines != 0
+                s :@char c.strsep(@lines "\n")
+                s := s + c.strspn(s " \t")
+                if: s[0] = 0
+                    continue
+                if: c.strncmp(s "struct:" 7U) = 0
+                    mode := 1
+                    c.fputs("typedef struct \173\n" out)
+                    continue
+                if: c.strncmp(s "enum:" 5U) = 0
+                    mode := 2
+                    continue
+                if: c.strncmp(s "prototype:" 10U) = 0
+                    mode := 3
+                    continue
+                if: c.strncmp(s "end:" 4U) = 0
+                    if: mode = 1
+                        c.fprintf(out "\175 %s;\n" s + 5)
+                    mode := 0
+                    continue
+                if: c.strncmp(s "define: " 8U) = 0
+                    c.fprintf(out "#define %s\n" s + 8)
+                    continue
+                if: c.strncmp(s "fnptr:" 6U) = 0 || mode = 1
+                    L1Code.declaration\write(out s)
+                    c.fputs(";\n" out)
+                    continue
+                if: mode = 2
+                    entry :@char HostRewrite.rule\apply(c.strdup(s) ":" "")
+                    c.fprintf(out "#define %s\n" entry)
+                    c.free(entry)
+                    continue
+                if: mode != 3
+                    HostInput.problem\fail(s)
+    statement:
+        out :@c.FILE
+        s :@char
+        emit:
+            if: c.strncmp(s "define: " 8U) = 0
+                c.fprintf(out "#define %s\n" s + 8)
+                return:
+            if: c.strncmp(s "return:" 7U) = 0
+                c.fputs("return " out)
+                L1Code.expression\write(out s + 7)
+            else:
+                split :@char c.strstr(s ": ")
+                if: split != 0 && split = s + c.strspn(s "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_@\\[]+ -")
+                    if: s[0] = '@' || c.strncmp(s "Mixa" 4U) = 0 || c.strncmp(s "[]:" 3U) = 0 || c.strncmp(s "int:" 4U) = 0 || c.strncmp(s "const:" 6U) = 0 || c.strncmp(s "size_t:" 7U) = 0
+                        L1Code.declaration\write(out s)
+                    else:
+                        split[0] := 0
+                        L1Code.expression\write(out s)
+                        c.fputs(" = " out)
+                        L1Code.expression\write(out split + 2)
+                else:
+                    L1Code.expression\write(out s)
+            c.fputs(";\n" out)
+    body:
+        out :@c.FILE
+        lines :@char
+        test :int
+        emit:
+            depth :int 0
+            while: lines != 0
+                line :@char c.strsep(@lines "\n")
+                indent :int (cast: (int) c.strspn(line " \t"))
+                s :@char line + indent
+                if: s[0] = 0
+                    continue
+                if: test && c.strncmp(s "c.snprintf(cmd," 15U) = 0
+                    if: c.strstr(s "cmd /c mkdir ") != 0
+                        c.fprintf(out "mixa_dir_mkdir(%s;\n" c.strrchr(s ',') + 2)
+                    else:
+                        if: c.strstr(s "cmd /c rmdir ") = 0
+                            HostInput.problem\fail(s)
+                    continue
+                if: test && c.strcmp(s "c.system(cmd)") = 0
+                    continue
+                level :int indent / 4
+                if: fn\is(s)
+                    level := 0
+                if: level = 0 && c.strncmp(s "return:" 7U) = 0
+                    level := 1
+                while: depth > level
+                    c.fputs("\175\n" out)
+                    depth -= 1
+                if: fn\is(s)
+                    L1Code.declaration\write(out s)
+                    if: lines = 0 || lines[0] = 0 || fn\is(lines + c.strspn(lines " \t"))
+                        c.fputs(";\n" out)
+                    else:
+                        c.fputs(" \173\n" out)
+                        depth := 1
+                    continue
+                if: c.strncmp(s "if:" 3U) = 0 || c.strncmp(s "while:" 6U) = 0 || c.strncmp(s "else:" 5U) = 0
+                    word :@char c.strsep(@s ":")
+                    c.fputs(word out)
+                    if: s[0] != 0
+                        c.fputs(" (" out)
+                        L1Code.expression\write(out s)
+                        c.fputc(')' out)
+                    c.fputs(" \173\n" out)
+                    depth += 1
+                    continue
+                statement\emit(out s)
+            while: depth > 0
+                depth -= 1
+                c.fputc(125 out)
+                if: depth || test = 0
+                    c.fputc(10 out)
+    unit:
+        out :@c.FILE
+        name :@char
+        mode :int
+        emit:
+            path :[256]char
+            pattern :@char "mixa_%s.h.lm1"
+            if: mode = 1
+                pattern := "mixa_%s.lm1"
+            if: mode = 2
+                pattern := "tests/mixa_%s_selftest.lm1"
+            c.snprintf(@path[0] 256U pattern name)
+            raw :@char HostRewrite.rule\apply(HostInput.file\read(@path[0]) "[ \t\r]+$" "")
+            raw := HostRewrite.rule\apply(raw "^[ \t]*(#|include:|predef:).*$" "")
+            if: mode = 0
+                header\emit(out raw)
+            else:
+                raw := HostRewrite.rule\apply(raw "^[ \t]*(---|prototype:|end:).*$" "")
+                raw := HostRewrite.rule\apply(raw "\n+" "\n")
+                if: mode = 2
+                    raw := HostRewrite.rule\apply(raw "\\\\\\\\" "/")
+                body\emit(out raw mode - 1)
+            c.free(raw)
+    start:
+        return: int
+        run:
+            out :@c.FILE c.fopen("november.h" "wx")
+            if: out = 0
+                return: 1
+            c.fputs("#pragma once\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\n#include <errno.h>\n#include <sys/stat.h>\n#include <fcntl.h>\n#include <unistd.h>\n#include <dirent.h>\n" out)
+            unit\emit(out "dir" 0)
+            unit\emit(out "fileio" 0)
+            mode :int 0
+            while: mode <= 2
+                names :[]char "selection selection_walk copy calculator_syntax"
+                next :@char @names[0]
+                while: next != 0
+                    name :@char c.strsep(@next " ")
+                    if: mode = 2
+                        path :[128]char
+                        c.snprintf(@path[0] 128U "%s_selftest.c" name)
+                        out := c.fopen(@path[0] "wx")
+                        if: out = 0
+                            return: 1
+                        c.fputs("#include \"november.h\"\n" out)
+                    unit\emit(out name mode)
+                    if: mode = 2 && (c.ferror(out) || c.fclose(out) != 0)
+                        return: 1
+                if: mode < 2
+                    provider :@char "oldkit_linux.h"
+                    if: mode = 1
+                        provider := "oldkit_abi.h"
+                    extra :@char HostInput.file\read(provider)
+                    c.fprintf(out "%s\n" extra)
+                    c.free(extra)
+                if: mode = 1 && (c.ferror(out) || c.fclose(out) != 0)
+                    return: 1
+                mode += 1
+            return: 0

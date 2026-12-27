@@ -1,6 +1,6 @@
 """SDL event helper for remaining Python clients. Other cases use tests/live.sh.
 
-python3 -B gui/check_live.py CAPTURES/bin/lmx_commander TREE/product/lmx --offline|--large
+python3 -B gui/check_live.py CAPTURES/bin/lmx_commander TREE/product/lmx --large
 Use the test build produced by gui/check.sh, including its runtime libraries.
 """
 from pathlib import Path
@@ -113,10 +113,7 @@ class Sdl:
 
 
 if __name__ == '__main__':
-    if not __debug__ or len(sys.argv) != 4 or sys.argv[3] not in ('--large', '--offline'):
+    if not __debug__ or len(sys.argv) != 4 or sys.argv[3] != '--large':
         raise SystemExit(__doc__)
-    if sys.argv[3] == '--large':
-        import live_large as scenario
-    else:
-        import live_offline as scenario
-    scenario.check(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), terminal=Sdl)
+    import live_large
+    live_large.check(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), terminal=Sdl)

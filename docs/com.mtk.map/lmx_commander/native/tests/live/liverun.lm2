@@ -89,6 +89,16 @@ LiveChecks:
             absent :@c.cJSON c.cJSON_GetArrayItem(data 3)
             if: actor = 0 || keys = 0
                 return: 0
+            if: c.strcmp(actor "relay") = 0
+                if: c.cJSON_IsString(keys) = 0 || MixRelay.order\send(keys\valuestring) = 0
+                    return: 0
+                if: expected = 0
+                    return: 1
+                stats :[]int [MixRelay\State\offline MixRelay\State\lost MixRelay\State\same MixRelay\State\duplicate MixRelay\State\forced]
+                values :@c.cJSON c.cJSON_CreateIntArray(@stats[0] 5)
+                valid :int check.answer\same("relay" number expected values)
+                c.cJSON_Delete(values)
+                return: valid
             if: c.cJSON_IsObject(keys)
                 return: query\verify(actor keys expected number)
             if: c.cJSON_IsString(keys) && c.strcmp(keys\valuestring "@fill") = 0
@@ -126,6 +136,10 @@ LiveChecks:
             if: c.cJSON_IsNumber(count) = 0 || count\valueint < 1 || MixSession.setup\open(fixture) = 0
                 c.cJSON_Delete(fixture)
                 return: 1
+            if: c.cJSON_IsTrue(MixSession.field\get(fixture "relay")) && MixRelay.target\open(MixSession.owner\port()) <= 0
+                c.cJSON_Delete(fixture)
+                return: 1
+            Editor\State\port := MixRelay\State\port
             n :int count\valueint
             c.cJSON_Delete(fixture)
             i :int 0
@@ -151,6 +165,8 @@ LiveChecks:
                         PseudoTerminal.failure\report("Closing after failed step" Editor.person\name(i))
                     if: Editor.actor\close(i) = 0
                         rc := 1
+            if: MixRelay.control\close() = 0
+                rc := 1
             check.children\stop()
             if: rc = 0
                 c.printf("PASS live Commander %s\n" c.getenv("CHECK_CASE"))

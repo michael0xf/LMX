@@ -164,7 +164,7 @@ Commander через Alt+N и F4. Владелец документа работ
 Сценарии documents, files и images проверяют создание
 документа, смену имени, одноразовый код, отзыв прав, импорт и сохранение
 файла с точностью до байта и вставку изображения.
-После F3 сверяются цвета на месте изображения. В отдельной проверке работы без сети редактор
+После F3 сверяются цвета на месте изображения. В сценарии offline редактор
 принимает ввод. При возвращении проверяются публикация без F2, ответ
 на повтор запроса с тем же номером и сохранение черновика при пересечении
 правок.
@@ -188,8 +188,7 @@ Commander через Alt+N и F4. Владелец документа работ
 ```sh
 NET="$HOME/mix-window-test"
 CC=tcc sh docs/com.mtk.map/http/network/build.sh "$TOOL" "$NET" tree
-sh "$G/../tests/live.sh" "$TOOL" "$HOME/commander-captures/bin/lmx_commander" "$NET/tree/product/lmx" --sdl live documents files images
-python3 -B "$G/check_live.py" "$HOME/commander-captures/bin/lmx_commander" "$NET/tree/product/lmx" --offline
+sh "$G/../tests/live.sh" "$TOOL" "$HOME/commander-captures/bin/lmx_commander" "$NET/tree/product/lmx" --sdl live documents files images offline
 ```
 
 Драйвер использует POSIX PTY, в том числе для запуска оконной программы.

@@ -1,0 +1,287 @@
+include: "<check_pty.h>"
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<signal.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<sys/wait.h>"
+include: "<unistd.h>"
+
+# Test-only relay between a loopback client and a loopback WWM owner. One
+# outstanding durable request per scenario. Forward the complete HTTP data,
+# omitting the request or its reply only when the fixture explicitly asks.
+MixRelay:
+    import: @layout
+    State:
+        pid :int -1
+        control :int -1
+        port :int 0
+        target :int 0
+        offline :int 0
+        lost :int 0
+        same :int 0
+        duplicate :int 0
+        forced :int 0
+        random :int 0
+        op :[40]char
+        key :[128]char
+        request :@char 0
+        response :@char 0
+    ---
+    # Local HTTP clients send Content-Length and plain text, never chunked.
+    packet:
+        fd :int
+        data :@char
+        return: @char
+        read:
+            used :int 0
+            size :int 0
+            start :@char 0
+            while: used < 4194304 && Loopback.socket\ready(fd 20000) = 1
+                n :int (cast: (int) c.read(fd (data + used) (cast: (size_t) (4194304 - used))))
+                if: n <= 0
+                    break
+                used += n
+                data[used] := 0
+                if: start = 0
+                    start := c.strstr(data "\r\n\r\n")
+                    if: start = 0
+                        continue
+                    header :@char c.strcasestr(data "\r\nContent-Length:")
+                    if: header = 0 || header >= start
+                        return: 0
+                    size := c.atoi(header + 17)
+                    if: size <= 0 || size > 4194304
+                        return: 0
+                    start := start + 4
+                if: (data + used) = (start + size)
+                    return: start
+            return: 0
+    block:
+        fd :int
+        data :@char
+        return: int
+        send:
+            left :size_t c.strlen(data)
+            while: left > 0U
+                n :int (cast: (int) c.write(fd data left))
+                if: n <= 0
+                    return: 0
+                left -= (cast: (size_t) n)
+                data := data + n
+            return: 1
+    forward:
+        request :@char
+        response :@char
+        return: @char
+        once:
+            fd :int Loopback.remote\connect(State\target)
+            if: fd < 0
+                return: 0
+            body :@char 0
+            if: block\send(fd request)
+                body := packet\read(fd response)
+            c.close(fd)
+            return: body
+    fault:
+        op :@char
+        return: int
+        choose:
+            if: State\offline
+                return: 1
+            if: State\forced && (State\op[0] = 0 || c.strcmp(@(State\op[0]) op) = 0)
+                kind :int State\forced
+                State\forced := 0
+                return: kind
+            if: State\random
+                roll :int c.rand() % 100
+                if: roll < 24
+                    return: 1 + (roll / 6)
+            return: 0
+    round:
+        fd :int
+        request :@char
+        response :@char
+        replay :@char
+        return: int
+        run:
+            body :@char packet\read(fd request)
+            if: body = 0 || c.strncmp(request "POST /wwm HTTP/" 15U) != 0
+                c.fputs("Expected a complete local WWM POST.\n" c.stderr)
+                return: 0
+            id :@char c.strstr(body "\n    id: \"")
+            field :@char c.strstr(body "\\\"op\\\"")
+            if: id = 0 || field = 0
+                c.fputs("Missing WWM id or operation.\n" c.stderr)
+                return: 0
+            id := id + 10
+            field := field + 6
+            field := field + c.strspn(field " \t:\\\"")
+            op :[40]char
+            name :[128]char
+            n :size_t c.strcspn(field "\\\"")
+            m :size_t c.strcspn(id "\"")
+            if: n = 0U || n >= 40U || m = 0U || m >= 128U
+                return: 0
+            c.memcpy(@op[0] field n)
+            op[n] := 0
+            c.memcpy(@name[0] id m)
+            name[m] := 0
+            kind :int fault\choose(@op[0])
+            if: kind = 1
+                return: 1
+            if: kind = 2
+                c.poll(0 0U (5 + c.rand() % 51))
+            answer :@char forward\once(request response)
+            if: answer = 0
+                c.fputs("No reply from the test owner.\n" c.stderr)
+                return: 0
+            durable :@char "|open|create|edit|patch|propose|accept|reject|undo|redo|restore|setRole|"
+            word :[48]char
+            c.snprintf(@word[0] 48U "|%s|" @op[0])
+            written :int c.strstr(durable @word[0]) != 0
+            if: kind = 4
+                second :@char forward\once(request replay)
+                if: second = 0 || (written && c.strcmp(answer second) != 0)
+                    c.fputs("Different receipt for duplicated request.\n" c.stderr)
+                    return: 0
+                State\duplicate += written
+            if: written && State\lost && c.strcmp(@name[0] @(State\key[0])) = 0
+                if: c.strcmp(State\request body) != 0 || c.strcmp(State\response answer) != 0
+                    c.fputs("Different request or receipt on retry.\n" c.stderr)
+                    return: 0
+                c.free(State\request)
+                c.free(State\response)
+                State\same += 1
+                State\lost := 0
+            if: kind = 3 || kind = 5
+                if: written
+                    if: State\lost
+                        return: 0
+                    State\request := c.strdup(body)
+                    State\response := c.strdup(answer)
+                    if: State\request = 0 || State\response = 0
+                        return: 0
+                    c.strcpy(@(State\key[0]) @name[0])
+                    State\lost := 1
+                State\offline := kind = 5
+                return: 1
+            return: block\send(fd response)
+    instruction:
+        text :@char
+        return: int
+        apply:
+            if: c.strcmp(text "status") = 0 || c.strcmp(text "stop") = 0
+                return: 1
+            if: c.strcmp(text "offline") = 0 || c.strcmp(text "online") = 0
+                State\offline := c.strcmp(text "offline") = 0
+                return: 1
+            if: c.strncmp(text "target " 7U) = 0
+                State\target := c.atoi(text + 7)
+                return: State\target > 0 && State\target < 65536
+            if: c.strncmp(text "random " 7U) = 0
+                c.srand((cast: (uint32_t) c.atoi(text + 7)))
+                State\random := 1
+                return: 1
+            op :@char c.strchr(text 32)
+            State\op[0] := 0
+            if: op != 0
+                op[0] := 0
+                if: c.strlen(op + 1) >= 40U
+                    return: 0
+                c.strcpy(@(State\op[0]) (op + 1))
+            names :[]@char ["drop_request" "delay" "drop_reply" "duplicate" "drop_and_pause"]
+            i :int 0
+            while: i < 5 && State\forced = 0
+                if: c.strcmp(text names[i]) = 0
+                    State\forced := i + 1
+                    return: 1
+                i += 1
+            return: 0
+    server:
+        listener :int
+        control :int
+        return: int
+        run:
+            c.signal(c.SIGPIPE c.SIG_IGN)
+            request :@char (cast: (@char) c.malloc(4194305U))
+            response :@char (cast: (@char) c.malloc(4194305U))
+            replay :@char (cast: (@char) c.malloc(4194305U))
+            while: request != 0 && response != 0 && replay != 0
+                if: Loopback.socket\ready(control 0)
+                    command :[96]char
+                    if: c.recv(control @command[0] 96U c.MSG_WAITALL) != 96 || instruction\apply(@command[0]) = 0
+                        return: 1
+                    stats :[]int [State\offline State\lost State\same State\duplicate State\forced]
+                    if: c.write(control @stats[0] (5U * sizeof(int))) != 5 * (cast: (int) sizeof(int))
+                        return: 1
+                    if: c.strcmp(@command[0] "stop") = 0
+                        return: 0
+                if: Loopback.socket\ready(listener 5) = 1
+                    fd :int c.accept(listener 0 0)
+                    if: fd < 0
+                        return: 1
+                    ok :int round\run(fd request response replay)
+                    c.close(fd)
+                    if: ok = 0
+                        return: 1
+            return: 1
+    order:
+        text :@char
+        return: int
+        send:
+            command :[96]char
+            c.memset(@command[0] 0 96U)
+            stats :[5]int
+            if: State\control < 0 || c.strlen(text) >= 96U
+                return: 0
+            c.strcpy(@command[0] text)
+            saved :@ (cast: (@) c.signal(c.SIGPIPE c.SIG_IGN))
+            sent :int c.write(State\control @command[0] 96U) = 96
+            c.signal(c.SIGPIPE saved)
+            if: sent = 0 || Loopback.socket\ready(State\control 30000) != 1 || c.recv(State\control @stats[0] (5U * sizeof(int)) c.MSG_WAITALL) != 5 * (cast: (int) sizeof(int))
+                c.fprintf(c.stderr "Local relay stopped at %s\n" text)
+                return: 0
+            State\offline := stats[0]
+            State\lost := stats[1]
+            State\same := stats[2]
+            State\duplicate := stats[3]
+            State\forced := stats[4]
+            return: 1
+    target:
+        port :int
+        return: int
+        open:
+            wire :[2]int
+            listener :int Loopback.listener\open(@(State\port))
+            if: listener < 0 || c.socketpair(c.AF_UNIX c.SOCK_STREAM 0 @wire[0]) != 0
+                return: 0
+            State\target := port
+            State\pid := c.fork()
+            if: State\pid = 0
+                c.close(wire[0])
+                c._exit(server\run(listener wire[1]))
+            c.close(wire[1])
+            c.close(listener)
+            State\control := wire[0]
+            if: State\pid < 0 || c.fcntl(wire[0] c.F_SETFD c.FD_CLOEXEC) != 0
+                return: 0
+            return: State\port
+    control:
+        return: int
+        close:
+            if: State\pid <= 0
+                return: 1
+            ok :int order\send("stop")
+            c.close(State\control)
+            status :int 0
+            if: ok = 0
+                c.kill(State\pid c.SIGKILL)
+            while: c.waitpid(State\pid @status 0) < 0
+                if: c.errno != c.EINTR
+                    return: 0
+            State\pid := -1
+            State\control := -1
+            State\port := 0
+            return: ok && status = 0

@@ -13,6 +13,7 @@ Editor:
     State:
         started :[4]int
         window :int 0
+        port :int 0
     ---
     view:
         return: @char
@@ -173,7 +174,10 @@ Editor:
             tmp :[4096]char
             if: c.snprintf(@client[0] 4096U "LMX_TREE_CLIENT=%s" c.getenv("CHECK_CLIENT")) >= 4096 || c.snprintf(@tmp[0] 4096U "TMPDIR=%s/%s" c.getenv("CHECK_WORK") name) >= 4096
                 return: 0
-            c.snprintf(@port[0] 64U "LMX_TREE_PORT=%d" MixSession.owner\port())
+            number :int MixSession.owner\port()
+            if: State\port > 0
+                number := State\port
+            c.snprintf(@port[0] 64U "LMX_TREE_PORT=%d" number)
             c.snprintf(@key[0] 96U "LMX_TREE_TOKEN=%s" MixSession.token\get(name))
             vars :[]@char ["LMX_WWM_LOCAL=1" "LMX_TREE_IP=127.0.0.1" @client[0] @port[0] @key[0] @tmp[0] "SDL_VIDEO_DRIVER=dummy" "LMX_SDL_EDITOR=1"]
             State\window := c.getenv("CHECK_SDL") != 0

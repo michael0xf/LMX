@@ -198,6 +198,8 @@ For the first time the agent and I consult the same [book](#catalog). We read th
 
 The experimental build of embedded LMX takes up [about 8 MB](https://github.com/michael0xf/LMX/blob/main/lmx-dev/review/astra/27-Dec-2026/commander-sizes.ru.md), including the kernel graph and the loader. What else you need to download depends on the job.
 
+If you’d rather save yourself a second trip and download every library in the LMX catalog, set aside 40 megabytes for the lot. LMX Commander itself, with all the libraries built in, takes up 32 megabytes at present, but we’re optimists. Add the kernel graph file and the Linux x86-64 build comes to about 40. Compilers and Python are extra.
+
 Let’s ask the agent for an estimate first. It can start with the same search we’d use ourselves.
 
 ```c

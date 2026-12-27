@@ -3624,7 +3624,7 @@ During a call, DATA supplies inputs while CODE executes the body and holds local
 <a id="source-entry-profiles"></a>
 At startup, the root becomes an L3 Thread under the existing supervising object, the parent stub, and runs from its beginning as CODE. Main remains an ordinary name. A method description stored in DATA does not by itself become an entry point. For example, `Example\run()` is an ordinary call that must be reached by running root code or a message handler once its dependencies are available.
 
-The root still has CODE locals, normal declarations, calls, control bodies and failure handling. Its lack of DATA removes only the DATA input-preparation pass. If the supervising stub has values to deliver, it sends an ordinary Message; this does not create R0 launch arguments. The root result and exit rules follow below.
+The root still has CODE locals, normal declarations, calls, control bodies and failure handling. Its lack of DATA removes only the DATA input-preparation pass. The supervising stub starts the root as it would any other actor and sends it the first Message. That Message carries the parameters of the launch as an LMX graph: the words of the command line form one LMX document, and the parser reads it at once. The program takes the parameters as fields of the received graph. This does not create launch arguments for R0. The root result and exit rules follow below.
 
 <a id="null-parent"></a>
 A parent equal to 0 is an ordinary Structure state. It occurs at every Thread's R0, at an independent constructed root and at any other Structure without a parent. The Structure still has its own fields, internal tree and CODE namespace. Null parent is permitted and is not checked as an error on entry. Reading that value differs from traversing through it.
@@ -3641,6 +3641,8 @@ This gives the same startup behavior for interpretation and prepared native exec
 If an accessible child is an actual immediate child of the root, `parent(child)` supplies the root reference. This is conditional on that graph relationship; writing a CODE call does not manufacture the child. R0 has no enclosing lexical scope. `parent()` and `sys.descriptor()` default to DATA and are not implicit R0 self-references. The ordinary call parameter code is likewise not a reserved root reference. No universal root source name is required by these operations.
 
 The root's last evaluated expression supplies the file's exit value. It is the value of the last statement the root executed, where that statement is an expression whose value nobody took: an assignment, a declaration, a condition or a transfer supplies none, as does a value that has no route to `int`, and the exit value is then 0. R0 itself declares no result, so return at that entry is bare. Inputs sent by a supervising parent arrive in an ordinary Message rather than becoming hidden user actuals or DATA for R0.
+
+The exit value takes the same road back. When the root finishes, its value goes to the stub in a reply Message, and the stub gives it to the operating system as the exit code. So a program starts and ends as an exchange of two Messages, and another actor can start it and receive its result exactly as the stub does.
 
 <a id="retained-data-frame"></a>
 ### 17.2. Common headers and call-owned places

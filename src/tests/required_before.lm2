@@ -1,0 +1,12 @@
+# the mark may stand before the declaration it names (LMX_semantics :2460)
+R:
+    required: y
+    x :int
+    y :int
+    return: int
+    check:
+        return: x
+RequiredBefore:
+    return: int
+    run:
+        return: R\check(5)

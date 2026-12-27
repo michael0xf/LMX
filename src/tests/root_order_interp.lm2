@@ -1,0 +1,43 @@
+# root_order_interp.lm2 (coder, 27 December 2026): the same order and the same words by the interpreter
+include: "<stddef.h>"
+include: "<string.h>"
+RootOrderInterp:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        words :@char
+        return: int
+        # 1 where the last method of the text gives the value, or is refused by the words
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: words = 0
+                right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+                if: right = 0 && rule != 0
+                    Platform\text\line(rule)
+                Memory\address\free(value)
+                return: right
+            Memory\address\free(value)
+            if: rule != 0
+                Platform\text\line(rule)
+            return: (cast: (int) (flow != Interpreter\flows\returned && rule != 0 && c.strcmp(rule words) = 0))
+    return: int
+    run:
+        if: RootOrderInterp\text_expected\gives("P:\n    return: int\n    read:\n        return: q\nTwo:\n    return: int\n    give:\n        return: 9\nr :int P\\read()\nq :int Two\\give()\nM:\n    return: int\n    go:\n        return: r\n", (cast: (ulonglong) 9) 0) = 0
+            return: 1
+        if: RootOrderInterp\text_expected\gives("P:\n    return: int\n    read:\n        return: q\nR:\n    return: int\n    read:\n        return: r\nr :int P\\read()\nq :int R\\read()\nM:\n    return: int\n    go:\n        return: r\n", (cast: (ulonglong) 0) "the declared value of a place needs that place before it has a value") = 0
+            return: 2
+        return: 0

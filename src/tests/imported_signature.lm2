@@ -1,0 +1,18 @@
+# LMX_semantics.en.md:2970: «A const primitive or reference and a root name created by name :: signature are also eligible.» Импортировано имя сигнатуры.
+Library:
+    Sig :: (n :int; return: int)
+Impl:
+    n :int
+    return: int
+    twice:
+        return: n * 2
+Use:
+    import: @Library
+    return: int
+    run:
+        p :@Sig @(Impl\twice)
+        return: p(4) - 8
+Probe:
+    return: int
+    run:
+        return: Use\run()

@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Check of the phase P2 graph reader (L1Graph, kernel/l1_graph.lm2) on the clean graph of a small L1 text: the cells and

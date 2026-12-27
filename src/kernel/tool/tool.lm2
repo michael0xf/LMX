@@ -1524,11 +1524,27 @@ immutable:
                         if: catalogue = 0
                             result := 3
                         home\catalogue := catalogue
+                # the start mode the recipe names
+                if: result = 0
+                    started :@KernelLmx Recipe\arena_root\start(arena recipe)
+                    if: started != 0
+                        result := 6
+                        if: length(started) = 1U
+                            starting :@@ (cast: (@@) started\storage)
+                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena starting) "full") != 0
+                                home\start_mode := 1
+                                result := 0
+                            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena starting) "compact") != 0
+                                home\start_mode := 2
+                                result := 0
+                        if: result != 0
+                            Platform\text\line("tool: the recipe: `start` holds `full` or `compact`")
                 # 3. THE PROGRAM COMPILED, once. Its graph at run time is the one graph, read from its text (the stub)
                 made_read :@ 0
                 if: result = 0
                     result := Tool\arena_root_made\compile(home root unchanged @made_read)
                 home\catalogue := 0
+                home\start_mode := 0
                 made :@KernelLmx (cast: (@KernelLmx) made_read)
                 answer :@SysCompileFields 0
                 if: result = 0

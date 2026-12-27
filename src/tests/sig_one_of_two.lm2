@@ -1,5 +1,5 @@
 One :: (count :int; return: int)
-Pair:
+SigOneOfTwoPair:
     n :int
     m :int
     return: int
@@ -8,5 +8,5 @@ Pair:
 SigOneOfTwo:
     return: int
     run:
-        chosen :@One @(Pair\add)
+        chosen :@One @(SigOneOfTwoPair\add)
         return: chosen(3)

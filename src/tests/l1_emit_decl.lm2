@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Check of the phase P2 declaration writer (L1EmitDecl, kernel/l1_emit_decl.lm2) on exact expected texts: a struct

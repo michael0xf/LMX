@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# A CHECK THAT THROWS (LMX_semantics, the `test:` method: an expected failure is taken by the ordinary `catch`, and a throw is no success): the throw leaves
+# `satisfies`, nothing is assigned, the catch runs. 10 * caught + ok = 10
+SatisfiesTestThrows:
+    return: int
+    Sample:
+        n :int 4
+    Checks:
+        item :@
+        return: int
+        boom:
+            throws: Halt
+            if: 1
+                throw: Halt()
+            return: 1
+    Use:
+        op :@
+        test: op @(Checks\boom)
+    run:
+        int: ok := 0, caught := 0
+        ---
+            ok := satisfies(@Sample @Sample @Use)
+            catch:
+                Halt:
+                    caught := 1
+        ---
+        return: 10 * caught + ok
+end: SatisfiesTestThrows

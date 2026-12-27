@@ -390,6 +390,8 @@ immutable:
             free_names :@
             # 1 while the product written starts by its own text; own_candidate where the walk found that it may
             own_product :int, own_candidate :int
+            # the recipe's `start`: 0 none (the walk decides), 1 full, 2 compact
+            start_mode :int
             # the answers Printer arena_place field remembers (KernelCellMemo, a fixed table); no other code reads it, and dropping it changes no answer; 0: none
             memo :@
             # the values that the walk of a Thread's graph has put on its lists (kernel/reparent.lm2), in the walk's own scratch arena (KernelSeen); 0: none
@@ -869,6 +871,9 @@ immutable:
         InterpreterState:
             # 1 where the first method of the run is that of a letter
             lettered :int
+            # the declarations whose first values are being computed, and 1 once two of them need each other
+            declaring :@InitialPlace
+            cycled :int
             arena :@KernelArena
             # the Structure that the computed step of a path has pointed at, between the two readers of the path (Interpreter state_holder_to_int recorded and based); 0 at any other time
             stepped_to :@KernelLmx
@@ -926,6 +931,8 @@ immutable:
             margin :size_t
             # the slot of the place the last target named, 0 where the target was reached through a pointer
             aimed_at :@@
+            # the slot of an entry that an index took last, `p[i]`: an assignment asks whether its place is one
+            entered_at :@byte
             # 1 while the value path of an assignment inside an expression asks for the value it writes; the assignment clears it on entry and sets 2 when it has stored and loaded that value
             wanted :int
             # the Structure a path went through to a last step with an index, `h\f[i]`: element() takes the Array among its fields, then forgets it
@@ -1149,6 +1156,13 @@ immutable:
             # length when it was asked, for one that has grown since
             colons :int
             colons_length :size_t
+            # the `::` declarations of what the level imports, gathered once (Walk state_imports_to_ref_lmx): 0 not yet, 1 none, 2 gathered; the level's length
+            # when they were; the names and, beside each, the source that declares it
+            imports :int
+            imports_length :size_t
+            import_names :@@
+            import_sources :@@
+            import_count :size_t
         # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs the place of an
         # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, places the names
         # of the owner's places; for each node, words bit sets of places: masks the places that the names of a node itself give it (flags bit 1 says it was read), closure the places it needs together with all
@@ -1332,6 +1346,8 @@ immutable:
             unwritten :@KernelLmx
             needs :@NeedTable
             need_count :size_t, need_room :size_t
+            root_writes :@@, root_write_count :size_t, root_write_room :size_t, root_writes_built :int
+            root_places :@size_t, root_place_count :size_t, root_place_room :size_t, root_places_built :int
             # the methods whose address is taken while their group has hidden formals: the unit writes for each an entry with the public signature of the group (Walk state_entry_text_to_int)
             entries :@@
             entry_count :size_t
@@ -1681,6 +1697,10 @@ immutable:
             stated_holders :@@, stated_types :@@
             stated_count :size_t, stated_room :size_t, stated_serial :size_t, stated_steps :size_t
             stated_beside :int
+            # 1 while the text of `p[i]` is written as the head of a path: the Structure that the entry is
+            entry_through :int
+            # the answers of Walk arena_state_named_to_ref_ref kept, 128 triples `body, name, slot`
+            named_kept :@@
             still_slot :@@, still_names :@@
             still_count :size_t, still_room :size_t, still_from :size_t, still_serial :size_t
             # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a

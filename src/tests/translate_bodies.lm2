@@ -18,10 +18,10 @@ TranslateBodies:
     ---
     return: int
     run:
-        if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\passed") != 0 || lacks\one("Clock\\size_t\\half") != 0 || lacks\one("Arena\\arena_address\\held_address") != 0
+        if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\passed") != 0 || lacks\one("Clock\\size_t\\half") != 0 || lacks\one("GraphTool\\structure_kind\\number") != 0
             return: 1
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-        source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n            return: (cast: (int) Clock\\deadline_now_to_size_t\\milliseconds((cast: (size_t) x) 3U))\n        held:\n            arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n            return: x + Arena\\arena_address\\held_address(arena (cast: (@byte) arena\\root))\n    ---\nProbe\\asked\\left(1)\nProbe\\asked\\held(1)\n"
+        source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n            return: (cast: (int) Clock\\deadline_now_to_size_t\\milliseconds((cast: (size_t) x) 3U))\n        held:\n            arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n            return: x + GraphTool\\structure_kind\\number(arena)\n    ---\nProbe\\asked\\left(1)\nProbe\\asked\\held(1)\n"
         text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
         graph :@KernelLmx sys.fromLmx(arena text)
         if: graph = 0
@@ -46,6 +46,6 @@ TranslateBodies:
         held :@Asked SljitUnit\compile\made(lowered, "Probe\\asked\\held", @fault)
         if: held = 0 || fault != 0
             return: 8
-        if: held(41) != 41 + Arena\arena_address_count\held(arena (cast: (@byte) arena\root) 1U)
+        if: held(41) != 41 + GraphTool\arena_item\kind(arena Types\arena_to_ref_lmx\structure(arena))
             return: 9
         return: 0

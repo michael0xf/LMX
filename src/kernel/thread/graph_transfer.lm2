@@ -894,6 +894,152 @@ immutable:
                     index += 1U
                 return: 0
         ---
+        # THE NAMES THE METHODS OF A COPIED STRUCTURE READ FROM ABOVE IT: a name declared by the Structure or by one between it and the reading is its own; the first part of a
+        # path is the name read. `stack` holds the names declared on the way down, `free` those found above, 4096 of each
+        free_scan:
+            arena :@KernelArena
+            node :@KernelLmx
+            stack :@@KernelLmx
+            stacked :@size_t
+            free :@@KernelLmx
+            found :@size_t
+            depth :size_t
+            return: int
+            names:
+                if: node = 0 || depth > 64U || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                before :size_t stacked@
+                at :size_t 0U
+                while: at < length(node)
+                    declares :int Printer\arena_place\field(arena cells + at)
+                    if: declares = Printer\field\record || declares = Printer\field\declaration
+                        declared_name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                        if: declares = Printer\field\declaration
+                            declared_name := 0
+                            Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @declared_name)
+                        if: declared_name != 0
+                            if: stacked@ >= 4096U
+                                return: 1
+                            stack[stacked@] := declared_name
+                            stacked@ := stacked@ + 1U
+                    at := at + 1U
+                at := 0U
+                while: at < length(node)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: kind = Printer\field\record || kind = Printer\field\string_mark
+                        at := at + 1U
+                        continue
+                    if: label != 0 && (kind = Printer\field\atom || GraphTransfer\free_name\reading(arena label) != 0) && GraphTransfer\free_name\noted(arena label stack stacked free found) != 0
+                        return: 1
+                    child :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                    if: kind != Printer\field\atom && child != 0 && Records\value\type_of((cast: (@byte) child)) = Types\arena_to_ref_lmx\structure(arena)
+                        # of a path only its first step is a name of its own; the rest are fields
+                        if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Printer\arena_name_word\equals(arena label "\\") != 0
+                            if: length(child) != 0U
+                                first :@@ (cast: (@@) child\storage)
+                                if: Names\arena_slot\lookup(arena first) != 0 && GraphTransfer\free_name\noted(arena Names\arena_slot\lookup(arena first) stack stacked free found) != 0
+                                    return: 1
+                        else:
+                            if: GraphTransfer\free_scan\names(arena child stack stacked free found depth + 1U) != 0
+                                return: 1
+                    at := at + 1U
+                stacked@ := before
+                return: 0
+        ---
+        free_name:
+            arena :@KernelArena
+            name :@KernelLmx
+            stack :@@KernelLmx
+            stacked :@size_t
+            free :@@KernelLmx
+            found :@size_t
+            return: int
+            reading:
+                if: Printer\arena_name\composite(arena name) != 0
+                    return: 1
+                if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena) || length(name) < 2U
+                    return: 0
+                tail :char ((cast: (@char) name\storage))[length(name) - 1U]
+                return: (cast: (int) (tail = '[' || tail = '@'))
+            noted:
+                base :@KernelLmx name
+                steps :size_t 0U
+                while: base != 0 && Printer\arena_name\composite(arena base) != 0 && steps < 16U
+                    if: length(base) = 0U
+                        return: 0
+                    base := Names\arena_slot\lookup(arena (cast: (@@) base\storage))
+                    steps := steps + 1U
+                if: base = 0 || Records\value\type_of((cast: (@byte) base)) != Types\arena_to_ref_lmx\characters(arena) || length(base) = 0U
+                    return: 0
+                letters :@char (cast: (@char) base\storage)
+                last :char letters[length(base) - 1U]
+                if: length(base) > 1U && (last = '[' || last = '@')
+                    base := Names\arena_bytes_count\intern(arena letters length(base) - 1U)
+                    if: base = 0
+                        return: 1
+                at :size_t 0U
+                while: at < stacked@
+                    if: (cast: (@byte) stack[at]) = (cast: (@byte) base)
+                        return: 0
+                    at := at + 1U
+                at := 0U
+                while: at < found@
+                    if: (cast: (@byte) free[at]) = (cast: (@byte) base)
+                        return: 0
+                    at := at + 1U
+                if: found@ >= 4096U
+                    return: 1
+                free[found@] := base
+                found@ := found@ + 1U
+                return: 0
+        ---
+        # before the links are filled: the cells of the ancestors that answer to those names are copied by the same map, the nearest one for each name
+        free_carry:
+            context :@KernelLmx
+            arena :@KernelArena
+            graph :@KernelLmx
+            return: int
+            carried:
+                if: graph = 0 || graph\parent = 0 || Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                stack :@@KernelLmx (cast: (@@KernelLmx) Memory\bytes\allocate(4096U * sizeof(@)))
+                free :@@KernelLmx (cast: (@@KernelLmx) Memory\bytes\allocate(4096U * sizeof(@)))
+                stacked :size_t 0U
+                found :size_t 0U
+                failed :int (cast: (int) (stack = 0 || free = 0))
+                if: failed = 0
+                    failed := GraphTransfer\free_scan\names(arena graph stack @stacked free @found 0U)
+                which :size_t 0U
+                while: failed = 0 && which < found
+                    above :@KernelLmx graph\parent
+                    taken :int 0
+                    while: above != 0 && taken = 0 && failed = 0
+                        # `independent` cuts the names above it (LMX_semantics 9.3.3)
+                        wrapping :@KernelLmx Names\arena_address\lookup(arena (cast: (@) above))
+                        if: wrapping != 0 && Printer\arena_name_word\equals(arena wrapping "independent") != 0
+                            break
+                        fields :@@ (cast: (@@) above\storage)
+                        cell :size_t 0U
+                        while: cell < length(above) && taken = 0 && failed = 0
+                            form :int Printer\arena_place\field(arena fields + cell)
+                            if: form = Printer\field\record || form = Printer\field\declaration
+                                its :@KernelLmx Names\arena_slot\lookup(arena fields + cell)
+                                if: form = Printer\field\declaration
+                                    its := 0
+                                    Builder\arena_place_declared_to_ref_lmx\head(arena fields + cell @its)
+                                if: (cast: (@byte) its) = (cast: (@byte) free[which])
+                                    taken := 1
+                                    if: fields[cell] != 0 && GraphTransfer\context_value\copy(context (cast: (@byte) fields[cell]) 0) = 0
+                                        failed := 1
+                            cell := cell + 1U
+                        above := above\parent
+                    which := which + 1U
+                Memory\address\free(stack)
+                Memory\address\free(free)
+                return: failed
+        ---
         source_destination_graph_list:
             @KernelArena: source destination
             @KernelLmx: sources
@@ -953,6 +1099,32 @@ immutable:
                 if: owner != 0 && checkpoint != 0 && context != 0
                     result := (cast: (@KernelLmx) context_value\copy(context, (cast: (@byte) graph) 0))
                     if: result = 0 || GraphTransfer\env\pointers(context) != 0
+                        result := 0
+                    ---
+                if: result = 0 && checkpoint != 0
+                    Checkpoint\arena_point\revert(destination checkpoint)
+                GraphTransfer\context_map\close(context)
+                Ownership\arena\release(scratch)
+                return: result
+            copy_free:
+                if: source = 0 || destination = 0 || graph = 0 || source\ready = 0 || destination\ready = 0
+                    return: 0
+                scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(source) source\chunk_size)
+                if: scratch = 0
+                    return: 0
+                scratch_root :@KernelLmx
+                scratch_root := Graph\arena_parent_count\create(scratch 0 0U)
+                owner :@KernelLmx
+                owner := Message\arena_graph\plain(scratch scratch_root)
+                checkpoint :@KernelLmx
+                checkpoint := Checkpoint\scratch_arena\mark(scratch destination)
+                context :@KernelLmx
+                context := scratch_source_destination_eternal_roots\create(scratch source destination eternal_roots)
+                result :@KernelLmx
+                result := 0
+                if: owner != 0 && checkpoint != 0 && context != 0
+                    result := (cast: (@KernelLmx) context_value\copy(context, (cast: (@byte) graph) 0))
+                    if: result = 0 || GraphTransfer\free_carry\carried(context source graph) != 0 || GraphTransfer\env\pointers(context) != 0
                         result := 0
                     ---
                 if: result = 0 && checkpoint != 0

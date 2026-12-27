@@ -1,3 +1,4 @@
+# with: pair.lm2;
 # Check of the receivers sys\c of phase C (L1Receivers, kernel/l1_receivers.lm2) on the facts of the C-interface units: the include
 # items of CDoorRecords print their #include line; the foreign records of the layout registry print their headers once and the C99
 # assertions of their foreign scalars; the wrong registries are refused with their rules and their nodes. Each failed check returns

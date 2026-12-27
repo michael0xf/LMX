@@ -1,3 +1,4 @@
+# with: pair.lm2;
 # A generated L1 group and a user group can have exactly the same path.
 # The unit must reject two definitions while allowing their prototypes.
 # The group LmEntry_<cname> that the lowerer writes for a target stands against a door-declared C name of the same spelling too: L1 refuses it (the case entry).

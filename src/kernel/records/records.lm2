@@ -269,6 +269,58 @@ immutable:
                     return: 0
                 return: owner\parent
             ---
+        # 1 where the TYPE is of the family of a Structure, or that of an Array whose elements are addresses; else the program stops by words
+        type_to_int_entries:
+            type :@KernelLmx
+            return: int
+            addresses:
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                family :@KernelTypeFields (cast: (@KernelTypeFields) shape\family\storage)
+                if: (family\bytes)@ = sizeof(KernelLmx) && (family\target)@ = 0
+                    return: 1
+                if: (family\bytes)@ = sizeof(KernelLmx) && (shape\target)@ != 0
+                    # the element: a number of any TYPE has its numeric class, an address and a Structure have none
+                    element :@KernelTypeFields (cast: (@KernelTypeFields) (cast: (@KernelLmx) (shape\target)@)\storage)
+                    element_family :@KernelTypeFields (cast: (@KernelTypeFields) element\family\storage)
+                    if: (element\numeric)@ = 0 && (element_family\bytes)@ >= sizeof(@) && (element_family\target)@ = 0
+                        return: 1
+                Platform\text\abort("an index through a pointer that holds no Structure and no Array of addresses is not written yet")
+                return: 0
+            ---
+        # ENTRY i OF THE STRUCTURE THAT A POINTER HOLDS, `p[i]` (LMX_semantics 15.1.1: «A Structure serves as a sequence of `@` entries through ordinary length and indexing»): the slot, read from the
+        # header each time, for the table of the entries moves when the Structure grows. A null pointer and an index beyond length fail here, by words
+        owner_entry_to_ref_ref:
+            owner :@KernelLmx
+            index :longlong
+            return: @@
+            entry:
+                if: owner = 0
+                    Platform\text\abort("a dereference of a null pointer")
+                # the entries are addresses in a Structure and in an Array of addresses alone: an Array of numbers has elements of another width. A Structure is told here, by the fields of the
+                # record's own TYPE and with no question to the Thread: it is its own family, as wide as a node, and has no target. All the rest is asked in a method of its own, so that this one stays small
+                typed :@KernelLmx Records\value\type_of((cast: (@byte) owner))
+                if: typed = 0
+                    Platform\text\abort("an index through a pointer that holds no Structure and no Array of addresses is not written yet")
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) typed\storage)
+                if: shape\family != typed || (shape\bytes)@ != sizeof(KernelLmx) || (shape\target)@ != 0
+                    Records\type_to_int_entries\addresses(typed)
+                if: index < 0LL || (cast: (ulonglong) index) >= (cast: (ulonglong) length(owner))
+                    Platform\text\abort("an index beyond the length of the Structure that the pointer holds")
+                return: (cast: (@@) owner\storage) + (cast: (size_t) index)
+            ---
+        # the Structure that entry i is, for a step beyond it, `p[i]\x`
+        owner_entry_to_ref_lmx:
+            owner :@KernelLmx
+            index :longlong
+            return: @KernelLmx
+            structured:
+                slot :@@ Records\owner_entry_to_ref_ref\entry(owner index)
+                if: slot@ = 0
+                    Platform\text\abort("a dereference of a null pointer")
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()))
+                    Platform\text\abort("the entry that the index takes is a scalar: it has no fields")
+                return: (cast: (@KernelLmx) slot@)
+            ---
         owner_index_to_ref:
             owner :@KernelLmx
             index :size_t
@@ -355,6 +407,147 @@ immutable:
         # sys.changeParent(item, parent) of the program (LMX_semantics 13.6; interpreter.lm2 refuses the same change): the walk up from parent by the header parent
         # meets item where item would become its own ancestor, and then the program stops with the interpreter's words and exit 16, writing nothing; any other change
         # stores parent in the header of item alone (0 stores at once: the walk does not start)
+        # whether the cell at place of parent is a declaration `name :T value` whose value is the address of sought: 1 it is, 0 it holds no such reference, -1 where its TYPE is a
+        # reference and the value is not one written name that the kernel resolves without running anything
+        place_owner_sought_to_int:
+            arena :@KernelArena
+            place :@@
+            parent :@KernelLmx
+            sought :@
+            return: int
+            refers:
+                declared_name :@KernelLmx 0
+                typed :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena place @declared_name)
+                if: typed = 0 || declared_name = 0
+                    return: 0
+                written :@KernelLmx (cast: (@KernelLmx) place@)
+                if: length(written) != 3U
+                    return: 0
+                parts :@@ (cast: (@@) written\storage)
+                given :@KernelLmx (cast: (@KernelLmx) parts[2])
+                if: given = 0
+                    return: 0
+                # the TYPE of a reference: `lmx`, or written with `@`
+                reference :int 0
+                if: Records\value\type_of((cast: (@byte) typed)) = Types\arena_to_ref_lmx\characters(arena) && length(typed) != 0U
+                    type_chars :@char (cast: (@char) typed\storage)
+                    if: type_chars[0] = '@' || (length(typed) = 3U && type_chars[0] = 'l' && type_chars[1] = 'm' && type_chars[2] = 'x')
+                        reference := 1
+                # the address is the Frame `@` over one name (the form the builder reads); a path under `@`, another expression or a word that is no number is not told here
+                given_slot :@@ parts + 2U
+                if: Printer\arena_place\field(arena given_slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena given_slot) "@") = 0
+                    if: reference = 0
+                        return: 0
+                    if: Records\value\type_of((cast: (@byte) given)) = Types\arena_to_ref_lmx\structure(arena)
+                        return: -1
+                    if: Records\value\type_of((cast: (@byte) given)) = Types\arena_to_ref_lmx\characters(arena) && length(given) != 0U
+                        first_char :char ((cast: (@char) given\storage))@
+                        if: (first_char >= 'a' && first_char <= 'z') || (first_char >= 'A' && first_char <= 'Z') || first_char = '_'
+                            if: Printer\arena_name_word\equals(arena given "nil") = 0 && Printer\arena_name_word\equals(arena given "null") = 0 && Printer\arena_name_word\equals(arena given "NULL") = 0
+                                return: -1
+                    return: 0
+                if: length(given) != 1U
+                    return: -1
+                over :@@ (cast: (@@) given\storage)
+                if: Printer\arena_place\field(arena over) != Printer\field\atom
+                    return: -1
+                word :@KernelLmx Names\arena_slot\lookup(arena over)
+                if: word = 0
+                    return: -1
+                told :int 0
+                named :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(arena parent 0U 0 0 word @told)
+                if: told != 1
+                    return: -1
+                return: (cast: (int) ((cast: (@) named) = sought))
+        ---
+        # `sys.indexof(field parent)` and `(field index parent)` of a program (the interpreter's found_index does the same): by the address of the field
+        field_parent_to_size_t:
+            field :@
+            parent :@KernelLmx
+            return: size_t
+            only:
+                if: parent = 0
+                    c.fprintf(c.stderr "a dereference of a null pointer\n")
+                    c.exit(16)
+                cells :@@ (cast: (@@) parent\storage)
+                counted :size_t 0U
+                at :size_t 0U
+                found :size_t 0U
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                while: at < length(parent)
+                    same :int (cast: (int) (cells[at] = field))
+                    element :@byte (cast: (@byte) cells[at])
+                    if: same = 0 && element != 0 && arena != 0
+                        # an element that is a record of a pointer TYPE (`c :lmx @One`) is an occurrence of what it holds
+                        element_type :@KernelLmx Records\value\type_of(element)
+                        if: element_type != 0 && element_type != Types\arena_to_ref_lmx\structure(arena) && element_type\storage != 0
+                            fields :@KernelTypeFields (cast: (@KernelTypeFields) element_type\storage)
+                            if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                                same := (cast: (int) (((cast: (@@) element))[0] = field))
+                        if: element_type != 0 && element_type = Types\arena_to_ref_lmx\structure(arena)
+                            same := Records\place_owner_sought_to_int\refers(arena cells + at parent field)
+                            if: same < 0
+                                c.fprintf(c.stderr "sys.indexof: the parent declares a reference that is not one written name of a Structure: this is not written yet\n")
+                                c.exit(16)
+                    if: same != 0
+                        found := at
+                        counted := counted + 1U
+                    at := at + 1U
+                if: counted != 1U
+                    c.fprintf(c.stderr "sys.indexof: the field does not stand once among the elements of the parent\n")
+                    c.exit(16)
+                return: found
+        ---
+        field_count_parent_to_size_t:
+            field :@
+            count :size_t
+            parent :@KernelLmx
+            return: size_t
+            chosen:
+                if: parent = 0
+                    c.fprintf(c.stderr "a dereference of a null pointer\n")
+                    c.exit(16)
+                cells :@@ (cast: (@@) parent\storage)
+                counted :size_t 0U
+                at :size_t 0U
+                found :size_t 0U
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                while: at < length(parent)
+                    same :int (cast: (int) (cells[at] = field))
+                    element :@byte (cast: (@byte) cells[at])
+                    if: same = 0 && element != 0 && arena != 0
+                        # an element that is a record of a pointer TYPE (`c :lmx @One`) is an occurrence of what it holds
+                        element_type :@KernelLmx Records\value\type_of(element)
+                        if: element_type != 0 && element_type != Types\arena_to_ref_lmx\structure(arena) && element_type\storage != 0
+                            fields :@KernelTypeFields (cast: (@KernelTypeFields) element_type\storage)
+                            if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                                same := (cast: (int) (((cast: (@@) element))[0] = field))
+                        if: element_type != 0 && element_type = Types\arena_to_ref_lmx\structure(arena)
+                            same := Records\place_owner_sought_to_int\refers(arena cells + at parent field)
+                            if: same < 0
+                                c.fprintf(c.stderr "sys.indexof: the parent declares a reference that is not one written name of a Structure: this is not written yet\n")
+                                c.exit(16)
+                    if: same != 0
+                        if: counted = count
+                            found := at
+                        counted := counted + 1U
+                    at := at + 1U
+                if: count >= counted
+                    c.fprintf(c.stderr "sys.indexof: the parent holds no occurrence of the field at that number\n")
+                    c.exit(16)
+                return: found
+        ---
+        # `sys.descriptor(TypeRef)` of a program: the canonical system description itself; a value of TYPE lmx that is no system TYPE stops by words
+        described_to_ref_lmx:
+            value :@KernelLmx
+            return: @KernelLmx
+            typed:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: value = 0 || arena = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\meta(arena)
+                    c.fprintf(c.stderr "sys.descriptor of what is no system TYPE is not written yet\n")
+                    c.exit(16)
+                return: value
+        ---
         item_owner_to_int:
             item :@KernelLmx
             owner :@KernelLmx

@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Check of the unit of phase P2 (L1Unit, kernel/l1_unit.lm2, P2-C-BODIES section 7p) on exact texts: the declarations, then the

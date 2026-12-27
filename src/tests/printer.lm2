@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # sys\toLmx and the Reader agree: every source of the parser sets and of printer-sources.txt that the Reader reads gives a graph whose

@@ -1,3 +1,4 @@
+# with: pair.lm2;
 CollisionAssertions:
     return: int
     run:

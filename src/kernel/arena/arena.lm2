@@ -43,6 +43,7 @@ immutable:
                 arena\free_names := 0
                 arena\own_product := 0
                 arena\own_candidate := 0
+                arena\start_mode := 0
                 arena\rows_sealed := 0
                 arena\rows_older := 0
                 arena\natives_sealed := 0

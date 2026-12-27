@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # Check of the function emission (L1EmitFn, kernel/l1_emit_fn.lm2, P2-C-BODIES section 7n) on exact texts: the C name of a method

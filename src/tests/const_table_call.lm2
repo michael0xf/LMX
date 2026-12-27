@@ -1,3 +1,4 @@
+# with: pair.lm2;
 include: "<stddef.h>"
 
 # const_table_call.lm2 (mac-haiku, 23 December 2026): the case of the file-scope constant table with a function name in a row, called

@@ -1,0 +1,19 @@
+# satisfies test satisfies_s3145_01_a: the book program s3145/01a (dev/k3-work/astra-web/books/s3145/01a.lm2) with its root named after the test; run returns the answer as it is (mac-haiku, 26 December 2026).
+Order:
+    units :int 4
+Check:
+    item :@
+    count :int 0
+    return: int
+    positive:
+        \count += 1
+        return: item\units > 0
+Consumer:
+    op :@
+    test: op @(Check\positive)
+Satisfies_s3145_01_a:
+    return: int
+    run:
+        if: 1
+            satisfies(@Order @Order @Consumer)
+        return: Check\count

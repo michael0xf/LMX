@@ -77,4 +77,7 @@
                 cells[1] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @size)
                 if: cells[0] = 0 || cells[1] = 0
                     return: 0
+                # the cells are named as the model's, so that a method the interpreter runs finds `known` and `extent` by name; a translated one takes them by place
+                if: Names\arena_slot_bytes_count\bind(arena @cells[0] "known" 5U) != 0 || Names\arena_slot_bytes_count\bind(arena @cells[1] "extent" 6U) != 0
+                    return: 0
                 return: pair

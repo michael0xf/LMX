@@ -73,7 +73,7 @@ echo "cases to run: $(echo $NAMES | wc -w)"
 
 echo "=== 3) the acceptance by the tool: $TOOL"
 cd "$T" || exit 2
-LMX_KEEP=0 LMX_CASE_WAY=short timeout 7200 bash tools/lmx_dev/acceptance_by_tool_wsl.sh "$T" "$TOOL" "$OUT/results" --jobs 3 --table "$T/run_whole.tsv" $NAMES > "$OUT/acceptance.log" 2>&1
+LMX_KEEP=0 LMX_CASE_WAY=short timeout 7200 bash tools/lmx_dev/acceptance_by_tool_wsl.sh "$T" "$TOOL" "$OUT/results" --jobs ${CENSUS_JOBS:-3} --table "$T/run_whole.tsv" $NAMES > "$OUT/acceptance.log" 2>&1
 echo "acceptance exit $? (its log: $OUT/acceptance.log)"
 
 echo "=== 4) outcomes (sum.py) and the table"

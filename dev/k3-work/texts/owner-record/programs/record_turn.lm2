@@ -1,0 +1,29 @@
+# sys.endturn leaves an activation of the owner: the next turn finds no record and takes the place from the graph. Due 40
+TurnBox:
+    base :int 40
+    inner:
+        return: int
+        give:
+            return: base
+    outer:
+        by :int
+        return: int
+        leave:
+            base := base + by
+            seen :int TurnAside\pass\on()
+            sys.endturn()
+            return: seen
+TurnAside:
+    pass:
+        return: int
+        on:
+            return: TurnBox\inner\give()
+RecordTurn:
+    return: int
+    turns :int 0
+    run:
+        \turns := \turns + 1
+        if: \turns < 2
+            return: TurnBox\outer\leave(5)
+        return: TurnAside\pass\on()
+end: RecordTurn

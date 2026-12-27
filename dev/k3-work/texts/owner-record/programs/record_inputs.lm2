@@ -1,0 +1,19 @@
+# the inputs are new at every activation of the method: a method inside reads those of the innermost one, and after its return those of the outer one. Due 17
+InputBox:
+    outer:
+        by :int
+        inner:
+            return: int
+            give:
+                return: by
+        return: int
+        step:
+            if: by = 1
+                return: inner\give()
+            deep :int InputBox\outer\step(1)
+            return: deep * 10 + inner\give()
+RecordInputs:
+    return: int
+    run:
+        return: InputBox\outer\step(7)
+end: RecordInputs

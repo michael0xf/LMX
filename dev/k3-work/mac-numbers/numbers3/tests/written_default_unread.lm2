@@ -1,0 +1,11 @@
+# a declared value that no method reads stops nothing
+R:
+    a :int 08
+    b :int 0x
+    return: int
+    check:
+        return: 5
+WrittenDefaultUnread:
+    return: int
+    run:
+        return: R\check()

@@ -1,0 +1,7 @@
+# the sister of book s0056/01d: the value is read, so the number is needed (LMX_grammar :210; WALK-NOTES-20261222 section 56)
+Doc:
+    value :int 08
+WrittenNoNumber:
+    return: int
+    run:
+        return: Doc\value

@@ -1,0 +1,6 @@
+written_fraction_declared	written_fraction_declared.lm2	WrittenFractionDeclared\run	refused:11 the conversion table has no route from a written number with a fraction to int	x :int 1.5, refused where it is read
+written_no_number	written_no_number.lm2	WrittenNoNumber\run	refused:11 a written number is no number	the sister of s0056/01d: the value is read
+written_default_read	written_default_read.lm2	WrittenDefaultRead\run	refused:11 a written number is no number	a declared value read at a call that gives none
+written_default_fraction	written_default_fraction.lm2	WrittenDefaultFraction\run	refused:11 the conversion table has no route from a written number with a fraction	a fraction into an int place, read
+written_default_unread	written_default_unread.lm2	WrittenDefaultUnread\run	5	a value no method reads stops nothing
+written_no_number_interpreted	written_no_number_interpreted.lm2	-	1	the same read through a letter is refused

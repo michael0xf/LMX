@@ -84,15 +84,16 @@ def act_text(act, index, expr, t):
     }[act]
 
 
-def expect(p, t, a):
+def expect(p, t, a, i='zero'):
     """REFUSE or VALUE. The rule: a bare `@` has no TYPE to index by (every case refuses or stops); lmx and @Model over a Structure index its
-    entries, which are addresses: an address is written and read as a value, a number is refused, a scalar entry stopped by words; the other
-    targets refuse or stop by words. For a Structure, the read of an address (not an int) is a value only through an address."""
+    entries, which are addresses: an address is written as a value at an index that is in the entries (zero, last), a number is refused, a scalar
+    entry stopped by words; an index beyond the entries (length, minus1) stops by words whatever the act; the other targets refuse or stop by
+    words."""
     kind = p[1]
     if kind == '@':
         return 'REFUSE'
     if t in ('Plain', 'Nested'):
-        if a == 'write_address':
+        if a == 'write_address' and i in ('zero', 'last'):
             return 'VALUE'
         return 'REFUSE'
     return 'REFUSE'
@@ -161,7 +162,7 @@ rows = []
 expects = []
 for p, t, a, i in cover():
     nm = name(p, t, a, i)
-    exp = expect(p, t, a)
+    exp = expect(p, t, a, i)
     with open(os.path.join(OUT, nm + '.lm2'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(program(p, t, a, i))
     note = f'{p[0]} holder, pointer {p[1]}; {t}; {a}; index {i}; expected {exp}'

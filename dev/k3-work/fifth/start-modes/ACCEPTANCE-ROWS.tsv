@@ -1,0 +1,5 @@
+start_full	../programs/start_asking.lm2	-	56	whole: start: full; the asking program
+start_plain_full	../programs/start_plain.lm2	StartPlain\run	7	whole: start: full; a program the rule would start by its own text is written whole
+start_no_word	../programs/start_asking.lm2	-	56	whole: no word, the walk finds it asks
+start_compact_asks	../programs/start_asking.lm2	-	refused:15 the recipe says start: compact, and here the program asks the graph of the kernel in BookDriver\start	start: compact; refused by words
+start_compact	../programs/start_plain.lm2	StartPlain\run	7	own: start: compact;

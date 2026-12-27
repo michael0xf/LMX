@@ -13,3 +13,7 @@ By the matrix of mac-haiku (`dev/k3-work/mac-haiku/graph-field-227`, 37 rows on 
 NOT YET, refused by words: a call beyond such a field, `x\left\plus(1)` (4 in the interpreter). An index beyond it, `x\left\list[1]`, and a path that begins with `\` are still to be asked: they may go by the written value.
 
 Rows: `ACCEPTANCE-ROWS.tsv`, eleven.
+
+## NOT IN 227: endless recursion (found by `opus` in walk_check, 27 December 2026)
+
+`state_node_size_to_int_from\known` asks the TYPE of the path where the memo has no entry, and the path asks `known` of the same node before the entry is made: the stack ends. The entry has to stand before the question; whether «0 for now» is right inside is to be proven, not assumed. Its rows are to include walk_check, check_forms and check_storage, which my neighbours did not.

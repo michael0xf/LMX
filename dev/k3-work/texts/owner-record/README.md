@@ -38,3 +38,20 @@ The last form, over the kernel of 226 as it stood that morning (225 with index-e
 - `record_turn` was asked of compiled code alone.
 
 The numbers of `size_t_to_ref_char_group`: 35 to 39 are taken in the joint tree of 227 (39 is `number\power\real_into`, which had 35 as well and was never seen). New rows begin at 40.
+
+## NOT IN 227: the translation of a program with refused methods in its fields (27 December 2026)
+
+Found by `opus` with the forms of Mix (`docs/com.mtk.map/validation/native/check_forms.sh`): the translation never ended. A method written in a field of the program (`f :@ @(Other\go)`) is translated last; a refused one is left out (`arena\aimed_left`) and the WHOLE program is translated again. One that calls it leaves with it by the record of the call; a call through an entry had no such record, so the refused one came back in every pass and was noted as new.
+
+`apply_delta.py`, over this part: a call through an entry is recorded apart (`enter_from`, `enter_to`, read by `left` alone), and a method that is in `aimed_left` already is nothing new. It ends: every pass makes the list longer or is followed by the last one. Equal generations, C 2c2411a62f742283.
+
+| instructions, thousand million | clean 226 | with the delta |
+| --- | --- | --- |
+| eight lines that are refused (`opus`) | 11.32 | 11.66 |
+| forms of Mix, one translation | 284, two passes | 506, three passes |
+
+The limit of `opus` is 10 %, so the three parts go to 228. The clean 226 needs two passes by chance: its first pass is broken off among these methods and it writes none of them. The hole in `left` is in 226 too.
+
+`apply_delta_one_gate.py` is NOT to be merged: the record made in `reached` itself, 734 thousand million and a refusal of Mix, «a declaration spells a type word that is no system TYPE and no type of the unit», lm_shape_32. Why 38 methods still come back in its second pass is not known.
+
+For 228: do not begin again. Keep the place where the methods of the fields begin (the list, the sinks, the tables), and go back to that place alone; the 2526 methods before it are written once.

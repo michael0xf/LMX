@@ -1,0 +1,6 @@
+array_address_written	../programs/array_address_written.lm2	ArrayAddressWritten\run	0	the address of an Array written with @ goes into a pointer
+array_address_translate	array_address_translate.lm2	ArrayAddressTranslate\run	0	an Array named without @ is refused by words, sys.translate road
+array_address_interp	array_address_interp.lm2	ArrayAddressInterp\run	0	the same words by the interpreter
+losses_return_local_array	losses_return_local_array.lm2	LossesReturnLocalArray\run	0	the address of a local Array goes out by `return: @buf`: it stands in the arena, not in the frame
+group_pointer_takes_array	group_pointer_takes_array.lm2	GroupPointerTakesArray\run	0	a pointer place of a group assignment keeps the address of an Array, as a single assignment does
+admit_array_model_bare	admit_array_model_bare.lm2	AdmitArrayModelBare\run	refused:11 an Array is no address: the address of the Array is written, @a	`xs` without `@` to `@[]Model`

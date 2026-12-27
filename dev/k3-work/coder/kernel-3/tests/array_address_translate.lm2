@@ -1,0 +1,41 @@
+# array_address_translate.lm2 (coder, 27 December 2026): an Array named without @ is refused by words, sys.translate road
+ArrayAddressTranslate:
+    import: @layout
+    source_words:
+        source :@char
+        # the words of the refusal that is expected, 0 where none is
+        words :@char
+        return: int
+        # 1 where the translation answers as expected
+        answers:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: words = 0
+                return: (cast: (int) (length(answer\errors) = 0U))
+            if: length(answer\errors) = 0U
+                return: 0
+            errors :@@ (cast: (@@) answer\errors\storage)
+            first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
+            count :size_t Memory\text\measure(words)
+            if: first\rule = 0 || length(first\rule) < count
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare(first\rule\storage words count) = 0))
+    ---
+    return: int
+    run:
+        if: ArrayAddressTranslate\source_words\answers("Get:\n    source :@\n    int: index\n    return: int\n    read:\n        return: 1\nP:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        return: Get\\read(a 1)\nP\\run()\n" "an Array is no address: the address of the Array is written, @a") = 0
+            return: 1
+        if: ArrayAddressTranslate\source_words\answers("Get:\n    source :@[]int\n    int: index\n    return: int\n    read:\n        return: 1\nP:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        return: Get\\read(a 1)\nP\\run()\n" "an Array is no address: the address of the Array is written, @a") = 0
+            return: 2
+        if: ArrayAddressTranslate\source_words\answers("P:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        p :@ a\n        return: 1\nP\\run()\n" "an Array is no address: the address of the Array is written, @a") = 0
+            return: 3
+        if: ArrayAddressTranslate\source_words\answers("H:\n    p :@\nP:\n    return: int\n    run:\n        a :[]int [5]\n        H\\p := a\n        return: 1\nP\\run()\n" "an Array is no address: the address of the Array is written, @a") = 0
+            return: 4
+        return: 0

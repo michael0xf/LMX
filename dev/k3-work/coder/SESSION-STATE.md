@@ -195,3 +195,18 @@ apply_ownwords.py (f8d304669, over join226 which holds rootowner): laid by opus 
 
 ## 27 December, 06:42
 The ring of root lines: apply_rootorder.py (over the join with rootneed; rows rootorder-rows.tsv): a root statement is written after the places it needs that stand below it, a ring is refused by words (translator, sys.translate, interpreter). Building (scratch rogen.sh).
+
+## 27 December, 07:31
+a0347bd42 (apply_rootorder.py) is in 226; 67 of 67 root rows PASS; opus runs the whole table. Now: count the Arrays passed without `@` into a pointer (C inputs apart) by a journal in a copy of the tool (kernel, Commander, server, libraries, acceptance after opus's table); more than a hundred -> stop and tell opus. Then call(@C) / call(@A @C) (7.2.2) for 228, interpreter first.
+
+## 27 December, 07:50
+Arrays without `@`: C inputs by bare name are refused already (walk `foreign:`); finder's 308 are name collisions. Counting by a journal: scratch apply_dbgarr.py (LMX pointers and paths into C), build scratch ar2gen.sh, then g334.sh (Commander, network, business, app check, orders). Kernel LMX pointers: 0 (first journal build). Acceptance after opus's table.
+
+## 27 December, 09:11
+Array without `@` count: kernel, Commander, network, business, app check, orders: 0 (into LMX pointers and by path into C); bare names into C are refused already. Acceptance rows: after opus's table. Then write the refusal for `:@` (bare pointer) and rows on both roads.
+
+## 27 December, 09:35
+226 out: d52cb02c7 (my three mends in it). Now over it: apply_arrayaddress.py (refusal of an Array without @, rows arrayaddress-rows.tsv) + apply_threadvalue.py (the rest of 9a5ee6e52). Building scratch v227gen.sh; then the count by translating the rows only with that tool (wrapper), mend writings to @a by a list, one hash. After: call(@C)/call(@A @C) (228, interpreter first; finder GROUPS-228.md section 12), lexical parent calls (section 14), post inside sys.translate (address of the node instead of a root path? else half a page to fable_pc).
+
+## 27 December, 11:22
+Count done: 3 of 2513 rows (admit_array_model_bare words, group_pointer_takes_array and losses_return_local_array writings), all in my share; `@x` into `@KernelLmx` and `return: @buf` of a local Array written. 46/46 over d52cb02c7. Now over C:/Nyasha_Planet/worktrees/join227 (scratch j227gen.sh); hash to opus by 12:30. Then call (apply_call.py, ready over d52cb02c7: call_interp PASS) and post in sys.translate for 228.

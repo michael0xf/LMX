@@ -256,3 +256,6 @@ bare() share, three further mends in apply_rootcall.py: the unnamed text given t
 
 ## 27 December, 16:25
 opus: plan A for the fifth share. Slice 1: (1) void** actuals from places (placing what was given by name/position, each through the conversion table to the input's TYPE), (3) result by TYPE; a left-out computed input, a target without machine code, `context:` refused by words; `required:` checked by the caller; a constant default read from DATA only if the direct call does so. Slice 2: the mask of left-out inputs in the row and thunk. No interpreter carried into programs (check reach). mac builds the letter on (1)+(3): calls.lm2, filled 0/1/2. Before that: bare() (rebuild blgdx217k).
+
+## 27 December, 16:40
+bare() share: a17ac11a8, 13/13 with the three others. All four 228 shares delivered. Now: the fifth, slice 1 (plan A) - calls.lm2: placing by name/position through the conversion table, void** actuals from places, result by TYPE; refusals by words; the translator writes it for code()/call(code) of a bare pointer; check the reach of a small program before and after; mac builds the letter on it.

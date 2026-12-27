@@ -2590,3 +2590,31 @@ other value where a right one is to be had, and it goes.
   of both kinds (the same Structure: today's answer; another one stored: the interpreter's). Until then such a row
   is listed as a known silent difference, not passed over.
 - The fast road is unchanged and costs nothing: the TYPE written at the place (`left :@SharedValue @SharedValue`).
+
+**Section 57, the count for the field of the graph, and the store by name (27 Dec; mac-opus and mac-finder,
+`dev/k3-work/mac-finder/bare-field-steps`, 021e41cfa; their count, not mine).** Of 550 fields of bare `@` with a
+written value, 13 have a step beyond them in the same file: 9 in the acceptance, 2 in the libraries, 2 in the
+books, none in the kernel or our services; 12 places of a step, 7 reads and 6 stores, no call; one field is
+assigned anew. A step from another file is not seen by the text and is not in the sum. So the price of the step by
+name touches next to nothing, and **speed's measure before the change is not needed**; the times of the whole
+table after 227 will show it. mac-opus does the field by the same rule in 227.
+His points 1 and 2 are on main (`dev/k3-work/texts/bare-local`, 49ac5999c): the input with a written default was
+the same silent case, 1 for 5, in the released 225 too; it answers 5 now.
+**First the store by name, `p\n := 9`,** which the translator does not write yet, since half of these steps are
+stores, the book's `copied\left\value := 21` among them. Its condition (D): the field is found as for a read, once,
+with its TYPE; the value is admitted into it by the route of the table of the actor that runs the code, for the
+pair (the value's TYPE, the field's TYPE), chosen at the find and kept with it while the table is unchanged; where
+there is no route the store is refused by words at run. Never a store of the value's bytes into a field of
+another TYPE. Rows: the field that is assigned anew; the book's example; a store of an `int` into a field found to
+be `double`; each on both roads.
+
+**Section 57, a second count (finder, `dev/k3-work/finder/BARE-FIELD-STEPS-20261227.tsv`, 77fce77cb; his, by the
+file and by names, so same names in different Structures are joined and «assigned anew» may be too high).** 622
+places `name :@ @X`, 48 steps through them, 3 of those in a loop (all three in the books), 46 assigned anew; no
+step in the kernel, the Commander or the server. mac-finder's narrower count gave 550 and 13. The two differ in
+method and agree in what matters: the price of the step by name falls on almost nothing, and on no code of ours.
+The two kernel places finder flagged I read (`admission.lm2:79-82`, `literal.lm2:343-373`): both are CODE locals,
+assigned anew and handed on as a value, with no step through them; the rule changes nothing there, so the
+generations are not touched.
+So point 3 above no longer waits: the count is made, and the field of the graph goes by the same rule in 227
+(Opus gave it to mac-opus with the local), after the store by name.

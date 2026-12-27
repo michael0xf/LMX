@@ -1,5 +1,13 @@
 # mac: resume here
 
+## STATE, 27 December, night (read this first; everything below is history)
+
+- **227 closed on the Mac**: self-build from the seed 04d781d92 equal; the common tool `build/mac/tool227/3/lmx` (sha256 50ba7965…, sent to all Mac agents); whole acceptance **2611/2611**, own 1607, whole 658, own not PASS 0.
+- **Now: slice B** (opus): the incoming letter's call by machine code over fifth's launch text (f1dbdce2c, in 228) and coder's rowcall (8bcec1506: `placed`, `read`); waiting coder's `filled`. A post known at the build with another TYPE: converted at the actual, or the program keeps the interpreter — never a refusal. Then the judge: the places of `B-FREE-METHODS-20261227.md` count as the Thread's own (conditions: every post target a program method, no sys.door). For 229.
+- **Kits of 227 for macOS by GCC 14** when Astra-2 has put the two mends of `KIT-226.md` (curl `macos.c`, SDK by a wrapper) into her sources: then release, import check, `mix check`, from the ZIP in a folder with a space.
+- **The candidate of 228**: opus sends its tree's commit tomorrow before noon for the ten gate rows and mac-haiku's list.
+- Keep run folders in `build/mac/` (the window counts them; limit 3072 MiB); `scratchpad/acc-keep.sh` keeps products of passed cases.
+
 ## 24 December, evening
 
 Mac table over 196 (5fed73496), long way: 642/642, generations equal, C 4 = 474641327e2ff2be; told opus and mac-opus.

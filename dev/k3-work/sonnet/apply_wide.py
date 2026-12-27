@@ -22,7 +22,11 @@ once('''            if: type = Literal\\arena_spelled\\system(arena "decimal")
             if: type = Literal\\arena_spelled\\system(arena "ldouble") && Types\\item\\bytes(type) = 16U
                 return: 14
 ''')
-once('uint32_t uint64_t decimal") != 0', 'uint32_t uint64_t decimal real ldouble") != 0')
+# after apply_bigint the list names bigint too
+if s.count('uint32_t uint64_t bigint decimal") != 0') == 1:
+    once('uint32_t uint64_t bigint decimal") != 0', 'uint32_t uint64_t bigint decimal real ldouble") != 0')
+else:
+    once('uint32_t uint64_t decimal") != 0', 'uint32_t uint64_t decimal real ldouble") != 0')
 once('''                if: field = Printer\\field\\record && WalkText\\arena_slot_to_lmx\\recorded(arena slot) = decimal
                     return: 1
 ''', '''                if: field = Printer\\field\\record && SljitEmit\\kind\\held(WalkText\\arena_slot_to_lmx\\recorded(arena slot)) = 14

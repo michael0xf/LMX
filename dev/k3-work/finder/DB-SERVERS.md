@@ -42,11 +42,23 @@
 
 Для пар одинаковых драйверов нужен один источник, открытый дважды (пункт 3). Поэтому для PostgreSQL, MySQL и MongoDB достаточно по одному серверу с одной базой.
 
-## 5. Что неизвестно
+## 5. Что прочитано по неизвестным (27 декабря, вторая проверка, без установки)
 
-- Нет ключа и сертификата TLS для тестовых серверов.
-- Нет информации о том, какие методы входа по умолчанию у системного PostgreSQL.
-- Нет проверки зависимостей deb-пакетов MySQL и MariaDB.
-- Нет проверки совместимости Trilogy с MariaDB.
-- Нет минимальной версии сервера, которую требует SCRAM в libmongoc 2.5.9.
+- **Зависимости MySQL.** `mysql-server-core-8.0` требует, а в WSL не стоят: `libaio1`, `libevent-pthreads-2.1-7`, `libmecab2`, `libprotobuf-lite23`. Остальные (`libc6`, `libssl3`, `libicu70`, `libnuma1`, `libevent-core-2.1-7`, `libzstd1`, `liblz4-1`, `libtirpc3`, `libstdc++6`, `libgcc-s1`) уже стоят.
+- **Зависимости MariaDB.** `mariadb-server-core-10.6` требует, а в WSL не стоят: `libsnappy1v5`, `liburing2`, `mariadb-common`. Строки `mariadb-common` в `apt-cache depends` нет среди dpkg-пакетов, это проверено прямым `dpkg-query`. (Первый вариант проверки дал пустой список: исправлено.)
+- **MariaDB в Trilogy.** В `vendor/trilogy` слова MariaDB нет (grep по `src/` и `inc/`, README и тестов в копии нет). Trilogy знает три плагина: `mysql_native_password`, `caching_sha2_password`, `mysql_clear_password` (`src/client.c:326–328`).
+- **openssl.** `/usr/bin/openssl`, OpenSSL 3.0.2 (15 Mar 2022). Этого достаточно, чтобы сделать тестовый центр сертификации и сертификат сервера. Сертификат можно выпустить без root в своей папке.
+- **Что хотят клиенты.**
+  - MySQL (`clients.c:146–147`): при непустом CA режим `TRILOGY_SSL_VERIFY_IDENTITY`, файл задаётся `ssl-ca`. В `src/socket.c:659` без имени узла режим отклоняется. Проверка имени узла идёт через `openssl_hostname_validation`.
+  - PostgreSQL (`remote.c:57–79`): по умолчанию `sslmode=verify-full`, CA из `sslrootcert`. Имя узла в адресе должно совпадать с именем в сертификате (SAN); при `sslmode=disable` TLS не требуется.
+  - MongoDB (`remote.c:107`): `tlsAllowInvalidHostnames` по умолчанию false, то есть имя узла проверяется; CA — через `tlsCAFile`.
+  - Итог для тестового сертификата: имя `localhost` или `127.0.0.1` в SAN, CA-файл, переданный через `ssl-ca` или `sslrootcert`.
+- **Минимальный сервер для SCRAM в libmongoc 2.5.9.** В `mongoc-cluster.c:1840–1859` выбор SCRAM-SHA-256 идёт по списку `saslSupportedMechs`, который отдаёт сам сервер. Версия сервера в коде не названа; минимальный wire version — 4.2 (`mongoc-client-private.h:94`). Какой версии сервера соответствует список с SCRAM-SHA-256, из кода не видно: по истории MongoDB это 4.0, но проверено не здесь.
+
+## 6. Что неизвестно после чтения
+
+- Какой метод входа у системного PostgreSQL (`pg_hba.conf` нам не читается).
+- Совместима ли Trilogy с MariaDB (не проверено; в исходниках нет упоминания).
+- Есть ли в WSL готовый ключ и сертификат (не проверено; openssl есть).
+- Точная минимальная версия MongoDB для SCRAM-SHA-256 (см. выше).
 - MongoDB на WSL не ставится без разрешения автора (нет пакета в архиве Ubuntu 22.04).

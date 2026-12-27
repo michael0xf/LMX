@@ -59,3 +59,7 @@ So the caller is unchanged on both roads; only the input's description is wrong 
 - `sys.descriptor` of a system TYPE answers Array TYPE descriptions too (`[]int`, `[2][3]double`); the books' `s2177/06a,b` and `s2207/02a` run right. Refused under `import: @layout`; `sys.descriptor(int)` refused.
 - A program reads nothing of it: `length(d)` is 10, the fields have no names, `d\axes` ends the run. `ArrayRank\get` and its sisters (docs/core_catalog/types/array_descriptors) call a port no one provides. So (b) for Arrays is names for the description, or kernel methods behind those receivers.
 - The nine programs of finder's group 5 are the VALUE branch, `sys.descriptor(a)` (addresses of `parent`, `length`, `storage`): s2113/04a,b, s2207/01a,b, 02b, s2344/01a,b, 02a,b. Another form; neither fifth's nor (b).
+
+## (a) proved on neighbours (27 December, over 225 + the seven parts + lengthcell)
+
+`inputtype/apply.py`: an open Array input keeps its own declared description and takes the actual's count and elements (`Arrays\input_source_to_ref_lmx\taken`, one copy as before); a count the written axes do not admit is the failure `interpreter`. Generations 2 = 3. Rows of 258 neighbours (names and programs with array, length, resize, input, slice): 257 PASS, the four new ones included (translated and interpreted). The one red, `f04_k2_s2207_01a` (exit 11 where the table says refusal 15), is red the same way on released 225 without any part. The count by the whole table is made on 226's kernel before the share of (a) into 228.

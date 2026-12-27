@@ -27,7 +27,7 @@ if ! sh "$PREP" "$CK/lmx-dev/kernel-3" "$W/sources" "$FILE" "$ENTRY" > "$W/prep.
   printf 'PREP\t%s\t-\t-\t-\n' "$(head -n 1 "$W/prep.out" | tr '\t' ' ')"
   exit 0
 fi
-( cd "$W" && ulimit -v $((1212 * 1024)) && exec nice -n 19 timeout 1500 "$TOOL" "$W/sources/recipe.lm2" "$W/sources" "$W/sources/program.lm2" "$W/product" ) > "$W/tool.out" 2> "$W/tool.err"
+( cd "$W" && ulimit -v ${HUNT_ULIMIT_KB:-$((1212 * 1024))} && exec nice -n 19 timeout 1500 "$TOOL" "$W/sources/recipe.lm2" "$W/sources" "$W/sources/program.lm2" "$W/product" ) > "$W/tool.out" 2> "$W/tool.err"
 told=$?
 if [ "$told" != 0 ]; then
   printf 'refused:%s\t%s\t-\t-\t-\n' "$told" "$(cat "$W/tool.out" "$W/tool.err" | grep -v '^[[:space:]]*$' | sed 's/\t/ /g' | paste -sd'|' - | cut -c1-2000)"
@@ -39,4 +39,6 @@ if ! ( ulimit -v $((1212 * 1024)) && exec nice -n 19 timeout 300 "$TCC" -B"$TL" 
 fi
 ( cd "$W" && ulimit -v $((1212 * 1024)) && exec env LMX_KERNEL_TEST_ROOT="$CK" LMX_KERNEL_TEST_MODULES="$MODS" LMX_KERNEL_TEST_CASE=cell nice -n 19 timeout 300 "$W/product/lmx" ) > "$W/run.out" 2> "$W/run.err"
 ran=$?
-printf 'ok\t-\tbuilt\t%s\t%s\n' "$ran" "$(sha256sum "$W/run.out" | cut -c1-16)"
+# outbad: the bytes of the program's output that are not printable ASCII, tab or newline (memory read as text: e.g. unreadable form names)
+bad=$(LC_ALL=C tr -d '\11\12\40-\176' < "$W/run.out" | wc -c)
+printf 'ok\t-\tbuilt\t%s\t%s\t%s\n' "$ran" "$(sha256sum "$W/run.out" | cut -c1-16)" "$bad"

@@ -8,7 +8,7 @@ set -u
 NAME=${1:?tool name: t226f, coll or m7}
 OUTNAME=${2:-$NAME}
 H=/tmp/k3-haiku-hunt
-CK=$H/root226
+CK=${HUNT_CK:-$H/root226}
 TABLE=${HUNT_TABLE:-$CK/tools/lmx_dev/acceptance_cases.tsv}
 HERE=$(cd "$(dirname "$0")" && pwd)
 export LMX_TOOL_PATH=$H/$NAME/lmx
@@ -17,7 +17,7 @@ export LMX_TOOL_PATH=$H/$NAME/lmx
 OUT=$H/out/$OUTNAME
 mkdir -p "$OUT/rows" || exit 2
 TSV=$OUT/rows.tsv
-printf 'case\tfile\tentry\texpected\tkind\ttranslate\twords\tbuild\trun\toutsha\n' > "$TSV"
+printf 'case\tfile\tentry\texpected\tkind\ttranslate\twords\tbuild\trun\toutsha\toutbad\n' > "$TSV"
 grep -v '^#' "$TABLE" | while IFS="$(printf '\t')" read -r case file entry expected note; do
   [ -n "$case" ] || continue
   exp=$(printf '%s' "$expected" | cut -d' ' -f1)

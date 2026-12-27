@@ -6,7 +6,7 @@ set -u
 TOOL=${1:?tool name: t226f, coll or m7}
 CASE=${2:?case name}
 H=/tmp/k3-haiku-hunt
-CK=$H/root226
+CK=${HUNT_CK:-$H/root226}
 HERE=$(cd "$(dirname "$0")" && pwd)
 line=$(grep -v '^#' "$CK/tools/lmx_dev/acceptance_cases.tsv" | awk -F'\t' -v c="$CASE" '$1 == c')
 [ -n "$line" ] || { echo "no case $CASE"; exit 3; }

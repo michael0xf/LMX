@@ -1,0 +1,82 @@
+
+# THE FIVE QUERIES OF AN ARRAY (LMX_semantics :2253; ARRAY_STORAGE «Array common descriptors»; fable_pc, 27 December, D): `ArrayActualType\get`, `ArrayRank\get`, `ArrayAxis\get`,
+# `ArrayExtent\get`, `ArrayDenseStride\get`, reading the record of the TYPE by the kernel's model `KernelTypeFields`: no port, and no field name is public. The source is the address
+# of a live Array value (`@a`, or a pointer to one). A source that is no Array, an axis it does not have and an extent that the description and the length do not fix are each the
+# declared failure `ArrayQueryError`, never a zero. The two helpers decide; the queries raise.
+ArrayAxisConstraint:
+    known :int 0
+    extent :size_t 0U
+
+ArrayQueryError:
+    reason :@char
+
+ArrayActualType:
+    source :@
+    return: lmx
+    get:
+        throws: ArrayQueryError
+        held :lmx Arrays\query_source_to_ref_lmx\described(source)
+        if: held = 0
+            why :@char "the source is no Array"
+            throw: ArrayQueryError(why)
+        return: held
+
+ArrayRank:
+    source :@
+    return: size_t
+    get:
+        throws: ArrayQueryError
+        size_t: rank := 0U, size := 0U
+        if: Arrays\query_source_axis_to_int\written(source 0U @rank @size) = 3
+            why :@char "the source is no Array"
+            throw: ArrayQueryError(why)
+        return: rank
+
+ArrayAxis:
+    source :@
+    axis :size_t
+    return: @ArrayAxisConstraint
+    get:
+        throws: ArrayQueryError
+        size_t: rank := 0U, extent := 0U
+        code :int Arrays\query_source_axis_to_int\written(source axis @rank @extent)
+        if: code > 1
+            refused :@char "the source is no Array, or has no axis of that number"
+            throw: ArrayQueryError(refused)
+        # a new record of its own for every query: the caller may write into it
+        made :@ Arrays\query_known_extent_to_ref_lmx\made((cast: (int) (code = 0)) extent)
+        why :@char "no memory for the answer"
+        if: made = 0
+            throw: ArrayQueryError(why)
+        return: (cast: (@ArrayAxisConstraint) made)
+
+ArrayExtent:
+    source :@
+    axis :size_t
+    return: size_t
+    get:
+        throws: ArrayQueryError
+        size_t: rank := 0U, extent := 0U
+        code :int Arrays\query_source_axis_to_int\held(source axis @rank @extent)
+        if: code != 0
+            why :@char "the source is no Array, has no axis of that number, or neither its description nor its length fixes that extent"
+            throw: ArrayQueryError(why)
+        return: extent
+
+ArrayDenseStride:
+    source :@
+    axis :size_t
+    return: size_t
+    get:
+        throws: ArrayQueryError
+        size_t: rank := 0U, extent := 0U, stride := 1U, limit := (cast: (size_t) -1), i := axis + 1U
+        why :@char "the source is no Array, or has no axis of that number"
+        if: Arrays\query_source_axis_to_int\written(source axis @rank @extent) > 1
+            throw: ArrayQueryError(why)
+        why := "an extent after the axis is not fixed, or the stride does not fit size_t"
+        while: i < rank
+            if: Arrays\query_source_axis_to_int\held(source i @rank @extent) != 0 || (extent != 0U && stride > limit / extent)
+                throw: ArrayQueryError(why)
+            stride := stride * extent
+            i += 1U
+        return: stride

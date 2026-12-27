@@ -1,0 +1,80 @@
+        query_source_to_ref_lmx:
+            source :@
+            return: @KernelLmx
+            # the Array TYPE that the value at source carries; 0 where source is no Array value
+            described:
+                if: source = 0
+                    return: 0
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                type :@KernelLmx Records\value\type_of((cast: (@byte) source))
+                if: type = 0 || arena = 0
+                    return: 0
+                if: ((cast: (@KernelTypeFields) type\storage))\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                return: type
+        ---
+        query_source_axis_to_int:
+            source :@
+            axis :size_t
+            @size_t: rank extent
+            return: int
+            # rank: the number of the axes. extent: the size the description writes for the axis, 0 where it writes none.
+            # 0 written; 1 unwritten; 2 no axis of that number; 3 source is no Array
+            written:
+                rank@ := 0U
+                extent@ := 0U
+                type :@KernelLmx Arrays\query_source_to_ref_lmx\described(source)
+                if: type = 0
+                    return: 3
+                shape :@KernelLmx (cast: (@KernelLmx) (((cast: (@KernelTypeFields) type\storage))\axes)@)
+                rank@ := length(shape)
+                if: axis >= length(shape)
+                    return: 2
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                cell :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape axis))
+                if: cell = 0 || Records\value\type_of(cell) != Types\arena_to_ref_lmx\size(arena)
+                    return: 1
+                extent@ := (cast: (@size_t) cell)@
+                return: 0
+            # the extent that the value HAS at the axis: the written one, or, with that axis alone unwritten, the length by the product of the others (:2093)
+            # 0 told; 2 no axis of that number; 3 source is no Array; 4 the description and the length do not fix it
+            held:
+                size_t: axes := 0U, size := 0U, other := 0U, unused := 0U, known := 1U
+                code :int Arrays\query_source_axis_to_int\written(source axis @axes @size)
+                rank@ := axes
+                if: code != 1
+                    extent@ := size
+                    return: code
+                i :size_t 0U
+                while: i < axes
+                    if: i != axis
+                        if: Arrays\query_source_axis_to_int\written(source i @unused @other) != 0
+                            return: 4
+                        known := known * other
+                    i += 1U
+                if: known = 0U || length((cast: (@KernelLmx) source)) % known != 0U
+                    return: 4
+                extent@ := length((cast: (@KernelLmx) source)) / known
+                return: 0
+        ---
+        query_known_extent_to_ref_lmx:
+            known :int
+            extent :size_t
+            return: @KernelLmx
+            # the answer of `ArrayAxis\get`: a new Structure of two records, of `int` and of `size_t`, made as it runs, so that a product needs no graph of the program for it
+            # (`merge` would need one, and `start: compact` refuses that); 0 without memory
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    return: 0
+                pair :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+                if: pair = 0
+                    return: 0
+                cells :@@ (cast: (@@) pair\storage)
+                number :int known
+                size :size_t extent
+                cells[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @number)
+                cells[1] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @size)
+                if: cells[0] = 0 || cells[1] = 0
+                    return: 0
+                return: pair

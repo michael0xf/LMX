@@ -1,0 +1,3 @@
+root_order_chain	../programs/root_order_chain.lm2	RootOrderChain\run	0	a statement of the root comes after the places it needs
+root_order_translate	root_order_translate.lm2	RootOrderTranslate\run	0	the order of need by sys.translate: a ring refused by words, a chain written
+root_order_interp	root_order_interp.lm2	RootOrderInterp\run	0	the same by the interpreter

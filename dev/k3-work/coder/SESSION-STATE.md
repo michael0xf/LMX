@@ -192,3 +192,6 @@ apply_ownwords.py (f8d304669, over join226 which holds rootowner): laid by opus 
 
 ## 27 December, 06:31
 7582647e7 (apply_rootneed.py) is in the tree of 226; opus runs the whole table once fifth's sys.indexof is in. t_root_slot goes out as a named loss (emitter `lm_k[`, sonnet, 227). Next, over the commit of 226 (opus sends it): the ring of two root lines (translate_own_initial); there, see whether `heads_statement` can carry the directive heads of the scan, so a new head is added once. Also left for 227: named argument through a path (`x\it(k := 1)`); sys.thread(@G\Taker) bare path (apply_threadpath.py, unfinished); the step after a call.
+
+## 27 December, 06:42
+The ring of root lines: apply_rootorder.py (over the join with rootneed; rows rootorder-rows.tsv): a root statement is written after the places it needs that stand below it, a ring is refused by words (translator, sys.translate, interpreter). Building (scratch rogen.sh).

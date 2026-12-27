@@ -1,0 +1,13 @@
+# the result is a copy: the source changed after the call does not change it: 1
+G:
+    a :@[]int
+    return: []int
+    give:
+        return: a@
+Probe:
+    return: int
+    run:
+        x :[]int (1 2 3)
+        r :[]int G\give(@x)
+        x[0] := 9
+        return: r[0]

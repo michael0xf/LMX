@@ -1,0 +1,14 @@
+# both qualifiers, the other order: the branch is retained by the book
+immutable:
+    independent:
+        Branch:
+            x :int 8
+Holder:
+    link :@ @Branch
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\link = @Branch))

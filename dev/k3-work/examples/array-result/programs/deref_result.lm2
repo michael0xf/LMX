@@ -1,0 +1,12 @@
+# the whole Array through a pointer as the result (`return: a@` for `[]int`): the elements and the length, 7
+G:
+    a :@[]int
+    return: []int
+    give:
+        return: a@
+Probe:
+    return: int
+    run:
+        x :[]int (1 2 3)
+        r :[]int G\give(@x)
+        return: r[0] + r[2] + (cast: (int) length(r))

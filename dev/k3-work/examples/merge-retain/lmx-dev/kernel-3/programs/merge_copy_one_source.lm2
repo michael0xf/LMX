@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# one source with no independent branch: as before
+Item:
+    v :int 3
+Holder:
+    link :@ @Item
+MERGE_COPY_ONE_SOURCE:
+    return: int
+    run:
+        m :@Holder (merge(@Holder ()))
+        m\link\v := 9
+        return: Item\v

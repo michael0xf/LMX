@@ -1,0 +1,5 @@
+# merge of a branch qualified `independent` and `immutable` (opus, 26 December; found by haiku)
+
+LMX_semantics 14.3.3: such a branch keeps its original reference. merge copied it on 224 and said nothing (books/s2560/01a, 01c: 0, the book 1); up to 223 both roads refused. `apply.py` over 224 (a705e6c4e): after the copy, a copied Structure under both qualifiers (above it, or an empty one beside it or beside a Structure above it, either order) refuses the merge by words, one source or several. One qualifier alone is copied, as before. Retaining the reference itself is owed (226). Rows: `ACCEPTANCE-ROWS.tsv`.
+
+Verified by probes over 224, both roads where the program runs: 01a, 01c and one source refused; 01b, 01d and one qualifier 0; plain merges as before. A program with `immutable` outermost (`immutable: independent: Branch`, or `immutable:` alone over the branch) is not translated at all: «sys.toLmx: a reference has a target that the text cannot name from its place» (Tool 13), so no row for the other order. The rows are the probe programs with a renamed root; they are not run as rows here.

@@ -135,6 +135,8 @@ MixSession:
                 c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "journal-init")
                 if: check.program\start(0 State\exe env) = 0 || check.child\finish(0) = 0
                     return: 0
+                if: c.cJSON_IsTrue(field\get(fixture "exclusive")) && check.refusal\silent(3 State\exe env 1) = 0
+                    return: 0
                 c.cJSON_DeleteItemFromObjectCaseSensitive(env "LMX_TREE_MODE")
             c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
             c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "root")
@@ -154,7 +156,9 @@ MixSession:
             deskRoles :@char string\get(fixture "deskRoles")
             if: deskRoles != 0 && link\mount(deskRoles) = 0
                 return: 0
-            return: owner\start()
+            if: owner\start() = 0
+                return: 0
+            return: c.cJSON_IsTrue(field\get(fixture "exclusive")) = 0 || check.refusal\silent(3 State\exe env 6)
     # Decode only the LMX string containing the JSON reply. A double
     # backslash is literal and must not hide the following digits.
     packet:

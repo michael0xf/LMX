@@ -39,6 +39,21 @@ LiveSmoke:
                 return: 9
             if: check.send\line(0 "") = 0 || LiveSmoke.expect\line(0 "") = 0 || check.child\finish(0) = 0
                 return: 10
+            i :int 0
+            while: i < 8
+                if: check.program\start(i "/bin/cat" env) = 0 || check.send\line(i "test") = 0
+                    return: 14
+                i += 1
+            if: check.program\start(8 "/bin/cat" env)
+                return: 15
+            while: i > 0
+                i -= 1
+                if: LiveSmoke.expect\line(i "test") = 0 || check.child\finish(i) = 0
+                    return: 16
+            if: check.refusal\silent(7 "/bin/false" env 1) = 0 || check.refusal\silent(7 "/bin/false" env 2)
+                return: 17
+            if: check.program\start(7 "/usr/bin/env" env) = 0 || ProcessLive.completion\wait(7 0 1)
+                return: 18
             # More than a normal pipe's capacity, below the argument size limit.
             body :[98305]char
             c.memset(@body[0] 'x' 98304U)

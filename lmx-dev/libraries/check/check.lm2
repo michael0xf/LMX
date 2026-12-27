@@ -265,6 +265,15 @@ child:
                 return: number
         c.fprintf(c.stderr "Child %d did not print a port in 1..65535.\n" slot)
         return: 0
+# A failed exec is different from the expected exit of the started program.
+refusal:
+    slot :int
+    exe :@char
+    env :@c.cJSON
+    code :int
+    return: int
+    silent:
+        return: code > 0 && ProcessLive.start\open(slot exe env) && ProcessLive.completion\wait(slot code 1)
 program:
     slot :int
     exe :@char

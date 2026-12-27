@@ -1,0 +1,44 @@
+# [0] restarts the owner and all clients. Every other row holds the actor,
+# request and complete expected response, including deliberately absent fields.
+SecureHistory:
+    script:
+        return: int
+        test:
+            line :[4096]char
+            index :int 0
+            while: c.fgets(@line[0] 4096 c.stdin) != 0
+                index += 1
+                row :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
+                if: c.cJSON_IsArray(row) = 0 || row\child = 0
+                    return: 0
+                actor :int row\child\valueint
+                ok :int 0
+                if: actor = 0 && c.cJSON_GetArraySize(row) = 1
+                    ok := SecureCluster.group\restart()
+                if: actor >= 1 && actor <= 6 && c.cJSON_GetArraySize(row) = 3
+                    got :@c.cJSON check.dialog\json(actor row\child\next 30000U)
+                    ok := check.answer\same("history" index row\child\next\next got)
+                    c.cJSON_Delete(got)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Failed history line %d for participant %d\n" index actor)
+                    return: 0
+            if: index != 44 || c.ferror(c.stdin)
+                return: 0
+            # Exit 1 means no occurrence. I/O errors or a match both fail.
+            args :@c.cJSON c.cJSON_Parse("[\"grep\",\"-aFq\",\"-e\",\"version one\",\"-e\",\"version two\",\"document/vault.log\"]")
+            result :@char check.command\run(args 0 10000U 1)
+            c.cJSON_Delete(args)
+            if: result = 0
+                return: 0
+            c.free(result)
+            return: 1
+    start:
+        return: int
+        run:
+            ok :int SecureCluster.group\create() && script\test()
+            check.children\stop()
+            if: ok = 0
+                return: 1
+            c.puts("PASS history, author, writer without read access, cursor, restart and revoked receipts")
+            return: 0

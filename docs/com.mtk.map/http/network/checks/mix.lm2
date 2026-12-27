@@ -154,6 +154,42 @@ MixTest:
                     return: 1
             c.fprintf(c.stderr "Expected only %s in the journal.\n" path)
             return: 0
+    # Use only this fixture's two journal files. A committed prefix must
+    # survive recovery exactly. Losing a committed byte must prevent startup.
+    tail:
+        active :@char
+        marker :@char
+        return: int
+        test:
+            if: active = 0 || check.child\kill(0) = 0 || journal\verify(active) = 0
+                return: 0
+            path :@char "data/vault.log"
+            if: c.strcmp(active "alt") = 0
+                path := "data/vault.alt"
+            file :@c.FILE c.fopen(path "rb")
+            if: file = 0
+                return: 0
+            ok :int 0
+            if: c.fseek(file 0 c.SEEK_END) = 0
+                n :int64_t (cast: (int64_t) c.ftell(file))
+                if: n > 1 && n <= 16777216 && c.fseek(file 0 c.SEEK_SET) = 0
+                    size :size_t (cast: (size_t) n)
+                    bytes :@char (cast: (@char) c.malloc(size))
+                    if: bytes != 0 && c.fread(bytes 1U size file) = size
+                        if: marker = 0
+                            ok := c.truncate(path n - 1) = 0 && check.refusal\silent(3 MixSession\State\exe (cast: (@c.cJSON) MixSession\State\owner) 6) && check.file\same(path bytes size - 1U)
+                        else:
+                            width :size_t c.strlen(marker)
+                            offset :size_t 0U
+                            while: offset + width <= size && c.memcmp(bytes + offset marker width) != 0
+                                offset += 1U
+                            if: offset + width > size && check.file\write("keys/vault.next" "partial marker" 14U)
+                                out :@c.FILE c.fopen(path "ab")
+                                if: out != 0
+                                    added :size_t c.fwrite("uncommitted tail" 1U 16U out)
+                                    ok := c.fclose(out) = 0 && added = 16U && MixSession.owner\start() && c.access("keys/vault.next" c.F_OK) != 0 && check.file\same(path bytes size)
+                    c.free(bytes)
+            return: c.fclose(file) = 0 && ok
     # The caller has stopped its owner. Only that case's generated archive
     # is present under data/. Verify the marker is absent before changing it.
     archive:
@@ -267,8 +303,14 @@ MixTest:
                     if: c.access("data/vault.alt" c.F_OK) != 0
                         c.perror("Missing alternate checkpoint after stopping the owner")
                         return: 0
-                if: MixSession.owner\start() = 0
-                    return: 0
+                torn :@char MixSession.string\get(info "torn")
+                if: torn != 0
+                    if: tail\test(active torn) = 0
+                        c.fprintf(c.stderr "Failed to discard the uncommitted journal suffix.\n")
+                        return: 0
+                else:
+                    if: MixSession.owner\start() = 0
+                        return: 0
             if: journal\verify(active) = 0
                 return: 0
             label :[48]char
@@ -392,6 +434,11 @@ MixTest:
                 c.cJSON_Delete(reply)
                 if: good = 0
                     c.fprintf(c.stderr "First mismatch for %s at %s (%s).\n" actor op id)
+                truncate :@char MixSession.string\get(info "truncate")
+                if: good && truncate != 0
+                    if: tail\test(truncate 0) = 0
+                        c.fprintf(c.stderr "Truncated committed journal was not refused intact.\n")
+                        return: 0
                 return: good
             return: 0
     # Execute all steps for a given cursor before advancing to the next one.

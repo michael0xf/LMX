@@ -1,0 +1,13 @@
+# s2499/02a: a copy shares the records of its source, a write into the source is seen by the path of the copy
+Original:
+    x :int 5
+    y :int 8
+
+Copied:
+    copy(@Original)
+Probe:
+    return: int
+    run:
+        Original\x := 7
+        return: Copied\x
+end: Probe

@@ -1,0 +1,12 @@
+# a store by the path of a copy goes into the shared record
+Original:
+    x :int 5
+    y :int 8
+Copied:
+    copy(@Original)
+Cps:
+    return: int
+    run:
+        Copied\y := 3
+        return: Original\y * 10 + Copied\y
+end: Cps

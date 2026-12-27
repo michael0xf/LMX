@@ -740,12 +740,8 @@ edit('walk.lm2',[(r"""                    return: "Names\\structure_bytes_count_
 edit('interpreter.lm2',[(r"""                if: kind = 0 && more = 0U && Records\value\type_of(record) = Types\arena_to_ref_lmx\lmx_pointer(arena)
 """,r"""                if: kind = 0 && more = 0U && (Records\value\type_of(record) = Types\arena_to_ref_lmx\lmx_pointer(arena) || Interpreter\state_type_to_int_entry\aimed(state Records\value\type_of(record)) != 0)
 """),
-(r"""                    if: whole = 0
-                        return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
-                    return: Interpreter\state_whole_to_int\slot(state whole)
-""",r"""                    if: whole = 0
-                        return: Interpreter\state_rule_to_int\refuse(state "a dereference of a null pointer")
-                    # a pointer may hold the address of what is no Structure of the arena: its header is not read
+(r"""                    return: Interpreter\state_whole_to_int\slot(state whole)
+""",r"""                    # a pointer may hold the address of what is no Structure of the arena: its header is not read
                     if: Records\value\type_of(record) != Types\arena_to_ref_lmx\lmx_pointer(arena) && Arena\arena_address\held_value(arena (cast: (@byte) whole)) = 0
                         return: Interpreter\state_rule_to_int\refuse(state "a pointer to what the interpreter holds no record of")
                     return: Interpreter\state_whole_to_int\slot(state whole)

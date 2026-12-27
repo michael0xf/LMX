@@ -1,0 +1,14 @@
+# s2542/01b: a field that only the first source has
+Original:
+    x :int 5
+    y :int 8
+
+Replacement:
+    y :int 9
+Combined:
+    merge(@Original @Replacement)
+Probe:
+    return: int
+    run:
+        return: Combined\x
+end: Probe

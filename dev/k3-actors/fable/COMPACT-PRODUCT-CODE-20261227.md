@@ -175,3 +175,27 @@ the compact mode; the interpreter answers for a node without a row. Judge: the w
 and his estimate (2–5 times for a small method) becomes a measure.
 
 His order, the incoming call first and the turn after it, is taken.
+
+## Step 2, corrected by mac (27 December, later; his page 8e8e8c966; D, mine; I read `interpreter.lm2:10403-10417`)
+
+**A letter is run by machine code already where the method has a row.** `exchange.lm2:961` enters the
+interpreter, and the interpreter, entering a method, asks its row first and calls the thunk
+(`Interpreter\state_group_method_from_count_to_int\by_row`, for letters too). Its own comment: «A row that takes
+hidden places or declares a failure (takes 2 and 4) is not called, and one that takes the graph (1) only where the
+graph is the running Thread's own». So two sentences of the section above are withdrawn:
+- «the same road in every native Thread … his estimate becomes a measure»: there is no speed to gain for a method
+  that has a plain row; mac withdrew the estimate. **The gain of step 2 is the size of the product and the price
+  of entering the interpreter for each letter**, nothing else.
+- the incoming call of point 2 is that same `by_row` with no interpreter around it: the check of the actuals as
+  for an ordinary call, then the thunk.
+**What to count before step 2** is therefore not the letters that go to a method of the program, but those that
+go to a row that takes hidden places (2) or declares a failure (4): those the interpreter runs itself today, and
+without it each needs a native way or words.
+- A method that declares a failure is common, so (4) cannot be left to words. The incoming call carries a declared
+  failure back by the thunk's own channel of failures, to the sender's `catch:` (15.11.2: «Declared throw | The
+  associated ordinary catch receives its name and payload»).
+- Hidden places (2): as ruled above, the general entry where one exists, words where not, by the count.
+**Condition 1, answered on 226 (his run):** `p :@ @(X\make)` with no call prints `X\make`; `p :@ @Worker` prints
+nothing; statements written directly in a Structure, a Thread's own turn, are compiled on neither 225 nor 226. So
+the translator's part of step 2 is exactly this: `@Worker`, where `Worker` has CODE of its own, is a mention by an
+address like `@(X\make)`, and that CODE is printed as a function with a row.

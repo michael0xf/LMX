@@ -194,3 +194,34 @@ Editor:
             if: State\window && check.terminal\failed() = 0 && CheckSdl.event\send("F10") = 0
                 PseudoTerminal.failure\report("SDL did not quit" person\name(index))
             return: check.terminal\close() = 0
+    # A model can poll both editors on every turn without blocking one
+    # behind the other. Compare the header and all visible lines together.
+    model:
+        index :int
+        revision :int
+        readonly :int
+        dirty :int
+        text :@char
+        proposed :int
+        blocked :int
+        return: int
+        matches:
+            if: Editor.actor\select(index) = 0 || PseudoTerminal.read\poll(10) < 0
+                return: 0
+            body :@char Editor.view\frame()
+            if: body = 0
+                return: 0
+            proposal :[8]char
+            c.snprintf(@proposal[0] 8U "\"%d\"" proposed)
+            roles :[]@char ["Role edit" "Role read"]
+            rev :[32]char
+            c.snprintf(@rev[0] 32U "Rev %d " revision)
+            start :@char c.strchr(body 10)
+            ok :int start != 0 && c.strncmp((start + 1) text c.strlen(text)) = 0 && c.strstr(body "Waiting for owner") = 0 && c.strstr(body "Offline") = 0
+            ok := ok && (c.strstr(body "Proposal agent") != 0) = (proposed != 0) && (proposed = 0 || c.strstr(body @proposal[0]) != 0)
+            ok := ok && (blocked = 0 || dirty = 0 || c.strstr(body "Cannot edit") != 0)
+            if: start != 0
+                start[0] := 0
+            ok := ok && c.strstr(body @rev[0]) != 0 && c.strstr(body roles[readonly]) != 0 && (c.strchr(body 42) != 0) = dirty
+            c.free(body)
+            return: ok

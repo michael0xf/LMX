@@ -21,11 +21,12 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 trap 'exit 1' INT TERM HUP
 sh "$lib/check/pty/build.sh" "$tool" "$out/driver" 'LiveChecks.start\run()' \
-    "$lib/check/pty/terminal_set.lm2" "$lib/check/pty/sdl.lm2" \
+    "$lib/check/choices.lm2" "$lib/check/pty/terminal_set.lm2" "$lib/check/pty/sdl.lm2" \
     "$lib/process/live/live.lm2" "$lib/door/json/values.lm2" \
     "$lib/check/pty/loopback.lm2" docs/com.mtk.map/http/network/checks/relay.lm2 \
     docs/com.mtk.map/http/network/checks/mix_session.lm2 "$here/panels.lm2" "$here/live/"*.lm2
 export CHECK_EXE="$tree" CHECK_CLIENT="$client" CHECK_COMMANDER="$commander"
+export CHECK_ROUNDS=${CHECK_ROUNDS:-12} CHECK_SEED=${CHECK_SEED:-221}
 [ "$#" -gt 0 ] || set -- live
 i=0
 for name in "$@"; do

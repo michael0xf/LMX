@@ -1,0 +1,12 @@
+{"steps":11,"roles":"alice=edit,bob=edit,agent=suggest"}
+["root",{"op":"create","profile":"lmx","text":"a :int 1\nb :int 2\nc :int 3","pageBytes":12},{"ok":true}]
+["alice",null,"start.txt"]
+["alice","Alt+N","0   [document]"]
+["alice","F4","Edit Mix 0"]
+["bob",null,"start.txt"]
+["bob","Alt+N","0   [document]"]
+["bob","F4","Edit Mix 0"]
+["random","@run"]
+["client","@finish"]
+["alice","Escape","F4 Edit document"]
+["bob","Escape","F4 Edit document"]

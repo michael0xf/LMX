@@ -143,7 +143,7 @@ T="$B/tree/product/lmx"
 sh "$N/checks/run.sh" "$TOOL" "$(mktemp -d)/check" "$T" || exit 1
 python3 -B "$N/check_collaboration_random.py" "$T" --steps 360 --seed 751 --replay
 sh "$C/tests/live.sh" "$TOOL" "$B/commander/lmx_commander" "$T" live
-python3 -B "$C/tests/live_random.py" "$B/commander/lmx_commander" "$T" --seed 221 --rounds 12
+CHECK_SEED=221 CHECK_ROUNDS=12 sh "$C/tests/live.sh" "$TOOL" "$B/commander/lmx_commander" "$T" random
 ```
 
 [Модель](check_collaboration_random.py) независимо меняет три именованных
@@ -153,7 +153,7 @@ python3 -B "$C/tests/live_random.py" "$B/commander/lmx_commander" "$T" --seed 22
 [Два терминала](../../lmx_commander/native/tests/live/live.jsonl) и
 [окна SDL3](../../lmx_commander/native/gui/README.md) проверяют клавиши,
 подписи и содержимое экрана.
-[Случайный прогон в терминалах](../../lmx_commander/native/tests/live_random.py)
+[Случайный прогон в терминалах](../../lmx_commander/native/tests/live/random.jsonl)
 сравнивает оба экрана с текстом владельца после каждого действия.
 
 ### Перезапуск во время работы

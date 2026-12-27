@@ -89,6 +89,8 @@ LiveChecks:
             absent :@c.cJSON c.cJSON_GetArrayItem(data 3)
             if: actor = 0 || keys = 0
                 return: 0
+            if: c.strcmp(actor "random") = 0
+                return: LiveRandom.start\run()
             if: c.strcmp(actor "relay") = 0
                 if: c.cJSON_IsString(keys) = 0 || MixRelay.order\send(keys\valuestring) = 0
                     return: 0
@@ -171,3 +173,12 @@ LiveChecks:
             if: rc = 0
                 c.printf("PASS live Commander %s\n" c.getenv("CHECK_CASE"))
             return: rc
+    request:
+        line :@char
+        number :int
+        return: int
+        send:
+            data :@c.cJSON c.cJSON_Parse(line)
+            ok :int LiveChecks.row\run(data number)
+            c.cJSON_Delete(data)
+            return: ok

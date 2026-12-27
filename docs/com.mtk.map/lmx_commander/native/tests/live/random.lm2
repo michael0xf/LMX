@@ -1,0 +1,143 @@
+LiveRandom:
+    import: @layout
+    Model:
+        value :[3]int
+        revision :int 0
+        draft :int -1
+        readonly :int -1
+        proposed :int 0
+        blocked :int 0
+        row :int 0
+        digit :int 0
+        step :int 0
+    ---
+    panel:
+        index :int
+        return: int
+        matches:
+            digits :[]int [Model\value[0] Model\value[1] Model\value[2]]
+            dirty :int Model\draft = index
+            if: dirty
+                digits[Model\row] := Model\digit
+            text :[64]char
+            c.snprintf(@text[0] 64U "a :int %d\nb :int %d\nc :int %d\n" digits[0] digits[1] digits[2])
+            return: Editor.model\matches(index Model\revision (Model\readonly = index) dirty @text[0] Model\proposed Model\blocked)
+    state:
+        return: int
+        verify:
+            Model\step += 1
+            deadline :size_t Clock\size_t\now() + 30000U
+            while: 1
+                left :int panel\matches(0)
+                right :int panel\matches(1)
+                if: left && right
+                    break
+                if: Clock\deadline_now_to_int\passed(deadline Clock\size_t\now())
+                    c.fprintf(c.stderr "Divergence at step %d, revision %d, panels %d %d\n" Model\step Model\revision left right)
+                    return: 0
+            row :[256]char
+            c.snprintf(@row[0] 256U "[\"root\",{\"op\":\"snapshot\",\"path\":\"0\"},{\"ok\":true,\"revision\":%d,\"cells\":[\"a :int %d\",\"b :int %d\",\"c :int %d\"]}]" Model\revision Model\value[0] Model\value[1] Model\value[2])
+            return: LiveChecks.request\send(@row[0] (1000 + Model\step * 2))
+    role:
+        person :int
+        level :@char
+        return: int
+        set:
+            row :[256]char
+            c.snprintf(@row[0] 256U "[\"root\",{\"op\":\"setRole\",\"path\":\"0\",\"subject\":\"%s\",\"role\":\"%s\"},{\"ok\":true}]" Editor.person\name(person) level)
+            Model\readonly := -1
+            if: c.strcmp(level "read") = 0
+                Model\readonly := person
+            return: LiveChecks.request\send(@row[0] (1000 + Model\step * 2 + 1)) && state\verify()
+    patch:
+        op :@char
+        digit :int
+        denied :int
+        return: int
+        send:
+            row :[256]char
+            expected :[]@char ["{\"ok\":true}" "{\"ok\":false,\"error\":\"denied\"}"]
+            c.snprintf(@row[0] 256U "[\"client\",{\"op\":\"%s\",\"path\":\"0\",\"baseRevision\":%d,\"beginByte\":%d,\"endByte\":%d,\"text\":\"%d\"},%s]" op Model\revision (7 + Model\row * 9) (8 + Model\row * 9) digit expected[denied])
+            return: LiveChecks.request\send(@row[0] (1000 + Model\step * 2 + 1))
+    change:
+        person :int
+        keys :@char
+        digit :int
+        return: int
+        apply:
+            if: keys != 0
+                if: Editor.actor\select(person) = 0
+                    return: 0
+                PseudoTerminal.input\send(keys)
+            if: digit
+                Model\value[Model\row] := digit
+                Model\revision += 1
+            return: state\verify()
+    action:
+        kind :int
+        return: int
+        run:
+            person :int TestChoices.choice\below(2)
+            Model\row := TestChoices.choice\below(3)
+            old :int Model\value[Model\row]
+            digit :int 1 + TestChoices.choice\below(8)
+            if: digit >= old
+                digit += 1
+            Model\digit := digit
+            if: kind < 2
+                down :[]@char ["" "\033[B" "\033[B\033[B"]
+                keys :[64]char
+                c.snprintf(@keys[0] 64U "\033[A\033[A%s\033[F\177%d" down[Model\row] digit)
+                Model\draft := person
+                if: change\apply(person @keys[0] 0) = 0
+                    return: 0
+                if: kind = 1
+                    if: role\set(person "read") = 0
+                        return: 0
+                    Model\blocked := 1
+                    if: change\apply(person "\033OQ" 0) = 0
+                        return: 0
+                    Model\blocked := 0
+                    if: role\set(person "edit") = 0
+                        return: 0
+                Model\draft := -1
+                return: change\apply(person "\033OQ" digit) && (kind = 1 || (change\apply(person "\032" old) && change\apply(person "\031" digit)))
+            if: kind = 4
+                return: role\set(3 "edit") && patch\send("patch" digit 0) && change\apply(person 0 digit) && role\set(3 "none") && patch\send("patch" old 1) && state\verify() && role\set(3 "suggest")
+            Model\proposed := digit
+            if: patch\send("propose" digit 0) = 0 || state\verify() = 0
+                return: 0
+            Model\proposed := 0
+            if: kind = 2
+                return: change\apply(person "\033[18~" digit)
+            return: change\apply(person "\033[19~" 0)
+    start:
+        return: int
+        run:
+            rounds :int c.atoi(c.getenv("CHECK_ROUNDS"))
+            seed :int c.atoi(c.getenv("CHECK_SEED"))
+            if: rounds < 1 || rounds > 100000 || Editor\State\window
+                return: 0
+            TestChoices.seed\start((cast: (uint32_t) seed))
+            c.printf("seed=%d rounds=%d\n" seed rounds)
+            Model\value[0] := 1
+            Model\value[1] := 2
+            Model\value[2] := 3
+            cycle :int 0
+            while: cycle < rounds
+                choices :[]int [0 1 2 3 4]
+                i :int 5
+                while: i > 1
+                    index :int TestChoices.choice\below(i)
+                    i -= 1
+                    tmp :int choices[index]
+                    choices[index] := choices[i]
+                    choices[i] := tmp
+                i := 0
+                while: i < 5
+                    if: action\run(choices[i]) = 0
+                        return: 0
+                    i += 1
+                cycle += 1
+                c.printf("round %d, steps %d, revision %d\n" cycle Model\step Model\revision)
+            return: 1

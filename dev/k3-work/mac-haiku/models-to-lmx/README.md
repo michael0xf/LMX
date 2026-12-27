@@ -61,9 +61,9 @@ No row of `tools/lmx_dev/acceptance_cases.tsv` proves depth: the rows with `dept
 | f1_08c | `admit_depth([])` raises DepthError | `cases.json` empty_depth (`1 .()+ 2`) | refused | refused | PENDING by fable_pc | (c) |
 | f1_08d | `admit_depth([1, 2])` raises DepthError | `cases.json` multiple_depth_values (`1 .((1 2))+ 3`) | refused | refused | PENDING by fable_pc | (c) |
 | f1_09 | an obtain failure propagates; obtained once | `cases.json` dynamic_negative_depth; pending | refused | refused | PENDING by fable_pc | (c) |
-| f1_10 | unselected arm gives 42; no depth call | `examples/expression_slices/005`: the unselected arm is not evaluated; 42 is the conditional's rule | refused: "A field named as an operand is not written yet" in the other branch | words: "a conditional whose other branch has no TYPE that is told without evaluation" | **42** | (c): probe below |
+| f1_10 | unselected arm gives 42; no depth call | `examples/operator_depth/005_lazy_depth`: the unselected arm is not evaluated; 42 is the conditional's rule | refused: "A field named as an operand is not written yet" in the other branch | words: "a conditional whose other branch has no TYPE that is told without evaluation" | **42** | (c): probe below |
 | f1_11 | selected arm: its depth obtained once | examples 005 and 003; pending by fable_pc for the value 11 | refused | refused | PENDING by fable_pc | (c) |
-| f1_12 | `0 and rhs()` is 0, `1 or rhs()` is 1, no depth event | `examples/expression_slices/005`: conjunction 0 and disjunction 1, with no call | refused (not written, right operand) | **1** | 1 | (c) for the translator only |
+| f1_12 | `0 and rhs()` is 0, `1 or rhs()` is 1, no depth event | `examples/operator_depth/005_lazy_depth`: conjunction 0 and disjunction 1, with no call | refused (not written, right operand) | **1** | 1 | (c) for the translator only |
 
 **Probe for f1_10 (`f1p_10_written_branch`, both roads):** `chosen :int (1 ? 42 : (5 + 6))` gives **42** on both roads. So the refusal of
 f1_10 comes from the unwritten `.(...)+` in the other branch, not from the rule of the conditional. Nothing is to be written for it.
@@ -136,7 +136,7 @@ covering the compiled road for indexes.
 ## File 3: `docs/spec/tools/ternary_slices_reference.py` (host tests `docs/spec/validation/ternary_slices_reference_test.py`, 13 methods)
 
 Contract: `docs/spec/TERNARY_AND_SLICES.ru.md` and the examples `docs/spec/examples/expression_slices/001`–`010`.
-Programs: `f3-ternary-slices/programs/` (30 programs), expectations `EXPECTED.tsv`, the mapping `MANIFEST.tsv` (30 programs and 12 host-only
+Programs: `f3-ternary-slices/programs/` (32 programs), expectations `EXPECTED.tsv`, the mapping `MANIFEST.tsv` (32 programs and 12 host-only
 cases with reasons), `SKIP.txt` (the six programs that index, step or bound out of range: interpreter road only), generator `make_f3.py`.
 Results: `build/mac-haiku/models-to-lmx-f3-v2.tsv` (226, 27 December, after the method-type fix; the four programs of the catching callers, f3_03 and f3_04 with f3_03b and f3_04b, in `models-to-lmx-f3-catch.tsv`, 18:19) and `build/mac-haiku/slices-227-m.tsv`
 (227, three programs; see «227»). An Array result is shown as the checksum of its digits (`[6 5 4 ...]` is 654). The out-of-range checks of
@@ -158,7 +158,7 @@ the slice on the interpreter» is **no**.
 | f3_03 | `test_only_selected_arm_runs_once`; 003 `1 ? 42 : Unselected\fail()` in a root that catches nothing: refused by `LMX_semantics.en:1813` (a caller provides a `catch` or declares the failure outward) | refused: \"a failure of the method called is neither caught nor declared in the throws of the caller NotChosen\" | **42: silent, owed by the interpreter (229)** | no answer / WRONG (silent) | (c): the translator is right; the interpreter's 42 is the debt |
 | f3_03b | the same 003 with a method between the root and `run`: `go` calls `LazyConditional\run()` and then `catch: NotChosen` after the call; 42 on both roads | **42** | **42** | ok ×2 | matches |
 | f3_04 | 004 `` `?:`(0, Unselected\fail(), 42) `` in a root that catches nothing: refused by the same rule | refused: as f3_03 | refused: \"a call of what is not one method of the program\" | ok ×2 | matches (refusal) |
-| f3_04b | 004 with the caller that catches after the call | refused: \"The program has no method of this name. `?:`\" | refused: \"a call of what is not one method of the program\" | no answer ×2 | (c): the `?:` call form is not written |
+| f3_04b | 004 with the caller that catches after the call. The call of the conditional operator under its canonical name with three inputs, `?:`(0, a, b), is owed: as `+`(1, 2) in f4_12, the canonical names are not written on 226 | refused: "The program has no method of this name. `?:`" | refused: "a call of what is not one method of the program" | no answer ×2 | owed: canonical call not written (c) |
 | f3_05 | `test_overlap_assignment_no_resize_and_preflight`; 005: reversed `nums[::-1] := nums`, checksum 654 | refused: throws list | refused: index form (227 too) | no answer ×2 | (c): the slice write is not interpreted on 226 or 227 |
 | f3_06 | contract example 006: `(a b c) := (b c a)` gives (2 3 1); checksum 231 | **231** | **231** | ok ×2 | matches |
 | f3_07 | contract example 007: pointer neighbour `(p - 1)@` is 10 | **10** | **10** | ok ×2 | matches |
@@ -209,14 +209,14 @@ Results: `build/mac-haiku/models-to-lmx-f4-v1.tsv` (27 December, 16:4x, both roa
 | f4_09 | `test_single_argument_normalizes_with_source_identity`: `(1) + 2` is 3 | **3** | **3** | ok ×2 | matches (value; identity host-only) |
 | f4_10 | §4: `2 * 3 + 4 * 5` is 26 | **26** | **26** | ok ×2 | matches |
 | f4_11 | §4 (prefix): `-3 + 5` is 2 | **2** | **2** | ok ×2 | matches |
-| f4_12 | `test_direct_and_grouped_use_one_method_and_one_formal_order`; OPERATION_FORMS:5: `` `+`(1, 2) `` is 3 | refused: "The program has no method of this name. `+`" | refused: "a call of what is not one method of the program" | no answer ×2 | (c): the exact-name call of an operator is not written (as f2_06 for `++var`) |
+| f4_12 | `test_direct_and_grouped_use_one_method_and_one_formal_order`; OPERATION_FORMS:5: `+`(1, 2) is 3 | refused: "The program has no method of this name. `+`" | refused: "a call of what is not one method of the program" | no answer ×2 | owed: the canonical call of an operator is not written on 226 (as `++var` in f2_06) (c) |
 | f4_13 | `test_linear_ignores_precedence_and_association`; :93: `linear(1 + 2 * 3)` is 9 | **9** | **9** | ok ×2 | matches |
 | f4_14 | `test_assignment_refuses_a_left_group_without_a_place_before_any_store`: `(a 1) := (b a)` is refused | refused: "the left side of an assignment is a place" | refused: "a write to what is no place of an activation" | ok ×2 | matches (refusal) |
 | f4_15 | `test_lone_place_is_the_assignment_occurrence`: `(a) := 5` gives a = 5 | **5** | refused: "an assignment of this form is not interpreted yet" | ok / no answer | (c) on the interpreter |
 | f4_16 | `test_different_occurrences_keep_separate_effects`: two `get()` calls, each once; 2 calls → 22 | **22** | **22** | ok ×2 | matches |
 
 Summary for file 4: thirteen programs match on both roads (f4_01–f4_04, f4_06, f4_07, f4_09–f4_11, f4_13, f4_14 and f4_16, with the two refusals
-counted as matches); f4_05 is recorded (the contract leaves the method open); f4_12 is refused by both roads (class c); f4_15 is refused on
+counted as matches); f4_05 is recorded (the contract leaves the method open); f4_12 is owed (the canonical call, class c), refused by both roads; f4_15 is refused on
 the interpreter (class c). No silent divergence.
 
 The depth tests (`test_data_required_depth_checks_both_spellings_and_accepts_zero`, `test_depth_is_not_obtained_by_planning`,
@@ -250,7 +250,7 @@ claim is from the author's text; both are withdrawn. The depth expectations wait
 ## File 5: `docs/spec/tools/array_storage_reference.py` (48 host tests in `docs/spec/validation/array_storage_reference_test.py`)
 
 Contract: `docs/spec/ARRAY_STORAGE.ru.md` (sections 1–7; the compatibility table of 2.2, lines 327–340; the table of section 3, lines 489–500; section 4.3).
-Programs: `f5-array-storage/programs/` (10 programs), `EXPECTED.tsv`, `MANIFEST.tsv` (**all 48 host tests**: 13 with a program, 19 cited by the name of an acceptance row, 16 host-only with reasons), `SKIP.txt` (f5_06: interpreter only), generator `make_f5.py`. Results: `build/mac-haiku/models-to-lmx-f5-v1.tsv` (226, 27 December, 18:09).
+Programs: `f5-array-storage/programs/` (12 programs), `EXPECTED.tsv`, `MANIFEST.tsv` (**all 48 host tests**: 13 with a program, 19 cited by the name of an acceptance row, 16 host-only with reasons), `SKIP.txt` (f5_06: interpreter only), generator `make_f5.py`. Results: `build/mac-haiku/models-to-lmx-f5-v1.tsv` (226, 27 December, 18:09).
 
 | program | host test / contract (expected) | T: translator 226 | I: interpreter 226 | verdict T / I | class |
 |---|---|---|---|---|---|
@@ -260,13 +260,15 @@ Programs: `f5-array-storage/programs/` (10 programs), `EXPECTED.tsv`, `MANIFEST.
 | f5_04 | `test_written_shape_contradiction_before_value_effects`; :340: `[3][2]int` into `[2][3]int` is a refusal | refused: "the Array does not take that shape" | refused (words) | ok ×2 | matches (refusal) |
 | f5_05 | `test_both_unequal_row_forms…`, `test_partial_subarrays…`; :106 and 4.3: `[[1 2 3] [4 5]]` into `[2][3]int` is refused | refused (words) | refused (words) | ok ×2 | matches (refusal) |
 | f5_06 | `test_exact_author_unequal_three_three_four…`; 4.3: a typed 3 3 4 form is a diagnostic | not run (interpreter only: the extra element would be written past the row on the compiled road) | refused: "the Array does not take that shape" | not run / ok | matches (refusal), interpreter only |
-| f5_07 | `test_explicit_groups_cannot_exceed_multidimensional_rank`: `[]int [[1 2] [3 4]]` | **1 (silent)** | **1 (silent)** | record ×2 | recorded: the host test expects a refusal, but no line of ARRAY_STORAGE.ru.md states it (4.3 has no such rule); **open for opus** |
+| f5_07 | `test_explicit_groups_cannot_exceed_multidimensional_rank`: `v :[]int [[1 2] [3 4]]`; at rank one the anonymous Structures open into one stream in source order (ARRAY_STORAGE.en.md:679): v[0] is 1 | **1** | **1** | ok ×2 | matches the contract (the older Python test expected a refusal) |
+| f5_07a | the same case: the stream is 1 2 3 4, so `length(v)` is 4 | **4** | **4** | ok ×2 | matches the contract |
+| f5_07b | the same case: `v[2]` is 3 | **3** | **3** | ok ×2 | matches the contract |
 | f5_08 | `test_bad_flat_and_partial_coordinate_access`; section 3, first row: `arr[k]` is one linear index from 0 to length−1, also for rank > 1: `m[1]` is 2 | **2** | **2** | ok ×2 | matches (the expectation was corrected: a refusal was my error) |
 | f5_09 | `test_one_unknown_extent_is_derived_from_type_and_length`; section 1 and 4.3: `[][3]int` with two rows; m[1][2] = 6 | **6** | **6** | ok ×2 | matches |
 | f5_10 | `test_leaf_obtaining_is_once_in_source_context_and_order`: each leaf of a written list is obtained once, in order: 2 calls → 22 | **22** | **22** | ok ×2 | matches |
 
-Summary for file 5: eight programs match on both roads (the refusals counted as matches); f5_06 is refused by the interpreter only (the
-compiled road is not run); f5_07 is recorded, with both roads answering 1 silently, which is the open question above. The other 35 host tests:
+Summary for file 5: eleven programs match on both roads (the refusals counted as matches); f5_06 is refused by the interpreter only (the
+compiled road is not run); f5_07, f5_07a and f5_07b give 1, 4 and 3 on both roads, as ARRAY_STORAGE.en.md:679 says (the older Python test expected a refusal). The other 35 host tests:
 19 cited by acceptance rows (`array_computed`, `array_three_axes`, `array_pointer`, `array_links_copy`, `sys_array_fixed`, `sys_array_grow`,
 `array_literal`, `array_listed_structures`, and others, by name), 16 host-only (slot allocation, pointer and void-pointer admission, link types,
 Structure shapes, arena provenance, raw pointer storage: model objects).
@@ -278,18 +280,51 @@ Programs: `f6-array-expression/programs/` (5), `EXPECTED.tsv`, `MANIFEST.tsv` (*
 
 | program | host test / contract (expected) | T: translator 226 | I: interpreter 226 | verdict T / I | class |
 |---|---|---|---|---|---|
-| f6_01 | `test_plain_multiply_is_componentwise`; :46: componentwise `a * b` gives `[5 12; 21 32]`; c[0][1] = 12 | refused: "An operator applied to a whole Array is not written yet" | refused: "arithmetic on a pointer is not interpreted yet" | no answer ×2 | (c): the whole-array operator is not written |
-| f6_02 | `test_matrix_multiply_is_explicit`; 4.1 `[*]`: `[19 22; 43 50]`; c[0][0] = 19 | refused: "This operator sign in an expression is not written yet" | refused: "an operation of this sign is not interpreted yet" | no answer ×2 | (c): the matrix operator is not written |
+| f6_01 | `test_plain_multiply_is_componentwise`; :46: componentwise `a * b` gives `[5 12; 21 32]`; c[0][1] = 12 | refused: "An operator applied to a whole Array is not written yet" | refused: "arithmetic on a pointer is not interpreted yet" | no answer ×2 | owed, with depth: the whole-array operator is not written on 226 (c) |
+| f6_02 | `test_matrix_multiply_is_explicit`; 4.1 `[*]`: `[19 22; 43 50]`; c[0][0] = 19 | refused: "This operator sign in an expression is not written yet" | refused: "an operation of this sign is not interpreted yet" | no answer ×2 | owed, with depth: the matrix operator is not written on 226 (c) |
 | f6_03 | `test_depth_zero_is_maximum_and_positive_two_matches` (depth 0): pending by fable_pc | refused: "an Array declared from a value that is not written" | refused: not a number | record ×2 | PENDING by fable_pc |
 | f6_04 | `test_depth_one_rows_reach_base_dot` (depth 1): pending by fable_pc | as f6_03 | as f6_03 | record ×2 | PENDING by fable_pc |
 | f6_05 | `test_depth_exceeding_rank_is_diagnostic_not_clipped`: pending by fable_pc | as f6_03 | as f6_03 | record ×2 | PENDING by fable_pc |
 
-Summary for file 6: the two whole-array operators (componentwise and `[*]`) are refused by both roads in words: class (c), not written on 226; the
+Summary for file 6: the two whole-array operators (componentwise and `[*]`) are refused by both roads owed, with depth: both roads refuse them in words, not written on 226; the
 depth programs wait for fable_pc. No silent divergence.
 
 ## What is left
 
 - Files 3–6 are done on 226 (file 6 and the catching callers ran; file 5 ran). The 228 candidate is awaited from mac; when it arrives, the
   owed list and the slice check are run on it, as on 227.
-- The silent answer 42 of the interpreter for f3_03 (the root that catches nothing) is owed by the interpreter (229). f5_07 is open:
-  both roads answer 1 silently, and no line of the contract states the rule the host test asserts.
+- The silent answer 42 of the interpreter for f3_03 (the root that catches nothing) is owed by the interpreter (229). f5_07 is closed:
+  ARRAY_STORAGE.en.md:679 gives the stream 1 2 3 4 at rank one; both roads answer 1, 4 and 3 (f5_07, f5_07a, f5_07b).
+
+## Dispositions of every test (corrected, 27 December 2026)
+
+Opus asked for one table per model: the tests in all, the ones covered by an acceptance row (by name), by a program of mine, host-only (with the reason), and owed. The per-test rows are in [dispositions.tsv](dispositions.tsv): 189 rows, 185 distinct tests, the four tests shared by two models counted in both. The first pass of the workflow is kept unchanged in [dispositions-first-pass.tsv](dispositions-first-pass.tsv); [make_dispositions.py](make_dispositions.py) applies the corrections and writes the table.
+
+| Model | Tests in all | Acceptance row (name) | Program (ids) | Host only | Owed (of which partial) |
+|---|---:|---|---|---:|---:|
+| M1 | 12 | 0: - | 1: f1_02 | 0 | 11 (0) |
+| M2 | 31 | 0: - | 6: f2_01, f2_02, f2_03, f2_04, f2_07, f2_12 | 4 | 21 (2) |
+| M3 | 15 | 0: - | 0: - | 2 | 13 (1) |
+| M4 | 38 | 2: group_assign, refused_no_left | 4: f4_01, f4_03, f4_05, f4_09, f4_16 | 18 | 14 (3) |
+| M5 | 48 | 5: array_count_interpreter, array_pointer, array_three_axes, rule_s1990_01a | 2: f5_03, f5_10 | 3 | 38 (7) |
+| M6 | 45 | 0: - | 0: - | 3 | 42 (0) |
+
+**Rules applied.** An acceptance row counts only when every row cited for the test is judged "same". A program counts only when it gives the answer on both roads (a value or an expected refusal that both roads give). A test is host-only only when it cites no LMX rule. Everything else is owed, and partial coverage is owed and marked "partial" in the reason.
+
+**Corrections to the first pass (52 rows).** Five acceptance rows became programs (M2 69, 72, 75, 78 on f2_01–f2_04; M4 213 on f4_01 and f4_03). Six acceptance rows became owed, because the row is only partial (M4 88 and 221; M5 214, 355, 394, 405). Twelve programs became owed: refused in words on a road (M2 313 on f2_15; M4 431 on f4_14; M5 267, 421, 458 on f5_05) or partial (M2 97 and 167; M3 100; M4 76; M5 22, 32, 370). Twenty-nine host-only tests became owed, because the test cites an LMX rule (M2 220, 227, 238, 267; M4 165, 375, 423, 470; 21 in M5). The list is in `dispositions.tsv` (column `first_pass`). Thirteen owed tests are partial: M2 2, M3 1, M4 3, M5 7.
+
+**Open for the lead.**
+- f5_07, f5_07a and f5_07b give 1, 4 and 3 on both roads (ARRAY_STORAGE.en.md:679–680; the Russian text says the same at 681–682). They are cases of the rank-one clause, not Python tests.
+- The Python test 469 asserts a refusal at rank two (three group levels, axes (None, 2)). It stays host-only with that reason, and the LMX rank-two refusal is not written yet.
+- f3_04b (the canonical call `?:`(0, a, b)) is owed: the same class as `+`(1, 2) in f4_12, which the kernel does not write on 226. The canonical-name rule is in dev/k3-actors/fable/DEPTH-AND-RECEIVER-NAMES-20261227.md (section 2.2), not in a contract file.
+- `a * b` (componentwise, OPERATION_FORMS/ARRAY_EXPRESSIONS.ru.md:34–45) and `a [*] b` (matrix product, ARRAY_EXPRESSIONS.ru.md:162–182) are owed, with depth. Both f6_01 and f6_02 are refused in words on both roads.
+- The contract says a nil is supplied for an omitted side (OPERATION_FORMS.md:253), while the Python test checks ABSENT (operand_depth_reference_test.py:56). It is recorded in the reason of M1 53 and M2 267.
+- The contract has a conflict on the order of the slice bounds: TERNARY_AND_SLICES.ru.md:60 says start, stop and step are "not defined, as in C", but :196 says "start, then stop, then step".
+
+**Known gaps (not fixed in this pass).**
+- M1: f1_07 uses depth 0 where test line 58 asserts depth 2; f1_08b writes `1 .(1.5)+ 2` where test line 69 checks `admit_depth(1.0)`; f1_09 has no throw and no call counter, so the README claim "an obtain failure propagates; obtained once" is not shown by that program. The f1 MANIFEST has no row for test 60.
+- MANIFEST mappings to correct on the next regeneration: M5 f5_07, f5_07a and f5_07b are mapped to test 469 (the rank-two refusal); M6 f6_04 is mapped to test 37 (which needs `.(1)[*]`).
+- Contract examples without a Python test: f3_06, f3_07, f4_02, f4_06, f4_07, f4_10.
+- Citations: f4_02 cites EXPRESSION_ALGORITHM.md:125 for (1 + 2) * 3 = 9, but line 125 gives 10 * (2 + 3) = 50; f4_11 cites :130, a blank line. M2 cites docs/spec/LMX_semantics.en.md:885 and :2137; the text is in html/LMX_semantics.en.md.
+- The acceptance verdicts come from the rows' notes and the test names; no row was re-run for this table. The check's "same" for array_two_axes_index was wrong for M6 test 146 (the row checks adjacency, not the composite axis), so that test is owed now.
+- M3 test 85 is owed (its canonical-call part), though f3_03b (42) and f3_12 (172) agree on both roads.

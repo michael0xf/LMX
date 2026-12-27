@@ -5,7 +5,9 @@ f5_03	test_generic_type_identity_does_not_include_initializer_length; test_fixed
 f5_04	test_written_shape_contradiction_before_value_effects	ARRAY_STORAGE.ru.md:340: [3][2]int into [2][3]int is a refusal: the order and the axis limits differ	refusal	both roads
 f5_05	test_both_unequal_row_forms_diagnose_before_leaf_effects; test_partial_subarrays_reject_incompatible_local_counts	ARRAY_STORAGE.ru.md:106 and 4.3 (the rows of an initializer must agree; a short row is diagnosed before any leaf effect): refusal	refusal	both roads
 f5_06	test_exact_author_unequal_three_three_four_typed_form_is_diagnostic	ARRAY_STORAGE.ru.md 4.3: a typed 3 3 4 form of [3][3]int is a diagnostic: refusal (interpreter road only, SKIP.txt)	refusal	interpreter only
-f5_07	test_explicit_groups_cannot_exceed_multidimensional_rank	the host test expects a refusal (a group inside a rank-one Array is a second axis); no line of ARRAY_STORAGE.ru.md states it (section 4.3 has no such rule): recorded, open for opus	record	both roads
+f5_07	test_explicit_groups_cannot_exceed_multidimensional_rank	ARRAY_STORAGE.en.md:679: at rank one the anonymous Structures of an initializer open into one stream in source order (the older Python test expected a refusal): v[0] is 1	1	both roads
+f5_07a	test_explicit_groups_cannot_exceed_multidimensional_rank (length)	ARRAY_STORAGE.en.md:679: the stream is 1 2 3 4, so length(v) is 4	4	both roads
+f5_07b	test_explicit_groups_cannot_exceed_multidimensional_rank (element)	ARRAY_STORAGE.en.md:679: the stream is 1 2 3 4, so v[2] is 3	3	both roads
 f5_08	test_bad_flat_and_partial_coordinate_access	ARRAY_STORAGE.ru.md section 3, first row of the table: arr[k] is one linear index from 0 to length-1, also when rank>1; m[1] is the element 2	2	both roads
 f5_09	test_one_unknown_extent_is_derived_from_type_and_length	ARRAY_STORAGE.ru.md 1 and 4.3: [][3]int with two rows has the unknown extent 2 from the length; m[1][2] is 6	6	both roads
 f5_10	test_leaf_obtaining_is_once_in_source_context_and_order	the host test: each leaf of a written list is obtained once, in order: two calls of get() (each 1) give calls 2; 2 * 10 + 1 + 1 = 22	22	both roads
@@ -52,7 +54,7 @@ f5_10	test_leaf_obtaining_is_once_in_source_context_and_order	the host test: eac
 -	test_flat_multiline_data_has_no_structure_boundaries	host-only: multiline data (model)		disposition
 -	test_rank_three_complete_and_partial_structure_nesting	host-only: nested Structures of rank three (model)		disposition
 -	test_partial_subarrays_reject_incompatible_local_counts	program f5_05 (the same refusal)		disposition
--	test_explicit_groups_cannot_exceed_multidimensional_rank	program f5_07		disposition
+-	test_explicit_groups_cannot_exceed_multidimensional_rank	program f5_07, f5_07a, f5_07b: ARRAY_STORAGE.en.md:679 gives the stream 1 2 3 4; the older Python test expects a refusal, and the contract is newer		disposition
 -	test_explicit_link_value_copy_shares_existing_descriptor_and_parent	acceptance array_links_copy		disposition
 -	test_lmx_widens_to_raw_pointer_storage_without_replacing_slots	host-only: raw pointer storage (model slots)		disposition
 -	test_raw_pointer_array_does_not_assert_arena_provenance	host-only: arena provenance (model)		disposition

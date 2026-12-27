@@ -1,0 +1,8 @@
+# f5_07b; array_storage_reference_test.py: test_explicit_groups_cannot_exceed_multidimensional_rank (element)
+# contract: ARRAY_STORAGE.en.md:679: the stream is 1 2 3 4, so v[2] is 3
+F5_07B:
+    return: int
+    run:
+        v :[]int [[1 2] [3 4]]
+        return: v[2]
+end: F5_07B

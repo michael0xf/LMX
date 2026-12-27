@@ -1,5 +1,5 @@
 # f5_07; array_storage_reference_test.py: test_explicit_groups_cannot_exceed_multidimensional_rank
-# contract: the host test expects a refusal (a group inside a rank-one Array is a second axis); no line of ARRAY_STORAGE.ru.md states it (section 4.3 has no such rule): recorded, open for opus
+# contract: ARRAY_STORAGE.en.md:679: at rank one the anonymous Structures of an initializer open into one stream in source order (the older Python test expected a refusal): v[0] is 1
 F5_07:
     return: int
     run:

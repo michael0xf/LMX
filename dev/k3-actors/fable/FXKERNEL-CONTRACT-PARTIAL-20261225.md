@@ -26,7 +26,7 @@ another name; **N** — truly new, with one sentence of what it must do and what
 | `normalizeType` | L + K | A typed value: L (`type(value)`, measured). A written TYPE token to its canonical description: K, what the kernel's reader of a declaration's TYPE does (types.lm2, the canonical intern, :1926). |
 | `signatureData` | K to confirm, else N | Real DATA declarations from TypeRefs, a result and labels. Candidate: kernel/graph_put.lm2, the commands that put a cell with its name and TYPE into a Structure being made (the seed's builder). If it does not serve at run: the one new thing of the five — make a named declaration cell of a given TYPE with no value in a new Structure; returns that Structure. |
 | `frameSlot` | K (interpreted) | interpreter.lm2 :98 knows the place a slot declared in a frame. «Supplied or not» is the mask of inputs left out, which a call already carries. Partial's own path does not call it (Astra's trace); not in the pilot. |
-| `callable` | L over two works in hand | A new Structure with the DATA made above, the CODE read by `sys.fromLmx`, its state fields and parents (`sys.changeParent`, `merge`). It is an ordinary graph-only method: the interpreter runs it; a compiled call through a place reaches it by the kind test and the bridge of CALL-THROUGH-A-FIELD. Waits for fifth's copy/merge and mac-opus's field call; nothing else new. |
+| `callable` | L over two works in hand | A new Structure with the DATA made above, the CODE read by `sys.fromLmx`, its state fields and parents (`sys.changeParent`, `merge`). It is an ordinary graph-only method: the interpreter runs it. Compiled code that calls it is refused by words until `sys.compile(@S)` and `endturn` (mended 27 December: «the bridge of CALL-THROUGH-A-FIELD» was withdrawn on 26 December, compiled code does not call the interpreter). Waits for fifth's copy/merge and mac-opus's field call; nothing else new. |
 | `currentCall`, `prepare`, `enter`, `releaseCall`, `attempt` | K | The base form `call(code := @C, args := @A)` (:947-956) seen from inside. They are asked by the CODE the library generates, which is graph-only and runs in the interpreter, so the frame is the interpreter's (interpreter.lm2 :7297, «ONE ACTIVATION»). A call of a compiled method with a ready vector of actuals: `Calls\row_thunks_count_actuals_result_failure_graph\call`. |
 | `raise` | K, one small gap | The interpreter delivers a failure by its name; Astra's probe shows it does not yet take the name from a VALUE (`throw: name()` with `name :[]char`). That is the gap. |
 | `acceptsRequirement` | K | The admission (`Admission\arena_into_from_to_int\admitted`) as a pure observation; it is `satisfies`, which mac writes now. |
@@ -185,3 +185,74 @@ frame a named one. So nothing new is owed by the language: what tells a comment 
 and the book already says the lookup of a name by a slot's address is an ordinary kernel method reached by a graph
 path (semantics :2383). The open point is therefore NOT «a missing query»; it is only that no row shows a program
 asking the name of `S[i]` where `S[i]` is a comment. Read, not run.
+
+
+## The eighteen members against the language of today (27 December; asked by examples; D, mine; nothing run)
+
+examples' table: `dev/k3-work/examples/library-files/FXKERNEL.md` (ba5025ed1), four questions. Read: that table;
+`src/kernel_contracts.lmx` whole; the callers in `adapter_frames.lmx:186-228`, `generic_functions.lmx:150-178`,
+`generic_runtime.lmx:96-116`; the book 7.2.2, 7.7, 10.3, 15.2.4, 17.5; the rows of this page. The marks of 25
+December stand; this section answers which members are no kernel work at all.
+
+**1. An element of an Array whose element TYPE is known only at run (`arrayRead` 161 names, `arrayWrite` 82).**
+In the language already. The index is one operation over the Array's descriptor: «An L3 element pointer holds a
+reference to the array descriptor and an explicit index»; «Index brackets and an explicit call of the exact method
+`` `[]` `` share preparation and select the same operation». So the two bodies are LMX, in the bridge module:
+`source[index]`, `@source[index]`, `target[index] := value`, with two branches by `dense` from `arrayInfo` — an
+Array of `@` gives the stored address, a dense one a fresh record of the value, as the contract (:155) says. No
+kernel method stands under these two names.
+What the kernel owes is the form itself on the compiled road: an index through a place whose Array is known only at
+run is not written there. It is the family of plan item 37 (a step found at run: section 65 of WALK-NOTES gave the
+entry of a Structure; the element of an Array by its descriptor is the next slice), and by the author's word of 26
+December such a refusal is for speed, not a principle. On the interpreter's road it is to be run first: one program
+through `source :@` over `[]int`, `[]@` and a Structure.
+`normalizeType`: of a value, `type(x)`; of a description, the kernel's canonical intern (a TYPE is an address, so
+equal descriptions must give one address). K, as on 25 December.
+
+**2. A call with a list of actuals made at run, the failure caught (`attempt`, 137 names).** The form is in the
+BOOK and was missed: 7.2.2, `call(@A @C)`, by names `call(args := @A, code := @C)`: «args supplies only the
+material used to fill them. Named elements of that material are matched to the target's inputs in the ordinary
+way»; «A pointer variable already containing the address is supplied by its value». `attempt` is that form under
+`catch:`. It is NOT in the kernel: neither the interpreter nor the walk knows the word, and no acceptance program
+writes it (my grep). So nothing is missing from the language; the kernel owes the base form — the interpreter
+first; compiled, over the kernel's call with a ready vector
+(`Calls\row_thunks_count_actuals_result_failure_graph\call`).
+Not found by me in 10.3: a handler for failures whose names come as a list at run. `throw` by a name held in a
+value is the small gap of 25 December.
+
+**3. A new method from contract, labels, body and state (`callable`, 21 names).** No new form. 15.2.4: «A generated
+callable remains an ordinary owner → DATA → CODE structure with actual parent links and Message-owned state»; the
+body comes by `sys.fromLmx` (`FxBuild\make` does so, `generic_functions.lmx:174`), the parents by
+`sys.changeParent`, the copies by `copy` and `merge`; the declarations by `signatureData` (K, to confirm).
+It has no machine code: «A native implementation is installed by explicit compilation» (15.2.4, 17.5). So:
+- it runs in an interpreted Thread; compiled code that calls it is refused by words until `sys.compile(@S)` and
+  `endturn` ([decision](../../../docs/DECISIONS.md#native-code-does-not-call-the-interpreter));
+- the 21 names are judged on the interpreter's road; their refusal on the compiled road is the rule, not a defect
+  of the row;
+- a program that reaches `callable` needs a build that holds the interpreter or the translator: both published
+  builds do, the developer's `start: compact` product does not and refuses it by words.
+
+**4. The frame of a running call (`currentCall`, `frameSlot`, `prepare`, `enter`, `operandDepthContext`).** No form
+of the language gives these, and none should: they are views of the FRAME, and the kernel writes them (K), as
+bodies of the bridge over the interpreter's activation. They are legal only in generated CODE (the contract, :93),
+which is interpreted. With ready entries only, `prepare` and `enter` are the base form of point 2; what makes them
+more is the PLACE entry — a caller's input handed on unevaluated, so that «supplied or not» and a deferred
+reception survive an adapter (15.2.1). Not for compiled code now.
+`attemptAccepted` (1 name): section 7.7, «Passing a declaration for later execution», a form received unexecuted
+and run by its receiver; examples wrote those forms and says whether gate AE01 asks more.
+
+**Two members leave the library (D; his library, so he is told; neither changes a rule).**
+- `releaseCall` (2 calls). A prepared call is service state of the activation that prepared it, and the contract's
+  own rule releases such state «on its exits» (kernel-implementation, «Scoped service tables»). Nowhere else does a
+  program free a frame by hand. Whoever writes `prepare` confirms that the kernel can tie it to that exit; if not,
+  the line stays.
+- `renameFields` (2 calls, 1 name): it asks two names for cells that share one record, against «a name goes with
+  the record» (25 December). The library's line is brought to that ruling when its turn comes.
+
+**In LMX in the bridge, with no kernel method under the name:** `arrayRead`, `arrayWrite`, `acceptsRequirement`
+(`satisfies`), `attempt`, `callable`, `normalizeType` of a value, `attemptAccepted`.
+**By the kernel:** `signature` (its analysed part), `signatureData`, `fieldNames`, `raise` by a value,
+`arrayAdmit`, the intern of `normalizeType`, the descriptor's part of `arrayInfo`, and the frame group.
+
+**The order, by the names that wait:** the index through a reference to an Array known at run (161 and 82), the
+base form `call` with `catch:` (137), `signature` (139) and `satisfies` (88), then the callables.

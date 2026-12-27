@@ -26,6 +26,6 @@ case $(uname -s) in
 esac
 export CC
 sh lmx-dev/libraries/check/build.sh "$tool" "$work/driver" \
-    'Dependencies.start\run()' "$here/dependencies.lm2"
+    'Dependencies.start\run()' "$here/dependencies.lm2" "$here/c99.lm2"
 sh "$here/inputs.sh" "$tool.build" "$work" > "$work/jobs"
 C99_CC="$CC" C99_OBJECT="$work/package.o" "$work/driver/product/lmx" < "$work/jobs"

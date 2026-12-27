@@ -1,0 +1,103 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# ISO C99, chapter 7. Actual function names, not extensions of the CRT.
+# Spaces delimit a whole import name. The PE caller has checked its DLL.
+C99:
+    functions:
+        member :@char
+        return: int
+        has:
+            if: member[0] = 0 || c.strchr(member 32) != 0 || c.strlen(member) > 32U
+                return: 0
+            key :[35]char
+            c.snprintf(@key[0] 35U " %s " member)
+            # <complex.h>
+            if: c.strstr(" cabs cabsf cabsl cacos cacosf cacosh cacoshf cacoshl cacosl carg cargf cargl casin casinf casinh casinhf casinhl " @key[0]) != 0
+                return: 1
+            if: c.strstr(" casinl catan catanf catanh catanhf catanhl catanl ccos ccosf ccosh ccoshf ccoshl ccosl cexp cexpf cexpl cimag " @key[0]) != 0
+                return: 1
+            if: c.strstr(" cimagf cimagl clog clogf clogl conj conjf conjl cpow cpowf cpowl cproj cprojf cprojl creal crealf creall csin csinf " @key[0]) != 0
+                return: 1
+            if: c.strstr(" csinh csinhf csinhl csinl csqrt csqrtf csqrtl ctan ctanf ctanh ctanhf ctanhl ctanl " @key[0]) != 0
+                return: 1
+            # <ctype.h>
+            if: c.strstr(" isalnum isalpha isblank iscntrl isdigit isgraph islower isprint ispunct isspace isupper isxdigit tolower toupper " @key[0]) != 0
+                return: 1
+            # <fenv.h>
+            if: c.strstr(" feclearexcept fegetenv fegetexceptflag fegetround feholdexcept feraiseexcept fesetenv fesetexceptflag fesetround " @key[0]) != 0
+                return: 1
+            if: c.strstr(" fetestexcept feupdateenv " @key[0]) != 0
+                return: 1
+            # <inttypes.h>
+            if: c.strstr(" imaxabs imaxdiv strtoimax strtoumax wcstoimax wcstoumax " @key[0]) != 0
+                return: 1
+            # <locale.h>
+            if: c.strstr(" localeconv setlocale " @key[0]) != 0
+                return: 1
+            # <math.h>
+            if: c.strstr(" acos acosf acosh acoshf acoshl acosl asin asinf asinh asinhf asinhl asinl atan atan2 atan2f atan2l atanf atanh " @key[0]) != 0
+                return: 1
+            if: c.strstr(" atanhf atanhl atanl cbrt cbrtf cbrtl ceil ceilf ceill copysign copysignf copysignl cos cosf cosh coshf coshl cosl " @key[0]) != 0
+                return: 1
+            if: c.strstr(" erf erfc erfcf erfcl erff erfl exp exp2 exp2f exp2l expf expl expm1 expm1f expm1l fabs fabsf fabsl fdim fdimf fdiml " @key[0]) != 0
+                return: 1
+            if: c.strstr(" floor floorf floorl fma fmaf fmal fmax fmaxf fmaxl fmin fminf fminl fmod fmodf fmodl frexp frexpf frexpl hypot " @key[0]) != 0
+                return: 1
+            if: c.strstr(" hypotf hypotl ilogb ilogbf ilogbl ldexp ldexpf ldexpl lgamma lgammaf lgammal llrint llrintf llrintl llround " @key[0]) != 0
+                return: 1
+            if: c.strstr(" llroundf llroundl log log10 log10f log10l log1p log1pf log1pl log2 log2f log2l logb logbf logbl logf logl lrint " @key[0]) != 0
+                return: 1
+            if: c.strstr(" lrintf lrintl lround lroundf lroundl modf modff modfl nan nanf nanl nearbyint nearbyintf nearbyintl nextafter " @key[0]) != 0
+                return: 1
+            if: c.strstr(" nextafterf nextafterl nexttoward nexttowardf nexttowardl pow powf powl remainder remainderf remainderl remquo " @key[0]) != 0
+                return: 1
+            if: c.strstr(" remquof remquol rint rintf rintl round roundf roundl scalbln scalblnf scalblnl scalbn scalbnf scalbnl sin sinf sinh " @key[0]) != 0
+                return: 1
+            if: c.strstr(" sinhf sinhl sinl sqrt sqrtf sqrtl tan tanf tanh tanhf tanhl tanl tgamma tgammaf tgammal trunc truncf truncl " @key[0]) != 0
+                return: 1
+            # <setjmp.h>
+            if: c.strstr(" longjmp setjmp " @key[0]) != 0
+                return: 1
+            # <signal.h>
+            if: c.strstr(" raise signal " @key[0]) != 0
+                return: 1
+            # <stdio.h>
+            if: c.strstr(" clearerr fclose feof ferror fflush fgetc fgetpos fgets fopen fprintf fputc fputs fread freopen fscanf fseek fsetpos " @key[0]) != 0
+                return: 1
+            if: c.strstr(" ftell fwrite getc getchar gets perror printf putc putchar puts remove rename rewind scanf setbuf setvbuf snprintf " @key[0]) != 0
+                return: 1
+            if: c.strstr(" sprintf sscanf tmpfile tmpnam ungetc vfprintf vfscanf vprintf vscanf vsnprintf vsprintf vsscanf " @key[0]) != 0
+                return: 1
+            # <stdlib.h>
+            if: c.strstr(" _Exit abort abs atexit atof atoi atol atoll bsearch calloc div exit free getenv labs ldiv llabs lldiv malloc mblen " @key[0]) != 0
+                return: 1
+            if: c.strstr(" mbstowcs mbtowc qsort rand realloc srand strtod strtof strtol strtold strtoll strtoul strtoull system wcstombs " @key[0]) != 0
+                return: 1
+            if: c.strstr(" wctomb " @key[0]) != 0
+                return: 1
+            # <string.h>
+            if: c.strstr(" memchr memcmp memcpy memmove memset strcat strchr strcmp strcoll strcpy strcspn strerror strlen strncat strncmp " @key[0]) != 0
+                return: 1
+            if: c.strstr(" strncpy strpbrk strrchr strspn strstr strtok strxfrm " @key[0]) != 0
+                return: 1
+            # <time.h>
+            if: c.strstr(" asctime clock ctime difftime gmtime localtime mktime strftime time " @key[0]) != 0
+                return: 1
+            # <wchar.h>
+            if: c.strstr(" btowc fgetwc fgetws fputwc fputws fwide fwprintf fwscanf getwc getwchar mbrlen mbrtowc mbsinit mbsrtowcs putwc " @key[0]) != 0
+                return: 1
+            if: c.strstr(" putwchar swprintf swscanf ungetwc vfwprintf vfwscanf vswprintf vswscanf vwprintf vwscanf wcrtomb wcscat wcschr " @key[0]) != 0
+                return: 1
+            if: c.strstr(" wcscmp wcscoll wcscpy wcscspn wcsftime wcslen wcsncat wcsncmp wcsncpy wcspbrk wcsrchr wcsrtombs wcsspn wcsstr " @key[0]) != 0
+                return: 1
+            if: c.strstr(" wcstod wcstof wcstok wcstol wcstold wcstoll wcstoul wcstoull wcsxfrm wctob wmemchr wmemcmp wmemcpy wmemmove wmemset " @key[0]) != 0
+                return: 1
+            if: c.strstr(" wprintf wscanf " @key[0]) != 0
+                return: 1
+            # <wctype.h>
+            if: c.strstr(" iswalnum iswalpha iswblank iswcntrl iswctype iswdigit iswgraph iswlower iswprint iswpunct iswspace iswupper " @key[0]) != 0
+                return: 1
+            if: c.strstr(" iswxdigit towctrans towlower towupper wctrans wctype " @key[0]) != 0
+                return: 1
+            return: 0

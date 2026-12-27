@@ -135,7 +135,8 @@ Dependencies:
                         else:
                             member :[512]char
                             if: dll[0] != 0 && (c.sscanf(line " %*[0123456789abcdefABCDEF] <none> %*s %511s" @member[0]) = 1 || c.sscanf(line " %*[0123456789abcdefABCDEF] %*[0123456789] %511s" @member[0]) = 1)
-                                c.snprintf(@token[0] 1024U "%s!%s" @dll[0] @member[0])
+                                if: c.strcmp(@dll[0] "msvcrt.dll") != 0 || C99.functions\has(@member[0]) = 0
+                                    c.snprintf(@token[0] 1024U "%s!%s" @dll[0] @member[0])
                                 symbols += 1
                             if: line[0] = 0
                                 dll[0] := 0

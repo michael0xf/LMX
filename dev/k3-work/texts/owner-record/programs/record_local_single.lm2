@@ -1,0 +1,28 @@
+# the active method has a local of the name of the place: the local is its own, and the place that it holds for another is the owner's. Due (50 - 45) * 10 + 45 - 40 + 3 = 58
+LocalBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        twice:
+            base :int 3
+            first :int LocalAside\pass\on(by)
+            second :int LocalAside\pass\on(by)
+            return: (second - first) * 10 + first - 40 + base
+LocalAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: LocalBox\inner\raise(x)
+RecordLocalSingle:
+    return: int
+    run:
+        return: LocalBox\outer\twice(5)
+end: RecordLocalSingle

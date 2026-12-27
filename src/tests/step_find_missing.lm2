@@ -1,0 +1,10 @@
+# a step by a name that the Structure does not have fails at the access, with the name
+StepFindMissing:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :[]char "Row:\n    first :int 5"
+        doc :@ sys.fromLmx(text)
+        absent :@@ Names\arena_structure_bytes_count\step(arena (cast: (@KernelLmx) doc) "Rows" 4U)
+        return: (cast: (int) (absent != 0))

@@ -1,0 +1,9 @@
+# sys_fixed_reserve.lm2 (coder, 26 December 2026): sys.reserve of an Array of written extents is refused
+SysFixedReserve:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        sys.reserve(a, 9)
+        return: 0
+end: SysFixedReserve

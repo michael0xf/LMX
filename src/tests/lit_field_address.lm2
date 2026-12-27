@@ -1,0 +1,16 @@
+# lit_field_address.lm2 (coder, 26 December 2026): a field of a group holding the address of a Structure, read by a method of the group (cloud-sonnet-2)
+R:
+    n :int 3
+Pool:
+    free :@ @R
+    return: int
+    take:
+        if: free != @R
+            return: 1
+        return: 0
+LitFieldAddress:
+    import: @layout
+    return: int
+    run:
+        return: Pool\take()
+end: LitFieldAddress

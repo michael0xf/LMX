@@ -1,0 +1,14 @@
+# admit_array_model_bare.lm2 (coder, 26 December 2026): an input `@[]Model` given `xs` without `@` is refused by the conversion table, as for `int`
+AdmitArrayModelBare:
+    import: @layout
+    Model:
+        n :int 7
+    frame:
+        xs :@[]Model
+        return: int
+        of:
+            return: xs[0]\n - 7
+    return: int
+    run:
+        xs :[2]Model
+        return: AdmitArrayModelBare\frame\of(xs)

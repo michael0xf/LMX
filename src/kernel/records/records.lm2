@@ -282,6 +282,15 @@ immutable:
             ---
         # the same read, for the place of an input that a call leaves out (the author, 20 December: «Незаполненный вход вызова читает своё место графа»): the graph that does not hold the place is no fault and no zero and
         # no declared value but a loud refusal that names the method and the input, written on the standard error before the program stops (the lead, 21 December)
+        # the Structure behind a pointer whose field compiled code reads or writes in place: a null one is said in the words of the interpreter. So small a method is put in place by a compiler of C
+        owner_to_ref_lmx:
+            owner :@KernelLmx
+            return: @KernelLmx
+            present:
+                if: owner = 0
+                    Platform\text\abort("a dereference of a null pointer")
+                return: owner
+            ---
         owner_index_method_input_to_ref:
             owner :@KernelLmx
             index :size_t

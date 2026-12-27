@@ -1,0 +1,17 @@
+# Row p1 (item 10, 26 December 2026): no const; (k)v written by ++, -- and += inside a method of Item10P1TrPair (LMX_semantics :904, :2275, :2479).
+# Expected: allowed on both roads; Probe returns 0 (field 1: 20 -> 21 -> 20, field 0: 10 -> 15, step returns 2015).
+Item10P1TrPair:
+    field :int 10
+    field :int 20
+    return: int
+    step:
+        (1)field++
+        (1)field--
+        (0)field += 5
+        return: (1)field * 100 + (0)field
+Probe:
+    return: int
+    run:
+        if: Item10P1TrPair\step() != 2015
+            return: 1
+        return: 0

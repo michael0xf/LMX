@@ -1,0 +1,15 @@
+# Row p3 (item 10): a bare ++ in the frame that declares the const value (LMX_semantics :1653).
+# Expected: refused on both roads with the same words as p2.
+Frame:
+    const:
+        value :int 10
+    return: int
+    bump:
+        value++
+        return: value
+Probe:
+    return: int
+    run:
+        if: Frame\bump() != 11
+            return: 1
+        return: 0

@@ -1,0 +1,16 @@
+# the search of a step by name, asked of a graph that sys.fromLmx built: a field, then a field of it, by the names' addresses (LMX_semantics 9.1.4)
+StepFind:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :[]char "a :int 1\nRow:\n    first :int 5\n    second :int 6"
+        doc :@ sys.fromLmx(text)
+        row :@@ Names\arena_structure_bytes_count\step(arena (cast: (@KernelLmx) doc) "Row" 3U)
+        second :@@ Names\arena_structure_bytes_count\step(arena (cast: (@KernelLmx) row@) "second" 6U)
+        if: (cast: (@int) second@)@ != 6
+            return: 1
+        again :@@ Names\arena_structure_bytes_count\step(arena (cast: (@KernelLmx) doc) "Row" 3U)
+        if: again != row
+            return: 2
+        return: 0

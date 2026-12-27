@@ -808,59 +808,59 @@ TypesFamilyVL:
     c211:
         opa :float 6.0
         opb :float 4.0
-        return: opa + opb
+        return: cast: (int) (opa + opb)
     c212:
-        return: (cast: (float) 6) + (cast: (float) 4)
+        return: cast: (int) ((cast: (float) 6) + (cast: (float) 4))
     c213:
-        return: TypesFamilyVL\holder\f071a + TypesFamilyVL\holder\f071b
+        return: cast: (int) (TypesFamilyVL\holder\f071a + TypesFamilyVL\holder\f071b)
     c214:
         opa :float 6.0
         opb :float 4.0
-        return: opa - opb
+        return: cast: (int) (opa - opb)
     c215:
-        return: (cast: (float) 6) - (cast: (float) 4)
+        return: cast: (int) ((cast: (float) 6) - (cast: (float) 4))
     c216:
-        return: TypesFamilyVL\holder\f072a - TypesFamilyVL\holder\f072b
+        return: cast: (int) (TypesFamilyVL\holder\f072a - TypesFamilyVL\holder\f072b)
     c217:
         opa :float 6.0
         opb :float 4.0
-        return: opa * opb
+        return: cast: (int) (opa * opb)
     c218:
-        return: (cast: (float) 6) * (cast: (float) 4)
+        return: cast: (int) ((cast: (float) 6) * (cast: (float) 4))
     c219:
-        return: TypesFamilyVL\holder\f073a * TypesFamilyVL\holder\f073b
+        return: cast: (int) (TypesFamilyVL\holder\f073a * TypesFamilyVL\holder\f073b)
     c220:
         opa :float 6.0
         opb :float 4.0
-        return: opa / opb
+        return: cast: (int) (opa / opb)
     c221:
-        return: (cast: (float) 6) / (cast: (float) 4)
+        return: cast: (int) ((cast: (float) 6) / (cast: (float) 4))
     c222:
-        return: TypesFamilyVL\holder\f074a / TypesFamilyVL\holder\f074b
+        return: cast: (int) (TypesFamilyVL\holder\f074a / TypesFamilyVL\holder\f074b)
     c223:
         opa :float 6.0
         opb :float 4.0
-        return: opa < opb
+        return: cast: (int) (opa < opb)
     c224:
-        return: (cast: (float) 6) < (cast: (float) 4)
+        return: cast: (int) ((cast: (float) 6) < (cast: (float) 4))
     c225:
-        return: TypesFamilyVL\holder\f075a < TypesFamilyVL\holder\f075b
+        return: cast: (int) (TypesFamilyVL\holder\f075a < TypesFamilyVL\holder\f075b)
     c226:
         opa :float 6.0
         opb :float 4.0
-        return: opa = opb
+        return: cast: (int) (opa = opb)
     c227:
-        return: (cast: (float) 6) = (cast: (float) 4)
+        return: cast: (int) ((cast: (float) 6) = (cast: (float) 4))
     c228:
-        return: TypesFamilyVL\holder\f076a = TypesFamilyVL\holder\f076b
+        return: cast: (int) (TypesFamilyVL\holder\f076a = TypesFamilyVL\holder\f076b)
     c229:
         opa :float 6.0
         opb :float 4.0
-        return: (opa) ? opa : opb
+        return: cast: (int) ((opa) ? opa : opb)
     c230:
-        return: ((cast: (float) 6)) ? (cast: (float) 6) : (cast: (float) 4)
+        return: cast: (int) (((cast: (float) 6)) ? (cast: (float) 6) : (cast: (float) 4))
     c231:
-        return: (TypesFamilyVL\holder\f077a) ? TypesFamilyVL\holder\f077a : TypesFamilyVL\holder\f077b
+        return: cast: (int) ((TypesFamilyVL\holder\f077a) ? TypesFamilyVL\holder\f077a : TypesFamilyVL\holder\f077b)
     c232:
         opa :int 6
         opb :uint 4
@@ -1024,59 +1024,59 @@ TypesFamilyVL:
     c292:
         opa :int 6
         opb :double 4
-        return: opa + opb
+        return: cast: (int) (opa + opb)
     c293:
-        return: (cast: (int) 6) + (cast: (double) 4)
+        return: cast: (int) ((cast: (int) 6) + (cast: (double) 4))
     c294:
-        return: TypesFamilyVL\holder\f098a + TypesFamilyVL\holder\f098b
+        return: cast: (int) (TypesFamilyVL\holder\f098a + TypesFamilyVL\holder\f098b)
     c295:
         opa :int 6
         opb :double 4
-        return: opa - opb
+        return: cast: (int) (opa - opb)
     c296:
-        return: (cast: (int) 6) - (cast: (double) 4)
+        return: cast: (int) ((cast: (int) 6) - (cast: (double) 4))
     c297:
-        return: TypesFamilyVL\holder\f099a - TypesFamilyVL\holder\f099b
+        return: cast: (int) (TypesFamilyVL\holder\f099a - TypesFamilyVL\holder\f099b)
     c298:
         opa :int 6
         opb :double 4
-        return: opa * opb
+        return: cast: (int) (opa * opb)
     c299:
-        return: (cast: (int) 6) * (cast: (double) 4)
+        return: cast: (int) ((cast: (int) 6) * (cast: (double) 4))
     c300:
-        return: TypesFamilyVL\holder\f100a * TypesFamilyVL\holder\f100b
+        return: cast: (int) (TypesFamilyVL\holder\f100a * TypesFamilyVL\holder\f100b)
     c301:
         opa :int 6
         opb :double 4
-        return: opa / opb
+        return: cast: (int) (opa / opb)
     c302:
-        return: (cast: (int) 6) / (cast: (double) 4)
+        return: cast: (int) ((cast: (int) 6) / (cast: (double) 4))
     c303:
-        return: TypesFamilyVL\holder\f101a / TypesFamilyVL\holder\f101b
+        return: cast: (int) (TypesFamilyVL\holder\f101a / TypesFamilyVL\holder\f101b)
     c304:
         opa :int 6
         opb :double 4
-        return: opa < opb
+        return: cast: (int) (opa < opb)
     c305:
-        return: (cast: (int) 6) < (cast: (double) 4)
+        return: cast: (int) ((cast: (int) 6) < (cast: (double) 4))
     c306:
-        return: TypesFamilyVL\holder\f102a < TypesFamilyVL\holder\f102b
+        return: cast: (int) (TypesFamilyVL\holder\f102a < TypesFamilyVL\holder\f102b)
     c307:
         opa :int 6
         opb :double 4
-        return: opa = opb
+        return: cast: (int) (opa = opb)
     c308:
-        return: (cast: (int) 6) = (cast: (double) 4)
+        return: cast: (int) ((cast: (int) 6) = (cast: (double) 4))
     c309:
-        return: TypesFamilyVL\holder\f103a = TypesFamilyVL\holder\f103b
+        return: cast: (int) (TypesFamilyVL\holder\f103a = TypesFamilyVL\holder\f103b)
     c310:
         opa :int 6
         opb :double 4
-        return: (opa) ? opa : opb
+        return: cast: (int) ((opa) ? opa : opb)
     c311:
-        return: ((cast: (int) 6)) ? (cast: (int) 6) : (cast: (double) 4)
+        return: cast: (int) (((cast: (int) 6)) ? (cast: (int) 6) : (cast: (double) 4))
     c312:
-        return: (TypesFamilyVL\holder\f104a) ? TypesFamilyVL\holder\f104a : TypesFamilyVL\holder\f104b
+        return: cast: (int) ((TypesFamilyVL\holder\f104a) ? TypesFamilyVL\holder\f104a : TypesFamilyVL\holder\f104b)
     c313:
         opa :char 6
         opb :char 4
@@ -1160,59 +1160,59 @@ TypesFamilyVL:
     c343:
         opa :float 6.0
         opb :double 4.0
-        return: opa + opb
+        return: cast: (int) (opa + opb)
     c344:
-        return: (cast: (float) 6) + (cast: (double) 4)
+        return: cast: (int) ((cast: (float) 6) + (cast: (double) 4))
     c345:
-        return: TypesFamilyVL\holder\f115a + TypesFamilyVL\holder\f115b
+        return: cast: (int) (TypesFamilyVL\holder\f115a + TypesFamilyVL\holder\f115b)
     c346:
         opa :float 6.0
         opb :double 4.0
-        return: opa - opb
+        return: cast: (int) (opa - opb)
     c347:
-        return: (cast: (float) 6) - (cast: (double) 4)
+        return: cast: (int) ((cast: (float) 6) - (cast: (double) 4))
     c348:
-        return: TypesFamilyVL\holder\f116a - TypesFamilyVL\holder\f116b
+        return: cast: (int) (TypesFamilyVL\holder\f116a - TypesFamilyVL\holder\f116b)
     c349:
         opa :float 6.0
         opb :double 4.0
-        return: opa * opb
+        return: cast: (int) (opa * opb)
     c350:
-        return: (cast: (float) 6) * (cast: (double) 4)
+        return: cast: (int) ((cast: (float) 6) * (cast: (double) 4))
     c351:
-        return: TypesFamilyVL\holder\f117a * TypesFamilyVL\holder\f117b
+        return: cast: (int) (TypesFamilyVL\holder\f117a * TypesFamilyVL\holder\f117b)
     c352:
         opa :float 6.0
         opb :double 4.0
-        return: opa / opb
+        return: cast: (int) (opa / opb)
     c353:
-        return: (cast: (float) 6) / (cast: (double) 4)
+        return: cast: (int) ((cast: (float) 6) / (cast: (double) 4))
     c354:
-        return: TypesFamilyVL\holder\f118a / TypesFamilyVL\holder\f118b
+        return: cast: (int) (TypesFamilyVL\holder\f118a / TypesFamilyVL\holder\f118b)
     c355:
         opa :float 6.0
         opb :double 4.0
-        return: opa < opb
+        return: cast: (int) (opa < opb)
     c356:
-        return: (cast: (float) 6) < (cast: (double) 4)
+        return: cast: (int) ((cast: (float) 6) < (cast: (double) 4))
     c357:
-        return: TypesFamilyVL\holder\f119a < TypesFamilyVL\holder\f119b
+        return: cast: (int) (TypesFamilyVL\holder\f119a < TypesFamilyVL\holder\f119b)
     c358:
         opa :float 6.0
         opb :double 4.0
-        return: opa = opb
+        return: cast: (int) (opa = opb)
     c359:
-        return: (cast: (float) 6) = (cast: (double) 4)
+        return: cast: (int) ((cast: (float) 6) = (cast: (double) 4))
     c360:
-        return: TypesFamilyVL\holder\f120a = TypesFamilyVL\holder\f120b
+        return: cast: (int) (TypesFamilyVL\holder\f120a = TypesFamilyVL\holder\f120b)
     c361:
         opa :float 6.0
         opb :double 4.0
-        return: (opa) ? opa : opb
+        return: cast: (int) ((opa) ? opa : opb)
     c362:
-        return: ((cast: (float) 6)) ? (cast: (float) 6) : (cast: (double) 4)
+        return: cast: (int) (((cast: (float) 6)) ? (cast: (float) 6) : (cast: (double) 4))
     c363:
-        return: (TypesFamilyVL\holder\f121a) ? TypesFamilyVL\holder\f121a : TypesFamilyVL\holder\f121b
+        return: cast: (int) ((TypesFamilyVL\holder\f121a) ? TypesFamilyVL\holder\f121a : TypesFamilyVL\holder\f121b)
     h01:
         m :int -1
         u :uint 1U
@@ -1241,7 +1241,7 @@ TypesFamilyVL:
     h08:
         f :float 0.1
         d :double 0.1
-        return: f = d
+        return: cast: (int) (f = d)
     h09:
         c :int 1
         m :int -1

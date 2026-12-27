@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# A WRITTEN TEXT AS THE VALUE OF A MEMBER OF A GROUP under an Array-of-char head (opus, 26 December; cloud-sonnet-2): it was written to C as a bare text.
+# 0 where all is so, the number of the check otherwise
+CharGroupText:
+    return: int
+    run:
+        []char:
+            from := "ACGT"
+        []char: line := "xy"
+        []char:
+            a := "AB"
+            b := "CDE"
+        [5]char:
+            five := "AB"
+        if: length(from) != 4U || length(line) != 2U
+            return: 1
+        if: from[1] != 'C' || line[0] != 'x'
+            return: 2
+        if: length(a) != 2U || length(b) != 3U
+            return: 3
+        if: length(five) != 5U || five[0] != 'A' || five[1] != 'B' || five[2] != '\0'
+            return: 4
+        return: 0
+end: CharGroupText

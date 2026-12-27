@@ -312,6 +312,300 @@ immutable:
                     i += 1U
                 return: 0
         ---
+        # A KEPT FIND (LMX_semantics 9.1.4; the conditions: the page of fable_pc on compiled code and the graph, «A kept find»). A place of a step by name in the code of a method keeps, in its frame,
+        # the Structure it last found in, the NUMBER of the field there and the field's record. It is used again only where the Structure is the same, the number stands in it and the cell of the
+        # number still holds that record; the storage may move, so no address of a cell is kept. Else the search is made anew. No arena is asked on the short way
+        structure_bytes_count_kept_to_ref_ref:
+            structure :@KernelLmx
+            bytes :@char
+            count :size_t
+            kept_in :@@
+            kept_at :@size_t
+            kept_of :@@
+            return: @@
+            # the slot by the kept find, or 0
+            again:
+                if: structure = 0 || kept_in@ != (cast: (@) structure) || kept_at@ >= length(structure)
+                    return: 0
+                slot :@@ (cast: (@@) structure\storage) + kept_at@
+                if: slot@ != kept_of@
+                    return: 0
+                return: slot
+            step:
+                slot :@@ again()
+                if: slot != 0
+                    return: slot
+                slot := Names\arena_structure_bytes_count\step(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) structure bytes count)
+                kept_in@ := (cast: (@) structure)
+                kept_at@ := (cast: (size_t) (slot - (cast: (@@) structure\storage)))
+                kept_of@ := slot@
+                return: slot
+            # as `held` below: a record that was a Structure when it was kept is one
+            held:
+                slot :@@ again()
+                if: slot != 0
+                    return: slot
+                slot := Names\arena_structure_bytes_count\held(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) structure bytes count)
+                kept_in@ := (cast: (@) structure)
+                kept_at@ := (cast: (size_t) (slot - (cast: (@@) structure\storage)))
+                kept_of@ := slot@
+                return: slot
+        ---
+        arena_structure_bytes_count:
+            arena :@KernelArena
+            structure :@KernelLmx
+            bytes :@char
+            count :size_t
+            return: @@
+            # THE STEP BY NAME into a Structure known only while running (LMX_semantics 9.1.4): the slot of its one field of that name, the name the
+            # program's bytes. It creates nothing: a spelling the arena does not have is a field no Structure here has. No field of the name, or two,
+            # fails at the access, in the interpreter's words and the translator's
+            step:
+                if: arena = 0 || structure = 0
+                    Platform\text\abort("a dereference of a null pointer")
+                name :@KernelLmx Names\arena_bytes_count\find(arena bytes count)
+                slot :@@ 0
+                if: name != 0
+                    slot := Names\arena_structure_name_index\field(arena structure name 0U)
+                if: slot = 0
+                    c.fputs("the record that the pointer aims at has no field of this name: " c.stderr)
+                    c.fwrite(bytes 1U count c.stderr)
+                    Platform\text\abort("\n")
+                if: Names\arena_structure_name_index\field(arena structure name 1U) != 0
+                    c.fputs("the name is declared more than once at this level; write (i)name: " c.stderr)
+                    c.fwrite(bytes 1U count c.stderr)
+                    Platform\text\abort("\n")
+                return: slot
+            # as `step`, for a step after which the translator takes the field as a Structure (a further step, length, the address of a Structure): a field
+            # that is no Structure holds a value, and a value read through such a step is not written yet
+            held:
+                slot_of :@@ step()
+                if: slot_of@ = 0 || Records\value\type_of((cast: (@byte) slot_of@)) != Types\arena_to_ref_lmx\structure(arena)
+                    c.fputs("a value read through a step by name is not written yet: " c.stderr)
+                    c.fwrite(bytes 1U count c.stderr)
+                    Platform\text\abort("\n")
+                return: slot_of
+        ---
+        # THE VALUE OF A FIELD FOUND BY NAME (LMX_semantics 9.1.4, «A value read through a step by name»): `spelled` is the TYPE that the position of the read states, `place` a local of that TYPE.
+        # The TYPE of the record is the stated one: the address of the field's own value. Another: the value converted by the route of the table of the arena that runs, in `place`. No route fails here
+        # `slot_of` is the slot that the find before it gave; `kept_type` keeps the TYPE of the field where it is the stated one: then the read is a load and one comparison
+        slot_bytes_count_spelled_place_kept_to_ref:
+            slot_of :@@
+            bytes :@char
+            count :size_t
+            spelled :@char
+            place :@
+            kept_type :@@
+            return: @
+            valued:
+                if: kept_type@ != 0 && slot_of@ != 0 && (cast: (@) Records\value\type_of((cast: (@byte) slot_of@))) = kept_type@
+                    return: slot_of@
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                into :@KernelLmx Types\arena_spelled_description\get(arena spelled)
+                from :@KernelLmx 0
+                if: slot_of@ != 0
+                    from := Records\value\type_of((cast: (@byte) slot_of@))
+                if: from != 0 && from = into
+                    kept_type@ := (cast: (@) from)
+                    return: slot_of@
+                # the table of the arena that runs decides, and nothing beside it
+                routed :int 0
+                if: from != 0 && into != 0
+                    routed := ConversionTable\admits\allowed(arena from into)
+                if: routed != 0
+                    if: Names\arena_from_value_into_place\converted(arena from slot_of@ into place) = 0
+                        return: place
+                c.fputs("the conversion table has no route from the TYPE of the field to the TYPE of its place: " c.stderr)
+                c.fwrite(bytes 1U count c.stderr)
+                c.fputs(", from " c.stderr)
+                from_name :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena from)
+                if: from_name != 0
+                    c.fwrite((cast: (@char) from_name\storage) 1U length(from_name) c.stderr)
+                else:
+                    c.fputs("a TYPE of the program" c.stderr)
+                c.fputs(" to " c.stderr)
+                c.fputs(spelled c.stderr)
+                Platform\text\abort("\n")
+                return: 0
+            # the same beside a typed operand of an operation: only a route that widens without loss, for the interpreter would compute in the common TYPE of the two
+            valued_beside:
+                if: kept_type@ != 0 && slot_of@ != 0 && (cast: (@) Records\value\type_of((cast: (@byte) slot_of@))) = kept_type@
+                    return: slot_of@
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                into :@KernelLmx Types\arena_spelled_description\get(arena spelled)
+                from :@KernelLmx 0
+                if: slot_of@ != 0
+                    from := Records\value\type_of((cast: (@byte) slot_of@))
+                if: from != 0 && from = into
+                    kept_type@ := (cast: (@) from)
+                    return: slot_of@
+                routed :int 0
+                if: from != 0 && into != 0 && ConversionTable\admits\allowed(arena from into) != 0
+                    kind :int ConversionTable\arithmetic_kind\of(arena from into)
+                    # an integer fits a floating TYPE without loss where that TYPE is double or wider and the integer has 32 bits or fewer
+                    # and an unsigned integer fits a signed one of more bytes: every value of it is there
+                    if: kind = 0 || kind = 1 || (kind = 3 && ConversionTable\arithmetic_sign\of(arena from) = 2 && Types\item\bytes(from) < Types\item\bytes(into)) || (kind = 4 && Types\item\bytes(into) >= sizeof(double) && Types\item\bytes(from) <= 4U)
+                        routed := 1
+                if: routed != 0
+                    if: Names\arena_from_value_into_place\converted(arena from slot_of@ into place) = 0
+                        return: place
+                c.fputs("the TYPE of the field does not widen without loss to the TYPE of the operand beside it: " c.stderr)
+                c.fwrite(bytes 1U count c.stderr)
+                c.fputs(", from " c.stderr)
+                from_name :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena from)
+                if: from_name != 0
+                    c.fwrite((cast: (@char) from_name\storage) 1U length(from_name) c.stderr)
+                else:
+                    c.fputs("a TYPE of the program" c.stderr)
+                c.fputs(" to " c.stderr)
+                c.fputs(spelled c.stderr)
+                Platform\text\abort("\n")
+                return: 0
+        ---
+        # A FIELD FOUND BY NAME BESIDE A LITERAL: the literal takes the TYPE of the field, and the comparison gives an int (LMX_semantics 9.1.4). sign: 0 `=`, 1 `!=`, 2 `<`, 3 `>`, 4 `<=`, 5 `>=`;
+        # the literal is given as an integer and as a floating number, written_real 1 where it is written as the second
+        slot_bytes_count_sign_literal_to_int:
+            slot_of :@@
+            bytes :@char
+            count :size_t
+            sign :int
+            whole :longlong
+            real :ldouble
+            written_real :int
+            return: int
+            compared:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                from :@KernelLmx 0
+                if: slot_of@ != 0
+                    from := Records\value\type_of((cast: (@byte) slot_of@))
+                class :int -1
+                if: from != 0
+                    class := ConversionTable\arithmetic_class\of(arena from)
+                less :int 0
+                same :int 0
+                known :int 0
+                if: class = 2
+                    wide :@KernelLmx Types\arena_spelled_description\get(arena "ldouble")
+                    held :ldouble (cast: (ldouble) 0)
+                    given :ldouble real
+                    cell :ldouble (cast: (ldouble) 0)
+                    if: Names\arena_from_value_into_place\converted(arena from slot_of@ wide (cast: (@) @held)) = 0 && Names\arena_from_value_into_place\converted(arena wide (cast: (@) @given) from (cast: (@) @cell)) = 0 && Names\arena_from_value_into_place\converted(arena from (cast: (@) @cell) wide (cast: (@) @given)) = 0
+                        less := (cast: (int) (held < given))
+                        same := (cast: (int) (held = given))
+                        known := 1
+                if: (class = 0 || class = 1) && written_real = 0
+                    long_type :@KernelLmx Types\arena_spelled_description\get(arena "longlong")
+                    held_whole :longlong 0LL
+                    given_whole :longlong whole
+                    cell_whole :longlong 0LL
+                    if: class = 1 && Names\arena_from_value_into_place\converted(arena long_type (cast: (@) @given_whole) from (cast: (@) @cell_whole)) = 0
+                        Names\arena_from_value_into_place\converted(arena from (cast: (@) @cell_whole) long_type (cast: (@) @given_whole))
+                    if: Names\arena_from_value_into_place\converted(arena from slot_of@ long_type (cast: (@) @held_whole)) = 0
+                        less := (cast: (int) (held_whole < given_whole))
+                        if: ConversionTable\arithmetic_sign\of(arena from) = 2
+                            less := (cast: (int) ((cast: (ulonglong) held_whole) < (cast: (ulonglong) given_whole)))
+                        same := (cast: (int) (held_whole = given_whole))
+                        known := 1
+                # an address beside nil: that of a Structure, or the one a pointer holds
+                if: class < 0 && from != 0 && written_real = 0 && whole = 0LL && sign < 2
+                    if: from = Types\arena_to_ref_lmx\structure(arena)
+                        known := 1
+                    else:
+                        pointed :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)
+                        if: from = pointed || (cast: (@KernelLmx) ((cast: (@KernelTypeFields) from\storage)\family)) = pointed
+                            same := (cast: (int) ((cast: (@@) slot_of@)@ = 0))
+                            known := 1
+                if: known = 0
+                    c.fputs("the literal does not take the TYPE of the field beside it: " c.stderr)
+                    c.fwrite(bytes 1U count c.stderr)
+                    from_name :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena from)
+                    if: from_name != 0
+                        c.fputs(", of the TYPE " c.stderr)
+                        c.fwrite((cast: (@char) from_name\storage) 1U length(from_name) c.stderr)
+                    Platform\text\abort("\n")
+                if: sign = 0
+                    return: same
+                if: sign = 1
+                    return: (cast: (int) (same = 0))
+                if: sign = 2
+                    return: less
+                if: sign = 3
+                    return: (cast: (int) (less = 0 && same = 0))
+                if: sign = 4
+                    return: (cast: (int) (less != 0 || same != 0))
+                return: (cast: (int) (less = 0))
+        ---
+        arena_from_value_into_place:
+            arena :@KernelArena
+            from :@KernelLmx
+            value :@
+            into :@KernelLmx
+            place :@
+            return: int
+            # one arithmetic value as another TYPE, by the conversion of C: between integers the low bits stay. 0 made; 1 where one of the two is no arithmetic TYPE
+            converted:
+                from_class :int ConversionTable\arithmetic_class\of(arena from)
+                into_class :int ConversionTable\arithmetic_class\of(arena into)
+                if: from_class < 0 || into_class < 0
+                    return: 1
+                width :size_t Types\item\bytes(from)
+                signed_from :int (cast: (int) (ConversionTable\arithmetic_sign\of(arena from) = 1))
+                whole :ulonglong 0ULL
+                real :ldouble (cast: (ldouble) 0)
+                if: from_class = 2
+                    if: width = sizeof(float)
+                        real := (cast: (ldouble) (cast: (@float) value)@)
+                    else:
+                        if: width = sizeof(double)
+                            real := (cast: (ldouble) (cast: (@double) value)@)
+                        else:
+                            real := (cast: (@ldouble) value)@
+                else:
+                    if: width = 1U
+                        whole := (cast: (ulonglong) (cast: (@uint8_t) value)@)
+                        if: signed_from != 0
+                            whole := (cast: (ulonglong) (cast: (longlong) (cast: (@int8_t) value)@))
+                    if: width = 2U
+                        whole := (cast: (ulonglong) (cast: (@uint16_t) value)@)
+                        if: signed_from != 0
+                            whole := (cast: (ulonglong) (cast: (longlong) (cast: (@int16_t) value)@))
+                    if: width = 4U
+                        whole := (cast: (ulonglong) (cast: (@uint32_t) value)@)
+                        if: signed_from != 0
+                            whole := (cast: (ulonglong) (cast: (longlong) (cast: (@int32_t) value)@))
+                    if: width = 8U
+                        whole := (cast: (ulonglong) (cast: (@uint64_t) value)@)
+                    real := (cast: (ldouble) whole)
+                    if: signed_from != 0
+                        real := (cast: (ldouble) (cast: (longlong) whole))
+                room :size_t Types\item\bytes(into)
+                if: into_class = 2
+                    if: room = sizeof(float)
+                        (cast: (@float) place)@ := (cast: (float) real)
+                    else:
+                        if: room = sizeof(double)
+                            (cast: (@double) place)@ := (cast: (double) real)
+                        else:
+                            (cast: (@ldouble) place)@ := real
+                    return: 0
+                if: into_class = 0
+                    truth :uint8_t (cast: (uint8_t) (whole != 0ULL))
+                    if: from_class = 2
+                        truth := (cast: (uint8_t) (real != (cast: (ldouble) 0)))
+                    (cast: (@uint8_t) place)@ := truth
+                    return: 0
+                if: from_class = 2
+                    whole := (cast: (ulonglong) (cast: (longlong) real))
+                if: room = 1U
+                    (cast: (@uint8_t) place)@ := (cast: (uint8_t) whole)
+                if: room = 2U
+                    (cast: (@uint16_t) place)@ := (cast: (uint16_t) whole)
+                if: room = 4U
+                    (cast: (@uint32_t) place)@ := (cast: (uint32_t) whole)
+                if: room = 8U
+                    (cast: (@uint64_t) place)@ := (cast: (uint64_t) whole)
+                return: 0
+        ---
         arena_structure_name_occurrence:
             arena :@KernelArena
             @KernelLmx: structure name

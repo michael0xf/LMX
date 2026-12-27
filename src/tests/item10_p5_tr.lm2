@@ -1,0 +1,15 @@
+# Row p5 (item 10): (k)v-- inside the frame that declares both fields under const. Expected: refused as p4.
+Item10P5TrPair:
+    const:
+        field :int 10
+        field :int 20
+    return: int
+    step:
+        (1)field--
+        return: (1)field
+Probe:
+    return: int
+    run:
+        if: Item10P5TrPair\step() != 19
+            return: 1
+        return: 0

@@ -40,9 +40,6 @@ immutable:
         return: @char
         rule:
             return: @char
-            quoted:
-                return: "a quoted name that is no C identifier is not written yet"
-            ---
             composite_head:
                 return: "a composite head is printed only as a square glued after a word, such as items[i]; the occurrence form [N]f is not printed yet"
             ---
@@ -142,6 +139,21 @@ immutable:
                     Memory\destination_source_count\copy(out + used text size)
                 used := used + size
                 out[used] := 0
+                return: 0
+        ---
+        # the bytes of a quoted name: as they are where they are one C identifier, else two hex digits of every byte (after lmq_x, quoted_prefix)
+        name_bytes:
+            text :@char
+            size :size_t
+            return: int
+            add:
+                i :size_t 0U
+                while: i < size
+                    piece_size :size_t 0U
+                    piece :@char L1Text\words\name_piece\of(text size i @piece_size)
+                    if: bytes\add(piece piece_size) != 0
+                        return: 1
+                    i := i + 1U
                 return: 0
         ---
         word:
@@ -339,10 +351,8 @@ immutable:
                                                 # a quoted head is written by its trace (quoted_prefix), its backquotes taken away; a name that is no C identifier is refused
                                                 size_t: head_inner := head_count - 2U
                                                 head_quoted :@char L1Text\words\quoted_prefix\of(head_text + 1U, head_inner, 1)
-                                                if: head_quoted = 0
-                                                    return: refusal\refuse(rule\quoted(), 0)
                                                 word\add(head_quoted)
-                                                bytes\add(head_text + 1U head_inner)
+                                                name_bytes\add(head_text + 1U head_inner)
                                             else:
                                                 head_prefix :@char L1Text\words\spelled_prefix\of(head_text, head_count, 1, 1)
                                                 word\add(head_prefix)
@@ -504,6 +514,30 @@ immutable:
                         fields :@KernelTypeFields (cast: (@KernelTypeFields) declared\storage)
                         if: fields\family != Types\arena_to_ref_lmx\absent_size(arena)
                             has_value := 1
+                # a local Array of the frame (`lm_fr1 :[64]uint32_t`, no values): the reader made it a record whose value is the Array
+                if: Printer\arena_place\field(arena cell) = Printer\field\record
+                    held :@byte Printer\arena_slot_to_ref_byte\recorded(arena cell)
+                    held_type :@KernelLmx Records\value\type_of(held)
+                    held_fields :@KernelTypeFields (cast: (@KernelTypeFields) held_type\storage)
+                    if: held_fields\family = Types\arena_to_ref_lmx\characters(arena) && Printer\arena_value_to_int\written(arena held) = 0
+                        element :@KernelLmx Arrays\arena_description\dense(arena held_type)
+                        system :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena element)
+                        element_c :@char 0
+                        if: system != 0
+                            element_c := L1Text\ctype\of((cast: (@char) system\storage), length(system))
+                        if: element_c != 0 && variable != 0
+                            digits :@LowerText LowerOut\to_ref_text\new()
+                            if: digits = 0 || LowerOut\text_number_to_int\write(digits length((cast: (@KernelLmx) held))) != 0
+                                failed := 1
+                                return: 1
+                            word\add(element_c)
+                            word\add(" ")
+                            bytes\add((cast: (@char) variable\storage) length(variable))
+                            word\add("[")
+                            bytes\add(digits\bytes digits\used)
+                            word\add("];\n")
+                            LowerOut\text_to_int\release(digits)
+                            return: 0
                 line :@char L1EmitDecl\declaration_text(arena := arena, declared_cell := cell, refused_rule := refused_rule, refused_node := refused_node)
                 if: line = 0
                     failed := 1

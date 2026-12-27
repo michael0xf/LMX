@@ -3,10 +3,10 @@ ArrayOtherType:
     import: @layout
     return: int
     run:
-        a :[2]int [0 0]
-        b :[2]double [1.0 2.5]
-        a := b
-        if: a[0] != 1 || a[1] != 2
+        a :[2]int [1 2]
+        b :[2]double [0.0 0.0]
+        b := a
+        if: b[0] != 1.0 || b[1] != 2.0
             return: 1
         c :[2]double [0.0 0.0]
         d :[2]int [7 8]

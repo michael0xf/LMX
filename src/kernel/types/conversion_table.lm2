@@ -123,7 +123,9 @@ immutable:
                 if: candidate != 0
                     record :@KernelConversionFields (cast: (@KernelConversionFields) candidate\storage)
                     return: (cast: (int) (record\forbidden = 0))
-                return: (cast: (int) (ConversionTable\arithmetic_kind\of(arena from to) >= 0))
+                # no route of the initial table takes a floating value into an integer place: a loss is written, by a row of the program's own or `cast:` (LMX_semantics 2.6)
+                kind :int ConversionTable\arithmetic_kind\of(arena from to)
+                return: (cast: (int) (kind >= 0 && kind != 5))
         ---
         # THE RULE of the arithmetic TYPEs, read from the records the Types module writes for each spelling. The class: 0 bool,
         # 1 integer, 2 floating, -1 where the TYPE is no arithmetic TYPE. The sign: 0 none, 1 signed, 2 unsigned. The rank: the width
@@ -183,6 +185,11 @@ immutable:
                 to_class :int ConversionTable\arithmetic_class\of(arena to)
                 if: from_class < 0 || to_class < 0
                     return: -1
+                # a `bool` asks only whether a value is 0 and is 0 or 1 as a number: no rank decides it
+                if: from_class = 0 || to_class = 0
+                    if: from_class = 0 && to_class = 0
+                        return: 0
+                    return: 6
                 from_rank :int ConversionTable\arithmetic_rank\of(arena from)
                 to_rank :int ConversionTable\arithmetic_rank\of(arena to)
                 if: from_rank = 0 || to_rank = 0

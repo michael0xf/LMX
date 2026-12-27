@@ -64,13 +64,13 @@ ConversionCheck:
             uint_type := Types\arena_spelled_description\get(arena "uint")
         if: double_type = 0 || uchar_type = 0 || size_type = 0 || signed_size_type = 0 || uint_type = 0
             return: 15
-        if: ConversionTable\admits\allowed(arena double_type int_type) != 1 || ConversionTable\admits\allowed(arena int_type double_type) != 1
+        if: ConversionTable\admits\allowed(arena double_type int_type) != 0 || ConversionTable\admits\allowed(arena int_type double_type) != 1
             return: 16
         if: ConversionTable\admits\allowed(arena uint_type int_type) != 1 || ConversionTable\admits\allowed(arena int_type size_type) != 1
             return: 17
         if: ConversionTable\admits\allowed(arena signed_size_type size_type) != 1
             return: 18
-        if: ConversionTable\admits\allowed(arena int_type uchar_type) != 0 || ConversionTable\admits\allowed(arena uchar_type int_type) != 0
+        if: ConversionTable\admits\allowed(arena int_type uchar_type) != 1 || ConversionTable\admits\allowed(arena uchar_type int_type) != 1
             return: 19
         if: ConversionTable\row\find(arena int_type uchar_type) != 0
             return: 24

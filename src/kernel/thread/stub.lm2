@@ -286,6 +286,10 @@ immutable:
             return: @KernelArena
             # the arena the program runs in, with its canonical one, and what the first thread needs before anything reads a thread-local place; 0 where it cannot begin
             run:
+                # THE ENVIRONMENT of the process is taken first, before anything asks it: the release of an arena asks it too, also after a failed
+                # start. On Windows it is kept in UTF-8 for the whole run; the other systems read the environment as they always did
+                if: Platform\env_fill\fill() != 0
+                    return: 0
                 # THE KEY OF THE THREAD-LOCAL PLACES is made here, before anything reads one, while the process has one thread; every
                 # later thread only reads it. The block of this first thread is made with it
                 if: Platform\tls_key\make() != 0
@@ -323,6 +327,14 @@ immutable:
                 # THE ROOT IS AN ORDINARY THREAD (THREAD-OF-A-PROGRAM-20261223.md, slice 2): made by the method that makes every Thread, with its box, its schedule and
                 # its Thread.children, so a turn of it may be lent, letters may come to it and finish settles what it started
                 thread :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
+                # THE ARGUMENTS IN UTF-8: on Windows the command line is read here as UTF-16 and split by the rules of the MS C runtime; the other
+                # systems give argv back as it is. A failure ends the start, as the other failures of this place do
+                argv := Platform\arguments\vector(argc argv)
+                if: argv = 0
+                    Ownership\arena\release(arena)
+                    Ownership\arena\release(canonical)
+                    return: 0
+                argc := Platform\argv_count\count(argv)
                 # THE LAUNCH TEXT: what a start is given is LMX (the author, 18 December: «аргументы запуска -- тоже LMX»). The exact first word door.answered() opts into the text API.
                 # The program does not see the opt-in word. Other arguments, including ordinary command-line flags, still go to the program.
                 doored :int 0

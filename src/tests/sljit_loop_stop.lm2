@@ -1,0 +1,37 @@
+# A loop of a selected Structure asks whether its Thread runs, as a loop of any program does (kernel/walk.lm2, polled): the Thread is told to stop, its machine code enters a
+# loop that has no end of its own, and the turn is left there. The program then answers 0; before, sys.translate took every method for one of the system, and the loop
+# never ended.
+SljitLoopStop:
+    import: @layout
+    ShapeRoot:
+        thread :@
+        graph :@
+        return: int
+    Root :: @ShapeRoot
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        source :@char "Endless:\n    return: int\n    run:\n        n :size_t 0U\n        while: 1 = 1\n            n := n + 1U\n        return: 6\nEndless\\run()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 2
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 3
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 4
+        fault :int 0
+        root :@Root SljitUnit\compile\made(lowered, "R0\\R0\\R0", @fault)
+        if: root = 0 || fault != 0
+            return: 5
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(me)
+        Memory\flag_value\store(fields\running 0)
+        root((cast: (@) me) (cast: (@) graph))
+        # the loop has no other end: the machine code never comes back here
+        return: 7

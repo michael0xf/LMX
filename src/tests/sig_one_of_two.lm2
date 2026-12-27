@@ -1,0 +1,12 @@
+One :: (count :int; return: int)
+Pair:
+    n :int
+    m :int
+    return: int
+    add:
+        return: n + m
+SigOneOfTwo:
+    return: int
+    run:
+        chosen :@One @(Pair\add)
+        return: chosen(3)

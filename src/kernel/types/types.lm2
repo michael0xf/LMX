@@ -439,24 +439,24 @@ immutable:
                 if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0 || roots\decimal_class = 0
                     return: 1
                 # the numeric classes of the names, written one call each: the Array machinery is not used by the start of the TYPEs
-                spelled_numeric\mark("schar" roots\signed_class 0)
+                spelled_numeric\mark("schar" roots\signed_class 16)
                 spelled_numeric\mark("short" roots\signed_class 32)
                 spelled_numeric\mark("int" roots\signed_class 64)
                 spelled_numeric\mark("long" roots\signed_class 128)
-                spelled_numeric\mark("longlong" roots\signed_class 0)
+                spelled_numeric\mark("longlong" roots\signed_class 128)
                 spelled_numeric\mark("ptrdiff_t" roots\signed_class 127)
-                spelled_numeric\mark("intptr_t" roots\signed_class 0)
+                spelled_numeric\mark("intptr_t" roots\signed_class 127)
                 spelled_numeric\mark("int8_t" roots\signed_class 16)
                 spelled_numeric\mark("int16_t" roots\signed_class 32)
                 spelled_numeric\mark("int32_t" roots\signed_class 64)
                 spelled_numeric\mark("int64_t" roots\signed_class 128)
-                spelled_numeric\mark("uchar" roots\unsigned_class 0)
-                spelled_numeric\mark("ushort" roots\unsigned_class 0)
+                spelled_numeric\mark("uchar" roots\unsigned_class 16)
+                spelled_numeric\mark("ushort" roots\unsigned_class 32)
                 spelled_numeric\mark("uint" roots\unsigned_class 64)
                 spelled_numeric\mark("ulong" roots\unsigned_class 128)
-                spelled_numeric\mark("ulonglong" roots\unsigned_class 0)
+                spelled_numeric\mark("ulonglong" roots\unsigned_class 128)
                 spelled_numeric\mark("size_t" roots\unsigned_class 127)
-                spelled_numeric\mark("uintptr_t" roots\unsigned_class 0)
+                spelled_numeric\mark("uintptr_t" roots\unsigned_class 127)
                 spelled_numeric\mark("uint8_t" roots\unsigned_class 16)
                 spelled_numeric\mark("uint16_t" roots\unsigned_class 32)
                 spelled_numeric\mark("uint32_t" roots\unsigned_class 64)
@@ -1538,8 +1538,8 @@ immutable:
             name:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\name
-            # the form of a WRITTEN number, beside hex, octal and quoted: his `{typeDecimal value}`, «как написано число»
-            # (LMX_blog/2026-11-30-data-and-assignment.md), never the TYPE `decimal` that a place is declared with
+            # the form of a WRITTEN number, beside hex, octal and quoted: his `{typeDecimal value}`, «как написано число»,
+            # never the TYPE `decimal` that a place is declared with
             written_decimal:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: roots\written_decimal

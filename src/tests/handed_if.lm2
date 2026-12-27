@@ -1,0 +1,15 @@
+# an input the method only hands on to its neighbour, read there inside `if:` (FINDS-RULES row 10, LMX_semantics :1230: an explicit argument sets the input)
+Example:
+    x :int 1
+    k :int
+    return: int
+    own:
+        if: x = 1
+            return: x - k
+        return: 9
+    outer:
+        return: own(k := x)
+Probe:
+    return: int
+    run:
+        return: Example\outer(1)

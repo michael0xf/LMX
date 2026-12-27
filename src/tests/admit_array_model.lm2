@@ -1,0 +1,34 @@
+# admit_array_model.lm2 (coder, 26 December 2026): an input `@[]Model` given `@xs`: the callee reads, writes and takes `length` of the caller's Array
+AdmitArrayModel:
+    import: @layout
+    Model:
+        n :int 7
+    frame:
+        xs :@[]Model
+        return: int
+        seen:
+            return: xs[0]\n + xs[1]\n
+    write:
+        xs :@[]Model
+        return: int
+        put:
+            xs[1]\n := 9
+            return: 0
+    count:
+        xs :@[]Model
+        return: int
+        of:
+            return: (cast: (int) (length(xs)))
+    return: int
+    run:
+        xs :[2]Model
+        if: AdmitArrayModel\frame\seen(@xs) != 14
+            return: 1
+        AdmitArrayModel\write\put(@xs)
+        if: xs[1]\n != 9
+            return: 2
+        if: AdmitArrayModel\frame\seen(@xs) != 16
+            return: 3
+        if: AdmitArrayModel\count\of(@xs) != 2
+            return: 4
+        return: 0

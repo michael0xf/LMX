@@ -1,0 +1,26 @@
+# `answer:` to a method whose body is `+=` alone (LMX_semantics :3198)
+Box:
+    turns :int 0
+    n :int 0
+Calc:
+    return: int
+    seven:
+        return: 7
+Take:
+    value :int
+    add:
+        Box\n += value
+Probe:
+    return: int
+    run:
+        Box\turns += 1
+        if: Box\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Calc\seven()
+                answer:
+                    Take\add
+        if: Box\turns < 12
+            sys.endturn()
+        return: Box\n - 7

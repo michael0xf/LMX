@@ -58,10 +58,20 @@ PackageRows:
         if: PackageRows\found\row(sink\bytes db "sqlite") = 0U
             return: 8
         sink\used := 0U
-        # a file of a folder with several is read as it stands
+        # a file of a folder with several that takes them by `include:` is the Structure of its name too, as the tool reads it
         if: Catalogue\number_path_text\told(3U "lmx-dev/libraries/wwm/wwm.lm2" sink 0) != 0 || LowerOut\text_char_to_int\put(sink '\0') != 0
             return: 9
-        if: PackageRows\found\row(sink\bytes 0U "wwm") = 0U || PackageRows\found\row(sink\bytes 0U "MapDocumentMessage") = 0U
+        wwm :size_t PackageRows\found\row(sink\bytes 0U "wwm")
+        if: wwm = 0U || PackageRows\found\row(sink\bytes wwm "MapDocumentMessage") = 0U || PackageRows\found\row(sink\bytes wwm "start") = 0U
             return: 10
+        if: PackageRows\found\row(sink\bytes 0U "MapDocumentMessage") != 0U
+            return: 11
+        sink\used := 0U
+        # another file of the folder is the Structure of its own name
+        if: Catalogue\number_path_text\told(4U "lmx-dev/libraries/wwm/branch.lm2" sink 0) != 0 || LowerOut\text_char_to_int\put(sink '\0') != 0
+            return: 12
+        branch :size_t PackageRows\found\row(sink\bytes 0U "branch")
+        if: branch = 0U || PackageRows\found\row(sink\bytes branch "MixBranch") = 0U
+            return: 13
         LowerOut\text_to_int\release(sink)
         return: 0

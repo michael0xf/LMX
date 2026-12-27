@@ -1,0 +1,15 @@
+# a copy of a pointer to a signature, declared and stored (:922)
+Sig :: (count :int; return: int)
+Add:
+    n :int
+    return: int
+    run:
+        return: n + 1
+SigPointerCopy:
+    return: int
+    run:
+        p :@Sig @(Add\run)
+        q :@Sig p
+        r :@Sig @(Add\run)
+        r := p
+        return: q(1) + r(2) - 5

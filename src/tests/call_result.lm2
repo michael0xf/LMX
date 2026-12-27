@@ -2,7 +2,7 @@ include: "<stddef.h>"
 
 # tests/call_result.lm2: the call of a method with `return: T` (texts, 1-CALL-RESULT.md, the table "Cases", blocks 69 and 70).
 # Identity and Arithmetic are the blocks of html/LMX_semantics.en.md near :414 and :425, as written there.
-# Values: 5 for identity(5); 2.5 for identity(x) into a double; 2 for identity(x) into an int (the result is converted
+# Values: 5 for identity(5); 2.5 for identity(x) into a double; 2 for identity(x) into an int by cast (no route takes a double into an int; the result is converted
 # separately, by trunc); 10 for calculate(2, 3, 4); 5.5 for calculate(h, 3, 4) with h a double (the bare 3 and 4 become double).
 # run returns 0 when every check holds, else the number of the first check that does not.
 Identity:
@@ -31,7 +31,7 @@ CallResult:
         second :double Identity\identity(x)
         if: second != 2.5
             return: 2
-        third :int Identity\identity(x)
+        third :int (cast: (int) Identity\identity(x))
         if: third != 2
             return: 3
         fourth :int Arithmetic\calculate(2, 3, 4)

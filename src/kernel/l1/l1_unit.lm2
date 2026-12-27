@@ -175,6 +175,13 @@ immutable:
                     while: one < L1Graph\slots\count(group)
                         cell :@@ L1Graph\slot_at\address(group one)
                         one := one + 1U
+                        # a table of a system scalar TYPE, `lm_tab1 :[3]int [1 2 3]`, is a record of the graph whose value is the Array
+                        if: Printer\arena_place\field(arena cell) = Printer\field\record
+                            scalar :int L1Unit\arena_record_to_int\table(arena out cell)
+                            if: scalar > 0
+                                return: 0
+                            if: scalar = 0
+                                continue
                         # `name :[]Row [...]` is three parts: the `:`, the TYPE (a square and the name of the record) and the square of the rows
                         element :@KernelLmx L1Unit\arena_cell_to_ref_lmx\table_element(arena cell)
                         if: element = 0
@@ -219,7 +226,7 @@ immutable:
                                     letters :@char (cast: (@char) value\storage)
                                     j :size_t 0U
                                     while: j < length(value)
-                                        if: letters[j] < 32
+                                        if: (cast: (uchar) letters[j]) < 32
                                             return: L1Unit\arena_refused_to_ref_char\refuse(arena out refused_rule refused_node cells)
                                         if: (letters[j] = '"' || letters[j] = '\\') && LowerOut\text_char_to_int\put(out '\\') != 0
                                             return: 0
@@ -273,6 +280,66 @@ immutable:
                 if: square = 0 || length(square) = 0U || (cast: (@char) square\storage)[0] != '['
                     return: 0
                 return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(typed 1U))
+        ---
+        arena_record_to_int:
+            arena :@KernelArena
+            out :@LowerText
+            cell :@@
+            return: int
+            # written as `static const int lm_tab1_data[3] = {1, 2, 3};` and `static KernelLmx lm_tab1 = {0, 3U, (void *)lm_tab1_data};` under one mark of
+            # splice.lm2; an Array of zeros has no initializer. 0 written; -1 where the cell holds no Array of a system TYPE; 1 where memory is short
+            table:
+                value :@byte Printer\arena_slot_to_ref_byte\recorded(arena cell)
+                if: value = 0
+                    return: -1
+                type :@KernelLmx Records\value\type_of(value)
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: -1
+                element :@KernelLmx Arrays\arena_description\dense(arena type)
+                named :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+                if: element = 0 || named = 0
+                    return: -1
+                system :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena element)
+                if: system = 0
+                    return: -1
+                element_c :@char L1Text\ctype\of((cast: (@char) system\storage), length(system))
+                if: element_c = 0
+                    return: -1
+                array :@KernelLmx (cast: (@KernelLmx) value)
+                count :size_t length(array)
+                if: LowerOut\text_word_to_int\add(out "/*@ table ") != 0 || LowerOut\text_lmx_to_int\add(out named) != 0 || LowerOut\text_word_to_int\add(out "*/\nstatic const ") != 0 || LowerOut\text_word_to_int\add(out element_c) != 0
+                    return: 1
+                if: LowerOut\text_char_to_int\put(out ' ') != 0 || LowerOut\text_lmx_to_int\add(out named) != 0 || LowerOut\text_word_to_int\add(out "_data[") != 0 || LowerOut\text_number_to_int\write(out count) != 0 || LowerOut\text_char_to_int\put(out ']') != 0
+                    return: 1
+                if: Printer\arena_value_to_int\written(arena value) != 0
+                    bytes_each :size_t Types\item\bytes(element)
+                    if: LowerOut\text_word_to_int\add(out " = {") != 0
+                        return: 1
+                    at :size_t 0U
+                    while: at < count
+                        if: at != 0U && LowerOut\text_word_to_int\add(out ", ") != 0
+                            return: 1
+                        if: bytes_each = 1U
+                            raw :int (cast: (int) (cast: (@char) array\storage)[at])
+                            if: raw < 0
+                                if: LowerOut\text_char_to_int\put(out '-') != 0
+                                    return: 1
+                                raw := 0 - raw
+                            if: LowerOut\text_number_to_int\write(out (cast: (size_t) raw)) != 0
+                                return: 1
+                        else:
+                            item :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena value Printer\part\element at)
+                            if: item = 0 || LowerOut\text_lmx_to_int\add(out item) != 0
+                                return: 1
+                        at := at + 1U
+                    if: LowerOut\text_char_to_int\put(out '}') != 0
+                        return: 1
+                if: LowerOut\text_word_to_int\add(out ";\nstatic KernelLmx ") != 0 || LowerOut\text_lmx_to_int\add(out named) != 0 || LowerOut\text_word_to_int\add(out " = {0, ") != 0 || LowerOut\text_number_to_int\write(out count) != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(out "U, (void *)") != 0 || LowerOut\text_lmx_to_int\add(out named) != 0 || LowerOut\text_word_to_int\add(out "_data};\n") != 0
+                    return: 1
+                return: 0
         ---
         arena_refused_to_ref_char:
             arena :@KernelArena

@@ -1,0 +1,7 @@
+# s0056/01d: `08` is no number, and no int holds it
+Doc:
+    value :int 08
+WrittenNoNumber:
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

@@ -1,0 +1,7 @@
+# an Array by such a name, an element of it and the address of one
+Probe:
+    return: int
+    run:
+        `à` :[3]int [1 2 3]
+        `p é` :@int @`à`[1]
+        return: `à`[2] + `p é`[0]

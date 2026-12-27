@@ -1,0 +1,10 @@
+# the address of a Structure, and an untyped address, go into lmx as before
+Box:
+    int: a := 5
+LmxStructureTaken:
+    return: int
+    run:
+        x :lmx @Box
+        v :@ @Box
+        y :lmx v
+        return: (cast: (int) (x != y))

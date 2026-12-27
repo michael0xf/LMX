@@ -26,7 +26,11 @@ ConversionRuleCheck:
                 return: 3
             if: ConversionTable\arithmetic_kind\of(arena from_type to_type) != kinds[pair]
                 return: 4
-            if: ConversionTable\admits\allowed(arena from_type to_type) != 1
+            # a floating value into an integer (kind 5) has no route of the initial table (LMX_semantics 2.6)
+            admitted :int 1
+            if: kinds[pair] = 5
+                admitted := 0
+            if: ConversionTable\admits\allowed(arena from_type to_type) != admitted
                 return: 5
             if: ConversionTable\row\find(arena from_type to_type) != 0
                 return: 6
@@ -44,8 +48,8 @@ ConversionRuleCheck:
             return: 8
         if: ConversionTable\arithmetic_kind\of(arena ldouble_type float_type) != 2 || ConversionTable\admits\allowed(arena ldouble_type float_type) != 1
             return: 9
-        # a TYPE with no rank in the rule (uchar) is no arithmetic TYPE of the rule: the rule gives none, and no row is written for it
-        if: ConversionTable\arithmetic_kind\of(arena int_type uchar_type) != -1
+        # every integer TYPE has its rank: int and uchar differ in the sign, both ways
+        if: ConversionTable\arithmetic_kind\of(arena int_type uchar_type) != 3 || ConversionTable\arithmetic_kind\of(arena uchar_type int_type) != 3
             return: 10
         return: 0
 

@@ -1,0 +1,83 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+
+# THE WRAPPERS OF THE CALLS OF C THAT NOTHING REACHES (kernel/unit.lm2 keyed): the module Own is called by nobody in this program, and still its calls of C have their
+# wrappers, under a cast as well, so the same text translated while running makes them. The interpreter meets the same calls of a reached module, Told, and must read them as
+# before: a key that only an unreached method or a cast gives is never one of two TYPEs for it.
+Own:
+    texts:
+        first :@char
+        second :@char
+        return: int
+        length:
+            size :size_t c.strlen(first)
+            return: (cast: (int) size) * 100 + (cast: (int) c.strlen(second))
+        copied:
+            room :@char (cast: (@char) c.malloc(64U))
+            if: room = 0
+                return: -1
+            c.strcpy(room first)
+            c.strcat(room second)
+            size :int c.strlen(room)
+            c.free(room)
+            return: size
+Told:
+    return: int
+    length:
+        text :@char "seven77"
+        size :size_t c.strlen(text)
+        return: (cast: (int) size)
+SljitCWrappers:
+    import: @layout
+    ShapeTexts:
+        first :@char
+        second :@char
+        return: int
+    Texts :: @ShapeTexts
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "include: \"<string.h>\"\ninclude: \"<stdlib.h>\"\nProbe:\n    texts:\n        first :@char\n        second :@char\n        return: int\n        length:\n            size :size_t c.strlen(first)\n            return: (cast: (int) size) * 100 + (cast: (int) c.strlen(second))\n        copied:\n            room :@char (cast: (@char) c.malloc(64U))\n            if: room = 0\n                return: -1\n            c.strcpy(room first)\n            c.strcat(room second)\n            size :int c.strlen(room)\n            c.free(room)\n            return: size\nProbe\\texts\\length(\"a\" \"a\")\nProbe\\texts\\copied(\"a\" \"a\")\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 2
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 3
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 4
+        fault :int 0
+        measured :@Texts SljitUnit\compile\made(lowered, "Probe\\texts\\length", @fault)
+        if: measured = 0 || fault != 0
+            return: 5
+        if: measured("abcd" "xy") != 402 || measured("" "xyz") != 3
+            return: 6
+        copied :@Texts SljitUnit\compile\made(lowered, "Probe\\texts\\copied", @fault)
+        if: copied = 0 || fault != 0
+            return: 7
+        if: copied("abcd" "xy") != 6 || copied("" "") != 0
+            return: 8
+        if: Told\length() != 7
+            return: 9
+        # the interpreter runs the reached one by its graph
+        root :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        group :@@ Walk\arena_named_to_ref_ref\found(arena root Names\arena_bytes_count\intern(arena "Told" 4U))
+        if: group = 0
+            return: 10
+        method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\intern(arena "length" 6U))
+        value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        if: method = 0 || value = 0
+            return: 11
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)
+        if: flow != Interpreter\flows\returned || value\magnitude != 7ULL
+            if: rule != 0
+                Platform\text\line(rule)
+            return: 12
+        return: 0

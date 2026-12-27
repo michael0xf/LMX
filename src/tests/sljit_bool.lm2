@@ -1,0 +1,273 @@
+# `bool` in machine code (tests/sljit_emit.lm2, truth): a conversion to it gives 0 for 0 and 1 for any other value, an integer whose low byte is 0, a real below 1 and an address
+# among them (LMX_semantics, the conversions). The module Own is built by C, the same text is translated while running, and the answers are compared over the edges.
+Own:
+    told:
+        x :int
+        return: bool
+        said:
+            return: x
+        both:
+            return: x = 256
+    taken:
+        b :bool
+        return: int
+        ten:
+            return: (cast: (int) b) + 10
+    asked:
+        x :int
+        return: int
+        made:
+            v :bool x
+            return: (cast: (int) v)
+        stored:
+            v :bool 0
+            v := x
+            return: (cast: (int) v)
+        casted:
+            return: (cast: (int) (cast: (bool) x))
+        of_real:
+            y :double (cast: (double) x) / 1024.0
+            b :bool y
+            return: (cast: (int) b) + (cast: (int) (cast: (bool) y)) * 10
+        of_small:
+            y :float (cast: (float) x) / 1048576.0f
+            return: (cast: (int) (cast: (bool) y))
+        of_negative_zero:
+            y :double (cast: (double) x) * 0.0
+            return: (cast: (int) (cast: (bool) y))
+        of_wide:
+            y :longlong (cast: (longlong) x) * 4294967296LL
+            b :bool (cast: (bool) y)
+            return: (cast: (int) b)
+        of_address:
+            p :@int @x
+            return: (cast: (int) (cast: (bool) p))
+        summed:
+            b :bool x
+            return: b + b + (b & 2) * 100
+        added:
+            b :bool 1
+            b += x
+            return: (cast: (int) b)
+        held:
+            bs :[3]bool [0 0 0]
+            bs[0] := x
+            bs[2] := x & 256
+            return: (cast: (int) bs[0]) + (cast: (int) bs[1]) * 10 + (cast: (int) bs[2]) * 100
+        asked:
+            b :bool x
+            if: b
+                return: 7
+            return: 8
+        compared:
+            b :bool x
+            return: (cast: (int) (b = 1)) + (cast: (int) (b != 0)) * 10
+        to_real:
+            b :bool x
+            d :double b
+            return: (cast: (int) (d * 3.0))
+        chosen:
+            b :bool x
+            return: b ? 5 : 6
+        given:
+            return: (cast: (int) told\said(x)) + (cast: (int) told\both(x)) * 10
+        passed:
+            return: taken\ten(x)
+    ---
+SljitBool:
+    import: @layout
+    ShapeAsked:
+        x :int
+        return: int
+    Asked :: @ShapeAsked
+    one:
+        lowered :@KernelLmx
+        path :@char
+        return: @
+        code:
+            fault :int 0
+            made :@ SljitUnit\compile\made(lowered, path, @fault)
+            if: made = 0 || fault != 0
+                Platform\text_code\line(path fault)
+                return: 0
+            return: made
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    told:\n        x :int\n        return: bool\n        said:\n            return: x\n        both:\n            return: x = 256\n    taken:\n        b :bool\n        return: int\n        ten:\n            return: (cast: (int) b) + 10\n    asked:\n        x :int\n        return: int\n        made:\n            v :bool x\n            return: (cast: (int) v)\n        stored:\n            v :bool 0\n            v := x\n            return: (cast: (int) v)\n        casted:\n            return: (cast: (int) (cast: (bool) x))\n        of_real:\n            y :double (cast: (double) x) / 1024.0\n            b :bool y\n            return: (cast: (int) b) + (cast: (int) (cast: (bool) y)) * 10\n        of_small:\n            y :float (cast: (float) x) / 1048576.0f\n            return: (cast: (int) (cast: (bool) y))\n        of_negative_zero:\n            y :double (cast: (double) x) * 0.0\n            return: (cast: (int) (cast: (bool) y))\n        of_wide:\n            y :longlong (cast: (longlong) x) * 4294967296LL\n            b :bool (cast: (bool) y)\n            return: (cast: (int) b)\n        of_address:\n            p :@int @x\n            return: (cast: (int) (cast: (bool) p))\n        summed:\n            b :bool x\n            return: b + b + (b & 2) * 100\n        added:\n            b :bool 1\n            b += x\n            return: (cast: (int) b)\n        held:\n            bs :[3]bool [0 0 0]\n            bs[0] := x\n            bs[2] := x & 256\n            return: (cast: (int) bs[0]) + (cast: (int) bs[1]) * 10 + (cast: (int) bs[2]) * 100\n        asked:\n            b :bool x\n            if: b\n                return: 7\n            return: 8\n        compared:\n            b :bool x\n            return: (cast: (int) (b = 1)) + (cast: (int) (b != 0)) * 10\n        to_real:\n            b :bool x\n            d :double b\n            return: (cast: (int) (d * 3.0))\n        chosen:\n            b :bool x\n            return: b ? 5 : 6\n        given:\n            return: (cast: (int) told\\said(x)) + (cast: (int) told\\both(x)) * 10\n        passed:\n            return: taken\\ten(x)\n    ---\nProbe\\asked\\made(1)\nProbe\\asked\\stored(1)\nProbe\\asked\\casted(1)\nProbe\\asked\\of_real(1)\nProbe\\asked\\of_small(1)\nProbe\\asked\\of_negative_zero(1)\nProbe\\asked\\of_wide(1)\nProbe\\asked\\of_address(1)\nProbe\\asked\\summed(1)\nProbe\\asked\\added(1)\nProbe\\asked\\held(1)\nProbe\\asked\\asked(1)\nProbe\\asked\\compared(1)\nProbe\\asked\\to_real(1)\nProbe\\asked\\chosen(1)\nProbe\\asked\\given(1)\nProbe\\asked\\passed(1)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 2
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 3
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 4
+        wrong :int 0
+        xs :[10]int [0 1 -1 2 255 256 -256 65536 2147483647 -2147483647]
+        i :int 0
+        code_made :@Asked one\code(lowered "Probe\\asked\\made")
+        if: code_made = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_made(xs[i]) != Own\asked\made(xs[i])
+                Platform\text_code\line("made" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_stored :@Asked one\code(lowered "Probe\\asked\\stored")
+        if: code_stored = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_stored(xs[i]) != Own\asked\stored(xs[i])
+                Platform\text_code\line("stored" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_casted :@Asked one\code(lowered "Probe\\asked\\casted")
+        if: code_casted = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_casted(xs[i]) != Own\asked\casted(xs[i])
+                Platform\text_code\line("casted" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_of_real :@Asked one\code(lowered "Probe\\asked\\of_real")
+        if: code_of_real = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_of_real(xs[i]) != Own\asked\of_real(xs[i])
+                Platform\text_code\line("of_real" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_of_small :@Asked one\code(lowered "Probe\\asked\\of_small")
+        if: code_of_small = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_of_small(xs[i]) != Own\asked\of_small(xs[i])
+                Platform\text_code\line("of_small" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_of_negative_zero :@Asked one\code(lowered "Probe\\asked\\of_negative_zero")
+        if: code_of_negative_zero = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_of_negative_zero(xs[i]) != Own\asked\of_negative_zero(xs[i])
+                Platform\text_code\line("of_negative_zero" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_of_wide :@Asked one\code(lowered "Probe\\asked\\of_wide")
+        if: code_of_wide = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_of_wide(xs[i]) != Own\asked\of_wide(xs[i])
+                Platform\text_code\line("of_wide" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_of_address :@Asked one\code(lowered "Probe\\asked\\of_address")
+        if: code_of_address = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_of_address(xs[i]) != Own\asked\of_address(xs[i])
+                Platform\text_code\line("of_address" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_summed :@Asked one\code(lowered "Probe\\asked\\summed")
+        if: code_summed = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_summed(xs[i]) != Own\asked\summed(xs[i])
+                Platform\text_code\line("summed" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_added :@Asked one\code(lowered "Probe\\asked\\added")
+        if: code_added = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_added(xs[i]) != Own\asked\added(xs[i])
+                Platform\text_code\line("added" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_held :@Asked one\code(lowered "Probe\\asked\\held")
+        if: code_held = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_held(xs[i]) != Own\asked\held(xs[i])
+                Platform\text_code\line("held" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_asked :@Asked one\code(lowered "Probe\\asked\\asked")
+        if: code_asked = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_asked(xs[i]) != Own\asked\asked(xs[i])
+                Platform\text_code\line("asked" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_compared :@Asked one\code(lowered "Probe\\asked\\compared")
+        if: code_compared = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_compared(xs[i]) != Own\asked\compared(xs[i])
+                Platform\text_code\line("compared" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_to_real :@Asked one\code(lowered "Probe\\asked\\to_real")
+        if: code_to_real = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_to_real(xs[i]) != Own\asked\to_real(xs[i])
+                Platform\text_code\line("to_real" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_chosen :@Asked one\code(lowered "Probe\\asked\\chosen")
+        if: code_chosen = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_chosen(xs[i]) != Own\asked\chosen(xs[i])
+                Platform\text_code\line("chosen" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_given :@Asked one\code(lowered "Probe\\asked\\given")
+        if: code_given = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_given(xs[i]) != Own\asked\given(xs[i])
+                Platform\text_code\line("given" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        code_passed :@Asked one\code(lowered "Probe\\asked\\passed")
+        if: code_passed = 0
+            return: 5
+        i := 0
+        while: i < 10
+            if: code_passed(xs[i]) != Own\asked\passed(xs[i])
+                Platform\text_code\line("passed" xs[i])
+                wrong := wrong + 1
+            i := i + 1
+        # C itself is held to the rule on the number that a low byte would lose
+        if: Own\asked\made(256) != 1 || Own\asked\of_real(1) != 11 || Own\asked\of_wide(1) != 1 || Own\asked\given(256) != 11 || Own\asked\passed(256) != 11
+            return: 6
+        if: wrong != 0
+            return: 7
+        return: 0

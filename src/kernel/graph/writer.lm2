@@ -144,7 +144,7 @@ immutable:
                 # `sys.toLmx(@S)` prints S's graph (LMX_semantics :3006): its TYPEs and names are read by the arena the graph belongs to, the given arena takes the text alone. A graph of the
                 # running program stands in the Thread's arena
                 read :@KernelArena arena
-                if: structure != 0 && Arena\arena_address\held_value(arena (cast: (@byte) structure)) = 0
+                if: structure != 0 && Arena\arena_address\held_record(arena (cast: (@byte) structure)) = 0
                     current :@KernelLmx Thread\ref_lmx\current()
                     if: current != 0
                         of_thread :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
@@ -336,12 +336,37 @@ immutable:
                     # a single declaration has one value on its line (LMX_grammar, the EBNF: one optional expression), and a second value on that line begins the next field; what its body
                     # holds after the value stands on deeper lines, where the declaration keeps it («Deeper lines remain in the body»). The value is the cell after the TYPE and its `\` steps
                     if: role = Writer\role\declaration
-                        if: at > Writer\arena_list_to_size_t\valued(state\page\arena form\node)
+                        valued_at :size_t Writer\arena_list_to_size_t\valued(state\page\arena form\node)
+                        body_cells :@@ (cast: (@@) form\node\storage)
+                        value_at :size_t valued_at
+                        if: value_at < length(form\node) && Printer\arena_place\field(state\page\arena body_cells + value_at) = Printer\field\atom
+                            colon_word :@KernelLmx Names\arena_slot\lookup(state\page\arena body_cells + value_at)
+                            if: colon_word != 0 && Printer\arena_name_word\equals(state\page\arena colon_word ":") != 0
+                                value_at := value_at + 1U
+                        plain_after :int 0
+                        each :size_t value_at + 1U
+                        while: each < length(form\node)
+                            of_each :int Printer\arena_place\field(state\page\arena body_cells + each)
+                            if: of_each != Printer\field\group && of_each != Printer\field\comment && of_each != Printer\field\string_mark && of_each != Printer\field\skip
+                                plain_after := 1
+                            each := each + 1U
+                        if: plain_after != 0 && at >= value_at
                             Printer\state_column\newline(state\page form\column + 4U)
                             return
+                        if: at > valued_at
+                            if: state\walk\kind = Printer\field\group || state\walk\kind = Printer\field\comment || Printer\arena_place\field(state\page\arena body_cells + (at - 1U)) = Printer\field\group || Printer\arena_place\field(state\page\arena body_cells + (at - 1U)) = Printer\field\comment
+                                Printer\state_column\newline(state\page form\column + 4U)
+                                return
                     # the TYPE of a kept declaration is written glued after its colon
                     if: at != 0U && (form\flags & Writer\flag\glued) = 0 && (role != Writer\role\declaration || (at != 1U && Writer\state_to_int\mark(state) = 0))
-                        Printer\state\space(state\page)
+                        glue :int 0
+                        if: role = Writer\role\declaration
+                            marks :@@ (cast: (@@) form\node\storage)
+                            before_word :@KernelLmx Names\arena_slot\lookup(state\page\arena marks + (at - 1U))
+                            if: before_word != 0 && Printer\arena_name_word\equals(state\page\arena before_word ":") != 0 && Printer\arena_place\field(state\page\arena marks + (at - 1U)) = Printer\field\atom
+                                glue := 1
+                        if: glue = 0
+                            Printer\state\space(state\page)
                     return
                 if: role = Writer\role\operation
                     if: (form\flags & Writer\flag\index) != 0
@@ -419,6 +444,15 @@ immutable:
                     return
                 form :@WriterForm state\forms + (state\count - 1U)
                 form\written := form\written + 1U
+                # a numeral written with its own sign reads as that sign over its digits: as the first operand of a sign that binds tighter it needs
+                # a bracket
+                signed :int 0
+                if: form\role = Writer\role\operation && form\written = 1U && Writer\arena_slot_to_int_signed\numeral(state\page\arena state\walk\slot) != 0
+                    under :@ExpressionSign Writer\arena_node_list_to_ref_sign\row(state\page\arena state\signs form\node)
+                    minus :@ExpressionSign Operations\list_name_to_ref_sign\row(state\signs Names\arena_bytes_count\intern(state\page\arena "-" 1U))
+                    if: under != 0 && minus != 0 && under\priority > minus\threshold
+                        signed := 1
+                        Printer\state_word\write(state\page "(")
                 # (the item of a depth group that lift left to be written whole: the group, then the item by itself)
                 # (a matrix operation with arguments writes it itself, before its square)
                 if: state\pending != 0 && Writer\arena_node_name_to_int\argued(state\page\arena state\walk\place state\walk\name) = 0
@@ -427,6 +461,8 @@ immutable:
                     Writer\state_slot_to_int_part\part(state state\walk\slot)
                 else:
                     Writer\state_cell\cell(state)
+                if: signed != 0
+                    Printer\state_word\write(state\page ")")
                 if: (form\flags & Writer\flag\lines) != 0
                     Writer\form\comma(state form)
             # a Structure ends
@@ -511,6 +547,13 @@ immutable:
                     return: 0
                 if: Printer\arena_place\field(arena parts) = Printer\field\group
                     return: 1
+                # a TYPE glued to a bracket is a value of it (`[]int (1 2 3)`): a block of names under a head that begins with a square or with `@` stands before a colon
+                if: Printer\arena_place\field(arena parts) = Printer\field\square
+                    return: 1
+                if: length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom
+                    first_word :@KernelLmx Names\arena_slot\lookup(arena parts)
+                    if: first_word != 0 && length(first_word) != 0U && ((cast: (@char) first_word\storage))[0] = '@'
+                        return: 1
                 # a word with its suffix before a colon, `char@: x`
                 if: length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts) "@") = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts + (length(name) - 1U)) "@") != 0
                     return: 1
@@ -530,7 +573,12 @@ immutable:
                 cells :@@ (cast: (@@) form\node\storage)
                 if: Writer\arena_slot_list_to_int_side\test(arena state\walk\slot state\signs 0U) = 0
                     return
-                if: Printer\arena_place\field(arena cells + (at - 1U)) = Printer\field\skip || Writer\arena_slot_list_to_int_side\test(arena cells + (at - 1U) state\signs 1U) != 0
+                back :size_t at
+                while: back != 0U && Printer\arena_place\field(arena cells + (back - 1U)) = Printer\field\comment
+                    back := back - 1U
+                if: back = 0U
+                    return
+                if: Printer\arena_place\field(arena cells + (back - 1U)) = Printer\field\skip || Writer\arena_slot_list_to_int_side\test(arena cells + (back - 1U) state\signs 1U) != 0
                     return
                 Printer\state_word\write(state\page ",")
             # a cell of the lines form: its line begins four places right of the form's; a comma ends the line of a cell that is not the last, and stands before the # of a
@@ -539,6 +587,12 @@ immutable:
                 node :@KernelLmx form\node
                 cells :@@ (cast: (@@) node\storage)
                 kind :int Printer\arena_place\field(state\page\arena cells + at)
+                deeper :size_t form\column + 4U
+                stands :int 0
+                if: (form\flags & Writer\flag\unbracketed) != 0
+                    deeper := form\column
+                    if: at = 0U
+                        stands := 1
                 # the marks of a string are not written: the last cell written may stand before them
                 last :size_t length(node) - 1U
                 while: last != 0U && Printer\arena_place\field(state\page\arena cells + last) = Printer\field\string_mark
@@ -547,14 +601,17 @@ immutable:
                     if: at != 0U && state\page\broken = 0 && form\comma != 2
                         Printer\state_word\write(state\page ",")
                     form\comma := 0
-                    Printer\state_column\newline(state\page form\column + 4U)
+                    if: stands = 0
+                        Printer\state_column\newline(state\page deeper)
                     return
                 if: kind = Printer\field\skip
                     # a skip brings the separator that makes it on its own line: none is waited for before the next cell
                     form\comma := 2
-                    Printer\state_column\newline(state\page form\column + 4U)
+                    if: stands = 0
+                        Printer\state_column\newline(state\page deeper)
                     return
-                Printer\state_column\newline(state\page form\column + 4U)
+                if: stands = 0
+                    Printer\state_column\newline(state\page deeper)
                 form\comma := 0
                 if: at < last && Printer\arena_place\field(state\page\arena cells + (at + 1U)) != Printer\field\comment
                     form\comma := 1
@@ -693,7 +750,7 @@ immutable:
                         coded_method :@KernelLmx NativeRows\arena_address_to_ref_lmx\coded(arena (cast: (@) target))
                         if: coded_method != 0
                             target := (cast: (@) coded_method)
-                if: Arena\arena_address\held_value(arena target) = 0
+                if: Arena\arena_address\held_record(arena target) = 0
                     return: 2
                 # a pointer to what is no Structure (the characters of a string, a value's record) is written as before: the path is for a named Structure or method
                 if: Records\value\type_of((cast: (@byte) target)) != Types\arena_to_ref_lmx\structure(arena)
@@ -1195,6 +1252,14 @@ immutable:
                 if: named_value = 0 && (kind = Printer\field\comment || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\string_mark)
                     state\page\failed := Writer\failure\shape
                     return
+                if: use = Writer\use\prefix && kind = Printer\field\group
+                    of_sign :@KernelLmx Names\arena_address\lookup(arena (cast: (@) parent\node))
+                    if: of_sign != 0 && length(of_sign) = 1U && Printer\arena_name_word\equals(arena of_sign "@") != 0
+                        Printer\state_word\write(state\page "(")
+                        form\flags := Writer\flag\bracket
+                        form\outer := parent\node
+                        form\stopped := 0
+                        return
                 if: kind = Printer\field\skip && at + 1U != length(parent\node)
                     # only an operand that waits and gets nothing is written: the comma after the sign
                     state\page\failed := Writer\failure\skip
@@ -1459,6 +1524,11 @@ immutable:
                         # computation (LMX_semantics: Literals and field names). A name that no longer spells the value of the record (a value changed since) is not
                         # written: the record is, below
                         spelled_chars :@char (cast: (@char) state\walk\name\storage)
+                        # a sign glued before a number that carries its own would read back as `--` (the step of a variable): brackets part them, `-(-2147483648L)`
+                        bracket :int 0
+                        if: state\page\used != 0U && (spelled_chars[0] = '-' || spelled_chars[0] = '+') && state\page\out[state\page\used - 1U] = spelled_chars[0]
+                            Printer\state_word\write(state\page "(")
+                            bracket := 1
                         # whether the name spells the least value of the record's signed TYPE, `-MAX-1`: its magnitude is held by no signed TYPE
                         lowest :int 0
                         if: length(state\walk\name) > 1U && spelled_chars[0] = '-'
@@ -1477,9 +1547,13 @@ immutable:
                         # machines, and the numeral of that magnitude builds no such record. The least int is its numeral
                         if: lowest != 0 && spelled_chars[length(state\walk\name) - 1U] = 'L'
                             Printer\state_value\literal(state\page state\walk\value)
+                            if: bracket != 0
+                                Printer\state_word\write(state\page ")")
                             return
                         if: lowest != 0 || Printer\arena_value_name\matches(arena state\walk\value state\walk\name) != 0 || Writer\arena_value_name_to_int\digits(arena state\walk\value state\walk\name) != 0
                             Printer\state_bytes_count\write(state\page spelled_chars length(state\walk\name))
+                            if: bracket != 0
+                                Printer\state_word\write(state\page ")")
                             return
                     value_family :@KernelLmx (cast: (@KernelTypeFields) (Records\value\type_of(state\walk\value))\storage)\family
                     in_line :@KernelLmx Names\arena_address\lookup(arena (cast: (@) form\node))
@@ -1735,7 +1809,7 @@ immutable:
                 # the place of the value of a declaration in its body: the cell after its colon and its TYPE, and after the `\` steps of a TYPE path
                 at :size_t 2U
                 cells :@@ (cast: (@@) list\storage)
-                while: at + 1U < length(list) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "\\") != 0
+                while: at + 1U < length(list) && Printer\arena_place\field(arena cells + at) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "\\") != 0
                     at := at + 2U
                 return: at
             single:
@@ -1861,6 +1935,18 @@ immutable:
                 if: shape = 2 && (row\uses & Operand\uses\prefix) = 0
                     return: 0
                 return: shape
+        ---
+        arena_slot_to_int_signed:
+            arena :@KernelArena
+            slot :@@
+            return: int
+            numeral:
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0 || length(word) < 2U
+                    return: 0
+                first :char ((cast: (@char) word\storage))[0]
+                second :char ((cast: (@char) word\storage))[1]
+                return: (cast: (int) ((first = '-' || first = '+') && ((second >= '0' && second <= '9') || second = '.')))
         ---
         arena_node_list_to_ref_sign:
             arena :@KernelArena

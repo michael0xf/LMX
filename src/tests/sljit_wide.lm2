@@ -400,7 +400,7 @@ SljitWide:
         group_summed :@KernelLmx SljitEmit\node_word\named(probe "g_summed")
         if: group_summed = 0
             return: 18
-        code_summed :@ SljitEmit\method\compile(group_summed, SljitEmit\node_word\named(group_summed "summed"), @fault)
+        code_summed :@ SljitUnit\compile\made(lowered, "Probe\\g_summed\\summed", @fault)
         if: code_summed = 0 || fault != 0
             return: 19
         f_summed :@S_summed code_summed
@@ -684,7 +684,7 @@ SljitWide:
         group_indexed :@KernelLmx SljitEmit\node_word\named(probe "g_indexed")
         if: group_indexed = 0
             return: 218
-        code_indexed :@ SljitEmit\method\compile(group_indexed, SljitEmit\node_word\named(group_indexed "indexed"), @fault)
+        code_indexed :@ SljitUnit\compile\made(lowered, "Probe\\g_indexed\\indexed", @fault)
         if: code_indexed = 0 || fault != 0
             return: 219
         f_indexed :@S_indexed code_indexed

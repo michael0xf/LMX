@@ -1,0 +1,30 @@
+Example:
+    []int: required available
+    return: int
+    run:
+        required[0] := required[0] + 1
+        return: cast: (int) length(required) * 100 + length(available) * 10 + required[0]
+Out:
+    done :int 0
+    r :int 0
+Ask:
+    sel :int
+    take:
+        x :[]int [5]
+        y :[]int [7 8]
+        Out\r := Example\run(required := x, available := y) - 126 + x[0] - 5
+        Out\done := 1
+Main:
+    turns :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Main\turns := Main\turns + 1
+        if: Main\turns = 1
+            post:
+                ask:
+                    me\Ask\take(1)
+        if: Main\turns < 400 && Out\done = 0
+            sys.endturn()
+        return: (cast: (int) (Out\done != 1 || Out\r != 0))
+Main\go()

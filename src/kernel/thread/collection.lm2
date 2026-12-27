@@ -83,6 +83,11 @@ immutable:
                             input :@DoorInput (cast: (@DoorInput) arena\door)
                             if: state_value_ref_to_int\push(state (cast: (@) input\lane)) != 0
                                 return: 1
+                        # the suspended activations (kernel/turn.lm2): the links of their list, each with its occurrence and its Array of words
+                        if: arena\suspended != 0 && state_value_ref_to_int\push(state (cast: (@) arena\suspended)) != 0
+                            return: 1
+                        if: arena\producers != 0 && state_value_ref_to_int\push(state (cast: (@) arena\producers)) != 0
+                            return: 1
                         return: 0
                     ---
                 state_box:
@@ -748,7 +753,7 @@ immutable:
                 # and no registry of TYPEs and no walk of the canonical arena tells a descriptor from another word. One that lies in the
                 # arena being collected (a description the arena made itself) is kept by every record that holds it. An address
                 # that a cast or a C door makes elsewhere is the fault of the program until memory protection exists. The author, 6 December
-                # 2026 (LMX_blog/2026-12-06-no-locks-in-arenas.md, verbatim): «type это адрес дескриптора. Код дескриптор не меняет де
+                # 2026 (docs/DECISIONS.md#no-global-lock-or-shared-registry, verbatim): «type это адрес дескриптора. Код дескриптор не меняет де
                 # факто. Если пользователь решил испортить программу -- его дело пока мы не ввели защиту памяти»
                 if: ((cast: (uintptr_t) value) % sys.alignof(@)) != 0U
                     return: 1

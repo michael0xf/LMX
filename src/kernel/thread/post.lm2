@@ -305,7 +305,7 @@ immutable:
                 return: message()
             held:
                 # asked by the one user of the arena
-                if: target = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) target)) = 0
+                if: target = 0 || Arena\arena_address\held_record(arena, (cast: (@byte) target)) = 0
                     return: status\refused
                 return: message()
             message:

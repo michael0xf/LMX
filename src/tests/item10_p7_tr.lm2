@@ -1,0 +1,14 @@
+# Row p7 (item 10): an explicit path through const, Cfg\const\(1)field++ (LMX_semantics :2453). Expected: allowed on both roads;
+# field 1 becomes 21, field 0 stays 10; Probe returns 0. This row keeps the current behaviour and names the new value.
+Cfg:
+    const:
+        field :int 10
+        field :int 20
+    return: int
+Probe:
+    return: int
+    run:
+        Cfg\const\(1)field++
+        if: Cfg\const\(1)field != 21 || Cfg\const\(0)field != 10
+            return: 1
+        return: 0

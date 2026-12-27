@@ -37,6 +37,8 @@ immutable:
                 arena\listed := 0
                 arena\allocated := 0U
                 arena\collected := 0U
+                arena\suspended := 0
+                arena\producers := 0
                 arena\kernel_end := 0U
                 arena\free_names := 0
                 arena\own_product := 0
@@ -591,3 +593,11 @@ immutable:
                     return: 0
                 prefix :@byte (cast: (@byte) ((cast: (uintptr_t) address) - sizeof(@)))
                 return: arena_address_count\held(arena prefix sizeof(@))
+            # whether address lies in the data of an Array, its end included: no record begins there
+            in_array:
+                return: (cast: (int) (Arena\arena_address_to_ref_KernelOwned\held(arena address) != 0))
+            # whether a record of the arena begins at address
+            held_record:
+                if: Arena\arena_address\held_value(arena address) = 0
+                    return: 0
+                return: (cast: (int) (Arena\arena_address\in_array(arena address) = 0))

@@ -572,6 +572,10 @@ immutable:
                     if: from[index] != 0
                         known :@KernelLmx GraphTransfer\context_row\exact(context (cast: (@byte) from[index]))
                         if: known != 0
+                            aliased :@TransferPairFields (cast: (@TransferPairFields) known\storage)
+                            if: (aliased\description)@ = 0
+                                known := 0
+                        if: known != 0
                             held :@TransferPairFields (cast: (@TransferPairFields) known\storage)
                             into[index] := (held\value)@
                             if: GraphTransfer\context_cell\named(context owner (@from[index]) (@into[index])) != 0
@@ -689,6 +693,243 @@ immutable:
                     index += 1U
                 return: (fields\error)@
             ---
+        context_merge:
+            context :@KernelLmx
+            sources :@KernelLmx
+            why :@int
+            return: @KernelLmx
+            # THE MERGE OF SEVERAL SOURCES (LMX_semantics 14.3.2, 14.3.3): the first is the model, a later named field replaces the model's of that name, the others append in the order of the
+            # sources, and one map covers all of them: the result is the copy of the model and every source is mapped to it before a cell is copied, so that a reference to any of them is one
+            # to the result. 0 where it cannot be made: why 1 a later source gives a name another TYPE, 2 a later source carries code, 3 a source is no Structure, 0 the copy failed
+            named_at:
+                context :@KernelLmx
+                owner :@KernelArena
+                from :@@
+                return: @KernelLmx
+                name:
+                    if: owner = 0
+                        return: 0
+                    fields :@TransferFields (cast: (@TransferFields) context\storage)
+                    if: owner = (cast: (@KernelArena) (fields\source)@) && (fields\external)@ = 0
+                        return: Names\arena_slot\lookup(owner from)
+                    return: Names\arena_slot\held(owner from)
+            ---
+            merged:
+                fields :@TransferFields (cast: (@TransferFields) context\storage)
+                source_arena :@KernelArena (cast: (@KernelArena) (fields\source)@)
+                destination :@KernelArena (cast: (@KernelArena) (fields\destination)@)
+                list :@@ (cast: (@@) sources\storage)
+                model :@KernelLmx (cast: (@KernelLmx) list[0U])
+                room :size_t 0U
+                at :size_t 0U
+                while: at < length(sources)
+                    each :@KernelLmx (cast: (@KernelLmx) list[at])
+                    # a Structure by the family of its TYPE, as the copy of a graph takes it (context_value)
+                    of_each :@KernelLmx 0
+                    held_by :@KernelArena GraphTransfer\arena_address\find(source_arena (cast: (@byte) each))
+                    if: held_by != 0
+                        of_each := GraphTransfer\owner_value\description(held_by (cast: (@byte) each))
+                    if: of_each = 0 || ((cast: (@KernelTypeFields) of_each\storage))\family != Types\arena_to_ref_lmx\structure(source_arena)
+                        why@ := 3
+                        return: 0
+                    room := room + length(each)
+                    at := at + 1U
+                values :@@ (cast: (@@) Memory\count_size\allocate(room + 1U sizeof(@)))
+                slots :@@ (cast: (@@) Memory\count_size\allocate(room + 1U sizeof(@)))
+                owners :@@ (cast: (@@) Memory\count_size\allocate(room + 1U sizeof(@)))
+                names :@@ (cast: (@@) Memory\count_size\allocate(room + 1U sizeof(@)))
+                # the source that replaced a model slot last, by its number plus one: a second field of one name in one source has no rule yet
+                taken_by :@size_t (cast: (@size_t) Memory\count_size\allocate(room + 1U sizeof(size_t)))
+                if: values = 0 || slots = 0 || owners = 0 || names = 0 || taken_by = 0
+                    (fields\error)@ := 1
+                    return: 0
+                count :size_t 0U
+                of_model :size_t 0U
+                at := 0U
+                while: at < length(sources)
+                    source :@KernelLmx (cast: (@KernelLmx) list[at])
+                    owner :@KernelArena GraphTransfer\arena_address\find(source_arena (cast: (@byte) source))
+                    cells :@@ (cast: (@@) source\storage)
+                    if: at != 0U
+                        carried_code :@ 0
+                        if: owner != 0 && Tables\arena_key_body\read(owner source @carried_code) != 0
+                            (fields\error)@ := 3
+                            return: 0
+                        if: carried_code != 0
+                            why@ := 2
+                    k :size_t 0U
+                    while: k < length(source)
+                        name :@KernelLmx GraphTransfer\context_merge\named_at\name(context owner (cells + k))
+                        taken :int 0
+                        if: at != 0U && name != 0
+                            j :size_t 0U
+                            while: j < of_model && taken = 0
+                                held :@KernelLmx (cast: (@KernelLmx) names[j])
+                                if: held != 0 && length(held) = length(name) && Memory\left_right_count\compare((cast: (@char) held\storage) (cast: (@char) name\storage) length(name)) = 0
+                                    # which of two same-named model slots a field replaces, or two fields of one source, is not said (14.3.2)
+                                    if: taken_by[j] = at + 1U
+                                        why@ := 4
+                                    other :size_t j + 1U
+                                    while: other < of_model
+                                        twin :@KernelLmx (cast: (@KernelLmx) names[other])
+                                        if: twin != 0 && length(twin) = length(name) && Memory\left_right_count\compare((cast: (@char) twin\storage) (cast: (@char) name\storage) length(name)) = 0
+                                            why@ := 4
+                                        other := other + 1U
+                                    taken_by[j] := at + 1U
+                                    if: values[j] != 0 && cells[k] != 0 && Records\value\type_of((cast: (@byte) values[j])) != Records\value\type_of((cast: (@byte) cells[k]))
+                                        why@ := 1
+                                    values[j] := cells[k]
+                                    slots[j] := (cast: (@) (cells + k))
+                                    owners[j] := (cast: (@) owner)
+                                    taken := 1
+                                j := j + 1U
+                        if: taken = 0
+                            values[count] := cells[k]
+                            slots[count] := (cast: (@) (cells + k))
+                            owners[count] := (cast: (@) owner)
+                            names[count] := (cast: (@) name)
+                            count := count + 1U
+                        k := k + 1U
+                    if: at = 0U
+                        of_model := count
+                    at := at + 1U
+                made :@KernelLmx 0
+                model_owner :@KernelArena GraphTransfer\arena_address\find(source_arena (cast: (@byte) model))
+                if: why@ = 0
+                    description :@KernelLmx GraphTransfer\owner_value\description(model_owner (cast: (@byte) model))
+                    carried_type :@KernelLmx 0
+                    if: description != 0
+                        carried_type := GraphTransfer\context_description\localize(context description)
+                    if: carried_type != 0
+                        made := Records\arena_description_parent_count\create(destination carried_type model\parent count)
+                    if: made = 0 || GraphTransfer\context_value\context_source_value_description_bytes\append(context (cast: (@byte) model) (cast: (@byte) made) description sizeof(KernelLmx)) != 0
+                        (fields\error)@ := 1
+                        made := 0
+                if: made != 0
+                    made\length := count
+                    at := 1U
+                    while: at < length(sources) && made != 0
+                        if: GraphTransfer\context_value\context_source_value_description_bytes\append(context (cast: (@byte) list[at]) (cast: (@byte) made) 0 0U) != 0
+                            (fields\error)@ := 1
+                            made := 0
+                        at := at + 1U
+                if: made != 0 && count != 0U && GraphTransfer\context_value\context_source_value_description_bytes\append(context (cast: (@byte) model\storage) (cast: (@byte) made\storage) 0 length(model) * sizeof(@)) != 0
+                    (fields\error)@ := 1
+                    made := 0
+                if: made != 0 && model\parent != 0
+                    above :@byte GraphTransfer\context_value\copy(context (cast: (@byte) model\parent) 1)
+                    if: above = 0
+                        (fields\error)@ := 1
+                        made := 0
+                    else:
+                        sys.changeParent(made, (cast: (@KernelLmx) above))
+                if: made != 0
+                    into :@@ (cast: (@@) made\storage)
+                    at := 0U
+                    while: at < count && made != 0
+                        child :@byte GraphTransfer\context_value\copy(context (cast: (@byte) values[at]) 0)
+                        if: child = 0 && values[at] != 0
+                            (fields\error)@ := 1
+                            made := 0
+                        else:
+                            into[at] := child
+                            if: owners[at] != 0 && GraphTransfer\context_cell\named(context (cast: (@KernelArena) owners[at]) (cast: (@@) slots[at]) (into + at)) != 0
+                                made := 0
+                        at := at + 1U
+                if: made != 0 && model_owner != 0
+                    body :@ 0
+                    if: Tables\arena_key_body\read(model_owner model @body) != 0 || (body != 0 && GraphTransfer\context_copied_body\carry(context made body) != 0) || NativeRows\source_destination_from_to_to_int\carried(model_owner destination model made) != 0
+                        (fields\error)@ := 3
+                        made := 0
+                Memory\address\free(taken_by)
+                Memory\address\free(names)
+                Memory\address\free(owners)
+                Memory\address\free(slots)
+                Memory\address\free(values)
+                return: made
+        ---
+        # 1 where a Structure the map has copied (not one mapped for its references alone) stands under both `independent` and `immutable`: each is a Structure above it, or an empty one beside
+        # it or beside a Structure above it
+        context_retained:
+            context :@KernelLmx
+            return: int
+            copied:
+                fields :@TransferFields (cast: (@TransferFields) context\storage)
+                source :@KernelArena (cast: (@KernelArena) (fields\source)@)
+                pairs :@KernelLmx (cast: (@KernelLmx) (fields\pairs)@)
+                index :size_t 0U
+                while: index < length(pairs)
+                    rows :@@ (cast: (@@) pairs\storage)
+                    row :@KernelLmx (cast: (@KernelLmx) rows[index])
+                    pair :@TransferPairFields (cast: (@TransferPairFields) row\storage)
+                    description :@KernelLmx (cast: (@KernelLmx) (pair\description)@)
+                    if: description != 0 && (pair\source)@ != (pair\value)@
+                        type_fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                        if: type_fields\family = Types\arena_to_ref_lmx\structure(source)
+                            above :@KernelLmx (cast: (@KernelLmx) (pair\source)@)
+                            has_independent :int 0
+                            has_immutable :int 0
+                            while: above != 0
+                                label :@KernelLmx Names\arena_address\lookup(source (cast: (@) above))
+                                if: label != 0 && Printer\arena_name_word\equals(source label "independent") != 0
+                                    has_independent := 1
+                                if: label != 0 && Printer\arena_name_word\equals(source label "immutable") != 0
+                                    has_immutable := 1
+                                holder :@KernelLmx above\parent
+                                if: holder != 0
+                                    cells :@@ (cast: (@@) holder\storage)
+                                    at :size_t 0U
+                                    while: at < length(holder)
+                                        beside :@KernelLmx (cast: (@KernelLmx) cells[at])
+                                        if: beside != 0 && beside != above
+                                            word :@KernelLmx Names\arena_address\lookup(source (cast: (@) beside))
+                                            if: word != 0 && Printer\arena_name_word\equals(source word "independent") != 0 && length(beside) = 0U
+                                                has_independent := 1
+                                            if: word != 0 && Printer\arena_name_word\equals(source word "immutable") != 0 && length(beside) = 0U
+                                                has_immutable := 1
+                                        at := at + 1U
+                                above := holder
+                            if: has_independent != 0 && has_immutable != 0
+                                return: 1
+                    index += 1U
+                return: 0
+        ---
+        source_destination_graph_list:
+            @KernelArena: source destination
+            @KernelLmx: sources
+            why :@int
+            return: @KernelLmx
+            merged:
+                if: source = 0 || destination = 0 || sources = 0 || source\ready = 0 || destination\ready = 0
+                    return: 0
+                scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(source) source\chunk_size)
+                if: scratch = 0
+                    return: 0
+                scratch_root :@KernelLmx
+                scratch_root := Graph\arena_parent_count\create(scratch 0 0U)
+                owner :@KernelLmx
+                owner := Message\arena_graph\plain(scratch scratch_root)
+                checkpoint :@KernelLmx
+                checkpoint := Checkpoint\scratch_arena\mark(scratch destination)
+                context :@KernelLmx
+                context := scratch_source_destination_eternal_roots\create(scratch source destination 0)
+                result :@KernelLmx
+                result := 0
+                if: owner != 0 && checkpoint != 0 && context != 0
+                    result := GraphTransfer\context_merge\merged(context sources why)
+                    if: result != 0 && GraphTransfer\env\pointers(context) != 0
+                        result := 0
+                    ---
+                    if: result != 0 && GraphTransfer\context_retained\copied(context) != 0
+                        why@ := 5
+                        result := 0
+                    ---
+                if: result = 0 && checkpoint != 0
+                    Checkpoint\arena_point\revert(destination checkpoint)
+                GraphTransfer\context_map\close(context)
+                Ownership\arena\release(scratch)
+                return: result
+        ---
         source_destination_graph_eternal_roots:
             @KernelArena: source destination
             @KernelLmx: graph eternal_roots

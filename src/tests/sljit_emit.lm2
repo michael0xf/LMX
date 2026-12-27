@@ -163,6 +163,9 @@ SljitEmit:
             if: SljitArrays\type\array(arena type) != 0
                 return: 7
             number :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+            # `bool`: a byte that holds 0 or 1 and nothing else, for a conversion to it asks whether the value is 0 (SljitEmit\truth)
+            if: number != 0 && type = Literal\arena_spelled\system(arena "bool")
+                return: 13 * (cast: (int) (Types\item\bytes(type) = 1U))
             if: number != 0 && (number = Types\arena_to_ref_lmx\signed_class(arena) || number = Types\arena_to_ref_lmx\unsigned_class(arena))
                 size :size_t Types\item\bytes(type)
                 below :int (cast: (int) (number = Types\arena_to_ref_lmx\unsigned_class(arena)))
@@ -222,7 +225,7 @@ SljitEmit:
         return: int
         kind:
             held :int SljitEmit\kind\held(type)
-            if: held = 6 || held = 7
+            if: held = 6 || held = 7 || (held = 13 && n[4] != 2U)
                 return: 0
             if: n[4] = 1U || (n[4] = 2U && (held = 4 || held = 5))
                 return: held
@@ -244,7 +247,7 @@ SljitEmit:
         of:
             if: kind = 9
                 return: c.SLJIT_MOV_S8
-            if: kind = 10
+            if: kind = 10 || kind = 13
                 return: c.SLJIT_MOV_U8
             if: kind = 11
                 return: c.SLJIT_MOV_S16
@@ -290,7 +293,7 @@ SljitEmit:
                     return: Literal\arena_spelled\system(arena "float")
                 if: Printer\arena_name_word\equals(arena name "double") != 0
                     return: Literal\arena_spelled\system(arena "double")
-                if: Walk\lmx_text_to_int\among(name "char schar uchar byte ubyte short ushort uint ulong longlong ulonglong size_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t") != 0
+                if: Walk\lmx_text_to_int\among(name "bool char schar uchar byte ubyte short ushort uint ulong longlong ulonglong size_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t") != 0
                     return: Literal\arena_spelled\system(arena Tool\word\text(name))
                 # `@`, `@@`: pointers to nothing named
                 stars :@char (cast: (@char) name\storage)
@@ -342,6 +345,10 @@ SljitEmit:
         reg :int
         return: int
         made:
+            if: from != to && SljitEmit\kind\held(to) = 13
+                if: reg != c.SLJIT_R0
+                    return: 15
+                return: SljitEmit\truth\made(s SljitEmit\kind\plain(from))
             held :int SljitEmit\kind\plain(from)
             wanted :int SljitEmit\kind\plain(to)
             if: held = 0 || wanted = 0 || held = 6 || held = 7 || wanted = 6 || wanted = 7
@@ -373,7 +380,9 @@ SljitEmit:
                 SljitEmit\pack\bits(s wanted reg)
                 return: 0
             if: held = 4 || held = 5
-                # A typed real needs an explicit cast to an integer place.
+                # A typed real needs an explicit cast to an integer place; the lowered C leaves the cast to C where the conversion table has admitted it
+                if: reg = c.SLJIT_R0 && SljitEmit\lowered\unit(s) != 0
+                    return: SljitEmit\cast_real\emit(s held to)
                 return: 15
             narrow :int SljitEmit\kind\held(to)
             if: narrow >= 9
@@ -408,6 +417,22 @@ SljitEmit:
             if: kind = 1
                 wide := asked | c.SLJIT_32
             return: c.sljit_emit_cmp(s[0], wide, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+    ---
+    # the conversion to `bool` of the value in R0, of that kind: 0 where it is 0, 1 for any other, a real and an address among them (LMX_semantics, conversions; C99 6.3.1.2)
+    truth:
+        s :@@
+        kind :int
+        return: int
+        made:
+            if: kind = 0 || kind = 6 || kind = 7
+                return: 15
+            other :@ SljitEmit\test\jumped(s kind c.SLJIT_NOT_EQUAL)
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+            over :@ c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
+            c.sljit_set_label(other, c.sljit_emit_label(s[0]))
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_IMM, 1)
+            c.sljit_set_label(over, c.sljit_emit_label(s[0]))
+            return: 0
     ---
     # R0 is 1 where the jump was taken and 0 where it was not
     flag:
@@ -715,6 +740,8 @@ SljitEmit:
         emit:
             size :int SljitEmit\kind\held(wanted)
             below :int SljitEmit\kind\without_sign(wanted)
+            if: size = 13
+                return: SljitEmit\truth\made(s held)
             if: size = 2 && below != 0
                 return: 15
             SljitEmit\unpack\into(s held held c.SLJIT_R0 c.SLJIT_FR0)
@@ -1157,6 +1184,15 @@ SljitEmit:
                 typed@ := made
                 c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\held(made)), c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (longlong) bits))
                 return: 0
+            if: n[4] = 2U && field = Printer\field\frame && name != 0 && Printer\arena_name_word\equals(arena name "\\") != 0
+                asked :@@ SljitRecords\aligned\asked((cast: (@KernelLmx) slot@))
+                if: asked != 0
+                    alignment :size_t 0U
+                    if: SljitRecords\size\read(s asked @alignment) = 0U
+                        return: SljitRefusal\reason\told(s n "the alignment of this TYPE")
+                    typed@ := Literal\arena_spelled\system(arena "size_t")
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (long) alignment))
+                    return: 0
             if: field = Printer\field\square || (field = Printer\field\frame && name != 0 && (Walk\lmx_text_to_int\among(name "var[] var@") != 0 || Printer\arena_name_word\equals(arena name "\\") != 0))
                 element :@KernelLmx 0
                 reached :int SljitEmit\address\found(s n slot depth @element)
@@ -1191,7 +1227,8 @@ SljitEmit:
                 return: 15
             # the size of a TYPE is C's own: a system TYPE or a pointer by its description, a record of the kernel by the very struct the printer prints
             if: operands = 1U && Printer\arena_name_word\equals(arena name "sizeof") != 0
-                size :size_t SljitRecords\size\read(left)
+                aligned :size_t 0U
+                size :size_t SljitRecords\size\read(s left @aligned)
                 if: size = 0U
                     return: SljitRefusal\reason\told(s n "the size of this TYPE or value")
                 typed@ := Literal\arena_spelled\system(arena "size_t")
@@ -1258,7 +1295,7 @@ SljitEmit:
                 if: SljitEmit\admitted\kind(n wanted) = 0
                     return: SljitRefusal\reason\told(s n "a cast to this TYPE")
                 input_type :@KernelLmx 0
-                status :int SljitEmit\expression\written(s n right (depth + 1) @input_type)
+                status :int SljitEmit\expected\written(s n right (depth + 1) @input_type wanted)
                 if: status != 0
                     return: status
                 typed@ := wanted
@@ -1281,6 +1318,10 @@ SljitEmit:
             negation :int (cast: (int) (code = Static\operators\negation))
             if: code = Static\operators\none
                 return: 15
+            if: n[4] = 2U && operands = 2U && s[203] != 0
+                compared :int SljitForeign\compared\emit(s n name left right depth typed)
+                if: compared >= 0
+                    return: compared
             left_type :@KernelLmx 0
             first :int SljitEmit\expression\written(s n left (depth + 1) @left_type)
             if: first != 0
@@ -1506,6 +1547,16 @@ SljitEmit:
         type :@KernelLmx
         return: int
         written:
+            if: n[4] = 2U
+                # a call of C asks what takes its value (SljitForeign): the TYPE and the very cell it was said of
+                bare :@@ SljitForeign\cell\bare(cell)
+                @: outer_type := s[210], outer_cell := s[211]
+                s[210] := (cast: (@) type)
+                s[211] := (cast: (@) bare)
+                told :int SljitEmit\expression\written(s n cell depth out)
+                s[210] := outer_type
+                s[211] := outer_cell
+                return: told
             if: n[4] != 1U || s[203] = 0
                 return: SljitEmit\expression\written(s n cell depth out)
             outer :@ s[206]
@@ -1574,6 +1625,8 @@ SljitEmit:
                     else:
                         bits :ulonglong Types\byte_size_t_to_ulonglong\read((cast: (@byte) slot@), Types\item\bytes(type))
                         value := (cast: (longlong) bits)
+                        if: sized = 13 && value != 0LL
+                            value := 1LL
                     given := 1
                 s[3U + n[0]] := (cast: (@) name)
                 s[135U + n[0]] := (cast: (@) type)
@@ -2006,6 +2059,8 @@ SljitEmit:
             if: right = 0
                 # Prefix yields R1 (updated), postfix R0 (original).
                 step_by :long 1
+                if: SljitEmit\kind\held(place_type) = 13
+                    return: SljitRefusal\reason\told(s n "a step of a bool")
                 if: kind = 3
                     if: n[4] = 0U
                         return: SljitRefusal\reason\told(s n "a step of a pointer")
@@ -3647,7 +3702,10 @@ SljitUnit:
                     return: (cast: (int) at)
                 at := at + 1U
             @KernelLmx: group := 0, body := 0
-            if: queued >= 64U || SljitUnit\root\find((cast: (@KernelLmx) unit[1]) Tool\word\text(name) 1 @group @body) = 0
+            if: queued >= (cast: (size_t) unit[13]) && SljitUnit\room\methods(unit) != 0
+                return: 0 - 1
+            names := (cast: (@@) unit[4])
+            if: SljitUnit\root\find((cast: (@KernelLmx) unit[1]) Tool\word\text(name) 1 @group @body) = 0
                 return: 0 - 1
             groups :@@ (cast: (@@) unit[5])
             bodies :@@ (cast: (@@) unit[6])
@@ -3656,6 +3714,38 @@ SljitUnit:
             bodies[queued] := (cast: (@) body)
             unit[2] := (cast: (@) (queued + 1U))
             return: (cast: (int) queued)
+    ---
+    # the tables of the unit grow with it: the methods queued ([4] names, [5] groups, [6] bodies, [12] their labels), room for [13] of them, and the calls emitted ([7] jumps,
+    # [8] targets), room for [14]. 0, or 1 where memory is short
+    room:
+        unit :@@
+        return: int
+        methods:
+            if: SljitUnit\grown\table(unit 4U 13U) != 0 || SljitUnit\grown\table(unit 5U 13U) != 0 || SljitUnit\grown\table(unit 6U 13U) != 0 || SljitUnit\grown\table(unit 12U 13U) != 0
+                return: 1
+            unit[13] := (cast: (@) (2U * (cast: (size_t) unit[13])))
+            return: 0
+        calls:
+            if: SljitUnit\grown\table(unit 7U 14U) != 0 || SljitUnit\grown\table(unit 8U 14U) != 0
+                return: 1
+            unit[14] := (cast: (@) (2U * (cast: (size_t) unit[14])))
+            return: 0
+    ---
+    grown:
+        unit :@@
+        which :size_t
+        counted :size_t
+        return: int
+        # the table unit[which] of unit[counted] words made twice as long
+        table:
+            count :size_t (cast: (size_t) unit[counted])
+            made :@@ (cast: (@@) Memory\count_size\allocate(count * 2U sizeof(@)))
+            if: made = 0
+                return: 1
+            Memory\destination_source_count\copy((cast: (@byte) made) (cast: (@byte) unit[which]) count * sizeof(@))
+            Memory\address\free(unit[which])
+            unit[which] := (cast: (@) made)
+            return: 0
     ---
     # the prototype of a compiled method in the lowered unit: the Frame of its name in a `prototype:` block; 0 where there is none
     prototype:
@@ -3716,7 +3806,8 @@ SljitUnit:
                     formal := WalkText\arena_slot_to_lmx\recorded(arena slot)
                 if: field = Printer\field\declaration
                     node :@KernelLmx (cast: (@KernelLmx) slot@)
-                    if: node != 0 && length(node) = 2U
+                    # an input with a declared value (`payload :@@KernelLmx 0`) is an input of the C function as any: the call hands it a value
+                    if: node != 0 && (length(node) = 2U || length(node) = 3U)
                         formal := SljitEmit\written_type\read((cast: (@@) node\storage) + 1U)
                 held :int SljitEmit\kind\plain(formal)
                 if: formal = 0 || held = 0 || held >= 6 || SljitEmit\admitted\kind(n formal) = 0 || count@ >= 32U
@@ -3792,6 +3883,8 @@ SljitUnit:
             if: name = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0 - 1
             word :@char Tool\word\text(name)
+            if: n[4] = 2U && SljitForeign\cell_is\called(slot) != 0
+                return: SljitForeign\call\emit(s n slot depth typed 0)
             if: c.strncmp(word "l_" 2U) != 0
                 return: 0 - 1
             unit :@@ (cast: (@@) s[203])
@@ -3829,7 +3922,7 @@ SljitUnit:
                 if: status = 0
                     value_type := formal
                 else:
-                    status := SljitEmit\expression\written(s n actual (depth + inputs) @value_type)
+                    status := SljitEmit\expected\written(s n actual (depth + inputs) @value_type formal)
                 if: status != 0
                     return: status
                 if: SljitEmit\turn\made(s value_type formal actual c.SLJIT_R0) != 0
@@ -3854,8 +3947,8 @@ SljitUnit:
                 c.sljit_get_local_base(s[0], c.SLJIT_R3, 0, (cast: (long) (depth + 3)) * 8)
                 arguments := arguments | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P, 4)
             calls :size_t (cast: (size_t) unit[3])
-            if: calls >= 256U
-                return: SljitRefusal\reason\told(s n "more than 256 calls in a unit")
+            if: calls >= (cast: (size_t) unit[14]) && SljitUnit\room\calls(unit) != 0
+                return: 16
             jump :@ c.sljit_emit_call(s[0], c.SLJIT_CALL, arguments)
             if: jump = 0
                 return: 16
@@ -3910,7 +4003,7 @@ SljitUnit:
                 if: status = 0
                     value_type := formal
                 else:
-                    status := SljitEmit\expression\written(s n actual (depth + 1) @value_type)
+                    status := SljitEmit\expected\written(s n actual (depth + 1) @value_type formal)
                 if: status != 0
                     return: status
                 if: SljitEmit\turn\made(s value_type formal actual c.SLJIT_R0) != 0
@@ -3972,7 +4065,7 @@ SljitUnit:
                     LowerOut\text_word_to_int\add(said path)
                     LowerOut\text_char_to_int\put(said '\n')
                 return: 0
-            unit :@@ (cast: (@@) Memory\count_size\allocate(12U sizeof(@)))
+            unit :@@ (cast: (@@) Memory\count_size\allocate(15U sizeof(@)))
             s :@@ (cast: (@@) Memory\count_size\allocate(212U sizeof(@KernelLmx)))
             n :@size_t (cast: (@size_t) Memory\count_size\allocate(10U sizeof(size_t)))
             names :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
@@ -3997,6 +4090,9 @@ SljitUnit:
                 unit[6] := (cast: (@) bodies)
                 unit[7] := (cast: (@) jumps)
                 unit[8] := (cast: (@) targets)
+                unit[12] := (cast: (@) entries)
+                unit[13] := (cast: (@) 64U)
+                unit[14] := (cast: (@) 256U)
                 # the method asked for is the first; a call of it by its C name finds it
                 named :@char L1CName\name(0, 0U, 0U, path, Memory\text\measure(path))
                 if: named != 0
@@ -4012,7 +4108,8 @@ SljitUnit:
                 while: at < (cast: (size_t) unit[2]) && written = 0
                     unit[10] := 0
                     unit[11] := 0
-                    entries[at] := c.sljit_emit_label(compiler)
+                    entries := (cast: (@@) unit[12])
+                    entries[at] := (cast: (@) c.sljit_emit_label(compiler))
                     n[0] := 0U
                     n[2] := 0U
                     n[3] := 0U
@@ -4022,7 +4119,11 @@ SljitUnit:
                     s[0] := compiler
                     s[2] := 0
                     s[203] := (cast: (@) unit)
+                    groups := (cast: (@@) unit[5])
+                    bodies := (cast: (@@) unit[6])
                     written := SljitEmit\framed\emitted(s n (cast: (@KernelLmx) groups[at]) (cast: (@KernelLmx) bodies[at]))
+                    # its calls may have made the tables anew
+                    bodies := (cast: (@@) unit[6])
                     if: written = 15
                         SljitRefusal\row\added(said (cast: (@@) unit[10]) (cast: (@char) unit[11]) (cast: (@KernelLmx) bodies[at]))
                         refused := 15
@@ -4032,6 +4133,9 @@ SljitUnit:
                     written := refused
                 if: written = 0
                     k :size_t 0U
+                    entries := (cast: (@@) unit[12])
+                    jumps := (cast: (@@) unit[7])
+                    targets := (cast: (@@) unit[8])
                     while: k < (cast: (size_t) unit[3])
                         c.sljit_set_label(jumps[k], entries[(cast: (size_t) targets[k])])
                         k := k + 1U
@@ -4040,6 +4144,13 @@ SljitUnit:
                         written := 16
                 c.sljit_free_compiler(compiler)
             fault@ := written
+            if: compiler != 0
+                names := (cast: (@@) unit[4])
+                groups := (cast: (@@) unit[5])
+                bodies := (cast: (@@) unit[6])
+                jumps := (cast: (@@) unit[7])
+                targets := (cast: (@@) unit[8])
+                entries := (cast: (@@) unit[12])
             Memory\address\free(targets)
             Memory\address\free(jumps)
             Memory\address\free(entries)
@@ -4196,9 +4307,288 @@ SljitRefusal:
     ---
 end: SljitRefusal
 
-# Records of C that the unit's L1 names. A pointer to one keeps the record's name, so a path `x\field` finds the field: its place is the one C gives it, counted
-# on the very struct the printer prints (no rule of layout stands here), and its TYPE is read from the unit's `struct:` block. A record a program declares has no
-# place that C can give while the program runs: the emitter says so in words and writes nothing (the table of offsetof is a step of its own, design (b)).
+# CALLS OF C from a unit. LMX holds no signature of a function of C; the product holds a wrapper for each call of C that its own text makes (lm_program_c_rows,
+# kernel/native_thunks.lm2), found by the function's name and by a key: what takes the result, and the class of each actual after the default promotions of C. The key is
+# made here by the rule of the walk (kernel/walk.lm2, state_slot_char_char_to_int c_call) and the wrapper is called as the interpreter calls it (kernel/native_rows.lm2,
+# c_made). A call of another key has no wrapper in this product and is refused by its key: nothing is called by a guess.
+SljitForeign:
+    import: @layout
+    ShapeWrapper:
+        actuals :@@
+        result :@
+        failure :@
+        entry :@
+        graph :@
+        return: int
+    Wrapper :: @ShapeWrapper
+    ShapeOut:
+        row :@
+        actuals :@@
+        result :@
+        failure :@
+        return: int
+    Out :: @ShapeOut
+    cell:
+        slot :@@
+        return: @@
+        # the cell inside the groups of one cell
+        bare:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@@ slot
+            @@: one := 0, two := 0
+            while: Printer\arena_place\field(arena at) = Printer\field\group && at@ != 0 && SljitEmit\node_cells\carried((cast: (@KernelLmx) at@) @one @two) = 1U
+                at := one
+            return: at
+    ---
+    cell_is:
+        slot :@@
+        return: int
+        # 1 for a Frame `c.NAME(...)`
+        called:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || length(name) < 3U
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) name\storage) "c." 2U) = 0))
+        # 1 for a number as written
+        number:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || length(name) = 0U || Printer\arena_place\field(arena slot) != Printer\field\literal
+                return: 0
+            first :char ((cast: (@char) name\storage))@
+            return: (cast: (int) ((first >= '0' && first <= '9') || first = '-'))
+    ---
+    type_text:
+        type :@KernelLmx
+        text :@LowerText
+        return: int
+        # the TYPE as the key spells what takes a result: its stars and its name; a pointer to what is no system TYPE is `@`. 0; 1 where it has no spelling
+        spelled:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@KernelLmx type
+            stars :size_t 0U
+            while: at != 0 && Walk\arena_type_to_int\pointer(arena at) != 0
+                stars := stars + 1U
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) at\storage)
+                at := 0
+                if: fields\target != 0
+                    at := (cast: (@KernelLmx) (fields\target)@)
+            name :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena at)
+            if: stars = 0U && name = 0
+                return: 1
+            if: name = 0
+                stars := 1U
+            if: name != 0 && Printer\arena_name_word\equals(arena name "void") != 0
+                name := 0
+            while: stars > 0U
+                if: LowerOut\text_char_to_int\put(text '@') != 0
+                    return: 1
+                stars := stars - 1U
+            return: (cast: (int) (name != 0 && LowerOut\text_lmx_to_int\add(text name) != 0))
+    ---
+    type_class:
+        type :@KernelLmx
+        return: @KernelLmx
+        # what the default promotions of C make of the TYPE: the TYPE the wrapper reads the actual in. 0 for a TYPE this module does not pass
+        promoted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            kind :int SljitEmit\kind\held(type)
+            if: kind = 3
+                return: Types\arena_item\pointer(arena Literal\arena_spelled\system(arena "void"))
+            if: kind = 4 || kind = 5
+                return: Literal\arena_spelled\system(arena "double")
+            if: kind = 1 || kind = 2
+                return: type
+            if: kind >= 9
+                return: Literal\arena_spelled\system(arena "int")
+            return: 0
+    ---
+    row:
+        name :@KernelLmx
+        key :@LowerText
+        return: @KernelCRow
+        # the row of the product whose wrapper calls the function name (`c.` before it) by this key; 0 where it has none
+        found:
+            rows :@KernelCRow (cast: (@KernelCRow) c.lm_program_c_rows)
+            at :size_t 0U
+            while: rows[at]\name != 0
+                one :@KernelCRow rows + at
+                at := at + 1U
+                if: Memory\text\measure(one\name) != length(name) - 2U || Memory\left_right_count\compare(one\name (cast: (@char) name\storage) + 2U length(name) - 2U) != 0
+                    continue
+                if: Memory\text\measure(one\key) = key\used && Memory\left_right_count\compare(one\key key\bytes key\used) = 0
+                    return: one
+            return: 0
+    ---
+    out:
+        row :@
+        actuals :@@
+        result :@
+        failure :@
+        return: int
+        called:
+            one :@KernelCRow (cast: (@KernelCRow) row)
+            wrapper :@Wrapper one\thunk
+            return: wrapper(actuals result failure 0 (cast: (@) Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())))
+    ---
+    compared:
+        s :@@
+        n :@size_t
+        sign :@KernelLmx
+        left :@@
+        right :@@
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        # `c.f(...) = 0`: C compares the function's own result, of the TYPE that only C knows, so the comparison stands in the wrapper. -1 where it is no such comparison
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            called :@@ SljitForeign\cell\bare(left)
+            if: SljitForeign\cell_is\called(called) = 0 || SljitForeign\cell_is\number(right) = 0 || Walk\lmx_text_to_int\among(sign "= != < > <= >=") = 0
+                return: -1
+            tail :@LowerText LowerOut\to_ref_text\new()
+            if: tail = 0
+                return: 16
+            if: LowerOut\text_char_to_int\put(tail ' ') != 0 || LowerOut\text_lmx_to_int\add(tail sign) != 0 || LowerOut\text_char_to_int\put(tail ' ') != 0 || LowerOut\text_lmx_to_int\add(tail Names\arena_slot\lookup(arena right)) != 0
+                return: 16
+            answer :int SljitForeign\call\emit(s n called depth typed tail)
+            LowerOut\text_to_int\release(tail)
+            return: answer
+    ---
+    call:
+        s :@@
+        n :@size_t
+        slot :@@
+        depth :int
+        typed :@@KernelLmx
+        tail :@LowerText
+        return: int
+        # the call at slot, its value in R0 where typed is given
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            unit :@@ (cast: (@@) s[203])
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            int_type :@KernelLmx Literal\arena_spelled\system(arena "int")
+            key :@LowerText LowerOut\to_ref_text\new()
+            if: key = 0
+                return: 16
+            result_type :@KernelLmx 0
+            if: tail != 0
+                result_type := int_type
+            if: tail = 0 && typed != 0
+                if: s[211] = (cast: (@) slot)
+                    result_type := (cast: (@KernelLmx) s[210])
+                if: result_type = 0
+                    return: SljitRefusal\reason\told(s n "a call of C whose value goes to no place of a TYPE")
+            if: result_type = 0
+                if: LowerOut\text_word_to_int\add(key "void") != 0
+                    return: 16
+            else:
+                sized :int SljitEmit\kind\held(result_type)
+                if: sized = 0 || (sized >= 6 && sized <= 8) || SljitForeign\type_text\spelled(result_type key) != 0
+                    return: SljitRefusal\reason\told(s n "a call of C whose result has this TYPE")
+            result_size :size_t key\used
+            node :@KernelLmx (cast: (@KernelLmx) slot@)
+            actuals :@@ (cast: (@@) node\storage)
+            most :size_t 0U
+            at :size_t 0U
+            while: at < length(node)
+                if: SljitEmit\cell_of\floating(actuals + at) != 0
+                    most := most + 1U
+                at := at + 1U
+            base :size_t (cast: (size_t) unit[9])
+            need :size_t most * 2U + 4U
+            if: base + need > 128U
+                return: SljitRefusal\reason\told(s n "a call of C with more actuals than places")
+            unit[9] := (cast: (@) (base + need))
+            given :size_t 0U
+            at := 0U
+            while: at < length(node)
+                actual :@@ (actuals + at)
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(actual) = 0
+                    continue
+                if: LowerOut\text_char_to_int\put(key ' ') != 0
+                    return: 16
+                # a name of C stands in the wrapper as written
+                word :@KernelLmx Names\arena_slot\lookup(arena actual)
+                if: Printer\arena_place\field(arena actual) = Printer\field\atom && word != 0 && length(word) > 2U && Memory\left_right_count\compare((cast: (@char) word\storage) "c." 2U) = 0
+                    if: LowerOut\text_lmx_to_int\add(key word) != 0
+                        return: 16
+                    continue
+                inner :@@ SljitForeign\cell\bare(actual)
+                if: SljitForeign\cell_is\called(inner) != 0
+                    return: SljitRefusal\reason\told(s n "a call of C inside the actuals of another")
+                # a written zero is a null pointer constant of C, which no variable holds: it stands in the wrapper too, with the TYPE of its cast
+                if: SljitEmit\zero_cell\literal(inner) != 0
+                    if: LowerOut\text_char_to_int\put(key '0') != 0
+                        return: 16
+                    continue
+                inner_name :@KernelLmx Names\arena_slot\lookup(arena inner)
+                if: Printer\arena_place\field(arena inner) = Printer\field\frame && inner_name != 0 && Printer\arena_name_word\equals(arena inner_name "cast") != 0
+                    @@: written_cell := 0, value_cell := 0
+                    if: SljitEmit\node_cells\carried((cast: (@KernelLmx) inner@) @written_cell @value_cell) = 2U && SljitEmit\zero_cell\literal(SljitForeign\cell\bare(value_cell)) != 0
+                        if: LowerOut\text_word_to_int\add(key "0:") != 0 || SljitForeign\type_text\spelled(SljitEmit\written_type\read(SljitForeign\cell\bare(written_cell)) key) != 0
+                            return: SljitRefusal\reason\told(s n "a call of C with a null pointer of this TYPE")
+                        continue
+                value_type :@KernelLmx 0
+                status :int SljitEmit\expression\written(s n actual (depth + 1) @value_type)
+                if: status != 0
+                    return: status
+                class_type :@KernelLmx SljitForeign\type_class\promoted(value_type)
+                if: class_type = 0 || SljitForeign\type_text\spelled(class_type key) != 0
+                    return: SljitRefusal\reason\told(s n "a call of C with an actual of this TYPE")
+                if: SljitEmit\kind\held(class_type) != 3 && SljitEmit\turn\made(s value_type class_type actual c.SLJIT_R0) != 0
+                    return: SljitRefusal\reason\told(s n "a call of C with an actual of this TYPE")
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\held(class_type)), c.SLJIT_MEM1(c.SLJIT_SP), 768 + 8 * (cast: (long) (base + given)), c.SLJIT_R0, 0)
+                given := given + 1U
+            if: tail != 0 && LowerOut\text_bytes_count_to_int\add(key tail\bytes tail\used) != 0
+                return: 16
+            row :@KernelCRow SljitForeign\row\found(name key)
+            # the wrapper of the same call under a cast to this TYPE is the wrapper of a place of it: its key has the TYPE in brackets (kernel/walk.lm2 c_cast)
+            if: row = 0 && result_type != 0 && tail = 0
+                cast_key :@LowerText LowerOut\to_ref_text\new()
+                if: cast_key = 0 || LowerOut\text_char_to_int\put(cast_key '(') != 0 || LowerOut\text_bytes_count_to_int\add(cast_key key\bytes result_size) != 0
+                    return: 16
+                if: LowerOut\text_char_to_int\put(cast_key ')') != 0 || LowerOut\text_bytes_count_to_int\add(cast_key key\bytes + result_size key\used - result_size) != 0
+                    return: 16
+                row := SljitForeign\row\found(name cast_key)
+                LowerOut\text_to_int\release(cast_key)
+            if: row = 0
+                told :@LowerText LowerOut\to_ref_text\new()
+                if: told = 0 || LowerOut\text_word_to_int\add(told "a call of C that the text of this product does not make: ") != 0 || LowerOut\text_lmx_to_int\add(told name) != 0 || LowerOut\text_word_to_int\add(told ": ") != 0
+                    return: 16
+                if: LowerOut\text_bytes_count_to_int\add(told key\bytes key\used) != 0 || LowerOut\text_char_to_int\put(told '\0') != 0
+                    return: 16
+                return: SljitRefusal\reason\told(s n told\bytes)
+            LowerOut\text_to_int\release(key)
+            k :size_t 0U
+            while: k < given
+                c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, 768 + 8 * (cast: (long) (base + k)))
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), 768 + 8 * (cast: (long) (base + most)) + (cast: (long) (sizeof(@) * k)), c.SLJIT_R0, 0)
+                k := k + 1U
+            answer :long 768 + 8 * (cast: (long) (base + 2U * most))
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (size_t) row))
+            c.sljit_get_local_base(s[0], c.SLJIT_R1, 0, 768 + 8 * (cast: (long) (base + most)))
+            c.sljit_get_local_base(s[0], c.SLJIT_R2, 0, answer)
+            c.sljit_get_local_base(s[0], c.SLJIT_R3, 0, answer + 16)
+            helper :@SljitForeign\Out @(SljitForeign\out\called)
+            shape :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_32) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 3) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 4)
+            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) (cast: (@) helper))) != 0
+                return: 16
+            if: result_type != 0
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\held(result_type)), c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_SP), answer)
+            unit[9] := (cast: (@) base)
+            if: typed != 0
+                typed@ := result_type
+            return: 0
+    ---
+
+# Records of C that the unit's L1 names. A pointer to one keeps the record's name, so a path `x\field` finds the field. The unit declares every record it spells
+# (`struct:`), and that block is what the C of the product is printed from; a field stands where C puts it: after the one before it, at the next multiple of the
+# alignment of its TYPE. Sizes and alignments are those of Types, which C gave it, and the rule is the interpreter's own (kernel/interpreter.lm2,
+# state_owner_name_offset_type_to_int\field). tests/sljit_places.lm2 compares every field of the kernel's records with its real address.
 SljitRecords:
     import: @layout
     # the TYPE that stands for the record named word: of no kind, so nothing is read from it, and a pointer to it is a pointer
@@ -4237,35 +4627,13 @@ SljitRecords:
                 return: 0
             return: (cast: (@KernelLmx) (under\target)@)
     ---
-    # the place of the field of the record, as C counts it on the printed struct; -1 where the record or the field is not one of these
-    offset:
-        record :@KernelLmx
-        field :@KernelLmx
-        return: long
-        counted:
-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            found :long 0L - 1L
-            if: Printer\arena_name_word\equals(arena record "KernelLmx") != 0
-                probe :@KernelLmx (cast: (@KernelLmx) Memory\count_size\allocate(1U sizeof(KernelLmx)))
-                if: probe = 0
-                    return: found
-                base :@byte (cast: (@byte) probe)
-                if: Printer\arena_name_word\equals(arena field "parent") != 0
-                    found := (cast: (long) ((cast: (@byte) @(probe\parent)) - base))
-                if: Printer\arena_name_word\equals(arena field "length") != 0
-                    found := (cast: (long) ((cast: (@byte) @(probe\length)) - base))
-                if: Printer\arena_name_word\equals(arena field "storage") != 0
-                    found := (cast: (long) ((cast: (@byte) @(probe\storage)) - base))
-                Memory\address\free(probe)
-            return: found
-    ---
-    # the TYPE the unit's `struct:` block of the record declares for the field; 0 where there is none
-    stated:
+    # the lines of the declaration of the record in the unit; 0 where it declares none
+    block:
         lowered :@KernelLmx
         record :@KernelLmx
-        field :@KernelLmx
+        word :@char
         return: @KernelLmx
-        read:
+        lines:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             cells :@@ (cast: (@@) lowered\storage)
             at :size_t 0U
@@ -4273,36 +4641,96 @@ SljitRecords:
                 slot :@@ (cells + at)
                 at := at + 1U
                 head :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: head = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena head "struct") = 0
+                if: head = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena head word) = 0
                     continue
                 block :@KernelLmx (cast: (@KernelLmx) slot@)
                 items :@@ (cast: (@@) block\storage)
                 # the block holds the record's name, then the group of its declarations
-                if: length(block) != 2U || Names\arena_slot\lookup(arena items) != record
+                if: length(block) < 2U || Names\arena_slot\lookup(arena items) != record
                     continue
-                lines :@@ (items + 1U)
-                if: Printer\arena_place\field(arena lines) != Printer\field\group || lines@ = 0
+                if: (items + 1U)@ = 0 || Printer\arena_place\field(arena items + 1U) != Printer\field\group
                     continue
-                body :@KernelLmx (cast: (@KernelLmx) lines@)
-                rows :@@ (cast: (@@) body\storage)
-                j :size_t 0U
-                while: j < length(body)
-                    item :@@ (rows + j)
-                    j := j + 1U
-                    if: Names\arena_slot\lookup(arena item) != field
-                        continue
-                    kind :int Printer\arena_place\field(arena item)
-                    if: kind = Printer\field\record
-                        return: WalkText\arena_slot_to_lmx\recorded(arena item)
-                    if: kind = Printer\field\declaration
-                        node :@KernelLmx (cast: (@KernelLmx) item@)
-                        if: node != 0 && length(node) >= 2U
-                            return: SljitEmit\written_type\read((cast: (@@) node\storage) + 1U)
+                return: (cast: (@KernelLmx) (items + 1U)@)
             return: 0
     ---
-    # the size in bytes of the TYPE the cell writes; 0 where it is none of those this module knows
+    # the field of the record: its place and its TYPE. 0; 1 where the record has none of the name (field 0 asks so for the whole: place is then its size); 2 where the
+    # unit does not declare the record, or a TYPE before the field has no size known here. widest is the alignment of the fields met
+    place:
+        lowered :@KernelLmx
+        record :@KernelLmx
+        field :@KernelLmx
+        place :@size_t
+        widest :@size_t
+        type :@@KernelLmx
+        return: int
+        counted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            body :@KernelLmx SljitRecords\block\lines(lowered record "struct")
+            place@ := 0U
+            widest@ := 1U
+            if: body = 0
+                return: 2
+            rows :@@ (cast: (@@) body\storage)
+            from :size_t 0U
+            j :size_t 0U
+            while: j < length(body)
+                item :@@ (rows + j)
+                j := j + 1U
+                if: SljitEmit\cell_of\floating(item) = 0
+                    continue
+                kind :int Printer\arena_place\field(arena item)
+                found :@KernelLmx 0
+                if: kind = Printer\field\record
+                    found := WalkText\arena_slot_to_lmx\recorded(arena item)
+                if: kind = Printer\field\declaration
+                    node :@KernelLmx (cast: (@KernelLmx) item@)
+                    if: node != 0 && length(node) >= 2U
+                        typed :@@ (cast: (@@) node\storage) + 1U
+                        found := SljitEmit\written_type\read(typed)
+                        # a function TYPE of the unit (`fnptr:`) is a pointer in C
+                        if: found = 0 && Printer\arena_place\field(arena typed) = Printer\field\atom && SljitRecords\function\declared(lowered Names\arena_slot\lookup(arena typed)) != 0
+                            found := Types\arena_item\pointer(arena Literal\arena_spelled\system(arena "void"))
+                if: found = 0
+                    return: 2
+                size_t: bytes := Types\item\bytes(found), alignment := Types\item\alignment(found)
+                if: bytes = 0U || alignment = 0U
+                    return: 2
+                if: alignment > widest@
+                    widest@ := alignment
+                from := (from + alignment - 1U) & (0U - alignment)
+                if: field != 0 && Names\arena_slot\lookup(arena item) = field
+                    place@ := from
+                    type@ := found
+                    return: 0
+                from := from + bytes
+            place@ := (from + widest@ - 1U) & (0U - widest@)
+            return: 1
+    ---
+    function:
+        lowered :@KernelLmx
+        name :@KernelLmx
+        return: int
+        # 1 where the unit declares a function TYPE of the name
+        declared:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) lowered\storage)
+            at :size_t 0U
+            while: name != 0 && at < length(lowered)
+                slot :@@ (cells + at)
+                at := at + 1U
+                head :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: head = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena head "fnptr") = 0
+                    continue
+                block :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(block) != 0U && Names\arena_slot\lookup(arena (cast: (@@) block\storage)) = name
+                    return: 1
+            return: 0
+    ---
+    # the size and the alignment in bytes of the TYPE the cell writes, a system TYPE, a pointer or a record the unit declares; 0 where it is none of those this module knows
     size:
+        s :@@
         cell :@@
+        alignment :@size_t
         return: size_t
         read:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
@@ -4311,22 +4739,36 @@ SljitRecords:
             while: Printer\arena_place\field(arena at) = Printer\field\group && at@ != 0 && SljitEmit\node_cells\carried((cast: (@KernelLmx) at@) @one @two) = 1U
                 at := one
             type :@KernelLmx SljitEmit\written_type\read(at)
-            if: type != 0
-                return: Types\item\bytes(type)
             name :@KernelLmx Names\arena_slot\lookup(arena at)
-            if: name = 0 || Printer\arena_place\field(arena at) != Printer\field\atom
+            if: type = 0 && name != 0 && Printer\arena_place\field(arena at) = Printer\field\atom && Printer\arena_name_word\equals(arena name "ldouble") != 0
+                type := Literal\arena_spelled\system(arena "ldouble")
+            if: type != 0
+                alignment@ := Types\item\alignment(type)
+                return: Types\item\bytes(type)
+            if: name = 0 || s[203] = 0 || SljitEmit\lowered\unit(s) = 0 || Printer\arena_place\field(arena at) != Printer\field\atom
                 return: 0U
-            if: Printer\arena_name_word\equals(arena name "ldouble") != 0
-                return: sizeof(ldouble)
-            if: Printer\arena_name_word\equals(arena name "KernelLmx") != 0
-                return: sizeof(KernelLmx)
-            if: Printer\arena_name_word\equals(arena name "KernelTypeFields") != 0
-                return: sizeof(KernelTypeFields)
-            if: Printer\arena_name_word\equals(arena name "KernelRootFields") != 0
-                return: sizeof(KernelRootFields)
-            if: Printer\arena_name_word\equals(arena name "StaticValue") != 0
-                return: sizeof(StaticValue)
-            return: 0U
+            unit :@@ (cast: (@@) s[203])
+            whole :size_t 0U
+            last :@KernelLmx 0
+            if: SljitRecords\place\counted((cast: (@KernelLmx) unit[1]) name 0 @whole alignment @last) != 1
+                return: 0U
+            return: whole
+    ---
+    # the TYPE that `sys\alignof(T)` asks of; 0 where the path is no such form
+    aligned:
+        path :@KernelLmx
+        return: @@
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            steps :@@ (cast: (@@) path\storage)
+            if: length(path) != 2U || Names\arena_slot\lookup(arena steps) = 0 || Names\arena_slot\lookup(arena steps + 1U) = 0 || Printer\arena_place\field(arena steps + 1U) != Printer\field\frame
+                return: 0
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps) "sys") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + 1U) "alignof") = 0
+                return: 0
+            @@: one := 0, two := 0
+            if: SljitEmit\node_cells\carried((cast: (@KernelLmx) (steps + 1U)@) @one @two) != 1U
+                return: 0
+            return: one
     ---
     # the TYPE of an owner as it is known before anything is written: a name's, or the TYPE a cast writes; 0 else
     owner:
@@ -4385,17 +4827,48 @@ SljitRecords:
                 field_name :@KernelLmx Names\arena_slot\lookup(arena steps + at)
                 if: field_name = 0
                     return: 15
-                place :long SljitRecords\offset\counted(record field_name)
-                found := SljitRecords\stated\read(lowered record field_name)
-                if: place < 0L || found = 0
+                # `x\field[i]`: the field is a pointer, and the step goes on to the element
+                indexed :int (cast: (int) (Printer\arena_place\field(arena steps + at) = Printer\field\square))
+                if: indexed != 0
+                    chars :@char (cast: (@char) field_name\storage)
+                    if: length(field_name) < 2U || chars[length(field_name) - 1U] != '['
+                        return: 15
+                    field_name := Names\arena_bytes_count\intern(arena chars length(field_name) - 1U)
+                size_t: place := 0U, widest := 0U
+                if: n[4] = 1U || SljitRecords\place\counted(lowered record field_name @place @widest @found) != 0
                     return: SljitRefusal\reason\told(s n "a field of this record of C")
-                if: place > 0L
-                    c.sljit_emit_op2(s[0], c.SLJIT_ADD, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, place)
+                if: place > 0U
+                    c.sljit_emit_op2(s[0], c.SLJIT_ADD, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (long) place))
+                if: indexed != 0
+                    stride :long 0L
+                    if: SljitEmit\kind\held(found) = 3
+                        stride := SljitEmit\stride\bytes(found)
+                    @@: index := 0, spare := 0
+                    if: stride = 0L || depth >= 30 || SljitEmit\node_cells\carried((cast: (@KernelLmx) (steps + at)@) @index @spare) != 1U
+                        return: SljitRefusal\reason\told(s n "an index over a field of this TYPE")
+                    kept :long (cast: (long) depth) * 8
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_R0), 0)
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), kept, c.SLJIT_R0, 0)
+                    index_type :@KernelLmx 0
+                    counted :int SljitEmit\expression\written(s n index (depth + 1) @index_type)
+                    if: counted != 0
+                        return: counted
+                    number :int SljitEmit\kind\plain(index_type)
+                    if: number != 1 && number != 2
+                        return: 15
+                    if: number = 1
+                        c.sljit_emit_op1(s[0], SljitEmit\extend\of(index_type), c.SLJIT_R0, 0, c.SLJIT_R0, 0)
+                    if: stride != 1L
+                        c.sljit_emit_op2(s[0], c.SLJIT_MUL, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_IMM, stride)
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_MEM1(c.SLJIT_SP), kept)
+                    c.sljit_emit_op2(s[0], c.SLJIT_ADD, c.SLJIT_R0, 0, c.SLJIT_R1, 0, c.SLJIT_R0, 0)
+                    pointed_fields :@KernelTypeFields (cast: (@KernelTypeFields) found\storage)
+                    found := (cast: (@KernelLmx) (pointed_fields\target)@)
                 at := at + 1U
                 if: at < length(chain)
                     record := SljitRecords\pointed\read(arena found)
                     if: record = 0
-                        return: 15
+                        return: SljitRefusal\reason\told(s n "a step through a field that is no pointer to a record of C")
                     c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_R0), 0)
             element@ := found
             return: 0

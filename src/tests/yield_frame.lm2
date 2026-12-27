@@ -1,0 +1,38 @@
+include: "<stddef.h>"
+
+# WHAT A SUSPENDED ACTIVATION RETAINS IS FRAME, NOT GRAPH (html/LMX_semantics #suspension: «They are neither published into the graph nor reloaded from source on resumption»;
+# FROM-OPUS, 26 December 12:51, condition 5): the text that sys.toLmx writes of the producer's Structure is the same bytes before its first call and while its activation
+# stands suspended, so what is read back from it holds no activation; the Thread has the cells it had. 0, or the number of the first part that is wrong
+YieldFrame:
+    import: @layout
+    Box:
+        gen:
+            step :int
+            return: int
+            next:
+                at :int 0
+                while: 1
+                    at += step
+                    yield: at
+        ---
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        cells :size_t length(me)
+        if: cells != sizeof(ThreadFields) / sizeof(@)
+            return: 1
+        before :@KernelLmx sys.toLmx(arena @Box)
+        if: Box\gen\next(3) != 3
+            return: 2
+        after :@KernelLmx sys.toLmx(arena @Box)
+        if: before = 0 || after = 0 || length(before) = 0U
+            return: 3
+        if: length(before) != length(after) || Memory\left_right_count\compare((cast: (@char) before\storage) (cast: (@char) after\storage) length(before)) != 0
+            return: 4
+        if: length(me) != cells
+            return: 5
+        if: Box\gen\next(0) != 6
+            return: 6
+        return: 0
+end: YieldFrame

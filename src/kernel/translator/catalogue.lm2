@@ -46,6 +46,45 @@ immutable:
             named :@size_t
             return: size_t
             # where path is `.../NAME/NAME.lm2`, that file is there and the folder holds no other source: the place in path where NAME stands, its length in named@; else 0
+            own_name:
+                named@ := 0U
+                end :size_t Memory\text\measure(path)
+                slash :size_t end
+                while: slash > 0U && path[slash - 1U] != '/' && path[slash - 1U] != '\\'
+                    slash := slash - 1U
+                if: slash < 2U || end - slash < 5U || Memory\left_right_count\compare(path + end - 4U ".lm2" 4U) != 0
+                    return: 0U
+                size :size_t end - slash - 4U
+                from :size_t slash - 1U
+                while: from > 0U && path[from - 1U] != '/' && path[from - 1U] != '\\'
+                    from := from - 1U
+                if: slash - 1U - from != size || Memory\left_right_count\compare(path + from path + slash size) != 0
+                    return: 0U
+                named@ := size
+                return: from
+            # where path is `.../NAME/STEM.lm2`, STEM another name, and the folder holds `NAME.lm2`: the place where STEM stands, its length in named@; else 0
+            member:
+                named@ := 0U
+                end :size_t Memory\text\measure(path)
+                slash :size_t end
+                while: slash > 0U && path[slash - 1U] != '/' && path[slash - 1U] != '\\'
+                    slash := slash - 1U
+                if: slash < 2U || end - slash < 5U || Memory\left_right_count\compare(path + end - 4U ".lm2" 4U) != 0
+                    return: 0U
+                from :size_t slash - 1U
+                while: from > 0U && path[from - 1U] != '/' && path[from - 1U] != '\\'
+                    from := from - 1U
+                main :@LowerText LowerOut\to_ref_text\new()
+                if: main = 0 || LowerOut\text_bytes_count_to_int\add(main path slash) != 0 || LowerOut\text_bytes_count_to_int\add(main path + from slash - 1U - from) != 0 || LowerOut\text_word_to_int\add(main ".lm2") != 0
+                    return: 0U
+                length_read :size_t 0U
+                there :@char Platform\path_out_count\read(main\bytes @length_read)
+                LowerOut\text_to_int\release(main)
+                if: there = 0
+                    return: 0U
+                Memory\address\free(there)
+                named@ := end - slash - 4U
+                return: slash
             packaged:
                 named@ := 0U
                 end :size_t Memory\text\measure(path)
@@ -114,6 +153,13 @@ immutable:
                 if: text != 0
                     named :size_t 0U
                     at :size_t Catalogue\path_out_to_int\packaged(path @named)
+                    # a package file that takes its neighbours by `include:` is the Structure of its name too, as the tool reads it
+                    if: named = 0U
+                        at := Catalogue\path_out_to_int\own_name(path @named)
+                        if: named != 0U && Tool\path_to_int_leads\leads(path) = 0
+                            named := 0U
+                        if: named = 0U
+                            at := Catalogue\path_out_to_int\member(path @named)
                     arena := Arena\chunk_size\create(4096U)
                     if: arena != 0 && Types\arena_to_int\start(arena) = 0
                         if: named = 0U

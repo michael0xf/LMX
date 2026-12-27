@@ -1,0 +1,51 @@
+include: "<string.h>"
+
+# What finds 1 and 4 of dev/k3-work/cloud-opus-3/FINDS.md are to answer when they are mended (222: 1 is a fall, and 4 does not end). Exit 0; 1 `[*][]` is not refused with 207; 2 `[+][7]` after two
+# values is not read, or a value is lost; 3 heads glued forty levels deep are not read.
+HostileTextsMended:
+    import: @layout
+    ---
+    text:
+        source :@char
+        cells :@size_t
+        return: int
+        # the code of the text; in cells@ the number of the cells of its first Structure
+        code:
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: -1
+            refusal :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena source c.strlen(source) @refusal)
+            answer :int -1
+            cells@ := 0U
+            if: refusal != 0
+                answer := refusal\code
+                Document\document\close(refusal)
+            if: graph != 0
+                answer := 0
+                held :@@ (cast: (@@) graph\storage)
+                if: length(graph) = 1U
+                    cells@ := length((cast: (@KernelLmx) held[0]))
+            Arena\arena\release(arena)
+            return: answer
+    ---
+    return: int
+    run:
+        cells :size_t 0U
+        if: HostileTextsMended\text\code("[*][]" @cells) != 207
+            return: 1
+        if: HostileTextsMended\text\code("price: 10 20 [+][7]" @cells) != 0 || cells != 3U
+            return: 2
+        deep :[128]char
+        c.strcpy(@deep[0] "x: ")
+        level :int 0
+        while: level < 40
+            c.strcat(@deep[0] "[")
+            level := level + 1
+        c.strcat(@deep[0] "7")
+        while: level > 0
+            c.strcat(@deep[0] "]a")
+            level := level - 1
+        if: HostileTextsMended\text\code(@deep[0] @cells) != 0
+            return: 3
+        return: 0

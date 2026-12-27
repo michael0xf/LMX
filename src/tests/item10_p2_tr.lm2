@@ -1,0 +1,15 @@
+# Row p2 (item 10): a bare name written in the frame that declares it under const (LMX_semantics :1653, :2453): value := 8.
+# Expected: refused on both roads, with the words of a bare write to a const binding; the value is not written.
+Frame:
+    const:
+        value :int 10
+    return: int
+    bump:
+        value := 8
+        return: value
+Probe:
+    return: int
+    run:
+        if: Frame\bump() != 8
+            return: 1
+        return: 0

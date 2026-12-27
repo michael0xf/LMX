@@ -1,0 +1,9 @@
+# Row p12b (control, part 2): the same `const:` block run by the method, then the bare name `value := 8`. The interpreter's runtime frame
+# test refuses it today (126), with the words of the bare name. It shows that the test sees a const block that the method runs.
+Probe:
+    return: int
+    run:
+        const:
+            value :int 1
+        value := 8
+        return: 0

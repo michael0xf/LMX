@@ -1,0 +1,95 @@
+# One [event, observed fields] pair per HTTP turn. Objects project named
+# fields (or selected array indices), arrays match in full and in order.
+CanvasProbe:
+    value:
+        want :@c.cJSON
+        got :@c.cJSON
+        return: int
+        matches:
+            if: got = 0 || want = 0
+                return: 0
+            if: c.cJSON_IsArray(want)
+                if: c.cJSON_IsArray(got) = 0 || c.cJSON_GetArraySize(want) != c.cJSON_GetArraySize(got)
+                    return: 0
+                a :@c.cJSON want\child
+                b :@c.cJSON got\child
+                while: a != 0
+                    if: value\matches(a b) = 0
+                        return: 0
+                    a := a\next
+                    b := b\next
+                return: 1
+            if: c.cJSON_IsObject(want) = 0
+                return: c.cJSON_Compare(want got 1)
+            rest :@c.cJSON want\child
+            while: rest != 0
+                item :@c.cJSON rest
+                rest := rest\next
+                key :@char item\string
+                if: c.strcmp(key "$oneOf") = 0
+                    # Random playback must move away from the current track.
+                    choice :@c.cJSON item\child
+                    while: choice != 0 && c.cJSON_Compare(choice got 1) = 0
+                        choice := choice\next
+                    if: choice = 0
+                        return: 0
+                    continue
+                if: c.strcmp(key "$size") = 0
+                    if: c.cJSON_IsArray(got) = 0 || c.cJSON_GetArraySize(got) != item\valueint
+                        return: 0
+                    continue
+                if: c.strcmp(key "$contains") = 0
+                    # Extra entries in Applications depend on the host.
+                    if: c.cJSON_IsArray(got) = 0 || item\child = 0
+                        return: 0
+                    expected :@c.cJSON item\child
+                    while: expected != 0
+                        row :@c.cJSON got\child
+                        while: row != 0 && value\matches(expected row) = 0
+                            row := row\next
+                        if: row = 0
+                            return: 0
+                        expected := expected\next
+                    continue
+                field :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(got key)
+                if: c.cJSON_IsArray(got) && key[0] != 0 && c.strspn(key "0123456789") = c.strlen(key)
+                    field := c.cJSON_GetArrayItem(got c.atoi(key))
+                if: value\matches(item field) = 0
+                    return: 0
+            return: 1
+    start:
+        return: int
+        run:
+            stream :@c.FILE c.fopen(c.getenv("CANVAS_CASES") "r")
+            port :int c.atoi(c.getenv("CANVAS_PORT"))
+            origin :[64]char
+            c.snprintf(@origin[0] 64U "http://127.0.0.1:%d" port)
+            if: stream = 0 || port < 1 || port > 65535
+                return: 1
+            line :[8192]char
+            n :int 0
+            while: c.fgets(@line[0] 8192 stream) != 0
+                n += 1
+                fixture :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
+                if: c.cJSON_IsArray(fixture) = 0 || c.cJSON_GetArraySize(fixture) != 2 || c.cJSON_IsObject(fixture\child) = 0
+                    c.fprintf(c.stderr "Invalid canvas_turn.jsonl row %d\n" n)
+                    return: 1
+                event :@char c.cJSON_PrintUnformatted(fixture\child)
+                reply :@char check.origin\post(port "/turn" 0 "application/json" event 200 @origin[0])
+                if: reply = 0
+                    c.fprintf(c.stderr "Canvas /turn did not reply to row %d\n" n)
+                    return: 1
+                got :@c.cJSON c.cJSON_ParseWithOpts(reply 0 1)
+                want :@c.cJSON fixture\child\next
+                if: value\matches(want got) = 0
+                    c.fprintf(c.stderr "Canvas /turn %s\n" event)
+                    check.answer\same("canvas_turn.jsonl" n want got)
+                    return: 1
+                c.cJSON_Delete(got)
+                c.free(reply)
+                c.cJSON_free(event)
+                c.cJSON_Delete(fixture)
+            if: c.ferror(stream) || c.fclose(stream) || n != 34
+                return: 1
+            c.puts("orientation, explicit sides, settings, MP3 controls and full preview OK")
+            return: 0

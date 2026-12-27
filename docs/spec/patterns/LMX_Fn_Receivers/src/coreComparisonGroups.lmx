@@ -148,11 +148,10 @@ FxRetryPostResult:
     outcome :@ 0
 
 FxRetryPostJob:
-    @:
-        request := 0
-        retryOn := 0
-        delay := 0
-        complete := 0
+    request :@ 0
+    retryOn :@ 0
+    delay :@ 0
+    complete :@ 0
     limit :int 0
     pause :int 0
     maxPause :int 0

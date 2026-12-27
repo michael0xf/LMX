@@ -2081,7 +2081,8 @@ FxArrayInitialStart:
 # not new primitives or string-dispatched operators. Concrete contexts select
 # their start/empty/finish/numeric laws and retain source owner/dynamic binding.
 FxArrayIndexDefaults:
-    int: hasReduction := 0, hasStop := 0
+    hasReduction :int 0
+    hasStop :int 0
     numeric:
         reassociate :int 0
         contractFma :int 0
@@ -2091,31 +2092,27 @@ FxArrayIndexDefaults:
 
 FxArrayProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `*`
-        reduce := `+`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `*`
+    reduce :@ `+`
 
 FxArrayMinPlusProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayFirstStart\make)
-        kernel := `+`
-        reduce := min
+    start :@ @(FxArrayFirstStart\make)
+    kernel :@ `+`
+    reduce :@ min
 
 FxArrayBooleanProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `&`
-        reduce := `|`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `&`
+    reduce :@ `|`
 
 FxArrayGf2ProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `&`
-        reduce := `^`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `&`
+    reduce :@ `^`
 
 # Capture values, not aliases to changing primitive places. Reference values
 # preserve targets. A prepared RHS occurrence is not reevaluated per target.
@@ -4188,11 +4185,10 @@ FxRetryPostResult:
     outcome :@ 0
 
 FxRetryPostJob:
-    @:
-        request := 0
-        retryOn := 0
-        delay := 0
-        complete := 0
+    request :@ 0
+    retryOn :@ 0
+    delay :@ 0
+    complete :@ 0
     limit :int 0
     pause :int 0
     maxPause :int 0
@@ -4743,7 +4739,8 @@ RxCaptureLatest:
 # CODE-local places or its completed call frame. The ordinary active-DATA reuse
 # rule governs Call formals; separate CODE entries have separate local places.
 RxPatternOwner:
-    @: engine := 0, config := 0
+    engine :@ 0
+    config :@ 0
     Call:
         source :@RxPreparedSource
         position :int
@@ -4767,7 +4764,8 @@ RxPatternFactory:
 # advances this cursor only. It yields Maybe<Candidate> internally, so a genuine
 # empty match is Some with equal positions and exhaustion alone is None.
 RxCursorOwner:
-    @: engine := 0, state := 0
+    engine :@ 0
+    state :@ 0
     Next:
         return: @
         next:

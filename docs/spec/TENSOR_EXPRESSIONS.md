@@ -285,25 +285,29 @@ IndexDefaults:
 
 ProductProfile:
     copy(@IndexDefaults)
-    @: kernel := `*`, reduce := `+`
+    kernel :@ `*`
+    reduce :@ `+`
     accumulation:
         start :[]char "identity", empty :[]char "identity"
 
 MinPlusProfile:
     copy(@IndexDefaults)
-    @: kernel := `+`, reduce := min
+    kernel :@ `+`
+    reduce :@ min
     accumulation:
         start :[]char "first", empty :[]char "error"
 
 BooleanProductProfile:
     copy(@IndexDefaults)
-    @: kernel := `&`, reduce := `|`
+    kernel :@ `&`
+    reduce :@ `|`
     accumulation:
         start :[]char "identity", empty :[]char "identity"
 
 Gf2ProductProfile:
     copy(@IndexDefaults)
-    @: kernel := `&`, reduce := `^`
+    kernel :@ `&`
+    reduce :@ `^`
     accumulation:
         start :[]char "identity", empty :[]char "identity"
 ```

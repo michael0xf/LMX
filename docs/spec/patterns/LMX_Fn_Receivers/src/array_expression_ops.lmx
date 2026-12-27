@@ -236,7 +236,8 @@ FxArrayInitialStart:
 # not new primitives or string-dispatched operators. Concrete contexts select
 # their start/empty/finish/numeric laws and retain source owner/dynamic binding.
 FxArrayIndexDefaults:
-    int: hasReduction := 0, hasStop := 0
+    hasReduction :int 0
+    hasStop :int 0
     numeric:
         reassociate :int 0
         contractFma :int 0
@@ -246,31 +247,27 @@ FxArrayIndexDefaults:
 
 FxArrayProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `*`
-        reduce := `+`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `*`
+    reduce :@ `+`
 
 FxArrayMinPlusProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayFirstStart\make)
-        kernel := `+`
-        reduce := min
+    start :@ @(FxArrayFirstStart\make)
+    kernel :@ `+`
+    reduce :@ min
 
 FxArrayBooleanProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `&`
-        reduce := `|`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `&`
+    reduce :@ `|`
 
 FxArrayGf2ProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `&`
-        reduce := `^`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `&`
+    reduce :@ `^`
 
 # Capture values, not aliases to changing primitive places. Reference values
 # preserve targets. A prepared RHS occurrence is not reevaluated per target.

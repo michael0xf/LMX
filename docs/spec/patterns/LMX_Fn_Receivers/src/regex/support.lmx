@@ -115,7 +115,8 @@ RxCaptureLatest:
 # CODE-local places or its completed call frame. The ordinary active-DATA reuse
 # rule governs Call formals; separate CODE entries have separate local places.
 RxPatternOwner:
-    @: engine := 0, config := 0
+    engine :@ 0
+    config :@ 0
     Call:
         source :@RxPreparedSource
         position :int
@@ -139,7 +140,8 @@ RxPatternFactory:
 # advances this cursor only. It yields Maybe<Candidate> internally, so a genuine
 # empty match is Some with equal positions and exhaustion alone is None.
 RxCursorOwner:
-    @: engine := 0, state := 0
+    engine :@ 0
+    state :@ 0
     Next:
         return: @
         next:

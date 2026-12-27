@@ -7,6 +7,7 @@ Left > Входящие > Left > Tools                  /demo/Right
   4  Блокнот
   5  Архивы ZIP
   6  Процессы
+  7  Чат
 
 
 
@@ -15,6 +16,5 @@ Left > Входящие > Left > Tools                  /demo/Right
 
 
 
-
- 1 / 6  LMX Commander                            1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
+ 1 / 7  LMX Commander                            1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

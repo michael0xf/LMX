@@ -29,7 +29,7 @@ case "$start" in
     compact) cp "$here/script_compact.lm2" "$dir/src/modules/script.lm2" ;;
     *) echo 'LMX_START must be full or compact' >&2; exit 2 ;;
 esac
-for name in window directory console embedded sessions switcher marks tools_ui operations api actions_ui text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
+for name in window agent directory console embedded sessions switcher marks tools_ui operations api actions_ui text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 # Select the playback port before translating. No miniaudio header,
@@ -79,7 +79,7 @@ mkdir "$dir/src/install"
     sed -e '/^include: "transport.lm2"$/d' -e 's/transport\.transport\\fetch/transport\\fetch/g' "$lib/install/install.lm2"
 } >"$dir/src/install/install.lm2"
 sh "$lib/install/embed.sh" "$dir/install_list.h" "${INSTALL_LIST:-$lib/install/modules.lmx}" "${INSTALL_PUB:-$lib/install/modules.pub}"
-CC="${CC:-tcc}" TARGET="$target" sh "$lib/install/https/build.sh" "$dir/https"
+LMX_CHAT=1 CC="${CC:-tcc}" TARGET="$target" sh "$lib/install/https/build.sh" "$dir/https"
 case $target in
     linux|mac) with_db=${LMX_DB_CLIENTS:-1} ;;
     *) with_db=${LMX_DB_CLIENTS:-0} ;;

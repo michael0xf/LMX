@@ -33,7 +33,7 @@ else
         cat "$win/shared_child.lm2"
         sed -n '/^    view:$/,$p' shared.lm2
     } > "$modules/shared.lm2"
-    set -- api archive console directory operations shared text tools_ui tree shared_file shared_search images live recovery documents revisions window machine machine_term machine_batch
+    set -- agent api archive console directory operations shared text tools_ui tree shared_file shared_search images live recovery documents revisions window machine machine_term machine_batch
 fi
 
 # A Unicode scalar fits in wchar_t on POSIX. The Windows CRT uses 16 bits.

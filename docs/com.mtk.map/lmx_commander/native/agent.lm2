@@ -1,0 +1,238 @@
+include: "<port_chat.h>"
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Two independent conversations. Each request carries only the submitted
+# question. Neither side can read paths, the other draft or the environment
+# through a response. The network port has no access to Commander actions.
+NcAgent:
+    import: @layout
+    Slots:
+        first :@ 0
+        second :@ 0
+    Turn:
+        stream :@ 0
+        line :@char 0
+        lengthOfLine :size_t 0U
+        answer :@char 0
+        used :size_t 0U
+        complete :int 0
+    ---
+    slot:
+        id :int
+        return: @Turn
+        get:
+            if: id = 0
+                return: (cast: (@Turn) Slots\first)
+            return: (cast: (@Turn) Slots\second)
+        ensure:
+            current :@Turn slot\get(id)
+            if: current != 0
+                return: current
+            current := (cast: (@Turn) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Turn)))
+            if: current = 0
+                return: 0
+            current\line := (cast: (@char) c.malloc(65536U))
+            current\answer := (cast: (@char) c.calloc(65536U 1U))
+            if: current\line = 0 || current\answer = 0
+                c.free(current\line)
+                c.free(current\answer)
+                return: 0
+            if: id = 0
+                Slots\first := current
+            else:
+                Slots\second := current
+            return: current
+    view:
+        id :int
+        return: @char
+        url:
+            if: id = 0
+                return: c.getenv("LMX_CHAT_URL")
+            return: c.getenv("LMX_CHAT_2_URL")
+        model:
+            if: id = 0
+                return: c.getenv("LMX_CHAT_MODEL")
+            return: c.getenv("LMX_CHAT_2_MODEL")
+        profile:
+            modelName :@char view\model(id)
+            urlText :@char view\url(id)
+            if: modelName = 0 || modelName[0] = 0 || urlText = 0 || urlText[0] = 0
+                return: "No profile"
+            return: modelName
+        text:
+            turn :@Turn slot\get(id)
+            if: turn = 0
+                return: ""
+            return: turn\answer
+    payload:
+        modelName :@char
+        question :@char
+        return: @char
+        build:
+            root :@c.cJSON c.cJSON_CreateObject()
+            if: root = 0
+                return: 0
+            messages :@c.cJSON c.cJSON_AddArrayToObject(root "messages")
+            message :@c.cJSON c.cJSON_CreateObject()
+            if: messages = 0 || message = 0 || c.cJSON_AddItemToArray(messages message) = 0
+                c.cJSON_Delete(message)
+                c.cJSON_Delete(root)
+                return: 0
+            json :@char 0
+            if: c.cJSON_AddStringToObject(root "model" modelName) != 0 && c.cJSON_AddBoolToObject(root "stream" 1) != 0 && c.cJSON_AddStringToObject(message "role" "user") != 0 && c.cJSON_AddStringToObject(message "content" question) != 0
+                json := c.cJSON_PrintUnformatted(root)
+            c.cJSON_Delete(root)
+            return: json
+    request:
+        id :int
+        question :@char
+        return: int
+        start:
+            turn :@Turn slot\ensure(id)
+            if: turn = 0 || turn\stream != 0 || question = 0 || question[0] = 0
+                return: 0
+            turn\used := 0U
+            turn\lengthOfLine := 0U
+            turn\complete := 0
+            endpoint :@char view\url(id)
+            modelName :@char view\model(id)
+            if: endpoint = 0 || endpoint[0] = 0 || modelName = 0 || modelName[0] = 0
+                c.strcpy(turn\answer "No agent profile")
+                return: 0
+            json :@char payload\build(modelName question)
+            if: json != 0
+                turn\stream := c.nc_talk_start(endpoint json)
+                c.free(json)
+            if: turn\stream = 0
+                c.strcpy(turn\answer "Cannot start request")
+                return: 0
+            c.strcpy(turn\answer "")
+            return: 1
+    append:
+        turn :@Turn
+        text :@char
+        return: int
+        safe:
+            n :size_t c.strlen(text)
+            if: n > 65472U - turn\used
+                return: 0
+            # Never pass terminal escapes from the network to the display.
+            dst :@char turn\answer + turn\used
+            i :size_t 0U
+            while: i < n
+                ch :int (cast: byte text[i])
+                if: (ch < 32 && ch != 10) || ch = 127
+                    ch := 32
+                dst[i] := (cast: char ch)
+                i += 1U
+            dst[n] := 0
+            turn\used += n
+            return: 1
+    event:
+        turn :@Turn
+        return: int
+        read:
+            line :@char turn\line
+            line[turn\lengthOfLine] := 0
+            turn\lengthOfLine := 0U
+            if: line[0] = 0 || line[0] = 58
+                return: 1
+            if: c.strncmp(line "data:" 5U) = 0
+                line := line + 5
+                while: line[0] = 32
+                    line := line + 1
+            else:
+                if: line[0] != 123
+                    return: 1
+            if: c.strcmp(line "[DONE]") = 0
+                turn\complete := 1
+                return: 1
+            item :@c.cJSON c.cJSON_ParseWithOpts(line 0 1)
+            if: item = 0
+                return: 0
+            choices :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(item "choices")
+            first :@c.cJSON c.cJSON_GetArrayItem(choices 0)
+            delta :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(first "delta")
+            if: delta = 0
+                delta := c.cJSON_GetObjectItemCaseSensitive(first "message")
+                if: delta != 0
+                    turn\complete := 1
+            ok :int c.cJSON_IsObject(delta)
+            if: c.cJSON_IsArray(choices) && c.cJSON_GetArraySize(choices) = 0 && c.cJSON_GetObjectItemCaseSensitive(item "usage") != 0
+                ok := 1
+            if: c.cJSON_GetObjectItemCaseSensitive(delta "tool_calls") != 0 || c.cJSON_GetObjectItemCaseSensitive(delta "function_call") != 0
+                ok := 0
+            content :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(delta "content")
+            if: ok && content != 0 && c.cJSON_IsNull(content) = 0
+                ok := c.cJSON_IsString(content) && append\safe(turn content\valuestring)
+            c.cJSON_Delete(item)
+            return: ok
+    finish:
+        turn :@Turn
+        note :@char
+        return: int
+        close:
+            c.nc_talk_close(turn\stream)
+            turn\stream := 0
+            if: note != 0
+                c.strcpy(turn\answer + turn\used note)
+            return: 1
+    response:
+        id :int
+        return: int
+        busy:
+            turn :@Turn slot\get(id)
+            return: turn != 0 && turn\stream != 0
+        stop:
+            turn :@Turn slot\get(id)
+            if: turn = 0 || turn\stream = 0
+                return: 0
+            return: finish\close(turn "\n[Stopped]")
+        release:
+            turn :@Turn slot\get(id)
+            if: turn = 0
+                return: 0
+            response\stop(id)
+            c.free(turn\line)
+            c.free(turn\answer)
+            if: id = 0
+                Slots\first := 0
+            else:
+                Slots\second := 0
+            return: 1
+        tick:
+            turn :@Turn slot\get(id)
+            if: turn = 0 || turn\stream = 0
+                return: 0
+            buf :[4096]char
+            n :int c.nc_talk_poll(turn\stream @buf[0] 4096U)
+            if: n = 0
+                return: 0
+            if: n < 0
+                if: n = -1 && turn\lengthOfLine > 0U
+                    if: event\read(turn) = 0
+                        return: finish\close(turn "\n[Invalid or oversized agent reply]")
+                if: n = -1 && turn\complete && turn\used > 0U
+                    return: finish\close(turn 0)
+                return: finish\close(turn "\n[Response interrupted]")
+            i :int 0
+            before :size_t turn\used
+            while: i < n
+                if: buf[i] = 10
+                    if: event\read(turn) = 0
+                        return: finish\close(turn "\n[Invalid or oversized agent reply]")
+                    if: turn\complete
+                        if: turn\used = 0U
+                            return: finish\close(turn "[Empty reply]")
+                        return: finish\close(turn 0)
+                else:
+                    if: buf[i] != 13
+                        if: turn\lengthOfLine >= 65535U || buf[i] = 0
+                            return: finish\close(turn "\n[Invalid or oversized agent reply]")
+                        p :@char turn\line
+                        p[turn\lengthOfLine] := buf[i]
+                        turn\lengthOfLine += 1U
+                i += 1
+            return: turn\used != before

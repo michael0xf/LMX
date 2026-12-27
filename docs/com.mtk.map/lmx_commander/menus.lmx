@@ -248,6 +248,10 @@ document:
                 key: "JOBS"
                 action: "menu"
                 caption: "Процессы"
+            item:
+                key: "CHAT"
+                action: "chat"
+                caption: "Чат"
     item:
         key: "APPS"
         caption: "Приложения"

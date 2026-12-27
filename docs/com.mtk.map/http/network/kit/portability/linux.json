@@ -218,6 +218,7 @@
   "pthread_condattr_setclock@GLIBC_2.34": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
   "pthread_create@GLIBC_2.34": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
   "pthread_detach@GLIBC_2.34": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "pthread_equal@GLIBC_2.2.5": ["terminal/lmx_commander"],
   "pthread_exit@GLIBC_2.2.5": ["terminal/lmx_commander"],
   "pthread_getattr_np@GLIBC_2.32": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
   "pthread_getspecific@GLIBC_2.34": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],

@@ -7,6 +7,15 @@ NcWindow:
     Page:
         folder :@ 0
         sample :@ 0
+        chat :int 0
+        chatId :int 0
+        chatFrom :@ 0
+        chatFull :int 0
+        chatDraft :@char 0
+        chatSuffix :int 0
+        chatCaret :int 0
+        chatQuestion :@char 0
+        chatTop :int 0
         resumeNotes :int 0
         machine :@ 0
         rootPath :@char 0
@@ -504,6 +513,7 @@ NcWindow:
             return: (cast: (@Page) State\right)
         create:
             p :@Page (cast: (@Page) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page)))
+            p\chatId := index
             ok :int directory\change(p NcDirectory\side\initial(index))
             if: ok = 0
                 return: 0
@@ -607,11 +617,20 @@ NcWindow:
         k :int
         return: int
         edit:
-            line :@char State\line
-            n :int (cast: (int) c.strlen(line))
-            if: State\suffix > n || (State\inputMode != 0 && State\inputMode != 11 && State\inputMode != 12)
+            if: State\inputMode != 0 && State\inputMode != 11 && State\inputMode != 12
                 State\suffix := 0
-            at :int n - State\suffix
+            State\suffix := inputLine\edit(State\line State\suffix k)
+            return: 1
+    inputLine:
+        line :@char
+        suffix :int
+        k :int
+        return: int
+        edit:
+            n :int (cast: (int) c.strlen(line))
+            if: suffix > n
+                suffix := 0
+            at :int n - suffix
             prev :int at
             if: prev > 0
                 prev -= 1
@@ -623,24 +642,24 @@ NcWindow:
                 while: next < n && (line[next] & 192) = 128
                     next += 1
             if: k = 1107
-                State\suffix := n - prev
+                suffix := n - prev
             if: k = 1108
-                State\suffix := n - next
+                suffix := n - next
             if: k = 1105
-                State\suffix := n
+                suffix := n
             if: k = 1106
-                State\suffix := 0
+                suffix := 0
             if: k = 8 && at > 0
                 c.memmove(line + prev line + at (cast: (size_t) (n - at + 1)))
             if: k = 1110 && next > at
                 c.memmove(line + at line + next (cast: (size_t) (n - next + 1)))
-                State\suffix := n - next
+                suffix := n - next
             if: k = 2000 && n < 4091
                 text :@char NcConsole\text\key()
                 size :size_t c.strlen(text)
                 c.memmove(line + at + size line + at (cast: (size_t) (n - at + 1)))
                 c.memcpy(line + at text size)
-            return: 1
+            return: suffix
     pager:
         p :@Page
         return: int
@@ -1153,6 +1172,7 @@ NcWindow:
                 trailPage\remember(r)
             if: r\resumeMachine = 0
                 returned :int listing\close(r)
+            r\chat := 0
             State\reader := r
             State\editable := edit
             c.strcpy(State\filename path)
@@ -2342,6 +2362,9 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
+            if: action = 6
+                listing\close(p)
+                return: chatPanel\show(p 0)
             if: action = 5
                 index :int p\focus
                 if: p\mode != 0 || p\menu != 0
@@ -2574,11 +2597,151 @@ NcWindow:
                 remaining -= 1
             State\note := "No matching row"
             return: nameSearch\close()
+    # The overlay never takes ownership of the directory, editor or provider.
+    # A request keeps its original page id even when Ctrl+U swaps the pages.
+    chatPanel:
+        p :@Page
+        source :@Page
+        return: int
+        show:
+            if: p\chatDraft = 0
+                p\chatDraft := (cast: (@char) c.calloc(4096U 1U))
+                if: p\chatDraft = 0
+                    State\note := "Cannot open chat"
+                    return: 1
+            p\chatFrom := source
+            p\chatFull := State\full
+            p\chat := 1
+            State\full := 0
+            State\side := (p = State\right)
+            return: 1
+    chat:
+        p :@Page
+        return: int
+        close:
+            p\chat := 0
+            # The user may have switched back to the document and closed
+            # it while the chat was visible. A directory is never full-screen.
+            State\full := p\chatFull && State\reader != 0 && p\chatFrom = State\reader
+            if: p\chatFrom != 0
+                State\side := (p\chatFrom = State\right)
+            p\chatFrom := 0
+            return: 1
+        release:
+            NcAgent\response\release(p\chatId)
+            c.free(p\chatDraft)
+            c.free(p\chatQuestion)
+            return: 1
+        send:
+            if: p\chatDraft[0] = 0 || NcAgent\response\busy(p\chatId)
+                return: 1
+            question :@char c.strdup(p\chatDraft)
+            if: question = 0
+                State\note := "Cannot copy question"
+                return: 1
+            p\chatTop := 0
+            if: NcAgent\request\start(p\chatId question) = 0
+                c.free(question)
+                State\note := NcAgent\view\text(p\chatId)
+                return: 1
+            c.free(p\chatQuestion)
+            p\chatQuestion := question
+            p\chatDraft[0] := 0
+            p\chatSuffix := 0
+            return: 1
+        paint:
+            id :int p\chatId
+            selected :int (p = side\get(State\side))
+            source :@Page (cast: (@Page) p\chatFrom)
+            subject :@char "Диалог"
+            if: source != 0
+                subject := NcDirectory\location\base(source\folder)
+                if: source = State\reader
+                    subject := State\filename
+                leaf :@char c.strrchr(subject '/')
+                if: leaf != 0 && leaf[1] != 0
+                    subject := leaf + 1
+            header :[512]char
+            c.snprintf(@header[0] 512U "Чат · %s · %s" NcAgent\view\profile(id) subject)
+            NcConsole\line\put(p\y p\x p\w selected @header[0])
+            row :int p\y + 1
+            bottom :int p\y + p\h - 2
+            if: p\chatQuestion != 0 && row + 1 < bottom
+                NcConsole\line\put(row p\x p\w 4 p\chatQuestion)
+                row += 1
+            # Treat the reply as untrusted plain text. Split lines before
+            # wrapping in display cells through the normal console writer.
+            reply :@char c.strdup(NcAgent\view\text(id))
+            if: reply != 0
+                rest :@char reply
+                skipped :int 0
+                while: row < bottom && rest[0] != 0
+                    end :@char c.strchr(rest '\n')
+                    if: end != 0
+                        end[0] := 0
+                    while: row < bottom
+                        part :@char rest
+                        cells :int NcConsole\span\cells(@rest part p\w 0)
+                        if: skipped < p\chatTop && (rest[0] != 0 || end != 0)
+                            skipped += 1
+                        else:
+                            NcConsole\line\put(row p\x p\w 40 part)
+                            row += 1
+                        if: rest[0] = 0
+                            break
+                    if: end = 0
+                        break
+                    rest := end + 1
+                p\chatTop := skipped
+                c.free(reply)
+            text :@char p\chatDraft
+            at :int (cast: (int) c.strlen(text)) - p\chatSuffix
+            last :char text[at]
+            text[at] := 0
+            start :@char text
+            width :int NcConsole\measure\length(text)
+            if: width + 3 > p\w
+                skipped :int NcConsole\span\cells(@start text (width + 4 - p\w) 0)
+            p\chatCaret := 2 + NcConsole\measure\length(start)
+            text[at] := last
+            NcConsole\line\put(bottom p\x 2 4 "? ")
+            NcConsole\line\put(bottom (p\x + 2) (p\w - 2) 3 start)
+            hint :@char "Enter Send   F3 Zoom   Esc Back"
+            if: NcAgent\response\busy(id)
+                hint := "Esc Stop   F3 Zoom"
+            NcConsole\line\put((bottom + 1) p\x p\w 46 hint)
+            return: 1
+    chatKey:
+        p :@Page
+        k :int
+        return: int
+        press:
+            if: k = 27
+                if: NcAgent\response\busy(p\chatId)
+                    NcAgent\response\stop(p\chatId)
+                    return: 1
+                if: State\full
+                    State\full := 0
+                    return: 1
+                return: chat\close(p)
+            if: k = 1003
+                State\full := 1 - State\full
+            if: k = 13
+                return: chat\send(p)
+            if: k = 1101 && p\chatTop > 0
+                p\chatTop -= 1
+            if: k = 1102
+                p\chatTop += 1
+            if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
+                p\chatSuffix := inputLine\edit(p\chatDraft p\chatSuffix k)
+            return: 1
     panel:
         p :@Page
         selected :int
         return: int
         paint:
+            if: p\chat
+                return: chat\paint(p)
             if: p\mode = 13
                 NcRemoteTerm.view\paint(p\x p\y p\w p\h (p = side\get(State\side)))
                 return: 1
@@ -2793,6 +2956,9 @@ NcWindow:
             if: State\note != 0
                 NcConsole\line\put(prompt 0 w 4 State\note)
             focused :@Page side\get(State\side)
+            if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\chat
+                NcConsole\cursor\finish((focused\y + focused\h - 2) (focused\x + focused\chatCaret))
+                return: 1
             if: State\popup = 0 && State\shown && focused\mode = 13
                 NcConsole\cursor\finish(NcRemoteTerm\State\caretY NcRemoteTerm\State\caretX)
                 return: 1
@@ -3159,7 +3325,7 @@ NcWindow:
                 p :@Page side\get(i)
                 if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
                     State\side := i
-                    if: p\mode = 13
+                    if: p\chat || p\mode = 13
                         return: 1
                     if: p\mode = 4 && y = p\y + p\h - 1
                         CommanderTools\slider\click(p\provider p\w x - p\x)
@@ -3172,6 +3338,13 @@ NcWindow:
                     return: 1
                 i += 1
             return: 0
+    panels:
+        return: int
+        swap:
+            CmdMarks\drive\swap()
+            (State\left State\right) := (State\right State\left)
+            State\side := 1 - State\side
+            return: 1
     event:
         k :int
         return: int
@@ -3210,6 +3383,19 @@ NcWindow:
             if: State\inputMode = 12
                 return: nameKey\press(k)
             current :@Page side\get(State\side)
+            if: State\shown && State\inputMode = 0 && State\popup = 0 && State\results = 0
+                peer :@Page side\get(1 - State\side)
+                if: (current\chat || peer\chat) && current\mode != 13
+                    if: k = 9
+                        State\full := 0
+                        State\side := 1 - State\side
+                        return: 1
+                    if: k = 21
+                        return: panels\swap()
+                if: current\chat && k != 1010
+                    return: chatKey\press(current k)
+                if: k = 1397 && current\mode != 13 && peer\mode != 13
+                    return: chatPanel\show(peer current)
             if: State\shown && State\inputMode = 0 && State\reader = 0 && State\popup = 0 && current\mode >= 11
                 if: NcMachine.keys\press(current k)
                     return: 1
@@ -3346,9 +3532,7 @@ NcWindow:
             if: k = 9
                 State\side := 1 - State\side
             if: k = 21
-                CmdMarks\drive\swap()
-                (State\left State\right) := (State\right State\left)
-                State\side := 1 - State\side
+                return: panels\swap()
             if: k = 1202 && State\shown
                 return: mouse\click(NcConsole\device\mouseX() NcConsole\device\mouseY())
             if: k = 1203 || k = 1204
@@ -3418,7 +3602,7 @@ NcWindow:
                 return: 0
             host :@Page side\get(State\side)
             other :@Page side\get(1 - State\side)
-            if: host\mode >= 11 || other\mode >= 11
+            if: host\chat || other\chat || host\mode >= 11 || other\mode >= 11
                 return: -2
             if: host\mode = 6 && NcEmbed\owner\active(host\sample)
                 return: -2
@@ -3511,6 +3695,10 @@ NcWindow:
                     if: NcRemoteTerm.tick\pump()
                         dirty := 1
                     State\polling := 0
+                if: left\chatDraft != 0 && NcAgent\response\tick(left\chatId)
+                    dirty := 1
+                if: right\chatDraft != 0 && NcAgent\response\tick(right\chatId)
+                    dirty := 1
                 if: NcMachine.scan\tick()
                     dirty := 1
                 if: NcMachine.wait\finish()
@@ -3619,6 +3807,7 @@ NcWindow:
             c.free(l\formula)
             c.free(l\answer)
             c.free(l\lastRead)
+            chat\release(l)
             trailPage\release(l)
             NcDirectory\handle\close(l\folder)
             r :@Page (cast: (@Page) State\right)
@@ -3627,6 +3816,7 @@ NcWindow:
             c.free(r\formula)
             c.free(r\answer)
             c.free(r\lastRead)
+            chat\release(r)
             trailPage\release(r)
             NcDirectory\handle\close(r\folder)
             Arena\arena\release(a)

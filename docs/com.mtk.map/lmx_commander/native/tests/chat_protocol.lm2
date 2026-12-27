@@ -1,0 +1,73 @@
+include: "<unistd.h>"
+
+# Two simultaneous connections. The local driver sees the entire body
+# and can delay one reply until after the other side has been stopped.
+ChatProtocol:
+    answer:
+        fd :int
+        text :@char
+        finish:
+            if: fd >= 0
+                ChatStream.send\write(fd text)
+                c.close(fd)
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "private") = 0
+                return: 1
+            port :int 0
+            listener :int Loopback.listener\open(@port)
+            if: listener < 0
+                return: 1
+            urlA :[128]char
+            urlB :[128]char
+            c.snprintf(@urlA[0] 128U "LMX_CHAT_URL=http://127.0.0.1:%d/one" port)
+            c.snprintf(@urlB[0] 128U "LMX_CHAT_2_URL=http://127.0.0.1:%d/two" port)
+            extra :[4]@char
+            extra[0] := @urlA[0]
+            extra[1] := "LMX_CHAT_MODEL=model-one"
+            extra[2] := @urlB[0]
+            extra[3] := "LMX_CHAT_2_MODEL=model-two"
+            if: Panels.variables\start(@extra[0] 4) = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033y\033[F\r" "model-one")
+            check.screen\step("say \"hi\"\r" "Esc Stop")
+            left :int ChatStream.server\receive(listener "{\"model\":\"model-one\",\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"say \\\"hi\\\"\"}]}")
+            Panels.expect\that(left >= 0 "Wrong first payload" "chat")
+            check.screen\step("\t\033y\033[F\r" "model-two")
+            check.screen\step("Два\r" "Два")
+            right :int ChatStream.server\receive(listener "{\"model\":\"model-two\",\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Два\"}]}")
+            Panels.expect\that(right >= 0 "Wrong second payload" "chat")
+            if: left >= 0 && right >= 0
+                ChatStream.send\write(left "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\r\n: ping\r\n\r\ndata: {\"choices\":[{\"delta\":{\"content\":\"Left half\"}}]}\r\n\r\n")
+                check.screen\step("" "Left half")
+                ChatStream.send\write(right "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\r\ndata: {\"choices\":[{\"delta\":{\"content\":\"Right half\"}}]}\n\n")
+                check.screen\step("" "Right half")
+                check.screen\step("\033" "[Stopped]")
+                check.line\has(0 "Right half")
+                c.close(right)
+                answer\finish(left "data: {\"choices\":[{\"delta\":{\"content\":\" done\"}}]}\n\ndata: [DONE]\n\n")
+                check.screen\step("" "Left half done")
+                check.line\has(0 "[Stopped]")
+            check.screen\step("Denied\r" "Esc Stop")
+            denied :int ChatStream.server\receive(listener "Denied")
+            Panels.expect\that(denied >= 0 "No request" "chat")
+            answer\finish(denied "HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\ndata: {\"choices\":[{\"delta\":{\"content\":\"Hidden\"}}]}\n\n")
+            check.screen\step("" "[Response interrupted]")
+            check.line\lacks(0 "Hidden")
+            check.screen\step("Propose\r" "Esc Stop")
+            proposal :int ChatStream.server\receive(listener "Propose")
+            Panels.expect\that(proposal >= 0 "No request" "chat")
+            answer\finish(proposal "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\ndata: {\"choices\":[{\"delta\":{\"tool_calls\":[],\"content\":\"Ignored\"}}]}\n\n")
+            check.screen\step("" "[Invalid or oversized agent reply]")
+            check.line\lacks(0 "Ignored")
+            check.screen\step("JSON\r" "Esc Stop")
+            ordinary :int ChatStream.server\receive(listener "JSON")
+            Panels.expect\that(ordinary >= 0 "No request" "chat")
+            answer\finish(ordinary "HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n{\"choices\":[{\"message\":{\"content\":\"Ответ\\u001bок\"}}]}")
+            check.screen\step("" "Ответ ок")
+            check.line\has(0 "Left half done")
+            Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Unexpected extra request" "chat")
+            c.close(listener)
+            return: check.terminal\close()

@@ -1,0 +1,151 @@
+include: "<cJSON.h>"
+include: "<check_pty.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# The child has a fresh HOME and no agent credentials or endpoint.
+ChatCheck:
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "body") = 0 || Panels.file\put("Right/Right.txt" "peer") = 0 || Panels.test\open() = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033[B\033y" "Чат")
+            check.screen\step("\033[F\r" "Enter Send")
+            check.screen\step("кот!\033[D\177\177ит" "? кит!")
+            check.screen\step("\033[3~" "? кит")
+            check.line\lacks(0 "кит!")
+            check.screen\step("\t\033y" "Калькулятор")
+            check.screen\step("\033[F\rtouch ran" "? touch ran")
+            check.line\has(0 "? кит")
+            check.screen\step("\r" "No agent profile")
+            check.line\has(0 "? touch ran")
+            Panels.expect\that((c.access("ran" c.F_OK) != 0) "Question reached shell" "ran")
+            check.screen\step("\025\033OR" "? touch ran")
+            check.line\lacks(0 "? кит")
+            check.screen\step("\033" "? кит")
+            check.screen\step("\t\033aы" "? киты")
+            check.window\resize(42 12)
+            check.screen\step("" "? киты")
+            check.line\has(0 "? touch ran")
+            check.window\resize(96 22)
+            check.screen\step("" "? киты")
+            check.screen\step("\033" "/demo/Left")
+            check.screen\step("\t" "? touch ran")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\t\033OS" "Edit  ")
+            check.screen\step("правка" "Edit *")
+            check.screen\step("\033OR" "правкаbody")
+            check.screen\step("\033a" "? киты")
+            check.line\has(0 "правкаbody")
+            check.screen\step("!" "? киты!")
+            check.screen\step("\033" "правкаbody")
+            check.line\lacks(0 "/demo/Right")
+            check.line\lacks(0 "киты!")
+            check.screen\step("\033" "Left.txt")
+            check.screen\step("\033" "DISCARD CHANGES")
+            check.screen\step("y" "/demo/Right")
+            check.screen\step("\033OR" "View  ")
+            check.screen\step("\033OR" "body")
+            check.screen\step("\033a" "? киты!")
+            check.screen\step("\t" "body")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\033" "/demo/Left")
+            check.line\has(0 "/demo/Right")
+            Panels.expect\that(Panels.file\same("Left/Left.txt" "body") "Edit reached disk" "Left/Left.txt")
+            return: check.terminal\close()
+
+# Keep the loopback socket open between frames. No clock-based sleeps or
+# network service. Each step waits for the terminal to display the change.
+ChatStream:
+    send:
+        fd :int
+        data :@char
+        write:
+            if: CheckLocal.send\all(fd data c.strlen(data) (Clock\size_t\now() + 1000U)) = 0
+                PseudoTerminal.failure\report("Cannot write loopback reply" "chat")
+    server:
+        listener :int
+        question :@char
+        return: int
+        accept:
+            client :int server\receive(listener question)
+            if: client >= 0
+                send\write(client "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\n\r\ndata: {\"choices\":[{\"delta\":{\"content\":\"Первая часть\"}}]}\n\n")
+            return: client
+        receive:
+            if: Loopback.socket\ready(listener 2000) != 1
+                return: -1
+            fd :int c.accept(listener 0 0)
+            request :[4096]char
+            used :int 0
+            while: fd >= 0 && used < 4095 && Loopback.socket\ready(fd 1500) = 1
+                n :int (cast: (int) c.read(fd @request[used] (cast: (size_t) (4095 - used))))
+                if: n <= 0
+                    break
+                used += n
+                request[used] := 0
+                body :@char c.strstr(@request[0] "\r\n\r\n")
+                if: body = 0
+                    continue
+                item :@c.cJSON c.cJSON_Parse(body + 4)
+                if: item != 0
+                    valid :int c.strstr(body + 4 question) != 0
+                    if: question[0] = 123
+                        expected :@c.cJSON c.cJSON_Parse(question)
+                        valid := expected != 0 && c.cJSON_Compare(item expected 1)
+                        c.cJSON_Delete(expected)
+                    c.cJSON_Delete(item)
+                    if: valid && c.strstr(@request[0] "Left.txt") = 0
+                        return: fd
+                    break
+            if: fd >= 0
+                c.close(fd)
+            return: -1
+    start:
+        return: int
+        run:
+            if: Panels.test\prepare() = 0 || Panels.file\put("Left/Left.txt" "private") = 0
+                return: 1
+            port :int 0
+            listener :int Loopback.listener\open(@port)
+            if: listener < 0
+                return: 1
+            endpoint :[128]char
+            c.snprintf(@endpoint[0] 128U "LMX_CHAT_2_URL=http://127.0.0.1:%d/chat" port)
+            extra :[2]@char
+            extra[0] := @endpoint[0]
+            extra[1] := "LMX_CHAT_2_MODEL=local-agent"
+            if: Panels.variables\start(@extra[0] 2) = 0
+                return: 1
+            check.screen\step("" "Left.txt")
+            check.screen\step("\033a" "local-agent")
+            check.screen\step("Вопрос" "? Вопрос")
+            Panels.expect\that(Loopback.socket\ready(listener 0) = 0 "Sent before Enter" "chat")
+            check.screen\step("\r" "Esc Stop")
+            first :int server\accept(listener "Вопрос")
+            Panels.expect\that(first >= 0 "Missing question or unexpected path" "chat")
+            check.screen\step("" "Первая часть")
+            check.screen\step("\025\033OR" "Первая часть")
+            check.line\lacks(0 "Left.txt")
+            if: first >= 0
+                send\write(first "data: {\"choices\":[{\"delta\":{\"content\":\"\\nВторая часть\"}}]}\n\ndata: [DONE]\n\n")
+                c.close(first)
+            check.screen\step("" "Вторая часть")
+            check.line\has(0 "Вопрос")
+            check.line\has(0 "Первая часть")
+            check.line\has(0 "Enter Send")
+            check.screen\step("Отмена\r" "Esc Stop")
+            second :int server\accept(listener "Отмена")
+            Panels.expect\that(second >= 0 "Missing second request after Ctrl+U" "chat")
+            check.screen\step("" "Первая часть")
+            check.screen\step("\033" "[Stopped]")
+            check.line\has(0 "Первая часть")
+            if: second >= 0
+                c.close(second)
+            c.close(listener)
+            check.screen\step("\033" "Left.txt")
+            check.screen\step("\033" "/demo/Right")
+            return: check.terminal\close()

@@ -47,6 +47,12 @@ TerminalChecks:
                 return: FindCheck.start\run()
             if: c.strcmp(name "theme") = 0
                 return: ThemeCheck.start\run()
+            if: c.strcmp(name "chat_protocol") = 0
+                return: ChatProtocol.start\run()
+            if: c.strcmp(name "chat_stream") = 0
+                return: ChatStream.start\run()
+            if: c.strcmp(name "chat") = 0
+                return: ChatCheck.start\run()
             if: c.strcmp(name "apps") = 0
                 return: AppsCheck.start\run()
             if: c.strcmp(name "terminal") = 0

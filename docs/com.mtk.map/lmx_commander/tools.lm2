@@ -46,4 +46,6 @@ MixaTools:
                 return: 4
             if: MixaData\word\same(op "archive")
                 return: 5
+            if: MixaData\word\same(op "chat")
+                return: 6
             return: 0

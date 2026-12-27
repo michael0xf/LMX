@@ -265,6 +265,26 @@ s = s.replace(loaded, '''            if: held_answer >= 0L
 once('if: formal = 0 || held = 0 || held >= 6 || SljitEmit\\admitted\\kind(n formal) = 0',
      'if: formal = 0 || held = 0 || (held >= 6 && held != 14) || SljitEmit\\admitted\\kind(n formal) = 0')
 
+# a pointer to a TYPE of C is spelled in the key of a call of C as written, as the product's key is (walk state_type_text_to_int_class: `@c.…` kept)
+once('''                value_type :@KernelLmx 0
+                status :int SljitEmit\\expression\\written(s n actual (depth + 1) @value_type)
+                if: status != 0
+                    return: status
+                class_type :@KernelLmx SljitForeign\\type_class\\promoted(value_type)
+                if: class_type = 0 || SljitForeign\\type_text\\spelled(class_type key) != 0
+''', '''                c_pointer :@KernelLmx 0
+                if: Printer\\arena_place\\field(arena inner) = Printer\\field\\frame && inner_name != 0 && Printer\\arena_name_word\\equals(arena inner_name "cast") != 0
+                    @@: to_cell := 0, from_cell := 0
+                    if: SljitEmit\\node_cells\\carried((cast: (@KernelLmx) inner@) @to_cell @from_cell) = 2U
+                        c_pointer := SljitBlocks\\spelled_c\\pointer(arena SljitForeign\\cell\\bare(to_cell))
+                value_type :@KernelLmx 0
+                status :int SljitEmit\\expression\\written(s n actual (depth + 1) @value_type)
+                if: status != 0
+                    return: status
+                class_type :@KernelLmx SljitForeign\\type_class\\promoted(value_type)
+                if: class_type = 0 || (c_pointer = 0 && SljitForeign\\type_text\\spelled(class_type key) != 0) || (c_pointer != 0 && LowerOut\\text_lmx_to_int\\add(key c_pointer) != 0)
+''')
+
 # C takes no value of this kind, and gives none
 before('''                if: SljitEmit\\kind\\held(class_type) != 3 && SljitEmit\\turn\\made(s value_type class_type actual c.SLJIT_R0) != 0''', '''                if: SljitEmit\\kind\\held(value_type) = 14
                     return: SljitRefusal\\reason\\told(s n "a value of 16 bytes handed to C by value")
@@ -327,6 +347,36 @@ SljitBlocks:
             c.sljit_emit_op1(s[0], c.SLJIT_MOV, c.SLJIT_MEM1(c.SLJIT_SP), at + 8L, c.SLJIT_IMM, 0)
             c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, at)
             return: 0
+    ---
+    # `@c.T` as a cast writes it: one atom, or `@` over the atom `c.T`; 0 for any other TYPE
+    spelled_c:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        pointer:
+            name :@KernelLmx Names\\arena_slot\\lookup(arena cell)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            chars :@char (cast: (@char) name\\storage)
+            if: Printer\\arena_place\\field(arena cell) != Printer\\field\\frame
+                if: length(name) > 3U && Memory\\left_right_count\\compare(chars "@c." 3U) = 0
+                    return: name
+                return: 0
+            stars :size_t 0U
+            while: stars < length(name) && chars[stars] = '@'
+                stars := stars + 1U
+            @@: under := 0, spare := 0
+            if: stars = 0U || stars != length(name) || SljitEmit\\node_cells\\carried((cast: (@KernelLmx) cell@) @under @spare) != 1U
+                return: 0
+            word :@KernelLmx Names\\arena_slot\\lookup(arena under)
+            if: word = 0 || length(word) < 3U || Memory\\left_right_count\\compare((cast: (@char) word\\storage) "c." 2U) != 0
+                return: 0
+            spelled :@LowerText LowerOut\\to_ref_text\\new()
+            if: spelled = 0 || LowerOut\\text_lmx_to_int\\add(spelled name) != 0 || LowerOut\\text_lmx_to_int\\add(spelled word) != 0
+                return: 0
+            made :@KernelLmx Names\\arena_bytes_count\\intern(arena spelled\\bytes spelled\\used)
+            LowerOut\\text_to_int\\release(spelled)
+            return: made
     ---
     # whether any place or result of the graph of a unit is a decimal
     in:

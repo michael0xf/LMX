@@ -1,0 +1,17 @@
+# write: index 1 of a []char "abc" takes 122; 31 = 10 * (a[0] and a[2] unchanged) + a[1] written
+Set:
+    target :@
+    int: index
+    char: value
+    return: int
+    at:
+        target[index] := value
+        return: 0
+Probe:
+    return: int
+    run:
+        a :[]char "abc"
+        v :char 122
+        Set\at(@a 1 v)
+        return: 10 * ((cast: (int) ((cast: (int) a[0]) = 97)) + 2 * (cast: (int) ((cast: (int) a[2]) = 99))) + (cast: (int) ((cast: (int) a[1]) = 122))
+end: Probe

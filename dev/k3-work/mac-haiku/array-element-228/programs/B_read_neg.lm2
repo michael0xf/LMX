@@ -1,0 +1,13 @@
+# read at index -1 of a []int of four: a stop with words is expected
+Get:
+    source :@
+    int: index
+    return: int
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        a :[]int [10 20 37 40]
+        return: Get\read(@a -1)
+end: Probe

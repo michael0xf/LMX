@@ -1,0 +1,16 @@
+# write: index 1 of a []size_t [5 6 7] takes 40; 31 = 10 * (a[0] and a[2] unchanged) + a[1] written
+Set:
+    target :@
+    int: index
+    size_t: value
+    return: int
+    at:
+        target[index] := value
+        return: 0
+Probe:
+    return: int
+    run:
+        a :[]size_t [5 6 7]
+        v :size_t 40
+        Set\at(@a 1 v)
+        return: 10 * ((cast: (int) ((cast: (int) a[0]) = 5)) + 2 * (cast: (int) ((cast: (int) a[2]) = 7))) + (cast: (int) ((cast: (int) a[1]) = 40))

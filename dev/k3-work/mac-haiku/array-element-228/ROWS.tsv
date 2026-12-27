@@ -1,0 +1,32 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+B_read_len	stop	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	ok
+B_read_neg	stop	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	ok
+B_write_len	stop	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	ok
+B_write_neg	stop	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	ok
+C_char_to_int	63	refusal	an operation whose operands only a conversion joins target[ | in Copy\all | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+C_int_to_int	63	refusal	an operation whose operands only a conversion joins target[ | in Copy\all | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+C_int_to_longlong	63	refusal	an operation whose operands only a conversion joins target[ | in Copy\all | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+D_address_into_int	refusal	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	ok	ok
+D_number_into_pointers	refusal	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	ok	ok
+E_bigint	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+E_pointers	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+E_pointers_int	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+E_structure	37	refusal	a Structure declares no variables of its own TYPE: write a pointer (h :@Holder) or lmx (LMX_grammar :136, LMX_semantics :408) r0 | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	a place of this TYPE is not interpreted yet: Rec	refusal	words
+K_read_declared	37	refusal	an Array actual that is no named Array source | in Probe\run | tool: exit 15 | 	words	a place of this TYPE is not interpreted yet: int	refusal	words
+K_write_declared	31	refusal	an Array actual that is no named Array target | in Probe\run | tool: exit 15 | 	words	a place of this TYPE is not interpreted yet	refusal	words
+R_byte	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+R_char	122	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+R_double	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+R_float	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+R_int	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+R_longlong	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+R_short	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+R_size_t	37	refusal	an operation whose operands only a conversion joins source[ | in Get\read | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+W_byte	31	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+W_char	31	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+W_double	31	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+W_float	31	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+W_int	31	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+W_longlong	31	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+W_short	31	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words
+W_size_t	31	refusal	an operation whose operands only a conversion joins target[ | in Set\at | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	refusal	words

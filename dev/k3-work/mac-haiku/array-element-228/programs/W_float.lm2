@@ -1,0 +1,17 @@
+# write: index 1 of a []float [5.0 6.0 7.0] takes 40.0; 31 = 10 * (a[0] and a[2] unchanged) + a[1] written
+Set:
+    target :@
+    int: index
+    float: value
+    return: int
+    at:
+        target[index] := value
+        return: 0
+Probe:
+    return: int
+    run:
+        a :[]float [5.0 6.0 7.0]
+        v :float 40.0
+        Set\at(@a 1 v)
+        return: 10 * ((cast: (int) ((cast: (int) a[0]) = 5)) + 2 * (cast: (int) ((cast: (int) a[2]) = 7))) + (cast: (int) ((cast: (int) a[1]) = 40))
+end: Probe

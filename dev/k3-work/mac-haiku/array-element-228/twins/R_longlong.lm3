@@ -1,0 +1,13 @@
+# read: index 2 of a []longlong [10 20 37 40] is 37; the neighbours 20 and 40 would be wrong answers
+Get:
+    source :@
+    int: index
+    return: longlong
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        a :[]longlong [10 20 37 40]
+        x :longlong Get\read(@a 2)
+        return: (cast: (int) x)

@@ -1,0 +1,13 @@
+# read of a []bigint element: 37
+Get:
+    source :@
+    int: index
+    return: bigint
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        a :[]bigint [5 37 7]
+        x :bigint Get\read(@a 1)
+        return: (cast: (int) x)

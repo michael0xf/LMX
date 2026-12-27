@@ -1,0 +1,15 @@
+# read of a []@ element, dereferenced: 37; the neighbour 8 would be a wrong answer
+Get:
+    source :@
+    int: index
+    return: @
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        x :int 8
+        y :int 37
+        a :[]@ [@x @y]
+        p :@int Get\read(@a 1)
+        return: p@

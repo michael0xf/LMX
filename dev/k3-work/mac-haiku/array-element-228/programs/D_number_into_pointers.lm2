@@ -1,0 +1,18 @@
+# a number written into a []@ element: refusal with words is expected
+Set:
+    target :@
+    int: index
+    int: value
+    return: int
+    at:
+        target[index] := value
+        return: 0
+Probe:
+    return: int
+    run:
+        x :int 9
+        y :int 37
+        a :[]@ [@x @y]
+        Set\at(@a 1 40)
+        return: 0
+end: Probe

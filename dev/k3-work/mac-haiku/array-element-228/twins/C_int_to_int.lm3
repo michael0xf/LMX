@@ -1,0 +1,19 @@
+# copy loop target[i] := source[i], []int into []int: 63 = the three copied and the source unchanged
+Copy:
+    source :@
+    target :@
+    int: count
+    return: int
+    all:
+        i :int 0
+        while: i < count
+            target[i] := source[i]
+            i := i + 1
+        return: 0
+Probe:
+    return: int
+    run:
+        a :[]int [5 6 7]
+        b :[]int [0 0 0]
+        Copy\all(@a @b 3)
+        return: 1 * (cast: (int) ((cast: (int) b[0]) = 5)) + 2 * (cast: (int) ((cast: (int) b[1]) = 6)) + 4 * (cast: (int) ((cast: (int) b[2]) = 7)) + 8 * (cast: (int) ((cast: (int) a[0]) = 5)) + 16 * (cast: (int) ((cast: (int) a[1]) = 6)) + 32 * (cast: (int) ((cast: (int) a[2]) = 7))

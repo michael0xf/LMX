@@ -1,0 +1,19 @@
+# read of a []Rec element (a Structure), its second field: 37
+Rec:
+    first :int 8
+    second :int 37
+Get:
+    source :@
+    int: index
+    return: Rec
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        r0 :Rec
+        r1 :Rec
+        a :[]Rec [r0 r1]
+        x :Rec Get\read(@a 1)
+        return: x\second
+end: Probe

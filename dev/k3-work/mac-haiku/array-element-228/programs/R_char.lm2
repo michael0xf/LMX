@@ -1,0 +1,14 @@
+# read: index 2 of a []char "abz" is 122; the neighbours 20 and 40 would be wrong answers
+Get:
+    source :@
+    int: index
+    return: char
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        a :[]char "abz"
+        x :char Get\read(@a 2)
+        return: (cast: (int) x)
+end: Probe

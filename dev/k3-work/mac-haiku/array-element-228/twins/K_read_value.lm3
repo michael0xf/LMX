@@ -1,0 +1,13 @@
+# control: the read with the declared source :[]int and the plain array actual a (no @): 37
+Get:
+    source :[]int
+    int: index
+    return: int
+    read:
+        return: source[index]
+Probe:
+    return: int
+    run:
+        a :[]int [10 20 37 40]
+        x :int Get\read(a 2)
+        return: (cast: (int) x)

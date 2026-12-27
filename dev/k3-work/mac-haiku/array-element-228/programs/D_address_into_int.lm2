@@ -1,0 +1,17 @@
+# an address written into a []int element: refusal with words is expected
+Set:
+    target :@
+    int: index
+    @int: value
+    return: int
+    at:
+        target[index] := value
+        return: 0
+Probe:
+    return: int
+    run:
+        a :[]int [5 6 7]
+        x :int 9
+        Set\at(@a 1 @x)
+        return: 0
+end: Probe

@@ -15,7 +15,7 @@
 [исполняет файл в Commander](../../../lmx_commander/native/README.md#запуск-файла-lmx).
 Достаточно распаковать архив и указать путь к своему файлу.
 
-[Что внутри и от чего зависит запуск](INVENTORY.md) · [Русская инструкция](../../../../../html/commander-download.ru.md) · [English instructions](../../../../../html/commander-download.en.md) · [Проверка обновления](upgrade/README.md)
+[Внешние зависимости и кандидаты для встраивания](DEPENDENCIES.ru.md) · [Состав и размеры](INVENTORY.md) · [Русская инструкция](../../../../../html/commander-download.ru.md) · [English instructions](../../../../../html/commander-download.en.md) · [Проверка обновления](upgrade/README.md)
 
 Из корня репозитория укажите в переменной `TOOL` путь к исполняемому
 файлу Tool для вашей машины. Рядом нужны его `lmx.c`, `lmx.build` и `lmx.lmx`.
@@ -64,6 +64,13 @@ Commander выводит панели построчно, без цвета и �
 `__isoc23_sscanf` и `__isoc23_strtoul` из версии 2.38. Перед упаковкой
 [проверяются зависимости](glibc.sh) каждой из шести программ. Сборка
 останавливается, если любая из них требует glibc новее 2.35.
+Если в комплект входят клиенты баз данных, это ограничение действует
+и на их зависимости. Собирайте их с заголовками и статическими библиотеками
+целевой системы. На Debian 13 у libpq, BSON и системной libcrypto появляются
+импорты glibc 2.38. Заголовок C99 самого Commander их не меняет. При смене
+комплекта библиотек укажите новый каталог `LMX_DB_BUILD`, чтобы CMake
+повторил свои пробы. [Откуда взялись импорты](portability/README.md#комплект-с-клиентами-баз-данных-в-linux).
+
 Проверить распакованные файлы можно также отдельно.
 
 ```sh
@@ -117,11 +124,13 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX"
 Эта команда собирает терминальный Commander, службу владельца, клиент Mix,
 знакомство и общую программу запуска. В Linux и macOS Commander по умолчанию
 включает [клиенты MySQL, PostgreSQL и MongoDB](../../../../../lmx-dev/libraries/db/clients/README.md).
-Для них нужны CMake от 3.26, GNU Make, Bison, Flex, M4, Perl, Python от 3.8,
+Для них нужны CMake от 3.26, GNU Make, nm, Python от 3.8,
 заголовки и статические библиотеки OpenSSL 3. В Ubuntu 22.04 версия CMake
 в стандартном репозитории ниже 3.26. Установите более новый CMake и
 проверьте `cmake --version`. На Mac при необходимости укажите каталог
-OpenSSL 3 в `OPENSSL_ROOT_DIR`.
+OpenSSL 3 в `OPENSSL_ROOT_DIR`. В клиентской сборке libpq для Linux и macOS
+исключён генератор серверной таблицы ключевых слов. Bison, Flex, M4 и Perl
+этому варианту не требуются. При необходимости Zstandard собирается из дерева.
 
 Полный Commander компонуйте системным компилятором, например GCC в Linux
 или Clang на Mac. В `kit/build.sh` его выбирает `CC`, в `kit/release.sh`
@@ -219,7 +228,10 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX-desktop" "$SDL_RUNTIME"
 
 В Linux и macOS запустите [проверку комплекта](check.sh) из корня проекта.
 Укажите путь к Tool в `TOOL` и абсолютный путь к распакованному комплекту в
-`KIT`. Для клиентов MCP нужен Python 3.9+ для поставляемого адаптера stdio.
+`KIT`. Для сценариев с клиентами MCP проверяющей машине нужен Python 3.9+.
+Для комплекта разработчика используется его адаптер stdio, а для ZIP
+с собственной проверкой — [адаптер из репозитория](../mcp/agent.py).
+Самой команде `mix check` Python не нужен.
 
 ```sh
 K=docs/com.mtk.map/http/network/kit

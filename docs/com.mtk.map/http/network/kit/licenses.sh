@@ -68,12 +68,10 @@ db_licenses() {
     grep -aFq 'Trilogy ' "$@" || { [ "$?" = 1 ] && return 0; exit 1; }
 
     ssl=/usr/share/doc/libssl-dev/copyright
-    zstd=/usr/share/doc/libzstd-dev/copyright
     if [ "$target" = mac ]; then
         case $(uname -m) in arm64) prefix=/opt/homebrew ;; *) prefix=/usr/local ;; esac
         opt=${HOMEBREW_PREFIX:-$prefix}/opt
         ssl=${OPENSSL_ROOT_DIR:-$opt/openssl@3}/LICENSE.txt
-        zstd=$opt/zstd/LICENSE
     fi
     {
         db_notice 'MySQL (Trilogy)' trilogy/LICENSE
@@ -89,7 +87,7 @@ db_licenses() {
         # OpenSSL may be built without compression. Test for the
         # zstd error table, not MongoDB's "zstd not compiled in".
         if [ -n "${LMX_ZSTD_NOTICE:-}" ] || grep -aFq 'Unknown frame descriptor' "$@"; then
-            db_notice 'Zstandard' "${LMX_ZSTD_NOTICE:-$zstd}"
+            db_notice 'Zstandard' "${LMX_ZSTD_NOTICE:-zstd/LICENSE}"
         fi
     } > "$dest/DB-NOTICES.txt"
 }

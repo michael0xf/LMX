@@ -53,10 +53,21 @@ set(link_tail "-lresolv -lm -pthread")
 if(NOT APPLE)
     string(APPEND link_tail " -ldl")
 endif()
-set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
-find_library(zstd_archive NAMES zstd)
-if(zstd_archive)
-    string(PREPEND link_tail "${zstd_archive} ")
-endif()
+# Look at the selected static SDK, not at optional packages on the build
+# host. Some OpenSSL builds reference ZSTD_* from libcrypto or libssl.
+# Add the existing static C99 target *after* MongoDB has selected its codecs.
+foreach(archive IN ITEMS "${OPENSSL_SSL_LIBRARY}" "${OPENSSL_CRYPTO_LIBRARY}")
+    execute_process(COMMAND "${CMAKE_NM}" -u "${archive}"
+        RESULT_VARIABLE nm_result OUTPUT_VARIABLE imports ERROR_VARIABLE nm_errors)
+    if(NOT nm_result EQUAL 0)
+        message(FATAL_ERROR "Cannot inspect ${archive}: ${nm_errors}")
+    endif()
+    if(imports MATCHES "(^|[ \t\n])_?ZSTD_[A-Za-z0-9_]+")
+        add_subdirectory("${compact}/extensions/archives" archives EXCLUDE_FROM_ALL)
+        target_link_libraries(lmx_server_clients PRIVATE LMX::zstd)
+        string(PREPEND link_tail "$<TARGET_FILE:LMX::zstd> ")
+        break()
+    endif()
+endforeach()
 file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/libs" CONTENT
 "$<TARGET_FILE:lmx_server_clients> $<TARGET_FILE:LMX::mysql> $<TARGET_FILE:LMX::pq> $<TARGET_FILE:LMX::mongoc> $<TARGET_FILE:LMX::bson> $<TARGET_FILE:OpenSSL::SSL> $<TARGET_FILE:OpenSSL::Crypto> $<TARGET_FILE:zlibstatic> ${link_tail}\n")

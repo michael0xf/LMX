@@ -30,10 +30,6 @@ find_package(Python3 3.8 REQUIRED COMPONENTS Interpreter)
 find_package(Threads REQUIRED)
 find_program(LMX_PQ_MAKE NAMES gmake make REQUIRED)
 find_program(LMX_PQ_SHELL NAMES sh REQUIRED)
-find_program(LMX_PQ_BISON NAMES bison REQUIRED)
-find_program(LMX_PQ_FLEX NAMES flex REQUIRED)
-find_program(LMX_PQ_PERL NAMES perl REQUIRED)
-find_program(LMX_PQ_M4 NAMES m4 REQUIRED)
 if(CMAKE_NM)
   set(LMX_PQ_NM "${CMAKE_NM}")
 else()
@@ -53,6 +49,14 @@ if(LMX_DB_OPENSSL)
        --openssl-include "${OPENSSL_INCLUDE_DIR}" --openssl-libdir "${_pq_ssl_libdir}")
 endif()
 if(WIN32)
+  find_program(LMX_PQ_BISON NAMES bison REQUIRED)
+  find_program(LMX_PQ_FLEX NAMES flex REQUIRED)
+  find_program(LMX_PQ_PERL NAMES perl REQUIRED)
+  find_program(LMX_PQ_M4 NAMES m4 REQUIRED)
+  list(APPEND _pq_platform_configure_args
+       --bison "${LMX_PQ_BISON}" --flex "${LMX_PQ_FLEX}"
+       --perl "${LMX_PQ_PERL}" --m4 "${LMX_PQ_M4}")
+  list(APPEND _pq_platform_build_args --m4 "${LMX_PQ_M4}")
   execute_process(COMMAND "${CMAKE_C_COMPILER}" -dumpmachine
     OUTPUT_VARIABLE _pq_host OUTPUT_STRIP_TRAILING_WHITESPACE
     RESULT_VARIABLE _pq_host_status)
@@ -125,14 +129,12 @@ ExternalProject_Add(lmx_pq_build
   CONFIGURE_COMMAND "${Python3_EXECUTABLE}" "${_pq_script}" configure
     --source "${_pq_source}" --build "${_pq_build}"
     --cc "${_pq_cc}" --cflags "${_pq_cflags}" --shell "${LMX_PQ_SHELL}"
-    --ar "${CMAKE_AR}" --ranlib "${CMAKE_RANLIB}"
-    --bison "${LMX_PQ_BISON}" --flex "${LMX_PQ_FLEX}"
-    --perl "${LMX_PQ_PERL}" --m4 "${LMX_PQ_M4}" ${_pq_platform_configure_args}
+    --ar "${CMAKE_AR}" --ranlib "${CMAKE_RANLIB}" ${_pq_platform_configure_args}
   BUILD_COMMAND "${Python3_EXECUTABLE}" "${_pq_script}" build
     --source "${_pq_source}" --build "${_pq_build}"
     --archive "${_pq_archive}" --make "${LMX_PQ_MAKE}"
     --ar "${CMAKE_AR}" --ranlib "${CMAKE_RANLIB}"
-    --nm "${LMX_PQ_NM}" --m4 "${LMX_PQ_M4}" --jobs 2 ${_pq_platform_build_args}
+    --nm "${LMX_PQ_NM}" --jobs 2 ${_pq_platform_build_args}
   INSTALL_COMMAND ""
   BUILD_BYPRODUCTS ${_pq_byproducts}
   LOG_CONFIGURE ON LOG_BUILD ON LOG_OUTPUT_ON_FAILURE ON)

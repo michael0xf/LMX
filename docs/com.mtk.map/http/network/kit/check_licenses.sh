@@ -9,9 +9,8 @@ trap 'exit 1' INT TERM HUP
 unset OPENSSL_ROOT_DIR LMX_OPENSSL_NOTICE LMX_ZSTD_NOTICE
 export HOMEBREW_PREFIX="$tmp/brew"
 mkdir -p "$tmp/old/terminal" "$tmp/new/terminal" "$tmp/mac/window" "$tmp/bad/terminal"
-mkdir -p "$HOMEBREW_PREFIX/opt/openssl@3" "$HOMEBREW_PREFIX/opt/zstd"
+mkdir -p "$HOMEBREW_PREFIX/opt/openssl@3"
 printf 'Test OpenSSL notice\n' > "$HOMEBREW_PREFIX/opt/openssl@3/LICENSE.txt"
-printf 'Test Zstandard notice\n' > "$HOMEBREW_PREFIX/opt/zstd/LICENSE"
 
 # A repacked binary may have been built with different options.
 printf '\000SQLite\000' > "$tmp/old/terminal/lmx_commander"
@@ -33,7 +32,9 @@ cmp "$tmp/old/licenses/NOTICES.txt" "$tmp/new/licenses/NOTICES.txt"
 printf '\000Trilogy sample\000Unknown frame descriptor\000' > "$tmp/mac/window/lmx_commander"
 sh "$here/licenses.sh" "$tmp/mac" mac
 grep -Fq 'Test OpenSSL notice' "$tmp/mac/licenses/DB-NOTICES.txt"
-grep -Fq 'Test Zstandard notice' "$tmp/mac/licenses/DB-NOTICES.txt"
+grep -Fq 'Zstandard' "$tmp/mac/licenses/DB-NOTICES.txt"
+zstd_license=$root/third_party/lmx_c99_compact/vendor/zstd/LICENSE
+tail -c "$(wc -c < "$zstd_license" | tr -d ' ')" "$tmp/mac/licenses/DB-NOTICES.txt" | cmp - "$zstd_license"
 cp "$tmp/mac/window/lmx_commander" "$tmp/bad/terminal/"
 if LMX_ZSTD_NOTICE="$tmp/missing" sh "$here/licenses.sh" "$tmp/bad" mac 2>"$tmp/error"; then
     exit 1

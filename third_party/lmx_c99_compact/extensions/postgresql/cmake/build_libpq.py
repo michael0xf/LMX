@@ -102,14 +102,13 @@ def configure(args):
     env = os.environ.copy()
     for key in ("CFLAGS", "CPPFLAGS", "LDFLAGS", "LIBS", "CXXFLAGS"):
         env.pop(key, None)
-    env.update(CC=args.cc, CFLAGS=args.cflags, AR=args.ar,
-               RANLIB=args.ranlib, BISON=args.bison, FLEX=args.flex,
-               PERL=args.perl, M4=args.m4)
+    env.update(CC=args.cc, CFLAGS=args.cflags, AR=args.ar, RANLIB=args.ranlib)
+    if args.host:
+        env.update(BISON=args.bison, FLEX=args.flex, PERL=args.perl, M4=args.m4)
     if args.windres:
         env["WINDRES"] = args.windres
     # libpq does not compile the server's semaphore/shared-memory/TAS units.
-    # Keep every upstream OS/CPU configure probe and platform template, but
-    # suppress just those unused output symlinks in a separate build copy.
+    # Preserve upstream OS/CPU probes and platform templates in the build copy.
     configure_original = (source / "configure").read_text()
     configure_client = configure_original
     before = 'ac_config_links="$ac_config_links src/backend/port/tas.s:src/backend/port/tas/${tas_file}"'
@@ -120,6 +119,15 @@ def configure(args):
     if configure_client.count(before) != 1:
         raise SystemExit("Unexpected pinned configure server port link outputs")
     configure_client = configure_client.replace(before, "")
+    if not args.host:
+        # POSIX libpq builds no grammars, scanners or SQL keyword table.
+        # Drop only the pinned generator checks, retaining the PL/Perl guard.
+        start = configure_client.index('if test -z "$BISON"; then')
+        end = configure_client.index('if test "$with_perl" = yes; then', start)
+        digest = hashlib.sha256(configure_client[start:end].encode()).hexdigest()
+        if digest != "d2751c7d631ddaa24206a08788b70108ca0435223ea0428dc9c554a7a9ef8307":
+            raise SystemExit("Review changed PostgreSQL build tool checks")
+        configure_client = configure_client[:start] + configure_client[end:]
     configure_view = build / "lmx-configure-client.sh"
     configure_view.write_text(configure_client)
     (build / "lmx-client-configure.patch").write_text("".join(difflib.unified_diff(
@@ -185,11 +193,20 @@ def symbols(nm, object_file):
 
 def build_archive(args):
     build = args.build.resolve()
+    env = os.environ.copy()
     if args.windows_dll:
         # Refresh small pinned views before an incremental retry as well.
         prepare_view(args.source.resolve(), build, windows=True)
-    env = os.environ.copy()
-    env["M4"] = args.m4
+        env["M4"] = args.m4
+    else:
+        # keywords_shlib.o is outside the libpq support closure and is the
+        # only user of gen_keywordlist.pl. The original Makefile is a symlink.
+        common = (args.source / "src/common/Makefile").read_text()
+        keyword = "\tkeywords.o \\\n"
+        if common.count(keyword) != 1:
+            raise SystemExit("Review changed PostgreSQL common object list")
+        common_view = build / "lmx-common.mk"
+        common_view.write_text(common.replace(keyword, ""))
     # CMake's outer make can be silent. The audit needs actual compile lines.
     env.pop("MAKEFLAGS", None)
     env.pop("MFLAGS", None)
@@ -209,6 +226,8 @@ def build_archive(args):
         for directory, target in steps:
             command = [args.make, "-C", (build / directory).as_posix(),
                        "-j" + str(args.jobs), target]
+            if not args.windows_dll and directory == "src/common":
+                command.extend(["-f", common_view.as_posix()])
             if args.cc:
                 # Makefile.global supports a build compiler distinct from
                 # configure's CC. Do not propagate its probe-only exception.

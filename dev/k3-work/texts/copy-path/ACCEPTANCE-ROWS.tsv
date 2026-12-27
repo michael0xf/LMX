@@ -1,6 +1,4 @@
 copy_path_shared	../programs/copy_path_shared.lm2	Probe\run	7	s2499/02a: a copy shares the records of its source, a write into the source is seen by the path of the copy
 copy_path_other	../programs/copy_path_other.lm2	Probe\run	8	s2499/02b: the other field
-merge_path_last	../programs/merge_path_last.lm2	Probe\run	9	s2542/01a: the last source of a merge that has the name gives it
-merge_path_first	../programs/merge_path_first.lm2	Probe\run	5	s2542/01b: a field that only the first source has
+merge_path_last	../programs/merge_path_last.lm2	Probe\run	refused:15 a path into a Structure written as a `merge`	s2542/01a, due 9: the result of a merge is composed once a frame and shared by its uses, which is not written yet; a read of the source would change after a store
 copy_path_store	../programs/copy_path_store.lm2	Cps\run	33	a store by the path of a copy goes into the shared record
-merge_path_store	../programs/merge_path_store.lm2	Cpm\run	refused:11 a field of a merged Structure	a merged Structure has values of its own, which the graph does not hold: no store by its path

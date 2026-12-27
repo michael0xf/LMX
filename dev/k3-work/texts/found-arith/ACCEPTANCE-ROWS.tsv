@@ -1,0 +1,10 @@
+found_plus_literal	../programs/found_plus_literal.lm2	FoundPlusLiteral\run	8	an int field and a number at an int place
+found_plus_found	../programs/found_plus_found.lm2	FoundPlusFound\run	72	two found values under the place that states the TYPE
+found_divided	../programs/found_divided.lm2	FoundDivided\run	9	a division, a remainder, a shift, a sign: -3 + (3 << 2)
+found_wider_place	../programs/found_wider_place.lm2	FoundWiderPlace\run	abort	an int field at a long place: the interpreter would compute in int, so the words ask for a place of its TYPE
+found_mixed	../programs/found_mixed.lm2	FoundMixed\run	abort	one of the two is a long
+found_nearer	../programs/found_nearer.lm2	FoundNearer\run	24	the nearer one, k, states int; the place widens the result
+found_double	../programs/found_double.lm2	FoundDouble\run	5	a double field at a double place
+found_returned	../programs/found_returned.lm2	FoundReturned\run	2	a result states the TYPE too
+found_unstated	../programs/found_unstated.lm2	FoundUnstated\run	refused:15 nothing states the TYPE	nothing states a TYPE: refused at translation
+found_compared	../programs/found_compared.lm2	FoundCompared\run	1	the other side of a comparison states it

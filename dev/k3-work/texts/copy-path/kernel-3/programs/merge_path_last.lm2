@@ -1,4 +1,4 @@
-# s2542/01a: the last source of a merge that has the name gives it
+# s2542/01a, due 9: the result of a merge is composed once a frame and shared by its uses, which is not written yet; a read of the source would change after a store
 Original:
     x :int 5
     y :int 8

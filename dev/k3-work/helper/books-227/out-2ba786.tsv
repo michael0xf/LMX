@@ -1,0 +1,710 @@
+s1242/01a.lm2	1	1
+s1242/01b.lm2	0	0
+s1242/02a.lm2	1	1
+s1242/02b.lm2	0	0
+s1242/03a.lm2	0	0
+s1242/03b.lm2	1	1
+s1242/04a.lm2	Tool 15 A declaration written as a value in this position is not written yet. a in Probe\run	3
+s1242/04b.lm2	Tool 15 A name that is not declared here is not written yet. a in Probe\run	нет ответа a call of a post was not made: the call names an input the method does not have
+s1242/05a.lm2	Tool 15 A call whose lexical parent is needed here is not written yet. step in Keep\read	2
+s1242/05b.lm2	Tool 15 A call whose lexical parent is needed here is not written yet. step in Keep\read	1
+s1242/06a.lm2	4	4
+s1242/06b.lm2	1	1
+s2823/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/02a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/02b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/03a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/03b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/04a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/04b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2823/06a.lm2	Tool 11 the call does not supply a required input x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s2823/06b.lm2	9	9
+s0115/01a.lm2	2	2
+s0115/01b.lm2	Tool 15 A frame call with this number of arguments is not written yet. n in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0115/02a.lm2	2	2
+s0115/02b.lm2	8	8
+s0115/03a.lm2	2	2
+s0115/03b.lm2	Tool 11 the call does not supply a required input n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s0115/04a.lm2	6	6
+s0115/04b.lm2	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the value to the TYPE of the place
+s0115/05a.lm2	8	8
+s0115/05b.lm2	Tool 11 the place has no value to be written: it is declared without one (LMX_semantics, frame and graph assignment) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write into a place of this TYPE is not interpreted yet
+s2370/03a.lm2	1	1
+s2370/03b.lm2	собран без запуска	нет ответа a call of a post was not made: sys.indexof: the field does not stand once among the elements of the parent
+s2370/05a.lm2	3	3
+s2370/05b.lm2	6	6
+s3129/01a.lm2	1	1
+s3129/01b.lm2	0	0
+s3129/02a.lm2	1	1
+s3129/02b.lm2	0	0
+s3129/03a.lm2	1	1
+s3129/03b.lm2	0	0
+s3129/04a.lm2	1	1
+s3129/04b.lm2	0	0
+s3129/05a.lm2	0	0
+s3129/05b.lm2	1	1
+s1430/01a.lm2	8	8
+s1430/01b.lm2	Tool 11 the Structure that this pointer was declared with has no field of this name x in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s1430/02a.lm2	1	1
+s1430/02b.lm2	0	0
+s1430/03a.lm2	1	1
+s1430/03b.lm2	0	0
+s1430/04a.lm2	32	32
+s1430/04b.lm2	Tool 11 the Structure that this pointer was declared with has no field of this name y in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s1430/05a.lm2	Tool 15 an operation whose operands only a conversion joins \ in Probe\run	7
+s1430/05b.lm2	Tool 15 an operation whose operands only a conversion joins \ in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s1888/01a.lm2	12	12
+s1888/01b.lm2	22	22
+s1888/02a.lm2	34	34
+s1888/02b.lm2	37	37
+s1888/03a.lm2	17	17
+s1888/03b.lm2	19	19
+s1888/04a.lm2	7	7
+s1888/04b.lm2	42	42
+s1913/01a.lm2	1	1
+s1913/01b.lm2	2	2
+s1913/02a.lm2	2	2
+s1913/02b.lm2	7	7
+s1913/03a.lm2	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s1913/03b.lm2	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s1913/04a.lm2	2	2
+s1913/04b.lm2	3	3
+s2046/01a.lm2	5	5
+s2046/01b.lm2	Tool 15 An index with an outside value (not a size) is not written yet. 1 in Probe\run	нет ответа a call of a post was not made: an index of an Array whose inner extent is open is not interpreted yet
+s2046/02a.lm2	5	5
+s2046/02b.lm2	Tool 11 the Array does not take that shape: its written extents and the source's differ values in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the Array does not take that shape: its written extents and the source's differ
+s2046/03a.lm2	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2046/03b.lm2	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2046/04a.lm2	0	0
+s2046/04b.lm2	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+g0144/01a.lm2	8	8
+g0144/01b.lm2	5	5
+g0144/02a.lm2	11	11
+g0144/02b.lm2	17	17
+g0144/03a.lm2	6	6
+g0144/03b.lm2	Tool 11 the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+g0144/04a.lm2	3	3
+g0144/04b.lm2	7	7
+s3585/01a.lm2	2	2
+s3585/01b.lm2	9	9
+s3585/02a.lm2	1	1
+s3585/02b.lm2	0	0
+s3611/01a.lm2	10	10
+s3611/01b.lm2	10	10
+s3611/02a.lm2	5	5
+s3611/02b.lm2	10	10
+s3611/03a.lm2	5	5
+s3611/03b.lm2	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3611/04a.lm2	1	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3611/04b.lm2	8	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @
+s3675/01a.lm2	6	6
+s3675/01b.lm2	6	6
+s3675/02a.lm2	9	9
+s3675/02b.lm2	Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3696/01a.lm2	4	4
+s3696/01b.lm2	Tool 11 no argument fills an input of the automatic TYPE and the call does not name it T in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: an input whose TYPE comes with its value is given none
+s3696/02a.lm2	6	6
+s3696/02b.lm2	12	12
+s3696/03a.lm2	5	5
+s3696/03b.lm2	5	5
+s3696/04a.lm2	Tool 11 the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s3696/04b.lm2	6	6
+s3731/01a.lm2	5	5
+s3731/01b.lm2	Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3756/01a.lm2	22	22
+s3756/01b.lm2	29	29
+s3834/01a.lm2	9	9
+s3834/01b.lm2	4	4
+s3834/02a.lm2	6	6
+s3834/02b.lm2	5	5
+s3834/03a.lm2	Tool 11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)
+s3834/03b.lm2	8	8
+s3834/04a.lm2	3	3
+s3834/04b.lm2	8	8
+s3874/01a.lm2	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/01b.lm2	5	5
+s3874/02a.lm2	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/02b.lm2	10	10
+s3874/03a.lm2	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/03b.lm2	9	9
+s3874/04a.lm2	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/04b.lm2	5	5
+s3874/05a.lm2	7	7
+s3874/05b.lm2	7	7
+s3874/06a.lm2	0	0
+s3874/06b.lm2	Tool 11 the call does not supply a required input a in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/07a.lm2	7	7
+s3874/07b.lm2	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/08a.lm2	Tool 11 the call does not supply a required input a in F\outer L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s3874/08b.lm2	7	7
+s3874/09a.lm2	собран без запуска	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3874/09b.lm2	8	8
+s3874/10a.lm2	17	17
+s3874/10b.lm2	Tool 11 the call leaves out an input that the method reads and that has no value x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s3921/01a.lm2	11	11
+s3921/01b.lm2	12	12
+s3921/02a.lm2	5	5
+s3921/02b.lm2	9	9
+s3921/03a.lm2	Tool 15 warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it, native L2 does not: description in read the field is a declaration	нет ответа a call of a post was not made: a named block of several expressions in an operation is not interpreted yet
+s3921/03b.lm2	1	1
+s3921/04a.lm2	Tool 15 warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it, native L2 does not: record in run a field behind a returned pointe	нет ответа a call of a post was not made: a path through a call that gives no pointer to a record of C is not interpreted yet
+s3921/04b.lm2	Tool 15 warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it, native L2 does not: record in run the field is a declaration that	нет ответа a call of a post was not made: a named block of several expressions in an operation is not interpreted yet
+s4001/01a.lm2	6	6
+s4001/01b.lm2	10	10
+s2029/01a.lm2	1	1
+s2029/01b.lm2	0	0
+s2092/01a.lm2	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2092/01b.lm2	Tool 15 An Array of Structures is not written in this declaration form. a in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s2092/02a.lm2	2 · Tool warning: an Array whose length is known only when the program runs goes into a place of 3 elements: the lengths are compared when it runs: b in run	2
+s2092/02b.lm2	собран без запуска · Tool warning: an Array whose length is known only when the program runs goes into a place of 3 elements: the lengths are compared when it runs: b in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2092/02c.lm2	7 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs: target in run	7
+s2092/02d.lm2	42 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs: target in run	42
+s2113/01a.lm2	0	0
+s2113/01b.lm2	0	0
+s2113/02a.lm2	1	1
+s2113/02b.lm2	Tool 11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168) capacity in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays) a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.abort: void
+s2113/03a.lm2	3	3
+s2113/03b.lm2	собран без запуска	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2113/04a.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2113/04b.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2148/01a.lm2	19	19
+s2148/01b.lm2	собран без запуска	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2177/01a.lm2	1	1
+s2177/01b.lm2	0	0
+s2177/02a.lm2	1	1
+s2177/02b.lm2	0	0
+s2177/03a.lm2	Tool 15 A name that is not declared here is not written yet. nil in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2177/03b.lm2	Tool 15 A name that is not declared here is not written yet. nil in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2177/04a.lm2	Tool 15 an Array declared from a value that is no written list and no Array name refs in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/04b.lm2	Tool 15 an Array declared from a value that is no written list and no Array name refs in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2177/05a.lm2	17	17
+s2177/05b.lm2	7	7
+s2177/06a.lm2	1	1
+s2177/06b.lm2	0	0
+s2207/01a.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2207/01b.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2207/02a.lm2	1	1
+s2207/02b.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2402/01a.lm2	3	3
+s2402/01b.lm2	Tool 11 the name selects no place: a number or an address is no place x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a write to what is no place of an activation is not interpreted yet
+s2402/02a.lm2	77	77
+s2402/02b.lm2	0	0
+s2408/02a.lm2	8	8
+s2408/02b.lm2	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) value in D\const\tryWrite the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in	нет ответа a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)
+s2408/03a.lm2	Tool 11 the place is immutable: nothing writes it (LMX_semantics :1548) x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the place is immutable: nothing writes it (LMX_semantics :1548)
+s2408/03b.lm2	8	8
+s2433/01a.lm2	1	1
+s2433/01b.lm2	9	9
+s2433/02a.lm2	41	41
+s2433/02b.lm2	14	14
+s2433/03a.lm2	8 · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs: x in run	8
+s2433/03b.lm2	собран без запуска · Tool warning: an Array whose length is known only when the program runs goes into a place of 2 elements: the lengths are compared when it runs: x in run	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s2433/04a.lm2	Tool 15 An operator applied to a whole Array is not written yet. y in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+s2433/04b.lm2	Tool 15 An operator applied to a whole Array is not written yet. y in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+s2499/01a.lm2	6	6
+s2499/01b.lm2	5	5
+s2499/02a.lm2	7	7
+s2499/02b.lm2	8	8
+s2499/03a.lm2	Tool 11 a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` y in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system T	9
+s2499/03b.lm2	8	8
+s2499/04a.lm2	1	1
+s2499/04b.lm2	0	0
+s2542/01a.lm2	Tool 15 a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` y in Probe\run	нет ответа a call of a post was not made: a path into a Structure written as a merge is not interpreted yet: take it into the frame first
+s2542/01b.lm2	Tool 15 a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x in Probe\run	нет ответа a call of a post was not made: a path into a Structure written as a merge is not interpreted yet: take it into the frame first
+s2560/01a.lm2	LMX signal 6 lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet	нет ответа
+s2560/01b.lm2	0	0
+s2560/01c.lm2	LMX signal 6 lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet	нет ответа
+s2560/01d.lm2	0	0
+s2575/01a.lm2	0	0
+s2575/01b.lm2	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	9
+s1696/01a.lm2	15	15
+s1696/01b.lm2	16	16
+s1696/02a.lm2	15	15
+s1696/02b.lm2	15	15
+s1696/03a.lm2	22	22
+s1696/03b.lm2	21	21
+s1696/04a.lm2	2	2
+s1696/04b.lm2	Tool 11 retry requires a retryable block around it (LMX_semantics :1744) retry in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: retry requires a retryable block around it (LMX_semantics :1744)
+s1746/01a.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller NotChosen in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the meth	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1746/01b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller NotChosen in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the meth	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1746/02a.lm2	0	0
+s1746/02b.lm2	1	1
+s1785/01a.lm2	4	4
+s1785/01b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller Invalid in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a failure of the method called is neither caught nor declared in the throws of the caller
+s1801/01a.lm2	11	11
+s1801/01b.lm2	12	12
+s1801/02a.lm2	3	3
+s1801/02b.lm2	Tool 11 a second handler of one failure at the level of one block Lost in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a second handler of one failure at the level of one block
+s1826/01a.lm2	21	21
+s1826/01b.lm2	11	11
+s1826/02a.lm2	5	5
+s1826/02b.lm2	Tool 11 a handler reads a place of its catch that the failure gives no value to detail in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s1406/01a.lm2	1	1
+s1406/01b.lm2	0	0
+s1414/01a.lm2	Tool 15 a field with no value behind a pointer x in Use\read	1
+s1414/01b.lm2	Tool 15 a field with no value behind a pointer x in Use\read	0
+s1419/01a.lm2	Tool 15 a field with no value behind a pointer x in Use\read	1
+s1419/01b.lm2	Tool 15 a field with no value behind a pointer x in Use\read	0
+s1516/02a.lm2	24	24
+s1516/02b.lm2	собран без запуска	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s1548/01a.lm2	0	0
+s1548/01b.lm2	11	11
+s1548/02a.lm2	1	1
+s1548/02b.lm2	0	0
+s1548/03a.lm2	Tool 15 A statement that is a bare word is not written yet. op in Stored\test	0
+s1548/03b.lm2	Tool 15 A statement that is a bare word is not written yet. op in Stored\test	1
+s1596/01a.lm2	Tool 11 the call leaves out an input that the method reads and that has no value n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s1596/01b.lm2	0	0
+s1636/02a.lm2	8	8
+s1636/02b.lm2	Tool 11 the binding is const: nothing writes it by name (LMX_semantics :1648) n in const\Data\edit L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the binding is const: nothing writes it by name (LMX_semantics :1648)
+s1646/01a.lm2	3	3
+s1646/01b.lm2	Tool 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name Inner in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	3
+s1652/01a.lm2	Tool 11 the name is declared more than once at this level; write (i)name Reader in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet
+s1652/01b.lm2	Tool 11 the name is declared more than once at this level; write (i)name Reader in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path whose Structure is not found is not interpreted yet
+s1675/01a.lm2	3	3
+s1675/01b.lm2	Tool 11 the name stands outside of an independent block: give it as an input, or by context n in Box\independent\Part\read the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name	нет ответа a call of a post was not made: the name stands outside of an independent block: give it as an input, or by context
+s0377/01a.lm2	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/01b.lm2	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/02a.lm2	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0377/02b.lm2	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0387/01a.lm2	4	4
+s0387/01b.lm2	0	0
+s0405/01a.lm2	Tool 15 This kind of path step is not written yet. int in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0405/01b.lm2	Tool 15 This kind of path step is not written yet. int in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0405/02a.lm2	6	6
+s0405/02b.lm2	Tool 11 the call leaves out an input that the method reads and that has no value b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s0437/01a.lm2	7	7
+s0437/01b.lm2	Tool 15 context_member at the name x	Tool 15 context_member at the name x
+s0476/01a.lm2	5	5
+s0476/01b.lm2	Tool 11 the name is no method and no place that holds one i in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0476/02a.lm2	9	9
+s0476/02b.lm2	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0476/03a.lm2	4	4
+s0476/03b.lm2	Tool 11 the name is declared more than once at this level; write (i)name read in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the name is declared more than once at this level; write (i)name
+s0504/01a.lm2	8	8
+s0504/01b.lm2	Tool 11 the name is no method and no place that holds one x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0169/01a.lm2	0	0
+s0169/01b.lm2	1	1
+s0169/02a.lm2	1	1
+s0169/02b.lm2	Tool 11 the local is read before anything gives it a value pending in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s0211/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0211/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0221/01a.lm2	1	1
+s0221/01b.lm2	Tool 11 the conversion table has no route from double to int32_t (LMX_semantics 2.6: a loss is written, cast:) source in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the conversion table has no route from double to int32_t (LMX_semantics 2.6: a loss is written, cast:)
+s0237/02a.lm2	12	12
+s0237/02b.lm2	13	13
+s0536/01a.lm2	15	15
+s0536/01b.lm2	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) 0 in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)
+s0536/02a.lm2	1	1
+s0536/02b.lm2	Tool 11 the call does not supply a required input data in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s0536/03a.lm2	8	8
+s0536/03b.lm2	18	18
+s0586/01a.lm2	24	24
+s0586/01b.lm2	25	25
+s0599/01a.lm2	Tool 15 A declaration written as a value in this position is not written yet. v in Probe\run	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s0599/01b.lm2	Tool 15 A declaration written as a value in this position is not written yet. v in Probe\run	нет ответа a call of a post was not made: an expression of this form is not interpreted yet
+s0599/02a.lm2	15	15
+s0599/02b.lm2	5	5
+s0618/01a.lm2	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the file: the code of the root, R0	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the file: the code of the root, R0
+s0618/01b.lm2	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the file: the code of the root, R0	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1 in the root of the file: the code of the root, R0
+s0618/02a.lm2	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run	нет ответа a call of a post was not made: a method whose group describes no integer result is not interpreted yet
+s0618/02b.lm2	Tool 15 Steps taken from the result of a call (a field behind a returned value) are not written yet. get in Probe\run	нет ответа a call of a post was not made: a method whose group describes no integer result is not interpreted yet
+s0618/03a.lm2	0	0
+s0618/03b.lm2	1	1
+s0618/04a.lm2	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/04b.lm2	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/05a.lm2	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0618/05b.lm2	Tool 9 examples/probe.lm2:20: missing separator	Tool 9 examples/probe.lm2:20: missing separator
+s0652/01a.lm2	3	3
+s0652/01b.lm2	0	0
+s0652/02a.lm2	50	50
+s0652/02b.lm2	23	23
+s0652/03a.lm2	12	12
+s0652/03b.lm2	14	14
+s0652/04a.lm2	Tool 11 the operation has no right operand + in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+s0652/04b.lm2	15	15
+s0710/01a.lm2	Tool 15 This operator sign in an expression is not written yet. [*] in Probe\run	нет ответа a call of a post was not made: an operation of this sign is not interpreted yet
+s0710/01b.lm2	Tool 15 an Array declared from a value that is no written list and no Array name p in Probe\run	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+s0710/02a.lm2	Tool 15 an Array declared from a value that is no written list and no Array name p in Probe\run	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+s0710/02b.lm2	Tool 15 an Array declared from a value that is no written list and no Array name p in Probe\run	нет ответа a call of a post was not made: a value that is no number is not interpreted yet
+s0726/01a.lm2	1	1
+s0726/01b.lm2	0	0
+s0739/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/02a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/02b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/03a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0739/03b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/01a.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/01b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/02a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/02b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/03a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/03b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/04a.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/04b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/05a.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s0785/05b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2599/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2599/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2607/02a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2607/02b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2607/03a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2607/03b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2643/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2643/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2643/02a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2643/02b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/02a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/02b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/03a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2772/03b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2781/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2781/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2781/02a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2781/02b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2790/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2790/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2790/03a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2790/03b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2889/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2889/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2889/03a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2889/03b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2898/01a.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2898/01b.lm2	Tool 15 throws list (what is copied is no list and no method of the program) copy in the root of the file: the code of the root, R0	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s2922/01a.lm2	1	1
+s2922/01b.lm2	0	0
+s2922/01c.lm2	36	36
+s2922/01d.lm2	35	35
+s2922/02a.lm2	10	10
+s2922/02b.lm2	11	11
+s2933/01a.lm2	Tool 15 A call of a method reached through a path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2933/01b.lm2	Tool 15 The end of this path is not written yet. import in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2933/02a.lm2	15	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2933/02b.lm2	Tool 15 A name that is not declared here is not written yet. counter in Probe\run	нет ответа a call of a post was not made: a name that no place of the method has is not interpreted yet
+s2986/01a.lm2	2	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s2986/01b.lm2	2	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s3001/01a.lm2	Tool 15 the sys operations are not written in this slice doc in Probe\run	7
+s3001/01b.lm2	Tool 15 the sys operations are not written in this slice doc in Probe\run	нет ответа a call of a post was not made: required: no actual of this call supplied the input
+s3020/01a.lm2	11	11
+s3020/01b.lm2	10	10
+s3020/01c.lm2	11	11
+s3020/01d.lm2	10	10
+s3054/01a.lm2	1	1
+s3054/01b.lm2	0	0
+s3054/02a.lm2	6	6
+s3054/02b.lm2	8	8
+s3085/01a.lm2	1	1
+s3085/01b.lm2	0	0
+s3085/02a.lm2	Tool 15 This kind of path step is not written yet. read in Probe\run	9
+s3085/02b.lm2	3	3
+s3097/01a.lm2	1	1
+s3097/01b.lm2	0	0
+s3097/02a.lm2	1	1
+s3097/02b.lm2	0	0
+s3145/01a.lm2	1	1
+s3145/01b.lm2	0	0
+s3215/01a.lm2	Tool 15 the field is a declaration that is not one record value in Probe\run	нет ответа a call of a post was not made: a named block of several expressions in an operation is not interpreted yet
+s3215/01b.lm2	7	7
+s3261/01a.lm2	11	11
+s3261/01b.lm2	10	10
+s3261/02a.lm2	73	73
+s3261/02b.lm2	33	33
+s3283/01a.lm2	8	8
+s3283/01b.lm2	6	6
+s3320/01a.lm2	58	58
+s3320/01b.lm2	55	55
+s3320/02a.lm2	2	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s3320/02b.lm2	1	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s3320/03a.lm2	2	2
+s3320/03b.lm2	2	2
+s3371/01a.lm2	9	9
+s3371/01b.lm2	2	2
+s3387/01a.lm2	1	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s3387/01b.lm2	0	0
+s2232/01a.lm2	5	5
+s2232/01b.lm2	8	8
+s2232/02a.lm2	11	11
+s2232/02b.lm2	7	7
+s2232/03a.lm2	8	8
+s2232/03b.lm2	Tool 11 the name is declared more than once at this level; write (i)name n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)
+s2255/01a.lm2	9	9
+s2255/01b.lm2	4	4
+s2255/02a.lm2	9	9
+s2255/02b.lm2	4	4
+s2255/03a.lm2	9	9
+s2255/03b.lm2	Tool 15 The program has no method of this name. black in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s2255/04a.lm2	6	6
+s2255/04b.lm2	9	9
+s2311/01a.lm2	4	4
+s2311/01b.lm2	Tool 11 the name is declared more than once at this level; write (i)name value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)
+s2311/01c.lm2	4	4
+s2311/01d.lm2	9	9
+s2327/01a.lm2	1	1
+s2327/01b.lm2	Tool 11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168) capacity in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays) a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.abort: void
+s2344/01a.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2344/01b.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2344/02a.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2344/02b.lm2	Tool 15 the sys operations are not written in this slice a in Probe\run	нет ответа a call of a post was not made: sys.descriptor of a value is not interpreted yet
+s2353/01a.lm2	0	0
+s2353/01b.lm2	1	1
+s2353/02a.lm2	5	5
+s2353/02b.lm2	2	2
+s2360/01a.lm2	Tool 15 A call whose lexical parent is needed here is not written yet. A\Item in Probe\run	1
+s2360/01b.lm2	Tool 15 A call whose lexical parent is needed here is not written yet. A\Item in Probe\run	0
+s2383/01a.lm2	97	97
+s2383/01b.lm2	98	98
+s1941/01a.lm2	1	1
+s1941/01b.lm2	Tool 11 an element of an Array of lmx must address a value of the arena; this is the address of a local of the method n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a pointer place takes a pointer of its TYPE or 0
+s1950/01a.lm2	3	3
+s1950/01b.lm2	Tool 11 the Array does not take that shape: its written extents and the source's differ b in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	0 a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interpreter
+s1976/01a.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1976/01b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1976/02a.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1976/02b.lm2	Tool 11 a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex in the root of the file: the code of the root, R0 L1Unit prints the unit as the walk left it, without the	нет ответа a call of a post was not made: the method declares a failure that the post has no catch for
+s1998/01a.lm2	4	4
+s1998/01b.lm2	5	5
+s1998/02a.lm2	8	8
+s1998/02b.lm2	7	7
+s0896/01a.lm2	Tool 15 throws payload (a place of a catch for the values of a failure) return in Probe\run	3
+s0896/01b.lm2	Tool 15 throws payload (a place of a catch for the values of a failure) return in Probe\run	7
+s0896/03a.lm2	5	5
+s0896/03b.lm2	5	5
+s0911/01a.lm2	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	2
+s0911/01b.lm2	Tool 15 an input left out of a call through a pointer to a signature x in Probe\run	3
+s0911/02a.lm2	19	19
+s0911/02b.lm2	9	9
+s0947/01a.lm2	Tool 15 This word of the language is not written yet. call in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0947/01b.lm2	Tool 15 This word of the language is not written yet. call in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+s0983/01a.lm2	8	8
+s0983/01b.lm2	Tool 11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name n in D\read L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+s0983/02a.lm2	7	нет ответа a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: Inner
+s0983/02b.lm2	Tool 11 return: value in a method whose group describes no result return in D\const\Inner the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at	нет ответа a call of a post was not made: the running program holds no machine code of a method whose address is taken as `@`: Inner
+s1023/01a.lm2	6	6
+s1023/01b.lm2	Tool 11 the TYPE of the place names nothing Contract in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Contract
+s1023/02a.lm2	7	7
+s1023/02b.lm2	17	17
+s1023/03a.lm2	5	5
+s1023/03b.lm2	6	6
+s1081/01a.lm2	6	6
+s1081/01b.lm2	Tool 11 the method does not satisfy the signature of the place: at the input a the signature has @[2]int and the method @[3]int (LMX_semantics 7.5) read in Probe\run L1Unit prints the unit as the walk left it, without	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s1081/02a.lm2	1	1
+s1081/02b.lm2	0	0
+s1110/01a.lm2	3	3
+s1110/01b.lm2	Tool 15 A name that is not declared here is not written yet. n in Probe\run	нет ответа a call of a post was not made: the call names an input the method does not have
+s1110/02a.lm2	3	3
+s1110/02b.lm2	Tool 11 the method does not satisfy the signature of the place: at the input number 1 the signature has int and the method []char (LMX_semantics 7.5) select in Probe\run L1Unit prints the unit as the walk left it, with	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+s1140/01a.lm2	42	42
+s1140/01b.lm2	Tool 15 a local that points to a Structure of the source fn in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @Contract
+s1140/02a.lm2	39	39
+s1140/02b.lm2	Tool 11 the name is not declared p0 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call names an input the method does not have
+s1140/03a.lm2	1	1
+s1140/03b.lm2	0	0
+s1140/04a.lm2	1	1
+s1140/04b.lm2	Tool 11 the call does not supply a required input y in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the call does not supply a required input
+s1140/05a.lm2	1	1
+s1140/05b.lm2	0	0
+s1180/01a.lm2	19	19
+s1180/01b.lm2	Tool 11 an unnamed actual follows a named one of another position 3 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: an unnamed actual follows a named one of another position
+s1180/02a.lm2	19	19
+s1180/02b.lm2	Tool 11 an unnamed actual follows a named one of another position 3 in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: an unnamed actual follows a named one of another position
+s1198/01a.lm2	24	24
+s1198/01b.lm2	4	4
+s1223/01a.lm2	7	7
+s1223/01b.lm2	Tool 11 the call leaves out an input that the method reads and that has no value n in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a read of a place that holds no value
+s1268/01a.lm2	12	12
+s1268/01b.lm2	6	6
+s1268/02a.lm2	6	6
+s1268/02b.lm2	Tool 11 the call names an input the method does not have total in Probe\run the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice at the name cast	нет ответа a call of a post was not made: the call names an input the method does not have
+g0011/01a.lm2	5	5
+g0011/01b.lm2	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result value in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the value to the TYPE of the result
+g0011/02a.lm2	0	0
+g0011/02b.lm2	3	3
+g0164/01a.lm2	Tool 15 A statement that is a literal is not written yet. 9 in Names\`x y`	9
+g0164/01b.lm2	Tool 15 A statement that is a literal is not written yet. 4 in Names\`x`	4
+g0193/01a.lm2	4	4
+g0193/01b.lm2	5	5
+g0193/02a.lm2	3	3
+g0193/02b.lm2	Tool 9 examples/probe.lm2:4: an expression that the rules of the operations refuse	Tool 9 examples/probe.lm2:4: an expression that the rules of the operations refuse
+g0193/03a.lm2	3	3
+g0193/03b.lm2	4	4
+g0217/01a.lm2	2	2
+g0217/01b.lm2	Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator
+g0247/01a.lm2	0	0
+g0247/01b.lm2	1	1
+g0286/01a.lm2	1	1
+g0286/01b.lm2	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal
+g0350/01a.lm2	1	1
+g0350/01b.lm2	2	2
+g0350/02a.lm2	2	2
+g0350/02b.lm2	1	1
+g0376/01a.lm2	2	2
+g0376/01b.lm2	1	1
+g0376/02a.lm2	14	14
+g0376/02b.lm2	Tool 15 A group of several parts used where one operand is expected is not written yet. 4 in Probe\run	нет ответа a call of a post was not made: the conversion table has no route from the TYPE of the actual to the TYPE of the input
+g0427/01a.lm2	6	6
+g0427/01b.lm2	Tool 9 examples/probe.lm2:4: unindent does not match any outer indentation level	Tool 9 examples/probe.lm2:4: unindent does not match any outer indentation level
+g0482/01a.lm2	1	1
+g0482/01b.lm2	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g0482/02a.lm2	1	1
+g0482/02b.lm2	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g0482/03a.lm2	4	4
+g0482/03b.lm2	3	3
+g0482/04a.lm2	9	9
+g0482/04b.lm2	Tool 11 return: takes one value; several are written as a group arr in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a return: of this form is not interpreted yet
+g0525/01a.lm2	1	1
+g0525/01b.lm2	Tool 9 examples/probe.lm2:2: source level increase must be one step	Tool 9 examples/probe.lm2:2: source level increase must be one step
+g0560/02a.lm2	2	2
+g0560/02b.lm2	Tool 9 examples/probe.lm2:1: unmatched closing bracket	Tool 9 examples/probe.lm2:1: unmatched closing bracket
+g0577/01a.lm2	8	8
+g0577/01b.lm2	2	2
+g0577/02a.lm2	16	16
+g0577/02b.lm2	25	25
+g0577/03a.lm2	1	1
+g0577/03b.lm2	3	3
+g0577/04a.lm2	6	6
+g0577/04b.lm2	собран без запуска	нет ответа a call of a post was not made: a call that gives no value is used as a value
+g0577/05a.lm2	3	3
+g0577/05b.lm2	Tool 11 return: value in a method whose group describes no result return in Sum\get L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a return: with a value where the group describes no result is not interpreted yet
+g0596/01a.lm2	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0	Tool 15 A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second in the root of the file: the code of the root, R0
+g0596/01b.lm2	3	3
+g0621/01a.lm2	6	6
+g0621/01b.lm2	Tool 9 examples/probe.lm2:5: unmatched closing bracket	Tool 9 examples/probe.lm2:5: unmatched closing bracket
+g0621/02a.lm2	8	8
+g0621/02b.lm2	Tool 9 examples/probe.lm2:1: unterminated raw comment block	Tool 9 examples/probe.lm2:1: unterminated raw comment block
+g0653/01a.lm2	7	7
+g0653/01b.lm2	Tool 15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. count in Probe\run	нет ответа a call of a post was not made: a path that names no one value is not interpreted yet
+g0653/02a.lm2	3	3
+g0653/02b.lm2	1	1
+g0653/03a.lm2	2	2
+g0653/03b.lm2	Tool 9 examples/probe.lm2:1: unmatched closing brace	Tool 9 examples/probe.lm2:1: unmatched closing brace
+g0690/01a.lm2	2	2
+g0690/01b.lm2	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark	Tool 9 examples/probe.lm2:1: unmatched closing parenthesis or an unreadable Mix mark
+g0710/01a.lm2	14	14
+g0710/01b.lm2	Tool 11 the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store) c in Probe\run L1Unit prints the unit as the walk left it, without the methods	нет ответа a call of a post was not made: the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)
+g0710/02a.lm2	5	5
+g0710/02b.lm2	Tool 11 the conversion table has no route from the TYPE of the value to the TYPE of the result x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a group of several expressions has no one value
+g0728/01a.lm2	21	21
+g0728/01b.lm2	12	12
+g0728/02a.lm2	9	9
+g0728/02b.lm2	Tool 11 the conversion table has no route from the TYPE of the initial value to the declared TYPE p in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet: @int
+g0728/03a.lm2	Tool 15 A call of a method reached through a path is not written yet. var[] in Probe\run	нет ответа a call of a post was not made: the address of what a path does not reach is not interpreted yet
+g0728/03b.lm2	Tool 15 A call of a method reached through a path is not written yet. var[] in Probe\run	нет ответа a call of a post was not made: the address of what a path does not reach is not interpreted yet
+g0771/01a.lm2	5	нет ответа a call of a post was not made: an index of this form is not interpreted yet
+g0771/01b.lm2	4	нет ответа a call of a post was not made: an index of this form is not interpreted yet
+g0810/01a.lm2	85	85
+g0810/01b.lm2	105	105
+g0834/01a.lm2	1	1
+g0834/01b.lm2	6	6
+g0834/02a.lm2	9	9
+g0834/02b.lm2	Tool 11 In @(expression), the prefix requests the address of the whole expression's result; that result must denote an addressable place. @ in Probe\run L1Unit prints the unit as the walk left it, without the methods t	нет ответа a call of a post was not made: an address of this form is not interpreted yet
+g0941/01a.lm2	Tool 15 An Array of Structures is not written in this declaration form. p in Probe\run	2
+g0941/01b.lm2	Tool 15 An Array of Structures is not written in this declaration form. p in Probe\run	нет ответа a call of a post was not made: a place of this TYPE is not interpreted yet
+g1004/01a.lm2	8	нет ответа a call of a post was not made: an index of this form is not interpreted yet
+g1004/01b.lm2	4	нет ответа a call of a post was not made: an index of this form is not interpreted yet
+g1081/01a.lm2	7	7
+g1081/01b.lm2	9	9
+g1081/02a.lm2	Tool 15 This word of the language is not written yet. dispatch in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+g1081/02b.lm2	Tool 15 This word of the language is not written yet. dispatch in Probe\run	нет ответа a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+g1081/03a.lm2	1	1
+g1081/03b.lm2	Tool 9 examples/probe.lm2:1: missing separator	Tool 9 examples/probe.lm2:1: missing separator
+g1138/01a.lm2	Tool timeout	Tool 13 every method is walked, for: the graph has no text to compare tool: the graph of the program has no spelling in the base grammar (sys.toLmx refused it), or memory is short: no text of the program is written
+g1138/01b.lm2	Tool timeout	Tool timeout
+g1142/01a.lm2	7	7
+g1142/01b.lm2	8	8
+g1142/02a.lm2	5	5
+g1142/02b.lm2	Tool 11 the name is declared more than once at this level; write (i)name x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a name declared more than once at one level is ambiguous without an occurrence (B5)
+g1180/01a.lm2	2	2
+g1180/01b.lm2	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0
+g1180/02a.lm2	1	1
+g1180/02b.lm2	Tool 9 examples/probe.lm2:1: unclosed parenthesized form	Tool 9 examples/probe.lm2:1: unclosed parenthesized form
+g1189/01a.lm2	5	5
+g1189/01b.lm2	Tool 15 A statement that is a bare word is not written yet. x in Probe\run	нет ответа a call of a post was not made: a statement of this form is not interpreted yet
+g1189/02a.lm2	2	2
+g1189/02b.lm2	5	5
+g1189/03a.lm2	6	6
+g1189/03b.lm2	10	10
+g1225/01a.lm2	1	1
+g1225/01b.lm2	Tool 9 examples/probe.lm2:2: unterminated block string literal	Tool 9 examples/probe.lm2:2: unterminated block string literal
+g1225/02a.lm2	1	1
+g1225/02b.lm2	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0	Tool 15 A statement that is a literal is not written yet. in the root of the file: the code of the root, R0
+s0056/01a.lm2	35	35
+s0056/01b.lm2	38	38
+s0056/02a.lm2	16	16
+s0056/02b.lm2	4	4
+s0056/03a.lm2	3	3
+s0056/03b.lm2	собран без запуска	1
+s0056/01c.lm2	1	1
+s0056/01d.lm2	собран без запуска	1
+s0296/01a.lm2	10	10
+s0296/01b.lm2	Tool 11 a field of a declaring group is reached through the group's TYPE word: write S\int\x in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	нет ответа a call of a post was not made: a field of a declaring group is reached through the group's TYPE word
+s1366/01a.lm2	18	18
+s1366/01b.lm2	3	3
+s1384/01a.lm2	2	2
+s1384/01b.lm2	5	5
+s3527/01a.lm2	22	нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint
+s3527/01b.lm2	11	нет ответа a call of a post was not made: a call of a function of C that the program's own text does not call this way: c.memmove: void @ @ uint
+g0330/01a.lm2	137	137
+g0330/01b.lm2	137	137
+g0508/01a.lm2	5	5
+g0508/01b.lm2	1	1
+g0766/01a.lm2	26	26
+g0766/01b.lm2	20	20
+g0889/01a.lm2	3	3
+g0889/01b.lm2	0	0
+g0904/01a.lm2	9	9
+g0904/01b.lm2	9	9
+g0991/01a.lm2	4	4
+g0991/01b.lm2	2	2
+g1256/01a.lm2	1	1
+g1256/01b.lm2	Tool 9 examples/probe.lm2:5: `==` is no operator of LMX	Tool 9 examples/probe.lm2:5: `==` is no operator of LMX
+g1256/02a.lm2	9	9
+g1256/02b.lm2	Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX	Tool 9 examples/probe.lm2:1: `:::` is no operator of LMX
+s0254/01a.lm2	1	1
+s0254/01b.lm2	0	0
+s0273/01a.lm2	3	3
+s0273/01b.lm2	8	8
+s0273/02a.lm2	11	11
+s0273/02b.lm2	19	19
+s0569/01a.lm2	64	64
+s0569/01b.lm2	8	8
+s0569/02a.lm2	18	18
+s0569/02b.lm2	36	36
+s0618/06a.lm2	11	11
+s0618/06b.lm2	10	10
+s0618/07a.lm2	10	10
+s0618/07b.lm2	11	11
+s0682/01a.lm2	20	20
+s0682/01b.lm2	14	14
+s0682/02a.lm2	30	30
+s0682/02b.lm2	42	42
+s0697/01a.lm2	14	14
+s0697/01b.lm2	17	17
+s0924/01a.lm2	8	8
+s0924/01b.lm2	5	5
+s0924/02a.lm2	19	19
+s0924/02b.lm2	92	92
+s1011/01a.lm2	6	6
+s1011/01b.lm2	10	10
+s1349/01a.lm2	13	13
+s1349/01b.lm2	18	18
+s2023/01a.lm2	3	3
+s2023/01b.lm2	4	4
+s2293/01a.lm2	10	10
+s2293/01b.lm2	20	20
+s3660/01a.lm2	3	3
+s3660/01b.lm2	8	8
+s3772/01a.lm2	10	10
+s3772/01b.lm2	21	21
+s3814/01a.lm2	5	5
+s3814/01b.lm2	9	9
+s3814/02a.lm2	5	5
+s3814/02b.lm2	9	9
+s3814/03a.lm2	3	3
+s3814/03b.lm2	7	7
+s3855/01a.lm2	9	9
+s3855/01b.lm2	12	12

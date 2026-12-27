@@ -1,0 +1,289 @@
+name	road	expected	227	new	verdict
+s1242/02a.lm2	DIRECT	1	Tool 15 A declaration written as a value in this position 	1	right: value = expected
+s1242/02b.lm2	DIRECT	0	Tool 15 A name that is not declared here is not written ye	0	right: value = expected
+s1242/02b.lm2	LETTER	0	нет ответа a call of a post was not made: a name that no p	0	right: value = expected
+s1242/03a.lm2	DIRECT	0	Tool 15 A form operand is not written yet in this position	0	right: value = expected
+s1242/03b.lm2	DIRECT	1	Tool 15 A declaration written as a value in this position 	1	right: value = expected
+s1242/04a.lm2	LETTER	3	нет ответа a call of a post was not made: a name that no p	3	right: value = expected
+s1242/05a.lm2	LETTER	2	нет ответа a call of a post was not made: an expression of	2	right: value = expected
+s1242/05b.lm2	LETTER	1	нет ответа a call of a post was not made: an expression of	1	right: value = expected
+s1242/06a.lm2	DIRECT	4	Tool 15 A form operand is not written yet in this position	4	right: value = expected
+s1242/06a.lm2	LETTER	4	нет ответа a call of a post was not made: an expression of	4	right: value = expected
+s1242/06b.lm2	DIRECT	1	Tool 15 A form operand is not written yet in this position	1	right: value = expected
+s1242/06b.lm2	LETTER	1	нет ответа a call of a post was not made: an expression of	1	right: value = expected
+s2823/06a.lm2	LETTER	отказ отсутствует обязательный аргумент x	9	нет ответа a call of a post was not made: the call does no	right: refused as expected
+s0115/01a.lm2	DIRECT	2	Tool 15 A group of several parts used where one operand is	2	right: value = expected
+s0115/01a.lm2	LETTER	2	нет ответа a call of a post was not made: a group of sever	2	right: value = expected
+s0115/02b.lm2	LETTER	8	нет ответа a call of a post was not made: an operation of 	8	right: value = expected
+s0115/04b.lm2	LETTER	отказ адрес не отвечает требованию int	128	нет ответа a call of a post was not made: the conversion t	right: refused as expected
+s2370/03a.lm2	DIRECT	1	Tool 11 the sys operations are not written in this slice (	1	right: value = expected
+s2370/03a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2370/03b.lm2	DIRECT	отказ несколько вхождений одной ссылки	Tool 11 the sys operations are not written in this slice (	собран без запуска	REGRESSION: 227 was right, now a fault
+s1430/01a.lm2	DIRECT	8	Tool 15 a pointer place takes a target of its Model's own 	8	right: value = expected
+s1430/01a.lm2	LETTER	8	нет ответа a call of a post was not made: a place of this 	8	right: value = expected
+s1430/02a.lm2	DIRECT	1	Tool 15 a pointer place takes a target of its Model's own 	1	right: value = expected
+s1430/02a.lm2	LETTER	1	нет ответа a call of a post was not made: a place of this 	1	right: value = expected
+s1430/02b.lm2	DIRECT	0	Tool 15 a pointer place takes a target of its Model's own 	0	right: value = expected
+s1430/02b.lm2	LETTER	0	нет ответа a call of a post was not made: a place of this 	0	right: value = expected
+s1430/03a.lm2	DIRECT	1	Tool 15 a pointer place takes a target of its Model's own 	1	right: value = expected
+s1430/03a.lm2	LETTER	1	нет ответа a call of a post was not made: a place of this 	1	right: value = expected
+s1430/03b.lm2	DIRECT	0	Tool 15 a pointer place takes a target of its Model's own 	0	right: value = expected
+s1430/03b.lm2	LETTER	0	нет ответа a call of a post was not made: a place of this 	0	right: value = expected
+s1430/04a.lm2	DIRECT	32	Tool 15 a pointer place takes a target of its Model's own 	32	right: value = expected
+s1430/04a.lm2	LETTER	32	нет ответа a call of a post was not made: a place of this 	32	right: value = expected
+s1430/05a.lm2	LETTER	7	нет ответа a call of a post was not made: a place of this 	7	right: value = expected
+s1888/01a.lm2	DIRECT	12	Tool 15 A call of a method reached through a path is not w	12	right: value = expected
+s1888/01a.lm2	LETTER	12	нет ответа a call of a post was not made: a call of what i	12	right: value = expected
+s1888/01b.lm2	DIRECT	22	Tool 15 A call of a method reached through a path is not w	22	right: value = expected
+s1888/01b.lm2	LETTER	22	нет ответа a call of a post was not made: a call of what i	22	right: value = expected
+s1888/02a.lm2	DIRECT	34	Tool 15 A call of a method reached through a path is not w	34	right: value = expected
+s1888/02a.lm2	LETTER	34	нет ответа a call of a post was not made: a call of what i	34	right: value = expected
+s1888/02b.lm2	DIRECT	37	Tool 15 A call of a method reached through a path is not w	37	right: value = expected
+s1888/02b.lm2	LETTER	37	нет ответа a call of a post was not made: a call of what i	37	right: value = expected
+s1888/03a.lm2	DIRECT	17	Tool 15 A call of a method reached through a path is not w	17	right: value = expected
+s1888/03a.lm2	LETTER	17	нет ответа a call of a post was not made: a call of what i	17	right: value = expected
+s1888/03b.lm2	DIRECT	19	Tool 15 A call of a method reached through a path is not w	19	right: value = expected
+s1888/03b.lm2	LETTER	19	нет ответа a call of a post was not made: a call of what i	19	right: value = expected
+s1888/04a.lm2	DIRECT	7	Tool 15 A call of a method reached through a path is not w	7	right: value = expected
+s1888/04a.lm2	LETTER	7	нет ответа a call of a post was not made: a call of what i	7	right: value = expected
+s1888/04b.lm2	DIRECT	42	Tool 15 A call of a method reached through a path is not w	42	right: value = expected
+s1913/01a.lm2	LETTER	1	нет ответа a call of a post was not made: the address of w	1	right: value = expected
+s1913/04a.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	right: value = expected
+s1913/04b.lm2	DIRECT	3	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	right: value = expected
+s2046/02b.lm2	DIRECT	отказ interpreter при нарушении заданного размера массива	собран без запуска	Tool 11 the Array does not take that shape: its written ex	right: refused as expected
+s2046/02b.lm2	LETTER	отказ interpreter при нарушении заданного размера массива	0 a Thread stops: Probe\run, called by a letter, failed, a	нет ответа a call of a post was not made: the Array does n	right: refused as expected
+s3611/04a.lm2	DIRECT	1	Tool 15 A call of a method reached through a path is not w	1	right: value = expected
+s3611/04b.lm2	DIRECT	8	Tool 15 A call of a method reached through a path is not w	8	right: value = expected
+s3874/01a.lm2	LETTER	отказ required, в этом вызове не передан явный аргумент a	5	нет ответа a call of a post was not made: the call does no	right: refused as expected
+s3874/02a.lm2	LETTER	отказ required, в этом вызове не передан явный аргумент a	12	нет ответа a call of a post was not made: the call does no	right: refused as expected
+s3874/04a.lm2	LETTER	отказ required, в этом вызове не передан явный аргумент a	5	нет ответа a call of a post was not made: the call does no	right: refused as expected
+s3874/06b.lm2	LETTER	отказ required, в этом вызове не передан явный аргумент a	5	нет ответа a call of a post was not made: the call does no	right: refused as expected
+s3874/08a.lm2	LETTER	отказ required, в этом вызове не передан явный аргумент a	7	нет ответа a call of a post was not made: the call does no	right: refused as expected
+s2029/01a.lm2	DIRECT	1	Tool 15 a counted step that is called a in Check\run	1	right: value = expected
+s2029/01a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2029/01b.lm2	DIRECT	0	Tool 15 a counted step that is called a in Check\run	0	right: value = expected
+s2029/01b.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s2092/02d.lm2	DIRECT	42	LMX signal 6 lmx: an assignment of an Array: the source ha	42 · Tool warning: an Array whose length is known only whe	right: value = expected
+s2113/01a.lm2	DIRECT	0	Tool 9 examples/probe.lm2:4: missing separator	0	right: value = expected
+s2113/01a.lm2	LETTER	0	Tool 9 examples/probe.lm2:4: missing separator	0	right: value = expected
+s2113/02a.lm2	DIRECT	1	Tool 15 an operation whose operands only a conversion join	1	right: value = expected
+s2113/02a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2113/03a.lm2	DIRECT	3	Tool 11 the sys operations are not written in this slice (	3	right: value = expected
+s2113/03a.lm2	LETTER	3	нет ответа a call of a post was not made: a call of what i	3	right: value = expected
+s2113/03b.lm2	DIRECT	отказ interpreter при выходе за границы массива	Tool 11 the sys operations are not written in this slice (	собран без запуска	REGRESSION: 227 was right, now a fault
+s2113/03b.lm2	LETTER	отказ interpreter при выходе за границы массива	нет ответа a call of a post was not made: a call of what i	0 a Thread stops: Probe\run, called by a letter, failed, a	REGRESSION: 227 was right, now a fault
+s2148/01b.lm2	LETTER	отказ interpreter при выходе линейного индекса за границы массива	19	0 a Thread stops: Probe\run, called by a letter, failed, a	FAULT: a value where a refusal is expected
+s2177/01a.lm2	DIRECT	1	Tool 15 The TYPE of this call's result is not written yet 	1	right: value = expected
+s2177/01b.lm2	DIRECT	0	Tool 15 The TYPE of this call's result is not written yet 	0	right: value = expected
+s2177/01b.lm2	LETTER	0	1	0	right: value = expected
+s2177/02a.lm2	DIRECT	1	Tool 15 a counted step that is called p in Probe\run	1	right: value = expected
+s2177/02a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2177/02b.lm2	DIRECT	0	Tool 15 the TYPE of a value that is no Array, as a value q	0	right: value = expected
+s2177/05a.lm2	DIRECT	17	Tool 15 the TYPE of a value that is no Array, as a value v	17	right: value = expected
+s2177/05a.lm2	LETTER	17	нет ответа a call of a post was not made: a call of what i	17	right: value = expected
+s2177/05b.lm2	DIRECT	7	Tool 15 the TYPE of a value that is no Array, as a value v	7	right: value = expected
+s2177/05b.lm2	LETTER	7	нет ответа a call of a post was not made: a call of what i	7	right: value = expected
+s2177/06a.lm2	DIRECT	1	Tool 15 The TYPE of this call's result is not written yet 	1	right: value = expected
+s2177/06a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2177/06b.lm2	DIRECT	0	Tool 15 The TYPE of this call's result is not written yet 	0	right: value = expected
+s2177/06b.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s2207/02a.lm2	DIRECT	1	Tool 15 The TYPE of this call's result is not written yet 	1	right: value = expected
+s2207/02a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2402/01b.lm2	DIRECT	отказ слева от присваивания нет доступного для записи места	TinyCC 1 bin/lmx.c:101559: error: lvalue expected	Tool 11 the name selects no place: a number or an address 	right: refused as expected
+s2402/02a.lm2	LETTER	77	нет ответа a call of a post was not made: an operation of 	77	right: value = expected
+s2402/02b.lm2	LETTER	0	нет ответа a call of a post was not made: an operation of 	0	right: value = expected
+s2408/02b.lm2	LETTER	отказ запись через привязку const	1	нет ответа a call of a post was not made: the binding is c	right: refused as expected
+s2408/03a.lm2	LETTER	отказ изменение immutable	8	нет ответа a call of a post was not made: the place is imm	right: refused as expected
+s2433/02a.lm2	LETTER	41	нет ответа a call of a post was not made: the two sides of	41	right: value = expected
+s2499/01a.lm2	DIRECT	6	Tool 15 A call of a method reached through a path is not w	6	right: value = expected
+s2499/01a.lm2	LETTER	6	нет ответа a call of a post was not made: a call of what i	6	right: value = expected
+s2499/01b.lm2	DIRECT	5	Tool 15 A call of a method reached through a path is not w	5	right: value = expected
+s2499/01b.lm2	LETTER	5	нет ответа a call of a post was not made: a call of what i	5	right: value = expected
+s2499/02a.lm2	DIRECT	7	Tool 15 A step names no Structure, no declared place, and 	7	right: value = expected
+s2499/02a.lm2	LETTER	7	нет ответа a call of a post was not made: a path that name	7	right: value = expected
+s2499/02b.lm2	DIRECT	8	Tool 15 A step names no Structure, no declared place, and 	8	right: value = expected
+s2499/02b.lm2	LETTER	8	нет ответа a call of a post was not made: a path that name	8	right: value = expected
+s2499/03a.lm2	LETTER	9	нет ответа a call of a post was not made: a call of what i	9	right: value = expected
+s2499/03b.lm2	DIRECT	8	Tool 15 A call of a method reached through a path is not w	8	right: value = expected
+s2499/03b.lm2	LETTER	8	нет ответа a call of a post was not made: a call of what i	8	right: value = expected
+s2499/04a.lm2	DIRECT	1	Tool 15 A call of a method reached through a path is not w	1	right: value = expected
+s2499/04a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2499/04b.lm2	DIRECT	0	Tool 15 A call of a method reached through a path is not w	0	right: value = expected
+s2499/04b.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s2560/01a.lm2	DIRECT	1	Tool 15 A call of a method reached through a path is not w	LMX signal 6 lmx: merge: a branch qualified `independent` 	FAULT: signal where a value is expected
+s2560/01b.lm2	DIRECT	0	Tool 15 A call of a method reached through a path is not w	0	right: value = expected
+s2560/01b.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s2560/01c.lm2	DIRECT	1	Tool 15 A call of a method reached through a path is not w	LMX signal 6 lmx: merge: a branch qualified `independent` 	FAULT: signal where a value is expected
+s2560/01d.lm2	DIRECT	0	Tool 15 A call of a method reached through a path is not w	0	right: value = expected
+s2560/01d.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s2575/01b.lm2	DIRECT	9	TinyCC 1 bin/lmx.c:101577: error: too few arguments to fun	Tool 15 an input left out of a call through a pointer to a	FAULT: refused where a value is expected
+s1696/03a.lm2	DIRECT	22	Tool 15 A statement that is a bare word is not written yet	22	right: value = expected
+s1696/03a.lm2	LETTER	22	нет ответа a call of a post was not made: a statement of t	22	right: value = expected
+s1696/04a.lm2	DIRECT	2	Tool 15 A call of a method reached through a path is not w	2	right: value = expected
+s1696/04a.lm2	LETTER	2	нет ответа a call of a post was not made: a call of what i	2	right: value = expected
+s1785/01b.lm2	LETTER	отказ для Invalid нет catch и объявления throws	4	нет ответа a call of a post was not made: a failure of the	right: refused as expected
+s1801/02b.lm2	LETTER	отказ два обработчика Lost на одном уровне	3	нет ответа a call of a post was not made: a second handler	right: refused as expected
+s1406/01a.lm2	DIRECT	1	Tool 15 an operation whose operands only a conversion join	1	right: value = expected
+s1406/01b.lm2	DIRECT	0	Tool 15 an operation whose operands only a conversion join	0	right: value = expected
+s1414/01a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s1414/01b.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s1419/01a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s1419/01b.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s1548/01a.lm2	DIRECT	0	Tool 15 A call of a method reached through a path is not w	0	right: value = expected
+s1548/01a.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s1548/01b.lm2	DIRECT	11	Tool 15 A call of a method reached through a path is not w	11	right: value = expected
+s1548/01b.lm2	LETTER	11	нет ответа a call of a post was not made: a call of what i	11	right: value = expected
+s1548/02a.lm2	DIRECT	1	Tool 15 A call of a method reached through a path is not w	1	right: value = expected
+s1548/02a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s1548/02b.lm2	DIRECT	0	Tool 15 A call of a method reached through a path is not w	0	right: value = expected
+s1548/02b.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s1636/02a.lm2	DIRECT	8	Tool 15 A call of a method reached through a path is not w	8	right: value = expected
+s1636/02a.lm2	LETTER	8	нет ответа a call of a post was not made: a call of what i	8	right: value = expected
+s1675/01a.lm2	DIRECT	3	Tool 15 A call of a method reached through a path is not w	3	right: value = expected
+s1675/01a.lm2	LETTER	3	нет ответа a call of a post was not made: a call of what i	3	right: value = expected
+s0387/01b.lm2	DIRECT	0	TinyCC 1 bin/lmx.c:101560: error: redeclaration of 'r'	0	right: value = expected
+s0437/01a.lm2	LETTER	7	нет ответа a call of a post was not made: a call of what i	7	right: value = expected
+s0476/03b.lm2	LETTER	отказ одноимённым методам read требуется номер вхождения	4	нет ответа a call of a post was not made: the name is decl	right: refused as expected
+s0504/01a.lm2	LETTER	8	нет ответа a call of a post was not made: a call of what i	8	right: value = expected
+s0221/01b.lm2	DIRECT	отказ преобразование 1.5 в i32 требует явного правила числового профиля	собран без запуска	Tool 11 the conversion table has no route from double to i	right: refused as expected
+s0221/01b.lm2	LETTER	отказ преобразование 1.5 в i32 требует явного правила числового профиля	1	нет ответа a call of a post was not made: the conversion t	right: refused as expected
+s0536/01a.lm2	LETTER	15	нет ответа a call of a post was not made: the two sides of	15	right: value = expected
+s0536/02a.lm2	DIRECT	1	Tool 15 A group that holds several values here is not writ	1	right: value = expected
+s0536/02a.lm2	LETTER	1	нет ответа a call of a post was not made: a group of sever	1	right: value = expected
+s0536/02b.lm2	LETTER	отказ отсутствует обязательный аргумент data	1	нет ответа a call of a post was not made: the call does no	right: refused as expected
+s0536/03a.lm2	LETTER	8	нет ответа a call of a post was not made: a conditional wh	8	right: value = expected
+s0536/03b.lm2	LETTER	18	нет ответа a call of a post was not made: a conditional wh	18	right: value = expected
+s0618/03a.lm2	DIRECT	0	Tool 15 The TYPE of this call's result is not written yet 	0	right: value = expected
+s0618/03b.lm2	DIRECT	1	Tool 15 The TYPE of this call's result is not written yet 	1	right: value = expected
+s0652/01a.lm2	DIRECT	3	Tool 15 A group of several parts used where one operand is	3	right: value = expected
+s0652/01a.lm2	LETTER	3	нет ответа a call of a post was not made: a group of sever	3	right: value = expected
+s0652/01b.lm2	DIRECT	0	Tool 15 A group that holds several values here is not writ	0	right: value = expected
+s0652/01b.lm2	LETTER	0	нет ответа a call of a post was not made: a group of sever	0	right: value = expected
+s0726/01a.lm2	LETTER	1	нет ответа a call of a post was not made: the arena of the	1	right: value = expected
+s0726/01b.lm2	LETTER	0	нет ответа a call of a post was not made: the arena of the	0	right: value = expected
+s2922/01a.lm2	LETTER	1	нет ответа a call of a post was not made: a length of what	1	right: value = expected
+s2922/01b.lm2	DIRECT	0	1	0	right: value = expected
+s2922/01b.lm2	LETTER	0	нет ответа a call of a post was not made: a length of what	0	right: value = expected
+s2922/01c.lm2	DIRECT	36	22	36	right: value = expected
+s2922/01c.lm2	LETTER	36	нет ответа a call of a post was not made: a length of what	36	right: value = expected
+s2922/01d.lm2	DIRECT	35	22	35	right: value = expected
+s2922/01d.lm2	LETTER	35	нет ответа a call of a post was not made: a length of what	35	right: value = expected
+s2922/02a.lm2	DIRECT	10	Tool 15 A call of a method reached through a path is not w	10	right: value = expected
+s2922/02a.lm2	LETTER	10	нет ответа a call of a post was not made: a call of what i	10	right: value = expected
+s2922/02b.lm2	DIRECT	11	Tool 15 A call of a method reached through a path is not w	11	right: value = expected
+s2922/02b.lm2	LETTER	11	нет ответа a call of a post was not made: a call of what i	11	right: value = expected
+s2986/01a.lm2	DIRECT	2	Tool 11 the conversion table has no route from the TYPE of	2	right: value = expected
+s2986/01b.lm2	DIRECT	2	Tool 11 the conversion table has no route from the TYPE of	2	right: value = expected
+s3001/01a.lm2	LETTER	7	нет ответа a call of a post was not made: a place of this 	7	right: value = expected
+s3020/01a.lm2	DIRECT	неверная программа (нет canonical_chunk_size), см. 01c	0	11	by hand: text expectation
+s3020/01a.lm2	LETTER	неверная программа (нет canonical_chunk_size), см. 01c	0	11	by hand: text expectation
+s3020/01b.lm2	DIRECT	неверная программа (нет canonical_chunk_size), см. 01d	0	10	by hand: text expectation
+s3020/01b.lm2	LETTER	неверная программа (нет canonical_chunk_size), см. 01d	0	10	by hand: text expectation
+s3085/02a.lm2	LETTER	9	нет ответа a call of a post was not made: a call of what i	9	right: value = expected
+s3085/02b.lm2	DIRECT	3	Tool 15 A call of a method reached through a path is not w	3	right: value = expected
+s3085/02b.lm2	LETTER	3	нет ответа a call of a post was not made: a call of what i	3	right: value = expected
+s3145/01a.lm2	DIRECT	1	Tool 15 A call of a method reached through a path is not w	1	right: value = expected
+s3145/01a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s3145/01b.lm2	DIRECT	0	Tool 15 A call of a method reached through a path is not w	0	right: value = expected
+s3320/02a.lm2	DIRECT	2	Tool 11 the call leaves out an input that the method reads	2	right: value = expected
+s3320/02b.lm2	DIRECT	1	Tool 11 the call leaves out an input that the method reads	1	right: value = expected
+s3320/03a.lm2	DIRECT	2	Tool 15 A call of a method reached through a path is not w	2	right: value = expected
+s3320/03a.lm2	LETTER	2	нет ответа a call of a post was not made: a call of what i	2	right: value = expected
+s3320/03b.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101559: error: struct or union expected	2	right: value = expected
+s3320/03b.lm2	LETTER	2	нет ответа a call of a post was not made: a length of what	2	right: value = expected
+s3387/01a.lm2	DIRECT	1	Tool 11 the conversion table has no route from the TYPE of	1	right: value = expected
+s3387/01b.lm2	DIRECT	0	Tool 11 the conversion table has no route from the TYPE of	0	right: value = expected
+s3387/01b.lm2	LETTER	0	нет ответа a call of a post was not made: a place of this 	0	right: value = expected
+s2255/04a.lm2	DIRECT	6	Tool 15 The TYPE of this call's result is not written yet 	6	right: value = expected
+s2311/01a.lm2	DIRECT	4	TinyCC 1 bin/lmx.c:101558: error: redeclaration of 'value'	4	right: value = expected
+s2327/01a.lm2	DIRECT	1	Tool 11 the sys operations are not written in this slice (	1	right: value = expected
+s2327/01a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2353/01a.lm2	DIRECT	0	Tool 11 the sys operations are not written in this slice (	0	right: value = expected
+s2353/01a.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s2353/01b.lm2	DIRECT	1	Tool 11 the sys operations are not written in this slice (	1	right: value = expected
+s2353/01b.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s2353/02a.lm2	DIRECT	5	Tool 11 the sys operations are not written in this slice (	5	right: value = expected
+s2353/02a.lm2	LETTER	5	нет ответа a call of a post was not made: a call of what i	5	right: value = expected
+s2353/02b.lm2	DIRECT	2	Tool 11 the sys operations are not written in this slice (	2	right: value = expected
+s2353/02b.lm2	LETTER	2	нет ответа a call of a post was not made: a call of what i	2	right: value = expected
+s1941/01b.lm2	DIRECT	отказ элемент lmx требует адреса структуры в арене	TinyCC 1 bin/lmx.c:101570: error: assignment from incompat	Tool 11 an element of an Array of lmx must address a value	right: refused as expected
+s0896/03a.lm2	DIRECT	5	Tool 15 an operation whose operands only a conversion join	5	right: value = expected
+s0896/03a.lm2	LETTER	5	нет ответа a call of a post was not made: a path that name	5	right: value = expected
+s0896/03b.lm2	DIRECT	5	Tool 15 an operation whose operands only a conversion join	5	right: value = expected
+s0896/03b.lm2	LETTER	5	нет ответа a call of a post was not made: a path that name	5	right: value = expected
+s0911/01a.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101577: error: too few arguments to fun	Tool 15 an input left out of a call through a pointer to a	FAULT: refused where a value is expected
+s0911/01b.lm2	DIRECT	3	TinyCC 1 bin/lmx.c:101577: error: too few arguments to fun	Tool 15 an input left out of a call through a pointer to a	FAULT: refused where a value is expected
+s0983/02a.lm2	DIRECT	7	Tool 11 a named block that has no value stands where a val	7	right: value = expected
+s1081/01a.lm2	DIRECT	6	Tool 11 a head that is no word (a group or a language Arra	6	right: value = expected
+s1081/01a.lm2	LETTER	6	Tool 11 a head that is no word (a group or a language Arra	6	right: value = expected
+s1081/01b.lm2	LETTER	отказ различаются размеры массива у цели указателя сигнатуры	Tool 11 a head that is no word (a group or a language Arra	нет ответа a call of a post was not made: a place of this 	right: refused as expected
+s1081/02a.lm2	DIRECT	1	Tool 15 A call of a method reached through a path is not w	1	right: value = expected
+s1081/02a.lm2	LETTER	1	нет ответа a call of a post was not made: a call of what i	1	right: value = expected
+s1081/02b.lm2	DIRECT	0	Tool 15 A call of a method reached through a path is not w	0	right: value = expected
+s1081/02b.lm2	LETTER	0	нет ответа a call of a post was not made: a call of what i	0	right: value = expected
+s1110/02b.lm2	DIRECT	отказ порядок типов входов не совпадает с сигнатурой	TinyCC 1 bin/lmx.c:101604: error: assignment from incompat	Tool 11 the method does not satisfy the signature of the p	right: refused as expected
+s1140/03a.lm2	DIRECT	1	Tool 15 The TYPE of this call's result is not written yet 	1	right: value = expected
+s1140/03b.lm2	DIRECT	0	Tool 15 The TYPE of this call's result is not written yet 	0	right: value = expected
+s1140/04a.lm2	DIRECT	1	Tool 15 This operator sign in an expression is not written	1	right: value = expected
+s1140/04a.lm2	LETTER	1	нет ответа a call of a post was not made: an operation of 	1	right: value = expected
+s1140/05a.lm2	DIRECT	1	Tool 15 This operator sign in an expression is not written	1	right: value = expected
+s1140/05a.lm2	LETTER	1	нет ответа a call of a post was not made: an operation of 	1	right: value = expected
+s1140/05b.lm2	DIRECT	0	Tool 15 This operator sign in an expression is not written	0	right: value = expected
+s1140/05b.lm2	LETTER	0	нет ответа a call of a post was not made: an operation of 	0	right: value = expected
+s1180/01a.lm2	LETTER	19	нет ответа a call of a post was not made: a call of what i	19	right: value = expected
+s1180/02a.lm2	LETTER	19	нет ответа a call of a post was not made: a call of what i	19	right: value = expected
+s1198/01a.lm2	DIRECT	24	Tool 15 A group of several parts used where one operand is	24	right: value = expected
+s1198/01a.lm2	LETTER	24	нет ответа a call of a post was not made: a group of sever	24	right: value = expected
+s1198/01b.lm2	DIRECT	4	Tool 15 A group that holds several values here is not writ	4	right: value = expected
+s1198/01b.lm2	LETTER	4	нет ответа a call of a post was not made: a group of sever	4	right: value = expected
+s1268/01a.lm2	LETTER	12	нет ответа a call of a post was not made: a call of what i	12	right: value = expected
+s1268/01b.lm2	LETTER	6	нет ответа a call of a post was not made: a call of what i	6	right: value = expected
+s1268/02a.lm2	LETTER	6	нет ответа a call of a post was not made: a call of what i	6	right: value = expected
+g0011/01b.lm2	LETTER	отказ результат 5 не отвечает требованию @int	5	нет ответа a call of a post was not made: the conversion t	right: refused as expected
+g0164/01a.lm2	LETTER	9	нет ответа a call of a post was not made: a path whose Str	9	right: value = expected
+g0164/01b.lm2	LETTER	4	нет ответа a call of a post was not made: a path whose Str	4	right: value = expected
+g0193/03a.lm2	DIRECT	3	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	right: value = expected
+g0193/03b.lm2	DIRECT	4	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	4	right: value = expected
+g0217/01a.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	right: value = expected
+g0286/01a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g0350/01a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g0350/01b.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	right: value = expected
+g0350/02a.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	right: value = expected
+g0350/02b.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g0376/01a.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	right: value = expected
+g0376/01b.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g0482/01a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g0482/02a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g0482/03a.lm2	DIRECT	4	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	4	right: value = expected
+g0482/03b.lm2	DIRECT	3	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	right: value = expected
+g0525/01a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g0560/02a.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	right: value = expected
+g0596/01b.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	FAULT: value differs from expected
+g0653/02a.lm2	DIRECT	3	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	right: value = expected
+g0653/02b.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g0653/03a.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	right: value = expected
+g0690/01a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	FAULT: value differs from expected
+g0710/01a.lm2	DIRECT	14	Tool 11 the local is read before anything gives it a value	14	right: value = expected
+g0710/01a.lm2	LETTER	14	нет ответа a call of a post was not made: the two sides of	14	right: value = expected
+g0771/01a.lm2	DIRECT	5	TinyCC 1 bin/lmx.c:101588: error: identifier expected	5	right: value = expected
+g0771/01b.lm2	DIRECT	4	TinyCC 1 bin/lmx.c:101588: error: identifier expected	4	right: value = expected
+g1004/01a.lm2	DIRECT	8	TinyCC 1 bin/lmx.c:101585: error: identifier expected	8	right: value = expected
+g1004/01b.lm2	DIRECT	4	TinyCC 1 bin/lmx.c:101585: error: identifier expected	4	right: value = expected
+g1081/03a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g1138/01a.lm2	DIRECT	8	Tool 13 every method is walked, for: the graph has no text	Tool timeout	FAULT: timeout where a value is expected
+g1138/01b.lm2	DIRECT	отказ для продолжения пути нужен указатель	Tool 15 every method is walked, for: the graph has no text	Tool timeout	REGRESSION: 227 was right, now a fault
+g1138/01b.lm2	LETTER	отказ для продолжения пути нужен указатель	Tool 13 every method is walked, for: the graph has no text	Tool timeout	FAULT: timeout where a refusal is expected
+g1180/01a.lm2	DIRECT	2	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	2	right: value = expected
+g1180/02a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g1225/01a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+g1225/02a.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+s0056/02a.lm2	LETTER	16	нет ответа a call of a post was not made: a call of what i	16	right: value = expected
+s0056/02b.lm2	LETTER	4	нет ответа a call of a post was not made: a call of what i	4	right: value = expected
+s0056/03a.lm2	DIRECT	3	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	3	right: value = expected
+s0056/03b.lm2	DIRECT	отказ 08 нельзя записать как готовое целое	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	собран без запуска	FAULT: built where a refusal is expected
+s0056/01c.lm2	DIRECT	1	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	1	right: value = expected
+s0056/01d.lm2	DIRECT	отказ 08 нельзя записать как готовое целое	TinyCC 1 bin/lmx.c:101558: error: struct or union expected	собран без запуска	FAULT: built where a refusal is expected
+s0296/01b.lm2	DIRECT	отказ поле x не является прямым полем S	собран без запуска	Tool 11 a field of a declaring group is reached through th	right: refused as expected
+s0254/01b.lm2	LETTER	0	нет ответа a call of a post was not made: a comparison of 	0	right: value = expected
+s0273/02a.lm2	DIRECT	11	TinyCC 1 bin/lmx.c:101559: error: redeclaration of 'x'	11	right: value = expected
+s0273/02b.lm2	DIRECT	19	TinyCC 1 bin/lmx.c:101559: error: redeclaration of 'x'	19	right: value = expected

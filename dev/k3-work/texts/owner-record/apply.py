@@ -13,16 +13,20 @@ edit('layout.lm2',[(r"""            catching :@@, raised :@int
             owners :@@
 """),
 (r"""        # THE ANSWER OF ONE LOOKUP OF A NAME, a local of the method that asks (Walk state_into_to_int find; WALK-STATE-IN-THE-FRAME, D): the first declaration met at the nearest level that has one: its TYPE (0 where
-""",r"""        # AN ACTIVE PLACE OF AN OWNER, a local of the entry that made the place (kernel/thread.lm2 owner_index_made_record_to_ref): the record linked before it, the Structure of the owner in the
-        # graph, the number of the place in it, and the address of the place
+""",r"""        # AN ACTIVE PLACE OF AN OWNER, a local of the entry that made the place (kernel/thread.lm2 owner_index_made_record_to_ref): the record linked before it, the path of the
+        # owner as the program writes it, `A/B`, the number of the place in it, and the address of the place
         OwnerPlace:
-            before :@, owner :@, index :size_t, place :@
+            before :@, owner :@char, index :size_t, place :@
         # THE ANSWER OF ONE LOOKUP OF A NAME, a local of the method that asks (Walk state_into_to_int find; WALK-STATE-IN-THE-FRAME, D): the first declaration met at the nearest level that has one: its TYPE (0 where
 """),
 (r"""            guard_callee :@KernelLmx, fault_guarded :int
 """,r"""            guard_callee :@KernelLmx, fault_guarded :int
             # the records of the entry being written: their lines, and 1 while the hidden places of an entry are written
             record_lines :@LowerText, record_making :int
+            # the methods that link places of their own, called directly: each has a function around it that unlinks them, written as a guard is; the one whose name is written next; 1 while such a function is
+            # written; and 1 where an owner with a doubtful call was met, so that a guard gives the records back too
+            owned :@@, owned_count :size_t, owned_room :size_t
+            owned_callee :@KernelLmx, owned_making :int, owner_found :int
             # the methods whose address the program takes, read once (Walk state_node_to_int_referred)
             referred :@@, referred_count :size_t, referred_room :size_t, referred_built :int
 """)])
@@ -41,6 +45,12 @@ edit('thread.lm2',[(r"""        raised_to_int:
                 if: fields = 0
                     return: 0
                 return: (fields\owners)@
+            # a body started with a graph of its own reads its places there (LMX_semantics 17.2): no record of the activation around it is seen by it; the top as it was is given back by owners_to_int back
+            begun:
+                before :@ top()
+                if: fields != 0
+                    (fields\owners)@ := 0
+                return: before
         owners_to_int:
             fields :@ThreadFields
             before :@
@@ -52,18 +62,18 @@ edit('thread.lm2',[(r"""        raised_to_int:
                 return: 0
         owner_index_made_record_to_ref:
             fields :@ThreadFields
-            owner :@
+            owner :@char
             index :size_t
             made :@
             record :@OwnerPlace
             return: @
-            # the active place `index` of the Structure owner; where none is active, the one just made, whose record is linked
+            # the active place `index` of the owner; where none is active, the one just made, whose record is linked. A chain is of one graph: what starts a body with another begins a new one, so the path tells the owner
             active:
                 if: fields = 0
                     return: made
                 at :@OwnerPlace (cast: (@OwnerPlace) (fields\owners)@)
                 while: at != 0
-                    if: at\owner = owner && at\index = index
+                    if: at\index = index && c.strcmp(at\owner owner) = 0
                         return: at\place
                     at := (cast: (@OwnerPlace) at\before)
                 return: linked()
@@ -92,6 +102,21 @@ edit('thread.lm2',[(r"""        raised_to_int:
                 (fields\owners)@ := 0
                 return: (fields\body_status)@
 """)])
+edit('calls.lm2',[(r"""                return: body(arena parent(graph) result)
+""",r"""                held :@ThreadFields Thread\current_to_ref_ThreadFields\found()
+                owners :@ Thread\owners_to_ref\begun(held)
+                answer :int body(arena parent(graph) result)
+                Thread\owners_to_int\back(held owners)
+                return: answer
+"""),
+(r"""                entry(lexical)
+                return: 0
+""",r"""                held :@ThreadFields Thread\current_to_ref_ThreadFields\found()
+                owners :@ Thread\owners_to_ref\begun(held)
+                entry(lexical)
+                Thread\owners_to_int\back(held owners)
+                return: 0
+""")])
 edit('unit.lm2',[(r"""                # what is refused before the body stops it: the body's writing forgets the note of the form (every expression starts with none)
                 outcome :int arrayed
 """,r"""                # a method of an owner whose places a stranger may ask for links them first
@@ -99,6 +124,76 @@ edit('unit.lm2',[(r"""                # what is refused before the body stops it
                     prologued := Walk\state_group_text_to_int_linked\own(state state\group body_text)
                 # what is refused before the body stops it: the body's writing forgets the note of the form (every expression starts with none)
                 outcome :int arrayed
+"""),
+(r"""                guard_at :size_t 0U
+""",r"""                guard_at :size_t 0U
+                owned_at :size_t 0U
+"""),
+(r"""                    if: done >= state\reach_count && entry_at >= state\entry_count && piece_at >= state\piece_count && guard_at >= state\guarded_count
+""",r"""                    if: done >= state\reach_count && entry_at >= state\entry_count && piece_at >= state\piece_count && guard_at >= state\guarded_count && owned_at >= state\owned_count
+"""),
+(r"""                        if: entry_at >= state\entry_count && guard_at >= state\guarded_count
+""",r"""                        if: entry_at >= state\entry_count && guard_at >= state\guarded_count && owned_at >= state\owned_count
+"""),
+(r"""                    # the guards of covered calls (Walk state_guard_text_to_int): the call of the method stands in its guard, so writing it may reach more
+                    if: done >= state\reach_count && entry_at >= state\entry_count && guard_at < state\guarded_count
+                        guarded_method :@KernelLmx (cast: (@KernelLmx) state\guarded[guard_at])
+                        guard_at := guard_at + 1U
+                        guard_sink :@LowerText LowerOut\to_ref_text\new()
+                        if: guard_sink = 0
+                            return: 1
+                        guard_outcome :int Walk\state_guard_text_to_int\block(state guarded_method guard_sink)
+                        if: guard_outcome != 0
+                            if: guard_outcome = 2
+                                return: 1
+                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the guard of a call under `catch: interpreter` is not written" state\wanted)
+                            return: 1
+                        gnodes[groups] := (cast: (@) guarded_method)
+                        gbound[groups] := (cast: (@) 0)
+                        gsinks[groups] := (cast: (@) guard_sink)
+                        entry_kind[groups] := 2
+                        groups := groups + 1U
+                        continue
+""",r"""                    # the guards of covered calls (Walk state_guard_text_to_int): the call of the method stands in its guard, so writing it may reach more
+                    if: done >= state\reach_count && entry_at >= state\entry_count && guard_at < state\guarded_count
+                        guarded_method :@KernelLmx (cast: (@KernelLmx) state\guarded[guard_at])
+                        guard_at := guard_at + 1U
+                        guard_sink :@LowerText LowerOut\to_ref_text\new()
+                        if: guard_sink = 0
+                            return: 1
+                        guard_outcome :int Walk\state_guard_text_to_int\block(state guarded_method guard_sink)
+                        if: guard_outcome != 0
+                            if: guard_outcome = 2
+                                return: 1
+                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the guard of a call under `catch: interpreter` is not written" state\wanted)
+                            return: 1
+                        gnodes[groups] := (cast: (@) guarded_method)
+                        gbound[groups] := (cast: (@) 0)
+                        gsinks[groups] := (cast: (@) guard_sink)
+                        entry_kind[groups] := 2
+                        groups := groups + 1U
+                        continue
+                    # the functions around the methods that link places of their own, written as guards are
+                    if: done >= state\reach_count && entry_at >= state\entry_count && guard_at >= state\guarded_count && owned_at < state\owned_count
+                        owned_method :@KernelLmx (cast: (@KernelLmx) state\owned[owned_at])
+                        owned_at := owned_at + 1U
+                        owned_sink :@LowerText LowerOut\to_ref_text\new()
+                        if: owned_sink = 0
+                            return: 1
+                        state\owned_making := 1
+                        owned_outcome :int Walk\state_guard_text_to_int\block(state owned_method owned_sink)
+                        state\owned_making := 0
+                        if: owned_outcome != 0
+                            if: owned_outcome = 2
+                                return: 1
+                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the function around a method that links its places is not written" state\wanted)
+                            return: 1
+                        gnodes[groups] := (cast: (@) owned_method)
+                        gbound[groups] := (cast: (@) 0)
+                        gsinks[groups] := (cast: (@) owned_sink)
+                        entry_kind[groups] := 2
+                        groups := groups + 1U
+                        continue
 """)])
 edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
 """,r"""        # THE METHODS WHOSE ADDRESS THE PROGRAM TAKES, `@m`, `@(G\m)`: what the names under each `@` lead to from where it stands, read once over the text of the program. A variable of the name of a method
@@ -315,6 +410,8 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                             kept_front := kept_front + 1U
                         addressed := addressed + 1U
                 state\ctx_count := kept_front
+                if: kept_front != own
+                    state\owner_found := 1
                 return: (cast: (int) (Walk\state_node_kind_mark_to_int_active\keep(state owner 5U own) != 0))
             # 1 where the node `place` is the owner or stands in it, at any depth
             inside:
@@ -400,7 +497,24 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                             if: forwarded != 0
 """),
 (r"""        state_entry_text_to_int:
-""",r"""        state_owner_index_serial_text_to_int:
+""",r"""        state_node_text_to_int_path:
+            state :@WalkState
+            node :@KernelLmx
+            text :@LowerText
+            return: int
+            # the path of the node from the root, `A/B`: 0, or 2 where memory is short
+            written:
+                if: node = 0 || node\parent = 0
+                    return: 0
+                if: node\parent\parent != 0
+                    if: Walk\state_node_text_to_int_path\written(state node\parent text) != 0 || LowerOut\text_char_to_int\put(text '/') != 0
+                        return: 2
+                name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) node))
+                if: name = 0
+                    return: 0
+                return: LowerOut\text_lmx_to_int\add(text name)
+        ---
+        state_owner_index_serial_text_to_int:
             state :@WalkState
             owner :@KernelLmx
             index :size_t
@@ -425,25 +539,14 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 if: LowerOut\text_word_to_int\add(lines " :@") != 0 || LowerOut\text_bytes_count_to_int\add(lines type\bytes type\used) != 0 || LowerOut\text_word_to_int\add(lines " (cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(lines type\bytes type\used) != 0 || LowerOut\text_word_to_int\add(lines ") ") != 0
                     return: 2
                 kept_current :@KernelLmx state\callee
-                kept_want :@KernelLmx state\want_name
-                kept_wanted :@KernelLmx state\wanted
-                kept_marking :int state\owner_marking
-                kept_reached :size_t state\reached_number
                 state\callee := active
-                state\owner_marking := 1
                 answer :int Walk\state_slot_text_to_int\named_path(state 0 lines)
-                if: answer = 0 && LowerOut\text_word_to_int\add(lines "(lm_held, (cast: (@) ") != 0
-                    answer := 2
-                if: answer = 0
-                    answer := Walk\state_owner_text_to_int\graph_node(state owner lines)
                 state\callee := kept_current
-                state\want_name := kept_want
-                state\wanted := kept_wanted
-                state\owner_marking := kept_marking
-                state\reached_number := kept_reached
+                if: answer = 0 && (LowerOut\text_word_to_int\add(lines "(lm_held, \"") != 0 || Walk\state_node_text_to_int_path\written(state owner lines) != 0)
+                    answer := 2
                 if: answer != 0
                     return: answer
-                if: LowerOut\text_word_to_int\add(lines "), ") != 0 || LowerOut\text_number_to_int\write(lines index) != 0 || LowerOut\text_word_to_int\add(lines "U, (cast: (@) ") != 0 || LowerOut\text_bytes_count_to_int\add(lines text\bytes + from text\used - from) != 0
+                if: LowerOut\text_word_to_int\add(lines "\", ") != 0 || LowerOut\text_number_to_int\write(lines index) != 0 || LowerOut\text_word_to_int\add(lines "U, (cast: (@) ") != 0 || LowerOut\text_bytes_count_to_int\add(lines text\bytes + from text\used - from) != 0
                     return: 2
                 if: LowerOut\text_word_to_int\add(lines "), @lm_r") != 0 || LowerOut\text_number_to_int\write(lines serial) != 0 || LowerOut\text_word_to_int\add(lines "))\n") != 0
                     return: 2
@@ -463,8 +566,6 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 group :@KernelLmx Walk\method_group_to_ref_lmx\of(state callee)
                 if: group = 0
                     return: 0
-                if: holds(state group) != 0
-                    return: 1
                 above :@KernelLmx group\parent
                 while: above != 0 && above\parent != 0
                     if: Walk\state_owner_to_int_doubtful\inside(state above state\group) = 0
@@ -489,6 +590,23 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                     if: own_label != 0 && Printer\arena_place\field(state\arena own_cells + one) = Printer\field\record && Walk\state_owner_to_int_doubtful\brought(state callee own_label) != 0
                         return: 1
                     one := one + 1U
+                return: 0
+            # the method has such a function from now on: 0, or 1 where memory is short
+            wrapped:
+                each :size_t 0U
+                while: each < state\owned_count
+                    if: state\owned[each] = (cast: (@) callee)
+                        return: 0
+                    each := each + 1U
+                if: state\owned_count >= state\owned_room
+                    room :size_t state\owned_room * 2U + 16U
+                    wide :@ Walk\address_size_to_ref\wider((cast: (@) state\owned) state\owned_count * sizeof(@) room * sizeof(@))
+                    if: wide = 0
+                        return: 1
+                    state\owned := (cast: (@@) wide)
+                    state\owned_room := room
+                state\owned[state\owned_count] := (cast: (@) callee)
+                state\owned_count := state\owned_count + 1U
                 return: 0
         ---
         state_group_text_to_int_linked:
@@ -525,12 +643,9 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                         if: LowerOut\text_word_to_int\add(text "    lm_q") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text " :c.OwnerPlace\n    ") != 0
                             return: 2
                         state\callee := linking
-                        if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "(lm_owns, (cast: (@) ") != 0
+                        if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "(lm_owns, \"") != 0 || Walk\state_node_text_to_int_path\written(state group text) != 0
                             return: 2
-                        noded :int Walk\state_owner_text_to_int\graph_node(state group text)
-                        if: noded != 0
-                            return: noded
-                        if: LowerOut\text_word_to_int\add(text "), ") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text "U, (cast: (@) ") != 0
+                        if: LowerOut\text_word_to_int\add(text "\", ") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text "U, (cast: (@) ") != 0
                             return: 2
                         if: held = 0 && LowerOut\text_char_to_int\put(text '@') != 0
                             return: 2
@@ -614,7 +729,12 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                         return: 2
                     pathed := Walk\state_entry_text_to_int\name(state state\callee text)
                 else:
+                    if: state\guard_callee = 0 && state\callee != 0 && Walk\state_node_root_to_int\kernel_cell(state state\callee) = 0 && Walk\state_callee_to_int_entered\holds(state Walk\method_group_to_ref_lmx\of(state state\callee)) != 0
+                        if: Walk\state_callee_to_int_entered\wrapped(state state\callee) != 0
+                            return: 2
+                        state\owned_callee := state\callee
                     pathed := named_path()
+                    state\owned_callee := 0
                 state\guard_callee := 0
 """),
 (r"""                        if: Walk\state_owner_to_int_hidden\taken(state owner_above Walk\method_group_to_ref_lmx\of(state named_method) state\want_name) != 0
@@ -646,6 +766,330 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
 """),
 (r"""                    while: hidden_places = 0
 """,r"""                    while: hidden_name = 0 || (owner_above = state\code_root && hidden_root = 0)
+"""),
+(r"""                if: Walk\state_group_text_to_int\chain(state Walk\method_group_to_ref_lmx\of(state state\callee) scratch) != 0 || (state\guard_callee != 0 && state\callee = state\guard_callee && LowerOut\text_word_to_int\add(scratch "_lm_guard") != 0) || LowerOut\text_char_to_int\put(scratch '\\') != 0 || Walk\state_node_text_to_int\written(state state\callee scratch) != 0
+""",r"""                if: Walk\state_group_text_to_int\chain(state Walk\method_group_to_ref_lmx\of(state state\callee) scratch) != 0 || (state\guard_callee != 0 && state\callee = state\guard_callee && LowerOut\text_word_to_int\add(scratch "_lm_guard") != 0) || (state\owned_callee != 0 && state\callee = state\owned_callee && LowerOut\text_word_to_int\add(scratch "_lm_owned") != 0) || LowerOut\text_char_to_int\put(scratch '\\') != 0 || Walk\state_node_text_to_int\written(state state\callee scratch) != 0
+"""),
+(r"""        state_guard_text_to_int:
+            state :@WalkState
+            method :@KernelLmx
+            text :@LowerText
+            return: int
+            block:
+                arena :@KernelArena state\arena
+                group :@KernelLmx Walk\method_group_to_ref_lmx\of(state method)
+                state\group := 0
+                module :@KernelLmx group
+                while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
+                    module := module\parent
+                if: module = 0 || Walk\state_module_text_to_int\printed(state module text) != 0 || LowerOut\text_word_to_int\add(text ":\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text 4U)
+                if: Walk\state_group_text_to_int\chain(state group text) != 0 || LowerOut\text_word_to_int\add(text "_lm_guard:\n") != 0
+                    return: 2
+                # where the method takes the graph, so does its guard, and hands it on: the unit fills this mark (kernel/unit.lm2)
+                if: state\holes != 0 && LowerOut\text_word_to_int\add(text "\001H\001") != 0
+                    return: 2
+                header_from :size_t text\used
+                headed :int Walk\state_holder_text_to_int\own(state group text 8U)
+                if: headed != 0
+                    return: headed
+                header_to :size_t text\used
+                made :@LowerText LowerOut\to_ref_text\new()
+                call :@LowerText LowerOut\to_ref_text\new()
+                result :@LowerText LowerOut\to_ref_text\new()
+                if: made = 0 || call = 0 || result = 0
+                    return: 2
+                state\method := method
+                state\list := method
+                state\guard_callee := 0
+                named :@LowerText LowerOut\to_ref_text\new()
+                if: named = 0
+                    return: 2
+                kept_starting :int state\starting
+                state\starting := 1
+                state\callee := method
+                if: Walk\state_slot_text_to_int\named_path(state 0 named) != 0
+                    return: 2
+                state\callee := 0
+                state\starting := kept_starting
+                # the mark of the graph pointer after the name holds the way from the writing method to the callee's graph: the guard has that graph itself
+                from_mark :size_t 0U
+                while: from_mark < named\used && named\bytes[from_mark] != '\002'
+                    from_mark := from_mark + 1U
+                till_mark :size_t from_mark
+                while: till_mark < named\used && named\bytes[till_mark] != '\001'
+                    till_mark := till_mark + 1U
+                if: till_mark < named\used
+                    if: LowerOut\text_bytes_count_to_int\add(call named\bytes from_mark + 1U) != 0 || LowerOut\text_word_to_int\add(call "lm0_graph") != 0 || LowerOut\text_bytes_count_to_int\add(call named\bytes + till_mark named\used - till_mark) != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_bytes_count_to_int\add(call named\bytes named\used) != 0
+                        return: 2
+                LowerOut\text_to_int\release(named)
+                if: LowerOut\text_char_to_int\put(call '(') != 0
+                    return: 2
+                # the names of the header's lines are the actuals, its `return:` line the TYPE of the answer
+                at :size_t header_from
+                given :size_t 0U
+                while: at < header_to
+                    stop :size_t at
+                    while: stop < header_to && text\bytes[stop] != '\n'
+                        stop := stop + 1U
+                    from :size_t at
+                    while: from < stop && text\bytes[from] = ' '
+                        from := from + 1U
+                    if: stop > from + 8U && Memory\left_right_count\compare(text\bytes + from "return: " 8U) = 0
+                        if: LowerOut\text_bytes_count_to_int\add(result text\bytes + from + 8U stop - from - 8U) != 0
+                            return: 2
+                    else:
+                        end :size_t from
+                        while: end < stop && text\bytes[end] != ' '
+                            end := end + 1U
+                        if: end > from
+                            if: given != 0U && LowerOut\text_word_to_int\add(call ", ") != 0
+                                return: 2
+                            if: LowerOut\text_bytes_count_to_int\add(call text\bytes + from end - from) != 0
+                                return: 2
+                            given := given + 1U
+                    at := stop + 1U
+                if: LowerOut\text_char_to_int\put(call ')') != 0
+                    return: 2
+                # the record of the Thread, which the call site found, comes as the last input, before the `return:` line
+                answered_at :size_t header_to
+                seek :size_t header_from
+                while: seek + 16U <= header_to
+                    if: (seek = header_from || text\bytes[seek - 1U] = '\n') && Memory\left_right_count\compare(text\bytes + seek "        return: " 16U) = 0
+                        answered_at := seek
+                    seek := seek + 1U
+                tail_line :@LowerText LowerOut\to_ref_text\new()
+                if: tail_line = 0 || LowerOut\text_bytes_count_to_int\add(tail_line text\bytes + answered_at text\used - answered_at) != 0
+                    return: 2
+                text\used := answered_at
+                if: LowerOut\text_word_to_int\add(text "        lm_held :@ThreadFields\n") != 0 || LowerOut\text_bytes_count_to_int\add(text tail_line\bytes tail_line\used) != 0
+                    return: 2
+                LowerOut\text_to_int\release(tail_line)
+                linked :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "catching_to_ref" "linked")
+                passed :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "catching_to_int" "passed")
+                caught :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "catching_to_int" "caught")
+                if: linked = 0 || passed = 0 || caught = 0
+                    return: Walk\state_form_to_int\note(state "catch: the tree has no Thread\\catching_to_int" 0)
+                Walk\state_node_text_to_int\written(state method made)
+                if: LowerOut\text_word_to_int\add(made ":\n    lm_point :c.jmp_buf\n    lm_before :@ ") != 0
+                    return: 2
+                state\callee := linked
+                if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, (cast: (@) @lm_point))\n    if: c.setjmp((cast: (@) @lm_point)) = 0\n        ") != 0
+                    return: 2
+                if: result\used != 0U && (LowerOut\text_word_to_int\add(made "lm_answer :") != 0 || LowerOut\text_bytes_count_to_int\add(made result\bytes result\used) != 0 || LowerOut\text_char_to_int\put(made ' ') != 0)
+                    return: 2
+                if: LowerOut\text_bytes_count_to_int\add(made call\bytes call\used) != 0 || LowerOut\text_word_to_int\add(made "\n        ") != 0
+                    return: 2
+                state\callee := passed
+                if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_before)\n        return") != 0
+                    return: 2
+                if: result\used != 0U && LowerOut\text_word_to_int\add(made ": lm_answer") != 0
+                    return: 2
+                if: LowerOut\text_word_to_int\add(made "\n    ") != 0
+                    return: 2
+                state\callee := caught
+                if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_before)\n    ") != 0
+                    return: 2
+                state\callee := 0
+                if: result\used != 0U
+                    if: LowerOut\text_word_to_int\add(made "lm_zero :") != 0 || LowerOut\text_bytes_count_to_int\add(made result\bytes result\used) != 0 || LowerOut\text_word_to_int\add(made "\n    c.memset((cast: (@) @lm_zero) 0 sizeof(lm_zero))\n    return: lm_zero\n") != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_word_to_int\add(made "return\n") != 0
+                        return: 2
+                UnitText\unit_text_to_int\lines(text made\bytes made\used 8U)
+                LowerOut\text_to_int\release(made)
+                LowerOut\text_to_int\release(call)
+                LowerOut\text_to_int\release(result)
+                return: 0
+""",r"""        state_guard_text_to_int:
+            state :@WalkState
+            method :@KernelLmx
+            text :@LowerText
+            return: int
+            block:
+                arena :@KernelArena state\arena
+                group :@KernelLmx Walk\method_group_to_ref_lmx\of(state method)
+                state\group := 0
+                module :@KernelLmx group
+                while: module != 0 && module\parent != 0 && Walk\arena_rooted_to_int\module_level(arena module) = 0
+                    module := module\parent
+                if: module = 0 || Walk\state_module_text_to_int\printed(state module text) != 0 || LowerOut\text_word_to_int\add(text ":\n") != 0
+                    return: 2
+                LowerOut\text_count_to_int\spaces(text 4U)
+                ending :@char "_lm_guard:\n"
+                if: state\owned_making != 0
+                    ending := "_lm_owned:\n"
+                if: Walk\state_group_text_to_int\chain(state group text) != 0 || LowerOut\text_word_to_int\add(text ending) != 0
+                    return: 2
+                # where the method takes the graph, so does its guard, and hands it on: the unit fills this mark (kernel/unit.lm2)
+                if: state\holes != 0 && LowerOut\text_word_to_int\add(text "\001H\001") != 0
+                    return: 2
+                header_from :size_t text\used
+                headed :int Walk\state_holder_text_to_int\own(state group text 8U)
+                if: headed != 0
+                    return: headed
+                header_to :size_t text\used
+                made :@LowerText LowerOut\to_ref_text\new()
+                call :@LowerText LowerOut\to_ref_text\new()
+                result :@LowerText LowerOut\to_ref_text\new()
+                if: made = 0 || call = 0 || result = 0
+                    return: 2
+                state\method := method
+                state\list := method
+                state\guard_callee := 0
+                state\owned_callee := 0
+                named :@LowerText LowerOut\to_ref_text\new()
+                if: named = 0
+                    return: 2
+                kept_starting :int state\starting
+                state\starting := 1
+                state\callee := method
+                if: Walk\state_slot_text_to_int\named_path(state 0 named) != 0
+                    return: 2
+                state\callee := 0
+                state\starting := kept_starting
+                # the mark of the graph pointer after the name holds the way from the writing method to the callee's graph: the guard has that graph itself
+                from_mark :size_t 0U
+                while: from_mark < named\used && named\bytes[from_mark] != '\002'
+                    from_mark := from_mark + 1U
+                till_mark :size_t from_mark
+                while: till_mark < named\used && named\bytes[till_mark] != '\001'
+                    till_mark := till_mark + 1U
+                if: till_mark < named\used
+                    if: LowerOut\text_bytes_count_to_int\add(call named\bytes from_mark + 1U) != 0 || LowerOut\text_word_to_int\add(call "lm0_graph") != 0 || LowerOut\text_bytes_count_to_int\add(call named\bytes + till_mark named\used - till_mark) != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_bytes_count_to_int\add(call named\bytes named\used) != 0
+                        return: 2
+                LowerOut\text_to_int\release(named)
+                if: LowerOut\text_char_to_int\put(call '(') != 0
+                    return: 2
+                # the names of the header's lines are the actuals, its `return:` line the TYPE of the answer
+                at :size_t header_from
+                given :size_t 0U
+                while: at < header_to
+                    stop :size_t at
+                    while: stop < header_to && text\bytes[stop] != '\n'
+                        stop := stop + 1U
+                    from :size_t at
+                    while: from < stop && text\bytes[from] = ' '
+                        from := from + 1U
+                    if: stop > from + 8U && Memory\left_right_count\compare(text\bytes + from "return: " 8U) = 0
+                        if: LowerOut\text_bytes_count_to_int\add(result text\bytes + from + 8U stop - from - 8U) != 0
+                            return: 2
+                    else:
+                        end :size_t from
+                        while: end < stop && text\bytes[end] != ' '
+                            end := end + 1U
+                        if: end > from
+                            if: given != 0U && LowerOut\text_word_to_int\add(call ", ") != 0
+                                return: 2
+                            if: LowerOut\text_bytes_count_to_int\add(call text\bytes + from end - from) != 0
+                                return: 2
+                            given := given + 1U
+                    at := stop + 1U
+                if: LowerOut\text_char_to_int\put(call ')') != 0
+                    return: 2
+                # the record of the Thread, which the call site found, comes as the last input, before the `return:` line
+                answered_at :size_t header_to
+                seek :size_t header_from
+                while: seek + 16U <= header_to
+                    if: (seek = header_from || text\bytes[seek - 1U] = '\n') && Memory\left_right_count\compare(text\bytes + seek "        return: " 16U) = 0
+                        answered_at := seek
+                    seek := seek + 1U
+                tail_line :@LowerText LowerOut\to_ref_text\new()
+                if: tail_line = 0 || LowerOut\text_bytes_count_to_int\add(tail_line text\bytes + answered_at text\used - answered_at) != 0
+                    return: 2
+                text\used := answered_at
+                if: (state\owned_making = 0 && LowerOut\text_word_to_int\add(text "        lm_held :@ThreadFields\n") != 0) || LowerOut\text_bytes_count_to_int\add(text tail_line\bytes tail_line\used) != 0
+                    return: 2
+                LowerOut\text_to_int\release(tail_line)
+                linked :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "catching_to_ref" "linked")
+                passed :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "catching_to_int" "passed")
+                caught :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "catching_to_int" "caught")
+                if: linked = 0 || passed = 0 || caught = 0
+                    return: Walk\state_form_to_int\note(state "catch: the tree has no Thread\\catching_to_int" 0)
+                Walk\state_node_text_to_int\written(state method made)
+                # the records of the owners as they were are given back: after a method that links places of its own, and after a leap over those below
+                topped :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "owners_to_ref" "top")
+                backed :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "owners_to_int" "back")
+                found :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "current_to_ref_ThreadFields" "found")
+                if: topped = 0 || backed = 0 || found = 0
+                    return: Walk\state_form_to_int\note(state "the record of an owner without the kernel's Thread" 0)
+                if: LowerOut\text_word_to_int\add(made ":\n") != 0
+                    return: 2
+                if: state\owned_making != 0
+                    state\callee := found
+                    if: LowerOut\text_word_to_int\add(made "    lm_held :@ThreadFields ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "()\n") != 0
+                        return: 2
+                if: state\owned_making != 0 || state\owner_found != 0
+                    state\callee := topped
+                    if: LowerOut\text_word_to_int\add(made "    lm_top :@ ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held)\n") != 0
+                        return: 2
+                if: state\owned_making != 0
+                    if: LowerOut\text_word_to_int\add(made "    ") != 0
+                        return: 2
+                    if: result\used != 0U && (LowerOut\text_word_to_int\add(made "lm_answer :") != 0 || LowerOut\text_bytes_count_to_int\add(made result\bytes result\used) != 0 || LowerOut\text_char_to_int\put(made ' ') != 0)
+                        return: 2
+                    state\callee := backed
+                    if: LowerOut\text_bytes_count_to_int\add(made call\bytes call\used) != 0 || LowerOut\text_word_to_int\add(made "\n    ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_top)\n    return") != 0
+                        return: 2
+                    state\callee := 0
+                    if: result\used != 0U && LowerOut\text_word_to_int\add(made ": lm_answer") != 0
+                        return: 2
+                    if: LowerOut\text_char_to_int\put(made '\n') != 0
+                        return: 2
+                    UnitText\unit_text_to_int\lines(text made\bytes made\used 8U)
+                    LowerOut\text_to_int\release(made)
+                    LowerOut\text_to_int\release(call)
+                    LowerOut\text_to_int\release(result)
+                    return: 0
+                if: LowerOut\text_word_to_int\add(made "    lm_point :c.jmp_buf\n    lm_before :@ ") != 0
+                    return: 2
+                state\callee := linked
+                if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, (cast: (@) @lm_point))\n    if: c.setjmp((cast: (@) @lm_point)) = 0\n        ") != 0
+                    return: 2
+                if: result\used != 0U && (LowerOut\text_word_to_int\add(made "lm_answer :") != 0 || LowerOut\text_bytes_count_to_int\add(made result\bytes result\used) != 0 || LowerOut\text_char_to_int\put(made ' ') != 0)
+                    return: 2
+                if: LowerOut\text_bytes_count_to_int\add(made call\bytes call\used) != 0 || LowerOut\text_word_to_int\add(made "\n        ") != 0
+                    return: 2
+                state\callee := passed
+                if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_before)\n        ") != 0
+                    return: 2
+                if: state\owner_found != 0
+                    state\callee := backed
+                    if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_top)\n        ") != 0
+                        return: 2
+                if: LowerOut\text_word_to_int\add(made "return") != 0
+                    return: 2
+                if: result\used != 0U && LowerOut\text_word_to_int\add(made ": lm_answer") != 0
+                    return: 2
+                if: LowerOut\text_word_to_int\add(made "\n    ") != 0
+                    return: 2
+                state\callee := caught
+                if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_before)\n    ") != 0
+                    return: 2
+                if: state\owner_found != 0
+                    state\callee := backed
+                    if: Walk\state_slot_text_to_int\named_path(state 0 made) != 0 || LowerOut\text_word_to_int\add(made "(lm_held, lm_top)\n    ") != 0
+                        return: 2
+                state\callee := 0
+                if: result\used != 0U
+                    if: LowerOut\text_word_to_int\add(made "lm_zero :") != 0 || LowerOut\text_bytes_count_to_int\add(made result\bytes result\used) != 0 || LowerOut\text_word_to_int\add(made "\n    c.memset((cast: (@) @lm_zero) 0 sizeof(lm_zero))\n    return: lm_zero\n") != 0
+                        return: 2
+                else:
+                    if: LowerOut\text_word_to_int\add(made "return\n") != 0
+                        return: 2
+                UnitText\unit_text_to_int\lines(text made\bytes made\used 8U)
+                LowerOut\text_to_int\release(made)
+                LowerOut\text_to_int\release(call)
+                LowerOut\text_to_int\release(result)
+                return: 0
 """)])
 edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                                     failed := Interpreter\head_label_slot_open_kind_to_int\listed(head label cells + at 0 its_kind)
@@ -714,13 +1158,22 @@ edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                 if: fields = 0
                     return: 0
                 at :@OwnerPlace (cast: (@OwnerPlace) (fields\owners)@)
-                while: at != 0
-                    owner :@KernelLmx (cast: (@KernelLmx) at\owner)
-                    cells :@@ (cast: (@@) owner\storage)
-                    if: slot >= cells && slot < cells + length(owner)
-                        return: 1
-                    at := (cast: (@OwnerPlace) at\before)
-                return: 0
+                if: at = 0
+                    return: 0
+                owner :@KernelLmx state\frame\group
+                while: owner != 0 && (slot < (cast: (@@) owner\storage) || slot >= (cast: (@@) owner\storage) + length(owner))
+                    owner := owner\parent
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                path :@LowerText LowerOut\to_ref_text\new()
+                if: owner = 0 || walking = 0 || path = 0
+                    return: 0
+                met :int 0
+                if: Walk\state_node_text_to_int_path\written(walking owner path) = 0 && LowerOut\text_char_to_int\put(path '\0') = 0
+                    while: at != 0 && met = 0
+                        met := (cast: (int) (c.strcmp(at\owner path\bytes) = 0))
+                        at := (cast: (@OwnerPlace) at\before)
+                LowerOut\text_to_int\release(path)
+                return: met
         ---
         state_slot_label_to_int:
 """)])

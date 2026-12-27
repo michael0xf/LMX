@@ -2455,3 +2455,33 @@ body (semantics 10.1); the three ways to write the graph and a Structure of the 
 (semantics, frame-and-graph-assignment); a package's name with the dot everywhere, never hidden (grammar, paths);
 a file not wrapping itself, each file of a package a root (grammar, `include`). Items about the kernel's
 construction belong to the contract, not to the books.
+
+**Section 65, an index through a pointer to a Structure (26 Dec; mac-opus, from examples; D, mine; read, nothing run).**
+The case: docs/spec/patterns/LMX_Fn_Receivers/src/reflection.lmx :10-16, `source :@`, `length(source)`,
+`output[i] := type(source[i]@)`; the translator refuses the index. The same idiom stands all over the author's
+library (generic_combinators.lmx :294-295, :334-335; coreStandardObjects.lmx :179-182; adapter_frames.lmx :64, :73,
+:86), so a refusal here is not free.
+Ruled: `p[i]`, where `p` holds the address of a Structure, is the i-th entry of that Structure, an address (TYPE
+`@`); one meaning for the bare `p :@` and for `p :@Body`.
+- 15.1.1 (:2644) «A Structure serves as a sequence of `@` entries through ordinary length and indexing»; :2058 «A
+  value of type `lmx` can be admitted to the raw structural-address view»; :1976 «Typed pointers to structural data
+  support their target's operations»; :2120 `Struct[2]` by the name; :1978 «`S[i]\[j]\[k]` follows successive
+  objects»; section 48 above, his «да» to «элемент Structure по индексу — это адрес».
+- There is no other reading to protect: instances of an Array of Structures are reached through the Array
+  (`@[]Body`), never by stepping from a pointer to one of them. So mac-opus's refusal of today («an index over a
+  pointer to one Structure», texts/pointer-index, which left the meaning open) is replaced by the rule, not kept as
+  a special case for `@Body`. His row `b[1]\n` (Body: `x :int`, `n :int`) stays refused, by other words and at
+  translation: entry 1 is the record of an int, and a scalar has no fields.
+- The index counts every cell, as `length` does (26 Dec).
+- The read: header → `storage` → entry, each time; the table's address is never kept (it moves when a field is
+  appended, INSTANCE-IN-ONE-PIECE). Where the translator knows the Structure (`@Body`, a constant index) the entry
+  and the bound are known at translation and nothing is added at run.
+- Checks (:1530): null and the index against the length are the operation's own operands, cheap, made on every
+  road, the failure arises in the operation. That the address designates a Structure at all is checked by the
+  interpreter and L3; native L2 does not check it (:1538, :1541), as with any raw address (:1974).
+- `p[i]@` is the record the entry designates. `type(p[i]@)` asks the record itself (:2210), no declared TYPE of the
+  read is needed; this closes «not decided» of section 48 for `type`. For other consumers the TYPE of the read is
+  set by its place in the expression, checked once (the second step of 26 Dec).
+- A store `p[i] := address` is the admission into a place of TYPE `@` of section 48: no name relation, no parent.
+Rows asked: bare `:@` and `:@Body` give the same; index = length refused in the operation; a null pointer; a
+comment cell counted; `type(p[i]@)` for an int field, a nested Structure and an Array field; both roads the same.

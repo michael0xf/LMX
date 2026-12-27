@@ -26,6 +26,13 @@ for a in "$@"; do
         *) NAMES="$NAMES $a" ;;
     esac
 done
+# with names, the run is a subset: it is compared with those names only, and it never writes last.tsv (27 December, sonnet)
+SUBSET=0
+if [ -n "$NAMES" ]; then SUBSET=1; fi
+if [ "$WRITE_LAST" = 1 ] && [ "$SUBSET" = 1 ]; then
+    echo "census: --write-last is refused with names: only a census of all the cases writes last.tsv (run it without names)" >&2
+    exit 2
+fi
 case "$OUT" in
     /tmp/k3-coder-*) ;;
     *) echo "census: OUT must be under /tmp/k3-coder-* (the acceptance's rule)" >&2; exit 2 ;;
@@ -60,11 +67,10 @@ echo "acceptance exit $? (its log: $OUT/acceptance.log)"
 
 echo "=== 4) outcomes (sum.py) and the table"
 python3 -B "$HERE/sum.py" "$OUT/results"
-if [ "$WRITE_LAST" = 1 ]; then
-    python3 -B "$HERE/census_table.py" "$OUT/results" "$OUT/table.tsv" "$HERE/last.tsv" --write-last
-else
-    python3 -B "$HERE/census_table.py" "$OUT/results" "$OUT/table.tsv" "$HERE/last.tsv"
-fi
+FLAGS=""
+if [ "$SUBSET" = 1 ]; then FLAGS="--subset"; fi
+if [ "$WRITE_LAST" = 1 ]; then FLAGS="$FLAGS --write-last"; fi
+python3 -B "$HERE/census_table.py" "$OUT/results" "$OUT/table.tsv" "$HERE/last.tsv" $FLAGS
 rc=$?
 echo "=== census exit $rc"
 exit $rc

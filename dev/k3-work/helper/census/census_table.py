@@ -10,8 +10,19 @@ import os
 import re
 import sys
 
-out, table, last = sys.argv[1], sys.argv[2], sys.argv[3]
-write_last = '--write-last' in sys.argv[4:]
+args = sys.argv[1:]
+# --subset: the run had names given (census.sh passes it then): the comparison is with those names only; a name of last.tsv that was not run is not
+# missing (27 December, sonnet). --write-last with --subset is refused with words: only a census of all the cases writes last.tsv
+subset = '--subset' in args
+write_last = '--write-last' in args
+positional = [a for a in args if not a.startswith('--')]
+if len(positional) != 3:
+    print('census_table: OUTDIR TABLE LAST [--subset] [--write-last] are the arguments')
+    sys.exit(2)
+out, table, last = positional
+if write_last and subset:
+    print('census_table: --write-last is refused with names: only a census of all the cases writes last.tsv (run it without names)')
+    sys.exit(2)
 
 
 def read(path):
@@ -75,10 +86,13 @@ else:
         cols = line.split('\t')
         if len(cols) >= 2:
             before[cols[0]] = (cols[1], cols[2] if len(cols) > 2 else '')
+    total_before = len(before)
+    if subset:
+        before = {n: v for n, v in before.items() if n in rows}
     changed = [(n, before[n][0], rows[n][0]) for n in sorted(rows) if n in before and before[n][0] != rows[n][0]]
     new = sorted(n for n in rows if n not in before)
-    gone = sorted(n for n in before if n not in rows)
-    print('compared with %s (%d cases)' % (last, len(before)))
+    gone = [] if subset else sorted(n for n in before if n not in rows)
+    print('compared with %s (%d cases%s)' % (last, len(before), (', only the names run, of the %d in it' % total_before) if subset else ''))
     for n, was, now in changed:
         print('  changed: %s: %s -> %s' % (n, was, now))
     if new:

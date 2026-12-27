@@ -13,7 +13,7 @@ For kernel 227, over the parts of 226: index-entry, aim-callable, copy-path, fou
 
 ## Proof
 
-Generations equal, C 15df81435b1dff0a. The kernel before the part gives the same C by the new tool but for the signature line. No owner of the kernel has a doubtful call, 0 links; cost of translation 1.01 and 1.01. Rows: 251 of 252, those of Threads, turns, letters and lanes among them; the one is `entered_helper`, 12 now (`ACCEPTANCE-CHANGED.tsv`). Twelve programs right in the interpreter. The first slice, measured before the second was laid: astra_mcp and the Commander hold no link and no line of a program differs; the interpreter on a program with no doubtful call, 20 000 calls: 28.97 and 28.99 thousand million instructions before, 28.93 and 28.88 after.
+Generations equal, C 15df81435b1dff0a. The kernel before the part gives the same C by the new tool but for the signature line. No owner of the kernel has a doubtful call, 0 links; cost of translation 1.01 and 1.01. Rows: 251 of 252, those of Threads, turns, letters and lanes among them; the one is `entered_helper`, 12 now (`ACCEPTANCE-CHANGED.tsv`). Twelve programs right in the interpreter. On this last form, both slices: astra_mcp and the Commander hold no link and no function around a method, and no line of a program differs but the kernel's own; the interpreter on a program with no doubtful call, 20 000 calls: 28.82 and 28.75 thousand million instructions before, 28.94 and 28.90 after.
 
 ## Refused by words, not written
 

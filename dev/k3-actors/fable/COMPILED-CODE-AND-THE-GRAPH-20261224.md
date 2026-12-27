@@ -1638,6 +1638,34 @@ So my wording was too fixed. Made exact (D, mine, from the book and conversion_t
 - the table changes while running: the kept route holds only while the table is unchanged (the site keeps what the
   table tells of its state; changed — chosen again). Only a site whose TYPEs differ pays this; the same TYPE is a
   plain load and asks no table.
+
+**The second step under arithmetic: mac-opus's rule taken, point 4 made narrower (26 Dec, late; D, mine; read,
+nothing run).** His case: `x :int item\n + 1`, `x :int item\n * 2` — the literal takes the field's TYPE, so the
+result has the field's TYPE, known only while running; and the TYPE of the receiving place cannot simply be taken
+(`x :long item\n + 1` with an int field: the interpreter computes in int and widens after; the answers part on
+overflow, and for `/`, `%`, `>>` and floating values with no overflow at all).
+Ruled, one rule for his case and for `doc\a + doc\b`:
+1. The TYPE stated for an expression — by its receiving place, or by the other operand of its operation (point 1) —
+   is the TYPE stated for every found field that the expression reaches through arithmetic alone (`+ - * / %`,
+   bitwise, shifts, unary minus, parentheses; literals and found fields beneath them).
+2. A found field beneath arithmetic is read as T only when its own TYPE is exactly T (two addresses compared at
+   the find, as now). Another TYPE: the failure at that access, by words that name the field and the two TYPEs and
+   advise declaring a place of the field's TYPE. No widening here: the interpreter would compute in the field's
+   own TYPE, and native code gives the interpreter's value or refuses.
+3. The expression is then translated exactly as though each such field were a place declared `:T`: literals,
+   common types, promotions and the conversion at the receiving place go by the ordinary rules, so no new rule of
+   arithmetic is written. With the same TYPE no route of the conversion table is asked.
+4. A found field that IS the expression (no arithmetic between it and what states the TYPE) stays as approved:
+   the same TYPE a plain load, a kept route, or the failure.
+5. The stated TYPE does not pass through a comparison, a logical operator, a call or an index. Where nothing
+   states a TYPE (`if: doc\a + doc\b > 0`; a condition alone; an argument whose TYPE selects the target), point 4
+   of the approved scheme stands: refused at translation by words that ask for a declared place.
+So point 4 now refuses only where nothing states a TYPE; under a declared place `doc\a + doc\b` is written. This
+is within his «тип чтения задаёт место в выражении … или отказ словами»; he is told, not asked.
+Rows asked: `x :int item\n + 1` (int field) the same on both roads; `x :long item\n + 1` (int field) refused by
+native code at the access, the words naming the field, int and long; `x :int doc\a + doc\b` both int, and one
+long refused; `/`, `%`, `>>` and a double field; `x :int (item\n + 1) * k` with `k :int`; nothing states — refused
+at translation; the kernel's ready C byte-equal.
 - what the kernel has today: rows «admitted / forbidden»; the receiver of a row (a converter of the program) «is
   not authored yet» (conversion_table.lm2 :6-7). The find calls it when it exists.
 Slices 5 and 6 are amended so; the book's paragraph names the actor's table.

@@ -1,0 +1,744 @@
+file	line	kind	value	procedure	owning_header	only_return_in_block	bare_single_call_test
+address_table.lm2	57	return_const	1	table_address	if: AddressTable\table_room\remake(table room) != 0	1	1
+admission.lm2	353	return_const	1	walk_square_depth	if: Admission\arena_square\only(walk\arena square) = 0 || (axis\rows != (cast: (size_t) -1) && axis\rows != length(square))	1	0
+admission.lm2	471	return_const	1	arena_type_out_count	if: Arrays\arena_description_product_unknown\read(arena type @product @unknown) != 0	1	1
+admission.lm2	645	return_const	1	arena_into_from_to_int	if: into = 0 || from = 0 || Admission\arena_left_right_to_int\same(arena into from) != 0	1	0
+admission.lm2	657	return_const	1	arena_into_from_to_int	if: Types\arena_type_to_int\integral(arena into) != 0 && Types\arena_type_to_int\integral(arena from) != 0	1	0
+admission.lm2	669	return_const	1	arena_into_from_to_int	if: aimed = 0 || given_aim = 0 || Admission\arena_left_right_to_int\same(arena aimed given_aim) != 0	1	0
+arena.lm2	228	return_const	1	arena	if: release_attached() != 0	1	1
+arrays.lm2	20	return_const	1	arena_description_product_unknown	if: shape = 0 || length(shape) = 0U	1	0
+arrays.lm2	195	return_const	1	arena_destination_source	if: description != Records\value\type_of((cast: (@byte) source)) || arena_description_count\admits(arena description length(destination)) = 0	1	0
+arrays.lm2	201	return_const	1	arena_destination_source	if: item_size = 0U || length(destination) > (cast: (size_t) -1) / item_size	1	0
+arrays.lm2	219	return_const	1	arena_item_result	if: arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown = 0U	1	0
+arrays.lm2	239	return_const	1	arena_item_axis_result	if: arena_description_product_unknown\read(arena description @product @unknown) != 0	1	1
+arrays.lm2	251	return_const	1	arena_item_axis_result	if: unknown != 1U || product = 0U || length(item) % product != 0U	1	0
+arrays.lm2	267	return_const	1	arena_item_count	if: arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown = 0U	1	0
+arrays.lm2	273	return_const	1	arena_item_count	if: arena_item_result\read(arena item @old_capacity) != 0	1	1
+arrays.lm2	293	return_const	1	arena_item_count	if: Arrays\arena_item_capacity_count\put(arena item new_capacity length(item)) != 0	1	1
+arrays.lm2	302	return_const	1	arena_item_count	if: arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown = 0U || arena_description_count\admits(arena description count) = 0	1	0
+arrays.lm2	305	return_const	1	arena_item_count	if: arena_item_result\read(arena item @old_capacity) != 0	1	1
+arrays.lm2	308	return_const	1	arena_item_count	if: count > old_capacity && reserve() != 0	1	0
+arrays.lm2	311	return_const	1	arena_item_count	if: arena_item_result\read(arena item @new_capacity) != 0	1	1
+arrays.lm2	313	return_const	1	arena_item_count	if: Arrays\arena_item_capacity_count\put(arena item new_capacity count) != 0	1	1
+arrays.lm2	851	return_const	2	refused_destination_source_to_int	if: Arrays\array_shape_count_to_int\takes(arena (cast: (@KernelLmx) (fields\axes)@) length(source)) = 0	1	0
+arrays.lm2	873	return_const	1	sized_destination_source_to_int	if: Arrays\arena_description_product_unknown\read(arena description @product @unknown) != 0	1	1
+arrays.lm2	913	return_const	1	sized_count_destination_to_int	if: Arrays\arena_description_product_unknown\read(arena description @product @unknown) != 0	1	1
+arrays.lm2	942	return_const	1	elements_destination_source_to_int	if: Arrays\sized_destination_source_to_int\sized(destination, source, raises) != 0	1	1
+arrays.lm2	945	return_const	1	elements_destination_source_to_int	if: Arrays\arena_description_product_unknown\read(arena Records\value\type_of((cast: (@byte) destination)) @product @unknown) != 0	1	1
+arrays.lm2	960	return_const	1	elements_destination_source_to_int	if: count = 0U && source\storage != 0 && Arrays\arena_array_to_int\written_empty(arena destination) != 0	1	0
+builder.lm2	78	assign_const	1	arena_root_from	if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)	1	0
+builder.lm2	111	assign_expr	Builder\arena_structure_at_to_int\owed(arena at declared_at)	arena_root_from	while: failed = 0 && declared_at < length(at)	0	0
+builder.lm2	141	return_const	1	arena_root_bytes_count_refusal	if: arena = 0 || root = 0 || Names\arena\own_spellings(arena) != 0	1	0
+builder.lm2	175	return_const	1	arena_root_bytes_count_refusal	if: Builder\arena_root_from\graph(arena root old settled_out) != 0	0	1
+builder.lm2	191	return_const	1	arena_structure_slot	if: spelling != 0 && Names\arena_address_record\bind(arena made spelling) != 0	1	0
+builder.lm2	375	return_const	1	arena_structure_at_word_bare_over_slot_declared_to_int	if: written_cells[0] = 0 || Names\arena_slot_record\rename(arena written_cells field_name) != 0 || Tables\arena_key_value\native(arena (cast: (@) method_record) written_in) != 0	1	0
+builder.lm2	463	return_const	1	arena_structure_at_to_int	if: Names\arena_slot_record\rename(arena slot declared) != 0	1	1
+builder.lm2	501	return_const	1	arena_structure_at_to_int	if: Names\arena_slot_record\rename(arena slot declared) != 0	1	1
+builder.lm2	560	return_const	1	arena_structure_at_to_int	if: Builder\arena_structure_at_word_bare_over_slot_declared_to_int\made(arena structure at 0 1 (cast: (@KernelLmx) two[1]) two + 1U 0) != 0	1	1
+builder.lm2	595	return_const	1	arena_level_to_int	if: verb != 0 && (Walk\lmx_text_to_int\among(verb ":= += -= *= /= %= &= |= ^= <<= >>= **= ++ --") != 0 || CDoor\arena_name_to_int\door(arena verb) != 0)	1	0
+builder.lm2	611	return_const	1	arena_level_to_int	if: Printer\arena_place\field(arena inner + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + i) "return") != 0	1	0
+builder.lm2	613	return_const	1	arena_level_to_int	if: Builder\arena_l2_block_returns_to_int\holds(arena inner + i) != 0	1	1
+builder.lm2	633	return_const	1	arena_l2_block_returns_to_int	if: Printer\arena_place\field(arena inner + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner + i) "return") != 0	1	0
+builder.lm2	811	return_const	1	arena_os_name_to_int	if: Builder\arena_os_name_to_int\supplies(arena (cast: (@@) row\os_slots[n]) levels name) != 0	1	1
+builder.lm2	828	return_const	1	arena_os_name_to_int	if: label = name || Walk\lmx_text_to_int\among(label "import") != 0	1	0
+builder.lm2	830	return_const	1	arena_os_name_to_int	if: Walk\lmx_text_to_int\among(label "include") != 0 && Builder\arena_include_to_int\c_header(arena cells + i) = 0	1	0
+builder.lm2	1569	return_const	1	row_name_to_int	if: Builder\row_to_int_wide\grow(row) != 0	1	1
+builder.lm2	1580	return_const	1	row_name_to_int	if: Builder\row_to_int_wide\grow(row) != 0	1	1
+builder.lm2	1596	return_const	1	row_name_cell_to_int	if: Builder\row_to_int_wide\grow(row) != 0	1	1
+builder.lm2	1704	return_const	1	arena_row_to_int	if: Builder\row_slot_to_int\keep_os(row cells + at) != 0	1	1
+builder.lm2	1707	return_const	1	arena_row_to_int	if: Builder\row_slot_to_int\keep_imported(row cells + at) != 0	1	1
+builder.lm2	1710	return_const	1	arena_row_to_int	if: Builder\row_name_to_int\labelled(row label) != 0	1	1
+builder.lm2	1716	return_const	1	arena_row_to_int	if: Builder\row_name_to_int\placed(row label) != 0	1	1
+builder.lm2	1721	return_const	1	arena_row_to_int	if: Builder\row_name_cell_to_int\put(row label inner) != 0	1	1
+builder.lm2	1724	return_const	1	arena_row_to_int	if: Builder\arena_row_to_int\fill(arena row inner) != 0	1	1
+builder.lm2	1845	return_const	1	arena_scope_places_to_int	if: Builder\arena_scope_places_to_int\held(arena (cast: (@KernelLmx) cells[at]) name) != 0	1	1
+builder.lm2	1965	return_const	1	arena_level_name_to_int	if: Builder\arena_level_slot_name_to_int\exposed(arena level operands + k name) != 0	1	1
+callback.lm2	61	return_const	1	packet	if: callee = 0 || Thread\item_to_ref_ThreadFields\fields(owner) = 0	1	0
+callback.lm2	82	return_const	1	packet	if: owner = 0 || owner != Thread\ref_lmx\current()	1	0
+callback.lm2	91	return_const	1	packet	if: ExecutionRoots\arena_token\release(arena token) != 0	0	1
+callback.lm2	109	return_const	1	packet	if: ExecutionRoots\arena_token\release(arena token) != 0	1	1
+callback.lm2	164	return_const	1	packet	if: Callback\packet\done(packet) = 0	1	0
+callback.lm2	169	return_const	1	packet	if: ExecutionRoots\arena_token\release(arena token) != 0	1	1
+calls.lm2	136	return_const	1	arena_graph_row_result	if: Tables\row_body\read(row @body_value) != 0	1	1
+checkpoint.lm2	43	return_const	1	arena_point	if: arena = 0 || point = 0 || length(point) != sizeof(CheckpointFields) / sizeof(@) || point\storage = 0	1	0
+collection.lm2	63	return_const	1	arena_thread	if: state_value_ref_to_int\push(state (cast: (@) at\handler)) != 0 || state_value_ref_to_int\push(state (cast: (@) at\to)) != 0	1	0
+collection.lm2	76	return_const	1	arena_thread	if: state_value_ref_to_int\push(state (cast: (@) wait\caught)) != 0 || state_value_ref_to_int\push(state (cast: (@) wait\to)) != 0	1	0
+collection.lm2	78	return_const	1	arena_thread	if: state_ask\handlers(state (cast: (@ExchangeAsk) wait\answers)) != 0 || state_ask\handlers(state (cast: (@ExchangeAsk) wait\lost)) != 0	1	0
+collection.lm2	80	return_const	1	arena_thread	if: state_ask\handlers(state (cast: (@ExchangeAsk) wait\late)) != 0	1	1
+collection.lm2	85	return_const	1	arena_thread	if: state_value_ref_to_int\push(state (cast: (@) input\lane)) != 0	1	1
+collection.lm2	95	return_const	1	arena_thread	if: state_item_width\keep(state box sizeof(PostFields)) != 0	1	1
+collection.lm2	100	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) cells[index])) != 0	1	1
+collection.lm2	102	return_const	1	arena_thread	if: arena_set_value\add(scratch, (cast: (@KernelSet) (context\visited)@), cells[index]) != 0	1	1
+collection.lm2	105	return_const	1	arena_thread	if: arena_set_value\add(scratch, (cast: (@KernelSet) (context\visited)@), box) != 0	1	1
+collection.lm2	108	return_const	1	arena_thread	if: state_value_ref_to_int\push(state parent(box)) != 0 || state_value_ref_to_int\push(state, (fields\outbox)@) != 0 || state_value_ref_to_int\push(state, (fields\outbox_tail)@) != 0 || state_value_ref_to_int\push(state, (fields\staged)@) != 0 || state_value_ref_to_int\push(state, (fields\staged_tail)@) != 0 || state_value_ref_to_int\push(state, (fields\free_nodes)@) != 0	1	0
+collection.lm2	118	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) root)) != 0 || length(root) != sizeof(KernelRootFields) / sizeof(@)	1	0
+collection.lm2	120	return_const	1	arena_thread	if: state_address_count\keep(state, (cast: (@byte) root\storage), sizeof(KernelRootFields)) != 0	1	1
+collection.lm2	127	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state value) != 0	1	1
+collection.lm2	132	return_const	1	arena_thread	if: state_arena\waiting(state arena) != 0	1	1
+collection.lm2	140	return_const	1	arena_thread	if: state_value_ref_to_int\push(state (cast: (@) row_of_type)) != 0	1	1
+collection.lm2	144	return_const	1	arena_thread	if: state_value_ref_to_int\push(state, (roots\owner)@) != 0 || state_value_ref_to_int\push(state, (roots\thread)@) != 0 || state_value_ref_to_int\push(state, (roots\execution_roots)@) != 0 || state_value_ref_to_int\push(state thread) != 0	1	0
+collection.lm2	149	return_const	1	arena_thread	if: state_value_ref_to_int\push(state current_thread) != 0	1	1
+collection.lm2	157	return_const	1	arena_thread	if: state_box\mark(state, (cast: (@KernelLmx) (fields\mail)@)) != 0	1	1
+collection.lm2	165	return_const	1	arena_thread	if: state_value_ref_to_int\push(state letters[index]) != 0	1	1
+collection.lm2	197	return_const	1	arena_thread	if: left = 0U || state_item_width\valid(state item sizeof(KernelAssociationFields)) = 0	1	0
+collection.lm2	201	return_const	1	arena_thread	if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0	1	0
+collection.lm2	204	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelAssociationFields)) != 0	1	0
+collection.lm2	206	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\key)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\next)) != 0 || state_value_ref_to_int\push(state fields\value) != 0	1	0
+collection.lm2	229	return_const	1	arena_thread	if: left = 0U || state_item_width\valid(state item sizeof(KernelAssociationFields)) = 0	1	0
+collection.lm2	233	return_const	1	arena_thread	if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0	1	0
+collection.lm2	236	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelAssociationFields)) != 0	1	0
+collection.lm2	238	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\key)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\next)) != 0 || state_value_ref_to_int\push(state fields\value) != 0	1	0
+collection.lm2	261	return_const	1	arena_thread	if: left = 0U || state_item_width\valid(state item sizeof(KernelReserveFields)) = 0	1	0
+collection.lm2	265	return_const	1	arena_thread	if: state_chunk\find(state, (cast: (@byte) fields\key), sizeof(@)) = 0 || state_chunk\find(state, (cast: (@byte) fields\next), sizeof(@)) = 0	1	0
+collection.lm2	268	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0 || state_address_count\keep(state, (cast: (@byte) item\storage), sizeof(KernelReserveFields)) != 0	1	0
+collection.lm2	270	return_const	1	arena_thread	if: state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\key)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\capacity)) != 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) fields\next)) != 0	1	0
+collection.lm2	356	return_const	1	arena_thread	if: arena_set_value\add(scratch visited value) != 0 || state_value_ref_byte_to_int\scan(state value) != 0	1	0
+collection.lm2	371	return_const	1	arena_thread	if: Collection\arena_thread\state\drain(state) != 0	1	1
+collection.lm2	374	return_const	1	arena_thread	if: state_head_to_int\named(state roots\names) != 0 || state_head_to_int\associations(state roots\native) != 0 || state_head_to_int\reserves(state roots\reserves) != 0	1	0
+collection.lm2	385	return_const	1	arena_thread	if: Collection\arena_thread\state\grow(state) != 0	1	1
+collection.lm2	419	return_const	1	arena_thread	if: arena = 0 || arena\root = 0 || arena\ready = 0 || Ownership\arena\valid_chain(arena) = 0	1	0
+collection.lm2	538	return_const	1	arena_set_value	if: set\count = set\room && items() != 0	1	0
+collection.lm2	541	return_const	1	arena_set_value	if: slots() != 0	1	1
+collection.lm2	701	return_const	1	state_value_ref_byte_to_int	if: state_chunk\find(state, (cast: (@byte) item), sizeof(KernelLmx)) = 0	1	0
+collection.lm2	703	return_const	1	state_value_ref_byte_to_int	if: state_value_ref_to_int\push(state parent(item)) != 0	1	1
+collection.lm2	717	return_const	1	state_value_ref_byte_to_int	if: width = 0U || length(item) > (cast: (size_t) -1) / width	1	0
+collection.lm2	723	return_const	1	state_value_ref_byte_to_int	if: state_address_count\keep(state, (cast: (@byte) item\storage), extent) != 0	1	1
+collection.lm2	727	return_const	1	state_value_ref_byte_to_int	if: length(item) != 0U	1	1
+collection.lm2	734	return_const	1	state_value_ref_byte_to_int	if: state_value_ref_to_int\push(state values[index]) != 0	1	1
+collection.lm2	742	return_const	1	state_value_ref_byte_to_int	if: value = 0 || (cast: (uintptr_t) value) < sizeof(@)	1	0
+collection.lm2	754	return_const	1	state_value_ref_byte_to_int	if: ((cast: (uintptr_t) value) % sys.alignof(@)) != 0U	1	0
+collection.lm2	757	return_const	1	state_value_ref_byte_to_int	if: state_chunk\find(state prefix sizeof(@)) = 0	1	0
+collection.lm2	779	return_const	1	state_value_ref_byte_to_int	if: shallow() != 0	1	1
+collection.lm2	815	return_const	1	state_item_width	if: state_item_width\valid(state item width) = 0 || state_value_ref_byte_to_int\shallow(state, (cast: (@byte) item)) != 0	1	0
+deliver.lm2	252	return_const	1	arena_lexical_result	if: item = 0 || arena != Thread\item_to_ref_KernelArena\arena(item)	1	0
+door.lm2	313	return_const	1	input_line_count_to_int	if: Door\input_line_count_to_int\added(input line count) != 0	1	1
+exchange.lm2	597	return_const	1	wait_lost_ask	if: Exchange\ask_first\copied(ask (cast: (@ExchangeAsk) wait\lost)) != 0	1	1
+exchange.lm2	1424	return_const	1	arena_handler_word_to_int	if: declared != 0 && Printer\arena_name_word\equals(arena declared word) != 0	1	0
+exchange.lm2	1532	return_const	1	arena_ask_to_int	if: Ownership\destination_source_handed_count_to_int\attach(arena ask\donor @given 1U) != 0	1	1
+executor.lm2	291	return_const	1	item_to_int	if: (thread_fields\mail)@ != 0 && ThreadMail\arena_item\closable(arena thread) != 0	1	0
+executor.lm2	361	return_const	1	item_to_int	if: Executor\fields\releasable(fields) = 0	1	0
+executor.lm2	364	return_const	1	item_to_int	if: Executor\item_to_int\preflight(item) != 0	1	1
+executor.lm2	389	return_const	1	item_to_int	if: Settle\item\ready(thread) = 0 || Thread\item_to_int\lane_ended(thread) = 0	1	0
+executor.lm2	394	return_const	1	item_to_int	if: lane_slot != 0 && (lane_slot\lane)@ != 0 && RunningWork\item\thread_done((cast: (@KernelLmx) (lane_slot\lane)@)) = 0	1	0
+executor.lm2	397	return_const	1	item_to_int	if: ProcessDeadline\item\disarm((cast: (@KernelLmx) (fields\watchdog)@)) != 0	1	1
+executor.lm2	405	return_const	1	item_to_int	if: Executor\fields\releasable(fields) = 0	1	0
+executor.lm2	408	return_const	1	item_to_int	if: token != 0 && ExecutionRoots\arena_token\release(arena token) != 0	1	0
+executor.lm2	414	return_const	1	item_to_int	if: Settle\item\ready(thread) = 0	1	0
+executor.lm2	423	return_const	1	item_to_int	if: Thread\arena_item\close_context(parent_arena) != 0	1	1
+executor_mail.lm2	208	return_const	1	item_out_err_code	if: length(item) = 0U	1	0
+executor_mail.lm2	284	return_const	1	item_out_err_code	if: Platform\stream_text\write(err "lmx: R0 closed without an exit Message and with success = 0: R0 was stopped (an uncaught throw or a stop request)\n") < 0	1	0
+executor_mail.lm2	288	return_const	1	item_out_err_code	if: Platform\stream_text\write(err "lmx: R0 closed without an exit Message and with success = 0: its turn ended without setting success\n") < 0	1	0
+graph_put.lm2	105	return_const	1	put_number	if: GraphPut\put_object\enter(put put\objects[number]) != 0	1	1
+graph_put.lm2	254	return_const	1	put_object	if: owner = 0 || slot >= length(owner)	0	0
+graph_put.lm2	258	return_const	1	put_object	if: Graph\arena_owner_index_value\put(put\arena owner slot (cast: (@byte) object)) != 0	0	1
+graph_put.lm2	301	return_const	1	put_object_text	if: GraphPut\put_object\number(put object) != 0	1	1
+graph_put.lm2	303	return_const	1	put_object_text	if: put\apart = 0 && GraphPut\put_object\place(put object) != 0	1	0
+graph_put.lm2	305	return_const	1	put_object_text	if: GraphPut\put_object_text\name(put object text) != 0	1	1
+graph_put.lm2	640	return_const	1	put_target	if: GraphPut\put_object\place(put put\objects[target]) != 0	1	1
+graph_put.lm2	987	return_const	1	put_type_count_capacity_reserved_name	if: reserved != 0 && Arrays\arena_item_capacity_count\put(put\arena made capacity count) != 0	0	0
+graph_put.lm2	1079	return_const	1	arena_axes_size_t_size_t_int	if: axes = 0 || at >= length(axes)	1	0
+graph_tool.lm2	444	assign_expr	GraphTool\refusal\type	state_type	if: GraphTool\arena_lmx\held(state\arena (cast: (@KernelLmx) (fields\axes)@)) = -1	1	1
+graph_tool.lm2	459	assign_expr	GraphTool\refusal\type	state_type	if: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(state\arena own\family (own\bytes)@ (own\alignment)@ (cast: (@KernelLmx) (own\target)@) (cast: (@KernelLmx) (own\axes)@) 0 0 0) = 0	1	0
+graph_tool.lm2	817	return_const	1	state_size_t	if: GraphTool\state_size_t_size_t_size_t\element(state number i (cast: (@) items[i])) != 0	1	1
+graph_tool.lm2	956	return_const	1	state_index_count_size_t	if: GraphTool\state_apart\taken(state -2) != 0	1	1
+graph_tool.lm2	1001	return_const	1	state_command_width_size_t	if: GraphTool\state_apart\taken(state -2) != 0	1	1
+graph_tool.lm2	1045	return_const	1	state_size_t_int_pointed	if: GraphTool\state_apart\taken(state -2) != 0	1	1
+graph_tool.lm2	1058	return_const	1	state_size_t_int_pointed	if: GraphTool\state_text_name\written(state text state\named) != 0	1	1
+graph_tool.lm2	1069	return_const	1	state_size_t_int_pointed	if: GraphTool\state_text_name\written(state text state\named) != 0	1	1
+graph_tool.lm2	1087	return_const	1	state_size_t_int_pointed	if: GraphTool\state_text_name\written(state text state\named) != 0	1	1
+graph_tool.lm2	1273	return_const	1	state_text_index	if: GraphTool\state_text_name\written(state text state\named) != 0	1	1
+graph_tool.lm2	1296	return_const	1	state_size_t_int	if: GraphTool\state_under\place(state object above) != 0	1	1
+graph_tool.lm2	1301	return_const	1	state_size_t_int	if: GraphTool\state_text_index\head(state state\body index spelled) != 0	1	1
+graph_tool.lm2	1305	return_const	1	state_size_t_int	if: GraphTool\state_cell\numbered(state) != 0	1	1
+graph_tool.lm2	1315	return_const	1	state_size_t_int	if: GraphTool\state_under\place(state object above) != 0	1	1
+graph_tool.lm2	1317	return_const	1	state_size_t_int	if: GraphTool\state_text_index\head(state state\body index "kept") != 0	1	1
+graph_tool.lm2	1319	return_const	1	state_size_t_int	if: GraphTool\state_cell\numbered(state) != 0	1	1
+graph_tool.lm2	1328	return_const	1	state_size_t_int	if: GraphTool\state_apart\taken(state -3) != 0	1	1
+graph_tool.lm2	1344	return_const	1	state_size_t_int	if: element = 0 || Types\item\bytes(element) = 0U	0	0
+graph_tool.lm2	1368	return_const	1	state_size_t_int	if: GraphTool\state_under\place(state object above) != 0	1	1
+graph_tool.lm2	1372	return_const	1	state_size_t_int	if: GraphTool\state_apart\taken(state above) != 0	1	1
+graph_tool.lm2	1385	return_const	1	state_size_t_int	if: GraphTool\state_apart\taken(state above) != 0	1	1
+graph_tool.lm2	1397	return_const	1	state_size_t_int	if: GraphTool\state_text_name\written(state text state\named) != 0	1	1
+graph_tool.lm2	1407	return_const	1	state_size_t_int	if: GraphTool\state_size_t\elements(state number) != 0	1	1
+graph_tool.lm2	1430	return_const	1	state_size_t_int	if: GraphTool\state_apart\taken(state -2) != 0	1	1
+graph_tool.lm2	1440	return_const	1	state_size_t_int	if: GraphTool\state_text_name\written(state text state\named) != 0	1	1
+graph_tool.lm2	1447	return_const	1	state_size_t_int	if: GraphTool\state_command_width_size_t\scalar(state command width index) != 0	1	1
+graph_tool.lm2	1453	return_const	1	state_size_t_int	if: GraphTool\state_index_count_size_t\floating(state index width) != 0	1	1
+graph_tool.lm2	1458	return_const	1	state_size_t_int	if: GraphTool\state_size_t_int_pointed\held(state index (cast: (@@) at)@) != 0	1	1
+graph_tool.lm2	1775	return_const	1	state_root	if: GraphTool\state_number\named(state 0U) != 0	1	1
+graph_tool.lm2	2016	return_const	1	state_out	if: GraphTool\state_held\held(state i out) != 0	1	1
+graph_tool.lm2	2078	return_const	1	state_held	if: GraphTool\state_type_text\expression(state fields\family text) != 0	1	1
+graph_tool.lm2	2086	return_const	1	state_held	if: GraphTool\state_type_text\expression(state (cast: (@KernelLmx) (fields\target)@) text) != 0	1	1
+graph_tool.lm2	2282	return_const	1	arena_pairs_object_object	if: Types\arena_type_to_int\scalar(pairs\arena element) != 0	0	1
+graph_transfer.lm2	55	return_const	2	arena_address_object_offset_to_int	if: Retention\owner_value\read(owner address) != 0	0	1
+graph_transfer.lm2	69	return_const	1	sets_value	if: Retention\records_value\contains((cast: (@KernelLmx) rows[index]) value) != 0	1	1
+graph_transfer.lm2	313	return_const	1	context_value	if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch, pairs, index + 1U) != 0	1	0
+graph_transfer.lm2	553	return_const	1	context_structure	if: GraphTransfer\context_copied_body\carry(context copied body) != 0	0	1
+graph_transfer.lm2	559	return_const	1	context_structure	if: GraphTransfer\context_value\copy(context (cast: (@byte) above) 0) = 0	1	0
+graph_transfer.lm2	612	return_const	1	context_cell	if: carried = 0 || Names\arena_slot_record\bind((cast: (@KernelArena) (fields\destination)@) into carried) != 0	0	0
+graph_transfer.lm2	655	return_const	1	env	if: GraphTransfer\context_structure\linked(context (cast: (@KernelLmx) (chained\source)@) (cast: (@KernelLmx) (chained\value)@)) != 0	1	1
+graph_transfer.lm2	669	return_const	1	env	if: context_source_destination\repair(context, (cast: (@@) (pair\source)@), (cast: (@@) (pair\value)@)) != 0	1	1
+graph_transfer.lm2	687	return_const	1	env	if: context_source_destination\repair(context @from[at] @into[at]) != 0	1	1
+interpreter.lm2	2354	return_const	1	state_type_to_int	if: pointered() != 0	1	1
+interpreter.lm2	2541	return_const	1	state_type_type_to_int	if: Interpreter\state_type_to_int\slots(state place) != 0 && (Interpreter\state_type_to_int\header(state given) != 0 || Interpreter\state_type_to_ref_lmx_record\described(state given) != 0)	1	0
+interpreter.lm2	2568	return_const	1	state_type_type_to_int	if: (Interpreter\state_type_to_int\header(state place) != 0 && Interpreter\state_type_to_ref_lmx_record\described(state given) != 0) || (Interpreter\state_type_to_int\header(state given) != 0 && Interpreter\state_type_to_ref_lmx_record\described(state place) != 0)	1	0
+interpreter.lm2	4220	return_const	1	state_slot_to_int	if: sign != 0 && (Printer\arena_name_word\equals(arena sign "throw") != 0 || Printer\arena_name_word\equals(arena sign "return") != 0 || Printer\arena_name_word\equals(arena sign "break") != 0 || Printer\arena_name_word\equals(arena sign "continue") != 0 || Printer\arena_name_word\equals(arena sign "for") != 0 || Printer\arena_name_word\equals(arena sign "each") != 0)	1	0
+interpreter.lm2	4225	return_const	1	state_slot_to_int	if: Printer\arena_name_word\equals(arena sign "var++") != 0 || Printer\arena_name_word\equals(arena sign "++var") != 0 || Printer\arena_name_word\equals(arena sign "var--") != 0 || Printer\arena_name_word\equals(arena sign "--var") != 0	1	0
+interpreter.lm2	4233	return_const	1	state_slot_to_int	if: length(items) > 1U && Interpreter\state_slot_to_int\literal_list(state slot) = 0	1	0
+interpreter.lm2	4237	return_const	1	state_slot_to_int	if: Interpreter\state_slot_to_int\code_like(state (cast: (@@) items\storage) + at) != 0	1	1
+interpreter.lm2	4244	return_const	1	state_slot_to_int	if: Interpreter\state_slot_to_int\calling(state slot) != 0	1	1
+interpreter.lm2	8487	return_const	1	state_slot_name_seen_to_int	if: Interpreter\state_to_size_t\spent(state) != 0	1	1
+interpreter.lm2	8795	return_const	1	state_group_label_marker_to_int	if: Interpreter\state_group_label_marker_to_int\called_in(state (cast: (@KernelLmx) cell@) label) != 0	1	1
+interpreter.lm2	9501	return_const	1	state_group_method_code_head_to_int	if: Interpreter\head_label_slot_open_kind_to_int\listed(head label record open given_kind) != 0	1	1
+interpreter.lm2	9506	return_const	1	state_group_method_code_head_to_int	if: Interpreter\state_group_method_code_head_to_int\gathered(state group method (cast: (@KernelLmx) cells[at]) head) != 0	1	1
+interpreter.lm2	9525	return_const	1	arena_code_name_to_int	if: Interpreter\arena_holder_name_to_ref_ref\contexted(arena (cast: (@KernelLmx) cells[at]) name) != 0	1	1
+interpreter_numbers.lm2	440	return_const	1	arena_node_to_int	if: label != 0 && (Printer\arena_name_word\equals(arena label "**") != 0 || Printer\arena_name_word\equals(arena label "**=") != 0)	1	0
+interpreter_numbers.lm2	445	return_const	1	arena_node_to_int	if: inner\parent = node && raises(arena inner) != 0	1	0
+interpreter_numbers.lm2	484	return_const	1	state_root_to_int	if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\decimal" (cast: (@@) @pairs[0]) 26U) != 0	1	1
+interpreter_numbers.lm2	488	return_const	1	state_root_to_int	if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\power\\case" (cast: (@@) @raised[0]) 2U) != 0	1	1
+interpreter_numbers.lm2	492	return_const	1	state_root_to_int	if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\bigint" (cast: (@@) @wholes[0]) 28U) != 0	1	1
+interpreter_numbers.lm2	496	return_const	1	state_root_to_int	if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\real" (cast: (@@) @reals[0]) 24U) != 0	1	1
+interpreter_numbers.lm2	500	return_const	1	state_root_to_int	if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\power\\case" (cast: (@@) @branches[0]) 6U) != 0	1	1
+interpreter_numbers.lm2	503	return_const	1	state_root_to_int	if: InterpreterNumbers\state_root_module_pairs_count_to_int\kept(state root "number\\power" (cast: (@@) @exponents[0]) 6U) != 0	1	1
+interpreter_numbers.lm2	531	return_const	1	state_root_module_pairs_count_to_int	if: Walk\state_to_int\reached(state) != 0	0	1
+l1_cname.lm2	50	return_const	1	bytes	if: grow\ensure(size) != 0	1	1
+l1_cname.lm2	99	return_const	1	hex16	if: bytes\add(digits + (cast: (size_t) nibble) 1U) != 0	1	1
+l1_cname.lm2	116	return_const	1	readable	if: bytes\add(path + k 1U) != 0	1	1
+l1_cname.lm2	119	return_const	1	readable	if: bytes\add("_" 1U) != 0	1	1
+l1_emit_decl.lm2	135	return_const	1	bytes	if: grow\ensure(size) != 0	1	1
+l1_emit_decl.lm2	153	return_const	1	name_bytes	if: bytes\add(piece piece_size) != 0	1	1
+l1_emit_decl.lm2	260	return_const	1	modifier	if: L1Graph\head_equals\same(arena head "const") != 0	1	1
+l1_emit_decl.lm2	262	return_const	2	modifier	if: L1Graph\head_equals\same(arena head "immutable") != 0	1	1
+l1_emit_decl.lm2	413	return_const	1	params	if: any != 0 && text_put\add(", ") != 0	1	0
+l1_emit_decl.lm2	573	return_const	1	decimal_put	if: bytes\add(digits + (cast: (size_t) ((value / scale) % 10ULL)) 1U) != 0	1	1
+l1_emit_decl.lm2	698	return_const	1	code_child	if: modifier\kind(arena child) = 0 && L1Graph\declaration_cell\is(arena child) = 0 && Scan\character\is_word_start_byte(((cast: (@char) child_name\storage))@) != 0	1	0
+l1_emit_expr.lm2	157	return_const	1	bytes	if: grow\ensure(size) != 0	1	1
+l1_emit_expr.lm2	175	return_const	1	name_bytes	if: bytes\add(piece piece_size) != 0	1	1
+l1_emit_expr.lm2	264	return_const	1	push_operation	if: push\body(6 list 0) != 0	1	1
+l1_emit_expr.lm2	295	return_const	1	operation_write	if: operand_begin\check(name) != 0	1	1
+l1_emit_expr.lm2	326	return_const	1	place_sign	if: length(sign) = 4U && L1Text\words\equals\text((cast: (@char) sign\storage) 4U "var@") != 0	1	0
+l1_emit_expr.lm2	328	return_const	1	place_sign	if: length(sign) = 5U && L1Text\words\equals\text((cast: (@char) sign\storage) 5U "var[]") != 0	1	0
+l1_emit_expr.lm2	386	return_const	1	ident_operand	if: operand_begin\check(0) != 0	1	1
+l1_emit_expr.lm2	396	return_const	1	ident_operand	if: tls_place\write(word_text word_size) != 0	1	1
+l1_emit_expr.lm2	401	return_const	1	ident_operand	if: word\add("(*lm_rc_") != 0 || bytes\add(chars n) != 0 || word\add(")") != 0	1	0
+l1_emit_expr.lm2	496	return_const	1	quoted_literal	if: operand_begin\check(0) != 0	1	1
+l1_emit_expr.lm2	498	return_const	1	quoted_literal	if: quoted_text\write(value character) != 0	1	1
+l1_emit_expr.lm2	577	return_const	1	literal_number	if: operand_begin\check(0) != 0	1	1
+l1_emit_expr.lm2	584	return_const	1	literal_number	if: digits\write(value) != 0	1	1
+l1_emit_expr.lm2	713	return_const	1	floating_number	if: marked = 0 && word\add(".0") != 0	1	0
+l1_emit_expr.lm2	784	return_const	1	digits	if: word\add("((void *)") != 0 || grow\ensure(shown) != 0	1	0
+l1_emit_expr.lm2	853	return_const	1	digits	if: word\add("(-") != 0	1	1
+l1_emit_expr.lm2	856	return_const	1	digits	if: word\add("-") != 0	1	1
+l1_emit_expr.lm2	875	return_const	1	digits	if: grow\ensure(prefix + digits_count) != 0	1	1
+l1_emit_expr.lm2	897	return_const	1	digits	if: word\add(" - 1)") != 0	1	1
+l1_emit_expr.lm2	978	return_const	1	atom	if: word\add("[0]") != 0	1	1
+l1_emit_expr.lm2	1002	return_const	1	atom	if: word\add("[0]") != 0	1	1
+l1_emit_expr.lm2	1008	return_const	1	atom	if: operand_begin\check(name) != 0	1	1
+l1_emit_expr.lm2	1149	return_const	1	one	if: operand_begin\check(name) != 0	1	1
+l1_emit_expr.lm2	1186	return_const	1	one	if: operand_begin\check(name) != 0	1	1
+l1_emit_expr.lm2	1213	return_const	1	one	if: word\add("(*lm_rc_") != 0 || bytes\add(chars + base_start base_count) != 0 || word\add(")") != 0	1	0
+l1_emit_expr.lm2	1274	return_const	1	one	if: operand_begin\check(name) != 0	1	1
+l1_emit_expr.lm2	1303	return_const	1	one	if: push\body(5 value 0) != 0	1	1
+l1_emit_expr.lm2	1321	return_const	1	one	if: operand_begin\check(name) != 0	1	1
+l1_emit_expr.lm2	1328	return_const	1	one	if: operand_begin\check(name) != 0	1	1
+l1_emit_expr.lm2	1339	return_const	1	one	if: operand_begin\check(name) != 0	1	1
+l1_emit_expr.lm2	1342	return_const	1	one	if: call_name\write(chars n name) != 0	1	1
+l1_emit_expr.lm2	1369	return_const	1	type_text	if: word\add("void") != 0	1	1
+l1_emit_expr.lm2	1375	return_const	1	type_text	if: L1Text\struct_tag\is(text count) != 0 && word\add("struct ") != 0	1	0
+l1_emit_expr.lm2	1377	return_const	1	type_text	if: bytes\add(text count) != 0	1	1
+l1_emit_expr.lm2	1382	return_const	1	type_text	if: word\add(spelled) != 0	1	1
+l1_emit_expr.lm2	1387	return_const	1	type_text	if: word\add(type_prefix) != 0 || bytes\add(text count) != 0	1	0
+l1_emit_expr.lm2	1390	return_const	1	type_text	if: stars > 0U && word\add(" ") != 0	1	0
+l1_emit_expr.lm2	1393	return_const	1	type_text	if: word\add("*") != 0	1	1
+l1_emit_expr.lm2	1502	return_const	1	type_argument	if: argument != 0 && length(argument) > 0U && (cast: (int) ((cast: (@byte) argument\storage)[0])) = 64	1	0
+l1_emit_expr.lm2	1527	return_const	1	sys_write	if: type_argument\is(child_slot) = 0	1	0
+l1_emit_expr.lm2	1529	return_const	1	sys_write	if: operand_begin\check(0) != 0	1	1
+l1_emit_expr.lm2	1531	return_const	1	sys_write	if: word\add("offsetof(struct { char c; ") != 0 || type_cells\write(child_slot) != 0 || word\add(" v; }, v)") != 0	1	0
+l1_emit_expr.lm2	1535	return_const	1	sys_write	if: named_cell\is(list call "callback") != 0	0	1
+l1_emit_expr.lm2	1540	return_const	1	sys_write	if: type_argument\is(child_slot) = 0	1	0
+l1_emit_expr.lm2	1542	return_const	1	sys_write	if: operand_begin\check(0) != 0	1	1
+l1_emit_expr.lm2	1544	return_const	1	sys_write	if: word\add("(") != 0 || type_cells\write(child_slot) != 0 || word\add("){0}") != 0	1	0
+l1_emit_expr.lm2	1564	return_const	1	sizeof_form	if: length(child_name) > 2U && ((cast: (@char) child_name\storage))[0] = 'c' && ((cast: (@char) child_name\storage))[1] = '.' && L1Text\struct_tag\is((cast: (@char) child_name\storage) + 2U length(child_name) - 2U) != 0	1	0
+l1_emit_expr.lm2	1569	return_const	1	sizeof_form	if: operand_begin\check(0) != 0	1	1
+l1_emit_expr.lm2	1571	return_const	1	sizeof_form	if: word\add("sizeof(") != 0	1	1
+l1_emit_expr.lm2	1574	return_const	1	sizeof_form	if: type_cells\write(child_slot) != 0	1	1
+l1_emit_expr.lm2	1576	return_const	1	sizeof_form	if: word\add(")") != 0	1	1
+l1_emit_expr.lm2	1598	assign_const	1	frame_run	if: sys_write\write(job\list start form_at) != 0	1	1
+l1_emit_fn.lm2	149	return_const	1	bytes	if: grow\ensure(size) != 0	1	1
+l1_emit_fn.lm2	359	return_const	1	pushing	if: L1EmitFn\pushing\children(unit (cast: (@KernelLmx) member@)) != 0	1	1
+l1_emit_fn.lm2	363	return_const	1	pushing	if: stacked\push(unit := unit, value := value) != 0	1	1
+l1_emit_fn.lm2	381	return_const	1	return_child	if: child_name != 0 && L1Graph\head_equals\same(arena child_name "return") != 0	1	0
+l1_emit_fn.lm2	392	return_const	1	holds_method	if: return_child\check(arena cell) != 0	1	1
+l1_emit_fn.lm2	401	return_const	1	holds_method	if: return_child\check(arena child) != 0	1	1
+l1_emit_header.lm2	86	return_const	1	add	if: grow\ensure(size) != 0	1	1
+l1_emit_header.lm2	106	return_const	1	put	if: grow\ensure(1U) != 0	1	1
+l1_emit_header.lm2	130	return_const	1	escaped	if: put\run(source[at]) != 0	1	1
+l1_emit_header.lm2	134	return_const	1	escaped	if: say\run("_5F") != 0	1	1
+l1_emit_header.lm2	137	return_const	1	escaped	if: put\run('_') != 0 || put\run(hexdigit\run(value / 16)) != 0 || put\run(hexdigit\run(value % 16)) != 0	1	0
+l1_emit_header.lm2	236	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	238	return_const	1	parts	if: say\run("/* generated by l1trans from ") != 0 || say\run(source) != 0 || say\run(" */\n\n") != 0	1	0
+l1_emit_header.lm2	241	return_const	1	parts	if: say\run("/* generated by l1trans from ") != 0 || say\run(source) != 0 || say\run(" */\n#ifndef LM_H_") != 0 || escaped\run() != 0 || say\run("\n#define LM_H_") != 0 || escaped\run() != 0 || say\run("\n\n") != 0	1	0
+l1_emit_header.lm2	253	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	255	return_const	1	parts	if: text = 0 || say\run(text) != 0	1	0
+l1_emit_header.lm2	261	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	265	return_const	1	parts	if: pass = 1 && written != 0 && say\run("#else\n") != 0	1	0
+l1_emit_header.lm2	278	return_const	1	parts	if: condition = 0 || say\run(word) != 0 || say\run(condition) != 0 || say\run("\n") != 0	1	0
+l1_emit_header.lm2	286	return_const	1	parts	if: line_text = 0 || say\run(line_text) != 0	1	0
+l1_emit_header.lm2	293	return_const	1	parts	if: written != 0 && say\run("#endif\n") != 0	1	0
+l1_emit_header.lm2	306	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	308	return_const	1	parts	if: text = 0 || say\run(text) != 0	1	0
+l1_emit_header.lm2	321	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	323	return_const	1	parts	if: text = 0 || say\run(text) != 0	1	0
+l1_emit_header.lm2	336	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	338	return_const	1	parts	if: text = 0 || say\run(text) != 0	1	0
+l1_emit_header.lm2	370	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	372	return_const	1	parts	if: text = 0 || say\run(text) != 0	1	0
+l1_emit_header.lm2	379	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	381	return_const	1	parts	if: fn_text = 0 || say\run(fn_text) != 0	1	0
+l1_emit_header.lm2	415	return_const	1	parts	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_emit_header.lm2	417	return_const	1	parts	if: text = 0 || say\run(text) != 0	1	0
+l1_emit_stmt.lm2	137	return_const	1	bytes	if: grow\ensure(size) != 0	1	1
+l1_emit_stmt.lm2	155	return_const	1	name_bytes	if: bytes\add(piece piece_size) != 0	1	1
+l1_emit_stmt.lm2	438	return_const	1	nameless_target	if: L1Graph\cell_name\lookup(arena part) = 0	1	0
+l1_emit_stmt.lm2	478	return_const	1	local_at	if: L1Graph\slots\count(value) = 0U	0	0
+l1_emit_stmt.lm2	570	assign_const	1	call_statement	if: local_at\write(source := source, index := invoked) != 0	1	1
+l1_emit_stmt.lm2	760	assign_const	1	statement_at	if: L1Graph\cell_name\lookup(arena value_cell) = 0 && empty_operand\test(arena := arena, cell := value_cell) != 0	0	0
+l1_emit_stmt.lm2	830	assign_const	1	statement_at	if: local_at\write(source := source, index := at) != 0	1	1
+l1_emit_stmt.lm2	836	assign_const	1	statement_at	if: local_at\write(source := source, index := at) != 0	1	1
+l1_emit_stmt.lm2	991	assign_const	1	block_text	if: push_frame\body(source := list, at := first, count := root_count, closes := 0) != 0	1	1
+l1_emit_stmt.lm2	999	assign_const	1	block_text	if: else_open\run(top := top) != 0	1	1
+l1_emit_stmt.lm2	1020	assign_const	1	block_text	if: push_frame\body(source := group, at := 0U, count := L1Graph\slots\count(group), closes := 0) != 0	1	1
+l1_emit_stmt.lm2	1026	assign_const	1	block_text	if: block_open\run(source := frame\list, at := block_index) != 0	1	1
+l1_emit_stmt.lm2	1031	assign_const	1	block_text	if: name != 0 && name_is\check(name "else") != 0	0	0
+l1_graph.lm2	542	return_const	1	control_visible	if: declared != 0 && control_same\test(a := declared, b := name) != 0	1	0
+l1_graph.lm2	573	return_const	1	control_visible	if: control_same\test(a := L1Graph\cell_name\lookup(arena mcell), b := name) != 0	1	1
+l1_headers.lm2	151	return_const	1	frame	if: L1Headers\cells\nth(arena body 2U) = 0 || L1Headers\cells\nth(arena body 3U) != 0	1	0
+l1_headers.lm2	332	return_const	1	emitted	if: name != 0 && L1Headers\emitted\add\run(arena state name) != 0	1	0
+l1_platform.lm2	36	return_const	1	os	if: (cast: (int) c.MoveFileExA(tmp out_path 1U)) = 0	1	0
+l1_platform.lm2	62	return_const	1	os	if: c.rename(tmp out_path) != 0	1	0
+l1_receivers.lm2	89	return_const	1	add	if: grow\ensure(size) != 0	1	1
+l1_receivers.lm2	149	return_const	1	line	if: say\run("#include ") != 0 || add\run(text size) != 0 || say\run("\n") != 0	1	0
+l1_receivers.lm2	188	return_const	1	scalar_check	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_receivers.lm2	190	return_const	1	scalar_check	if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_size[(sizeof(") != 0 || add\run(name size) != 0 || say\run(") == sizeof(") != 0 || say\run(spelled) != 0 || say\run(")) ? 1 : -1];\n") != 0	1	0
+l1_receivers.lm2	193	return_const	1	scalar_check	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_receivers.lm2	195	return_const	1	scalar_check	if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_sign[((") != 0 || add\run(name size) != 0 || say\run(")-1 < (") != 0 || add\run(name size) != 0 || say\run(")0) ? 1 : -1];\n") != 0	1	0
+l1_receivers.lm2	198	return_const	1	scalar_check	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_receivers.lm2	200	return_const	1	scalar_check	if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_sign[((") != 0 || add\run(name size) != 0 || say\run(")-1 > (") != 0 || add\run(name size) != 0 || say\run(")0) ? 1 : -1];\n") != 0	1	0
+l1_receivers.lm2	202	return_const	1	scalar_check	if: say\run("\n") != 0	1	1
+l1_receivers.lm2	243	assign_const	1	tls_unit_text	if: say\run(Splice\kind_to_ref_char\textual()) != 0	1	1
+l1_receivers.lm2	245	assign_const	1	tls_unit_text	if: say\run("typedef struct LmThreadState {\n") != 0 || tls_fields\write(registry) != 0 || say\run("} LmThreadState;\n") != 0	1	0
+l1_receivers.lm2	247	assign_const	1	tls_unit_text	if: failed_tls = 0 && say\run(Splice\kind_to_ref_char\textual()) != 0	1	0
+l1_receivers.lm2	249	assign_const	1	tls_unit_text	if: failed_tls = 0 && (say\run("#if ") != 0 || say\run(Target\name_count\condition("win" 3U)) != 0 || say\run("\n") != 0 || say\run("static DWORD lm_tls_key;\n#else\nstatic pthread_key_t lm_tls_key;\n#endif\n") != 0)	1	0
+l1_receivers.lm2	251	assign_const	1	tls_unit_text	if: failed_tls = 0 && say\run(Splice\kind_to_ref_char\textual()) != 0	1	0
+l1_receivers.lm2	256	assign_const	1	tls_unit_text	if: failed_tls = 0 && say\run(Splice\kind_to_ref_char\textual()) != 0	1	0
+l1_receivers.lm2	258	assign_const	1	tls_unit_text	if: failed_tls = 0 && (say\run("#if ") != 0 || say\run(Target\name_count\condition("win" 3U)) != 0 || say\run("\n") != 0 || say\run("static char ** lm_env_vector;\n#endif\n") != 0)	1	0
+l1_state.lm2	30	return_const	1	types	if: L1State\types\system\name(arena text count) != 0	1	1
+l1_state.lm2	91	return_const	1	types	if: L1Graph\pointer_depth\leading(arena head) != 0U || L1Graph\head_equals\same(arena head "const") != 0	1	0
+l1_state.lm2	256	return_const	1	methods	if: L1State\methods\find\get(arena state path count) != 0	1	1
+l1_text.lm2	397	return_const	1	sink	if: grow\ensure(size) != 0	1	1
+l1_text.lm2	409	return_const	1	sink	if: grow\ensure(1U) != 0	1	1
+l1_text.lm2	428	return_const	1	sink	if: L1Text\words\reserved\name(name size) != 0 && L1Text\ctype\of(name size) != 0	1	0
+l1_text.lm2	443	return_const	1	sink	if: bytes\add(piece piece_size) != 0	1	1
+l1_text.lm2	466	return_const	1	sink	if: text\add("\\\"") != 0	1	1
+l1_text.lm2	470	return_const	1	sink	if: text\add("\\?") != 0	1	1
+l1_text.lm2	474	return_const	1	sink	if: text\add("\\\\") != 0	1	1
+l1_text.lm2	478	return_const	1	sink	if: text\add("\\n") != 0	1	1
+l1_text.lm2	482	return_const	1	sink	if: text\add("\\r") != 0	1	1
+l1_text.lm2	486	return_const	1	sink	if: char_add\add('\\') != 0 || char_add\add((cast: (char) (48U + b / 64U))) != 0 || char_add\add((cast: (char) (48U + (b / 8U) % 8U))) != 0 || char_add\add((cast: (char) (48U + b % 8U))) != 0	1	0
+l1_text.lm2	489	return_const	1	sink	if: char_add\add(value[i]) != 0	1	1
+names.lm2	137	return_const	1	arena_names_reserve	if: Names\arena_index_size_to_int\widened(arena made size) != 0	0	1
+names.lm2	562	return_const	1	arena_index_size_to_int	if: held != 0 && Names\name_index_row\put_address(arena index held) != 0	1	0
+names.lm2	737	return_const	1	arena_name_index	if: held != 0 && Names\name_index_spelling\put(index held) != 0	1	0
+native_rows.lm2	44	return_const	1	arena_base_bytes_count_from_to_found_met	if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under rest count - past 0U length(under) found met) != 0	1	1
+native_rows.lm2	49	return_const	1	arena_base_bytes_count_from_to_found_met	if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena inside bytes count 0U length(inside) found met) != 0	1	1
+native_rows.lm2	73	return_const	1	arena_base_bytes_count_from_to_found_met	if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena under bytes + past count - past 0U length(under) found met) != 0	1	1
+native_rows.lm2	75	return_const	1	arena_base_bytes_count_from_to_found_met	if: NativeRows\arena_base_bytes_count_from_to_found_met\joined(arena under bytes + past count - past 0U length(under) found met) != 0	1	1
+native_rows.lm2	408	return_const	1	arena_method_number	if: Names\arena_slot_record\rename(arena cells number_name) != 0	1	1
+native_rows.lm2	438	return_const	1	arena_root_bytes_count_number	if: NativeRows\arena_base_bytes_count_from_to_found_met\reached(arena root rest count - lead from to @method @met) != 0	1	1
+operations.lm2	219	return_const	2	arena_name_kind_left_right_answer_to_int	if: Walk\lmx_text_to_int\among(name "** **=") != 0	0	1
+operations.lm2	285	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_type_to_int\number(arena left) = 0 && Types\arena_type_to_int\decimal_cell(arena left) = 0	0	0
+operations.lm2	290	return_const	2	arena_name_kind_use_left_right_answer_to_int	if: Types\arena_type_to_int\decimal_cell(arena left) != 0	0	1
+operations.lm2	314	return_const	2	arena_name_kind_use_left_right_answer_to_int	if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "**=") != 0	0	0
+operations.lm2	320	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Types\arena_type_to_int\decimal_cell(arena left) = 0	0	0
+operations.lm2	327	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0	0	0
+operations.lm2	347	return_const	2	arena_name_kind_use_left_right_answer_to_int	if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)	0	0
+operations.lm2	355	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_left_right_to_int\scalars(arena left right) = 0	0	0
+operations.lm2	362	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_left_right_to_int\comparable(arena left right) = 0	0	0
+operations.lm2	369	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0	0	0
+operations.lm2	379	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0	0	0
+operations.lm2	404	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_type_to_int\number(arena left) = 0 || Walk\arena_type_to_int\number(arena right) = 0	0	0
+operations.lm2	422	return_const	2	arena_name_kind_use_left_right_answer_to_int	if: kind != Operations\kinds\address && Types\arena_type_to_int\bigint_cell(arena left) != 0	0	0
+operations.lm2	435	return_const	2	arena_name_kind_use_left_right_answer_to_int	if: kind != Operations\kinds\address && Types\arena_type_to_int\decimal_cell(arena left) != 0	0	0
+operations.lm2	439	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0	0	0
+operations.lm2	450	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0	0	0
+operations.lm2	457	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: Walk\arena_type_to_int\integral(arena left) = 0	0	0
+operations.lm2	460	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: kind != Operations\kinds\bitwise && Walk\arena_type_to_int\number(arena left) = 0	0	0
+operations.lm2	476	return_const	2	arena_name_kind_use_left_right_answer_to_int	if: Types\arena_type_to_int\decimal_cell(arena left) != 0	0	1
+operations.lm2	479	return_const	1	arena_name_kind_use_left_right_answer_to_int	if: left != 0 && Walk\arena_type_to_int\number(arena left) = 0 && Walk\arena_type_to_int\pointer(arena left) = 0	0	0
+operations.lm2	500	return_const	2	arena_name_kind_use_left_right_answer_to_int	if: Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0	0	0
+operations.lm2	577	return_const	1	list_to_int	if: Operations\list_node_to_int\usage(list outer) = 4 && Operations\list_node_index_to_int\empty(list outer 2U) != 0	1	0
+ownership.lm2	231	return_const	1	destination_source_scratch_plan_handed_count_to_int	if: Ownership\destination_source_scratch_plan_value_to_int\record(destination source scratch plan value) != 0	1	1
+ownership.lm2	240	return_const	1	destination_source_scratch_plan_handed_count_to_int	if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (cast: (@@) fields\key)) != 0	1	1
+ownership.lm2	248	return_const	1	destination_source_scratch_plan_handed_count_to_int	if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (cast: (@@) reserve\key)) != 0	1	1
+ownership.lm2	280	return_const	1	destination_source_scratch_plan_value_to_int	if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan prefix) != 0	1	1
+ownership.lm2	300	return_const	1	destination_source_scratch_plan_value_to_int	if: Ownership\destination_source_scratch_plan_slot_to_int\word(destination source scratch plan (slots + index)) != 0	1	1
+parser_service.lm2	53	return_const	1	arena_thread	if: Calls\arena_graph_body\put(own graph @(ParserService\arena_lexical_result\serve)) != 0 || Thread\arena_parent_child\add(arena thread service) != Thread\status\ok	0	0
+platform.lm2	497	return_const	1	tls_release	if: Platform\tls_ref_to_int\write(0) != 0	1	1
+platform.lm2	582	return_const	1	os	if: c._setmode(c._fileno(c.stdout) c._O_BINARY) = -1	1	0
+platform.lm2	771	return_const	1	os	if: c._strnicmp(name "NUL" 3U) = 0 || c._strnicmp(name "CON" 3U) = 0 || c._strnicmp(name "PRN" 3U) = 0 || c._strnicmp(name "AUX" 3U) = 0	1	0
+platform.lm2	773	return_const	1	os	if: length = 4U && (c._strnicmp(name "COM" 3U) = 0 || c._strnicmp(name "LPT" 3U) = 0) && name[3] >= '1' && name[3] <= '9'	1	0
+platform.lm2	775	return_const	1	os	if: length = 6U && c._strnicmp(name "CLOCK$" 6U) = 0	1	0
+platform.lm2	1055	return_const	1	os	if: c.pthread_mutex_lock(lock) != 0	1	0
+platform.lm2	1209	return_const	1	os	if: c.pthread_key_create(@c.lm_tls_key c.NULL) != 0	1	0
+platform.lm2	1328	return_const	1	os	if: c.S_ISREG(info\st_mode) != 0	1	0
+platform.lm2	1330	return_const	2	os	if: c.S_ISDIR(info\st_mode) != 0	1	0
+printer.lm2	990	return_const	1	arena_place	if: word != 0 && Printer\arena_place_square\square(arena last) != 0	1	0
+process_deadline.lm2	52	return_const	1	item	if: item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)	1	0
+process_deadline.lm2	82	return_const	1	payload	if: item = 0 || item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)	1	0
+reader.lm2	159	return_const	1	expression_absent_operand	if: Reader\expression_absent_operand\walk(arena signs signs_count child) != 0	1	1
+reader.lm2	192	return_const	1	state_to_int	if: line() != 0	1	1
+reader.lm2	217	return_const	1	state_to_int	if: Reader\state_run_limit_level_first_fenced_to_int\place(state began state\at 0U 0U 0) != 0	1	1
+reader.lm2	562	return_const	1	state_run_first_to_int	if: Reader\state_run_level_first_to_int\stand(state run level first) != 0	1	1
+reader.lm2	585	return_const	1	state_run_level_first_to_int	if: Reader\state_run_limit_level_first_fenced_to_int\place(state run state\at level first 0) != 0	1	1
+reader.lm2	587	return_const	1	state_run_level_first_to_int	if: Reader\state_level_first_to_int\enter(state level first) != 0	1	1
+reader.lm2	776	return_const	1	state_list_part_to_int	if: Builder\arena_structure\settle(arena block) != 0	0	1
+reader.lm2	982	return_const	1	state_end_to_int	if: Reader\state_list_to_int\close(state state\open) != 0	1	1
+reader.lm2	986	return_const	1	state_end_to_int	if: Reader\state_expression_end_to_int\expression_done(state state\open state\at) != 0	1	1
+reader.lm2	995	return_const	1	state_end_to_int	if: Reader\state_list_event_to_int\note(state state\open ended * 4U + 2U) != 0	1	1
+reader.lm2	1246	return_const	1	state_run_limit_level_first_fenced_to_int	if: Reader\state_list_to_int\close(state state\open) != 0	1	1
+reader.lm2	1250	return_const	1	state_run_limit_level_first_fenced_to_int	if: Reader\state_level_first_to_int\lower(state level first) != 0	1	1
+reader.lm2	1254	return_const	1	state_run_limit_level_first_fenced_to_int	if: Reader\state_level_first_to_int\reach(state level first) != 0	1	1
+reader.lm2	1257	return_const	1	state_run_limit_level_first_fenced_to_int	if: Reader\state_level_first_to_int\enter(state level first) != 0	1	1
+reader.lm2	1303	return_const	1	state_level_first_to_int	if: Reader\state_list_to_int\close(state state\open) != 0	1	1
+reader.lm2	1308	return_const	1	state_level_first_to_int	if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\anon 0 top\level) = 0	1	0
+reader.lm2	1314	return_const	1	state_level_first_to_int	if: Reader\state_list_to_int\close(state state\open) != 0	1	1
+reader.lm2	1319	return_const	1	state_level_first_to_int	if: reach() != 0	1	1
+reader.lm2	1338	return_const	1	state_level_first_to_int	if: Reader\state_list_to_int\close(state state\open) != 0	1	1
+reader.lm2	1341	return_const	1	state_level_first_to_int	if: lower() != 0	1	1
+reader.lm2	1347	return_const	1	state_level_first_to_int	if: reach() != 0	1	1
+reader.lm2	1353	return_const	1	state_level_first_to_int	if: Reader\state_expression_end_to_int\expression_done(state top first) != 0	1	1
+reader.lm2	1370	return_const	1	state_level_first_to_int	if: Reader\state_stop_to_int\elements(state lend) != 0	1	1
+reader.lm2	1494	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_run_level_first_to_int\stand(state run target - 1U first) != 0	1	1
+reader.lm2	1497	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_stop_to_int\elements(state stop) != 0	1	1
+reader.lm2	1518	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_stop_to_int\elements(state dot_from) != 0	1	1
+reader.lm2	1550	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_run_limit_level_first_fenced_to_int\place(state run state\at (cast: (size_t) level) first placing) != 0	1	1
+reader.lm2	1552	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_level_indent_to_int\settle(state (cast: (size_t) level) indent) != 0	1	1
+reader.lm2	1555	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_level_first_to_int\marker(state (cast: (size_t) level) first) != 0	1	1
+reader.lm2	1561	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_level_first_to_int\lower(state (cast: (size_t) level) first) != 0	1	1
+reader.lm2	1564	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_stop_to_int\leading(state stop) != 0	1	1
+reader.lm2	1570	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_level_first_to_int\enter(state (cast: (size_t) level) first) != 0	1	1
+reader.lm2	1573	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_level_first_to_int\enter(state (cast: (size_t) level) first) != 0	1	1
+reader.lm2	1578	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_stop_to_int\elements(state dot_from) != 0	1	1
+reader.lm2	1581	return_const	1	state_run_first_indent_stop_end_to_int	if: Reader\state_stop_to_int\elements(state stop) != 0	1	1
+reader.lm2	1626	return_const	1	state_stop_to_int	if: Reader\state_at_stop_to_int\separator(state state\at stop) != 0	1	1
+reader.lm2	1641	return_const	1	state_stop_to_int	if: Reader\state_at_stop_to_int\trailing(state state\at limit) != 0	1	1
+reader.lm2	1648	return_const	1	state_stop_to_int	if: Reader\state_at_stop_to_int\element(state state\at limit) != 0	1	1
+reader.lm2	1709	return_const	1	state_at_stop_to_int	if: Text\value\is_decimal_digit(c) != 0 || c = '"' || c = '\'' || c = '`' || c = '(' || c = '[' || c = '@'	1	0
+reader.lm2	1711	return_const	1	state_at_stop_to_int	if: c = '-' && at + 1U < stop && Text\value\is_decimal_digit(state\text[at + 1U]) != 0	1	0
+reader.lm2	1817	return_const	1	state_at_stop_to_int	if: Reader\state_list_to_int\close(state state\open) != 0	1	1
+reader.lm2	2064	return_const	1	state_at_stop_to_int	if: Reader\state_list_to_int\close(state list) != 0	1	1
+reader.lm2	2097	return_const	1	state_at_stop_to_int	if: Reader\state_square_to_int\close(state list at stop) != 0	1	1
+reader.lm2	2100	return_const	1	state_at_stop_to_int	if: Reader\state_list_to_int\close(state list) != 0	1	1
+reader.lm2	2118	return_const	1	state_at_stop_to_int	if: Reader\state_list_to_int\close(state list) != 0	1	1
+reader.lm2	2121	return_const	1	state_at_stop_to_int	if: Reader\state_expression_end_to_int\expression_done(state list at) != 0	1	1
+reader.lm2	2130	return_const	1	state_at_stop_to_int	if: Reader\state_list_event_to_int\note(state list list\ops\index * 4U + 1U) != 0	1	1
+reader.lm2	2146	return_const	1	state_at_stop_to_int	if: Reader\state_list_to_int\close(state top) != 0	1	1
+reader.lm2	2149	return_const	1	state_at_stop_to_int	if: Reader\state_list_event_to_int\note(state below position * 4U + 1U) != 0	1	1
+reader.lm2	2153	return_const	1	state_at_stop_to_int	if: Reader\state_list_event_to_int\note(state below (position - 1U) * 4U + 1U) != 0	1	1
+reader.lm2	2158	return_const	1	state_at_stop_to_int	if: Reader\state_expression_end_to_int\expression_done(state top at) != 0	1	1
+reader.lm2	2168	return_const	1	state_at_stop_to_int	if: Reader\state_list_event_to_int\note(state top top\ops\index * 4U + 1U) != 0	1	1
+reader.lm2	2177	return_const	1	state_at_stop_to_int	if: Reader\state_list_event_to_int\note(state top ended * 4U) != 0	1	1
+reader.lm2	2222	return_const	1	state_at_stop_to_int	if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body signed state\open\level + 1U) = 0	1	0
+reader.lm2	2237	return_const	1	state_at_stop_to_int	if: outcome = 0 && Reader\state_ops_at_to_int\asked(state ops at) != 0	1	0
+reader.lm2	2478	return_const	1	state_at_stop_to_int	if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body marks state\open\level + 1U) = 0	1	0
+reader.lm2	2600	return_const	1	state_at_stop_to_int	if: Reader\state_at_past_to_int\word(state at after) != 0	1	1
+reader.lm2	2754	return_const	1	state_at_stop_to_int	if: Reader\state_at_past_to_int\word(state at at + 1U) != 0	1	1
+reader.lm2	2792	return_const	1	state_at_stop_to_int	if: Reader\state_at_past_to_int\word(state at core) != 0	1	1
+reader.lm2	2856	return_const	1	state_at_to_int	if: k >= stop || Text\value\is_line_break(text[k]) != 0	1	0
+reader.lm2	3048	return_const	1	state_at_stop_past_spelled_to_int	if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body spelled state\open\level + 1U) = 0	1	0
+reader.lm2	3104	return_const	1	state_quoted_value_to_int	if: Reader\state_value_size_mask_to_int\written(state value made 0) != 0	1	1
+reader.lm2	3870	return_const	1	state_at_stop_past_to_int	if: Reader\state_kind_head_level_to_ref_list\push(state Reader\kind\body head state\open\level + 1U) = 0	1	0
+reader.lm2	3939	return_const	1	state_at_past_to_int	if: Reader\state_at_past_to_int\suffixes(state at past) != 0	1	1
+reader.lm2	4051	return_const	1	state_at_past_to_int	if: Reader\state_list_value_to_int\append(state state\open (cast: (@byte) step)) != 0	1	1
+retention.lm2	71	return_const	1	records_value	if: Arena\address_start_bytes_storage\inside(address, beginning, (fields\bytes)@, (cast: (int) ((fields\description)@ = 0))) != 0	1	1
+retention.lm2	101	return_const	1	scratch_records_value_description_count	if: RuntimeRecords\item\complete(row) = 0 || Arrays\arena_item_count\resize(scratch, records, index + 1U) != 0	1	0
+retention.lm2	135	return_const	1	scratch_owner_branch	if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) region\owner)) != 0	1	1
+retention.lm2	143	return_const	1	scratch_owner_branch	if: Arrays\arena_item_count\resize(scratch, pointers, index + 1U) != 0	1	1
+retention.lm2	267	return_const	1	arena_branch	if: shared = 0 && Collection\arena_address_count\find(arena, (cast: (@byte) (fields\value)@), 1U) != 0	1	0
+running_work.lm2	24	return_const	1	item	if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)	1	0
+running_work.lm2	31	return_const	1	item	if: Platform\carrier_callback\start(handle callback) != 0	0	1
+running_work.lm2	37	return_const	1	item	if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)	1	0
+running_work.lm2	46	return_const	1	item	if: item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)	1	0
+running_work.lm2	63	return_const	1	item	if: Platform\callback_release\release(callback) != 0	1	1
+running_work.lm2	71	return_const	1	item	if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)	1	0
+running_work.lm2	116	return_const	1	payload	if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)	1	0
+static.lm2	1355	return_const	2	code_left_right_result_to_int	if: Static\magnitude_count_to_int\scaled(@one left\exponent - exponent) != 0 || Static\magnitude_count_to_int\scaled(@other right\exponent - exponent) != 0	1	0
+stub.lm2	74	return_const	1	again	if: Stub\another\turn(thread) != 0	1	1
+stub.lm2	105	return_const	1	again	if: turned(thread, 0) != 0	0	1
+stub.lm2	111	return_const	1	again	if: Door\item_to_int\turned(thread) != 0	1	1
+tables.lm2	39	return_const	1	row_body	if: native = 0 || length(native) != sizeof(NativeEntryFields) / sizeof(@) || native\storage = 0	1	0
+tables.lm2	98	return_const	1	arena_key_value	if: head\install(roots\native) != 0	1	1
+tool.lm2	89	return_const	2	arena_launch	if: arguments = 0 || length(arguments) < 5U	1	0
+translator.lm2	396	return_const	2	arena_bytes_count_name_out_out_to_int	if: Builder\arena_root\graph(arena graph@) != 0	1	1
+turn.lm2	34	return_const	1	item_now_body_status	if: Child\parent\droppable(item) != 0	1	1
+turn.lm2	39	return_const	1	item_now_body_status	if: Child\parent\discard(item) != 0	1	1
+turn.lm2	47	return_const	1	item_now_body_status	if: Child\parent_arena\publishable(item arena) != 0 || Child\parent_arena\provide(item arena) != 0	0	0
+turn.lm2	70	return_const	1	item_now_body_status	if: Thread\item_now\poll_children(item now) != 0	1	1
+turn.lm2	73	return_const	1	item_now_body_status	if: Thread\item_now_deadline\children(item now 0U) != 0	1	1
+types.lm2	318	return_const	1	arena_to_int	if: system() != 0	1	1
+types.lm2	338	return_const	1	arena_to_int	if: Names\arena_to_ref_name_index\addresses(arena) = 0 || Names\arena_to_ref_name_index\spellings(arena) = 0	1	0
+types.lm2	340	return_const	1	arena_to_int	if: Types\arena_type_index\ready(arena roots) = 0	1	0
+types.lm2	481	return_const	1	arena_to_int	if: ConversionTable\build\authored(arena) != 0	1	1
+types.lm2	483	return_const	1	arena_to_int	if: CommonTable\build\authored(arena) != 0	1	1
+types.lm2	485	return_const	1	arena_to_int	if: Literal\arena_to_int\descriptors(arena) != 0	1	1
+unit.lm2	543	return_const	2	arena_state_root_to_out	if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0	1	1
+unit.lm2	567	return_const	2	arena_state_root_to_out	if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0	1	1
+unit.lm2	571	return_const	2	arena_state_root_to_out	if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0	1	1
+unit.lm2	576	return_const	2	arena_state_root_to_out	if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0	1	1
+unit.lm2	586	return_const	2	arena_state_root_to_out	if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0	1	1
+unit.lm2	590	return_const	2	arena_state_root_to_out	if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0	1	1
+unit.lm2	594	return_const	2	arena_state_root_to_out	if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0	1	1
+unit.lm2	623	return_const	1	arena_root_to_int	if: c.strncmp(bytes + from "sljitLir.c>" 11U) = 0	1	0
+unit.lm2	810	return_const	1	state_root_key_to_int	if: Walk\state_to_int\reached(state) != 0	1	1
+unit.lm2	839	return_const	1	state_root_key_to_int	if: InterpreterNumbers\state_root_to_int\reached(state root) != 0	1	1
+unit.lm2	896	return_const	1	state_root_key_to_int	if: Unit\state_to_int\refuse(state) != 0	0	1
+unit.lm2	971	return_const	1	state_root_key_to_int	if: Unit\state_to_int_fields\listed(state) != 0	1	1
+unit.lm2	1078	return_const	1	state_root_key_to_int	if: Walk\state_to_int\reached(state) != 0	1	1
+unit.lm2	1210	return_const	1	state_root_key_to_int	if: Unit\state_to_int_fields\left(state) != 0	1	1
+unit.lm2	1216	return_const	1	state_root_key_to_int	if: Unit\state_asks_to_int\judged(state) != 0	1	1
+unit.lm2	1408	return_const	1	state_node_to_int	if: Unit\state_node_to_int\selected(state node) != 0	1	1
+unit.lm2	1461	return_const	1	arena_text_from_to_int	if: mark + 2U < stop && WalkText\arena_bytes_length_to_int\note(arena text\bytes + (mark + 2U) stop - (mark + 2U)) != 0	1	0
+unit.lm2	1577	return_const	2	state_text_to_int	if: state\keys_wide != 0 && Unit\state_to_int_keys\keyed(state) != 0	1	0
+unit.lm2	1617	return_const	1	state_to_int_keys	if: Unit\state_slot_to_int\member(state cells + at) != 0 && Unit\state_holder_to_int_methods\gathered(state (cast: (@KernelLmx) cells[at])) != 0	1	0
+unit.lm2	1707	return_const	1	state_holder_to_int_methods	if: Unit\state_holder_to_int_methods\gathered(state (cast: (@KernelLmx) slot@)) != 0	1	1
+unit.lm2	1911	return_const	1	state_name_to_int	if: Operations\list_name_to_ref_sign\row(state\ops name) != 0	1	1
+unit.lm2	1913	return_const	1	state_name_to_int	if: Walk\lmx_text_to_int\among(name "return const required dynamic immutable independent uninit import") != 0	1	1
+unit.lm2	2049	return_const	1	state_holder_key_to_int	if: Walk\state_holder_up_text_to_int\hidden(state holder up state\unit 8U) != 0	0	1
+unit.lm2	2054	return_const	1	state_holder_key_to_int	if: Walk\state_holder_size_text_size_to_int\context_taken(state holder 0U state\unit 8U) != 0	0	1
+unit.lm2	2065	return_const	1	state_holder_key_to_int	if: Walk\state_group_text_to_int_values\formals(state holder state\unit) != 0	0	1
+unit.lm2	2067	return_const	1	state_holder_key_to_int	if: Unit\arena_text_from_to_int\spelled(state\arena state\unit header_from) != 0	1	1
+unit.lm2	2152	return_const	1	state_holder_to_int	if: Unit\state_slot_to_int\member(state slots + at) != 0	1	1
+unit.lm2	2255	return_const	1	state_slot_to_int	if: Unit\state_slot_to_int\method(state held_cells + held_at) != 0	1	1
+unit.lm2	2267	return_const	1	state_slot_to_int	if: Unit\state_name_to_int\declares(state member_name) = 0	1	0
+unit.lm2	2278	return_const	1	state_slot_to_int	if: field = Printer\field\frame && name != 0 && Modifiers\arena_name_to_int\modifier(arena name) != 0 && Unit\state_slot_to_int\holds_method(state slot) = 0	1	0
+unit.lm2	2294	return_const	1	state_slot_to_int	if: Unit\state_slot_to_int\method(state cells + i) != 0	1	1
+unit.lm2	2314	return_const	1	state_slot_to_int	if: kind = Printer\field\record && Walk\state_slot_to_int\spelled(state members + j) = 0	1	0
+unit.lm2	2316	return_const	1	state_slot_to_int	if: kind = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena members + j) "if else while until return break continue os := throws throw catch L2") != 0	1	0
+unit.lm2	2451	return_const	1	state_to_int_fields	if: Walk\state_to_int\reached(state) != 0 || Walk\state_entry_to_int\address(state one) != 0	1	0
+unit.lm2	2473	return_const	1	state_to_int_fields	if: Unit\state_number_to_int_field\refused(state from) != 0	1	1
+unit.lm2	2521	return_const	1	state_list_key_to_int	if: Unit\state_list_key_at_to_int\cell(state list key at) != 0	1	1
+unit.lm2	2556	return_const	1	state_list_key_at_to_int	if: Unit\state_slot_key_to_int\root(state operands key) != 0	1	1
+unit.lm2	2559	return_const	1	state_list_key_at_to_int	if: Walk\lmx_text_to_int\among(name ":=") = 0 && Unit\state_slot_key_to_int\root(state operands key) != 0	1	0
+unit.lm2	2561	return_const	1	state_list_key_at_to_int	if: Unit\state_slot_key_to_int\root(state operands + 1U key) != 0	1	1
+unit.lm2	2634	return_const	1	state_slot_key_to_int	if: Unit\state_slot_key_to_int\root(state member_value key) != 0	1	1
+unit.lm2	2638	return_const	1	state_slot_key_to_int	if: Unit\state_list_key_at_to_int\cell(state block key at) != 0	1	1
+unit.lm2	2875	return_const	1	state_slot_key_to_int	if: Unit\state_to_int\refuse(state) != 0	0	1
+unit.lm2	2915	return_const	1	state_text_size_to_int	if: head != 0 && Printer\arena_name_word\equals(arena head "return") != 0	1	0
+unit_declarations.lm2	86	return_const	1	arena_holder_out_to_int	if: foreign != 0 && WalkText\arena_bytes_length_to_int\note(arena (cast: (@char) called\storage) length(called)) != 0	1	0
+unit_declarations.lm2	94	return_const	1	arena_holder_out_to_int	if: UnitDeclarations\arena_record_out_to_int\scalar(arena record out) != 0	1	1
+unit_declarations.lm2	248	return_const	1	arena_groups_count_word_to_int	if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena kept + branch) word) != 0	1	1
+unit_declarations.lm2	285	return_const	1	arena_groups_count_word_out_to_int	if: chosen != 0 && UnitDeclarations\arena_holder_out_to_int\lines(arena chosen out) != 0	1	0
+unit_declarations.lm2	393	return_const	1	arena_module_groups_count_target_out_to_int	if: UnitDeclarations\arena_holder_out_to_int\lines(arena top out) != 0	1	1
+unit_declarations.lm2	400	return_const	2	arena_module_groups_count_target_out_to_int	if: UnitDeclarations\arena_groups_count_to_int\targets_known(arena groups count) = 0	1	0
+unit_declarations.lm2	464	return_const	1	arena_module_groups_count_target_out_to_int	if: UnitDeclarations\arena_holder_out_to_int\lines(arena (cast: (@KernelLmx) here@) out) != 0	1	1
+unit_declarations.lm2	486	return_const	1	arena_holder_to_int	if: UnitDeclarations\arena_slot_to_int\is_method(arena cells + at) != 0	1	1
+unit_declarations.lm2	621	return_const	1	arena_slot_to_int	if: Walk\lmx_text_to_int\among(name "return if else while break continue throws throw catch L2") != 0	1	1
+walk.lm2	415	return_const	1	arena_level_name_to_int	if: inner\parent = level && Walk\arena_level_name_to_int\declared_below(arena inner name) != 0	1	0
+walk.lm2	559	assign_const	1	state_node_out_to_int	if: general != 0 && Walk\state_entry_to_int\keep(state named_method) != 0	0	0
+walk.lm2	1228	return_const	1	state_name_text_to_int	if: Walk\state_size_text_to_int\mark(state number text) != 0	1	1
+walk.lm2	1279	return_const	1	state_kind_cells_to_int	if: Walk\state_cell_type_to_int\several(state left) != 0 || Walk\state_cell_type_to_int\several(state right) != 0	1	0
+walk.lm2	1327	return_const	1	state_cell_check_to_int	if: Walk\state_cell_check_to_int\reference(state cells + over) != 0	1	1
+walk.lm2	1364	return_const	1	state_cell_check_to_int	if: Printer\arena_name_word\equals(arena word "@") != 0 && length(inner) = 1U && (Printer\arena_place\field(arena steps) = Printer\field\atom || Printer\arena_name_word\equals(arena first_step "\\") != 0)	1	0
+walk.lm2	1366	return_const	1	state_cell_check_to_int	if: Printer\arena_name_word\equals(arena word "\\") != 0 && ((Printer\arena_place\field(arena steps) = Printer\field\atom && Builder\arena_word_to_size_t\ats(arena first_step) != 0U) || Printer\arena_name_word\equals(arena first_step "@") != 0)	1	0
+walk.lm2	1381	return_const	1	state_holder_to_int	if: Unit\state_slot_to_int\holds_method(state own_cells + own_at) = 0	1	0
+walk.lm2	1448	return_const	1	state_holder_to_int	if: Printer\arena_place\field(state\arena said) != Printer\field\atom || Types\arena_spelling\system(state\arena Names\arena_slot\lookup(state\arena said)) = 0	1	0
+walk.lm2	1451	return_const	1	state_holder_to_int	if: what != Builder\cells\call && inner != 0 && inner\parent = holder && Walk\state_holder_to_int\returns_value(state inner) != 0	1	0
+walk.lm2	1459	return_const	1	state_holder_to_int	if: Walk\state_cell_check_to_int\form(state cells + at) = 0 && UnitDeclarations\arena_slot_to_int\is_method(state\arena cells + at) != 0	1	0
+walk.lm2	1551	return_const	1	state_holder_cell_to_int	if: named = 0 || Printer\arena_place\field(arena fields + at) != Printer\field\atom	1	0
+walk.lm2	1776	return_const	1	state_layout_to_int	if: (ours + at)@ != (theirs + at)@ && (UnitDeclarations\arena_slot_to_int\is_method(arena ours + at) != 0 || UnitDeclarations\arena_slot_to_int\is_method(arena theirs + at) != 0)	1	0
+walk.lm2	1805	return_const	1	state_layout_to_int	if: Walk\state_layout_to_int\lacks(state (cast: (@KernelLmx) mine) (cast: (@KernelLmx) theirs)) != 0	1	1
+walk.lm2	1883	return_const	1	state_index_modified_to_int	if: Walk\state_index_key_to_int\add(state index label at) != 0	1	1
+walk.lm2	1885	return_const	1	state_index_modified_to_int	if: Modifiers\arena_name_to_int\modifier(arena label) != 0 && Walk\state_index_modified_to_int\indexed(state index (cast: (@KernelLmx) (cells + k)@) at) != 0	1	0
+walk.lm2	1939	return_const	1	state_step_modified_to_int	if: Walk\state_step_modified_to_int\held(state (cast: (@KernelLmx) (cells + at)@) step) != 0	1	1
+walk.lm2	2370	return_const	1	state_array_lengths_to_int	if: open = 0U && Arrays\array_shape_count_to_int\takes(arena to_shape given) = 0	1	0
+walk.lm2	3327	return_const	1	state_through_to_int	if: held_type != 0 && Walk\arena_type_to_int\pointer(arena held_type) != 0 && Walk\state_to_int\find(state) = 0	1	0
+walk.lm2	3753	return_const	2	state_many_size_text_to_int	if: admitted != 1 && Walk\state_array_lengths_to_int\warned(state taking giving Names\arena_slot\lookup(arena place) 0) != 0	1	0
+walk.lm2	4287	return_const	1	state_default_to_int	if: Walk\state_default_to_int\asking(state (cast: (@KernelLmx) (cells + at)@)) != 0	0	1
+walk.lm2	4300	return_const	1	state_default_to_int	if: field = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "required") != 0	1	0
+walk.lm2	4302	return_const	1	state_default_to_int	if: Walk\state_default_to_int\asking(state (cast: (@KernelLmx) (cells + at)@)) != 0	1	1
+walk.lm2	4412	return_const	1	state_reads_to_int	if: Walk\state_reads_to_int\cell(state (inner_cells + deep) name depth) != 0	1	1
+walk.lm2	4416	return_const	1	state_reads_to_int	if: Walk\state_reads_to_int\cell(state (cells + at) name depth) != 0	1	1
+walk.lm2	4446	return_const	1	state_reads_to_int	if: Walk\state_to_int\reads_place(state) != 0	1	1
+walk.lm2	4566	return_const	1	state_method_reads_to_int	if: Walk\state_to_int\reads_place(state) != 0	1	1
+walk.lm2	4582	return_const	1	state_method_reads_to_int	if: Walk\state_reads_to_int\cell(state (cells + at) name 0) != 0	1	1
+walk.lm2	4673	return_const	1	state_slot_to_int_surely	if: Walk\state_slot_to_int_surely\cell(state (inner_cells + deep) name) != 0	1	1
+walk.lm2	4677	return_const	1	state_slot_to_int_surely	if: Walk\state_slot_to_int_surely\cell(state (cells + at) name) != 0	1	1
+walk.lm2	4776	return_const	2	state_default_text_to_int	if: Walk\state_to_int\reads_place(state) != 0	1	1
+walk.lm2	5099	return_const	1	state_unset_to_int	if: Walk\state_unset_to_int\shadowed(state (cells + caught_at) count 0) != 0	1	1
+walk.lm2	5111	return_const	1	state_unset_to_int	if: Walk\state_unset_to_int\shadowed(state (cells + event_at) count 0) != 0	1	1
+walk.lm2	5577	return_const	1	state_route_into_to_int	if: Types\arena_type_to_int\bigint_cell(arena into) != 0 && Walk\state_slot_to_int\bigint_literal(state value) != 0	0	0
+walk.lm2	5630	return_const	1	state_route_into_to_int	if: Types\arena_type_to_int\bigint_cell(arena into) != 0 && Walk\arena_type_to_int\integral(arena shown\type) != 0	0	0
+walk.lm2	5901	return_const	1	state_into_value_text_to_int	if: Types\arena_type_to_int\decimal_cell(arena into) != 0 && Walk\state_slot_to_int\decimal_literal(state value) = 1	0	0
+walk.lm2	5912	return_const	1	state_into_value_text_to_int	if: Types\arena_type_to_int\real_cell(arena into) != 0 && Walk\state_slot_to_int\real_literal(state value) = 1	0	0
+walk.lm2	5924	return_const	1	state_into_value_text_to_int	if: Types\arena_type_to_int\bigint_cell(arena into) != 0 && Walk\state_slot_to_int\bigint_literal(state value) != 0	0	0
+walk.lm2	5943	return_const	1	state_into_value_text_to_int	if: outcome = 0 && from != 0 && Types\arena_type_to_int\bigint_cell(arena into) != 0 && Types\arena_type_to_int\bigint_cell(arena from) = 0 && Walk\arena_type_to_int\integral(arena from) != 0	0	0
+walk.lm2	5982	return_const	2	state_into_value_text_to_int	if: Walk\state_admission_warn_to_int\warned(state place_name place_number) != 0	1	1
+walk.lm2	6049	return_const	1	state_admission_to_int	if: word != 0 && length(word) = 1U && Printer\arena_name_word\equals(arena word "0") != 0 && Printer\arena_place\field(arena value) != Printer\field\frame	1	0
+walk.lm2	6548	return_const	1	state_unknown_to_int	if: Walk\lmx_text_to_int\among(typed_word "Thread Message") = 0 && Walk\state_kernel_word_to_int\hides(state typed_word) != 0	1	0
+walk.lm2	6599	return_const	1	state_word_to_int	if: Walk\state_kernel_word_to_int\hides(state word) != 0	0	1
+walk.lm2	6728	return_const	1	lmx_text_to_int	if: word[0] = bytes[0] && c.strncmp(word bytes count) = 0 && (word[count] = 0 || word[count] = ' ')	1	0
+walk.lm2	6912	return_const	1	state_node_text_to_int	if: variant() != 0	1	1
+walk.lm2	6945	return_const	1	state_group_text_to_int	if: Walk\state_node_text_to_int\variant(state group text) != 0	1	1
+walk.lm2	7073	return_const	1	arena_left_right_to_int	if: Walk\arena_type_to_int\link(arena left) != 0 && Walk\arena_type_to_int\link(arena right) != 0	1	0
+walk.lm2	7233	return_const	1	state_slot_kind_to_int	if: levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0	1	0
+walk.lm2	7330	return_const	1	state_index_to_int	if: Walk\state_index_key_to_int\add(state index named at) != 0	0	1
+walk.lm2	7371	return_const	1	state_index_to_int	if: Walk\state_index_key_to_int\add(state index named at) != 0	1	1
+walk.lm2	7373	return_const	1	state_index_to_int	if: Modifiers\arena_name_to_int\modifier(arena named) != 0 && Walk\state_index_modified_to_int\indexed(state index (cast: (@KernelLmx) (slots + at)@) at) != 0	1	0
+walk.lm2	7407	return_const	1	state_index_to_int	if: Walk\state_index_to_int\frame_cell(state index number) != 0	1	1
+walk.lm2	7410	return_const	1	state_index_to_int	if: Walk\state_index_to_int\cell(state index number) != 0	1	1
+walk.lm2	8075	return_const	1	state_slot_limit_into_to_int	if: levels = 0U && Modifiers\arena_name_to_int\modifier(arena head) != 0	0	0
+walk.lm2	8239	return_const	2	state_slot_indent_text_to_int	if: Walk\state_name_to_int_blank\keep(state taken_name) != 0	1	1
+walk.lm2	8264	return_const	2	state_slot_indent_text_to_int	if: Walk\state_name_size_text_to_int_blank\check(state blank_name indent text) != 0	1	1
+walk.lm2	9430	return_const	2	state_slot_indent_text_to_int	if: Walk\state_size_text_to_int\mark(state later text) != 0	1	1
+walk.lm2	9901	return_const	1	state_slot_indent_text_to_int	if: Walk\state_slot_to_int\lacking(state slot) != 0	1	1
+walk.lm2	9991	return_const	1	state_slot_indent_text_to_int	if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state inner text) != 0	1	0
+walk.lm2	10013	return_const	2	state_slot_indent_text_to_int	if: Walk\state_to_int\asking(state) != 0	1	1
+walk.lm2	10106	return_const	2	state_slot_indent_text_to_int	if: Walk\state_size_text_to_int\mark(state later text) != 0	1	1
+walk.lm2	10516	return_const	2	state_text_to_int	if: Walk\state_to_int\reached(state) != 0	1	1
+walk.lm2	10803	return_const	2	state_holder_text_to_int	if: Walk\state_size_text_to_int\mark(state again text) != 0	1	1
+walk.lm2	11472	return_const	1	state_owner_to_int	if: Walk\state_table_to_int\close(state table node_at) != 0	0	1
+walk.lm2	11709	assign_const	1	state_table_to_int	if: failed = 0 && Walk\state_table_size_to_int\edge(state table node_at target) != 0	1	0
+walk.lm2	12623	return_const	2	state_owner_slot_name_text_to_int	if: its_own = 0 && Walk\state_slot_text_to_int\named_path(state 0 text) != 0	1	0
+walk.lm2	12704	return_const	2	state_above_context_text_to_int	if: Walk\state_slot_name_to_int_array\read_only(state place_cell place_name) = 0 && Walk\state_slot_text_to_int\named_path(state 0 text) != 0	1	0
+walk.lm2	13259	return_const	2	state_made_to_int	if: Walk\state_made_to_int\all(state cells + at) != 0	1	1
+walk.lm2	13968	return_const	1	state_name_node_size_to_int	if: Walk\state_name_node_size_to_int\calls(state name child target depth + 1U) != 0	1	1
+walk.lm2	13988	return_const	1	state_name_node_size_to_int	if: Walk\state_name_node_size_to_int\declares(state name (cast: (@KernelLmx) (cells + at)@) target depth + 1U) != 0	1	1
+walk.lm2	14089	return_const	1	state_node_size_size_to_int_reach	if: kind = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "context") != 0	1	0
+walk.lm2	14091	return_const	1	state_node_size_size_to_int_reach	if: Walk\state_node_size_size_to_int_reach\written(state (cast: (@KernelLmx) (cells + at)@) base depth + 1U) != 0	1	1
+walk.lm2	14400	return_const	1	state_node_name_size_to_int_mention	if: Walk\state_node_name_size_to_int_mention\mentioned(state (cells + at) name depth + 1U) != 0	1	1
+walk.lm2	14557	return_const	1	state_name_to_int	if: Printer\arena_place\field(arena over + up) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena over + up) "context") != 0 && (cast: (@KernelLmx) (over + up)@) = holder	1	0
+walk.lm2	14680	return_const	1	arena_node_name_bracket_aimed_to_int	if: Walk\arena_node_name_bracket_aimed_to_int\touched(arena (cast: (@KernelLmx) first@) name bracket 1) != 0	1	1
+walk.lm2	14682	return_const	1	arena_node_name_bracket_aimed_to_int	if: Walk\arena_node_name_bracket_aimed_to_int\touched(arena child name bracket below) != 0	1	1
+walk.lm2	14760	return_const	1	state_node_name_to_int_local	if: field = Printer\field\declaration && length((cast: (@KernelLmx) (cells + at)@)) != 0U && Names\arena_slot\lookup(arena (cast: (@@) ((cast: (@KernelLmx) (cells + at)@))\storage)) = name	1	0
+walk.lm2	15381	return_const	1	state_slot_to_int	if: kind = Printer\field\literal || Walk\state_slot_to_int\spelled(state operands) != 0	1	0
+walk.lm2	15383	return_const	1	state_slot_to_int	if: kind = Printer\field\frame && length(holder) > 1U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "@") != 0	1	0
+walk.lm2	15396	return_const	2	state_slot_to_int	if: use = 2 && length(holder) = 1U && Printer\arena_place\field(arena operands) = Printer\field\atom && writes = 0	1	0
+walk.lm2	15418	return_const	1	state_slot_to_int	if: name != 0 && Walk\lmx_system_to_int\is(name) != 0	1	0
+walk.lm2	15426	return_const	1	state_slot_to_int	if: operand_name != 0 && Walk\lmx_system_to_int\is(operand_name) != 0	1	0
+walk.lm2	15434	return_const	1	state_slot_to_int	if: Walk\state_slot_to_int\bare_step(state node) != 0	1	1
+walk.lm2	15443	return_const	1	state_slot_to_int	if: Walk\state_slot_to_int\bare_step(state member) != 0	1	1
+walk.lm2	15642	return_const	1	state_slot_to_int	if: Walk\state_slot_to_int\open_number(state slot) != 0 || Walk\state_slot_to_int\fold_number(state slot) != 0	1	0
+walk.lm2	15845	return_const	1	state_slot_to_int	if: name != 0 && length(name) > 1U && ((cast: (@char) name\storage))[length(name) - 1U] = '['	1	0
+walk.lm2	15849	return_const	1	state_slot_to_int	if: name != 0 && Walk\lmx_text_to_int\among(name "var[]") != 0	1	0
+walk.lm2	15855	return_const	1	state_slot_to_int	if: use = 5 || Walk\state_slot_to_int\lexical(state unwrapped) != 0	1	0
+walk.lm2	16204	return_const	1	state_slot_out_to_int	if: seen = 0 && Walk\state_foreign_name_to_int\said(state name) != 0	1	0
+walk.lm2	16268	return_const	1	state_slot_out_to_int	if: Walk\state_slot_to_int\lacking(state slot) != 0	1	1
+walk.lm2	16756	return_const	1	state_slot_out_to_int	if: Walk\state_foreign_name_to_int\said(state label) != 0	1	1
+walk.lm2	16899	return_const	2	state_slot_out_to_int	if: outcome = 0 && graph_steps != 0 && graph_held = 0 && Walk\state_read_to_int\apart(state holder) != 0	1	0
+walk.lm2	17031	return_const	2	state_slot_out_to_int	if: (Walk\state_type_number_to_int\number_kind(state right\type) != 0 && (Printer\arena_place\field(arena operands + 1U) != Printer\field\literal || Walk\state_cell_needed_to_int\written_number(state operands + 1U) != 0)) && Walk\state_cell_needed_to_int\c_needed(state operands) = 2	1	0
+walk.lm2	17033	return_const	2	state_slot_out_to_int	if: (Walk\state_type_number_to_int\number_kind(state left\type) != 0 && (Printer\arena_place\field(arena operands) != Printer\field\literal || Walk\state_cell_needed_to_int\written_number(state operands) != 0)) && Walk\state_cell_needed_to_int\c_needed(state operands + 1U) = 2	1	0
+walk.lm2	17035	return_const	2	state_slot_out_to_int	if: Walk\lmx_text_to_int\among(name "-") != 0 && Walk\state_cell_needed_to_int\written_number(state operands) != 0 && Walk\state_cell_needed_to_int\c_needed(state operands + 1U) = 2	1	0
+walk.lm2	17040	return_const	2	state_slot_out_to_int	if: Walk\state_slot_char_char_to_int\c_compared(state slot "int" 0) != 0	1	1
+walk.lm2	17370	return_const	1	state_node_name_to_int_piece	if: Walk\state_node_name_to_int_piece\unlooped(state inner name within depth + 1U) != 0	1	1
+walk.lm2	17436	return_const	1	state_slot_size_to_int_piece	if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0	1	0
+walk.lm2	17438	return_const	1	state_slot_size_to_int_piece	if: Walk\state_slot_to_int_piece_thrown\leaving(state slot) != 0	1	1
+walk.lm2	17446	return_const	1	state_slot_size_to_int_piece	if: Walk\state_slot_size_to_int_piece\returns(state cells + at depth + 1U) != 0	1	1
+walk.lm2	17472	return_const	1	state_cells_size_to_int_ends	if: word != 0 && (kind = Printer\field\atom || kind = Printer\field\frame) && Printer\arena_name_word\equals(arena word "return") != 0	1	0
+walk.lm2	17474	return_const	1	state_cells_size_to_int_ends	if: word != 0 && kind = Printer\field\frame && Printer\arena_name_word\equals(arena word "throw") != 0	1	0
+walk.lm2	17533	return_const	1	state_slot_to_int_piece_actual	if: alone != 0 && length(alone) = 1U && (cast: (@byte) alone\storage) = (cast: (@byte) slot)	1	0
+walk.lm2	17537	return_const	1	state_slot_to_int_piece_actual	if: labelled != 0 && length(labelled) = 2U && (cast: (@byte) ((cast: (@@) labelled\storage) + 1U)) = (cast: (@byte) slot)	1	0
+walk.lm2	17616	return_const	1	state_node_to_int_supplied	if: calls != 0 && Walk\state_slot_to_int_supplied\kept(state cells + at) != 0	1	0
+walk.lm2	17618	return_const	1	state_node_to_int_supplied	if: Walk\state_node_to_int_supplied\collected(state cells + at depth + 1U) != 0	1	1
+walk.lm2	17644	return_const	1	state_node_slot_size_to_int_piece	if: Walk\lmx_text_to_int\among(head "if else while for each until return break continue throw catch := cast sizeof") = 0 && Operations\list_name_to_ref_sign\row(state\ops head) = 0	1	0
+walk.lm2	17646	return_const	1	state_node_slot_size_to_int_piece	if: Walk\state_node_slot_size_to_int_piece\supplied(state cells + at slot depth + 1U) != 0	1	1
+walk.lm2	17839	return_const	2	state_word_name_callee_serial_to_int_piece	if: state\piece_left = 0 || Walk\state_name_type_to_int_piece\asked(state state\piece_left Literal\arena_spelled\system(arena "int")) != 0	1	0
+walk.lm2	17842	return_const	2	state_word_name_callee_serial_to_int_piece	if: Walk\state_name_to_int_piece\add(state state\piece_left Literal\arena_spelled\system(arena "int")) != 0	1	1
+walk.lm2	18181	return_const	1	state_node_slot_size_to_int_piece_chosen	if: chooses != 0 && at != 0U && Walk\state_slot_guarded_to_int\within(state cells + at slot 0) != -1	1	0
+walk.lm2	18183	return_const	1	state_node_slot_size_to_int_piece_chosen	if: Walk\state_node_slot_size_to_int_piece_chosen\under(state cells + at slot depth + 1U) != 0	1	1
+walk.lm2	18560	return_const	2	state_slot_indent_text_to_int_piece	if: Walk\state_to_int\reading(state) != 0	1	1
+walk.lm2	18570	return_const	2	state_slot_indent_text_to_int_piece	if: state\piece_graph != 0 && Walk\state_to_int\reading(state) != 0	1	0
+walk.lm2	18682	return_const	1	state_slot_to_int_declaring	if: Walk\state_slot_to_ref_ref_piece\declaration(state slot) != 0	1	1
+walk.lm2	19237	return_const	1	state_slot_name_to_int_valued	if: Walk\state_slot_name_to_int_valued\valued(state cells + at name) != 0	1	1
+walk.lm2	19293	return_const	1	state_slot_name_to_int_piece	if: kind = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = name && length(inner) = 0U	1	0
+walk.lm2	19295	return_const	1	state_slot_name_to_int_piece	if: Walk\state_slot_name_to_int_piece\called(state inner name depth + 1U) != 0	1	1
+walk.lm2	19338	return_const	1	arena_name_to_int	if: Scan\character\is_word_start_byte(letters[0]) = 0	1	0
+walk.lm2	19342	return_const	1	arena_name_to_int	if: letters[at] != '.' && Text\value\is_word_byte(letters[at]) = 0	1	0
+walk.lm2	19805	return_const	1	state_type_read_to_int	if: label != 0 && Printer\arena_name_word\equals(arena label "type") != 0 && length(block) = 1U && Walk\state_type_read_to_int\input_of(state group name cells) != 0	1	0
+walk.lm2	19811	return_const	1	state_type_read_to_int	if: Walk\state_type_read_to_int\value(state group name cells + at) != 0	1	1
+walk.lm2	19824	return_const	1	state_type_read_to_int	if: (label = 0 || Printer\arena_name_word\equals(arena label "return") = 0) && Walk\state_type_read_to_int\value(state group name cells + at) != 0	1	0
+walk.lm2	19865	return_const	2	state_type_text_to_int	if: Walk\state_reading_to_int\note(state) != 0	1	1
+walk.lm2	19933	return_const	1	state_axes_to_int	if: length(holder) = 1U && label != 0 && Printer\arena_name\composite(arena label) = 0 && length(label) > 1U && ((cast: (@char) label\storage))[length(label) - 1U] = '['	1	0
+walk.lm2	20041	return_const	1	state_auto_holder_to_int	if: Walk\state_auto_holder_to_int\used(state (cast: (@KernelLmx) (cells + at)@) word) != 0	1	1
+walk.lm2	20044	return_const	1	state_auto_holder_to_int	if: typed != 0 && Walk\state_auto_word_to_int\same(state typed word) != 0	1	0
+walk.lm2	20329	return_const	1	state_block_slot_to_int	if: Walk\name_to_int\blockable(word) = 0	1	0
+walk.lm2	20403	return_const	1	state_block_slot_to_int	if: word = 0 || length(word) = 0U	1	0
+walk.lm2	21391	return_const	1	text_text_to_int	if: c.strcmp(word listed_module) = 0	1	0
+walk.lm2	21422	return_const	1	state_holder_depth_to_int	if: Walk\state_holder_depth_to_int\marked(state (cast: (@KernelLmx) slot@) (depth - 1)) != 0	1	1
+walk.lm2	21428	return_const	1	state_holder_depth_to_int	if: Walk\state_to_int\reached(state) != 0	1	1
+walk.lm2	21572	assign_expr	Walk\state_node_size_size_to_int_reach\add(state child base 0U)	state_owner_group_to_int_active	if: inside != 0 && Unit\state_slot_to_int\holds_method(state bodies + one) != 0	1	0
+walk.lm2	21602	return_const	1	state_owner_to_int_hidden	if: Walk\state_shadow_to_int\between(state group owner place) = 0	1	0
+walk.lm2	21713	return_const	1	state_list_at_kind_to_int_restart	if: field = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "while for each") != 0	1	0
+walk.lm2	21715	return_const	1	state_list_at_kind_to_int_restart	if: at + 1U < length(list) && Printer\arena_place\field(arena cells + at + 1U) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at + 1U) "until") != 0 && Walk\state_closed_to_int\block(state cells + at) != 0	1	0
+walk.lm2	21727	return_const	1	state_list_at_kind_to_int_restart	if: (kind = 1 && Printer\arena_name_word\equals(arena name "redo") != 0) || (kind = 2 && Printer\arena_name_word\equals(arena name "retry") != 0)	1	0
+walk.lm2	21730	return_const	1	state_list_at_kind_to_int_restart	if: Walk\state_list_at_kind_to_int_restart\held(state (cast: (@KernelLmx) cells[number]) 0U kind) != 0	1	1
+walk.lm2	21780	return_const	2	state_region_kind_text_to_int_restart	if: Walk\state_region_kind_text_to_int_restart\way(state above kind text) != 0	1	1
+walk.lm2	21956	return_const	1	state_from_code_slot_name_to_int_label	if: cells + at != slot && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Names\arena_slot\lookup(arena cells + at) = name && Walk\state_list_at_to_int_label\built(state level at) = 0	1	0
+walk.lm2	21987	return_const	1	state_list_at_to_int_label	if: at + 1U < length(list) && Printer\arena_place\field(arena cells + at + 1U) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at + 1U) "until") != 0	1	0
+walk.lm2	22073	return_const	1	state_list_at_label_word_to_int_label	if: Walk\state_list_at_label_word_to_int_label\asked(state (cast: (@KernelLmx) cells[number]) 0U label word) != 0	1	1
+walk.lm2	22476	return_const	1	state_group_to_int	if: Printer\arena_place\field(arena slots + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + at) "return") != 0	1	0
+walk.lm2	22692	return_const	2	state_bare_step_to_int	if: Walk\state_slot_to_int\sys_inside(state kids + at) != 0	1	1
+walk.lm2	23151	return_const	2	state_step_out_to_int	if: Walk\state_head_place_source_kind_to_int\added(state name 0U 0 0) != 0	1	1
+walk.lm2	23197	return_const	2	state_step_out_to_int	if: Walk\state_signature_node_to_int\signature_kept(state shape_owner) != 0	1	1
+walk.lm2	23738	return_const	1	state_root_cell_to_int	if: Walk\state_root_cell_to_int\opened(state inner + i root indent text) != 0	1	1
+walk.lm2	23794	return_const	1	state_root_places_to_int	if: Walk\state_root_cell_to_int\opened(state cells + at root indent text) != 0	1	1
+walk.lm2	23855	return_const	2	state_met_text_to_int	if: Walk\state_head_place_source_kind_to_int\added(state named 1U 0 2) != 0	1	1
+walk.lm2	23867	return_const	2	state_met_text_to_int	if: Walk\state_head_place_source_kind_to_int\added(state named 0U 0 0) != 0	1	1
+walk.lm2	23893	return_const	2	state_met_text_to_int	if: Walk\state_owner_text_size_to_int\based(state owner text @spot_skip) != 0	1	1
+walk.lm2	23907	return_const	2	state_met_text_to_int	if: Walk\state_reading_to_int\note(state) != 0	1	1
+walk.lm2	24045	return_const	1	state_pointer_value_to_int	if: word != 0 && Printer\arena_name_word\equals(arena word "0") != 0	1	0
+walk.lm2	24050	return_const	1	state_pointer_value_to_int	if: Walk\state_array_name_to_int\addressed(state cell) != 0	1	1
+walk.lm2	24063	return_const	1	state_pointer_value_to_int	if: outcome = 0 && field = Printer\field\frame && shown\path_cell != 0 && Printer\arena_name_word\equals(arena word "\\") != 0 && Walk\state_array_cell_to_int\kind(state shown\path_cell) = 2	1	0
+walk.lm2	24075	return_const	1	state_pointer_value_to_int	if: field_held != 0 && Walk\state_array_cell_to_int\kind(state field_held) = 2	1	0
+walk.lm2	24094	return_const	1	state_array_empty_to_int	if: Printer\arena_value_to_int\written(arena held) = 0	1	0
+walk.lm2	24280	return_const	1	state_operands_name_text_to_int	if: compound != 0 && state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state operands text) != 0	1	0
+walk.lm2	24660	return_const	2	state_slot_text_to_int	if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0	1	1
+walk.lm2	24762	return_const	2	state_slot_text_to_int	if: Walk\state_size_text_to_int\mark(state (cast: (size_t) (met\asked - 1)) text) != 0	1	1
+walk.lm2	25086	return_const	2	state_slot_text_to_int	if: Walk\state_reading_to_int\note(state) != 0	1	1
+walk.lm2	25232	return_const	2	state_slot_text_to_int	if: Walk\lmx_text_to_int\among(name "sizeof") != 0 && length(holder) = 1U && Printer\arena_place\field(arena operands) = Printer\field\atom && Walk\state_sized_to_int\c_sized(state Names\arena_slot\lookup(arena operands)) != 0	1	0
+walk.lm2	25897	return_const	2	state_slot_text_to_int	if: Walk\state_callee_to_int\recorded(state state\callee) != 0	1	1
+walk.lm2	26113	return_const	2	state_slot_text_to_int	if: held_row[Splice\word\free] = 0U && Walk\state_to_int\asking(state) != 0	1	0
+walk.lm2	26123	return_const	2	state_slot_text_to_int	if: Walk\state_to_int\reading(state) != 0	1	1
+walk.lm2	26126	return_const	2	state_slot_text_to_int	if: Walk\state_to_int\reached(state) != 0	1	1
+walk.lm2	26140	return_const	2	state_slot_text_to_int	if: state\writing != 0U && Walk\state_to_int\calls(state) != 0	1	0
+walk.lm2	26142	return_const	2	state_slot_text_to_int	if: state\writing = 0U && state\starting = 0 && Walk\state_to_int\rooted(state) != 0	1	0
+walk.lm2	26145	return_const	2	state_slot_text_to_int	if: state\writing = 0U && state\arena\catalogue != 0 && state\r0 != 0 && state\method = state\code_root && Walk\state_to_int\outside(state) != 0	1	0
+walk.lm2	26214	return_const	1	state_slot_text_to_int	if: callee = 0 || wanted = 0 || length(wanted) = 0U	1	0
+walk.lm2	26519	return_const	1	state_slot_text_to_int	if: door_name != 0 && length(door_name) != 0U && CDoor\arena_name_to_int\door(arena door_name) != 0	1	0
+walk.lm2	26541	return_const	1	state_slot_text_to_int	if: Walk\state_slot_text_to_int\door_inside(state door_cells + door_at text) != 0	1	1
+walk.lm2	26902	return_const	2	state_slot_text_to_int	if: Walk\state_slot_text_to_int\node(state reference_cells + 2U text) != 0	1	1
+walk.lm2	26928	return_const	2	state_slot_text_to_int	if: length(zero_holder) = 1U && Walk\state_sized_to_int\c_sized(state Names\arena_slot\lookup(arena zero_actuals)) != 0	1	0
+walk.lm2	27049	return_const	2	state_slot_text_to_int	if: Walk\state_to_int\reached(state) != 0	1	1
+walk.lm2	27365	return_const	1	state_slot_text_to_int	if: compound != 0 && state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state operands text) != 0	1	0
+walk.lm2	27433	return_const	1	state_slot_text_to_int	if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state operands text) != 0	1	0
+walk.lm2	27598	return_const	1	state_slot_text_to_int	if: row\kind = Operations\kinds\assignment && state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state operands text) != 0	1	0
+walk.lm2	27677	return_const	1	state_slot_text_to_int	if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state (cast: (@@) holder\storage) text) != 0	1	0
+walk.lm2	27849	return_const	2	state_slot_binding_text_to_int	if: Walk\state_made_to_int\reached(state actuals + made_at) != 0	1	1
+walk.lm2	28021	return_const	2	state_slot_binding_text_to_int	if: Walk\state_size_to_int_piece\calls_widened(state wide) != 0	1	1
+walk.lm2	28249	return_const	2	state_slot_binding_text_to_int	if: graph_part = 0 && state\writing != 0U && Walk\state_name_node_to_int\left(state formal_name saved) != 0	1	0
+walk.lm2	28388	return_const	1	state_node_member_to_int	if: read != 0 && ((Printer\arena_name_word\equals(arena read "graph") != 0 && Walk\state_read_to_int\known_apart(state child) = 0) || Printer\arena_name_word\equals(arena read "program_graph") != 0 || Printer\arena_name_word\equals(arena read "own_top") != 0 || (program != 0 && Printer\arena_name_word\equals(arena read "parent") != 0))	1	0
+walk.lm2	28392	return_const	1	state_node_member_to_int	if: program != 0 && length(child) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "parent") != 0	1	0
+walk.lm2	28394	return_const	1	state_node_member_to_int	if: (excused != 0U || child\parent = node) && Walk\state_node_member_to_int\reads_graph(state child 0U program) != 0	1	0
+walk.lm2	28533	return_const	2	state_owner_text_to_int	if: Walk\state_text_to_int\graph_names(state text) != 0	1	1
+walk.lm2	28882	return_const	2	state_owner_leaf_text_to_int	if: Walk\state_text_to_int\graph_names(state text) != 0	1	1
+walk.lm2	29097	return_const	2	state_method_faults_to_int	if: Walk\state_faults_name_to_int\add(state faults name) != 0	1	1
+walk.lm2	29479	return_const	1	state_value_call_to_int	if: Walk\state_value_call_to_int\whole(state cells + 1U call) != 0	1	1
+walk.lm2	29662	return_const	2	state_values_values_to_int	if: Walk\state_values_to_int\roomy(state values) != 0	1	1
+walk.lm2	29706	return_const	2	state_group_values_to_int	if: Walk\state_values_values_to_int\copied(state values state\values_kept + state\values_count) != 0	1	1
+walk.lm2	29861	return_const	1	state_list_name_to_int	if: held\parent = list && Walk\state_list_name_to_int\named(state held name) != 0	1	0
+walk.lm2	30676	return_const	1	state_slot_name_to_int	if: Walk\state_slot_name_to_int\asked_otherwise(state cells + at name) != 0	1	1
+walk_text.lm2	200	return_const	2	arena_slot_to_int	if: head = 0 || Printer\arena_name\composite(arena head) != 0	1	0
+walk_text.lm2	202	return_const	1	arena_slot_to_int	if: WalkText\arena_bytes_length_to_int\note(arena (cast: (@char) head\storage) length(head)) != 0	1	1
+writer.lm2	516	return_const	1	arena_slot_to_int	if: length(name) > 1U && Printer\arena_place\field(arena parts) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts) "@") = 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts + (length(name) - 1U)) "@") != 0	1	0
+writer.lm2	519	return_const	1	arena_slot_to_int	if: length(name) = 2U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts) "#") != 0	1	0
+writer.lm2	1625	return_const	1	arena_name_to_int	if: Writer\arena_name_to_int\disabled(arena name) != 0	1	1
+writer.lm2	1903	return_const	1	arena_node_use_row_to_int	if: length(current) = 0U	1	0

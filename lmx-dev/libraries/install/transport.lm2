@@ -1,0 +1,129 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<port_curl.h>"
+
+# Read roots only for an approved download. The caller can supply an explicit
+# PEM, the builder can embed one, or the platform can provide one.
+roots:
+    return: @char
+    find:
+        path :@char c.getenv("SSL_CERT_FILE")
+        if: path != 0 && path[0] != 0
+            return: path
+        if: c.LI_SYSTEM_PEM_PATHS = 0
+            return: 0
+        folders :[4]@char
+        folders[0] := "/etc/ssl/certs/ca-certificates.crt"
+        folders[1] := "/etc/pki/tls/certs/ca-bundle.crt"
+        folders[2] := "/etc/ssl/cert.pem"
+        folders[3] := "/etc/ssl/ca-bundle.pem"
+        i :int 0
+        while: i < 4
+            fp :@c.FILE c.fopen(folders[i] "rb")
+            if: fp != 0
+                c.fclose(fp)
+                return: folders[i]
+            i += 1
+        return: 0
+
+# All connections and redirects are HTTPS. libcurl is linked into the loader.
+curlOptions:
+    client :@c.CURL
+    url :@char
+    sink :@c.li_sink
+    return: int
+    apply:
+        if: c.li_text(client c.CURLOPT_URL url) || c.li_text(client c.CURLOPT_PROTOCOLS_STR "https") || c.li_text(client c.CURLOPT_REDIR_PROTOCOLS_STR "https")
+            return: 0
+        if: c.li_long(client c.CURLOPT_FOLLOWLOCATION 1) || c.li_long(client c.CURLOPT_MAXREDIRS 6) || c.li_long(client c.CURLOPT_FAILONERROR 1)
+            return: 0
+        if: c.li_long(client c.CURLOPT_SSL_VERIFYPEER 1) || c.li_long(client c.CURLOPT_SSL_VERIFYHOST 2) || c.li_long(client c.CURLOPT_NOSIGNAL 1)
+            return: 0
+        if: c.li_long(client c.CURLOPT_CONNECTTIMEOUT 12) || c.li_long(client c.CURLOPT_TIMEOUT 900) || c.li_long(client c.CURLOPT_LOW_SPEED_LIMIT 1) || c.li_long(client c.CURLOPT_LOW_SPEED_TIME 30)
+            return: 0
+        if: c.li_offset(client c.CURLOPT_MAXFILESIZE_LARGE sink\limit) || c.li_offset(client c.CURLOPT_RESUME_FROM_LARGE sink\used)
+            return: 0
+        pem :@char c.getenv("CURL_CA_BUNDLE")
+        if: pem != 0 && pem[0] != 0
+            return: c.li_text(client c.CURLOPT_CAINFO pem) = 0
+        if: c.LI_EMBED_CERTS
+            return: c.li_curl_embedded(client) = 0
+        pem := roots\find()
+        return: pem = 0 || c.li_text(client c.CURLOPT_CAINFO pem) = 0
+
+# 1 completed, 2 interrupted, 3 server would not resume, 0 final failure.
+curlTransfer:
+    url :@char
+    sink :@c.li_sink
+    return: int
+    once:
+        client :@c.CURL c.li_curl_start(sink)
+        if: client = 0
+            return: 0
+        if: curlOptions\apply(client url sink) = 0
+            c.curl_easy_cleanup(client)
+            c.fputs("Could not configure HTTPS.\n" c.stderr)
+            return: 0
+        resume :int sink\used != 0U
+        code :int c.curl_easy_perform(client)
+        http :int c.li_response(client)
+        c.curl_easy_cleanup(client)
+        if: c.fflush(sink\file) != 0 || c.ferror(sink\file)
+            return: 0
+        if: resume && (code = c.CURLE_RANGE_ERROR || http = 416)
+            return: 3
+        if: code = c.CURLE_PARTIAL_FILE || code = c.CURLE_OPERATION_TIMEDOUT || code = c.CURLE_RECV_ERROR || code = c.CURLE_HTTP2_STREAM
+            return: 2
+        if: code = 0 && ((resume = 0 && http = 200) || (resume && http = 206))
+            return: 1
+        if: code = c.CURLE_PEER_FAILED_VERIFICATION || code = c.CURLE_SSL_CACERT_BADFILE
+            c.fputs("Could not verify the HTTPS certificate. Set CURL_CA_BUNDLE to a trusted PEM file or provide a local folder.\n" c.stderr)
+        c.fprintf(c.stderr "HTTPS transfer failed (HTTP %d): %s\n" http c.curl_easy_strerror(code))
+        return: 0
+
+# Pass a fresh path in a private staging directory. Only after successful
+# transfer can the caller verify the signature or the exact size and SHA.
+transport:
+    url :@char
+    destination :@char
+    limit :size_t
+    return: int
+    fetch:
+        if: url = 0 || destination = 0 || limit = 0U
+            return: 0
+        if: c.strncmp(url "https://" 8U) != 0 || url[8] = 0 || c.strpbrk(url "\r\n\t ") != 0
+            return: 0
+        if: c.curl_global_init(c.CURL_GLOBAL_DEFAULT) != 0
+            c.fputs("HTTPS unavailable. Supply the files in a local folder.\n" c.stderr)
+            return: 0
+        sink :c.li_sink sys.c\zero(c.li_sink)
+        sink\file := c.li_part_create(destination)
+        sink\limit := limit
+        if: sink\file = 0
+            c.curl_global_cleanup()
+            c.fputs("Could not create a new temporary file for the download.\n" c.stderr)
+            return: 0
+        attempt :int 0
+        ok :int 0
+        while: attempt < 3
+            attempt += 1
+            result :int curlTransfer\once(url @sink)
+            if: result = 1 && sink\used != 0U
+                ok := 1
+                break
+            if: attempt >= 3 || (result != 2 && result != 3)
+                break
+            if: result = 2 && sink\used != 0U && sink\used < limit
+                c.fputs("Download interrupted. Resuming from the received bytes.\n" c.stderr)
+            else:
+                if: c.li_part_clear(sink\file) = 0
+                    break
+                sink\used := 0U
+                c.fputs("Retrying the download from the beginning.\n" c.stderr)
+        c.curl_global_cleanup()
+        if: c.fclose(sink\file) != 0
+            ok := 0
+        if: ok = 0 && c.li_part_remove(destination) = 0
+            c.fputs("Could not remove the incomplete download.\n" c.stderr)
+        return: ok

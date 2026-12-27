@@ -1,0 +1,60 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Only the TLS peer is a fixture. Use the same public entry as the installer.
+CheckTransport:
+    request:
+        path :@char
+        limit :size_t
+        expect :int
+        return: int
+        check:
+            url :[512]char
+            c.snprintf(@url[0] 512U "%s%s" c.getenv("TEST_ORIGIN") path)
+            name :@char "curl test & data.part"
+            result :int install.transport\fetch(@url[0] name limit)
+            if: result != expect
+                c.fprintf(c.stderr "Unexpected transfer result for %s\n" path)
+                return: 0
+            file :@c.FILE c.fopen(name "rb")
+            if: file = 0
+                return: expect = 0
+            data :[32]char
+            n :size_t c.fread(@data[0] 1U 32U file)
+            c.fclose(file)
+            if: expect = 0 || n != 16U || c.memcmp(@data[0] "01234567\0009abcdef" 16U) != 0
+                c.fprintf(c.stderr "Wrong bytes or incomplete file left by %s\n" path)
+                return: 0
+            # Even a failed fetch must not remove a pre-existing file.
+            if: install.transport\fetch(@url[0] name limit) || c.remove(name) != 0
+                return: 0
+            return: 1
+    start:
+        return: int
+        run:
+            if: c.getenv("TEST_ORIGIN") = 0
+                return: 1
+            if: c.getenv("TEST_UNTRUSTED") != 0
+                if: CheckTransport.request\check("/ok" 16U 0) = 0
+                    return: 1
+                c.puts("PASS untrusted HTTPS certificate refused.")
+                return: 0
+            if: install.transport\fetch("http://127.0.0.1/" "clear.part" 16U)
+                return: 1
+            if: CheckTransport.request\check("/ok" 16U 1) = 0
+                return: 1
+            if: CheckTransport.request\check("/resume" 16U 1) = 0
+                return: 1
+            if: CheckTransport.request\check("/restart" 16U 1) = 0
+                return: 1
+            if: CheckTransport.request\check("/missing" 16U 0) = 0
+                return: 1
+            if: CheckTransport.request\check("/redirect-http" 16U 0) = 0
+                return: 1
+            if: CheckTransport.request\check("/ok" 15U 0) = 0
+                return: 1
+            if: CheckTransport.request\check("/broken" 16U 0) = 0
+                return: 1
+            c.puts("PASS built-in libcurl, HTTPS, 404, resumed range, full retry, cleartext redirect refused, size and cleanup.")
+            return: 0

@@ -1,0 +1,70 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# Use the same check.command wrapper as the list and transport checks.
+ArchiveCheck:
+    package:
+        name :@char
+        valid :int
+        return: int
+        check:
+            path :[256]char
+            c.snprintf(@path[0] 256U "test home/.lmx-modules/%s@1/runtime/bin/cc" name)
+            code :int 2
+            if: valid
+                code := 0
+            if: LoaderCheck.call\expect("add" name "1" 0 1 "archive files" code "Verified " 0) = 0
+                return: 0
+            if: valid
+                if: LoaderCheck.disk\check(@path[0] "expected") = 0
+                    c.fprintf(c.stderr "Wrong bytes in %s\n" @path[0])
+                    return: 0
+                if: LoaderCheck.call\expect("remove" name "1" 0 1 0 0 0 0) = 0
+                    return: 0
+            if: LoaderCheck.disk\check(@path[0] 0) = 0 || LoaderCheck.disk\check("test home/.lmx-modules/outside" 0) = 0
+                c.fprintf(c.stderr "Unexpected files left by %s\n" name)
+                return: 0
+            return: 1
+    start:
+        return: int
+        run:
+            if: ArchiveCheck.package\check("wheel" 1) = 0
+                return: 1
+            if: ArchiveCheck.package\check("pax" 1) = 0
+                return: 2
+            if: ArchiveCheck.package\check("gnu" 1) = 0
+                return: 3
+            if: ArchiveCheck.package\check("badpath" 0) = 0
+                return: 4
+            if: ArchiveCheck.package\check("drive" 0) = 0
+                return: 5
+            if: ArchiveCheck.package\check("alias" 0) = 0
+                return: 6
+            if: ArchiveCheck.package\check("repeat" 0) = 0
+                return: 7
+            if: ArchiveCheck.package\check("badlink" 0) = 0
+                return: 8
+            if: ArchiveCheck.package\check("parentlink" 0) = 0
+                return: 9
+            if: ArchiveCheck.package\check("cycle" 0) = 0
+                return: 10
+            if: ArchiveCheck.package\check("truncated" 0) = 0
+                return: 11
+            if: ArchiveCheck.package\check("badcrc" 0) = 0
+                return: 12
+            if: LoaderCheck.call\expect("add" "ringpack" "1" 0 1 "archive files" 0 0 0) = 0
+                return: 13
+            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/left.lm2" "archive files/left.lm2") = 0
+                return: 14
+            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/right.lm2" "archive files/right.lm2") = 0
+                return: 15
+            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/ringpack.lm2" "archive files/ringpack.lm2") = 0
+                return: 16
+            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/LICENSE" "archive files/LICENSE") = 0
+                return: 17
+            if: LoaderCheck.call\expect("remove" "ringpack" "1" 0 1 0 0 0 0) = 0
+                return: 18
+            if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/ringpack.lm2" 0) = 0
+                return: 19
+            c.puts("PASS signed offline ZIP, PAX, GNU tar, links, ringpack and removal. Rejected all nine malformed archives.")
+            return: 0

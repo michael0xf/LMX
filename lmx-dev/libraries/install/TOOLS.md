@@ -1,0 +1,88 @@
+# Компиляторы и Python для личной папки
+
+В [подписанном списке](modules.lmx) 25 архивов инструментов. Для каждого
+указаны адрес поставщика (`primary`), путь в папке без сети (`path`),
+точный размер в байтах (`bytes`) и сумма **всего архива** (`sha256`).
+На GitLab копируется сам список. У архивов поставщиков нет второй
+проверенной копии, поэтому в их записях стоит `mirror: "-"`.
+
+| Инструмент и версия в списке | Linux с glibc | macOS | Windows |
+| --- | --- | --- | --- |
+| TinyCC, поставка `tccbox` 2025.10.27 | x86-64 и ARM64, от 2.17 | Intel от 10.9, Apple Silicon от 11 | x86-64, от 10 |
+| GCC 15.2.0-1 | x86-64 и ARM64, от 2.28 | — | x86-64 с UCRT, от 10 |
+| Clang 21.1.8-1 | x86-64 и ARM64, от 2.28 | Intel и Apple Silicon от 11 | x86-64 с UCRT, от 10 |
+| CPython 3.13.18+20261215 | x86-64 и ARM64, от 2.17 | Intel от 10.15, Apple Silicon от 11 | x86-64 и ARM64, от 8.1 |
+| CPython 3.14.11+20261215 | x86-64 и ARM64, от 2.17 | Intel от 10.15, Apple Silicon от 11 | x86-64 и ARM64, от 10 |
+
+В таблице учтены и требования поставщиков, и ограничения этой версии
+установщика. Например, xPack допускает более ранние версии Windows с UCRT.
+Установщик предлагает эти компиляторы начиная с Windows 10. Для Windows
+на ARM64 нужна поддержка приложений ARM64. В выбранном выпуске GCC нет архива
+для Mac. Там можно взять Clang. Для Windows ARM64 нет собственных сборок
+этих трёх компиляторов в списке. Для Linux с musl нужны отдельные сборки.
+Установщик не заменяет их пакетами для glibc. Если компилятор уже
+установлен, можно указать его при сборке LMX.
+
+## Откуда взяты адреса и суммы
+
+- **TinyCC**. У [пяти файлов на PyPI](https://pypi.org/project/tccbox/2025.10.27/#files)
+  сверены SHA-256 и BLAKE2b-256 из адреса. Точные размеры и адреса указаны в
+  [метаданных PyPI](https://pypi.org/pypi/tccbox/2025.10.27/json) и взяты из
+  [зафиксированного списка файлов](https://github.com/comphy-lab/marangoniSheetFEM/blob/20dae489fa2ea99365ffdc84eb3065b4606ea7ae/uv.lock).
+  Файл `.whl` представляет собой ZIP. В нём уже лежит
+  [исполняемый файл](https://github.com/metab0t/tccbox/blob/be2df723d91a4e92cc020467f51f5edba503dae4/src/__init__.py)
+  `tccbox/tcc_dist/bin/tcc`, на Windows — `tccbox/tcc_dist/tcc.exe`.
+  Установка обходится без pip и Python. Номер 2025.10.27 относится к пакету.
+  Это другая сборка TinyCC, чем проверенная в [опыте с ядром 225](../../../dev/k3-work/astra-web/portability/KERNEL.md).
+- **GCC и Clang**. У xPack точные размеры, адреса и суммы указаны в
+  [выпуске GCC](https://api.github.com/repos/xpack-dev-tools/gcc-xpack/releases/tags/v15.2.0-1)
+  и [выпуске Clang](https://api.github.com/repos/xpack-dev-tools/clang-xpack/releases/tags/v21.1.8-1).
+  Все восемь сумм совпали с таблицами поставщика для
+  [GCC](https://xpack-dev-tools.github.io/gcc-xpack/blog/2025/10/14/gcc-v15-2-0-1-released/)
+  и [Clang](https://xpack-dev-tools.github.io/clang-xpack/blog/2026/03/05/clang-v21-1-8-1-released/).
+  При ручной распаковке [GCC](https://xpack-dev-tools.github.io/gcc-xpack/docs/install/)
+  и [Clang](https://xpack-dev-tools.github.io/clang-xpack/docs/install/)
+  сохраняется верхняя папка с номером версии. Для сборки конкретной
+  программы могут понадобиться заголовки и средства разработки самой ОС.
+- **Python**. В [выпуске Astral 20261215](https://api.github.com/repos/astral-sh/python-build-standalone/releases/tags/20261215)
+  взяты поля `browser_download_url`, `size` и `digest` двенадцати
+  [архивов](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215)
+  `install_only.tar.gz` обычного CPython с GIL.
+  В URL знак `+` записан как `%2B`, в имени файла остаётся `+`.
+  См. [условия запуска](https://github.com/astral-sh/python-build-standalone/blob/20261215/docs/running.rst)
+  и [целевые системы](https://github.com/astral-sh/python-build-standalone/blob/20261215/cpython-unix/targets.yml).
+
+## Границы проверки
+
+Сведения о поставках сверены без скачивания инструментов. Сам установщик
+не запускает файлы из архива. Перед выпуском на каждой машине нужно
+собрать и запустить программу на C99, для TinyCC дополнительно проверить
+его заголовки и `libtcc1`. У Python проверяют загрузку разделяемой
+`libpython`, ABI, версию и импорт расширений по
+[плану встраивания](../../../include_languages/python/DEPLOYMENT.md).
+У `install_only` нет `PYTHON.json`. Поле `license` указывает основную
+лицензию инструмента. Лицензии компонентов находятся в поставке.
+
+[Проверка распаковки](tests/archives.sh) использует местные архивы.
+[Распаковщик](port_archive.h) читает ZIP и один поток gzip с tar.
+Принимаются обычные файлы, каталоги и ссылки на известные элементы
+внутри архива. В Windows ссылки на файлы заменяются копиями, ссылки на
+каталоги отклоняются. Пределы — 100 000 имён, 4 ГиБ данных, до 64
+каталогов в пути и менее 1024 байт на относительное имя. Форматы со
+специальными файлами, разрежёнными областями, продолжением gzip
+или дополнительной суммой заголовка gzip не поддерживаются.
+
+## Что входит в сам загрузчик
+
+Для доставки по HTTPS загрузчик использует статически собранные
+[libcurl](../../../third_party/lmx_c99_compact/vendor/curl/COPYING),
+[Mbed TLS](../../../third_party/lmx_c99_compact/vendor/mbedtls/LICENSE)
+и [zlib](../../../third_party/lmx_c99_compact/vendor/zlib/LICENSE).
+Тексты лицензий в комплекте называются `licenses/curl.txt`,
+`licenses/mbedtls.txt` и `licenses/zlib.txt`. Дополнительные уведомления
+из исходных файлов входят в `licenses/NOTICES.txt`. Их собирает
+[сценарий упаковки](../../../docs/com.mtk.map/http/network/kit/licenses.sh).
+Для чтения архивов и сверки подписи используются уже входящие в комплект
+[miniz](../../../third_party/lmx_c99_compact/vendor/miniz/LICENSE) и
+[libsodium](../../../third_party/lmx_c99_compact/vendor/libsodium/LICENSE).
+Сами компиляторы и Python в исполняемый файл не включены.

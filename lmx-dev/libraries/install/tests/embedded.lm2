@@ -1,0 +1,24 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+
+# Host API. No use of the command line, program discovery or HTTP.
+Host:
+    start:
+        return: int
+        run:
+            folder :@char c.getenv("TEST_SOURCE")
+            if: folder = 0 || install.location\find("toy" "1") != 0
+                return: 1
+            if: install.api\apply("add" "toy" "1" folder 0 0) != 0 || install.location\find("toy" "1") != 0
+                return: 2
+            if: install.api\apply("add" "toy" "1" folder 0 1) != 0
+                return: 3
+            here :@char install.location\find("toy" "1")
+            if: here = 0
+                return: 4
+            c.printf("Found %s\n" here)
+            c.free(here)
+            if: install.api\apply("remove" "toy" "1" 0 0 1) != 0 || install.location\find("toy" "1") != 0
+                return: 5
+            c.puts("PASS embedded API without a CLI, network or process launcher.")
+            return: 0

@@ -1,0 +1,703 @@
+include: "transport.lm2"
+include: "<sodium.h>"
+include: "<install_list.h>"
+include: "<port_install_files.h>"
+include: "<port_archive.h>"
+
+# Read the signed list as data. No expression, include or recipe from it is run.
+loader:
+    import: @layout
+    import: @crypto.sodium
+    Row:
+        name :@char 0
+        version :@char 0
+        kind :@char 0
+        platform :@char 0
+        needs :@char 0
+        bytes :size_t 0
+        path :@char 0
+        primary :@char 0
+        mirror :@char 0
+        hash :@char 0
+        license :@char 0
+        kernel :int 0
+        archive :@char 0
+        binary :@char 0
+    Index:
+        raw :@char 0
+        source :@char 0
+        text :@char 0
+        cursor :@char 0
+        serial :int 0
+        date :@char 0
+        rows :@@ 0
+        count :int 0
+    Request:
+        root :@char 0
+        temp :@char 0
+        cache :@char 0
+        folder :@char 0
+        online :int 0
+        yes :int 0
+        command :@char 0
+        name :@char 0
+        version :@char 0
+        dest :@char 0
+    ---
+    word:
+        s :@char
+        return: int
+        valid:
+            if: s = 0 || s[0] = 0 || c.strlen(s) > 96U || c.strchr("+-_." s[0]) != 0
+                return: 0
+            return: c.strspn(s "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-+._") = c.strlen(s) && s[c.strlen(s) - 1U] != '.'
+        path:
+            if: s = 0 || s[0] = 0 || s[0] = '/' || c.strlen(s) > 512U || c.strstr(s "..") != 0 || c.strstr(s "//") != 0
+                return: 0
+            return: c.strspn(s "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-+._/") = c.strlen(s) && s[c.strlen(s) - 1U] != '/'
+        url:
+            return: s != 0 && c.strncmp(s "https://" 8U) = 0 && s[8] != 0 && c.strlen(s) <= 2048U && c.strpbrk(s " \t\r\n") = 0
+        number:
+            if: s = 0 || s[0] = 0 || c.strlen(s) > 9U || c.strspn(s "0123456789") != c.strlen(s)
+                return: 0
+            return: c.atoi(s)
+        signed:
+            if: s = 0 || c.strlen(s) < 140U || c.strncmp(s "# ed25519 " 10U) != 0 || s[138] != 10
+                return: 0
+            sig :[64]byte
+            key :[32]byte
+            if: c.sodium_hex2bin(@key[0] 32U c.LI_PUBLIC_KEY 64U 0 0 0) != 0 || c.sodium_hex2bin(@sig[0] 64U (s + 10) 128U 0 0 0) != 0
+                return: 0
+            msg :@byte (cast: (@byte) (s + 139))
+            return: c.crypto_sign_ed25519_verify_detached(@sig[0] msg c.strlen(s + 139) @key[0]) = 0
+    field:
+        book :@Index
+        prefix :@char
+        quoted :int
+        return: @char
+        take:
+            p :@char book\cursor
+            n :size_t c.strlen(prefix)
+            if: p = 0 || c.strncmp(p prefix n) != 0
+                book\cursor := 0
+                return: 0
+            p := p + n
+            e :@char c.strchr(p 10)
+            if: e = 0
+                book\cursor := 0
+                return: 0
+            book\cursor := e + 1
+            e[0] := 0
+            if: quoted
+                last :@char e - 1
+                if: c.strlen(p) < 3U || p[0] != 34 || last[0] != 34
+                    book\cursor := 0
+                    return: 0
+                p := p + 1
+                e := e - 1
+                e[0] := 0
+            if: p[0] = 0 || c.strpbrk(p "\r\t\"") != 0
+                book\cursor := 0
+                return: 0
+            return: p
+    row:
+        book :@Index
+        r :@Row
+        return: int
+        read:
+            r\name := field\take(book "    module:\n        name: " 1)
+            r\version := field\take(book "        version: " 1)
+            r\kind := field\take(book "        kind: " 1)
+            r\platform := field\take(book "        platform: " 1)
+            r\needs := field\take(book "        needs: " 1)
+            r\bytes := (cast: size_t word\number(field\take(book "        bytes: " 0)))
+            r\path := field\take(book "        path: " 1)
+            r\primary := field\take(book "        primary: " 1)
+            r\mirror := field\take(book "        mirror: " 1)
+            r\hash := field\take(book "        sha256: " 1)
+            r\license := field\take(book "        license: " 1)
+            r\kernel := word\number(field\take(book "        lmx: " 0))
+            r\archive := field\take(book "        archive: " 1)
+            r\binary := field\take(book "        entry: " 1)
+            if: book\cursor = 0 || word\valid(r\name) = 0 || word\valid(r\version) = 0 || word\valid(r\platform) = 0
+                return: 0
+            if: c.strcmp(r\kind "lmx") && c.strcmp(r\kind "c99") && c.strcmp(r\kind "tool") && c.strcmp(r\kind "app")
+                return: 0
+            if: c.strcmp(r\archive "file") && c.strcmp(r\archive "tar.gz") && c.strcmp(r\archive "zip")
+                return: 0
+            if: c.strcmp(r\archive "file") = 0 && (word\valid(r\binary) = 0 || c.strchr(r\binary 47) != 0)
+                return: 0
+            if: r\bytes = 0U || r\kernel = 0 || word\path(r\path) = 0 || word\path(r\binary) = 0 || word\url(r\primary) = 0
+                return: 0
+            if: c.strcmp(r\mirror "-") && word\url(r\mirror) = 0
+                return: 0
+            if: c.strlen(r\hash) != 64U || c.strspn(r\hash "0123456789abcdef") != 64U
+                return: 0
+            i :int 0
+            while: i < book\count
+                items :@@ book\rows
+                other :@Row (cast: (@Row) items[i])
+                if: c.strcmp(other\name r\name) = 0 && c.strcmp(other\version r\version) = 0 && c.strcmp(other\platform r\platform) = 0
+                    return: 0
+                i += 1
+            return: 1
+    index:
+        book :@Index
+        input :@char
+        return: int
+        parse:
+            if: word\signed(input) = 0
+                c.fputs("Invalid Ed25519 signature.\n" c.stderr)
+                return: 0
+            book\text := c.strdup(input + 139)
+            book\cursor := book\text
+            book\rows := (cast: (@@) c.calloc(1024U sizeof(@)))
+            book\count := 0
+            if: book\text = 0 || book\rows = 0
+                return: 0
+            if: word\number(field\take(book "catalogue:\n    format: " 0)) != 1
+                c.fputs("Unsupported list format. This loader reads format 1.\n" c.stderr)
+                return: 0
+            book\serial := word\number(field\take(book "    serial: " 0))
+            book\date := field\take(book "    date: " 1)
+            if: book\serial = 0 || book\date = 0 || c.strlen(book\date) != 10U || c.strspn(book\date "0123456789-") != 10U
+                return: 0
+            head :@char book\cursor
+            while: head[0] != 0
+                r :@Row (cast: (@Row) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Row)))
+                if: book\count >= 1024 || r = 0 || row\read(book r) = 0
+                    c.fprintf(c.stderr "Invalid record %d in the module list.\n" (book\count + 1))
+                    return: 0
+                items :@@ book\rows
+                items[book\count] := r
+                book\count += 1
+                head := book\cursor
+            return: book\count > 0
+    dispose:
+        book :@Index
+        clear:
+            c.free(book\raw)
+            c.free(book\text)
+            c.free(book\rows)
+            book\text := 0
+            book\rows := 0
+    # Keep the bytes and the parsed view together. A cached list is always
+    # reverified using the same public key as its built-in predecessor.
+    choice:
+        previous :@Index
+        raw :@char
+        source :@char
+        return: @Index
+        accept:
+            if: raw = 0
+                c.fprintf(c.stderr "%s: module list unavailable.\n" source)
+                return: 0
+            trial :@Index (cast: (@Index) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Index)))
+            if: trial = 0
+                c.free(raw)
+                return: 0
+            trial\raw := raw
+            trial\source := source
+            if: index\parse(trial raw) = 0
+                c.fprintf(c.stderr "%s: module list rejected.\n" source)
+                dispose\clear(trial)
+                return: 0
+            if: previous != 0
+                if: trial\serial < previous\serial || (trial\serial = previous\serial && c.strcmp(previous\raw raw) != 0)
+                    c.fprintf(c.stderr "%s: older or conflicting list %d rejected. Keeping %d.\n" source trial\serial previous\serial)
+                    dispose\clear(trial)
+                    return: 0
+            return: trial
+    remote:
+        req :@Request
+        book :@Index
+        url :@char
+        return: @Index
+        list:
+            file :[4096]char
+            c.printf("Requesting list %s (up to 1048576 bytes)\n" url)
+            if: c.li_join(@file[0] req\temp "list") = 0 || transport.transport\fetch(url @file[0] 1048576U) = 0
+                c.fprintf(c.stderr "%s: could not retrieve the list.\n" url)
+                return: 0
+            data :@char c.li_read(@file[0])
+            c.li_remove(@file[0])
+            return: choice\accept(book data url)
+    lists:
+        req :@Request
+        return: @Index
+        choose:
+            book :@Index choice\accept(0 c.strdup((cast: (@char) c.li_builtin)) "embedded")
+            if: book = 0
+                return: 0
+            newer :@Index 0
+            cached :int c.li_kind(req\cache)
+            if: cached != 0
+                # Do not silently reset the high-water mark if the file is damaged.
+                newer := choice\accept(0 c.li_read(req\cache) "cache")
+                if: newer = 0 || (newer\serial = book\serial && c.strcmp(newer\raw book\raw) != 0)
+                    c.fputs("Cannot verify the previously accepted module list.\n" c.stderr)
+                    dispose\clear(book)
+                    if: newer != 0
+                        dispose\clear(newer)
+                    return: 0
+                if: newer\serial >= book\serial
+                    dispose\clear(book)
+                    book := newer
+                else:
+                    dispose\clear(newer)
+                    cached := 0
+            newer := 0
+            if: req\online && req\yes && c.strcmp(req\command "list") = 0
+                newer := remote\list(req book c.LI_GITHUB)
+                if: newer = 0
+                    newer := remote\list(req book c.LI_GITLAB)
+            if: newer = 0 && req\folder != 0
+                p :[4096]char
+                if: c.li_join(@p[0] req\folder "modules.lmx") && c.li_kind(@p[0]) != 0
+                    newer := choice\accept(book c.li_read(@p[0]) req\folder)
+            if: newer != 0
+                if: newer\serial > book\serial
+                    cached := 0
+                dispose\clear(book)
+                book := newer
+            if: cached = 0
+                saved :[4096]char
+                if: c.li_join(@saved[0] req\temp "accepted") = 0 || c.li_save(@saved[0] book\raw) = 0 || c.li_move(@saved[0] req\cache 1) = 0
+                    c.fputs("Cannot save the signed list.\n" c.stderr)
+                    dispose\clear(book)
+                    return: 0
+            c.printf("List %s / %d from %s, target %s\n" book\date book\serial book\source c.LI_PLATFORM)
+            return: book
+    eligible:
+        r :@Row
+        return: int
+        here:
+            if: r\kernel > 225
+                return: 0
+            if: c.strcmp(r\platform "any") = 0
+                return: 1
+            if: c.strcmp(r\platform c.LI_PLATFORM) != 0
+                return: 0
+            if: c.strcmp(r\kind "tool") != 0
+                return: 1
+            rev :int c.li_os_release()
+            xpack :int c.strcmp(r\name "gcc") = 0 || c.strcmp(r\name "clang") = 0
+            if: c.strncmp(r\platform "linux-" 6U) = 0
+                return: rev >= 217 && (xpack = 0 || rev >= 228)
+            if: c.strncmp(r\platform "macos-" 6U) = 0
+                if: xpack || c.strcmp(r\platform "macos-arm64") = 0
+                    return: rev >= 20
+                if: c.strcmp(r\name "python") = 0
+                    return: rev >= 19
+                return: rev >= 13
+            if: c.strncmp(r\platform "windows-" 8U) = 0
+                if: xpack
+                    return: rev >= 1000 && c.li_ucrt()
+                if: c.strcmp(r\name "python") = 0 && c.strncmp(r\version "3.13." 5U) = 0
+                    return: rev >= 603
+                return: rev >= 1000
+            return: 0
+    select:
+        req :@Request
+        book :@Index
+        return: @Row
+        find:
+            i :int 0
+            match :@Row 0
+            items :@@ book\rows
+            while: i < book\count
+                r :@Row (cast: (@Row) items[i])
+                if: eligible\here(r)
+                    if: req\name = 0
+                        c.printf("%s %s  %s  %s  %d bytes  %s\n" r\name r\version r\kind r\platform (cast: int r\bytes) r\license)
+                    else:
+                        if: c.strcmp(req\name r\name) = 0 && c.strcmp(req\version r\version) = 0
+                            if: match = 0 || c.strcmp(r\platform "any") != 0
+                                match := r
+                i += 1
+            return: match
+    # Hash exactly the bytes copied from an offline file, or read a private
+    # transfer that has already finished. A short/long copy is never published.
+    digest:
+        r :@Row
+        path :@char
+        output :@char
+        return: int
+        check:
+            if: c.li_regular(path) = 0
+                return: 0
+            src :@c.FILE c.li_open(path "rb")
+            if: src = 0
+                return: 0
+            dst :@c.FILE 0
+            if: output != 0
+                dst := c.li_open(output "wb")
+                if: dst = 0
+                    c.fclose(src)
+                    return: 0
+            state :c.crypto_hash_sha256_state sys.c\zero(c.crypto_hash_sha256_state)
+            ok :int c.crypto_hash_sha256_init(@state) = 0
+            total :size_t 0U
+            buf :[32768]byte
+            while: ok
+                n :size_t c.fread(@buf[0] 1U 32768U src)
+                if: n = 0U
+                    break
+                total += n
+                if: total > r\bytes || c.crypto_hash_sha256_update(@state @buf[0] n) != 0 || (dst != 0 && c.fwrite(@buf[0] 1U n dst) != n)
+                    ok := 0
+            if: c.ferror(src) || total != r\bytes
+                ok := 0
+            c.fclose(src)
+            if: dst != 0 && c.fclose(dst) != 0
+                ok := 0
+            hash :[32]byte
+            hex :[65]char
+            if: c.crypto_hash_sha256_final(@state @hash[0]) != 0
+                return: 0
+            c.sodium_bin2hex(@hex[0] 65U @hash[0] 32U)
+            if: ok = 0 || c.strcmp(@hex[0] r\hash) != 0
+                c.fprintf(c.stderr "%s %s: wrong size or SHA-256. The file may be another version.\n" r\name r\version)
+                return: 0
+            return: 1
+    network:
+        r :@Row
+        url :@char
+        part :@char
+        return: int
+        get:
+            if: c.strcmp(url "-") = 0
+                return: 0
+            c.printf("Trying %s\n" url)
+            if: transport.transport\fetch(url part r\bytes) = 0
+                return: 0
+            if: digest\check(r part 0)
+                c.printf("Verified %s\n" url)
+                return: 1
+            c.fprintf(c.stderr "Rejected file from %s\n" url)
+            c.li_remove(part)
+            return: 0
+    payload:
+        req :@Request
+        r :@Row
+        part :@char
+        return: int
+        obtain:
+            if: req\online
+                if: network\get(r r\primary part) || network\get(r r\mirror part)
+                    return: 1
+            if: req\folder != 0
+                source :[4096]char
+                if: c.li_join(@source[0] req\folder r\path) && digest\check(r @source[0] part)
+                    c.printf("Verified %s\n" @source[0])
+                    return: 1
+            c.fprintf(c.stderr "No valid file. Put %s in a folder and use --from DIR.\n" r\path)
+            return: 0
+    owned:
+        path :@char
+        return: int
+        check:
+            mark :[4096]char
+            if: c.li_folder(path) = 0 || c.li_join(@mark[0] path ".lmx-installed") = 0
+                return: 0
+            text :@char c.li_read(@mark[0])
+            if: text = 0
+                return: 0
+            ok :int c.strlen(text) = 64U && c.strspn(text "0123456789abcdef") = 64U
+            c.free(text)
+            return: ok
+    dependencies:
+        req :@Request
+        needs :@char
+        return: int
+        check:
+            if: c.strcmp(needs "-") = 0
+                return: 1
+            one :@char needs
+            while: one != 0
+                more :@char c.strchr(one 44)
+                if: more != 0
+                    more[0] := 0
+                    more := more + 1
+                at :@char c.strchr(one 64)
+                if: at = 0
+                    return: 0
+                at[0] := 0
+                valid :int word\valid(one) && word\valid(at + 1)
+                at[0] := 64
+                path :[4096]char
+                if: valid = 0 || c.li_join(@path[0] req\root one) = 0 || owned\check(@path[0]) = 0
+                    c.fprintf(c.stderr "Install the dependency %s first.\n" one)
+                    return: 0
+                one := more
+            return: 1
+    publish:
+        req :@Request
+        r :@Row
+        return: int
+        add:
+            c.printf("Install %s %s (%s), %d bytes, %s\nDestination %s\n" r\name r\version r\platform (cast: int r\bytes) r\license req\dest)
+            if: req\online
+                c.printf("Source %s\n" r\primary)
+                if: c.strcmp(r\mirror "-") != 0
+                    c.printf("Mirror %s\n" r\mirror)
+            if: req\folder != 0
+                c.printf("Folder %s/%s\n" req\folder r\path)
+            if: req\online = 0 && req\folder = 0
+                c.printf("Use --from DIR with %s or --online for %s\n" r\path r\primary)
+            if: dependencies\check(req r\needs) = 0
+                return: 0
+            if: req\yes = 0
+                c.puts("Add --yes to install.")
+                return: 1
+            if: c.li_kind(req\dest) != 0
+                c.fputs("Destination already exists. Keep it or remove this version first.\n" c.stderr)
+                return: 0
+            file :[4096]char
+            stage :[4096]char
+            path :[4096]char
+            if: c.li_join(@file[0] req\temp "payload") = 0 || c.li_join(@stage[0] req\temp "module") = 0 || c.li_join(@path[0] @stage[0] r\binary) = 0
+                return: 0
+            if: payload\obtain(req r @file[0]) = 0 || c.li_mkdir(@stage[0]) = 0
+                return: 0
+            if: c.strcmp(r\archive "file") = 0
+                if: c.li_move(@file[0] @path[0] 0) = 0
+                    return: 0
+            else:
+                if: c.li_unpack(r\archive @file[0] @stage[0]) = 0
+                    c.fputs("Cannot unpack the verified archive safely.\n" c.stderr)
+                    return: 0
+            executable :int c.strcmp(r\kind "tool") = 0 || c.strcmp(r\kind "app") = 0
+            if: c.li_entry(@path[0] executable) = 0
+                c.fprintf(c.stderr "Missing entry %s. No files installed.\n" r\binary)
+                return: 0
+            if: c.li_join(@path[0] @stage[0] ".lmx-installed") = 0 || c.li_save(@path[0] r\hash) = 0 || c.li_move(@stage[0] req\dest 0) = 0
+                c.fputs("Cannot publish this module.\n" c.stderr)
+                return: 0
+            c.printf("Installed %s %s at %s/%s\n" r\name r\version req\dest r\binary)
+            return: 1
+    operation:
+        req :@Request
+        return: int
+        perform:
+            if: req\name != 0
+                label :[200]char
+                c.snprintf(@label[0] 200U "%s@%s" req\name req\version)
+                if: c.li_join(req\dest req\root @label[0]) = 0
+                    return: 0
+                if: c.strcmp(req\command "remove") = 0
+                    if: owned\check(req\dest) = 0
+                        c.fputs("No installation owned by this loader at the requested path.\n" c.stderr)
+                        return: 0
+                    if: req\yes = 0
+                        c.printf("Remove %s and its contents with --yes.\n" req\dest)
+                        return: 1
+                    retired :[4096]char
+                    if: c.li_join(@retired[0] req\temp "removed") = 0 || c.li_move(req\dest @retired[0] 0) = 0
+                        c.fputs("This version could not be removed.\n" c.stderr)
+                        return: 0
+                    c.printf("Removed %s %s\n" req\name req\version)
+                    return: 1
+            book :@Index lists\choose(req)
+            if: book = 0
+                return: 0
+            r :@Row select\find(req book)
+            ok :int 1
+            if: req\name != 0
+                if: r = 0
+                    c.fprintf(c.stderr "No compatible %s %s for %s on this OS and LMX version. Run install list.\n" req\name req\version c.LI_PLATFORM)
+                    ok := 0
+                else:
+                    ok := publish\add(req r)
+            dispose\clear(book)
+            return: ok
+    options:
+        req :@Request
+        words :@@
+        count :size_t
+        return: int
+        parse:
+            if: count < 3U
+                return: 0
+            req\command := (cast: (@char) words[2])
+            i :size_t 3U
+            if: c.strcmp(req\command "add") = 0 || c.strcmp(req\command "remove") = 0
+                if: count < 5U
+                    return: 0
+                req\name := (cast: (@char) words[3])
+                req\version := (cast: (@char) words[4])
+                if: word\valid(req\name) = 0 || word\valid(req\version) = 0
+                    return: 0
+                i := 5U
+            else:
+                if: c.strcmp(req\command "list") != 0
+                    return: 0
+            while: i < count
+                flag :@char (cast: (@char) words[i])
+                i += 1U
+                if: c.strcmp(flag "--yes") = 0
+                    req\yes := 1
+                else:
+                    if: c.strcmp(flag "--online") = 0
+                        req\online := 1
+                    else:
+                        if: c.strcmp(flag "--from") != 0 || i >= count || req\folder != 0
+                            return: 0
+                        req\folder := (cast: (@char) words[i])
+                        if: c.strlen(req\folder) = 0
+                            return: 0
+                        i += 1U
+            return: 1
+    usage:
+        show:
+            c.puts("mix install list [--online] [--from DIR] [--yes]")
+            c.puts("mix install add NAME VERSION [--online] [--from DIR] [--yes]")
+            c.puts("mix install remove NAME VERSION [--yes]")
+            c.puts("Without --yes: print the plan. Only --online --yes permits HTTPS.")
+            c.puts("Refresh the list separately before an online install. A local folder can contain modules.lmx.")
+    session:
+        req :@Request
+        return: int
+        doWork:
+            home :[4096]char
+            root :[4096]char
+            temp :[4096]char
+            cache :[4096]char
+            dest :[4096]char
+            req\root := @root[0]
+            req\temp := @temp[0]
+            req\cache := @cache[0]
+            req\dest := @dest[0]
+            if: c.li_home(@home[0]) = 0 || c.li_join(req\root @home[0] ".lmx-modules") = 0 || c.li_private(req\root) = 0
+                c.fputs("A private, writable home directory is required.\n" c.stderr)
+                return: 0
+            if: c.li_join(req\temp req\root ".busy") = 0 || c.li_join(req\cache req\root "modules.lmx") = 0 || c.li_mkdir(req\temp) = 0
+                c.fputs("Another installation is in progress or the working folder is unavailable.\n" c.stderr)
+                return: 0
+            if: req\online && req\yes = 0 && req\name = 0
+                c.printf("With --yes: try %s then %s (up to 1048576 bytes per list) for %s\n" c.LI_GITHUB c.LI_GITLAB req\cache)
+            ok :int operation\perform(req)
+            if: c.li_remove(req\temp) = 0
+                c.fprintf(c.stderr "Could not remove working folder %s.\n" req\temp)
+                return: 0
+            return: ok
+    # Direct calls use the same consent and staging path as the console.
+    execute:
+        req :@Request
+        return: int
+        apply:
+            if: crypto.sodium\start\init() < 0 || session\doWork(req) = 0
+                return: 2
+            return: 0
+    embedded:
+        cmd :@char
+        moduleName :@char
+        revision :@char
+        fromDir :@char
+        online :int
+        consent :int
+        return: int
+        apply:
+            if: cmd = 0 || (fromDir != 0 && fromDir[0] = 0)
+                return: 2
+            if: c.strcmp(cmd "list") = 0
+                if: moduleName != 0 || revision != 0
+                    return: 2
+            else:
+                if: (c.strcmp(cmd "add") != 0 && c.strcmp(cmd "remove") != 0) || word\valid(moduleName) = 0 || word\valid(revision) = 0
+                    return: 2
+            req :@Request (cast: (@Request) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Request)))
+            if: req = 0
+                return: 2
+            req\command := cmd
+            req\name := moduleName
+            req\version := revision
+            req\folder := fromDir
+            req\online := online
+            req\yes := consent
+            return: execute\apply(req)
+    dispatch:
+        words :@@
+        n :size_t
+        return: int
+        go:
+            if: n < 2U || c.strcmp((cast: (@char) words[1]) "install") != 0
+                usage\show()
+                return: 2
+            if: n = 2U || (n = 3U && c.strcmp((cast: (@char) words[2]) "--help") = 0)
+                usage\show()
+                return: 0
+            req :@Request (cast: (@Request) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Request)))
+            if: req = 0 || options\parse(req words n) = 0
+                usage\show()
+                return: 2
+            return: execute\apply(req)
+    launchArgs:
+        return: int
+        start:
+            launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+            if: launch = 0
+                return: 2
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+            given :@KernelLmx settings\mainArgs
+            if: given = 0 || length(given) > 16U
+                return: 2
+            input :@@ (cast: (@@) given\storage)
+            argv :[16]@char
+            storage :[65536]char
+            i :size_t 0U
+            while: i < length(given)
+                arg :@KernelLmx (cast: (@KernelLmx) input[i])
+                if: length(arg) >= 4096U
+                    return: 2
+                p :@char @storage[i * 4096U]
+                if: length(arg) > 0U
+                    c.memcpy(p arg\storage length(arg))
+                p[length(arg)] := 0
+                argv[i] := p
+                i += 1U
+            return: dispatch\go((cast: (@@) @argv[0]) i)
+entry:
+    import: @layout
+    return: int
+    selected:
+        launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+        if: launch = 0
+            return: 0
+        settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+        args :@KernelLmx settings\mainArgs
+        if: args = 0 || length(args) < 2U
+            return: 0
+        words :@@ (cast: (@@) args\storage)
+        flag :@KernelLmx (cast: (@KernelLmx) words[1])
+        return: length(flag) = 7U && c.memcmp(flag\storage "install" 7U) = 0
+    run:
+        return: loader\launchArgs\start()
+# No command-line parser, subprocess or Commander is required by the host.
+api:
+    command :@char
+    moduleName :@char
+    version :@char
+    folder :@char
+    online :int
+    consent :int
+    return: int
+    apply:
+        return: loader\embedded\apply(command moduleName version folder online consent)
+location:
+    moduleName :@char
+    version :@char
+    return: @char
+    find:
+        if: loader\word\valid(moduleName) = 0 || loader\word\valid(version) = 0
+            return: 0
+        home :[4096]char
+        root :[4096]char
+        path :[4096]char
+        tag :[200]char
+        c.snprintf(@tag[0] 200U "%s@%s" moduleName version)
+        if: c.li_home(@home[0]) = 0 || c.li_join(@root[0] @home[0] ".lmx-modules") = 0 || c.li_folder(@root[0]) = 0
+            return: 0
+        if: c.li_join(@path[0] @root[0] @tag[0]) = 0 || loader\owned\check(@path[0]) = 0
+            return: 0
+        return: c.strdup(@path[0])

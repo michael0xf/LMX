@@ -1,0 +1,157 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# A private HOME and an ephemeral root of trust. Exercise the installed program
+# through its CLI, not copies of the list reader or installer methods.
+LoaderCheck:
+    argument:
+        args :@c.cJSON
+        word :@char
+        put:
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(word))
+    call:
+        action :@char
+        name :@char
+        version :@char
+        online :int
+        yes :int
+        folder :@char
+        code :int
+        needle :@char
+        also :@char
+        return: int
+        expect:
+            args :@c.cJSON c.cJSON_CreateArray()
+            argument\put(args c.getenv("CHECK_LOADER"))
+            argument\put(args "install")
+            argument\put(args action)
+            if: name != 0
+                argument\put(args name)
+                argument\put(args version)
+            if: online
+                argument\put(args "--online")
+            if: yes
+                argument\put(args "--yes")
+            if: folder != 0
+                argument\put(args "--from")
+                argument\put(args folder)
+            reply :@char check.command\run(args 0 30000U code)
+            ok :int reply != 0 && (needle = 0 || c.strstr(reply needle) != 0) && (also = 0 || c.strstr(reply also) != 0)
+            if: ok = 0
+                words :@char c.cJSON_PrintUnformatted(args)
+                c.fprintf(c.stderr "Failed installer check %s\n" words)
+                c.free(words)
+                if: reply != 0
+                    c.fprintf(c.stderr "Got %.1024s\n" reply)
+            c.cJSON_Delete(args)
+            c.free(reply)
+            return: ok
+    disk:
+        path :@char
+        expected :@char
+        return: int
+        check:
+            fp :@c.FILE c.fopen(path "rb")
+            if: fp = 0
+                return: expected = 0
+            data :[4096]char
+            n :size_t c.fread(@data[0] 1U 4096U fp)
+            c.fclose(fp)
+            if: expected = 0
+                return: 0
+            other :@c.FILE c.fopen(expected "rb")
+            if: other = 0
+                return: 0
+            bytes :[4096]char
+            m :size_t c.fread(@bytes[0] 1U 4096U other)
+            c.fclose(other)
+            return: n < 4096U && check.bytes\same(@data[0] n @bytes[0] m)
+    requests:
+        expected :@char
+        return: int
+        check:
+            fp :@c.FILE c.fopen("requests.log" "rb")
+            if: fp = 0
+                return: 0
+            data :[2048]char
+            n :size_t c.fread(@data[0] 1U 2047U fp)
+            data[n] := 0
+            c.fclose(fp)
+            if: check.bytes\same(@data[0] n expected c.strlen(expected)) = 0
+                c.fprintf(c.stderr "Unexpected request order: %s\n" @data[0])
+                return: 0
+            fp := c.fopen("requests.log" "wb")
+            return: fp != 0 && c.fclose(fp) = 0
+    start:
+        return: int
+        run:
+            one :@char "test home/.lmx-modules/toy@1/toy.lm2"
+            two :@char "test home/.lmx-modules/toy@2/toy.lm2"
+            original :@char "local files/lmx-dev/libraries/toy/toy.lm2"
+            updated :@char "local files/toy2.lm2"
+            if: call\expect("list" 0 0 0 0 0 0 "embedded" "toy 1") = 0
+                return: 1
+            if: call\expect("add" "toy" "1" 0 0 "local files" 0 "247" "toy@1") = 0 || disk\check(one 0) = 0
+                return: 2
+            # Same length, one changed byte. A size check alone cannot catch it.
+            if: call\expect("add" "toy" "1" 0 1 "damaged" 2 0 0) = 0 || disk\check(one 0) = 0
+                return: 3
+            if: call\expect("list" 0 0 1 0 0 0 "toy 1" 0) = 0 || requests\check("") = 0
+                return: 20
+            # Both main copies now differ from the bytes named by the old list.
+            if: disk\check("server/primary/main/toy.lm2" updated) = 0 || disk\check("server/mirror/main/toy.lm2" updated) = 0
+                return: 21
+            if: call\expect("add" "toy" "1" 1 1 0 0 "Installed toy 1" 0) = 0 || disk\check(one original) = 0 || requests\check("/primary/release-1/toy.lm2\n") = 0
+                return: 23
+            if: call\expect("remove" "toy" "1" 0 1 0 0 "Removed toy 1" 0) = 0 || disk\check(one 0) = 0
+                return: 24
+            c.puts("PASS changed main on both sites, earlier list still installs the same bytes.")
+            if: call\expect("add" "toy" "1" 0 1 "local files" 0 "Installed toy 1" 0) = 0 || disk\check(one original) = 0
+                return: 4
+            if: call\expect("add" "toy" "99" 0 1 "local files" 2 0 0) = 0 || call\expect("add" "absent" "1" 0 1 "local files" 2 0 0) = 0
+                return: 5
+            if: call\expect("add" "elsewhere" "1" 1 1 "local files" 2 0 0) = 0 || call\expect("add" "newkernel" "1" 1 1 "local files" 2 0 0) = 0
+                return: 6
+            if: call\expect("list" 0 0 0 0 "newer" 0 "toy 2" 0) = 0 || call\expect("list" 0 0 0 0 0 0 "toy 2" 0) = 0
+                return: 7
+            if: call\expect("list" 0 0 0 0 "tampered" 0 "toy 2" 0) = 0 || call\expect("list" 0 0 0 0 "older" 0 "toy 2" 0) = 0
+                return: 8
+            if: call\expect("list" 0 0 0 0 "future" 0 "toy 2" 0) = 0
+                return: 9
+            if: call\expect("list" 0 0 0 0 "conflict" 0 "toy 2" 0) = 0
+                return: 22
+            if: call\expect("add" "toy" "2" 0 1 "local files" 0 "Installed toy 2" 0) = 0 || disk\check(two updated) = 0 || disk\check(one original) = 0
+                return: 10
+            if: call\expect("remove" "toy" "1" 0 1 0 0 "Removed toy 1" 0) = 0 || disk\check(one 0) = 0 || disk\check(two updated) = 0
+                return: 11
+            if: call\expect("remove" "toy" "2" 0 1 0 0 "Removed toy 2" 0) = 0 || disk\check(two 0) = 0 || requests\check("") = 0
+                return: 12
+            c.puts("PASS local consent, hash, platform, version, signature, rollback, cache, update and removal.")
+            # The primary has no list yet. The mirror is current. Its signed
+            # version wins before a newer list delivered in the local folder.
+            if: call\expect("list" 0 0 1 1 "fallback" 0 "toy 3" 0) = 0 || requests\check("/primary/modules.lmx\n/mirror/modules.lmx\n") = 0
+                return: 13
+            if: c.rename("primary.lmx" "server/primary/modules.lmx") != 0
+                return: 14
+            if: call\expect("list" 0 0 1 1 "fallback" 0 "toy 4" 0) = 0 || requests\check("/primary/modules.lmx\n") = 0
+                return: 15
+            # Now the primary's signature no longer matches and the mirror has
+            # already fallen behind the highest checked serial.
+            if: c.remove("server/primary/modules.lmx") != 0 || c.rename("tampered/modules.lmx" "server/primary/modules.lmx") != 0
+                return: 16
+            if: call\expect("list" 0 0 1 1 "fallback" 0 "toy 5" 0) = 0 || requests\check("/primary/modules.lmx\n/mirror/modules.lmx\n") = 0
+                return: 17
+            if: c.remove("server/primary/release-1/toy.lm2") != 0
+                return: 25
+            if: call\expect("add" "toy" "1" 1 1 0 0 "Installed toy 1" 0) = 0 || disk\check(one original) = 0 || requests\check("/primary/release-1/toy.lm2\n/mirror/v1/toy.lm2\n") = 0
+                return: 18
+            if: call\expect("remove" "toy" "1" 0 1 0 0 "Removed toy 1" 0) = 0 || disk\check(one 0) = 0
+                return: 19
+            if: c.remove("server/mirror/v1/toy.lm2") != 0 || c.rename("damaged/lmx-dev/libraries/toy/toy.lm2" "server/mirror/v1/toy.lm2") != 0
+                return: 26
+            if: call\expect("add" "toy" "1" 1 1 0 2 0 0) = 0 || disk\check(one 0) = 0 || requests\check("/primary/release-1/toy.lm2\n/mirror/v1/toy.lm2\n") = 0
+                return: 27
+            c.puts("PASS HTTPS request order, mirror on 404, fallback after bad signature and stale mirror, verified payload.")
+            return: 0

@@ -1,0 +1,7 @@
+default.include=./
+default.include=miniz
+default.include=libsodium/src/libsodium/include
+default.include=libsodium/src/libsodium/include/sodium
+default.include=./../crypto/include
+default.include=curl/include
+default.defines=-DCURL_STATICLIB

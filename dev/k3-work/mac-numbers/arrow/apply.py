@@ -222,27 +222,91 @@ edit("interpreter.lm2", [(
                         return: 0
 ''', 1)])
 
-# `required: a b` in DATA marks the inputs it names, as `required: a :int` marks the one it declares (LMX_semantics :2460, :2464; s1140/04b)
+# `required: a b` in DATA marks the inputs it names, as `required: a :int` marks the one it declares, wherever in the DATA the declaration stands
+# (LMX_semantics :2460, :2464; s1140/04b). A call of a group whose mark names no input is refused. A `required:` line in the CODE of a method is checked where it is reached and marks nothing
 edit("walk.lm2", [(
-    '''                            inside :int Walk\\state_places_names_collect\\collect(state block list inner_required inner_const inner_context)
-                            if: inside != 0
-                                return: inside
-''', '''                            inside :int Walk\\state_places_names_collect\\collect(state block list inner_required inner_const inner_context)
-                            if: inside != 0
-                                return: inside
-                            if: Printer\\arena_name_word\\equals(arena head "required") != 0
-                                marked :@@ (cast: (@@) block\\storage)
-                                mark_at :size_t 0U
-                                while: mark_at < length(block)
-                                    if: Printer\\arena_place\\field(arena marked + mark_at) = Printer\\field\\atom
-                                        marked_name :@KernelLmx Names\\arena_slot\\lookup(arena marked + mark_at)
-                                        entry_at :size_t 0U
-                                        while: entry_at < list\\names_count
-                                            entry_of :@PlaceName (list\\names + entry_at)
-                                            if: marked_name != 0 && entry_of\\name = marked_name
-                                                entry_of\\flag_required := 1
-                                            entry_at := entry_at + 1U
-                                    mark_at := mark_at + 1U
+    '''                if: status = 0
+                    status := Walk\\state_places_names_scan\\scan(state holder row)
+''', '''                if: status = 0
+                    status := Walk\\state_places_names_scan\\scan(state holder row)
+                if: status = 0
+                    Walk\\state_places_names_mark\\named(state holder row)
+''', 1), (
+    '''        state_places_names_collect:
+''', '''        state_places_names_mark:
+            state :@WalkState
+            holder :@KernelLmx
+            list :@PlaceList
+            return: int
+            named:
+                arena :@KernelArena state\\arena
+                cells :@@ (cast: (@@) holder\\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells + at) "required") != 0
+                        block :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        marked :@@ (cast: (@@) block\\storage)
+                        mark_at :size_t 0U
+                        while: mark_at < length(block)
+                            if: Printer\\arena_place\\field(arena marked + mark_at) = Printer\\field\\atom
+                                Walk\\state_places_name_to_int\\marked(state list Names\\arena_slot\\lookup(arena marked + mark_at))
+                            mark_at := mark_at + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        # marks the places of that name required; 1 where there is one
+        state_places_name_to_int:
+            state :@WalkState
+            list :@PlaceList
+            name :@KernelLmx
+            return: int
+            marked:
+                found :int 0
+                entry_at :size_t 0U
+                while: name != 0 && entry_at < list\\names_count
+                    entry_of :@PlaceName (list\\names + entry_at)
+                    if: entry_of\\name = name && (entry_of\\role = 2 || entry_of\\role = 3)
+                        entry_of\\flag_required := 1
+                        found := 1
+                    entry_at := entry_at + 1U
+                return: found
+        ---
+        # the first name in a DATA `required:` of holder that is no place of it, or 0
+        state_holder_to_ref_lmx_required:
+            state :@WalkState
+            holder :@KernelLmx
+            return: @KernelLmx
+            strange:
+                arena :@KernelArena state\\arena
+                row :@PlaceList Walk\\state_places_names_ensure\\ensure(state holder)
+                if: row = 0
+                    return: 0
+                cells :@@ (cast: (@@) holder\\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells + at) "required") != 0
+                        block :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        marked :@@ (cast: (@@) block\\storage)
+                        mark_at :size_t 0U
+                        while: mark_at < length(block)
+                            if: Printer\\arena_place\\field(arena marked + mark_at) = Printer\\field\\atom
+                                name :@KernelLmx Names\\arena_slot\\lookup(arena marked + mark_at)
+                                if: name != 0 && Walk\\state_places_name_to_int\\marked(state row name) = 0
+                                    return: name
+                            mark_at := mark_at + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        state_places_names_collect:
+''', 1), (
+    '''                group :@KernelLmx saved\\parent
+                if: LowerOut\\text_char_to_int\\put(text '(') != 0
+''', '''                group :@KernelLmx saved\\parent
+                strange :@KernelLmx Walk\\state_holder_to_ref_lmx_required\\strange(state group)
+                if: strange != 0
+                    state\\wanted := strange
+                    return: Walk\\state_rule_to_int\\refuse(state "`required:` names no input of this group")
+                if: LowerOut\\text_char_to_int\\put(text '(') != 0
 ''', 1)])
 
 edit("interpreter.lm2", [(
@@ -255,10 +319,15 @@ edit("interpreter.lm2", [(
                     if: Printer\\arena_place\\field(arena cells + mark_at) = Printer\\field\\atom
                         marked_name :@KernelLmx Names\\arena_slot\\lookup(arena cells + mark_at)
                         input_at :size_t 0U
+                        listed :int 0
                         while: input_at < frame\\used
-                            if: marked_name != 0 && Names\\arena_slot\\lookup(arena (cast: (@@) frame\\declarers[input_at])) = marked_name && (input_at > 63U || ((frame\\supplied >> input_at) & 1ULL) = 0ULL)
-                                return: Interpreter\\state_rule_to_int\\refuse(state "the call does not supply a required input")
+                            if: marked_name != 0 && Names\\arena_slot\\lookup(arena (cast: (@@) frame\\declarers[input_at])) = marked_name
+                                listed := 1
+                                if: input_at > 63U || ((frame\\supplied >> input_at) & 1ULL) = 0ULL
+                                    return: Interpreter\\state_rule_to_int\\refuse(state "the call does not supply a required input")
                             input_at := input_at + 1U
+                        if: listed = 0
+                            return: Interpreter\\state_rule_to_int\\refuse(state "`required:` names no input declared before it")
                     mark_at := mark_at + 1U
                 # `required: int: x y`: the names stand in the block of the TYPE
                 at :size_t 0U

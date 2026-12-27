@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# DO NOT LAY (27 December): the emitter does not take the form written without `present` either; apply_step.py teaches the emitter the step instead.
 # The mend of 225 (the census of sys.translate: 37 programs refused at `l_Records_owner_to_ref_lmx_present(...)\storage`): under state\protos (sys.translate of a selected
 # Structure writes machine code) a field read in place writes no call of `present`, the form both writers already write for a source without that method: a null
 # owner is then the machine's signal. The C of a program does not change. usage: python3 -I apply_present.py TREE

@@ -1,0 +1,41 @@
+# the interpreter calls a method of a Structure whose name a module of the kernel bears too (`Reader`), and one through a field that holds a pointer (`model\increment()`).
+# Probe\run is interpreted: nothing calls it but a letter. 56: 5 from Reader\read, 6 in Model\count.
+Reader:
+    return: int
+    read:
+        return: 5
+Model:
+    count :int 5
+    increment:
+        \count += 1
+Controller:
+    model :@ @Model
+    click:
+        model\increment()
+Probe:
+    return: int
+    run:
+        Controller\click()
+        return: Reader\read() * 10 + Model\count
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

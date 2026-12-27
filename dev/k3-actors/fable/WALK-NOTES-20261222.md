@@ -2860,3 +2860,85 @@ interpreter with the words of root_uncaught. The same with a `catch` written aft
 actual with an effect (`attempt(next())`, the name untaken, `catch: interpreter` around): the counter stands at 0
 after the catch. A call with an untaken name in a branch not reached: the interpreter answers, the translator
 refuses; the note of the row cites 9.1.4.
+
+## 71. `throws: copy(@(slice\throws))`: whose name `slice` is (27 Dec; fifth, from the slice of 229; D, mine; read, nothing run)
+
+fifth: the contract's examples write `throws: copy(@(slice\throws))`; the kernel refuses it on both roads («throws list
+(what is copied is no list and no method of the program)»), so 26 of mac-haiku's 32 slice programs stop before any slice.
+He offered: (a) the word `slice` there gives the list of the slice's failures; (b) the kernel gets a method `slice` under
+the root; (c) the examples are wrong. **None of the three as written. The examples are right, and `slice` is an ordinary
+name: the public name of the library's operation, found by the ordinary lookup.**
+
+**Read (the kernel is released 227, 7098bae00).** `docs/spec/OPERATION_FORMS.md` 4.1 (:146-167); semantics :1813, :1830,
+:1849, :2633-2637, :2738; contract `LMX_semantics.en.md` :2732-2744; `TERNARY_AND_SLICES.en.md` :10, :52, §5 (:123-131),
+:169, :190-198; `CORE_SEQUENCES_REGEX.en.md` :326-327, :393-405; the ten examples; the library
+`docs/spec/patterns/LMX_Fn_Receivers/src`: public.lmx :4-6, :65, sequences.lmx :43-58, failures.lmx (`FxThrows`);
+walk.lm2 :34056-34122 (`read_list`), `described`, `state_slot_to_int_machine\operator`, :27360-27378 (the library's face),
+:9968 (the translator's bracket slice); tool.lm2 :1107, :1910. Not read: the tool's collection of asked names (:1135 on),
+how the translator's slice behaves on a zero step, the copy of the library the tool reads on the Mac.
+
+**Facts.**
+- Every original example of `docs/spec/examples` that writes a bracket slice writes this line: 10 of 10 (array_storage
+  001; assignment_forms 005, 007, 008, 023; expression_slices 001, 002, 005, 009, 010). The guide :1259, :1282 too.
+- The reader of a `throws:` list looks for what `copy(@X)` names among the program's levels (`described`); a sign in
+  backticks with a row of the table gives the empty list; anything else is the refusal at walk.lm2:34116.
+- No file of the kernel holds the words `SequenceStep` or `ReceiverIndex`.
+- The library: `fun: const: … slice :@ @(FxSeqSlice\slice)` (public.lmx:65); `FxSeqSlice\slice` takes
+  `source begin end` and declares `throws: copy(@(FxThrows\sequence))`, which is
+  `FxKernelFailure FxTypeToken ReceiverIndex SequenceSize`. **No `SequenceStep`**, and no profile `slice(source spec)`.
+- The road of a bare name stands in 227 for a CALL: «a call of a name that no level declares is looked for among the
+  constants of the connected library, `lmx_library\fun\const` … a name of the program's own, found above, is the
+  program's» (walk.lm2:27360); the tool reads the needed files and the face of the asked names when a call found no
+  method, and walks once more (tool.lm2:1107, :1910; examples, 26–27 December).
+
+**1. Not (c).** OPERATION_FORMS 4.1: «`target\throws` обозначает конечное описание recoverable failures **выбранной
+операции**, а `throws: copy(target\throws)` принимает его поля обычным механизмом field stream. Чтение этого пути не
+вызывает target … Обычный метод, библиотечная публикация, символьный операнд и системный ресивер предоставляют одно
+представление своего действительного договора». The operation a bracket slice selects is named by TERNARY §5, «One
+`slice` name, explicit profiles»: «The suffix uses `slice(source spec)` … These are overloads of one canonical name».
+
+**2. Not (b).** An operation of the catalogue is written once, in the library, and never a second time as a method of
+the kernel (LANGUAGE-METHODS-BY-NAME-20261225.md §1; plan item 34). A cell `slice` under every root would be paid by a
+compact product, and the name would have two homes with two lists.
+
+**3. Not a word that the reader knows; the ordinary lookup.** `slice` is an exact identifier. A program's own `slice`
+is found first and the path is then its (OPERATION_FORMS 8.2: the table «не перехватывает пользовательские имена перед
+обычным lookup»). Where no level declares it, the last answer is the library's face, as for a call: the constant field
+`slice`, and through it the method it names — a `const`'s written value is used directly — whose written `throws:` is
+read by `listed` as any method's. 4.1 again: «обычный путь адресует это самое определение; отдельный исполнитель или
+второй граф программы не создаётся». This is §6(a) of the page of 25 December applied to the first name of a PATH.
+  What the kernel owes: ONE method «what a first name that no level declares stands for», asked by the call (its lines
+  at :27360 become its body) and by `described`. The refusal of such a first name is the refusal of an undeclared call,
+  so the tool's reading of the library is set off alike, and its collection of asked names takes the first names of
+  paths. Nothing of the library's cells enters a product for this line: the list is read at translation and the names
+  of failures are names. The interpreter asks the same `listed`, so it has the same answer.
+
+**4. The library's list owes `SequenceStep`.** 4.1: the path gives «фактические конечные имена recoverable failures …
+которыми пользуется общий исполнитель соответствующей операции», and for a name with several branches «общий клиент
+описывает конечное объединение реально достижимых ветвей»; CORE_SEQUENCES :399: «A zero `range` or signed/strided slice
+step | `SequenceStep`»; one name is one target (semantics :1184), so one `throws:`. With today's text example 010
+(`nums[::0]`, expected `SequenceStep`) lets out a name its `run` does not declare. The mend: `FxSeqSlice\slice` declares
+`throws: copy(@(FxThrows\sequence)) SequenceStep`. It follows from three sentences of the contract and changes no rule;
+told to the author, made by the keeper of `docs/spec`, and in the copy the tool reads. The profile
+`slice(source spec)` as text of the library is NOT designed here.
+
+**5. What a bracket slice raises and obliges.** `SequenceStep` is declared, not implicit: «These are ordinary declared
+failures, not a new exception mechanism» (CORE_SEQUENCES :405). So it is delivered by name, to `catch: SequenceStep` or
+outward through `throws`. A method that writes a bracket slice uses the operation `slice`, and by :1813 covers the names
+of its list; the ten examples do exactly that with this line. The check is the call's check with the callee being the
+Structure the name stands for, and no reading of whether the step can be zero (TERNARY :10: «The `throws` description
+covers both branches because the choice may be unknown in advance»).
+  **Not in fifth's present slice.** The check is switched on after the road of 3 stands and after finder's count of the
+  programs that write a bracket slice and do not cover the list; those written by us get the line, the rule is not bent.
+  Left to that slice: a tree whose sources hold no library.
+
+**For fifth now.** The slice raises `SequenceStep` by name where it stands. Runs with the failures written by hand are
+his own probes; the rows of the table keep the examples' text and wait for 3 and 4.
+
+**Rows (judges), both roads.** The examples 001, 002, 005, 009 as written: their values. 010: `SequenceStep` leaves `run`.
+A program that declares its own `slice` with `throws: Mine` and copies `@(slice\throws)`: the list is `Mine`.
+`copy(@(nosuch\throws))`: the refusal of an undeclared name. The C of 001 with the line equals, byte for byte, the C of
+the same program with the names written by hand.
+
+**Not asked of the author.** Every sentence is his. Mine, which he may turn: a method with a bracket slice covers the
+whole list of `slice` (and not `SequenceStep` alone), because the suffix is a use of that one operation.

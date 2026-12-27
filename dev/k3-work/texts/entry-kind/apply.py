@@ -67,7 +67,14 @@ ed('walk.lm2',('''        # the same asked of the holder of the `@`, whose name 
                 state\\callee := kept_callee
                 state\\wanted := kept_wanted
                 state\\found := kept_found
-                if: outcome != 0 || given = 0 || Types\\arena_type_to_int\\scalar(arena given) = 0
+                if: outcome != 0 || given = 0
+                    return: 0
+                # a written text, and an address of characters: the characters of C have no TYPE before them, and an entry holds the address of a record
+                if: Walk\\arena_type_to_int\\pointer(arena given) != 0 && Walk\\arena_type_to_ref_lmx\\target(arena given) = Types\\arena_to_ref_lmx\\character(arena)
+                    return: 1
+                if: Printer\\arena_place\\field(arena value) = Printer\\field\\literal && Types\\arena_type_to_int\\scalar(arena given) = 0
+                    return: 1
+                if: Types\\arena_type_to_int\\scalar(arena given) = 0
                     return: 0
                 return: (cast: (int) (Walk\\state_slot_to_int\\written_zero(state value) = 0))
         ---

@@ -21,3 +21,5 @@ The first form asked the arena of the current Thread at every entry. Now the rec
 | this form | 5.9 ns | 10 ns |
 
 The address of a local of C, `@n` for a local `n :int`, has no TYPE before it: what an index through it does is not told by words, the program falls (a row of the first form, taken out: its words were luck).
+
+**A text** (helper, 07:20): `p[0] := "xy"`, and any `@char`, is refused at translation too: the characters of C have no TYPE before them, and an entry holds the address of a record. Rows `entry_kind_text`, `entry_kind_array`.

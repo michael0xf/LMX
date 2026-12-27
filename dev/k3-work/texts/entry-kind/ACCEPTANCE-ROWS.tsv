@@ -8,3 +8,5 @@ probe_write_double	../programs/probe_write_double.lm2	Probe\run	refused:11 the c
 probe_read_int	../programs/probe_read_int.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	the value of an entry is an address
 probe_read_pointer	../programs/probe_read_pointer.lm2	Probe\run	9	the stored address of `[]@`
 probe_read_structure	../programs/probe_read_structure.lm2	Probe\run	3	the second field of a Structure
+entry_kind_text	../programs/entry_kind_text.lm2	Tx1\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text has no record before its characters: no route to an entry
+entry_kind_array	../programs/entry_kind_array.lm2	Tx2\run	7	the address of a declared Array is that of a record: stored

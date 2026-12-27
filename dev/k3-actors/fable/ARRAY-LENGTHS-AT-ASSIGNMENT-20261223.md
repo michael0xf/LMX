@@ -203,3 +203,38 @@ that refusal. That is the released 225. In the tree of 226 `sys.descriptor(TypeR
 a value of TYPE lmx that is no system TYPE stops by words»). What is still owed there: the header's addresses of
 an instance, and the description of an Array's TYPE, which is what holds the axes. So no program reads an axis
 yet, and that remainder is the piece before `math.linear` (mac-numbers writes it over 226).
+
+## What a program reads in a TYPE description (27 December; mac-numbers' FIELDS.md, d66eefae1; D, mine; nothing run)
+
+Read: his page; `docs/spec/ARRAY_STORAGE.ru.md` :246-248, :398-424; `docs/core_catalog/types/array_descriptors`
+(README, `ports.lmx`, `receivers.lmx`); `kernel/layout.lm2:32-42`; the book 12.2. His facts are of the tree of 226.
+
+**(a) The four names are not made public, and the author is not asked to name them: the contract decides.**
+ARRAY_STORAGE :408: «Новые публичные имена полей или обязательная большая схема метаданных не предписываются»;
+:411 «Постоянное описание принадлежит системе и доступно только для чтения»; :248 «Пользовательские имена `rank`
+и `capacity` не получают системного смысла»; the type pages: «Публичная физическая схема системной Structure не
+выдумывается: provider использует уже существующий граф и его служебные связи». The book 12.2 hands the
+description to a program and names no field in it.
+What a program has is the QUERIES the contract names (:418-421): the actual TYPE of the target, the rank, a written
+axis, a derivable extent, the dense stride — `ArrayActualType\get`, `ArrayRank\get`, `ArrayAxis\get`,
+`ArrayExtent\get`, `ArrayDenseStride\get`. They answer everything `math.linear` asks. The element's TYPE and its
+size a program has already (`type`, `sizeof`).
+**How they are written — accepted from his page, with one change of place.** Three lines of LMX each, no port: the
+input `port :@ArrayDescriptorPort` of the catalogue's draft goes, since the kernel is written in LMX and reads its
+own record. They stand in the kernel's own library and read the record by the kernel's model (`KernelTypeFields`),
+as the kernel does everywhere; a product carries their machine code by reach and needs no graph of the kernel. So
+the names `axes`, `target`, `bytes`, `alignment` stay the kernel's, as they are.
+Accepted too: no name `rank` (the rank is the count of the axes); the cell `rank` marks a COMPUTED rank and may be
+called `computed_rank` when that file is next touched. A source that is no Array is the queries' declared failure,
+not a rank of 0 (:53 «не вводит rank=0»).
+
+**(b) A written axis is told from an unwritten one by the pair the type pages fix,** `ArrayAxisConstraint`: `known
+:int`, `extent :size_t` — «known=0 means unspecified; extent is then not consumed. Zero with known=1 is an exact
+empty axis». Not `(size_t) -1`: «Частный SIZE_MAX sentinel старого selfbuild не переносится в язык». How the
+kernel marks an unwritten axis inside its record is its own business and is seen by no program.
+
+**(c) The model has no public name.** A program holds the description as a value of TYPE `lmx` (12.2:
+`savedType :lmx type(obj)`, `typeInfo := sys.descriptor(savedType)`); it does not write `d :@TypeDescription`.
+
+**If the author wants a program to read the description by names,** those names are words of the book and he gives
+them; nothing of today needs it. He is told, not asked.

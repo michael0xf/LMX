@@ -22,7 +22,6 @@ def edit(name, pairs):
 edit("walk.lm2", [(
     '''                return: (cast: (int) (held != 0 && Records\\value\\type_of(held) = Types\\arena_to_ref_lmx\\structure(arena)))
         ---
-        state_pointer_value_to_int:
 ''', '''                return: (cast: (int) (held != 0 && Records\\value\\type_of(held) = Types\\arena_to_ref_lmx\\structure(arena)))
             # 1 where the element at cell is a plain number (a double, an int, a char): it has no length
             number:
@@ -42,7 +41,6 @@ edit("walk.lm2", [(
                     return: 0
                 return: Walk\\arena_type_to_int\\number(arena shown\\type)
         ---
-        state_pointer_value_to_int:
 ''', 1), (
     '''                    frame_operand :int (cast: (int) (Walk\\lmx_text_to_int\\among(name "length") != 0 && (length_bare != 0 ||''', '''                    if: Walk\\lmx_text_to_int\\among(name "length") != 0 && Walk\\state_element_to_int\\number(state operands) != 0
                         return: Walk\\state_form_to_int\\note(state "a length of what is no Array and no pointer to a Structure" 0)

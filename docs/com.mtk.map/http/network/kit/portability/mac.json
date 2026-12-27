@@ -61,7 +61,7 @@
   "nm:_dlsym": ["terminal/lmx_commander"],
   "nm:_dup2": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
   "nm:_execl": ["terminal/lmx_commander"],
-  "nm:_execv": ["mix"],
+  "nm:_execv": ["mix", "terminal/lmx_commander"],
   "nm:_execve": ["tree/lmx", "check/lmx"],
   "nm:_exit": ["mix", "terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
   "nm:_exp": ["terminal/lmx_commander"],

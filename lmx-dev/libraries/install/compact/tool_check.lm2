@@ -1,0 +1,79 @@
+include: "<tool_port.h>"
+include: "<cJSON.h>"
+
+# Translate a complete LMX program. This check needs neither a C compiler
+# nor a shell on the target. The translator still reads its own graph.
+ToolCheck:
+    file:
+        path :@char
+        data :@char
+        return: int
+        put:
+            return: check.file\write(path data c.strlen(data))
+    output:
+        return: int
+        verify:
+            graph :@char "include: \"<stdio.h>\"\nProbe: answer(return(int), run(c.puts(\"LMX Tool sample\"), return(0)))\nProbe.answer\\run()"
+            if: check.file\same(".lmx-tool-check/lmx.lmx" graph c.strlen(graph)) = 0
+                return: 0
+            source :@c.FILE c.fopen(".lmx-tool-check/lmx.c" "rb")
+            if: source = 0
+                return: 0
+            line :[1024]char
+            found :int 0
+            while: c.fgets(@line[0] 1024 source) != 0
+                if: c.strstr(@line[0] "puts(\"LMX Tool sample\");") != 0
+                    found := 1
+            ok :int found && c.ferror(source) = 0
+            return: c.fclose(source) = 0 && ok
+    request:
+        tool :@char
+        return: int
+        execute:
+            args :@c.cJSON c.cJSON_CreateArray()
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(tool))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(".lmx-tool-check/recipe.lm2"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(".lmx-tool-check/src"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(".lmx-tool-check/program.lm2"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(".lmx-tool-check"))
+            reply :@char check.command\run(args 0 120000U 0)
+            c.cJSON_Delete(args)
+            if: reply = 0
+                return: 0
+            c.free(reply)
+            return: output\verify()
+    run:
+        return: int
+        checkTool:
+            path :[4096]char
+            if: sys.platform\buffer_size\binary(@path[0] 4096U) = 0 || c.lc_tool(@path[0]) = 0
+                return: 0
+            if: c.LC_MK(".lmx-tool-check/src") || c.LC_MK(".lmx-tool-check/src/modules")
+                return: 0
+            if: file\put(".lmx-tool-check/recipe.lm2" "recipe:\n    start: compact\n    packages: modules\n    product: \"lmx.c\"\n    checks:\n") = 0
+                return: 0
+            if: file\put(".lmx-tool-check/program.lm2" "Probe.answer\\run()\n") = 0
+                return: 0
+            if: file\put(".lmx-tool-check/src/modules/hello.lm2" "include: \"<stdio.h>\"\nProbe:\n    answer:\n        return: int\n        run:\n            c.puts(\"LMX Tool sample\")\n            return: 0\n") = 0
+                return: 0
+            return: request\execute(@path[0])
+        start:
+            if: c.LC_MK(".lmx-tool-check")
+                c.fputs("Cannot create .lmx-tool-check. Run in a writable folder without this name.\n" c.stderr)
+                return: 2
+            ok :int run\checkTool()
+            c.remove(".lmx-tool-check/recipe.lm2")
+            c.remove(".lmx-tool-check/program.lm2")
+            c.remove(".lmx-tool-check/src/modules/hello.lm2")
+            c.remove(".lmx-tool-check/lmx.lmx")
+            c.remove(".lmx-tool-check/lmx.c")
+            c.LC_RM(".lmx-tool-check/src/modules")
+            c.LC_RM(".lmx-tool-check/src")
+            if: c.LC_RM(".lmx-tool-check")
+                c.fputs("Cannot clear the self-check folder.\n" c.stderr)
+                return: 2
+            if: ok = 0
+                c.fputs("Tool check failed. Check lmx and its matching lmx.lmx.\n" c.stderr)
+                return: 2
+            c.puts("OK: the bundled Tool translated a program into C and the expected LMX graph.")
+            return: 0

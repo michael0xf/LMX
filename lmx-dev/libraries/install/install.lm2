@@ -28,6 +28,7 @@ loader:
         source :@char 0
         text :@char 0
         cursor :@char 0
+        cached :int 0
         serial :int 0
         date :@char 0
         rows :@@ 0
@@ -222,18 +223,18 @@ loader:
             data :@char c.li_read(@file[0])
             c.li_remove(@file[0])
             return: choice\accept(book data url)
-    lists:
-        req :@Request
+    accepted:
+        cache :@char
         return: @Index
-        choose:
+        read:
             book :@Index choice\accept(0 c.strdup((cast: (@char) c.li_builtin)) "embedded")
             if: book = 0
                 return: 0
             newer :@Index 0
-            cached :int c.li_kind(req\cache)
+            cached :int c.li_kind(cache)
             if: cached != 0
                 # Do not silently reset the high-water mark if the file is damaged.
-                newer := choice\accept(0 c.li_read(req\cache) "cache")
+                newer := choice\accept(0 c.li_read(cache) "cache")
                 if: newer = 0 || (newer\serial = book\serial && c.strcmp(newer\raw book\raw) != 0)
                     c.fputs("Cannot verify the previously accepted module list.\n" c.stderr)
                     dispose\clear(book)
@@ -246,7 +247,17 @@ loader:
                 else:
                     dispose\clear(newer)
                     cached := 0
-            newer := 0
+            book\cached := cached
+            return: book
+    lists:
+        req :@Request
+        return: @Index
+        choose:
+            book :@Index accepted\read(req\cache)
+            if: book = 0
+                return: 0
+            cached :int book\cached
+            newer :@Index 0
             if: req\online && req\yes && c.strcmp(req\command "list") = 0
                 newer := remote\list(req book c.LI_GITHUB)
                 if: newer = 0
@@ -272,7 +283,7 @@ loader:
         r :@Row
         return: int
         here:
-            if: r\kernel > 225
+            if: r\kernel > 226
                 return: 0
             if: c.strcmp(r\platform "any") = 0
                 return: 1
@@ -297,6 +308,35 @@ loader:
                     return: rev >= 603
                 return: rev >= 1000
             return: 0
+    # Resolve from the accepted list, in publisher order. The last installed
+    # compatible row wins unless a caller requested an exact version.
+    installed:
+        moduleName :@char
+        revision :@char
+        return: @char
+        path:
+            if: word\valid(moduleName) = 0 || (revision != 0 && word\valid(revision) = 0) || crypto.sodium\start\init() < 0
+                return: 0
+            home :[4096]char
+            root :[4096]char
+            cache :[4096]char
+            if: c.li_home(@home[0]) = 0 || c.li_join(@root[0] @home[0] ".lmx-modules") = 0 || c.li_folder(@root[0]) = 0 || c.li_private(@root[0]) = 0 || c.li_join(@cache[0] @root[0] "modules.lmx") = 0
+                return: 0
+            book :@Index accepted\read(@cache[0])
+            if: book = 0
+                return: 0
+            rows :@@ book\rows
+            i :int book\count
+            answer :@char 0
+            while: i > 0 && answer = 0
+                i -= 1
+                r :@Row (cast: (@Row) rows[i])
+                if: c.strcmp(r\kind "app") = 0 && c.strcmp(r\name moduleName) = 0 && (revision = 0 || c.strcmp(r\version revision) = 0) && eligible\here(r)
+                    tag :[200]char
+                    c.snprintf(@tag[0] 200U "%s@%s" moduleName r\version)
+                    answer := c.li_app(@root[0] @tag[0] r\binary r\hash)
+            dispose\clear(book)
+            return: answer
     select:
         req :@Request
         book :@Index
@@ -552,6 +592,7 @@ loader:
         show:
             c.puts("mix install list [--online] [--from DIR] [--yes]")
             c.puts("mix install add NAME VERSION [--online] [--from DIR] [--yes]")
+            c.puts("mix install run NAME VERSION [ARG ...]")
             c.puts("mix install remove NAME VERSION [--yes]")
             c.puts("Without --yes: print the plan. Only --online --yes permits HTTPS.")
             c.puts("Refresh the list separately before an online install. A local folder can contain modules.lmx.")
@@ -627,6 +668,14 @@ loader:
             if: n = 2U || (n = 3U && c.strcmp((cast: (@char) words[2]) "--help") = 0)
                 usage\show()
                 return: 0
+            if: n >= 5U && c.strcmp((cast: (@char) words[2]) "run") = 0
+                path :@char installed\path((cast: (@char) words[3]) (cast: (@char) words[4]))
+                if: path = 0
+                    c.fputs("No matching installed application in the signed list. Use install list and install add.\n" c.stderr)
+                    return: 2
+                result :int c.li_run(path (n - 5U) (words + 5))
+                c.free(path)
+                return: result
             req :@Request (cast: (@Request) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Request)))
             if: req = 0 || options\parse(req words n) = 0
                 usage\show()
@@ -701,3 +750,8 @@ location:
         if: c.li_join(@path[0] @root[0] @tag[0]) = 0 || loader\owned\check(@path[0]) = 0
             return: 0
         return: c.strdup(@path[0])
+application:
+    moduleName :@char
+    return: @char
+    find:
+        return: loader\installed\path(moduleName 0)

@@ -33,7 +33,11 @@ AppsCheck:
             check.screen\step("\033y" "Калькулятор")
             silent :@char c.getenv("CHECK_SILENT")
             if: silent = 0 || silent[0] = 0
-                check.screen\step("\033[B\033[B\r" "Audio playback requires the window edition")
+                muted :@char c.getenv("LMX_NO_AUDIO")
+                message :@char "Install player: mix install list"
+                if: muted != 0 && muted[0] = '1'
+                    message := "Audio playback requires the window edition"
+                check.screen\step("\033[B\033[B\r" message)
                 check.line\has(0 other)
                 check.screen\step("\033" side)
                 return

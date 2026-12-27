@@ -231,6 +231,30 @@ static int nc_win_script(const char *cwd, const char *path) {
     free(file);
     return result;
 }
+/* Direct application path from the validated local catalogue. Give
+   CreateProcessW the executable independently from the quoted argv[0]. */
+static int nc_win_application(const char *cwd, const char *path, int rows, int cols) {
+    WCHAR *exe, *folder, *line;
+    int slot, result = -1;
+    for (slot = 1; slot <= 17 && nc_processes[slot].process; ++slot) {}
+    if (slot > 17 || !path || !nc_drive(path[0]) || path[1] != ':' ||
+        (path[2] != '\\' && path[2] != '/') || strchr(path, '"')) return -1;
+    exe = nc_win_path(path);
+    folder = nc_win_path(cwd);
+    if (exe && folder) {
+        line = malloc((wcslen(exe) + 3) * sizeof(WCHAR));
+        if (line) {
+            wcscpy(line, L"\"");
+            wcscat(line, exe + 4);
+            wcscat(line, L"\"");
+            result = nc_win_create(slot, exe, line, folder + 4, 0, 1, rows, cols);
+            free(line);
+        }
+    }
+    free(folder);
+    free(exe);
+    return result;
+}
 static int nc_win_spawn(const char *cwd, const char *cmd, int tty, int rows, int cols) {
     WCHAR exe[MAX_PATH + 16], line[4160], *folder;
     UINT n = GetSystemDirectoryW(exe, MAX_PATH);

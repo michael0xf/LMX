@@ -2324,6 +2324,21 @@ NcWindow:
                 c.strcpy(State\line "")
                 return: 1
             if: action = 3
+                # Only the explicit Tools choice may start a separate app.
+                # Navigating history calls provider\player directly.
+                if: CommanderTools\backend\audio() = 0 && c.NC_EXTERNAL_PLAYER
+                    exe :@char install.application\find("player")
+                    if: exe = 0
+                        State\note := "Install player: mix install list / mix install add player VERSION"
+                        return: 1
+                    id :int NcSessions\application\start(NcDirectory\location\base(p\folder) exe (NcConsole\device\height() - 1) NcConsole\device\width())
+                    c.free(exe)
+                    if: id < 0
+                        State\note := "Cannot start installed player"
+                        return: 1
+                    State\shown := 0
+                    State\active := id
+                    return: 1
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)

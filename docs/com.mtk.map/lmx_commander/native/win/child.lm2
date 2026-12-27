@@ -13,15 +13,17 @@
         cwd :@char
         cmd :@char
         tty :int
-        script :int
+        direct :int
         return: int
         connect:
             if: tty && c.nc_conpty_available() = 0
                 return: -1
             slot :int -1
-            if: script
+            if: direct = 2
+                slot := c.nc_win_application(cwd cmd record\height record\width)
+            if: direct = 1
                 slot := c.nc_win_script(cwd cmd)
-            else:
+            if: direct = 0
                 line :[4160]char
                 n :int c.snprintf(@line[0] 4160U "cmd.exe /d /s /c \"%s\"" cmd)
                 if: n <= 0 || n >= 4160

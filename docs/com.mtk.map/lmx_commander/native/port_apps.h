@@ -1,5 +1,10 @@
 #ifndef LMX_COMMANDER_PORT_APPS_H
 #define LMX_COMMANDER_PORT_APPS_H
+#if defined(NC_NO_AUDIO) || defined(NC_GUI)
+#define NC_EXTERNAL_PLAYER 0
+#else
+#define NC_EXTERNAL_PLAYER 1
+#endif
 #if defined(NC_AUDIO) || defined(LMX_TEST_AUDIO)
 
 /* Reopen only the descriptor pinned and checked in L2. */

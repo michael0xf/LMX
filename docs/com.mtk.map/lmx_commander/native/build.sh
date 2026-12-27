@@ -148,6 +148,7 @@ elif [ -n "${NC_MIRROR_RUNTIME:-}" ]; then
     CFLAGS="$CFLAGS -DNC_COMPARE -DNC_MIRROR -I$vendor/sdl3/include"
     set -- "$here/tests/sdl_mirror.c" "-L$runtime" -lSDL3 -lncfont -lnc_image "-Wl,-rpath=$runtime"
 fi
+if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_NO_AUDIO"; fi
 if [ "$sound" = enabled ]; then CFLAGS="$CFLAGS -I$vendor/miniaudio -DNC_AUDIO"; fi
 if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then CFLAGS="$CFLAGS -DLMX_TEST_AUDIO"; fi
 ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \

@@ -7,10 +7,6 @@ win=$here/win
 modules=$1
 cd "$here"
 {
-    cat "$win/endpoint.lm2"
-    sed -n '/^NcApi:$/,$p' api.lm2
-} > "$modules/api.lm2"
-{
     echo 'include: "<port_console.h>"'
     echo 'include: "<port_frame.h>"'
     sed -n '/^NcConsole:$/,/^    device:$/p' console.lm2
@@ -19,21 +15,30 @@ cd "$here"
     sed -n '/^        pixelsX:$/,/^    poll:$/ { /^    poll:$/!p; }' console.lm2
     cat "$win/event.lm2"
 } > "$modules/console.lm2"
-{
-    sed -n '/^include: "<stdio.h>"$/,/^    ---$/p' sessions.lm2
-    cat "$win/child.lm2"
-    sed -n '/^    slots:$/,$p' sessions.lm2
-} > "$modules/sessions.lm2"
-{
-    echo 'include: "<cJSON.h>"'
-    sed -n '/^NcShared:$/,/^    ---$/p' shared.lm2
-    cat "$win/shared_child.lm2"
-    sed -n '/^    view:$/,$p' shared.lm2
-} > "$modules/shared.lm2"
+if [ "${2:-}" = player ]; then
+    set -- console tools_ui
+else
+    {
+        cat "$win/endpoint.lm2"
+        sed -n '/^NcApi:$/,$p' api.lm2
+    } > "$modules/api.lm2"
+    {
+        sed -n '/^include: "<stdio.h>"$/,/^    ---$/p' sessions.lm2
+        cat "$win/child.lm2"
+        sed -n '/^    slots:$/,$p' sessions.lm2
+    } > "$modules/sessions.lm2"
+    {
+        echo 'include: "<cJSON.h>"'
+        sed -n '/^NcShared:$/,/^    ---$/p' shared.lm2
+        cat "$win/shared_child.lm2"
+        sed -n '/^    view:$/,$p' shared.lm2
+    } > "$modules/shared.lm2"
+    set -- api archive console directory operations shared text tools_ui tree shared_file shared_search images live recovery documents revisions window machine machine_term machine_batch
+fi
 
 # A Unicode scalar fits in wchar_t on POSIX. The Windows CRT uses 16 bits.
 # Select the Win32 conversions for the same L2 glyph and search code.
-for unit in api archive console directory operations shared text tools_ui tree shared_file shared_search images live recovery documents revisions window machine machine_term machine_batch; do
+for unit do
     target=$modules/$unit.lm2
     sed -e 's/c\.getenv(/c.nc_win_env(/g' \
         -e '/^include: "<unistd.h>"$/d' -e '/^include: "<port_linux.h>"$/d' \

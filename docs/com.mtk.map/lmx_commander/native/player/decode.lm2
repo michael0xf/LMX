@@ -1,0 +1,24 @@
+# Synthetic silent MPEG-1 Layer III frames, as in tests/apps.lm2. Check
+# decoding without a sound device, a writable directory or an MP3 asset.
+include: "<port_apps.h>"
+LmxPlayerTest:
+    check:
+        return: int
+        run:
+            silent :[4056]char
+            c.memset(@silent[0] 0 4056U)
+            i :int 0
+            while: i < 4056
+                c.memcpy(@silent[i] "\377\373\020\304" 4U)
+                i += 104
+            decoder :c.ma_decoder sys.c\zero(c.ma_decoder)
+            if: c.ma_decoder_init_memory(@silent[0] 4056U 0 @decoder) != c.MA_SUCCESS
+                return: 2
+            samples :[2048]char
+            frames :c.ma_uint64 sys.c\zero(c.ma_uint64)
+            result :int c.ma_decoder_read_pcm_frames(@decoder @samples[0] 128U @frames)
+            c.ma_decoder_uninit(@decoder)
+            if: result != c.MA_SUCCESS || frames != 128U
+                return: 2
+            c.puts("LMX Player OK (playlist, seek, MP3 decoder)")
+            return: 0

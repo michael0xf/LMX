@@ -64,7 +64,7 @@
   "epoll_ctl@GLIBC_2.3.2": ["terminal/lmx_commander"],
   "epoll_wait@GLIBC_2.3.2": ["terminal/lmx_commander"],
   "execl@GLIBC_2.2.5": ["terminal/lmx_commander"],
-  "execv@GLIBC_2.2.5": ["mix"],
+  "execv@GLIBC_2.2.5": ["mix", "terminal/lmx_commander"],
   "execve@GLIBC_2.2.5": ["tree/lmx", "check/lmx"],
   "exit@GLIBC_2.2.5": ["mix", "terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
   "explicit_bzero@GLIBC_2.25": ["terminal/lmx_commander"],

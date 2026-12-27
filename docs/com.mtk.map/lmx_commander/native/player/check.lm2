@@ -1,0 +1,43 @@
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+
+# The same test drives the app by itself and inside Commander's PTY.
+PlayerCheck:
+    start:
+        return: int
+        run:
+            mode :@char c.getenv("CHECK_PLAYER_MODE")
+            if: mode = 0 || c.chdir(c.getenv("CHECK_WORK")) != 0
+                return: 1
+            standalone :int c.strcmp(mode "direct") = 0
+            if: standalone && c.chdir("Left") != 0
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            if: standalone = 0
+                check.screen\step("" "Left.txt")
+                check.screen\step("\033y" "Калькулятор")
+                if: c.strcmp(mode "missing") = 0
+                    check.screen\step("\033[B\033[B\r" "Install player: mix install list")
+                    check.screen\step("\033" "Left.txt")
+                    return: check.terminal\close()
+                check.screen\step("\033[B\033[B\r" "LMX Player")
+            else:
+                check.screen\step("" "LMX Player")
+            check.line\has(0 "Enter Play")
+            check.line\has(0 "2.mp3")
+            check.line\has(0 "10.MP3")
+            check.line\lacks(0 "other.mp3")
+            check.screen\step("\r" "0:00/0:06")
+            check.screen\step(" " "= 2.mp3")
+            check.screen\step("\033[C" "0:01/0:06")
+            check.screen\step("\033[B" "2 / 2")
+            check.line\has(0 "= 2.mp3")
+            check.screen\step("\r" "> 10.MP3")
+            check.screen\step("\030" "Enter Play")
+            check.line\lacks(0 "> 10.MP3")
+            if: standalone = 0
+                check.screen\step("q" "Калькулятор")
+                check.screen\step("\033" "Left.txt")
+            return: check.terminal\close()

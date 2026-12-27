@@ -1,0 +1,8 @@
+LmxPlayerTest:
+    check:
+        return: int
+        run:
+            if: CommanderTools\backend\audio()
+                return: 2
+            c.puts("LMX Player OK (playlist, seek, audio disabled)")
+            return: 0

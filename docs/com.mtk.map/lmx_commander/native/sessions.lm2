@@ -119,6 +119,8 @@ NcSessions:
             if: tty && c.setenv("TERM" "xterm-256color" 1) != 0
                 return: -1
             if: selfExe != 0
+                if: tty
+                    return: c.execl(selfExe selfExe (cast: (@char) 0))
                 return: c.execl(selfExe selfExe "--run" cmd (cast: (@char) 0))
             return: c.execl("/bin/sh" "sh" "-c" cmd (cast: (@char) 0))
     spawn:
@@ -182,11 +184,16 @@ NcSessions:
         cwd :@char
         cmd :@char
         tty :int
-        script :int
+        direct :int
         return: int
         connect:
             selfExe :@char 0
-            if: script
+            # 0 shell, 1 a script with the same executable, 2 an installed app.
+            if: direct = 2
+                if: tty = 0 || cmd[0] != '/'
+                    return: -1
+                selfExe := cmd
+            if: direct = 1
                 selfExe := c.nc_session_executable()
                 if: selfExe = 0
                     return: -1
@@ -411,13 +418,22 @@ NcSessions:
         return: int
         start:
             return: NcSessions\begin\connect(cwd path 0 1 1 1)
+    # The executable comes from the installer. No shell or PATH search.
+    application:
+        cwd :@char
+        path :@char
+        rows :int
+        cols :int
+        return: int
+        start:
+            return: NcSessions\begin\connect(cwd path 1 rows cols 2)
     begin:
         cwd :@char
         cmd :@char
         pty :int
         rows :int
         cols :int
-        script :int
+        direct :int
         return: int
         connect:
             if: cwd = 0 || cmd = 0 || cmd[0] = 0 || c.strlen(cmd) > 4096U
@@ -447,7 +463,7 @@ NcSessions:
             record\pending := (cast: (@char) c.malloc(65536U))
             if: record\label != 0 && record\pending != 0
                 c.strcpy(record\label cmd)
-                if: NcSessions\start\connect(record cwd cmd pty script) = 0
+                if: NcSessions\start\connect(record cwd cmd pty direct) = 0
                     if: pty != 0
                         NcSessions\Book\serial += 1
                         record\id := NcSessions\Book\serial

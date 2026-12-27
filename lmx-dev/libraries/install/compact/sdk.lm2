@@ -1,0 +1,9 @@
+
+# The C host deliberately uses the direct API, even when it has CLI
+# arguments of its own. A null command is reserved for the self-check.
+hostRequest:
+    return: int
+    serve:
+        if: c.li_arg(0) = 0
+            return: standalone\verify()
+        return: api\apply(c.li_arg(0) c.li_arg(1) c.li_arg(2) c.li_arg(3) c.li_online() c.li_consent())

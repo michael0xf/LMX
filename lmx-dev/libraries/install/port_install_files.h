@@ -229,4 +229,90 @@ static int li_entry(const char *p,int executable) {
     return !stat(p,&st) && S_ISREG(st.st_mode) && (!executable || !chmod(p,0700));
 #endif
 }
+
+/* An app is a regular installed entry below the user's module directory.
+   Its receipt must name the exact archive in the accepted list. Never
+   follow a replacement symlink or a reparse point on the way to the entry. */
+static char *li_app(const char *root,const char *label,const char *entry,const char *hash) {
+    char dir[LI_CAP],path[LI_CAP],*mark,*p;
+    if (!li_join(dir,root,label) || !li_folder(dir) ||
+        !li_join(path,dir,".lmx-installed") || !(mark=li_read(path))) return NULL;
+    int matches=!strcmp(mark,hash);
+    free(mark);
+    if (!matches || !li_join(path,dir,entry)) return NULL;
+    for (p=path+strlen(dir)+1; *p; ++p) {
+        if (*p!='/') continue;
+        *p=0;
+        if (!li_folder(path)) return NULL;
+        *p='/';
+    }
+    if (!li_regular(path)) return NULL;
+#ifdef _WIN32
+    size_t n=strlen(entry);
+    if (n<5 || strcmp(entry+n-4,".exe")) return NULL;
+#endif
+    return strdup(path);
+}
+
+/* Only the explicit run command enters this port. No shell or PATH lookup. */
+#ifdef _WIN32
+static int li_run(const char *path,size_t count,void **args) {
+    WCHAR line[32768],exe[LI_CAP],arg[LI_CAP];
+    STARTUPINFOW startup={0};
+    PROCESS_INFORMATION process={0};
+    DWORD result=2;
+    size_t i,n=0;
+    if (!li_wide(path,exe)) return 2;
+    for (i=0;i<=count;i++) {
+        if (!li_wide(i?(const char *)args[i-1]:path,arg)) return 2;
+        if (n+2*wcslen(arg)+4>32768) return 2;
+        if (i) line[n++]=L' ';
+        line[n++]=L'"';
+        /* In a quoted Windows argument, double backslashes before a
+           quote or the closing delimiter, then escape a literal quote. */
+        for (size_t j=0; ; ) {
+            size_t k=j;
+            while (arg[j]==L'\\') ++j;
+            size_t copies=(j-k)*((!arg[j] || arg[j]==L'"')?2:1);
+            while (copies) { line[n++]=L'\\'; --copies; }
+            if (!arg[j]) break;
+            if (arg[j]==L'"') line[n++]=L'\\';
+            line[n++]=arg[j++];
+        }
+        line[n++]=L'"';
+    }
+    line[n]=0;
+    startup.cb=sizeof startup;
+    if (!CreateProcessW(exe,line,NULL,NULL,FALSE,0,NULL,NULL,&startup,&process)) {
+        fputs("Cannot start the installed application.\n",stderr);
+        return 2;
+    }
+    CloseHandle(process.hThread);
+    if (WaitForSingleObject(process.hProcess,INFINITE)==WAIT_OBJECT_0)
+        GetExitCodeProcess(process.hProcess,&result);
+    CloseHandle(process.hProcess);
+    return (int)result;
+}
+#else
+#include <sys/wait.h>
+static int li_run(const char *path,size_t count,void **args) {
+    char *argv[18];
+    int status;
+    pid_t child,done;
+    if (count>16) return 2;
+    argv[0]=(char *)path;
+    for (size_t i=0;i<count;i++) argv[i+1]=(char *)args[i];
+    argv[count+1]=NULL;
+    child=fork();
+    if (!child) {
+        execv(path,argv);
+        _exit(127);
+    }
+    if (child<0) return 2;
+    do { done=waitpid(child,&status,0); } while (done<0 && errno==EINTR);
+    if (done<0) return 2;
+    if (WIFEXITED(status)) return WEXITSTATUS(status);
+    return WIFSIGNALED(status)?128+WTERMSIG(status):2;
+}
+#endif
 #endif

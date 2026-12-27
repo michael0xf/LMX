@@ -1,0 +1,28 @@
+
+# Appended only to the install module of the two standalone products.
+# Read exactly the bytes that a normal install would accept. No cache,
+# networking or profile is involved in the built-in check.
+standalone:
+    import: @layout
+    return: int
+    verify:
+        if: crypto.sodium\start\init() < 0
+            return: 2
+        book :@loader\Index loader\choice\accept(0 c.strdup((cast: (@char) c.li_builtin)) "embedded")
+        if: book = 0
+            return: 2
+        c.printf("OK: embedded graph, signed list %d (%d records), target %s.\n" book\serial book\count c.LI_PLATFORM)
+        loader\dispose\clear(book)
+        return: 0
+    run:
+        launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+        if: launch = 0
+            return: 2
+        settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+        args :@KernelLmx settings\mainArgs
+        if: args != 0 && length(args) = 2U
+            words :@@ (cast: (@@) args\storage)
+            flag :@KernelLmx (cast: (@KernelLmx) words[1])
+            if: length(flag) = 5U && c.memcmp(flag\storage "check" 5U) = 0
+                return: standalone\verify()
+        return: entry\run()

@@ -34,4 +34,8 @@ for src in $(awk '/^LIB_.*CFILES =/ { inlist=1; next } inlist && /\.c( |$)/ {pri
     compile "curl/lib/$src" -Icurl/include -Icurl/lib -DCURL_STATICLIB -DBUILDING_LIBCURL -DHAVE_CONFIG_H
 done
 ar rcs "$dir/https.a" "$dir"/*.o
-echo "$dir/https.a" > "$dir/libs"
+printf '%s\n' "$dir/https.a" > "$dir/libs"
+if [ "$target" = mac ]; then
+    # libcurl's IPv6 initialization calls SCDynamicStoreCopyProxies and CFRelease.
+    printf '%s\n' '-framework CoreFoundation' '-framework SystemConfiguration' >> "$dir/libs"
+fi

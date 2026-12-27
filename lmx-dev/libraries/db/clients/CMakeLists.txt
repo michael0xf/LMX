@@ -44,7 +44,7 @@ foreach(group mysql databases postgresql)
 endforeach()
 add_library(lmx_server_clients STATIC clients.c)
 lmx_c99_target(lmx_server_clients)
-target_link_libraries(lmx_server_clients PUBLIC LMX::mysql LMX::pq LMX::mongoc LMX::bson)
+target_link_libraries(lmx_server_clients PUBLIC LMX::mysql LMX::pq LMX::mongoc LMX::bson LMX::zlib)
 target_include_directories(lmx_server_clients PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
 # Publish the exact archive paths in dependency order for the Tool's C linker.

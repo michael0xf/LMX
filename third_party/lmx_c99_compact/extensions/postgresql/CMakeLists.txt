@@ -89,6 +89,16 @@ if(CMAKE_C_COMPILER_ARG1)
   string(APPEND _pq_cc " ${CMAKE_C_COMPILER_ARG1}")
 endif()
 set(_pq_cflags "-O2 -std=c99 -pedantic-errors")
+if(CMAKE_C_COMPILER_ID MATCHES "Clang")
+  # Autoconf uses int main() in its probes. Keep strict C99 feature
+  # detection (including __int128) and restore the exact CC for make.
+  include(CheckCCompilerFlag)
+  check_c_compiler_flag("-Wno-strict-prototypes" LMX_PQ_CLANG_PROBE_FLAG)
+  if(LMX_PQ_CLANG_PROBE_FLAG)
+    list(APPEND _pq_platform_build_args --cc "${_pq_cc}")
+    string(APPEND _pq_cc " -Wno-strict-prototypes")
+  endif()
+endif()
 if(WIN32)
   # PostgreSQL uses WIN32 before including any headers. Strict C99 GCC keeps
   # _WIN32 but removes the legacy nonreserved WIN32 predefine from GNU mode.

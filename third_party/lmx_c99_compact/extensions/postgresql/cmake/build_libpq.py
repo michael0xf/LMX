@@ -190,6 +190,9 @@ def build_archive(args):
         prepare_view(args.source.resolve(), build, windows=True)
     env = os.environ.copy()
     env["M4"] = args.m4
+    # CMake's outer make can be silent. The audit needs actual compile lines.
+    env.pop("MAKEFLAGS", None)
+    env.pop("MFLAGS", None)
     steps = [
         ("src/common", "libpgcommon_shlib.a"),
         ("src/port", "libpgport_shlib.a"),
@@ -206,6 +209,10 @@ def build_archive(args):
         for directory, target in steps:
             command = [args.make, "-C", (build / directory).as_posix(),
                        "-j" + str(args.jobs), target]
+            if args.cc:
+                # Makefile.global supports a build compiler distinct from
+                # configure's CC. Do not propagate its probe-only exception.
+                command.append("CUSTOM_CC=" + args.cc)
             if directory == "src/interfaces/libpq":
                 # The normal static target otherwise invokes submake 'all'
                 # and builds the unrelated *_srv archives as a side effect.
@@ -293,6 +300,7 @@ def audit_compilation(build):
                     if " -c " in line and " -o " in line]
     failures = [line for line in compilations
                 if "-std=c99" not in line or "-pedantic-errors" not in line
+                or "-Wno-strict-prototypes" in line
                 or re.search(r"-std=(gnu|c)(11|17|18|2[03x])", line)]
     if failures:
         raise SystemExit("Compile-language audit failed: " + repr(failures))

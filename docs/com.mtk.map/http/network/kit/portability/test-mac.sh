@@ -15,6 +15,13 @@ done
 cat >"$work/otool" <<'OBJECT'
 #!/bin/sh
 [ "$1" = -L ] || exit 2
+# The measurement wrapper passed both frameworks to every link. Only
+# Commander links https.a and imports their symbols in the actual kit.
+case "$2" in
+    */terminal/lmx_commander)
+        awk '/^[^[:space:]]/ {show=($0=="terminal/lmx_commander:")} show' "$MAC_LIBRARIES"
+        exit $? ;;
+esac
 printf '%s:\n\t%s (compatibility version 1.0.0, current version 1.0.0)\n' "$2" "$SYSTEM"
 OBJECT
 cat >"$work/nm" <<'OBJECT'
@@ -24,6 +31,7 @@ cat "$3"
 OBJECT
 chmod 755 "$work/otool" "$work/nm"
 export PATH="$work:$PATH" SYSTEM=/usr/lib/libSystem.B.dylib
+export MAC_LIBRARIES="$PWD/dev/k3-work/mac/kit-symbols/libraries.txt"
 inspect() {
     sh "$here/inspect.sh" "$work/guard/driver/product/lmx" mac "$work/kit"
 }
@@ -36,7 +44,9 @@ reject() {
 }
 inspect
 SYSTEM=/usr/lib/libOther.dylib reject "Forbidden dependency in mix: /usr/lib/libOther.dylib"
-for symbol in _dlsym '_fopen$UNKNOWN' _not_in_the_kit; do
+framework=/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+SYSTEM="$framework" reject "Forbidden dependency in mix: $framework"
+for symbol in _CFRelease _SCDynamicStoreCopyProxies _dlsym '_fopen$UNKNOWN' _not_in_the_kit; do
     printf '%s\n' "$symbol" > "$work/kit/mix"
     reject "Forbidden dependency in mix: nm:$symbol"
 done

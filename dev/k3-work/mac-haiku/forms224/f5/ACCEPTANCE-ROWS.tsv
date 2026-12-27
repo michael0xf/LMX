@@ -1,0 +1,15 @@
+case	test file	entry	expected exit	note
+f5_s0115_02b_tr	f5_s0115_02b_tr.lm2	Probe\run	8	translator road of s0115/02b: the book's value 8 (forms-224.tsv); red while the form is not written
+f5_s0115_02b_in	f5_s0115_02b_in.lm2	F5Row1In\check	0	interpreter road of s0115/02b: gives the book's value 8; red while the form is not interpreted
+f5_s2402_02a_tr	f5_s2402_02a_tr.lm2	Probe\run	77	translator road of s2402/02a: the book's value 77 (forms-224.tsv); red while the form is not written
+f5_s2402_02a_in	f5_s2402_02a_in.lm2	F5Row2In\check	0	interpreter road of s2402/02a: gives the book's value 77; red while the form is not interpreted
+f5_s2402_02b_tr	f5_s2402_02b_tr.lm2	Probe\run	0	translator road of s2402/02b: the book's value 0 (forms-224.tsv); red while the form is not written
+f5_s2402_02b_in	f5_s2402_02b_in.lm2	F5Row3In\check	0	interpreter road of s2402/02b: gives the book's value 0; red while the form is not interpreted
+f5_s0710_01a_tr	f5_s0710_01a_tr.lm2	Probe\run	19	translator road of s0710/01a: the book's value 19 (forms-224.tsv); red while the form is not written
+f5_s0710_01a_in	f5_s0710_01a_in.lm2	F5Row4In\check	0	interpreter road of s0710/01a: gives the book's value 19; red while the form is not interpreted
+f5_s1140_04a_tr	f5_s1140_04a_tr.lm2	Probe\run	1	translator road of s1140/04a: the book's value 1 (forms-224.tsv); red while the form is not written
+f5_s1140_04a_in	f5_s1140_04a_in.lm2	F5Row5In\check	0	interpreter road of s1140/04a: gives the book's value 1; red while the form is not interpreted
+f5_s1140_05a_tr	f5_s1140_05a_tr.lm2	Probe\run	1	translator road of s1140/05a: the book's value 1 (forms-224.tsv); red while the form is not written
+f5_s1140_05a_in	f5_s1140_05a_in.lm2	F5Row6In\check	0	interpreter road of s1140/05a: gives the book's value 1; red while the form is not interpreted
+f5_s1140_05b_tr	f5_s1140_05b_tr.lm2	Probe\run	0	translator road of s1140/05b: the book's value 0 (forms-224.tsv); red while the form is not written
+f5_s1140_05b_in	f5_s1140_05b_in.lm2	F5Row7In\check	0	interpreter road of s1140/05b: gives the book's value 0; red while the form is not interpreted

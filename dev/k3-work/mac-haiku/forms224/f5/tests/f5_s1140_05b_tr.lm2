@@ -1,0 +1,7 @@
+# form F5 row: the book program s1140/05b as it is (dev/k3-work/astra-web/books/s1140/05b.lm2).
+Probe:
+    return: int
+    run:
+        a :lmx (int -> int)
+        b :lmx `->`(tokens := (int int int))
+        return: a = b

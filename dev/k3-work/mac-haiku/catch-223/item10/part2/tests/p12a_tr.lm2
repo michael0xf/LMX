@@ -1,0 +1,12 @@
+# Row p12a (item 10, part 2, the runtime road): a `const:` block that this method runs itself, then a composite write of its name,
+# `(0)value := 8`. Expected: refused on both roads with the words of the bare name (a const binding written by an occurrence).
+# Today's base: the interpreter's runtime frame test looks at bare names only; the composite passes, the value becomes 8 and Probe returns 0.
+Probe:
+    return: int
+    run:
+        const:
+            value :int 1
+        (0)value := 8
+        if: (0)value != 8
+            return: 1
+        return: 0

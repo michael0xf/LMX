@@ -1,0 +1,5 @@
+case	test file	entry	expected exit	note
+p12a_tr	p12a_tr.lm2	Probe\run	11	translator road: (0)value := 8 under a const block of the method: the translator refuses by the const rule, naming value
+p12a_in	p12a_in.lm2	C12AIn\check	0	interpreter road: returns no value; the refusal words (const, nothing writes it by name) are printed and checked in the log
+p12b_tr	p12b_tr.lm2	Probe\run	11	translator road: the bare value := 8 under the same const block (control): refused by the const rule, naming value
+p12b_in	p12b_in.lm2	C12BIn\check	0	interpreter road: returns no value; the refusal words (const, nothing writes it by name) are printed and checked in the log

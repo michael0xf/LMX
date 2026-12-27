@@ -1,0 +1,8 @@
+# form F5 row: the book program s0710/01a as it is (dev/k3-work/astra-web/books/s0710/01a.lm2).
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        [2][2]int: a := [1 2 3 4], b := [5 6 7 8]
+        p :[2][2]int (a [*] b)
+        return: p[0]

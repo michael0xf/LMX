@@ -100,6 +100,7 @@ lay("walk.lm2", """        state_array_of_to_ref_lmx:
             wanted :@KernelLmx
             indent :size_t
             text :@LowerText
+            place :@char
             return: int
             written:
                 arena :@KernelArena state\\arena
@@ -120,7 +121,41 @@ lay("walk.lm2", """        state_array_of_to_ref_lmx:
                 part :int Walk\\state_slot_indent_text_to_int\\expression(state operand indent text)
                 if: part != 0
                     return: part
-                if: LowerOut\\text_word_to_int\\add(text ") \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text element) != 0 || LowerOut\\text_word_to_int\\add(text "\\" ") != 0 || LowerOut\\text_number_to_int\\write(text product) != 0 || LowerOut\\text_word_to_int\\add(text "U \\"the result of this method\\")") != 0
+                if: LowerOut\\text_word_to_int\\add(text ") \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text element) != 0 || LowerOut\\text_word_to_int\\add(text "\\" ") != 0 || LowerOut\\text_number_to_int\\write(text product) != 0 || LowerOut\\text_word_to_int\\add(text "U \\"") != 0 || LowerOut\\text_word_to_int\\add(text place) != 0 || LowerOut\\text_word_to_int\\add(text "\\")") != 0
+                    return: 2
+                return: 0
+        ---
+        # `p@` at a declaration or an actual stating the Array TYPE `wanted`: asked once, in a line before the statement, into a temporary that is written wherever the slot stands.
+        # -1 where the slot is no such dereference, 0 where it is held, else the walk's code of the refusal
+        state_slot_type_text_to_int_held:
+            state :@WalkState
+            slot :@@
+            wanted :@KernelLmx
+            place :@char
+            statement_text :@LowerText
+            statement_indent :size_t
+            return: int
+            hold:
+                operand :@@ Walk\\state_bare_deref_to_ref_ref\\bare(state slot)
+                if: operand = 0 || (state\\literal_indent = 0U && statement_text = 0)
+                    return: -1
+                into :@LowerText statement_text
+                depth :size_t statement_indent
+                if: state\\literal_indent != 0U
+                    if: state\\literal_text = 0
+                        state\\literal_text := LowerOut\\to_ref_text\\new()
+                        if: state\\literal_text = 0
+                            return: 2
+                    into := state\\literal_text
+                    depth := state\\literal_indent - 1U
+                state\\array_serial := state\\array_serial + 1U
+                serial :size_t state\\array_serial
+                if: LowerOut\\text_count_to_int\\spaces(into depth) != 0 || LowerOut\\text_word_to_int\\add(into "lm_v") != 0 || LowerOut\\text_number_to_int\\write(into serial) != 0 || LowerOut\\text_word_to_int\\add(into " :@KernelLmx ") != 0
+                    return: 2
+                asked :int Walk\\state_slot_type_text_to_int_admitted\\written(state operand wanted depth into place)
+                if: asked != 0
+                    return: asked
+                if: LowerOut\\text_char_to_int\\put(into '\\n') != 0 || Walk\\state_slot_serial_to_int\\hold(state slot serial) != 0
                     return: 2
                 return: 0
         ---
@@ -136,12 +171,69 @@ lay("walk.lm2", """                                if: Walk\\state_array_of_to_r
                                     LowerOut\\text_count_to_int\\spaces(text indent)
                                     if: LowerOut\\text_word_to_int\\add(text "return: ") != 0
                                         return: 2
-                                    asked_part :int Walk\\state_slot_type_text_to_int_admitted\\written(state bare_operand result_listed indent text)
+                                    asked_part :int Walk\\state_slot_type_text_to_int_admitted\\written(state bare_operand result_listed indent text "the result of this method")
                                     if: asked_part != 0
                                         return: asked_part
                                     if: LowerOut\\text_char_to_int\\put(text '\\n') != 0
                                         return: 2
                                     return: 0
+""")
+
+# a declaration from `p@`
+lay("walk.lm2", """                                return: Walk\\state_form_to_int\\note(state "an Array source of other written axes or of another element TYPE" 0)
+                    # a value that is a call or another name is not read above: said, never the zeros in its place
+""", """                                return: Walk\\state_form_to_int\\note(state "an Array source of other written axes or of another element TYPE" 0)
+                        if: given_array = 0 && named_text = 0
+                            asked_held :int Walk\\state_slot_type_text_to_int_held\\hold(state given_last kind "this declaration" text indent)
+                            if: asked_held > 0
+                                LowerOut\\text_to_int\\release(element_text)
+                                return: asked_held
+                            if: asked_held = 0
+                                source_cell := given_last
+                    # a value that is a call or another name is not read above: said, never the zeros in its place
+""")
+# an actual, through a signature and through the method's own inputs
+lay("walk.lm2", """                                if: given_array = 0
+                                    made_literal :int Walk\\state_slot_literal_to_int\\actual(state target formal_array)
+                                    if: made_literal > 0
+                                        return: made_literal
+                                    if: made_literal < 0
+                                        state\\wanted := state\\want_name
+                                        return: Walk\\state_form_to_int\\note(state "an Array actual that is no named Array" 0)
+""", """                                if: given_array = 0
+                                    asked_given :int Walk\\state_slot_type_text_to_int_held\\hold(state target formal_array "this actual" 0 0U)
+                                    if: asked_given > 0
+                                        return: asked_given
+                                    if: asked_given < 0
+                                        made_literal :int Walk\\state_slot_literal_to_int\\actual(state target formal_array)
+                                        if: made_literal > 0
+                                            return: made_literal
+                                        if: made_literal < 0
+                                            state\\wanted := state\\want_name
+                                            return: Walk\\state_form_to_int\\note(state "an Array actual that is no named Array" 0)
+""")
+lay("walk.lm2", """                            if: had_array = 0
+                                made_literal :int Walk\\state_slot_literal_to_int\\actual(state given_slot wanted_array)
+                                if: made_literal > 0
+                                    return: made_literal
+                                if: made_literal < 0
+                                    state\\wanted := formal_name
+                                    return: Walk\\state_form_to_int\\note(state "an Array actual that is no named Array" 0)
+                            admitted_given :int Walk\\state_array_lengths_to_int\\admits(state wanted_array had_array 0 0)
+""", """                            if: had_array = 0
+                                asked_actual :int Walk\\state_slot_type_text_to_int_held\\hold(state given_slot wanted_array "this actual" 0 0U)
+                                if: asked_actual > 0
+                                    return: asked_actual
+                                if: asked_actual = 0
+                                    had_array := wanted_array
+                            if: had_array = 0
+                                made_literal :int Walk\\state_slot_literal_to_int\\actual(state given_slot wanted_array)
+                                if: made_literal > 0
+                                    return: made_literal
+                                if: made_literal < 0
+                                    state\\wanted := formal_name
+                                    return: Walk\\state_form_to_int\\note(state "an Array actual that is no named Array" 0)
+                            admitted_given :int Walk\\state_array_lengths_to_int\\admits(state wanted_array had_array 0 0)
 """)
 
 for name, text in texts.items():

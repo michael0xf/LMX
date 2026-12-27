@@ -1,0 +1,287 @@
+name	path	files	tool	words
+types	RxTypes\types		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+names	RxNames\names		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+signature	RxSignature\signature		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+`->`	FxToTokens\`->`		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+curry	FxLambda\lambda		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+apply	FxApply\apply		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+partial	FxPartial\partial		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+uncurry	FxUncurry\uncurry		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+flip	FxFlip\flip		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+compose	FxCompose\compose		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+identity	FxIdentity\identity		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+map	FxMap\map		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+filter	FxFilter\filter		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+foldl	FxFold\fold		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+zip	FxZip\zip		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+zipWith	FxZipWith\zipWith		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+scanl	FxScan\scan		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+bind	FxBind\bind		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+traverse	FxTraverse\traverse		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+memoize	FxMemo\memo		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+fix	FxFix\fix		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+select	RxSelect\select		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+omit	RxOmit\omit		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+rename	RxRename\rename		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+reorder	RxReorder\reorder		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+project	RxProject\project		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+defaults	RxDefaults\defaults		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+diff	RxDiff\diff		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+patch	RxPatch\patch		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+bindFields	RxBindFields\bindFields		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+derive	RxDerive\derive		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+transpose	FxTranspose\transpose		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+groupBy	FxGroupBy\groupBy		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+lazy	FxLazy\lazy		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+force	FxForce\force		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+once	FxOnce\once		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+repeat	FxRepeat\repeat		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+runUntil	FxUntil\runUntil		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+retryCall	FxRetry\retryCall		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+bracket	FxAround\around		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+recover	FxRecover\recover		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+adapter	FxAdapter\adapter		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+permute	FxPermute\permute		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+overload	FxOverload\overload		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+predicate	FxPredicate\predicate		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+guard	FxGuard\guard		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+trace	FxTrace\trace		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+contract	FxContract\contract		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+composeData	RxComposeData\composeData		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+record	FxRecordOperands\record		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+some	FxSome\some		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+none	FxNone\none		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+ok	FxOk\ok		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+err	FxErr\err		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+list	FxList\list		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+done	FxDone\done		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+more	FxMore\more		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+trampoline	FxTrampoline\trampoline		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+range	FxSeqRange\range		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+slice	FxSeqSlice\slice		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+reverse	FxSeqReverse\reverse		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+concat	FxSeqConcat\concat		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+compress	FxSeqCompress\compress		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+any	FxSeqAny\any		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+all	FxSeqAll\all		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+index	FxSeqIndex\index		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+count	FxSeqCount\count		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+replaceRange	FxSeqReplaceRange\replaceRange		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+splice	FxSeqSplice\splice		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+append	FxSeqAppend\append		PREP	lanet/git/LMX/build/examples/n226/g2/lmx, /home/mtk/k3-tool/lmx, /Users/mtk0xf/nyahska_planet/git/LMX/build/seed/2/lmx)
+
+insert	FxSeqInsert\insert		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+deleteAt	FxSeqDeleteAt\deleteAt		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+literal	RxLiteral\literal		15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxLiteral\literal
+oneOf	RxMembers\oneOf		15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxClassMake\make
+noneOf	RxMembers\noneOf		15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxClassMake\make
+within	RxWithin\within		15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxWithin\within
+satisfy	RxSatisfy\satisfy		15	a call through a field of a method that takes a place of an owner above it satisfy | in Probe\run
+boundaryOf	RxBoundaryOf\boundaryOf		15	a call through a field of a method that takes a place of an owner above it boundaryOf | in Probe\run
+sameAs	RxSameAs\sameAs		15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxSameAs\sameAs
+then	RxSequence\then		11	the name is not declared emptyPattern | in lmx_library\RxSequence\then
+choice	RxChoice\choice		11	the name is not declared neverPattern | in lmx_library\RxChoice\choice
+repeated	RxRepeated\repeated		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atomic	RxAtomic\atomic		11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+capture	RxCapture\capture		11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+ahead	RxAhead\ahead		11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+notAhead	RxNotAhead\notAhead		11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+behind	RxBehind\behind		11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+notBehind	RxNotBehind\notBehind		11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+utf8Text	RxUtf8Text\utf8Text		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxTextViewMake\make
+byteText	RxByteText\byteText		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxTextViewMake\make
+matchAt	RxMatchAt\matchAt		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+wholeMatch	RxWholeMatch\wholeMatch		11	a failure of the method called is neither caught nor declared in the throws of the caller FxArity | in lmx_library\RxSelectAt\select
+find	RxFind\find		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` finished | in lmx_library\RxFindNext\step
+eachMatch	RxEachMatch\eachMatch		11	the name is not declared FxKernel | in lmx_library\RxIsPattern\test
+contains	RxContains\contains		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxContains\contains
+hasPrefix	RxHasPrefix\hasPrefix		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxHasPrefix\hasPrefix
+hasSuffix	RxHasSuffix\hasSuffix		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxHasSuffix\hasSuffix
+matches	RxMatches\matches		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxMatches\matches
+matchedSpan	RxMatchedSpan\matchedSpan		11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+matchedValue	RxMatchedValue\matchedValue		15	a call through a field of a method that takes a place of an owner above it matchedValue | in Probe\run
+captureSpans	RxCaptureSpans\captureSpans		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` name | in lmx_library\RxCaptureSpans\captureSpans
+lastCapture	RxLastCapture\lastCapture		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxLastCapture\lastCapture
+captureValue	RxCaptureValue\captureValue		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxCaptureValue\captureValue
+captureValues	RxCaptureValues\captureValues		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` prepared | in lmx_library\RxCaptureValues\captureValues
+replaceFirst	RxReplaceFirst\replaceFirst		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxReplaceFirst\replaceFirst
+replace	RxReplace\replace		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` finished | in lmx_library\RxFindNext\step
+split	RxSplit\split		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\RxSplit\split
+times	RxRepeatOperands\times		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atLeast	RxRepeatOperands\atLeast		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+atMost	RxRepeatOperands\atMost		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+optional	RxOptionalOperand\optional		11	the name is not declared FxKernel | in lmx_library\RxRepeated\repeated
+findFirst	FxFindFirst\findFirst		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+allOf	FxAllOf\allOf		11	the name is not declared FxKernel | in lmx_library\FxAllOf\allOf
+equalFields	FxEqualFields\equalFields		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+retryPost	FxRetryPost\retryPost		15	a call through a field of a method that takes a place of an owner above it retryPost | in Probe\run
+between	FxBetween\between		11	a failure of the method called is neither caught nor declared in the throws of the caller RangeArity | in Probe\run
+iterateUntilStop	FxIterateUntilStop\iterateUntilStop		11	the name is not declared FxKernel | in lmx_library\FxIterateUntilStop\iterateUntilStop
+sort	FxSort\sort		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSort\sort
+unique	FxUnique\unique		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+take	FxStdCut\take		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+drop	FxStdCut\drop		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+splitAt	FxStdCut\splitAt		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+takeWhile	FxStdPrefix\takeWhile		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+dropWhile	FxStdPrefix\dropWhile		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+span	FxStdPrefix\span		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+partition	FxStdPartition\partition		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqPush\append
+enumerate	FxStdEnumerate\enumerate		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+windows	FxStdWindows\windows		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+chunks	FxStdChunks\chunks		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+intersperse	FxStdIntersperse\intersperse		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxStdIntersperse\intersperse
+join	FxStdJoin\join		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+unzip	FxStdUnzip\unzip		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+foldr	FxStdRightFold\foldr		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqReverse\reverse
+scanr	FxStdRightFold\scanr		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqReverse\reverse
+filterMap	FxStdMaybeMap\filterMap		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapWhile	FxStdMaybeMap\mapWhile		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+findMap	FxStdMaybeMap\findMap		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapAccumL	FxStdMapAccum\mapAccumL		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapAccumR	FxStdMapAccum\mapAccumR		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+groupAdjacent	FxStdGroupAdjacent\groupAdjacent		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+replicate	FxStdReplicate\replicate		15	a call through a field of a method that takes a place of an owner above it replicate | in Probe\run
+cycle	FxStdCycle\cycle		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxStdCycle\cycle
+starmap	FxStdStarMap\starmap		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+zipLongest	FxStdZipLongest\zipLongest		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+collect	FxStdCollect\collect		15	a call through a field of a method that takes a place of an owner above it collect | in Probe\run
+includes	FxStdMembership\includes		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+adjoin	FxStdAdjoin\adjoin		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | in lmx_library\FxSeqSlice\slice
+union	FxStdSets\union		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+intersection	FxStdSets\intersection		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+difference	FxStdSets\difference		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+symmetricDifference	FxStdSets\symmetricDifference		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+isSubset	FxStdSubset\isSubset		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapOption	FxMapOption\mapOption		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+filterOption	FxFilterOption\filterOption		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | in lmx_library\FxFilterOption\filterOption
+orElse	FxOrElse\orElse		11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+orElseGet	FxOrElseGet\orElseGet		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+orElseOption	FxOrElseOption\orElseOption		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+foldOption	FxFoldOption\foldOption		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+flattenOption	FxFlattenOption\flattenOption		11	a declaration spells a type word that is no system TYPE and no type of the unit | at the name lmx_library_FxRecordConstructor
+mapResult	FxMapResult\mapResult		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+mapErr	FxMapErr\mapErr		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+orElseResult	FxOrElseResult\orElseResult		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+foldResult	FxFoldResult\foldResult		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+attempt	FxAttemptResult\attempt		11	the name is not declared FxKernel | in lmx_library\FxTry\attempt
+tap	FxTap\tap		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+findField	FxFindField\findField		11	the name is not declared FxKernel | in lmx_library\RxNames\names
+hasField	FxHasField\hasField		11	the call gives more actuals than the method has inputs occurrence | in lmx_library\FxHasField\hasField
+getField	FxGetField\getField		11	the call gives more actuals than the method has inputs occurrence | in lmx_library\FxGetField\getField
+assoc	FxAssoc\assoc		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+pairlis	FxPairlis\pairlis		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+getProperty	FxGetProperty\getProperty		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+setProperty	FxSetProperty\setProperty		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+removeProperty	FxRemoveProperty\removeProperty		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | in lmx_library\FxSeqReplaceRange\replaceRange
+getProperties	FxGetProperties\getProperties		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+asOperand	FxAsOperand\asOperand		11	the conversion table has no route from the TYPE of the actual to the TYPE of the input template | in Probe\run
+mismatch	FxMismatch\mismatch		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+searchSequence	FxSearchSequence\searchSequence		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+substitute	FxSubstitute\substitute		11	the name is not declared FxKernel | in lmx_library\FxSeqRead\read
+indexOf	FxIndexOf\indexOf		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+lastIndexOf	FxLastIndexOf\lastIndexOf		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+compare	FxCompare\compare		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` elementType | in lmx_library\FxCompare\compare
+trim	FxTrim\trim		11	return: value in a method whose group describes no result return | in lmx_library\FxTrim\trim
+trimStart	FxTrimStart\trim		11	return: value in a method whose group describes no result return | in lmx_library\FxTrimStart\trim
+trimEnd	FxTrimEnd\trim		11	return: value in a method whose group describes no result return | in lmx_library\FxTrimEnd\trim
+padLeft	FxPadLeft\pad		11	return: value in a method whose group describes no result return | in lmx_library\FxPadLeft\pad
+padRight	FxPadRight\pad		11	return: value in a method whose group describes no result return | in lmx_library\FxPadRight\pad
+translate	FxTranslate\translate		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+format	FxFormat\format		11	the library of this method is not among the components of the build (packages: number): number.bigint 0 | in Probe\run
+parse	FxParse\parse		11	the library of this method is not among the components of the build (packages: number): number.bigint result | in lmx_library\FxParse\parse
+removePrefix	FxRemovePrefix\remove		11	return: value in a method whose group describes no result return | in lmx_library\FxRemovePrefix\remove
+removeSuffix	FxRemoveSuffix\remove		11	return: value in a method whose group describes no result return | in lmx_library\FxRemoveSuffix\remove
+sum	FxSum\sum		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+product	FxProduct\product		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+minimum	FxMinimum\minimum		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+maximum	FxMaximum\maximum		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+argMin	FxArgMin\argMin		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+argMax	FxArgMax\argMax		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+extrema	FxExtrema\extrema		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+min	FxMin\min		15	an operation whose operands only a conversion joins | in lmx_library\FxNumericPair\choose
+max	FxMax\max		15	an operation whose operands only a conversion joins | in lmx_library\FxNumericPair\choose
+minMax	FxMinMax\minMax		15	an operation whose operands only a conversion joins < | in lmx_library\FxMinMax\minMax
+clamp	FxClamp\clamp		11	a failure of the method called is neither caught nor declared in the throws of the caller NumericDomain | in Probe\run
+sign	FxSign\sign		15	an operation whose operands only a conversion joins - | in lmx_library\FxSign\sign
+gcd	FxGcd\gcd		11	the library of this method is not among the components of the build (packages: number): number.bigint < | in lmx_library\FxGcd\gcd
+lcm	FxLcm\lcm		11	the library of this method is not among the components of the build (packages: number): number.bigint = | in lmx_library\FxLcm\lcm
+divMod	FxDivMod\divMod		11	a failure of the method called is neither caught nor declared in the throws of the caller NumericDomain | in Probe\run
+type	FxValueType\type		15	A call of a method reached through a path is not written yet. type | in Probe\run
+arrayView	RxArrayView\arrayView		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+element	RxElement\element		15	A reference to a method that is hidden here is not written yet. probe | in lmx_library\RxElement\element
+equals	FxEquals\equals		11	the name is not declared FxKernel | in lmx_library\FxValueSame\test
+pipe	FxPipe\pipe		11	a named block that has no value stands where a value is due FxSeqRead | in lmx_library\FxPipe\pipe
+retry	FxRetryValue\retry		11	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` ok | in lmx_library\FxApply\apply
+fill	FxArrayFill\fill		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+lowerBound	FxLowerBound\lowerBound		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+last	FxSeqLast\last		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get
+mapMany	FxMapMany\mapMany		11	the name is not declared FxKernel | in lmx_library\FxSeqInfo\get

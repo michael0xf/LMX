@@ -14,7 +14,7 @@ KERNEL, TOOL, RUNNER = (pathlib.Path(p).resolve() for p in sys.argv[1:4])
 HERE = pathlib.Path("dev/k3-work/mac-haiku/merge-held").resolve()
 LABEL = sys.argv[4] if len(sys.argv) > 4 else "k225"
 OUT = pathlib.Path("build/mac-haiku/merge-held", LABEL).resolve()
-EXPECTED = {"r5x_neighbour_outside": 7, "r6bx_control_outside": 7,
+EXPECTED = {"r5x_neighbour_outside": 5, "r6bx_control_outside": 5,
     "r1a_read_store_read": 55, "r1b_store_first": 7, "r2_store_combined_y": 39, "r3_method_inside": 7,
     "r4_root_calls_twice": 79, "r5_neighbour_writes": 7, "r6a_control_row4_k": 79, "r6b_control_row5_k": 7,
     "r7_two_letters": 57,

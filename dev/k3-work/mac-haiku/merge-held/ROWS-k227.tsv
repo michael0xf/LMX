@@ -5,8 +5,8 @@ r2_store_combined_y	39	refused	a path into a Structure written as a `merge`: tak
 r3_method_inside	7	answer	5	answer	5	red
 r4_root_calls_twice	79	refused	a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x | in Box\ops\step | tool: exit 15 | 	refused	a path into a Structure written as a merge is not interpreted yet: take it into the frame first	refusal
 r5_neighbour_writes	7	refused	a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x | in Box\ops\runNeighbour | a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x | in Box\ops\store | tool: exit 15 | 	refused	a path into a Structure written as a merge is not interpreted yet: take it into the frame first	refusal
-r5x_neighbour_outside	7	refused	a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x | in Box\ops\read | a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x | in Box\ops\store | tool: exit 15 | 	refused	a path into a Structure written as a merge is not interpreted yet: take it into the frame first	refusal
+r5x_neighbour_outside	5	refused	a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x | in Box\ops\read | a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x | in Box\ops\store | tool: exit 15 | 	refused	a path into a Structure written as a merge is not interpreted yet: take it into the frame first	refusal
 r6a_control_row4_k	79	answer	79	answer	79	green
 r6b_control_row5_k	7	answer	7	answer	7	green
-r6bx_control_outside	7	answer	5	answer	5	red
+r6bx_control_outside	5	answer	5	answer	5	green
 r7_two_letters	57	refused	a pointer place takes a target of its Model's own layout: this one is not told to be one worker | in Probe\run | tool: exit 15 | 	refused	a place of this TYPE is not interpreted yet: @Thread	refusal

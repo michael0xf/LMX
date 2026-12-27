@@ -5,8 +5,8 @@ r2_store_combined_y	row 2: Combined\y := 3 gives 3 at Combined\y and Replacement
 r3_method_inside	row 3: a method inside Combined stores into the source, then its first use of the bare name x: 7 (5 today)
 r4_root_calls_twice	row 4: the root's code calls step twice; the second call sees what the first stored: 7 then 9, answer 79 (77 if the second call composes anew)
 r5_neighbour_writes	row 5: runNeighbour, a method of the group ops, calls the neighbour Other\go(), which calls the owner's store, which writes Combined\x := 7; runNeighbour then reads Combined\x: 7 (5 if the store is lost)
-r5x_neighbour_outside	variant of row 5 with run outside the group ops: run calls Other\go(), which calls the owner's store, which writes Combined\x := 7; run reads it back through Box\ops\read: 7
+r5x_neighbour_outside	variant of row 5, run outside the group ops: run calls Other\go(), which calls the owner's store, which writes Combined\x := 7; the write ends with its call, so run's read through Box\ops\read gives 5 (expected 5: ruling of mac-opus, 27 December)
 r6a_control_row4_k	row 6, control of row 4: an ordinary place k :int 5 where Combined stands; answer 79; must be right today
 r6b_control_row5_k	row 6b, control of row 5: an ordinary place k :int 5 where Combined stands; the same layout as row 5; the neighbour's store writes k := 7; runNeighbour reads it: 7 (must be right today)
-r6bx_control_outside	variant of row 6b with run outside the group ops: an ordinary place k :int 5; the neighbour's store writes k := 7; run reads it back through Box\ops\read: 7
+r6bx_control_outside	variant of row 6b, run outside the group ops, an ordinary place k :int 5: the neighbour's store writes k := 7, the write ends with its call, so run's read gives 5 (expected 5: ruling of mac-opus, 27 December)
 r7_two_letters	row 7: two entries with no active root, each by a letter (post): the first letter reads 5, the second, after a store, reads 7: answer 57 (55 if the second letter keeps the first composition, 77 if the composition comes from the store). Form of texts/post/README.md; 225 has no post code yet, a refusal is expected

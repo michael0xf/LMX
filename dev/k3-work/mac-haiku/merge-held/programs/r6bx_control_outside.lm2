@@ -1,4 +1,4 @@
-# variant of row 6b with run outside the group ops: an ordinary place k :int 5; the neighbour's store writes k := 7; run reads it back through Box\ops\read: 7
+# variant of row 6b, run outside the group ops, an ordinary place k :int 5: the neighbour's store writes k := 7, the write ends with its call, so run's read gives 5 (expected 5: ruling of mac-opus, 27 December)
 Box:
     k :int 5
     ops:

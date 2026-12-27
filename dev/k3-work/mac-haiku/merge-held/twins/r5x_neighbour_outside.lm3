@@ -1,4 +1,4 @@
-# variant of row 5 with run outside the group ops: run calls Other\go(), which calls the owner's store, which writes Combined\x := 7; run reads it back through Box\ops\read: 7
+# variant of row 5, run outside the group ops: run calls Other\go(), which calls the owner's store, which writes Combined\x := 7; the write ends with its call, so run's read through Box\ops\read gives 5 (expected 5: ruling of mac-opus, 27 December)
 Box:
     Original:
         x :int 5

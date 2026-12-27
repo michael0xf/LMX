@@ -1,6 +1,6 @@
 # systems:libvterm — method reference
 
-Pinned source version: `v0.3.3`. License: MIT.
+Pinned source version: `v0.3.3`. License: MIT AND LicenseRef-Markus-Kuhn-wcwidth-permissive.
 
 <a id="example"></a>
 ## LMX example · `vterm_input_write`

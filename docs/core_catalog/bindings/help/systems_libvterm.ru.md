@@ -1,6 +1,6 @@
 # systems:libvterm — справка по методам
 
-Закреплённая версия исходников: `v0.3.3`. Лицензия: MIT.
+Закреплённая версия исходников: `v0.3.3`. Лицензия: MIT AND LicenseRef-Markus-Kuhn-wcwidth-permissive.
 
 <a id="example"></a>
 ## Пример на LMX · `vterm_input_write`

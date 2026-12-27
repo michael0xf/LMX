@@ -1,6 +1,6 @@
 # network_extra:cares — method reference
 
-Pinned source version: `1.34.9`. License: MIT.
+Pinned source version: `1.34.9`. License: MIT with ISC and BSD-3-Clause notices. Apple dnsinfo.h is APSL-2.0 and excluded from the portable package..
 
 <a id="example"></a>
 ## LMX example · `ares_inet_pton`

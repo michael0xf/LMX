@@ -10665,6 +10665,7 @@
     "MIME encoded data to the encoded output.": "MIME закодированные данные на закодированный вывод.",
     "MINPACK permissive (University of Chicago acknowledgment required)": "Разрешительная лицензия MINPACK (требуется указание University of Chicago)",
     "MIT": "MIT",
+    "MIT with ISC and BSD-3-Clause notices. Apple dnsinfo.h is APSL-2.0 and excluded from the portable package.": "MIT с уведомлениями ISC и BSD-3-Clause. Заголовок Apple dnsinfo.h распространяется по лицензии APSL-2.0 и исключён из переносимого комплекта.",
     "MIT (TinySoundFont); Zlib (TinyMidiLoader, embedded in tml.h)": "MIT (TinySoundFont); Zlib (TinyMidiLoader, встроен в tml.h)",
     "MIT (library); upstream-declared KDE BSD buildsystem license for CMake files": "MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки",
     "MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND TCL": "MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND TCL",

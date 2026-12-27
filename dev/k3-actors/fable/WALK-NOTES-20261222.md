@@ -2699,3 +2699,15 @@ the leading `\` is found as a free name is: in the scope above the method, then 
 root; the frame of the call is not asked. The steps after it are steps of an ordinary path.»
 **Rows, both roads:** the example gives 4; `x` in both `Inner` and `Outer` — the nearer; `\x := 9` and a read
 after it; `\absent` — words; `\Outer\x` from a method whose DATA declares `Outer`.
+
+**Sections 67 and 68, what mac-opus ran (27 Dec; his runs, both roads; he did not name the kernel, his probes go
+by the released one).**
+- 68: the sentence stands in 13.2 of both editions, in docs/spec and in provenance (the Russian says «после
+  начального `\`», as the first sentence of that paragraph does). The kernel does it already on both roads: the
+  outer level 4, the nearer 7, a write and a read 99, the frame's name not asked 41, `\absent` by words. The five
+  programs are rows of the acceptance, `dev/k3-work/texts/lexical-step`. Not asked yet: `\Outer\x` from a method
+  whose DATA declares `Outer`.
+- 67: the bare `Box + 1` with `Box: a :int 5` is refused by both roads, «a named block that has no value». So the
+  example of the question has no 6 on either reading, and a refusal of `x + 1` there agrees with the row «alike».
+  The rule shows only on a target that has a value (`S: 2 + 3`); mac-haiku asks it; mac-opus takes the rule into
+  his queue after 227.

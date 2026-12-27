@@ -1,0 +1,12 @@
+Count:
+    n :int 0
+    bump:
+        n += 1
+Probe:
+    run:
+        p :@ @(Count\bump)
+        p()
+        call(p)
+        if: Count\n != 2
+            return: 1
+        return: 0

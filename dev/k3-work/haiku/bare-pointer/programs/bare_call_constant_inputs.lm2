@@ -1,0 +1,17 @@
+Step:
+    x :int 3
+    y :int 4
+    return: int
+    join:
+        return: 10 * x + y
+Via:
+    run:
+        code :@
+        return: int
+        return: call(code)
+Probe:
+    run:
+        p :@ @(Step\join)
+        if: Via\run(p) != 34
+            return: 1
+        return: 0

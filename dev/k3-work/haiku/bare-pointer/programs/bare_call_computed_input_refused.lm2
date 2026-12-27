@@ -1,0 +1,17 @@
+Scaled:
+    a :int 1
+    b :int a * 2
+    return: int
+    twice:
+        return: b
+Via:
+    run:
+        code :@
+        return: int
+        return: call(code)
+Probe:
+    run:
+        p :@ @(Scaled\twice)
+        if: Via\run(p) != 2
+            return: 1
+        return: 0

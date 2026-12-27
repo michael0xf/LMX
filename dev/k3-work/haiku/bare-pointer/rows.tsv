@@ -1,0 +1,6 @@
+# name	file	entry	expected	note
+bare_call_no_input_no_result	programs/bare_call_no_input_no_result.lm2	Probe\run	0	цель без входов и без результата: p() и call(p), n = 2
+bare_call_result_no_input	programs/bare_call_result_no_input.lm2	Probe\run	0	цель с результатом без входов: call(code) = 7
+bare_call_constant_inputs	programs/bare_call_constant_inputs.lm2	Probe\run	0	постоянные входы из DATA: call(code) = 34
+bare_code_call_constant_inputs	programs/bare_code_call_constant_inputs.lm2	Probe\run	0	то же по code(): 34
+bare_call_computed_input_refused	programs/bare_call_computed_input_refused.lm2	Probe\run	refused:N WORDS	вычисляемый вход b :int a * 2 через голый указатель: отказ словами; N и WORDS заглушка, впишет coder

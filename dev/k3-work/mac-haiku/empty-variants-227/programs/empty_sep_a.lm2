@@ -15,5 +15,4 @@ AstraKernelStatus:
     run:
         method :@ @(FxTextJoinLike\join)
         return: method != 0
-AstraKernelStatus\run()
 end: AstraKernelStatus

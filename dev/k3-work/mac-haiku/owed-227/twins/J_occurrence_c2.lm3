@@ -1,0 +1,12 @@
+# J_occurrence; corner; book 5.5 Single declarations and type groups (a :T b uses a descriptor T)
+Typed:
+    sample :int 2
+    T :lmx type(sample)
+    x :T 5
+    return: int
+    read:
+        return: (0)x
+Probe:
+    return: int
+    run:
+        return: Typed\read()

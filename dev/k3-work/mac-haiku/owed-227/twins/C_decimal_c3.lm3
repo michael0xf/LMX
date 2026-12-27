@@ -1,0 +1,11 @@
+# C_decimal; corner; book 2.5: the generic input x :T of pick, filled by the written fraction 1.5 that no place gives a TYPE
+Ignore:
+    T :lmx
+    x :T
+    return: int
+    pick:
+        return: 1
+Probe:
+    return: int
+    run:
+        return: Ignore\pick(1.5)

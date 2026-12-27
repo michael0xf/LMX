@@ -1,0 +1,11 @@
+# L_method_unknown; book; book 5.5 Computed declaration types (Identity with T :lmx)
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+Probe:
+    return: int
+    run:
+        return: Identity\identity(7)

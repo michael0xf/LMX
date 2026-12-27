@@ -1,0 +1,10 @@
+# a path that begins with a backslash, the field unchanged: \Pair\left\value
+Target:
+    value :int 3
+Pair:
+    left :@ @Target
+Probe:
+    return: int
+    run:
+        return: \Pair\left\value
+end: Probe

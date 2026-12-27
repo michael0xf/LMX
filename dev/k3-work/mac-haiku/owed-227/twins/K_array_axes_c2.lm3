@@ -1,0 +1,8 @@
+# K_array_axes; corner; 12.1.2
+Probe:
+    return: int
+    run:
+        sizes :[]int [2 3]
+        xs :[](sizes)int [1 2 3 4 5 6]
+        i :int 4
+        return: xs[i]

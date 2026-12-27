@@ -1,0 +1,7 @@
+# G_array_int; corner; 12.1.1
+Probe:
+    return: int
+    run:
+        xs :[]int [3 5 7]
+        return: xs[1]
+end: Probe

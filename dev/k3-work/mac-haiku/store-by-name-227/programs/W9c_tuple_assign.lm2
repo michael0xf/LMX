@@ -1,4 +1,4 @@
-# item 9: (p\a p\b) := (1 2): translation refuses today; the interpreter answer is recorded
+# item 9: (p\a p\b) := (1 2): the translator refuses in words, a form not yet written (known); the interpreter answer is the expectation
 Rec:
     before :int 5
     a :int 0

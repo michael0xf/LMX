@@ -1,0 +1,8 @@
+# M_link; book; book 11.1 A link and a pointer of type lmx, dereference of a typed pointer
+Box:
+    a :int 5
+Probe:
+    return: int
+    run:
+        x :lmx @Box
+        return: x@\a

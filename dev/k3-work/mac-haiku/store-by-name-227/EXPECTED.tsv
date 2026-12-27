@@ -67,6 +67,6 @@ W8a_immutable_readback	record
 W8f_immutable_input_readback	record
 W8g_immutable_struct_field	refusal
 W8h_immutable_struct_field_typed	refusal
-W9a_plus_assign	refusal/record
-W9b_prefix_increment	refusal/record
-W9c_tuple_assign	refusal/record
+W9a_plus_assign	33
+W9b_prefix_increment	33
+W9c_tuple_assign	12

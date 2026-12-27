@@ -1,0 +1,19 @@
+# a path that begins with a backslash, another method stored OtherA in the graph field: \Pair\left\value after the retarget
+Target:
+    value :int 3
+OtherA:
+    value :int 5
+Pair:
+    left :@ @Target
+Retarget:
+    p :@Pair
+    return: int
+    take:
+        p\left := @OtherA
+        return: 0
+Probe:
+    return: int
+    run:
+        Retarget\take(@Pair)
+        return: \Pair\left\value
+end: Probe

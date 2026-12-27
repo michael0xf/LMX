@@ -1,0 +1,9 @@
+# B_until; corner; book 10.1: until: follows an if: block, whose head is a keyword and so no closed block
+Probe:
+    return: int
+    run:
+        n :int 1
+        if: n > 0
+            n := n * 2
+        until: n > 100
+        return: n

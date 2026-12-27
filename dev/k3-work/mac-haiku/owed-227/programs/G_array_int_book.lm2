@@ -1,0 +1,10 @@
+# G_array_int; book; 2.1
+Probe:
+    return: int
+    run:
+        numbers :[]int [3 5 7]
+        total :int 0
+        each: (item :int) numbers
+            total := total + item
+        return: total
+end: Probe

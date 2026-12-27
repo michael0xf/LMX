@@ -1,0 +1,13 @@
+# H_path_read; book; book 13.1.1 Counting named occurrences
+S :@ (
+    field :int 10
+    7
+    field :int 20
+    7
+)
+Probe:
+    return: int
+    run:
+        i :size_t 1
+        selected :int S\(i)field
+        return: selected

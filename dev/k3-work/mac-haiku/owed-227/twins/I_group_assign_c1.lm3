@@ -1,0 +1,12 @@
+# I_group_assign; corner; book 11.3 Array place and Array value, the place is an Array of Structures
+Item:
+    a :int 0
+Probe:
+    return: int
+    run:
+        items :[2]Item
+        other :[2]Item
+        other[1]\a := 9
+        n :int 0
+        (items n) := (other 3)
+        return: items[1]\a * 10 + n

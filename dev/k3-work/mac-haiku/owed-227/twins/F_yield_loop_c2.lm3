@@ -1,0 +1,18 @@
+# F_yield_loop; corner; book LMX_semantics 10.1, lines 1711 and 1715
+Grower:
+    n :int 0
+    return: int
+    next:
+        grow:
+            n += 1
+            yield: n
+        until: n >= 3
+        return: 9
+Probe:
+    return: int
+    run:
+        total :int 0
+        total += Grower\next()
+        total += Grower\next()
+        total += Grower\next()
+        return: total

@@ -1,0 +1,11 @@
+# J_occurrence; corner; book 7.1 Declaration visibility (an unresolved word is not a reference)
+Holder:
+    x :int 4
+    return: int
+    read:
+        return: (0)missing
+Probe:
+    return: int
+    run:
+        return: Holder\read()
+end: Probe

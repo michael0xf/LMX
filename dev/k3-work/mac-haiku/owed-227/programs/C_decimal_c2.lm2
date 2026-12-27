@@ -1,0 +1,7 @@
+# C_decimal; corner; book 2.5: type(1.5), where no place gives the written fraction a TYPE
+Probe:
+    return: int
+    run:
+        kind :lmx type(1.5)
+        return: 1
+end: Probe

@@ -1,0 +1,12 @@
+# J_occurrence; corner; book 6.7 Visibility does not replace a parent (a modifier keeps a declaration visible)
+Holder:
+    const:
+        x :int 4
+    end: const
+    return: int
+    read:
+        return: (0)x
+Probe:
+    return: int
+    run:
+        return: Holder\read()

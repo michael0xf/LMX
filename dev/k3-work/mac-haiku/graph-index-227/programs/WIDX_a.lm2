@@ -1,0 +1,12 @@
+# element write behind a bare field, the field unchanged: copied\left\list[1] := 9, then read back
+Target:
+    list :[3]int [10 20 30]
+Pair:
+    left :@ @Target
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@Pair))
+        copied\left\list[1] := 9
+        return: copied\left\list[1]
+end: Probe

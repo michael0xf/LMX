@@ -1,0 +1,10 @@
+# B_until; corner; book 10.1: the until: condition is two expressions, n and 100, after a closed grow: block
+Probe:
+    return: int
+    run:
+        n :int 1
+        grow:
+            n := n * 2
+        until: n 100
+        return: n
+end: Probe

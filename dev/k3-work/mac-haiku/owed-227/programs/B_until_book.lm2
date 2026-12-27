@@ -1,0 +1,10 @@
+# B_until; book; book 10.1: the body grow: is closed by until: n > 100 and repeats while the postcondition is false (LMX_semantics 1766-1774)
+Probe:
+    return: int
+    run:
+        n :int 1
+        grow:
+            n := n * 2
+        until: n > 100
+        return: n
+end: Probe

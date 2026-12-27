@@ -1,0 +1,9 @@
+# C_decimal; corner; book 2.5: a conditional whose chosen branch is the written fraction 1.5, which no place gives a TYPE
+Probe:
+    return: int
+    run:
+        y :int 2
+        if: ((2 > 1) ? 1.5 : y) > 1
+            return: 1
+        return: 0
+end: Probe

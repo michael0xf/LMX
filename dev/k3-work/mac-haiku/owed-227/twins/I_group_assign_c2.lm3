@@ -1,0 +1,12 @@
+# I_group_assign; corner; book 11.3 Pointer place and pointer value, the place is a TYPE lmx
+Box:
+    a :int 5
+Other:
+    a :int 9
+Probe:
+    return: int
+    run:
+        x :lmx @Other
+        n :int 0
+        (x n) := (@Box 3)
+        return: x@\a * 10 + n

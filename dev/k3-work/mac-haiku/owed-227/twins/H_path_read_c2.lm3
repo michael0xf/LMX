@@ -1,0 +1,10 @@
+# H_path_read; corner; book 11.3 Array place and Array value, the Array field is reached through a pointer to a Structure
+Holder:
+    f :[2]int
+Probe:
+    return: int
+    run:
+        h :@ (copy(@Holder))
+        x :[2]int [4 5]
+        h\f := x
+        return: h\f[1]

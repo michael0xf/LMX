@@ -1,0 +1,11 @@
+# A_named; book; book 7.6: a named actual x := 1 supplies the input of the same name (LMX_semantics 1192; the form of 7.2.2 Step\add(x := 2))
+Scale:
+    x :int 5
+    return: int
+    apply:
+        return: x * 10
+Probe:
+    return: int
+    run:
+        return: Scale\apply(x := 1)
+end: Probe

@@ -1,0 +1,12 @@
+# E_yield_value; corner; book LMX_semantics 10.4, line 1933
+Gen:
+    n :int 4
+    return: int
+    next:
+        x :int 0
+        x := yield: n * n
+        return: x + 1
+Probe:
+    return: int
+    run:
+        return: Gen\next()

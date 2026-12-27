@@ -1,4 +1,4 @@
-# item 9: p\n += 1: translation refuses in words today; the interpreter answer is recorded
+# item 9: p\n += 1: the translator refuses in words, a form not yet written (known); the interpreter answer is the expectation
 Rec:
     before :int 5
     n :int 2

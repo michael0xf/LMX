@@ -1,0 +1,9 @@
+# M_link; corner; book 11.1 with the conditional row, a TYPE lmx place as the tested operand
+Box:
+    a :int 5
+Probe:
+    return: int
+    run:
+        x :lmx @Box
+        return: x ? 1 : 2
+end: Probe

@@ -1,0 +1,12 @@
+# H_path_read; corner; book 13.1.1 Counting named occurrences, a run-time index through a pointer path
+PlainValue:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@PlainValue))
+        i :size_t 0
+        return: copied\(i)value

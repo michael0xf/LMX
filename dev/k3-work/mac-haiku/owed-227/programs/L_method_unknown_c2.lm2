@@ -1,0 +1,11 @@
+# L_method_unknown; corner; book 5.5 Single declarations (a formal is written arg :int)
+Free:
+    arg
+    return: int
+    identity:
+        return: 7
+Probe:
+    return: int
+    run:
+        return: Free\identity()
+end: Probe

@@ -1,0 +1,10 @@
+# L_method_unknown; corner; book 7.1 Declaration visibility (a CODE local is not exposed to preparation)
+LocalSample:
+    return: type(sample)
+    identity:
+        sample :int 4
+        return: 9
+Probe:
+    return: int
+    run:
+        return: LocalSample\identity()

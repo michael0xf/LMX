@@ -1,0 +1,14 @@
+# E_yield_value; book; book LMX_semantics 10.4, line 1933
+Gen:
+    n :int 4
+    return: int
+    next:
+        yield: n * n
+        return: 9
+Probe:
+    return: int
+    run:
+        first :int Gen\next()
+        second :int Gen\next()
+        return: first + second
+end: Probe

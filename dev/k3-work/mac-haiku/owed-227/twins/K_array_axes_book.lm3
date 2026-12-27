@@ -1,0 +1,7 @@
+# K_array_axes; book; 12.1.5
+Probe:
+    return: int
+    run:
+        xs :[2][3]int [1 2 3 4 5 6]
+        i :int 4
+        return: xs[i]

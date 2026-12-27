@@ -1,0 +1,5 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+empty_actual	7	answer	7	answer	7	ok	ok
+empty_control_space	1	answer	1	words	lm3: the run is not returned and known	ok	no answer (words)
+empty_datafield_join	1	refusal	a block needs its condition cells and a vertical body | at the name if | tool: exit 11 | 	words	lm3: the run is not returned and known	no answer (words)	no answer (words)
+empty_default_input	1	refusal	a block needs its condition cells and a vertical body | at the name if | tool: exit 11 | 	words	lm3: the run is not returned and known	no answer (words)	no answer (words)

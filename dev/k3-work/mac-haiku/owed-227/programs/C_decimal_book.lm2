@@ -1,0 +1,12 @@
+# C_decimal; book; book 2.5: x := 1.5 in a double group, with the margin array of the same section (LMX_semantics 177-182)
+Probe:
+    return: int
+    run:
+        double:
+            x := 1.5
+            pending
+        margin :[3]double [1.5 2.5 3.5]
+        if: x > 1
+            return: 1
+        return: 0
+end: Probe

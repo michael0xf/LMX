@@ -1,0 +1,19 @@
+# index behind a bare field, another method stored OtherA in the field: copied\left\list[1] after the retarget
+Target:
+    list :[3]int [10 20 30]
+OtherA:
+    list :[4]int [40 50 60 70]
+Pair:
+    left :@ @Target
+Retarget:
+    p :@Pair
+    return: int
+    take:
+        p\left := @OtherA
+        return: 0
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@Pair))
+        Retarget\take(copied)
+        return: copied\left\list[1]

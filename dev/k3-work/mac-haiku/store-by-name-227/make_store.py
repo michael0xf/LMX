@@ -193,11 +193,11 @@ items += [
 
 # 9. p\n += 1, ++p\n, (p\a p\b) := (1 2): translation refuses in words today; the interpreter answer is recorded
 items += [
-    ('W9a_plus_assign', 'item 9: p\\n += 1: translation refuses in words today; the interpreter answer is recorded', 'refusal/record',
+    ('W9a_plus_assign', 'item 9: p\\n += 1: the translator refuses in words, a form not yet written (known); the interpreter answer is the expectation', 33,
      z_prog(rec(['n :int 2']), lambda P: [f'{P}\\n += 1', 'return: ' + check(P, f'{P}\\n')])),
-    ('W9b_prefix_increment', 'item 9: ++p\\n: translation refuses today; the interpreter answer is recorded', 'refusal/record',
+    ('W9b_prefix_increment', 'item 9: ++p\\n: the translator refuses in words, a form not yet written (known); the interpreter answer is the expectation', 33,
      z_prog(rec(['n :int 2']), lambda P: [f'++{P}\\n', 'return: ' + check(P, f'{P}\\n')])),
-    ('W9c_tuple_assign', 'item 9: (p\\a p\\b) := (1 2): translation refuses today; the interpreter answer is recorded', 'refusal/record',
+    ('W9c_tuple_assign', 'item 9: (p\\a p\\b) := (1 2): the translator refuses in words, a form not yet written (known); the interpreter answer is the expectation', 12,
      z_prog(rec(['a :int 0', 'b :int 0']),
             lambda P: [f'({P}\\a {P}\\b) := (1 2)', f'return: (cast: (int) {P}\\a) * 10 + (cast: (int) {P}\\b)'])),
 ]

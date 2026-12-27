@@ -1,0 +1,15 @@
+# F_yield_loop; corner; book LMX_semantics 10.1, lines 1712 and 1933
+Counter:
+    return: int
+    next:
+        for: (i :int 0) (i < 3) i++
+            yield: i
+        return: 9
+Probe:
+    return: int
+    run:
+        total :int 0
+        total += Counter\next()
+        total += Counter\next()
+        total += Counter\next()
+        return: total

@@ -1,0 +1,11 @@
+# H_path_read; corner; book 13.2 Lexical scope and the current call, a leading backslash reads the enclosing Structure
+Outer:
+    x :int 4
+    Inner:
+        return: int
+        read:
+            return: \x
+Probe:
+    return: int
+    run:
+        return: Outer\Inner\read()

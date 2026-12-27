@@ -1,0 +1,8 @@
+# B_until; corner; book 10.1: until: follows a plain assignment, which is no closed block for it to take
+Probe:
+    return: int
+    run:
+        n :int 1
+        n := n * 2
+        until: n > 100
+        return: n

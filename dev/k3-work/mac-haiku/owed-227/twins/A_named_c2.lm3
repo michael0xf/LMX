@@ -1,0 +1,9 @@
+# A_named; corner; book 7.6: a named actual whose name is a group of two names, sent to a callable that has no input
+Zero:
+    return: int
+    apply:
+        return: 7
+Probe:
+    return: int
+    run:
+        return: Zero\apply((x y) := 1)

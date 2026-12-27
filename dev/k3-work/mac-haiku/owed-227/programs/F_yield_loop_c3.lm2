@@ -1,0 +1,17 @@
+# F_yield_loop; corner; book LMX_semantics 10.1, lines 1711 and 1715
+Ticker:
+    n :int 0
+    return: int
+    next:
+        n += 1
+        yield: n
+        until: n >= 3
+Probe:
+    return: int
+    run:
+        total :int 0
+        total += Ticker\next()
+        total += Ticker\next()
+        total += Ticker\next()
+        return: total
+end: Probe

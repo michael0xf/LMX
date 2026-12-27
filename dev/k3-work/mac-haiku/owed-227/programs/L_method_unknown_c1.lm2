@@ -1,0 +1,12 @@
+# L_method_unknown; corner; book 5.5 Computed declaration types (LikeSample: arg :type(sample))
+LikeSample:
+    sample :int 0
+    arg :type(sample)
+    return: type(sample)
+    identity:
+        return: arg
+Probe:
+    return: int
+    run:
+        return: LikeSample\identity(arg := 7)
+end: Probe

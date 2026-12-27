@@ -1,0 +1,9 @@
+# M_link; corner; book 11.1 with the operator table, an additive operation on a TYPE lmx place
+Box:
+    a :int 5
+Probe:
+    return: int
+    run:
+        x :lmx @Box
+        sum :int x + 1
+        return: sum

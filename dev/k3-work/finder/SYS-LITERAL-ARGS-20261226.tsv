@@ -1,0 +1,64 @@
+source	case_or_program	table_line	file	file_line	operator	argument_position	literal
+books	s0726/01a.lm2		s0726/01a.lm2	5	priority	1	"""+"""
+books	s0726/01b.lm2		s0726/01b.lm2	5	priority	1	"""+"""
+books	s2113/03a.lm2		s2113/03a.lm2	5	reserve	2	12
+books	s2113/03b.lm2		s2113/03b.lm2	5	reserve	2	12
+books	s2207/01a.lm2		s2207/01a.lm2	6	resize	2	2
+books	s2207/01b.lm2		s2207/01b.lm2	6	resize	2	1
+books	s2353/02a.lm2		s2353/02a.lm2	13	indexof	2	1
+books	s2353/02b.lm2		s2353/02b.lm2	13	indexof	2	0
+books	s2360/01b.lm2		s2360/01b.lm2	10	changeParent	2	0
+books	s2370/03a.lm2		s2370/03a.lm2	9	indexof	2	1
+acceptance	arrays_growth_int_m07	223	single/arrays_growth_int_m07.lm2	11	resize	2	5
+acceptance	arrays_growth_pointer_m14	224	single/arrays_growth_pointer_m14.lm2	12	resize	2	5
+acceptance	arrays_growth_structure_m20	225	single/arrays_growth_structure_m20.lm2	11	resize	2	2
+acceptance	arrays_growth_structure_m20	225	single/arrays_growth_structure_m20.lm2	13	resize	2	3
+acceptance	translate_asked	356	translate_asked.lm2	54	resize	2	5
+acceptance	interpreter_parent	659	interpreter_parent.lm2	63	changeParent	2	0
+acceptance	interpreter_parent	659	interpreter_parent.lm2	74	changeParent	2	0
+acceptance	sys_priority	726	sys_priority.lm2	8	priority	1	"""+"""
+acceptance	sys_priority	726	sys_priority.lm2	8	priority	1	"""*"""
+acceptance	sys_priority	726	sys_priority.lm2	8	priority	1	"""**"""
+acceptance	ring_goes	799	ring_goes.lm2	35	changeParent	2	0
+acceptance	change_parent_written	800	change_parent_written.lm2	19	changeParent	2	0
+acceptance	move_field_03	937	mf03.lm2	17	changeParent	2	0
+acceptance	sys_array_grow	1245	sys_array_grow.lm2	9	resize	2	5
+acceptance	sys_array_grow	1245	sys_array_grow.lm2	15	resize	2	2
+acceptance	sys_array_grow	1245	sys_array_grow.lm2	18	reserve	2	100
+acceptance	sys_array_grow	1245	sys_array_grow.lm2	23	resize	2	4
+acceptance	sys_array_fixed	1246	sys_array_fixed.lm2	8	resize	2	5
+acceptance	interpreter_sys_array	1247	interpreter_sys_array.lm2	33	resize	2	5
+acceptance	interpreter_sys_array	1247	interpreter_sys_array.lm2	33	resize	2	2
+acceptance	interpreter_sys_array	1247	interpreter_sys_array.lm2	33	reserve	2	100
+acceptance	interpreter_sys_array	1247	interpreter_sys_array.lm2	33	resize	2	4
+acceptance	interpreter_sys_array_fixed	1248	interpreter_sys_array_fixed.lm2	33	resize	2	5
+acceptance	sys_array_moved_storage	1249	sys_array_moved_storage.lm2	9	resize	2	4000
+acceptance	elem_model_assign	1250	elem_model_assign.lm2	18	resize	2	4
+acceptance	elem_pointer_grow	1251	elem_pointer_grow.lm2	9	resize	2	2
+acceptance	interpreter_elem_model_grow	1252	interpreter_elem_model_grow.lm2	33	resize	2	2
+acceptance	interpreter_elem_model_grow	1252	interpreter_elem_model_grow.lm2	33	resize	2	1
+acceptance	interpreter_elem_model_grow	1252	interpreter_elem_model_grow.lm2	33	resize	2	2
+acceptance	interpreter_elem_model_assign	1253	interpreter_elem_model_assign.lm2	33	resize	2	4
+acceptance	interpreter_elem_pointer_grow	1254	interpreter_elem_pointer_grow.lm2	33	resize	2	2
+acceptance	f04_k2_s2207_01a	1333	c1f04_s2207_01a.lm2	6	resize	2	2
+acceptance	interpreted_priority	1461	../programs/interpreted_priority.lm2	6	priority	1	"""+"""
+acceptance	rule_s0293_01a	1863	../programs/rules/s0293_01a.lm2	6	priority	1	"""+\0x"""
+acceptance	rule_s0293_01a	1863	../programs/rules/s0293_01a.lm2	6	priority	1	"""+"""
+acceptance	rule_s2168_01b	1895	../programs/rules/s2168_01b.lm2	6	resize	2	5
+acceptance	sys_fixed_reserve	1897	sys_fixed_reserve.lm2	7	reserve	2	9
+acceptance	sys_fixed_resize	1898	sys_fixed_resize.lm2	7	resize	2	5
+acceptance	sys_fixed_dynamic	1899	sys_fixed_dynamic.lm2	7	resize	2	5
+acceptance	sys_fixed_dynamic	1899	sys_fixed_dynamic.lm2	8	reserve	2	9
+acceptance	rule_s0732_01a	2090	../programs/rules/s0732_01a.lm2	9	priority	1	"""+"""
+acceptance	rule_s0732_01a	2090	../programs/rules/s0732_01a.lm2	11	priority	1	"""+"""
+acceptance	rule_s0732_01a	2090	../programs/rules/s0732_01a.lm2	11	priority	1	"""*"""
+acceptance	rule_s0732_01a_interpreted	2091	../programs/rules/s0732_01a_interpreted.lm2	9	priority	1	"""+"""
+acceptance	rule_s0732_01a_interpreted	2091	../programs/rules/s0732_01a_interpreted.lm2	11	priority	1	"""+"""
+acceptance	rule_s0732_01a_interpreted	2091	../programs/rules/s0732_01a_interpreted.lm2	11	priority	1	"""*"""
+acceptance	rule_s2171_01a	2094	../programs/rules/s2171_01a.lm2	7	reserve	2	10
+acceptance	rule_s2171_01a	2094	../programs/rules/s2171_01a.lm2	10	resize	2	5
+acceptance	rule_s2171_01a_interpreted	2095	../programs/rules/s2171_01a_interpreted.lm2	7	reserve	2	10
+acceptance	rule_s2171_01a_interpreted	2095	../programs/rules/s2171_01a_interpreted.lm2	10	resize	2	5
+acceptance	s0293_01a	2167	../programs/s0293_01a.lm2	6	priority	1	"""+\0x"""
+acceptance	s0293_01a	2167	../programs/s0293_01a.lm2	6	priority	1	"""+"""
+acceptance	s0293_01b	2168	../programs/s0293_01b.lm2	5	priority	1	"""+"""

@@ -1,0 +1,22 @@
+# root_call_procedure.lm2 (haiku, 27 December 2026): a root group called by its bare name as a procedure (book, LMX_semantics.en.md 17.3.9).
+# C has no result. C() fills its input x from the caller's working x (9); C(x := 12) takes the explicit actual (12). The caller keeps 9 in x,
+# and the graph keeps 5 in x. Each check returns its own number; the entry returns 0 when every check holds.
+seen :int 0
+x :int 5
+C:
+    \seen := x
+Probe:
+    return: int
+    run:
+        x := 9
+        C()
+        if: \seen != 9
+            return: 1
+        C(x := 12)
+        if: \seen != 12
+            return: 2
+        if: x != 9
+            return: 3
+        if: \x != 5
+            return: 4
+        return: 0

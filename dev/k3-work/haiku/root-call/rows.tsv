@@ -1,0 +1,4 @@
+name	file	entry	expected	note
+root_call_procedure	programs/root_call_procedure.lm2	Probe\run	0	book 17.3.9: C() fills its input x from the caller working x (9); C(x := 12) from the actual (12); the caller keeps 9, the graph keeps 5
+root_call_translate	tests/root_call_translate.lm2	RootCallTranslate\run	0	sys.translate: the example without errors (words 0); the two taken results (return: bare(), n :int bare()) carry the placeholder WORDS: red until the kernel words are written in
+root_call_interp	tests/root_call_interp.lm2	RootCallInterp\run	0	interpreter: the example gives 0; the two taken results carry the placeholder WORDS: red until the kernel words are written in

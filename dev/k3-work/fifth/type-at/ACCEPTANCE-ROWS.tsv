@@ -1,0 +1,2 @@
+type_at	../programs/type_at.lm2	TypeAt\run	15	type@ to the end of a chain, nil on a null, a pointer to an Array
+type_at_interpreted	../programs/type_at_interpreted.lm2	-	15	the same on the interpreter

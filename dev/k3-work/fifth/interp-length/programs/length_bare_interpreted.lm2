@@ -1,0 +1,34 @@
+# length(p) of a bare `@` that holds a Structure, on the interpreter: the number of its children, as the compiled side reads it at run
+Body:
+    a :int 10
+    inner:
+        k :int 5
+    arr :[]int [6 7]
+    d :double 2.5
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        return: (cast: (int) length(p))
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

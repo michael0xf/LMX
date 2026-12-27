@@ -1,0 +1,1 @@
+No patch: 225 (677f60eed) already reads the length of a bare pointer to a Structure on the interpreter (bare_node). The row length_bare_interpreted passes on the released tool; programs/ and ACCEPTANCE-ROWS.tsv are its check.

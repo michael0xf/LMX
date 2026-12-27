@@ -1,0 +1,55 @@
+Out:
+    done :int 0
+    r :int 99
+Ask:
+    sel :int
+    take:
+        Out\r := Check\run()
+        Out\done := 1
+Check:
+    return: int
+    run:
+        d :decimal 7.5
+        d %= 2
+        if: d != 1.5
+            return: 1
+        e :decimal -7.5
+        if: e % 2 != -1.5
+            return: 2
+        if: d % 1 != 0.5
+            return: 3
+        r :real 7.5
+        r %= 2
+        if: r != 1.5
+            return: 4
+        s :real -7.5
+        if: s % 2 != -1.5
+            return: 5
+        p :real 1.5
+        p **= 2
+        if: p != 2.25
+            return: 6
+        if: p ** 0 != 1
+            return: 7
+        q :real 2
+        if: q ** -1 != 0.5
+            return: 8
+        if: q ** 10 != 1024
+            return: 9
+        if: (r % q) != 1.5
+            return: 10
+        return: 0
+Main:
+    turns :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Main\turns := Main\turns + 1
+        if: Main\turns = 1
+            post:
+                ask:
+                    me\Ask\take(1)
+        if: Main\turns < 400 && Out\done = 0
+            sys.endturn()
+        return: (cast: (int) (Out\done != 1 || Out\r != 0))
+Main\go()

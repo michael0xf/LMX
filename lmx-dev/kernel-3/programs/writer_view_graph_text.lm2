@@ -1,0 +1,125 @@
+# writer-view (examples): a text of the library; on 226 the walk refuses it with «the graph has no text to compare», a fault of its own writer
+WvThrows:
+    call:
+        FxCallFailure
+        FxKernelFailure
+        FxTypeToken
+    fixture:
+        FxArity
+        FxIndex
+        FxKernelFailure
+        FxRecordArity
+        FxTypeToken
+    kernel:
+        FxKernelFailure
+        FxTypeToken
+    mutation:
+        FxKernelFailure
+        FxTypeToken
+        ReceiverIndex
+        SequenceElement
+        SequenceSize
+    predicate:
+        FxCallFailure
+        FxKernelFailure
+        FxPredicate
+        FxTypeToken
+        ReceiverIndex
+    recordcall:
+        FxCallFailure
+        FxKernelFailure
+        FxRecordArity
+        FxTypeToken
+    reorder:
+        FxKernelFailure
+        FxTypeToken
+        ReceiverIndex
+        ReceiverPermutation
+        SequenceSize
+    selection:
+        FxIndex
+        FxKernelFailure
+        FxTypeToken
+        ReceiverIndex
+        SequenceSize
+    sequence:
+        FxKernelFailure
+        FxTypeToken
+        ReceiverIndex
+        SequenceSize
+    pattern:
+        FxArity
+        FxCallFailure
+        FxIndex
+        FxKernelFailure
+        FxPredicate
+        FxRecordArity
+        FxShape
+        FxTypeToken
+        ReceiverIndex
+        SequenceElement
+        SequenceSize
+        PatternArgument
+        PatternEncoding
+        PatternPosition
+FxCompositionState:
+    outer :@ 0
+    inner :@ 0
+ArrayView:
+    items :@ 0
+    prepare :@ @(RxArrayPrepare\make)
+RxArrayProfile:
+RxSourceMake:
+    @: view units
+    domain :@RxSourceDomain
+    profile :@
+    return: @
+    make:
+        source :@ (merge(@RxPreparedSource, ()))
+        source\view := view
+        source\units := units
+        source\domain := domain
+        source\profile := profile
+        return: source
+RxArrayDomain:
+    literalUnits :@ @(RxArrayLiteralUnits\make)
+    rangeUnit :@ @(RxArrayRangeUnit\get)
+    slice :@ @(RxArraySourceSlice\copyValue)
+RxTextDomain:
+    literalUnits :@ @(RxTextLiteralUnits\make)
+    rangeUnit :@ @(RxTextRangeUnit\get)
+    slice :@ @(RxTextSourceSlice\copyValue)
+RxArrayPrepare:
+    source :@ArrayView
+    return: @
+    make:
+        throws: copy(@(WvThrows\pattern))
+        WvSeqInfo\get(source\items)
+        return: RxSourceMake\make(
+            source,
+            source\items,
+            @RxArrayDomain,
+            @RxArrayProfile
+        )
+RxUnbounded:
+    const: upperBoundAbsent :int 1
+const: extendFirst :int 0
+const: stopFirst :int 1
+const: unbounded :@ @RxUnbounded
+RxCaptureEntry:
+    previous :@ 0
+    name :[]char ""
+    begin :int 0
+    end :int 0
+WvSeqInfo:
+    source :@
+    return: @
+    get:
+        throws: copy(@(WvThrows\kernel))
+        return: FxKernel\arrayInfo(source := source)
+
+Probe:
+    return: int
+    run:
+        m :@ @(RxArrayPrepare\make)
+        return: (cast: (int) (m != 0))

@@ -1,0 +1,12 @@
+# a TYPE declared outside an independent block is not this block's: words, never left to C
+IndTypeModel:
+    n :int 5
+independent: IndTypePart:
+    return: int
+    read:
+        p :@IndTypeModel
+        return: 3
+IndType:
+    return: int
+    run:
+        return: IndTypePart\read()

@@ -1,0 +1,40 @@
+# a fraction of more digits than a double holds, beside a decimal or a real: read from its text (opus, 27 December). packages: number
+Whole:
+    x :decimal
+    return: int
+    run:
+        if: x = 1
+            return: 1
+        return: 0
+LongNumeral:
+    return: int
+    run:
+        y :decimal 0
+        y := 1.000000000000000000000001
+        if: y = 1
+            return: 1
+        if: y != 1.000000000000000000000001
+            return: 2
+        y += 1.000000000000000000000001
+        if: y != 2.000000000000000000000002
+            return: 3
+        y := -1.000000000000000000000001
+        if: y = -1 || y != -1.000000000000000000000001
+            return: 4
+        y -= 1.000000000000000000000001
+        if: y != -2.000000000000000000000002
+            return: 5
+        y := 1.000000000000000000000001
+        if: y < 1.000000000000000000000002 && y > 1.000000000000000000000000
+            y := 0
+        if: y != 0
+            return: 6
+        if: Whole.run(1.000000000000000000000001) != 0
+            return: 7
+        r :real 0
+        r := 1.000000000000000000000001
+        if: r = 1
+            return: 8
+        if: r != 1.000000000000000000000001
+            return: 9
+        return: 0

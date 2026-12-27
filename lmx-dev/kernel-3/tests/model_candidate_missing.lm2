@@ -1,0 +1,13 @@
+# plan 29, slice 1a: a field the Structure of the view lacks
+Model:
+    x :int 0
+Wide:
+    x :int 4
+    extra :int 9
+Narrow:
+    y :int 1
+Probe:
+    return: int
+    run:
+        view :@Model @Narrow
+        return: view\x

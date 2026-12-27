@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        x :int 0
+        y :int 5
+        flag :int 1
+        value :int flag ? (x := 4) : (y := 9)
+        return: x * 100 + y * 10 + value

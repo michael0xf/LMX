@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# until slice 4: a stop leaps past the scopes
+FinallyRefusedStop:
+    return: int
+    run:
+        x :int 1
+        finally:
+            x := 2
+        sys.endturn()
+        return: x
+end: FinallyRefusedStop

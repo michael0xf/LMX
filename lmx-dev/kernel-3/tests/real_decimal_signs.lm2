@@ -1,0 +1,34 @@
+# the signs of B08 (:2464) on `decimal` and `real`: `%` cuts the quotient toward zero, as C fmod does; `**` of a real by a whole exponent (:2466). packages: number
+RealDecimalSigns:
+    return: int
+    run:
+        d :decimal 7.5
+        d %= 2
+        if: d != 1.5
+            return: 1
+        e :decimal -7.5
+        if: e % 2 != -1.5
+            return: 2
+        if: d % 1 != 0.5
+            return: 3
+        r :real 7.5
+        r %= 2
+        if: r != 1.5
+            return: 4
+        s :real -7.5
+        if: s % 2 != -1.5
+            return: 5
+        p :real 1.5
+        p **= 2
+        if: p != 2.25
+            return: 6
+        if: p ** 0 != 1
+            return: 7
+        q :real 2
+        if: q ** -1 != 0.5
+            return: 8
+        if: q ** 10 != 1024
+            return: 9
+        if: (r % q) != 1.5
+            return: 10
+        return: 0

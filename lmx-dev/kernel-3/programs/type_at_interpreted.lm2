@@ -1,0 +1,48 @@
+# the same on the interpreter: Probe\run is called by a letter only
+Check:
+    p :@[]int
+    return: int
+    run:
+        model :[3]int [0 0 0]
+        return: type@(p) = type(model)
+Probe:
+    return: int
+    run:
+        n :int 9
+        p :@int @n
+        q :@@int @p
+        none :@int 0
+        r :@@int @none
+        a :[3]int [3 4 5]
+        x :int 0
+        if: type@(p) = type(n)
+            x += 1
+        if: type@(q) = type(n)
+            x += 2
+        if: type@(r) = 0
+            x += 4
+        if: Check\run(@a) = 1
+            x += 8
+        return: x
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

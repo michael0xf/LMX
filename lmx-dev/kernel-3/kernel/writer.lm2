@@ -192,6 +192,7 @@ immutable:
                 state\forms := (cast: (@WriterForm) Memory\count_size\allocate(16U sizeof(WriterForm)))
                 state\signs := list
                 state\saved := saved
+                state\of_root := arena\writer_root
                 if: state\page = 0 || state\forms = 0
                     failed := Writer\failure\memory
                 if: failed = 0
@@ -723,6 +724,8 @@ immutable:
             told:
                 arena :@KernelArena state\page\arena
                 root :@KernelLmx (state\forms + 0U)\node
+                if: state\of_root != 0
+                    root := state\of_root
                 word :@KernelLmx Writer\state_structure_child_to_ref_lmx\named(state root (cast: (@) child))
                 if: word = 0 || child\parent != root
                     return: 0
@@ -744,6 +747,8 @@ immutable:
             pathed:
                 arena :@KernelArena state\page\arena
                 root :@KernelLmx (state\forms + 0U)\node
+                if: state\of_root != 0
+                    root := state\of_root
                 # the machine address of a method in a field declared with one: the text names the method (kernel/native_rows.lm2)
                 if: Arena\arena_address\held_value(arena target) = 0 && target != 0 && mention = 0
                     if: slot != 0 && NativeRows\arena_address_to_ref_lmx\declared(arena slot@) != 0

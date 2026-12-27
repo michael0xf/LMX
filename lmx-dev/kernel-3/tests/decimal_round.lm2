@@ -1,0 +1,109 @@
+# `quantize` and `round` of a decimal; the values are those of the General Decimal Arithmetic (Python's decimal gives the same). packages: number
+DecimalRound:
+    return: int
+    run:
+        x :decimal 1.005
+        n :decimal -1.005
+        h :decimal 0.01
+        one :decimal 1
+        y :decimal 0
+        y := number.decimal\quantize\run(x h)
+        if: y != 1.00
+            return: 1
+        y := number.decimal\round\half_even(x h)
+        if: y != 1.00
+            return: 2
+        y := number.decimal\round\half_even(n h)
+        if: y != -1.00
+            return: 3
+        y := number.decimal\round\half_up(x h)
+        if: y != 1.01
+            return: 4
+        y := number.decimal\round\half_up(n h)
+        if: y != -1.01
+            return: 5
+        y := number.decimal\round\down(x h)
+        if: y != 1.00
+            return: 6
+        y := number.decimal\round\down(n h)
+        if: y != -1.00
+            return: 7
+        y := number.decimal\round\up(x h)
+        if: y != 1.01
+            return: 8
+        y := number.decimal\round\up(n h)
+        if: y != -1.01
+            return: 9
+        y := number.decimal\round\floor(x h)
+        if: y != 1.00
+            return: 10
+        y := number.decimal\round\floor(n h)
+        if: y != -1.01
+            return: 11
+        y := number.decimal\round\ceiling(x h)
+        if: y != 1.01
+            return: 12
+        y := number.decimal\round\ceiling(n h)
+        if: y != -1.00
+            return: 13
+        y := number.decimal\quantize\run(1.015 h)
+        if: y != 1.02
+            return: 14
+        y := number.decimal\quantize\run(1.025 h)
+        if: y != 1.02
+            return: 15
+        y := number.decimal\quantize\run(2.5 one)
+        if: y != 2
+            return: 16
+        y := number.decimal\quantize\run(3.5 one)
+        if: y != 4
+            return: 17
+        y := number.decimal\quantize\run(-2.5 one)
+        if: y != -2
+            return: 18
+        hundreds :decimal 0
+        hundreds := number.decimal\text_to_decimal\from("1E+2")
+        y := number.decimal\quantize\run(1234.5 hundreds)
+        if: y != 1200
+            return: 19
+        y := number.decimal\quantize\run(1250 hundreds)
+        if: y != 1200
+            return: 20
+        y := number.decimal\round\half_up(1250 hundreds)
+        if: y != 1300
+            return: 21
+        y := number.decimal\quantize\run(1350 hundreds)
+        if: y != 1400
+            return: 22
+        none :decimal 0
+        none := number.decimal\text_to_decimal\from("NaN")
+        endless :decimal 0
+        endless := number.decimal\text_to_decimal\from("Infinity")
+        below :decimal 0
+        below := number.decimal\text_to_decimal\from("-Infinity")
+        y := number.decimal\quantize\run(none one)
+        if: y = y
+            return: 23
+        y := number.decimal\quantize\run(one none)
+        if: y = y
+            return: 24
+        y := number.decimal\quantize\run(endless h)
+        if: y = y
+            return: 25
+        y := number.decimal\quantize\run(endless below)
+        if: y != endless
+            return: 26
+        large :decimal 0
+        large := number.decimal\text_to_decimal\from("1E+40")
+        wide :decimal 12345678901234567890123456789012.34
+        thousandth :decimal 0.001
+        y := number.decimal\quantize\run(large h)
+        if: y = y
+            return: 27
+        y := number.decimal\quantize\run(wide thousandth)
+        if: y = y
+            return: 28
+        y := number.decimal\quantize\run(wide h)
+        if: y != wide
+            return: 29
+        return: 0

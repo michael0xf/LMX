@@ -243,14 +243,10 @@ immutable:
                         type := Types\arena_to_ref_lmx\pointer(arena)
                 if: type = 0
                     return: 0
-                above :@KernelLmx level
-                while: above != 0 && above\parent != 0
-                    held_above :@ (cast: (@) above)
-                    if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_above) != 0 && Builder\arena_level_to_int\holds_method(arena above) = 0
-                        return: 0
-                    above := above\parent
                 lines :@@ (cast: (@@) block\storage)
                 line :size_t 0U
+                # whether a level above is the code of a method is asked at the first line that would take a record, once: the climb is the dearest step here
+                climbed :int 0
                 while: line < length(block)
                     here :@@ lines + line
                     line := line + 1U
@@ -262,6 +258,14 @@ immutable:
                     two :@@ (cast: (@@) sides\storage)
                     if: Printer\arena_place\field(arena two) != Printer\field\atom || two[1] = 0 || Records\value\type_of((cast: (@byte) two[1])) = type
                         continue
+                    if: climbed = 0
+                        climbed := 1
+                        above :@KernelLmx level
+                        while: above != 0 && above\parent != 0
+                            held_above :@ (cast: (@) above)
+                            if: UnitDeclarations\arena_slot_to_int\is_method(arena @held_above) != 0 && Builder\arena_level_to_int\holds_method(arena above) = 0
+                                return: 0
+                            above := above\parent
                     # a number by the one maker of a declared value: one kept as its spelling and a minus among them; a pointer takes 0 or a string
                     record :@byte 0
                     if: marks = 0U
@@ -660,6 +664,9 @@ immutable:
             signed:
                 here :@KernelLmx level
                 while: here != 0
+                    cut_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) here))
+                    if: cut_name != 0 && Printer\arena_name_word\equals(arena cut_name "independent") != 0
+                        return: 0
                     lines :@@ (cast: (@@) here\storage)
                     line :size_t 0U
                     while: line < length(here)
@@ -713,6 +720,9 @@ immutable:
                 here :@KernelLmx level
                 found :@KernelLmx 0
                 while: here != 0 && found = 0
+                    cut_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) here))
+                    if: cut_name != 0 && Printer\arena_name_word\equals(arena cut_name "independent") != 0
+                        break
                     found := Builder\arena_level_name_to_ref_lmx\only(arena here name)
                     here := here\parent
                 return: found
@@ -1279,6 +1289,9 @@ immutable:
                     return: through
                 if: level\parent = 0
                     return: 0
+                blocked_word :@KernelLmx Names\arena_address\lookup(arena (cast: (@) level))
+                if: blocked_word != 0 && Printer\arena_name_word\equals(arena blocked_word "independent") != 0
+                    return: 0
                 above :@KernelLmx level\parent
                 position :size_t 0U
                 if: above\parent = 0
@@ -1319,6 +1332,9 @@ immutable:
                             if: matches = 1U && reason = 0
                                 return: found
                             return: 0
+                    stopped_word :@KernelLmx Names\arena_address\lookup(arena (cast: (@) here))
+                    if: stopped_word != 0 && Printer\arena_name_word\equals(arena stopped_word "independent") != 0
+                        return: 0
                     here := here\parent
                 if: here = level
                     own_found :@KernelLmx 0
@@ -1897,6 +1913,9 @@ immutable:
                 system :int Builder\arena_asker_to_int\systems(arena level position)
                 here :@KernelLmx level
                 while: here != 0
+                    cut_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) here))
+                    if: cut_name != 0 && Printer\arena_name_word\equals(arena cut_name "independent") != 0
+                        break
                     found :@KernelLmx 0
                     matches :size_t 0U
                     placed :int 0

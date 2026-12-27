@@ -174,7 +174,7 @@ refused_test_of_requirement	refused_test_of_requirement.lm2	TestOfRequirement\ru
 stack_left	stack_left.lm2	StackLeftCheck\check\run	0	the stack of the current thread left, less where the call stands deeper
 returned_value	returned_value.lm2	ReturnedValueCheck\check\run	0	return: @(E) keeps the value of E in a cell of the result TYPE
 losses_return_expression	losses_return_expression.lm2	LossesReturnExpression\run	0	a returned address of an expression has its cell
-losses_return_local_array	losses_return_local_array.lm2	LossesReturnLocalArray\run	0	a local Array is returned by its header's address
+losses_return_local_array	losses_return_local_array.lm2	LossesReturnLocalArray\run	0	the address of a local Array goes out by `return: @buf`: it stands in the arena, not in the frame
 platform_file	platform_file.lm2	PlatformFileCheck\run	0	the file calls of the kernel, with test_file beside
 interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
 interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
@@ -907,7 +907,7 @@ interpreter_power	../programs/interpreter_power.lm2	-	0	packages: number; ** and
 sljit_calls	sljit_calls.lm2	SljitCalls\run	0	packages: sljit; SLJIT: calls inside a unit (chains, recursion, narrow and four actuals), C, interpreter and SLJIT
 c_call_one_actual	c_call_one_actual.lm2	CDoorProbe\run	7	a call of C with one actual, c.labs, its result received by a place
 stale_computed	stale_computed.lm2	StaleComputed\run	refused:15 a declared value that names another input, to be computed in the method's frame n in StaleComputed\run	owed: a declared value computed from a place that a store changes; when it is written the answer is 11
-big_numeral_without_place	../programs/big_numeral_without_place.lm2	BigNumeral\run	refused:11 a whole number past the widest machine TYPE has a TYPE only as a bigint, in a program that writes `bigint`: write it into a bigint place in BigNumeral\run	a whole number past 2^64 with no typed place: the words of the refusal
+big_numeral_without_place	../programs/big_numeral_without_place.lm2	BigNumeral\run	refused:11 the library of this method is not among the components of the build (packages: number): number.bigint	a whole number past 2^64 with no typed place: the words of the refusal
 c_pointer_result	c_pointer_result.lm2	CPointerResult\run	0	mac: the interpreter takes the pointer that a call of C returns, of a TYPE the registry does not hold, and passes it back to C
 c_name_value	c_name_value.lm2	CNameValue\run	0	the value of a C name in the interpreter: macros (INT_MAX, LONG_MAX, UINT_MAX, DBL_EPSILON, CHAR_BIT), the errno variable, four places and five operations; guards (c.stdout, a C pointer plus 1) compile and the interpreter refuses them with words
 mcp_message	../programs/mcp_message.lm2	McpMessage\run	0	packages: door mcp; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
@@ -1025,8 +1025,8 @@ import_at_deep	import_at_deep.lm2	ImportAtDeep\run	0	import: @K\G, an address tw
 import_at_nearer	import_at_nearer.lm2	ImportAtNearer\run	0	a nearer source is imported before the one at the root
 import_at_root	import_at_root.lm2	ImportAtRoot\run	0	the source at the root where no nearer one is
 import_at_above	import_at_above.lm2	ImportAtAbove\run	0	an import written above on the same level supplies the source
-import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBelow\user\run	an import written below has not acted: its names do not supply a source above it
-import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 A call of a method reached through a path is not written yet. which in ImportAtBeside\user\run	the two sources of one line are read before the import acts
+import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 the source of this import is nowhere	an import written below has not acted: its names do not supply a source above it
+import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 the source of this import is nowhere	the two sources of one line are read before the import acts
 interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	the lines of `import` on one level, by the interpreter: above has acted, below and beside have not
 required_caught	required_caught.lm2	RequiredCaught\run	42	`required:` not supplied, under the catch of the method
 array_callee_refused	array_callee_refused.lm2	ArrayCalleeRefused\run	0	below a caller's catch: it takes `interpreter` by a leap
@@ -1089,7 +1089,6 @@ leap_expression	leap_expression.lm2	LeapExpression\run	17	covered calls inside e
 leap_required	leap_required.lm2	LeapRequired\run	42	`required:` two calls below the catch
 leap_outward	leap_outward.lm2	LeapOutward\run	43	the handler's own failure goes outward
 leap_uncaught	leap_uncaught.lm2	LeapUncaught\run	abort	no catch: as before
-leap_loop_refused	leap_loop_refused.lm2	LeapLoopRefused\run	refused:15 a call that can fail in the condition of a loop	not written yet
 leap_hidden	leap_hidden.lm2	LeapHidden\run	7	a place handed by address, changed below and read in the handler
 ac_five_for_six	ac01_five_for_six.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	a flat list of five for [2][3]int: the refusal line with the name of the declaration
 ac_seven_for_six	ac02_seven_for_six.lm2	Probe\run	refused:11 the Array does not take that shape: its written extents and the source's differ values	a flat list of seven for [2][3]int: the refusal line with the name
@@ -1295,7 +1294,7 @@ sljit_number	sljit_number.lm2	SljitNumber\run	0	packages: number sljit; the numb
 model_path_local	model_path_local.lm2	ModelPathLocal\run	0	a local pointer to a Model named by a path
 package_deep_row	package_deep_row.lm2	PackageDeepRow\turn	0	packages: deeppack; a method two groups deep in a package is bound
 block_stored	block_stored.lm2	BlockStored\run	68	a store into a field of `int: a := 5, b := 7` before the call is read by the method; 66 before, in silence
-block_plain	block_plain.lm2	BlockPlain\run	64	the same without a store
+block_plain	block_plain.lm2	BlockPlain\run	refused:11 a field of a declaring group is reached through the group's TYPE word: write Box\int\b	a member read without its group word (behind a pointer it is still read: known of 227)
 block_own_call	block_own_call.lm2	BlockOwnCall\run	66	a store of the method itself stays in its call
 block_wide	block_wide.lm2	BlockWide\run	132	`double: d := 1, e := 2` and `size_t: n := 5` hold records of their TYPE: a store of 2.5 fits
 block_strings	block_strings.lm2	BlockStrings\run	120	`@char: s := "ab"` and a store of another string
@@ -1542,7 +1541,7 @@ translate_same_path	translate_same_path.lm2	TranslateSamePath\run	0	sys.translat
 sljit_c_calls	sljit_c_calls.lm2	SljitCCalls\run	0	packages: sljit; SLJIT: a call of C from a unit goes through the wrapper of its key in the product, C and machine code alike; a call of another key is refused
 sljit_loop_stop	sljit_loop_stop.lm2	SljitLoopStop\run	0	packages: sljit; SLJIT: a loop of a translated Structure is left once its Thread is asked to stop
 admit_array_model	admit_array_model.lm2	AdmitArrayModel\run	0	`@[]Model` given `@xs`: read, write and length through it
-admit_array_model_bare	admit_array_model_bare.lm2	AdmitArrayModelBare\run	refused:11 the conversion table has no route from the TYPE of the actual to the TYPE of the input	`xs` without `@` to `@[]Model`
+admit_array_model_bare	admit_array_model_bare.lm2	AdmitArrayModelBare\run	refused:11 an Array is no address: the address of the Array is written, @a	`xs` without `@` to `@[]Model`
 interpreter_array_model	interpreter_array_model.lm2	InterpreterArrayModel\run	0	`@[]Model` interpreted: the callee writes the caller's elements
 rule_s0101_01a	../programs/rules/s0101_01a.lm2	Probe\run	0	LMX_semantics.en.md:101: A rectangular Array keeps its elements together
 rule_s0101_01a_interpreted	../programs/rules/s0101_01a_interpreted.lm2	-	0	the same in the interpreter
@@ -2513,3 +2512,105 @@ entry_lmx_link_past	../programs/entry_lmx_link_past.lm2	ElLinkPast\run	abort	an 
 entry_lmx_link_step	../programs/entry_lmx_link_step.lm2	ElLinkStep\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`p[0] += 1` moves no address in the graph
 entry_lmx_group_number	../programs/entry_lmx_group_number.lm2	ElGroupNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	the group form asks it too
 entry_lmx_link_more	../programs/entry_lmx_link_more.lm2	ElLinkMore\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`++p[1]` moves no address in the graph
+type_at	../programs/type_at.lm2	TypeAt\run	15	type@ to the end of a chain, nil on a null, a pointer to an Array
+type_at_interpreted	../programs/type_at_interpreted.lm2	-	15	the same on the interpreter
+switch_thunk	switch_thunk.lm2	SwitchThunk\run	0	a thunk of snprintf and getcwd in the product; the platform's cc builds it by dev/k3-work/mac/switches/check_cc.sh
+sljit_decimal	sljit_decimal.lm2	SljitTime\run	0	packages: number sljit; SLJIT: decimal by machine code
+sljit_call_index	sljit_call_index.lm2	SljitTime\run	0	packages: sljit; SLJIT: an element of the Array that a call gives
+independent_own	../programs/independent_own.lm2	OwnProbe\run	15	own fields, own Structures and `\x` inside an independent block
+independent_own_interpreted	../programs/independent_own_interpreted.lm2	-	15	the same on the interpreter
+independent_cut	../programs/independent_cut.lm2	CutProbe\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a name of the former surroundings is refused
+independent_cut_interpreted	../programs/independent_cut_interpreted.lm2	-	126	the interpreter refuses it too
+independent_type	../programs/independent_type.lm2	IndType\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a TYPE of the outer surroundings is refused
+independent_type_interpreted	../programs/independent_type_interpreted.lm2	-	126	the interpreter refuses it too
+independent_call	../programs/independent_call.lm2	IndCall\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a call by path of an outer method
+independent_bare_call	../programs/independent_bare_call.lm2	IndBare\run	refused:15 the name stands outside of an independent block: give it as an input, or by context	a bare call of an outer name
+independent_import_outer	../programs/independent_import_outer.lm2	IndOuter\run	refused:15 the name stands outside of an independent block: give it as an input, or by context	an import of an outer Structure inside the block
+independent_package	../programs/independent_package.lm2	IndPack\run	3	an import of a package inside the block works
+import_nowhere	../programs/import_nowhere.lm2	ImportNowhere\run	refused:15 the source of this import is nowhere	an import of a name that is nowhere
+import_bare_word	../programs/import_bare_word.lm2	ImportBare\run	refused:15 an import takes an address	a word without @ after import: the two writings are named
+counted_lequal	../programs/counted_lequal.lm2	CountedLequal\run	0	-
+document_long_suffix	document_long_suffix.lm2	DocumentLongSuffix\run	1	a suffixed 64-bit number of a document is read
+document_long_suffix_interpreted	document_long_suffix_interpreted.lm2	-	0	the same interpreted
+real_decimal_signs	real_decimal_signs.lm2	RealDecimalSigns\run	0	packages: number; `%` of decimal and real, `**` of real
+real_decimal_signs_interpreted	real_decimal_signs_interpreted.lm2	-	0	packages: number; the same interpreted
+big_literal	big_literal.lm2	BigLiteral\run	0	packages: number; a whole number past 2^64 is a bigint
+big_literal_interpreted	big_literal_interpreted.lm2	-	0	packages: number; the same interpreted
+pkg_running_endless	pkg_running_endless.lm2	PkgRunningEndless\run	0	a loop of a package is left once the Thread is asked to stop
+pkg_running_retry	pkg_running_retry.lm2	PkgRunningRetry\run	0	the same with a retry in the loop
+decimal_fraction_power	decimal_fraction_power.lm2	DecimalFraction\run	0	packages: number; a decimal raised to a fraction is a decimal
+decimal_fraction_power_interpreted	decimal_fraction_power_interpreted.lm2	-	0	packages: number; the same interpreted
+decimal_double_power	decimal_double_power.lm2	DecimalDoublePower\run	refused:15 a power of a decimal with a fractional exponent	packages: number; a double exponent on a decimal is refused
+long_numeral_decimal	long_numeral_decimal.lm2	LongNumeral\run	0	packages: number; a long fraction beside a decimal is read from its text
+long_numeral_decimal_interpreted	long_numeral_decimal_interpreted.lm2	-	0	packages: number; the same interpreted
+decimal_round	decimal_round.lm2	DecimalRound\run	0	packages: number; quantize and round of a decimal by each rounding
+decimal_round_interpreted	decimal_round_interpreted.lm2	-	0	packages: number; the same interpreted
+length_cell	length_cell.lm2	LengthCell\run	refused:15 a length of what is no Array and no pointer to a Structure	a number has no length; the translator wrote C that did not compile
+length_row	length_row.lm2	LengthRow\run	refused:15 a length of what is no Array and no pointer to a Structure	the same for the lone index of an Array of two axes
+cast_bigint_int	cast_bigint_int.lm2	CastBigintInt\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a bigint under cast
+cast_bigint_double	cast_bigint_double.lm2	CastBigintDouble\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a bigint under cast
+cast_bigint_pointer	cast_bigint_pointer.lm2	CastBigintPointer\run	1	packages: number; a bigint under cast
+cast_decimal_int	cast_decimal_int.lm2	CastDecimalInt\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a decimal under cast
+cast_decimal_double	cast_decimal_double.lm2	CastDecimalDouble\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a decimal under cast
+cast_decimal_pointer	cast_decimal_pointer.lm2	CastDecimalPointer\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a decimal under cast
+cast_real_int	cast_real_int.lm2	CastRealInt\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a real under cast
+cast_real_double	cast_real_double.lm2	CastRealDouble\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a real under cast
+cast_real_pointer	cast_real_pointer.lm2	CastRealPointer\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a real under cast
+cast_bigint_field	cast_bigint_field.lm2	CastBigintField\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a bigint under cast
+cast_bigint_copy	cast_bigint_copy.lm2	CastBigintCopy\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	packages: number; a bigint under cast
+cast_bigint_address	cast_bigint_address.lm2	CastBigintAddress\run	1	packages: number; a bigint under cast
+cast_interpreted	cast_interpreted.lm2	CastInterpreted\run	0	packages: number; the same programs interpreted
+model_candidate_scrambled	model_candidate_scrambled.lm2	Probe\run	8	a local declared with a Structure of another layout reads the fields by their names
+model_candidate_more	model_candidate_more.lm2	Probe\run	1	the candidate has a field the Model lacks, written through the view
+model_candidate_more_kept	model_candidate_more_kept.lm2	Probe\run	0	the same field, read back from the candidate
+model_candidate_written	model_candidate_written.lm2	Probe\run	1	a write through the view reaches the candidate
+model_candidate_written_kept	model_candidate_written_kept.lm2	Probe\run	0	the candidate after the write
+model_candidate_only_x	model_candidate_only_x.lm2	Probe\run	32	a candidate without a field the program does not ask for
+model_candidate_handed	model_candidate_handed.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	a view of another layout handed to an input of the Model is refused
+model_candidate_pointer_other	model_candidate_pointer_other.lm2	PointerOther\run	0	the row pointer_other of refused_rows_a, admitted by slice 1a
+model_candidate_extra	model_candidate_extra.lm2	Probe\run	refused:11 the Model of this pointer has no field of this name	a view names only the fields of its Model
+model_candidate_missing	model_candidate_missing.lm2	Probe\run	refused:11 the Structure that this pointer was declared with has no field of this name	a field the Structure of the view lacks
+model_candidate_extra_stored	model_candidate_extra_stored.lm2	Probe\run	refused:11 the Model of this pointer has no field of this name	a store through a view into a field its Model does not name
+model_place_interpreted	model_place_interpreted.lm2	-	8	a local of TYPE @Model declared with a target, in the interpreter
+lifted_lazy	lifted_lazy.lm2	LiftedLazy\run	0	a failing call in a lazy side or in the condition of a loop: in its own branch, at the head of the body
+leap_loop_refused	leap_loop_refused.lm2	LeapLoopRefused\run	0	the covered call in the condition of a loop is written now: the refusal of this row turns into its answer
+throws_while_lifted	throws_while_lifted.lm2	ThrowsWhileLifted\run	103	was refused_throws_while of refused_rows_f: a failing call in the condition of a loop
+throws_unsure_lifted	throws_unsure_lifted.lm2	ThrowsUnsureLifted\run	0	was refused_throws_unsure of refused_rows_f: a failing call on the right of || is not run when the left says so
+lifted_order_and_or	lifted_order_and_or.lm2	LiftedOrderAndOr\run	21	a() && b() || c(): b not called, c called, two calls
+lifted_order_branch	lifted_order_branch.lm2	LiftedOrderBranch\run	0	x + f() * (g() ? h() : 1) with f writing x
+lifted_order_retry	lifted_order_retry.lm2	LiftedOrderRetry\run	0	while: next() && n < 3 with continue, inside retryable
+cond_untaken_taken	cond_untaken_taken.lm2	Probe\run	198	conditional: the untaken branch is an assignment, its TYPE is the TYPE of its place; the value 454 by exit code (454 mod 256)
+cond_untaken_other	cond_untaken_other.lm2	Probe\run	99	conditional: the untaken branch is an assignment (flag 0); the value 99 by exit code
+writer_view_graph_text	../programs/writer_view_graph_text.lm2	Probe\run	refused:11 the name is not declared FxKernel	writer-view
+type_input_written	../programs/type_input_written.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	type-input: 226 gives 14 with no words
+bare_array_result	../programs/bare_array_result.lm2	Probe\run	3	bare-array: a result
+bare_array_argument	../programs/bare_array_argument.lm2	Probe\run	3	bare-array: an actual
+bare_array_other_element	../programs/bare_array_other_element.lm2	Probe\run	abort	bare-array: another element TYPE stops by words at run
+type_field_book	../programs/type_field_book.lm2	TYPE_FIELD_BOOK\run	1	guard (type-field, green on 226 with the seven): book s2177
+type_field_second	../programs/type_field_second.lm2	TYPE_FIELD_SECOND\run	1	guard (type-field): the second field
+type_fields_differ	../programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	guard (type-field): int and double are two TYPEs
+type_field_same	../programs/type_field_same.lm2	TYPE_FIELD_SAME\run	1	guard (type-field): one field twice
+type_field_pointer	../programs/type_field_pointer.lm2	TYPE_FIELD_POINTER\run	1	guard (type-field): a pointer field
+type_field_bare	../programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	guard (type-field): the field by its bare name
+finally_order	finally_order.lm2	FinallyOrder\run	0	finally: registration, order, the result kept, an exit of an action, break and continue
+finally_restart	finally_restart.lm2	FinallyRestart\run	refused:11 a stop in a method with `finally:` is not written yet	finish_restart of the specification: its retry asks `running` inside a scope, so it is refused until slice 4 (the interpreter gives 1)
+finally_refused_failure	finally_refused_failure.lm2	FinallyRefusedFailure\run	refused:11 a failure in a scope with `finally:` is not written yet	the translator, until slice 2: a failure that leaves a scope with an action
+finally_refused_label	finally_refused_label.lm2	FinallyRefusedLabel\run	refused:11 a leap to a label past a `finally:` is not written yet	a labelled leap past a scope with an action
+finally_refused_stop	finally_refused_stop.lm2	FinallyRefusedStop\run	refused:11 a stop in a program with `finally:` is not written yet	until slice 4: a stop leaps past the scopes
+finally_refused_stop_far	finally_refused_stop_far.lm2	FinallyRefusedStopFar\run	refused:11 a stop in a program with `finally:` is not written yet	a method that is called ends the turn: the leap passes the scope
+type_search_bigint	type_search_bigint.lm2	TypeSearchBigint\run	0	a search of a ready TYPE by structure never answers the row of bigint
+array_address_written	../programs/array_address_written.lm2	ArrayAddressWritten\run	0	the address of an Array written with @ goes into a pointer
+array_address_translate	array_address_translate.lm2	ArrayAddressTranslate\run	0	an Array named without @ is refused by words, sys.translate road
+array_address_interp	array_address_interp.lm2	ArrayAddressInterp\run	0	the same words by the interpreter
+group_letter	../programs/group_letter.lm2	-	126	the interpreter refuses the step past a group
+group_letter_word	../programs/group_letter_word.lm2	-	10	and reads through the word
+group_one_member	../programs/group_one_member.lm2	GroupOne\run	refused:11 a field of a declaring group is reached through the group's TYPE word: write GroupOneBox\int\x	a group of one member
+group_compound	../programs/group_compound.lm2	GroupCompound\run	refused:11 a group whose head is not one word gives its fields no step: declare s singly	a head of more than one word
+group_block_at	../programs/group_block_at.lm2	GroupBlock\run	refused:11 a group whose head is not one word gives its fields no step: declare a singly	a group written as a block
+bare_array_declared	../programs/bare_array_declared.lm2	Probe\run	3	bare-array: a declaration (needs the hash of 12:00)
+bare_array_extent	../programs/bare_array_extent.lm2	Probe\run	abort	bare-array: another length stops by words at run (needs the hash of 12:00)
+import_named_method	../programs/import_named_method.lm2	ImportNamed\run	refused:15 A call of a callable reached by a step is not written yet in this position	a method called import, defined and called by its path, is no directive (compiled: this call is not written on 226 either)
+import_named_method_interpreted	../programs/import_named_method_interpreted.lm2	-	5	the same on the interpreter
+bare_deref_result	../programs/bare_deref_result.lm2	-	3	bare-deref: length of the text "abc" behind a bare `@`, by the interpreter road (226: signal 11)
+finally_refused_loop	finally_refused_loop.lm2	FinallyRefusedLoop\run	refused:11 a stop in a method with `finally:` is not written yet	a loop inside a scope
+finally_refused_called_loop	finally_refused_called_loop.lm2	FinallyRefusedCalledLoop\run	refused:11 a stop in a method with `finally:` is not written yet	a loop in a method called from a scope, through a call

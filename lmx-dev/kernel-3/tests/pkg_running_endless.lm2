@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# a loop of a PACKAGE that does not end is left once its Thread is asked to stop, as the program's is (programs/running_endless.lm2): the turn ends, nothing after the loop is reached
+Stopper:
+    import: @layout
+    return: int
+    ask:
+        fields :@ThreadFields Thread.item_to_ref_ThreadFields\fields(Thread.ref_lmx\current())
+        sys.memory\flag_value\store(fields\running 0)
+        return: 0
+PkgRunningEndless:
+    import: @layout
+    return: int
+    run:
+        n :size_t 0U
+        Stopper\ask()
+        while: 1 = 1
+            n := n + 1U
+        c.exit(5)
+        return: 6
+end: PkgRunningEndless

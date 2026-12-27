@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# type_search_bigint.lm2 (mac-numbers, 27 December; opus): a search of a ready TYPE by its structure never answers the row of `bigint`, which is a pointer to `[]uint32_t` by
+# family and target. The index of the rows is dropped, so that it is built again from the rows, where the row of bigint lies beside the ordinary ones: no luck of addresses is needed.
+# run returns 0, or the number of the check that failed.
+TypeSearchBigint:
+    import: @layout
+    return: int
+    run:
+        own :@KernelArena Arena\chunk_size\create(4096U)
+        if: own = 0 || Types\arena_to_int\start(own) != 0
+            return: 1
+        roots :@KernelRootFields (cast: (@KernelRootFields) own\root\storage)
+        (roots\type_index)@ := 0
+        found :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(own Types\arena_to_ref_lmx\pointer(own) sizeof(@) sys.alignof(@) roots\bigint_limbs 0 0 0 0)
+        if: found = roots\bigint_type
+            return: 2
+        made :@KernelLmx Types\arena_item\pointer(own roots\bigint_limbs)
+        if: made = 0 || made = roots\bigint_type
+            return: 3
+        if: Types\arena_item\pointer(own roots\bigint_limbs) != made
+            return: 4
+        return: 0

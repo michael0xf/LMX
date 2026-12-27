@@ -147,7 +147,7 @@ static int lmx_real_to_text(const void *cell, char *out)
 }
 /* THE SIGNS. A sum, a difference and a product are made exact and rounded once into the format; a quotient is read past the format toward zero, what it lost said by a bit far below (rounding to
  * odd), and rounded once, as a numeral is: a half of a subnormal goes to even. Division by zero and overflow give the infinities, an invalid operation NaN, as `double`: there are no traps */
-enum { LMX_REAL_ADD, LMX_REAL_SUBTRACT, LMX_REAL_MULTIPLY, LMX_REAL_DIVIDE };
+enum { LMX_REAL_ADD, LMX_REAL_SUBTRACT, LMX_REAL_MULTIPLY, LMX_REAL_DIVIDE, LMX_REAL_REMAINDER };
 
 static void lmx_real_apply(int sign, void *result, const void *left, const void *right)
 {
@@ -166,6 +166,8 @@ static void lmx_real_apply(int sign, void *result, const void *left, const void 
     if (sign == LMX_REAL_ADD) status = bf_add(&r, &a, &b, BF_PREC_INF, BF_RNDN);
     else if (sign == LMX_REAL_SUBTRACT) status = bf_sub(&r, &a, &b, BF_PREC_INF, BF_RNDN);
     else if (sign == LMX_REAL_MULTIPLY) status = bf_mul(&r, &a, &b, BF_PREC_INF, BF_RNDN);
+    /* the remainder with the quotient cut toward zero, as C's fmod: exact, then rounded once into the format like the others */
+    else if (sign == LMX_REAL_REMAINDER) status = bf_rem(&r, &a, &b, BF_PREC_INF, BF_RNDN, BF_RNDZ);
     else {
         status = bf_div(&r, &a, &b, LMX_REAL_PRECISION + 17, (bf_flags_t)BF_RNDZ | BF_FLAG_EXT_EXP);
         if ((status & BF_ST_INEXACT) && bf_is_finite(&r) && !bf_is_zero(&r)) {

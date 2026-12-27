@@ -1,0 +1,13 @@
+# `p@` of a bare `@` in a declaration that states []char; 3
+Std:
+    items :@
+    return: @
+    pick:
+        return: items
+Probe:
+    return: int
+    run:
+        t :[]char "abc"
+        p :@ Std\pick(@t)
+        r :[]char p@
+        return: (cast: (int) length(r))

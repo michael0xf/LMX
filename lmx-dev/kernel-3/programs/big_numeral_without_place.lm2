@@ -1,4 +1,4 @@
-# a whole number past 2^64 with no bigint anywhere: refused by its own words
+# a whole number past 2^64 is a bigint (LMX_semantics :666): with no number package in the build it is refused for the library
 BigNumeral:
     return: int
     run:

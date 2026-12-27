@@ -7,8 +7,8 @@ RootIntWrite:
         sum:
             return: a + b
         bump:
-            \a := 20
-            return: \a
+            \int\a := 20
+            return: \int\a
     ---
     return: int
     run:

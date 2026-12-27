@@ -1,0 +1,28 @@
+Out:
+    r :int 9
+    done :int 0
+Ask:
+    sel :int
+    take:
+        text :[]char "LongSpellRow:\n    b :long 2147483648L\n    c :ulong 4294967301UL\n    d :long 9L\n    e :long -2147483649L\n"
+        doc :@ sys.fromLmx(text)
+        x :long doc\LongSpellRow\b
+        y :ulong doc\LongSpellRow\c
+        z :long doc\LongSpellRow\d
+        v :long doc\LongSpellRow\e
+        Out\r := (cast: (int) (x = 2147483648L && y = 4294967301UL && z = 9L && v = -2147483649L))
+        Out\done := 1
+Main:
+    turns :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Main\turns := Main\turns + 1
+        if: Main\turns = 1
+            post:
+                ask:
+                    me\Ask\take(1)
+        if: Main\turns < 400 && Out\done = 0
+            sys.endturn()
+        return: (cast: (int) (Out\done != 1 || Out\r != 1))
+Main\go()

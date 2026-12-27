@@ -1,0 +1,20 @@
+# inside an `independent` block a name is found among its own fields and those of its own Structures, and `\x` starts at the branch (LMX_semantics, independent); 8 + 7
+OwnOuter:
+    n :int 7
+    return: int
+    give:
+        return: n
+independent:
+    OwnPart:
+        x :int 4
+        twice:
+            return: int
+            of:
+                return: \x + x
+        return: int
+        read:
+            return: twice\of()
+OwnProbe:
+    return: int
+    run:
+        return: OwnPart\read() + OwnOuter\give()

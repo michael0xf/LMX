@@ -1,0 +1,35 @@
+# the same on the interpreter
+ImportNamedLetterSnap:
+    position :int
+    return: int
+    import:
+        if: position < 0
+            return: 0
+        return: position + 1
+ImportNamedLetter:
+    return: int
+    run:
+        m :int ImportNamedLetterSnap\import(4)
+        return: m
+ImportNamedDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            ImportNamedDriver\result := value
+    ---
+    return: int
+    start:
+        ImportNamedDriver\turns += 1
+        if: ImportNamedDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\ImportNamedLetter\run()
+                answer:
+                    ImportNamedDriver\receive\put
+        if: ImportNamedDriver\turns < 20 && ImportNamedDriver\result = 126
+            sys.endturn()
+        return: ImportNamedDriver\result
+ImportNamedDriver\start()

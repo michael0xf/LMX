@@ -283,6 +283,11 @@ immutable:
                     if: Walk\arena_type_to_int\number(arena left) = 0 && Types\arena_type_to_int\decimal_cell(arena left) = 0
                         answer\rule := "the base of ** is a number"
                         return: 1
+                    # a decimal to a decimal (a fraction written beside a decimal is one) is a decimal: the library's power
+                    if: Types\arena_type_to_int\decimal_cell(arena left) != 0 && Types\arena_type_to_int\decimal_cell(arena right) != 0
+                        answer\rule := "a decimal raised to a decimal is a decimal, by the library's power"
+                        answer\result := left
+                        return: 0
                     # a floating exponent: C's pow in the floating TYPE of the two
                     if: Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_int\integral(arena right) = 0 && Types\arena_type_to_int\decimal_cell(arena right) = 0
                         if: Types\arena_type_to_int\decimal_cell(arena left) != 0
@@ -306,6 +311,10 @@ immutable:
                 if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
                     # `**=` of a decimal place by an int exponent
                     if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "**=") != 0
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0 && Types\arena_type_to_int\decimal_cell(arena right) != 0
+                            answer\rule := "an assignment is what its left side is"
+                            answer\result := left
+                            return: 0
                         if: Types\arena_type_to_int\decimal_cell(arena left) != 0 && right != 0 && Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_ref_lmx\promoted(arena right) = Types\arena_to_ref_lmx\integer(arena)
                             answer\rule := "an assignment is what its left side is"
                             answer\result := left
@@ -313,7 +322,7 @@ immutable:
                         answer\rule := "a power with an exponent that is no int"
                         return: 2
                     # `+= -= *= /=` of a decimal place by a decimal or an int (the same table): the walk writes the library's method over the place's address
-                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
+                    if: kind = Operations\kinds\assignment && Walk\lmx_text_to_int\among(name "+= -= *= /= %=") != 0
                         if: Types\arena_type_to_int\decimal_cell(arena left) = 0
                             answer\rule := "a decimal is not taken by a place of the TYPE"
                             answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
@@ -332,7 +341,7 @@ immutable:
                         answer\result := Types\arena_to_ref_lmx\integer(arena)
                         return: 0
                     # the signs a method of the library computes: `+ - * /` of two decimals answer a decimal (the walk writes the call, Walk state_slot_text_to_int infix)
-                    if: Walk\lmx_text_to_int\among(name "+ - * /") != 0 && answer\common != 0
+                    if: Walk\lmx_text_to_int\among(name "+ - * / %") != 0 && answer\common != 0
                         answer\rule := "a sign of two decimals is computed by a method of the library"
                         answer\result := answer\common
                         return: 0
@@ -373,7 +382,7 @@ immutable:
                 if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise
                     answer\rule := "a sign that is no arithmetic or bitwise operation has no TYPE"
                     return: 1
-                if: kind = Operations\kinds\bitwise || Walk\lmx_text_to_int\among(name "%") != 0
+                if: kind = Operations\kinds\bitwise || (Walk\lmx_text_to_int\among(name "%") != 0 && Types\arena_type_to_int\real_cell(arena left) = 0 && Types\arena_type_to_int\real_cell(arena right) = 0)
                     if: Walk\arena_type_to_int\integral(arena left) = 0 || Walk\arena_type_to_int\integral(arena right) = 0
                         answer\rule := "the operands of % and of & ^ | have integer TYPEs (C99 6.5.5, 6.5.10 to 6.5.12)"
                         return: 1

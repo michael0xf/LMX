@@ -1,0 +1,8 @@
+# a head that is not one word gives its fields no step: the refusal says to declare them singly
+GroupCompoundBox:
+    @char: s := "ab", t := "cd"
+GroupCompound:
+    return: int
+    run:
+        p :@char GroupCompoundBox\s
+        return: 3

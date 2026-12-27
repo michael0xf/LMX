@@ -8,5 +8,5 @@ BlockPointerField:
     run:
         p :@Box @Box
         p\b := 9
-        return: p\a * 10 + p\b + Box\b + p\c
+        return: p\a * 10 + p\b + Box\int\b + p\c
 end: BlockPointerField

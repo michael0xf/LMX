@@ -38,6 +38,16 @@ decimal:
             made :decimal
             c.decQuadDivide((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
             return: made
+        remainder:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            made :decimal
+            c.decQuadRemainder((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+            return: made
+        power:
+            made :decimal
+            c.lmx_decquad_power((cast: (@) @made) (cast: (@) @left) (cast: (@) @right))
+            return: made
     left_right_to_int:
         left :decimal
         right :decimal
@@ -117,6 +127,14 @@ decimal:
             c.decContextDefault(@set c.DEC_INIT_DECQUAD)
             c.decQuadDivide((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
             return: value@
+        remainder:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decQuadRemainder((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+            return: value@
+        power:
+            c.lmx_decquad_power((cast: (@) value) (cast: (@) value) (cast: (@) @right))
+            return: value@
     # `++` and `--` of a decimal place: before the place the new value, after it the old one
     place_to_decimal:
         value :@decimal
@@ -176,6 +194,64 @@ decimal:
         negate:
             made :decimal
             c.decQuadCopyNegate((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value))
+            return: made
+    # `value` rounded to the exponent of `like` (the General Decimal Arithmetic `quantize`): by the profile's rounding, half even, or by the rounding its method is named by. A result that
+    # does not fit 34 digits, a NaN and one infinity alone give NaN
+    quantize:
+        value :decimal
+        like :decimal
+        return: decimal
+        run:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            made :decimal
+            c.decQuadQuantize((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value) (cast: (@c.decQuad) @like) @set)
+            return: made
+    round:
+        value :decimal
+        like :decimal
+        return: decimal
+        half_even:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decContextSetRounding(@set c.DEC_ROUND_HALF_EVEN)
+            made :decimal
+            c.decQuadQuantize((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value) (cast: (@c.decQuad) @like) @set)
+            return: made
+        half_up:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decContextSetRounding(@set c.DEC_ROUND_HALF_UP)
+            made :decimal
+            c.decQuadQuantize((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value) (cast: (@c.decQuad) @like) @set)
+            return: made
+        down:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decContextSetRounding(@set c.DEC_ROUND_DOWN)
+            made :decimal
+            c.decQuadQuantize((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value) (cast: (@c.decQuad) @like) @set)
+            return: made
+        up:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decContextSetRounding(@set c.DEC_ROUND_UP)
+            made :decimal
+            c.decQuadQuantize((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value) (cast: (@c.decQuad) @like) @set)
+            return: made
+        floor:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decContextSetRounding(@set c.DEC_ROUND_FLOOR)
+            made :decimal
+            c.decQuadQuantize((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value) (cast: (@c.decQuad) @like) @set)
+            return: made
+        ceiling:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decContextSetRounding(@set c.DEC_ROUND_CEILING)
+            made :decimal
+            c.decQuadQuantize((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value) (cast: (@c.decQuad) @like) @set)
             return: made
 # The operations of the system TYPE `bigint` (mac-numbers, 24 December; dev/k3-work/mac-numbers/bigint/PAGE.md): a value is the reference to an immutable Array of
 # uint32_t, the sign (0 or 1) and then the magnitude, least significant first; zero is `[0]`. A method makes a new value and writes into none. The arithmetic is LibBF's
@@ -415,6 +491,26 @@ power:
                     return: 1.0L / product
                 return: product
         ---
+        real:
+            x :real
+            n :int
+            return: real
+            by:
+                left :uint (cast: (uint) n)
+                if: n < 0
+                    left := 0U - left
+                factor :real x
+                product :real 1
+                while: left != 0U
+                    if: left % 2U = 1U
+                        product := product * factor
+                    factor := factor * factor
+                    left := left / 2U
+                if: n < 0
+                    one :real 1
+                    return: one / product
+                return: product
+        ---
         uint:
             x :uint
             n :int
@@ -614,6 +710,13 @@ power:
         run:
             at@ := number\power\case\ldouble\by(at@ n)
             return: at@
+    real_into:
+        at :@real
+        n :int
+        return: real
+        run:
+            at@ := number\power\case\real\by(at@ n)
+            return: at@
     decimal_into:
         at :@decimal
         n :int
@@ -718,6 +821,10 @@ real:
             made :real
             c.lmx_real_apply(c.LMX_REAL_DIVIDE (cast: (@) @made) (cast: (@) @left) (cast: (@) @right))
             return: made
+        remainder:
+            made :real
+            c.lmx_real_apply(c.LMX_REAL_REMAINDER (cast: (@) @made) (cast: (@) @left) (cast: (@) @right))
+            return: made
     # the comparisons, a NaN by C's meaning: every one is false but `!=`
     left_right_to_int:
         left :real
@@ -753,6 +860,9 @@ real:
             return: value@
         divide:
             c.lmx_real_apply(c.LMX_REAL_DIVIDE (cast: (@) value) (cast: (@) value) (cast: (@) @right))
+            return: value@
+        remainder:
+            c.lmx_real_apply(c.LMX_REAL_REMAINDER (cast: (@) value) (cast: (@) value) (cast: (@) @right))
             return: value@
     # `++` and `--`: before the place the new value, after it the old one
     place_to_real:

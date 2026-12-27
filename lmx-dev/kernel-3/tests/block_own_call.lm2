@@ -14,5 +14,5 @@ BlockOwnCall:
                 return: read\it()
     return: int
     run:
-        return: Box\twice\it() + Box\b
+        return: Box\twice\it() + Box\int\b
 end: BlockOwnCall

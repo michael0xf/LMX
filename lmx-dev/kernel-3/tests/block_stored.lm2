@@ -9,6 +9,6 @@ BlockStored:
                 return: a * 10 + b
     return: int
     run:
-        Box\b := 9
-        return: Box\read\it() + Box\b
+        Box\int\b := 9
+        return: Box\read\it() + Box\int\b
 end: BlockStored

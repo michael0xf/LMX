@@ -10,7 +10,7 @@ BlockSigns:
                 return: a * 10 + b + (cast: (int) c)
     return: int
     run:
-        Box\a := -1
-        Box\c := 'd'
+        Box\int\a := -1
+        Box\char\c := 'd'
         return: Box\read\it()
 end: BlockSigns

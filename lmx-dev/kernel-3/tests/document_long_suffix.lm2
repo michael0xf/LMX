@@ -1,0 +1,11 @@
+# a document read by sys.fromLmx is read as this platform reads it: `2147483648L` in a `:long` field is a long, as `9L` is
+DocumentLongSuffix:
+    return: int
+    run:
+        text :[]char "LongSpellRow:\n    b :long 2147483648L\n    c :ulong 4294967301UL\n    d :long 9L\n    e :long -2147483649L\n"
+        doc :@ sys.fromLmx(text)
+        x :long doc\LongSpellRow\b
+        y :ulong doc\LongSpellRow\c
+        z :long doc\LongSpellRow\d
+        v :long doc\LongSpellRow\e
+        return: (cast: (int) (x = 2147483648L && y = 4294967301UL && z = 9L && v = -2147483649L))

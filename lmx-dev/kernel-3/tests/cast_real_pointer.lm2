@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+# `cast:` converts no `bigint`, `decimal` or `real` to a number or from one (they are no machine TYPE): refused, not a cast of the address
+CastRealPointer:
+    return: int
+    run:
+        x :real 37
+        return: (cast: (int) ((cast: (@void) x) != 0))

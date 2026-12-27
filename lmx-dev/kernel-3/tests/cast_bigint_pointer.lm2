@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+# a `bigint` is a reference to its words: its cast to a pointer and back is a machine cast of an address
+CastBigintPointer:
+    return: int
+    run:
+        x :bigint 37
+        return: (cast: (int) ((cast: (@void) x) != 0))

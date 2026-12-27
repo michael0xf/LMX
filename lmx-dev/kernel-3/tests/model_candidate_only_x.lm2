@@ -1,0 +1,11 @@
+# plan 29, slice 1a: a candidate without a field the program does not ask for (from html of the book, s1430 04a)
+Model:
+    x :int
+    y :int
+OnlyX:
+    x :int 32
+Probe:
+    return: int
+    run:
+        view :@Model @OnlyX
+        return: view\x

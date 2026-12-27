@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# an element of an Array of numbers has no length: refused, in the words the interpreter says
+LengthCell:
+    import: @layout
+    return: int
+    run:
+        a :[3]double [1.0 2.0 0.0]
+        return: (cast: (int) length(a[0]))

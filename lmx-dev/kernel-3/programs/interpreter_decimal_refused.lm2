@@ -18,7 +18,7 @@ Wrong:
                 Wrong\good := 100
         rest:
             d :decimal 5
-            d := d % 2
+            d := d & 1
             Wrong\good := 100
         right:
             d :decimal 5000000000

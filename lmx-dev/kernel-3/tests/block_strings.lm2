@@ -2,7 +2,8 @@
 BlockStrings:
     import: @layout
     Box:
-        @char: s := "ab", t := "cd"
+        s :@char "ab"
+        t :@char "cd"
         read:
             return: int
             it:

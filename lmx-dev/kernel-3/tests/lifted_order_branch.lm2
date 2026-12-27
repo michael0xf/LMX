@@ -1,0 +1,46 @@
+include: "<stddef.h>"
+
+# what is lifted is read once and in its own branch: h only where g is not 0; the order of x and f is C's to choose (opus, 27 December 2026)
+LiftedOrderBranch:
+    return: int
+    St:
+        x :int 1
+        gate :int 1
+        fc :int 0
+        gc :int 0
+        hc :int 0
+    Calls:
+        return: int
+        f:
+            throws: Halt
+            LiftedOrderBranch\St\fc := LiftedOrderBranch\St\fc + 1
+            LiftedOrderBranch\St\x := 100
+            return: 2
+        g:
+            LiftedOrderBranch\St\gc := LiftedOrderBranch\St\gc + 1
+            return: LiftedOrderBranch\St\gate
+        h:
+            throws: Halt
+            LiftedOrderBranch\St\hc := LiftedOrderBranch\St\hc + 1
+            return: 5
+    run:
+        int: r := 0
+        ---
+            r := LiftedOrderBranch\St\x + Calls\f() * (Calls\g() ? Calls\h() : 1)
+            if: r != 11 && r != 110
+                return: 1
+            if: LiftedOrderBranch\St\fc != 1 || LiftedOrderBranch\St\gc != 1 || LiftedOrderBranch\St\hc != 1
+                return: 2
+            LiftedOrderBranch\St\x := 1
+            LiftedOrderBranch\St\gate := 0
+            r := LiftedOrderBranch\St\x + Calls\f() * (Calls\g() ? Calls\h() : 1)
+            if: r != 3 && r != 102
+                return: 3
+            if: LiftedOrderBranch\St\fc != 2 || LiftedOrderBranch\St\gc != 2 || LiftedOrderBranch\St\hc != 1
+                return: 4
+            catch:
+                Halt:
+                    return: 9
+        ---
+        return: 0
+end: LiftedOrderBranch

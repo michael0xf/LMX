@@ -38,23 +38,23 @@ InterpreterBlockValues:
     run:
         wrong :int 0
         # 0: a store before the call
-        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        Box\\b := 9\n        return: Box\\read\\it() + Box\\b\n" 68U) = 0
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        Box\\int\\b := 9\n        return: Box\\read\\it() + Box\\int\\b\n" 68U) = 0
             wrong := wrong + 1
             c.printf("0: a store before the call\n")
         # 1: no store
-        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        return: Box\\read\\it() + Box\\b\n" 64U) = 0
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        return: Box\\read\\it() + Box\\int\\b\n" 64U) = 0
             wrong := wrong + 2
             c.printf("1: no store\n")
         # 2: a store of the method in its call
-        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        return: Box\\twice\\it() + Box\\b\n" 66U) = 0
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        return: Box\\twice\\it() + Box\\int\\b\n" 66U) = 0
             wrong := wrong + 4
             c.printf("2: a store of the method in its call\n")
         # 3: double and size_t
-        if: InterpreterBlockValues\text_expected\gives("Box:\n    double: d := 1, e := 2\n    size_t: n := 5\n    read:\n        return: int\n        it:\n            return: (cast: (int) (d * 100.0 + e * 10.0)) + (cast: (int) n)\nM:\n    return: int\n    run:\n        Box\\e := 2.5\n        Box\\n := 7\n        return: Box\\read\\it()\n" 132U) = 0
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    double: d := 1, e := 2\n    size_t: n := 5\n    read:\n        return: int\n        it:\n            return: (cast: (int) (d * 100.0 + e * 10.0)) + (cast: (int) n)\nM:\n    return: int\n    run:\n        Box\\double\\e := 2.5\n        Box\\size_t\\n := 7\n        return: Box\\read\\it()\n" 132U) = 0
             wrong := wrong + 8
             c.printf("3: double and size_t\n")
         # 4: strings
-        if: InterpreterBlockValues\text_expected\gives("Box:\n    @char: s := \"ab\", t := \"cd\"\n    read:\n        return: int\n        it:\n            return: (cast: (int) s[1]) + (cast: (int) t[0]) - 100\nM:\n    return: int\n    run:\n        Box\\s := \"xyz\"\n        return: Box\\read\\it()\n" 120U) = 0
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    s :@char \"ab\"\n    t :@char \"cd\"\n    read:\n        return: int\n        it:\n            return: (cast: (int) s[1]) + (cast: (int) t[0]) - 100\nM:\n    return: int\n    run:\n        Box\\s := \"xyz\"\n        return: Box\\read\\it()\n" 120U) = 0
             wrong := wrong + 16
             c.printf("4: strings\n")
         # 5: behind a pointer
@@ -62,11 +62,11 @@ InterpreterBlockValues:
             wrong := wrong + 32
             c.printf("5: behind a pointer\n")
         # 6: a minus and a character
-        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := -5, b := 7\n    char: c := 'a'\n    read:\n        return: int\n        it:\n            return: a * 10 + b + (cast: (int) c)\nM:\n    return: int\n    run:\n        Box\\a := -1\n        Box\\c := 'd'\n        return: Box\\read\\it()\n" 97U) = 0
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := -5, b := 7\n    char: c := 'a'\n    read:\n        return: int\n        it:\n            return: a * 10 + b + (cast: (int) c)\nM:\n    return: int\n    run:\n        Box\\int\\a := -1\n        Box\\char\\c := 'd'\n        return: Box\\read\\it()\n" 97U) = 0
             wrong := wrong + 64
             c.printf("6: a minus and a character\n")
         # 7: the address
-        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\nM:\n    return: int\n    run:\n        q :@int @(Box\\b)\n        q@ := 9\n        return: Box\\a * 10 + Box\\b\n" 59U) = 0
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\nM:\n    return: int\n    run:\n        q :@int @(Box\\int\\b)\n        q@ := 9\n        return: Box\\int\\a * 10 + Box\\int\\b\n" 59U) = 0
             wrong := wrong + 128
             c.printf("7: the address\n")
         # 8: a block of the own group of the method

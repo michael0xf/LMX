@@ -174,7 +174,10 @@ immutable:
         fromLmx:
             if: arena = 0 || operand = 0
                 return: 0
-            return: L1Graph\arena_bytes_count\read(arena (cast: (@char) operand\storage) length(operand))
+            document :@KernelLmx L1Graph\arena_bytes_count\read(arena (cast: (@char) operand\storage) length(operand))
+            if: document != 0 && Literal\arena_structure_to_int_platformed\read(arena document) != 0
+                return: 0
+            return: document
         # The text of a Structure in the base grammar as a char array, which fromLmx reads back into an equal one (kernel/writer.lm2
         # says each kind of cell by one rule). 0 where no arena or no operand was given, memory is short, or a cell of the graph
         # has no spelling in the base grammar (Writer arena_structure_to_int refusal names it).

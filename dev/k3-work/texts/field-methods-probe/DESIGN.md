@@ -52,3 +52,17 @@ It is what the kernel does today: a repeated pass releases the whole state and k
 5. **The price where nothing is refused** is not nothing: the methods of fields are written twice. First the numbers: how many methods stand from `aimed_from` to `reach_count`, and P's part of the instructions, for the Commander, astra_mcp, the kernel's own text and the forms of Mix. If it is much (`opus`: above 5 %), the first pass writes them itself as today, and P is opened only by a pass begun after a refusal.
 
 On lm_shape_32: it is the form of a native ROW (native_thunks.lm2), and the words are those of L1Headers: a row was made for a method whose header names a TYPE with no declaration in the unit. Whose number 32 is, and whether its TYPE was declared for a method that the last pass left out, is to be looked at.
+
+## The count (27 December 2026): the second state is not needed now
+
+Asked by `fable_pc` (5) and `opus`. The candidate of 227 with `left-known` and `unread-refusal`, a tool of the third generation; the seconds are under a debugger and only their proportion counts.
+
+| program | methods the code reaches | methods only a field names, with what they bring | walks | the walks after the first |
+| --- | --- | --- | --- | --- |
+| the Commander | 886 | 0 | 1 | none |
+| astra_mcp | 162 | 0 | 1 | none |
+| the forms of Mix | 62 | 328 | 2 | 0.8 of 26.9 s |
+
+A tool that knows its kernel does not walk it again, so to begin again is cheap. What is dear in Mix is the first writing of its 328 methods, 21.5 s of 26.9, and a second state would write them too. The kernel's own unit was not counted.
+
+So this stays a page. It is to be opened again if `owner-record` measured on this base repeats often, or if a program appears whose main text is large and has refused methods in its fields.

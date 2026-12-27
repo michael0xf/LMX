@@ -115,9 +115,9 @@ if wants j; then
 fi
 calls=$(wc -l < "$D/p.expect")
 nocode=$(grep -c ' NOCODE ' "$D/j.raw")
-# from step 2 on the calls change the fields of the root, so a call that SLJIT built no code for leaves the later answers of that road
-# on another state: the road is compared only where it answered every call
-if [ "$STEP" -ge 2 ] && { [ "$nocode" != 0 ] || grep -q ' - ' "$D/j.raw"; }; then rm -f "$D/j.out"; fi
+skipped=$(grep -c ' SKIPPED$' "$D/j.raw")
+# Opus, 27 December: a call that SLJIT built no code for (NOCODE) is counted apart (nocode=N in the verdict); the calls that have code are
+# compared even when the same program has a NOCODE elsewhere. j.out holds one line per call with an answer, so a NOCODE call is not in it.
 # an interpreter that stops with words (a form it does not run yet) is no difference: the words are counted
 isaid=$(cat "$D/i.out" "$D/i.out.err" "$D/c.out" "$D/c.out.err" "$D/gi.out.err" 2> /dev/null | sed -n 's/^.*a call of a post was not made: //p' | head -n 1 | cut -c1-140)
 line=""
@@ -164,12 +164,12 @@ shape "$form$notes${isaid:+ irefused=$isaid}"
 refused=$(sed -n 's/^j [0-9]* - REFUSED //p' "$D/j.raw" | head -n 1 | cut -c1-120)
 [ -z "$notes" ] || bad=1
 if [ "$bad" = 0 ]; then
-    verdict "SAME calls=$calls$line nocode=$nocode writing=$STYLE${known:+ known=$known}${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"
+    verdict "SAME calls=$calls$line nocode=$nocode skipped=$skipped writing=$STYLE${known:+ known=$known}${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"
     if [ "${FUZZ_KEEP:-0}" = 0 ] && [ -z "${FUZZ_GIVEN:-}" ]; then
         mv "$D/verdict" "$OUT/$SEED.verdict" && rm -rf "$D" && mkdir -p "$D" && mv "$OUT/$SEED.verdict" "$D/verdict"
     fi
 else
-    verdict "DIFF calls=$calls$line nocode=$nocode writing=$STYLE$notes${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"
+    verdict "DIFF calls=$calls$line nocode=$nocode skipped=$skipped writing=$STYLE$notes${refused:+ jrefused=$refused}${isaid:+ irefused=$isaid}"
     rm -f "$W/product/lmx.c" "$W/product/lmxg.c" "$W/product/lmx" "$W/product/lmxg" "$W/product/lmxg.lmx" "$W/product/lmx.lmx"
 fi
 exit 0

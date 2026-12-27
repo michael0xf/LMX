@@ -12,8 +12,8 @@ diff=$(grep -c '^[0-9]* DIFF' "$OUT/verdicts.txt")
 refused=$(grep -c '^[0-9]* REFUSED' "$OUT/verdicts.txt")
 nogen=$(grep -c '^[0-9]* NOGEN' "$OUT/verdicts.txt")
 echo "=== step $STEP, seeds $(head -n 1 "$OUT/verdicts.txt" | cut -d' ' -f1) .. $(tail -n 1 "$OUT/verdicts.txt" | cut -d' ' -f1): $total programs; $same agree on every road; $diff differ; $refused refused by the translator; $nogen not generated"
-awk '$2 == "SAME" || $2 == "DIFF" { for (f = 3; f <= NF; f++) { if (split($f, kv, "=") != 2) continue; if (kv[1] == "calls") calls += kv[2]; else if (kv[1] == "nocode") nocode += kv[2]; else if (split(kv[2], sn, "/") == 2) { s[kv[1]] += sn[1]; n[kv[1]] += sn[2] } } }
-     END { printf "calls of the root: %d;", calls; m = split("c i gc gi j", order, " "); for (k = 1; k <= m; k++) { r = order[k]; if (r in n) printf " %s %d of %d agree;", r, s[r], n[r] } printf " SLJIT built no code for %d calls\n", nocode }' "$OUT/verdicts.txt"
+awk '$2 == "SAME" || $2 == "DIFF" { for (f = 3; f <= NF; f++) { if (split($f, kv, "=") != 2) continue; if (kv[1] == "calls") calls += kv[2]; else if (kv[1] == "nocode") nocode += kv[2]; else if (kv[1] == "skipped") skipped += kv[2]; else if (split(kv[2], sn, "/") == 2) { s[kv[1]] += sn[1]; n[kv[1]] += sn[2] } } }
+     END { printf "calls of the root: %d;", calls; m = split("c i gc gi j", order, " "); for (k = 1; k <= m; k++) { r = order[k]; if (r in n) printf " %s %d of %d agree;", r, s[r], n[r] } printf " SLJIT built no code for %d calls, and the road skipped %d calls after such a call\n", nocode, skipped; if (n["j"] + 0 == 0) printf "j compared 0 of %d: this road is not checked\n", calls; else printf "j compared %d of %d calls, agree %d\n", n["j"], calls, s["j"] }' "$OUT/verdicts.txt"
 if [ "$refused" != 0 ]; then
     echo "--- what the translator refused, by its words:"
     sed -n 's/^[0-9]* REFUSED //p' "$OUT/verdicts.txt" | sort | uniq -c | sort -rn | head -n 40

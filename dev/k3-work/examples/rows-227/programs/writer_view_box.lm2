@@ -1,9 +1,0 @@
-# writer-view (examples): a bare `@` of a Structure in a field; the graph keeps a text for it, 1
-Box:
-    v :int 1
-Record:
-    b :@Box @Box
-Probe:
-    return: int
-    run:
-        return: Record\b\v

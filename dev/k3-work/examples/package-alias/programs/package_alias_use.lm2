@@ -1,0 +1,5 @@
+# package-alias (examples): the same alias in a package `al` (packages: al), 7
+Probe:
+    return: int
+    run:
+        return: 7

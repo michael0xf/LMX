@@ -1,13 +1,15 @@
-# examples' rows for 227 (opus, 27 December). Programs: rows-227/programs/. library and library-files have no row: each needs the library's folder beside the sources as the package `lmx_library`,
-# which the table's runner does not lay; their programs and runs are library-files/programs/ (checked by examples over 226).
-writer_view_box	../programs/writer_view_box.lm2	Probe\run	1	writer-view: the same answer on 226, only the cost (on 225 the whole kernel was walked: «the graph has no text to compare»)
-hidden_callee_places	../programs/hidden_callee_places.lm2	Probe\run	1	hidden-callee
-empty_shape_local	../programs/empty_shape_local.lm2	Probe\run	refused:15 an operation whose operands only a conversion joins	empty-shape
-empty_shape_input	../programs/empty_shape_input.lm2	Probe\run	refused:15 an operation whose operands only a conversion joins	empty-shape
-type_input_identity	../programs/type_input_identity.lm2	Probe\run	5	type-input
-type_input_written	../programs/type_input_written.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	type-input
+# examples' rows for 227 (opus, 27 December). Programs: rows-227/programs/. Every row not named «guard» is red on 226 and green with the part.
+# library, library-files: no row — each needs the library's folder beside the sources as the package `lmx_library`, which the table's runner does not lay (programs: library-files/programs/).
+# hidden-callee: no row — the crash needs the 25 files of the library as a package; its command: hidden-callee/README.md (clean 226 dies, exit 139).
+# empty-shape: no row — 226 already answers its small forms by words (programs: empty-shape/programs/).
+writer_view_graph_text	../programs/writer_view_graph_text.lm2	Probe\run	refused:11 the name is not declared FxKernel	writer-view
+type_input_written	../programs/type_input_written.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	type-input: 226 gives 14 with no words
 bare_array_result	../programs/bare_array_result.lm2	Probe\run	3	bare-array: a result
-bare_array_declared	../programs/bare_array_declared.lm2	Probe\run	3	bare-array: a declaration
 bare_array_argument	../programs/bare_array_argument.lm2	Probe\run	3	bare-array: an actual
 bare_array_other_element	../programs/bare_array_other_element.lm2	Probe\run	abort	bare-array: another element TYPE stops by words at run
-bare_array_extent	../programs/bare_array_extent.lm2	Probe\run	abort	bare-array: another length stops by words at run
+type_field_book	../programs/type_field_book.lm2	TYPE_FIELD_BOOK\run	1	guard (type-field, green on 226 with the seven): book s2177
+type_field_second	../programs/type_field_second.lm2	TYPE_FIELD_SECOND\run	1	guard (type-field): the second field
+type_fields_differ	../programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	guard (type-field): int and double are two TYPEs
+type_field_same	../programs/type_field_same.lm2	TYPE_FIELD_SAME\run	1	guard (type-field): one field twice
+type_field_pointer	../programs/type_field_pointer.lm2	TYPE_FIELD_POINTER\run	1	guard (type-field): a pointer field
+type_field_bare	../programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	guard (type-field): the field by its bare name

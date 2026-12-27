@@ -1,0 +1,11 @@
+# package-alias (examples): a signature alias in a module of the program, used as a field TYPE, 7
+Sig :: (value :@; return: @)
+M:
+    c :@Sig 0
+    return: int
+    f:
+        return: 1
+Probe:
+    return: int
+    run:
+        return: 7

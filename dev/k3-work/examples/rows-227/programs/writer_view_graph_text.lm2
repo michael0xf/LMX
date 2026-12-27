@@ -1,4 +1,4 @@
-# hidden-callee (examples): an entry of a method named by a field, its hidden places; the text of the library that crashed the translator, reduced
+# writer-view (examples): a text of the library; on 226 the walk refuses it with «the graph has no text to compare», a fault of its own writer
 FxThrows:
     call:
         FxCallFailure

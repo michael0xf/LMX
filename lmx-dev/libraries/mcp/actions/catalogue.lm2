@@ -7,6 +7,9 @@ include: "<string.h>"
 # method and its signature, but never grants permission or adds another action.
 AgentIndex:
     import: @db.sqlite
+    # A local owner can lend a connection to a read-only in-memory image.
+    # The network profile leaves this empty and opens its configured file.
+    embedded :@ 0
     topic:
         actions :@c.cJSON
         query :@char
@@ -17,20 +20,24 @@ AgentIndex:
                 term := ""
             if: c.cJSON_IsArray(actions) = 0 || c.strlen(term) > 256U
                 return: AgentTools.issue\refuse("Invalid catalogue query")
-            path :@char c.getenv("LMX_MCP_CATALOGUE")
-            if: path = 0 || path[0] = 0
-                path := "build.sqlite"
-            db :@c.sqlite3 0
-            if: c.sqlite3_open_v2(path @db c.SQLITE_OPEN_READONLY 0) != db.sqlite\code\ok()
-                c.sqlite3_close(db)
-                return: AgentTools.issue\refuse("Build catalogue unavailable")
+            db :@c.sqlite3 (cast: (@c.sqlite3) AgentIndex\embedded)
+            if: db = 0
+                path :@char c.getenv("LMX_MCP_CATALOGUE")
+                if: path = 0 || path[0] = 0
+                    path := "build.sqlite"
+                if: c.sqlite3_open_v2(path @db c.SQLITE_OPEN_READONLY 0) != db.sqlite\code\ok()
+                    c.sqlite3_close(db)
+                    return: AgentTools.issue\refuse("Build catalogue unavailable")
             c.sqlite3_limit(db c.SQLITE_LIMIT_LENGTH 131072)
             text :@char c.cJSON_PrintUnformatted(actions)
             result :@c.cJSON 0
             if: text != 0
                 result := AgentIndex\selection\read(db text term)
                 c.cJSON_free(text)
-            if: c.sqlite3_close(db) != db.sqlite\code\ok() || result = 0
+            failed :int 0
+            if: AgentIndex\embedded = 0
+                failed := c.sqlite3_close(db) != db.sqlite\code\ok()
+            if: failed || result = 0
                 c.cJSON_Delete(result)
                 return: AgentTools.issue\refuse("Build catalogue unavailable")
             return: result

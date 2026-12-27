@@ -2,7 +2,6 @@
 
 import ctypes as C
 from contextlib import ExitStack
-from threading import current_thread
 
 from . import _abi
 from ._abi import Kind, Status
@@ -112,16 +111,15 @@ class _Owned:
         raise TypeError("LMX handles cannot be copied")
 
     def __enter__(self):
-        self._ptr  # Check the calling thread and lifetime before use.
+        self._ptr  # Check lifetime before use.
         return self
 
 
 class Context(_Owned):
-    """One calling thread. Exiting a with block also releases outstanding values."""
+    """One caller at a time. Exiting a with block also releases outstanding values."""
 
     def __init__(self, path=None):
         self._lib = _abi.load(path)
-        self._thread = current_thread()
         self._values = {}
         self._diagnosing = False
         self._handle = self._lib.lmx_open(_abi.ABI)
@@ -132,13 +130,11 @@ class Context(_Owned):
     def _ptr(self):
         if self.closed:
             raise ValueError("closed LMX context")
-        if self._thread is not current_thread():
-            raise ContextError(Status.CONTEXT, "context belongs to another thread")
         return self._handle
 
     def __exit__(self, *exc):
         if self._values:
-            self._ptr  # Check the calling thread before detaching any values.
+            self._ptr  # Check lifetime before detaching any values.
             while self._values:
                 value, _ = self._values.popitem()
                 value.close()
@@ -190,6 +186,14 @@ class Context(_Owned):
     def read(self, source):
         data = _data(source)
         return self._own(self._lib.lmx_read(self._ptr, data, len(data)), Document)
+
+    def message(self, source):
+        """Send one UTF-8 LMX message and own the corresponding reply document."""
+        ctx, data = self._ptr, _data(source)
+        send = getattr(self._lib, "lmx_message", None)
+        if send is None:
+            raise ModuleError(Status.UNAVAILABLE, "This LMX library does not export lmx_message")
+        return self._own(send(ctx, data, len(data)), Document)
 
     def new(self, kind=Kind.STRUCT):
         return self._own(self._lib.lmx_new(self._ptr, Kind(kind)))
@@ -418,7 +422,7 @@ class Value(_Owned):
 
 
 class Document(Value):
-    """Root returned by Context.read."""
+    """Root returned by Context.read or Context.message."""
 
 
 class Method(Value):

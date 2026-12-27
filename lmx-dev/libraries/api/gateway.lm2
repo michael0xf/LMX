@@ -1,0 +1,47 @@
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# A host turn has no listener. The sender owns its input until this call
+# returns. The response is copied before the request arena goes away.
+Embedded:
+    import: @layout
+    receive:
+        client :@
+        arena :@KernelArena
+        expression :@KernelLmx
+        id :@char
+        return: int
+        dispatch:
+            answer :@c.cJSON AgentWire.local\invoke(AgentKeys.rights arena expression)
+            if: answer = 0
+                return: 0
+            text :@char AgentWire.reply\encode(id answer)
+            if: text = 0
+                return: -1
+            c.li_reply(text)
+            return: 1
+    request:
+        return: int
+        run:
+            if: c.li_mode_request() = 0
+                return: install.hostRequest\serve()
+            if: c.li_mode_request() = 2
+                AgentProfile.background\clear()
+                if: AgentIndex.embedded != 0
+                    c.sqlite3_close((cast: (@c.sqlite3) AgentIndex.embedded))
+                    AgentIndex.embedded := 0
+                return: 0
+            if: AgentIndex.embedded = 0
+                AgentIndex.embedded := c.li_catalogue_open()
+                if: AgentIndex.embedded = 0
+                    return: -1
+            # A message lends the root a turn. Serve pending mail before
+            # the request and publish outgoing mail before returning.
+            me :@KernelLmx Thread\ref_lmx\current()
+            Exchange\item_end\turned(me 0)
+            AgentKeys.rights := 2
+            rc :int door.message\send(c.li_message_bytes() c.li_message_length() 0 @(Embedded\receive\dispatch))
+            AgentKeys.rights := 0
+            Exchange\item_end\turned(me 1)
+            return: rc

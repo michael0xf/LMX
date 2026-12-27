@@ -65,6 +65,7 @@ packages_write "$lib/door" door "$out/rows" || exit 2
 packages_write "$lib/crypto" crypto "$out/rows" || exit 2
 packages_write "$lib/wwm" wwm "$out/rows" || exit 2
 packages_write "$app/../network" network "$out/rows" || exit 2
+sh "$app/prepare.sh" "$LMX_LIBRARIES" "$out/prepared/dyad" "$out/rows" || exit 2
 packages_apply "$out/rows" || exit 2
 set -e
 CC=${CC:-tcc}

@@ -11,11 +11,11 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-2
 При успешной проверке OpenSSL выведет `Signature Verified Successfully`. При ошибке не запускайте программу. Размеры на сайте указаны для ZIP, 1 МБ равен 1 000 000 байт.
 
 <a id="abi1"></a>
-## Встраиваемая библиотека 226-abi1-preview1
+## Встраиваемая библиотека 227-abi1-preview2
 
-[LMX-Embedded с API 1 · Linux x86-64 · 2,43 МБ](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip) · [.sig](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip.sig) · [Открытый ключ](downloads/226-abi1-preview1/LMX-Ed25519.pem)
+[LMX-Embedded с API 1 · Linux x86-64 · 2,90 МБ](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · [.sig](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip.sig) · [Открытый ключ](downloads/227-abi1-preview2/LMX-Ed25519.pem)
 
-[SHA-256](downloads/226-abi1-preview1/SHA256SUMS) · [Подпись списка](downloads/226-abi1-preview1/SHA256SUMS.sig)
+[SHA-256](downloads/227-abi1-preview2/SHA256SUMS) · [Подпись списка](downloads/227-abi1-preview2/SHA256SUMS.sig)
 
 ## LMX 226-r2
 

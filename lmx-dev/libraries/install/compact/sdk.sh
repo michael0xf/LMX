@@ -3,9 +3,9 @@
 # against both public headers before compiling the shared object.
 sdk=$out/product
 api=$here/../../../html/c-api
-cp "$api/lmx.h" "$api/example.c" "$api/example.py" \
+cp "$api/lmx.h" "$api/message.c" "$api/actors.c" "$api/example.c" "$api/example.py" \
     "$here/compact/lmx_loader.h" "$here/compact/check.c" "$sdk/"
-cp "$here/../api/bindings/lmx_module.h" "$here/../api/tests/table.c" "$sdk/"
+cp "$here/../api/lmx_module.h" "$here/../api/tests/table.c" "$sdk/"
 mkdir -p "$sdk/lmx"
 cp "$here/../api/python/lmx/"*.py "$sdk/lmx/"
 sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$here/compact/exports.map" >"$sdk/exports.txt"
@@ -14,8 +14,8 @@ sed -n 's/^ *\(lmx_[A-Za-z0-9_]*\);$/\1/p' "$here/compact/exports.map" >"$sdk/ex
     sed -n 's/^LI_API int \(lmx_loader_[A-Za-z0-9_]*\)(.*/\1/p' "$sdk/lmx_loader.h"
 } >"$out/prototypes"
 LC_ALL=C sort -u "$out/prototypes" >"$out/public"
-[ "$(wc -l <"$out/public")" -eq 33 ] && cmp "$out/public" "$sdk/exports.txt" || {
-    echo 'Expected the 31 ABI 1 functions and both loader exports.' >&2
+[ "$(wc -l <"$out/public")" -eq 34 ] && cmp "$out/public" "$sdk/exports.txt" || {
+    echo 'Expected the 32 ABI 1 functions and both loader exports.' >&2
     exit 1
 }
 case "$target" in
@@ -34,7 +34,8 @@ case "$target" in
 esac
 set -- -I"$sdk" "$@"
 binary=$sdk/$dll
-vf="$vf -DSODIUM_STATIC"
+vf="$vf -DSODIUM_STATIC -I$PWD/docs/com.mtk.map/http/app -I$LMX_LIBRARIES/llhttp/include -I$LMX_LIBRARIES/dyad/src"
+if [ "$target" = win ]; then vf="$vf -I$PWD/docs/com.mtk.map/http/app/win"; fi
 sdk_exports() {
     # Inspect the linked binary, including cross-built DLLs. A linker can
     # silently accept a version script entry for an absent definition.

@@ -160,12 +160,13 @@ for item in $products; do
                 mac) dll=liblmx.dylib ;;
                 win) dll=lmx.dll; cp "$stage/sdk/product/lmx.def" "$stage/sdk/product/liblmx.dll.a" "$sdk/" ;;
             esac
-            for file in "$dll" "check$suffix" check.c lmx_loader.h lmx.h lmx_module.h example.c example.py table.c exports.txt; do
+            for file in "$dll" "check$suffix" check.c lmx_loader.h lmx.h lmx_module.h message.c actors.c example.c example.py table.c exports.txt; do
                 cp "$stage/sdk/product/$file" "$sdk/"
             done
             mkdir "$sdk/lmx"
             cp "$stage/sdk/product/lmx/"*.py "$sdk/lmx/"
             notices "$sdk"
+            cp "$stage/source/licenses/cjson.txt" "$stage/source/licenses/sqlite3.txt" "$sdk/licenses/"
             cp "$here/SDK.md" "$sdk/README.md"
             archive "$sdk" "$sdk/$dll" "$sdk/check$suffix"
             exe=$sdk/check$suffix

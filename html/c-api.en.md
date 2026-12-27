@@ -2,22 +2,85 @@
 
 You can use all LMX capabilities in your application. In particular, you can [launch an LMX microservice](read.html?doc=microservice&lang=en) directly from the embeddable library, store data in LMX format, and more.
 
-[Library](#availability) · [Fields](#fields) · [LMX tables](#tables) · [Calling from Python](#python-client) · [C function reference](#abi) · [Value kinds](#kind-codes) · [Error codes](#status-codes) · [Loader](#loader)
+To call an LMX program from C, send a [message](#messages) with [`lmx_message`](#lmx_message). The reply is an LMX document. In Python, pass the same message to `context.message`. The request format comes from the LMX text interface for MCP.
+
+Each context gives you an actor of its own. The actor runs on the thread that made the call and returns control to the caller when it finishes. Its graph and mailbox persist between calls. The actor can start children, which can in turn start children of their own.
+
+The LMX program determines which actions are available. In the [adapter example](#bindings-example), listing method names lets clients discover and call them through the same messages.
+
+[Messages](#messages) · [Library](#availability) · [Direct kernel access](#direct) · [C function reference](#abi) · [Value kinds](#kind-codes) · [Error codes](#status-codes) · [Loader](#loader)
 
 [Mix documents](#mix) · [Document operations](#recipes) · [Networking](#network) · [Optional functions](#optional) · [Calling a method](#methods) · [Microservice](#service) · [Library catalog](#catalog) · [Calling Python](#python)
 
 <a id="availability"></a>
 ## Choosing a library
 
-[LMX-Embedded with ABI 1 · Linux x86-64 · 2.43 MB](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip) · ZIP · [Signature and checksum](verify-downloads.en.md#abi1)
+[LMX-Embedded with ABI 1 · Linux x86-64 · 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · ZIP · [Signature and checksum](verify-downloads.en.md#abi1)
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
 For document access, choose an [LMX-Embedded kit](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/SDK.md) that includes `lmx.h`. Look for `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. Use the header and library from the same version for your application’s architecture. The older 226 and 226-r2 kits have `_loader` in the library name and provide only the [two loader functions](#loader-api).
 
-The `226-abi1-preview1` Linux kit uses one library for both clients. Both C and Python clients read, update and write the document on the GCC build. The [lifetime test](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/tests/lifetime.c) ran 10,000 cycles of opening a context, working with values and releasing resources.
+The `227-abi1-preview2` Linux x86-64 kit supports messages and data operations from both C and Python. If you have an earlier kit for working with documents, update both the header and the library to use `lmx_message`.
 
-The kernel can work with LMX documents and tables as soon as you open a context. Reading data requires no extra modules or network access. [Optional functions](#optional) are covered separately.
+<a id="messages"></a>
+## Sending a message to an actor
+
+First ask the program what it can do. The [C example](c-api/message.c) sends the request with `lmx_message(c, request, sizeof request - 1)`. To try it in Python, run this example in the unpacked kit directory.
+
+```python
+import lmx
+
+request = """message:
+    id: "list-1"
+    expression:
+        invoke:
+            method: "tools/list"
+"""
+with lmx.Context() as c, c.message(request) as reply:
+    print(reply.dumps())
+```
+
+The application in the kit lists four actions in response to `tools/list`. Use `catalogue` to look up an action by name and `about` to read information about the program. The other two actions let you work with child actors.
+
+Ask a child to add seven to its counter by sending this `tools/call` request in the same context.
+
+```lmx
+message:
+    id: "add-1"
+    expression:
+        invoke:
+            method: "tools/call"
+            params:
+                name: "post"
+                arguments:
+                    actor: 0
+                    value: 7
+```
+
+The application starts counter 0 on first use. Send another request with `id: "add-2"` and `value: 11`. The new total will be 18. To read the total, send zero. To start another counter, set `name: "spawn"` and omit `arguments`. Use the actor number in the reply as `actor` in the next request.
+
+Match a reply to a request by comparing `message.correlation` with the original `id`. Use 1 to 32 ASCII letters, digits, hyphens or underscores for the identifier. Look inside `message.expression` for the `result` or for a `failure` that explains why the program refused the request.
+
+### Several actors from C
+
+Each call to [`lmx_open(LMX_ABI_1)`](#lmx_open) gives you an independent context. The [C example](c-api/actors.c) lets you choose the number of actors. Run `./actors 3`. On a single thread, the program adds seven to each counter and then reads the counters in reverse order. All three return seven.
+
+The calling thread acts as the executor. In the [four-thread example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/tests/executor.c), each thread first runs an actor of its own. When the calls finish, the threads exchange actors. Each counter stays with its actor.
+
+To delegate work within a graph, an LMX actor can create a child with `sys.thread` and send it mail with `post`. The [three-generation example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/tests/nested.lm2) shows a child distributing work to two children of its own and returning the result to the parent. The parent receives that mail when the host gives it another turn.
+
+<a id="direct"></a>
+## Direct kernel access
+
+For everyday data operations you can call a function directly. To change a setting, for instance, open the document, find the field and write the new value.
+
+| Task | Where to start |
+| --- | --- |
+| Read a document, find a field and save changes | [Document fields](#fields) |
+| Select rows or sum a column | [LMX tables](#tables) |
+| Edit a document in Python | [The lmx package](#python-client) |
+| Look up a signature, check a result’s lifetime or understand an error | [C functions by task](#abi) |
 
 <a id="fields"></a>
 ## Reading and updating fields
@@ -90,7 +153,7 @@ if (!region || lmx_view(region, &p, &n) != LMX_OK)
 
 ### Selecting rows and summing a column
 
-In `226-abi1-preview1` the kernel provides all eight [table operations](#table-calls). C programs call `lmx_do`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) uses a `Table` object backed by the same library.
+In `227-abi1-preview2` the kernel provides all eight [table operations](#table-calls). C programs call `lmx_do`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) uses a `Table` object backed by the same library.
 
 `lmx_do` takes a context, an operation name, an input value and options. `table.open` checks the table structure and maps column names to indices without copying rows. To calculate the total harvest, pass the column name `tons` in the options for `table.sum`.
 
@@ -151,10 +214,11 @@ The result is `count: 1`. The package loads the same shared library as a C appli
 <a id="abi"></a>
 ## C function reference · ABI 1
 
-The [lmx.h header](c-api/lmx.h) declares 31 functions. Choose a task below or see the [complete example](c-api/example.c). The header supports C90 and later. In C++, the functions have C linkage. Windows uses the `__cdecl` calling convention. The signatures below omit the `LMX_API` and `LMX_CALL` macros.
+The [lmx.h header](c-api/lmx.h) declares 32 functions. Choose a task below or see the [complete example](c-api/example.c). The header supports C90 and later. In C++, the functions have C linkage. Windows uses the `__cdecl` calling convention. The signatures below omit the `LMX_API` and `LMX_CALL` macros.
 
 | Task | Functions |
 | --- | --- |
+| [Sending a message](#messages) | [`lmx_message`](#lmx_message) |
 | [Context and lifetime](#abi-context) | [`lmx_abi`](#lmx_abi) · [`lmx_open`](#lmx_open) · [`lmx_close`](#lmx_close) · [`lmx_release`](#lmx_release) |
 | [Diagnostics](#abi-diagnostics) | [`lmx_status`](#lmx_status) · [`lmx_error`](#lmx_error) · [`lmx_diagnostic`](#lmx_diagnostic) |
 | [Reading and writing a document](#abi-document) | [`lmx_read`](#lmx_read) · [`lmx_write`](#lmx_write) |
@@ -167,7 +231,7 @@ The [lmx.h header](c-api/lmx.h) declares 31 functions. Choose a task below or se
 
 ### Reading the reference
 
-A context of type `lmx_ctx *` holds the state of library calls. Make library calls in sequence and use one thread per context. A handle of type `lmx_val *` lets you work with a value without knowing its internal representation.
+A context of type `lmx_ctx *` holds the state of library calls. Use each context sequentially. The next call may come from a different thread. Independent contexts can run in parallel. A handle of type `lmx_val *` lets you work with a value without knowing its internal representation.
 
 - Release every returned `lmx_val *` exactly once with [`lmx_release`](#lmx_release), including lookup results. Calls borrow their arguments for the duration of the call.
 - If a function returning `lmx_val *` gives you `NULL`, check [`lmx_status`](#lmx_status) and [`lmx_error`](#lmx_error). A successful call with no useful result returns an `LMX_NULL` handle.
@@ -196,7 +260,7 @@ Pass the ABI version you expect in `abi`, here `LMX_ABI_1`. The returned context
 
 `int lmx_close(lmx_ctx *c)`
 
-Pass the open context `c`. After `LMX_OK`, the pointer is invalid. Outstanding handles, including diagnostic snapshots, cause `LMX_BUSY` and leave the context open. Release them and try closing it again.
+Pass the open context `c`. After `LMX_OK`, the pointer is invalid. Outstanding handles, including diagnostic snapshots, cause `LMX_BUSY` and leave the context open. Release them and try closing it again. If child actors are still finishing and the call returns `LMX_BUSY`, retry closing later.
 
 <a id="lmx_release"></a>
 #### `lmx_release` · Release a handle
@@ -235,6 +299,15 @@ For logging or highlighting an error, request an independent snapshot of the dia
 
 <a id="abi-document"></a>
 ### Reading and writing a document
+
+<a id="lmx_message"></a>
+#### `lmx_message` · Send a message and receive a reply
+
+`lmx_val *lmx_message(lmx_ctx *c, const void *p, size_t n)`
+
+Pass one UTF-8 [message](#messages) in `p` and its size in bytes in `n`, excluding the terminating zero. The first call starts the LMX application in context `c`. Each call gives the actor a turn to accept mail and handle the request. The returned document stays valid across subsequent calls. Release it with `lmx_release`.
+
+A refusal from the application is a document with a `failure` field. A parse error returns `NULL` with `LMX_PARSE`. If the status is `LMX_UNKNOWN_OUTCOME`, check whether the action took effect before repeating it.
 
 <a id="lmx_read"></a>
 #### `lmx_read` · Read a document from memory
@@ -567,40 +640,44 @@ Embedded LMX takes up about **9 MB**, including the kernel graph and the loader.
 Even if you download every library in the LMX catalog, the complete set takes up **less than 50 MB**. That includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 <a id="sqlite"></a>
-### Getting the SQLite version number
+<a id="bindings-example"></a>
+### Making adapter methods available through messages
 
-You need SQLite when working with an SQLite database. The LMX kernel handles the [harvest table](#tables) on its own, without SQLite. Here we use the SQLite version query to demonstrate how to call a function in a separate module.
+The [kernel functions](#tables) handle LMX tables directly. The kit also includes SQLite for the built-in MCP action catalogue. Let’s ask SQLite for its version number and keyword count.
 
-First build the module from a trusted copy of the LMX sources. The [build script](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/build.sh) uses the [bindings generator](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/bindings/generate.py) to turn registry entries into code that calls the selected functions. The generator currently supports one profile, C functions with a fixed number of `int` arguments and an `int` result. This example selects one function with no arguments, `sqlite3_libversion_number`.
+This [separate LMX example](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings) selects two methods from the [SQLite adapter](../docs/core_catalog/bindings/db.lm2).
 
-On Linux, run the two commands below from the repository root. The build uses GCC and Python 3. Choose a fresh output directory that only you can write to. The second command compares the result with the version number in the SQLite header.
-
-```sh
-sh lmx-dev/libraries/api/bindings/build.sh /tmp/lmx-sqlite
-sh lmx-dev/libraries/api/bindings/check.sh /tmp/lmx-sqlite
+```lmx
+AgentAccess:
+    methods:
+        "SQLite.info.libversion_number"
+        "SQLite.info.keyword_count"
 ```
 
-**Load only code you trust.** The embeddable library does not include `lmx_sqlite.so`. You select this local native module by its absolute path. Setting `consent` authorizes loading it directly into your application’s process. Its code runs with the same permissions as your application.
+At build time the standard MCP generator reads the method descriptions and prepares calls in LMX. The application uses the same descriptions to answer `tools/list`. Add another suitable method to the list and rebuild the example to make it available through the same API. This example uses methods that take no arguments and return an integer.
 
-Start Python 3.11 or later in the unpacked LMX kit directory containing the `lmx` package and `liblmx.so`. The `module.attach` operation returns a handle to the module. Use that handle to look up and call its method.
+Follow the [build instructions](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings) and send this request to the resulting library.
 
-```python
-import lmx
-
-with lmx.Context() as c:
-    with c.do("module.attach", "/tmp/lmx-sqlite/lmx_sqlite.so", {"consent": True}) as owner:
-        with owner.bind(r"db.sql.sqlite3\libversion_number") as version, version() as result:
-            print(result.as_long())
+```lmx
+message:
+    id: "version-1"
+    expression:
+        invoke:
+            method: "tools/call"
+            params:
+                name: "SQLite.info.libversion_number"
 ```
 
-For SQLite 3.54.1 the program prints `3054001`. The generator automatically adds the standard alias `r"db.sql\libversion_number"` because the registry selects SQLite as the default implementation. Replace the name in `owner.bind` with this alias and compare the result. As the `with` blocks end, Python releases the result, method, module and context in that order.
+For SQLite 3.54.1 the field `message.expression.result.json` contains the text `{"type":"int","result":3054001}`. Calling a method outside the list returns an explanation in `message.expression.failure.json`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/examples/bindings/example.py) requests the list, calls both methods and checks the refusal.
+
+The downloadable kit contains the [counter application](#messages). The adapter example uses the same `lmx_message`.
 
 <a id="module-lifetime"></a>
-### Loading and unloading a module
+### Explicitly loading a native module
 
-In C, call `lmx_do(c, "module.attach", path, options)`. Use `lmx_text` to create `path` from the absolute path of the library. The `options` structure must contain a `consent` field set to the value of `lmx_bool(c, 1)`. Missing consent gives `LMX_DENIED`. A relative path gives `LMX_ARGUMENT`. Success returns an `owner` handle of kind `LMX_RESOURCE`.
+Only load modules you trust. Their code runs with the privileges of your application. In C, call `lmx_do(c, "module.attach", path, options)`. Use `lmx_text` to create `path` from the absolute path of the library. The `options` structure must contain a `consent` field set to the value of `lmx_bool(c, 1)`. Missing consent gives `LMX_DENIED`. A relative path gives `LMX_ARGUMENT`. Success returns an `owner` handle of kind `LMX_RESOURCE`.
 
-While a method handle is live, `lmx_do(c, "module.detach", owner, NULL)` returns `NULL` with `LMX_BUSY`. Release the methods and try again. After unloading, release both the returned `LMX_NULL` handle and `owner`. You can also release all handles as in the Python example. The last reference keeps the module loaded until you release it.
+While a method handle is live, `lmx_do(c, "module.detach", owner, NULL)` returns `NULL` with `LMX_BUSY`. Release the methods and try again. After unloading, release both the returned `LMX_NULL` handle and `owner`. You can also release all handles. The last reference keeps the module loaded until you release it.
 
 ### Finding a function in the catalog
 
@@ -618,11 +695,11 @@ if (!offers) goto error;
 <a id="methods"></a>
 ### Calling a method
 
-In the [SQLite example](#sqlite), `owner.bind` calls the C function `lmx_bind`, and `version()` calls `lmx_invoke`. You can look up a method once and reuse it for multiple calls.
+If you have a handle to a loaded module, look up a method with `lmx_bind`. Pass the resulting handle to `lmx_invoke` as often as needed. In Python, use `method = owner.bind(name)` followed by `method()`.
 
-The [operator reference](operators.html?lang=en) describes library calls from LMX. A C or Python application uses the same [adapter](operators.en.md#adapter-use) to access a function by its LMX name. The adapter handles type conversions and argument order.
+The [operator reference](operators.html?lang=en) describes library calls from LMX. The [adapter example](#sqlite) shows how to expose them to C or Python through messages.
 
-The following example illustrates the contract for calling a method from an LMX source module. In the [toy example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/toy/toy.lm2), `decimal\half\of` halves an integer. This requires support for executing LMX source modules, which the SQLite module does not provide.
+The following example illustrates the contract for calling a method from an LMX source module. In the [toy example](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/toy/toy.lm2), `decimal\half\of` halves an integer. This requires support for executing LMX source modules.
 
 ```c
 half = lmx_bind(toy, "decimal\\half\\of");

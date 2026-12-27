@@ -5,7 +5,6 @@ import platform
 import sys
 from enum import IntEnum
 from pathlib import Path
-from threading import Lock
 
 ABI = 1
 LONG_MAX = (1 << (8 * C.sizeof(C.c_long) - 1)) - 1
@@ -139,11 +138,14 @@ def _load(path):
             version = fn()
             if version != ABI:
                 raise ABIError(f"{path} implements LMX ABI {version}, expected {ABI}")
+    # The first ABI 1 release predates the message entry point.
+    message = getattr(lib, "lmx_message", None)
+    if message is not None:
+        message.restype, message.argtypes = Val, [Ctx, _P, _N]
     return lib
 
 
 _libraries = {}
-_lock = Lock()
 
 
 def load(path=None):
@@ -154,7 +156,9 @@ def load(path=None):
     if not path.is_absolute():
         raise ValueError("LMX library path must be absolute")
     path = path.resolve(strict=True)
-    with _lock:
-        if path not in _libraries:
-            _libraries[path] = _load(path)
-        return _libraries[path]
+    lib = _libraries.get(path)
+    if lib is None:
+        # Only publish a fully configured CDLL. Two concurrent first loads
+        # may prepare wrappers independently for the same shared object.
+        lib = _libraries.setdefault(path, _load(path))
+    return lib

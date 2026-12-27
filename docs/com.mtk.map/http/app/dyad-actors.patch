@@ -1,0 +1,225 @@
+--- dyad.c
++++ dyad.c
+@@ -37,6 +37,7 @@
+ #include <limits.h>
+
+ #include "dyad.h"
++#include "lmx_http_loop.h"
+
+ #define DYAD_VERSION "0.2.1"
+
+@@ -277,6 +278,7 @@
+
+
+ struct dyad_Stream {
++  lmx_http_loop *owner;
+   int state, flags;
+   dyad_Socket sockfd;
+   char *address;
+@@ -293,20 +295,33 @@
+ #define DYAD_FLAG_WRITTEN (1 << 1)
+
+
+-static dyad_Stream *dyad_streams;
+-static int dyad_streamCount;
+-static char dyad_panicMsgBuffer[128];
++struct lmx_http_loop {
++  dyad_Stream *streams;
++  int count;
++  SelectSet sockets;
++  double timeout, tick, last;
++};
++
++/* Names in the upstream stream and select code now refer to its
++ * explicit owner instead of global storage. */
++#define dyad_streams       (loop->streams)
++#define dyad_streamCount   (loop->count)
++#define dyad_selectSet     (loop->sockets)
++#define dyad_updateTimeout (loop->timeout)
++#define dyad_tickInterval  (loop->tick)
++#define dyad_lastTick      (loop->last)
++
++/* Keep the original, parameterless Dyad API for direct clients. An HTTP
++ * owner never uses this default loop, including when it accepts a socket. */
++static lmx_http_loop dyad_default = { NULL, 0, {0}, 1, 1, 0 };
+ static dyad_PanicCallback panicCallback;
+-static SelectSet dyad_selectSet;
+-static double dyad_updateTimeout = 1;
+-static double dyad_tickInterval = 1;
+-static double dyad_lastTick = 0;
+
+
+ static void panic(const char *fmt, ...) {
+   va_list args;
+   va_start(args, fmt);
+-  vsprintf(dyad_panicMsgBuffer, fmt, args);
++  char dyad_panicMsgBuffer[128];
++  vsnprintf(dyad_panicMsgBuffer, sizeof(dyad_panicMsgBuffer), fmt, args);
+   va_end(args);
+   if (panicCallback) {
+     panicCallback(dyad_panicMsgBuffer);
+@@ -327,7 +342,7 @@
+
+ static void stream_destroy(dyad_Stream *stream);
+
+-static void destroyClosedStreams(void) {
++static void destroyClosedStreams(lmx_http_loop *loop) {
+   dyad_Stream *stream = dyad_streams;
+   while (stream) {
+     if (stream->state == DYAD_STATE_CLOSED) {
+@@ -343,7 +358,7 @@
+
+ static void stream_emitEvent(dyad_Stream *stream, dyad_Event *e);
+
+-static void updateTickTimer(void) {
++static void updateTickTimer(lmx_http_loop *loop) {
+   /* Update tick timer */
+   if (dyad_lastTick == 0) {
+     dyad_lastTick = dyad_getTime();
+@@ -363,7 +378,7 @@
+ }
+
+
+-static void updateStreamTimeouts(void) {
++static void updateStreamTimeouts(lmx_http_loop *loop) {
+   double currentTime = dyad_getTime();
+   dyad_Stream *stream;
+   dyad_Event e = createEvent(DYAD_EVENT_TIMEOUT);
+@@ -387,6 +402,7 @@
+ /*===========================================================================*/
+
+ static void stream_destroy(dyad_Stream *stream) {
++  lmx_http_loop *loop = stream->owner;
+   dyad_Event e;
+   dyad_Stream **next;
+   /* Close socket */
+@@ -485,6 +501,12 @@
+
+ static void stream_setSocket(dyad_Stream *stream, dyad_Socket sockfd) {
+   stream->sockfd = sockfd;
++#if defined(SO_NOSIGPIPE) && !defined(MSG_NOSIGNAL)
++  if (stream->owner != &dyad_default) {
++    int enabled = 1;
++    setsockopt(sockfd, SOL_SOCKET, SO_NOSIGPIPE, &enabled, sizeof(enabled));
++  }
++#endif
+   stream_setSocketNonBlocking(stream, 1);
+   stream_initAddress(stream);
+ }
+@@ -601,7 +623,7 @@
+       }
+     }
+     /* Create client stream */
+-    remote = dyad_newStream();
++    remote = lmx_http_stream(stream->owner);
+     remote->state = DYAD_STATE_CONNECTED;
+     /* Set stream's socket */
+     stream_setSocket(remote, sockfd);
+@@ -624,8 +646,12 @@
+   stream->flags &= ~DYAD_FLAG_WRITTEN;
+   if (stream->writeBuffer.length > 0) {
+     /* Send data */
++    int flags = 0;
++#if defined(MSG_NOSIGNAL)
++    if (stream->owner != &dyad_default) flags = MSG_NOSIGNAL;
++#endif
+     int size = send(stream->sockfd, stream->writeBuffer.data,
+-                    stream->writeBuffer.length, 0);
++                    stream->writeBuffer.length, flags);
+     if (size <= 0) {
+       if (errno == EWOULDBLOCK) {
+         /* No more data can be written */
+@@ -675,12 +701,20 @@
+ /*---------------------------------------------------------------------------*/
+
+ void dyad_update(void) {
++  lmx_http_poll(&dyad_default, dyad_default.timeout, dyad_default.tick);
++}
++
++
++void lmx_http_poll(lmx_http_loop *loop, double timeout, double tick) {
+   dyad_Stream *stream;
+   struct timeval tv;
+
+-  destroyClosedStreams();
+-  updateTickTimer();
+-  updateStreamTimeouts();
++  loop->timeout = timeout >= 0 && timeout <= INT_MAX ? timeout : 1;
++  double now = dyad_getTime();
++  loop->tick = tick > 0 && now + tick > now ? tick : 1;
++  destroyClosedStreams(loop);
++  updateTickTimer(loop);
++  updateStreamTimeouts(loop);
+
+   /* Create fd sets for select() */
+   select_zero(&dyad_selectSet);
+@@ -809,7 +843,21 @@
+ }
+
+
++lmx_http_loop *lmx_http_open(void) {
++  lmx_http_loop *loop = calloc(1, sizeof(*loop));
++#if defined(_WIN32) || (!defined(MSG_NOSIGNAL) && !defined(SO_NOSIGPIPE))
++  if (loop) dyad_init();
++#endif
++  return loop;
++}
++
++
+ void dyad_shutdown(void) {
++  lmx_http_close(&dyad_default);
++}
++
++
++void lmx_http_close(lmx_http_loop *loop) {
+   /* Close and destroy all the streams */
+   while (dyad_streams) {
+     dyad_close(dyad_streams);
+@@ -817,6 +865,7 @@
+   }
+   /* Clear up everything */
+   select_deinit(&dyad_selectSet);
++  if (loop != &dyad_default) free(loop);
+ #ifdef _WIN32
+   WSACleanup();
+ #endif
+@@ -842,17 +891,22 @@
+
+
+ int dyad_getStreamCount(void) {
++  return dyad_default.count;
++}
++
++
++int lmx_http_count(lmx_http_loop *loop) {
+   return dyad_streamCount;
+ }
+
+
+ void dyad_setTickInterval(double seconds) {
+-  dyad_tickInterval = seconds;
++  dyad_default.tick = seconds;
+ }
+
+
+ void dyad_setUpdateTimeout(double seconds) {
+-  dyad_updateTimeout = seconds;
++  dyad_default.timeout = seconds;
+ }
+
+
+@@ -868,8 +922,14 @@
+ /*---------------------------------------------------------------------------*/
+
+ dyad_Stream *dyad_newStream(void) {
++  return lmx_http_stream(&dyad_default);
++}
++
++
++dyad_Stream *lmx_http_stream(lmx_http_loop *loop) {
+   dyad_Stream *stream = dyad_realloc(NULL, sizeof(*stream));
+   memset(stream, 0, sizeof(*stream));
++  stream->owner = loop;
+   stream->state = DYAD_STATE_CLOSED;
+   stream->sockfd = INVALID_SOCKET;
+   stream->lastActivity = dyad_getTime();

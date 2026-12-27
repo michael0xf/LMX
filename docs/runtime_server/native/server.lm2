@@ -155,7 +155,7 @@ mcp_server:
                 return: 6
             c.printf("%d\nhttp://%s:%d/mcp\n" port ip port)
             c.fflush(c.stdout)
-            c.dyad_setUpdateTimeout(0.01)
+            http.timer\timeout(0.01)
             while: http.loop\poll() > 0
                 round :int 0
                 while: round < 16 && mcp_wire.io\poll(session) > 0

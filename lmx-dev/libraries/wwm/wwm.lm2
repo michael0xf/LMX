@@ -123,7 +123,7 @@ start:
         if: port <= 0
             status := 4
         else:
-            c.dyad_setUpdateTimeout(0.02)
+            http.timer\timeout(0.02)
             c.printf("%d\n" port)
             c.fflush(c.stdout)
             me :@KernelLmx Thread\ref_lmx\current()

@@ -14,11 +14,12 @@ for name in table lifetime; do
         -L"$sdk" -Wl,-rpath,"$sdk" -llmx -o "$tmp/$name"
     "$tmp/$name"
 done
+gcc -std=c99 -pedantic-errors -Wall -Wextra -Werror -pthread -I"$sdk" "$here/executor.c" \
+    -L"$sdk" -Wl,-rpath,"$sdk" -llmx -o "$tmp/executor"
+"$tmp/executor"
 python3 -m unittest discover -s "$here/../python/tests" -v
-# The optional module is deliberately built only after all core tests.
-sh "$here/../bindings/build.sh" "$tmp/module"
-sh "$here/../bindings/check.sh" "$tmp/module"
-gcc -std=c90 -pedantic-errors -Wall -Wextra -Werror -I"$sdk" "$here/../bindings/version.c" \
-    -L"$sdk" -Wl,-rpath,"$sdk" -llmx -o "$tmp/version"
-"$tmp/version" "$tmp/module/lmx_sqlite.so"
-python3 "$here/../bindings/test_module.py" "$sdk/liblmx.so" "$tmp/module/lmx_sqlite.so"
+python3 "$here/parallel.py" "$sdk/liblmx.so"
+# Compatibility with an explicitly attached ABI 1 library.
+gcc -std=c90 -pedantic-errors -Wall -Wextra -Werror -I"$sdk" -shared -fPIC \
+    "$here/module.c" -o "$tmp/module.so"
+python3 "$here/test_module.py" "$sdk/liblmx.so" "$tmp/module.so"

@@ -1,7 +1,6 @@
 /* C ABI 1. Included by the compact host, after the generated kernel.
    Kernel records and names never cross the shared library boundary. */
-#include "lmx_kernel_api.h"
-#include "bindings/lmx_module.h"
+#include "lmx_module.h"
 #include <limits.h>
 #include <math.h>
 #include <float.h>
@@ -23,11 +22,7 @@ struct lmx_ctx {
     size_t live;
     api_error err;
     LmThreadState thread;
-#if defined(_WIN32) && defined(__x86_64__)
-    DWORD previous;
-#else
-    pthread_key_t previous;
-#endif
+    struct li_session port;
 };
 
 typedef struct {
@@ -109,35 +104,42 @@ static void api_reset(lmx_ctx *c, const char *op)
     snprintf(c->err.operation, sizeof c->err.operation, "%s", op);
 }
 
-/* Keep the Tool's process-local TLS slot isolated from the loader. */
+/* A context is used sequentially. Independent callers never wait for
+   one another. Reject recursive use on a live kernel stack only. */
 static void api_leave(lmx_ctx *c)
 {
+    (void)c;
     ak_set(NULL);
-#if defined(_WIN32) && defined(__x86_64__)
-    TlsFree(lm_tls_key);
-#else
-    pthread_key_delete(lm_tls_key);
-#endif
-    lm_tls_key = c->previous;
-    li_unlock();
 }
 
 static int api_enter(lmx_ctx *c, const char *op)
 {
     if (!c) return LMX_ARGUMENT;
     api_reset(c, op);
-    if (!li_try_lock()) return api_error_code(c, LMX_BUSY);
-    c->previous = lm_tls_key;
-    if (ak_tls()) {
-        lm_tls_key = c->previous;
-        li_unlock();
-        return api_error_code(c, LMX_MEMORY);
-    }
-    if (ak_set(&c->thread)) {
-        api_leave(c);
-        return api_error_code(c, LMX_MEMORY);
-    }
+    if (!li_tls_ready) return api_error_code(c, LMX_MEMORY);
+    if (ak_get()) return api_error_code(c, LMX_BUSY);
+    if (ak_set(&c->thread)) return api_error_code(c, LMX_MEMORY);
     return 0;
+}
+
+static int api_turn(lmx_ctx *c, const void *source, size_t length, int closing)
+{
+    struct li_session *port = &c->port;
+    char *args[] = {"lmx-embedded", NULL};
+    int rc;
+    if (ak_set(port->state)) return -1;
+    port->source = source;
+    port->length = length;
+    port->closing = closing;
+    li_port = port;
+    rc = port->settling ? ak_finish(port->root, 0) : li_generated_main(1, args);
+    li_port = NULL;
+    port->source = NULL;
+    port->length = 0;
+    if (!port->root && ak_get()) ak_free_tls();
+    port->state = ak_get();
+    if (ak_set(&c->thread)) return -1;
+    return rc;
 }
 
 static int api_check(lmx_ctx *c, const lmx_val *v)
@@ -257,8 +259,10 @@ int LMX_CALL lmx_close(lmx_ctx *c)
     if (!c) return LMX_ARGUMENT;
     if (api_enter(c, "lmx_close")) return c->err.code;
     if (c->live) api_fail(c, LMX_BUSY, "Release outstanding values first");
+    else if (c->port.root && api_turn(c, NULL, 0, 1) != 0)
+        api_fail(c, LMX_BUSY, "Cannot close message session");
     api_leave(c);
-    if (c->live) return c->err.code;
+    if (c->err.code) return c->err.code;
     free(c);
     return LMX_OK;
 }
@@ -332,6 +336,35 @@ lmx_val *LMX_CALL lmx_read(lmx_ctx *c, const void *p, size_t n)
         d->root = api_parse(c, d, p, n);
         if (d->root) v = api_handle(c, d, (api_item){.kind = LMX_STRUCT, .group = d->root});
         api_drop(d);
+    }
+    api_leave(c);
+    return v;
+}
+
+/* All results, including a refusal, are ordinary independent LMX
+   documents. The request arena and transport buffer never escape. */
+lmx_val *LMX_CALL lmx_message(lmx_ctx *c, const void *p, size_t n)
+{
+    api_doc *d;
+    lmx_val *v = NULL;
+    if (api_enter(c, "lmx_message")) return NULL;
+    if (c->port.settling) api_error_code(c, LMX_BUSY);
+    else if (n > API_BYTES) api_error_code(c, LMX_LIMIT);
+    else if (!p && n) api_error_code(c, LMX_ARGUMENT);
+    else if (!n || memchr(p, 0, n) || !api_utf8(p, n))
+        api_fail(c, LMX_PARSE, "Expected one UTF-8 message");
+    else {
+        int rc = api_turn(c, p, n, 0);
+        char *reply = c->port.reply;
+        c->port.reply = NULL;
+        if (rc == 0) api_fail(c, LMX_PARSE, "Invalid message or invocation");
+        else if (rc != 1 || !reply) api_fail(c, LMX_UNKNOWN_OUTCOME, "No reply from the LMX application");
+        else if ((d = api_document(c, 1)) != NULL) {
+            d->root = api_parse(c, d, reply, strlen(reply));
+            if (d->root) v = api_handle(c, d, (api_item){.kind = LMX_STRUCT, .group = d->root});
+            api_drop(d);
+        }
+        free(reply);
     }
     api_leave(c);
     return v;

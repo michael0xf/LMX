@@ -1,13 +1,61 @@
 # Embedded LMX
 
 Keep the shared library, the three headers and the licenses together. The same
-library supplies the 31 functions in `lmx.h` (ABI 1) and the two loader
+library supplies the 32 functions in `lmx.h` (ABI 1) and the two loader
 functions in `lmx_loader.h`. The complete list is in `exports.txt`.
 
 Run `./check` in the unpacked directory to read a counter and verify the
 built-in signed list. This check needs no compiler, Python, network access
 or user profile. Run `./check about` to print the MIT license, author,
 email address and website. On Windows use `check.exe`.
+
+## Sending a message
+
+Use `lmx_message(context, bytes, length)` from C or `context.message(source)`
+from Python. Both take the same UTF-8 request as the LMX text endpoint
+of the Model Context Protocol (MCP) adapter. Build `message.c` as shown
+below for `example.c`. It prints the list of actions.
+
+```python
+import lmx
+
+request = """message:
+    id: "list-1"
+    expression:
+        invoke:
+            method: "tools/list"
+"""
+with lmx.Context() as c, c.message(request) as reply:
+    print(reply.dumps())
+```
+
+Each context starts its own application graph on the first message.
+The caller runs the root actor. Its graph and mailbox survive between
+calls. Each call gives it a turn to accept pending mail and dispatch the
+request. Use a context sequentially. The next call can run on another
+thread. Independent contexts can run in parallel. The application can
+start children, which can in turn create their own actors. No HTTP server, external database, network or worker
+pool is required. The SQLite catalogue is embedded and read-only.
+
+Use `tools/call` with `params.name` and optional `params.arguments`.
+This sample application publishes `catalogue` (optional text `query`),
+`about`, `spawn` and `post`. Each `spawn` creates a counter and returns
+its index. In `post`, pass `value` and optionally `actor`. The default
+counter 0 starts on demand. Zero reads its total. State survives
+until the context closes. The LMX application chooses the actions.
+
+A reply is an independent document. Match its `message.correlation`
+with the original `id`. Read the JSON text in `message.expression.result.json`
+or `message.expression.failure.json`. Invalid envelopes return NULL.
+Do not automatically retry a call when its outcome is unknown.
+
+## Several actors in C
+
+Call `lmx_open(LMX_ABI_1)` once for each independent actor. Build
+`actors.c` like `example.c` and run `./actors 3` to create three. One
+thread adds seven to each counter and reads the results in reverse
+order. Each actor keeps its own state. Release each reply and close
+each context with `lmx_close`.
 
 ## A C host
 
@@ -25,7 +73,7 @@ Run `./example` or `example.exe`. Windows also includes `lmx.def` for tools
 that generate their own import libraries. Use the same architecture as
 the library and check `lmx_abi()` before calling `lmx_open(LMX_ABI_1)`.
 Release each value once, including results of lookups, before closing
-its context. Serialize calls within a process.
+its context. Use one caller at a time per context. Independent contexts can run in parallel.
 
 Build and run `table.c` the same way as `example.c`. The reader creates
 the table in the kernel. The example reads the columns and rows directly
@@ -54,7 +102,7 @@ with lmx.Context() as ctx, ctx.read(b"count: 0\n") as doc:
     print(doc.dump_bytes().decode("utf-8"), end="")
 ```
 
-## Optional native methods
+## Explicit native modules (ABI 1 compatibility)
 
 The header `lmx_module.h` describes the initial fixed integer profile.
 To load a trusted local library into the calling process, pass its
@@ -63,8 +111,10 @@ absolute path as `lmx_text` to `module.attach` and set the boolean option
 `lmx_release`. Call `module.detach` on the owner once all its methods
 have been released. A live method gives `LMX_BUSY`. Unavailable
 operations give `LMX_UNAVAILABLE`.
-The repository contains a [generator and a local example](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/bindings).
-The generator and third-party modules are separate from this SDK.
+
+For a working example of exposing adapter methods through messages, see
+[the LMX application](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/api/examples/bindings).
+It uses the same message API and builds separately from the supplied application.
 
 ## Module loader
 

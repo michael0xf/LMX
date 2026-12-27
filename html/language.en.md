@@ -104,9 +104,9 @@ Use `nographics` to build a terminal-only version of LMX. It can run on a server
 
 ## Download the compact LMX kernel
 
-**Preview 226-abi1-preview1.** The archive contains one 8.91 MB library, headers, C examples and a Python package. The [embedded library API](c-api.en.md) lets you read and edit documents, work with LMX tables and attach modules.
+**Preview 227-abi1-preview2.** The archive contains one 9.93 MB library, headers, C examples and a Python package. Use the [embedded library API](c-api.en.md) to send messages to LMX actors, receive replies and work directly with documents and tables.
 
-[LMX-Embedded with ABI 1 · Linux x86-64 · 2.43 MB](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip) · ZIP · [Signature and checksum](verify-downloads.en.md#abi1)
+[LMX-Embedded with ABI 1 · Linux x86-64 · 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · ZIP · [Signature and checksum](verify-downloads.en.md#abi1)
 
 ### Loader from release 226-r2
 

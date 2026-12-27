@@ -11,11 +11,11 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-2
 Look for `Signature Verified Successfully`. If verification fails, do not run the program. Sizes refer to the ZIP files, using 1 MB = 1,000,000 bytes.
 
 <a id="abi1"></a>
-## Embedded library 226-abi1-preview1
+## Embedded library 227-abi1-preview2
 
-[LMX-Embedded with ABI 1 · Linux x86-64 · 2.43 MB](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip) · [.sig](downloads/226-abi1-preview1/LMX-Embedded-226-abi1-preview1-linux-x86_64.zip.sig) · [Public key](downloads/226-abi1-preview1/LMX-Ed25519.pem)
+[LMX-Embedded with ABI 1 · Linux x86-64 · 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · [.sig](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip.sig) · [Public key](downloads/227-abi1-preview2/LMX-Ed25519.pem)
 
-[SHA-256](downloads/226-abi1-preview1/SHA256SUMS) · [Checksum file signature](downloads/226-abi1-preview1/SHA256SUMS.sig)
+[SHA-256](downloads/227-abi1-preview2/SHA256SUMS) · [Checksum file signature](downloads/227-abi1-preview2/SHA256SUMS.sig)
 
 ## LMX 226-r2
 

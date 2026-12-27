@@ -47,6 +47,10 @@ LMX_API const char *LMX_CALL lmx_error(lmx_ctx *c);
 LMX_API lmx_val *LMX_CALL lmx_diagnostic(lmx_ctx *c);
 LMX_API void LMX_CALL lmx_release(lmx_val *v);
 
+/* One actor turn on the calling thread. Use a context sequentially.
+ * The reply is an owned document. Release it with lmx_release. */
+LMX_API lmx_val *LMX_CALL lmx_message(lmx_ctx *c, const void *p, size_t n);
+
 /* Read LMX data without running it. Write returns owned UTF-8 bytes. */
 LMX_API lmx_val *LMX_CALL lmx_read(lmx_ctx *c, const void *p, size_t n);
 LMX_API lmx_val *LMX_CALL lmx_write(lmx_val *v);

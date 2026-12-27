@@ -1,0 +1,72 @@
+include: "<stdio.h>"
+
+# The posted model is copied to each child. Only a number crosses back.
+Station:
+    import: http.*
+    site:
+        raw :@
+        return: int
+        handle:
+            req :@Request http.request\read(raw)
+            if: http.route\post(req "/finish")
+                http.control\drain(req)
+            return: http.reply\text(req 200 (cast: (@char) req\userData))
+    listener:
+        model :lmx
+        number :int
+        return: int
+        run:
+            req :@Request (cast: (@Request) model)
+            req\updateTimeout := 0.005
+            label :@char "one"
+            if: number = 2
+                label := "two"
+            port :int http.binding\listen(req "127.0.0.1" 0 @(Station\site\handle) label)
+            c.printf("%d %d\n" number port)
+            c.fflush(c.stdout)
+            if: port = 0
+                return: -1
+            until :uint64_t sys.platform\uint64_t\read() + 15000U
+            while: http.owner\poll(req) != 0
+                if: sys.platform\uint64_t\read() >= until
+                    http.owner\close(req)
+                    return: -2
+            status :int http.owner\close(req)
+            c.printf("closed %d\n" number)
+            c.fflush(c.stdout)
+            return: status
+
+Test:
+    import: @layout
+    ended :int 0
+    passed :int 0
+    reply:
+        value :int
+        took:
+            Test\ended += 1
+            Test\passed += value
+    start:
+        return: int
+        run:
+            # Reach the graph-free native listener in the child.
+            if: @(Station\listener\run) = 0
+                return: 5
+            left :@ sys.thread(@Station)
+            right :@ sys.thread(@Station)
+            if: left = 0 || right = 0
+                return: 1
+            me :@KernelLmx Thread\ref_lmx\current()
+            until :uint64_t sys.platform\uint64_t\read() + 18000U
+            post:
+                ask:
+                    left\listener\run(@(http\Request) 1)
+                    right\listener\run(@(http\Request) 2)
+                answer:
+                    Test\reply\took
+            Exchange\item_end\turned(me 1)
+            while: Test\ended < 2 && sys.platform\uint64_t\read() < until
+                if: Exchange\item_end\turned(me 0) = 0
+                    Platform\ms\milliseconds(1U)
+            if: Test\ended != 2 || Test\passed != 2
+                return: 2
+            return: 0

@@ -136,6 +136,13 @@ test("both C API guides show native LMX tables before optional modules", () => {
     const page = render("c-api", lang);
     const anchor = name => page.indexOf(`id="md-${name}"`);
     const start = anchor("tables"), end = anchor("mix"), optional = anchor("optional");
+    assert.ok(anchor("messages") >= 0 && anchor("messages") < anchor("direct"), lang);
+    assert.ok(anchor("direct") < anchor("fields") && anchor("fields") < start, lang);
+    const intro = page.slice(0, anchor("direct"));
+    for (const word of ["lmx_message", "tools/list", "tools/call", "actors.c"]) {
+      assert.ok(intro.includes(word), lang + " " + word);
+    }
+    assert.ok(page.slice(optional).includes("AgentAccess"), lang);
     assert.ok(start >= 0 && start < end && end < optional, lang);
     const tables = page.slice(start, end);
     for (const fragment of ["columns:", "rows:", "lmx_at", "table.open", "table.sum", "lmx_write"]) {
@@ -157,7 +164,7 @@ test("each C API function has a link, a target and its header signature in both 
   const render = documentRenderer();
   const header = readFileSync(new URL("../../html/c-api/lmx.h", import.meta.url), "utf8");
   const entries = Array.from(header.matchAll(/^LMX_API ([^;]+?LMX_CALL (lmx_\w+)\([^;]*\));/gm));
-  assert.equal(entries.length, 31);
+  assert.equal(entries.length, 32);
   for (const lang of ["ru", "en"]) {
     const page = render("c-api", lang);
     const reference = page.slice(page.indexOf('id="md-abi"'));

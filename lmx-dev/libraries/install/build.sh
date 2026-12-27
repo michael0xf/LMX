@@ -31,7 +31,9 @@ else
     cc=${CC:-$cc}
 fi
 mkdir -p "$out/src/modules" "$out/product"
-for pkg in crypto install; do
+pkgs="crypto install"
+if [ "$mode" = sdk ]; then pkgs="door mcp db crypto install"; fi
+for pkg in $pkgs; do
     mkdir "$out/src/$pkg"
     cp "$lib/$pkg/"*.lm2 "$out/src/$pkg/"
 done
@@ -50,7 +52,7 @@ if [ "$mode" = loader ] || [ "$mode" = sdk ]; then
     cat "$here/compact/start.lm2" >>"$out/src/install/install.lm2"
     if [ "$mode" = sdk ]; then
         cat "$here/compact/sdk.lm2" "$lib/api/table.lm2" >>"$out/src/install/install.lm2"
-        printf '%s\n' 'install.hostRequest\serve()' > "$out/program.lm2"
+        sh "$lib/api/stage.sh" "$out"
     else
         printf '%s\n' 'install.standalone\run()' > "$out/program.lm2"
     fi
@@ -60,7 +62,12 @@ elif [ "$mode" = test-host ]; then
 else
     printf '%s\n' 'install.entry\run()' > "$out/program.lm2"
 fi
-"$tool" "$out/recipe.lm2" "$out/src" "$out/program.lm2" "$out/product"
+if [ "$mode" = sdk ]; then
+    "$tool" "$out/src/recipe.lm2" "$out/src" "$out/src/program.lm2" "$out/product"
+    LMX_SDK_TOOL="$tool" sh "$lib/api/catalogue/embed.sh" "$out/product/lmx.rows" "$out/lmx_mcp_catalogue.h"
+else
+    "$tool" "$out/recipe.lm2" "$out/src" "$out/program.lm2" "$out/product"
+fi
 . tools/lmx_dev/target_row.sh
 . tools/lmx_dev/packages.sh
 LMX_LIBRARIES=$PWD/third_party/lmx_c99_compact/vendor
@@ -72,7 +79,14 @@ if [ "$target" != "$host" ]; then
 fi
 lmx_target "$row" "${ATOMIC:-}"
 : >"$out/rows"
-for pkg in crypto install; do packages_write "$lib/$pkg" "$pkg" "$out/rows" || exit 2; done
+for pkg in $pkgs; do packages_write "$lib/$pkg" "$pkg" "$out/rows" || exit 2; done
+if [ "$mode" = sdk ]; then
+    # cJSON keeps the last parse error even on successful calls. Isolate
+    # this scratch location for simultaneous callers without editing vendor files.
+    awk '/^static error global_error =/ { sub(/^static /,"static __thread "); n++ }
+         { print } END { if (n != 1) exit 2 }' "$LMX_LIBRARIES/cjson/cJSON.c" >"$out/cJSON.c"
+    printf 'include\t%s\nsource\t%s\n' "$LMX_LIBRARIES/cjson" "$out/cJSON.c" >>"$out/rows"
+fi
 packages_apply "$out/rows"
 vf=
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
@@ -90,6 +104,7 @@ if [ "$mode" = loader ] || [ "$mode" = sdk ]; then
 fi
 if [ "$mode" = sdk ]; then
     sh "$lib/api/kernel.sh" "$out/product/lmx.c" "$out/lmx_kernel_api.h"
+    sh "$lib/api/session.sh" "$out/embedded.c"
     unit=$here/compact/host.c
     . "$here/compact/sdk.sh"
 fi

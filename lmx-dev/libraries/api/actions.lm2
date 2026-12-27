@@ -1,0 +1,109 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# An example of a stateful, independently addressed child. Only the
+# integer argument and result travel between the two graphs.
+EmbeddedCounter:
+    total :int 0
+    action:
+        x :int
+        return: int
+        apply:
+            if: x < 0 || x > 2147483647 - EmbeddedCounter\total
+                return: -1
+            EmbeddedCounter\total += x
+            return: EmbeddedCounter\total
+
+AppActions:
+    import: @layout
+    ticket :int 0
+    done :int 0
+    value :int 0
+    table:
+        fill:
+            McpActions.add\tool("spawn" "AppActions.spawn.start" "Start a child counter and return its index" "" 1)
+            McpActions.add\tool("post" "AppActions.mail.send" "Add to the selected counter (default 0). Zero reads it." "value:i actor:i?" 1)
+            McpActions.add\tool("about" "AppActions.info.read" "Read the license and built-in SQLite version" "" 0)
+    info:
+        return: @c.cJSON
+        read:
+            out :@c.cJSON c.cJSON_CreateObject()
+            if: out = 0 || c.cJSON_AddStringToObject(out "about" c.lmx_about) = 0 || c.cJSON_AddStringToObject(out "sqlite" c.sqlite3_libversion()) = 0
+                c.cJSON_Delete(out)
+                return: 0
+            return: out
+    # The kernel already owns the dynamic list of children. No second
+    # registry and no actor addresses in the caller's document.
+    spawn:
+        return: @c.cJSON
+        start:
+            me :@KernelLmx Thread\ref_lmx\current()
+            index :size_t Thread\item_to_size_t\count(me)
+            out :@c.cJSON c.cJSON_CreateObject()
+            if: out = 0 || c.cJSON_AddNumberToObject(out "actor" index) = 0
+                c.cJSON_Delete(out)
+                return: 0
+            if: sys.thread(@EmbeddedCounter) = 0
+                c.cJSON_Delete(out)
+                return: AgentTools.issue\refuse("Cannot start child")
+            return: out
+    receive:
+        answer :int
+        expected :int
+        take:
+            if: expected = AppActions\ticket
+                AppActions\value := answer
+                AppActions\done := expected
+    mail:
+        x :int
+        index :int
+        return: @c.cJSON
+        send:
+            if: x < 0 || AppActions\ticket = 2147483647
+                return: AgentTools.issue\refuse("Counter out of range")
+            me :@KernelLmx Thread\ref_lmx\current()
+            if: index = 0 && Thread\item_to_size_t\count(me) = 0U
+                if: sys.thread(@EmbeddedCounter) = 0
+                    return: AgentTools.issue\refuse("Cannot start child")
+            child :@ Thread\item_index\at(me (cast: (size_t) index))
+            if: child = 0
+                return: AgentTools.issue\refuse("Unknown child")
+            AppActions\ticket += 1
+            expected :int AppActions\ticket
+            post:
+                ask:
+                    child\action\apply(x)
+                answer:
+                    AppActions\receive\take(expected)
+            Exchange\item_end\turned(me 1)
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            until :uint64_t sys.platform\uint64_t\read() + 5000U
+            while: AppActions\done != expected && arena\waits != 0 && sys.platform\uint64_t\read() < until
+                if: Exchange\item_end\turned(me 0) = 0
+                    Platform\ms\milliseconds(1U)
+            if: AppActions\done != expected
+                return: AgentTools.issue\refuse("Child did not answer")
+            if: AppActions\value < 0
+                return: AgentTools.issue\refuse("Counter out of range")
+            out :@c.cJSON c.cJSON_CreateObject()
+            if: out = 0 || c.cJSON_AddNumberToObject(out "result" AppActions\value) = 0
+                c.cJSON_Delete(out)
+                return: 0
+            return: out
+    action:
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            if: c.strcmp(name "about") = 0
+                return: AppActions.info\read()
+            if: c.strcmp(name "spawn") = 0
+                return: AppActions.spawn\start()
+            if: c.strcmp(name "post") = 0
+                item :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "value")
+                actor :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(args "actor")
+                index :int 0
+                if: actor != 0
+                    index := actor\valueint
+                return: AppActions.mail\send(item\valueint index)
+            return: AgentTools.issue\refuse("Tool not available")

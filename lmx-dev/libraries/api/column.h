@@ -1,5 +1,5 @@
-/* A temporary ABI view for the row operations in table.lm2. The host
-   lock is held for its entire lifetime, including all cell accesses. */
+/* A temporary ABI view for the row operations in table.lm2. The caller
+   lends it only to the current synchronous turn on this OS thread. */
 #include <stddef.h>
 #include <limits.h>
 #include <math.h>
@@ -12,7 +12,7 @@ typedef struct {
     double sum;
 } li_column;
 
-static li_column *li_active;
+static __thread li_column *li_active;
 static void *li_job(void) { return li_active; }
 static size_t li_count(li_column *q) { return q->count; }
 static size_t li_width(li_column *q) { return q->width; }

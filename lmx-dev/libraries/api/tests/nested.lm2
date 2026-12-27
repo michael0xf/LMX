@@ -1,0 +1,27 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# Use the kernel test's MadeWorker and MadeSeen. The first call returns
+# before the answer. A subsequent host turn reads the mail from the child.
+AppActions:
+    import: @layout
+    table:
+        fill:
+            McpActions.add\tool("start" "AppActions.action.run" "Ask a child to start two grandchildren" "" 1)
+            McpActions.add\tool("sum" "AppActions.action.run" "Read the answer so far" "" 0)
+    action:
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            if: c.strcmp(name "start") = 0
+                worker :@KernelLmx sys.thread(@MadeWorker)
+                if: worker = 0
+                    return: AgentTools.issue\refuse("Cannot start a worker")
+                MadeSeen.sum := 0
+                post:
+                    ask:
+                        worker\begin\now(Thread\ref_lmx\current())
+            out :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddNumberToObject(out "sum" MadeSeen.sum)
+            return: out

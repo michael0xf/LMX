@@ -1,10 +1,10 @@
 include: "<stdlib.h>"
 include: "<string.h>"
 include: "<strings.h>"
-include: "<dyad.h>"
+include: "<lmx_http_loop.h>"
 include: "<llhttp.h>"
 
-# One dyad loop, one synchronous handler, one request per connection.
+# Each owner has a Dyad loop, a synchronous handler and a request slot.
 # llhttp owns framing. A connection owns its parser and the bytes after it.
 # The application borrows the request ONLY until its handler returns.
 http:
@@ -37,6 +37,9 @@ http:
         stopping :int 0
         listener :@ 0
         userData :@ 0
+        sockets :@ 0
+        updateTimeout :double 1.0
+        tickInterval :double 1.0
     ---
     server:
         port :int
@@ -51,9 +54,18 @@ http:
         data :@
         return: int
         listen:
-            if: address = 0 || address[0] = 0
+            return: http.binding\listen(@(http\Request) address port serve data)
+    # An explicit Request belongs to one actor. Keep it alive until close.
+    binding:
+        req :@Request
+        address :@char
+        port :int
+        serve :@Handler
+        data :@
+        return: int
+        listen:
+            if: req = 0 || address = 0 || address[0] = 0
                 return: 0
-            req :@Request @(http\Request)
             if: req\settings != 0 || port < 0 || port > 65535 || serve = 0
                 return: 0
             cfg :@c.llhttp_settings_t (cast: (@c.llhttp_settings_t) c.calloc(1U sizeof(c.llhttp_settings_t)))
@@ -62,12 +74,16 @@ http:
             c.llhttp_settings_init(cfg)
             cfg\on_headers_complete := @(http\frame\head)
             cfg\on_message_complete := @(http\frame\complete)
-            c.dyad_init()
-            stream :@c.dyad_Stream c.dyad_newStream()
-            if: stream = 0 || c.dyad_listenEx(stream address port 32) != 0
-                c.dyad_shutdown()
+            sockets :@ c.lmx_http_open()
+            if: sockets = 0
                 c.free(cfg)
                 return: 0
+            stream :@c.dyad_Stream c.lmx_http_stream(sockets)
+            if: stream = 0 || c.dyad_listenEx(stream address port 32) != 0
+                c.lmx_http_close(sockets)
+                c.free(cfg)
+                return: 0
+            req\sockets := sockets
             req\userData := data
             req\stopping := 0
             req\listener := (cast: (@) stream)
@@ -84,27 +100,45 @@ http:
         return: int
         listen:
             return: http.endpoint\listen("127.0.0.1" port serve data)
+    timer:
+        seconds :double
+        timeout:
+            if: seconds >= 0.0 && seconds <= 2147483647.0
+                http\Request\updateTimeout := seconds
+        tick:
+            if: seconds > 0.0 && seconds <= 2147483647.0
+                http\Request\tickInterval := seconds
     loop:
         return: int
         poll:
-            if: http\Request\settings = 0 || http\Request\busy != 0
-                return: 0
-            c.dyad_update()
-            if: http\Request\stopping && http\Request\listener != 0
-                c.dyad_close((cast: (@c.dyad_Stream) http\Request\listener))
-                http\Request\listener := 0
-            return: c.dyad_getStreamCount()
+            return: http.owner\poll(@(http\Request))
         close:
-            if: http\Request\settings = 0 || http\Request\busy != 0
+            return: http.owner\close(@(http\Request))
+    owner:
+        req :@Request
+        return: int
+        poll:
+            if: req = 0 || req\settings = 0 || req\busy != 0
                 return: 0
-            c.dyad_shutdown()
-            c.free(http\Request\settings)
-            http\Request\settings := 0
-            http\Request\handler := 0
-            http\Request\listener := 0
-            http\Request\userData := 0
-            http\Request\session := 0
-            http\Request\maximum := 65536
+            c.lmx_http_poll(req\sockets req\updateTimeout req\tickInterval)
+            if: req\stopping && req\listener != 0
+                c.dyad_close((cast: (@c.dyad_Stream) req\listener))
+                req\listener := 0
+            return: c.lmx_http_count(req\sockets)
+        close:
+            if: req = 0 || req\settings = 0 || req\busy != 0
+                return: 0
+            c.lmx_http_close(req\sockets)
+            c.free(req\settings)
+            req\sockets := 0
+            req\settings := 0
+            req\handler := 0
+            req\listener := 0
+            req\userData := 0
+            req\session := 0
+            req\maximum := 65536
+            req\updateTimeout := 1.0
+            req\tickInterval := 1.0
             return: 1
     request:
         raw :@

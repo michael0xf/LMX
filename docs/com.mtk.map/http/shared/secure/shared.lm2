@@ -37,7 +37,7 @@ MixShared:
             bound :int http.endpoint\listen(ip port @(MixShared.calls\handle) 0)
             if: bound <= 0
                 return: 4
-            c.dyad_setUpdateTimeout(0.02)
+            http.timer\timeout(0.02)
             c.printf("%d\n" bound)
             c.fflush(c.stdout)
             me :@KernelLmx Thread\ref_lmx\current()

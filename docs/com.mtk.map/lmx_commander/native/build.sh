@@ -126,6 +126,7 @@ for pkg in db crypto install; do
     packages_write "$lib/$pkg" "$pkg" "$dir/rows" || exit 2
 done
 LMX_CSOURCES=
+sh "$app/prepare.sh" "$LMX_LIBRARIES" "$dir/prepared/dyad" "$dir/rows" || exit 2
 packages_apply "$dir/rows" "$dir/product/lmx.c" || exit 2
 # Keep vendor warnings separate from the generated product's strict flags.
 vf=

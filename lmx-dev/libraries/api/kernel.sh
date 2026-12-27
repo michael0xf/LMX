@@ -42,6 +42,12 @@ integer Types_arena_record_to_int_integer
 exact Numbers_arena_record_to_int_exact
 numeric Types_arena_record_to_ref_lmx_numeric
 family Types_item_to_ref_lmx_numeric
+env Platform_env_fill_fill
+finish Stub_finish_run
 tls Platform_tls_key_make
+get Platform_tls_slot_to_ref_read
+free_tls Platform_tls_release_run
+landing Stub_landing_set
+current_graph Thread_item_to_ref_lmx_graph
 set Platform_tls_ref_to_int_write
 METHODS

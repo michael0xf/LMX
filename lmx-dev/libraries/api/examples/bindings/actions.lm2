@@ -1,0 +1,30 @@
+# One application, with an explicit choice of which methods to publish.
+# The MCP generator resolves these paths against the LMX adapter DATA.
+AgentAccess:
+    methods:
+        "SQLite.info.libversion_number"
+        "SQLite.info.keyword_count"
+
+AppActions:
+    table:
+        fill:
+            manifest :@c.cJSON MessageValues.raw\object(AgentPublished.description\read())
+            methods :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(manifest "methods")
+            if: c.cJSON_IsArray(methods)
+                row :@c.cJSON methods\child
+                while: row != 0
+                    name :@char AgentTools.field\text(row "name")
+                    if: c.cJSON_GetArraySize(c.cJSON_GetObjectItemCaseSensitive(row "inputs")) != 0
+                        McpActions.bad := 1
+                        break
+                    McpActions.add\tool(name name "Read a property of the built-in SQLite library" "" 0)
+                    row := row\next
+            else:
+                McpActions.bad := 1
+            c.cJSON_Delete(manifest)
+    action:
+        name :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            return: AgentPublished.invoke\run(name args)

@@ -193,7 +193,7 @@ TreeChannel:
             MixLink\State\handler := (cast: (@) @(TreeChannel.inbound\run))
             exchange.MixExchange\Channel\handler := (cast: (@) @(TreeChannel.site\handle))
             directory.MixDirectory\Service\secured := 1
-            c.dyad_setTickInterval(0.02)
+            http.timer\tick(0.02)
             http.Request\maximum := 139264
             return: 1
 

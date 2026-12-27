@@ -128,7 +128,7 @@ AgentServer:
                 return: -port
             c.printf("http://127.0.0.1:%d/mcp\n" port)
             c.fflush(c.stdout)
-            c.dyad_setUpdateTimeout(0.01)
+            http.timer\timeout(0.01)
             return: 0
         poll:
             if: AgentKeys.opened = 0
@@ -170,5 +170,5 @@ AgentServer:
                 AgentServer.start\clear()
                 return: -6
             AgentKeys.opened := 1
-            c.dyad_setUpdateTimeout(0.0)
+            http.timer\timeout(0.0)
             return: port

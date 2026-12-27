@@ -29,7 +29,7 @@ case $(uname -s) in
         set -- liblmx.dll.a ;;
     *) exit 2 ;;
 esac
-for file in lmx.h example.c example.py; do
+for file in lmx.h message.c actors.c example.c example.py; do
     cmp "$api/$file" "$sdk/$file"
     cp "$sdk/$file" .
 done
@@ -37,6 +37,12 @@ cp "$sdk/$dll" "$sdk/check$suffix" "$sdk/lmx_loader.h" "$sdk/check.c" "$sdk/expo
 mkdir lmx
 cp "$sdk/lmx/"*.py lmx/
 PATH='' "./check$suffix"
+"$cc" -std=c90 -pedantic-errors message.c "$@" -o "message$suffix"
+PATH='' "./message$suffix" >message.out
+grep -q '"name":"catalogue"' message.out
+"$cc" -std=c90 -pedantic-errors actors.c "$@" -o "actors$suffix"
+PATH='' "./actors$suffix" 3 >actors.out
+[ "$(grep -c '^actor [012]: 7' actors.out)" = 3 ]
 "$cc" -std=c90 -pedantic-errors example.c "$@" -o "c90$suffix"
 "$cc" -std=c17 -pedantic-errors example.c "$@" -o "c17$suffix"
 "$cxx" -std=c++98 -pedantic-errors -x c++ example.c -x none "$@" -o "cpp$suffix"
@@ -53,7 +59,7 @@ import sys
 
 lib = runpy.run_path('example.py')['load'](sys.argv[1])
 names = Path('exports.txt').read_text(encoding='ascii').splitlines()
-assert len(set(names)) == 33 and lib.lmx_abi() == 1
+assert len(set(names)) == 34 and lib.lmx_abi() == 1
 for name in names:
     getattr(lib, name)
 assert not lib.lmx_open(2)
@@ -78,4 +84,4 @@ with lmx.Context() as c, c.read(b'count: 0\n') as document:
     document['count'] += 1
     assert document.dump_bytes() == data
 PY
-echo 'PASS: ABI 1, 33 exports, C90/C17/C++, ctypes and the lmx package agree, count reads back as 1.'
+echo 'PASS: ABI 1, 34 exports, C90/C17/C++, ctypes and the lmx package agree, count reads back as 1.'

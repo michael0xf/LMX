@@ -1,0 +1,17 @@
+# M0d without the copy: the head is the graph value MNoKPair: read value: 3
+MNoK:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+    return: int
+    plus:
+        return: value + 1
+MNoKPair:
+    left :@ @MNoK
+    right :@ @MNoK
+Probe:
+    return: int
+    run:
+        return: MNoKPair\left\value
+end: Probe

@@ -1,0 +1,18 @@
+# item 5, a\left\inner\right\value with two bare fields (left, inner): 6
+Leaf:
+    value :int 6
+Hold:
+    right :@ @Leaf
+Mid:
+    inner :@ 0
+Top:
+    left :@ 0
+Probe:
+    return: int
+    run:
+        hold :@ (copy(@Hold))
+        mid :@ (copy(@Mid))
+        top :@ (copy(@Top))
+        mid\inner := hold
+        top\left := mid
+        return: top\left\inner\right\value

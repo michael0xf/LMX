@@ -1,0 +1,32 @@
+# item 8, typed field (control): 4, as today
+SharedValueC:
+    k :int 0
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+    return: int
+    plus:
+        return: value + k
+OtherC:
+    k :int 0
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+    return: int
+    plus:
+        return: value * 10 + k
+SharedPairC:
+    left :@ @SharedValueC
+    right :@ @SharedValueC
+SharedPairTC:
+    left :@SharedValueC @SharedValueC
+    right :@SharedValueC @SharedValueC
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPairTC))
+        return: copied\left\plus(1)
+end: Probe

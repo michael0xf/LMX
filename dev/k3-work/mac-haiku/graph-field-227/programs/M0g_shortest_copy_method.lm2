@@ -1,0 +1,14 @@
+# the shortest form of the refusal: one value, return: int and a method in the target, read through a copy: 3
+MNoK:
+    value :int 3
+    return: int
+    plus:
+        return: value + 1
+MNoKPair:
+    left :@ @MNoK
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@MNoKPair))
+        return: copied\left\value
+end: Probe

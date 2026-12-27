@@ -1,0 +1,5 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+empty_actual	7	refusal	tool: exit 4 | 	answer	7	no answer (words)	ok
+empty_control_space	1	refusal	tool: exit 4 | 	words	lm3: the run is not returned and known	no answer (words)	no answer (words)
+empty_datafield_join	1	refusal	tool: exit 4 | 	words	lm3: the run is not returned and known	no answer (words)	no answer (words)
+empty_default_input	1	refusal	tool: exit 4 | 	words	lm3: the run is not returned and known	no answer (words)	no answer (words)

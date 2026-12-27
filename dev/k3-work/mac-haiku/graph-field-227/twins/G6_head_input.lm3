@@ -1,0 +1,24 @@
+# item 6, head: the input p :@SharedPair of another method, given the graph value: 3
+SharedValue:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+Other:
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Head:
+    p :@SharedPair
+    return: int
+    take:
+        return: p\left\value
+Probe:
+    return: int
+    run:
+        return: Head\take(@SharedPair)

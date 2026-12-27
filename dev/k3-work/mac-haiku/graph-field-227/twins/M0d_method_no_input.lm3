@@ -1,0 +1,17 @@
+# a method in the target that uses no input: read value: 3
+MNoK:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+    return: int
+    plus:
+        return: value + 1
+MNoKPair:
+    left :@ @MNoK
+    right :@ @MNoK
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@MNoKPair))
+        return: copied\left\value

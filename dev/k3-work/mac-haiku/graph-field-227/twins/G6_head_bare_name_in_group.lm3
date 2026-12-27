@@ -1,0 +1,25 @@
+# item 6, head: the bare name h inside the group Holder, set from outside: 3
+SharedValue:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+Other:
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Holder:
+    h :@SharedPair
+    return: int
+    get:
+        return: h\left\value
+Probe:
+    return: int
+    run:
+        Holder\h := @SharedPair
+        return: Holder\get()

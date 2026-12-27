@@ -1,0 +1,12 @@
+# place T (o :@Rec); element write o\arr[1] := 9; the elements read back 1, 9, 3: 1 * 100 + 9 * 10 + 3 = 193
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@Rec
+        o := @Rec
+        o\arr[1] := 9
+        return: (cast: (int) o\arr[0]) * 100 + (cast: (int) o\arr[1]) * 10 + (cast: (int) o\arr[2])

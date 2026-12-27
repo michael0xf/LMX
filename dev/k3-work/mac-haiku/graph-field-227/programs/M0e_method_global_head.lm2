@@ -1,0 +1,17 @@
+# M0a without the copy: the head is the graph value MPair (the GmPair\left\value form): read value: 3
+MFirst:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+    return: int
+    more:
+        return: value
+MPair:
+    left :@ @MFirst
+    right :@ @MFirst
+Probe:
+    return: int
+    run:
+        return: MPair\left\value
+end: Probe

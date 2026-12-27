@@ -1,0 +1,17 @@
+# place I (the input p of take, given @Rec); a whole array into the field: o\arr := src copies the elements; 4 * 10 + 6 = 46
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Get:
+    p :@
+    return: int
+    take:
+        src :[]int [4 5 6]
+        p\arr := src
+        return: (cast: (int) p\arr[0]) * 10 + (cast: (int) p\arr[2])
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)
+end: Probe

@@ -1,0 +1,10 @@
+# "" given as the actual of the input separator; 7 + length("") = 7
+Take:
+    separator :[]char
+    return: int
+    join:
+        return: 7 + length(separator)
+Probe:
+    return: int
+    run:
+        return: Take\join("")

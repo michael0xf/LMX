@@ -1,0 +1,17 @@
+# a method in the target, no input (the GmFirst form): read value: 3
+MFirst:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+    return: int
+    more:
+        return: value
+MPair:
+    left :@ @MFirst
+    right :@ @MFirst
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@MPair))
+        return: copied\left\value

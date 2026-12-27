@@ -1,0 +1,16 @@
+# an input k in the target, no method: read value: 3
+MIn:
+    k :int 0
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+MInPair:
+    left :@ @MIn
+    right :@ @MIn
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@MInPair))
+        return: copied\left\value
+end: Probe

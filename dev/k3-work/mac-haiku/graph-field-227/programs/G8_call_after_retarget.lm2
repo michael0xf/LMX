@@ -1,0 +1,36 @@
+# item 8, the field holds OtherC, which has a method of the same name: OtherC.plus(1) = 5 * 10 + 1 = 51
+SharedValueC:
+    k :int 0
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+    return: int
+    plus:
+        return: value + k
+OtherC:
+    k :int 0
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+    return: int
+    plus:
+        return: value * 10 + k
+SharedPairC:
+    left :@ @SharedValueC
+    right :@ @SharedValueC
+RetargetC:
+    p :@SharedPairC
+    return: int
+    take:
+        p\left := @OtherC
+        return: 0
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPairC))
+        RetargetC\take(copied)
+        return: copied\left\plus(1)
+end: Probe

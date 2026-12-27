@@ -1,0 +1,22 @@
+# item 4, the field holds the address of an int: a stop in words
+SharedValue:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+Other:
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Probe:
+    return: int
+    run:
+        z :int 9
+        copied :@ (copy(@SharedPair))
+        copied\left := @z
+        return: copied\left\value

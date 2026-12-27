@@ -1,0 +1,15 @@
+# place I (the input p of take, given @Rec); one value fills every element: o\arr := 9, then 9 + 9 + 9 = 27
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Get:
+    p :@
+    return: int
+    take:
+        p\arr := 9
+        return: (cast: (int) p\arr[0]) + (cast: (int) p\arr[1]) + (cast: (int) p\arr[2])
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)

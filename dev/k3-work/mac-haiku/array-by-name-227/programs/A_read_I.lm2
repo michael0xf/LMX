@@ -1,0 +1,15 @@
+# place I (the input p of take, given @Rec); element read o\arr[1]: 2
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Get:
+    p :@
+    return: int
+    take:
+        return: (cast: (int) p\arr[1])
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)
+end: Probe

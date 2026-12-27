@@ -1,0 +1,12 @@
+# place T (o :@Rec); element read o\arr[1]: 2
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@Rec
+        o := @Rec
+        return: (cast: (int) o\arr[1])
+end: Probe

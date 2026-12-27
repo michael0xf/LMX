@@ -1,0 +1,19 @@
+# an input k in the target and a method that uses it (the form of G1 with methods): read value: 3
+MInM:
+    k :int 0
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+    return: int
+    plus:
+        return: value + k
+MInMPair:
+    left :@ @MInM
+    right :@ @MInM
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@MInMPair))
+        return: copied\left\value
+end: Probe

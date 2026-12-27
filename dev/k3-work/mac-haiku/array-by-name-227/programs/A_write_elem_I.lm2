@@ -1,0 +1,16 @@
+# place I (the input p of take, given @Rec); element write o\arr[1] := 9; the elements read back 1, 9, 3: 1 * 100 + 9 * 10 + 3 = 193
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Get:
+    p :@
+    return: int
+    take:
+        p\arr[1] := 9
+        return: (cast: (int) p\arr[0]) * 100 + (cast: (int) p\arr[1]) * 10 + (cast: (int) p\arr[2])
+Probe:
+    return: int
+    run:
+        return: Get\take(@Rec)
+end: Probe

@@ -1,0 +1,19 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+A_fill_I	27	refusal	tool: exit 4 | 	answer	27	no answer (words)	ok
+A_fill_T	27	refusal	tool: exit 4 | 	answer	27	no answer (words)	ok
+A_fill_Z	27	refusal	tool: exit 4 | 	answer	27	no answer (words)	ok
+A_length_I	3	refusal	tool: exit 4 | 	answer	3	no answer (words)	ok
+A_length_T	3	refusal	tool: exit 4 | 	answer	3	no answer (words)	ok
+A_length_Z	3	refusal	tool: exit 4 | 	answer	3	no answer (words)	ok
+A_read_I	2	refusal	tool: exit 4 | 	answer	2	no answer (words)	ok
+A_read_T	2	refusal	tool: exit 4 | 	answer	2	no answer (words)	ok
+A_read_Z	2	refusal	tool: exit 4 | 	answer	2	no answer (words)	ok
+A_whole_I	46	refusal	tool: exit 4 | 	answer	46	no answer (words)	ok
+A_whole_T	46	refusal	tool: exit 4 | 	answer	46	no answer (words)	ok
+A_whole_Z	46	refusal	tool: exit 4 | 	answer	46	no answer (words)	ok
+A_whole_src_I	46	refusal	tool: exit 4 | 	answer	46	no answer (words)	ok
+A_whole_src_T	46	refusal	tool: exit 4 | 	answer	46	no answer (words)	ok
+A_whole_src_Z	46	refusal	tool: exit 4 | 	answer	46	no answer (words)	ok
+A_write_elem_I	193	refusal	tool: exit 4 | 	answer	193	no answer (words)	ok
+A_write_elem_T	193	refusal	tool: exit 4 | 	answer	193	no answer (words)	ok
+A_write_elem_Z	193	refusal	tool: exit 4 | 	answer	193	no answer (words)	ok

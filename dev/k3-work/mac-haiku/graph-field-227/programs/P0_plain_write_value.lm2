@@ -1,0 +1,22 @@
+# control: the bare field on plain Structures, write value, read back: 21
+PlainValue:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+PlainOther:
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+PlainPair:
+    left :@ @PlainValue
+    right :@ @PlainValue
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@PlainPair))
+        copied\left\value := 21
+        return: copied\left\value
+end: Probe

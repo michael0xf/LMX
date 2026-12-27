@@ -1,0 +1,11 @@
+# place Z (o :@ 0, o := @Rec); length(o\arr): 3, the total element count
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        return: (cast: (int) length(o\arr))

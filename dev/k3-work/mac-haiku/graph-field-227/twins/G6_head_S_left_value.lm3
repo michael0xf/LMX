@@ -1,0 +1,21 @@
+# item 6, head S: the graph value Pair2 whose left is Other: 5
+SharedValue:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+Other:
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Pair2:
+    left :@ @Other
+Probe:
+    return: int
+    run:
+        return: Pair2\left\value

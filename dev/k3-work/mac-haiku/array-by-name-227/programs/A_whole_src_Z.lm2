@@ -1,0 +1,15 @@
+# place Z (o :@ 0, o := @Rec); the same copy, then an element write into the copy: the source stays 4 and 6: 46
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        src :[]int [4 5 6]
+        o\arr := src
+        o\arr[0] := 0
+        return: (cast: (int) src[0]) * 10 + (cast: (int) src[2])
+end: Probe

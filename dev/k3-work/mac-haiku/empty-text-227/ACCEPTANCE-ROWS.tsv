@@ -1,0 +1,4 @@
+empty_default_input	programs/empty_default_input.lm2	AstraKernelStatus\run	1	the default "" of an input (the separator of FxTextJoinLike, nothing given); the status is 1 once it compiles; refused before the mend (block_form)
+empty_actual	programs/empty_actual.lm2	Probe\run	7	"" given as the actual of the input separator; 7 + length("") = 7
+empty_datafield_join	programs/empty_datafield_join.lm2	AstraKernelStatus\run	1	the library join shape: the DATA field separator :[]char "" of FxTextJoin; the status is 1 once it compiles
+empty_control_space	programs/empty_control_space.lm2	AstraKernelStatus\run	1	control: the same join with the separator " " (passed before the mend; must still pass)

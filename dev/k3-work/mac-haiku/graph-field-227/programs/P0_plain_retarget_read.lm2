@@ -1,0 +1,28 @@
+# control: another method stores PlainOther in the field; read value by name: 5
+PlainValue:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+PlainOther:
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+PlainPair:
+    left :@ @PlainValue
+    right :@ @PlainValue
+RetargetPlain:
+    p :@PlainPair
+    return: int
+    take:
+        p\left := @PlainOther
+        return: 0
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@PlainPair))
+        RetargetPlain\take(copied)
+        return: copied\left\value
+end: Probe

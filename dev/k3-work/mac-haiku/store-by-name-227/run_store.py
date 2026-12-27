@@ -7,6 +7,9 @@
 # Verdicts: the expected number is ok; words where a number is expected is "no answer (words)"; a number where the program must stop
 # or refuse is WRONG (silent); "record" rows keep the raw answer for judgement.
 #   python3 -B dev/k3-work/mac-haiku/store-by-name-227/run_store.py KERNEL TOOL RUNNER [NAMES] > ROWS.tsv
+# MT_FOLDER=<folder> runs the programs and expectations of another matrix folder (for example graph-field-227); the default is
+# store-by-name-227. Its scratch outputs go to build/mac-haiku/<folder name>/.
+import os
 import pathlib
 import re
 import shutil
@@ -15,8 +18,8 @@ import sys
 
 KERNEL, TOOL, RUNNER = (pathlib.Path(p).resolve() for p in sys.argv[1:4])
 REPO = pathlib.Path('.').resolve()
-HERE = REPO / 'dev/k3-work/mac-haiku/store-by-name-227'
-OUT = REPO / 'build/mac-haiku/store-by-name-227'
+HERE = (REPO / os.environ.get('MT_FOLDER', 'dev/k3-work/mac-haiku/store-by-name-227')).resolve()
+OUT = REPO / 'build/mac-haiku' / HERE.name
 EXP = {}
 for line in (HERE / 'EXPECTED.tsv').read_text(encoding='utf-8').split('\n')[1:]:
     if line:

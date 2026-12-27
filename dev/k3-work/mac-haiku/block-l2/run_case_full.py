@@ -18,8 +18,11 @@ shutil.copy(source, kernel / "tests" / name)
 if out.exists():
     shutil.rmtree(out)                      # a folder of this runner only (OUT_DIR is one of mine, under build/mac-haiku/)
 (out / "o").mkdir(parents=True)
+# the preparation program is built by this same tool (LMX_PREPARE_TOOL) from this checkout (LMX_REPO), as the released build does; without
+# them prepare_case.sh has no tool and every case stops at prepare: 2 (27 December 2026)
 prep = sp.run(["sh", "tools/lmx_dev/prepare_case.sh", str(kernel), str(out / "s"), str(kernel / "tests" / name), entry],
-              cwd=ROOT, env={**os.environ, "LMX_CASE_WAY": "long"}, stdout=sp.PIPE, stderr=sp.STDOUT)
+              cwd=ROOT, env={**os.environ, "LMX_CASE_WAY": "long", "LMX_PREPARE_TOOL": str(tool), "LMX_REPO": str(ROOT)},
+              stdout=sp.PIPE, stderr=sp.STDOUT)
 print("prepare:", prep.returncode, prep.stdout.decode(errors="replace")[-200:].replace("\n", " | "))
 t = sp.run([str(tool), "../s/recipe.lm2", "../s", "../s/program.lm2", "."], cwd=out / "o", stdout=sp.PIPE, stderr=sp.STDOUT)
 print("tool:", t.returncode, t.stdout.decode(errors="replace").replace("\n", " | ")[:600])

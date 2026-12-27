@@ -60,13 +60,20 @@ rows = {}
 for path in sys.argv[2:]:
     rows.update(load(path))
 missing = sorted(n for n in EXP if n not in rows)
-if missing:
+if missing and not os.environ.get('MT_SKIP_MISSING'):
     sys.exit(f'missing rows: {missing}')
+# MT_SKIP_MISSING=1 writes the programs that have rows and names the others in the note; MT_NOTE=<text> puts a note first in TABLE-<label>.md
 
 tsv = ['program\texpected\ttranslator kind\ttranslator value\tinterpreter kind\tinterpreter value\tverdict translator\tverdict interpreter']
-md = ['| program | expected | translator | verdict | interpreter | verdict |', '|---|---|---|---|---|---|']
+md = [os.environ['MT_NOTE'], ''] if os.environ.get('MT_NOTE') else []
+if missing:
+    md.append(f'Not run here ({len(missing)}): ' + ', '.join(missing))
+    md.append('')
+md += ['| program | expected | translator | verdict | interpreter | verdict |', '|---|---|---|---|---|---|']
 counts = {'T': collections.Counter(), 'I': collections.Counter()}
 for name in sorted(EXP):
+    if name not in rows:
+        continue
     ak, av, bk, bv = rows[name]
     vt = verdict(EXP[name], ak, av, 'T')
     vi = verdict(EXP[name], bk, bv, 'I')

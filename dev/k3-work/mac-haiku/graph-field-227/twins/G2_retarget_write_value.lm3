@@ -1,0 +1,28 @@
+# item 2, the same, write value through the field: the write goes to Other; read Other\value: 50
+SharedValue:
+    value :int 3
+    damage :int 2
+    x :int 4
+    v :int 1
+Other:
+    pad :int 9
+    value :int 5
+    damage :int 7
+    x :int 8
+    v :int 6
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Retarget:
+    p :@SharedPair
+    return: int
+    take:
+        p\left := @Other
+        return: 0
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPair))
+        Retarget\take(copied)
+        copied\left\value := 50
+        return: Other\value

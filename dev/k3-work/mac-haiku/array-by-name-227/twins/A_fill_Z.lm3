@@ -1,0 +1,12 @@
+# place Z (o :@ 0, o := @Rec); one value fills every element: o\arr := 9, then 9 + 9 + 9 = 27
+Rec:
+    before :int 5
+    arr :[]int [1 2 3]
+    after :int 7
+Probe:
+    return: int
+    run:
+        o :@ 0
+        o := @Rec
+        o\arr := 9
+        return: (cast: (int) o\arr[0]) + (cast: (int) o\arr[1]) + (cast: (int) o\arr[2])

@@ -106,3 +106,68 @@
 - Список `throws:` с `ReceiverIndex` по `docs/spec/patterns/**` (~1800 строк) не перечислял построчно: это объявления, а не речь об индексе. Их число — в сводке.
 - Переводчик и интерпретатор по `a[i]` за границей проверены по тексту, не запуском.
 - `docs/DECISIONS.md` не содержит ни имени, ни термина «индекс» в значении отказа.
+
+## 6. Поправка и новый раздел (по запросу mac-opus, 27 декабря 2026)
+
+### 6.1. Поправка к разделу 1: имя отказа у прямого индекса
+
+- `html/LMX_semantics.en.md:2187` называет имя отказа: «In shape `[2,3]`, coordinate `[0,3]` has index 3 and selects the same element as `[1,0]`; index 6 fails with the implicit `interpreter` failure. ... Native L2 omits automatic checks without making invalid accesses meaningful.»
+- `html/LMX_semantics.en.md:1852` (тот же отказ, общее правило): «When the interpreter detects an operation error in a correctly constructed graph, it uses the implicit failure name `interpreter`. This includes a type incompatibility found by automatic `satisfies` at a reached call.»
+
+Вывод: прямой индекс `a[i]` за границей даёт неявный отказ `interpreter`, `ReceiverIndex` здесь не назван.
+
+### 6.2. Исходы: доходит ли программа до `ReceiverIndex` прямым индексом
+
+Поиск `catch:` с веткой `ReceiverIndex`, `ReceiverIndex:`, комментариев `-> ReceiverIndex` и поля `failure`/`outcome` в json: ни одного совпадения в `html/`, `docs/spec/` (кроме таблиц и отказов в тексте), `tests/doc_examples/` и `tools/`.
+
+Ожидания с именем отказа, найденные при поиске:
+
+| место | программа | индекс | ожидание |
+|---|---|---|---|
+| `docs/spec/tools/ternary_slices_reference.py:114` | `scalar_index_offset(length, index)` | `index` вне `0 <= index < length` (прямой скалярный индекс) | `SliceFailure("ReceiverIndex", "scalar index outside array")` |
+| `docs/spec/tools/ternary_slices_reference.py:121` | `check_known_scalar_index(index)` | известный отрицательный скалярный индекс (прямой, на этапе перевода) | `SliceFailure("ReceiverIndex", "known negative scalar index")` |
+| `docs/spec/validation/ternary_slices_reference_test.py:79–81` | `test_scalar_negative_never_means_from_end` | `-1` и `7` в `length 7` | `self.failure("ReceiverIndex", ...)` |
+| `docs/spec/tools/ternary_slices_reference.py:89` | `strict_slice_plan` | строгий срез `slice(source begin end)` | `ReceiverIndex` (не прямой индекс) |
+| `docs/spec/validation/ternary_slices_reference_test.py:63–64` | строгий срез | `(-1, 2)`, `(0, 3)` в `[1,2]` | `ReceiverIndex` (не прямой индекс) |
+
+**Конфликт.** Эталонная модель `docs/spec/tools/ternary_slices_reference.py` (строки 114 и 121) и её тест дают прямому скалярному индексу имя `ReceiverIndex`. Текст `docs/spec/TERNARY_AND_SLICES.en.md:138–140` и ядро (`interpreter.lm2:5264`, `walk.lm2:34137`) дают `interpreter` или диагностику перевода без имени. Решение fable_pc («прямой индекс — `interpreter`») расходится с этой моделью. Нужен решатель, какой из двух источников главный.
+
+Таблицы `CORE_SEQUENCES_REGEX.en.md:395` и `.ru.md:384` тоже дают `ReceiverIndex` для «неверного физического индекса», но в ряду с `slice`, `replaceRange`, `splice`. Про прямой индекс там не сказано.
+
+### 6.3. Источники html-примеров с `ReceiverIndex` в `throws:`
+
+| где | что | источник |
+|---|---|---|
+| `html/LMX_semantics.en.md:2015`, `.ru.md:2015` | `ArrayCopyProbe\run` с `throws: copy(@\`:=\`\throws) ReceiverIndex`; тело: `destination := source`, `reference[0] := 99` | Написан прямо в html. В `docs/spec` и `tests/doc_examples` такого текста нет. Правится в `html/`. |
+| `html/LMX_semantics_guide.en.md:1282` / `.ru.md:1282` | `ScalarFill\run` с `throws: ... ReceiverIndex`; тело: `values[:] .: [7]`, `values[1] := 8` | Написан в html. Соответствует `docs/spec/examples/assignment_forms/005_scalar_fill.lm3`, но не генерируется из него. |
+| `html/operators/seq.en.md:5352`, `.ru.md:5281` | то же `ScalarFill`; в seq.en.md:5359 ссылка «Source example» на `docs/spec/examples/assignment_forms/005_scalar_fi…` | Написан в html, ссылка на исходный пример |
+| `html/LMX_semantics_guide.en.md:1293`, `.ru.md:1293` | прозе «In `throws`, `ReceiverIndex` names a possible indexing failure» | прозой в html |
+
+### 6.4. Источники `docs/spec/examples/assignment_forms`
+
+- Исходные `.lm3`: `005_scalar_fill.lm3:4`, `021_flat_row_places.lm3:4`, `002_reference_rebinding.lm3:4`, `003_element_assignment_identity.lm3:4`, `010_sibling_groups.lm3:4`, `017_nested_places.lm3:4`. Все шесть объявляют `ReceiverIndex`.
+- Тела: все индексы в пределах (`values[1]` при длине 3, `alias[1]`, `first[0]`, `values[0]`, `values[2] values[3]` при 2×2 flat). Прямого выхода за границу нет.
+- `cases.json`: 005 — ожидание `{"value": [7, 8, 7]}`; 021 — ожидание в том же файле. Отказа нет.
+- Генератор `docs/spec/tools/register_assignment_examples.py`: пишет `README.md` и `doc_examples/src/*.lm3` (копии с `assignment_forms__` в имени) и `doc_examples/index.tsv`, `places.tsv`. Сами `.lm3` в `examples/assignment_forms/` он не пишет.
+- Поэтому правка в `005`/`021` требует повторного запуска генератора, иначе `README.md`, `doc_examples/src/` и `tests/doc_examples/site/examples/assignment_forms__*.lm3` останутся старыми.
+- Сопутствующие копии: `tests/doc_examples/site/examples/assignment_forms__{002,003,005,010,017,021}.lm3`, `docs/spec/examples/assignment_forms/doc_examples/src/`, `tests/doc_examples/retired/…`, `tests/spec_revision_examples/src/GENERIC_OPERATIONS.*.lm3`.
+
+### 6.5. Методы с `ReceiverIndex` в `throws:` и только прямыми индексами в теле
+
+Объявление консервативное: `src/failures.lmx` (шапка): «Conservative declarations are retained, not inferred or minimized.» Значит, `ReceiverIndex` в `throws:` не говорит, что индекс выходит за границу.
+
+- `docs/spec/examples/assignment_forms/002_reference_rebinding.lm3` (`ReferenceRebinding\run`): тело — `selected[0] := 70`, в пределах.
+- `docs/spec/examples/assignment_forms/003_element_assignment_identity.lm3` (`ElementAssignmentIdentity\run`): `alias[1] := 80`, в пределах.
+- `docs/spec/examples/assignment_forms/005_scalar_fill.lm3` (`ScalarFill\run`): `values[1] := 8`, в пределах.
+- `docs/spec/examples/assignment_forms/010_sibling_groups.lm3` (`SiblingGroups\run`): `first[0]`, `second[1]`, `third[0]`, в пределах.
+- `docs/spec/examples/assignment_forms/017_nested_places.lm3` (`NestedPlaces\run`): `values[0]`, `values[1]`, в пределах.
+- `docs/spec/examples/assignment_forms/021_flat_row_places.lm3` (`FlatRowPlaces\run`): `values[2] values[3] values[0] values[1]` при flat-длине 4, в пределах.
+- html: `ArrayCopyProbe\run` (`LMX_semantics.en.md:2015`), `ScalarFill\run` (guide 1282, seq 5352) — то же.
+
+Всего таких методов: 6 в `docs/spec/examples/assignment_forms` (плюс их копии и README) и 3 в html (ArrayCopyProbe, ScalarFill в guide и seq, в обоих языках).
+
+### 6.6. Что не сделано
+
+- Не запускал тесты и генератор; решения по `ReceiverIndex`/`interpreter` для прямого индекса — за fable_pc.
+- Не проверял `tests/doc_examples/site/language/LMX_semantics_392fdb841415.lmx` построчно.
+- Список `docs/spec/patterns/**` с `ReceiverIndex` в `throws:` (~1800 строк) не разбирал, это объявления.

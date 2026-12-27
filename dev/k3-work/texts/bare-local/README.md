@@ -22,3 +22,7 @@ Not written, refused by words: a bare condition `if: p\ok`, `!p\ok`, `p\a && p\b
 Mended by its own proof: `h = k`, two bare places, was taken for a path by name, and the translator fell (`field_call_same`); an input did so in 225 too. A path is one whose sign is `\`.
 
 Proof, over the owner record and the parts of 226: generations equal; 298 neighbours, 292 as before: `bare_other` and `bare_none` change (`ACCEPTANCE-CHANGED.tsv`), `field_call_same` is mended since, three are known of the parts of 226; the rows of the owner record 21 of 21; cost 1.02 and 1.02 for all of it.
+
+## Mended on the way: `length` of an Array field by name
+
+`o :@ 0`, `o := @Rec`, `length(o\arr)` with `arr :[]int [1 2 3]` (mac-haiku, A_length_Z of `array-by-name-227`): the released 226 writes C that does not compile («member reference base type 'void'»). With this part the C compiles and the program stops by words, «a value read through a step by name is not written yet: arr»; the interpreter gives 3. The number itself belongs to 228, the Array fields by name.

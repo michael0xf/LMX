@@ -259,3 +259,6 @@ opus: plan A for the fifth share. Slice 1: (1) void** actuals from places (placi
 
 ## 27 December, 16:40
 bare() share: a17ac11a8, 13/13 with the three others. All four 228 shares delivered. Now: the fifth, slice 1 (plan A) - calls.lm2: placing by name/position through the conversion table, void** actuals from places, result by TYPE; refusals by words; the translator writes it for code()/call(code) of a bare pointer; check the reach of a small program before and after; mac builds the letter on it.
+
+## 27 December, 16:43
+Fifth share, piece for mac: apply_rowcall.py (calls.lm2: Calls\arena_formals_count_actuals_codes_to_int\placed, arena_type_answered_value_to_int\read; interpreter by_row and loaded call them). Building with the four others over j227c, interpreter_/array_/post_/letter rows (scratch g229gen.sh, /tmp/k3-coder-229). After green: share, send mac the hash. Then: places by name from DATA (filled 0/1/2), then the translator's call(code)/code() of a bare pointer (haiku writes rows in dev/k3-work/haiku/bare-pointer).

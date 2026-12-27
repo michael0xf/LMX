@@ -141,6 +141,8 @@ if q.exists():
     nl = '\r\n' if b'\r\n' in b else '\n'
     lines = b.decode('utf-8').replace('\r\n', '\n').rstrip('\n').split('\n')
     have = {line.split('\t')[0] for line in lines}
+    rowed = {r.split('\t')[0]: r for r in rows}
+    lines = [rowed.get(line.split('\t')[0], line) for line in lines]
     lines += [r for r in rows if r.split('\t')[0] not in have]
     q.write_bytes((nl.join(lines) + nl).encode('utf-8'))
 print('post rows written')

@@ -1,1 +1,2 @@
 post_node	post_node.lm2	PostNode\run	0	answer: under sys.translate keeps the node of its method, and the collector keeps it
+translate_answer	translate_answer.lm2	TranslateAnswer\run	0	sys.translate: an answer of a post in a Structure that stands in no tree of the Thread is translated

@@ -25,7 +25,7 @@ t_catch_before_call_control	right
 t_catch_nested_blocks_control	right	
 t_child	right	
 t_choose_uint_or_ulong	right	
-t_collision_assertions	refused by the emitter	a call of a compiled method that takes an owner l_L1EmitFn_L1EmitFn_unit_text_705187c06e621bb7
+t_collision_assertions	refused by the emitter	a call of a compiled method that takes an owner l_L1EmitFn_method_text_text_6f2153a7b11c3987
 t_conditional	right	
 t_context_chain_through	right	
 t_context_missing_unused	right	
@@ -70,11 +70,11 @@ t_interpreter_parent	refused by the emitter	cast
 t_interpreter_random_s3	right	
 t_interpreter_sizeof	right	
 t_interpreter_stopped	refused by the emitter	cast
-t_interpreter_turns_hold	refused by the emitter	a call of a compiled method that takes an owner l_InterpreterPost_arena_item_to_int_turned_380cfbc19d81deba
+t_interpreter_turns_hold	right	
 t_iterate_named	refused by the emitter	the declaration of lm_cx1 :lm_context
 t_keep_bare	right	
 t_l1_emit_expr	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_Calls_arena_graph_body_put_8b39ec5f5848790a
-t_l1_graph	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_l1_graph	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_Calls_arena_graph_body_put_8b39ec5f5848790a
 t_l1_text	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_Calls_arena_graph_body_put_8b39ec5f5848790a
 t_layout_import	right	
 t_left_out_unread	right	
@@ -89,7 +89,7 @@ t_name_identity	right
 t_names_index	right	
 t_number_in_record	refused by the emitter	cast
 t_omitted_under_shadow	right	
-t_os_native_rows	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_os_native_rows	right	
 t_own_thread	other	REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)na
 t_p0_right_tail	right	
 t_parser_parallel	refused by sys.translate	a place above the translated Structure is read, and its parent is only lent by sys.translate; while naming the library method Reco
@@ -108,7 +108,7 @@ t_post_open_wait	refused by sys.translate	post (an answer is named from the root
 t_post_timeout	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) unanswered
 t_power_check	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_number_power_case_ldouble_by_4d8e408c6d73e835
 t_power_real	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_number_power_ldouble_real_run_e0291d19cf1f2fe1
-t_refused_rows_d	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_refused_rows_d	right	
 t_repair_graph	right	
 t_returned_cell	right	
 t_root_for_forms	right	
@@ -118,7 +118,7 @@ t_root_slot	other	REFUSED the tool's exit 15: A reference to a method that is hi
 t_root_turns_three	right	
 t_rows_interpreted	refused by the emitter	the name c.lm_native_rows
 t_running_endless	right	
-t_shared_ref_3	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_shared_ref_3	right	
 t_signature_inline	refused by sys.translate	the TYPE of the place names nothing SumSignature
 t_sized_literals	refused by the emitter	a call whose input or result has this TYPE l_Takes4_Takes4_given_back_1e3a84f9958bbacc
 t_splice_check	right	
@@ -137,7 +137,7 @@ t_throws_value_control	right
 t_throws_value_rethrow_control	right	
 t_throws_value_shared_control	right	
 t_throws_value_two_control	right	
-t_translate_asked	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_translate_asked	right	
 t_two_threads	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) answer
 t_type_body_reads	right	
 t_type_from_actual	refused by the emitter	a local of this TYPE half :decimal
@@ -148,7 +148,7 @@ t_unset_locals_96	refused by the emitter	more than 64 locals in scope v64 :int
 t_valued_path_read	right	
 t_walk_random_c1_branch_control	right	
 t_walk_random_c2_negative_control	right	
-t_walk_random_gen	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_walk_random_gen	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_Calls_arena_graph_body_put_8b39ec5f5848790a
 t_walk_random_s1_negative_control	right	
 t_walk_random_s3	right	
 t_walk_v3_hand9_negative_control	right	

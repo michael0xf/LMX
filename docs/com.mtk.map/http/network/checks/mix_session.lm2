@@ -210,6 +210,15 @@ MixSession:
                 status := 403
             if: tokenValue = 0
                 return: 0
+            port :int State\port
+            if: c.strcmp(actor "desk") = 0
+                port := State\desk
+            return: remote\exchange(port tokenValue msg id status)
+    message:
+        msg :@c.cJSON
+        id :@char
+        return: @char
+        body:
             params :@c.cJSON c.cJSON_Duplicate(msg 1)
             c.cJSON_DeleteItemFromObjectCaseSensitive(params "id")
             json :@char c.cJSON_PrintUnformatted(params)
@@ -225,9 +234,18 @@ MixSession:
                 return: 0
             c.snprintf(body size "message:\n    id: \"%s\"\n    expression:\n        wwm:\n            paramsJson: %s\n" id literal)
             c.free(literal)
-            port :int State\port
-            if: c.strcmp(actor "desk") = 0
-                port := State\desk
+            return: body
+    remote:
+        port :int
+        tokenValue :@char
+        msg :@c.cJSON
+        id :@char
+        status :int
+        return: @c.cJSON
+        exchange:
+            body :@char message\body(msg id)
+            if: body = 0
+                return: 0
             result :@char check.http\post(port "/wwm" tokenValue "application/lmx" body status)
             c.free(body)
             if: result = 0

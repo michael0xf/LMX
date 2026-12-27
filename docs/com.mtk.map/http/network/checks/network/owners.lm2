@@ -1,0 +1,124 @@
+# Six private folders, six reserved ports, six independent text APIs.
+Owners:
+    import: @layout
+    State:
+        port :[6]int
+        keys :[462]char
+        layout :@ 0
+    ---
+    service:
+        slot :int
+        return: @char
+        name:
+            names :[]@char ["orders" "stock" "secure" "commander" "desk" "root"]
+            return: names[slot]
+        key:
+            return: @(State\keys[slot * 33])
+    launch:
+        slot :int
+        return: int
+        run:
+            name :@char service\name(slot)
+            if: c.chdir(c.getenv("CHECK_WORK")) != 0 || c.chdir(name) != 0
+                return: 0
+            scratch :[4096]char
+            node :[64]char
+            c.snprintf(@node[0] 64U "%d" State\port[slot])
+            env :@c.cJSON c.cJSON_Parse("{\"PATH\":\"\",\"LMX_WWM_LOCAL\":\"1\",\"LMX_TREE_IP\":\"127.0.0.1\",\"LMX_MIX_IP\":\"127.0.0.1\"}")
+            c.snprintf(@scratch[0] 4096U "%d" State\port[5])
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @scratch[0])
+            c.cJSON_AddStringToObject(env "LMX_TREE_TOKEN" service\key(13))
+            c.cJSON_AddStringToObject(env "LMX_TREE_AGENT" c.getenv("CHECK_CLIENT"))
+            c.snprintf(@scratch[0] 4096U "%d" State\port[2])
+            c.cJSON_AddStringToObject(env "LMX_MIX_PORT" @scratch[0])
+            if: slot = 1 || slot = 4
+                c.snprintf(@scratch[0] 4096U "%s/keys2" c.getenv("CHECK_WORK"))
+                c.cJSON_AddStringToObject(env "LMX_TREE_AGENT_KEYS" @scratch[0])
+            exe :@char c.getenv("CHECK_APP")
+            path :[4096]char
+            if: slot = 2
+                c.cJSON_AddStringToObject(env "LMX_MIX_MODE" "owner")
+                c.cJSON_AddStringToObject(env "LMX_MIX_DATA" "../document")
+                c.cJSON_AddStringToObject(env "LMX_MIX_KEYS" "../keys1")
+            else:
+                if: slot < 2
+                    c.snprintf(@path[0] 4096U "%s/business/%s/product/lmx" c.getenv("CHECK_BUILD") name)
+                    exe := @path[0]
+                else:
+                    c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+                    c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
+                c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" name)
+                c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" service\key(slot))
+                c.cJSON_AddStringToObject(env "LMX_WWM_PORT" @node[0])
+                c.snprintf(@scratch[0] 4096U "root=%s" service\key(6 + slot))
+                if: slot = 4
+                    c.snprintf(@scratch[0] 4096U "commander=%s" service\key(10))
+                if: slot = 5
+                    c.snprintf(@scratch[0] 4096U "editor=%s,agent=%s" service\key(12) service\key(13))
+                    c.cJSON_AddStringToObject(env "LMX_WWM_SEALED" "secure")
+                c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" @scratch[0])
+                scratch[0] := 0
+                if: slot = 5
+                    c.snprintf(@scratch[0] 4096U "orders=127.0.0.1:%d/%s,stock=127.0.0.1:%d/%s,secure=127.0.0.1:%d/%s,commander=127.0.0.1:%d/%s" State\port[0] service\key(6) State\port[1] service\key(7) State\port[2] service\key(8) State\port[3] service\key(9))
+                if: slot = 3
+                    c.snprintf(@scratch[0] 4096U "desk=127.0.0.1:%d/%s" State\port[4] service\key(10))
+                c.cJSON_AddStringToObject(env "LMX_WWM_LINKS" @scratch[0])
+            ok :int check.program\start(slot exe env)
+            c.cJSON_Delete(env)
+            return: ok && check.child\port(slot) = State\port[slot] && c.chdir("..") = 0
+    cluster:
+        return: int
+        start:
+            if: c.chdir(c.getenv("CHECK_WORK")) != 0 || SecureCluster.group\create() = 0
+                return: 0
+            source :@c.FILE c.fopen("/dev/urandom" "rb")
+            if: source = 0
+                return: 0
+            i :int 0
+            while: i < 14
+                j :int 0
+                while: j < 32
+                    digit :int c.fgetc(source)
+                    if: digit < 0
+                        c.fclose(source)
+                        return: 0
+                    State\keys[i * 33 + j] := (cast: (char) (65 + digit % 26))
+                    j += 1
+                i += 1
+            c.fclose(source)
+            sockets :[6]int
+            i := 0
+            while: i < 6
+                sockets[i] := Loopback.listener\open(@(State\port[i]))
+                if: sockets[i] < 0 || c.mkdir(service\name(i) 448) != 0
+                    return: 0
+                i += 1
+            i := 0
+            while: i < 6
+                c.close(sockets[i])
+                if: launch\run(i) = 0
+                    c.fprintf(c.stderr "Unable to start %s\n" service\name(i))
+                    return: 0
+                i += 1
+            return: SecureCluster.process\start(6 1 "client" State\port[2])
+        layout:
+            path :[4096]char
+            c.snprintf(@path[0] 4096U "%s/commander/layout.lmx" c.getenv("CHECK_BUILD"))
+            file :@c.FILE c.fopen(@path[0] "rb")
+            if: file = 0
+                return: 0
+            env :@c.cJSON c.cJSON_Parse("{\"PATH\":\"\",\"LMX_WWM_LOCAL\":\"1\",\"LMX_TREE_MODE\":\"layout\"}")
+            c.cJSON_AddStringToObject(env "LMX_TREE_TOKEN" service\key(3))
+            c.snprintf(@path[0] 4096U "%d" State\port[3])
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @path[0])
+            ok :int check.program\start(7 c.getenv("CHECK_CLIENT") env)
+            c.cJSON_Delete(env)
+            rows :@c.cJSON c.cJSON_CreateArray()
+            State\layout := rows
+            while: ok && c.fgets(@path[0] 4096 file) != 0
+                cut :size_t c.strcspn(@path[0] "\r\n")
+                path[cut] := 0
+                c.cJSON_AddItemToArray(rows c.cJSON_CreateString(@path[0]))
+                ok := check.send\line(7 @path[0])
+            ok := ok && c.feof(file) && c.ferror(file) = 0
+            return: c.fclose(file) = 0 && ok && check.child\finish(7)

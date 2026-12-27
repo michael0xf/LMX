@@ -1,0 +1,146 @@
+# The API, both JSON clients and the terminals drive the actual processes.
+NetworkCheck:
+    lost:
+        msg :@c.cJSON
+        id :@char
+        return: int
+        send:
+            body :@char MixSession.message\body(msg id)
+            if: body = 0
+                return: 0
+            port :int Owners\State\port[5]
+            packet :[4096]char
+            n :int c.snprintf(@packet[0] 4096U "POST /wwm HTTP/1.1\r\nHost: 127.0.0.1:%d\r\nAuthorization: Bearer %s\r\nContent-Type: application/lmx\r\nContent-Length: %lu\r\n\r\n%s" port Owners.service\key(5) c.strlen(body) body)
+            c.free(body)
+            fd :int Loopback.remote\connect(port)
+            if: fd < 0
+                return: 0
+            first :char 0
+            ok :int n > 0 && n < 4096 && CheckLocal.send\all(fd @packet[0] (cast: (size_t) n) (Clock\size_t\now() + 15000U)) && Loopback.socket\ready(fd 15000) = 1 && c.read(fd @first 1U) = 1 && first = 'H'
+            return: c.close(fd) = 0 && ok
+    verify:
+        expected :@c.cJSON
+        got :@c.cJSON
+        number :int
+        return: int
+        fields:
+            if: c.cJSON_IsObject(got) = 0 || c.cJSON_IsObject(expected) = 0
+                return: 0
+            part :@c.cJSON expected\child
+            while: part != 0
+                actual :@c.cJSON MixSession.field\get(got part\string)
+                if: c.cJSON_IsNull(part) && actual = 0
+                    part := part\next
+                    continue
+                want :@c.cJSON part
+                if: c.cJSON_IsString(part) && c.strcmp(part\valuestring "@layout") = 0
+                    want := (cast: (@c.cJSON) Owners\State\layout)
+                if: c.cJSON_IsNull(part) || check.answer\same(part\string number want actual) = 0
+                    return: 0
+                part := part\next
+            return: 1
+    query:
+        slot :int
+        via :int
+        msg :@c.cJSON
+        expected :@c.cJSON
+        number :int
+        return: int
+        check:
+            id :[40]char
+            c.snprintf(@id[0] 40U "net%d-%d" number slot)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(msg "id")
+            c.cJSON_AddStringToObject(msg "id" @id[0])
+            answer :@c.cJSON 0
+            if: via
+                if: via = 2 && lost\send(msg @id[0]) = 0
+                    return: 0
+                answer := MixSession.remote\exchange(Owners\State\port[slot] Owners.service\key(slot) msg @id[0] 200)
+            else:
+                answer := check.dialog\json(slot msg 60000)
+            ok :int verify\fields(expected answer number)
+            if: ok = 0
+                c.fprintf(c.stderr "Service slot %d failed\n" slot)
+            c.cJSON_Delete(answer)
+            return: ok
+    row:
+        data :@c.cJSON
+        number :int
+        return: int
+        run:
+            who :@c.cJSON c.cJSON_GetArrayItem(data 0)
+            what :@c.cJSON c.cJSON_GetArrayItem(data 1)
+            want :@c.cJSON c.cJSON_GetArrayItem(data 2)
+            if: c.cJSON_IsNumber(who)
+                return: TreePanels.row\run(who\valueint what want)
+            actor :@char c.cJSON_GetStringValue(who)
+            if: actor = 0
+                return: 0
+            if: c.strcmp(actor "layout") = 0
+                return: Owners.cluster\layout()
+            if: c.strcmp(actor "stock.stop") = 0
+                return: check.child\kill(1)
+            if: c.strcmp(actor "stock.start") = 0
+                return: Owners.launch\run(1)
+            if: c.strcmp(actor "release") = 0
+                i :int 0
+                while: i < 6
+                    if: i != 1 && i != 4
+                        c.close(ProcessLive\Slots\input[i])
+                        ProcessLive\Slots\input[i] := -1
+                    i += 1
+                return: 1
+            if: c.strcmp(actor "pass") = 0 && c.cJSON_IsString(what)
+                c.printf("PASS %s\n" what\valuestring)
+                c.fflush(c.stdout)
+                return: 1
+            if: c.cJSON_IsObject(what) = 0
+                return: 0
+            if: c.strcmp(actor "secure") = 0
+                return: query\check(6 0 what want number)
+            if: c.strcmp(actor "replay") = 0
+                return: query\check(5 2 what want number)
+            slot :int 0
+            while: slot < 6
+                if: c.strcmp(actor Owners.service\name(slot)) = 0
+                    return: query\check(slot 1 what want number)
+                slot += 1
+            if: c.strcmp(actor "agents") != 0 && c.strcmp(actor "keyed") != 0 && c.strcmp(actor "unkeyed") != 0
+                return: 0
+            slot := 0
+            while: slot < 6
+                keyed :int slot = 1 || slot = 4
+                if: c.strcmp(actor "agents") = 0 || (c.strcmp(actor "keyed") = 0) = keyed
+                    if: query\check(slot 0 what want number) = 0
+                        return: 0
+                slot += 1
+            return: 1
+    start:
+        return: int
+        suite:
+            line :[4096]char
+            if: c.fgets(@line[0] 4096 c.stdin) = 0 || Owners.cluster\start() = 0
+                return: 0
+            n :int c.atoi(@line[0])
+            i :int 0
+            while: i < n
+                i += 1
+                if: c.fgets(@line[0] 4096 c.stdin) = 0
+                    return: 0
+                data :@c.cJSON c.cJSON_ParseWithOpts(@line[0] 0 1)
+                ok :int row\run(data (i + 1))
+                c.cJSON_Delete(data)
+                if: ok = 0
+                    c.fprintf(c.stderr "Failed network line %d: %s" (i + 1) @line[0])
+                    return: 0
+            return: n > 0 && c.fgetc(c.stdin) = c.EOF && c.ferror(c.stdin) = 0
+        run:
+            ok :int start\suite()
+            i :int 3
+            while: i > 0
+                i -= 1
+                if: TreePanels.panel\close(i) = 0
+                    ok := 0
+            c.cJSON_Delete((cast: (@c.cJSON) Owners\State\layout))
+            check.children\stop()
+            return: ok = 0

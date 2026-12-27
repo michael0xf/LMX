@@ -1,0 +1,98 @@
+local	decl_line	declaration	life	changes_after_listed	how_restored	write_lines_in_from	uses_in_from
+aimed_listed	1097	aimed_listed :int 0	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1110	3
+arena	919	arena :@KernelArena state\arena	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		21
+as_prototypes	1091	as_prototypes :@char (cast: (@char) Memory\count_size\allocate(group_room 1U))	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1136	10
+at	924	at :size_t 0U	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 934, 946, 953)	значение до listed не меняется (проверить вызовы)	934, 946, 953	9
+at_module	960	at_module :size_t 0U	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 963, 967, 970)	значение до listed не меняется (проверить вызовы)	963, 967, 970	8
+base	1204	base :@KernelLmx Unit\arena_holder_name_to_ref_lmx\cell_of(arena holder rest)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+bound	1224	bound :@KernelLmx state\reach_bound[number_now - 1U]	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		5
+bound_made	1125	bound_made :@ Walk\address_size_to_ref\wider((cast: (@) gbound) groups * sizeof(size_t) wider_room * sizeof(si	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+branch_held	1191	branch_held :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena node)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		4
+branch_row	1407	branch_row :size_t 0U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1430	4
+branch_word	1408	branch_word :@char Target\row_column\cell(branch_row 0)	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1431	5
+c_name	1311	c_name :@char L1CName\name(0, 0U, 0U, named\bytes, named\used)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		4
+cell	937	cell :size_t 0U	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 941)	значение до listed не меняется (проверить вызовы)	941	5
+cells	936	cells :@@ (cast: (@@) segments\storage)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		3
+diagnosed	1332	diagnosed :size_t length(state\refused) + length(state\unwritten)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		2
+done	1085	done :size_t 0U	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1185	7
+entry_at	1086	entry_at :size_t 0U	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1168	8
+entry_kind	1089	entry_kind :@char (cast: (@char) Memory\count_size\allocate(group_room 1U))	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1132	13
+entry_method	1167	entry_method :@KernelLmx (cast: (@KernelLmx) state\entries[entry_at])	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+entry_outcome	1172	entry_outcome :int Walk\state_entry_text_to_int\block(state entry_method entry_sink)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+entry_sink	1169	entry_sink :@LowerText LowerOut\to_ref_text\new()	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		4
+final	920	final :@LowerText state\unit	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		11
+found	935	found :@KernelLmx 0	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 940)	значение до listed не меняется (проверить вызовы)	940	4
+g	1229	g :size_t 0U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1231	8
+gbound	1081	gbound :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1128	13
+gnodes	1078	gnodes :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1120	16
+group	1222	group :@KernelLmx node\parent	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		14
+group_of	969	group_of :@char Walk\size_t_to_ref_char_group\carried(at_module)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		2
+group_room	1077	group_room :size_t 64U	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1137	9
+groupkey	1254	groupkey :@LowerText LowerOut\to_ref_text\new()	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		9
+groups	1084	groups :size_t 0U	объявлена до цикла: живёт через итерации	да (записи в цикле: 4)	нужно сохранить значение до listed	1144, 1164, 1182, 1269	36
+gsinks	1079	gsinks :@@ (cast: (@@) Memory\count_size\allocate(group_room sizeof(size_t)))	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1124	20
+guard_at	1088	guard_at :size_t 0U	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1150	6
+guard_outcome	1154	guard_outcome :int Walk\state_guard_text_to_int\block(state guarded_method guard_sink)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+guard_sink	1151	guard_sink :@LowerText LowerOut\to_ref_text\new()	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		4
+guarded_method	1149	guarded_method :@KernelLmx (cast: (@KernelLmx) state\guarded[guard_at])	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+headed	1406	headed :int 0	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1419	3
+headed_by	1389	headed_by :@LowerText (cast: (@LowerText) gsinks[stood])	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+heading	1361	heading :int 0	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 2)	не нужно	1367, 1375	7
+held	990	held :@@ (cast: (@@) one\storage)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		3
+held_group	971	held_group :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena state root group_of)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		2
+held_module	964	held_module :@KernelLmx Walk\arena_holder_text_to_ref_lmx\module(arena state root word_of)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		2
+holder	1199	holder :@KernelLmx branch_held\parent	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		4
+holding	1377	holding :int heading	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1379	3
+holed	1358	holed :size_t 0U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1382	11
+kept_paths	1244	kept_paths :@LowerText own_paths	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1247	5
+kernel_paths	1094	kernel_paths :@LowerText LowerOut\to_ref_text\new()	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		5
+kinds_made	1129	kinds_made :@ Walk\address_size_to_ref\wider((cast: (@) entry_kind) groups wider_room)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+left_out	1228	left_out :int (cast: (int) (state\protos != 0 && Unit\state_node_to_int\written(state node) = 0))	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		6
+made	1287	made :@LowerText LowerOut\to_ref_text\new()	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		7
+member	1282	member :size_t 0U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1284	7
+members	1281	members :@@ (cast: (@@) group\storage)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+met_paths	1243	met_paths :@LowerText kernel_paths	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1246	3
+named	1306	named :@LowerText LowerOut\to_ref_text\new()	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		7
+node	1187	node :@KernelLmx (cast: (@KernelLmx) state\reach[number_now - 1U])	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		22
+nodes_made	1117	nodes_made :@ Walk\address_size_to_ref\wider((cast: (@) gnodes) groups * sizeof(size_t) wider_room * sizeof(si	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+number	1364	number :size_t 1U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1368	4
+number_now	1184	number_now :size_t 0U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1186	12
+of_guard	1372	of_guard :size_t 1U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1376	4
+one	987	one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		4
+other_at	1209	other_at :size_t 0U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1221	5
+others	1208	others :@@ (cast: (@@) holder\storage)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+outcome	1320	outcome :int 0	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 3)	не нужно	1328, 1333, 1336	8
+own	1242	own :int Unit\state_node_to_int\selected(state node)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		2
+own_paths	1093	own_paths :@LowerText LowerOut\to_ref_text\new()	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		5
+paired	1212	paired :@KernelLmx Unit\arena_node_branch_to_ref_lmx\variant(arena node (cast: (@KernelLmx) others[other_at]))	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		4
+part	1410	part :@LowerText LowerOut\to_ref_text\new()	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		8
+path_from	1248	path_from :size_t kept_paths\used	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		2
+piece	929	piece :@LowerText LowerOut\to_ref_text\new()	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		5
+piece_at	1087	piece_at :size_t 0U	объявлена до цикла: живёт через итерации	да (записи в цикле: 1)	нужно сохранить значение до listed	1145	6
+prototypes_made	1133	prototypes_made :@ Walk\address_size_to_ref\wider((cast: (@) as_prototypes) groups wider_room)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+r0at	1060	r0at :size_t 0U	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 1066)	значение до listed не меняется (проверить вызовы)	1066	5
+r0body	1017	r0body :@LowerText LowerOut\to_ref_text\new()	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		5
+r0chars	1058	r0chars :@char (cast: (@char) r0shown\storage)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		3
+r0held	1051	r0held :@@ (cast: (@@) r0one\storage)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		2
+r0line	1041	r0line :@LowerText LowerOut\to_ref_text\new()	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		11
+r0made	986	r0made :@LowerText LowerOut\to_ref_text\new()	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		11
+r0one	1049	r0one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		4
+r0outcome	1024	r0outcome :int Walk\state_slot_indent_text_to_int\cells(state held 4U r0body)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		3
+r0shown	1054	r0shown :@KernelLmx Writer\arena_structure\text(arena r0one)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 1056)	значение до listed не меняется (проверить вызовы)	1056	6
+r0sink	983	r0sink :@LowerText 0	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 985)	значение до listed не меняется (проверить вызовы)	985	12
+rest	1203	rest :@KernelLmx Names\arena_bytes_count\intern(arena "default" 7U)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		2
+row_takes	1296	row_takes :int -1	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1312	5
+segments	926	segments :@KernelLmx root	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 943)	значение до listed не меняется (проверить вызовы)	943	7
+selected	998	selected :int 0	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 1000)	значение до listed не меняется (проверить вызовы)	1000	4
+sink	1262	sink :@LowerText LowerOut\to_ref_text\new()	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		4
+sinks_made	1121	sinks_made :@ Walk\address_size_to_ref\wider((cast: (@) gsinks) groups * sizeof(size_t) wider_room * sizeof(si	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+step	927	step :int 0	объявлена до цикла: живёт через итерации	нет (записи только до цикла: 944)	значение до listed не меняется (проверить вызовы)	944	3
+stood	1386	stood :size_t 0U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1394	6
+strange	1194	strange :@KernelLmx Unit\arena_lmx_to_ref_lmx\stranger(arena node)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+top	1234	top :@KernelLmx group	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1236	7
+wanted_name	1413	wanted_name :@KernelLmx Names\arena_bytes_count\intern(arena branch_word Memory\text\measure(branch_word))	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		2
+wide_room	1298	wide_room :size_t number_now * 2U + 256U	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+widened_marks	1299	widened_marks :@ Walk\address_size_to_ref\wider((cast: (@) state\prototyped) state\prototyped_room wide_room)	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		3
+wider_room	1116	wider_room :size_t group_room * 2U	внутри одной итерации цикла (после listed не переживает)	нет (объявлена в цикле)	не нужно		7
+within	1423	within :size_t 0U	внутри одной итерации цикла (после listed не переживает)	да (записи в цикле: 1)	не нужно	1428	5
+word_of	962	word_of :@char Walk\size_t_to_ref_char\carried(at_module)	объявлена до цикла: живёт через итерации	нет (записи только до цикла: нет записей)	значение до listed не меняется (проверить вызовы)		2

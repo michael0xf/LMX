@@ -18,7 +18,7 @@ block = random.Random(225).getrandbits(8 * 70196).to_bytes(70196, "little")
 catalogue = ['catalogue:', '    format: 1', '    serial: 1', '    date: "2026-12-27"']
 
 
-def fixture(name, fmt, *extra, version="1", kind="tool", needs="-", entry="runtime/bin/cc"):
+def fixture(name, fmt, *extra, version="1", kind="tool", needs="-", platform="any", entry="runtime/bin/cc"):
     path = folder / (name + "-" + version + "." + fmt)
     records = [("runtime/lib/bulk", block), ("runtime/bin/cc", "../lib/cc"),
                ("runtime/lib/cc", reference), *extra]
@@ -54,7 +54,7 @@ def fixture(name, fmt, *extra, version="1", kind="tool", needs="-", entry="runti
         name: "{name}"
         version: "{version}"
         kind: "{kind}"
-        platform: "any"
+        platform: "{platform}"
         needs: "{needs}"
         bytes: {path.stat().st_size}
         path: "{path.name}"
@@ -83,7 +83,12 @@ fixture("badcrc", "tar.gz")
 # The inert .exe entry also exercises Windows receipt validation. None
 # of these bytes is ever executed, and the compiler payload is distinct.
 fixture("gcc", "tar.gz", ("runtime/bin/gcc.exe", reference), entry="runtime/bin/gcc.exe")
-fixture("lmx-tool", "zip", kind="app", needs="gcc@1")
+fixture("lmx-tool", "zip", ("runtime/bin/lmx.exe", reference), kind="app", needs="gcc@1", entry="runtime/bin/lmx.exe")
+fixture("lmx-tool", "zip", kind="app", version="elsewhere", needs="gcc@1", platform="different-platform")
+fixture("gcc", "tar.gz", version="3")
+fixture("gcc", "tar.gz", version="4")
+fixture("lmx-tool", "zip", kind="app", version="A", needs="gcc@4")
+fixture("lmx-tool", "zip", kind="app", version="B", needs="gcc@4")
 fixture("lmx-tool", "zip", kind="app", version="2", needs="gcc@2")
 fixture("lmx-tool", "zip", kind="app", version="legacy")
 fixture("other", "zip", kind="app", needs="gcc@1")

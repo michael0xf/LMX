@@ -509,18 +509,56 @@ loader:
                 c.fprintf(c.stderr "Missing entry %s. No files installed.\n" r\binary)
                 return: 0
             return: c.li_join(@path[0] dir ".lmx-installed") && c.li_save(@path[0] r\hash)
-    # A signed Tool record may request exactly one GCC version. Only that
-    # explicit add pairs two downloads. Other dependencies stay manual.
+        # For a pair either side may have been installed on its own.
+        # Return 1 for an exact match, 0 for a missing directory and -1
+        # when an existing directory must be left untouched.
+        present:
+            if: c.li_kind(dir) = 0
+                return: 0
+            label :[200]char
+            c.snprintf(@label[0] 200U "%s@%s" r\name r\version)
+            installedPath :@char c.li_app(req\root @label[0] r\binary r\hash)
+            if: installedPath = 0
+                c.fprintf(c.stderr "Existing %s does not match the signed list or its entry is missing.\n" r\name)
+                return: -1
+            if: c.strcmp(r\name "gcc") = 0
+                c.printf("Use installed GCC: %s\n" installedPath)
+            else:
+                c.printf("Use installed LMX Tool: %s\n" installedPath)
+            c.free(installedPath)
+            return: 1
+    # Select exactly the signed pair for this compiler and target. Older
+    # lists, and targets without a translator, retain a standalone GCC.
     publish:
         req :@Request
         book :@Index
-        r :@Row
+        wanted :@Row
         return: int
         add:
-            delivery\plan(req r req\dest)
+            r :@Row wanted
+            if: c.strcmp(wanted\name "gcc") = 0 && c.strcmp(wanted\kind "tool") = 0
+                dependency :[200]char
+                c.snprintf(@dependency[0] 200U "gcc@%s" wanted\version)
+                items :@@ book\rows
+                i :int 0
+                while: i < book\count
+                    item :@Row (cast: (@Row) items[i])
+                    i += 1
+                    if: c.strcmp(item\name "lmx-tool") = 0 && c.strcmp(item\kind "app") = 0 && c.strcmp(item\needs @dependency[0]) = 0 && eligible\here(item)
+                        if: select\find(item\name item\version book) = item
+                            if: r != wanted
+                                c.fputs("Multiple LMX Tool versions use this GCC. Choose install add lmx-tool VERSION from install list.\n" c.stderr)
+                                return: 0
+                            r := item
+                if: r != wanted
+                    toolLabel :[200]char
+                    c.snprintf(@toolLabel[0] 200U "%s@%s" r\name r\version)
+                    if: c.li_join(req\dest req\root @toolLabel[0]) = 0
+                        return: 0
             compiler :@Row 0
             gccDest :[4096]char
             gccStage :[4096]char
+            haveTool :int 0
             if: c.strcmp(r\name "lmx-tool") = 0 && c.strcmp(r\kind "app") = 0 && c.strncmp(r\needs "gcc@" 4U) = 0
                 version :@char r\needs + 4
                 if: word\valid(version) = 0 || c.li_join(@gccDest[0] req\root r\needs) = 0
@@ -529,42 +567,46 @@ loader:
                 if: compiler = 0 || c.strcmp(compiler\kind "tool") != 0
                     c.fprintf(c.stderr "No compatible GCC %s for %s. Use a separate LMX Tool archive with your system GCC.\n" version c.LI_PLATFORM)
                     return: 0
-                if: c.li_kind(@gccDest[0]) != 0
-                    installedPath :@char c.li_app(req\root r\needs compiler\binary compiler\hash)
-                    if: installedPath = 0
-                        c.fputs("Existing GCC does not match the signed list or its entry is missing.\n" c.stderr)
-                        return: 0
-                    c.printf("Use installed GCC: %s\n" installedPath)
-                    c.free(installedPath)
+                haveTool := delivery\present(req r req\dest)
+                haveGcc :int delivery\present(req compiler @gccDest[0])
+                if: haveTool < 0 || haveGcc < 0
+                    return: 0
+                if: haveTool = 0
+                    delivery\plan(req r req\dest)
+                if: haveGcc
                     compiler := 0
                 else:
                     delivery\plan(req compiler @gccDest[0])
                     if: dependencies\check(req compiler\needs) = 0
                         return: 0
+                if: haveTool && haveGcc
+                    return: 1
             else:
+                delivery\plan(req r req\dest)
                 if: dependencies\check(req r\needs) = 0
                     return: 0
             if: req\yes = 0
                 c.puts("Add --yes to install.")
                 return: 1
-            if: c.li_kind(req\dest) != 0
+            if: haveTool = 0 && c.li_kind(req\dest) != 0
                 c.fputs("Destination already exists. Keep it or remove this version first.\n" c.stderr)
                 return: 0
             stage :[4096]char
-            if: c.li_join(@stage[0] req\temp "module") = 0 || delivery\stage(req r @stage[0]) = 0
+            if: haveTool = 0 && (c.li_join(@stage[0] req\temp "module") = 0 || delivery\stage(req r @stage[0]) = 0)
                 return: 0
             # Check both payloads under the same lock before publishing either.
             if: compiler != 0
                 if: c.li_join(@gccStage[0] req\temp "compiler") = 0 || delivery\stage(req compiler @gccStage[0]) = 0 || c.li_move(@gccStage[0] @gccDest[0] 0) = 0
                     return: 0
-            if: c.li_move(@stage[0] req\dest 0) = 0
+            if: haveTool = 0 && c.li_move(@stage[0] req\dest 0) = 0
                 if: compiler != 0 && c.li_move(@gccDest[0] @gccStage[0] 0) = 0
                     c.fprintf(c.stderr "GCC remains installed at %s.\n" @gccDest[0])
                 c.fputs("Cannot publish this module.\n" c.stderr)
                 return: 0
             if: compiler != 0
                 c.printf("Installed gcc %s at %s/%s\n" compiler\version @gccDest[0] compiler\binary)
-            c.printf("Installed %s %s at %s/%s\n" r\name r\version req\dest r\binary)
+            if: haveTool = 0
+                c.printf("Installed %s %s at %s/%s\n" r\name r\version req\dest r\binary)
             return: 1
     operation:
         req :@Request
@@ -642,7 +684,7 @@ loader:
         show:
             c.puts("mix install list [--online] [--from DIR] [--yes]")
             c.puts("mix install add NAME VERSION [--online] [--from DIR] [--yes]")
-            c.puts("For lmx-tool the plan includes its signed GCC dependency, if specified.")
+            c.puts("A matching lmx-tool and gcc form one install plan. Select lmx-tool VERSION if several match.")
             c.puts("mix install run NAME VERSION [ARG ...]")
             c.puts("mix install remove NAME VERSION [--yes]")
             c.puts("Without --yes: print the plan. Only --online --yes permits HTTPS.")

@@ -1,0 +1,13 @@
+apply.py C:/Nyasha_Planet/LMX C:/Nyasha_Planet/LMX/dev/k3-work/haiku/uncalled-227 7098bae00
+lmx-dev/kernel-3/kernel/builder.lm2: 3191 lines before, 3144 after; taken out: 47 (methods text_char_used_to_size_t, text_word_used_to_size_t, text_number_used_to_size_t)
+lmx-dev/kernel-3/kernel/collection.lm2: 833 lines before, 822 after; taken out: 11 (methods state_index)
+lmx-dev/kernel-3/kernel/conversion_index.lm2: 135 lines before, 127 after; taken out: 8 (methods head_index, arena_head_index_row)
+lmx-dev/kernel-3/kernel/exchange.lm2: 1560 lines before, 1555 after; taken out: 5 (methods arena_to_ulong)
+lmx-dev/kernel-3/kernel/modifiers.lm2: 198 lines before, 181 after; taken out: 17 (methods arena_head_children)
+lmx-dev/kernel-3/kernel/operand.lm2: 46 lines before, 32 after; taken out: 14 (methods left_right_allowed_to_int)
+lmx-dev/kernel-3/kernel/tool.lm2: 2098 lines before, 2082 after; taken out: 16 (methods arena_errors_missing)
+lmx-dev/kernel-3/kernel/types.lm2: 1989 lines before, 1970 after; taken out: 19 (methods arena_word_lmx_to_int)
+lmx-dev/kernel-3/kernel/walk.lm2: 37228 lines before, 37207 after; taken out: 21 (methods state_route_to_int, state_places_local)
+methods taken out: 13
+code lines taken out: 143; comment lines taken out: 15
+groups left empty and taken out: 0

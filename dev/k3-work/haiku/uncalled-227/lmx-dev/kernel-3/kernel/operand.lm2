@@ -1,0 +1,31 @@
+# One DATA header describes a method. Only a use in an expression has
+# a prefix, suffix or infix form. Built-in signs keep their own syntax.
+immutable:
+    Operand:
+        import: @layout
+        class:
+            absent :int 0
+            operation :int 1
+            type :int 2
+            value :int 3
+        ---
+        # Bit masks for syntactic uses, never templates of user methods.
+        uses:
+            infix :int 1
+            prefix :int 2
+            suffix :int 4
+        ---
+        ---
+        ---
+        ---
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # whether a built-in sign is registered with the suffix use (Operand uses): it takes its argument from the left and has no right one, a postfix operation, which leaves a value as the operand it took did.
+            # The one list of them: the rows of the table of signs of Expression take the suffix bit from it, and Binding asks it for what a sign leaves
+            suffix:
+                if: name = 0
+                    return: 0
+                return: (cast: (int) (Printer\arena_name_word\equals(arena name "@") != 0 || Printer\arena_name_word\equals(arena name "++") != 0 || Printer\arena_name_word\equals(arena name "--") != 0))
+        ---

@@ -1,0 +1,183 @@
+== lmx-dev/kernel-3/kernel/builder.lm2 [method text_char_used_to_size_t] lines 2213-2225 (13 lines, 2 comment lines)
+        # a character, a word or a number in decimal written into a text at used: the length written, or 255 where it does
+        # not fit in the 255 characters the text holds - nothing is written then, so that a text never fills past its last byte
+        text_char_used_to_size_t:
+            text :@char
+            c :char
+            used :size_t
+            return: size_t
+            put:
+                if: used >= 255U
+                    return: 255U
+                text[used] := c
+                return: used + 1U
+        ---
+
+== lmx-dev/kernel-3/kernel/builder.lm2 [method text_word_used_to_size_t] lines 2226-2241 (16 lines, 0 comment lines)
+        text_word_used_to_size_t:
+            text :@char
+            word :@KernelLmx
+            used :size_t
+            return: size_t
+            write:
+                if: used + length(word) >= 255U
+                    return: 255U
+                bytes :@char (cast: (@char) word\storage)
+                w :size_t 0U
+                while: w < length(word)
+                    text[used] := bytes[w]
+                    used := used + 1U
+                    w := w + 1U
+                return: used
+        ---
+
+== lmx-dev/kernel-3/kernel/builder.lm2 [method text_number_used_to_size_t] lines 2242-2259 (18 lines, 0 comment lines)
+        text_number_used_to_size_t:
+            text :@char
+            size_t: number used
+            return: size_t
+            write:
+                size_t: digits := 1U, scale := number
+                while: scale >= 10U
+                    scale := scale / 10U
+                    digits := digits + 1U
+                if: used + digits >= 255U
+                    return: 255U
+                size_t: pos := used + digits, v := number
+                while: pos > used
+                    pos := pos - 1U
+                    text[pos] := (cast: (char) (48 + (cast: (int) (v % 10U))))
+                    v := v / 10U
+                return: used + digits
+        ---
+
+== lmx-dev/kernel-3/kernel/collection.lm2 [method state_index] lines 611-621 (11 lines, 1 comment lines)
+        state_index:
+            state :@KernelLmx
+            index :@@
+            return: int
+            # a name index, a Structure of bucket heads, kept without following them
+            keep:
+                buckets :@KernelLmx (cast: (@KernelLmx) index@)
+                if: buckets = 0
+                    return: 0
+                return: state_item_width\keep(state buckets length(buckets) * sizeof(@))
+            ---
+
+== lmx-dev/kernel-3/kernel/conversion_index.lm2 [method head_index] lines 127-129 (3 lines, 0 comment lines)
+        head_index:
+            @@: head index
+        ---
+
+== lmx-dev/kernel-3/kernel/conversion_index.lm2 [method arena_head_index_row] lines 130-134 (5 lines, 0 comment lines)
+        arena_head_index_row:
+            arena :@KernelArena
+            @@: head index
+            row :@KernelLmx
+        ---
+
+== lmx-dev/kernel-3/kernel/exchange.lm2 [method arena_to_ulong] lines 119-123 (5 lines, 1 comment lines)
+        arena_to_ulong:
+            arena :@KernelArena
+            return: ulong
+            # the moment of the nearest expiry, 0 for none: a Thread that waits for a letter wakes by then
+        ---
+
+== lmx-dev/kernel-3/kernel/modifiers.lm2 [method arena_head_children] lines 92-108 (17 lines, 1 comment lines)
+        arena_head_children:
+            arena :@KernelArena
+            head :@@
+            children :@KernelLmx
+            return: int
+            # case/const mark immediate children only. No recursive propagation.
+            mark:
+                if: children = 0
+                    return: 1
+                slots :@@ (cast: (@@) children\storage)
+                i :size_t 0U
+                while: i < length(children)
+                    if: Modifiers\arena_head_address\add(arena head slots[i]) != 0
+                        return: 1
+                    i += 1U
+                return: 0
+        ---
+
+== lmx-dev/kernel-3/kernel/operand.lm2 [method left_right_allowed_to_int] lines 32-45 (14 lines, 2 comment lines)
+        left_right_allowed_to_int:
+            int: left right allowed
+            return: int
+            # Candidate availability is checked only after the frontend selected
+            # adjacency/fixity. It cannot turn an unspaced binary sign into infix.
+            usage:
+                if: left = Operand\class\value
+                    if: right = Operand\class\value && (allowed & Operand\uses\infix) != 0
+                        return: Operand\uses\infix
+                    if: (allowed & Operand\uses\suffix) != 0
+                        return: Operand\uses\suffix
+                if: right = Operand\class\value
+                    return: allowed & Operand\uses\prefix
+                return: 0
+
+== lmx-dev/kernel-3/kernel/tool.lm2 [method arena_errors_missing] lines 1437-1452 (16 lines, 1 comment lines)
+        # 1 where one of the diagnostics names a call that found no method
+        arena_errors_missing:
+            errors :@KernelLmx
+            return: int
+            missing:
+                if: errors = 0
+                    return: 0
+                at :size_t 0U
+                while: at < length(errors)
+                    slots :@@ (cast: (@@) errors\storage)
+                    diagnostic :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[at])\storage)
+                    if: diagnostic\missing != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+
+== lmx-dev/kernel-3/kernel/types.lm2 [method arena_word_lmx_to_int] lines 758-776 (19 lines, 4 comment lines)
+        # whether the word is the system TYPE lmx, read through the closed set of the system TYPEs: the table gives the spelling lmx the structure
+        # TYPE, so the word is lmx where the system TYPE it names is that TYPE. A word that names no system TYPE is no lmx (0), so 0 never matches 0
+        arena_word_lmx_to_int:
+            arena :@KernelArena
+            word :@KernelLmx
+            return: int
+            test:
+                if: arena = 0 || word = 0
+                    return: 0
+                # the closed set puts the structure TYPE on the spelling lmx alone (the aliases are byte, sbyte and ssize_t), so a spelling of another length or of other bytes is no lmx: told
+                # by its length and three bytes, where the search of the namespace costs a lookup of a name for each of its 33 fields
+                letters :@char (cast: (@char) word\storage)
+                if: length(word) != 3U || letters[0] != 'l' || letters[1] != 'm' || letters[2] != 'x'
+                    return: 0
+                system_type :@KernelLmx Types\arena_spelling\system(arena word)
+                if: system_type = 0
+                    return: 0
+                return: (cast: (int) (system_type = Types\arena_to_ref_lmx\lmx_pointer(arena)))
+        ---
+
+== lmx-dev/kernel-3/kernel/walk.lm2 [method state_route_to_int] lines 6127-6134 (8 lines, 2 comment lines)
+        state_route_to_int:
+            state :@WalkState
+            formal :@@
+            value :@@
+            return: int
+            # whether the conversion table has a route from the TYPE of the actual at value to the TYPE of the input declared at formal («To convert a primitive, a method uses a permitted route from its actor's
+            # conversion table. Without such a route, the conversion is rejected», LMX_semantics :229): 1 where it has one, or where one of the two TYPEs is not known here; 0 otherwise
+        ---
+
+== lmx-dev/kernel-3/kernel/walk.lm2 [method state_places_local] lines 8441-8453 (13 lines, 1 comment lines)
+        state_places_local:
+            index :@ScopeIndex
+            return: int
+            # the arrays of a local names index, and the record itself, given back (the names check only)
+            release:
+                Memory\address\free(index\keys)
+                Memory\address\free(index\cells)
+                Memory\address\free(index\next)
+                Memory\address\free(index\heads)
+                Memory\address\free(index\os_cells)
+                Memory\address\free(index\import_cells)
+                Memory\address\free((cast: (@) index))
+                return: 0

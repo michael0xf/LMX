@@ -127,3 +127,60 @@ The rule of SHAPE is now in ARRAY-SHAPE-ALGORITHM-20261223.md, written on the au
 initialization and assignment, the limits by `size_t`, elements of another TYPE. Where the two pages differ, that one
 stands. What stays from this page: the native check once per assignment and its measure, the failed check as the
 implicit `interpreter`.
+
+## The extents of an Array inside a method (27 December; asked by mac-numbers for 228; D, mine; nothing run)
+
+His page: `dev/k3-work/mac-numbers/extents/PAGE.md` (f91154bb1); his probes on the released 225, not mine. Read:
+that page; `html/LMX_semantics.en.md` 12.1.2 (:2079-2099), 12.1.5 (:2181-2189), 12.2 (:2235-2256), :1970;
+`docs/core_catalog/types/array_descriptors/README.ru.md` and `receivers.lmx`; `arrays.lm2:606-618, :825-849`;
+the decision of 23 December above.
+
+**(a) The formula and the one check are right; where the strides come from is the TYPE of the Array that is
+indexed.** 12.1.5: `k = (...((i0 * d1 + i1) * d2 + i2)...)`, checked once against `0 <= k < length(array)`, never
+each coordinate; «Missing, underdetermined dimensions produce the ordinary diagnostic when coordinate access needs
+them». The strides need every extent but the first. Two cases, and they differ:
+1. **A formal that is an Array** (`m :[][3]double`). The place has the TYPE its declaration writes, and the strides
+   come from that TYPE, so they are known at TRANSLATION: `d1` is 3 for any actual, and nothing is read at run. A
+   formal `m :[][]double` has two extents missing; «Multiple missing extents remain unknown» (12.1.2), so `m[i][j]`
+   is the ordinary diagnostic, given at translation. The book says of such a place, filled even from written rows,
+   that the rows «neither become persistent shape metadata nor specialize the type. … To retain both extents, write
+   `[2][3]int`», and 12.2: «Unspecified axes stay unspecified; observing initializer rows does not create
+   per-object type metadata». Filling an input follows the rule of filling any place. So a matrix handed by value
+   into `[][]` keeps its elements and its count and loses its shape. The shape is kept by writing it: `[][3]`, a
+   computed `[n][n]` with `n` an input (an extent is a VALUE, :2099), or a pointer.
+2. **A formal that is a pointer** (`m :@[][]double`, or a bare `@`). The Array is the caller's own, and its TYPE is
+   the TARGET's: «`type@` can report a different target type» (12.2), «A matrix has rank two whether it is accessed
+   directly or through a pointer» (:1970). Here the strides are read at run from the target's description, once at
+   the access, and an unknown `d1` is the diagnostic at that access. It is the rule of WALK-NOTES section 65,
+   «completed»: an index through a pointer is the index operation of what the pointer designates.
+The one check is made where the road checks a single index today; this page adds none and removes none.
+
+**A fact of his page to probe before code.** He read in `arrays.lm2:608-615` that an input of open extents «takes
+the ACTUAL's description», so that `m :[][]double` given `[2][3]double` would have the TYPE `[2][3]double` while
+the method runs. That method's own comment calls it the value of a group assignment, and he did not run it. By
+case 1 the place of an Array formal has its DECLARED TYPE. Two programs say which the kernel does, on both roads:
+`type(m)` inside the method against `type(a)` outside; and `v :[]int` given a `[3]int`, then `sys.resize(v 5)`,
+which a `[3]int` refuses and a `[]int` takes. If the kernel hands the actual's description to the place, that is
+the thing to mend, not a ground for the rule.
+
+**(b) Neither a method hidden from programs nor a new word: every program may ask already.** 12.2:
+`sys.descriptor(type(m))` «returns the canonical type description itself», and «That description contains the
+primitive or element storage contract, rank, written axis constraints, and compatibility relations»; through a
+pointer, `type@`. The type pages name the ordinary receivers over it: `ArrayRank\get`, `ArrayAxis\get` (a pair
+known / extent), `ArrayExtent\get` («Записанный размер или единственное выводимое значение; отказ при
+неоднозначности. TYPE не сужается»), `ArrayDenseStride\get`. `math.linear` asks through those, as any program
+does. A method of the kernel that reads the TYPE and is «not visible to programs» would put a fact of the graph
+where a program cannot see it; the description is an ordinary Structure and a TYPE is its address. What is owed:
+that the description's axes can be read today (a probe), and their field names fixed in the contract if they are
+not (mac-opus).
+
+**(c) A `[6]` actual to a `[][]` formal is NOT refused at admission.** 12.1.2: «A flat `[][]int: [1 2 3 4 5 6]` is
+valid without guessing a rectangle. Flat operations remain available; only an operation needing unknown axes
+diagnoses missing shape». The author, 23 December: a flat six is taken by `[2][3]int`. A flat Array is admitted
+wherever its count fits, and a receiver with no written extent takes any count. Today's admission is right; the
+refusal belongs to the coordinate access.
+
+His point 2 (a raw address is no Array: no record, no TYPE, no `length`; refused, with better words) stands.
+
+**Told to the author, as a consequence he may turn:** a matrix handed by value into a `[][]` input loses its shape
+inside the method; `[][3]`, `[n][n]` or a pointer keep it.

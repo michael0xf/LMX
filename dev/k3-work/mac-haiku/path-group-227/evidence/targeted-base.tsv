@@ -1,0 +1,7 @@
+snapshot	program	tool_status	translation	lm3_status	lm3_result	groups_in_program
+base	control_int	0	C	0	1	0
+base	control_at	0	C	0	7	0
+base	owner_pattern	0	C	0	7	3
+base	owner_cursor	0	C	0	9	1
+base	retry_job	0	C	0	4	51
+base	array_defaults	0	C	0	1	1

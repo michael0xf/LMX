@@ -1,0 +1,7 @@
+snapshot	program	tool_status	translation	lm3_status	lm3_result	groups_in_program
+mut-array	control_int	0	C	0	1	0
+mut-array	control_at	0	C	0	7	0
+mut-array	owner_pattern	0	C	0	7	3
+mut-array	owner_cursor	0	C	0	9	1
+mut-array	retry_job	0	C	0	4	51
+mut-array	array_defaults	15	a field read through a bare pointer, whose Structure is not named at the place, is not written yet \ [in AstraKernelStatus\run]	1	a path that names no one value is not interpreted yet	1

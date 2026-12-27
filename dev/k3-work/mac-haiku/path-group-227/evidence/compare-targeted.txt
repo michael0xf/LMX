@@ -1,0 +1,11 @@
+base (group form) against after2 (single forms), translator and LM3, 225: programs equal in 6 of 6
+  control_int     base 0 1                              after2 0 1
+  control_at      base 0 7                              after2 0 7
+  owner_pattern   base 0 7                              after2 0 7
+  owner_cursor    base 0 9                              after2 0 9
+  retry_job       base 0 4                              after2 0 4
+  array_defaults  base 0 1                              after2 0 1
+mut-owner (after2 without one declaration): answers changed in ['owner_pattern']; expected owner_pattern
+mut-cursor (after2 without one declaration): answers changed in ['owner_cursor']; expected owner_cursor
+mut-array (after2 without one declaration): answers changed in ['array_defaults']; expected array_defaults
+mut-retry (after2 without one declaration): answers changed in ['retry_job']; expected retry_job

@@ -247,31 +247,27 @@ FxArrayIndexDefaults:
 
 FxArrayProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `*`
-        reduce := `+`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `*`
+    reduce :@ `+`
 
 FxArrayMinPlusProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayFirstStart\make)
-        kernel := `+`
-        reduce := min
+    start :@ @(FxArrayFirstStart\make)
+    kernel :@ `+`
+    reduce :@ min
 
 FxArrayBooleanProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `&`
-        reduce := `|`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `&`
+    reduce :@ `|`
 
 FxArrayGf2ProductProfile:
     copy(@FxArrayIndexDefaults)
-    @:
-        start := @(FxArrayInitialStart\make)
-        kernel := `&`
-        reduce := `^`
+    start :@ @(FxArrayInitialStart\make)
+    kernel :@ `&`
+    reduce :@ `^`
 
 # Capture values, not aliases to changing primitive places. Reference values
 # preserve targets. A prepared RHS occurrence is not reevaluated per target.

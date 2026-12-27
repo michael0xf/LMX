@@ -1,0 +1,16 @@
+{
+ "shas": {
+  "LMX_Receivers.lmx": "72bb93634c6f8da8d26b6f3aede1e828c5808f7a17108ece05a5d35b9b325dc0",
+  "src/array_expression_ops.lmx": "f7f41c4f019f1bf12fa97f1ac9b0859f5567304d8641ed5cdb65a6f1e53cfc81",
+  "src/regex/support.lmx": "398c0dca6a7b392debaf694f292b712dabaf02ca25a67e9a69b80aea82425a9c",
+  "src/coreComparisonGroups.lmx": "62171630e1aa8563cd790079aede9afee3759a70202eca2a8d5bb0d6e01d2a76",
+  "docs/spec/TENSOR_EXPRESSIONS.md": "87cef361a68fb2098edccff364f12e06744f3dfb336c9d4e6e043f105d218385"
+ },
+ "diffs": {
+  "LMX_Receivers.lmx": 46,
+  "src/array_expression_ops.lmx": 31,
+  "src/regex/support.lmx": 6,
+  "src/coreComparisonGroups.lmx": 9
+ },
+ "page_diff": 12
+}

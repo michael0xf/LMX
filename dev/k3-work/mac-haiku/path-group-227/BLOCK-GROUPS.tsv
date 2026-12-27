@@ -1,0 +1,11 @@
+group	declared as a block group (origin/main)	creates an instance (merge or copy)	reads a field by path	method calls by path	note
+FxGroupBy	yes (src/collections.lmx:237)	no	no	yes (groupBy, 7 sites)	
+FxAllOf	yes (src/coreComparisonGroups.lmx:75)	no	no	yes (allOf, 6 sites)	
+FxEquals	yes (src/coreGenericOperations.lmx:14)	no	no	yes (equals, 6 sites)	
+FxStdWindows	yes (src/coreStandardFunctional.lmx:128, block int:)	no	no	yes (windows, 8 sites)	
+FxStdGroupAdjacent	yes (src/coreStandardFunctional.lmx:314)	no	no	yes (groupAdjacent, 6 sites)	
+FxSequenceDifference	yes (src/coreStandardLisp.lmx:134, block int:)	no	no	yes (find, 12 sites)	
+FxTrimMember	yes (src/coreStandardText.lmx:99)	no	no	yes (test, 4 sites)	
+FxTrimInputs	yes (src/coreStandardText.lmx:136)	no	no	no	named 6 times without merge, copy or path reads; read its uses by hand if needed
+RxSelectAt	yes (src/regex/operations.lmx:4, block int:)	no	no	yes (select, 8 sites)	
+FxAdapterUnused	not in the library	no	no	no	the name occurs only in archived patches under dev/archive/branches

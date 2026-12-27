@@ -1,0 +1,5 @@
+base commit: f66ed3865 (main; the last commit that changed lmx-dev/kernel-3/tests/walk_check.lm2)
+base sha256 of lmx-dev/kernel-3/tests/walk_check.lm2: 8c9e30e6424e2eaceffecc57bc34010d74db37f283ba5b829dbe7e4d83fd129b
+the change: walk_check.lm2 (two edits: the form names are copied when they are taken, and freed at the end); made by make_fix.py, which asserts that each edit matches exactly once
+the tested file: sha256 c22430b12585f738391df500baff4eec3a5067345dedf73e815a13b2942ec8c1
+check of 27 December 2026 (the 227 root): memcheck of the mended product with its text beside it: exit 0, 66 output lines, 0 invalid reads, 0 errors; p227 and z227 print equal outputs on it (all lines, names included)

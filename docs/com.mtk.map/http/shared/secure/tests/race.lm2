@@ -1,0 +1,199 @@
+# A single owner serializes five competing edits. The driver issues all five
+# writes before it reads the first reply. No journal inspection or fixed winner.
+SecureRace:
+    import: @layout
+    State:
+        cursor :[6]@char
+        request :[6]@char
+        answer :[6]@
+        order :[5]int
+        cells :@ 0
+        round :int 0
+        revision :int 0
+    ---
+    field:
+        item :@c.cJSON
+        name :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(item name)
+    request:
+        actor :int
+        line :@char
+        return: @c.cJSON
+        send:
+            if: check.send\line(actor line) = 0
+                return: 0
+            raw :@char check.read\line(actor 30000)
+            return: c.cJSON_ParseWithOpts(raw 0 1)
+        ok:
+            got :@c.cJSON request\send(actor line)
+            if: c.cJSON_IsTrue(field\get(got "ok"))
+                return: got
+            c.fprintf(c.stderr "Participant %d failed: %s\n" actor line)
+            c.cJSON_Delete(got)
+            return: 0
+    model:
+        actor :int
+        return: int
+        repeat:
+            again :@c.cJSON request\send(actor State\request[actor])
+            ok :int check.answer\same("repeated edit" State\round (cast: (@c.cJSON) State\answer[actor]) again)
+            c.cJSON_Delete(again)
+            return: ok
+        snapshot:
+            msg :[128]char
+            c.snprintf(@msg[0] 128U "{\"op\":\"snapshot\",\"id\":\"finish\",\"cursor\":\"%s\"}" State\cursor[actor])
+            if: State\revision = 0
+                c.strcpy(@msg[0] "{\"op\":\"snapshot\",\"id\":\"initial\"}")
+            reply :@c.cJSON request\ok(actor @msg[0])
+            rev :@c.cJSON field\get(reply "revision")
+            ok :int c.cJSON_IsNumber(rev) && rev\valueint = State\revision && check.answer\same("snapshot" actor (cast: (@c.cJSON) State\cells) field\get(reply "cells"))
+            c.cJSON_Delete(reply)
+            return: ok
+    turn:
+        return: int
+        play:
+            n :int State\round
+            cells :@c.cJSON (cast: (@c.cJSON) State\cells)
+            count :int c.cJSON_GetArraySize(cells)
+            here :int TestChoices.choice\below(count + 1)
+            i :int 5
+            while: i > 1
+                j :int TestChoices.choice\below(i)
+                i -= 1
+                tmp :int State\order[i]
+                State\order[i] := State\order[j]
+                State\order[j] := tmp
+            text :[256]char
+            i := 0
+            while: i < 5
+                actor :int State\order[i]
+                c.snprintf(@text[0] 256U "{\"op\":\"move\",\"id\":\"p%d\",\"cursor\":\"%s\",\"position\":%d}" n State\cursor[actor] here)
+                moved :@c.cJSON request\ok(actor @text[0])
+                if: moved = 0
+                    return: 0
+                c.cJSON_Delete(moved)
+                i += 1
+            remove :[6]int
+            random :[6]uint32_t
+            i := 0
+            while: i < 5
+                actor :int State\order[i]
+                remove[actor] := TestChoices.choice\below(1 + (here < count))
+                random[actor] := TestChoices.sample\word()
+                c.free(State\request[actor])
+                c.cJSON_Delete((cast: (@c.cJSON) State\answer[actor]))
+                State\answer[actor] := 0
+                c.snprintf(@text[0] 256U "{\"op\":\"edit\",\"id\":\"e%d\",\"cursor\":\"%s\",\"baseRevision\":%d,\"remove\":%d,\"cells\":[\"%d-%d-%u\"]}" n State\cursor[actor] State\revision remove[actor] actor n random[actor])
+                State\request[actor] := c.strdup(@text[0])
+                if: check.send\line(actor State\request[actor]) = 0
+                    return: 0
+                i += 1
+            State\revision += 1
+            winner :int 0
+            loser :int 0
+            i := 0
+            while: i < 5
+                actor :int State\order[i]
+                got :@c.cJSON c.cJSON_ParseWithOpts(check.read\line(actor 30000) 0 1)
+                State\answer[actor] := got
+                rev :@c.cJSON field\get(got "revision")
+                if: c.cJSON_IsNumber(rev) = 0 || rev\valueint != State\revision
+                    return: 0
+                if: c.cJSON_IsTrue(field\get(got "ok"))
+                    if: winner
+                        return: 0
+                    winner := actor
+                else:
+                    error :@char c.cJSON_GetStringValue(field\get(got "error"))
+                    if: c.cJSON_IsFalse(field\get(got "ok")) = 0 || error = 0 || c.strcmp(error "staleRevision") != 0
+                        c.fprintf(c.stderr "Expected staleRevision from participant %d\n" actor)
+                        return: 0
+                    if: loser = 0
+                        loser := actor
+                i += 1
+            if: winner = 0 || loser = 0
+                return: 0
+            c.snprintf(@text[0] 256U "%d-%d-%u" winner n random[winner])
+            if: remove[winner]
+                c.cJSON_DeleteItemFromArray(cells here)
+            if: c.cJSON_InsertItemInArray(cells here c.cJSON_CreateString(@text[0])) = 0
+                return: 0
+            i := 0
+            while: i < 5
+                if: model\repeat(State\order[i]) = 0
+                    return: 0
+                i += 1
+            c.snprintf(@text[0] 256U "{\"op\":\"snapshot\",\"id\":\"b%d\",\"cursor\":\"%s\"}" n State\cursor[loser])
+            snap :@c.cJSON request\ok(loser @text[0])
+            pos :@c.cJSON field\get(snap "position")
+            if: c.cJSON_IsNumber(pos) = 0 || pos\valueint < 0 || pos\valueint > c.cJSON_GetArraySize(cells)
+                return: 0
+            c.snprintf(@text[0] 256U "%d-%d-%u" loser n random[loser])
+            inserted :int c.cJSON_InsertItemInArray(cells pos\valueint c.cJSON_CreateString(@text[0]))
+            c.cJSON_Delete(snap)
+            if: inserted = 0
+                return: 0
+            c.snprintf(@text[0] 256U "{\"op\":\"edit\",\"id\":\"r%d\",\"cursor\":\"%s\",\"baseRevision\":%d,\"remove\":0,\"cells\":[\"%d-%d-%u\"]}" n State\cursor[loser] State\revision loser n random[loser])
+            retry :@c.cJSON request\ok(loser @text[0])
+            State\revision += 1
+            rev :@c.cJSON field\get(retry "revision")
+            ok :int c.cJSON_IsNumber(rev) && rev\valueint = State\revision && check.answer\same("fresh retry" n cells field\get(retry "cells"))
+            c.cJSON_Delete(retry)
+            return: ok
+    start:
+        return: int
+        suite:
+            if: SecureCluster.group\create() = 0 || SecureCluster.group\restart() = 0
+                return: 0
+            TestChoices.seed\start(20261225U)
+            State\cells := c.cJSON_CreateArray()
+            actor :int 2
+            while: actor <= 5
+                grant :[96]char
+                c.snprintf(@grant[0] 96U "{\"op\":\"grant\",\"id\":\"rights%d\",\"subject\":%d,\"mask\":3}" actor actor)
+                rights :@c.cJSON request\ok(1 @grant[0])
+                if: rights = 0
+                    return: 0
+                c.cJSON_Delete(rights)
+                actor += 1
+            actor := 1
+            while: actor <= 5
+                opened :@c.cJSON request\ok(actor "{\"op\":\"open\",\"id\":\"race\",\"bias\":\"left\"}")
+                cursor :@char c.cJSON_GetStringValue(field\get(opened "cursor"))
+                if: cursor = 0
+                    return: 0
+                State\cursor[actor] := c.strdup(cursor)
+                State\order[actor - 1] := actor
+                c.cJSON_Delete(opened)
+                actor += 1
+            if: model\snapshot(1) = 0
+                return: 0
+            while: State\round < 50
+                if: turn\play() = 0
+                    return: 0
+                State\round += 1
+            if: SecureCluster.group\restart() = 0
+                return: 0
+            actor := 1
+            while: actor <= 5
+                if: model\repeat(actor) = 0 || model\snapshot(actor) = 0
+                    return: 0
+                actor += 1
+            return: State\revision = 100
+        run:
+            ok :int start\suite()
+            check.children\stop()
+            actor :int 1
+            while: actor <= 5
+                c.free(State\cursor[actor])
+                c.free(State\request[actor])
+                c.cJSON_Delete((cast: (@c.cJSON) State\answer[actor]))
+                actor += 1
+            c.cJSON_Delete((cast: (@c.cJSON) State\cells))
+            if: ok = 0
+                c.fprintf(c.stderr "Race failed in round %d at revision %d\n" (State\round + 1) State\revision)
+                return: 1
+            c.puts("PASS 50 races, 250 simultaneous attempts, 50 fresh retries, five matching snapshots at revision 100")
+            return: 0

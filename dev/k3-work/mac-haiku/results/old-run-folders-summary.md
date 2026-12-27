@@ -36,8 +36,7 @@ names (first 40): after after-acc after-acc.work after-meter200.exit after-meter
 
 ## o-types (334592 KiB, 7101 files)
 names (first 40): base218 case-mod-combo case-mod2-combo case-orig-combo chain_combo.out chain_combo.sh combo218 combo218.apply.log gen-combo gen-combo.log gen-patch218.log gen-patch218dbg.log gen-patch218dbg2 gen-patch218dbg2.log gen-patch218v2.log gen-patch218v3.log gen-patch218v4 gen-patch218v4.log gen-patch218v4dbg gen-patch218v4dbg.log gen-patch218v5 gen-patch218v5.log make_debug.py make_debug2.py make_debug3.py patched218dbg patched218v4 patched218v4dbg patched218v5 reg-combo reg-combo.log reg-v5 reg-v5.log roads-dbg.log roads-dbg2.log roads-dbg3.log roads-v2.log roads-v3.log roads-v4.log roads-v5.log 
-- roads-dbg.log: dev/k3-work/mac-haiku/o-types/ot03_fixed_bare.lm2	direct: Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe
-un L1Unit prints the unit as the
+- roads-dbg.log: dev/k3-work/mac-haiku/o-types/ot03_fixed_bare.lm2	direct: Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe\run L1Unit prints the unit as the
 - gen-patch218v2.log: the tool for the cases: /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/o-types/gen-patch218v2/b/3/lmx (product 2) window: over, exit 0, peak 310 MiB 
 - reg-combo.log: window: over, exit 0, peak 211 MiB combo chain done 
 - gen-patch218v3.log: the tool for the cases: /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/o-types/gen-patch218v3/b/3/lmx (product 2) window: over, exit 0, peak 266 MiB 
@@ -47,10 +46,8 @@ un L1Unit prints the unit as the
 - combo218.apply.log: applied: helper, mark in handed, refusal in computed_source and in the record path of filled, in build/mac-haiku/o-types/combo218/kernel/interpreter.lm2 
 - gen-patch218dbg.log: the tool for the cases: /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/o-types/gen-patch218dbg/b/3/lmx (product 2) window: over, exit 0, peak 319 MiB 
 - roads-v5.log: done: red 0 window: over, exit 0, peak 212 MiB 
-- roads-dbg2.log: dev/k3-work/mac-haiku/o-types/ot03_fixed_bare.lm2	direct: Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe
-un L1Unit prints the unit as the
-- roads-dbg3.log: dev/k3-work/mac-haiku/o-types/ot01a_bare_dynamic.lm2	direct: Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe
-un L1Unit prints the unit as 
+- roads-dbg2.log: dev/k3-work/mac-haiku/o-types/ot03_fixed_bare.lm2	direct: Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe\run L1Unit prints the unit as the
+- roads-dbg3.log: dev/k3-work/mac-haiku/o-types/ot01a_bare_dynamic.lm2	direct: Tool 11 the conversion table has no route from the TYPE of the actual to the TYPE of the input data in Probe\run L1Unit prints the unit as 
 - roads-v4.log: done: red 3 window: over, exit 0, peak 203 MiB 
 - gen-patch218dbg2.log: the tool for the cases: /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/o-types/gen-patch218dbg2/b/3/lmx (product 2) window: over, exit 0, peak 419 MiB 
 - chain_combo.out: 

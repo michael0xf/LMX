@@ -26,7 +26,5 @@ Look for `Signature Verified Successfully`. If verification fails, do not run th
 | Embedded kernel with the module loader API | [Linux x86-64 · 2.39 MB](downloads/226/LMX-Embedded-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Embedded-226-linux-x86_64.zip.sig) |
 | Module loader | [Windows x64 · 1.40 MB](downloads/226/LMX-Loader-226-windows-x64.zip) | [.sig](downloads/226/LMX-Loader-226-windows-x64.zip.sig) |
 | Module loader | [Linux x86-64 · 1.50 MB](downloads/226/LMX-Loader-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Loader-226-linux-x86_64.zip.sig) |
-| LMX Tool translator | [Windows x64 · 3.51 MB](downloads/226/LMX-Tool-226-windows-x64.zip) | [.sig](downloads/226/LMX-Tool-226-windows-x64.zip.sig) |
-| LMX Tool translator | [Linux x86-64 · 3.59 MB](downloads/226/LMX-Tool-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Tool-226-linux-x86_64.zip.sig) |
 
 Use `mix about` in Commander or `lmx about` in the translator for the full MIT license and author contact details.

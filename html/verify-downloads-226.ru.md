@@ -26,7 +26,5 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-2
 | Встраиваемое ядро с интерфейсом загрузчика | [Linux x86-64 · 2,39 МБ](downloads/226/LMX-Embedded-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Embedded-226-linux-x86_64.zip.sig) |
 | Загрузчик модулей | [Windows x64 · 1,40 МБ](downloads/226/LMX-Loader-226-windows-x64.zip) | [.sig](downloads/226/LMX-Loader-226-windows-x64.zip.sig) |
 | Загрузчик модулей | [Linux x86-64 · 1,50 МБ](downloads/226/LMX-Loader-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Loader-226-linux-x86_64.zip.sig) |
-| Переводчик LMX Tool | [Windows x64 · 3,51 МБ](downloads/226/LMX-Tool-226-windows-x64.zip) | [.sig](downloads/226/LMX-Tool-226-windows-x64.zip.sig) |
-| Переводчик LMX Tool | [Linux x86-64 · 3,59 МБ](downloads/226/LMX-Tool-226-linux-x86_64.zip) | [.sig](downloads/226/LMX-Tool-226-linux-x86_64.zip.sig) |
 
 Команда `mix about` в Commander и `lmx about` в переводчике выводят полную лицензию MIT, имя автора и контакты.

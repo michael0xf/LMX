@@ -18,7 +18,6 @@ Look for `Signature Verified Successfully`. If verification fails, do not run th
 | Commander, terminal | [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
 | Terminal MP3 player | [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
 | Embeddable kernel | [Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
-| LMX Tool translator | [Linux x86-64 · 3.55 MB](downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip.sig) |
 
 Both Commander editions were built with GCC. They include SQLite and clients for MySQL, PostgreSQL and MongoDB. Configure your own server and account details.
 

@@ -18,7 +18,6 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-2
 | Commander в терминале | [Linux x86-64 · 10,30 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
 | MP3-плеер для терминала | [Linux x86-64 · 0,84 МБ](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
 | Встраиваемое ядро | [Linux x86-64 · 2,39 МБ](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
-| Транслятор LMX Tool | [Linux x86-64 · 3,55 МБ](downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Tool-226-r2-linux-x86_64.zip.sig) |
 
 Оба варианта Commander собраны GCC. В них входят SQLite и клиенты MySQL, PostgreSQL и MongoDB. Настройки сервера и учётные данные задаёт пользователь.
 

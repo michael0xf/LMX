@@ -2,3 +2,6 @@ lifted_lazy	lifted_lazy.lm2	LiftedLazy\run	0	a failing call in a lazy side or in
 leap_loop_refused	leap_loop_refused.lm2	LeapLoopRefused\run	0	the covered call in the condition of a loop is written now: the refusal of this row turns into its answer
 throws_while_lifted	throws_while_lifted.lm2	ThrowsWhileLifted\run	103	was refused_throws_while of refused_rows_f: a failing call in the condition of a loop
 throws_unsure_lifted	throws_unsure_lifted.lm2	ThrowsUnsureLifted\run	0	was refused_throws_unsure of refused_rows_f: a failing call on the right of || is not run when the left says so
+lifted_order_and_or	lifted_order_and_or.lm2	LiftedOrderAndOr\run	21	a() && b() || c(): b not called, c called, two calls
+lifted_order_branch	lifted_order_branch.lm2	LiftedOrderBranch\run	0	x + f() * (g() ? h() : 1) with f writing x
+lifted_order_retry	lifted_order_retry.lm2	LiftedOrderRetry\run	0	while: next() && n < 3 with continue, inside retryable

@@ -1,0 +1,42 @@
+include: "<stddef.h>"
+
+# the condition is asked once a turn; after retry the loop begins anew (opus, 27 December 2026)
+LiftedOrderRetry:
+    return: int
+    St:
+        items :int 5
+        asked :int 0
+    Calls:
+        return: int
+        next:
+            throws: Halt
+            LiftedOrderRetry\St\asked := LiftedOrderRetry\St\asked + 1
+            if: LiftedOrderRetry\St\items > 0
+                LiftedOrderRetry\St\items := LiftedOrderRetry\St\items - 1
+                return: 1
+            return: 0
+    run:
+        int: n := 0, done := 0, caught := 0, turns := 0
+        ---
+            retryable:
+                while: Calls\next() && n < 3
+                    n := n + 1
+                    if: n = 1
+                        continue
+                    turns := turns + 1
+                if: done = 0
+                    if: LiftedOrderRetry\St\asked != 4 || n != 3 || turns != 2
+                        return: 1
+                    done := 1
+                    n := 0
+                    retry
+            catch:
+                Halt:
+                    caught := 1
+        ---
+        if: caught != 0
+            return: 2
+        if: LiftedOrderRetry\St\asked != 6 || n != 1 || turns != 2
+            return: 3
+        return: 0
+end: LiftedOrderRetry

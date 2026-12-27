@@ -112,12 +112,17 @@ Leaf:
     return: int
     make:
         mvar :@int G\mvar
+        # the order rule (see Expr; off with avoid 2048): an operand beside a call holds no read, so a literal stands for the place
+        if: G\noread > 0
+            return: Lit\make()
         if: G\stage >= 2
             second :int Leaf2\make()
             if: second != 0
+                G\reads := G\reads + 1
                 return: second
         if: G\nvis > 0 && Pick\of(100) < 62
             vis :@int G\vis
+            G\reads := G\reads + 1
             return: Node\make(2 vis[Pick\of(G\nvis)] 0 0)
         lit :int Lit\make()
         if: Pick\of(100) < 18
@@ -160,7 +165,20 @@ Expr:
                             op := 17 + Pick\of(2)
             if: G\plain != 0 && (op = 4 || op = 5)
                 op := 6 + Pick\of(3)
+            calls_0 :int G\calls
+            reads_0 :int G\reads
             left :int Expr\make(depth - 1)
+            # the order rule (off with avoid 2048): the right operand stands beside the left one, and C gives no order to two such operands. Where the left one
+            # makes a call, the right one holds no call and no read (beside 2); where the left one reads a place, the right one holds no call (beside 1). && and || keep their order
+            beside :int 0
+            if: (G\avoid & 2048) = 0 && op != 17 && op != 18
+                if: G\calls != calls_0
+                    beside := 2
+                else:
+                    if: G\reads != reads_0
+                        beside := 1
+            G\nocall := G\nocall + (cast: (int) (beside != 0))
+            G\noread := G\noread + (cast: (int) (beside = 2))
             right :int 0
             if: op = 4 || op = 5
                 # a divisor that is seldom zero: a literal 1 .. 9, or anything with its lowest bit set
@@ -178,6 +196,8 @@ Expr:
                         right := Expr\make(depth - 1)
                 else:
                     right := Expr\make(depth - 1)
+            G\nocall := G\nocall - (cast: (int) (beside != 0))
+            G\noread := G\noread - (cast: (int) (beside = 2))
             return: Node\make(4 left right op)
         if: r < 78
             operand :int Expr\make(depth - 1)
@@ -196,7 +216,7 @@ Expr:
             choice :int Node\make(5 cond yes 0)
             nd[choice] := no
             return: choice
-        if: G\cur > 0 && G\calls < 2
+        if: G\cur > 0 && G\calls < 2 && G\nocall = 0
             callee :int Pick\of(G\cur)
             if: mlev[callee] <= 2 && (G\plain = 0 || mplain[callee] != 0)
                 G\calls := G\calls + 1
@@ -205,13 +225,34 @@ Expr:
                 first :int 0
                 last :int 0
                 i :int 0
+                # the order rule (off with avoid 2048): the actuals stand side by side too: after an actual that makes a call, the next ones hold neither a call nor a read;
+                # after one that reads a place, the next ones hold no call (the rule of the operands of a binary operator, see Expr)
+                seen_calls :int 0
+                seen_reads :int 0
                 while: i < mnin[callee]
                     actual :int 0
                     # step 3: an input that has a value of its own is left out of some calls
                     if: G\stage >= 3 && vdef[mvar[callee] + i] != 0 && Pick\of(100) < 45
                         actual := Node\make(11 (mvar[callee] + i) 0 0)
                     else:
+                        beside_a :int 0
+                        if: (G\avoid & 2048) = 0
+                            if: seen_calls != 0
+                                beside_a := 2
+                            else:
+                                if: seen_reads != 0
+                                    beside_a := 1
+                        calls_a :int G\calls
+                        reads_a :int G\reads
+                        G\nocall := G\nocall + (cast: (int) (beside_a != 0))
+                        G\noread := G\noread + (cast: (int) (beside_a = 2))
                         actual := Expr\make(1)
+                        G\nocall := G\nocall - (cast: (int) (beside_a != 0))
+                        G\noread := G\noread - (cast: (int) (beside_a = 2))
+                        if: G\calls != calls_a
+                            seen_calls := 1
+                        if: G\reads != reads_a
+                            seen_reads := 1
                     if: first = 0
                         first := actual
                     else:

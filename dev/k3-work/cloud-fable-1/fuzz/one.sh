@@ -29,6 +29,9 @@ TCC=${FUZZ_TCC:-"$R/usr/bin/tcc -B$R/usr/lib/x86_64-linux-gnu/tcc"}
 ATOMIC=${ATOMIC:-/usr/lib/x86_64-linux-gnu/libatomic.so.1}
 D=$OUT/$SEED
 STYLE=${FUZZ_STYLE:-$((SEED % 216))}
+# the order rule of the generator is on; FUZZ_ORDER=1 turns it off (the seeds made before 27 December 2026 need it): the generator's avoid word gets 2048
+ORDER_OFF=0
+[ "${FUZZ_ORDER:-0}" = 1 ] && ORDER_OFF=2048
 W=$D
 [ "$(((STYLE / 36) % 2))" = 0 ] || W=$D/a_folder_whose_name_is_one_hundred_and_sixty_letters_long_so_that_the_path_of_the_program_is_much_longer_than_the_path_of_any_other_program_of_this_run_xxxxxxxxxxxx
 rm -rf "$D"; mkdir -p "$W/sources/test" "$W/product" || exit 2
@@ -37,7 +40,7 @@ if [ -n "${FUZZ_GIVEN:-}" ]; then
     # the program is given (the reduction of a find): <FUZZ_GIVEN>.lm2, .unit, .expect
     cp "$FUZZ_GIVEN.lm2" "$D/p.lm2" && cp "$FUZZ_GIVEN.unit" "$D/p.unit" && cp "$FUZZ_GIVEN.expect" "$D/p.expect" || { verdict "NOGEN the given program is not there"; exit 0; }
 else
-    echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36 + 36 * (STYLE / 72))) ${FUZZ_FAULT:-0} ${FUZZ_AVOID:-0} $D/p" | "$B/gen/lmx" > "$D/gen.out" 2>&1 || { verdict "NOGEN exit $?"; exit 0; }
+    echo "$SEED $STEP ${FUZZ_METHODS:-30} ${FUZZ_CALLS:-2} $((STYLE % 36 + 36 * (STYLE / 72))) ${FUZZ_FAULT:-0} $((${FUZZ_AVOID:-0} + ORDER_OFF)) $D/p" | "$B/gen/lmx" > "$D/gen.out" 2>&1 || { verdict "NOGEN exit $?"; exit 0; }
 fi
 ROADS=${FUZZ_ROADS:-c i gc gi j}
 wants() { case " $ROADS " in *" $1 "*) return 0 ;; esac; return 1; }

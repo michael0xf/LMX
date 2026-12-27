@@ -136,6 +136,11 @@ G:
     loops :int 0
     inloop :int 0
     calls :int 0
+    # the order rule (see Expr; off with avoid 2048): the places read and the calls made so far (counts that only grow: a sibling operand is compared with them),
+    # and the counts of the operands that hold no call (nocall) and no read as well (noread) while a sibling operand made a call
+    reads :int 0
+    nocall :int 0
+    noread :int 0
     plain :int 0
     # step 2, the method being made: the two Structures it works on and its pointers to them, its sum, its counter of observations
     ub0 :int 0
@@ -151,6 +156,9 @@ G:
     # of a field; 4 the length of a field; 8 a local Array declared or assigned from a field; 16 an assignment between Arrays that differ in
     # more than their elements (one of a fixed length, the other not, or two fixed lengths); 32 a field assigned to a field; 128 the TYPE bool (a number written before bool came into the generator is made again with 128); 256 a shadowing declaration whose first value reads the shadowed name (find 9); 512 any declaration inside a block; 64 an element or a length as a branch of ? : (the interpreter of 222 says it cannot tell the TYPE of the branch it does not take). With 2 and 4 the fields keep their written length
     # and an observation counts to that length, so that the rest can be compared on a kernel where these forms are wrong (222)
+    # 2048 turns the order rule off (FUZZ_ORDER=1, for the seeds made before 27 December). The rule is on without it: two operands side by side in one
+    # expression, where C gives no order, must not conflict; after one that makes a call the other holds neither a call nor a read; after one that reads
+    # a place the other holds no call. && and || keep their order, as ? : and , do (the book: no order beyond C)
     avoid :int 0
     stage :int 1
     # the text being written, and the letter before the number of a method in it

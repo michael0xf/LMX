@@ -1,0 +1,70 @@
+#!/bin/sh
+# Stage the notices from the exact sources used for the kit. Run before
+# setting archive modes and timestamps, in a fresh staging directory.
+set -eu
+export LC_ALL=C
+[ "$#" = 1 ] || [ "$#" = 2 ] || { echo 'usage: licenses.sh STAGED_KIT [linux|win|mac]' >&2; exit 2; }
+target=${2:-${TARGET:-linux}}
+case "$target" in
+    linux|win|mac) ;;
+    *) echo "Unsupported license target: $target" >&2; exit 2 ;;
+esac
+root=$(cd "$(dirname "$0")/../../../../.." && pwd -P)
+kit=$(cd "$1" && pwd -P)
+dest=$kit/licenses
+mkdir "$dest"
+cp "$root/LICENSE" "$dest/LMX.txt"
+cd "$root/third_party/lmx_c99_compact/vendor"
+for name in libsodium llhttp dyad cjson miniz libvterm; do
+    cp "$name/LICENSE" "$dest/$name.txt"
+done
+cp decnumber/ICU-license.html "$dest/"
+cp sqlite3/PUBLIC_DOMAIN_NOTICE.txt "$dest/sqlite3.txt"
+# CC0 is shared with other vendors. Only the license text is needed here.
+cp matio/LICENSES/CC0-1.0.txt "$dest/"
+
+# A few components carry additional notices *inside* the compiled files.
+# Keep the original wording. Stop if a vendor update moves a notice.
+notice() {
+    printf '\n%s\n\n' "$1"
+    awk -v begin="$2" -v end="$3" '
+        $0 ~ begin { writing = 1 }
+        writing { print }
+        writing && $0 ~ end { found = 1; exit }
+        END { if (!found) exit 1 }
+    ' "$1" || { echo "Missing notice in $1" >&2; exit 1; }
+}
+# The header being compiled is newer than the separate miniaudio LICENSE.
+notice miniaudio/miniaudio.h '^This software is available as a choice' '^SOFTWARE[.]' > "$dest/miniaudio.txt"
+s=libsodium/src/libsodium
+{
+    notice "$s/crypto_hash/sha256/cp/hash_sha256_cp.c" 'Copyright.*Colin Percival' 'SUCH DAMAGE'
+    notice "$s/crypto_pwhash/argon2/argon2.c" 'Argon2 source code package' 'creativecommons.org'
+    notice "$s/crypto_pwhash/argon2/argon2-encoding.c" 'Example code for a decoder' 'Copyright.*Thomas Pornin'
+    notice "$s/crypto_generichash/blake2b/ref/blake2b-ref.c" 'BLAKE2 reference source' 'creativecommons.org'
+    notice libvterm/src/unicode.c 'Markus Kuhn --' 'Latest version:'
+    notice miniz/miniz_zip.c 'Copyright.*Martin Raiber' 'Copyright.*Martin Raiber'
+    notice decnumber/decNumber.c 'Copyright.*IBM' 'ICU License'
+    notice decnumber/decNumber.h 'Copyright.*IBM' 'ICU License'
+} > "$dest/NOTICES.txt"
+
+# Optional developer kits can carry an SDL window alongside the terminal.
+if [ -d "$kit/window" ]; then
+    cp sdl3/LICENSE.txt "$dest/SDL3.txt"
+    cp sdl3/src/hidapi/LICENSE-orig.txt "$dest/HIDAPI.txt"
+    cp sdl3/src/video/yuv2rgb/LICENSE "$dest/yuv2rgb.txt"
+    cp stb/LICENSE "$dest/stb.txt"
+    cp libwebp/COPYING "$dest/libwebp.txt"
+    cp libwebp/PATENTS "$dest/libwebp-PATENTS.txt"
+    notice sdl3/src/video/khronos/KHR/khrplatform.h 'Copyright.*Khronos' '^[*]/' >> "$dest/NOTICES.txt"
+    if [ "$target" = linux ]; then
+        {
+            notice sdl3/src/filesystem/unix/SDL_sysfilesystem.c 'Copyright.*Red Hat' '^[*]/'
+            notice sdl3/src/video/x11/edid-parse.c 'Copyright.*Red Hat' '^ [*]/'
+            notice sdl3/src/events/imKStoUCS.c 'Copyright.*Jamey Sharp' '^[*]/'
+        } >> "$dest/NOTICES.txt"
+    fi
+fi
+for copy in "$dest"/*; do
+    [ -s "$copy" ] || { echo "Empty license: $copy" >&2; exit 1; }
+done

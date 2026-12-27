@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+Take:
+    return: decimal
+    v :decimal
+    take:
+        return: v
+
+CondPArg:
+    return: int
+    run:
+        n :int 3
+        flag :int 0
+        x :decimal Take\take(flag ? 1.5 : n)
+        y :decimal 3
+        return: (cast: (int) (x = y))

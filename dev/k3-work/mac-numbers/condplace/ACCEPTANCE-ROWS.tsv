@@ -11,5 +11,8 @@ condp_sum_place	condp_sum_place.lm2	CondPSumPlace\run	1	packages: number; no pla
 condp_sum_lit	condp_sum_lit.lm2	CondPSumLit\run	1	packages: number; a written branch beside a decimal one is read as decimal
 condp_int	condp_int.lm2	CondPInt\run	5	packages: number; machine TYPEs as C99
 condp_double	condp_double.lm2	CondPDouble\run	3	packages: number; machine TYPEs as C99
+condp_double0	condp_double0.lm2	CondPDouble0\run	6	packages: number; machine TYPEs as C99, the written branch not taken
 condp_double_branch	condp_double_branch.lm2	CondPDoubleBranch\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	packages: number; refused as the double branch alone
 condp_real_int	condp_real_int.lm2	CondPRealInt\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	packages: number; refused as the int branch alone into real
+condp_arg	condp_arg.lm2	CondPArg\run	1	packages: number; the same at an input
+condp_ret	condp_ret.lm2	CondPRet\run	1	packages: number; the same at a result

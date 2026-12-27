@@ -1768,6 +1768,40 @@ self-translation reads all, the C byte-equal by two tools.
 Because the two days of his words pull apart and he answered 23 December sharply, the yes is asked of him. C is
 not built before it.
 
+**ANSWERED by the author (26 December, late evening, my chat; word for word, keyboard slips corrected):** «Просто
+надо два режима — две крайности. Они для разных нужд. В частности скрипт очевидно ни в чём не нуждается, а когда мы
+собираем LMX Commander, то там наоборот нужно всё»; then «или нет, скрипт запускается интерпретатором — а в нём всё
+есть»; then «но другая крайность нужна — у нас заявлено компактное встраиваемое ядро, вот в нём как раз ничего и не
+нужно».
+What follows (D, mine; read: contract kernel-implementation.en.md :157-163, plan item 31, html/language.ru.md :93,
+cloud-fable-4's DESIGN.md, my THE-START; nothing run):
+1. A binary that holds the kernel starts in one of two modes, the extremes: the kernel's graph whole, or none of it.
+   There is no mode between: no part chosen beforehand (his 23 December) and no package read when it is first
+   named. **Step C is not built.** My reading «a package read whole is a whole» is not what he chose.
+2. «Всё»: the tool (translator and interpreter; a script is run by the interpreter, «а в нём всё есть») and a product
+   that needs the kernel as a graph (he names the building of LMX Commander). The text is read whole, once, as the
+   contract says today (:159-162).
+3. «Ничего»: the compact embeddable kernel (the site's own claim, html/language :93) and a program that starts by
+   its own text (plan item 31; 868 of 1358 with kernel 222). No text of the kernel is read, no graph of it is held,
+   no names of it.
+4. Which of the two is a fact of the build, never a choice of cells by what the C reads. For a program the rule of
+   item 31 already chooses between the same two extremes (asks the kernel's graph by number, holds its root, or
+   doubt: everything; else nothing). For the compact kernel the builder names «ничего»; what then asks the kernel's
+   graph (the interpreter over the kernel's names, `sys.translate`, a path into a Structure of the kernel) is
+   refused by words, at translation where the translator sees it, as the contract does for a call with no machine
+   code (:101); it is not made full silently.
+5. The tool's own start (68 % of translating a small program) is not made smaller by selection. What stands: step B
+   (one start for many programs), and a cheaper whole reading (speed: the name rows, an instance in one piece, the
+   reader). A cold single run pays the whole start.
+6. 21–22 December stand and are read by this: «the part needed for the start of the binary» is the compact extreme
+   (of the kernel's graph: nothing), and «the rest stands in the sources» is what the full mode reads, whole.
+   `sys.toLmx` prints what the binary holds: in the compact mode nothing of the kernel, in the full mode the kernel.
+7. Not judged by this: share 5 of THE-START (the kernel as actors, an actor's graph read when the actor is made).
+   An actor made later is the making of an actor, not a part of one graph; when share 4 comes it is laid against
+   these words and shown to him in one line before it is built.
+Sent to mac-opus (the contract sentence; the answer to cloud-fable-4 by git), Opus (plan item 31, `docs/DECISIONS.md`)
+and speed.
+
 ## A field read through a typed pointer is read in place (26 Dec; Opus, from cloud-sonnet-3; D, mine; read, nothing run)
 
 `b\x` with `b :@Body` is written today as a call that asks at every read and store: null, the owner's length, the

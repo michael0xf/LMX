@@ -3,3 +3,9 @@ fr_fresh	../programs/fr_fresh.lm2	Probe\run	45	a declaration in a loop is zeros 
 fr_values	../programs/fr_values.lm2	Probe\run	84	written values, two axes, a string, +=, ++ in the frame
 fr_recursion	../programs/fr_recursion.lm2	Probe\run	100	a method that calls itself keeps the arena
 fr_caller	../programs/fr_caller.lm2	Probe\run	5	a method that calls another keeps the arena: the callee may read the name as a hidden input
+fr_c	../programs/fr_c.lm2	Probe\run	102	an element address of a local Array handed to a function of C
+fr_stored	../programs/fr_stored.lm2	Probe\run	5	its address stored in the graph: the arena
+fr_again	../programs/fr_again.lm2	Probe\run	11	two calls one after another see no old values
+fr_branch	../programs/fr_branch.lm2	Probe\run	33	a declaration in a branch
+fr_total	../programs/fr_total.lm2	Probe\run	3	above the bytes of a method (target.lm2) the next Array stays in the arena
+fr_input	../programs/fr_input.lm2	Probe\run	77	a written default of an Array input is a fresh place of the arena at every call

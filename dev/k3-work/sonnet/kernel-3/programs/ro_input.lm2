@@ -1,0 +1,14 @@
+Take:
+    p :[3]int [1 2 3]
+    return: int
+    run:
+        return: p[0] + p[2]
+Probe:
+    return: int
+    run:
+        a :[3]int [10 20 30]
+        x :int Take\run()
+        y :int Take\run(a)
+        z :int Take\run()
+        w :int Take\run(p := a)
+        return: x + y + z + w

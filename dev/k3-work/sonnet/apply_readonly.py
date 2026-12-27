@@ -117,7 +117,10 @@ patch("walk.lm2", [
                 serial :size_t state\\array_serial
                 # the axes, then the Array
 ''', '''                # an Array the method only reads is no place of the frame: its values are a constant of the code, as a string literal is
-                constant :int Walk\\state_indent_name_to_int_constant\\table(state indent text name slot element shape element_cells record_value count listed chars_text source_cell)
+                # an input is no local only read: the caller may supply it, and then its elements are written into the place (its default comes as before)
+                constant :int -1
+                if: unless_given = 0
+                    constant := Walk\\state_indent_name_to_int_constant\\table(state indent text name slot element shape element_cells record_value count listed chars_text source_cell)
                 if: constant >= 0
                     LowerOut\\text_to_int\\release(element_text)
                     Memory\\address\\free(element_cells)
@@ -184,9 +187,16 @@ patch("walk.lm2", [
                                         return: -1
                                 squares := squares + 1U
                             head_at := head_at + 1U
-                # every use in the method only reads it
+                # the declaration stands in the body of the method, not in the DATA of its group, where the inputs are; every use in the method only reads it
                 body :@@ (cast: (@@) state\\method\\storage)
                 at :size_t 0U
+                inside :int 0
+                while: inside = 0 && at < length(state\\method)
+                    inside := Walk\\state_slot_to_int_holds\\cell(state body + at slot)
+                    at := at + 1U
+                if: inside = 0
+                    return: -1
+                at := 0U
                 while: at < length(state\\method)
                     if: Walk\\state_slot_name_to_int_read\\only(state body + at name 0 slot) = 0
                         return: -1
@@ -281,6 +291,33 @@ patch("walk.lm2", [
                         return: 0
                     at := at + 1U
                 return: 1
+        ---
+        state_slot_to_int_holds:
+            state :@WalkState
+            slot :@@
+            target :@@
+            return: int
+            # 1 where the cell target is the cell at slot or stands below it
+            cell:
+                arena :@KernelArena state\\arena
+                if: slot = target
+                    return: 1
+                field :int Printer\\arena_place\\field(arena slot)
+                holder :@KernelLmx 0
+                if: field = Printer\\field\\composite
+                    holder := Names\\arena_slot\\lookup(arena slot)
+                else:
+                    if: field = Printer\\field\\frame || field = Printer\\field\\group || field = Printer\\field\\square || field = Printer\\field\\declaration
+                        holder := (cast: (@KernelLmx) slot@)
+                if: holder = 0
+                    return: 0
+                cells :@@ (cast: (@@) holder\\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    if: Walk\\state_slot_to_int_holds\\cell(state cells + at target) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
         ---
         lmx_lmx_to_int_holds:
             word :@KernelLmx

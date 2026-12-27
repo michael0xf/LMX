@@ -1,0 +1,12 @@
+Bump:
+    p :[2]int [1 5]
+    return: int
+    run:
+        p[0] += 1
+        return: p[0] + p[1]
+Probe:
+    return: int
+    run:
+        a :int Bump\run()
+        b :int Bump\run()
+        return: a * 10 + b

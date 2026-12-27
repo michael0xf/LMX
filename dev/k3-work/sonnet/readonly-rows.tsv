@@ -8,3 +8,4 @@ ro_string	../programs/ro_string.lm2	Probe\run	181	a char Array written as a stri
 ro_megabyte	../programs/ro_megabyte.lm2	Probe\run	100	an Array of a megabyte of zeros in a method called 500 times: a constant, the arena does not grow
 ro_frame	../programs/ro_frame.lm2	Probe\run	38	a value from the frame and a computed extent: Arrays of the arena
 ro_writes	../programs/ro_writes.lm2	Probe\run	111	elements written in other ways (two axes, +=, ++, an address handed over): Arrays of the arena
+ro_input	../programs/ro_input.lm2	Probe\run	88	the default of an Array input is no constant: with the actual and without it, twice

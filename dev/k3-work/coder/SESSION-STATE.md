@@ -322,3 +322,6 @@ opus laid rootshadow into join228 at 20:01. g408.sh now applies only bare + fill
 
 ## 27 December, 20:24
 A1 build 24/28: code() is written on NEITHER road (translator: the actual taken for a body, "bare word p"; interpreter: "a call of what is not one method") - pre-existing, its own next piece (tell opus). filled_places: Target clashes with the kernel's module, renamed. New row owner_written expects 11. Rebuilding (g408.sh).
+
+## 27 December, 20:39
+ada73000b: A1 slice 1 (call(code) on both roads) and filled, 28/28 over join228; told mac and opus. Not written: code() by a bare place on either road (pre-existing refusals). Asked opus: A2 next or code() first. Then: drop my /tmp/k3-coder-a1 etc.

@@ -1,0 +1,13 @@
+# sys.indexof of a field: a plain field and a Structure inside, both forms (LMX_semantics, a field's index in its parent)
+Group:
+    x :int 5
+    y :int 5
+    Inner:
+        z :int 1
+SysIndexof:
+    return: int
+    run:
+        a :size_t sys.indexof(@(Group\y) @Group)
+        b :size_t sys.indexof(@(Group\Inner) @Group)
+        c :size_t sys.indexof(@(Group\x) 0 @Group)
+        return: (cast: (int) (a * 100 + b * 10 + c))

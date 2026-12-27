@@ -1,0 +1,1 @@
+base: a705e6c4e (224). apply_indexof.py over kernel/records.lm2, walk.lm2, interpreter.lm2 (independent of interp-names/interp-field). Rows: ACCEPTANCE-ROWS.tsv, programs/.

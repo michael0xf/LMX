@@ -1,0 +1,3 @@
+sys_indexof	../programs/sys_indexof.lm2	SysIndexof\run	120	sys.indexof: a plain field and a Structure, with and without the occurrence
+sys_indexof_absent	../programs/sys_indexof_absent.lm2	SysIndexofAbsent\run	16	sys.indexof of a field that stands nowhere in the parent stops by words
+sys_indexof_interpreted	../programs/sys_indexof_interpreted.lm2	-	120	sys.indexof on the interpreter

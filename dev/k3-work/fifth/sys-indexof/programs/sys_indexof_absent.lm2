@@ -1,0 +1,9 @@
+# sys.indexof of what stands nowhere in the parent: an error by words
+Group:
+    x :int 5
+Other:
+    y :int 5
+SysIndexofAbsent:
+    return: int
+    run:
+        return: (cast: (int) sys.indexof(@(Other\y) @Group))

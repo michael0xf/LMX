@@ -1,0 +1,3 @@
+pointer_untold_field	pointer_untold_field.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	an address that tells no Model, stored into a field of the graph through a path: the field keeps no layout (item 29a)
+pointer_untold_element	pointer_untold_element.lm2	Probe\run	refused:15 a pointer place takes a target of its Model's own layout: this one is not told to be one	the same into an element of an Array of pointers to the Model
+pointer_told_stores	pointer_told_stores.lm2	Probe\run	12	the same places take an address that tells its Model, and 0; a local takes one that tells none, as before

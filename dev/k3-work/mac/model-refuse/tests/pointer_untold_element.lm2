@@ -1,0 +1,15 @@
+# an address that tells no Model, stored into an element of an Array of pointers to the Model: refused
+A:
+    x :int 0
+    y :int 0
+B:
+    y :int 7
+    x :int 4
+Probe:
+    return: int
+    run:
+        raw :@ @B
+        ps :[2]@A
+        ps[1] := raw
+        r :@A ps[1]
+        return: r\x

@@ -53,3 +53,9 @@ An Array input holds a COPY, taken at the entry, not at the first resize: «An a
 | `[3]int`, write and resize | the run ends (the actual's description) | 5; `[1 2 3]`, length 3 |
 
 So the caller is unchanged on both roads; only the input's description is wrong on the translator. The rows of the mend read the caller too.
+
+## (b), probed on 225 with fifth's `sys.descriptor` patch (6d172a92e, for 226)
+
+- `sys.descriptor` of a system TYPE answers Array TYPE descriptions too (`[]int`, `[2][3]double`); the books' `s2177/06a,b` and `s2207/02a` run right. Refused under `import: @layout`; `sys.descriptor(int)` refused.
+- A program reads nothing of it: `length(d)` is 10, the fields have no names, `d\axes` ends the run. `ArrayRank\get` and its sisters (docs/core_catalog/types/array_descriptors) call a port no one provides. So (b) for Arrays is names for the description, or kernel methods behind those receivers.
+- The nine programs of finder's group 5 are the VALUE branch, `sys.descriptor(a)` (addresses of `parent`, `length`, `storage`): s2113/04a,b, s2207/01a,b, 02b, s2344/01a,b, 02a,b. Another form; neither fifth's nor (b).

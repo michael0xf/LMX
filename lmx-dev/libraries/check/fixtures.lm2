@@ -1,0 +1,87 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<glob.h>"
+include: "<cJSON.h>"
+
+# Private test files. Each copy is valid until that slot is reused.
+CheckFixture:
+    import: @layout
+    State:
+        data :[32]@char
+        size :[32]size_t
+    ---
+    guard:
+        ok :int
+        expected :@char
+        check:
+            if: ok = 0
+                c.fprintf(c.stderr "Expected %s.\n" expected)
+                check.children\stop()
+                c.exit(1)
+    copy:
+        slot :int
+        path :@char
+        read:
+            guard\check(slot >= 0 && slot < 32 "fixture slot 0..31")
+            file :@c.FILE c.fopen(path "rb")
+            guard\check(file != 0 && c.fseek(file 0 c.SEEK_END) = 0 path)
+            n :int64_t (cast: (int64_t) c.ftell(file))
+            guard\check(n >= 0 && n <= 16777216 && c.fseek(file 0 c.SEEK_SET) = 0 path)
+            size :size_t (cast: (size_t) n)
+            data :@char (cast: (@char) c.realloc(State\data[slot] (size + 1U)))
+            guard\check(data != 0 && c.fread(data 1U size file) = size && c.fclose(file) = 0 path)
+            data[n] := 0
+            State\data[slot] := data
+            State\size[slot] := size
+        same:
+            guard\check(check.file\same(path State\data[slot] State\size[slot]) path)
+        write:
+            guard\check(check.file\write(path State\data[slot] State\size[slot]) path)
+    # Redirect stderr only during the fork so the driver can diagnose failures.
+    capture:
+        slot :int
+        exe :@char
+        env :@c.cJSON
+        start:
+            file :@c.FILE c.fopen("owner.err" "wb")
+            saved :int c.dup(2)
+            guard\check(file != 0 && saved >= 0 && c.dup2(c.fileno(file) 2) = 2 "capture child stderr")
+            ok :int check.program\start(slot exe env)
+            c.dup2(saved 2)
+            c.close(saved)
+            c.fclose(file)
+            guard\check(ok exe)
+    diagnostic:
+        expected :@char
+        verify:
+            copy\read(31 "owner.err")
+            if: c.strstr(State\data[31] expected) = 0
+                c.fprintf(c.stderr "Child stderr was %.1024s\n" State\data[31])
+                guard\check(0 expected)
+    # Truncate a file in the private journal. A refused startup must not
+    # change any of the other files, or even the damaged prefix itself.
+    truncated:
+        path :@char
+        exe :@char
+        env :@c.cJSON
+        expected :@char
+        refuse:
+            copy\read(0 path)
+            guard\check(State\size[0] > 1U && c.truncate(path (cast: (int64_t) (State\size[0] - 1U))) = 0 path)
+            files :c.glob_t
+            guard\check(c.glob("*/*" 0 0 @files) = 0 && files\gl_pathc > 0U && files\gl_pathc <= 30U "private files")
+            n :int (cast: (int) files\gl_pathc)
+            i :int 0
+            while: i < n
+                copy\read((i + 1) files\gl_pathv[i])
+                i += 1
+            capture\start(3 exe env)
+            guard\check(ProcessLive.limit\wait(3 6 1 45000) "refusal before publishing a port")
+            diagnostic\verify(expected)
+            while: i > 0
+                i -= 1
+                copy\same((i + 1) files\gl_pathv[i])
+            c.globfree(@files)
+            copy\write(0 path)

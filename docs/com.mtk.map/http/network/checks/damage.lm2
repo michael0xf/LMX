@@ -1,0 +1,333 @@
+include: "<errno.h>"
+include: "<unistd.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<glob.h>"
+include: "<cJSON.h>"
+
+MixRecovery:
+    import: @layout
+    State:
+        env :@ 0
+        text :[4200]char
+        receipt :@ 0
+    ---
+    expect:
+        ok :int
+        what :@char
+        check:
+            CheckFixture.guard\check(ok what)
+    document:
+        word :@char
+        return: @char
+        render:
+            c.snprintf(@(State\text[0]) 4200U "a :[]char \"%s\"\nb :[]char \"two\"\nc :[]char \"three\"\nd :[]char \"four\"" word)
+            return: @(State\text[0])
+    # With the instrumented owner no HTTP status line may be sent.
+    disconnected:
+        msg :@c.cJSON
+        id :@char
+        verify:
+            body :@char MixSession.message\body(msg id)
+            head :[512]char
+            c.snprintf(@head[0] 512U "POST /wwm HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: application/lmx\r\nAuthorization: Bearer %s\r\nContent-Length: %zu\r\n\r\n" MixSession.token\get("agent") c.strlen(body))
+            fd :int Loopback.remote\connect(MixSession.owner\port())
+            expect\check(fd >= 0 && MixRelay.block\send(fd @head[0]) && MixRelay.block\send(fd body) && Loopback.socket\ready(fd 15000) = 1 "sent request")
+            n :int (cast: (int) c.read(fd @head[0] 1U))
+            expect\check(n = 0 || (n < 0 && c.errno = c.ECONNRESET) "connection closed without a reply")
+            c.close(fd)
+            c.free(body)
+    request:
+        actor :@char
+        id :@char
+        msg :@c.cJSON
+        return: @c.cJSON
+        ask:
+            if: actor = 0
+                disconnected\verify(msg id)
+                c.cJSON_Delete(msg)
+                return: 0
+            row :@c.cJSON MixSession.invoke\exchange(actor msg id)
+            c.cJSON_Delete(msg)
+            if: row = 0 || (c.cJSON_IsTrue(MixSession.field\get(row "ok")) = 0 && MixSession.field\get(row "error") = 0)
+                expect\check(0 id)
+            return: row
+    create:
+        path :@char
+        run:
+            msg :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(msg "op" "create")
+            c.cJSON_AddStringToObject(msg "profile" "lmx")
+            c.cJSON_AddStringToObject(msg "text" document\render("one"))
+            c.cJSON_AddNumberToObject(msg "pageBytes" 8192)
+            row :@c.cJSON request\ask("root" path msg)
+            MixProof.equal\verify(row "path" path)
+            c.cJSON_Delete(row)
+    patch:
+        id :@char
+        path :@char
+        rev :int
+        width :int
+        word :@char
+        actor :@char
+        return: @c.cJSON
+        write:
+            msg :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(msg "op" "patch")
+            c.cJSON_AddStringToObject(msg "path" path)
+            c.cJSON_AddNumberToObject(msg "baseRevision" rev)
+            c.cJSON_AddNumberToObject(msg "beginByte" 11)
+            c.cJSON_AddNumberToObject(msg "endByte" (11 + width))
+            c.cJSON_AddStringToObject(msg "text" word)
+            row :@c.cJSON request\ask(actor id msg)
+            if: actor != 0
+                expect\check(c.cJSON_IsTrue(MixSession.field\get(row "ok")) && MixProof.number\get(row "revision") = rev + 1 id)
+            return: row
+    snapshot:
+        cursor :@char
+        rev :int
+        word :@char
+        verify:
+            msg :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(msg "op" "snapshot")
+            if: cursor = 0
+                c.cJSON_AddStringToObject(msg "path" "0")
+            else:
+                c.cJSON_AddStringToObject(msg "cursor" cursor)
+            id :[40]char
+            c.strcpy(@id[0] "now")
+            if: cursor != 0
+                c.strncat(@id[0] cursor 36U)
+            row :@c.cJSON request\ask("alice" @id[0] msg)
+            MixProof.snapshot\verify(row rev document\render(word))
+            c.cJSON_Delete(row)
+    receipt:
+        a :@c.cJSON
+        b :@c.cJSON
+        same:
+            expect\check(c.cJSON_Compare(a b 1) "identical receipt")
+            c.cJSON_Delete(b)
+    history:
+        rev :int
+        verify:
+            receipt\same((cast: (@c.cJSON) State\receipt) patch\write("accepted" "0" 0 3 "ONE" "agent"))
+            word :@char "ONE"
+            if: rev = 2
+                word := "NEW"
+            snapshot\verify(0 rev word)
+            rows :@c.cJSON request\ask("alice" "authors" c.cJSON_Parse("\173\"op\":\"revisions\",\"path\":\"0\"}"))
+            list :@c.cJSON MixSession.field\get(rows "revisions")
+            expect\check(c.cJSON_GetArraySize(list) = rev + 1 "revision count")
+            i :int 0
+            while: i <= rev
+                row :@c.cJSON c.cJSON_GetArrayItem(list i)
+                expect\check(MixProof.number\get(row "revision") = rev - i "revision order")
+                if: i < rev
+                    MixProof.equal\verify(row "author" "agent")
+                i += 1
+            c.cJSON_Delete(rows)
+    compact:
+        limit :@char
+        set:
+            env :@c.cJSON (cast: (@c.cJSON) State\env)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(env "LMX_TREE_COMPACT")
+            c.cJSON_AddStringToObject(env "LMX_TREE_COMPACT" limit)
+    owner:
+        stop:
+            expect\check(check.child\kill(0) "owner stopped")
+        resume:
+            expect\check(MixSession.owner\start() "recovered owner")
+    bad:
+        path :@char
+        reason :@char
+        refuse:
+            CheckFixture.truncated\refuse(path MixSession\State\exe (cast: (@c.cJSON) State\env) reason)
+    journal:
+        test:
+            path :@char "data/vault.log"
+            bad\refuse(path "incomplete or damaged")
+            bad\refuse("keys/vault.head" "commit marker")
+            CheckFixture.copy\read(0 path)
+            out :@c.FILE c.fopen(path "ab")
+            expect\check(out != 0 && c.fwrite("partial" 1U 7U out) = 7U && c.fclose(out) = 0 "uncommitted tail")
+            owner\resume()
+            history\verify(1)
+            owner\stop()
+            CheckFixture.copy\same(0 path)
+            compact\set("2")
+            owner\resume()
+            history\verify(1)
+            owner\stop()
+            expect\check(c.access(path c.F_OK) != 0 "obsolete journal removed")
+            bad\refuse("data/vault.alt" "incomplete or damaged")
+            owner\resume()
+            history\verify(1)
+    external:
+        test:
+            key :[40]char
+            word :[4001]char
+            width :int 3
+            i :int 0
+            row :@c.cJSON 0
+            while: i < 22
+                c.snprintf(@key[0] 40U "Wlarge_%012d" (i + 1))
+                c.memset(@word[0] (121 - i % 2) 4000U)
+                word[4000] := 0
+                c.cJSON_Delete(row)
+                row := patch\write(@key[0] "0" i width @word[0] "agent")
+                width := 4000
+                i += 1
+            owner\stop()
+            compact\set("23")
+            owner\resume()
+            owner\stop()
+            paths :c.glob_t
+            expect\check(c.glob("data/*.?????????" 0 0 @paths) = 0 && paths\gl_pathc = 1U "one external page")
+            CheckFixture.copy\read(0 paths\gl_pathv[0])
+            expect\check(CheckFixture\State\size[0] > 150000U "external page length")
+            bad\refuse(paths\gl_pathv[0] "Cannot read a Mix snapshot")
+            c.globfree(@paths)
+            owner\resume()
+            receipt\same(row patch\write(@key[0] "0" 21 4000 @word[0] "agent"))
+            snapshot\verify(0 22 @word[0])
+    archived:
+        cursor :@char
+        op :@char
+        original :@char
+        verify:
+            msg :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(msg "op" op)
+            c.cJSON_AddStringToObject(msg "cursor" cursor)
+            if: c.strcmp(op "revisions") = 0
+                c.cJSON_AddNumberToObject(msg "skip" 68)
+            else:
+                c.cJSON_AddNumberToObject(msg "revision" 1)
+            if: c.strcmp(op "restore") = 0
+                c.cJSON_AddNumberToObject(msg "baseRevision" 128)
+            id :[48]char
+            c.snprintf(@id[0] 48U "%s%s" op cursor)
+            if: original != 0
+                c.snprintf(@id[0] 48U "old%s" cursor)
+            row :@c.cJSON request\ask("alice" @id[0] msg)
+            if: original != 0
+                MixProof.equal\verify(row "text" document\render(original))
+            else:
+                MixProof.equal\verify(row "error" "historyUnavailable")
+                detail :@char MixSession.string\get(row "message")
+                expect\check(detail != 0 && c.strstr(detail "history page") != 0 && MixSession.field\get(row "text") = 0 "unavailable history page")
+            c.cJSON_Delete(row)
+    pages:
+        test:
+            create\run("1")
+            names :[]@char ["0" "1"]
+            first :[]@char ["AAA" "BBB"]
+            handles :[2]@char
+            key :[40]char
+            i :int 0
+            while: i < 2
+                msg :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddStringToObject(msg "op" "open")
+                c.cJSON_AddStringToObject(msg "path" names[i])
+                c.snprintf(@key[0] 40U "open%d" i)
+                opened :@c.cJSON request\ask("alice" @key[0] msg)
+                cursor :@char MixSession.string\get(opened "cursor")
+                expect\check(cursor != 0 "history cursor")
+                handles[i] := c.strdup(cursor)
+                c.cJSON_Delete(opened)
+                i += 1
+            rev :int 0
+            while: rev < 128
+                i := 0
+                while: i < 2
+                    c.snprintf(@key[0] 40U "Wpage%d_%012d" i (rev + 1))
+                    word :@char first[i]
+                    if: rev % 2
+                        word := "END"
+                    c.cJSON_Delete(patch\write(@key[0] names[i] rev 3 word "agent"))
+                    i += 1
+                rev += 1
+            owner\stop()
+            compact\set("260")
+            owner\resume()
+            owner\stop()
+            files :c.glob_t
+            expect\check(c.glob("data/*.?????????" 0 0 @files) = 0 && files\gl_pathc = 2U "two history pages")
+            CheckFixture.copy\read(0 files\gl_pathv[0])
+            CheckFixture.copy\read(1 files\gl_pathv[1])
+            expect\check(CheckFixture\State\size[0] = CheckFixture\State\size[1] && c.memcmp(CheckFixture\State\data[0] CheckFixture\State\data[1] CheckFixture\State\size[0]) != 0 "distinct pages with equal lengths")
+            CheckFixture.copy\write(0 files\gl_pathv[1])
+            CheckFixture.copy\write(1 files\gl_pathv[0])
+            CheckFixture.capture\start(0 MixSession\State\exe (cast: (@c.cJSON) State\env))
+            MixSession\State\port := check.child\port(0)
+            i := 0
+            while: i < 2
+                archived\verify(handles[i] "version" 0)
+                archived\verify(handles[i] "revisions" 0)
+                archived\verify(handles[i] "restore" 0)
+                snapshot\verify(handles[i] 128 "END")
+                i += 1
+            CheckFixture.diagnostic\verify("failed verification")
+            owner\stop()
+            CheckFixture.copy\write(0 files\gl_pathv[0])
+            CheckFixture.copy\write(1 files\gl_pathv[1])
+            c.globfree(@files)
+            owner\resume()
+            archived\verify(handles[0] "version" first[0])
+            archived\verify(handles[1] "version" first[1])
+    disk:
+        target :@char
+        test:
+            path :@char "data/vault.log"
+            marker :@char "keys/vault.head"
+            CheckFixture.copy\read(0 path)
+            CheckFixture.copy\read(1 marker)
+            compact\set("3")
+            env :@c.cJSON (cast: (@c.cJSON) State\env)
+            c.cJSON_AddStringToObject(env "MIX_TEST_FULL" target)
+            CheckFixture.capture\start(0 c.getenv("CHECK_DISK") env)
+            MixSession\State\port := check.child\port(0)
+            patch\write("pending" "0" 1 3 "NEW" 0)
+            expect\check(ProcessLive.limit\wait(0 6 1 10000) "owner exited on a short write")
+            CheckFixture.diagnostic\verify("Mix storage is full")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(env "MIX_TEST_FULL")
+            length :size_t CheckFixture\State\size[0] + 5U
+            committed :int c.strcmp(target "snapshot") = 0
+            if: committed
+                path := "data/vault.alt"
+                length := 5U
+            if: c.strcmp(target "marker") = 0
+                path := "keys/vault.next"
+                length := 5U
+            CheckFixture.copy\read(2 path)
+            expect\check(CheckFixture\State\size[2] = length "five bytes of unfinished write")
+            CheckFixture.copy\read(3 marker)
+            changed :int CheckFixture\State\size[1] != CheckFixture\State\size[3] || c.memcmp(CheckFixture\State\data[1] CheckFixture\State\data[3] CheckFixture\State\size[1]) != 0
+            expect\check(changed = committed "commit marker changed only before failed checkpoint")
+            owner\resume()
+            history\verify((1 + committed))
+            row :@c.cJSON patch\write("pending" "0" 1 3 "NEW" "agent")
+            owner\resume()
+            receipt\same(row patch\write("pending" "0" 1 3 "NEW" "agent"))
+            history\verify(2)
+    start:
+        return: int
+        run:
+            fixture :@c.cJSON c.cJSON_Parse(c.getenv("CHECK_FIXTURE"))
+            expect\check(MixSession.setup\open(fixture) "setup")
+            State\env := MixSession\State\owner
+            create\run("0")
+            target :@char c.getenv("CHECK_CASE")
+            if: c.strcmp(target "external") = 0
+                external\test()
+            if: c.strcmp(target "pages") = 0
+                pages\test()
+            if: c.strcmp(target "committed") = 0 || c.getenv("CHECK_DISK") != 0
+                State\receipt := patch\write("accepted" "0" 0 3 "ONE" "agent")
+                owner\stop()
+                if: c.strcmp(target "committed") = 0
+                    journal\test()
+                else:
+                    disk\test(target)
+            check.children\stop()
+            c.printf("PASS %s\n" target)
+            return: 0

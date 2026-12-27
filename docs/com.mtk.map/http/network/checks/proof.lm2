@@ -1,0 +1,38 @@
+include: "<cJSON.h>"
+include: "<string.h>"
+
+# Read-only checks shared by the four-line Mix fixtures.
+MixProof:
+    number:
+        row :@c.cJSON
+        key :@char
+        return: int
+        get:
+            item :@c.cJSON MixSession.field\get(row key)
+            CheckFixture.guard\check(c.cJSON_IsNumber(item) key)
+            return: item\valueint
+    equal:
+        row :@c.cJSON
+        key :@char
+        value :@char
+        verify:
+            got :@char MixSession.string\get(row key)
+            CheckFixture.guard\check(got != 0 && c.strcmp(got value) = 0 key)
+    snapshot:
+        row :@c.cJSON
+        rev :int
+        expected :@char
+        verify:
+            cells :@c.cJSON MixSession.field\get(row "cells")
+            buffer :[4200]char
+            buf :@char @buffer[0]
+            buf[0] := 0
+            i :int 0
+            while: i < c.cJSON_GetArraySize(cells)
+                part :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(cells i))
+                CheckFixture.guard\check(part != 0 && c.strlen(buf) + c.strlen(part) < 4199U "text page")
+                if: i > 0
+                    c.strcat(buf "\n")
+                c.strcat(buf part)
+                i += 1
+            CheckFixture.guard\check(number\get(row "revision") = rev && c.strcmp(buf expected) = 0 "snapshot")

@@ -1,0 +1,13 @@
+program	old tool (224) rows of the C-door table	new tool (patched kernel) rows	verdict	note
+both	(none)	(none)	same	both calls inside one expression: the translator writes them directly, no wrapper row (both tools)
+both2	fstat int int @c.CheckStat; fstat int int @c.CheckUname	fstat int int @c.CheckStat	fixed	the place form and the cast form give ONE row (Opus's condition 2)
+constcast	refusal rc 15 "A cast of this form is not written yet."	the same refusal	same	@const c.T is not written: unchanged
+lmxcast	fstat int int @c.CheckUname	fstat int int @c.CheckStat	fixed	the C-cast argument; the LMX-cast argument (int) keeps its word
+lmxonly	fstat int int @	fstat int int @	same	a cast to an LMX TYPE (@char) keeps its row (Opus's condition 3)
+num	(none)	fstat int int @c.CheckStat	changed on purpose	a non-zero number cast to a TYPE of C now gets the row of the place form; the old tool wrote no row
+pp	fstat int int @c.CheckUname	fstat int int @@c.CheckStat	fixed	equal to the place form pp_place
+pp_place	fstat int int @@c.CheckStat	fstat int int @@c.CheckStat	same	the control
+zero	(none)	(none)	same	a written zero under a cast: no row, as before
+cast_direct, DIRECT road (acceptance)	TinyCC: assignment from incompatible pointer type	0	fixed	the acceptance row of cast226
+cast_place, DIRECT road (acceptance)	0	0	same	the control of cast226
+cast_direct, cast_place, LETTER road	not interpreted yet: c.CheckUname	the same words	same	honest words, left as they are (Opus)

@@ -1,0 +1,5 @@
+include: "<check_pty.h>"
+Probe:
+    return: int
+    run:
+        return: c.fstat(1 (cast: (@c.CheckStat) 5))

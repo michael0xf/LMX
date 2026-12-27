@@ -1,0 +1,6 @@
+include: "<check_pty.h>"
+Probe:
+    return: int
+    run:
+        u :c.CheckUname sys.c\zero(c.CheckUname)
+        return: c.fstat((cast: (int) 1) (cast: (@c.CheckStat) @u))

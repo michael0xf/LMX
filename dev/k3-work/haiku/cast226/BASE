@@ -1,1 +1,1 @@
-a705e6c4e (the 224 kernel; the apply script for 226 is written over the commit of 225 when it is out)
+a705e6c4e (the 224 kernel). 1-cast-key.py is tested over it (generation: products 2 and 3 equal; the rows in keys/ and ACCEPTANCE-ROWS.tsv as in KEYS-RESULTS.tsv). Over the commit of 225 it is applied and checked again when 225 is out.

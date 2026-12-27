@@ -1,0 +1,36 @@
+rank	program	class	form (words of the refusal)	programs_on_this_form	result_tsv	sonnet_apply_files_naming_it
+1	t_c_call_compare_strstr	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+2	t_c_call_printf_double	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+3	t_c_call_strstr	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+4	t_c_call_taken_returned	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+5	t_collision_assertions	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+6	t_interpreter_copy	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+7	t_interpreter_fill	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+8	t_interpreter_heads	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+9	t_interpreter_lent	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+10	t_interpreter_number	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+11	t_interpreter_parent	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	apply_cast.py
+12	t_interpreter_random_s3	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+13	t_interpreter_sizeof	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+14	t_interpreter_stopped	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	apply_cast.py
+15	t_l1_emit_expr	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	apply_unit_method_refusal.py
+16	t_l1_text	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	apply_unit_method_refusal.py
+17	t_parser_parallel	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+18	t_parser_stream	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+19	t_rows_interpreted	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+20	t_stale_interp	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+21	t_writer_marks	refused by sys.translate	an input that a call leaves out in a method of the kernel is not read by a translated text: its grap	21	FAIL exit 4, expected 0	
+22	t_c_type_result	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	
+23	t_callback	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	apply_address.py
+24	t_graph_tool_types	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	apply_cast.py
+25	t_iterate_named	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	apply_record.py
+26	t_losses_return_local	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	
+27	t_mail	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	apply_alias.py apply_record.py
+28	t_post_actual_fails	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	
+29	t_unset_locals_96	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	
+30	t_walk_random_gen	refused by the emitter	SLJIT-NOCODE 15	9	FAIL exit 6, expected 0	
+31	t_l1_graph	FAIL, no words (exit 139: crash)	FAIL exit 139, expected 0	1	FAIL exit 139, expected 0	apply_unit_method_refusal.py
+32	t_places	refused by sys.translate	duplicate type name in header unit	1	FAIL exit 4, expected 0	apply_cname.py apply_ctypes.py apply_decimal.py apply_ldcompare.py apply_printf.py apply_record.py apply_takes.py apply_wide.py
+33	t_signature_inline	refused by sys.translate	the TYPE of the place names nothing SumSignature	1	FAIL exit 4, expected 0	
+34	t_thread_names	refused by sys.translate	the conversion table has no route from the TYPE of the initial value to the declared TYPE one	1	FAIL exit 4, expected 0	
+35	t_own_thread	refused by the tool (exit 11)	REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Service	1	REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Service	

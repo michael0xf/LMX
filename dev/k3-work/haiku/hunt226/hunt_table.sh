@@ -4,7 +4,7 @@
 # /tmp/k3-haiku-hunt/out/NAME/rows.tsv: case, file, entry, expected (its first word), kind (refused, value, abort ...), then the hunt_row.sh fields.
 # Usage in the room: ROOM_WHO=haiku bash .../room_wsl_q.sh sh hunt_table.sh plain
 set -u
-NAME=${1:?tool name: plain, zero or coll}
+NAME=${1:?tool name: plain, zero, t226f or coll}
 H=/tmp/k3-haiku-hunt
 CK=$H/root226
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -18,6 +18,7 @@ grep -v '^#' "$CK/tools/lmx_dev/acceptance_cases.tsv" | while IFS="$(printf '\t'
   [ -n "$case" ] || continue
   exp=$(printf '%s' "$expected" | cut -d' ' -f1)
   kind=$(printf '%s' "$exp" | cut -d: -f1)
+  case "$exp" in ''|*[!0-9]*) ;; *) kind=value ;; esac
   group=$(printf '%s' "$entry" | cut -d'\' -f1)
   src=$CK/lmx-dev/kernel-3/tests/$file
   if [ -f "$src" ]; then

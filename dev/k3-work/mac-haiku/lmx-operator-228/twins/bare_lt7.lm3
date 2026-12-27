@@ -1,0 +1,7 @@
+# lmx-operator-228; bare_lt7; section 67 (WALK-NOTES-20261222): Lo228S < 7, the bare Structure
+Lo228S: 2 + 3
+Probe:
+    return: int
+    run:
+        sum :int Lo228S < 7
+        return: sum

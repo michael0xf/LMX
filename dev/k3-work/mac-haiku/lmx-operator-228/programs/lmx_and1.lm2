@@ -1,0 +1,9 @@
+# lmx-operator-228; lmx_and1; section 67 (WALK-NOTES-20261222): x && 1 with x :lmx @Lo228S
+Lo228S: 2 + 3
+Probe:
+    return: int
+    run:
+        x :lmx @Lo228S
+        sum :int x && 1
+        return: sum
+end: Probe

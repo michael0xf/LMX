@@ -1,0 +1,9 @@
+# lmx-operator-228; lmx_mul2; section 67 (WALK-NOTES-20261222): x * 2 with x :lmx @Lo228S
+Lo228S: 2 + 3
+Probe:
+    return: int
+    run:
+        x :lmx @Lo228S
+        sum :int x * 2
+        return: sum
+end: Probe

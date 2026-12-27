@@ -1,0 +1,10 @@
+# lmx-operator-228; refuse_address; section 67 (WALK-NOTES-20261222): x :lmx @Lo228S, then p :@@ @x (the address of x is taken), then x + 1
+Lo228S: 2 + 3
+Probe:
+    return: int
+    run:
+        x :lmx @Lo228S
+        p :@@ @x
+        sum :int x + 1
+        return: sum
+end: Probe

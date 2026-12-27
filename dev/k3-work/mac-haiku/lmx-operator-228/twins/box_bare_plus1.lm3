@@ -1,0 +1,8 @@
+# lmx-operator-228; box_bare_plus1; section 67 (WALK-NOTES-20261222): Lo228Box + 1, the bare Structure with declarations only
+Lo228Box:
+    a :int 5
+Probe:
+    return: int
+    run:
+        sum :int Lo228Box + 1
+        return: sum

@@ -1,0 +1,16 @@
+program	expected
+lmx_mul2	10
+lmx_eq5	1
+lmx_lt7	1
+lmx_and1	1
+lmx_neg	-5
+bare_mul2	10
+bare_eq5	1
+bare_lt7	1
+bare_and1	1
+bare_neg	-5
+box_bare_plus1	refusal
+box_lmx_plus1	refusal
+refuse_reassign	8
+refuse_address	6
+refuse_input	6

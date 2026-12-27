@@ -1,14 +1,14 @@
 # H_path_read; book; book 13.1.1 Counting named occurrences
-S :@ (
+HpbSeq :@ (
     field :int 10
     7
     field :int 20
     7
 )
-Probe:
+HpbProbe:
     return: int
     run:
         i :size_t 1
-        selected :int S\(i)field
+        selected :int HpbSeq\(i)field
         return: selected
-end: Probe
+end: HpbProbe

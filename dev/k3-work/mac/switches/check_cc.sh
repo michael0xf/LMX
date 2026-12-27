@@ -8,4 +8,5 @@ p=$1/$2/product
 . tools/lmx_dev/target_row.sh
 lmx_target "$3.build" "${ATOMIC:-}"
 "${4:-cc}" -std=c99 -O1 $CFLAGS -o "$p/lmx-cc" "$p/lmx.c" $LIBS
+cp "$p/lmx.lmx" "$p/lmx-cc.lmx"
 "$p/lmx-cc"

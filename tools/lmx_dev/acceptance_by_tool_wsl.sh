@@ -183,6 +183,10 @@ case "${5:-}" in
     *"start: full;"*) sed -i 's/^recipe:$/recipe:\n    start: full/' "$folder/sources/recipe.lm2" ;;
     *"start: compact;"*) sed -i 's/^recipe:$/recipe:\n    start: compact/' "$folder/sources/recipe.lm2" ;;
 esac
+# a mode that was not written is told: the row would answer for another recipe (27 December: four rows on macOS, whose sed refused the line)
+case "${5:-}" in
+    *"start: full;"*|*"start: compact;"*) grep -q '^    start: ' "$folder/sources/recipe.lm2" || { result "PREPARE the start mode of the row is not in its recipe"; exit 0; } ;;
+esac
 if [ "$ENVLAUNCH" = 1 ]; then
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
 else

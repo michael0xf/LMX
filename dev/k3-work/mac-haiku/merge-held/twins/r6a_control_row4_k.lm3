@@ -1,0 +1,16 @@
+# row 6, control of row 4: an ordinary place k :int 5 where Combined stands; answer 79; must be right today
+Box:
+    k :int 5
+    ops:
+        return: int
+        step:
+            k := k + 2
+            return: k
+        twice:
+            first :int Box\ops\step()
+            second :int Box\ops\step()
+            return: first * 10 + second
+Probe:
+    return: int
+    run:
+        return: Box\ops\twice()

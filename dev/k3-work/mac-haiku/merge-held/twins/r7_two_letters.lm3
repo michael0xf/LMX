@@ -1,0 +1,45 @@
+# row 7: two entries with no active root, each by a letter (post): the first letter reads 5, the second, after a store, reads 7: answer 57 (55 if the second letter keeps the first composition, 77 if the composition comes from the store). Form of texts/post/README.md; 225 has no post code yet, a refusal is expected
+Original:
+    x :int 5
+    y :int 8
+
+Replacement:
+    y :int 9
+Combined:
+    merge(@Original @Replacement)
+Holder:
+    read:
+        return: int
+        return: Combined\x
+    store:
+        Original\x := 7
+        return: 0
+Shown:
+    first :int 0
+    second :int 0
+    takeFirst:
+        value :int
+        accept:
+            Shown\first := value
+    takeSecond:
+        value :int
+        accept:
+            Shown\second := value
+Probe:
+    return: int
+    run:
+        worker :@Thread sys.thread(@Holder)
+        post:
+            ask:
+                worker\read()
+            answer:
+                Shown\takeFirst\accept
+        post:
+            ask:
+                worker\store()
+        post:
+            ask:
+                worker\read()
+            answer:
+                Shown\takeSecond\accept
+        return: Shown\first * 10 + Shown\second

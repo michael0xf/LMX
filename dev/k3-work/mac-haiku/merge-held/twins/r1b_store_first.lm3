@@ -1,0 +1,18 @@
+# row 1, the store before the first read: Original\x := 7, then Combined\x: 7 (5 if the composition is taken before the store)
+Box:
+    Original:
+        x :int 5
+        y :int 8
+    Replacement:
+        y :int 9
+    Combined:
+        merge(@Original @Replacement)
+    ops:
+        return: int
+        storeFirst:
+            Original\x := 7
+            return: Combined\x
+Probe:
+    return: int
+    run:
+        return: Box\ops\storeFirst()

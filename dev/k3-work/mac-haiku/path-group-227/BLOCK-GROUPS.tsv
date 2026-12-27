@@ -6,6 +6,6 @@ FxStdWindows	yes (src/coreStandardFunctional.lmx:128, block int:)	no	no	yes (win
 FxStdGroupAdjacent	yes (src/coreStandardFunctional.lmx:314)	no	no	yes (groupAdjacent, 6 sites)	
 FxSequenceDifference	yes (src/coreStandardLisp.lmx:134, block int:)	no	no	yes (find, 12 sites)	
 FxTrimMember	yes (src/coreStandardText.lmx:99)	no	no	yes (test, 4 sites)	
-FxTrimInputs	yes (src/coreStandardText.lmx:136)	no	no	no	named 6 times without merge, copy or path reads; read its uses by hand if needed
+FxTrimInputs	yes (src/coreStandardText.lmx:136)	no	no	no	copied as a block by FxTrim (src/coreStandardText.lmx:145), FxTrimStart (151) and FxTrimEnd (157), and their copies in LMX_Receivers.lmx; no path reads of its fields (mac-finder); \predicate there is FxThrows\predicate in another group
 RxSelectAt	yes (src/regex/operations.lmx:4, block int:)	no	no	yes (select, 8 sites)	
 FxAdapterUnused	not in the library	no	no	no	the name occurs only in archived patches under dev/archive/branches

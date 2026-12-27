@@ -1,0 +1,25 @@
+# row 5: runNeighbour, a method of the group ops, calls the neighbour Other\go(), which calls the owner's store, which writes Combined\x := 7; runNeighbour then reads Combined\x: 7 (5 if the store is lost)
+Box:
+    Original:
+        x :int 5
+        y :int 8
+    Replacement:
+        y :int 9
+    Combined:
+        merge(@Original @Replacement)
+    ops:
+        return: int
+        store:
+            Combined\x := 7
+            return: 0
+        runNeighbour:
+            first :int Other\go()
+            return: Combined\x
+Other:
+    return: int
+    go:
+        return: Box\ops\store()
+Probe:
+    return: int
+    run:
+        return: Box\ops\runNeighbour()

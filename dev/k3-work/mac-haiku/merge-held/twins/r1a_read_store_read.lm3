@@ -1,0 +1,20 @@
+# row 1: Combined\x, then Original\x := 7, then Combined\x: 5 and 5, answer 55 (57 if the second read sees the store, 77 if the store comes first)
+Box:
+    Original:
+        x :int 5
+        y :int 8
+    Replacement:
+        y :int 9
+    Combined:
+        merge(@Original @Replacement)
+    ops:
+        return: int
+        readStoreRead:
+            first :int Combined\x
+            Original\x := 7
+            second :int Combined\x
+            return: first * 10 + second
+Probe:
+    return: int
+    run:
+        return: Box\ops\readStoreRead()

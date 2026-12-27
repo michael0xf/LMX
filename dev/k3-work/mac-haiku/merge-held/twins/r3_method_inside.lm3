@@ -1,0 +1,17 @@
+# row 3: a method inside Combined stores into the source, then its first use of the bare name x: 7 (5 today)
+Box:
+    Original:
+        x :int 5
+        y :int 8
+    Replacement:
+        y :int 9
+    Combined:
+        merge(@Original @Replacement)
+        return: int
+        inside:
+            Original\x := 7
+            return: x
+Probe:
+    return: int
+    run:
+        return: Box\Combined\inside()

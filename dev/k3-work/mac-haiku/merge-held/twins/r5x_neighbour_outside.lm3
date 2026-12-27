@@ -1,0 +1,25 @@
+# variant of row 5 with run outside the group ops: run calls Other\go(), which calls the owner's store, which writes Combined\x := 7; run reads it back through Box\ops\read: 7
+Box:
+    Original:
+        x :int 5
+        y :int 8
+    Replacement:
+        y :int 9
+    Combined:
+        merge(@Original @Replacement)
+    ops:
+        return: int
+        store:
+            Combined\x := 7
+            return: 0
+        read:
+            return: Combined\x
+Other:
+    return: int
+    go:
+        return: Box\ops\store()
+Probe:
+    return: int
+    run:
+        first :int Other\go()
+        return: Box\ops\read()

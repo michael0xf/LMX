@@ -1,0 +1,20 @@
+# variant of row 6b with run outside the group ops: an ordinary place k :int 5; the neighbour's store writes k := 7; run reads it back through Box\ops\read: 7
+Box:
+    k :int 5
+    ops:
+        return: int
+        store:
+            k := 7
+            return: 0
+        read:
+            return: k
+Other:
+    return: int
+    go:
+        return: Box\ops\store()
+Probe:
+    return: int
+    run:
+        first :int Other\go()
+        return: Box\ops\read()
+end: Probe

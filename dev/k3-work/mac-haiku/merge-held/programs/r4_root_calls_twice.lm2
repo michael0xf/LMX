@@ -1,0 +1,23 @@
+# row 4: the root's code calls step twice; the second call sees what the first stored: 7 then 9, answer 79 (77 if the second call composes anew)
+Box:
+    Original:
+        x :int 5
+        y :int 8
+    Replacement:
+        y :int 9
+    Combined:
+        merge(@Original @Replacement)
+    ops:
+        return: int
+        step:
+            Combined\x := Combined\x + 2
+            return: Combined\x
+        twice:
+            first :int Box\ops\step()
+            second :int Box\ops\step()
+            return: first * 10 + second
+Probe:
+    return: int
+    run:
+        return: Box\ops\twice()
+end: Probe

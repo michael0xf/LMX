@@ -53,7 +53,7 @@ sha256 of the files:
 
 ## Team note
 
-`kernel_status.has_definition` expects `/*@ definition <symbol>*/`. The C definitions of the targeted programs read `/*@ definition <symbol> graph*/`, so the check reports "no matching C definition" for them, although the translator accepted them (status 0). The catalogue is not affected: all 11 status-0 rows matched C. The check's owner should look at it.
+The `kernel_status.has_definition` check missed the definitions that carry the mark ` graph` before `*/`. Fixed on main by mac-sonnet (commit `15e40442f`): the check accepts `<symbol>*/`, `<symbol> graph*/` and `<symbol> free*/`. Checked here: the old function returns False on the graph-suffix C of the owner program, the fixed one returns True. The catalogue was never affected: all 11 status-0 rows matched C.
 
 ## Open (not changed here)
 

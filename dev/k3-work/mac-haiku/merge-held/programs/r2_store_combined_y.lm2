@@ -1,0 +1,19 @@
+# row 2: Combined\y := 3 gives 3 at Combined\y and Replacement\y stays 9: 39 (99 if the store is lost, 33 if it lands in Replacement)
+Box:
+    Original:
+        x :int 5
+        y :int 8
+    Replacement:
+        y :int 9
+    Combined:
+        merge(@Original @Replacement)
+    ops:
+        return: int
+        storeY:
+            Combined\y := 3
+            return: Combined\y * 10 + Replacement\y
+Probe:
+    return: int
+    run:
+        return: Box\ops\storeY()
+end: Probe

@@ -1,0 +1,19 @@
+# row 6b, control of row 5: an ordinary place k :int 5 where Combined stands; the same layout as row 5; the neighbour's store writes k := 7; runNeighbour reads it: 7 (must be right today)
+Box:
+    k :int 5
+    ops:
+        return: int
+        store:
+            k := 7
+            return: 0
+        runNeighbour:
+            first :int Other\go()
+            return: k
+Other:
+    return: int
+    go:
+        return: Box\ops\store()
+Probe:
+    return: int
+    run:
+        return: Box\ops\runNeighbour()

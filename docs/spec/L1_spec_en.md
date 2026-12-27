@@ -137,8 +137,8 @@ and the Thread's stub parent does not become a source-graph DATA parent.
 The common activation mechanism skips only the absent input pass. R0 retains
 ordinary CODE-local declarations, calls, dispatch, and exits. A named case or
 handler is invoked normally after startup; neither a `Main` name nor a
-host-selected service function replaces the root. The stub parent may deliver
-its own arguments by an ordinary message to the running root. Shutdown cascades
+host-selected service function replaces the root. The stub sends the
+parameters of the launch in the [first Message](kernel-implementation.en.md#launch-and-exit). Shutdown cascades
 through the sole child List; a host watchdog enforces the whole subtree timeout.
 See [L2 §8.1](L2_spec_en.md#root-close) and the
 [implementation sketch](kernel-implementation.en.md#root-activation).

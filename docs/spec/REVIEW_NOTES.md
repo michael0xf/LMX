@@ -184,9 +184,8 @@ self-call, or source-role registry is needed.
 A named comparison case or test body is an ordinary call after root startup;
 it never replaces R0 as the entry. A harness must describe the ordinary call and
 its receiving context, without converting a listing into an alternative
-DATA-loaded program or selecting a `Main`/service function at startup. If the
-stub parent has arguments, it can deliver them by an ordinary message to the
-running root. Internal graph/Thread launch parameters remain runtime concerns,
+DATA-loaded program or selecting a `Main`/service function at startup. The
+parameters of the launch come in the [first Message](kernel-implementation.en.md#launch-and-exit). Internal graph/Thread launch parameters remain runtime concerns,
 not user actuals. The [common activation sketch](kernel-implementation.en.md#root-activation)
 states the implementation boundary without inventing a new kernel operation.
 

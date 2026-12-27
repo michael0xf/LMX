@@ -63,7 +63,7 @@ The kernel builds itself, with generations 2 and 3 equal; this alone does not pr
 | 6 | **The Lmx header is flat:** `parent`, `length`, `storage`. Native descriptors and the reserve of a dynamic Array live in arena tables found by address. The compiler adds nothing to a compiled Structure. | §2.3 · [Lmx](kernel-implementation.en.md#lmx) · [native](kernel-implementation.en.md#native) |
 | 7 | **Sizes come from counts.** Fields, formals, methods, paths and depths have no fixed limit. The number of axes of an Array is [bounded by `size_t`](ARRAY_STORAGE.en.md#array-limits). | [obligation K09 of the plan reference](../../work_plan.md#clean-gate) |
 | 8 | **The sources are L2 and L3.** L1 and C are generated. C declarations are printed by receivers from records written in LMX. | [L2 machine contract](L2_spec_en.md#lowlevel-abi) · [§0.5](#c-declarations) |
-| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, and the pointer to the graph is its local. R0 is an actor like any other; only the stub that starts it is different. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
+| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, the parameters of the launch come to it in [the first Message](kernel-implementation.en.md#launch-and-exit), and the pointer to the graph is its local. R0 is an actor like any other; only the stub that starts it is different. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
 
 The author's final check of 18 November 2026 states the same in five conditions. The parse is one. The graph is
 one and clean. An Lmx node is an array of void pointers whose `parent` and `length` follow from the source, with
@@ -500,8 +500,11 @@ receivers use their common contracts; a form passed to a DATA-consuming argument
 uses that argument's ordinary receiving contract. No `Main` discovery, selected
 service function, alternate source profile, or automatic invocation of every
 declared Structure replaces startup. A named test case is an ordinary call made
-after R0 has started. If the stub parent has arguments to deliver, it sends an
-ordinary message to R0; they are not actuals of a root call. See the
+after R0 has started. The stub starts the root as any
+other actor and sends it the first Message with the parameters of the launch as an LMX
+graph; a program that has something to report answers with a final Message.
+The parameters are not actuals of a root call. The [kernel contract](kernel-implementation.en.md#launch-and-exit)
+states both Messages and what the kernel does not do yet. See the
 [implementation sketch](kernel-implementation.en.md#root-activation) and
 [derived review cases](REVIEW_NOTES.md#open-questions).
 

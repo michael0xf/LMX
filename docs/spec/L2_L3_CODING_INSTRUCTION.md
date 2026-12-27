@@ -560,8 +560,8 @@ Use the same activation preparation as for other CODE, with an optional real
 DATA parent. If DATA is absent, skip only input reception; preserve ordinary
 CODE-local namespace preparation, reached declarations, arbitrary calls,
 dispatch, cleanup, and exits. A named case or handler is called through those
-ordinary mechanisms after root startup, never selected in place of R0. Arguments
-owned by the stub parent can be sent to the running root by an ordinary message;
+ordinary mechanisms after root startup, never selected in place of R0. The
+parameters of the launch come in the [first Message](kernel-implementation.en.md#launch-and-exit);
 they do not become `call(R0, args)` or hidden formals. See the
 [common activation sketch](kernel-implementation.en.md#root-activation).
 

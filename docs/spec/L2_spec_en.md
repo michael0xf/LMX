@@ -343,7 +343,7 @@ representation adds per-element TYPE prefixes to dense storage.
 <a id="message"></a>
 ## 7. Message record
 
-The closed `LmxMsg` record has exactly `running`, `success`, `handoff_ready`, and `graph`. Its local identity is the record address. Mail, scheduling, and Thread parent are not its fields. `running = 0` during a turn requests stopping; user code sets `success = 1`, which suffices to stop a Thread at the turn boundary; the system does not reset `success` to zero. `handoff_ready` permits storage handoff. `graph` refers to the language root.
+The closed `LmxMsg` record has exactly `running`, `success`, `handoff_ready`, and `graph`. Its local identity is the record address. Mail, scheduling, and Thread parent are not its fields. `running = 0` during a turn requests stopping; user code sets `success = 1`, which suffices to stop a Thread at the turn boundary; the system sets it for a Thread that ends because its main algorithm came to its end without a failure, and never resets it to zero. `handoff_ready` permits storage handoff. `graph` refers to the language root.
 
 <a id="thread"></a>
 ## 8. L3 Thread
@@ -371,8 +371,10 @@ dispatch, cleanup, and exits. Reached forms follow their ordinary contracts,
 including DATA-consuming arguments of ordinary calls ([norm](LMX_semantics.en.md#root-entry)).
 No root-specific parser, registry, synthetic DATA, `Main` discovery, or selected
 service function replaces root startup. A named test invocation is an ordinary
-call after startup. If the stub parent has arguments to deliver, it sends an
-ordinary message to the running root; it does not invoke R0 with user actuals.
+call after startup. The stub starts the root as any
+other actor and sends it the first Message with the parameters of the launch as an LMX
+graph; a program that has something to report answers with a final Message
+([launch and exit](kernel-implementation.en.md#launch-and-exit)). The stub does not invoke R0 with user actuals.
 See the [common activation sketch](kernel-implementation.en.md#root-activation).
 
 The top scaffold has no parent but gains no special API. Shutdown cascades

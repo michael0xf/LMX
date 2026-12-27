@@ -171,8 +171,9 @@ ordinary namespace operation; its results do not replace source receivers.
 <a id="start-modes"></a>
 A binary starts in one of two modes, and there is none between them. In the full mode it reads the whole text of the
 kernel and holds the kernel's whole graph: so start the tool, the interpreter, and a product that needs the kernel as a graph. In
-the compact mode it reads no text of the kernel and holds none of its graph and names: so start the embeddable kernel, and
-a program that starts by its own text. No mode reads the kernel's graph in part, whether the part is chosen beforehand or read
+the compact mode it reads no text of the kernel and holds none of its graph and names: so starts a program that runs by its
+own text, the ultra-compact build that a developer makes locally. Both published builds, the full LMX Commander and the
+embeddable LMX, are built in the full mode. No mode reads the kernel's graph in part, whether the part is chosen beforehand or read
 when it is first named. The mode is a fact of the build. Where a product in the compact mode asks for the kernel's graph and the
 translator can see it, the translation is refused with words that say so.
 
@@ -970,10 +971,35 @@ ordinary calls keep their receiving contracts.
 
 Neither `Main` discovery, a selected service function, a DATA-load profile, nor
 an automatic call to every declared Structure replaces startup. A named example
-or test case is called normally after the root has started. If the stub parent
-has arguments to deliver, it sends an ordinary message to the running root;
-there is no root call with user actuals or synthetic DATA. The
+or test case is called normally after the root has started. There is
+no root call with user actuals or synthetic DATA: the parameters of the launch
+come to the root in its first Message, as described [below](#launch-and-exit). The
 [notes](implementation-notes.en.md#root-role-control) record the same boundary.
+
+<a id="launch-and-exit"></a>
+**The launch and the exit are two Messages.** The stub starts the root as it would
+any other actor and sends it the first Message, which carries the parameters as an
+LMX graph. The words of the command line after the program's name form one LMX
+document. The common parser reads it at once, and the program takes the parameters
+as fields of that graph. The way back is the same: a program that has something to
+report sends the stub a final Message, and the stub gives the exit value in it to
+the operating system. Neither step is an obligation. A minimal program handles no
+first Message and sends no final one; the stub then answers by the common flag
+`success` and by the root's exit value. Another actor can start a program and
+receive its result in the same way
+([norm](../../html/LMX_semantics.en.md#source-entry-profiles)).
+
+A file path among the parameters is a text. In a file, such as a recipe, it is
+written `"src/app.lmx"`. On a command line it is written in three single quotes, and
+the whole argument in the double quotes of the shell: `tool "'''src/app.lmx'''"`.
+Git Bash, Windows PowerShell 5.1 and cmd all hand this form over unchanged.
+
+**What the kernel does not do yet.** The start puts the words, each as a separate
+text, and the environment into the launch record of the Thread, `{mainArgs,
+environment}`, and does not read them as LMX. A program cannot take the first
+Message, because `receive` is not yet written as a form of a program, and it cannot
+send the final one. The system does not yet set `success` when the main algorithm
+comes to its end. The exit code is today the root's exit value.
 
 If/else, while, for, until, and the ordinary nearest/named control transfers retain their language
 contracts. Inline loop conditions and bodies use the appropriate enclosing places. A while

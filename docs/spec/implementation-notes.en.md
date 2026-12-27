@@ -437,8 +437,8 @@ contract. Import/copy/merge still consume ordinary CODE arguments. This is not a
 separate DATA-load startup profile. No `Main`, selected service function,
 synthetic DATA, or root-specific parser/registry replaces execution of R0. A
 named fixture body is called by an already running root or handler using the
-ordinary call mechanism. The stub parent may send its own arguments in an
-ordinary message to the running root; runtime graph/Thread launch parameters
+ordinary call mechanism. The stub sends the parameters of the launch in the
+[first Message](kernel-implementation.en.md#launch-and-exit); runtime graph/Thread launch parameters
 are not user formals. See the [common activation sketch](kernel-implementation.en.md#root-activation).
 
 Other old entries labeled OPEN—including implementation of call, source storage, precedence,

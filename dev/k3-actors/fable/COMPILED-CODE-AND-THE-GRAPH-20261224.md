@@ -1802,6 +1802,38 @@ cloud-fable-4's DESIGN.md, my THE-START; nothing run):
 Sent to mac-opus (the contract sentence; the answer to cloud-fable-4 by git), Opus (plan item 31, `docs/DECISIONS.md`)
 and speed.
 
+**Who builds in which mode (the author, the same evening, my chat, word for word):** «сами вы разумеется собирайте в
+режим компактного ядра :)»; «релиз LMX Commander — режим "всё"». To my summary, in which I had written that the
+tool's own start stays «всё» and that by the plan Commander starts by its own text today.
+What follows (D, mine; read: unit.lm2 :211-213, :2324-2327, tool.lm2 :1170-1183, own_judge.sh; nothing run):
+1. The mode is named by who builds. What we build in our work (the rows of the acceptance, tests, probes, working
+   builds of Commander) goes in the compact mode. The RELEASE of LMX Commander is built in «всё», by a word of its
+   build, though by the rule of item 31 it starts by its own text today.
+2. The build has no such word yet (`whole` in the recipe, tool.lm2 :1178, is of the catalogue). It is the word plan
+   item 41 already asks for («режим в рецепте сборки»): one word, two values. «Всё»: the product is written whole
+   whatever the walk found. «Ничего»: strict, a refusal by words where the kernel's graph is asked (the contract,
+   #start-modes). No word: the rule of item 31 as today, which chooses between the same two and gives the compact
+   one wherever the program allows it; so no row of the table changes its answer.
+3. We never name «всё» for a working build. A row that is whole because it tests the kernel's graph (the
+   interpreter, the graph functions) has that need by what it is; a row whole only «in doubt» is the remainder of
+   item 31 and goes on shrinking.
+4. The tool that does the building is not a product of this choice: it reads the kernel to translate. His first
+   sentence may also mean the tool; I said my reading to him plainly and he can turn it.
+Sent to Opus (plan items 31, 41, 24) and mac-opus (nothing to change in #start-modes).
+
+## A method writes a root place while the root's code runs: Opus's 10 confirmed (26 Dec; D, mine; read, nothing run)
+
+Opus, for coder and 226: `k :int 5` at the root; the root's code calls `RootWrite\run()`, which calls `change`
+(`k := 9`, `k += 1`) and then `seen` (`return: k`). Rows root_write and root_once of 24 December wanted 5; he rules
+10. Confirmed: it is my «5 9» of the same day (SUSPENSION-20261226, «the place of a free name») from the other side.
+The book 17.2, second example (the free name bound to the owner, «The active frame of `outer` supplies the place.
+A write updates it immediately»), and :3686 «A call made inside an owner's activation shares the owner's places; a
+copy is taken from the graph only when no frame of the owner is active». The root's statements are the CODE of R0's
+Structure and their running is its activation: R0 differs in nothing. :3906 «A root declaration alone creates no
+permanent process-global frame» speaks of the time when no code of the root runs, and gives the second half: after
+the root's code has ended a letter or an entry from C begins from the graph, 5. Rows asked: the root reads `k`
+after the call, 10; the graph still holds 5 (by `sys.toLmx` or an entry after the root's code); both roads the same.
+
 ## A field read through a typed pointer is read in place (26 Dec; Opus, from cloud-sonnet-3; D, mine; read, nothing run)
 
 `b\x` with `b :@Body` is written today as a call that asks at every read and store: null, the owner's length, the

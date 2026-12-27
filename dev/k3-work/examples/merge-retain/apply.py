@@ -65,12 +65,12 @@ lay("graph_transfer.lm2", """                    result := GraphTransfer\\contex
 lay("arrays.lm2", """                    Platform\\text\\abort("lmx: merge: the copy could not be made\\n")
                 return: made
         ---
-        duplicate_fields_owner_to_ref_lmx:""", """                    if: why = 5
+        # the elements a slice selects""", """                    if: why = 5
                         Platform\\text\\abort("lmx: merge: a branch under `independent` was to be copied: the retention of an independent immutable branch is not written yet\\n")
                     Platform\\text\\abort("lmx: merge: the copy could not be made\\n")
                 return: made
         ---
-        duplicate_fields_owner_to_ref_lmx:""")
+        # the elements a slice selects""")
 
 # one source goes the same way, so that the same is asked of it
 lay("arrays.lm2", """                made :@KernelLmx GraphTransfer\\source_destination_graph_eternal_roots\\copy(arena arena source 0)

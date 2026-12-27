@@ -1,0 +1,26 @@
+LoOne:
+    pad :int 3
+    ok :int 7
+    value :@ @LoIn
+LoIn:
+    n :int 5
+LoMake:
+    which :int
+    return: @
+    attempt:
+        return: @LoOne
+LoTake:
+    given :@
+    return: int
+    seen:
+        return: (cast: (int) (given != 0))
+Lo4Ops:
+    return: int
+    take:
+        outcome :@ LoMake\attempt(1)
+        return: LoTake\seen(outcome\value)
+Lo4:
+    return: int
+    run:
+        return: Lo4Ops\take()
+end: Lo4

@@ -1,0 +1,11 @@
+bare_local_call_compare	../programs/bare_local_call_compare.lm2	Lo1\run	4	a local that a call filled, `outcome\ok != 0`
+bare_local_call_read	../programs/bare_local_call_read.lm2	Lo2\run	7	its value into a declared place
+bare_local_zero_then_call	../programs/bare_local_zero_then_call.lm2	Lo3\run	4	`outcome :@ 0`, assigned after
+bare_local_link_handed	../programs/bare_local_link_handed.lm2	Lo4\run	1	`outcome\value`, a field that is a pointer, handed to a call
+bare_local_link_returned	../programs/bare_local_link_returned.lm2	Lo5\run	1	the same returned
+bare_local_no_value	../programs/bare_local_no_value.lm2	Lo6\run	4	a local with no first value, as before
+bare_local_link_kept	../programs/bare_local_link_kept.lm2	Bk5\run	5	the pointer taken into a local, then a step through it
+bare_local_link_through	../programs/bare_local_link_through.lm2	Bk6\run	5	a step through a field that is a pointer, `outcome\value\n`
+bare_local_link_compared	../programs/bare_local_link_compared.lm2	Bk7\run	2	the pointer against 0
+bare_local_no_structure	../programs/bare_local_no_structure.lm2	Ns1\run	abort	the address of a scalar: stops by words
+bare_local_null	../programs/bare_local_null.lm2	Ns3\run	abort	a null pointer: stops by words

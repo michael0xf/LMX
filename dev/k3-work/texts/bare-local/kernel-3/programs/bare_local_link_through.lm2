@@ -1,0 +1,20 @@
+BkOne:
+    pad :int 3
+    ok :int 7
+    value :@ @BkIn
+    act :@ @BkCall
+BkIn:
+    n :int 5
+BkCall:
+    n :int 9
+Bk6Ops:
+    outcome :@
+    return: int
+    take:
+        n :int outcome\value\n
+        return: n
+Bk6:
+    return: int
+    run:
+        return: Bk6Ops\take(@BkOne)
+end: Bk6

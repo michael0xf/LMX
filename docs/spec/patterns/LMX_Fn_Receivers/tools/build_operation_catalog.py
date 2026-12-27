@@ -9,6 +9,8 @@ from catalog_data import owner_data
 
 R = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'tools'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / 'core_catalog' / 'tools'))
+from rebuild_core import package_for
 from normalize_lmx_closers import normalize_text
 
 def write_lmx(path, lines):
@@ -75,6 +77,8 @@ public = ['# Canonical receiver projections. Complete family/role publication us
 families = ['# Explicit ordinary graph data for actor-context family publication.', '# Role, declared semantic family and full requirements select the same body.', '# Registration is in sys.operators; L2 native uses prepared addresses.', '', 'PublishedFamilies:']
 registrations = ['# Initialize these direct forms before translating user expressions.', '# asOperand publications register themselves; adaptive profiles register the', '# real prepared method, never their construction factory.', '', 'RegisterPublicOperators:', '    register:']
 registered = set()
+# the package path of each name, a first step with the dot; the package is the catalogue's (core_catalog/tools/rebuild_core.py package_for), and where one path has two bodies the first stands, as for the bare name
+packaged = {}
 for index, d in enumerate(definitions, 1):
     name = d['name']
     first = d['variants'][0]
@@ -89,6 +93,7 @@ for index, d in enumerate(definitions, 1):
         families.append('    ---')
     families.append('    '+spell(name)+':')
     for variant in d['variants']:
+        packaged.setdefault(package_for(d, variant)+'.'+spell(name), variant['api'])
         assert (R/variant['source']).is_file(), variant
         if variant['operand']['route']=='asOperand':
             field = variant['operand']['target'].split('\\')[-1]
@@ -109,6 +114,8 @@ for index, d in enumerate(definitions, 1):
             reference = target if variant['operand']['route']=='asOperand' or target=='ArrayBinding\\bind' else '@('+target+')'
             families.append('            operand :@ '+reference)
 
+public.append('        # the same names by their package paths')
+public += ['        '+path+' :@ @('+api+')' for path, api in packaged.items()]
 write_lmx(R/'src/public.lmx', public)
 write_lmx(R/'src/public_operands.lmx', operands)
 write_lmx(R/'src/public_families.lmx', families)

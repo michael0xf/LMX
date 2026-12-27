@@ -1,0 +1,85 @@
+part	item	words_as_they_stand	status_for_226	evidence_in_release_226	note
+plan	1	Возврат адреса локального места: сделано 22 декабря, сборщик на endturn	no change in release text	—	не проверено по коду
+plan	2	Одна запись числа; `0x10` и `16` — две	no change in release text	—	
+plan	3	Знаки операций как данные: ждут `independent`, отложено 23 декабря	no change in release text	—	
+plan	4	Один писатель для toLmx и печати: сделано 23 декабря	no change in release text	—	
+plan	5	`p :@Model` в оставшихся местах: тесты shape_local, pointer_other	partly overtaken	226: «An address that tells no Model is refused where it is stored into a place of @Model; on both roads» (mac)	отказ словами на обеих дорогах уже есть; тесты надо сверить
+plan	6	Windows: сделано 22 декабря на 1c2293a32c	no change in release text	—	
+plan	7	Инструменты каталога над графом: сделано 23 декабря	no change in release text	—	
+plan	8	Формы, которые переводчик ещё не записывает: записаны 23 декабря, список TRANSLATOR-FORMS-NOT-WRITTEN-20261222	no change in release text	—	список старый, 226 его не трогает
+plan	9	Ядро переводится один раз: сделано 23 декабря, 3,6 с вместо 12,6	no change in release text	—	
+plan	10	Примеры автора: 89 верных из 116 на c616ba7869 (25 декабря)	stale count	—	счёт 25 декабря, на 226 не пересчитан
+plan	11	macOS M1: 311/311 и 788/788 (23–25 декабря)	no change in release text	—	счёт старый
+plan	12	Числа: `decimal`, `bigint`, `real`, `**` работают (декабрь)	partly overtaken	226: «(cast: (int) x) of a bigint, decimal or real takes the address (compiled) or gives 0 (interpreted); refused in 227»	строка о `cast` не сходится с текстом 226
+plan	13	Время переводчика: ядро быстрее 10 с (23 декабря); программа 3,6 с	overtaken	226: «1.6 times 225 for a program that carries the interpreter; cured in 227»	число устарело, регресс 226 не отражён
+plan	14	Интерпретатор: 675 программ приёмки, счёты 24–25 декабря	stale count	—	счёт старый, на 226 не пересчитан
+plan	15	Порядок имён: переводчик не проверяет ссылки атома DATA	no change in release text	—	
+plan	16	Методы ядра без вызова: 96 (25 декабря)	stale count	—	список делается заново по 226
+plan	17	Проверка running в скомпилированном коде: сделано 23 декабря	no change in release text	—	
+plan	18	Тесты в операторе test: после интерпретатора	no change in release text	—	226: satisfies runs the test: of its Consumer; тесты как test: не сверял
+plan	19	Все скрипты проекта на lm3: первые работают с 25 декабря	overtaken	226: «the cases of the acceptance are prepared by a program in LMX, tools/lm3/case; the Python script is gone»	один скрипт уже ушёл
+plan	20	API для агентов в каждом приложении	no change in release text	—	
+plan	21	Mix: одна сеть из шести служб работает с 25 декабря	no change in release text	—	
+plan	22	Проверка на всех платформах: Linux, macOS, Windows; ARM не проверен	no change in release text	226 упоминает знак char, ширину long, деление на ноль (ARM)	не сверял
+plan	23	Реализация Mix из техчерновиков	no change in release text	—	
+plan	24	LMX Commander: Linux, Windows, macOS; вторая машина	no change in release text	226: Commander translation 3 % cheaper (speed)	не сверял
+plan	25	Тело, переданное методу: правило 24 декабря	no change in release text	—	226: f((v := e)) и тело в квадратных скобках — без новых строк
+plan	26	Построитель вычисляет статические адреса (25 декабря)	no change in release text	—	
+plan	27	moveField: сделано, ядро 215	no change in release text	—	
+plan	28	(i)имя внутри метода: осталось локальный массив, TYPE из C, вызов по ссылке	no change in release text	—	
+plan	29	Модель и Structure: test: при вызове с 226; адрес без Model отвергается	consistent with 226	226: satisfies runs test:; address that tells no Model refused on both roads	пункт уже описывает 226
+plan	30	Имена пакетов с маленькой буквы и точкой: ядро 217	no change in release text	—	
+plan	31	Старт без графа ядра: без слова в рецепте программа берёт граф только по запросу	partly overtaken	226: «`start: full` or `start: compact` in the recipe (fifth)»	слово в рецепте уже есть; пункт пишет «без слова»
+plan	32	nil как аргумент и пропущенная сторона оператора	no change in release text	—	
+plan	33	Запись активного кадра владельца: три программы entries/open	no change in release text	—	226 не упоминает
+plan	34	Методы языка по имени: satisfies, copy, merge, retry, redo, yield; call и dispatch пишутся	partly overtaken	226: sys.indexof and sys.descriptor (book examples 5, 2 and 1; sys.descriptor of a system TYPE)	sys.indexof и sys.descriptor в пункте не перечислены
+plan	35	Случайные программы против ядра: 30 программ, 1 расхождение (225)	stale count	—	счёт 225
+plan	36	Машинный код sys.translate: 106 из 159 на 225	stale count	—	счёт 225
+plan	37	Шаг по имени в компилированном коде: арифметика двух чтений в 226	overtaken (done in 226)	226: «two values found by name under one TYPE, and a numeric cast: of a found value (mac-opus)»; «a bare @ place with a written value is read by the shape of that value even after another Structure is stored in it (compiled): a local in 227»	пункт говорит «в 226» — это уже сделано; остаток остаётся до 227
+plan	38	Журнал в сводный документ: DECISIONS.md, 182 записи	no change in release text	—	
+plan	39	Место локального Array в кадре	no change in release text	226: «a local in 227» относится к полю bare @, не к этому пункту	не путать
+plan	40	Список отказов операции: throws copy(@(операция\throws))	no change in release text	—	в 225 уже частично; 226 не упоминает
+plan	41	Компактное встраиваемое ядро: начать после ядра 226	overtaken (condition met)	226 вышло; 226: «a program that carries the interpreter carries 584 methods … cured in 227»	условие «после 226» выполнено
+plan	42	Параметры командной строки на LMX	no change in release text	226 не упоминает launch; в finder LAUNCH-READERS описаны читатели	таблица LAUNCH-READERS-20261227
+kernel_status	types	default	docs Tool: 15: the TYPE of a value that is no Array, as a value i [in RxTypesInto\types]	docs LM3: 1: a length of what is no Array and no pointer to a Structure is not interpreted	baseline tool: 0 / interp: 1	C
+kernel_status	rename	default	docs Tool: 15: an operation whose operands only a conversion joins var@ [in RxRename\rename	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in RxRename\rename]
+kernel_status	diff	default	docs Tool: 15: an input of the group has no TYPE text for the header of its functions	docs LM3: 1: more arguments than the method has inputs	baseline tool: 11 / interp: 1	the name is not declared RxSlotPatch [in RxDiff\diff]
+kernel_status	force	default	docs Tool: 15: A group that holds several values here is not written yet. thunk [in FxForce	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	a step through a bare `@` with no written value of a known model: declare the place with i
+kernel_status	guard	default	docs Tool: 15: A statement that is a bare word is not written yet. FxArity [in FxThrows\ada	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	warning: a number that is no literal comes to a pointer place and is taken as an address (
+kernel_status	record	default	docs Tool: C	docs LM3: 1	baseline tool: 0 / interp: 0	C
+kernel_status	some	default	docs Tool: C	docs LM3: 1	baseline tool: 0 / interp: 0	C
+kernel_status	none	default	docs Tool: C	docs LM3: 1	baseline tool: 0 / interp: 0	C
+kernel_status	ok	default	docs Tool: C	docs LM3: 1	baseline tool: 0 / interp: 0	C
+kernel_status	err	default	docs Tool: C	docs LM3: 1	baseline tool: 0 / interp: 0	C
+kernel_status	done	default	docs Tool: C	docs LM3: 1	baseline tool: 0 / interp: 0	C
+kernel_status	range	profile	docs Tool: 14: the translator stopped without a reason and wrote no unit (a fault of the tr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in FxSeqInfo\get]
+kernel_status	concat	default	docs Tool: 14: the translator stopped without a reason and wrote no unit (a fault of the tr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in FxSeqInfo\get]
+kernel_status	repeated	default	docs Tool: timeout: 20s elapsed	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 15 / interp: 1	every method is walked, for:
+kernel_status	join	Array	docs Tool: 14: the translator stopped without a reason and wrote no unit (a fault of the tr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in FxSeqInfo\get]
+kernel_status	join	text	docs Tool: 14: the translator stopped without a reason and wrote no unit (a fault of the tr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in FxSeqInfo\get]
+kernel_status	cycle	default	docs Tool: 14: the translator stopped without a reason and wrote no unit (a fault of the tr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	a step through a bare `@` with no written value of a known model: declare the place with i
+kernel_status	cycle	text	docs Tool: 14: the translator stopped without a reason and wrote no unit (a fault of the tr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	a step through a bare `@` with no written value of a known model: declare the place with i
+kernel_status	union	default	docs Tool: 15: A group of several parts used where one operand is expected is not written y	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in FxSeqRead\read]
+kernel_status	symmetricDifference	default	docs Tool: 15: A group of several parts used where one operand is expected is not written y	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in FxSeqInfo\get]
+kernel_status	isSubset	default	docs Tool: 15: A statement that is a bare word is not written yet. FxArity [in FxThrows\seq	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in FxSeqInfo\get]
+kernel_status	orElseGet	default	docs Tool: 15: A group that holds several values here is not written yet. fallback [in FxOr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	a step through a bare `@` with no written value of a known model: declare the place with i
+kernel_status	orElseOption	default	docs Tool: 15: A group that holds several values here is not written yet. fallback [in FxOr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	a step through a bare `@` with no written value of a known model: declare the place with i
+kernel_status	setProperty	default	docs Tool: timeout: 20s elapsed	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	a step through a bare `@` with no written value of a known model: declare the place with i
+kernel_status	removeProperty	default	docs Tool: timeout: 20s elapsed	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	a step through a bare `@` with no written value of a known model: declare the place with i
+kernel_status	padLeft	text	docs Tool: 14: the translator stopped without a reason and wrote no unit (a fault of the tr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	return: value in a method whose group describes no result return [in FxPadLeft\pad]
+kernel_status	padRight	text	docs Tool: 14: the translator stopped without a reason and wrote no unit (a fault of the tr	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	return: value in a method whose group describes no result return [in FxPadRight\pad]
+kernel_status	translate	default	docs Tool: timeout: 20s elapsed	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	the name is not declared FxKernel [in FxSeqInfo\get]
+kernel_status	min	default	docs Tool: 15: an operation whose operands only a conversion joins [in FxNumericPair\choose	docs LM3: 1	baseline tool: 15 / interp: 0	an operation whose operands only a conversion joins [in FxNumericPair\choose]
+kernel_status	max	default	docs Tool: 15: an operation whose operands only a conversion joins [in FxNumericPair\choose	docs LM3: 1	baseline tool: 15 / interp: 0	an operation whose operands only a conversion joins [in FxNumericPair\choose]
+kernel_status	arrayView	default	docs Tool: timeout: 20s elapsed	docs LM3: 1: a failure of the method called is neither caught nor declared in the throws o	baseline tool: 11 / interp: 1	every method is walked, for:
+note		scope				Plan items 1–42 read from work_plan.md lines 66–115 as they stand on main. Status by the 226 release text (m226.txt). Counts not re-run on 226 are marked stale. KERNEL-STATUS page: docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md (main HEAD) against helper a41766bc5 (ks226/rows.tsv); 228 docs rows vs 216 names, normalised C=0, 197 agree, 31 differ.
+spec	docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md:162	union	(LM3 15) «A group of several parts used where one operand is expected is not written yet»	226: groups in parentheses are values, `length(((3 7)))`	likely overtaken	not re-run on 226; the page is 224
+spec	docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md:165	symmetricDifference	same refusal as union	226: groups are values	likely overtaken	not re-run
+spec	docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md:170	orElseGet	«A group that holds several values here is not written yet»	226: groups are values	likely overtaken	not re-run
+spec	docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md:171	orElseOption	same as orElseGet	226: groups are values	likely overtaken	not re-run
+spec	docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md:46	force	«A group that holds several values here is not written yet»	226: groups are values	likely overtaken	not re-run
+spec	docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md:91	sameAs	«a step through a bare `@` with no written value of a known model: declare the place with its model»	226: «A step through a bare `@` whose aim has a method»	partly overtaken	the refusal about a bare @ with no written value is not named in the release text
+spec	steps/current.md:16683	p[i][j]	adapter refuses p[i][j] as a path (raw C representation)	226: «p[i] of a pointer to a Structure is its entry i … p[i]\x a path beyond it»	unknown	226 does not name p[i][j]; not checked
+spec	docs/spec/ARRAY_STORAGE.en.md:453	p[i] of []@	the pointer value stored in element i (raw view)	226: p[i] is entry i of a pointer to a Structure, an address in every position	consistent	the table says the same for []@; the 226 entry rule is new for a pointer to a Structure
+spec	docs/spec/patterns/LMX_Fn_Receivers/KERNEL-STATUS.md:20	identity	«A name whose TYPE is not known here is not written yet»	no 226 statement	unknown	not checked
+note						Spec rows: searched docs/spec, steps/current.md, AGENTS.md, AGENT_RULES.md, lmx-dev/kernel-3/README.md for sys.indexof, sys.descriptor, p[i], start:, satisfies, signature as a value, groups as values with a negative word. Hits: only the KERNEL-STATUS group rows and steps/current.md:16683. The plan of steps/current.md has no 226 section; a full pass is not done.

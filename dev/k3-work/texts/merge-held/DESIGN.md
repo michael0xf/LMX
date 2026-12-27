@@ -18,9 +18,20 @@ The design, nothing written yet. The rule is of `fable_pc`: COMPILED-CODE-AND-TH
 
 The record of the active places of an owner (plan item 33, the owner-record of this queue). The composed Structure is one hidden place more in it, `lm_merged`, empty until the first use. No second mechanism beside it. The interpreter keeps the same place in the record of the activation that holds.
 
+## The ground: the places of the root (coder, `apply_rootowner.py`, ROOT-OWNER.md; read, not run)
+
+For kernel 227, by the word of `opus`, over coder's part of 226. The root hands its places down to the methods it calls as hidden inputs, and `state_root_place_to_size_t\\next` lists which places go. A composed Structure is one more such place:
+
+- The list takes `Combined` where a method names a field that its `merge` gives. What goes down is the address of a slot of the holder, null at first.
+- The first use, a read or a store, finds null, composes, and keeps the address in the slot. Every later use under the same activation finds it there.
+- A letter finds no frame of the root: the method begins a slot of its own, so each entry composes anew. This is what coder's part does for an ordinary place.
+- An entry from C into a method that takes a place of the root is refused there today, and so it is here.
+
+To be asked of the code before anything is written: the list is of cells that hold a value, and `Combined` is a Structure, so whether an index of it passes through the header, the call and `spot` as the others do. If it does not, the question goes to coder.
+
 ## Slices
 
-1. The owner-record itself, for ordinary places.
+1. For an owner that is the root: coder's hidden inputs. For an owner below the root, and for a call through an address or a stranger's method: the owner-record ([design](../owner-record/DESIGN.md)).
 2. The hidden place, the paths `Combined\x` and the bare names inside `Combined`, reads and stores. Until the holder is the owner, a call below that names the place is refused by words: a second making in silence is not allowed.
 3. `@Combined`.
 

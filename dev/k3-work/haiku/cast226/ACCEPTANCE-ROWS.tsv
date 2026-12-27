@@ -1,0 +1,2 @@
+cast_direct	programs/cast_direct.lm2	Probe\run	0	packages: check; a cast written in the argument list of a C call (c.fstat(1 (cast: (@c.CheckStat) @u))) is typed as the cast says: the C row asks @c.CheckStat, not the operand's @c.CheckUname (Astra-2, connect-cast; reproduced on 223 and 224: TinyCC refuses the wrapper). The interpreter road stops earlier by words, as it does now.
+cast_place	programs/cast_place.lm2	Probe\run	0	packages: check; control: the same cast put into a place first, p :@c.CheckStat (cast: …), then c.fstat(1 p): the working form, 0 on both kernels

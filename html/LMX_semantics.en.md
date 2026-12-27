@@ -3642,7 +3642,9 @@ If an accessible child is an actual immediate child of the root, `parent(child)`
 
 The root's last evaluated expression supplies the file's exit value. It is the value of the last statement the root executed, where that statement is an expression whose value nobody took: an assignment, a declaration, a condition or a transfer supplies none, as does a value that has no route to `int`, and the exit value is then 0. R0 itself declares no result, so return at that entry is bare. Inputs sent by a supervising parent arrive in an ordinary Message rather than becoming hidden user actuals or DATA for R0.
 
-The exit value takes the same road back. When the root finishes, its value goes to the stub in a reply Message, and the stub gives it to the operating system as the exit code. So a program starts and ends as an exchange of two Messages, and another actor can start it and receive its result exactly as the stub does.
+The way back is the same. A program that has something to report sends the stub a final Message, and the stub gives the exit value in it to the operating system. Another actor can start the program and receive its result exactly as the stub does.
+
+Neither step is an obligation. A minimal program does not handle the first Message and sends no final one. The stub then relies on the common flag [`success`](#addressing) and on the root's exit value, and itself returns the code accepted in its system.
 
 <a id="retained-data-frame"></a>
 ### 17.2. Common headers and call-owned places

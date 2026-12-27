@@ -10,3 +10,8 @@ Proven on macOS arm64:
 - a «whole» product is not filtered; its C differs from today's only as the kernel itself differs (the filter's own methods).
 
 998 KB and not 881 KB of the hand measure: the thunk table stays whole. Over 226 the same cut will show more (speed's finding: the interpreter calls 17 methods of the walk).
+
+## Over 226 (d52cb02c7), for 227: `reach-cut/apply.py KERNELFOLDER/kernel`, then `../switches/apply.py KERNELFOLDER`
+
+Both lay without a change. Generations equal; 151 rows of 151 on the cut tool (every row of 226 whose program says `sys.fromLmx` or `sys.toLmx`, and 22 of other kinds): own 82, whole 61, own not PASS 0. The whole table was not run here with the cut.
+The empty program (clang -O1, stripped): **1495 KB with the cut against 2041 KB without** (C 5.20 MB against 6.98 MB); over 225 it was 998 KB. The difference is what the interpreter now calls of the walk. Translating it: 13.02 against 12.81 G instructions (+1.7 %).

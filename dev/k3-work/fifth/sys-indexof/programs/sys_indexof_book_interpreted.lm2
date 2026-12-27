@@ -1,0 +1,45 @@
+# the same on the interpreter
+IdxBookLetterOne:
+    n :int 7
+IdxBookLetterGroup:
+    a :int 2
+    b :int 1
+    c :lmx @IdxBookLetterOne
+    d :int 8
+    e :int 9
+    f :lmx @IdxBookLetterOne
+IdxBookLetterList:
+    a :lmx @IdxBookLetterOne
+    b :lmx @IdxBookLetterOne
+IdxBookLetter:
+    return: int
+    run:
+        if: sys.indexof(@IdxBookLetterOne 1 @IdxBookLetterGroup) != 5U
+            return: 1
+        if: sys.indexof(@IdxBookLetterOne 0 @IdxBookLetterGroup) != 2U
+            return: 2
+        if: sys.indexof(@IdxBookLetterOne 1 @IdxBookLetterList) != 1U
+            return: 3
+        return: 0
+IdxBookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            IdxBookDriver\result := value
+    ---
+    return: int
+    start:
+        IdxBookDriver\turns += 1
+        if: IdxBookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\IdxBookLetter\run()
+                answer:
+                    IdxBookDriver\receive\put
+        if: IdxBookDriver\turns < 20 && IdxBookDriver\result = 126
+            sys.endturn()
+        return: IdxBookDriver\result
+IdxBookDriver\start()

@@ -1,1 +1,2 @@
 base: a705e6c4e (224). apply_indexof.py over kernel/records.lm2, walk.lm2, interpreter.lm2 (independent of interp-names/interp-field). Rows: ACCEPTANCE-ROWS.tsv, programs/.
+apply_indexof_declared.py: the mend over 226 (677f60eed with apply_indexof.py laid): a declaration `c :lmx @One` is an occurrence; rows declared-rows.tsv. Checked over 677f60eed + apply_indexof + the mend: generations equal, 9 rows of 9.

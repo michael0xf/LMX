@@ -1,0 +1,6 @@
+sys_indexof_book	../programs/sys_indexof_book.lm2	IdxBook\run	0	sys.indexof: the book's examples, 5, 2 and 1
+sys_indexof_book_interpreted	../programs/sys_indexof_book_interpreted.lm2	-	0	the same on the interpreter
+sys_indexof_names	../programs/sys_indexof_names.lm2	IdxNames\run	0	sys.indexof: the name of a declaration, equal twins, other TYPEs
+sys_indexof_names_interpreted	../programs/sys_indexof_names_interpreted.lm2	-	0	the same on the interpreter
+sys_indexof_nearer	../programs/sys_indexof_nearer.lm2	IdxNear\run	16	a declaration names the nearer Structure: the outer one does not stand there
+sys_indexof_path	../programs/sys_indexof_path.lm2	IdxPath\run	16	a declared reference written as a path stops by words

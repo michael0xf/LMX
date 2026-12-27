@@ -1,0 +1,50 @@
+# the same on the interpreter
+IdxNamesLetterOne:
+    n :int 7
+IdxNamesLetterOther:
+    x :int 1
+    c :lmx @IdxNamesLetterOne
+IdxNamesLetterTwo:
+    n :int 7
+IdxNamesLetterTwins:
+    a :lmx @IdxNamesLetterTwo
+    b :lmx @IdxNamesLetterOne
+    c :lmx @IdxNamesLetterTwo
+IdxNamesLetterTypes:
+    a :int 2
+    c :@ @IdxNamesLetterOne
+    d :@IdxNamesLetterOne @IdxNamesLetterOne
+IdxNamesLetter:
+    return: int
+    run:
+        if: sys.indexof(@IdxNamesLetterOne @IdxNamesLetterOther) != 1U
+            return: 1
+        if: sys.indexof(@IdxNamesLetterOne @IdxNamesLetterTwins) != 1U
+            return: 2
+        if: sys.indexof(@IdxNamesLetterOne 0 @IdxNamesLetterTypes) != 1U
+            return: 3
+        if: sys.indexof(@IdxNamesLetterOne 1 @IdxNamesLetterTypes) != 2U
+            return: 4
+        return: 0
+IdxNamesDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            IdxNamesDriver\result := value
+    ---
+    return: int
+    start:
+        IdxNamesDriver\turns += 1
+        if: IdxNamesDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\IdxNamesLetter\run()
+                answer:
+                    IdxNamesDriver\receive\put
+        if: IdxNamesDriver\turns < 20 && IdxNamesDriver\result = 126
+            sys.endturn()
+        return: IdxNamesDriver\result
+IdxNamesDriver\start()

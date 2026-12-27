@@ -1,0 +1,23 @@
+# the book's examples of sys.indexof (LMX_semantics 13.5; s2353/02a, 02b, s2370/03a): a declaration `c :lmx @One` is an occurrence of One
+IdxBookOne:
+    n :int 7
+IdxBookGroup:
+    a :int 2
+    b :int 1
+    c :lmx @IdxBookOne
+    d :int 8
+    e :int 9
+    f :lmx @IdxBookOne
+IdxBookList:
+    a :lmx @IdxBookOne
+    b :lmx @IdxBookOne
+IdxBook:
+    return: int
+    run:
+        if: sys.indexof(@IdxBookOne 1 @IdxBookGroup) != 5U
+            return: 1
+        if: sys.indexof(@IdxBookOne 0 @IdxBookGroup) != 2U
+            return: 2
+        if: sys.indexof(@IdxBookOne 1 @IdxBookList) != 1U
+            return: 3
+        return: 0

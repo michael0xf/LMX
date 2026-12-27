@@ -39,3 +39,7 @@ None of these, by the lines read, names the graph of the kernel: each takes the 
 | `Stub\again\turn`, four of `Door` | `Door\item_to_int\turned` returns at `arena\door = 0`; the door is opened only by door.lm2:22 and :39 | dead in a program without `sys.door`; with it, the door reads a text of LMX and evaluates it: **keep such a program whole** |
 
 So two conditions of the judge, both seen at translation: every `post:` target is a method of the program; no `sys.door`. Under them these places read only the Thread's own graph. **`parent(graph)`, the last open point, read:** the body installed for a Thread of `sys.thread` is `Thread\arena_lexical_result\letters` (thread.lm2:50), and it does not use its `lexical` argument at all, so what it is handed is not climbed. The other bodies (`Interpreter`'s and `ParserService`'s `serve`, `Deliver`'s `run`) come only with those features, which an own product without them does not reach.
+
+## The condition of opus for the incoming call (27 December, by coder)
+
+A `post:` whose target is known at the build has the TYPE of each actual and of each input known. Same TYPE: the call goes by the methods of B (and coder's `Calls\arena_formals_count_actuals_codes_to_int\placed`, `arena_type_answered_value_to_int\read`, main 8bcec1506), without the interpreter. Another TYPE: the translator writes the conversion at the actual, as for a direct call, and then the TYPEs are the same; where it cannot, the program keeps the interpreter, as today. **Never a refusal instead of an answer.** «own» is judged by mac.

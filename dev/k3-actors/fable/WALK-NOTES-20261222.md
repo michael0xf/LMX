@@ -2553,3 +2553,17 @@ Ruled, one sentence for both targets: **`p[i]` through a pointer is the index op
   that the address designates a Structure» does not excuse a wrong element here: over a dense Array the entry read
   as an address would be a silent wrong value. To learn first, on 226: what compiled code answers for `[]int`
   through a bare `@` today.
+
+**Section 65, what the probes answered (27 Dec; examples' runs over 225 with index-entry laid,
+`dev/k3-work/examples/fxkernel-probes/RESULTS.md`, 161b1186a; not mine).** A Structure: 3 on both roads. An Array
+of `@`: 9 compiled, refused by the interpreter («an index of what is no Array of a system TYPE or of pointers is
+not interpreted yet»). A read of `[]int`: refused 11 at translation, the element read as an address. **A write
+`target[index] := value` through `:@` over `[]int` and `[]double`: compiled code ran and gave 6 for 40 and 0 for 2,
+with a warning only** — the silent wrong value this section feared, and a write past the element's place.
+mac-opus mended it the same hour (`dev/k3-work/texts/entry-kind`, e0191c44b, for 226): the one method every such
+entry goes through lets a Structure and an Array of addresses pass and stops anything else by words, and a number
+assigned to `p[i]` is refused at translation. That is the comparison at the header read which this section asks.
+The element of a dense Array by its descriptor, on both roads, is the slice of 228.
+**One answer still owed, another rule:** the probe that hands an Array WITHOUT `@` to `source :@` got the same
+answer as with `@a` on the compiled road; the missing `@` is not named. The decision «Адрес массива пишется явно:
+`@b`» (25 December) refuses it on both roads. A slice of its own; it does not wait for 228.

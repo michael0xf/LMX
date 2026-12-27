@@ -1,0 +1,215 @@
+include: "<glob.h>"
+include: "<unistd.h>"
+include: "<time.h>"
+include: "<locale.h>"
+
+StaticCheck:
+    # One ordered directory walk supplies links and the actual Java inventory.
+    tree:
+        return: @char
+        files:
+            args :@c.cJSON c.cJSON_Parse("[\"find\",\".\",\"-type\",\"f\",\"-o\",\"-xtype\",\"f\"]")
+            files :@char check.command\run(args 0 10000U 0)
+            c.cJSON_Delete(args)
+            if: files = 0
+                HostInput.problem\fail("Cannot list source tree")
+            args := c.cJSON_Parse("[\"sort\"]")
+            names :@char check.command\run(args files 10000U 0)
+            c.cJSON_Delete(args)
+            c.free(files)
+            if: names = 0
+                HostInput.problem\fail("Cannot sort source list")
+            return: names
+    hash:
+        path :@char
+        return: @char
+        read:
+            args :@c.cJSON c.cJSON_Parse("[\"sha256sum\",\"--\"]")
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(path))
+            hash :@char check.command\run(args 0 10000U 0)
+            c.cJSON_Delete(args)
+            if: hash = 0 || c.strspn(hash "0123456789abcdef") != 64U
+                HostInput.problem\fail(path)
+            hash[64] := 0
+            return: hash
+    links:
+        errors :@c.cJSON
+        name :@char
+        return: int
+        check:
+            rx :c.regex_t sys.c\zero(c.regex_t)
+            scheme :c.regex_t sys.c\zero(c.regex_t)
+            StaticSources.pattern\compile(@rx "\\[[^]]*\\]\\(([^)]+)\\)")
+            StaticSources.pattern\compile(@scheme "^[a-zA-Z][a-zA-Z0-9+.-]*:")
+            matches :@c.regmatch_t (cast: (@c.regmatch_t) c.calloc(2U sizeof(c.regmatch_t)))
+            text :@char HostInput.file\read(name)
+            parent :@char c.strdup(name)
+            last :@char c.strrchr(parent '/')
+            if: last != 0
+                last[1] := 0
+            else:
+                parent[0] := 0
+            p :@char text
+            count :int 0
+            while: c.regexec(@rx p 2U matches 0) = 0
+                url :@char StaticSources.capture\copy(p matches + 1)
+                p := p + matches\rm_eo
+                end :size_t c.strcspn(url "#?")
+                url[end] := 0
+                if: end > 0U && c.regexec(@scheme url 0U 0 0) != 0
+                    count += 1
+                    int: i := 0, j := 0
+                    while: url[i] != 0
+                        if: url[i] = '%' && c.strspn(url + i + 1 "0123456789abcdefABCDEF") >= 2U
+                            hex :[3]char
+                            hex[0] := url[i + 1]
+                            hex[1] := url[i + 2]
+                            hex[2] := 0
+                            url[j] := (cast: (char) c.strtol(@hex[0] 0 16))
+                            i += 3
+                        else:
+                            url[j] := url[i]
+                            i += 1
+                        j += 1
+                    url[j] := 0
+                    path :[8192]char
+                    folder :@char parent
+                    if: url[0] = '/'
+                        folder := ""
+                    if: c.snprintf(@path[0] 8192U "%s%s" folder url) >= 8192 || c.access(@path[0] c.F_OK) != 0
+                        StaticSources.issue\add(errors name "missing local link " url)
+                c.free(url)
+            c.free(parent)
+            c.free(matches)
+            c.free(text)
+            c.regfree(@rx)
+            c.regfree(@scheme)
+            return: count
+    original:
+        errors :@c.cJSON
+        actual :@c.cJSON
+        return: int
+        check:
+            path :@char "validation/java_original_manifest.json"
+            if: c.access(path c.F_OK) != 0
+                c.cJSON_AddItemToArray(errors c.cJSON_CreateString("missing original Java preservation manifest"))
+                return: 0
+            doc :@c.cJSON HostInput.document\load(path 0)
+            files :@c.cJSON HostInput.field\get(doc "files")
+            expected :@c.cJSON c.cJSON_CreateObject()
+            row :@c.cJSON files\child
+            while: row != 0
+                name :@char HostInput.string\get(row "path")
+                c.cJSON_AddTrueToObject(expected name)
+                row := row\next
+            if: c.cJSON_Compare(expected actual 1) = 0
+                c.cJSON_AddItemToArray(errors c.cJSON_CreateString("retained Java tree differs from original inventory"))
+            count :int 0
+            row := files\child
+            while: row != 0
+                name :@char HostInput.string\get(row "path")
+                full :[8192]char
+                c.snprintf(@full[0] 8192U "java_original/%s" name)
+                good :int 0
+                if: c.access(@full[0] c.F_OK) = 0
+                    digest :@char hash\read(@full[0])
+                    good := c.strcmp(digest HostInput.string\get(row "sha256")) = 0
+                    c.free(digest)
+                if: good = 0
+                    StaticSources.issue\add(errors "retained Java changed" name "")
+                row := row\next
+                count += 1
+            c.cJSON_Delete(expected)
+            c.cJSON_Delete(doc)
+            return: count
+    sources:
+        errors :@c.cJSON
+        hashes :@c.cJSON
+        defs :@c.cJSON
+        check:
+            sources :@c.cJSON c.cJSON_CreateObject()
+            patterns :[]@char ["examples/*.lmx" "p0/*.lmx" "src/*.lmx"]
+            i :int 0
+            while: i < 3
+                list :c.glob_t sys.c\zero(c.glob_t)
+                rc :int c.glob(patterns[i] c.GLOB_PERIOD 0 @list)
+                if: rc != 0 && rc != c.GLOB_NOMATCH
+                    HostInput.problem\fail(patterns[i])
+                k :size_t 0U
+                while: k < list\gl_pathc
+                    name :@char list\gl_pathv[k]
+                    digest :@char hash\read(name)
+                    c.cJSON_AddStringToObject(hashes name digest)
+                    c.free(digest)
+                    code :@char HostRewrite.rule\apply(HostInput.file\read(name) "\r\n?" "\n")
+                    raw :@char c.strdup(code)
+                    StaticSources.mask\apply(errors name code)
+                    StaticSources.indentation\check(errors name raw)
+                    c.free(raw)
+                    StaticSources.syntax\check(errors name code)
+                    StaticSources.definitions\collect(errors name code defs)
+                    c.cJSON_AddStringToObject(sources name code)
+                    c.free(code)
+                    k += 1U
+                c.globfree(@list)
+                i += 1
+            item :@c.cJSON sources\child
+            while: item != 0
+                StaticSources.references\check(errors item\string item\valuestring defs)
+                item := item\next
+            c.cJSON_Delete(sources)
+    start:
+        return: int
+        run:
+            if: c.chdir("..") != 0
+                return: 1
+            c.setlocale(c.LC_CTYPE "C.UTF-8")
+            errors :@c.cJSON c.cJSON_CreateArray()
+            hashes :@c.cJSON c.cJSON_CreateObject()
+            defs :@c.cJSON c.cJSON_CreateObject()
+            sources\check(errors hashes defs)
+            actual :@c.cJSON c.cJSON_CreateObject()
+            paths :@char tree\files()
+            rest :@char paths
+            linksChecked :int 0
+            while: rest != 0 && rest[0] != 0
+                name :@char c.strsep(@rest "\n") + 2
+                if: c.strncmp(name "java_original/" 14U) = 0
+                    c.cJSON_AddTrueToObject(actual name + 14U)
+                else:
+                    ext :@char c.strrchr(name '.')
+                    if: ext != 0 && c.strcmp(ext ".md") = 0 && c.strstr(name "/java_original/") = 0
+                        linksChecked += links\check(errors name)
+            c.free(paths)
+            retained :int original\check(errors actual)
+            c.cJSON_Delete(actual)
+            failed :int c.cJSON_GetArraySize(errors) != 0
+            status :@char "STATIC_CHECKS_PASS"
+            if: failed
+                status := "STATIC_CHECKS_FAIL"
+            report :@c.cJSON c.cJSON_CreateObject()
+            stamp :c.time_t c.time(0)
+            date :[32]char
+            c.strftime(@date[0] 32U "%Y-%m-%dT%H:%M:%S+00:00" c.gmtime(@stamp))
+            c.cJSON_AddStringToObject(report "generated_utc" @date[0])
+            c.cJSON_AddStringToObject(report "status" status)
+            c.cJSON_AddStringToObject(report "scope" "text, references, first path steps, limited delimiters/indentation, links and original-byte preservation")
+            c.cJSON_AddNumberToObject(report "lmx_files" c.cJSON_GetArraySize(hashes))
+            c.cJSON_AddNumberToObject(report "project_definitions" c.cJSON_GetArraySize(defs))
+            c.cJSON_AddNumberToObject(report "local_links_checked" linksChecked)
+            c.cJSON_AddNumberToObject(report "original_files_verified" retained)
+            c.cJSON_AddItemToObject(report "input_sha256" hashes)
+            c.cJSON_AddItemToObject(report "errors" errors)
+            c.cJSON_AddItemToObject(report "not_run" c.cJSON_Parse("[\"production LMX parsing\",\"LMX TYPE/effect admission\",\"LMX interpretation/native execution\",\"native incremental P0 integration\"]"))
+            path :@char c.getenv("MAP_REPORT")
+            if: path = 0
+                path := "validation/static_report.json"
+            HostInput.report\write(report path)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(report "generated_utc")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(report "scope")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(report "input_sha256")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(report "not_run")
+            HostInput.report\write(report 0)
+            c.cJSON_Delete(defs)
+            c.cJSON_Delete(report)
+            return: failed

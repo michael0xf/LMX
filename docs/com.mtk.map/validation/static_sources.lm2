@@ -1,0 +1,199 @@
+include: "<regex.h>"
+# Deliberately limited to the flat draft schema. This does not parse LMX.
+StaticSources:
+    pattern:
+        rx :@c.regex_t
+        rule :@char
+        compile:
+            if: c.regcomp(rx rule c.REG_EXTENDED) != 0
+                HostInput.problem\fail(rule)
+    capture:
+        text :@char
+        match :@c.regmatch_t
+        return: @char
+        copy:
+            return: c.strndup(text + match\rm_so match\rm_eo - match\rm_so)
+    issue:
+        errors :@c.cJSON
+        name :@char
+        why :@char
+        detail :@char
+        add:
+            message :[8192]char
+            c.snprintf(@message[0] 8192U "%s: %s%s" name why detail)
+            c.cJSON_AddItemToArray(errors c.cJSON_CreateString(@message[0]))
+    indentation:
+        errors :@c.cJSON
+        name :@char
+        text :@char
+        check:
+            if: c.strchr(text 9) != 0
+                issue\add(errors name "tab indentation" "")
+            number :int 0
+            while: text != 0 && text[0] != 0
+                line :@char c.strsep(@text "\n")
+                number += 1
+                indent :size_t c.strspn(line " \t\v\f")
+                mark :@char 0
+                if: line[indent] = 0
+                    candidate :@char text
+                    while: candidate != 0 && candidate[0] != 0
+                        k :size_t c.strspn(candidate " \t\v\f")
+                        if: candidate[k] != '#' && candidate[k] != 10 && candidate[k] != 0
+                            if: candidate[0] = ' '
+                                mark := "blank line closes a continuing nested block"
+                            break
+                        candidate := c.strchr(candidate 10)
+                        if: candidate != 0
+                            candidate := candidate + 1U
+                else:
+                    if: line[indent] != '#' && indent % 4U != 0U
+                        mark := "non-four-space indentation"
+                if: mark != 0
+                    where :[1024]char
+                    c.snprintf(@where[0] 1024U "%s:%d" name number)
+                    issue\add(errors @where[0] mark "")
+    # Keep every newline while blanking strings, escapes and line comments.
+    mask:
+        errors :@c.cJSON
+        name :@char
+        text :@char
+        apply:
+            int: quote := 0, escape := 0, comment := 0
+            p :@char text
+            while: p[0] != 0
+                ch :char p[0]
+                if: comment
+                    comment := ch != 10
+                else:
+                    if: quote
+                        if: escape = 0 && ch = quote
+                            quote := 0
+                        escape := escape = 0 && ch = 92
+                    else:
+                        if: ch = 35
+                            comment := 1
+                        else:
+                            if: ch != 34 && ch != 39 && ch != 96
+                                p := p + 1U
+                                continue
+                            quote := ch
+                if: ch != 10
+                    p[0] := ' '
+                p := p + 1U
+            if: quote
+                issue\add(errors name "unfinished literal in limited lexical check" "")
+    syntax:
+        errors :@c.cJSON
+        name :@char
+        code :@char
+        check:
+            stack :@char (cast: (@char) c.calloc(c.strlen(code) + 1U 1U))
+            opens :@char "([\173"
+            closes :@char ")]}"
+            int: depth := 0, i := 0
+            while: code[i] != 0
+                ch :char code[i]
+                if: c.strchr(opens ch) != 0
+                    stack[depth] := ch
+                    depth += 1
+                close :@char c.strchr(closes ch)
+                if: close != 0
+                    k :int (cast: (int) (close - closes))
+                    if: depth = 0 || stack[depth - 1] != opens[k]
+                        token :[2]char
+                        token[0] := ch
+                        token[1] := 0
+                        issue\add(errors name "unmatched delimiter " @token[0])
+                    if: depth > 0
+                        depth -= 1
+                i += 1
+            if: depth > 0
+                stack[depth] := 0
+                issue\add(errors name "unfinished delimiters " stack)
+            c.free(stack)
+            rx :c.regex_t sys.c\zero(c.regex_t)
+            pattern\compile(@rx "\\bsynchronized[[:space:]]*[:(]")
+            if: c.regexec(@rx code 0U 0 0) = 0
+                issue\add(errors name "L3 draft uses synchronized" "")
+            c.regfree(@rx)
+    definitions:
+        errors :@c.cJSON
+        name :@char
+        code :@char
+        defs :@c.cJSON
+        collect:
+            root :c.regex_t sys.c\zero(c.regex_t)
+            child :c.regex_t sys.c\zero(c.regex_t)
+            nil :c.regex_t sys.c\zero(c.regex_t)
+            pattern\compile(@root "^((Map|P0Mix)\\w*)[[:space:]]*:(:|$)")
+            pattern\compile(@child "^    ([^[:space:]:]+:[[:space:]]+)?([A-Za-z_]\\w*)(:|[[:space:]]|$)")
+            pattern\compile(@nil "(^|\n)const:[[:space:]]+(@:[[:space:]]+MapNil\\b|MapNil[[:space:]]+:@([[:space:]]|$))")
+            current :@c.cJSON 0
+            matches :@c.regmatch_t (cast: (@c.regmatch_t) c.calloc(3U sizeof(c.regmatch_t)))
+            copy :@char c.strdup(code)
+            p :@char copy
+            while: p != 0
+                line :@char c.strsep(@p "\n")
+                if: c.regexec(@root line 3U matches 0) = 0
+                    key :@char capture\copy(line matches + 1)
+                    if: c.cJSON_GetObjectItemCaseSensitive(defs key) != 0
+                        issue\add(errors name "duplicate root " key)
+                        c.cJSON_DeleteItemFromObjectCaseSensitive(defs key)
+                    current := c.cJSON_AddObjectToObject(defs key)
+                    c.free(key)
+                    continue
+                if: line[0] != 0 && line[0] != ' '
+                    current := 0
+                if: current != 0 && c.regexec(@child line 3U matches 0) = 0
+                    key :@char capture\copy(line matches + 2)
+                    c.cJSON_AddTrueToObject(current key)
+                    c.free(key)
+            if: c.regexec(@nil code 0U 0 0) = 0
+                if: c.cJSON_GetObjectItemCaseSensitive(defs "MapNil") != 0
+                    issue\add(errors name "duplicate MapNil" "")
+                    c.cJSON_DeleteItemFromObjectCaseSensitive(defs "MapNil")
+                c.cJSON_AddObjectToObject(defs "MapNil")
+            c.free(copy)
+            c.free(matches)
+            c.regfree(@root)
+            c.regfree(@child)
+            c.regfree(@nil)
+    # Only resolve names after all files have contributed their roots.
+    references:
+        errors :@c.cJSON
+        name :@char
+        code :@char
+        defs :@c.cJSON
+        check:
+            rx :c.regex_t sys.c\zero(c.regex_t)
+            pattern\compile(@rx "\\b(Map|P0Mix)[A-Za-z0-9_]*\\b")
+            matches :@c.regmatch_t (cast: (@c.regmatch_t) c.calloc(4U sizeof(c.regmatch_t)))
+            seen :@c.cJSON c.cJSON_CreateObject()
+            p :@char code
+            while: c.regexec(@rx p 1U matches 0) = 0
+                key :@char capture\copy(p matches)
+                if: c.cJSON_GetObjectItemCaseSensitive(defs key) = 0 && c.cJSON_GetObjectItemCaseSensitive(seen key) = 0 && c.strcmp(key "MapFailure") && c.strcmp(key "P0MixFailure") && c.strcmp(key "P0MixPortFailure")
+                    c.cJSON_AddTrueToObject(seen key)
+                    issue\add(errors name "undefined project names " key)
+                c.free(key)
+                p := p + matches\rm_eo
+            c.regfree(@rx)
+            pattern\compile(@rx "\\b((Map|P0Mix)\\w*)\\\\([A-Za-z_]\\w*)")
+            p := code
+            while: c.regexec(@rx p 4U matches 0) = 0
+                owner :@char capture\copy(p matches + 1)
+                root :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(defs owner)
+                field :@char capture\copy(p matches + 3)
+                if: root != 0 && c.cJSON_GetObjectItemCaseSensitive(root field) = 0
+                    key :@char capture\copy(p matches)
+                    if: c.cJSON_GetObjectItemCaseSensitive(seen key) = 0
+                        c.cJSON_AddTrueToObject(seen key)
+                        issue\add(errors name "unresolved first path step " key)
+                    c.free(key)
+                c.free(owner)
+                c.free(field)
+                p := p + matches\rm_eo
+            c.regfree(@rx)
+            c.free(matches)
+            c.cJSON_Delete(seen)

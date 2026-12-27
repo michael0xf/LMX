@@ -11,15 +11,7 @@ printf "%s\n" mix-probe 漢字 > "$out/probe.txt"
 cp "$here"/../../layout.lmx "$here"/../../menus.lmx "$out/Left/"
 cp "$here"/../../example.lmx "$out/Right/"
 # Reuse the exact two-pixel decoder fixtures, including one truncated PNG.
-"${PYTHON:-python3}" -B - "$here" "$out/Left" <<'PYDATA'
-from pathlib import Path
-import runpy, sys
-data = runpy.run_path(str(Path(sys.argv[1]) / 'image_check.py'))
-for name, kind in zip(('a.bmp', 'b.gif', 'c.jpg', 'd.png', 'e.webp'),
-                      ('BMP', 'GIF', 'JPEG', 'PNG', 'WEBP')):
-    (Path(sys.argv[2]) / name).write_bytes(data[kind])
-(Path(sys.argv[2]) / 'f.png').write_bytes(data['PNG'][:9])
-PYDATA
+sh "$here/image_check.sh" "$1" "$2" --fixtures "$out/Left"
 app=lmx_commander
 case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*) app=lmx_commander.exe; cp "$2/SDL3.dll" "$2/ncfont.dll" "$2/nc_image.dll" "$out/bin/" ;;

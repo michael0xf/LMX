@@ -40,7 +40,7 @@ Java/C/host receipts относятся к редакции 28 ноября 2026
 Из корня `LMX/`:
 
 ```sh
-python3 docs/com.mtk.map/validation/static_check.py
+sh docs/com.mtk.map/validation/run_host.sh "$TOOL" "$(mktemp -d)/static" static_check --report /tmp/static.json
 sh docs/com.mtk.map/validation/run_host.sh "$TOOL" "$(mktemp -d)/coverage" check_coverage --report /tmp/coverage.json
 sh docs/com.mtk.map/validation/run_host.sh "$TOOL" "$(mktemp -d)/p0" p0_host_oracle --report /tmp/p0_host.json
 ```
@@ -51,11 +51,11 @@ source/class/method/line ключи. Третья проверяет модел�
 и checkpoint (host oracle, не P0); её Unicode-проверки читают уже существующие
 parser fixtures.
 
-Для [проверки покрытия](check_coverage.lm2) и [проверки модели P0](p0_host_oracle.lm2)
+Для [проверки исходников](static_check.lm2), [покрытия](check_coverage.lm2) и [модели P0](p0_host_oracle.lm2)
 в Linux нужен Tool в переменной `TOOL`. [Сборщик](run_host.sh) принимает путь
 к нему, новый каталог и имя проверки. Необязательный `--report` задаёт путь
 относительно места запуска. Без этого параметра результат пишется в
-`coverage_summary.json` или `p0_host_report.json` рядом с исходником.
+`static_report.json`, `coverage_summary.json` или `p0_host_report.json` рядом с исходником.
 [Чтение и вывод](host.lm2) используют пакет `check`, `cat`, `sha256sum` и `jq`
 для форматирования JSON. Если покрытие не совпадает, программа печатает
 отсутствующие и лишние ключи и оставляет прежний отчёт на месте.
@@ -66,7 +66,11 @@ parser fixtures.
 с координатами в байтах и символах исходных строк. Она не вызывает парсер
 ядра 3 и не переносит на него ожидания старого ядра.
 
-[Статическая проверка](static_check.py) пока запускается на Python.
+[Проверка черновиков](static_sources.lm2) собирает имена из `examples`,
+`p0` и `src` до поиска неизвестных ссылок. Она игнорирует строки и комментарии
+при проверке скобок и объявлений. [Проверка дерева](static_check.lm2)
+использует GNU find и sort, сверяет локальные ссылки в Markdown и сопоставляет
+состав каталога Java и хеши файлов с сохранённым манифестом.
 Старые отчёты относятся к своим исходникам.
 
 [MapJavaInventory.java](MapJavaInventory.java) — исходник извлечения AST.

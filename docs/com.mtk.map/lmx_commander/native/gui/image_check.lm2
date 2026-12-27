@@ -1,0 +1,94 @@
+include: "<gui/image.h>"
+include: "<stdio.h>"
+include: "<stdint.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Every early rejection must reset all three outputs, including empty data.
+ImageCheck:
+    picture:
+        data :@char
+        count :int
+        width :int
+        height :int
+        first :uint32_t
+        last :uint32_t
+        return: int
+        read:
+            input :@uint8_t (cast: (@uint8_t) data)
+            sentinel :uint32_t 42U
+            pixels :@uint32_t 0
+            pixels := @sentinel
+            w :int -1
+            h :int -1
+            ok :int c.nc_image_decode(input count @pixels @w @h)
+            if: width = 0
+                return: ok = 0 && pixels = 0 && w = 0 && h = 0
+            if: ok != 1 || pixels = 0 || pixels = @sentinel
+                return: 0
+            good :int w = width && h = height && pixels[0] = first && pixels[w * h - 1] = last
+            c.nc_image_free(pixels)
+            return: good
+    prefix:
+        data :@char
+        size :int
+        return: int
+        verify:
+            i :int 0
+            while: i < size
+                if: picture\read(data i 0 0 0U 0U) = 0
+                    c.fprintf(c.stderr "Accepted a prefix of %d bytes\n" i)
+                    return: 0
+                i += 1
+            start :char data[0]
+            data[0] := 63
+            ok :int picture\read(data size 0 0 0U 0U)
+            data[0] := start
+            return: ok
+    start:
+        return: int
+        run:
+            mode :@char c.getenv("CHECK_IMAGE")
+            if: mode = 0
+                return: 1
+            group :[32]char
+            name :[64]char
+            hex :[100001]char
+            data :[50000]char
+            size :int 0
+            w :int 0
+            h :int 0
+            first :uint32_t 0U
+            last :uint32_t 0U
+            cases :int 0
+            while: c.fscanf(c.stdin "%31s %63s %d %d %d %x %x %100000s" @group[0] @name[0] @size @w @h @first @last @hex[0]) = 8
+                cases += 1
+                if: c.strcmp(@group[0] "edge") = 0 && c.strcmp(mode "--boundary") != 0
+                    continue
+                n :size_t c.strlen(@hex[0])
+                if: (n % 2U) != 0U || (size > 0 && size <= c.NC_IMAGE_BYTES && (cast: (size_t) size) * 2U != n)
+                    return: 1
+                digits :@char "0123456789abcdef"
+                i :size_t 0U
+                while: i < n
+                    hi :@char c.strchr(digits hex[i])
+                    lo :@char c.strchr(digits hex[i + 1U])
+                    if: hi = 0 || lo = 0
+                        return: 1
+                    data[i / 2U] := (cast: (char) (((hi - digits) * 16) + (lo - digits)))
+                    i += 2U
+                if: c.strcmp(mode "--fixtures") = 0
+                    if: c.strcmp(@group[0] "prefix") = 0 && c.strcmp(@name[0] "animated") != 0 && check.file\write(@name[0] @data[0] n / 2U) = 0
+                        return: 1
+                    if: c.strcmp(@name[0] "d.png") = 0 && check.file\write("f.png" @data[0] 9U) = 0
+                        return: 1
+                    continue
+                if: c.strcmp(@group[0] "heap") = 0 && c.strcmp(mode "--small") = 0
+                    w := 0
+                if: (c.strcmp(@group[0] "prefix") = 0 && prefix\verify(@data[0] size) = 0) || picture\read(@data[0] size w h first last) = 0
+                    c.fprintf(c.stderr "Decoder mismatch on image %d (%s)\n" cases @name[0])
+                    return: 1
+            if: cases != 29 || c.feof(c.stdin) = 0 || c.ferror(c.stdin)
+                return: 1
+            c.printf("PASS image decoder %s\n" mode)
+            return: 0

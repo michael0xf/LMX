@@ -4797,6 +4797,27 @@ SljitRecords:
                 if: SljitEmit\node_cells\carried((cast: (@KernelLmx) one@) @typed @spare) != 1U
                     return: 0
                 return: SljitEmit\written_type\read(typed)
+            # an element taken by an index: the TYPE that the pointer indexed points at
+            if: Printer\arena_place\field(arena at) = Printer\field\frame && Printer\arena_name_word\equals(arena name "var[]") != 0
+                @@: base := 0, last := 0
+                if: SljitEmit\node_cells\carried((cast: (@KernelLmx) at@) @base @last) != 2U
+                    return: 0
+                pointer :@KernelLmx SljitRecords\owner\read(s n base)
+                if: pointer = 0 || SljitEmit\kind\held(pointer) != 3
+                    return: 0
+                pointer_fields :@KernelTypeFields (cast: (@KernelTypeFields) pointer\storage)
+                return: (cast: (@KernelLmx) (pointer_fields\target)@)
+            # a call of a method the unit states a prototype of (a call like any other): the TYPE of its result
+            if: Printer\arena_place\field(arena at) = Printer\field\frame && s[203] != 0
+                unit :@@ (cast: (@@) s[203])
+                declared :@KernelLmx SljitUnit\prototype\find((cast: (@KernelLmx) unit[1]) name)
+                if: declared != 0
+                    types :[32]@
+                    count :size_t 0U
+                    result_type :@KernelLmx 0
+                    if: SljitUnit\stated\read(n declared (cast: (@@) @types[0]) @count @result_type) != 0
+                        return: 0
+                    return: result_type
             return: 0
     ---
     # the address of the field a path names, into R0, its TYPE into element: -1 where the path is no field of a C record, 0 written, 15 not written

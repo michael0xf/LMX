@@ -37,16 +37,29 @@ else()
 endif()
 include(ExternalProject)
 set(_pq_source "${LMX_VENDOR_DIR}/postgresql")
-set(_pq_build "${CMAKE_CURRENT_BINARY_DIR}/upstream-build")
-set(_pq_stage "${CMAKE_CURRENT_BINARY_DIR}/stage")
+# GNU make cannot infer a change of TLS profile from object timestamps.
+# Isolate objects, staged archives and ExternalProject stamps from each
+# other and from the former system-SDK build in the same CMake tree.
+set(_pq_root "${CMAKE_CURRENT_BINARY_DIR}")
+if(UNIX)
+  if(LMX_DB_OPENSSL)
+    string(APPEND _pq_root "/openssl")
+  else()
+    string(APPEND _pq_root "/no-tls")
+  endif()
+endif()
+set(_pq_build "${_pq_root}/upstream-build")
+set(_pq_stage "${_pq_root}/stage")
 set(_pq_archive "${_pq_stage}/lib/liblmx_pq.a")
 set(_pq_platform_configure_args)
 set(_pq_platform_build_args)
 if(LMX_DB_OPENSSL)
-  find_package(OpenSSL 3 REQUIRED COMPONENTS SSL Crypto)
-  get_filename_component(_pq_ssl_libdir "${OPENSSL_SSL_LIBRARY}" DIRECTORY)
+  include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/BundledOpenSSL.cmake")
+  get_target_property(_pq_ssl_include LMX::DBSSL INTERFACE_INCLUDE_DIRECTORIES)
+  get_target_property(_pq_ssl_archive LMX::DBSSL IMPORTED_LOCATION)
+  get_filename_component(_pq_ssl_libdir "${_pq_ssl_archive}" DIRECTORY)
   list(APPEND _pq_platform_configure_args
-       --openssl-include "${OPENSSL_INCLUDE_DIR}" --openssl-libdir "${_pq_ssl_libdir}")
+       --openssl-include "${_pq_ssl_include}" --openssl-libdir "${_pq_ssl_libdir}")
 endif()
 if(WIN32)
   find_program(LMX_PQ_BISON NAMES bison REQUIRED)
@@ -123,6 +136,7 @@ endif()
 # It deliberately does not inject application fast-math/sanitizer flags into
 # bundled authentication crypto. No probes are replaced with canned answers.
 ExternalProject_Add(lmx_pq_build
+  PREFIX "${_pq_root}/lmx_pq_build-prefix"
   SOURCE_DIR "${_pq_source}"
   BINARY_DIR "${_pq_build}"
   DOWNLOAD_COMMAND "" UPDATE_COMMAND "" PATCH_COMMAND ""
@@ -155,7 +169,7 @@ set_target_properties(lmx_pq PROPERTIES
   INTERFACE_COMPILE_FEATURES c_std_99)
 add_dependencies(lmx_pq lmx_pq_build)
 if(LMX_DB_OPENSSL)
-  target_link_libraries(lmx_pq INTERFACE OpenSSL::SSL OpenSSL::Crypto)
+  target_link_libraries(lmx_pq INTERFACE LMX::DBSSL LMX::DBCrypto)
 endif()
 add_library(LMX::pq ALIAS lmx_pq)
 add_library(LMX::libpq ALIAS lmx_pq)

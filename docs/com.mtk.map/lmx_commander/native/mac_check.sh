@@ -1,8 +1,9 @@
 #!/bin/sh
 # Run the same tests on Darwin. Only the launcher needs Python and a shell.
 set -eu
+. "$(dirname "$0")/build_options.sh"
 if [ "$#" != 1 ] || [ "$(uname -s)" != Darwin ]; then
-    echo 'usage (macOS): sh mac_check.sh /absolute/path/to/lmx' >&2
+    echo 'usage (macOS): sh mac_check.sh [--no-graphics] [--no-audio] /absolute/path/to/lmx' >&2
     exit 2
 fi
 here=$(cd "$(dirname "$0")" && pwd -P)

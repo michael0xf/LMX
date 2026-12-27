@@ -2,6 +2,7 @@
 # Stage the notices from the exact sources used for the kit. Run before
 # setting archive modes and timestamps, in a fresh staging directory.
 set -eu
+. "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
 export LC_ALL=C
 [ "$#" = 1 ] || [ "$#" = 2 ] || { echo 'usage: licenses.sh STAGED_KIT [linux|win|mac]' >&2; exit 2; }
 target=${2:-${TARGET:-linux}}
@@ -67,18 +68,12 @@ db_licenses() {
     [ "$#" -gt 0 ] || return 0
     grep -aFq 'Trilogy ' "$@" || { [ "$?" = 1 ] && return 0; exit 1; }
 
-    ssl=/usr/share/doc/libssl-dev/copyright
-    if [ "$target" = mac ]; then
-        case $(uname -m) in arm64) prefix=/opt/homebrew ;; *) prefix=/usr/local ;; esac
-        opt=${HOMEBREW_PREFIX:-$prefix}/opt
-        ssl=${OPENSSL_ROOT_DIR:-$opt/openssl@3}/LICENSE.txt
-    fi
     {
         db_notice 'MySQL (Trilogy)' trilogy/LICENSE
         db_notice 'PostgreSQL (libpq)' postgresql/COPYRIGHT
         db_notice 'libpq support libraries' postgresql/THIRD_PARTY_NOTICES.txt
         notice mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c 'Copyright.*MongoDB, Inc' '^ [*]/'
-        db_notice 'MongoDB C Driver and OpenSSL 3 - Apache License 2.0' mongo_c_driver/COPYING
+        db_notice 'MongoDB C Driver - Apache License 2.0' mongo_c_driver/COPYING
         db_notice 'MongoDB C Driver' mongo_c_driver/THIRD_PARTY_NOTICES
         db_notice 'libmongoc' mongo_c_driver/src/libmongoc/THIRD_PARTY_NOTICES
         db_notice 'libbson (including jsonsl)' mongo_c_driver/src/libbson/THIRD_PARTY_NOTICES
@@ -93,7 +88,7 @@ db_licenses() {
                 notice cares/src/lib/thirdparty/apple/dnsinfo.h 'Copyright.*Apple' '^ [*]/'
             fi
         fi
-        db_notice 'OpenSSL 3' "${LMX_OPENSSL_NOTICE:-$ssl}"
+        db_notice 'OpenSSL 3' "${LMX_OPENSSL_NOTICE:-openssl/LICENSE.txt}"
         # OpenSSL may be built without compression. Test for the
         # zstd error table, not MongoDB's "zstd not compiled in".
         if [ -n "${LMX_ZSTD_NOTICE:-}" ] || grep -aFq 'Unknown frame descriptor' "$@"; then
@@ -106,7 +101,9 @@ if [ "$target" != win ]; then db_licenses; fi
 # Optional developer kits can carry an SDL window alongside the terminal.
 if [ -d "$kit/window" ]; then
     # The header being compiled is newer than the separate miniaudio LICENSE.
-    notice miniaudio/miniaudio.h '^This software is available as a choice' '^SOFTWARE[.]' > "$dest/miniaudio.txt"
+    if ! window_without_audio "$kit/window"; then
+        notice miniaudio/miniaudio.h '^This software is available as a choice' '^SOFTWARE[.]' > "$dest/miniaudio.txt"
+    fi
     cp sdl3/LICENSE.txt "$dest/SDL3.txt"
     cp sdl3/src/hidapi/LICENSE-orig.txt "$dest/HIDAPI.txt"
     cp sdl3/src/video/yuv2rgb/LICENSE "$dest/yuv2rgb.txt"

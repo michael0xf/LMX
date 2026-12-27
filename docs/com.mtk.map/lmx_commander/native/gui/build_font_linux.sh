@@ -1,6 +1,8 @@
 #!/bin/sh
 # The font runtime has a C ABI shared with DirectWrite and Core Text.
 set -eu
+. "$(dirname "$0")/../build_options.sh"
+require_graphics
 [ "$#" = 1 ] || { echo 'usage: sh gui/build_font_linux.sh OUT' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 if [ "${NC_FONT_TTF+x}" ]; then exec sh "$here/font_stb.sh" linux "$1"; fi

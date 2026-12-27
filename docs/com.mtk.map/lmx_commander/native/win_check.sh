@@ -1,7 +1,8 @@
 #!/bin/sh
 # Native with Git Bash or cross-build on a POSIX host. Only run PE on Windows.
 set -eu
-[ "$#" = 2 ] || { echo "usage: sh win_check.sh TOOL NEW_DIRECTORY" >&2; exit 2; }
+. "$(dirname "$0")/build_options.sh"
+[ "$#" = 2 ] || { echo "usage: sh win_check.sh [--no-graphics] [--no-audio] TOOL NEW_DIRECTORY" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*) native=1; CC=${CC:-tcc} ;;
@@ -10,7 +11,7 @@ esac
 export CC TARGET=win
 mkdir "$2"
 out=$(cd "$2" && pwd)
-sh "$here/build.sh" "$1" "$out"
+sh "$here/build.sh" -- "$1" "$out"
 for test in files sessions console; do
     "$CC" -Wimplicit-function-declaration -Werror -I"$here/win" \
         "$here/win/test_$test.c" -o "$out/test_$test.exe" -lkernel32

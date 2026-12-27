@@ -23,23 +23,19 @@ elseif(NOT LMX_WITH_MYSQL MATCHES "^(AUTO|ON)$")
     message(FATAL_ERROR "LMX_WITH_MYSQL must be AUTO, ON or OFF")
 endif()
 
-if(NOT UNIX OR WIN32 OR ANDROID OR EMSCRIPTEN OR IOS)
+# AUTO must also skip targets for which the bundled kit has no ABI profile.
+string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" _mysql_cpu)
+if(NOT CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$" OR CMAKE_CROSSCOMPILING
+   OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8 OR NOT CMAKE_C_BYTE_ORDER STREQUAL "LITTLE_ENDIAN"
+   OR (LINUX AND NOT _mysql_cpu MATCHES "^(x86_64|amd64|aarch64|arm64|riscv64)$"))
     if(LMX_WITH_MYSQL STREQUAL "ON")
-        message(FATAL_ERROR "LMX::mysql requires a desktop POSIX target")
+        message(FATAL_ERROR "LMX::mysql requires a native Linux or macOS OpenSSL profile")
     endif()
-    message(STATUS "LMX::mysql skipped: Trilogy requires desktop POSIX sockets")
+    message(STATUS "LMX::mysql skipped: no native bundled TLS profile for this target")
     return()
 endif()
 
-if(LMX_WITH_MYSQL STREQUAL "AUTO")
-    find_package(OpenSSL 3 QUIET COMPONENTS SSL Crypto)
-    if(NOT OpenSSL_FOUND)
-        message(STATUS "LMX::mysql skipped: OpenSSL 3 development files not found")
-        return()
-    endif()
-else()
-    find_package(OpenSSL 3 REQUIRED COMPONENTS SSL Crypto)
-endif()
+include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/BundledOpenSSL.cmake")
 
 set(_trilogy "${LMX_VENDOR_DIR}/trilogy")
 set(_sources blocking.c buffer.c builder.c charset.c client.c error.c
@@ -49,7 +45,7 @@ add_library(lmx_db_trilogy STATIC ${_sources})
 lmx_c99_target(lmx_db_trilogy)
 target_compile_definitions(lmx_db_trilogy PRIVATE _POSIX_C_SOURCE=200809L)
 target_include_directories(lmx_db_trilogy PUBLIC "${_trilogy}/inc")
-target_link_libraries(lmx_db_trilogy PUBLIC OpenSSL::SSL OpenSSL::Crypto)
+target_link_libraries(lmx_db_trilogy PUBLIC LMX::DBSSL LMX::DBCrypto)
 add_library(LMX::trilogy ALIAS lmx_db_trilogy)
 add_library(LMX::mysql ALIAS lmx_db_trilogy)
 

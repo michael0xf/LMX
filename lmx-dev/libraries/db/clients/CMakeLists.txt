@@ -11,12 +11,11 @@ set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-set(OPENSSL_USE_STATIC_LIBS TRUE)
 set(LMX_DB_OPENSSL ON)
 set(LMX_WITH_MYSQL ON)
 option(LMX_DB_CARES "Resolve MongoDB SRV/TXT using bundled c-ares" "${LINUX}")
 find_package(Threads REQUIRED)
-find_package(OpenSSL 3 REQUIRED COMPONENTS SSL Crypto)
+include("${compact}/cmake/BundledOpenSSL.cmake")
 function(lmx_c99_target target)
     get_target_property(kind ${target} TYPE)
     if(NOT kind STREQUAL "INTERFACE_LIBRARY")
@@ -24,14 +23,24 @@ function(lmx_c99_target target)
     endif()
 endfunction()
 
-# A native SDK probe must link before MongoDB introduces its build-tree
-# zlib. The in-tree zlib target is not visible to CMake try_compile.
-include(CheckSymbolExists)
-set(CMAKE_REQUIRED_LIBRARIES OpenSSL::SSL OpenSSL::Crypto)
-check_symbol_exists(ASN1_STRING_get0_data "openssl/asn1.h" HAVE_ASN1_STRING_GET0_DATA)
+# Use a separate result from any previous system-SDK build.
+include(CheckCSourceCompiles)
+set(CMAKE_REQUIRED_LIBRARIES LMX::DBSSL LMX::DBCrypto)
+check_c_source_compiles([=[
+    #include <openssl/ssl.h>
+    #include <openssl/opensslv.h>
+    #if OPENSSL_VERSION_MAJOR != 3
+    #error Expected OpenSSL 3
+    #endif
+    int main(void) {
+        SSL_CTX *ctx = SSL_CTX_new(TLS_client_method());
+        SSL_CTX_free(ctx);
+        return OpenSSL_version_num() == 0;
+    }
+]=] LMX_DB_SSL_LINKS)
 unset(CMAKE_REQUIRED_LIBRARIES)
-if(NOT HAVE_ASN1_STRING_GET0_DATA)
-    message(FATAL_ERROR "OpenSSL 3 SDK link failed")
+if(NOT LMX_DB_SSL_LINKS)
+    message(FATAL_ERROR "Bundled OpenSSL 3 link failed")
 endif()
 
 set(ZLIB_BUILD_TESTING OFF)
@@ -65,7 +74,6 @@ target_link_libraries(lmx_server_clients PUBLIC LMX::mysql LMX::pq LMX::mongoc L
 target_include_directories(lmx_server_clients PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
 
 # Publish the exact archive paths in dependency order for the Tool's C linker.
-# Some distributions build OpenSSL with optional Zstandard compression.
 set(link_tail "-lm -pthread")
 if(LMX_DB_CARES)
     string(PREPEND link_tail "$<TARGET_FILE:LMX::cares> ")
@@ -75,21 +83,5 @@ endif()
 if(NOT APPLE)
     string(APPEND link_tail " -ldl")
 endif()
-# Look at the selected static SDK, not at optional packages on the build
-# host. Some OpenSSL builds reference ZSTD_* from libcrypto or libssl.
-# Add the existing static C99 target *after* MongoDB has selected its codecs.
-foreach(archive IN ITEMS "${OPENSSL_SSL_LIBRARY}" "${OPENSSL_CRYPTO_LIBRARY}")
-    execute_process(COMMAND "${CMAKE_NM}" -u "${archive}"
-        RESULT_VARIABLE nm_result OUTPUT_VARIABLE imports ERROR_VARIABLE nm_errors)
-    if(NOT nm_result EQUAL 0)
-        message(FATAL_ERROR "Cannot inspect ${archive}: ${nm_errors}")
-    endif()
-    if(imports MATCHES "(^|[ \t\n])_?ZSTD_[A-Za-z0-9_]+")
-        add_subdirectory("${compact}/extensions/archives" archives EXCLUDE_FROM_ALL)
-        target_link_libraries(lmx_server_clients PRIVATE LMX::zstd)
-        string(PREPEND link_tail "$<TARGET_FILE:LMX::zstd> ")
-        break()
-    endif()
-endforeach()
 file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/libs" CONTENT
-"$<TARGET_FILE:lmx_server_clients> $<TARGET_FILE:LMX::mysql> $<TARGET_FILE:LMX::pq> $<TARGET_FILE:LMX::mongoc> $<TARGET_FILE:LMX::bson> $<TARGET_FILE:OpenSSL::SSL> $<TARGET_FILE:OpenSSL::Crypto> $<TARGET_FILE:zlibstatic> ${link_tail}\n")
+"$<TARGET_FILE:lmx_server_clients> $<TARGET_FILE:LMX::mysql> $<TARGET_FILE:LMX::pq> $<TARGET_FILE:LMX::mongoc> $<TARGET_FILE:LMX::bson> $<TARGET_FILE:LMX::DBSSL> $<TARGET_FILE:LMX::DBCrypto> $<TARGET_FILE:zlibstatic> ${link_tail}\n")

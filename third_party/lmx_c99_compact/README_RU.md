@@ -2,7 +2,7 @@
 
 [English](README.md) · Редакция от **30 ноября 2026 года**
 
-В В [реестре исходников](SOURCES.json) **184 записи**, включая [MySQL Trilogy](#mysql-trilogy) и две библиотеки из mongo-c-driver, доступные отдельно. [Компактные пакеты](portable/README.ru.md) · [Языки сборки](BUILD_LANGUAGES.ru.md) · [Лицензии и вложенные компоненты](LICENSES.ru.md).
+В [реестре исходников](SOURCES.json) **185 записей**, включая [MySQL Trilogy](#mysql-trilogy) и две библиотеки из mongo-c-driver, доступные отдельно. [Компактные пакеты](portable/README.ru.md) · [Языки сборки](BUILD_LANGUAGES.ru.md) · [Лицензии и вложенные компоненты](LICENSES.ru.md).
 
 ## Обновление: полная коллекция и каталог LMX
 
@@ -111,9 +111,10 @@
 - **CMake 3.26+**, C99-компилятор, linker/archiver и системные C-заголовки. Проверены GCC и Clang. Корневой проект использует только `LANGUAGES C`, `C_STANDARD=99`, `C_STANDARD_REQUIRED=ON`, `C_EXTENSIONS=OFF`; строгий режим GCC/Clang добавляет `-pedantic-errors`.
 - **Python 3.8+** для адаптеров; **POSIX/MSYS2 `sh` и GNU Make** для libsodium и исходной сборки libpq. Используйте single-config generator: **Ninja** или **Unix Makefiles**. Multi-config generators не поддерживаются этими двумя адаптерами.
 - Для **libpq из исходников** нужны Bison, Flex, Perl, GNU m4 и `nm`; исходной Windows-ветви также нужен `windres`. Совместимая готовая Windows x64/MSVCRT DLL выбирается до поиска PostgreSQL-specific host tools. Готовый `configure` сохранён; Autoconf/Automake повторно запускать не требуется.
+- Для сборки без SDL, окон, графических драйверов и диалогов укажите `-DLMX_NO_GRAPHICS=ON`. Независимый ключ `-DLMX_NO_AUDIO=ON` отключает аудиоустройства. Файловые кодеки изображений и звука сохраняются. У Commander есть [аналогичные ключи](../../docs/com.mtk.map/http/network/kit/README.md) `nographics` и `noaudio`.
 - При `LMX_HEADLESS=OFF` (по умолчанию) графике нужен SDK выбранного backend: OpenGL, OpenGL ES 3 или Vulkan. `LMX_HEADLESS=ON` исключает нативные графические backends и поиск их SDK. В проверенном Linux-варианте используется системный `OpenGL::OpenGL`; Android GLES3 использует NDK `GLESv3` и `log`.
 
-Зависимости не скачиваются при конфигурации или сборке. Компиляторы, SDK и перечисленные инструменты должны быть установлены заранее. Выбранным библиотечным реализациям не нужны C++/Fortran-компиляторы, отдельно установленная mbedTLS. Для Trilogy нужен OpenSSL 3. X11/GLX, GTK и AppIndicator не входят в обязательную цепочку сборки.
+Зависимости не скачиваются при конфигурации или сборке. Компиляторы, SDK и перечисленные инструменты должны быть установлены заранее. Выбранным библиотечным реализациям не нужны C++/Fortran-компиляторы, отдельно установленная mbedTLS. Trilogy использует встроенную OpenSSL 3.5.10. X11/GLX, GTK и AppIndicator не входят в обязательную цепочку сборки.
 
 На Windows предусмотрен **MinGW-w64/MSYS2 с pthreads**; native MSVC не проверен и не заявлен. Наличие сохранённой OS-ветви исходников не означает, что вся коллекция уже собрана и выполнена на этой ОС.
 
@@ -232,7 +233,7 @@ lmx_copy_runtime(my_app)
 
 <a id="mysql-trilogy"></a>
 
-**MySQL.** В общей сборке `LMX_WITH_MYSQL=AUTO` добавляет статический клиент [Trilogy](vendor/trilogy/UPSTREAM.md) к `LMX::all` на настольных POSIX-системах с OpenSSL 3 (SSL и Crypto). Задайте `-DLMX_WITH_MYSQL=ON`, если отсутствие клиента должно остановить сборку. Значение `OFF` исключает клиент. При отдельной сборке клиента требуется OpenSSL 3. Для статической компоновки с ним задайте `-DOPENSSL_USE_STATIC_LIBS=ON` в новом каталоге сборки.
+**MySQL.** В общей сборке `LMX_WITH_MYSQL=AUTO` добавляет статический клиент [Trilogy](vendor/trilogy/UPSTREAM.md) к `LMX::all` в нативных сборках Linux x86-64, AArch64, RV64 и macOS. Задайте `-DLMX_WITH_MYSQL=ON`, если отсутствие клиента должно остановить сборку. Значение `OFF` исключает клиент. В обоих случаях сборщик берёт [OpenSSL из проекта](vendor/openssl/README.md). Устанавливать Perl или OpenSSL не нужно. Для libpq и MongoDB в Linux и macOS можно включить те же библиотеки через `-DLMX_DB_OPENSSL=ON`.
 
 Подключите `LMX::mysql` или `LMX::trilogy`. В C99 перед `<trilogy.h>` включите `<stdlib.h>` и `<string.h>`. Для [проверки](extensions/mysql/tests/offline.c) клиент отправляет команду `COM_QUERY` и читает столбец, значение, пустую строку и SQL NULL через буфер в памяти. Сервер и учётная запись для неё не нужны.
 

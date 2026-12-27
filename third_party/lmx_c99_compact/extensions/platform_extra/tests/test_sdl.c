@@ -19,12 +19,19 @@ int main(int argc, char **argv) {
     SDL_AudioStream *stream; Sint16 samples[64]; float floats[512];
     SDL_free_func release=free_memory; void *address=NULL,*memory;
     typedef char lmx_callback_size[(sizeof(release)==sizeof(address))?1:-1];
+    SDL_InitFlags flags=SDL_INIT_EVENTS;
+#ifndef LMX_PLATFORM_TEST_NO_AUDIO
     SDL_SetHint(SDL_HINT_AUDIO_DRIVER,"dummy");
-#ifdef LMX_PLATFORM_TEST_HEADLESS
-    CHECK(SDL_Init(SDL_INIT_AUDIO|SDL_INIT_EVENTS));
-#else
+    flags |= SDL_INIT_AUDIO;
+#endif
+#ifndef LMX_PLATFORM_TEST_HEADLESS
     SDL_SetHint(SDL_HINT_VIDEO_DRIVER,"dummy");
-    CHECK(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_EVENTS));
+    flags |= SDL_INIT_VIDEO;
+#endif
+    CHECK(SDL_Init(flags));
+#ifdef LMX_PLATFORM_TEST_NO_AUDIO
+    CHECK(!SDL_InitSubSystem(SDL_INIT_AUDIO));
+    SDL_ClearError();
 #endif
     CHECK(argc==2); module=SDL_LoadObject(argv[1]); CHECK(module!=NULL);
     loaded_answer=(int (*)(int))SDL_LoadFunction(module,"lmx_platform_plugin_answer");

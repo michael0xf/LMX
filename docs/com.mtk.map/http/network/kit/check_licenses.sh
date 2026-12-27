@@ -6,11 +6,9 @@ root=$(cd "$here/../../../../.." && pwd -P)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 trap 'exit 1' INT TERM HUP
-unset OPENSSL_ROOT_DIR LMX_OPENSSL_NOTICE LMX_ZSTD_NOTICE
-export HOMEBREW_PREFIX="$tmp/brew"
+unset LMX_OPENSSL_NOTICE LMX_ZSTD_NOTICE
 mkdir -p "$tmp/old/terminal" "$tmp/new/terminal" "$tmp/mac/window" "$tmp/bad/terminal"
-mkdir -p "$HOMEBREW_PREFIX/opt/openssl@3"
-printf 'Test OpenSSL notice\n' > "$HOMEBREW_PREFIX/opt/openssl@3/LICENSE.txt"
+printf 'Test OpenSSL notice\n' > "$tmp/other-LICENSE.txt"
 
 # A repacked binary may have been built with different options.
 printf '\000SQLite\000' > "$tmp/old/terminal/lmx_commander"
@@ -19,7 +17,7 @@ test ! -e "$tmp/old/licenses/DB-NOTICES.txt"
 grep -Fq '"Trilogy ' "$root/lmx-dev/libraries/db/clients/clients.c"
 grep -Fq 'c-ares SRV/TXT lookup' "$root/third_party/lmx_c99_compact/extensions/databases/cmake/mongoc_cares.h"
 printf '\000Trilogy sample\000c-ares SRV/TXT lookup\000' > "$tmp/new/terminal/lmx_commander"
-LMX_DB_CLIENTS=0 LMX_OPENSSL_NOTICE="$HOMEBREW_PREFIX/opt/openssl@3/LICENSE.txt" \
+LMX_DB_CLIENTS=0 LMX_OPENSSL_NOTICE="$tmp/other-LICENSE.txt" \
     sh "$here/licenses.sh" "$tmp/new" linux
 db=$tmp/new/licenses/DB-NOTICES.txt
 for text in 'MySQL (Trilogy)' 'PostgreSQL Database Management System' 'MongoDB, Inc.' \
@@ -34,8 +32,16 @@ cmp "$tmp/old/licenses/NOTICES.txt" "$tmp/new/licenses/NOTICES.txt"
 
 # The window installer stages just the new window, without the terminal.
 printf '\000Trilogy sample\000Unknown frame descriptor\000' > "$tmp/mac/window/lmx_commander"
-sh "$here/licenses.sh" "$tmp/mac" mac
-grep -Fq 'Test OpenSSL notice' "$tmp/mac/licenses/DB-NOTICES.txt"
+LMX_NO_AUDIO=1 sh "$here/licenses.sh" "$tmp/mac" mac
+test -s "$tmp/mac/licenses/miniaudio.txt"
+mkdir -p "$tmp/quiet/window"
+printf '%s\n' 'Audio playback is disabled in this build' > "$tmp/quiet/window/lmx_commander.lmx"
+LMX_NO_AUDIO=0 sh "$here/licenses.sh" "$tmp/quiet" win
+test ! -e "$tmp/quiet/licenses/miniaudio.txt"
+test -s "$tmp/quiet/licenses/SDL3.txt"
+grep -Fxq 'OpenSSL 3' "$tmp/mac/licenses/DB-NOTICES.txt"
+sed -n '/^OpenSSL 3$/,/^Zstandard$/p' "$tmp/mac/licenses/DB-NOTICES.txt" |
+    sed '1,2d;$d' | sed '$d' | cmp - "$root/third_party/lmx_c99_compact/vendor/openssl/LICENSE.txt"
 grep -Fq 'Zstandard' "$tmp/mac/licenses/DB-NOTICES.txt"
 if grep -Fq 'c-ares (MIT)' "$tmp/mac/licenses/DB-NOTICES.txt"; then exit 1; fi
 zstd_license=$root/third_party/lmx_c99_compact/vendor/zstd/LICENSE

@@ -14,3 +14,17 @@ lmx_catalog_check(numeric "${_checks_root}/../numeric_extra/tests/numeric_extra_
 lmx_catalog_check(alternatives "${_checks_root}/../numeric_extra/tests/numeric_alternatives_check.c")
 lmx_catalog_check(tomfloat "${_checks_root}/../numeric_extra/tests/libtomfloat_check.c")
 lmx_catalog_check(network "${_checks_root}/../network_extra/tests/network_smoke.c")
+
+# Check the public headers, compile definitions and CPU codecs without opening
+# a device or needing a display server. Keep this test independently buildable.
+if(LMX_NO_GRAPHICS AND (TARGET LMX::sdl3 OR TARGET LMX::sokol OR TARGET LMX::tinyfiledialogs))
+    message(FATAL_ERROR "LMX_NO_GRAPHICS still exposes native graphics targets")
+endif()
+if((LMX_NO_GRAPHICS OR LMX_NO_AUDIO) AND TARGET LMX::cute_sound)
+    message(FATAL_ERROR "cute_sound requires both SDL3 and audio devices")
+endif()
+add_executable(lmx_catalog_check_codecs "${_checks_root}/codecs.c")
+lmx_c99_target(lmx_catalog_check_codecs)
+target_link_libraries(lmx_catalog_check_codecs PRIVATE LMX::extras LMX::qoi LMX::miniaudio)
+target_compile_definitions(lmx_catalog_check_codecs PRIVATE LMX_EXPECT_NO_AUDIO=$<BOOL:${LMX_NO_AUDIO}>)
+add_test(NAME catalog.offline_codecs COMMAND lmx_catalog_check_codecs)

@@ -1,6 +1,7 @@
 #!/bin/sh
 # From Linux, with the same seed-built Tool and TinyCC as the native UI.
 set -eu
+. "$(dirname "$0")/../build_options.sh"
 [ "$#" -eq 1 ] || { echo "usage: tools.sh TOOL" >&2; exit 2; }
 tool=$(realpath "$1")
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -12,7 +13,11 @@ trap 'exit 1' TERM INT HUP
 work=$(cd "$work" && pwd)
 mkdir -p "$work/src/modules" "$work/bin" "$work/apps" "$work/tracks/sub"
 cp "$here/tools_ui.lm2" "$here/../playlist.lm2" "$here/tests/tools.lm2" "$here/tests/calculator.lm2" "$work/src/modules/"
-cat "$here/audio/enabled.lm2" >> "$work/src/modules/tools_ui.lm2"
+sound=enabled
+dl=-ldl
+set -- -I"$vendor/miniaudio" -DLMX_TEST_AUDIO
+if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then sound=disabled; dl=; set --; fi
+cat "$here/audio/$sound.lm2" >> "$work/src/modules/tools_ui.lm2"
 printf '%s\n' 'CommanderCheck.start\run()' > "$work/program.lm2"
 "$tool" "$here/../../validation/native/recipe.lm2" "$work/src" "$work/program.lm2" "$work/bin"
 . "$root/tools/lmx_dev/target_row.sh"
@@ -20,9 +25,9 @@ if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
 lmx_target "$tool.build" "${ATOMIC:-}"
-${CC:-tcc} $CFLAGS -std=c99 -I"$here" -I"$vendor/miniaudio" -I"$vendor/decnumber" \
-    -DDECNUMDIGITS=34 -DLMX_TEST_AUDIO -o "$work/bin/lmx" "$work/bin/lmx.c" \
-    "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" -ldl $LIBS
+${CC:-tcc} $CFLAGS -std=c99 -I"$here" "$@" -I"$vendor/decnumber" \
+    -DDECNUMDIGITS=34 -o "$work/bin/lmx" "$work/bin/lmx.c" \
+    "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" $dl $LIBS
 cd "$work"
 printf '[Desktop Entry]\r\nName=Viewer\r\nName[ru]=Тест\r\nType=Application\r\nIcon=orange\r\nExec=touch ran\r\n[Desktop Action New]\r\nName=Other\r\n' > apps/viewer.desktop
 printf '[Desktop Entry]\nType=Application\nName=Editor\n' > apps/edit.desktop

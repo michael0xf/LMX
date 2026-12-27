@@ -12,7 +12,7 @@ string(REPLACE "#define NK_ALIGNOF(t) NK_OFFSETOF(struct {char c; t _h;}, _h)"
 file(MAKE_DIRECTORY "${_gfx_view}/nuklear")
 file(WRITE "${_gfx_view}/nuklear/nuklear.h" "/* LMX C99 sizeof-only alignment view; original preserved in vendor/nuklear. */\n${_gfx_nk}")
 
-if(WIN32)
+if(WIN32 AND NOT LMX_NO_GRAPHICS)
     file(SHA256 "${_gfx_vendor}/sokol/sokol_gfx.h" _gfx_sokol_hash)
     if(NOT _gfx_sokol_hash STREQUAL "349e8c8a323235f36d5fb1a226f978c969a2a1d987801afb29a988757b445024")
         message(FATAL_ERROR "Pinned Sokol source changed; review the C99 Win32 loader view")

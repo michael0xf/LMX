@@ -1,10 +1,35 @@
 {
   "schema_version": 1,
-  "scope": "184 source entries, including the POSIX Trilogy client and two independently selectable components shared with mongo-c-driver. Entries can refer to the same files. Historical build results refer to the snapshots they name.",
+  "scope": "185 source entries, including the POSIX Trilogy client and two independently selectable components shared with mongo-c-driver. Entries can refer to the same files. Historical build results refer to the snapshots they name.",
   "archives": "Distribution archives are not bundled. Recorded hashes identify the archived originals; a repository URL alone is not a download of those bytes.",
   "notices": "Upstream source comments remain intact. Generated build views/adapters are separate from original vendor inputs. Alternative licenses remain alternatives, not cumulative obligations.",
   "integration_license": "LICENSE.integration (0BSD); embeddings has its own MIT license; third-party files retain their individual licenses.",
   "components": [
+    {
+      "id": "base:openssl",
+      "paths": [
+        "vendor/openssl"
+      ],
+      "version": "3.5.10",
+      "commit": "938b2b47eb2a7c2d12fd0f23aa14b560249883ca",
+      "license": "Apache-2.0",
+      "urls": [
+        "https://github.com/openssl/openssl/tree/openssl-3.5.10",
+        "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+      ],
+      "licenses_notices": [
+        "vendor/openssl/LICENSE.txt"
+      ],
+      "source_archives": [
+        {
+          "names": [
+            "openssl-3.5.10.tar.gz",
+            "openssl_3.5.10.orig.tar.gz"
+          ],
+          "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+        }
+      ]
+    },
     {
       "id": "base:curl",
       "paths": [

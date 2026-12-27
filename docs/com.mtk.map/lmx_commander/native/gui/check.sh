@@ -2,6 +2,8 @@
 # Pass a directory with the platform DLLs or shared objects and a fresh
 # directory for the two BMP captures. Do not replace a normal executable.
 set -eu
+. "$(dirname "$0")/../build_options.sh"
+require_graphics
 [ "$#" = 3 ] || { echo 'usage: sh gui/check.sh TOOL RUNTIME NEW_CAPTURE_DIR' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 mkdir "$3"
@@ -11,14 +13,14 @@ printf "%s\n" mix-probe 漢字 > "$out/probe.txt"
 cp "$here"/../../layout.lmx "$here"/../../menus.lmx "$out/Left/"
 cp "$here"/../../example.lmx "$out/Right/"
 # Reuse the exact two-pixel decoder fixtures, including one truncated PNG.
-sh "$here/image_check.sh" "$1" "$2" --fixtures "$out/Left"
+sh "$here/image_check.sh" -- "$1" "$2" --fixtures "$out/Left"
 app=lmx_commander
 case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*) app=lmx_commander.exe; cp "$2/SDL3.dll" "$2/ncfont.dll" "$2/nc_image.dll" "$out/bin/" ;;
     Darwin) cp "$2"/lib*.dylib "$out/bin/" ;;
     *) cp "$2"/lib*.so* "$out/bin/" ;;
 esac
-NC_SDL=1 NC_SDL_CHECK=1 sh "$here/../build.sh" "$1" "$out/bin"
+NC_SDL=1 NC_SDL_CHECK=1 sh "$here/../build.sh" -- "$1" "$out/bin"
 cd "$out"
 export LMX_LEFT=Left LMX_RIGHT=Right
 unset LMX_COMMANDER_API LMX_COMMANDER_PIPE LMX_COMMANDER_SOCKET

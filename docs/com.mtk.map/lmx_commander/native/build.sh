@@ -1,7 +1,8 @@
 #!/bin/sh
 # Build one distributable executable from the seed Tool and the Mix documents.
 set -eu
-[ "$#" = 2 ] || { echo "usage: build.sh TOOL OUT" >&2; exit 2; }
+. "$(dirname "$0")/build_options.sh"
+[ "$#" = 2 ] || { echo "usage: build.sh [--no-graphics] [--no-audio] TOOL OUT" >&2; exit 2; }
 if command -v realpath >/dev/null; then
     tool=$(realpath "$1")
 else
@@ -34,7 +35,9 @@ done
 # Select the playback port before translating. No miniaudio header,
 # device code or dynamic sound driver lookup in the terminal package.
 sound=disabled
-if [ "${NC_SDL:-0}" = 1 ] || [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then sound=enabled; fi
+if [ "${LMX_NO_AUDIO:-0}" != 1 ] && { [ "${NC_SDL:-0}" = 1 ] || [ "${LMX_TEST_AUDIO:-0}" = 1 ]; }; then
+    sound=enabled
+fi
 cat "$here/audio/$sound.lm2" >> "$dir/src/modules/tools_ui.lm2"
 case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*) host=win ;;
@@ -145,12 +148,12 @@ elif [ -n "${NC_MIRROR_RUNTIME:-}" ]; then
     CFLAGS="$CFLAGS -DNC_COMPARE -DNC_MIRROR -I$vendor/sdl3/include"
     set -- "$here/tests/sdl_mirror.c" "-L$runtime" -lSDL3 -lncfont -lnc_image "-Wl,-rpath=$runtime"
 fi
-if [ "$sound" = enabled ]; then CFLAGS="$CFLAGS -I$vendor/miniaudio"; fi
+if [ "$sound" = enabled ]; then CFLAGS="$CFLAGS -I$vendor/miniaudio -DNC_AUDIO"; fi
 if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then CFLAGS="$CFLAGS -DLMX_TEST_AUDIO"; fi
 ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
     -I"$vendor/decnumber" \
     -I"$vendor/cjson" "$vendor/cjson/cJSON.c" \
-    -I"$vendor/miniz" -I"$root/docs/core_catalog/examples" \
+    -I"$vendor/miniz" \
     -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \

@@ -128,6 +128,25 @@ def configure(args):
         if digest != "d2751c7d631ddaa24206a08788b70108ca0435223ea0428dc9c554a7a9ef8307":
             raise SystemExit("Review changed PostgreSQL build tool checks")
         configure_client = configure_client[:start] + configure_client[end:]
+    # The CLI version is only logged. Keep all actual header and link tests.
+    start = configure_client.index('if test -z "$OPENSSL"; then')
+    end = configure_client.index('if test "$with_ssl" = openssl ; then', start)
+    digest = hashlib.sha256(configure_client[start:end].encode()).hexdigest()
+    if digest != "c88ba5a2490620970330a73d6c2224704b4a3d0c183de06cd0c900f107a1376a":
+        raise SystemExit("Review changed PostgreSQL OpenSSL CLI check")
+    configure_client = configure_client[:start] + configure_client[end:]
+    if args.openssl_include:
+        # Do not fall through to a system SDK if a local archive is missing.
+        env["CPPFLAGS"] = "-I" + args.openssl_include
+        env["LIBS"] = "-pthread" + (" -ldl" if sys.platform.startswith("linux") else "")
+        for lib in ("crypto", "ssl"):
+            archive = Path(args.openssl_libdir, "lib" + lib + ".a").resolve(strict=True)
+            needle = f'LIBS="-l{lib} '
+            if configure_client.count(needle) != 2:
+                raise SystemExit("Review changed PostgreSQL OpenSSL link checks")
+            key = "LMX_PQ_" + lib.upper()
+            env[key] = str(archive)
+            configure_client = configure_client.replace(needle, f'LIBS="${key} ')
     configure_view = build / "lmx-configure-client.sh"
     configure_view.write_text(configure_client)
     (build / "lmx-client-configure.patch").write_text("".join(difflib.unified_diff(
@@ -151,8 +170,6 @@ def configure(args):
     # explicitly requests the same OpenSSL installation as MongoDB and MySQL.
     if args.openssl_include:
         command.append("--with-ssl=openssl")
-        env["CPPFLAGS"] = "-I" + args.openssl_include
-        env["LDFLAGS"] = "-L" + args.openssl_libdir
     with (build / "lmx-configure.log").open("w") as log:
         run_logged(command, build, log, env)
     settings = (build / "src/Makefile.global").read_text()

@@ -2,6 +2,8 @@
 # The terminal and SDL share the layout, cell writer and action handlers.
 # Only substitute device entry/exit, event delivery and device-specific help.
 set -eu
+. "$(dirname "$0")/../build_options.sh"
+require_graphics
 here=$(cd "$(dirname "$0")" && pwd)
 src=$1
 {
@@ -12,8 +14,11 @@ src=$1
     cat "$here/event.lm2"
 } > "$src/console.new"
 mv "$src/console.new" "$src/console.lm2"
+audio_note='Audio playback requires the window edition'
+if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then audio_note=$silent_window_note; fi
 sed -e 's/Шрифт и размер символов задаёт эмулятор терминала./Масштаб · Ctrl с колесом, плюсом или минусом. Ctrl+0 возвращает высоту документа./' \
     -e 's/LMX Commander needs a terminal/LMX Commander could not open the SDL window/' \
+    -e "s/Audio playback requires the window edition/$audio_note/" \
     "$src/window.lm2" > "$src/window.new"
 mv "$src/window.new" "$src/window.lm2"
 # A real PTY/ConPTY owns a libvterm screen. Pipe logs remain plain text.

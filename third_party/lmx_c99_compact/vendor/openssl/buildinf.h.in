@@ -1,0 +1,4 @@
+/* LMX CMake build metadata. Avoid embedding dates and host paths. */
+#define PLATFORM "platform: @profile@"
+#define DATE "built on: reproducible build, date omitted"
+static const char compiler_flags[] = "compiler: @CMAKE_C_COMPILER_ID@ @CMAKE_C_COMPILER_VERSION@ (LMX C99, no-asm)";

@@ -1,5 +1,7 @@
 #!/bin/sh
 set -eu
+. "$(dirname "$0")/../build_options.sh"
+require_graphics
 [ "$#" -ge 2 ] && [ "$#" -le 4 ] || { echo 'Usage: sh gui/image_check.sh TOOL RUNTIME_DIR [--small|--boundary|--fixtures OUT]' >&2; exit 2; }
 tool=$(realpath "$1")
 runtime=$(cd "$2" && pwd -P)

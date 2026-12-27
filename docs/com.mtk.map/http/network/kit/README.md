@@ -2,6 +2,20 @@
 
 [Первые шаги](START.md) · [Клавиши Commander](../../../lmx_commander/native/MACHINES.md) · [Знакомство](../pair/README.md) · [Права гостя](../share/README.md)
 
+## Графика и звук
+
+Ключи можно сочетать и ставить в любом порядке перед позиционными аргументами
+[build.sh](build.sh), [release.sh](release.sh) и [сборщика Commander](../../../lmx_commander/native/build.sh).
+Если имя первого пути совпало с ключом, укажите перед ним `--`. Равнозначные переменные окружения — `LMX_NO_GRAPHICS=1` и `LMX_NO_AUDIO=1`.
+
+```sh
+CC=cc sh docs/com.mtk.map/http/network/kit/build.sh nographics noaudio "$TOOL" "$PWD/out"
+```
+
+* `nographics` оставляет терминал. Сборщик пропускает окно, даже если передан каталог SDL. Весь выбор шрифтов, включая `NC_FONT_TTF`, относится к окну.
+* `noaudio` отключает воспроизведение в окне. Терминал и так не открывает звуковые устройства. Для окна без звука передайте только этот ключ и укажите каталог SDL после каталога результата.
+* Эти параметры не меняют выбор баз данных. Для SQLite без трёх сетевых клиентов укажите `LMX_DB_CLIENTS=0`.
+
 ## Проверка упаковки Commander
 
 Для каждой платформы предусмотрены [два варианта поставки](../../../../../docs/DECISIONS.md#published-compact-build-has-the-loader).
@@ -37,7 +51,7 @@ HOSTCC=cc LMX_VERSION=226-test sh docs/com.mtk.map/http/network/kit/release.sh "
   сборщик устанавливает `MACOSX_DEPLOYMENT_TARGET=11.0`. [Загрузчик](../../../../../lmx-dev/libraries/install/https/build.sh)
   сам подключает системные CoreFoundation и SystemConfiguration к libcurl.
 * На машине сборки нужны также Info-ZIP (`zip`, `unzip`) и
-  `sha256sum` или `shasum`. Как и для рабочей сборки, используйте путь
+  `sha256sum` или CMake. Как и для рабочей сборки, используйте путь
   к исходникам без пробелов. В распакованном комплекте программ для
   сборки нет. Для проверки одной цели задайте `RELEASE_TARGET=linux`,
   `RELEASE_TARGET=win` или, на Mac, `RELEASE_TARGET=mac`.
@@ -66,7 +80,7 @@ Commander выводит панели построчно, без цвета и �
 останавливается, если любая из них требует glibc новее 2.35.
 Если в комплект входят клиенты баз данных, это ограничение действует
 и на их зависимости. Собирайте их с заголовками и статическими библиотеками
-целевой системы. На Debian 13 у libpq, BSON и системной libcrypto появляются
+целевой системы. В прежней сборке на Debian 13 у libpq, BSON и системной libcrypto появлялись
 импорты glibc 2.38. Заголовок C99 самого Commander их не меняет. При смене
 комплекта библиотек укажите новый каталог `LMX_DB_BUILD`, чтобы CMake
 повторил свои пробы. [Откуда взялись импорты](portability/README.md#комплект-с-клиентами-баз-данных-в-linux).
@@ -124,13 +138,13 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX"
 Эта команда собирает терминальный Commander, службу владельца, клиент Mix,
 знакомство и общую программу запуска. В Linux и macOS Commander по умолчанию
 включает [клиенты MySQL, PostgreSQL и MongoDB](../../../../../lmx-dev/libraries/db/clients/README.md).
-Для них нужны CMake от 3.26, GNU Make, nm, Python от 3.8,
-заголовки и статические библиотеки OpenSSL 3. В Ubuntu 22.04 версия CMake
+Для них нужны CMake от 3.26, GNU Make, nm и Python от 3.8.
+Статические libssl и libcrypto собираются из [OpenSSL 3.5.10](../../../../../third_party/lmx_c99_compact/vendor/openssl/README.md)
+с готовыми заголовками для целевых платформ. В Ubuntu 22.04 версия CMake
 в стандартном репозитории ниже 3.26. Установите более новый CMake и
-проверьте `cmake --version`. На Mac при необходимости укажите каталог
-OpenSSL 3 в `OPENSSL_ROOT_DIR`. В клиентской сборке libpq для Linux и macOS
+проверьте `cmake --version`. Отдельная установка OpenSSL не требуется. В клиентской сборке libpq для Linux и macOS
 исключён генератор серверной таблицы ключевых слов. Bison, Flex, M4 и Perl
-этому варианту не требуются. При необходимости Zstandard собирается из дерева.
+этому варианту не требуются. Встроенная OpenSSL собрана без сжатия Zstandard.
 
 Полный Commander компонуйте системным компилятором, например GCC в Linux
 или Clang на Mac. В `kit/build.sh` его выбирает `CC`, в `kit/release.sh`

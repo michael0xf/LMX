@@ -1,6 +1,8 @@
 #!/bin/sh
 # Exact runtime allow-list. Never copy test executables or a user's settings.
 set -eu
+. "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
+require_graphics
 [ "$#" = 2 ] || exit 2
 case "$TARGET" in
     win) cp "$1/SDL3.dll" "$1/ncfont.dll" "$1/nc_image.dll" "$2/" ;;

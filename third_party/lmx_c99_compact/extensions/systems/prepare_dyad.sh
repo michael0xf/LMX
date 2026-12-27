@@ -11,17 +11,20 @@
 set -eu
 # the tools it needs: a refusal names the missing tool, it never blames the patch for it
 command -v patch > /dev/null 2>&1 || { echo "prepare_dyad.sh: the patch program (patch) is not on this machine. Nothing was written." >&2; exit 2; }
-command -v shasum > /dev/null 2>&1 || command -v sha256sum > /dev/null 2>&1 || { echo "prepare_dyad.sh: neither shasum nor sha256sum is on this machine. Nothing was written." >&2; exit 2; }
 PIN_IN=e18636c8c35016049137f8985edcea287daa67d151cb1c5b2771ad4086b06a24
 PIN_OUT=dd3c9a49616d56c837750701694504e21c57bdf63046779f9885e62ed6b06129
 HERE=$(cd "$(dirname "$0")" && pwd)
 PATCH=$HERE/dyad-select-add.patch
 sum256() {
-    if command -v shasum > /dev/null 2>&1; then
-        shasum -a 256 "$1" | cut -d ' ' -f 1
+    if command -v sha256sum >/dev/null 2>&1; then
+        result=$(sha256sum < "$1") || return 1
+    elif command -v cmake >/dev/null 2>&1; then
+        result=$(cmake -E sha256sum "$1") || return 1
     else
-        sha256sum "$1" | cut -d ' ' -f 1
+        echo "prepare_dyad.sh: install sha256sum or CMake on the build machine." >&2
+        return 2
     fi
+    printf '%s\n' "${result%% *}"
 }
 [ $# = 2 ] || { echo "prepare_dyad.sh SOURCE_DIR OUT_DIR" >&2; exit 2; }
 SRC=$1/dyad.c
@@ -42,7 +45,7 @@ if ! patch -s -i "$PATCH" "$PART/dyad.c"; then
     echo "prepare_dyad.sh: the patch does not apply to $SRC. Nothing was written." >&2
     exit 3
 fi
-got=$(sum256 "$PART/dyad.c")
+got=$(sum256 "$PART/dyad.c") || { rm -rf "$PART"; exit 4; }
 if [ "$got" != "$PIN_OUT" ]; then
     rm -rf "$PART"
     echo "prepare_dyad.sh: the prepared file has sha256 $got, not $PIN_OUT. Nothing was written." >&2

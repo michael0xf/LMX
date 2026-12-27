@@ -38,7 +38,7 @@ package(zlib base:zlib Zlib
 int main(void) { return crc32(0, (const Bytef *)"123456789", 9) != 0xcbf43926UL; }]=])
 package(miniz systems:miniz MIT
     SOURCES miniz.c miniz_tdef.c miniz_tinfl.c miniz_zip.c
-    HEADERS miniz.h miniz_common.h miniz_tdef.h miniz_tinfl.h miniz_zip.h
+    HEADERS miniz.h miniz_export.h miniz_common.h miniz_tdef.h miniz_tinfl.h miniz_zip.h
     DEFINES MINIZ_NO_ZLIB_COMPATIBLE_NAMES=1
     SAMPLE [=[#include "miniz.h"
 int main(void) { return mz_crc32(0, (const unsigned char *)"123456789", 9) != 0xcbf43926UL; }]=])
@@ -250,13 +250,27 @@ package(cares network_extra:cares MIT+ISC+BSD-3-Clause KIT ENTRY CMakeLists.txt
         include/ares_build.h.cmake src/CMakeLists.txt src/tools/CMakeLists.txt src/lib/CMakeLists.txt
         src/lib/Makefile.inc src/lib/ares_config.h.cmake
     NOTICE "LMX static C99 profile without the Apple port. Use the system resolver on macOS.")
-package(trilogy mysql:trilogy MIT KIT ENTRY inc/trilogy.h EXTRAS UPSTREAM.md
+# Use the same translation units as the standalone CMake build. The five
+# additional .c files below are included by other sources.
+set(tls "${collection}/vendor/openssl")
+include("${tls}/sources.cmake")
+file(GLOB_RECURSE ossl_headers RELATIVE "${tls}" CONFIGURE_DEPENDS
+    "${tls}/config/*.h" "${tls}/include/*.h" "${tls}/crypto/*.h" "${tls}/ssl/*.h"
+    "${tls}/providers/*.h" "${tls}/providers/*.inc")
+package(openssl base:openssl Apache-2.0 KIT ENTRY CMakeLists.txt
+    SOURCES ${ossl_crypto} ${ossl_ssl} ${ossl_win}
+    HEADERS CMakeLists.txt sources.cmake buildinf.h.in include/crypto/riscv_arch.def ${ossl_headers}
+        crypto/LPdir_unix.c crypto/LPdir_win.c crypto/LPdir_win32.c crypto/des/ncbc_enc.c
+        providers/implementations/macs/blake2_mac_impl.c
+    EXTRAS README.md example.c
+    NOTICE "Static C99 kit. Prepared headers and provider tables. See README.md for the supported targets.")
+package(trilogy mysql:trilogy MIT KIT ENTRY inc/trilogy.h EXTRAS UPSTREAM.md NEEDS "openssl@3.5.10"
     SOURCES src/blocking.c src/buffer.c src/builder.c src/client.c src/error.c
         src/packet_parser.c src/protocol.c src/reader.c src/socket.c src/charset.c
     HEADERS inc/trilogy.h inc/trilogy/allocator.h inc/trilogy/blocking.h inc/trilogy/buffer.h
         inc/trilogy/builder.h inc/trilogy/charset.h inc/trilogy/client.h inc/trilogy/error.h
         inc/trilogy/packet_parser.h inc/trilogy/protocol.h inc/trilogy/reader.h inc/trilogy/socket.h
-    NOTICE "POSIX only. Requires OpenSSL 3. See UPSTREAM.md for the LMX changes.")
+    NOTICE "POSIX only. Uses the bundled OpenSSL 3. See UPSTREAM.md for the LMX changes.")
 
 # Commander takes decNumber with 34 digits. The separate decQuad profile
 # above is the smaller selection for the number module.

@@ -70,10 +70,14 @@ endif()
 
 # Core tinyfiledialogs has native Windows/macOS/UNIX implementations.
 # The contributed UNIX-only more_dialogs API remains source-only.
-_extras_library(tinyfiledialogs "${_extras_vendor}/tinyfiledialogs/tinyfiledialogs.c")
-target_include_directories(lmx_extras_tinyfiledialogs PUBLIC "${_extras_vendor}/tinyfiledialogs")
-if(WIN32)
-    target_link_libraries(lmx_extras_tinyfiledialogs PUBLIC comdlg32 ole32 user32 shell32 gdi32)
+if(LMX_NO_GRAPHICS)
+    target_compile_definitions(lmx_extras INTERFACE LMX_NO_GRAPHICS=1)
+else()
+    _extras_library(tinyfiledialogs "${_extras_vendor}/tinyfiledialogs/tinyfiledialogs.c")
+    target_include_directories(lmx_extras_tinyfiledialogs PUBLIC "${_extras_vendor}/tinyfiledialogs")
+    if(WIN32)
+        target_link_libraries(lmx_extras_tinyfiledialogs PUBLIC comdlg32 ole32 user32 shell32 gdi32)
+    endif()
 endif()
 
 if(LMX_EXTRAS_BUILD_TESTS)

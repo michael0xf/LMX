@@ -1,6 +1,8 @@
 #!/bin/sh
 # Build only the graphical Commander's decoder. No changes to vendored sources.
 set -eu
+. "$(dirname "$0")/../build_options.sh"
+require_graphics
 [ "$#" = 1 ] || { echo "usage: sh build_image.sh OUT" >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../../.." && pwd)
@@ -42,7 +44,7 @@ done
 # image.c includes src/utils/utils.c with the same heap limits as stb_image.
 "$compiler" -std=c99 -Os -DNDEBUG $mode ${IMAGE_CFLAGS:-} \
     -DHAVE_CONFIG_H -DWEBP_EXTERN=extern -I"$dir" -I"$webp" \
-    -I"$vendor/stb" -I"$vendor/miniz" -I"$root/docs/core_catalog/examples" \
+    -I"$vendor/stb" -I"$vendor/miniz" \
     -DMINIZ_NO_ARCHIVE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$@" -o "$dir/$name"
 mv "$dir/$name" "$out/$name"

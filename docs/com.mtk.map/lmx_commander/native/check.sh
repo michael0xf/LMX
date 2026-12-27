@@ -1,9 +1,10 @@
 #!/bin/sh
 # Linux. Tests create their own files and run the application in a PTY.
 set -eu
+. "$(dirname "$0")/build_options.sh"
 case $# in
     1|2) ;;
-    *) echo 'usage: sh check.sh TOOL [NEW_FRAME_DIRECTORY]' >&2; exit 2 ;;
+    *) echo 'usage: sh check.sh [--no-graphics] [--no-audio] TOOL [NEW_FRAME_DIRECTORY]' >&2; exit 2 ;;
 esac
 tool=$(realpath "$1")
 here=$(cd "$(dirname "$0")" && pwd)
@@ -22,10 +23,14 @@ trap 'exit 1' INT TERM HUP
 ${CC:-cc} -D_GNU_SOURCE -std=c99 "$here/tests/roots_posix.c" -o "$work/roots-posix"
 "$work/roots-posix"
 sh "$here/build.sh" "$tool" "$work/normal"
-LMX_TEST_AUDIO=1 sh "$here/build.sh" "$tool" "$work/silent"
+silent=
+if [ "${LMX_NO_AUDIO:-0}" != 1 ]; then
+    LMX_TEST_AUDIO=1 sh "$here/build.sh" "$tool" "$work/silent"
+    silent=$work/silent/lmx_commander
+fi
 script_case=scripts
 if [ "${LMX_START:-full}" = compact ]; then script_case=; fi
-CHECK_SILENT="$work/silent/lmx_commander" CHECK_FRAMES="${1:-}" \
+CHECK_SILENT="$silent" CHECK_FRAMES="${1:-}" \
     sh "$here/tests/pty.sh" "$tool" "$work/normal/lmx_commander" \
     screens collection actions recovery viewer trail roots nested notes records archive names long_prompt \
     terminal terminals terminal_edges source_pty api editor find theme apps $script_case

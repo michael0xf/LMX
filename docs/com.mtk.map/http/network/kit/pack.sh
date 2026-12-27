@@ -2,6 +2,7 @@
 # Stage the four independently built components. Also used to repack a
 # tested build. The input directory is never used as a runtime profile.
 set -eu
+. "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
 [ "$#" = 2 ] || exit 2
 here=$(cd "$(dirname "$0")" && pwd -P)
 root=$(cd "$here/../../../../.." && pwd -P)
@@ -34,7 +35,11 @@ if [ -n "${LMX_KIT_VERSION:-}" ]; then
     echo "Ready: $out/mix$suffix"
     exit 0
 fi
-if [ -d "$src/window" ]; then
+if [ "${LMX_NO_GRAPHICS:-0}" != 1 ] && [ -d "$src/window" ]; then
+    if [ "${LMX_NO_AUDIO:-0}" = 1 ] && ! window_without_audio "$src/window"; then
+        echo 'Rebuild the window with noaudio before repacking it.' >&2
+        exit 2
+    fi
     application "$src/window" lmx_commander window
     sh "$here/runtime.sh" "$src/window" "$tmp/window"
 fi

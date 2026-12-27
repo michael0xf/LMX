@@ -56,7 +56,7 @@ for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
 suffix=
 [ "$target" != win ] || suffix=.exe
 mz=$LMX_LIBRARIES/miniz
-"$cc" $vf -std=c99 -I"$out" -I"$out/https" -I"$PWD/docs/core_catalog/examples" -DMINIZ_NO_DEFLATE_APIS \
+"$cc" $vf -std=c99 -I"$out" -I"$out/https" -I"$mz" -DMINIZ_NO_DEFLATE_APIS \
     -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$out/product/lmx.c" $LMX_CSOURCES "$mz/miniz.c" "$mz/miniz_tinfl.c" "$mz/miniz_zip.c" \
     -o "$out/product/lmx$suffix" $(cat "$out/https/libs") $LIBS

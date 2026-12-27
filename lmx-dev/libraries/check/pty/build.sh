@@ -27,7 +27,7 @@ printf '%s\n' "$program" > "$out/program.lm2"
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
 set --
 if [ -n "$zip" ]; then
-    set -- -Idocs/core_catalog/examples -I"$zip" "$zip"/miniz*.c
+    set -- -I"$zip" "$zip"/miniz*.c
 fi
 if [ -f "$out/src/modules/transcript.lm2" ] || [ -f "$out/src/modules/mcp_probe.lm2" ] || [ -f "$out/src/modules/mix_session.lm2" ]; then
     set -- "$@" lmx-dev/libraries/process/process.c

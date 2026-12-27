@@ -28,7 +28,7 @@ function(_lmx_mongo_static)
     endforeach()
     set(BUILD_TESTING OFF)
     if(LMX_DB_OPENSSL)
-        find_package(OpenSSL 3 REQUIRED COMPONENTS SSL Crypto)
+        include("${_lmx_db_bundle}/cmake/BundledOpenSSL.cmake")
         set(ENABLE_SSL OPENSSL CACHE STRING "Server clients with TLS and SCRAM" FORCE)
     else()
         set(ENABLE_SSL OFF CACHE STRING "Offline collection" FORCE)
@@ -51,20 +51,48 @@ function(_lmx_mongo_static)
     endif()
     set(_view "${CMAKE_CURRENT_BINARY_DIR}/mongo-c-driver-source")
     file(MAKE_DIRECTORY "${_view}")
-    file(COPY "${LMX_VENDOR_DIR}/mongo_c_driver/" DESTINATION "${_view}")
+    # Copy the two adapted translation units only if their final text changes.
+    # Both include the TLS backend, so rewriting them forces a needless relink.
+    set(_upstream "${LMX_VENDOR_DIR}/mongo_c_driver")
+    file(COPY "${_upstream}/" DESTINATION "${_view}"
+        PATTERN "mongoc-client.c" EXCLUDE PATTERN "mongoc-socket.c" EXCLUDE)
     # Native Windows filesystems usually hide SDK-header case differences;
     # MinGW cross builds on a case-sensitive host require the canonical names.
     foreach(_unit mongoc-client.c mongoc-socket.c)
         set(_unit_path "${_view}/src/libmongoc/src/mongoc/${_unit}")
-        file(READ "${_unit_path}" _unit_source)
+        file(READ "${_upstream}/src/libmongoc/src/mongoc/${_unit}" _unit_source)
         string(REPLACE "<WinDNS.h>" "<windns.h>" _unit_source "${_unit_source}")
         string(REPLACE "<Windows.h>" "<windows.h>" _unit_source "${_unit_source}")
         string(REPLACE "<Mstcpip.h>" "<mstcpip.h>" _unit_source "${_unit_source}")
-        file(WRITE "${_unit_path}" "${_unit_source}")
+        if(_unit STREQUAL "mongoc-client.c")
+            set(_client "${_unit_path}")
+            set(_body "${_unit_source}")
+        else()
+            file(CONFIGURE OUTPUT "${_unit_path}" CONTENT "@_unit_source@" @ONLY)
+        endif()
     endforeach()
-    # Upstream only searches zstd via pkg-config. Prefer the live collection
-    # target so that neither a system zstd nor a second bundled copy is linked.
     file(READ "${_view}/src/libmongoc/CMakeLists.txt" _cmake)
+    if(LMX_DB_OPENSSL)
+        # The driver performs its own package discovery, including a second
+        # search when ENABLE_SSL explicitly selects OpenSSL. Bind both paths
+        # and the ASN.1 compile/link check to our installed static targets.
+        foreach(needle "find_package(OpenSSL)" "find_package(OpenSSL REQUIRED)"
+                       "OpenSSL::SSL OpenSSL::Crypto")
+            string(FIND "${_cmake}" "${needle}" pos)
+            if(pos EQUAL -1)
+                message(FATAL_ERROR "Review MongoDB TLS integration: missing ${needle}")
+            endif()
+        endforeach()
+        string(REPLACE "find_package(OpenSSL)" "" _cmake "${_cmake}")
+        string(REPLACE "if(OpenSSL_FOUND)" "if(TARGET LMX::DBSSL)" _cmake "${_cmake}")
+        string(REPLACE "find_package(OpenSSL REQUIRED)" "" _cmake "${_cmake}")
+        string(REPLACE "OpenSSL::SSL OpenSSL::Crypto" "LMX::DBSSL LMX::DBCrypto" _cmake "${_cmake}")
+        string(REPLACE "set_property(DIRECTORY PROPERTY _mongoc-tls-package OpenSSL)" "" _cmake "${_cmake}")
+        # A build directory may still cache the result from the former SDK.
+        string(REGEX REPLACE "([^_])HAVE_ASN1_STRING_GET0_DATA" "\\1LMX_DB_HAVE_ASN1_STRING_GET0_DATA"
+            _cmake "${_cmake}")
+    endif()
+    # Use the collection target for the optional MongoDB wire codec.
     set(_needle [=[   find_package(PkgConfig)
    pkg_check_modules (ZSTD libzstd)]=])
     string(FIND "${_cmake}" "${_needle}" _found)
@@ -111,8 +139,6 @@ endforeach()
 add_library(mongo::detail::c_resolve INTERFACE IMPORTED)
 target_link_libraries(mongo::detail::c_resolve INTERFACE LMX::cares)
 ]=])
-        set(_client "${_view}/src/libmongoc/src/mongoc/mongoc-client.c")
-        file(READ "${_client}" _body)
         set(_backend "#elif defined(MONGOC_HAVE_DNSAPI)")
         foreach(marker IN ITEMS "${_backend} //" "${_backend}\n")
             string(FIND "${_body}" "${marker}" pos)
@@ -124,8 +150,8 @@ target_link_libraries(mongo::detail::c_resolve INTERFACE LMX::cares)
         string(REPLACE "${_backend}\n"
             "#elif defined(LMX_DB_CARES)\n   BSON_UNUSED(initial_buffer_size);\n   return lmx_cares_lookup(hostname, rr_type, rr_data, prefer_tcp, error);\n${_backend}\n"
             _body "${_body}")
-        file(WRITE "${_client}" "${_body}")
     endif()
+    file(CONFIGURE OUTPUT "${_client}" CONTENT "@_body@" @ONLY)
     file(WRITE "${_view}/build/cmake/ResSearch.cmake" "${_resolver_cmake}")
     add_subdirectory("${_view}" "${CMAKE_CURRENT_BINARY_DIR}/mongo-c-driver-build")
     if(UNIX AND LMX_DB_CARES)

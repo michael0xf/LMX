@@ -2,7 +2,7 @@
 
 [Русский](README_RU.md) · Edition of **30 November 2026**
 
-The [source registry](SOURCES.json) has **184 entries** including [MySQL Trilogy](#mysql-trilogy) and two selectable components shared with mongo-c-driver. [Portable source packages](portable/README.ru.md) · [Build languages](BUILD_LANGUAGES.ru.md) · [Licenses and nested components](LICENSES.ru.md) (in Russian).
+The [source registry](SOURCES.json) has **185 entries** including [MySQL Trilogy](#mysql-trilogy) and two selectable components shared with mongo-c-driver. [Portable source packages](portable/README.ru.md) · [Build languages](BUILD_LANGUAGES.ru.md) · [Licenses and nested components](LICENSES.ru.md) (in Russian).
 
 ## Update: complete collection and LMX catalogue
 
@@ -106,9 +106,10 @@ Exact profiles and metadata are local to the extension directories.
 - **CMake 3.26+**, a C99 compiler, linker/archiver, and system C headers. GCC and Clang have been checked. The root project uses only `LANGUAGES C`, `C_STANDARD=99`, `C_STANDARD_REQUIRED=ON`, and `C_EXTENSIONS=OFF`; strict mode adds `-pedantic-errors` for GCC/Clang.
 - **Python 3.8+** for adapters; **POSIX/MSYS2 `sh` and GNU Make** for libsodium and source builds of libpq. Use a single-config generator: **Ninja** or **Unix Makefiles**. These two adapters do not support multi-config generators.
 - **Building libpq from source** requires Bison, Flex, Perl, GNU m4, and `nm`; the Windows source branch also needs `windres`. A compatible prebuilt Windows x64/MSVCRT DLL is selected before PostgreSQL-specific host tools are searched for. The generated `configure` is retained; Autoconf/Automake do not need to be rerun.
+- Use `-DLMX_NO_GRAPHICS=ON` to omit SDL, native rendering and dialogs. Use `-DLMX_NO_AUDIO=ON` independently to disable audio devices. Image and audio file codecs remain available. For Commander use `nographics` and `noaudio` before the positional arguments.
 - With `LMX_HEADLESS=OFF` (the default), graphics needs the SDK for the selected backend: OpenGL, OpenGL ES 3, or Vulkan. `LMX_HEADLESS=ON` excludes the native graphics backends and their SDK lookup. The validated Linux configuration uses the system `OpenGL::OpenGL`; Android GLES3 uses NDK `GLESv3` and `log`.
 
-No dependencies are downloaded during configuration or building. Compilers, SDKs, and the listed tools must be installed beforehand. The selected library implementations do not require C++/Fortran compilers, or a separately installed mbedTLS. Trilogy requires OpenSSL 3. X11/GLX, GTK, and AppIndicator are not part of the required build dependency chain.
+No dependencies are downloaded during configuration or building. Compilers, SDKs, and the listed tools must be installed beforehand. The selected library implementations do not require C++/Fortran compilers, or a separately installed mbedTLS. Trilogy uses the bundled OpenSSL 3.5.10 profile. X11/GLX, GTK, and AppIndicator are not part of the required build dependency chain.
 
 Windows support is based on **MinGW-w64/MSYS2 with pthreads**; native MSVC is neither validated nor claimed. Retaining an OS-specific source branch does not mean the whole collection has been built and run on that OS.
 
@@ -228,7 +229,7 @@ The two DLLs total **726 381 bytes**. Application code and additional dependenci
 
 <a id="mysql-trilogy"></a>
 
-**MySQL.** In the complete build `LMX_WITH_MYSQL=AUTO` adds the static [Trilogy](vendor/trilogy/UPSTREAM.md) client to `LMX::all` on desktop POSIX targets with OpenSSL 3 (SSL and Crypto). Select `-DLMX_WITH_MYSQL=ON` to require the client, or `OFF` to omit it. Building the client separately requires OpenSSL 3. Use `-DOPENSSL_USE_STATIC_LIBS=ON` in a fresh build directory to link it statically.
+**MySQL.** In the complete build `LMX_WITH_MYSQL=AUTO` adds the static [Trilogy](vendor/trilogy/UPSTREAM.md) client to `LMX::all` on native x86-64, AArch64 and RV64 Linux and on macOS. Select `-DLMX_WITH_MYSQL=ON` to require the client, or `OFF` to omit it. Both builds use [bundled static OpenSSL](vendor/openssl/README.md). Neither Perl nor an installed OpenSSL SDK is required. Select `-DLMX_DB_OPENSSL=ON` to use the same libraries with libpq and MongoDB on Linux or macOS.
 
 Link either `LMX::mysql` or `LMX::trilogy`. For C99 include `<stdlib.h>` and `<string.h>` before `<trilogy.h>`. The [offline check](extensions/mysql/tests/offline.c) sends `COM_QUERY` and reads a column, a value, an empty string and SQL NULL through an in-memory transport. It requires no server or account.
 

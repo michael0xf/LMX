@@ -90,6 +90,13 @@ CommanderCheck:
             if: MixaPlaylist\position\step(5000 8000 1) != 6000
                 return: 45
             c.puts("Playlist boundaries, repeat, alternate selection and seek 6/6 OK")
+            noAudio :@char c.getenv("LMX_NO_AUDIO")
+            if: noAudio != 0 && c.strcmp(noAudio "1") = 0
+                if: CommanderTools\backend\audio() != 0 || CommanderTools\player\step(tracks 1 0) != -1 || CommanderTools\rows\current(tracks) != -1
+                    return: 46
+                CommanderTools\rows\close(tracks)
+                c.puts("Audio disabled, track list available and playback refused OK")
+                return: 0
             if: CommanderTools\player\step(tracks 1 0) != 0
                 return: 20
             if: CommanderTools\rows\current(tracks) != 0 || CommanderTools\rows\duration(tracks) != 6

@@ -1,13 +1,15 @@
 #!/bin/sh
 # From a macOS terminal, give a native Tool and a fresh output folder.
 set -eu
-[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'Usage: sh kit/check_macos.sh TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
+. "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
+[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'Usage: sh kit/check_macos.sh [--no-graphics] [--no-audio] TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
+if [ "${LMX_NO_GRAPHICS:-0}" = 1 ]; then set -- "$1" "$2"; fi
 [ "$(uname -s)" = Darwin ] || { echo 'Run this check on macOS.' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 network=$(cd "$here/.." && pwd -P)
 python=${PYTHON:-python3}
 export TARGET=mac CC=${CC:-clang}
-sh "$here/build.sh" "$@"
+sh "$here/build.sh" -- "$@"
 kit=$(cd "$2" && pwd -P)
 tree="$kit/tree/lmx"
 tool=$(realpath "$1")

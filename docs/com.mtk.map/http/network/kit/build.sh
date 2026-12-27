@@ -1,7 +1,9 @@
 #!/bin/sh
 # TOOL, new folder, optional directory of *target* SDL3 runtime files.
 set -eu
-[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'usage: sh kit/build.sh TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
+. "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
+[ "$#" = 2 ] || [ "$#" = 3 ] || { echo 'usage: sh kit/build.sh [--no-graphics] [--no-audio] TOOL OUT [SDL_RUNTIME]' >&2; exit 2; }
+if [ "${LMX_NO_GRAPHICS:-0}" = 1 ]; then set -- "$1" "$2"; fi
 here=$(cd "$(dirname "$0")" && pwd -P)
 network=$(cd "$here/.." && pwd -P)
 cmd=$network/../../lmx_commander/native
@@ -34,11 +36,11 @@ fi
 sh "$cmd/build.sh" "$tool" "$work/terminal"
 if [ "$#" = 3 ]; then
     mkdir "$work/window"
-    sh "$here/runtime.sh" "$3" "$work/window"
+    sh "$here/runtime.sh" -- "$3" "$work/window"
     NC_SDL=1 sh "$cmd/build.sh" "$tool" "$work/window"
 fi
 if [ -n "${LMX_KIT_VERSION:-}" ]; then
     [ "$#" = 2 ] || { echo 'Release kits use the terminal edition.' >&2; exit 2; }
     sh "$here/selfcheck/build.sh" "$tool" "$work/check"
 fi
-sh "$here/pack.sh" "$2" "$work"
+sh "$here/pack.sh" -- "$2" "$work"

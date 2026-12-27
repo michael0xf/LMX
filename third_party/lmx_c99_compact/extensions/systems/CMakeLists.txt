@@ -94,14 +94,10 @@ lmx_system_library(monocypher "${_sys_vendor}/monocypher/src/monocypher.c"
 target_include_directories(lmx_sys_monocypher PUBLIC "${_sys_vendor}/monocypher/src"
     "${_sys_vendor}/monocypher/src/optional")
 
-file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/miniz-generated")
-file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/miniz-generated/miniz_export.h"
-    "#ifndef LMX_MINIZ_EXPORT_H\n#define LMX_MINIZ_EXPORT_H\n#define MINIZ_EXPORT\n#endif\n")
 lmx_system_library(miniz "${_sys_vendor}/miniz/miniz.c"
     "${_sys_vendor}/miniz/miniz_tdef.c" "${_sys_vendor}/miniz/miniz_tinfl.c"
     "${_sys_vendor}/miniz/miniz_zip.c")
-target_include_directories(lmx_sys_miniz PUBLIC "${_sys_vendor}/miniz"
-    "${CMAKE_CURRENT_BINARY_DIR}/miniz-generated")
+target_include_directories(lmx_sys_miniz PUBLIC "${_sys_vendor}/miniz")
 # This is a public header contract, not merely an internal compiler option.
 target_compile_definitions(lmx_sys_miniz PUBLIC MINIZ_NO_ZLIB_COMPATIBLE_NAMES=1
     PRIVATE _POSIX_C_SOURCE=200809L _LARGEFILE64_SOURCE=1)

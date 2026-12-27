@@ -94,7 +94,7 @@ Mbed TLS и zlib. Нужен набор доверенных корневых с
 
 Для Commander с клиентами MySQL, PostgreSQL и MongoDB упаковщик добавляет
 `licenses/DB-NOTICES.txt`. Состав комплекта он определяет по готовым программам.
-Условия OpenSSL 3 берутся из пакета SDK. Для встроенной Zstandard используется текст из исходников LMX.
+Условия OpenSSL 3 берутся из [исходников в LMX](../../../../../third_party/lmx_c99_compact/vendor/openssl/LICENSE.txt). Для переупаковки старого комплекта с Zstandard используется текст из дерева LMX.
 Для другого комплекта библиотек укажите абсолютные пути к его текстам
 в `LMX_OPENSSL_NOTICE` и, если включена zstd, в `LMX_ZSTD_NOTICE`.
 [Проверка упаковки](check_licenses.sh) обходится без компилятора и серверов БД.

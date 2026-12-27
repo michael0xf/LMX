@@ -77,15 +77,17 @@ string(REPLACE [==[			spritebatch_map_term(&atlas->sprites_to_textures);
 			spritebatch_map_term(&atlas->sprites_to_textures);
 			spritebatch_internal_atlas_t* next]==] text "${text}")
 file(WRITE "${_gen}/cute_spritebatch.h" "${text}")
-lmx_bundles_input("cute_headers/cute_sound.h" "43d173bbe8c0190366e8854963c5d72a058957dcc53f6b53aafaf50e12fbcda1" text)
-string(REPLACE "!defined(CUTE_SOUND_SCALAR_MODE) && defined(__ARM_NEON) || defined(__ARM_NEON__)" "!defined(CUTE_SOUND_SCALAR_MODE) && (defined(__ARM_NEON) || defined(__ARM_NEON__))" text "${text}")
-string(REPLACE "!defined(CUTE_SOUND_SCALAR_MODE) && defined(__SSE__) || defined(__SSE2__) || defined(__SSE3__) || defined(__SSE4_1__) || defined(__SSE4_2__)" "!defined(CUTE_SOUND_SCALAR_MODE) && (defined(__SSE__) || defined(__SSE2__) || defined(__SSE3__) || defined(__SSE4_1__) || defined(__SSE4_2__))" text "${text}")
-string(REPLACE [==[typedef struct cs_audio_source_t
+if(LMX_BUNDLES_WITH_SOUND)
+  lmx_bundles_input("cute_headers/cute_sound.h" "43d173bbe8c0190366e8854963c5d72a058957dcc53f6b53aafaf50e12fbcda1" text)
+  string(REPLACE "!defined(CUTE_SOUND_SCALAR_MODE) && defined(__ARM_NEON) || defined(__ARM_NEON__)" "!defined(CUTE_SOUND_SCALAR_MODE) && (defined(__ARM_NEON) || defined(__ARM_NEON__))" text "${text}")
+  string(REPLACE "!defined(CUTE_SOUND_SCALAR_MODE) && defined(__SSE__) || defined(__SSE2__) || defined(__SSE3__) || defined(__SSE4_1__) || defined(__SSE4_2__)" "!defined(CUTE_SOUND_SCALAR_MODE) && (defined(__SSE__) || defined(__SSE2__) || defined(__SSE3__) || defined(__SSE4_1__) || defined(__SSE4_2__))" text "${text}")
+  string(REPLACE [==[typedef struct cs_audio_source_t
 {]==] [==[struct cs_audio_source_t
 {]==] text "${text}")
-string(REPLACE [==[} cs_audio_source_t;]==] [==[};]==] text "${text}")
-string(REPLACE [==[; /* = NULL */;]==] [==[; /* = NULL */]==] text "${text}")
-file(WRITE "${_gen}/cute_sound.h" "${text}")
+  string(REPLACE [==[} cs_audio_source_t;]==] [==[};]==] text "${text}")
+  string(REPLACE [==[; /* = NULL */;]==] [==[; /* = NULL */]==] text "${text}")
+  file(WRITE "${_gen}/cute_sound.h" "${text}")
+endif()
 lmx_bundles_input("ea_libc/src/stdlib/calloc.c" "fe6707641def9efae0640fc1be71c16a8a93185f0eec9dc9a2d412e23da34dd9" text)
 string(REPLACE "(1UL << (sizeof(size_t) * 4))" "((size_t)1 << (sizeof(size_t) * 4))" text "${text}")
 file(WRITE "${_gen}/ea_calloc_input.c" "${text}")

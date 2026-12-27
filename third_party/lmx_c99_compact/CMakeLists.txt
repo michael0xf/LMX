@@ -11,9 +11,15 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
 
 option(LMX_STRICT_C99 "Reject non-C99 constructs with GCC/Clang diagnostics" ON)
+include(cmake/DeviceOptions.cmake)
 option(LMX_HEADLESS "Exclude native graphics SDK backends; retain CPU codecs and non-video services" OFF)
-if(LMX_HEADLESS)
+if(LMX_NO_GRAPHICS)
+    message(STATUS "LMX_NO_GRAPHICS: omitting SDL3, cute_sound, native Sokol and dialogs")
+elseif(LMX_HEADLESS)
     message(STATUS "LMX_HEADLESS: real Sokol renderers and native SDL video/render/GPU backends are excluded")
+endif()
+if(LMX_NO_AUDIO)
+    message(STATUS "LMX_NO_AUDIO: omitting audio device backends and cute_sound")
 endif()
 option(LMX_BUILD_CATALOG_CHECKS "Run the compact catalog's combined-link C99 checks" OFF)
 option(LMX_BUILD_ARCHIVE_EXAMPLES "Build practical collection and recovery examples" OFF)
@@ -60,6 +66,7 @@ set(LMX_WITH_ARCHIVES ON) # Build additional archive and binary serialization li
 set(LMX_WITH_XLSXIO ON) # Build XLSX read/write with the bundled Expat and MiniZip
 set(LMX_WITH_DATABASES ON) # Build hiredis and the documented no-TLS MongoDB client profile
 set(LMX_WITH_POSTGRESQL ON) # Build libpq: static POSIX or bundled Windows DLL
+option(LMX_DB_OPENSSL "Use the bundled OpenSSL for libpq and MongoDB" OFF)
 set(LMX_WITH_MYSQL AUTO CACHE STRING "Trilogy MySQL client: AUTO, ON (required), or OFF")
 set_property(CACHE LMX_WITH_MYSQL PROPERTY STRINGS AUTO ON OFF)
 set(LMX_WITH_EXTRAS ON) # Build supplemental dialogs, path, math, QR and small regex libraries

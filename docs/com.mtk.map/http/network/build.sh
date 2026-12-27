@@ -1,6 +1,7 @@
 #!/bin/sh
-# From the repository root, sh build.sh TOOL NEW_DIRECTORY [tree|test-disk]
+# From the repository root, sh build.sh [--no-graphics] [--no-audio] TOOL NEW_DIRECTORY [tree|test-disk]
 set -eu
+. "$(dirname "$0")/../../lmx_commander/native/build_options.sh"
 # macOS 11 and 12 lack the standalone realpath utility.
 if ! command -v realpath >/dev/null; then
     realpath() {

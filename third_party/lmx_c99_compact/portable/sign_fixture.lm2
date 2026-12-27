@@ -1,0 +1,35 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<sodium.h>"
+
+# Sign only this run's installer fixture. Only the public key and signature
+# leave the process, as a single line of hex without a platform newline.
+SignFixture:
+    start:
+        return: int
+        run:
+            if: c.sodium_init() < 0
+                return: 1
+            source :@c.FILE c.fopen("body" "rb")
+            if: source = 0
+                return: 1
+            body :@byte (cast: (@byte) c.malloc(1048577U))
+            if: body = 0
+                c.fclose(source)
+                return: 1
+            count :size_t c.fread(body 1U 1048577U source)
+            ok :int c.ferror(source) = 0 && count > 0 && count <= 1048576U
+            c.fclose(source)
+            proof :[96]byte
+            secret :[64]byte
+            if: ok
+                ok := c.crypto_sign_ed25519_keypair(@proof[0] @secret[0]) = 0
+            if: ok
+                ok := c.crypto_sign_ed25519_detached(@proof[32] 0 body count @secret[0]) = 0
+            c.sodium_memzero(@secret[0] 64U)
+            c.free(body)
+            if: !ok
+                return: 1
+            hex :[193]char
+            c.sodium_bin2hex(@hex[0] 193U @proof[0] 96U)
+            return: c.printf("%s" @hex[0]) != 192

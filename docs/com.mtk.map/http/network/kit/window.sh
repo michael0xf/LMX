@@ -1,8 +1,10 @@
 #!/bin/sh
 # Native build. Only install a complete GUI with a desktop video driver.
 set -eu
+. "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
+require_graphics
 fail() { echo "$*" >&2; exit 2; }
-usage() { fail 'usage: sh window.sh --runtime OUT | KIT GUI_DIR | KIT --build TOOL'; }
+usage() { fail 'usage: sh window.sh --runtime OUT | KIT GUI_DIR | [--no-audio] KIT --build TOOL'; }
 [ "$#" -eq 2 ] || [ "$#" -eq 3 ] || usage
 here=$(cd "$(dirname "$0")" && pwd -P)
 root=$(cd "$here/../../../../.." && pwd -P)
@@ -28,6 +30,9 @@ else
         mode=build
     else
         [ "$#" -eq 2 ] || usage
+        if [ "${LMX_NO_AUDIO:-0}" = 1 ] && ! window_without_audio "$2"; then
+            fail 'Use noaudio KIT --build TOOL to rebuild a window without playback.'
+        fi
         mode=copy
     fi
     kit=$(cd "$1" && pwd -P)
@@ -53,12 +58,12 @@ else
     sh "$gui/$font.sh" "$runtime"
     sh "$gui/build_image.sh" "$runtime"
 fi
-sh "$here/runtime.sh" "$runtime" "$stage/window"
+sh "$here/runtime.sh" -- "$runtime" "$stage/window"
 case $mode in
     copy)
         cp "$2/$exe" "$2/lmx_commander.lmx" "$stage/window/" ;;
     build)
-        NC_SDL=1 sh "$native/build.sh" "$3" "$stage/window" ;;
+        NC_SDL=1 sh "$native/build.sh" -- "$3" "$stage/window" ;;
 esac
 # A copy-only installation can be made without the LMX compiler.
 checker=${TOOL:-}
@@ -66,7 +71,7 @@ if [ "$mode" = build ]; then checker=$3; fi
 set -- "$stage/window"
 if [ "$mode" = runtime ]; then set -- "$@" --runtime; fi
 if [ "$TARGET" = linux ] && [ -n "$checker" ]; then
-    sh "$here/check_window.sh" "$checker" "$@"
+    sh "$here/check_window.sh" -- "$checker" "$@"
 else
     "${PYTHON:-python3}" -B "$here/check_window.py" "$@"
 fi
@@ -74,7 +79,8 @@ if [ "$mode" != runtime ]; then
     # Generate the same notices as a kit built with its window from the
     # outset. Keep the terminal's notices in place when adding the window.
     sh "$here/licenses.sh" "$stage" "$TARGET"
-    set -- SDL3.txt HIDAPI.txt yuv2rgb.txt stb.txt libwebp.txt libwebp-PATENTS.txt miniaudio.txt NOTICES.txt
+    set -- SDL3.txt HIDAPI.txt yuv2rgb.txt stb.txt libwebp.txt libwebp-PATENTS.txt NOTICES.txt
+    if [ -f "$stage/licenses/miniaudio.txt" ]; then set -- "$@" miniaudio.txt; fi
     if [ -f "$stage/licenses/DB-NOTICES.txt" ]; then set -- "$@" DB-NOTICES.txt; fi
     for name do
         label=$name

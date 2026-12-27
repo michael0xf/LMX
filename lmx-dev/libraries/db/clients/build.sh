@@ -14,6 +14,7 @@ if command -v flock >/dev/null; then
 fi
 unset CFLAGS CPPFLAGS LDFLAGS LIBS
 export CC=${LMX_DB_CC:-cc}
+export LMX_DB_JOBS=${LMX_DB_JOBS:-2}
 set --
 if [ ! -f "$out/CMakeCache.txt" ] && command -v ninja >/dev/null; then set -- -G Ninja; fi
 # Reset an earlier override when reusing this build directory.
@@ -23,5 +24,5 @@ else
     set -- "$@" -ULMX_DB_CARES
 fi
 cmake -S "$here" -B "$out" "$@" -DCMAKE_BUILD_TYPE=Release >&2
-cmake --build "$out" --target lmx_server_clients --parallel "${LMX_DB_JOBS:-2}" >&2
+cmake --build "$out" --target lmx_server_clients --parallel "$LMX_DB_JOBS" >&2
 cat "$out/libs"

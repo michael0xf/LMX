@@ -1,6 +1,8 @@
 #!/bin/sh
 # Inspect this exact Linux runtime, not an SDL installation from the host.
 set -eu
+. "$(dirname "$0")/../../../lmx_commander/native/build_options.sh"
+require_graphics
 [ "$#" -ge 2 ] || { echo 'Usage: sh check_window.sh TOOL FOLDER [--runtime] [--open]' >&2; exit 2; }
 tool=$(realpath "$1")
 folder=$(cd "$2" && pwd -P)

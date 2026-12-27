@@ -1,6 +1,6 @@
 #ifndef LMX_COMMANDER_PORT_APPS_H
 #define LMX_COMMANDER_PORT_APPS_H
-#if defined(NC_GUI) || defined(LMX_TEST_AUDIO)
+#if defined(NC_AUDIO) || defined(LMX_TEST_AUDIO)
 
 /* Reopen only the descriptor pinned and checked in L2. */
 #if defined(__APPLE__)

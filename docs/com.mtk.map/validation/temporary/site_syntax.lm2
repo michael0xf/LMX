@@ -1,0 +1,77 @@
+include: "<glob.h>"
+
+SiteSyntax:
+    # The L2 engine paints every UTF-8 byte. Compare only initial bytes
+    # to the code-point roles returned by the site's own highlighter.
+    source:
+        args :@c.cJSON
+        label :@char
+        text :@char
+        return: int
+        compare:
+            if: c.strncmp(text "\357\273\277" 3U) = 0
+                text := text + 3U
+            size :size_t c.strlen(text)
+            if: size = 0U
+                return: 0
+            path :@char c.getenv("CHECK_WIRE")
+            cmd :[8200]char
+            if: size > 1048576U || c.snprintf(@cmd[0] 8200U "29 %s" path) > 8195 || check.file\write(path text size) = 0 || check.send\line(0 @cmd[0]) = 0
+                return: -1
+            status :@char check.read\line(0 15000U)
+            if: status = 0 || c.strcmp(status "0 0 0") != 0
+                c.fprintf(c.stderr "%s: Reader rejected the source\n" label)
+                return: -1
+            ink :@char HostInput.file\read(path)
+            site :@char check.command\run(args text 15000U 0)
+            if: site = 0 || c.strlen(ink) != size
+                return: -1
+            int: line := 1, column := 1, count := 0
+            i :size_t 0U
+            while: i < size
+                if: (text[i] & 192) != 128
+                    if: site[count] = 0 || site[count] != ink[i]
+                        c.fprintf(c.stderr "%s:%d:%d LMX role '%c', site '%c'\n" label line column ink[i] site[count])
+                        return: -1
+                    count += 1
+                    column += 1
+                    if: text[i] = 10
+                        line += 1
+                        column := 1
+                i += 1U
+            if: site[count] != 0
+                return: -1
+            c.free(ink)
+            c.free(site)
+            return: count
+    start:
+        return: int
+        run:
+            args :@c.cJSON c.cJSON_CreateArray()
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(c.getenv("CHECK_NODE")))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(c.getenv("CHECK_SITE")))
+            files :c.glob_t sys.c\zero(c.glob_t)
+            if: c.glob("docs/com.mtk.map/http/address.lm2" 0 0 @files) != 0 || c.glob("docs/com.mtk.map/lmx_commander/*.lm[23x]" c.GLOB_APPEND 0 @files) != 0
+                return: 1
+            env :@c.cJSON c.cJSON_CreateObject()
+            if: check.program\start(0 c.getenv("CHECK_ENGINE") env) = 0
+                return: 1
+            total :int 0
+            i :size_t 0U
+            while: i < files\gl_pathc
+                input :@char HostInput.file\read(files\gl_pathv[i])
+                count :int source\compare(args files\gl_pathv[i] input)
+                c.free(input)
+                if: count < 0
+                    break
+                total += count
+                i += 1U
+            good :int i = files\gl_pathc && source\compare(args "unicode" "Demo:\r\n    ёж :int 5 # 😀\r\n    ёж **= 2\r\n") >= 0 && check.child\finish(0)
+            check.children\stop()
+            c.globfree(@files)
+            c.cJSON_Delete(args)
+            c.cJSON_Delete(env)
+            if: good = 0
+                return: 1
+            c.printf("LMX and site agree on %zu files, %d characters + Unicode/CRLF sample\n" i total)
+            return: 0

@@ -1,0 +1,47 @@
+night	mode	case	daily	status	elapsed_s	duration_s	case_folders	pass_cases	last_case	note
+night-2026-12-27-015407	memory	@self	true	BUSY	667.53	667.53	0			no case folder; no case result file
+night-2026-12-27-020915	memory	@self	true	BUSY	696.41	696.41	0			no case folder; no case result file
+night-2026-12-27-022452	memory	@self	true	BUSY	440.6	440.6	0			no case folder; no case result file
+night-2026-12-27-023613	memory	@self	true	BUSY	1261.76	1261.76	0			no case folder; no case result file
+night-2026-12-27-030116	memory	@self	true	BUSY	338.93	338.93	0			no case folder; no case result file
+night-2026-12-27-031055	memory	@self	true	TIME	1500.01	1500.01	0		@self	no case folder; no case result file
+night-2026-12-27-031055	thread	two_threads	true	BUSY	2102.93	602.92	0			no case folder; no case result file
+night-2026-12-27-034959	memory	@self	true	PASS	1014.1	1014.1	0			no case folder; case result file: PASS
+night-2026-12-27-034959	memory	interpreter_check	true	EXIT	1380.59	366.49	0			no case folder; case result file: EXIT
+night-2026-12-27-034959	memory	base	false	END	1500.02	119.43	0		base	no case folder; no case result file
+night-2026-12-27-034959	thread	two_threads	true	PASS	2420.91	920.89	0			no case folder; case result file: PASS
+night-2026-12-27-034959	thread	post_made_inside	true	TIME	2520.02	99.11	0		post_made_inside	no case folder; no case result file
+night-2026-12-27-034959	layouts	typed_head_letters	true	TIME	3000.01	479.99	0		typed_head_letters	no case folder; no case result file
+night-2026-12-27-034959	address	@self	true	BUSY	3440.15	440.14	0			no case folder; no case result file
+night-2026-12-27-045120	memory	@self	true	BUSY	1121.2	1121.2	0			no case folder; no case result file
+night-2026-12-27-051402	memory	@self	true	BUSY	138.88	138.88	0			no case folder; no case result file
+night-2026-12-27-052021	memory	@self	true	PASS	1148.83	1148.83	0			no case folder; case result file: PASS
+night-2026-12-27-052021	memory	base	false	END	1500.0	351.17	0		base	no case folder; no case result file
+night-2026-12-27-052021	thread	two_threads	true	BUSY	2059.27	559.27	0			no case folder; no case result file
+night-2026-12-27-055841	memory	@self	true	PASS	764.43	764.43	0			no case folder; case result file: PASS
+night-2026-12-27-055841	memory	base	false	PASS	1299.54	535.11	0			no case folder; case result file: PASS
+night-2026-12-27-055841	memory	physical	false	PASS	1482.97	183.43	0			no case folder; case result file: PASS
+night-2026-12-27-055841	memory	names	false	END	1500.0	17.03	0		names	no case folder; no case result file
+night-2026-12-27-055841	thread	two_threads	true	PASS	1660.21	160.21	0			no case folder; case result file: PASS
+night-2026-12-27-055841	thread	post_made_inside	true	PASS	1876.2	215.99	0			no case folder; case result file: PASS
+night-2026-12-27-055841	thread	parser_service	true	PASS	2059.55	183.35	0			no case folder; case result file: PASS
+night-2026-12-27-055841	thread	executor_mail	true	PASS	2153.95	94.4	0			no case folder; case result file: PASS
+night-2026-12-27-055841	thread	turn_lent	true	PASS	2376.01	222.06	0			no case folder; case result file: PASS
+night-2026-12-27-055841	thread	exchange_loop	true	TIME	2520.0	143.99	0		exchange_loop	no case folder; no case result file
+night-2026-12-27-055841	layouts	typed_head_letters	true	PASS	2999.6	479.6	2	2		no case result file; case folders: five: 1 of 1 PASS; six: 1 of 1 PASS
+night-2026-12-27-055841	layouts	base	false	END	2999.61	0.01	0		base	no case folder; no case result file
+night-2026-12-27-055841	address	@self	true	PASS	3330.83	331.22	0			no case folder; case result file: PASS
+night-2026-12-27-055841	address	physical	true	TIME	3540.01	209.18	0		physical	no case folder; no case result file
+night-2026-12-27-065741	memory	@self	true	BUSY	10.96	10.96	0			no case folder; no case result file
+night-2026-12-27-070153	memory	@self	true	PASS	492.93	492.93	0			no case folder; case result file: PASS
+night-2026-12-27-070153	memory	names	false	PASS	870.28	377.35	0			no case folder; case result file: PASS
+night-2026-12-27-070153	memory	conversions	false	PASS	1011.28	141.0	0			no case folder; case result file: PASS
+night-2026-12-27-070153	memory	lexer	false	END	1450.04	438.76	0		lexer	no case folder; no case result file
+night-2026-12-27-070153	thread	two_threads	true	PASS	1946.27	496.23	0			no case folder; case result file: PASS
+night-2026-12-27-070153	thread	post_made_inside	true	PASS	2172.97	226.7	0			no case folder; case result file: PASS
+night-2026-12-27-070153	thread	parser_service	true	TIME	2436.03	263.06	0		parser_service	no case folder; no case result file
+night-2026-12-27-070153	layouts	typed_head_letters	true	BUSY	2793.45	357.42	1			no case result file; case folders: five: 0 of 0 PASS
+night-2026-12-27-075227	memory	@self	true	TIME	175.01	175.01	0		@self	no case folder; no case result file
+night-2026-12-27-075227	thread	two_threads	true	TIME	294.0	118.99	0		two_threads	no case folder; no case result file
+night-2026-12-27-075227	layouts	typed_head_letters	true	TIME	350.0	56.0	1		typed_head_letters	no case result file; case folders: five: 0 of 0 PASS
+night-2026-12-27-075227	address	@self	true	TIME	413.0	63.0	0		@self	no case folder; no case result file

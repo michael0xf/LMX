@@ -1,0 +1,13 @@
+A:
+    Item:
+        x :int 7
+B:
+    y :int 1
+Probe:
+    return: int
+    run:
+        n :size_t length(@B)
+        sys.changeParent(@(A\Item) 0)
+        if: n != length(@B)
+            return: 99
+        return: (cast: (int) (parent(@(A\Item)) = @B))

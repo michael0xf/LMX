@@ -213,3 +213,9 @@ Count done: 3 of 2513 rows (admit_array_model_bare words, group_pointer_takes_ar
 
 ## 27 December, 11:38
 227 shares sent: 2be3a4b94. 228: apply_call.py (call on the interpreter, proven over d52cb02c7) is beside them; next compiled `call` (a known target = ordinary call, a ready vector through Calls\row_thunks...\call), lexical-parent calls (finder GROUPS-228.md section 14), post in sys.translate (keep the answer node's address in the kept ask: walk.lm2 ~36801 refusal, exchange.lm2 post_names_actuals).
+
+## 27 December, 11:45
+228 began: apply_call.py (interpreter, proven) and apply_callstatic.py (translator/sys.translate: a written target unfolds to `C(x := A\x ...)` read as text, like `satisfies`; numbers of `x := 6` material stand for themselves since `A\x` of an untyped DATA field is not written). Building (scratch csgen.sh). Then: pointer target via Calls\row_thunks...\call; post in sys.translate (keep the answer's address in the kept ask, register it for the collector, a row with a forced collection); lexical parent calls.
+
+## 27 December, 12:05
+228 pieces in the folder: apply_call.py (interpreter, proven), apply_callstatic.py (translator; hook moved into framed, because a call that is not "a sys word" goes to called() before plain()), apply_parent.py (parent(S) without layout imported: rows lexical_parent_*), apply_post.py (answer under sys.translate keeps the method's node; row post_node; not built yet). Scratch builds: csgen2.sh (call+parent) running. Next: build post over the same, then the pointer target of call, then share.

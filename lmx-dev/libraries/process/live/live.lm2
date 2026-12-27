@@ -60,6 +60,7 @@ ProcessLive:
     spawn:
         slot :int
         exe :@char
+        args :@@char
         vars :@@char
         fds :@int
         return: int
@@ -73,16 +74,13 @@ ProcessLive:
                 i += 1
             if: c.fcntl(fds[1] c.F_SETFL c.O_NONBLOCK) < 0 || c.fcntl(fds[2] c.F_SETFL c.O_NONBLOCK) < 0
                 return: ProcessLive.fail\report(slot "cannot make parent pipes nonblocking")
-            args :[2]@char
-            args[0] := exe
-            args[1] := 0
             pid :int c.fork()
             if: pid < 0
                 return: ProcessLive.fail\report(slot "fork failed")
             if: pid = 0
                 c.signal(c.SIGPIPE c.SIG_DFL)
                 if: c.dup2(fds[0] 0) >= 0 && c.dup2(fds[3] 1) >= 0
-                    c.execve(exe @args[0] vars)
+                    c.execve(exe args vars)
                 reason :int c.errno
                 while: c.write(fds[5] @reason sizeof(int)) < 0 && c.errno = c.EINTR
                     continue
@@ -114,6 +112,21 @@ ProcessLive:
         env :@c.cJSON
         return: int
         open:
+            args :[2]@char
+            args[0] := exe
+            args[1] := 0
+            return: ProcessLive.command\open(slot exe @args[0] env)
+    # Direct execve: the caller supplies argv[0] and the null terminator.
+    # All strings are borrowed only during startup.
+    command:
+        slot :int
+        exe :@char
+        args :@@char
+        env :@c.cJSON
+        return: int
+        open:
+            if: args = 0 || args[0] = 0
+                return: ProcessLive.fail\report(slot "expected a nonempty argument vector")
             if: slot < 0 || slot >= 8 || Slots\pid[slot] != 0
                 return: ProcessLive.fail\report(slot "invalid slot or child already running")
             if: exe = 0 || exe[0] = 0 || c.cJSON_IsObject(env) = 0
@@ -140,7 +153,7 @@ ProcessLive:
             answer :int 0
             if: entry = 0
                 fds :[]int [-1 -1 -1 -1 -1 -1]
-                answer := ProcessLive.spawn\connect(slot exe vars @fds[0])
+                answer := ProcessLive.spawn\connect(slot exe args vars @fds[0])
                 n :int 0
                 while: n < 6
                     if: fds[n] >= 0

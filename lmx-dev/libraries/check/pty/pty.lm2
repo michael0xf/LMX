@@ -65,6 +65,17 @@ PseudoTerminal:
         env :@@char
         return: int
         connect:
+            args :[2]@char
+            args[0] := exe
+            args[1] := 0
+            return: command\connect(exe @args[0] env)
+    # The caller owns the zero-terminated argument and environment vectors.
+    command:
+        exe :@char
+        args :@@char
+        env :@@char
+        return: int
+        connect:
             if: Device\master >= 0
                 return: -1
             Device\rc := 0
@@ -102,7 +113,7 @@ PseudoTerminal:
                 if: c.setsid() < 0 || c.dup2(Device\slave 0) < 0 || c.dup2(Device\slave 1) < 0 || c.dup2(Device\slave 2) < 0
                     c._exit(126)
                 c.close(Device\slave)
-                c.execle(exe exe (cast: (@char) 0) env)
+                c.execve(exe args env)
                 c.perror(exe)
                 c._exit(127)
             return: Device\pid

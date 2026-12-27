@@ -1,0 +1,73 @@
+include: "terminal_set.lm2"
+include: "<errno.h>"
+include: "<signal.h>"
+include: "<sys/wait.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Foreground programs that print a short, line-oriented dialogue rather
+# than a full-screen UI. Each child has its own real terminal.
+Transcript:
+    start:
+        slot :int
+        exe :@char
+        args :@@char
+        env :@@char
+        return: int
+        open:
+            return: TerminalSet.slot\select(slot) && PseudoTerminal.command\connect(exe args env) > 0 && PseudoTerminal.raw\watch()
+    prompt:
+        slot :int
+        word :@char
+        return: @char
+        read:
+            if: TerminalSet.slot\select(slot) = 0
+                return: 0
+            end :size_t (Clock\size_t\now() + 15000U)
+            while: Clock\deadline_now_to_int\passed(end Clock\size_t\now()) = 0
+                hit :@char c.strstr(PseudoTerminal\Device\capture word)
+                if: hit != 0 && c.strchr(hit 10) != 0
+                    return: hit
+                if: PseudoTerminal.read\poll(50) < 0
+                    break
+            c.fprintf(c.stderr "Terminal %d: missing line with %s\n" slot word)
+            return: 0
+    answer:
+        slot :int
+        text :@char
+        return: int
+        send:
+            if: TerminalSet.slot\select(slot) = 0
+                return: 0
+            PseudoTerminal.input\send(text)
+            PseudoTerminal.input\send("\n")
+            return: check.terminal\failed() = 0
+    child:
+        slot :int
+        expected :int
+        return: int
+        finish:
+            if: TerminalSet.slot\select(slot) = 0
+                return: 0
+            pid :int PseudoTerminal\Device\pid
+            stop :size_t (Clock\size_t\now() + 10000U)
+            while: pid > 0 && Clock\deadline_now_to_int\passed(stop Clock\size_t\now()) = 0
+                status :int 0
+                res :int c.waitpid(pid @status c.WNOHANG)
+                if: res = pid
+                    PseudoTerminal\Device\pid := -1
+                    return: check.terminal\close() = 0 && c.WIFEXITED(status) && c.WEXITSTATUS(status) = expected
+                if: (res < 0 && c.errno != c.EINTR) || PseudoTerminal.read\poll(20) < 0
+                    break
+            c.fprintf(c.stderr "Terminal %d did not exit normally.\n" slot)
+            return: 0
+    cleanup:
+        slot :int
+        stop:
+            if: TerminalSet.slot\select(slot) && PseudoTerminal\Device\pid > 0
+                pid :int PseudoTerminal\Device\pid
+                c.kill(pid c.SIGKILL)
+                while: c.waitpid(pid 0 0) < 0 && c.errno = c.EINTR
+                    continue
+                PseudoTerminal\Device\pid := -1
+                check.terminal\close()

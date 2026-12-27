@@ -1,0 +1,106 @@
+include: "meeting.lm2"
+include: "<glob.h>"
+include: "<sys/stat.h>"
+include: "<unistd.h>"
+
+PairCheck:
+    pins:
+        saved :@char
+        first :int
+        return: int
+        verify:
+            names :[]@char ["owner/public" "guest/public" "owner/1.pub" "owner/2.pub" "guest/1.pub" "owner/secret" "guest/secret"]
+            list :c.glob_t sys.c\zero(c.glob_t)
+            valid :int c.glob("owner/*" 0 0 @list) = 0 && list\gl_pathc = 4U
+            c.globfree(@list)
+            if: valid = 0 || c.glob("guest/*" 0 0 @list) != 0
+                return: 0
+            valid := list\gl_pathc = 3U
+            c.globfree(@list)
+            i :int 0
+            while: valid && i < 7
+                if: CheckLocal.node\verify(names[i] c.S_IFREG 384) = 0
+                    return: 0
+                file :@c.FILE c.fopen(names[i] "rb")
+                if: file = 0
+                    return: 0
+                buf :[33]char
+                valid := c.fread(@buf[0] 1U 33U file) = 32U && c.feof(file)
+                c.fclose(file)
+                if: first
+                    c.memcpy((saved + i * 32) @buf[0] 32U)
+                else:
+                    valid := valid && c.memcmp((saved + i * 32) @buf[0] 32U) = 0
+                i += 1
+            return: valid && c.memcmp(saved (saved + 64) 64U) = 0 && c.memcmp(saved (saved + 128) 32U) = 0
+    snapshot:
+        return: int
+        verify:
+            env :@c.cJSON c.cJSON_Parse("\173\"LMX_TREE_MODE\":\"node\",\"LMX_WWM_TREE\":\"1\",\"LMX_WWM_BIND\":\"127.0.0.1\",\"LMX_WWM_SERVICE\":\"root\",\"LMX_TREE_ROLES\":\"or---\"}")
+            ok :int MachineSession.path\add(env "LMX_TREE_CHANNEL" "owner") && check.program\start(0 c.getenv("CHECK_EXE") env)
+            c.cJSON_Delete(env)
+            if: ok = 0
+                return: 0
+            port :int check.child\port(0)
+            if: port = 0
+                return: 0
+            number :[12]char
+            c.snprintf(@number[0] 12U "%d" port)
+            env := c.cJSON_Parse("\173\"LMX_TREE_MODE\":\"panel\",\"LMX_TREE_IP\":\"127.0.0.1\"}")
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @number[0])
+            ok := MachineSession.path\add(env "LMX_TREE_CHANNEL" "guest") && check.program\start(1 c.getenv("CHECK_CLIENT") env)
+            c.cJSON_Delete(env)
+            if: ok = 0
+                return: 0
+            req :@c.cJSON c.cJSON_Parse("\173\"id\":\"check\",\"op\":\"snapshot\",\"path\":\"\"}")
+            reply :@c.cJSON check.dialog\json(1 req 20000)
+            cells :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(reply "cells")
+            ok := c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(reply "ok")) && c.cJSON_IsArray(cells) && c.cJSON_GetArraySize(cells) = 0
+            c.cJSON_Delete(req)
+            c.cJSON_Delete(reply)
+            return: ok && check.child\finish(1) && check.child\kill(0)
+    start:
+        return: int
+        suite:
+            root :@char c.getenv("CHECK_WORK")
+            if: c.chdir(root) != 0 || c.mkdir("missing" 448) != 0
+                return: 1
+            exe :@char c.getenv("CHECK_PAIR")
+            args :@c.cJSON c.cJSON_Parse("[\"\",\"offer\",\"owner\",\"127.0.0.1\",\"0\"]")
+            c.cJSON_ReplaceItemInArray(args 0 c.cJSON_CreateString(exe))
+            refused :@char check.command\run(args "YES\n" 10000U 1)
+            c.cJSON_Delete(args)
+            if: refused = 0
+                return: 1
+            c.free(refused)
+            saved :[224]char
+            i :int 1
+            while: i <= 10
+                row :@c.cJSON CheckLocal.table\read(root)
+                if: c.cJSON_GetArraySize(row) != 4
+                    return: 1
+                if: i = 10
+                    if: c.getenv("CHECK_EXE") = 0
+                        c.cJSON_Delete(row)
+                        break
+                    if: snapshot\verify() = 0 || MachineSession.start\prepare() = 0
+                        return: 1
+                ok :int Meeting.pair\run(c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 0)) c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 1)) c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 2)) c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 3)) 0)
+                c.cJSON_Delete(row)
+                if: i <= 4
+                    ok := ok && c.access("owner" c.F_OK) != 0 && c.access("guest" c.F_OK) != 0
+                if: i = 5
+                    ok := ok && c.access("owner/2.pub" c.F_OK) != 0
+                if: i >= 6
+                    ok := ok && pins\verify(@saved[0] (i = 6)) && c.access("other" c.F_OK) != 0
+                if: ok = 0
+                    c.fprintf(c.stderr "Pair check failed at line %d\n" i)
+                    return: 1
+                i += 1
+            return: c.fgetc(c.stdin) != c.EOF || c.ferror(c.stdin)
+        run:
+            rc :int start\suite()
+            Transcript.cleanup\stop(1)
+            Transcript.cleanup\stop(0)
+            check.children\stop()
+            return: rc

@@ -1,0 +1,98 @@
+include: "transcript.lm2"
+include: "loopback.lm2"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Standalone mix-pair receives the directory as an argument. The kit
+# launcher selects the directory using LMX_KIT_HOME and the role suffix.
+Meeting:
+    side:
+        guest :int
+        home :@char
+        port :@char
+        slot :@char
+        suffix :@char
+        return: int
+        open:
+            app :@char c.getenv("CHECK_PAIR")
+            verb :@char "offer"
+            if: guest
+                verb := "join"
+            role :[64]char
+            path :[4096]char
+            nil :@char 0
+            env :[]@char ["PATH=/usr/bin:/bin" nil nil]
+            args :[]@char [app verb home "127.0.0.1" port slot nil]
+            if: suffix != 0
+                if: c.snprintf(@path[0] 4096U "LMX_KIT_HOME=%s" home) >= 4096 || c.snprintf(@role[0] 64U "%s%s" verb suffix) >= 64
+                    return: 0
+                env[1] := @path[0]
+                args[1] := @role[0]
+                args[2] := args[3]
+                args[3] := port
+                args[4] := 0
+            return: Transcript.start\open(guest app @args[0] @env[0])
+    # Failure cases use only the two disposable local test identities.
+    pair:
+        owner :@char
+        guest :@char
+        slot :@char
+        fail :@char
+        suffix :@char
+        return: int
+        run:
+            if: side\open(0 owner "0" slot suffix) = 0
+                return: 0
+            address :@char Transcript.prompt\read(0 "Listening ")
+            port :[6]char
+            if: address = 0 || c.sscanf(address "Listening 127.0.0.1 %5[0123456789]" @port[0]) != 1 || c.atoi(@port[0]) <= 0
+                return: 0
+            if: c.strcmp(fail "short") = 0
+                peer :int Loopback.remote\connect(c.atoi(@port[0]))
+                if: peer < 0
+                    return: 0
+                sent :int c.write(peer "short" 5U) = 5
+                c.close(peer)
+                return: sent && Transcript.child\finish(0 1)
+            if: side\open(1 guest @port[0] 0 suffix) = 0
+                return: 0
+            if: c.strcmp(fail "pin") = 0
+                if: Transcript.prompt\read(0 "Peer changed") = 0
+                    return: 0
+            else:
+                if: c.strcmp(fail "duplicate") = 0
+                    if: Transcript.prompt\read(0 "already occupies another slot") = 0
+                        return: 0
+                else:
+                    if: confirmation\check(fail) = 0
+                        return: 0
+            rejected :int fail[0] != 0
+            if: rejected = 0 && (Transcript.prompt\read(0 "Both machines pinned") = 0 || Transcript.prompt\read(1 "Both machines pinned") = 0)
+                return: 0
+            return: Transcript.child\finish(0 rejected) && Transcript.child\finish(1 rejected)
+    confirmation:
+        fail :@char
+        return: int
+        check:
+            text :@char Transcript.prompt\read(0 "Pair code ")
+            code :[13]char
+            if: text = 0 || c.sscanf(text "Pair code %12[0123456789abcdef]" @code[0]) != 1 || c.strlen(@code[0]) != 12U || Transcript.prompt\read(1 "Enter the code") = 0
+                return: 0
+            if: c.strcmp(fail "missing") = 0 && c.rmdir("missing") != 0
+                return: 0
+            if: c.strcmp(fail "code") = 0
+                if: code[0] = '0'
+                    code[0] := '1'
+                else:
+                    code[0] := '0'
+                return: Transcript.answer\send(1 @code[0]) && Transcript.prompt\read(1 "Code mismatch") != 0
+            if: Transcript.answer\send(1 @code[0]) = 0 || Transcript.prompt\read(1 "Code matches") = 0
+                return: 0
+            if: c.strcmp(fail "client") = 0
+                return: Transcript.answer\send(1 "NO")
+            if: Transcript.answer\send(1 "YES") = 0 || Transcript.prompt\read(0 "Type YES") = 0
+                return: 0
+            if: c.strcmp(fail "owner") = 0
+                return: Transcript.answer\send(0 "NO")
+            return: Transcript.answer\send(0 "YES")

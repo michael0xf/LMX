@@ -1,0 +1,68 @@
+include: "<fcntl.h>"
+
+# Park descriptors and libvterm state, without copying the screen or its
+# history. Select and close each used slot explicitly, even after a failure.
+TerminalSet:
+    import: @layout
+    Parked:
+        active :int 0
+        initialized :[4]int
+        master :[4]int
+        slave :[4]int
+        pid :[4]int
+        before :[4]@
+        screen :[4]@
+        columns :[4]int
+        rows :[4]int
+        root :[4]@char
+        capture :[4]@char
+        used :[4]size_t
+        changed :[4]int
+        steps :[4]int
+        rc :[4]int
+    ---
+    slot:
+        next :int
+        return: int
+        select:
+            if: next < 0 || next >= 4
+                return: 0
+            old :int Parked\active
+            if: next = old
+                return: 1
+            if: PseudoTerminal\Device\master >= 0
+                if: c.fcntl(PseudoTerminal\Device\master c.F_SETFD c.FD_CLOEXEC) != 0 || c.fcntl(PseudoTerminal\Device\slave c.F_SETFD c.FD_CLOEXEC) != 0
+                    return: 0
+            Parked\initialized[old] := 1
+            Parked\master[old] := PseudoTerminal\Device\master
+            Parked\slave[old] := PseudoTerminal\Device\slave
+            Parked\pid[old] := PseudoTerminal\Device\pid
+            Parked\before[old] := PseudoTerminal\Device\before
+            Parked\screen[old] := PseudoTerminal\Device\screen
+            Parked\columns[old] := PseudoTerminal\Device\columns
+            Parked\rows[old] := PseudoTerminal\Device\rows
+            Parked\root[old] := PseudoTerminal\Device\root
+            Parked\capture[old] := PseudoTerminal\Device\capture
+            Parked\used[old] := PseudoTerminal\Device\used
+            Parked\changed[old] := PseudoTerminal\Device\changed
+            Parked\steps[old] := PseudoTerminal\Device\steps
+            Parked\rc[old] := PseudoTerminal\Device\rc
+            Parked\active := next
+            if: Parked\initialized[next] = 0
+                Parked\master[next] := -1
+                Parked\slave[next] := -1
+                Parked\pid[next] := -1
+            PseudoTerminal\Device\master := Parked\master[next]
+            PseudoTerminal\Device\slave := Parked\slave[next]
+            PseudoTerminal\Device\pid := Parked\pid[next]
+            PseudoTerminal\Device\before := Parked\before[next]
+            PseudoTerminal\Device\screen := Parked\screen[next]
+            PseudoTerminal\Device\columns := Parked\columns[next]
+            PseudoTerminal\Device\rows := Parked\rows[next]
+            PseudoTerminal\Device\root := Parked\root[next]
+            PseudoTerminal\Device\capture := Parked\capture[next]
+            PseudoTerminal\Device\used := Parked\used[next]
+            PseudoTerminal\Device\changed := Parked\changed[next]
+            PseudoTerminal\Device\steps := Parked\steps[next]
+            PseudoTerminal\Device\rc := Parked\rc[next]
+            return: 1

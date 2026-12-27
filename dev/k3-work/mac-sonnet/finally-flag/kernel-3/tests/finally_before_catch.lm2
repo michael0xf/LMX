@@ -1,0 +1,23 @@
+# a failure BEFORE `finally:` whose handler stands behind it: the action was never registered, so only the handler runs. 2
+FinallyBeforeCatch:
+    St:
+        trace :int 0
+    Calls:
+        return: int
+        boom:
+            throws: Lost
+            throw: Lost()
+    return: int
+    run:
+        x :int 0
+        ---
+            x := FinallyBeforeCatch\Calls\boom()
+            finally:
+                FinallyBeforeCatch\St\trace := FinallyBeforeCatch\St\trace * 10 + 1
+            x := 2
+            catch:
+                Lost:
+                    FinallyBeforeCatch\St\trace := FinallyBeforeCatch\St\trace * 10 + 2
+        ---
+        return: FinallyBeforeCatch\St\trace
+end: FinallyBeforeCatch

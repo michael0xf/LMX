@@ -1,0 +1,3 @@
+finally_before_catch	finally_before_catch.lm2	FinallyBeforeCatch\run	2	a failure before `finally:` whose handler stands behind it runs no action
+finally_before_return	finally_before_return.lm2	FinallyBeforeReturn\run	0	a `return` above `finally:` runs nothing
+finally_before_redo	finally_before_redo.lm2	FinallyBeforeRedo\run	12	a body entered twice by `redo`: the second entry fails before the statement

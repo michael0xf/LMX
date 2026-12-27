@@ -1,0 +1,23 @@
+# a `return` above `finally:` runs nothing; the way past the statement runs the action. 0 = both so
+FinallyBeforeReturn:
+    St:
+        trace :int 0
+    Calls:
+        early :int
+        return: int
+        left:
+            if: early != 0
+                return: 7
+            finally:
+                FinallyBeforeReturn\St\trace := FinallyBeforeReturn\St\trace * 10 + 1
+            return: 8
+    return: int
+    run:
+        x :int FinallyBeforeReturn\Calls\left(1)
+        if: x != 7 || FinallyBeforeReturn\St\trace != 0
+            return: 1
+        x := FinallyBeforeReturn\Calls\left(0)
+        if: x != 8 || FinallyBeforeReturn\St\trace != 1
+            return: 2
+        return: 0
+end: FinallyBeforeReturn

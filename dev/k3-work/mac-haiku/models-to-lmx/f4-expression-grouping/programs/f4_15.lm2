@@ -1,0 +1,9 @@
+# f4_15; expression_grouping_reference_test.py: test_lone_place_is_the_assignment_occurrence
+# contract: the host test: a lone place in a group is the assignment occurrence: (a) := 5 gives a = 5
+LonePlace:
+    return: int
+    run:
+        a :int 1
+        (a) := 5
+        return: a
+end: LonePlace

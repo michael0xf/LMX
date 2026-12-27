@@ -1,0 +1,9 @@
+# f4_14; expression_grouping_reference_test.py: test_assignment_refuses_a_left_group_without_a_place_before_any_store
+# contract: the host test: a left group without a place is refused before any store: (a 1) := (b a) is refused
+LeftGroupNoPlace:
+    return: int
+    run:
+        a :int 1
+        b :int 2
+        (a 1) := (b a)
+        return: a

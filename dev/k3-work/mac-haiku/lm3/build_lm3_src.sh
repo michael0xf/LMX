@@ -188,7 +188,7 @@ else
 fi
 
 echo "== tool, four arguments"
-( cd "$T/case" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$T/case/sources/recipe.lm2" "$T/case/sources" "$T/case/sources/program.lm2" "$T/case/product" > "$T/case/tool.out" 2> "$T/case/tool.err" )
+( cd "$T/case" && exec perl -e 'alarm shift @ARGV; exec @ARGV' 900 "$TOOL" "$T/case/sources/recipe.lm2" "$T/case/sources" "$T/case/sources/program.lm2" "$T/case/product" > "$T/case/tool.out" 2> "$T/case/tool.err" )
 trc=$?
 echo "tool exit $trc"
 if [ "$trc" != 0 ] || [ ! -f "$T/case/product/lmx.c" ]; then echo "the tool refused:" >&2; head -n 20 "$T/case/tool.out" >&2; exit 4; fi
@@ -202,7 +202,7 @@ if [ "$TARGET" = win ]; then
     . "$TOOLS/target_row.sh" || exit 2
     lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
     packages_apply "$T/case/sources.packages"
-    ( ulimit -v $((1212 * 1024)) && exec timeout 900 "$W32/x86_64-win32-tcc" -B"$W32/rt" -I"$W32/include-tcc" -I"$W32/rt/include" -I"$W32/rt/include/winapi" -L"$W32/rt" -L"$W32/rt/lib" $CFLAGS -o "$T/case/product/lmx.exe" "$T/case/product/lmx.c" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
+    ( exec perl -e 'alarm shift @ARGV; exec @ARGV' 900 "$W32/x86_64-win32-tcc" -B"$W32/rt" -I"$W32/include-tcc" -I"$W32/rt/include" -I"$W32/rt/include/winapi" -L"$W32/rt" -L"$W32/rt/lib" $CFLAGS -o "$T/case/product/lmx.exe" "$T/case/product/lmx.c" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
     crc=$?
     echo "win32 compiler exit $crc"
     if [ "$crc" != 0 ] || [ ! -f "$T/case/product/lmx.exe" ]; then echo "the win32 compiler refused:" >&2; head -n 20 "$T/case/compile.out" >&2; exit 5; fi
@@ -219,11 +219,11 @@ else
         ( here=$TOOLS && . "$TOOLS/host.sh" && lmx_cc "$TCC" "$TCC_LIBDIR" "$T/case/product/lmx.c" "$T/case/product/lmx" "$CFLAGS" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
     elif [ "$CCUSE" = tcc ]; then
         echo "== flags (target_row.sh, packages.sh) and TinyCC"
-        ( ulimit -v $((1212 * 1024)) && exec timeout 600 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$T/case/product/lmx" "$T/case/product/lmx.c" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
+        ( exec perl -e 'alarm shift @ARGV; exec @ARGV' 600 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$T/case/product/lmx" "$T/case/product/lmx.c" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
     else
         echo "== flags (target_row.sh, packages.sh) and $CCUSE -O1, without -Werror"
         CCFLAGS=$(printf '%s' "$CFLAGS" | sed 's/ -Werror//g')
-        ( ulimit -v $((1212 * 1024)) && exec timeout 600 "$CCUSE" -O1 $CCFLAGS -o "$T/case/product/lmx" "$T/case/product/lmx.c" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
+        ( exec perl -e 'alarm shift @ARGV; exec @ARGV' 600 "$CCUSE" -O1 $CCFLAGS -o "$T/case/product/lmx" "$T/case/product/lmx.c" $LMX_CSOURCES $LIBS > "$T/case/compile.out" 2>&1 )
     fi
     crc=$?
     echo "$CCUSE exit $crc"

@@ -1,0 +1,6 @@
+# f4_11; expression_grouping_reference_test.py: test_prefix_has_only_right_and_suffix_only_left (prefix)
+# contract: EXPRESSION_ALGORITHM.md:130: the unary minus takes its right side; -3 + 5 is (-3) + 5 = 2
+F4_11:
+    return: int
+    run:
+        return: -3 + 5

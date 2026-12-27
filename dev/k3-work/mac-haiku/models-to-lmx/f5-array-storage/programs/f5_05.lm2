@@ -1,0 +1,8 @@
+# f5_05; array_storage_reference_test.py: test_both_unequal_row_forms_diagnose_before_leaf_effects; test_partial_subarrays_reject_incompatible_local_counts
+# contract: ARRAY_STORAGE.ru.md:106 and 4.3 (the rows of an initializer must agree; a short row is diagnosed before any leaf effect): refusal
+F5_05:
+    return: int
+    run:
+        m :[2][3]int [[1 2 3] [4 5]]
+        return: m[0][0]
+end: F5_05

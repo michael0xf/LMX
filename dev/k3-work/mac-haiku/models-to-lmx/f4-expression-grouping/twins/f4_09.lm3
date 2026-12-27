@@ -1,0 +1,6 @@
+# f4_09; expression_grouping_reference_test.py: test_single_argument_normalizes_with_source_identity
+# contract: a single argument group (1) normalizes to 1: (1) + 2 is 3
+F4_09:
+    return: int
+    run:
+        return: (1) + 2

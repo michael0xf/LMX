@@ -1,0 +1,12 @@
+# f5_10; array_storage_reference_test.py: test_leaf_obtaining_is_once_in_source_context_and_order
+# contract: the host test: each leaf of a written list is obtained once, in order: two calls of get() (each 1) give calls 2; 2 * 10 + 1 + 1 = 22
+Probe:
+    calls :int 0
+    return: int
+    get:
+        Probe\calls := Probe\calls + 1
+        return: 1
+    return: int
+    run:
+        v :[]int [Probe\get() Probe\get()]
+        return: Probe\calls * 10 + v[0] + v[1]

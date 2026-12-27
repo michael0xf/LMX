@@ -1,0 +1,6 @@
+# f4_08; expression_grouping_reference_test.py: test_required_side_cannot_be_synthesized
+# contract: the required right side of + is not synthesized: 1 + with nothing after is refused
+F4_08:
+    return: int
+    run:
+        return: 1 +

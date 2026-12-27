@@ -18,30 +18,31 @@ in its row), never from a kernel's answer. Order: files 1 and 2 first, then 3–
   opus withdrew it on 27 December (see «Narrowing»).
 - **Methods.** A method's type line `return: T` stands before the method's name, not inside its body (the contract's example 003 and the
   acceptance row `throws_value_depth`). The counters of files 1–3 had it inside and were refused for that reason; corrected on 27 December.
+- **Silent divergences go to opus at once** (opus, 27 December). Reported so far: M_link_c2 and M_link_c3 on the interpreter (see «227»).
 
 ## How the runs are made
 
-- Translator road (T): the released tool of 226 (`build/mac-haiku/tool-c5/lmx`) builds each program with the clean kernel copy
-  `build/mac-haiku/k226-owed-copy` (its `tests/` is cleaned to the commit d52cb02c7 before each case). Runner:
-  `store-by-name-227/run_store.py`. Files 1–3 run on this road and the next one.
-- Interpreter road (I): the LM3 runner of 226 (`build/mac-haiku/lm3-runner-226`) runs the twin: the same program without its `end:`
-  line (`twins/`). The runner executes a root run line itself, so no program has one.
-- `MT_SKIP_COMPILED=name1,name2` makes `run_store.py` skip the translator road for the named programs (their T column is `not run`).
-  `MT_NO_INTERP=1` skips the interpreter road for every program (used when no runner for the kernel exists here).
-- `LMX_TESTS_COMMIT` names the commit whose `tests/` the copy is cleaned to (default d52cb02c7; 227 is 7098bae00).
-- Verdicts (`run_store.py`): an expected integer is ok when the kernel answers it (exit codes are taken mod 256 for the translator
-  road, marked as such); an expected `refusal` is ok when the road refuses in words; a number where a refusal is expected is
-  `WRONG (silent)`; words where a number is expected are `no answer (words)`; `record` keeps the raw answer and gives no verdict;
-  `not run` means the road was not run for that program.
+- Translator road (T) and interpreter road (I). On 226: the released tool of 226 (`build/mac-haiku/tool-c5/lmx`) with the clean kernel
+  copy `build/mac-haiku/k226-owed-copy`, and the LM3 runner of 226 (`build/mac-haiku/lm3-runner-226`). On 227: mac's third-generation tool
+  (`build/mac/tool227/3/lmx`, sha256 50ba7965…, read-only copy in `build/mac-haiku/tool-227m/` with its `COMMIT`) with the kernel copy
+  `build/mac-haiku/k227-copy` (`git archive 7098bae00`) and the runner `build/mac-haiku/lm3-runner-227m`.
+- The interpreter road runs the **twin**: the same program without its `end:` line (`twins/`). The runner executes a root run line itself.
+- `run_store.py` (`store-by-name-227/`): `MT_FOLDER` names a matrix folder; `MT_SKIP_COMPILED=name1,name2` skips the translator road for the
+  named programs (their T column is `not run`); `MT_NO_INTERP=1` skips the interpreter road for all programs; `LMX_TESTS_COMMIT` names the
+  commit the copy's `tests/` is cleaned to (226: d52cb02c7; 227: 7098bae00).
+- Verdicts: an expected integer is ok when the kernel answers it (exit codes are taken mod 256 for the translator road, marked as such);
+  an expected `refusal` is ok when the road refuses in words; a number where a refusal is expected is `WRONG (silent)`; words where a
+  number is expected are `no answer (words)`; `record` keeps the raw answer and gives no verdict; `not run` means the road was not run.
 - Building an interpreter runner (`lm3/build_lm3_src.sh`, my copy of the kernel's build script, moved here from `build/mac-haiku` on
-  27 December): give it **absolute** paths for the tool and the output. The script changes folder during the build, and a relative
-  tool path then finds no recipe (exit 4, "the recipe is unreadable": opus's reading, 27 December).
+  27 December). Three changes to run it on this Mac: **absolute** paths for the tool and the output (a relative tool path after the
+  script's `cd` gives exit 4, "the recipe is unreadable", opus's reading); `exec timeout N` replaced by a perl alarm wrapper (macOS has no
+  `timeout`); the `ulimit -v` guards removed (macOS refuses to set them). The window caps the memory instead.
 
 ## File 1: `docs/spec/tools/operand_depth_reference.py` (55 lines)
 
 Programs: `f1-operand-depth/programs/` (15 programs for the 12 host tests of `docs/spec/validation/operand_depth_reference_test.py`),
 expectations `EXPECTED.tsv`, the mapping `MANIFEST.tsv`, generator `make_f1.py`. Results: `build/mac-haiku/models-to-lmx-f1-v4.tsv`
-(27 December 16:0x; the same verdicts as v1 and v3 for every program that does not depend on depth).
+(27 December 16:0x; the same verdicts as the earlier runs for every program that does not depend on depth).
 
 No row of `tools/lmx_dev/acceptance_cases.tsv` proves depth: the rows with `depth` in them are `throws_depth`, `throws_depth_control`,
 `throws_value_depth` (throws without values), so every case below has a program.
@@ -137,15 +138,16 @@ covering the compiled road for indexes.
 Contract: `docs/spec/TERNARY_AND_SLICES.ru.md` and the examples `docs/spec/examples/expression_slices/001`–`010`.
 Programs: `f3-ternary-slices/programs/` (30 programs), expectations `EXPECTED.tsv`, the mapping `MANIFEST.tsv` (30 programs and 12 host-only
 cases with reasons), `SKIP.txt` (the six programs that index, step or bound out of range: interpreter road only), generator `make_f3.py`.
-Results: `build/mac-haiku/models-to-lmx-f3-v2.tsv` (27 December, after the method-type fix; v1 before it had f3_12 refused by words).
-An Array result is shown as the checksum of its digits (`[6 5 4 ...]` is 654). The out-of-range checks of the contract (`:138–140`)
-are not contradicted: those programs run only on the interpreter road.
+Results: `build/mac-haiku/models-to-lmx-f3-v2.tsv` (226, 27 December, after the method-type fix) and `build/mac-haiku/slices-227-m.tsv`
+(227, three programs; see «227»). An Array result is shown as the checksum of its digits (`[6 5 4 ...]` is 654). The out-of-range checks of
+the contract (`:138–140`) are not contradicted: those programs run only on the interpreter road.
 
-**Slices are refused by both roads on 226, by words.** On the translator road the slice programs stop at
+**Slices are refused by both roads on 226 and on 227, by words.** On the translator road the slice programs stop at
 `throws: copy(@(slice\throws))`: "throws list (what is copied is no list and no method of the program)", because `slice` is not a method
-of the program on 226. On the interpreter road every slice index is refused: "an index of this form is not interpreted yet". Strict
-`slice(...)` is refused as "a call of what is not one method of the program", and the statements `nums[a:b] .: x` as "a statement of this
-form is not interpreted yet". Whether a slice write works on 227 is to be checked on the 227 interpreter (see «227»).
+of the program. On the interpreter road every slice index is refused: "an index of this form is not interpreted yet". Strict `slice(...)`
+is refused as "a call of what is not one method of the program", and the statements `nums[a:b] .: x` as "a statement of this form is not
+interpreted yet". On 227 the interpreter still refuses the slice write of example 005 (f3_05), so the answer to the question «does 227 write
+the slice on the interpreter» is **no**.
 
 | program | host test / contract (expected) | T: translator 226 | I: interpreter 226 | verdict T / I | class |
 |---|---|---|---|---|---|
@@ -155,7 +157,7 @@ form is not interpreted yet". Whether a slice write works on 227 is to be checke
 | f3_02c | 002: element 1 of `[100:-100:-2]` (4) | refused: throws list | refused: index form | no answer ×2 | (c) |
 | f3_03 | `test_only_selected_arm_runs_once`; 003: `1 ? 42 : Unselected\fail()` is 42 | refused: "a failure of the method called is neither caught nor declared in the throws of the caller NotChosen" | **42** | no answer / ok | (c) on the translator (the contract's own example refused in words); the interpreter runs the lazy conditional |
 | f3_04 | 004: `` `?:`(0, Unselected\fail(), 42) `` is 42 | refused: as f3_03 | refused: "a call of what is not one method of the program" | no answer ×2 | (c) |
-| f3_05 | `test_overlap_assignment_no_resize_and_preflight`; 005: reversed `nums[::-1] := nums`, checksum 654 | refused: throws list | refused: index form | no answer ×2 | (c): **the 227 check named by opus** |
+| f3_05 | `test_overlap_assignment_no_resize_and_preflight`; 005: reversed `nums[::-1] := nums`, checksum 654 | refused: throws list | refused: index form (227 too) | no answer ×2 | (c): the slice write is not interpreted on 226 or 227 |
 | f3_06 | contract example 006: `(a b c) := (b c a)` gives (2 3 1); checksum 231 | **231** | **231** | ok ×2 | matches |
 | f3_07 | contract example 007: pointer neighbour `(p - 1)@` is 10 | **10** | **10** | ok ×2 | matches |
 | f3_08a–c | `test_nested_conditional_and_failure_propagation`; 008: (1 0) → 10, (0 1) → 20, (0 0) → 30 | **10 / 20 / 30** | **10 / 20 / 30** | ok ×2 | matches |
@@ -167,13 +169,13 @@ form is not interpreted yet". Whether a slice write works on 227 is to be checke
 | f3_13b | same: `slice(10^150, -10^150, -10^150)` is `[3]` | not run | refused: index form | not run / no answer | (c) |
 | f3_14 | `test_bounds_evaluate_in_order_and_reacquire_length`; `TERNARY_AND_SLICES.ru.md:60`: each bound once (3 calls) | refused: throws list | refused: index form | no answer ×2 | (c) |
 | f3_15a | `test_overlap_assignment_no_resize_and_preflight` (FxShape); `:80`: three values into two places is refused | refused: throws list | refused: index form | ok ×2 (reason differs) | matches (refusal); reason is not FxShape: (c) |
-| f3_15b | same, `:82`: a one-element RHS repeats: `nums[1:3] .: [9]` gives 99 | refused: throws list | refused: "a statement of this form is not interpreted yet" | no answer ×2 | (c) |
-| f3_15c | same, `:82`: a scalar fills the slice: `nums[1:3] .: 8` gives 88 | refused: throws list | refused: statement form | no answer ×2 | (c) |
+| f3_15b | same, `:82`: a one-element RHS repeats: `nums[1:3] .: [9]` gives 99 | refused: throws list | refused: "a statement of this form is not interpreted yet" (227 too) | no answer ×2 | (c) |
+| f3_15c | same, `:82`: a scalar fills the slice: `nums[1:3] .: 8` gives 88 | refused: throws list | refused: statement form (227 too) | no answer ×2 | (c) |
 | f3_16a | `test_failures_and_exact_extreme_arithmetic` (ReceiverIndex, begin -1); `:131`: refused | not run | refused: "a call of what is not one method of the program" | not run / ok | matches (refusal); reason: (c) |
 | f3_16b | same, end 9 past length 7 (`:131`): refused | not run | refused: as f3_16a | not run / ok | matches (refusal); reason: (c) |
 | f3_16c | `:131`: strict `slice(nums 1 3)` is `[1 2]`; element 1 is 2 | refused: throws list | refused: strict call not one method | no answer ×2 | (c) |
 
-Summary for file 3 (v2): six programs match on both roads (f3_06, f3_07, f3_08a–c, f3_12); the interpreter matches f3_11 (refusal) and
+Summary for file 3 (226): six programs match on both roads (f3_06, f3_07, f3_08a–c, f3_12); the interpreter matches f3_11 (refusal) and
 f3_03 (42: the lazy conditional works there); f3_15a, f3_16a and f3_16b are refusals with the wrong reason. Everything else is refused in
 words, for the reasons above. No silent divergence: no road gives a number where the contract gives a refusal.
 
@@ -184,26 +186,66 @@ admission hook, the Python generator on the right-hand side, the Python split he
 growing list in the overlap test, the Python float step and max_length, the helper `scalar_index_offset`, the failure propagation of the
 nested conditional, and an empty Array literal with step -1.
 
-## 227: status (commit 7098bae00, the kernel of 27 December)
+## File 4: `docs/spec/tools/expression_grouping_reference.py` (428 lines; host tests `docs/spec/validation/expression_grouping_reference_test.py`, 38 methods)
 
-- The kernel copy is exported with `git archive 7098bae00 lmx-dev/kernel-3` into `build/mac-haiku/k227-copy` (not a clone). Its tests
-  come from the same commit (`LMX_TESTS_COMMIT=7098bae00`).
-- The translator on 227 is **not yet a verdict here**. The tool that opus gave me (`build/texts/mc/z1/lmx`, copied read-only into
-  `build/mac-haiku/tool-227`) is the first generation of mac-opus: it refuses a program with two `catch` that the third generation takes.
-  Opus said its results are no verdict on 227. The verdict tool is the one mac builds on the Mac (self-build, then the acceptance), taken
-  with its `lmx.lmx`, `lmx.c` and `lmx.build` beside it. At the time of writing that tool is not in `build/mac/gcc` (only the seed, built
-  16:08) and I have not run anything with z1 that counts. The queued run on z1 was cancelled before it ran.
-- The interpreter road of 227 needs a runner built from 7098bae00 with that tool. The build (`lm3/build_lm3_src.sh`, `LM3_REPO` and
-  `LM3_REV=7098bae00`) stopped at the preparation program with exit 4 (the recipe unreadable): the cause is the relative tool path (fixed
-  by absolute paths, see «How the runs are made»). Not yet rebuilt with mac's tool.
-- To do when the tool arrives: owed list (53), empty text (4), empty variants (2), both roads, the same way as files 1–3; the file-3
-  slice check on the 227 interpreter (f3_05 and the write rows f3_15b–c).
+Contract: `docs/spec/EXPRESSION_ALGORITHM.md` section 4 (priorities; power at 131 and right-associative; the unary threshold 130; `linear`),
+line 125 (`10 * (2 + 3)` is 50), `docs/spec/OPERATION_FORMS.md:5` (the direct call of an exact name).
+Programs: `f4-expression-grouping/programs/` (16), expectations `EXPECTED.tsv`, `MANIFEST.tsv` (**all 38 host tests**, each with its
+disposition: a program, a cross-reference, the depth rule waiting for fable_pc, or host-only with the reason), generator `make_f4.py`.
+Results: `build/mac-haiku/models-to-lmx-f4-v1.tsv` (27 December, 16:4x, both roads of 226).
+
+| program | host test / contract (expected) | T: translator 226 | I: interpreter 226 | verdict T / I | class |
+|---|---|---|---|---|---|
+| f4_01 | `test_priority_and_right_associative_power`; §4: `1 + 2 * 3` is 7 | **7** | **7** | ok ×2 | matches |
+| f4_02 | §4 and :125: `(1 + 2) * 3` is 9 | **9** | **9** | ok ×2 | matches |
+| f4_03 | `test_priority_and_right_associative_power`; :199–201: `2 ** 3 ** 2` is 2 ** 9 = 512 | **512** (exit code 0 mod 256) | **512** | ok ×2 | matches |
+| f4_04 | `test_power_and_unary_direction`; :201 (unary threshold 130 below ** at 131): `(-2 ** 2) + 10` is 6 | **6** | **6** | ok ×2 | matches |
+| f4_05 | `test_power_and_unary_direction`; :211: `2 ** -2` depends on the numeric method | 0 | 0 | record ×2 | recorded: the integer method answers 0 on both roads (not expected by the contract) |
+| f4_06 | §4 (C-like association): `10 - 3 - 2` is 5 | **5** | **5** | ok ×2 | matches |
+| f4_07 | :125: `10 * (2 + 3)` is 50 | **50** | **50** | ok ×2 | matches |
+| f4_08 | `test_required_side_cannot_be_synthesized`: `1 +` with no right side | refused: "the operation has no right operand" | refused (words) | ok ×2 | matches (refusal) |
+| f4_09 | `test_single_argument_normalizes_with_source_identity`: `(1) + 2` is 3 | **3** | **3** | ok ×2 | matches (value; identity host-only) |
+| f4_10 | §4: `2 * 3 + 4 * 5` is 26 | **26** | **26** | ok ×2 | matches |
+| f4_11 | §4 (prefix): `-3 + 5` is 2 | **2** | **2** | ok ×2 | matches |
+| f4_12 | `test_direct_and_grouped_use_one_method_and_one_formal_order`; OPERATION_FORMS:5: `` `+`(1, 2) `` is 3 | refused: "The program has no method of this name. `+`" | refused: "a call of what is not one method of the program" | no answer ×2 | (c): the exact-name call of an operator is not written (as f2_06 for `++var`) |
+| f4_13 | `test_linear_ignores_precedence_and_association`; :93: `linear(1 + 2 * 3)` is 9 | **9** | **9** | ok ×2 | matches |
+| f4_14 | `test_assignment_refuses_a_left_group_without_a_place_before_any_store`: `(a 1) := (b a)` is refused | refused: "the left side of an assignment is a place" | refused: "a write to what is no place of an activation" | ok ×2 | matches (refusal) |
+| f4_15 | `test_lone_place_is_the_assignment_occurrence`: `(a) := 5` gives a = 5 | **5** | refused: "an assignment of this form is not interpreted yet" | ok / no answer | (c) on the interpreter |
+| f4_16 | `test_different_occurrences_keep_separate_effects`: two `get()` calls, each once; 2 calls → 22 | **22** | **22** | ok ×2 | matches |
+
+Summary for file 4: thirteen programs match on both roads (f4_01–f4_04, f4_06, f4_07, f4_09–f4_11, f4_13, f4_14 and f4_16, with the two refusals
+counted as matches); f4_05 is recorded (the contract leaves the method open); f4_12 is refused by both roads (class c); f4_15 is refused on
+the interpreter (class c). No silent divergence.
+
+The depth tests (`test_data_required_depth_checks_both_spellings_and_accepts_zero`, `test_depth_is_not_obtained_by_planning`,
+`test_demanded_transport_preserves_one_group_and_gets_depth_once`) are PENDING by fable_pc. The rest are host-only (the planner's shapes, the
+binding objects, the links, the computed lmx, the admission hook) or cross-references (f2_13, f3_06, f4_09).
+
+## 227: results (mac's tool, kernel 7098bae00)
+
+- Tool: `build/mac/tool227/3/lmx`, sha256 `50ba7965cd98d8d7dcaf9e0c258f7cbe07ed6c86051541b06978b6d9c83376d2`, a self-build from the seed
+  commit 04d781d92 with equal generations (mac's report). My copy in `build/mac-haiku/tool-227m/` is byte-identical (checked by sha256); the
+  folder of mac is not changed. z1 (mac-opus's first generation) is not used for any verdict.
+- Runner: built from 7098bae00 with that tool (`build/mac-haiku/lm3-runner-227m`, «BUILT … kernel source 7098bae00; runner 7098bae00»).
+- Owed list (53 programs; `owed-227/`, both roads, `LMX_TESTS_COMMIT=7098bae00`): translator 26 ok, 9 record, 18 refused in words;
+  interpreter 26 ok, 9 record, 16 refused in words, **2 WRONG (silent)**: M_link_c2 and M_link_c3 answer 0 and 1 where the refusal is expected
+  (opus's override of 27 December). The same two answers were given on 226: the kernel behaviour did not change; only their expectation did.
+  Compared with 226 for the same 53 programs, no other verdict changed.
+- Book rows that do not pass on 227 (and did not on 226): `F_yield_loop_book` (both roads refuse: "A `yield` in the body of `fo…`"),
+  `M_link_book` (both roads without answer), `H_path_read_book` (known; fix for 228).
+- Empty text (`empty-text-227/`, 4) and variants (`empty-variants-227/`, 2): the translator answers 1 for all six. The interpreter answers 7
+  for `empty_actual` and refuses the other five in words: "the running program holds no machine code of a method whose address is taken as
+  `@`: join" — the rule about root run lines in the twins (`words-tw/RESULT-control-space.md`). A refusal in words, not a silent answer.
+- The slice check on 227 (f3_05, f3_15b, f3_15c; `slices-227-m.tsv`): translator refused (throws list); interpreter refused in words, as
+  on 226. The slice write is not interpreted on 227.
+- Not run on 227 (as opus asked): the step, by-name, graph and array-field matrices.
 
 ## Correction
 
 On 27 December I wrote that scalar depth 2 gives 3 (f1_04) and that a depth on scalars is an error (`OPERATOR_DEPTH.ru.md:77`). Neither
 claim is from the author's text; both are withdrawn. The depth expectations wait for fable_pc.
 
-## Files 4–6
+## Files 5–6
 
-Not finished. Started after file 3 (`expression_grouping_reference.py`, `array_storage_reference.py`, `array_expression_reference.py`).
+Not started: `array_storage_reference.py` (48 tests) and `array_expression_reference.py` (45 tests). The inventory from `mac-finder`
+(`dev/k3-work/finder/models-to-lmx/files-3-6.tsv`) had not arrived when this was written.

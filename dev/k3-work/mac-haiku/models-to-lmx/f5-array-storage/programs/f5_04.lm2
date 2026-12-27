@@ -1,0 +1,10 @@
+# f5_04; array_storage_reference_test.py: test_written_shape_contradiction_before_value_effects
+# contract: ARRAY_STORAGE.ru.md:340: [3][2]int into [2][3]int is a refusal: the order and the axis limits differ
+F5_04:
+    return: int
+    run:
+        p :[3][2]int [[1 2] [3 4] [5 6]]
+        q :[2][3]int [[1 2 3] [4 5 6]]
+        q := p
+        return: q[0][0]
+end: F5_04

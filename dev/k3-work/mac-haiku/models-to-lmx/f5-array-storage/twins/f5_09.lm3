@@ -1,0 +1,7 @@
+# f5_09; array_storage_reference_test.py: test_one_unknown_extent_is_derived_from_type_and_length
+# contract: ARRAY_STORAGE.ru.md 1 and 4.3: [][3]int with two rows has the unknown extent 2 from the length; m[1][2] is 6
+F5_09:
+    return: int
+    run:
+        m :[][3]int [[1 2 3] [4 5 6]]
+        return: m[1][2]

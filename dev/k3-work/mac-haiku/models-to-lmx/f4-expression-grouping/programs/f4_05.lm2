@@ -1,0 +1,7 @@
+# f4_05; expression_grouping_reference_test.py: test_power_and_unary_direction (negative exponent)
+# contract: EXPRESSION_ALGORITHM.md:211: 2 ** -2 is 2 ** (-2); the negative exponent depends on the numeric method, so the value is recorded, not expected
+F4_05:
+    return: int
+    run:
+        return: 2 ** -2
+end: F4_05

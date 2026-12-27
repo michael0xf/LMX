@@ -1,0 +1,7 @@
+# f4_07; expression_grouping_reference_test.py: contract grouping example (125)
+# contract: EXPRESSION_ALGORITHM.md:125: 10 * (2 + 3) is 50
+F4_07:
+    return: int
+    run:
+        return: 10 * (2 + 3)
+end: F4_07

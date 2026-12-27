@@ -1,0 +1,6 @@
+# f4_12; expression_grouping_reference_test.py: test_direct_and_grouped_use_one_method_and_one_formal_order (direct call)
+# contract: OPERATION_FORMS.md:5: `+`(a, b) selects the method with the exact name +; `+`(1, 2) is 3
+F4_12:
+    return: int
+    run:
+        return: `+`(1, 2)

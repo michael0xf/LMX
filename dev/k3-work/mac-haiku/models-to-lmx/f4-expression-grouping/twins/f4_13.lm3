@@ -1,0 +1,6 @@
+# f4_13; expression_grouping_reference_test.py: test_linear_ignores_precedence_and_association
+# contract: EXPRESSION_ALGORITHM.md:93: linear(1 + 2 * 3) is 9 (no precedence inside linear)
+F4_13:
+    return: int
+    run:
+        return: linear(1 + 2 * 3)

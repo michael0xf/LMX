@@ -1,0 +1,10 @@
+# f5_02; array_storage_reference_test.py: test_named_array_assignment_keeps_existing_instance_and_type
+# contract: ARRAY_STORAGE.ru.md 2.2 (the assignment copies the elements into the existing place): a := b gives a[0] = 7, a[2] = 9; 79
+F5_02:
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        b :[3]int [7 8 9]
+        a := b
+        return: a[0] * 10 + a[2]
+end: F5_02

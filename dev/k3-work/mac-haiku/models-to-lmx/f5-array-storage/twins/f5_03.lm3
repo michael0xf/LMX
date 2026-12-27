@@ -1,0 +1,9 @@
+# f5_03; array_storage_reference_test.py: test_generic_type_identity_does_not_include_initializer_length; test_fixed_shape_and_unspecified_shape_have_different_types
+# contract: ARRAY_STORAGE.ru.md:338: []int with length 3 into [3]int is not an error (the length matches; a warning); a[1] is 5
+F5_03:
+    return: int
+    run:
+        c :[]int [4 5 6]
+        a :[3]int [0 0 0]
+        a := c
+        return: a[1]

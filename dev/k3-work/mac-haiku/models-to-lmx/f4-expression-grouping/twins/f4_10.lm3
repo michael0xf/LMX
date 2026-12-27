@@ -1,0 +1,6 @@
+# f4_10; expression_grouping_reference_test.py: contract priorities (section 4)
+# contract: EXPRESSION_ALGORITHM.md section 4: 2 * 3 + 4 * 5 is 26
+F4_10:
+    return: int
+    run:
+        return: 2 * 3 + 4 * 5

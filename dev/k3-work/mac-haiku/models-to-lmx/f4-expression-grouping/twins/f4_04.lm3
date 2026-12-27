@@ -1,0 +1,6 @@
+# f4_04; expression_grouping_reference_test.py: test_power_and_unary_direction (unary)
+# contract: EXPRESSION_ALGORITHM.md:201: the unary threshold 130 is below ** at 131, so -2 ** 2 is -(2 ** 2) = -4; here (-2 ** 2) + 10 = 6 (no negative exit code)
+F4_04:
+    return: int
+    run:
+        return: (-2 ** 2) + 10

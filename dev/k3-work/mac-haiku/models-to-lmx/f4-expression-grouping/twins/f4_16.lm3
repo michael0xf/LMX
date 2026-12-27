@@ -1,0 +1,12 @@
+# f4_16; expression_grouping_reference_test.py: test_different_occurrences_keep_separate_effects
+# contract: the host test: each occurrence keeps its own effect: two get() calls and one counter: 2 calls, 1 + 1, 2 * 10 + 2 = 22
+Probe:
+    calls :int 0
+    return: int
+    get:
+        Probe\calls := Probe\calls + 1
+        return: 1
+    return: int
+    run:
+        x :int (Probe\get() + Probe\get())
+        return: x * 10 + Probe\calls

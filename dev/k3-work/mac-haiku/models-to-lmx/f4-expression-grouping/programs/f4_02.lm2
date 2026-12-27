@@ -1,0 +1,7 @@
+# f4_02; expression_grouping_reference_test.py: contract grouping (parentheses change the grouping)
+# contract: EXPRESSION_ALGORITHM.md:125 and section 4: (1 + 2) * 3 is 9
+F4_02:
+    return: int
+    run:
+        return: (1 + 2) * 3
+end: F4_02

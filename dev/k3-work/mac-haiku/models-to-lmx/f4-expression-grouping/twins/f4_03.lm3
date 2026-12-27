@@ -1,0 +1,6 @@
+# f4_03; expression_grouping_reference_test.py: test_priority_and_right_associative_power (power)
+# contract: EXPRESSION_ALGORITHM.md:199-201: ** at 131, right-associative: 2 ** 3 ** 2 is 2 ** 9 = 512
+F4_03:
+    return: int
+    run:
+        return: 2 ** 3 ** 2

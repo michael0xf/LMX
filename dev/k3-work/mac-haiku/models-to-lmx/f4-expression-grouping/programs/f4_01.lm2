@@ -1,0 +1,7 @@
+# f4_01; expression_grouping_reference_test.py: test_priority_and_right_associative_power
+# contract: EXPRESSION_ALGORITHM.md section 4: * binds tighter than +; 1 + 2 * 3 is 7
+F4_01:
+    return: int
+    run:
+        return: 1 + 2 * 3
+end: F4_01

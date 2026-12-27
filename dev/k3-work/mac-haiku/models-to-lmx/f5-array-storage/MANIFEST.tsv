@@ -1,0 +1,61 @@
+program	host_test	contract	expected	road
+f5_01	test_array_declaration_without_initializer_has_an_instance_value (and fixed slots)	ARRAY_STORAGE.ru.md:32 and 2 (a fixed declaration has slots; no zero fill is invented, so only a written value is read): write 5, read 5	5	both roads
+f5_02	test_named_array_assignment_keeps_existing_instance_and_type	ARRAY_STORAGE.ru.md 2.2 (the assignment copies the elements into the existing place): a := b gives a[0] = 7, a[2] = 9; 79	79	both roads
+f5_03	test_generic_type_identity_does_not_include_initializer_length; test_fixed_shape_and_unspecified_shape_have_different_types	ARRAY_STORAGE.ru.md:338: []int with length 3 into [3]int is not an error (the length matches; a warning); a[1] is 5	5	both roads
+f5_04	test_written_shape_contradiction_before_value_effects	ARRAY_STORAGE.ru.md:340: [3][2]int into [2][3]int is a refusal: the order and the axis limits differ	refusal	both roads
+f5_05	test_both_unequal_row_forms_diagnose_before_leaf_effects; test_partial_subarrays_reject_incompatible_local_counts	ARRAY_STORAGE.ru.md:106 and 4.3 (the rows of an initializer must agree; a short row is diagnosed before any leaf effect): refusal	refusal	both roads
+f5_06	test_exact_author_unequal_three_three_four_typed_form_is_diagnostic	ARRAY_STORAGE.ru.md 4.3: a typed 3 3 4 form of [3][3]int is a diagnostic: refusal (interpreter road only, SKIP.txt)	refusal	interpreter only
+f5_07	test_explicit_groups_cannot_exceed_multidimensional_rank	the host test: a group inside a rank-one Array is a second axis that the type does not have: refusal (contract section for groups; line not located)	refusal	both roads
+f5_08	test_bad_flat_and_partial_coordinate_access	ARRAY_STORAGE.ru.md section 3 (a partial coordinate is an Array, not a scalar): m[1] used as an int is refused	refusal	both roads
+f5_09	test_one_unknown_extent_is_derived_from_type_and_length	ARRAY_STORAGE.ru.md 1 and 4.3: [][3]int with two rows has the unknown extent 2 from the length; m[1][2] is 6	6	both roads
+f5_10	test_leaf_obtaining_is_once_in_source_context_and_order	the host test: each leaf of a written list is obtained once, in order: two calls of get() (each 1) give calls 2; 2 * 10 + 1 + 1 = 22	22	both roads
+
+# all 48 host tests and their disposition
+-	test_array_declaration_without_initializer_has_an_instance_value	program f5_01		disposition
+-	test_fixed_declaration_allocates_slots_without_invented_zero_fill	program f5_01 (written value only) + host-only slot allocation		disposition
+-	test_fixed_zero_extent_still_has_a_descriptor_and_no_capacity	acceptance array_computed (extent 0); sys_array_fixed (no capacity, refused)		disposition
+-	test_dynamic_reserve_uses_supplied_policy_and_keeps_unknown_axes	acceptance sys_array_grow (sys.reserve, sys.capacity)		disposition
+-	test_pointer_only_declaration_materializes_type_without_target_instance	acceptance array_pointer (a pointer place is rebound; no target)		disposition
+-	test_named_array_assignment_keeps_existing_instance_and_type	program f5_02		disposition
+-	test_pointer_nonpointer_rhs_writes_array_but_pointer_rhs_rebinds	acceptance array_pointer		disposition
+-	test_pointer_rhs_is_obtained_once_without_evaluating_a_target	host-only: the obtain count of a pointer right side (model object)		disposition
+-	test_numeric_rhs_uses_address_admission_without_target_write_fallback	host-only: the admission of a numeric address (model object)		disposition
+-	test_void_pointer_accepts_numeric_addresses_and_zero_by_same_admission	host-only: void pointer admission (model object)		disposition
+-	test_repeated_pointer_depth_preserves_rhs_type_dispatch	host-only: repeated pointer depth dispatch (model object)		disposition
+-	test_lmx_link_address_has_same_target_value_but_a_distinct_type	host-only: link type identity (model object); acceptance array_links_copy for the link copy		disposition
+-	test_address_of_ordinary_pointer_addresses_its_place	acceptance array_pointer (@ of a place)		disposition
+-	test_pointer_obtained_from_link_writes_existing_array_slots	host-only: a pointer from a link (model slots)		disposition
+-	test_flat_and_rank_three_coordinates_share_one_place	acceptance array_three_axes (flat row-major index, :2038)		disposition
+-	test_existing_final_element_policy_does_not_gain_axis_checks	host-only: the final-element policy of the model		disposition
+-	test_bad_flat_and_partial_coordinate_access	program f5_08		disposition
+-	test_flat_selection_retains_original_rank_and_type	host-only: a slice selection (the slice forms are not written on 226, file 3)		disposition
+-	test_zero_extent_keeps_rank_without_a_probe_element	acceptance array_computed (extent 0)		disposition
+-	test_semicolon_and_grouped_rows_use_one_constructor	acceptance array_literal (a written literal); the semicolon form itself is host-only		disposition
+-	test_author_final_forms_have_equal_shape_and_values	acceptance array_flat_six (a written [2][3] takes a flat six)		disposition
+-	test_both_unequal_row_forms_diagnose_before_leaf_effects	program f5_05		disposition
+-	test_leaf_obtaining_is_once_in_source_context_and_order	program f5_10		disposition
+-	test_nested_call_and_literal_semicolons_are_opaque_to_consumer	acceptance array_literal_call_and (refused on 226: a call among the elements of an Array input)		disposition
+-	test_rank_three_initializer_and_axis_depth_share_flat_store	acceptance array_three_axes		disposition
+-	test_inline_singleton_and_typed_reference_leaf_do_not_flatten	host-only: inline singleton shapes (model objects)		disposition
+-	test_ordinary_data_fields_have_independent_sizes_for_both_source_forms	host-only: ordinary data fields of a Structure (model objects)		disposition
+-	test_exact_author_unequal_three_three_four_typed_form_is_diagnostic	program f5_06 (interpreter only)		disposition
+-	test_generic_type_identity_does_not_include_initializer_length	program f5_03		disposition
+-	test_rows_do_not_persist_unknown_dimensions	host-only: unknown dimensions of the model		disposition
+-	test_one_unknown_extent_is_derived_from_type_and_length	program f5_09		disposition
+-	test_fixed_shape_and_unspecified_shape_have_different_types	program f5_03 (the warning case) + host-only type identities		disposition
+-	test_reserve_entry_is_independent_of_canonical_type	acceptance sys_array_grow		disposition
+-	test_dynamic_resize_is_separate_from_element_assignment	acceptance arrays_growth_int_m07 (sys.resize of a dynamic []int)		disposition
+-	test_zero_constraints_do_not_invent_unknown_extent	host-only: zero constraints of the model		disposition
+-	test_written_shape_contradiction_before_value_effects	program f5_04		disposition
+-	test_same_anonymous_structures_at_rank_one_and_two	host-only: anonymous Structures (model objects); acceptance array_of_structures for the instances		disposition
+-	test_explicit_structure_width_is_checked_before_total_count	host-only: Structure width (model); acceptance array_listed_structures for the listed items		disposition
+-	test_flat_multiline_data_has_no_structure_boundaries	host-only: multiline data (model)		disposition
+-	test_rank_three_complete_and_partial_structure_nesting	host-only: nested Structures of rank three (model)		disposition
+-	test_partial_subarrays_reject_incompatible_local_counts	program f5_05 (the same refusal)		disposition
+-	test_explicit_groups_cannot_exceed_multidimensional_rank	program f5_07		disposition
+-	test_explicit_link_value_copy_shares_existing_descriptor_and_parent	acceptance array_links_copy		disposition
+-	test_lmx_widens_to_raw_pointer_storage_without_replacing_slots	host-only: raw pointer storage (model slots)		disposition
+-	test_raw_pointer_array_does_not_assert_arena_provenance	host-only: arena provenance (model)		disposition
+-	test_slot_replacement_preserves_name_and_new_record_parent	host-only: slot replacement (model)		disposition
+-	test_copy_moves_stored_addresses_not_slot_addresses_or_records	acceptance array_links_copy		disposition
+-	test_dense_int_and_lmx_array_store_declared_elements_directly	acceptance array_fill and array_block_copy		disposition

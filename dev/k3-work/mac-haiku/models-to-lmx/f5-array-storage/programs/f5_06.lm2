@@ -1,0 +1,8 @@
+# f5_06; array_storage_reference_test.py: test_exact_author_unequal_three_three_four_typed_form_is_diagnostic
+# contract: ARRAY_STORAGE.ru.md 4.3: a typed 3 3 4 form of [3][3]int is a diagnostic: refusal (interpreter road only, SKIP.txt)
+F5_06:
+    return: int
+    run:
+        m :[3][3]int [[1 2 3] [4 5 6] [7 8 9 10]]
+        return: m[0][0]
+end: F5_06

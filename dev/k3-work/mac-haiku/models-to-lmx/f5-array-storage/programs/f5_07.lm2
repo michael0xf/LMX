@@ -1,0 +1,8 @@
+# f5_07; array_storage_reference_test.py: test_explicit_groups_cannot_exceed_multidimensional_rank
+# contract: the host test: a group inside a rank-one Array is a second axis that the type does not have: refusal (contract section for groups; line not located)
+F5_07:
+    return: int
+    run:
+        v :[]int [[1 2] [3 4]]
+        return: v[0]
+end: F5_07

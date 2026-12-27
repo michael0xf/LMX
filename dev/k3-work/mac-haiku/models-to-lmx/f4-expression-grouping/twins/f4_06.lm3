@@ -1,0 +1,6 @@
+# f4_06; expression_grouping_reference_test.py: contract: C-like left association (section 4)
+# contract: EXPRESSION_ALGORITHM.md section 4: the C analogues keep their relative priority and association; 10 - 3 - 2 is 5
+F4_06:
+    return: int
+    run:
+        return: 10 - 3 - 2

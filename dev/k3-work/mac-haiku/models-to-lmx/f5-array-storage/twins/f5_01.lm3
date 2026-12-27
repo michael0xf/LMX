@@ -1,0 +1,8 @@
+# f5_01; array_storage_reference_test.py: test_array_declaration_without_initializer_has_an_instance_value (and fixed slots)
+# contract: ARRAY_STORAGE.ru.md:32 and 2 (a fixed declaration has slots; no zero fill is invented, so only a written value is read): write 5, read 5
+F5_01:
+    return: int
+    run:
+        v :[3]int
+        v[0] := 5
+        return: v[0]

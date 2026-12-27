@@ -1,0 +1,1 @@
+switch_thunk	switch_thunk.lm2	SwitchThunk\run	0	a thunk of snprintf and getcwd in the product; the platform's cc builds it by dev/k3-work/mac/switches/check_cc.sh

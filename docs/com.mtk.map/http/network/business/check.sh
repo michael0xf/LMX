@@ -9,7 +9,7 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 sh lmx-dev/libraries/check/build.sh "$1" "$work/check" "$(cat "$cases/program.lm2")" \
-    "$cases/mix.lm2" "$cases/machine.lm2" "$cases/session.lm2"
+    "$cases/mix.lm2" "$cases/mix_session.lm2" "$cases/machine.lm2" "$cases/session.lm2"
 for kind in orders stock; do
     echo "Mix $kind"
     mkdir "$work/$kind"

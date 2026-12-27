@@ -1,0 +1,83 @@
+include: "mcp_probe.lm2"
+include: "loopback.lm2"
+include: "sdl.lm2"
+
+CommanderMcp:
+    scenario:
+        root :@char
+        port :int
+        readKey :@char
+        writeKey :@char
+        sdl :int
+        return: int
+        run:
+            if: sdl = 0
+                check.window\resize(180 26)
+            if: CheckSdl.display\wait(sdl "note.txt") = 0
+                return: 0
+            i :int 1
+            while: i <= 9
+                if: i = 7
+                    if: CheckSdl.display\wait(sdl "Y Confirm") = 0
+                        return: 0
+                    if: sdl = 0
+                        answer :[262146]char
+                        data :@char "message:\n    op: \"status\"\n\n"
+                        if: CheckLocal.request\run("agent/reply" "agent/request" data c.strlen(data) 0U 0 0 @answer[0] 262146U) = 0 || c.strstr(@answer[0] "phase: 1") = 0
+                            return: 0
+                stop :size_t 0U
+                if: i = 9
+                    if: c.access("Right/copy.txt" c.F_OK) = 0
+                        return: 0
+                    if: sdl
+                        if: CheckSdl.event\send("text Y") = 0
+                            return: 0
+                    else:
+                        PseudoTerminal.input\send("Y")
+                    stop := (Clock\size_t\now() + 10000U)
+                    while: c.access("Right/copy.txt" c.F_OK) != 0
+                        if: Clock\deadline_now_to_int\passed(stop Clock\size_t\now()) || PseudoTerminal.read\poll(20) < 0
+                            return: 0
+                row :@c.cJSON CheckLocal.table\read(root)
+                ok :int CheckMcp.fixture\run(port readKey writeKey row i)
+                while: ok = 0 && i = 9 && Clock\deadline_now_to_int\passed(stop Clock\size_t\now()) = 0 && PseudoTerminal.read\poll(50) >= 0
+                    ok := CheckMcp.fixture\run(port readKey writeKey row i)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Commander MCP failed at line %d\n" i)
+                    return: 0
+                i += 1
+            return: c.fgetc(c.stdin) = c.EOF && c.ferror(c.stdin) = 0 && Panels.file\same("Left/note.txt" "hello") && Panels.file\same("Right/copy.txt" "hello")
+    start:
+        return: int
+        run:
+            sdl :int c.getenv("CHECK_SDL") != 0
+            root :[256]char
+            reader :[80]char
+            writer :[80]char
+            number :[64]char
+            pipe :[320]char
+            table :[4096]char
+            c.strcpy(@reader[0] "LMX_MCP_TOKEN=")
+            c.strcpy(@writer[0] "LMX_MCP_WRITE_TOKEN=")
+            readKey :@char @reader[0] + c.strlen(@reader[0])
+            writeKey :@char @writer[0] + c.strlen(@writer[0])
+            if: Panels.test\prepare() = 0 || c.getcwd(@root[0] 256U) = 0 || Panels.file\put("Left/note.txt" "hello") = 0 || CheckMcp.key\fresh(readKey) = 0 || CheckMcp.key\fresh(writeKey) = 0
+                return: 1
+            port :int 0
+            fd :int Loopback.listener\open(@port)
+            if: fd < 0
+                return: 1
+            c.snprintf(@number[0] 64U "LMX_COMMANDER_MCP_PORT=%d" port)
+            c.snprintf(@pipe[0] 320U "LMX_COMMANDER_PIPE=%s/agent" @root[0])
+            c.snprintf(@table[0] 4096U "LMX_MCP_CATALOGUE=%s.sqlite" c.getenv("CHECK_EXE"))
+            env :[]@char [@reader[0] @writer[0] @number[0] @pipe[0] @table[0] "LMX_SDL_EDITOR=1" "SDL_VIDEO_DRIVER=dummy"]
+            c.close(fd)
+            if: Panels.variables\start(@env[0] (5 + sdl * 2)) = 0
+                return: 1
+            ok :int scenario\run(@root[0] port readKey writeKey sdl)
+            if: ok && sdl
+                ok := CheckSdl.event\send("F10")
+            if: ok = 0
+                PseudoTerminal.failure\report("Commander MCP failed" "HTTP, local channel or keyboard")
+            return: check.terminal\close()

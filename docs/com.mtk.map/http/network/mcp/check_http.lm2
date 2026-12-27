@@ -1,0 +1,97 @@
+include: "mcp_probe.lm2"
+
+MixHttp:
+    step:
+        port :int
+        readKey :@char
+        writeKey :@char
+        row :@c.cJSON
+        line :int
+        return: int
+        run:
+            via :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 0))
+            msg :@c.cJSON c.cJSON_GetArrayItem(row 1)
+            want :@c.cJSON c.cJSON_GetArrayItem(row 2)
+            if: via = 0 || msg = 0
+                return: 0
+            if: c.strcmp(via "lmx") = 0 && c.cJSON_IsString(msg)
+                text :@char check.request\text(port readKey msg\valuestring)
+                if: text = 0
+                    return: 0
+                answer :@c.cJSON MixSession.packet\decode(text "sample")
+                c.free(text)
+                same :int check.answer\same("LMX" line want answer)
+                c.cJSON_Delete(answer)
+                return: same
+            method :@char MixSession.string\get(msg "method")
+            if: method = 0
+                return: MixTest.step\run(row 0 line)
+            key :@char 0
+            if: c.strcmp(via "write") = 0
+                key := writeKey
+            if: c.strcmp(via "read") = 0
+                key := readKey
+            if: key = 0 && c.strcmp(via "stdio") != 0
+                return: 0
+            if: want = 0
+                return: key = 0 && CheckMcp.notify\send(2 msg)
+            response :@c.cJSON CheckMcp.query\send(2 port key msg)
+            call :int c.strcmp(method "tools/call") = 0
+            ok :int MixSession.field\get(response "error") = 0 && CheckMcp.rpc\verify(response want call line)
+            result :@c.cJSON MixSession.field\get(response "result")
+            if: ok && call && MixSession.field\get(MixSession.field\get(want "structuredContent") "actions") = 0
+                ok := check.answer\same(via line MixSession.field\get(want "structuredContent") MixSession.field\get(result "structuredContent"))
+            if: ok && key = writeKey && c.strcmp(method "tools/list") = 0
+                # Only the HTTP listener advertises the catalogue in slot zero.
+                c.cJSON_DeleteItemFromArray(MixSession.field\get(result "tools") 0)
+                adapter :@c.cJSON check.dialog\json(2 msg 60000)
+                ok := check.answer\same("stdio and HTTP schemas" line MixSession.field\get(adapter "result") result)
+                c.cJSON_Delete(adapter)
+            c.cJSON_Delete(response)
+            return: ok
+    start:
+        return: int
+        suite:
+            buf :[4096]char
+            if: c.fgets(@buf[0] 4096 c.stdin) = 0
+                return: 1
+            fixture :@c.cJSON c.cJSON_ParseWithOpts(@buf[0] 0 1)
+            count :@c.cJSON MixSession.field\get(fixture "requests")
+            readKey :[49]char
+            writeKey :[49]char
+            if: c.cJSON_IsNumber(count) = 0 || MixSession.setup\open(fixture) = 0
+                return: 1
+            n :int count\valueint
+            c.cJSON_Delete(fixture)
+            c.snprintf(@buf[0] 4096U "%d" MixSession\State\port)
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @buf[0])
+            c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+            c.cJSON_AddStringToObject(env "LMX_TREE_AGENT_TOKEN" MixSession.token\get("agent"))
+            c.cJSON_AddStringToObject(env "CHECK_ADAPTER" c.getenv("CHECK_ADAPTER"))
+            c.cJSON_AddStringToObject(env "CHECK_CLIENT" c.getenv("CHECK_CLIENT"))
+            if: check.program\start(2 "./stdio" env) = 0
+                return: 1
+            c.cJSON_AddStringToObject(env "LMX_MCP_CATALOGUE" c.getenv("CHECK_CATALOGUE"))
+            port :int CheckMcp.listener\open(1 c.getenv("CHECK_HTTP") env @readKey[0] @writeKey[0])
+            c.cJSON_Delete(env)
+            if: port = 0
+                return: 1
+            i :int 0
+            while: c.fgets(@buf[0] 4096 c.stdin) != 0
+                row :@c.cJSON c.cJSON_ParseWithOpts(@buf[0] 0 1)
+                ok :int step\run(port @readKey[0] @writeKey[0] row i + 2)
+                c.cJSON_Delete(row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Failed line %d: %.500s\n" i + 2 @buf[0])
+                    return: 1
+                i += 1
+            if: i != n || n <= 0 || c.ferror(c.stdin) || check.child\finish(2) = 0
+                return: 1
+            c.printf("PASS %d Mix, HTTP, stdio and LMX requests\n" i)
+            return: 0
+        run:
+            result :int start\suite()
+            check.children\stop()
+            c.cJSON_Delete((cast: (@c.cJSON) MixSession\State\owner))
+            return: result

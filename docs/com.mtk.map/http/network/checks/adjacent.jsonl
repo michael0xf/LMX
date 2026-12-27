@@ -1,0 +1,8 @@
+{"requests":7}
+["root",{"id":"mix1","op":"create","profile":"text","text":"xaaaaay"},{"ok":true,"revision":0,"profile":"text","pageBytes":32768,"cells":["xaaaaay"],"path":"0"}]
+["alice",{"id":"mix2","op":"open","path":"0"},{"ok":true,"revision":0,"profile":"text","pageBytes":32768,"cells":["xaaaaay"],"cursor":"c1","position":0,"offset":0,"bias":"right","owner":"root"}]
+["alice",{"id":"mix3","op":"replace","cursor":"c1","query":"aa","text":"","all":true,"baseRevision":0},{"ok":true,"revision":1,"caret":1,"bytes":3,"changed":2,"skipped":[],"skippedAt":[],"owner":"root"}]
+["alice",{"id":"mix4","op":"snapshot","cursor":"c1"},{"ok":true,"revision":1,"profile":"text","pageBytes":32768,"cells":["xay"],"cursor":"c1","position":0,"offset":0,"bias":"right","owner":"root","path":"0"}]
+["alice",{"id":"mix5","op":"undo","cursor":"c1","baseRevision":1},{"ok":true,"revision":2,"profile":"text","pageBytes":32768,"cells":["xaaaaay"],"caret":3,"owner":"root"}]
+["alice",{"id":"mix6","op":"redo","cursor":"c1","baseRevision":2},{"ok":true,"revision":3,"profile":"text","pageBytes":32768,"cells":["xay"],"caret":1,"owner":"root"}]
+["alice",{"id":"mix7","op":"replace","cursor":"c1","query":"a","text":"a","all":true,"baseRevision":3},{"ok":true,"revision":3,"bytes":3,"changed":0,"skipped":[],"skippedAt":[],"owner":"root"}]

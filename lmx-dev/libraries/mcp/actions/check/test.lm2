@@ -6,25 +6,12 @@ CounterCheck:
         play:
             reader :[49]char
             writer :[49]char
-            if: CheckMcp.key\fresh(@reader[0]) = 0 || CheckMcp.key\fresh(@writer[0]) = 0
-                c.fputs("Cannot prepare temporary read and write keys.\n" c.stderr)
-                return: 1
             options :@c.cJSON c.cJSON_CreateObject()
             c.cJSON_AddStringToObject(options "LMX_MCP_CATALOGUE" "build.sqlite")
-            c.cJSON_AddStringToObject(options "LMX_MCP_TOKEN" @reader[0])
-            c.cJSON_AddStringToObject(options "LMX_MCP_WRITE_TOKEN" @writer[0])
-            started :int check.program\start(0 "./product/lmx" options)
+            port :int CheckMcp.listener\open(0 "./product/lmx" options @reader[0] @writer[0])
             c.cJSON_Delete(options)
-            if: started = 0
-                return: 2
-            url :@char check.read\line(0 12000)
-            port :int 0
-            size :int 0
-            if: url != 0
-                c.sscanf(url "http://127.0.0.1:%5d/mcp%n" @port @size)
-            if: size = 0 || url[size] != 0 || port < 1 || port > 65535
-                c.fputs("Application did not publish a local MCP URL.\n" c.stderr)
-                return: 3
+            if: port = 0
+                return: 1
             line :int 0
             buf :[4096]char
             while: c.fgets(@buf[0] 4096 c.stdin) != 0

@@ -128,14 +128,14 @@ N=docs/com.mtk.map/http/network
 TREE=/tmp/mix-build/tree/product/lmx
 sh "$N/checks/run.sh" "$TOOL" "$(mktemp -d)/check" "$TREE" upload
 python3 -B "$N/check_collaboration_large.py" "$TREE"
-python3 -B "$N/check_collaboration_search.py" "$TREE"
+sh "$N/checks/run.sh" "$TOOL" "$(mktemp -d)/search" "$TREE" search adjacent search_archive
 ```
 
 [Загрузка](checks/upload.jsonl) проверяет обрыв, повтор и смену
 контрольных точек. [Проверка размеров](check_collaboration_large.py) проходит
 1, 10 и 50 МиБ, сравнивает каждый байт экспорта, печатает время операций и
 память владельца. Ключи `--sizes 1 --journal` добавляют перезапуски на размере
-1 МиБ. [Проверка поиска](check_collaboration_search.py) включает пересечения
+1 МиБ. [Проверка поиска](checks/search_archive.jsonl) включает пересечения
 с правками из архивных страниц, отмену группы, предложения и возврат версии.
 
 С размером текста растут объём хранимых данных, число переданных частей

@@ -1,0 +1,242 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<poll.h>"
+include: "<cJSON.h>"
+include: "<sys/stat.h>"
+include: "<unistd.h>"
+include: "<glob.h>"
+
+# Black-box HTTP and a separate, persistent, stdin/stdout text client.
+MixSession:
+    import: @layout
+    State:
+        port :int 0
+        stream :[24]char
+        serial :int 0
+        agent :int 0
+        desk :int 0
+        owner :@ 0
+        exe :@char 0
+    ---
+    field:
+        item :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(item key)
+    string:
+        item :@c.cJSON
+        key :@char
+        return: @char
+        get:
+            return: c.cJSON_GetStringValue(field\get(item key))
+    token:
+        actor :@char
+        return: @char
+        get:
+            if: c.strcmp(actor "alice") = 0
+                return: "EEEEEEEEEEEEEEEEEEEEEEEE"
+            if: c.strcmp(actor "bob") = 0
+                return: "BBBBBBBBBBBBBBBBBBBBBBBB"
+            if: c.strcmp(actor "desk") = 0
+                return: "DDDDDDDDDDDDDDDDDDDDDDDD"
+            if: c.strcmp(actor "root") = 0
+                return: "AAAAAAAAAAAAAAAAAAAAAAAA"
+            if: c.strcmp(actor "agent2") = 0
+                return: "HHHHHHHHHHHHHHHHHHHHHHHH"
+            if: c.strcmp(actor "agent") = 0
+                return: "GGGGGGGGGGGGGGGGGGGGGGGG"
+            return: 0
+    owner:
+        return: int
+        port:
+            return: State\port
+        start:
+            if: check.program\restart(0 State\exe (cast: (@c.cJSON) State\owner)) = 0
+                return: 0
+            State\port := check.child\port(0)
+            return: State\port > 0
+        client:
+            if: State\agent
+                return: 1
+            port :[16]char
+            c.snprintf(@port[0] 16U "%d" State\port)
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "agent")
+            c.cJSON_AddStringToObject(env "LMX_TREE_IP" "127.0.0.1")
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @port[0])
+            c.cJSON_AddStringToObject(env "LMX_TREE_TOKEN" token\get("agent"))
+            State\agent := check.program\start(1 c.getenv("CHECK_CLIENT") env)
+            c.cJSON_Delete(env)
+            return: State\agent
+    # The mounted tree is a separate owner. Direct requests use its own
+    # administrative key, forwarded requests use the root-to-desk link.
+    link:
+        roles :@char
+        return: int
+        mount:
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+            c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "desk")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" token\get("desk"))
+            c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "root=KKKKKKKKKKKKKKKKKKKKKKKK")
+            c.cJSON_AddStringToObject(env "LMX_WWM_ROLES" roles)
+            started :int check.program\start(2 State\exe env)
+            c.cJSON_Delete(env)
+            if: started = 0
+                return: 0
+            State\desk := check.child\port(2)
+            if: State\desk <= 0
+                return: 0
+            address :[96]char
+            c.snprintf(@address[0] 96U "desk=127.0.0.1:%d/KKKKKKKKKKKKKKKKKKKKKKKK" State\desk)
+            return: c.cJSON_AddStringToObject((cast: (@c.cJSON) State\owner) "LMX_WWM_LINKS" @address[0]) != 0
+    setup:
+        fixture :@c.cJSON
+        return: int
+        open:
+            State\exe := c.getenv("CHECK_EXE")
+            if: c.cJSON_IsTrue(field\get(fixture "previous")) && c.getenv("CHECK_OLD_EXE") != 0
+                State\exe := c.getenv("CHECK_OLD_EXE")
+            folder :@char c.getenv("CHECK_WORK")
+            if: State\exe = 0 || folder = 0 || c.chdir(folder) != 0
+                c.fprintf(c.stderr "Supply CHECK_EXE and a fresh CHECK_WORK directory.\n")
+                return: 0
+            env :@c.cJSON c.cJSON_CreateObject()
+            State\owner := env
+            branch :@char string\get(fixture "branch")
+            if: branch != 0
+                c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+                c.cJSON_AddStringToObject(env "LMX_WWM_BIND" "127.0.0.1")
+                c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" branch)
+                c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" token\get("root"))
+                c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "root=EEEEEEEEEEEEEEEEEEEEEEEE")
+                return: owner\start()
+            stream :@char string\get(fixture "stream")
+            if: stream != 0
+                if: c.strlen(stream) >= 24U || stream[0] = 0
+                    return: 0
+                c.strcpy(@(State\stream[0]) stream)
+            compact :@char string\get(fixture "compact")
+            if: compact != 0 && c.getenv("CHECK_COMPACT") != 0
+                compact := c.getenv("CHECK_COMPACT")
+            if: compact != 0
+                if: c.mkdir("keys" 448) != 0 || c.mkdir("data" 448) != 0
+                    c.perror("Cannot create private journal folders")
+                    return: 0
+                c.cJSON_AddStringToObject(env "LMX_TREE_JOURNAL_KEYS" "keys")
+                c.cJSON_AddStringToObject(env "LMX_TREE_JOURNAL_DATA" "data")
+                if: c.strcmp(compact "default") != 0
+                    c.cJSON_AddStringToObject(env "LMX_TREE_COMPACT" compact)
+                c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "journal-init")
+                if: check.program\start(0 State\exe env) = 0 || check.child\finish(0) = 0
+                    return: 0
+                c.cJSON_DeleteItemFromObjectCaseSensitive(env "LMX_TREE_MODE")
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+            c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "root")
+            c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" token\get("root"))
+            if: c.cJSON_IsTrue(field\get(fixture "agent2"))
+                c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "alice=EEEEEEEEEEEEEEEEEEEEEEEE,bob=BBBBBBBBBBBBBBBBBBBBBBBB,agent=GGGGGGGGGGGGGGGGGGGGGGGG,agent2=HHHHHHHHHHHHHHHHHHHHHHHH")
+            else:
+                c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" "alice=EEEEEEEEEEEEEEEEEEEEEEEE,bob=BBBBBBBBBBBBBBBBBBBBBBBB,agent=GGGGGGGGGGGGGGGGGGGGGGGG")
+            roles :@char string\get(fixture "roles")
+            if: roles != 0
+                c.cJSON_AddStringToObject(env "LMX_WWM_ROLES" roles)
+            ttl :@char string\get(fixture "ttl")
+            if: ttl != 0
+                c.cJSON_AddStringToObject(env "LMX_WWM_PRESENCE_TTL" ttl)
+            deskRoles :@char string\get(fixture "deskRoles")
+            if: deskRoles != 0 && link\mount(deskRoles) = 0
+                return: 0
+            return: owner\start()
+    # Decode only the LMX string containing the JSON reply. A double
+    # backslash is literal and must not hide the following digits.
+    packet:
+        body :@char
+        id :@char
+        return: @c.cJSON
+        decode:
+            prefix :[256]char
+            n :int c.snprintf(@prefix[0] 256U "message:\n    correlation: \"%s\"\n    expression:\n        result:\n            json: " id)
+            if: n < 1 || n >= 256 || c.strncmp(body @prefix[0] (cast: (size_t) n)) != 0
+                c.fprintf(c.stderr "Missing result or different correlation, expected %s.\n" id)
+                return: 0
+            p :@char body + n
+            dst :@char p
+            while: p[0] != 0
+                if: p[0] = '\\' && p[1] != 0
+                    if: c.strncmp(p "\\173" 4U) = 0
+                        dst[0] := 123
+                        dst := dst + 1U
+                        p := p + 4U
+                        continue
+                    dst[0] := p[0]
+                    p := p + 1U
+                    dst := dst + 1U
+                dst[0] := p[0]
+                dst := dst + 1U
+                p := p + 1U
+            dst[0] := 0
+            raw :@c.cJSON c.cJSON_ParseWithOpts(body + n 0 1)
+            answer :@c.cJSON 0
+            if: c.cJSON_IsString(raw)
+                answer := c.cJSON_ParseWithOpts(raw\valuestring 0 1)
+            c.cJSON_Delete(raw)
+            return: answer
+    invoke:
+        actor :@char
+        msg :@c.cJSON
+        id :@char
+        return: @c.cJSON
+        exchange:
+            if: c.strcmp(actor "client") = 0
+                if: owner\client() = 0
+                    return: 0
+                return: check.dialog\json(1 msg 60000)
+            tokenValue :@char token\get(actor)
+            status :int 200
+            if: c.strcmp(actor "invalid") = 0
+                tokenValue := "AAAAAAAAAAAAAAAAAAAAAAAAx"
+                status := 403
+            if: tokenValue = 0
+                return: 0
+            params :@c.cJSON c.cJSON_Duplicate(msg 1)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(params "id")
+            json :@char c.cJSON_PrintUnformatted(params)
+            c.cJSON_Delete(params)
+            literal :@char MessageValues.literal\quote(json)
+            c.cJSON_free(json)
+            if: literal = 0
+                return: 0
+            size :size_t c.strlen(literal) + c.strlen(id) + 128U
+            body :@char (cast: (@char) c.malloc(size))
+            if: body = 0
+                c.free(literal)
+                return: 0
+            c.snprintf(body size "message:\n    id: \"%s\"\n    expression:\n        wwm:\n            paramsJson: %s\n" id literal)
+            c.free(literal)
+            port :int State\port
+            if: c.strcmp(actor "desk") = 0
+                port := State\desk
+            result :@char check.http\post(port "/wwm" tokenValue "application/lmx" body status)
+            c.free(body)
+            if: result = 0
+                return: 0
+            if: status = 403
+                visible :int c.strstr(result "cells") != 0
+                c.free(result)
+                if: visible
+                    c.fprintf(c.stderr "A denied request exposed cells.\n")
+                    return: 0
+                refusal :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddNumberToObject(refusal "status" status)
+                return: refusal
+            answer :@c.cJSON packet\decode(result id)
+            c.free(result)
+            return: answer

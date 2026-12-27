@@ -1,0 +1,53 @@
+include: "<poll.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# Commander SDL test port. One private working directory per window. The
+# child removes the event only after it has closed the rendered frame.
+CheckSdl:
+    event:
+        command :@char
+        return: int
+        send:
+            if: c.access("sdl.event" c.F_OK) = 0 || check.file\write("sdl.pending" command c.strlen(command)) = 0 || c.rename("sdl.pending" "sdl.event") != 0
+                return: 0
+            stop :size_t (Clock\size_t\now() + 60000U)
+            while: c.access("sdl.event" c.F_OK) = 0
+                if: Clock\deadline_now_to_int\passed(stop Clock\size_t\now())
+                    c.fprintf(c.stderr "SDL did not acknowledge %.100s\n" command)
+                    return: 0
+                c.poll(0 0U 10)
+            return: 1
+    frame:
+        needle :@char
+        return: int
+        wait:
+            stop :size_t (Clock\size_t\now() + 60000U)
+            buf :[65536]char
+            while: Clock\deadline_now_to_int\passed(stop Clock\size_t\now()) = 0
+                if: event\send("frame") = 0
+                    return: 0
+                page :@c.FILE c.fopen("sdl.frame" "rb")
+                if: page = 0
+                    return: 0
+                n :size_t c.fread(@buf[0] 1U 65535U page)
+                good :int c.feof(page) && c.ferror(page) = 0
+                c.fclose(page)
+                if: good = 0
+                    return: 0
+                buf[n] := 0
+                if: c.strstr(@buf[0] needle) != 0
+                    return: 1
+            c.fprintf(c.stderr "Missing text on the SDL screen: %s\n" needle)
+            return: 0
+    # A scenario shared by the PTY and window can wait for the same label.
+    display:
+        sdl :int
+        word :@char
+        return: int
+        wait:
+            if: sdl
+                return: frame\wait(word)
+            check.screen\step("" word)
+            return: check.terminal\failed() = 0

@@ -29,5 +29,8 @@ set --
 if [ -n "$zip" ]; then
     set -- -Idocs/core_catalog/examples -I"$zip" "$zip"/miniz*.c
 fi
+if [ -f "$out/src/modules/mcp_probe.lm2" ]; then
+    set -- "$@" lmx-dev/libraries/process/process.c
+fi
 "${CC:-tcc}" $CFLAGS -std=c99 -I"$here" -I"$base/lmx_commander/native" -I"$vt/include" -I"$vt/../cjson" -Ilmx-dev/libraries/process \
     -o "$out/product/lmx" "$out/product/lmx.c" "$vt/src/"*.c "$vt/../cjson/cJSON.c" "$@" $LIBS

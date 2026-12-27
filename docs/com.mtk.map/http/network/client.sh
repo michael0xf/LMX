@@ -74,7 +74,11 @@ if [ "${3:-}" = mcp ]; then
     mv "$out/tree.lm2" "$modules/tree.lm2"
     # mcp/build.sh supplies the shared JSON reader and the crypto package.
     rm "$modules/values.lm2"
-    python3 -I -B "$network/mcp/publish.py" > "$modules/app_actions.lm2"
+    # Embed one trusted JSON string per action. LMX reads the same schemas as stdio.
+    cp "$network/mcp/mix.lm2" "$modules/app_actions.lm2"
+    sed -e 's/\\/\\134/g; s/"/\\042/g; s/{/\\173/g; s/}/\\175/g' \
+        -e 's/^/            AppActions.tool\\publish("/; s/$/")/' \
+        "$network/mcp/tools.jsonl" >> "$modules/app_actions.lm2"
     cp "$network/mcp/program.lm2" "$modules/program.lm2"
     cd "$root"
     LMX_ACTIONS=1 PROGRAM=program.lm2 APPLICATION_ROOT=$modules \

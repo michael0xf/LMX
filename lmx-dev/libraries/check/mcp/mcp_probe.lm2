@@ -6,6 +6,7 @@ include: "<string.h>"
 
 # Loopback MCP checks. One JSON array per line:
 # credential, HTTP status, method, parameters, expected result.
+# Optional sixth column for tools/call: text required in structuredContent.lmx.
 # "raw" sends a string or that many x bytes, with optional Origin.
 # "lmx" sends a literal message and looks for the listed reply fragments.
 CheckMcp:
@@ -26,6 +27,30 @@ CheckMcp:
                 c.snprintf(dst + i * 2 3U "%02x" (cast: (uint) bytes[i]))
                 i += 1
             return: 1
+    # Start a loopback listener with two unrelated temporary keys. The
+    # caller supplies 49-byte buffers and retains ownership of options.
+    listener:
+        slot :int
+        exe :@char
+        options :@c.cJSON
+        reader :@char
+        writer :@char
+        return: int
+        open:
+            if: CheckMcp.key\fresh(reader) = 0 || CheckMcp.key\fresh(writer) = 0
+                c.fputs("Cannot prepare temporary read and write keys.\n" c.stderr)
+                return: 0
+            if: c.cJSON_AddStringToObject(options "LMX_MCP_TOKEN" reader) = 0 || c.cJSON_AddStringToObject(options "LMX_MCP_WRITE_TOKEN" writer) = 0 || check.program\start(slot exe options) = 0
+                return: 0
+            url :@char check.read\line(slot 60000)
+            port :int 0
+            size :int 0
+            if: url != 0
+                c.sscanf(url "http://127.0.0.1:%5d/mcp%n" @port @size)
+            if: size = 0 || url[size] != 0 || port < 1 || port > 65535
+                c.fputs("Application did not publish a local MCP URL.\n" c.stderr)
+                return: 0
+            return: port
     # Nonempty objects select fields. Arrays have the expected order and
     # cardinality. An empty object must really be empty (e.g. a ping).
     compare:
@@ -94,6 +119,34 @@ CheckMcp:
                     return: 0
                 piece := piece\next
             return: 1
+    # One complete RPC frame, on a stdio child if key is absent. The
+    # caller owns the returned JSON tree. Notifications have no reply.
+    query:
+        slot :int
+        port :int
+        key :@char
+        msg :@c.cJSON
+        return: @c.cJSON
+        send:
+            if: key = 0
+                return: check.dialog\json(slot msg 60000)
+            body :@char c.cJSON_PrintUnformatted(msg)
+            reply :@char check.request\mcp(port key body)
+            c.cJSON_free(body)
+            if: reply = 0
+                return: 0
+            response :@c.cJSON c.cJSON_ParseWithOpts(reply 0 1)
+            c.free(reply)
+            return: response
+    notify:
+        slot :int
+        msg :@c.cJSON
+        return: int
+        send:
+            body :@char c.cJSON_PrintUnformatted(msg)
+            sent :int c.cJSON_GetObjectItemCaseSensitive(msg "id") = 0 && check.send\line(slot body)
+            c.cJSON_free(body)
+            return: sent
     fixture:
         port :int
         readKey :@char
@@ -158,6 +211,12 @@ CheckMcp:
                 else:
                     answer :@c.cJSON c.cJSON_ParseWithOpts(reply 0 1)
                     ok := CheckMcp.rpc\verify(answer want (c.strcmp(method "tools/call") = 0) line)
+                    if: ok && c.cJSON_GetArraySize(row) > 5
+                        result :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(answer "result")
+                        fields :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(result "structuredContent")
+                        lmx :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(fields "lmx"))
+                        word :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 5))
+                        ok := lmx != 0 && word != 0 && c.strstr(lmx word) != 0
                     c.cJSON_Delete(answer)
                 if: ok = 0
                     c.fprintf(c.stderr "MCP line %d (%s) received %.500s\n" line method reply)

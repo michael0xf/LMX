@@ -117,3 +117,24 @@ AppActions:
             if: answer = 0
                 return: MixWire.error\make("outcomeUnknown" 0)
             return: answer
+    # A write receipt is mandatory exactly for the five editing actions.
+    tool:
+        json :@char
+        publish:
+            item :@c.cJSON MessageValues.raw\object(json)
+            input :@c.cJSON c.cJSON_DetachItemFromObjectCaseSensitive(item "inputSchema")
+            required :@c.cJSON MixWire.field\get(input "required")
+            if: c.cJSON_IsArray(required) = 0
+                McpActions\bad := 1
+                c.cJSON_Delete(input)
+            else:
+                edit :int 0
+                key :@c.cJSON required\child
+                while: key != 0
+                    if: c.cJSON_IsString(key) && c.strcmp(key\valuestring "requestId") = 0
+                        edit := 1
+                    key := key\next
+                McpActions.record\put(AgentTools.field\text(item "name") "TreeClient.command.run" AgentTools.field\text(item "description") input edit)
+            c.cJSON_Delete(item)
+    table:
+        fill:

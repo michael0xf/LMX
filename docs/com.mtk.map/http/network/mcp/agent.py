@@ -11,59 +11,8 @@ from threading import Timer
 
 VERSIONS = ('2025-11-25', '2025-06-18')
 MAX_LINE = 512 * 1024
-COUNT = dict(type='integer', minimum=0, maximum=2147483647)
-PATH = dict(type='string', pattern=r'^[0-9]+(\.[0-9]+)*$', maxLength=8192,
-            description='Dot-separated document path in the Mix tree, for example 0.2.')
-SPAN = dict(beginByte=COUNT, endByte=COUNT)
-CHANGE = dict(path=PATH, baseRevision=COUNT, **SPAN, text=dict(type='string'),
-              requestId=dict(type='string', pattern='^[A-Za-z0-9_-]{1,32}$',
-                             description='Use Wdesk_000000000001 with an independent stream per client (1-18 letters, digits, hyphens) and 12 increasing digits. Retry unchanged until answered. A larger number retires all smaller numbers. Never resubmit a retired write.'))
-
-
-QUERY = dict(type='string', minLength=1, description='Literal UTF-8 text. Offsets are in bytes.')
-STACK = dict(path=PATH, baseRevision=COUNT, requestId=CHANGE['requestId'])
-REPLACE = dict(path=PATH, query=QUERY, baseRevision=COUNT, text=CHANGE['text'],
-               requestId=CHANGE['requestId'], all=dict(type='boolean'))
-
-
-def tool(name, description, fields, required=(), **constraints):
-    schema = dict(type='object', properties=fields, required=list(required),
-                  additionalProperties=False, **constraints)
-    return dict(name=name, description=description, inputSchema=schema)
-
-
-TOOLS = [
-    tool('documents', 'List accessible named documents and active anonymous documents. Optional path selects a mounted owner.',
-         dict(path=PATH)),
-    tool('fragment', 'Read a UTF-8 byte range [beginByte,endByte) or text around a participant’s caret. '
-         'Returns exact offsets, revision and byte length. The agent’s caret becomes visible.',
-         dict(path=PATH, **SPAN, atByte=COUNT, around=dict(type='string', minLength=1),
-              radius=dict(COUNT, maximum=4096)), ['path'],
-         oneOf=[dict(required=list(SPAN)), dict(required=['around', 'radius']),
-                dict(required=['atByte', 'radius'])]),
-    tool('find', 'Find literal text anywhere in a document. Forward from fromByte or backward before it, '
-         'wrapping at either end. Use endByte for next and beginByte with backward=true for previous.',
-         dict(path=PATH, query=QUERY, fromByte=COUNT, backward=dict(type='boolean')), ['path', 'query']),
-    tool('replace', 'Replace one match (all=false, beginByte required) or all matches as one undoable edit. '
-         'Use the revision returned by find. Inspect skipped for conflicts with later edits.',
-         dict(REPLACE, beginByte=COUNT), REPLACE,
-         oneOf=[dict(properties={'all': dict(const=False)}, required=['beginByte']),
-                {'properties': {'all': dict(const=True)}, 'not': dict(required=['beginByte'])}]),
-    tool('watch', 'Poll once for changes since a revision without transferring the document.',
-         dict(path=PATH, since=COUNT), ['path', 'since']),
-    tool('propose', 'Suggest a replacement of UTF-8 bytes [beginByte,endByte) for a human to review.',
-         CHANGE, CHANGE),
-    tool('patch', 'Immediately replace UTF-8 bytes [beginByte,endByte). Requires edit permission.',
-         CHANGE, CHANGE),
-    tool('undo', 'Undo only your latest change, including a whole replace-all. Requires edit permission.',
-         STACK, STACK),
-    tool('redo', 'Redo only your latest undone change. Requires edit permission.', STACK, STACK),
-    tool('revisions', 'List revision metadata, newest first. Defaults: skip 0, limit 10.',
-         dict(path=PATH, skip=COUNT, limit=dict(type='integer', minimum=1, maximum=100)), ['path']),
-    tool('version', 'Read a past or current document revision without changing the live text.',
-         dict(path=PATH, revision=COUNT, atByte=COUNT), ['path', 'revision']),
-    tool('snapshot', 'Read the current tree or document. Large documents return a window around atByte.', dict(path=PATH, atByte=COUNT)),
-]
+with Path(__file__).with_name('tools.jsonl').open(encoding='utf-8') as table:
+    TOOLS = [json.loads(line) for line in table]
 BY_NAME = {item['name']: item['inputSchema'] for item in TOOLS}
 
 
@@ -86,7 +35,7 @@ def valid(name, args):
               ('pattern' in spec and not re.fullmatch(spec['pattern'], value))):
             return False
     if name == 'fragment':
-        return args.keys() - {'path'} in (SPAN.keys(), {'around', 'radius'}, {'atByte', 'radius'})
+        return args.keys() - {'path'} in ({'beginByte', 'endByte'}, {'around', 'radius'}, {'atByte', 'radius'})
     if name == 'replace':
         return args['all'] != ('beginByte' in args)
     return True

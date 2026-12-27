@@ -1,0 +1,6 @@
+{"requests":5}
+["root",{"id":"mix1","op":"create","profile":"text","text":{"fill":"a","bytes":32000}},{"ok":true,"revision":0,"profile":"text","pageBytes":32768,"cells":[{"fill":"a","bytes":32000}],"path":"0"}]
+["root",{"id":"read","op":"snapshot","path":"0"},{"ok":false,"error":"receiptBudget","revision":0,"message":"Receipt byte budget exhausted. Ask the owner to add space in Mix, then retry the original request.","slots":4096,"nextSlots":8192,"byteLimit":33554432},{"untilBudget":1200}]
+["root",{"id":"mix2","op":"receiptStatus"},{"ok":true,"used":"belowSlots","bytes":"measured","slots":4096,"nextSlots":8192,"byteLimit":33554432}]
+["root",{"id":"mix3","op":"reserveReceipts","slots":8192},{"ok":true,"slots":8192}]
+["root",{"id":"read","op":"snapshot","path":"0"},{"ok":true,"revision":0,"profile":"text","pageBytes":32768,"cells":[{"fill":"a","bytes":32000}],"owner":"root"},{"retryBudget":true}]

@@ -44,7 +44,7 @@ fi
 # Keep end-user links valid in an extracted, offline kit. Test instructions
 # and links to source modules stay in the repository.
 mkdir "$tmp/mcp"
-cp "$here/../mcp/agent.py" "$tmp/mcp/"
+cp "$here/../mcp/agent.py" "$here/../mcp/tools.jsonl" "$tmp/mcp/"
 sed -e 's|(../mcp/README.md)|(mcp/README.md)|g' -e 's|(../IMAGES.md)|(IMAGES.md)|g' "$here/START.md" > "$tmp/START.md"
 sed -E -e '/^## Проверка/,$d' -e 's/\[([^]]*)\]\([^)]+\)/\1/g' "$here/../IMAGES.md" > "$tmp/IMAGES.md"
 sed -E -e '/^## Протокол и проверка/,$d' -e 's/\[([^]]*)\]\([^)]+\)/\1/g' "$here/../mcp/README.md" > "$tmp/mcp/README.md"

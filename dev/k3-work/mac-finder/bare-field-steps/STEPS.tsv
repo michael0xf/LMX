@@ -1,0 +1,14 @@
+decl_file	decl_line	field	step_file	step_line	kind	member
+lmx-dev/kernel-3/programs/merge_copy_one_source.lm2	7	link	lmx-dev/kernel-3/programs/merge_copy_one_source.lm2	12	write	v
+lmx-dev/kernel-3/tests/copy_shared.lm2	5	left	lmx-dev/kernel-3/tests/copy_shared.lm2	11	write	value
+lmx-dev/kernel-3/tests/copy_shared.lm2	6	right	lmx-dev/kernel-3/tests/copy_shared.lm2	12	read	value
+lmx-dev/kernel-3/tests/member_bare.lm2	5	left	lmx-dev/kernel-3/tests/member_bare.lm2	10	write	value
+lmx-dev/kernel-3/tests/member_bare.lm2	6	right	lmx-dev/kernel-3/tests/member_bare.lm2	11	read	value
+lmx-dev/kernel-3/tests/member_bare_typed.lm2	5	left	lmx-dev/kernel-3/tests/member_bare_typed.lm2	11	write	value
+lmx-dev/kernel-3/tests/member_bare_typed.lm2	6	right	lmx-dev/kernel-3/tests/member_bare_typed.lm2	12	read	value
+lmx-dev/kernel-3/tests/merge_shared.lm2	5	a	lmx-dev/kernel-3/tests/merge_shared.lm2	11	write	x
+lmx-dev/kernel-3/tests/merge_shared.lm2	6	b	lmx-dev/kernel-3/tests/merge_shared.lm2	12	read	x
+docs/spec/patterns/08_objects_and_composition/examples/lmx/080_type_object.lm3	5	kind	docs/spec/patterns/08_objects_and_composition/examples/lmx/080_type_object.lm3	12	read	damage
+docs/spec/patterns/08_objects_and_composition/examples/lmx/080_type_object.lm3	7	kind	docs/spec/patterns/08_objects_and_composition/examples/lmx/080_type_object.lm3	12	read	damage
+html/LMX_semantics.en.md	2561	left	html/LMX_semantics.en.md	2568	write	value
+html/LMX_semantics.en.md	2562	right	html/LMX_semantics.en.md	2569	read	value

@@ -1,0 +1,12 @@
+# a call of a method that declares a name nothing takes, in a branch that is not reached: the translator refuses the text; the interpreter asks
+# at the reached call and answers (LMX_semantics 9.1.4, the table of modes; WALK-NOTES-20261222 section 70)
+UntakenBranch:
+    return: int
+    g:
+        throws: NotChosen
+        return: 1
+    run:
+        if: 0
+            UntakenBranch\g()
+        return: 5
+end: UntakenBranch

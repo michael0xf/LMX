@@ -1,0 +1,1 @@
+untaken_branch	untaken_branch.lm2	UntakenBranch\run	refused:11 a failure of the method called is neither caught nor declared in the throws of the caller	a call with an untaken name in a branch not reached: the translator refuses, the interpreter answers (LMX_semantics 9.1.4)

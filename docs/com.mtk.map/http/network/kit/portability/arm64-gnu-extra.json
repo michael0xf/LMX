@@ -1,0 +1,22 @@
+{
+  "__explicit_bzero_chk@GLIBC_2.25": ["terminal/lmx_commander"],
+  "__fdelt_chk@GLIBC_2.17": ["tree/lmx"],
+  "__fgets_chk@GLIBC_2.17": ["terminal/lmx_commander", "tree/lmx", "client/lmx"],
+  "__fprintf_chk@GLIBC_2.17": ["mix", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "__fread_chk@GLIBC_2.17": ["terminal/lmx_commander", "check/lmx"],
+  "__getauxval@GLIBC_2.17": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "__longjmp_chk@GLIBC_2.17": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "__memcpy_chk@GLIBC_2.17": ["tree/lmx", "client/lmx", "pair/mix-pair"],
+  "__openat_2@GLIBC_2.17": ["terminal/lmx_commander"],
+  "__poll_chk@GLIBC_2.17": ["terminal/lmx_commander"],
+  "__printf_chk@GLIBC_2.17": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "__realpath_chk@GLIBC_2.17": ["tree/lmx", "check/lmx"],
+  "__snprintf_chk@GLIBC_2.17": ["mix", "terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "__sprintf_chk@GLIBC_2.17": ["tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "__stack_chk_fail@GLIBC_2.17": ["mix", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "__stack_chk_guard@GLIBC_2.17": ["mix", "terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair", "check/lmx"],
+  "__strcpy_chk@GLIBC_2.17": ["terminal/lmx_commander", "tree/lmx", "client/lmx", "pair/mix-pair"],
+  "__strncpy_chk@GLIBC_2.17": ["terminal/lmx_commander"],
+  "__vsnprintf_chk@GLIBC_2.17": ["terminal/lmx_commander"],
+  "_environ@GLIBC_2.17": ["terminal/lmx_commander"]
+}

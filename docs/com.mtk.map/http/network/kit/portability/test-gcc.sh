@@ -53,6 +53,8 @@ reject_import() {
     grep -Fq "Forbidden dependency in mix: $3" "$work/result" || { cat "$work/result" >&2; exit 1; }
 }
 inspect libc.so.6 memcpy@GLIBC_2.17
+inspect libc.so.6 __stack_chk_guard@GLIBC_2.17
+reject_import libc.so.6 __poll_chk@GLIBC_2.17 __poll_chk@GLIBC_2.17
 inspect ld-linux-aarch64.so.1 __libc_start_main@GLIBC_2.34
 reject_import libc.so.6 memcpy@GLIBC_2.14 memcpy@GLIBC_2.14
 reject_import libc.so.6 memcpy@GLIBC_2.38 memcpy@GLIBC_2.38

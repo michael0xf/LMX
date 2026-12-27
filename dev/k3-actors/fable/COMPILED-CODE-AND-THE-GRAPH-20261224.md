@@ -1899,3 +1899,31 @@ composes it anew. Ruled: 7 is right; the reason is another one, and two rows tel
 Rows that tell «once for the frame» from «anew at every access»: read `Combined\x` (5), then `Original\x := 7`,
 read again — 5; `Combined\y := 3`, then `Combined\y` — 3, and `Replacement\y` still 9. And: a second call after
 the frame has ended composes anew; a path with the leading `\` to `Combined\x` is refused; both roads the same.
+
+**Whose frame holds the composed Structure, and who shares it (27 Dec, night; mac-opus's three bounds; D, mine;
+read, nothing run).** His example: `Combined: merge(@Original @Replacement)` at the root, `Probe\run` reads and
+writes `Combined\x`. He proposed: the frame of the method that first reached it; a neighbour `Other\go()` called
+from `run` composes its own. Ruled otherwise, by one test: put a plain `k :int 5` of the root in the place of
+`Combined` — every answer must be the same, except the moment of making.
+1. WHOSE. `Combined` is a place of its OWNER, the Structure whose DATA declare it (here the root); the composed
+   Structure is held where that owner's places are held: by the owner's own activation while its code runs (the
+   root's code: until it ends, so a second call of `run` from the same root code sees the SAME Structure with its
+   writes), or, with no frame of the owner active, by the record made at the entry that came into the owner's text
+   (plan item 33, the owner record: until that entry returns; the next entry composes anew). Never «the method
+   that first reached it». (:3686; the root place 5 9 and Opus's 10 of 26 Dec.)
+2. WHO SHARES. Everything called inside that activation: a method inside Combined AND `Other\go()`. `Combined` in
+   `go` is a free name bound to the root; «A call made inside an owner's activation shares the owner's places». The
+   answer does depend on whether the owner is active — 17.2, second example, «The active frame of `outer` supplies
+   the place»; what the book refuses without `context:` is an unrelated caller's CODE LOCAL («does not suffice»),
+   and a place of the lexical owner is not one. The chain through a foreign helper (45, then 50) was ruled so.
+3. WHEN, for a method inside Combined that nobody holds: at the first access to a name the merge gives, not at the
+   entry (:1010 «preparing a namespace … does not execute it early»). Agreed; it mends «5 instead of 7». A write
+   as the first access composes and then writes.
+4. `@Combined` inside the holding activation is the address of the composed Structure: 14.3.2 «Pass a complete
+   result as `@Combined`», 17.3.11 («Taking `@x` … obtains x's value»; «Taking `@(D\field)` addresses the …
+   record in the graph»). So `sys.toLmx(@Combined)` there prints the result, and the written call is printed by an
+   explicit path or where nothing holds it. Today's answer (the written call everywhere) is to be named in the
+   slice, not left in silence.
+For the slices: the hidden place lies with the owner's other places, so that the owner record carries it with no
+second mechanism; (a) and (b) are one case — a call below that names the place — and get one treatment; until the
+holder is the owner's, such a call is refused by words, never answered by a second composition in silence.

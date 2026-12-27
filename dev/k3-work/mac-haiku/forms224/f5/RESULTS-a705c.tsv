@@ -13,3 +13,4 @@ f5_s1140_05a_tr	f5_s1140_05a_tr.lm2	Probe\run	1	15	none		FAIL
 f5_s1140_05a_in	f5_s1140_05a_in.lm2	F5Row6In\check	0	0	101	an operation of this sign is not interpreted yet	FAIL
 f5_s1140_05b_tr	f5_s1140_05b_tr.lm2	Probe\run	0	15	none		FAIL
 f5_s1140_05b_in	f5_s1140_05b_in.lm2	F5Row7In\check	0	0	101	an operation of this sign is not interpreted yet	FAIL
+f5_s1140_04b_tr	f5_s1140_04b_tr.lm2	Probe\run	11	15	none		FAIL

@@ -1,0 +1,9 @@
+# index entry, 1: p :@Body on the same Structure: the same answer as p :@
+Body:
+    a :int 10
+    b :int 20
+Probe:
+    return: int
+    run:
+        p :@Body @Body
+        return: p[1]@

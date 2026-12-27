@@ -1,0 +1,10 @@
+# index entry, 6: x :int p[i]@ with a double field into an int place: refused (mac-haiku, 26 December 2026)
+Body:
+    a :int 10
+    d :double 2.5
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        x :int p[1]@
+        return: x

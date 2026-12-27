@@ -24,7 +24,12 @@ for case, fil, entry, exp, note in rows:
     if po.exists():
         lines = po.read_text(encoding="utf-8", errors="replace").strip().splitlines()
         words = " | ".join(x.strip() for x in lines[-2:])[:200]
-    ok = tool == "0" and prog == exp
+    tw = re.search(r"^tool: -?\d+\s*(.*)$", t, re.M)
+    tool_words = tw.group(1) if tw else ""
+    if exp == "11":
+        ok = tool == "11" and "that has no value y" in tool_words
+    else:
+        ok = tool == "0" and prog == exp
     passed += ok
     out.append("\t".join([case, fil, entry, exp, tool, prog, words, "PASS" if ok else "FAIL"]))
 (F / "RESULTS-a705c.tsv").write_text("\n".join(out) + "\n", encoding="utf-8")

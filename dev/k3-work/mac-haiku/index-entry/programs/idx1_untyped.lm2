@@ -1,0 +1,9 @@
+# index entry, 1: p :@ on one Structure; p[1] is the address of the second record b (mac-haiku, 26 December 2026)
+Body:
+    a :int 10
+    b :int 20
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        return: p[1]@

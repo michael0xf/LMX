@@ -1,0 +1,12 @@
+# index entry, 7: p[i] := address changes the record; the next read takes the new one
+Body:
+    a :int 1
+    b :int 2
+Other:
+    c :int 9
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        p[0] := @Other
+        return: p[0]@

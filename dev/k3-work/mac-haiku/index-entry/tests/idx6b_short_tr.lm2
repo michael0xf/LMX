@@ -1,0 +1,10 @@
+# index entry, 6: x :int p[i]@ with a short field into an int place
+Body:
+    a :int 10
+    s :short 3
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        x :int p[1]@
+        return: x

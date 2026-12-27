@@ -1,0 +1,16 @@
+# index entry, 2: type(p[i]@) for an int field, a nested Structure and an array field, in while: i < length(p)
+Body:
+    a :int 10
+    inner:
+        k :int 5
+    arr :[]int [6 7]
+    d :double 2.5
+Probe:
+    return: int
+    run:
+        p :@ @Body
+        i :int 0
+        while: i < length(p)
+            t :lmx type(p[i]@)
+            i := i + 1
+        return: i

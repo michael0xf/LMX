@@ -166,3 +166,19 @@ as names not declared. With slice 3 of Part 1: `` `+`(a, b, depth := 0) `` equal
 Every rule here stands in his books and contracts. Three things are mine and change no rule: a positive depth over scalars
 calls the base once; the depth is obtained after the operands; the actor's table of operations is the outermost level of
 the lookup of an exact identifier, with no cells added to a root.
+
+## finder's count, the same day (`dev/k3-work/finder/DEPTH-AND-CANONICAL-20261227.md`, 7ea1f37af)
+
+Live uses in our own LMX: the depth modifier three times, all in `lmx-dev/kernel-3/programs/`; a quoted name called twenty
+times, all in tests and none of them one of the update names (`` `->` ``, `` `take` ``, a name of two quoted steps). Nothing
+in the kernel, the libraries or the applications. So no slice here has to keep an existing program running.
+
+The three programs are rows of the acceptance table already, all refused today:
+
+- `scalar_broadcast`, `x :int (a .(0)* b)` with two `int`: **6**. It is the ready row of slice 3.
+- `broadcast_times`, `a .(0)* b` on two `[2][2]int`: elementwise, `p[3]` is **32**; slice 5.
+- `broadcast_matrix`, `a .(0)[*] b`: its comment promises «the matrix product: 50». The contract says otherwise:
+  «`A [*] B` receives whole matrices; `A .(0)[*] B` selects scalar cells and needs an actual base-product contract
+  admitting them, otherwise it diagnoses the application» (OPERATOR_DEPTH 2). 50 is the answer of `a [*] b` with no
+  modifier. When the row leaves its refusal, its expected outcome is the contract's, a diagnostic of the application
+  (or 32, if the base product comes to admit two scalars), never 50; the comment is to be mended with it.

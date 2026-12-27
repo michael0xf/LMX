@@ -1,0 +1,10 @@
+# f3_05; ternary_slices_reference_test.py: test_overlap_assignment_no_resize_and_preflight
+# contract: 005_overlap_reverse: [6 5 4 3 2 1 0]; checksum 654
+OverlapReverse:
+    return: int
+    run:
+        throws: copy(@(slice\throws)) copy(@(`:=`\throws))
+        nums :[]int [0 1 2 3 4 5 6]
+        nums[::-1] := nums
+        return: nums[0] * 100 + nums[1] * 10 + nums[2]
+end: OverlapReverse

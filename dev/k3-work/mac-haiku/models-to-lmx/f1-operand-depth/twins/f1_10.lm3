@@ -2,8 +2,8 @@
 # contract: 005_lazy_depth: chosen := 1 ? 42 : (5 .(get())+ 6) gives 42 and no get() call
 Probe:
     calls :int 0
+    return: int
     get:
-        return: int
         Probe\calls := Probe\calls + 1
         return: 0
     return: int

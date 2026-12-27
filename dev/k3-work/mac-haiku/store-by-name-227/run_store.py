@@ -150,7 +150,10 @@ for name in names:
         ak, av = 'not run', 'compiled road not run: out of range by the book, LMX_semantics.en.md:3574'
     else:
         ak, av = road_a(name)
-    bk, bv = road_b(name)
+    if os.environ.get('MT_NO_INTERP'):
+        bk, bv = 'not run', 'no interpreter runner built for this kernel here'
+    else:
+        bk, bv = road_b(name)
     print('\t'.join([name, str(EXP[name]), ak, av, bk, bv, verdict(EXP[name], ak, av, 'T'),
                      verdict(EXP[name], bk, bv, 'I')]), flush=True)
     shutil.rmtree(OUT / 'A' / name, ignore_errors=True)

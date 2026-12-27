@@ -14,8 +14,8 @@ TW.mkdir(parents=True, exist_ok=True)
 
 COUNTER = (
     '    calls :int 0\n'
+    '    return: int\n'
     '    get:\n'
-    '        return: int\n'
     '        Probe\\calls := Probe\\calls + 1\n'
     '        return: 0\n'
 )

@@ -1,0 +1,13 @@
+# f3_10; ternary_slices_reference_test.py: test_failures_and_exact_extreme_arithmetic (SequenceStep)
+# contract: 010_slice_zero_step: nums[::0] raises SequenceStep; 7 marks the catch
+ZeroSliceStep:
+    return: int
+    run:
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2]
+        s :[]int nums[::0]
+        catch:
+            SequenceStep:
+                return: 7
+        return: 0
+end: ZeroSliceStep

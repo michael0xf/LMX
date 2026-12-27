@@ -1,0 +1,9 @@
+# f3_02b; ternary_slices_reference_test.py: test_omitted_stop_is_not_minus_one
+# contract: 002: nums[:-1:-1] is empty; the declaration is accepted, and 42 marks that
+EmptySlice:
+    return: int
+    run:
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
+        s :[]int nums[:-1:-1]
+        return: 42

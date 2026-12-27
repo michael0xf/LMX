@@ -1,0 +1,10 @@
+# f3_16a; ternary_slices_reference_test.py: test_failures_and_exact_extreme_arithmetic (ReceiverIndex, begin -1)
+# contract: TERNARY_AND_SLICES.ru.md:131: the strict slice has 0 <= begin <= end <= length; -1 is refused
+StrictA:
+    return: int
+    run:
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
+        s :[]int slice(nums -1 2)
+        return: s[0]
+end: StrictA

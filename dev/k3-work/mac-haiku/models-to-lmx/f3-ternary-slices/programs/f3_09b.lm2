@@ -1,0 +1,11 @@
+# f3_09b; ternary_slices_reference_test.py: test_structural_colon_context
+# contract: 009: flag 0 gives [2 4]; checksum 24
+Bound9b:
+    return: int
+    run:
+        throws: copy(@(slice\throws))
+        flag :int 0
+        nums :[]int [0 1 2 3 4 5 6]
+        s :[]int nums[flag ? 1 : 2:6:2]
+        return: s[0] * 10 + s[1]
+end: Bound9b

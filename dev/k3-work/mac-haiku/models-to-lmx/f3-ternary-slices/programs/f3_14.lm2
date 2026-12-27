@@ -1,0 +1,23 @@
+# f3_14; ternary_slices_reference_test.py: test_bounds_evaluate_in_order_and_reacquire_length (each bound once)
+# contract: TERNARY_AND_SLICES.ru.md:60: start, stop and step are each obtained once; the order is open
+Probe:
+    calls :int 0
+    return: int
+    start:
+        Probe\calls := Probe\calls + 1
+        return: 0
+    return: int
+    stop:
+        Probe\calls := Probe\calls + 1
+        return: 3
+    return: int
+    step:
+        Probe\calls := Probe\calls + 1
+        return: 1
+    return: int
+    run:
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
+        s :[]int nums[Probe\start():Probe\stop():Probe\step()]
+        return: Probe\calls
+end: Probe

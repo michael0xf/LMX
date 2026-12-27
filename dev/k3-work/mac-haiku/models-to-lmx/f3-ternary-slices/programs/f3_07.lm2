@@ -1,0 +1,10 @@
+# f3_07; ternary_slices_reference_test.py: contract example only
+# contract: 007_pointer_neighbor: (p - 1)@ on values[1] is 10
+PointerNeighbor:
+    return: int
+    run:
+        values :[]int [10 20 30]
+        L2:
+            p :@int @values[1]
+            return: (p - 1)@
+end: PointerNeighbor

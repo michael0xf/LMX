@@ -1,0 +1,13 @@
+# f3_04; ternary_slices_reference_test.py: test_only_selected_arm_runs_once
+# contract: 004_conditional_receiver: `?:`(0, Unselected\fail(), 42) is 42
+Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+
+ConditionalReceiver:
+    return: int
+    run:
+        throws: copy(@(Unselected\fail\throws))
+        return: `?:`(0, Unselected\fail(), 42)

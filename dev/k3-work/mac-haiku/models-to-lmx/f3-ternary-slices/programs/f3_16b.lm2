@@ -1,0 +1,10 @@
+# f3_16b; ternary_slices_reference_test.py: test_failures_and_exact_extreme_arithmetic (ReceiverIndex, end past length)
+# contract: TERNARY_AND_SLICES.ru.md:131: end 9 is past length 7; refused
+StrictB:
+    return: int
+    run:
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
+        s :[]int slice(nums 1 9)
+        return: s[0]
+end: StrictB

@@ -1,0 +1,9 @@
+# f3_01a; ternary_slices_reference_test.py: test_author_examples
+# contract: 001: nums[::2] is [0 2 4 6]; element 1 is 2
+Sl01a:
+    return: int
+    run:
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
+        s :[]int nums[::2]
+        return: s[1]

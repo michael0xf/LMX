@@ -1,0 +1,13 @@
+# f3_06; ternary_slices_reference_test.py: contract example only
+# contract: 006_group_rotation: (a b c) := (b c a) gives (2 3 1); checksum 231
+GroupRotation:
+    return: int
+    run:
+        throws: copy(@(`:=`\throws))
+        int:
+            a := 1
+            b := 2
+            c := 3
+        (a b c) := (b c a)
+        return: a * 100 + b * 10 + c
+end: GroupRotation

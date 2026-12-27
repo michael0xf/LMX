@@ -1,0 +1,8 @@
+# f3_08c; ternary_slices_reference_test.py: test_nested_conditional_and_failure_propagation
+# contract: 008: (0 0) gives 30
+NestedC:
+    return: int
+    run:
+        first :int 0
+        second :int 0
+        return: first ? 10 : second ? 20 : 30

@@ -1,4 +1,8 @@
 bare_record_result	../programs/bare_record_result.lm2	Probe\run	0	call(code) of a bare pointer, a result and no inputs
 bare_record_inputs	../programs/bare_record_inputs.lm2	Probe\run	0	call(code) of a bare pointer, ready inputs of the DATA
-bare_record_code	../programs/bare_record_code.lm2	Probe\run	0	the same by code()
 bare_record_no_row	../programs/bare_record_no_row.lm2	Probe\run	11	call(code) of a record with no machine code: words, no jump
+bare_record_owner	../programs/bare_record_owner.lm2	Probe\run	0	by a record: a method that reads an owner's unwritten place
+bare_record_required	../programs/bare_record_required.lm2	Probe\run	11	by a record: a required input left out is refused by words
+bare_record_computed	../programs/bare_record_computed.lm2	Probe\run	refused:15 the address of a method whose input has a computed declared value	a computed input of the target: refused at translation
+bare_record_interp	bare_record_interp.lm2	BareRecordInterp\run	0	the same calls by the interpreter
+bare_record_owner_written	../programs/bare_record_owner_written.lm2	Probe\run	11	by a record: an owner's place that is written is refused by words

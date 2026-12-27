@@ -1,0 +1,61 @@
+# filled_places.lm2 (coder, 27 December 2026): what a call by a record passes, placed by the names of the DATA (Calls, no interpreter)
+include: "<stddef.h>"
+include: "<string.h>"
+FillTarget:
+    x :int 3
+    y :int 4
+    z :uint 5U
+FilledPlaces:
+    import: @layout
+    named:
+        text :@char
+        return: @KernelLmx
+        read:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            return: L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+    int_at:
+        places :@@
+        at :size_t
+        return: int
+        read:
+            return: ((cast: (@int) places[at]))@
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        target :@KernelLmx (cast: (@KernelLmx) @FillTarget)
+        places :@@ (cast: (@@) Memory\count_size\allocate(8U sizeof(@)))
+        words :@char 0
+        if: places = 0
+            return: 1
+        # nothing given: the DATA's own records
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target 0 places @words) != 0
+            return: 2
+        if: FilledPlaces\int_at\read(places 0U) != 3 || FilledPlaces\int_at\read(places 1U) != 4
+            return: 3
+        # y by its name
+        by_name :@KernelLmx FilledPlaces\named\read("y :int 9\n")
+        if: by_name = 0
+            return: 4
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target by_name places @words) != 0
+            return: 5
+        if: FilledPlaces\int_at\read(places 0U) != 3 || FilledPlaces\int_at\read(places 1U) != 9
+            return: 6
+        # a TYPE that is not the input's: refused by words
+        wrong :@KernelLmx FilledPlaces\named\read("x :size_t 9U\n")
+        if: wrong = 0
+            return: 7
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target wrong places @words) != 1 || words = 0
+            return: 8
+        if: c.strcmp(words "the conversion table has no route from the TYPE of the actual to the TYPE of the input at a call by a record") != 0
+            return: 9
+        # a name of no input
+        stray :@KernelLmx FilledPlaces\named\read("w :int 1\n")
+        if: stray = 0
+            return: 10
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target stray places @words) != 1
+            return: 11
+        if: c.strcmp(words "a call by a record: an actual is given to no input of the method") != 0
+            return: 12
+        Memory\address\free(places)
+        return: 0

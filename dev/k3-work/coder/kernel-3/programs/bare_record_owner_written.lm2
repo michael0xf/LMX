@@ -1,0 +1,17 @@
+# the same where the place of the owner is written before the call: the record call refuses rather than read the graph
+k :int 7
+Calc:
+    return: int
+    seven:
+        return: k
+Via:
+    code :@
+    return: int
+    go:
+        return: call(code)
+Probe:
+    return: int
+    run:
+        k := 9
+        p :@ @(Calc\seven)
+        return: Via\go(p) - 9

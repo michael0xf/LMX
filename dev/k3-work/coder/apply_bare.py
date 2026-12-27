@@ -192,9 +192,11 @@ print('applied bare')
 HERE = pathlib.Path(__file__).resolve().parent
 rows = [r for r in (HERE / 'bare-rows.tsv').read_text(encoding='utf-8').splitlines() if r]
 for r in rows:
-    f = r.split('\t')[1][len('../programs/'):]
-    (tree / 'lmx-dev/kernel-3/programs').mkdir(parents=True, exist_ok=True)
-    (tree / 'lmx-dev/kernel-3/programs' / f).write_bytes((HERE / 'kernel-3/programs' / f).read_bytes().replace(b'\r\n', b'\n'))
+    f = r.split('\t')[1]
+    sub_dir = 'programs' if f.startswith('../programs/') else 'tests'
+    name = f.split('/')[-1]
+    (tree / 'lmx-dev/kernel-3' / sub_dir).mkdir(parents=True, exist_ok=True)
+    (tree / 'lmx-dev/kernel-3' / sub_dir / name).write_bytes((HERE / 'kernel-3' / sub_dir / name).read_bytes().replace(b'\r\n', b'\n'))
 q = tree / 'tools/lmx_dev/acceptance_cases.tsv'
 if q.exists():
     b = q.read_bytes()

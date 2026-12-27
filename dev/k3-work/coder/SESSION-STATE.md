@@ -310,3 +310,15 @@ chain: needed() = 0 - the need table resolved a bare call to the statement itsel
 
 ## 27 December, 19:51
 mac closed 227, writes the incoming letter call on placed/read. Gave mac the contract of filled(arena group actuals places words): places = DATA record cells with names in order (length(group)+1), words out, 0/1/2; a left-out input takes the DATA record; computed left out, other TYPE, context: refused; required: by the caller. Promised ~21:00-21:30, after rootshadow and A1.
+
+## 27 December, 20:01
+rootshadow shared 9da37d148, 18/19 over join228 (interpreter_check line 463 = helper's exit value, not mine); told opus, mac-opus. Now A1 (apply_bare.py) over join228 (which holds rowcall): build scratch g377 variant -> g408.sh.
+
+## 27 December, 20:03
+228 no longer waits on me. opus: A1 for 229, rows on both roads, own place of the owner, required, computed left out. Added rows bare_record_owner/required/computed/interp (apply_bare now copies tests too). Also apply_filled.py + filled-rows.tsv (for mac, promised ~21:00-21:30). A1 build running (g408.sh); after it: build with all rows and filled, then share both.
+
+## 27 December, 20:05
+opus laid rootshadow into join228 at 20:01. g408.sh now applies only bare + filled over join228; rows bare_*, filled_places, root_shadow_*. Building.
+
+## 27 December, 20:24
+A1 build 24/28: code() is written on NEITHER road (translator: the actual taken for a body, "bare word p"; interpreter: "a call of what is not one method") - pre-existing, its own next piece (tell opus). filled_places: Target clashes with the kernel's module, renamed. New row owner_written expects 11. Rebuilding (g408.sh).

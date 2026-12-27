@@ -10,4 +10,4 @@ NOT SHOWN on a released kernel: the three programs end on 226 as well. The endle
 
 Measured with this part, by the third generation: one translation of the forms of Mix 68.8 thousand million instructions, exit 0; the eight lines of `opus` 6.8. The released 226 takes 284 and 11.3: the candidate of 227 is that much cheaper by the work of others, so the parts of 228 are to be held to these figures and not to those of 226.
 
-The neighbours are queued.
+The neighbours: 72 of 72 (methods in fields, addresses, callbacks, refusals).

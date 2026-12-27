@@ -1,0 +1,17 @@
+call	stdout	result
+sprintf %s %d x 42	x 42	4
+sprintf %ld 123456789	123456789	9
+sprintf %lld 1234567890123	1234567890123	13
+sprintf %zu 7	7	1
+sprintf %f 1.5	1.500000	8
+sprintf %Lf 2.5	2.500000	8
+sprintf %p 0x1234	0x1234	6
+sprintf %*d 5 42	   42	5
+sprintf %-*.*f 8 2 3.14159	3.14    	8
+sprintf %% (no argument)	%	1
+sprintf %5s ab	   ab	5
+sprintf %.2s char[3] abc (no NUL)	ab	2
+sprintf %c Z	Z	1
+snprintf 3 bytes %s hello	he	5
+sprintf %d-%s 7 z	7-z	3
+fprintf stdout %d|%s 9 q	9|q\n	4

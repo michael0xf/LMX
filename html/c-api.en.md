@@ -1,4 +1,8 @@
-# Embedding LMX. C and Python API
+# Embeddable library API
+
+You can use all the features of LMX in your application. For example, you can build a microservice or store data in LMX format.
+
+Let’s look at how to describe data in LMX. To change a setting, find the field by name, assign it a new value and save the document. In a table, you can select rows by key and sum the values in a column. In a Mix document, you can set a bookmark and copy a passage along with its annotations.
 
 A program needs to remember how many letters it has printed. One variable should do it. The next day, somebody wants a separate count for each department. Now the variable needs a table. On Friday, Accounting asks for a copy of the table.
 

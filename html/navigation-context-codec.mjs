@@ -13,7 +13,7 @@ const RESERVED = /[~;|!\u0000-\u001f\u007f]/;
 const CAPTIONS = new Map(Object.entries({
   'project-documents.en':'Project documents LMX', 'project-documents.ru':'Документы проекта LMX',
   'language.en':'The LMX language', 'language.ru':'Язык LMX',
-  'c-api.en':'Embedding LMX. C and Python API', 'c-api.ru':'Встраиваемый LMX. API для C и Python',
+  'c-api.en':'Embeddable library API', 'c-api.ru':'API встраиваемой библиотеки',
   'tools.en':'LMX Tools', 'tools.ru':'LMX Tools',
   'paint.en':'LMX Paint', 'paint.ru':'LMX Paint',
   'db-navigator.en':'Database navigator', 'db-navigator.ru':'Навигатор по базам данных',

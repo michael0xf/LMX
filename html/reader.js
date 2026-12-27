@@ -34,7 +34,7 @@
   const entries = {
     index: ["html/index.html", "html/index", "Project documents LMX", "Документы проекта LMX"],
     language: ["html/read.html", "html/language", "The LMX language", "Язык LMX"],
-    "c-api": ["html/read.html", "html/c-api", "Embedding LMX. C and Python API", "Встраиваемый LMX. API для C и Python"],
+    "c-api": ["html/read.html", "html/c-api", "Embeddable library API", "API встраиваемой библиотеки"],
     agents: ["html/read.html", "html/agents", "API for agents", "API для агентов"],
     microservice: ["html/read.html", "html/microservice", "Building a microservice", "Создание микросервиса"],
     tools: ["html/read.html", "html/tools", "LMX Tools", "LMX Tools"],
@@ -76,7 +76,7 @@
 
   const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v63</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v64</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -172,7 +172,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=63", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=64", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();

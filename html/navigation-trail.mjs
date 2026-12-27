@@ -2,7 +2,7 @@
 /** Explicit ancestor links carried by each URL. No browser-history or storage inference. */
 import {parseRepositorySource} from './source-links.mjs';
 import {COMPACT_CONTEXT_PREFIX, encodeTrailTuples, decodeTrailTuples,
-  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs?v=63';
+  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs?v=64';
 
 export const NAVIGATION_TRAIL_PARAM = 'trail';
 export const CURRENT_ARRIVAL_PARAM = 'arrival';

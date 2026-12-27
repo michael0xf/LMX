@@ -8,8 +8,7 @@
 6. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
 7. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
 8. [Project repository](https://github.com/michael0xf/LMX)
-9. [Embedding LMX. C and Python API](read.html?doc=c-api&lang=en)
-10. [LMX project documents](index.html?lang=en#project-documents)
+9. [LMX project documents](index.html?lang=en#project-documents)
 
 **Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime. A program modifies itself while running using the language's own facilities — including loading new code fragments on the fly — and can automatically save (serialize) its current state back into source files.
 
@@ -93,7 +92,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 **Embedding LMX.** The compact LMX kernel can be embedded in any program capable of calling C functions in a shared library. LMX itself provides gateways to [C99](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway). The same `py.*` gateway works with either an external or an embedded Python interpreter. An installer is available for the embeddable version.
 
-**The library API.** A C or Python application can store data in LMX. To change a setting, the program looks up a field by name, assigns a new value and saves the document. In a table it can find rows by key and add up a column. In a Mix document it can set a bookmark and copy a passage along with its annotations. [Embedding LMX. C and Python API](read.html?doc=c-api&lang=en).
+[Embeddable library API](read.html?doc=c-api&lang=en)
 
 ## How much space does LMX take?
 

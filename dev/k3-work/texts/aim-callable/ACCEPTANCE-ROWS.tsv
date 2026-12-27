@@ -1,0 +1,3 @@
+aim_copy_frame	../programs/aim_copy_frame.lm2	Probe\run	1	LMX_semantics 14.3: a copy of a Structure that has a `return:` and a method, made while the frame has its own x: the field of the copy is 1
+aim_copy_graph	../programs/aim_copy_graph.lm2	Probe\run	8	the same after a write into the graph: 8
+aim_merge_store	../programs/aim_merge_store.lm2	Probe\run	3	a merge of a Structure with a method is stored into by its field, the source stays 3

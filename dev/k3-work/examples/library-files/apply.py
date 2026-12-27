@@ -394,4 +394,8 @@ lay("""        # 1 where one of the diagnostics names a call that found no metho
 if crlf:
     text = text.replace("\n", "\r\n")
 open(p, "w", newline="").write(text)
-
+# `graph.names` is a library name by its package path (public.lmx): no longer among the words the walk says it does not write
+w = folder / "walk.lm2"
+walk = open(w, newline="").read()
+assert walk.count(" foldl graph.names hasPrefix ") == 1
+open(w, "w", newline="").write(walk.replace(" foldl graph.names hasPrefix ", " foldl hasPrefix "))

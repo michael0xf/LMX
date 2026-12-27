@@ -1,0 +1,9 @@
+# the name by its package path, `graph.types`: the face line of public.lmx gives it; 2
+Record:
+    first :int 8
+    second :double 3.5
+Probe:
+    return: int
+    run:
+        refs :[]lmx graph.types(@Record)
+        return: (cast: (int) length(refs))

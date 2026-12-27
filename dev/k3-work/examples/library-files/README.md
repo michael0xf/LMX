@@ -1,6 +1,6 @@
 # The library of many files (opus, 26–27 December). `apply.py` over 225 after `writer-view`, `hidden-callee`, `library`
 
-A name the program does not declare connects the library by itself (the author). After any refusal the tool takes the names the program's side of the graph writes, finds the face lines of those names in `lmx_library/public.lmx`, reads the files their modules need (by every module word they name, `Name ::` aliases too; `public*` files are no modules), with a face of those lines only, and walks once more. A module in two files is refused by words that name both. A package of one file is read as before.
+A name the program does not declare connects the library by itself (the author). After any refusal the tool takes the names the program's side of the graph writes, finds the face lines of those names in `lmx_library/public.lmx`, reads the files their modules need (by every module word they name, `Name ::` aliases too; `public*` files are no modules), with a face of those lines only, and walks once more. The package paths stand in the face too (`graph.names`, 222 of them, generated with public.lmx by the catalogue's package rule). A module in two files is refused by words that name both. A package of one file is read as before.
 
 Where the library lies: the folder `lmx_library` among the sources, laid there by the preparation (the books' `docs/spec/patterns/LMX_Fn_Receivers/src`); where it is not there, the program's refusal stands as it was.
 

@@ -1,0 +1,6 @@
+type_field_book	../programs/type_field_book.lm2	TYPE_FIELD_BOOK\run	1	examples: book s2177: type(Record\first) is what types() returned
+type_field_second	../programs/type_field_second.lm2	TYPE_FIELD_SECOND\run	1	examples: the second field
+type_fields_differ	../programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	examples: int and double are two TYPEs
+type_field_same	../programs/type_field_same.lm2	TYPE_FIELD_SAME\run	1	examples: one field twice
+type_field_pointer	../programs/type_field_pointer.lm2	TYPE_FIELD_POINTER\run	1	examples: a pointer field
+type_field_bare	../programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	examples: the field by its bare name inside the Structure

@@ -56,7 +56,18 @@ helper = """        # the field of the graph that the path at slot reaches witho
                 state\\named := kept_named
                 if: owner = 0
                     return: 0
-                cell :@@ Walk\\state_owner_name_to_ref_ref_array\\field(state owner Names\\arena_slot\\lookup(arena last))
+                kept_sought :@KernelLmx state\\wanted
+                kept_seen :@KernelLmx state\\found
+                state\\wanted := Names\\arena_slot\\lookup(arena last)
+                state\\found := 0
+                met :c.NameHit sys.c\\zero(c.NameHit)
+                met\\level := 2
+                Walk\\state_container_limit_into_to_int\\scan(state owner (cast: (size_t) -1) @met)
+                state\\wanted := kept_sought
+                state\\found := kept_seen
+                cell :@@ 0
+                if: met\\hits = 1
+                    cell := met\\cell
                 if: cell = 0
                     return: 0
                 owner_into@ := owner
@@ -86,15 +97,20 @@ lay("""                given :@KernelLmx at\\type
                         return: Walk\\state_form_to_int\\note(state "the TYPE of a value that is no Array, as a value" 0)
 """)
 
-lay("""                    if: Printer\\arena_place\\field(arena operands) = Printer\\field\\atom
-                        held_by := Walk\\state_name_cell_to_ref_lmx\\primitive(state Names\\arena_slot\\lookup(arena operands) @declaration)
-""", """                    if: Printer\\arena_place\\field(arena operands) = Printer\\field\\atom
-                        held_by := Walk\\state_name_cell_to_ref_lmx\\primitive(state Names\\arena_slot\\lookup(arena operands) @declaration)
-                    if: held_by = 0
-                        path_owner :@KernelLmx 0
-                        path_cell_of :@@ Walk\\state_type_path_to_ref_ref\\field(state operands @path_owner)
-                        if: path_cell_of != 0 && Walk\\state_array_cell_to_int\\kind(state path_cell_of) = 0
-                            held_by := path_owner
-                            declaration := path_cell_of
+lay("""                    described_written :int Walk\\state_slot_text_to_int\\node(state operands text)
+                    if: described_written != 0
+                        return: described_written
+""", """                    # a scalar field reached by a path: the address of its record, not its value
+                    path_owner :@KernelLmx 0
+                    path_cell_of :@@ Walk\\state_type_path_to_ref_ref\\field(state operands @path_owner)
+                    described_written :int 0
+                    if: path_cell_of != 0 && Walk\\state_array_cell_to_int\\kind(state path_cell_of) = 0
+                        path_whole :@KernelLmx (cast: (@KernelLmx) operands@)
+                        path_last :@@ (cast: (@@) path_whole\\storage) + length(path_whole) - 1U
+                        described_written := Walk\\state_owner_slot_pointer_name_text_to_int\\read(state path_owner path_cell_of 0 Names\\arena_slot\\lookup(arena path_last) text)
+                    else:
+                        described_written := Walk\\state_slot_text_to_int\\node(state operands text)
+                    if: described_written != 0
+                        return: described_written
 """)
 open(p, "w", newline="").write(text)

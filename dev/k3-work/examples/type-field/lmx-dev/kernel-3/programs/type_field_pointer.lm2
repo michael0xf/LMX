@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# body_field
+# d_types_program_shape
+RxTypesInto:
+    source :@
+    output :@[]lmx
+    return: []lmx
+    types:
+        sys.resize(output, length(source))
+        i :int 0
+        while: i < length(source)
+            output[i] := type(source[i]@)
+            i += 1
+        return: output@
+RxTypes:
+    source :@
+    return: []lmx
+    types:
+        output :[]lmx []
+        return: RxTypesInto\types(source, @output)
+Box:
+    v :int 1
+Record:
+    b :@Box @Box
+TYPE_FIELD_POINTER:
+    return: int
+    run:
+        return: type(Record\b) = type(Record\b)

@@ -42,7 +42,8 @@
   **Проверка 226** — только по второму коммиту выпуска (`src/` и `seed/`), без патча: `clean-check3.sh COMMIT` (архив коммита, `build_from_seed`, программа подготовки, два модульных теста, четыре строки в короткой форме). Ждёт коммит от опуса.
 - **Ссылки на пять удаляемых файлов** (`case_closure.py`, `prepare_case_new.sh`, `closure_row.sh`, `judge_prepare.sh`, `prepare_parity.sh`): поиск отдан `finder` по правилу команды (`git grep` по `677f60eed`). До его ответа патч не проверен по ссылкам.
 - Полная приёмка таблицы (2358 строк): это таблица опуса, на 226 — его прогон по моему дереву утром.
-- Прогоны B1–B3 (строки без заимствованного файла: `field_later_signed.lm2`, `bare_other.lm2`, `context_forward.lm2`, `const_binding.lm2`) на базе 225 не повторены: они были в `run-verify4.sh`, прерванном 01:38.
+- **Прогоны B1–B3 на совместном дереве 226 (27 декабря, короткая форма, инструмент 226):** строки без заимствованного файла (`field_later_signed.lm2`, `bare_other.lm2`, `context_forward.lm2`, `const_binding.lm2` удалены в копии, совместное дерево только читалось): все семь строк PASS — `group_occurrence`, `group_occurrence_written`, `group_pointer`, `group_pointer_sljit`, `typed_head_group`, `include_package_own`, `root_bare_pointer`. Прежние прогоны на базе 225 (`run-verify4.sh`, прерванный 01:38) этим не заменяются, но не нужны.
+- **`translate_bodies` на 226 (27 декабря):** метод `Arena\arena_address\held_address` стал нативным в продукте (интерпретатор его зовёт), поэтому строка давала «choose another». Заменён на `GraphTool\structure_kind\number`; копия теста — коммит `3b39ead90`, результат PASS.
 - Mac: вызовы `lmx-dev/libraries/number/tests/run.sh`, `lmx-dev/review/astra/24-Dec-2026/replay.py`, `dev/k3-work/examples/run_examples.sh` идут через `prepare_case.sh` и соберут программу своим инструментом; проверит Mac после слияния.
 - Сборка runner под win32 (`LM3_TARGET=win`): не запускалась.
 

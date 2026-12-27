@@ -58,6 +58,11 @@ LiveSmoke:
             params :[]@char ["/usr/bin/printf" "<%s>\n" "one two" "*" "" nil]
             if: ProcessLive.command\open(7 params[0] @params[0] env) = 0 || LiveSmoke.expect\line(7 "<one two>") = 0 || LiveSmoke.expect\line(7 "<*>") = 0 || LiveSmoke.expect\line(7 "<>") = 0 || check.child\finish(7) = 0
                 return: 19
+            delay :[]@char ["/bin/sleep" "2" nil]
+            if: ProcessLive.command\open(7 delay[0] @delay[0] env) = 0 || ProcessLive.limit\wait(7 0 1 30)
+                return: 20
+            if: check.program\start(7 "/bin/cat" env) = 0 || ProcessLive.limit\wait(7 0 1 5000) = 0
+                return: 21
             # More than a normal pipe's capacity, below the argument size limit.
             body :[98305]char
             c.memset(@body[0] 'x' 98304U)

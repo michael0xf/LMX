@@ -49,7 +49,11 @@ sh "$D/build.sh" "$TOOL" "$OUT" "$(cat "$D/tests/entry/program.lm2")" "$D/tests/
   запросов. Примеры есть у [агента](../../../docs/com.mtk.map/http/network/checks/mix.lm2)
   и [файловой панели](../../../docs/com.mtk.map/http/network/checks/machine.lm2).
 * `check.child\finish(slot)` закрывает ввод и ждёт нормального завершения
-  до 15 секунд. `check.child\kill(slot)` принудительно останавливает процесс
+  до 15 секунд. Для другого срока есть
+  `ProcessLive.limit\wait(slot code quiet ms)`. Передайте ожидаемый код
+  выхода и время в миллисекундах. При ненулевом `quiet` после последней
+  прочитанной строки не должно быть ни одного лишнего байта на stdout.
+  `check.child\kill(slot)` принудительно останавливает процесс
   и забирает статус. `check.program\restart` принимает те же параметры,
   что `start`. При любом исходе сценария вызовите `check.children\stop()`.
 

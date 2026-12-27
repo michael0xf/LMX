@@ -2808,3 +2808,55 @@ field today). Compiled `call(code)` of a record with no row: words, no jump. A m
 
 **Not asked of the author:** the book and the contract decide (11.4, 7.2, 7.2.2, 16.3; section 7). Told to him as
 his to turn: the compiled representation of a bare place and of a graph place changes in S2.
+
+**Section 70, when the interpreter rejects a call whose declared failure nobody takes (27 Dec; Opus; D, mine; read,
+nothing run).** The book, 10.3 (:1813): «For each declared name a caller provides a `catch` or declares outward
+propagation in its own `throws`; otherwise the call is rejected.» Opus's case on the released tree of 227: the root
+calls a method with `throws: NotChosen`, the failure does not come, the interpreter answers 42.
+
+*At the reached call, once the target is resolved and before any actual is obtained.* No sentence is against it;
+four are for it.
+- 9.1.4, the table of modes: «L2 and L3 interpretation: Check when an operation is reached». So not at the entry of
+  the calling method; and a call in a branch that is not reached is never checked by the interpreter, while the
+  translator checks «the affected calls» and refuses the text. That difference is the table's own.
+- 9.x (:1184): «A call first resolves its explicitly named or referenced target … Argument count and types do not
+  choose among same-name targets.» With :1830, «Every selected operation exposes its finite list of recoverable
+  failures at `target\throws`», the list is known before any actual.
+- 6.2.3: «At runtime the method determines each argument's role. It obtains a VALUE once on demand.» The actuals
+  belong to the execution of the call. A call that is rejected is not begun, so none of its actuals is obtained.
+  The same order stands at :2912: the stage «obtains the callable's contract without executing its body, prepares
+  and admits the unary actual …, then calls it».
+- Not «only when the failure comes»: the sentence rejects the CALL, whatever the data; and «Unhandled declared
+  failures propagate through matching `throws` contracts» (10.3.2) gives a name with no matching contract no way
+  to go.
+
+*What the tree of 227 does, by reading.* The check exists: `Interpreter\state_callee_to_int_faults\untaken`
+(interpreter.lm2:2548-2600) asks the walk's own two methods (the callee's list, the handler of the running block,
+the running method's `throws`) — one rule for both roads, right. Two things differ from the rule:
+1. It answers 0 where `state\running_method = 0`: the ROOT's calls are not checked. That is the 42. The root is a
+   caller like any other: «The root still has CODE locals, normal declarations, calls, control bodies and failure
+   handling. Its lack of DATA removes only the DATA input-preparation pass» (:3627). It has no DATA, so no `throws`
+   of its own, and only a `catch` covers a name — what the translator says («the root declares nothing outward»,
+   walk.lm2:36560) and the row root_uncaught expects (refused:11). `untaken` answers for the root's block with an
+   empty own list.
+2. It is asked after the loop over the actuals (:1320). It moves before the loop; it reads `actuals` only to see
+   that the call stands in the running block, not their values.
+
+*What the rejection is.* The implicit failure `interpreter` raised at the call (:1852: «When the interpreter
+detects an operation error in a correctly constructed graph, it uses the implicit failure name `interpreter`»): a
+`catch` of that name around the call may take it; untaken, it reaches the Message's root and stops it. The words
+stay and gain the failure's name (the translator keeps it in `state\wanted`). Not read: whether a `refused` flow of
+the interpreter is delivered as `interpreter` today.
+
+*Through a pointer or a field:* the list of the target that the place holds when the call is reached; the
+translator takes the written target's (CALL-THROUGH-A-FIELD section 1).
+
+*Left as it is, named:* a piece handed to a method is not checked there (its calls are the writer's). By
+ITERATE-SUPPLIED-CODE its failure is the writer's to catch or to declare; the interpreter's check of that is a row
+of its own, not this mend. The memo `asked_calls` (block, callee) holds while the graph is unchanged.
+
+*Rows (the kernel named in each result).* The root with an untaken name, the failure not coming: rejected by the
+interpreter with the words of root_uncaught. The same with a `catch` written after the call: 42. In a method: an
+actual with an effect (`attempt(next())`, the name untaken, `catch: interpreter` around): the counter stands at 0
+after the catch. A call with an untaken name in a branch not reached: the interpreter answers, the translator
+refuses; the note of the row cites 9.1.4.

@@ -8,3 +8,4 @@ model_candidate_handed	model_candidate_handed.lm2	Probe\run	refused:15 a pointer
 model_candidate_pointer_other	model_candidate_pointer_other.lm2	PointerOther\run	0	the row pointer_other of refused_rows_a, admitted by slice 1a
 model_candidate_extra	model_candidate_extra.lm2	Probe\run	refused:11 the Model of this pointer has no field of this name	a view names only the fields of its Model
 model_candidate_missing	model_candidate_missing.lm2	Probe\run	refused:11 the Structure that this pointer was declared with has no field of this name	a field the Structure of the view lacks
+model_candidate_extra_stored	model_candidate_extra_stored.lm2	Probe\run	refused:11 the Model of this pointer has no field of this name	a store through a view into a field its Model does not name

@@ -1,0 +1,12 @@
+# plan 29, slice 1a: a store through a view into a field its Model does not name is refused
+Model:
+    x :int 0
+Wide:
+    extra :int 9
+    x :int 4
+Probe:
+    return: int
+    run:
+        view :@Model @Wide
+        view\extra := 1
+        return: view\x

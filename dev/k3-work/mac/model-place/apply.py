@@ -51,5 +51,23 @@ new = old + '''            # 1 where TYPE is a pointer to a Structure and value 
 '''
 assert s.count(old) == 1, s.count(old)
 s = s.replace(old, new)
+# A field that the Model of the pointer does not name is not read or written through it, as the compiled program refuses it (slice 1a; needs model-candidate,
+# whose `member` it asks): only a record of another layout than the Model's can have such a field
+old = '''                    base := (cast: (@KernelLmx) pointee)
+                i :size_t 1U
+'''
+new = '''                    base := (cast: (@KernelLmx) pointee)
+                    viewing :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)
+                    if: viewing = 0
+                        return: Interpreter\\flows\\memory
+                    viewed_model :@KernelLmx Walk\\state_model_to_ref_lmx\\of_type(viewing pointing\\type 0)
+                    if: viewed_model != 0 && Printer\\arena_place\\field(arena steps + 1) = Printer\\field\\atom && Walk\\state_layout_to_int\\differs(viewing viewed_model base) != 0
+                        asked_name :@KernelLmx Names\\arena_slot\\lookup(arena steps + 1)
+                        if: Walk\\state_candidate_name_to_int\\member(viewing viewed_model asked_name) = 0 && Walk\\state_candidate_name_to_int\\member(viewing base asked_name) != 0
+                            return: Interpreter\\state_rule_to_int\\refuse(state "the Model of this pointer has no field of this name")
+                i :size_t 1U
+'''
+assert s.count(old) == 1, s.count(old)
+s = s.replace(old, new)
 open(p, 'w', encoding='utf-8', newline='').write(s)
 print('the route group takes modeled')

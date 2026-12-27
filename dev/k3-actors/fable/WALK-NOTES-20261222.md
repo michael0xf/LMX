@@ -2942,3 +2942,41 @@ the same program with the names written by hand.
 
 **Not asked of the author.** Every sentence is his. Mine, which he may turn: a method with a bracket slice covers the
 whole list of `slice` (and not `SequenceStep` alone), because the suffix is a use of that one operation.
+
+**Section 71, point 5 WITHDRAWN the same evening (27 Dec; on Opus's objection and finder's count; D, mine; read, nothing
+run). The failure of a bracket slice is IMPLICIT: no method has to declare it, and there is no check to write.** Points
+1–4 stand: the name, the road, the library's list that owes `SequenceStep`.
+- The book, :1849: «Some language operations expose **implicit failures** whose lists need not be written by the
+  programmer. They use the same named handler mechanism, but catching them is optional. An unhandled implicit failure
+  reaches the executing Message's root and stops that object's execution (`running = 0`)». The contract,
+  `LMX_semantics.en.md` :2744: «Language operators whose `throws` list the programmer does not see written out (for
+  example `merge`) also throw a named failure, but catching it is optional».
+- OPERATION_FORMS 4.1, its last paragraph, which I had read and not weighed: «Для существующих implicit failures
+  сохраняется различие между доступным описанием и обязанностью явно ловить ошибку: публикация метаданных не меняет
+  установленную норму implicit/declared propagation. Если wrapper включает эти имена в собственный `throws`, он
+  публикует обычный явный договор». That a list can be read at `slice\throws` makes no duty; the examples' line is that
+  wrapper, an explicit contract of `run` written by choice.
+- The neighbours, where the book has spoken: «the assignment fails with the implicit `interpreter` failure, as an index
+  out of range does» (:2137), and my own page ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md §3: «No method has to declare
+  it». The slice is the third Array form of the same section; one rule for the forms of the language.
+- My «10 of 10» proved a style and no duty. The same examples write into `throws` the names of failures the book calls
+  implicit: `ReceiverIndex` for an index (:2015; guide :1293), `` copy(@`:=`\throws) `` 42 times.
+- :1813 is a rule of a CALL («otherwise the call is rejected»). A call of the library's `slice(…)` by its name is a call
+  of a method with a written list and stays under it, as any call. CORE_SEQUENCES :405 («ordinary declared failures»)
+  speaks of those methods; its table also gives `ReceiverIndex` to «an invalid physical index», which for the
+  language's own index the book calls implicit.
+- finder, dev/k3-work/finder/SLICE-COVER.tsv (459d286f0): 237 slices; 97 covered, all by the line; 140 not — lists of
+  forms at the root of prose (the grammar, the contract's tables), programs of other languages in the comparisons, 20
+  kernel tests, 6 of Astra's. With this reading none of them is refused.
+
+**So, for the slice.** `SequenceStep` is the NAME of the suffix's implicit failure (TERNARY :52, :169; example 010), as
+`merge` and `adopt` are names of theirs. A handler `SequenceStep` in a `catch` takes it; unhandled, it leaves by the
+exit of an unhandled implicit failure, as an uncaught `interpreter` does today; in a method whose `throws` holds it
+(the examples' line) it leaves that method as its declared failure, and the caller is under :1813. A compiled program
+gives what the interpreter gives or says by words what is not written yet.
+**Rows added.** A method with `nums[::z]`, `z` zero at run, no `throws` and no `catch`: translated; the run ends by the
+exit of an unhandled implicit failure naming `SequenceStep`. The same with `catch: SequenceStep`: handled, the value
+after it. 010 as written: `SequenceStep` leaves `run`.
+**Seen, not ruled.** The failure of an index out of range has two names in the texts: `interpreter` (:2137) and
+`ReceiverIndex` (:2015, guide :1293). For the queue of the documents.
+**Not asked of the author.** I told him of point 5 as a thing he might turn; he is told it is withdrawn.

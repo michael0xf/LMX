@@ -1,0 +1,48 @@
+include: "<stddef.h>"
+
+# The C side of the call-index check (helper, 27 December 2026; the task of sonnet: [n] from a call result in machine code). The methods of the unit that
+# the hand-written level-1 text of sljit_call_index.lm2 makes, written here at level 2 with the call's result held in a temporary (L2 refuses f(x)[1]).
+# pick returns its pointer input; read_temp reads element 1 of the array through pick; write_temp writes element 0 through pick and returns the array.
+# The fixed arrays are literals, so the harness needs no allocation.
+CallIndexC:
+    pick:
+        p :@int
+        return: @int
+        run:
+            return: p
+    ---
+    read_temp:
+        a :int
+        b :int
+        return: int
+        run:
+            buf :[2]int [0 0]
+            buf[0] := a
+            buf[1] := b
+            t :@int 0
+            t := CallIndexC\pick\run(@buf[0])
+            r :int 0
+            r := t[1]
+            return: r
+    ---
+    write_temp:
+        a :int
+        b :int
+        return: int
+        run:
+            buf :[2]int [0 0]
+            buf[0] := a
+            buf[1] := b
+            t :@int 0
+            t := CallIndexC\pick\run(@buf[0])
+            t[0] := a + b
+            return: buf[0] * 10 + buf[1]
+    ---
+    main:
+        return: int
+        run:
+            x :int 0
+            x := CallIndexC\read_temp\run(3 7)
+            y :int 0
+            y := CallIndexC\write_temp\run(3 7)
+            return: x * 1000 + y

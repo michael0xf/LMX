@@ -1,0 +1,3 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+empty_no_sep	1	answer	1	words	lm3: the run is not returned and known	ok	no answer (words)
+empty_sep_a	1	answer	1	words	lm3: the run is not returned and known	ok	no answer (words)

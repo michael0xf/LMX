@@ -193,13 +193,13 @@ adaptation nor static contract checking executes an unused arm.
 
 | Entry | Ordered preparation |
 | --- | --- |
-| Slice suffix | Obtain the source once. Visit present `start`, `stop`, then `step` expressions, obtaining and immediately admitting each integer before visiting the next. Preserve absence without reading payload. Only after all bound effects, obtain the actual source shape and normalize the selected axis. |
+| Slice suffix | Obtain the source once. Obtain each present `start`, `stop` and `step` expression once and admit its integer immediately; the order between them is not defined, as in C. Preserve absence without reading payload. Only after all bound effects, obtain the actual source shape and normalize the selected axis. |
 | Call with an explicit slice descriptor | Ordinary argument handling obtains the source and present descriptor fields; then obtain the actual shape and use the same normalization and VALUE selection. |
 | Strict `slice(source begin end)` | Admit integer bounds and `0 <= begin <= end <= N`; use start `begin`, stop `end`, step `1`, count `end - begin`, then the same VALUE selection. This profile does not clip bounds. |
 
 Presence belongs to the explicit descriptor; another dynamic scope cannot
-supply an omitted field. A bad early bound stops later bound effects. Backing
-storage is not captured before those effects. Call and suffix share selection
+supply an omitted field. A bad bound stops the effects of those
+not yet obtained. Backing storage is not captured before those effects. Call and suffix share selection
 after their argument descriptors are obtained.
 
 ```lmx

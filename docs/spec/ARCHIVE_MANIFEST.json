@@ -283,13 +283,13 @@
     },
     {
       "path": "TERNARY_AND_SLICES.en.md",
-      "bytes": 21561,
-      "sha256": "ab06334300d1e88c2b3777043d7daf93b7d8e9f9977531b39ae85dbaf9b83de6"
+      "bytes": 21588,
+      "sha256": "8d70d8bca7cb239aec841bb27313547303171bc3ca9d023069e837fb31f4b4d6"
     },
     {
       "path": "TERNARY_AND_SLICES.ru.md",
-      "bytes": 36884,
-      "sha256": "131a73ed2077fe5b112d995a855a4b217bd478b8a6dd04ac86c15fa7817a96c9"
+      "bytes": 36951,
+      "sha256": "3e3bc7cc0dc58844767279bcd3278d5a5c22db36b8407e818b7a5e5f1df4cdf5"
     },
     {
       "path": "TYPE_DECLARATION_FORMS.md",

@@ -10,8 +10,15 @@ def edit(name, a, b):
 edit("layout.lm2", "            aimed_addresses :@\n", """            aimed_addresses :@
             # the cells that still wait for a name (kernel/builder.lm2 arena_root_from): `structure, next, index, word`: word the one name an `owed` cell waits for, 0 where it is asked at every continuation
             waiting_cells :@
+            # 1 after a collection dropped that list (kernel/collection.lm2): the next continuation walks the old cells and lists them again
+            waiting_lost :int
 """)
-edit("arena.lm2", "                arena\\aimed_addresses := 0\n", "                arena\\aimed_addresses := 0\n                arena\\waiting_cells := 0\n")
+edit("arena.lm2", "                arena\\aimed_addresses := 0\n", "                arena\\aimed_addresses := 0\n                arena\\waiting_cells := 0\n                arena\\waiting_lost := 0\n")
+edit("collection.lm2", "                    (roots\\type_index)@ := 0\n", """                    (roots\\type_index)@ := 0
+                    # the list of waiting cells goes too: nothing holds its nodes, and it may name Structures that leave
+                    arena\\waiting_cells := 0
+                    arena\\waiting_lost := 1
+""")
 edit("builder.lm2", """            owed:
                 slot :@@ (cast: (@@) structure\\storage) + at
 """, """            # 1 where the cell still has the shape of one that waits for a name: a head `@` over a block, or a declaration of three cells whose last is a `0` or a
@@ -48,7 +55,9 @@ edit("builder.lm2", """                count :size_t 1U
 """, """                count :size_t 1U
                 failed :int 0
                 # the cells that stood before `from` and wait: the four steps over each, where its Structure still stands under this root
-                if: from != 0U
+                # after a collection the list is gone: this pass walks the old cells, as before the list, and lists them
+                lost :int arena\\waiting_lost
+                if: from != 0U && lost = 0
                     kept :@@ (cast: (@@) arena\\waiting_cells)
                     root_cells :@@ (cast: (@@) root\\storage)
                     while: kept != 0 && failed = 0
@@ -89,12 +98,12 @@ edit("builder.lm2", """                count :size_t 1U
                     step :@BuilderStep (steps + (count - 1U))
 """)
 edit("builder.lm2", "if: Records\\value\\type_of((cast: (@byte) slot@)) = Types\\arena_to_ref_lmx\\structure(arena) && (cast: (@) name) != slot@\n",
-     "if: Records\\value\\type_of((cast: (@byte) slot@)) = Types\\arena_to_ref_lmx\\structure(arena) && (cast: (@) name) != slot@ && (built = 0 || count != 1U)\n")
+     "if: Records\\value\\type_of((cast: (@byte) slot@)) = Types\\arena_to_ref_lmx\\structure(arena) && (cast: (@) name) != slot@ && (built = 0 || count != 1U || lost != 0)\n")
 edit("builder.lm2", """                        if: old != 0 && ((cast: (@@) at\\storage) + declared_at)@ != before
                             settled_out@ := settled_out@ + 1U
 """, """                        if: old != 0 && ((cast: (@@) at\\storage) + declared_at)@ != before
                             settled_out@ := settled_out@ + 1U
-                        if: failed = 0 && old = 0 && at != root && Builder\\arena_structure_at_to_int\\waits(arena at declared_at) != 0
+                        if: failed = 0 && (old = 0 || (lost != 0 && from != 0U)) && at != root && Builder\\arena_structure_at_to_int\\waits(arena at declared_at) != 0
                             waiting :@@ (cast: (@@) Arena\\arena_count_alignment\\allocate(arena 4U * sizeof(@) sys.alignof(@)))
                             if: waiting = 0
                                 failed := 1
@@ -110,5 +119,14 @@ edit("builder.lm2", """                        if: old != 0 && ((cast: (@@) at\\
                                         word_marks :size_t 0U
                                         waiting[3] := (cast: (@) Builder\\arena_slot_depth_to_ref_lmx\\pointed(arena (cast: (@@) waited\\storage) + 1U @word_marks))
                                 arena\\waiting_cells := (cast: (@) waiting)
+""")
+edit("builder.lm2", """                        declared_at := declared_at + 1U
+                Memory\\address\\free(steps)
+                return: failed
+""", """                        declared_at := declared_at + 1U
+                Memory\\address\\free(steps)
+                if: failed = 0 && from != 0U
+                    arena\\waiting_lost := 0
+                return: failed
 """)
 print("ok")

@@ -3011,3 +3011,29 @@ list is the union.** mac-opus's text:
   sites moved: the same contract; the keeper chooses.
 - Seen, not ruled: `range` has two branches and its bare name aims at the `default` one, so `range\throws` reads one
   branch. The same shape as here.
+
+## 72. The two names of an index out of range (27 Dec; mac-opus, on mac-finder's index-failure-names-20261227.md, a02812ad7; D, mine; read, nothing run)
+
+`interpreter` and `ReceiverIndex` both stand in the texts for «an index out of range». **Both are right, each in its
+place; mac-opus's reading stands.**
+- **The language's own index `a[i]`: the implicit failure `interpreter`.** The book's rule, :2187: «L3 and interpreted L2
+  check the final index once against `0 <= k < length(array)` … index 6 fails with the implicit `interpreter` failure
+  … Native L2 omits automatic checks»; :2137 «as an index out of range does»; :1852. The kernel of 227 does the same on
+  both roads (mac-finder: interpreter.lm2:5264, :3748). mac-finder's page says :2187 names no failure; it does.
+- **A method of the library: the declared failure `ReceiverIndex`.** TERNARY :131 (the strict `slice(source begin end)`),
+  CORE_SEQUENCES :380, :395, and seven `throw: ReceiverIndex()` in the library's text. The row «An invalid physical
+  index» of CORE_SEQUENCES :395 is a row of the catalogue's methods (`FxSeqIndices\check`), and is right where it stands.
+- **Wrong are the lines where a method that only indexes writes `ReceiverIndex`**, and the one sentence of prose that
+  explains them: guide :1293, both editions («In `throws`, `ReceiverIndex` names a possible indexing failure»; it came
+  with the patch of 24 December, 2937b4244). The name cannot come there. The lines: semantics :2015; guide :1282;
+  operators/seq :5352 (en), :5281 (ru); and their canonical sources (`docs/spec/examples/assignment_forms` 005, 021,
+  provenance), so that a rebuild does not bring them back.
+- **The mend, line by line.** A method that calls something whose list holds `ReceiverIndex` keeps it, by the `copy` of
+  that list. Where `copy(@(slice\throws))` already stands, the name written beside it is a repetition and goes. A method
+  that only indexes writes no name for the index: «whose lists need not be written by the programmer» (:1849). The
+  sentence of the guide says instead that an index out of range is the implicit `interpreter` failure and needs no line
+  in `throws`, with the link to 10.3.2.
+- **Before the edit, one search more** (mac-finder): expected OUTCOMES, not `throws:` lines, that name `ReceiverIndex`
+  where the program reaches it by a direct index. Such a case disagrees with the rule; it is recorded with the rule, the
+  expected and the observed, and the rule is not bent.
+**Not asked of the author.** The rule stands in his book; the examples are brought to it; he is told.

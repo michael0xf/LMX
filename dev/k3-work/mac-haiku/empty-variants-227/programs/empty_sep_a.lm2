@@ -1,0 +1,19 @@
+# empty text, variant of empty_default_input: the separator input given the value a (mac-opus, 27 December 2026); the answer is 1
+FxStdJoinLike:
+    @: parts
+    return: @[]char
+    join:
+        return: parts
+FxTextJoinLike:
+    parts :@
+    separator :[]char "a"
+    return: []char
+    join:
+        return: (FxStdJoinLike\join(parts))@
+AstraKernelStatus:
+    return: int
+    run:
+        method :@ @(FxTextJoinLike\join)
+        return: method != 0
+AstraKernelStatus\run()
+end: AstraKernelStatus

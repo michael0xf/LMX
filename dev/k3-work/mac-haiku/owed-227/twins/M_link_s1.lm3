@@ -1,0 +1,6 @@
+# M_link; extra; a bare Structure with a value as an operand: S + 1; book 11.1, line 1956 and 6.2.1, line 667
+S: 2 + 3
+Probe:
+    return: int
+    run:
+        return: S + 1

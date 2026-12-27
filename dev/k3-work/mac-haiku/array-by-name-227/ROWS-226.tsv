@@ -1,0 +1,19 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+A_fill_I	27	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet p | in Get\take | tool: exit 15 | 	answer	27	no answer (words)	ok
+A_fill_T	27	refusal	a value at the right of an Array fills it o | in Probe\run | tool: exit 15 | 	answer	27	no answer (words)	ok
+A_fill_Z	27	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arr | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	27	no answer (words)	ok
+A_length_I	3	stop	a value read through a step by name is not written yet: arr	answer	3	no answer (words)	ok
+A_length_T	3	answer	3	answer	3	ok	ok
+A_length_Z	3	error	member reference base type 'void' is not a structure or union	answer	3	C не собрался	ok
+A_read_I	2	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet p | in Get\take | tool: exit 15 | 	answer	2	no answer (words)	ok
+A_read_T	2	answer	2	answer	2	ok	ok
+A_read_Z	2	refusal	An index of a member of a path is not written yet. arr[ | in Probe\run | tool: exit 15 | 	answer	2	no answer (words)	ok
+A_whole_I	46	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet p | in Get\take | tool: exit 15 | 	answer	46	no answer (words)	ok
+A_whole_T	46	answer	46	answer	46	ok	ok
+A_whole_Z	46	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arr | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	46	no answer (words)	ok
+A_whole_src_I	46	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet p | in Get\take | tool: exit 15 | 	answer	46	no answer (words)	ok
+A_whole_src_T	46	answer	46	answer	46	ok	ok
+A_whole_src_Z	46	refusal	a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arr | in Probe\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	answer	46	no answer (words)	ok
+A_write_elem_I	193	refusal	a field read through a bare pointer, whose Structure is not named at the place, is not written yet p | in Get\take | tool: exit 15 | 	answer	193	no answer (words)	ok
+A_write_elem_T	193	answer	193	answer	193	ok	ok
+A_write_elem_Z	193	refusal	An index of a member of a path is not written yet. arr[ | in Probe\run | tool: exit 15 | 	answer	193	no answer (words)	ok

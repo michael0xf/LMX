@@ -28,7 +28,7 @@ G_array_int_c3	3
 H_path_read_book	20
 H_path_read_c1	3
 H_path_read_c2	5
-H_path_read_c3	record
+H_path_read_c3	4
 I_group_assign_book	78
 I_group_assign_c1	93
 I_group_assign_c2	53
@@ -46,6 +46,9 @@ L_method_unknown_c1	7
 L_method_unknown_c2	record
 L_method_unknown_c3	stop
 M_link_book	5
-M_link_c1	record
+M_link_c1	refusal
 M_link_c2	0
 M_link_c3	1
+M_link_s1	6
+M_link_s2	6
+M_link_s3	6

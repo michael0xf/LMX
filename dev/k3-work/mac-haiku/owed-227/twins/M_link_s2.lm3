@@ -1,0 +1,8 @@
+# M_link; extra; a lmx link to S: x + 1 with x :lmx @S; book 11.1, line 1956 and 6.2.1, line 667
+S: 2 + 3
+Probe:
+    return: int
+    run:
+        x :lmx @S
+        sum :int x + 1
+        return: sum

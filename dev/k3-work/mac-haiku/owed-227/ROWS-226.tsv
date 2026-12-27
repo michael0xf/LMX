@@ -1,0 +1,54 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+A_named_book	10	answer	10	answer	10	ok	ok
+A_named_c1	stop	refusal	the call gives more actuals than the method has inputs 2 | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	a named argument of this form is not interpreted yet	ok	ok
+A_named_c2	stop	refusal	the call gives more actuals than the method has inputs 1 | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	a named argument of this form is not interpreted yet	ok	ok
+B_until_book	128	answer	128	answer	128	ok	ok
+B_until_c1	record	refusal	until closes no block n | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	an until: of this form is not interpreted yet	record	record
+B_until_c2	record	refusal	until closes no block n | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	an until: of this form is not interpreted yet	record	record
+B_until_c3	record	refusal	until closes no block n | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	an until: of this form is not interpreted yet	record	record
+C_decimal_book	1	answer	1	answer	1	ok	ok
+C_decimal_c1	1	answer	1	words	a written number with a fraction is decimal, which the interpreter does not hold yet	ok	no answer (words)
+C_decimal_c2	1	answer	1	words	a written number with a fraction is decimal, which the interpreter does not hold yet	ok	no answer (words)
+C_decimal_c3	1	refusal	the library of this method is not among the components of the build (packages: number): number.decimal 1.5 | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	a written number with a fraction is decimal, which the interpreter does not hold yet	no answer (words)	no answer (words)
+D_each_book	15	answer	15	answer	15	ok	ok
+D_each_c1	record	refusal	A call of a method reached through a path is not written yet. each | in Probe\run | tool: exit 15 | 	words	an each: of this form is not interpreted yet	record	record
+D_each_c2	record	refusal	`each` declares its element in its first field total | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	an each: of this form is not interpreted yet	record	record
+D_each_c3	record	refusal	`each` declares its element in its first field total | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	an each: of this form is not interpreted yet	record	record
+E_yield_value_book	25	answer	25	answer	25	ok	ok
+E_yield_value_c1	16	refusal	This word of the language is not written yet. yield | in Gen\next | tool: exit 15 | 	words	a call of what is not one method of the program is not interpreted yet	no answer (words)	no answer (words)
+E_yield_value_c2	16	refusal	This word of the language is not written yet. yield | in Gen\next | tool: exit 15 | 	words	a call of what is not one method of the program is not interpreted yet	no answer (words)	no answer (words)
+F_yield_loop_book	15	refusal	A `yield` in the body of `for:`, `each:` or `until:` is not written yet. yield | in Stream\next | tool: exit 15 | 	words	A `yield` in the body of `for:`, `each:` or `until:` is not written yet.	no answer (words)	no answer (words)
+F_yield_loop_c1	3	refusal	A `yield` in the body of `for:`, `each:` or `until:` is not written yet. yield | in Counter\next | tool: exit 15 | 	words	A `yield` in the body of `for:`, `each:` or `until:` is not written yet.	no answer (words)	no answer (words)
+F_yield_loop_c2	6	refusal	A `yield` in the body of `for:`, `each:` or `until:` is not written yet. yield | in Grower\next | tool: exit 15 | 	words	A `yield` in the body of `for:`, `each:` or `until:` is not written yet.	no answer (words)	no answer (words)
+F_yield_loop_c3	record	refusal	A statement that is a bare word is not written yet. n | in Ticker\next | tool: exit 15 | 	words	a statement of this form is not interpreted yet	record	record
+G_array_int_book	15	answer	15	answer	15	ok	ok
+G_array_int_c1	5	answer	5	answer	5	ok	ok
+G_array_int_c2	7	answer	7	answer	7	ok	ok
+G_array_int_c3	3	answer	3	answer	3	ok	ok
+H_path_read_book	20	refusal	A name that is not declared here is not written yet. S | in Probe\run | tool: exit 15 | 	words	a path whose Structure is not found is not interpreted yet	no answer (words)	no answer (words)
+H_path_read_c1	3	refusal	a form that is not written, and the walk names no rule of it | in Probe\run | tool: exit 15 | 	answer	3	no answer (words)	ok
+H_path_read_c2	5	refusal	a form that is not written, and the walk names no rule of it | in Probe\run | tool: exit 15 | 	answer	5	no answer (words)	ok
+H_path_read_c3	4	answer	4	answer	4	ok	ok
+I_group_assign_book	78	answer	78	answer	78	ok	ok
+I_group_assign_c1	93	refusal	A group assignment whose place TYPE cannot be read is not written yet. 9 | in Probe\run | tool: exit 15 | 	answer	93	no answer (words)	ok
+I_group_assign_c2	53	refusal	an operation whose operands only a conversion joins + | in Probe\run | tool: exit 15 | 	words	a call of what is not one method of the program is not interpreted yet	no answer (words)	no answer (words)
+I_group_assign_c3	93	answer	93	answer	93	ok	ok
+J_occurrence_book	8	answer	8	answer	8	ok	ok
+J_occurrence_c1	4	refusal	An occurrence `(i)name` of a name that no local declares is not written yet in a method. x | in Holder\read | tool: exit 15 | 	answer	4	no answer (words)	ok
+J_occurrence_c2	5	refusal	no argument fills an input of the automatic TYPE and the call does not name it T | in Probe\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	an input whose TYPE comes with its value is given none	no answer (words)	no answer (words)
+J_occurrence_c3	record	refusal	An occurrence `(i)name` of a name that no local declares is not written yet in a method. missing | in Holder\read | tool: exit 15 | 	words	an occurrence that the activation does not have is not interpreted yet	record	record
+K_array_axes_book	5	answer	5	answer	5	ok	ok
+K_array_axes_c1	5	refusal	An Array of Structures is not written in this declaration form. xs | in Probe\run | tool: exit 15 | 	words	a place of this TYPE is not interpreted yet	no answer (words)	no answer (words)
+K_array_axes_c2	5	refusal	An Array of Structures is not written in this declaration form. xs | in Probe\run | tool: exit 15 | 	words	a place of this TYPE is not interpreted yet	no answer (words)	no answer (words)
+K_array_axes_c3	stop	refusal	An Array of Structures is not written in this declaration form. xs | in Probe\run | tool: exit 15 | 	words	a place of this TYPE is not interpreted yet	ok	ok
+L_method_unknown_book	7	answer	7	answer	7	ok	ok
+L_method_unknown_c1	7	answer	7	answer	7	ok	ok
+L_method_unknown_c2	record	answer	7	answer	7	record	record
+L_method_unknown_c3	stop	refusal	Steps taken from the result of a call (a field behind a returned value) are not written yet. identity | in Probe\run | tool: exit 15 | 	words	a method whose group describes no integer result is not interpreted yet	ok	ok
+M_link_book	5	refusal	an operation whose operands only a conversion joins \ | in Probe\run | tool: exit 15 | 	words	a call of what is not one method of the program is not interpreted yet	no answer (words)	no answer (words)
+M_link_c1	refusal	refusal	The TYPE `lmx` (a link) in this operation is not written yet. 1 | in Probe\run | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	ok	ok
+M_link_c2	0	refusal	The TYPE `lmx` (a link) in this operation is not written yet. x | in Probe\run | tool: exit 15 | 	answer	0	no answer (words)	ok
+M_link_c3	1	refusal	The TYPE `lmx` (a link) in this operation is not written yet. 2 | in Probe\run | tool: exit 15 | 	answer	1	no answer (words)	ok
+M_link_s1	6	answer	6	answer	6	ok	ok
+M_link_s2	6	refusal	The TYPE `lmx` (a link) in this operation is not written yet. 1 | in Probe\run | tool: exit 15 | 	words	arithmetic on a pointer is not interpreted yet	no answer (words)	no answer (words)
+M_link_s3	6	refusal	an operation whose operands only a conversion joins + | in Probe\run | tool: exit 15 | 	words	a value that is no integer is not interpreted yet	no answer (words)	no answer (words)

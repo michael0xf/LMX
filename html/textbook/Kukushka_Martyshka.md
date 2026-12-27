@@ -325,18 +325,18 @@ for: (int: i 0) (i < corners) (i := i + 1)
 
 ```lmx
 Square:
-    int: corners 4
-    int: turn 90
-    double: distance 4.0
+    corners :int 4
+    turn :int 90
+    distance :double 4.0
 
 Triangle:
-    double: distance 4.0
-    int: corners 3
-    int: turn 120
-    []char: note "три стороны"
+    distance :double 4.0
+    corners :int 3
+    turn :int 120
+    note :[]char "три стороны"
 ```
 
-У каждой структуры есть именованные поля. `corners` хранит число сторон, `turn` — поворот после стороны, `distance` — длину.
+У каждой структуры есть именованные поля. Поле записывают с имени: сначала имя, потом двоеточие и тип, потом значение. `corners` хранит число сторон, `turn` — поворот после стороны, `distance` — длину.
 
 Значение поля выбирают по имени: например, `Square\distance`. Обратная косая черта отделяет имя структуры от имени поля.
 
@@ -380,9 +380,9 @@ Triangle:
 
 ```lmx
 Shape:
-    int: corners
-    int: turn
-    double: distance
+    corners :int
+    turn :int
+    distance :double
 
 Drawer:
     @Shape: shape

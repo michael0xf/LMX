@@ -119,7 +119,7 @@ add1:
 Demo:
     return: int
     run:
-        import: Product add1
+        import: @Product @add1
         first :int execute(create\small())
         second :int execute(create\large())
         return: first + second

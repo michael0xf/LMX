@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        t :[]char "A:\n    x :int 5\n"
+        d :lmx sys.fromLmx(t)
+        return: length(d)

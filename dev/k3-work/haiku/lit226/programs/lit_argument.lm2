@@ -1,0 +1,9 @@
+Measure:
+    v :@lmx
+    return: int
+    count:
+        return: length(v)
+Probe:
+    return: int
+    run:
+        return: Measure\count(sys.fromLmx("A:\n    x :int 5\n"))

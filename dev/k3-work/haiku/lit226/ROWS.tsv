@@ -1,0 +1,5 @@
+lit_declared_lmx	programs/lit_declared_lmx.lm2	Probe\run	1	Литерал в sys.fromLmx("A:...") в объявленном месте типа lmx: текст читается, длина 1 (до починки: TinyCC «incompatible pointer type», программа падает)
+lit_declared_pointer	programs/lit_declared_pointer.lm2	Probe\run	1	То же в объявлении указателя d :@lmx (форма :@, место-указатель)
+lit_argument	programs/lit_argument.lm2	Probe\run	1	Литерал — аргумент sys.fromLmx, который сам аргумент другого вызова Measure\count: длина 1
+lit_zero_byte	programs/lit_zero_byte.lm2	Probe\run	3	Текст в кавычках с нулевым байтом внутри ("A\0B") в формал []char: литерал считает нулевой байт, длина 3 (контроль того же пути литерала, который берёт починка)
+lit_named_control	programs/lit_named_control.lm2	Probe\run	1	Контроль: тот же текст сначала назван (t :[]char "..."), затем sys.fromLmx(t): рабочая форма, к которой сводит починка литерал

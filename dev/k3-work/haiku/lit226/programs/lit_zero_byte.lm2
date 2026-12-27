@@ -1,0 +1,9 @@
+Bytes:
+    text :[]char
+    return: int
+    count:
+        return: length(text)
+Probe:
+    return: int
+    run:
+        return: Bytes\count("A\0B")

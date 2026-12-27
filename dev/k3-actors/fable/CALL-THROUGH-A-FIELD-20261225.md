@@ -169,3 +169,9 @@ graph is built and before any code runs — not inside `aimed`, which runs earli
 program it translates, so the walk still meets the node with its written path. To check before writing: what an
 own start lays of that table; a row by own_judge for a field in a product that starts by its own text. His page:
 dev/k3-work/texts/field-call/README.md.
+
+**27 December, section 1 (mine).** The clause «a method stored later is ASSUMED to have the written one's shape …
+no check is added» is withdrawn with slice S2 of WALK-NOTES-20261222.md, section 69: the value of a field is the
+address of the method's Structure, and the compiled call compares it with the written method's Structure (then the
+direct call) or finds the other Structure's entry once by the table, its shape checked. Until S2 is laid the kernel
+works as this page says.

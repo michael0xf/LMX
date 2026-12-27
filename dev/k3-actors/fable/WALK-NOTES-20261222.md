@@ -2711,3 +2711,100 @@ by the released one).**
   example of the question has no 6 on either reading, and a refusal of `x + 1` there agrees with the row «alike».
   The rule shows only on a target that has a value (`S: 2 + 3`); mac-haiku asks it; mac-opus takes the rule into
   his queue after 227.
+
+**Section 69, the value of `@(Group\method)` on the two roads (27 Dec; Opus, from mac-haiku's twin
+`empty-text-227/twins/empty_control_space.lm3`; D, mine; read, nothing run).**
+
+Read: the book 7.2 (:914-922), 7.2.2 (:950-959), 11.4 (:2031), 16.3 (:3599-3601), :3581; the contract
+docs/spec/LMX_semantics.en.md :101, :2056, kernel-implementation.en.md section 7 (:1186-1196), CORE.md 0.5; the
+released tree of 227 (7098bae00): interpreter.lm2 :3254-3268, :4071-4107, :6099-6135, :6217-6233, :10630-10700,
+native_rows.lm2 :225-325, walk.lm2 :31300-31316, :31766; coder's SESSION-STATE of 27 Dec 16:25-17:20; haiku's
+bare-pointer rows. Not read: the body of apply_rowcall.py, what the printer does with a completed field, the copier.
+
+*The kernel of 227, by reading.* Compiled code writes the address of the FUNCTION (walk.lm2:31766). At start
+`NativeRows\arena\completed` puts that address into every graph field that the builder aimed at a method, «so that
+`@(Other\go)` is one value wherever it is written; a method without machine code keeps its node». The interpreter
+keeps the node while the TYPE names the method or a signature, turns it into the function «where its TYPE is lost»
+(:4071), and where the program has no function refuses («the running program holds no machine code of a method
+whose address is taken as `@`», «… cannot go where its TYPE is lost»), except a field declared with a method, which
+takes the node. So a method has two values today, and a method without machine code has a third outcome, a refusal.
+
+*The rule, in the book's words: one value, the address of the method's Structure.* «`p :@ @method` declares a
+pointer to the known method Structure» (11.4). «Two pointers holding the same C address use the same parent»; «The
+selected occurrence keeps its identity, physical parent and lexical scope regardless of the path used to reach it
+or the address of a shared native function» (7.2). `call(@C)`: «Input declarations still come from C's actual
+parent» (7.2.2). `sys.native(@C)` reads «the Structure-address-to-native-descriptor table»; «Native entry addresses
+and generated C function signatures are determined by actual calls … Different admissible argument sets may
+therefore have different native signatures»; «In an interpreted Thread a call whose target has no native entry is
+interpreted» (16.3). «Machine addresses are bindings of the current process, not portable saved addresses»
+(contract, section 7). A machine address is therefore no value of the language: a method may have none or several,
+and two Structures may share one. It stands in the table and is found by the Structure's address.
+
+**1. The value by place and road.**
+
+| Place | Interpreter | Compiled |
+| --- | --- | --- |
+| `:@`, and any place whose TYPE does not say «a method of signature S» | the Structure's address | the Structure's address: the TARGET (slice S2); today the function's address |
+| `:@Sig`, `:Sig` | the Structure's address, admitted by the signature | the language's value is the same. A FRAME place may hold the entry of the variant of S, because its TYPE tells every use what it holds; the translator then converts wherever a use could tell: a store into a bare place or into the graph, `cast:`, `=` and `!=` against a bare value, `sys.native`, `parent`, `call` |
+| a place of the GRAPH, of either TYPE | the Structure's address | the Structure's address: the TARGET (S2); today `completed` writes the function's address |
+| an actual of `c.…` whose C parameter is a function, a callback record | the adapter boundary (:3581) hands the C entry found by the table; none: words | the same; `@(G\take)` written in the call is the function's symbol at translation, at no cost |
+
+Why a bare place must hold the Structure's address: its TYPE does not say whether it holds a method or data, so no
+conversion can be attached to its uses, and it must hold the value itself; the only value every method has is its
+Structure's address. Why the graph must: it is saved, printed, sent and merged, and a binding of the current
+process belongs to the frame, which is never saved, and to the kernel's own table.
+
+**2. Yes: the interpreter gives the Structure's address where the method has no machine code.** Taking, keeping,
+storing, comparing and returning an address needs no machine code (16.3). Words stay only where machine code is
+needed: (a) at C, an actual of `c.…` or a callback record with no entry; (b) in a compiled method that CALLS what it
+holds (contract :101), by the compiled side's own check: `NativeRows\address_to_int\standing` for a field, «no row»
+for `call(code)`; (c) at the hand-over of an actual to a compiled LMX method — for a signature input for good (a
+place that holds entries), for a bare input only until S2. The words name the two ways: `sys.compile` with
+`endturn`, or an interpreted Thread. The twin answers 1 on both roads.
+
+**3. Yes: `=` and `!=` agree, because there is one value.** The same Structure is equal by whatever road and TYPE
+the two pointers were made; two Structures that share one function are unequal (7.2). Where the kernel of 227 can
+differ (read, not run; rows to write): (i) in the interpreter a method WITH machine code taken as `:@` (the
+function) against the same taken as its signature (the node); (ii) a pointer that a compiled method returns to an
+interpreted caller against the caller's own `@(G\take)`; (iii) a completed field against `@(G\take)` under a
+signature; (iv) a copy of a method in another arena that shares the row (`carried`, native_rows.lm2:327).
+
+**4. coder's `call(code)` (8bcec1506, plan A).** Its INPUT is the Structure's address, the record: by 7.2.2 the
+inputs come from C's actual parent, and the piece needs C to find them. From the record: the table, the row, the
+filling, the thunk; no row: words (contract :101). That is 16.3's «a dynamic call selects a suitable existing
+variant», and it is to be laid so. Not to be laid for good: the step «a function's address → its row → the record»
+(the linear scan `NativeRows\arena_address_to_ref_lmx\coded`) inside the shared piece. While a compiled bare place
+holds a function's address, that step stands in ONE small method on the caller's side («what a bare place holds →
+the record»: a record of the arena is itself, else the row whose entry it is), marked to leave with S2; `placed`
+and `read` take the record. It takes both from the first day, as the interpreter does (:6125-6135), so that S1 may
+go at once. A1 and A2 are untouched. Keeping «record → row» at a call site: only after a measure.
+
+**Slices (for Opus to order; nothing here holds 228 but the interface of plan A).**
+- S1, interpreter, small: a method with no machine code keeps its node in every place of an interpreted frame and
+  of the graph; the two refusals leave; at an actual of a compiled method or of `c.…` such a method is refused by
+  words there. Where the program has the function, the conversions stay as they are until S2. This gives the twin
+  its 1; it does not yet mend (i)-(iii).
+- S2, compiled: a bare place and a graph place hold the Structure's address. `completed`, `aimed_methods`,
+  `code_hidden`, the reverse scans and the interpreter's «machine code, or its node» branches leave. A call through
+  a field or a bare place FINDS THE ENTRY ONCE BY THE STRUCTURE'S ADDRESS AND KEEPS IT IN THE FRAME — the shape of
+  the step by name that the author approved on 26 December. It is seeded by the method written in the declaration:
+  one comparison of the place's value with that method's Structure, then the DIRECT call of its function; another
+  Structure is found by the table, its shape checked against the call, and kept; no row: words. By count this is
+  not slower than today's read, two comparisons and an indirect call; to be measured on the Mix fields before it is
+  laid (mac-opus, speed).
+- S3, not now: compiled places of a signature keep entries until a design needs the parent at the call (a copy of a
+  method made by merge, CALL-THROUGH-A-FIELD section 4); then they hold the Structure's address too.
+
+**Withdrawn with S2, mine:** CALL-THROUGH-A-FIELD-20261225.md section 1, «a method stored later is ASSUMED to have
+the written one's shape … no check is added». It is a clause of the kind I withdrew in section 57: the comparison
+with the written method's Structure proves the shape, and another Structure has its shape found.
+
+**Rows (the kernel named in each result).** The twin: 1 on both roads. `p :@ @(G\take)` and `q :@Sig @(G\take)`
+compared: 1, for a method of the text and for a kernel method with machine code. An interpreted caller hands
+`@(G\take)` to a compiled method that returns it: equal to the caller's own. A field: another method stored,
+`sys.toLmx`, `sys.fromLmx`, the call: the other method runs (this also shows what the printer does with a completed
+field today). Compiled `call(code)` of a record with no row: words, no jump. A method without machine code given to
+`c.…` by the interpreter: words.
+
+**Not asked of the author:** the book and the contract decide (11.4, 7.2, 7.2.2, 16.3; section 7). Told to him as
+his to turn: the compiled representation of a bare place and of a graph place changes in S2.

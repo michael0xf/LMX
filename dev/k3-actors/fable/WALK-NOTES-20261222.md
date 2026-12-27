@@ -2049,8 +2049,8 @@ accepts numeric addresses». One rule with the call through a field (CALL-THROUG
 - through a bare `@` place the translator knows what is WRITTEN in the place's declaration; a step goes exactly as
   through `:@X`, X the model of the written value; a call by the written method's signature;
 - the place stays a void pointer: TYPE `@`, `type(p)` and the printed graph unchanged, a store admits any address;
-  what is stored later is ASSUMED to have the written shape — no check in native L2 (:1540), the interpreter and
-  L3 find a mismatch at the step;
+  ~~what is stored later is ASSUMED to have the written shape~~ — withdrawn on 27 December, see «Section 57,
+  the assumption withdrawn» below: the written shape is taken only where the method's own text proves it;
 - no written value of a known model (`p :@` alone, a call returning `@`): refused at translation by words that
   name the way out (`p :@X`).
 The model of each written form: `@X` — X; a written group — itself (:1967); `copy(@X)` — X's layout;
@@ -2567,3 +2567,26 @@ The element of a dense Array by its descriptor, on both roads, is the slice of 2
 **One answer still owed, another rule:** the probe that hands an Array WITHOUT `@` to `source :@` got the same
 answer as with `@a` on the compiled road; the missing `@` is not named. The decision «Адрес массива пишется явно:
 `@b`» (25 December) refuses it on both roads. A slice of its own; it does not wait for 228.
+
+
+**Section 57, the assumption withdrawn (27 Dec; mac-opus's question, mac-haiku's find; D, mine; their runs).**
+`o :@ @RecA`, `first :int o\n`, `o := @RecB`, `second :int o\n`, with `n` second in RecA and first in RecB: the
+interpreter gives 3 and 5, compiled code 3 and 1 with no word — the number of the field was taken from RecA. On 25
+December there was no other road: a place of unknown Structure was refused, and I wrote «assumed». Since 26
+December there is the step by name found at run (the author's «да, подходит»), so the assumption gives a silent
+other value where a right one is to be had, and it goes.
+**The rule: the written value says what a bare `@` place holds only where the method's own text proves it.**
+- A CODE local of bare `@`: proven when no store in the method gives it a value of another or of an unknown shape
+  and its address is not taken (`@o`). Then the step is direct, as today, at no price. Otherwise the place is one
+  «whose Structure becomes known only at run» and every step through it goes by name, found once and kept
+  (mac-opus's variant, taken; his numbers: 12 ns where the Structure is the same, 194 ns at a new search, about
+  1 ns direct). A store of null changes no shape.
+- A DATA input of bare `@`, whatever default it writes: the caller's actual is a store the method's text does not
+  show. By name.
+- A field of the graph (`left :@ @SharedValue`): the same sentence says by name — another method, a letter or a
+  document of an agent may store any address there, and no text the translator reads can show that none does. It
+  is NOT changed with the local: first a count of the steps that go through such a field in the acceptance table
+  and in the author's libraries, and speed's measure on the programs that have them; then its own slice, with rows
+  of both kinds (the same Structure: today's answer; another one stored: the interpreter's). Until then such a row
+  is listed as a known silent difference, not passed over.
+- The fast road is unchanged and costs nothing: the TYPE written at the place (`left :@SharedValue @SharedValue`).

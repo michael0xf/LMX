@@ -8,6 +8,3 @@ bigint_print
 deliver_letter
 l1_receivers
 refused_two_values
-lm_shape_30
-launch_text
-catch_two_blocks

@@ -1,0 +1,2 @@
+pkg_running_endless	pkg_running_endless.lm2	PkgRunningEndless\run	0	a loop of a package is left once the Thread is asked to stop
+pkg_running_retry	pkg_running_retry.lm2	PkgRunningRetry\run	0	the same with a retry in the loop

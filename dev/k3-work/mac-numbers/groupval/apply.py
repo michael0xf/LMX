@@ -124,6 +124,15 @@ edit("walk.lm2", [(
                         held :@KernelLmx Types\\arena_item\\pointer(state\\arena Types\\arena_to_ref_lmx\\size(state\\arena))
 ''', 1)])
 
+# the line that asks for the header differs between release 224 and 225 (mac-sonnet's under-address puts `bare_node` first): a dense group record has no TYPE, so it is asked for in both
+described_line = "Interpreter\\state_type_to_int\\header(state counted\\type) = 0 && Interpreter\\state_type_to_ref_lmx_record\\described(state counted\\type) = 0\n"
+in_225 = "bare_node :int 0" in (K / "interpreter.lm2").read_text(encoding="utf-8")
+bare_first = "bare_node = 0 && " if in_225 else ""
+bare_old = "                    if: " + bare_first + described_line
+bare_new = ("                    # a bare pointer (`items :@`, `data :lmx`) has the length that the record at the address carries, as the translator reads it (fable_pc, 25 December)\n"
+            "                    bare_held :int (cast: (int) ((counted\\type = Types\\arena_to_ref_lmx\\pointer(arena) || counted\\type = Types\\arena_to_ref_lmx\\lmx_pointer(arena)) && counted\\magnitude != 0ULL))\n"
+            "                    if: " + bare_first + "bare_held = 0 && " + described_line)
+
 edit("interpreter.lm2", [(
     '''                            if: Interpreter\\state_group_position_to_int\\piece_input(state callee\\parent target) != 0 && (Interpreter\\state_slot_to_int\\code_like(state valued) != 0 || ''',
     '''                            # a written group of values is data, never a piece of code
@@ -170,11 +179,7 @@ edit("interpreter.lm2", [(
                 # `length(p)` of a pointer to a Structure that the arena holds: how many children it has
                 if: Printer\\arena_name_word\\equals(arena word "length") != 0 && length(holder) = 1U && Interpreter\\state_slot_to_ref_byte\\arrayed(state (cast: (@@) holder\\storage)) = 0
 ''', 1), (
-    '''                    if: Interpreter\\state_type_to_int\\header(state counted\\type) = 0 && Interpreter\\state_type_to_ref_lmx_record\\described(state counted\\type) = 0
-''', '''                    # a bare pointer (`items :@`, `data :lmx`) has the length that the record at the address carries, as the translator reads it (fable_pc, 25 December)
-                    bare_held :int (cast: (int) ((counted\\type = Types\\arena_to_ref_lmx\\pointer(arena) || counted\\type = Types\\arena_to_ref_lmx\\lmx_pointer(arena)) && counted\\magnitude != 0ULL))
-                    if: bare_held = 0 && Interpreter\\state_type_to_int\\header(state counted\\type) = 0 && Interpreter\\state_type_to_ref_lmx_record\\described(state counted\\type) = 0
-''', 1), (
+    bare_old, bare_new, 1), (
     '''                    if: (Arena\\arena_address\\held_value(arena whole) = 0 && Interpreter\\frame_top_to_int\\owned(state\\frame state\\own_top) = 0) || Arena\\arena_address\\in_array(arena whole) != 0
 ''', '''                    # a group of literals stands as one dense record, a header with its length and no TYPE before it: a bare pointer to it is held by the arena
                     if: (Arena\\arena_address\\held_value(arena whole) = 0 && Interpreter\\frame_top_to_int\\owned(state\\frame state\\own_top) = 0 && (bare_held = 0 || Arena\\arena_address\\held_address(arena whole) = 0)) || Arena\\arena_address\\in_array(arena whole) != 0

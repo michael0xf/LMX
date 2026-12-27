@@ -34,7 +34,7 @@ once('''            waiting :int SljitEmit\\kind\\plain(other_type)
                 if: code = Static\\operators\\greater_equal
                     sign := 5
                 if: sign >= 0
-                    return: SljitWide\\compare\\emit(s kept sign typed)
+                    return: SljitLongDouble\\compare\\emit(s kept sign typed)
             if: held >= 6 || waiting >= 6
                 return: 15''')
 
@@ -55,7 +55,7 @@ old = '''                if: SljitEmit\\turn\\made(s value_type formal actual c.
                     return: SljitRefusal\\reason\\told(s n "an actual of this TYPE for its input")'''
 assert s.count(old) == 2, s.count(old)
 s = s.replace(old, '''                if: formal = Literal\\arena_spelled\\system(arena "ldouble") && SljitEmit\\kind\\held(formal) = 14 && (SljitEmit\\kind\\plain(value_type) = 1 || SljitEmit\\kind\\plain(value_type) = 2)
-                    widened_as :int SljitWide\\widen\\emit(s n value_type)
+                    widened_as :int SljitLongDouble\\widen\\emit(s n value_type)
                     if: widened_as != 0
                         return: widened_as
                 else:
@@ -77,7 +77,7 @@ once('''                    if: fields != 0 && fields\\family != Types\\arena_to
 
 once('''SljitStructures:
 ''', '''# long double, which SLJIT has not: its comparisons are C's
-SljitWide:
+SljitLongDouble:
     import: @layout
     # sign 0 ==, 1 !=, 2 <, 3 <=, 4 >, 5 >=
     compared:
@@ -128,7 +128,7 @@ SljitWide:
             c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, at)
             c.sljit_emit_op1(s[0], c.SLJIT_MOV32, c.SLJIT_R2, 0, c.SLJIT_IMM, (cast: (longlong) SljitEmit\\kind\\without_sign(type)))
             shape :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_32) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_W 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_32 3)
-            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) (cast: (@) @(SljitWide\\extended\\written)))) != 0
+            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) (cast: (@) @(SljitLongDouble\\extended\\written)))) != 0
                 return: 16
             c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, at)
             return: 0
@@ -146,7 +146,7 @@ SljitWide:
             c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_SP), kept)
             c.sljit_emit_op1(s[0], c.SLJIT_MOV32, c.SLJIT_R2, 0, c.SLJIT_IMM, (cast: (longlong) sign))
             shape :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_32) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_32 3)
-            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) (cast: (@) @(SljitWide\\compared\\called)))) != 0
+            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, shape, c.SLJIT_IMM, (cast: (size_t) (cast: (@) @(SljitLongDouble\\compared\\called)))) != 0
                 return: 16
             if: typed != 0
                 typed@ := Literal\\arena_spelled\\system(arena "int")

@@ -1,0 +1,2 @@
+deref_result	../programs/deref_result.lm2	DEREF_RESULT\run	7	examples: `return: a@` of a pointer to an Array gives that Array: elements and length
+deref_result_copy	../programs/deref_result_copy.lm2	DEREF_RESULT_COPY\run	1	examples: the result is copied by the receiver: the source changed later does not change it

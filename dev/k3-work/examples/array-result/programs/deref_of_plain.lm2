@@ -1,0 +1,11 @@
+# `x@` of an Array held by its place is no dereference: refused, as before
+G:
+    return: []int
+    give:
+        x :[]int (1 2)
+        return: x@
+Probe:
+    return: int
+    run:
+        r :[]int G\give()
+        return: r[0]

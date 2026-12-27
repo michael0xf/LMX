@@ -1,0 +1,27 @@
+# through a copy; the field of the copy is given another address
+GfPair:
+    left :@ @GfFirst
+    right :@ @GfOne
+    typed :@GfFirst @GfFirst
+GfFirst:
+    pad :int 1
+    value :int 3
+GfOther:
+    value :int 5
+    pad :int 2
+GfOne:
+    inner :@ @GfFirst
+GfPut:
+    return: int
+    other:
+        GfPair\left := @GfOther
+        return: 0
+Gf5:
+    return: int
+    run:
+        c :@ (copy(@GfPair))
+        x :int c\left\value
+        c\left := @GfOther
+        y :int c\left\value
+        return: x * 10 + y
+end: Gf5

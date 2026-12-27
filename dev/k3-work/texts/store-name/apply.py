@@ -76,11 +76,11 @@ ed('names.lm2',('''        # THE VALUE OF A FIELD FOUND BY NAME (LMX_semantics 9
                 return: 1
         ---
         # THE VALUE OF A FIELD FOUND BY NAME (LMX_semantics 9.1.4'''))
-ed('walk.lm2',('''                if: at = 36U
+ed('walk.lm2',('''                if: at = 37U
                     return: "Thread\\\\owner_index_made_record_to_ref"
-''','''                if: at = 36U
+''','''                if: at = 37U
                     return: "Thread\\\\owner_index_made_record_to_ref"
-                if: at = 37U
+                if: at = 38U
                     return: "Names\\\\slot_bytes_count_spelled_value_kept_to_int"
 '''),
 ('''                # the value of an assignment is converted to the TYPE of the place

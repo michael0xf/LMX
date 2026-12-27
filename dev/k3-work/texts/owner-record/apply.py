@@ -422,15 +422,15 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
         ---
         state_owner_to_int_hidden:
 """),
-(r"""                if: at = 33U
+(r"""                if: at = 34U
                     return: "Records\\owner_entry_to_ref_lmx"
-""",r"""                if: at = 33U
+""",r"""                if: at = 34U
                     return: "Records\\owner_entry_to_ref_lmx"
-                if: at = 34U
-                    return: "Thread\\owners_to_ref"
                 if: at = 35U
-                    return: "Thread\\owners_to_int"
+                    return: "Thread\\owners_to_ref"
                 if: at = 36U
+                    return: "Thread\\owners_to_int"
+                if: at = 37U
                     return: "Thread\\owner_index_made_record_to_ref"
 """),
 (r"""                if: Walk\state_owner_to_int\needed(state owner group place) = 0

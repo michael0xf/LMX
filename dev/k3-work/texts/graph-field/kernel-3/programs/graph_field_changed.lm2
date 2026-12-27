@@ -1,0 +1,26 @@
+# another method stores the address of another Structure in the field: 3, then 5
+GfPair:
+    left :@ @GfFirst
+    right :@ @GfOne
+    typed :@GfFirst @GfFirst
+GfFirst:
+    pad :int 1
+    value :int 3
+GfOther:
+    value :int 5
+    pad :int 2
+GfOne:
+    inner :@ @GfFirst
+GfPut:
+    return: int
+    other:
+        GfPair\left := @GfOther
+        return: 0
+Gf2:
+    return: int
+    run:
+        x :int GfPair\left\value
+        GfPut\other()
+        y :int GfPair\left\value
+        return: x * 10 + y
+end: Gf2

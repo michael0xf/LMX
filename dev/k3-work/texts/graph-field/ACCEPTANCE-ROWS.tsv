@@ -1,0 +1,8 @@
+graph_field_read	../programs/graph_field_read.lm2	Gf1\run	3	a step beyond a bare field that nobody changed
+graph_field_changed	../programs/graph_field_changed.lm2	Gf2\run	35	another method stores the address of another Structure in the field: 3, then 5
+graph_field_store	../programs/graph_field_store.lm2	Gf3\run	9	a store beyond a bare field
+graph_field_twice	../programs/graph_field_twice.lm2	Gf4\run	3	two bare fields on one path
+graph_field_copied	../programs/graph_field_copied.lm2	Gf5\run	35	through a copy; the field of the copy is given another address
+graph_field_typed	../programs/graph_field_typed.lm2	Gf6\run	3	a TYPE written at the field: the direct step
+graph_field_null	../programs/graph_field_null.lm2	Gf7\run	abort	the field holds 0: words
+graph_field_compared	../programs/graph_field_compared.lm2	Gf8\run	4	a comparison with a literal

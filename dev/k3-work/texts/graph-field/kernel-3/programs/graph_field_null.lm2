@@ -1,0 +1,25 @@
+# the field holds 0: words
+GfPair:
+    left :@ @GfFirst
+    right :@ @GfOne
+    typed :@GfFirst @GfFirst
+GfFirst:
+    pad :int 1
+    value :int 3
+GfOther:
+    value :int 5
+    pad :int 2
+GfOne:
+    inner :@ @GfFirst
+GfPut:
+    return: int
+    other:
+        GfPair\left := @GfOther
+        return: 0
+Gf7:
+    return: int
+    run:
+        GfPair\left := 0
+        x :int GfPair\left\value
+        return: x
+end: Gf7

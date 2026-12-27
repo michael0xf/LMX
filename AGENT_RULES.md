@@ -143,7 +143,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 2. Новый механизм строят, только если его требует фраза документа или поручение автора. Если такой фразы нет, а из документов следует, что механизм не нужен, его не строят. Ограничение затравки или инструмента не становится правилом ядра.
 
 <a id="speed-up-lmx-only"></a>
-**Only LMX is made faster; a script is rewritten in LMX.** The author, 25 December 2026 (verbatim): «ускоряем только LMX, Python не ускоряем а переписываем на LMX». No Python, shell, PowerShell or JavaScript of the project is optimised. A slow script goes up in the queue of [item 19 of the plan](work_plan.md); what the sites cannot work without stays.
+**Only LMX is made faster; a script is rewritten in LMX.** The author, 25 December 2026 (verbatim): «ускоряем только LMX, Python не ускоряем а переписываем на LMX». No Python, shell, PowerShell or JavaScript of the project is optimised. A slow script goes up in the queue of [item 19 of the plan](work_plan.md); what the sites cannot work without stays. On 27 December 2026 he added (verbatim): «вообще, лишних сил на иноязычные скрипты не тратьте — они всё равно все переписываются». So a Python, shell, PowerShell or JavaScript script gets only the small mend without which today's work stops; it is not extended, polished or moved to LMX parameters. New checks and tools are written in LMX.
 
 <a id="write-l2-not-l1"></a>
 

@@ -40,7 +40,7 @@ Ruling (`dev/k3-actors/fable/ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md`, last sect
 
 So the premise «an open input takes the actual's description» is true of the translator alone, and it is the thing to mend: the input's place keeps its own declared description and takes the actual's elements and count (`duplicate_source_to_ref_lmx\made` makes the record with `type_of(source)`). The two roads differ today.
 
-Owed by (b): `sys.descriptor(type(a))` is refused on the translator («the sys operations are not written in this slice», section 7l), so no program can read an axis yet; `sys.descriptor(a)` of the Array itself works.
+Owed by (b): `sys.descriptor` is not written on EITHER road, `sys.descriptor(a)` of the Array itself included (translator «the sys operations are not written in this slice», interpreter «a call of what is not one method of the program»; the kernel's rows `f04_k2_s2113_04a` and `s2207_01a` expect the refusal). So no program can read an axis yet. (Corrected 27 December: this page first said `sys.descriptor(a)` works; I had not run it.)
 
 ## What the caller sees (opus's question; probed on 225)
 

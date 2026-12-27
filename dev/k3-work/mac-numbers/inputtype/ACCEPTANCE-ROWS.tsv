@@ -1,0 +1,4 @@
+array_input_type	array_input_type.lm2	ArrayInputType\run	0	an open Array input has the TYPE of its declaration
+array_input_resize	array_input_resize.lm2	ArrayInputResize\run	0	a []int input given a [3]int is resized; the caller unchanged
+array_input_count_unfit	array_input_count_unfit.lm2	ArrayInputCountUnfit\run	abort	four elements to [][3]int are refused
+array_input_interpreted	array_input_interpreted.lm2	ArrayInputInterpreted\run	0	the same programs interpreted

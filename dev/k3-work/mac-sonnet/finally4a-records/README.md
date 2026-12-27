@@ -8,4 +8,6 @@ record pointing at a dead frame, and a call by a stranger in the action reads it
 
 **Row** ACCEPTANCE-ROWS.tsv: finally_records 0.
 
-PROOF RUNNING (27 December, the night): not yet asked.
+Proven on the Mac over 227 with mac-opus's stack and finally2, flag, 4a: generations equal, interpreter check failed 0, MAIN SAME; 99 rows (with
+mac-opus's owner rows) with one red: finally_records, which aborts with and without this delta: a fault of `owner-record` (opus: the entry of a method that
+links a place puts the landing to 0), mended by mac-opus. `record_compiled_owner` cannot be asked by this way of preparing.

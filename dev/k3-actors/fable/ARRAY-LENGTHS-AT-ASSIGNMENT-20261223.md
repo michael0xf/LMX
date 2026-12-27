@@ -184,3 +184,17 @@ His point 2 (a raw address is no Array: no record, no TYPE, no `length`; refused
 
 **Told to the author, as a consequence he may turn:** a matrix handed by value into a `[][]` input loses its shape
 inside the method; `[][3]`, `[n][n]` or a pointer keep it.
+
+**The two probes, run by mac-numbers on the released 225 (his page, fe8bb8a12; not mine): the roads differ, and
+the compiled one is to be mended.**
+1. `type(m)` inside a method, `m :[][]double` given a `[2][3]double`: the interpreter answers the formal's
+   `[][]double`; compiled code answers the ACTUAL's TYPE.
+2. `v :[]int` given a `[3]int`, then `sys.resize(v, 5)`: the interpreter gives 5; compiled code ends the run with «a
+   fixed Array cannot be resized». Given a `[]int` both give 5; an own `[3]int` is refused on both.
+So the interpreter does what the book says, and the translator hands the actual's description to the place. The
+mend: the place of an Array formal keeps its declared description and takes the actual's elements and count only.
+The two programs are its rows. After it the strides of `m[i][j]` are the formal's, known at translation, and a
+`[][]` formal is diagnosed there (accepted by mac-numbers).
+**Owed for (b):** `sys.descriptor(type(a))` is refused by the translator today («sys operations are not written in
+this slice»), though `sys.descriptor(a)` works; so no compiled program can read an axis yet. That is the piece
+before `math.linear`.

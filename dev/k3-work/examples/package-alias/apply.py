@@ -109,55 +109,19 @@ lay("""                            result_name := Walk\\state_name_to_ref_lmx\\c
                                 return: 0
 """)
 
-# an input of a Model's TYPE is `@KernelLmx` in C (`Pattern :: (source :@RxPreparedSource; …)`); aliased_tail does so only for the records of the language
+# an input of a Model's TYPE is `@KernelLmx` in C (`Pattern :: (source :@RxPreparedSource; …)`), by the rule of a method's own header: the walk knows the input as a Model. A Structure with a
+# record of C of its own (KernelArena) keeps its name (opus, 27 December: beside texts/alias-typedef the kernel's names are seen here, and a look by the name wrote `KernelLmx * arena`)
 lay("""                                            else:
                                                 typed_answer := Walk\\state_text_to_int\\wanted_type(state text)
-                                            if: typed_answer = 1
-                                                return: 2
-                                            if: typed_answer != 0
-                                                state\\wanted := state\\want_name
 """, """                                            else:
-                                                td_mark :size_t text\\used
-                                                typed_answer := Walk\\state_text_to_int\\wanted_type(state text)
-                                                if: typed_answer = 0
-                                                    kept_origin_td :@KernelLmx state\\origin
-                                                    state\\origin := module
-                                                    typed_answer := Walk\\state_text_at_to_int_modeled\\tail(state text td_mark)
-                                                    state\\origin := kept_origin_td
-                                            if: typed_answer = 1
-                                                return: 2
-                                            if: typed_answer != 0
-                                                state\\wanted := state\\want_name
-""")
-
-lay("""        state_text_to_int:
-""", """        state_text_at_to_int_modeled:
-            state :@WalkState
-            text :@LowerText
-            from :size_t
-            return: int
-            # `@…Name` written from there, Name a Structure: `@…KernelLmx`. 0, or 2 where memory is short
-            tail:
-                arena :@KernelArena state\\arena
-                bytes :@char (cast: (@char) text\\bytes)
-                at :size_t from
-                ats :size_t 0U
-                while: at < text\\used && bytes[at] = '@'
-                    ats := ats + 1U
-                    at := at + 1U
-                if: ats = 0U || at >= text\\used
-                    return: 0
-                word :@KernelLmx Names\\arena_bytes_count\\intern(arena bytes + at text\\used - at)
-                if: word = 0
-                    return: 2
-                if: Walk\\state_name_to_ref_lmx\\structure(state word) = 0
-                    return: 0
-                text\\used := from + ats
-                if: LowerOut\\text_word_to_int\\add(text "KernelLmx") != 0
-                    return: 2
-                return: 0
-        ---
-        state_text_to_int:
+                                                alias_model :@KernelLmx 0
+                                                if: state\\want_head = 0
+                                                    alias_model := Walk\\state_model_to_ref_lmx\\of_cell(state 0 state\\want_cell)
+                                                if: alias_model != 0
+                                                    if: LowerOut\\text_word_to_int\\add(text "@KernelLmx") != 0
+                                                        return: 2
+                                                else:
+                                                    typed_answer := Walk\\state_text_to_int\\wanted_type(state text)
 """)
 
 # the typedef of a method given as a field copies the header's lines: a bare `@` there is `@void` too

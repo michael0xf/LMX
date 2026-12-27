@@ -1,0 +1,10 @@
+Scale:
+    x :int 0
+    depth :int 0
+    return: int
+    by:
+        return: x * 10 + depth
+Probe:
+    return: int
+    run:
+        return: 1 + Scale\by(3, depth := 2)

@@ -1,0 +1,17 @@
+Scale:
+    x :int 0
+    depth :int 0
+    return: int
+    by:
+        return: x * 10 + depth
+Count:
+    n :int 0
+    return: int
+    next:
+        Count\n += 1
+        return: Count\n
+Probe:
+    return: int
+    run:
+        v :int .(Count\next()) Scale\by(4)
+        return: v + Count\n * 100

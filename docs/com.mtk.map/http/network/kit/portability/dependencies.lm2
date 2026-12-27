@@ -1,0 +1,207 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Host checks. Only run compilers and object readers, never the inspected code.
+Dependencies:
+    arguments:
+        args :@c.cJSON
+        word :@char
+        add:
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(word))
+    compile:
+        label :@char
+        source :@char
+        flags :@char
+        return: int
+        run:
+            args :@c.cJSON c.cJSON_CreateArray()
+            arguments\add(args c.getenv("C99_CC"))
+            while: flags != 0 && flags[0] != 0
+                rest :@char c.strchr(flags 9)
+                if: rest != 0
+                    rest[0] := 0
+                    rest := rest + 1
+                arguments\add(args flags)
+                flags := rest
+            arguments\add(args "-std=c99")
+            arguments\add(args "-c")
+            arguments\add(args source)
+            arguments\add(args "-o")
+            arguments\add(args c.getenv("C99_OBJECT"))
+            text :@char check.command\run(args 0 120000U 0)
+            c.cJSON_Delete(args)
+            if: text = 0
+                c.fprintf(c.stderr "C99 failed in package %s, source %s\n" label source)
+                return: 0
+            c.free(text)
+            return: 1
+    packages:
+        return: int
+        run:
+            line :[16384]char
+            count :int 0
+            plain :int 0
+            while: c.fgets(@line[0] 16384 c.stdin) != 0
+                endLine :@char c.strchr(@line[0] 10)
+                if: endLine = 0
+                    return: 1
+                endLine[0] := 0
+                source :@char c.strchr(@line[0] 9)
+                if: source = 0
+                    return: 1
+                source[0] := 0
+                source := source + 1
+                if: c.strcmp(source "-") = 0
+                    plain += 1
+                else:
+                    flags :@char c.strchr(source 9)
+                    if: flags != 0
+                        flags[0] := 0
+                        flags := flags + 1
+                    if: compile\run(@line[0] source flags) = 0
+                        return: 1
+                    count += 1
+            if: count = 0 || c.ferror(c.stdin)
+                return: 1
+            c.printf("PASS C99: %d object builds, %d packages without separate C sources.\n" count plain)
+            return: 0
+    allowed:
+        policy :@c.cJSON
+        app :@char
+        name :@char
+        return: int
+        verify:
+            list :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(policy name)
+            if: c.cJSON_IsArray(list)
+                item :@c.cJSON list\child
+                while: item != 0
+                    if: c.cJSON_IsString(item) && c.strcmp(item\valuestring app) = 0
+                        return: 1
+                    item := item\next
+            c.fprintf(c.stderr "Forbidden dependency in %s: %s\n" app name)
+            return: 0
+    imports:
+        policy :@c.cJSON
+        app :@char
+        path :@char
+        target :@char
+        return: int
+        inspect:
+            windows :int c.strcmp(target "win") = 0
+            mac :int c.strcmp(target "mac") = 0
+            fixed :int c.strcmp(target "static") = 0
+            args :@c.cJSON c.cJSON_CreateArray()
+            if: windows
+                arguments\add(args "/bin/sh")
+                arguments\add(args c.getenv("C99_PE_READER"))
+            else:
+                if: mac
+                    arguments\add(args "otool")
+                    arguments\add(args "-L")
+                else:
+                    arguments\add(args "readelf")
+                    arguments\add(args "-Wld")
+                    arguments\add(args "--dyn-syms")
+            arguments\add(args path)
+            text :@char check.command\run(args 0 30000U 0)
+            c.cJSON_Delete(args)
+            if: text = 0
+                c.fprintf(c.stderr "Cannot inspect %s\n" path)
+                return: 0
+            ok :int 1
+            libraries :int 0
+            symbols :int 0
+            load :int 0
+            dll :[256]char
+            dll[0] := 0
+            line :@char text
+            while: line != 0 && line[0] != 0
+                rest :@char c.strchr(line 10)
+                if: rest != 0
+                    rest[0] := 0
+                    rest := rest + 1
+                token :[1024]char
+                token[0] := 0
+                if: mac
+                    if: c.strstr(line " (compatibility version ") != 0 && c.sscanf(line " %1023s" @token[0]) = 1
+                        libraries += 1
+                else:
+                    if: windows
+                        if: c.sscanf(line " DLL Name: %255s" @dll[0]) = 1
+                            c.strcpy(@token[0] @dll[0])
+                            libraries += 1
+                        else:
+                            member :[512]char
+                            if: dll[0] != 0 && (c.sscanf(line " %*[0123456789abcdefABCDEF] <none> %*s %511s" @member[0]) = 1 || c.sscanf(line " %*[0123456789abcdefABCDEF] %*[0123456789] %511s" @member[0]) = 1)
+                                c.snprintf(@token[0] 1024U "%s!%s" @dll[0] @member[0])
+                                symbols += 1
+                            if: line[0] = 0
+                                dll[0] := 0
+                    else:
+                        if: c.strstr(line "(NEEDED)") != 0
+                            if: c.sscanf(line " %*s (NEEDED) Shared library: [%1023[^]]" @token[0]) != 1
+                                ok := 0
+                            libraries += 1
+                        if: c.strstr(line " INTERP ") != 0 && fixed
+                            ok := 0
+                        if: c.strstr(line " LOAD ") != 0
+                            load += 1
+                        section :[16]char
+                        symbol :[1024]char
+                        if: c.sscanf(line " %*d: %*s %*s %*s %*s %*s %15s %1023s" @section[0] @symbol[0]) = 2
+                            if: c.strcmp(@section[0] "UND") = 0 || c.strchr(@symbol[0] 64) != 0
+                                c.strcpy(@token[0] @symbol[0])
+                                symbols += 1
+                if: token[0] != 0 && allowed\verify(policy app @token[0]) = 0
+                    ok := 0
+                line := rest
+            c.free(text)
+            if: fixed
+                if: load = 0 || libraries != 0 || symbols != 0
+                    ok := 0
+            else:
+                if: libraries = 0 || (mac = 0 && symbols = 0)
+                    ok := 0
+            if: ok = 0
+                c.fprintf(c.stderr "Import check failed for %s (%d libraries, %d symbols).\n" path libraries symbols)
+            return: ok
+    start:
+        return: int
+        run:
+            target :@char c.getenv("C99_TARGET")
+            if: target = 0
+                return: packages\run()
+            file :@c.FILE c.fopen(c.getenv("C99_RULES") "rb")
+            if: file = 0
+                return: 2
+            body :@char (cast: (@char) c.malloc(262145U))
+            if: body = 0
+                return: 2
+            n :size_t c.fread(body 1U 262144U file)
+            if: n = 0U || n = 262144U || c.ferror(file) || c.fclose(file) != 0
+                return: 2
+            body[n] := 0
+            policy :@c.cJSON c.cJSON_Parse(body)
+            c.free(body)
+            if: c.cJSON_IsObject(policy) = 0
+                return: 2
+            line :[8192]char
+            count :int 0
+            ok :int 1
+            while: c.fgets(@line[0] 8192 c.stdin) != 0
+                path :@char c.strchr(@line[0] 9)
+                last :@char c.strchr(@line[0] 10)
+                if: path = 0 || last = 0
+                    return: 2
+                path[0] := 0
+                last[0] := 0
+                if: imports\inspect(policy @line[0] path + 1 target) = 0
+                    ok := 0
+                count += 1
+            c.cJSON_Delete(policy)
+            if: ok = 0 || count != 6 || c.ferror(c.stdin)
+                return: 1
+            c.printf("PASS %s: imports of all six programs.\n" target)
+            return: 0

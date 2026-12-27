@@ -41,6 +41,9 @@ for required in zip unzip "$hostcc"; do
     command -v "$required" >/dev/null || { echo "Missing build command: $required" >&2; exit 2; }
 done
 case " $targets " in
+    *" win "*) command -v objdump >/dev/null || { echo "Install objdump (binutils)." >&2; exit 2; } ;;
+esac
+case " $targets " in
     *" win "*) command -v "${WINDOWS_CC:-x86_64-win32-tcc}" >/dev/null || {
         echo 'Set WINDOWS_CC to the Windows x64 cross compiler.' >&2; exit 2; } ;;
 esac
@@ -59,6 +62,7 @@ stage=$(mktemp -d "$parent/.commander.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' HUP INT TERM
 mkdir "$stage/out"
+sh "$here/portability/build.sh" "$tool" "$stage/guard"
 for target in $targets; do
     case "$target" in
         linux) system=linux-x86_64; cc=$hostcc; suffix= ;;
@@ -71,6 +75,7 @@ for target in $targets; do
     dir=$stage/$target/LMX-Commander
     LMX_KIT_CC="$cc" LMX_KIT_TARGET="$target" TARGET="$target" CC="$here/release-cc.sh" \
         sh "$here/build.sh" "$tool" "$dir"
+    sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$target" "$dir"
     (
         cd "$stage/$target"
         find LMX-Commander -type d -exec chmod 755 {} +

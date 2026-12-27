@@ -82,6 +82,47 @@ Dependencies:
                     item := item\next
             c.fprintf(c.stderr "Forbidden dependency in %s: %s\n" app name)
             return: 0
+    apple:
+        policy :@c.cJSON
+        app :@char
+        path :@char
+        return: int
+        symbols:
+            # The -j form gives one name per line. Keep ABI decoration,
+            # including the leading underscores and $DARWIN_EXTSN.
+            args :@c.cJSON c.cJSON_CreateArray()
+            arguments\add(args "nm")
+            arguments\add(args "-u")
+            arguments\add(args "-j")
+            arguments\add(args path)
+            text :@char check.command\run(args 0 30000U 0)
+            c.cJSON_Delete(args)
+            if: text = 0
+                c.fprintf(c.stderr "Cannot read undefined symbols of %s\n" path)
+                return: 0
+            count :int 0
+            ok :int 1
+            line :@char text
+            while: line != 0 && line[0] != 0
+                rest :@char c.strchr(line 10)
+                if: rest != 0
+                    rest[0] := 0
+                    rest := rest + 1
+                key :[1028]char
+                extra :[2]char
+                c.strcpy(@key[0] "nm:")
+                if: c.sscanf(line " %1023s %1s" @key[3] @extra[0]) != 1
+                    c.fprintf(c.stderr "Unexpected nm line for %s: %s\n" app line)
+                    ok := 0
+                else:
+                    if: allowed\verify(policy app @key[0]) = 0
+                        ok := 0
+                    count += 1
+                line := rest
+            c.free(text)
+            if: ok = 0
+                return: 0
+            return: count
     imports:
         policy :@c.cJSON
         app :@char
@@ -126,6 +167,8 @@ Dependencies:
                 token[0] := 0
                 if: mac
                     if: c.strstr(line " (compatibility version ") != 0 && c.sscanf(line " %1023s" @token[0]) = 1
+                        if: token[0] != '/'
+                            ok := 0
                         libraries += 1
                 else:
                     if: windows
@@ -163,7 +206,9 @@ Dependencies:
                 if: load = 0 || libraries != 0 || symbols != 0
                     ok := 0
             else:
-                if: libraries = 0 || (mac = 0 && symbols = 0)
+                if: mac
+                    symbols := apple\symbols(policy app path)
+                if: libraries = 0 || symbols = 0
                     ok := 0
             if: ok = 0
                 c.fprintf(c.stderr "Import check failed for %s (%d libraries, %d symbols).\n" path libraries symbols)

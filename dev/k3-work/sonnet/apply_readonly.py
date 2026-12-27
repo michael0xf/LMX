@@ -297,17 +297,19 @@ patch("walk.lm2", [
             slot :@@
             target :@@
             return: int
-            # 1 where the cell target is the cell at slot or stands below it
+            # 1 where the cell target is a statement: the cell at slot, or a statement of a block below it. An expression is not entered: a list written in
+            # it is a value without a name (a temporary of the arena), never a declaration
             cell:
                 arena :@KernelArena state\\arena
                 if: slot = target
                     return: 1
                 field :int Printer\\arena_place\\field(arena slot)
                 holder :@KernelLmx 0
-                if: field = Printer\\field\\composite
-                    holder := Names\\arena_slot\\lookup(arena slot)
-                else:
-                    if: field = Printer\\field\\frame || field = Printer\\field\\group || field = Printer\\field\\square || field = Printer\\field\\declaration
+                if: field = Printer\\field\\group
+                    holder := (cast: (@KernelLmx) slot@)
+                if: field = Printer\\field\\frame
+                    word :@KernelLmx Names\\arena_slot\\lookup(arena slot)
+                    if: word != 0 && Walk\\lmx_text_to_int\\among(word "if else while for each until") != 0
                         holder := (cast: (@KernelLmx) slot@)
                 if: holder = 0
                     return: 0

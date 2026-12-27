@@ -1,0 +1,80 @@
+include: "<SDL3/SDL.h>"
+include: "<SDL3/SDL_main.h>"
+include: "<dlfcn.h>"
+include: "<fcntl.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+KitWindow:
+    desktop:
+        name :@char
+        return: int
+        valid:
+            return: name != 0 && (c.strcmp(name "x11") = 0 || c.strcmp(name "wayland") = 0)
+    start:
+        return: int
+        pair:
+            file :int c.open("lmx_commander.lmx" c.O_RDONLY)
+            if: file < 0 || c.lseek(file 0 c.SEEK_END) <= 0 || c.close(file) != 0
+                c.fputs("Missing or empty lmx_commander.lmx\n" c.stderr)
+                return: 0
+            size :size_t 0U
+            data :@ c.SDL_LoadFile("lmx_commander" @size)
+            present :int data != 0 && c.memmem(data size "SDL_CreateWindow" 16U) != 0
+            c.SDL_free(data)
+            if: present = 0
+                c.fputs("lmx_commander is missing the SDL window entry point\n" c.stderr)
+            return: present
+        open:
+            c.SDL_SetMainReady()
+            if: c.SDL_Init(c.SDL_INIT_VIDEO) = 0
+                c.fprintf(c.stderr "%s\n" c.SDL_GetError())
+                return: 0
+            driver :@char (cast: (@char) c.SDL_GetCurrentVideoDriver())
+            if: desktop\valid(driver) = 0
+                c.fputs("Expected an X11 or Wayland desktop driver\n" c.stderr)
+                return: 0
+            window :@c.SDL_Window c.SDL_CreateWindow("LMX Commander" 480 240 0U)
+            if: window = 0 || c.SDL_GetWindowSurface(window) = 0 || c.SDL_UpdateWindowSurface(window) = 0
+                c.fprintf(c.stderr "%s\n" c.SDL_GetError())
+                return: 0
+            c.SDL_Delay(500U)
+            c.printf("PASS window surface via %s\n" driver)
+            c.SDL_DestroyWindow(window)
+            return: 1
+        run:
+            if: c.getenv("CHECK_RUNTIME") = 0 && start\pair() = 0
+                return: 1
+            libraries :[]@char ["./libncfont.so" "./libnc_image.so" "./libSDL3.so.0"]
+            names :[]@char ["nc_font_open" "nc_font_draw" "nc_font_close" "nc_image_decode" "nc_image_free" "SDL_CreateWindow" "SDL_GetWindowSurface" "SDL_StepUTF8" "SDL_GetThreadState" "SDL_CreateThreadRuntime"]
+            until :[]int [3 5 10]
+            i :int 0
+            j :int 0
+            while: i < 3
+                handle :@ c.dlopen(libraries[i] c.RTLD_NOW)
+                while: j < until[i]
+                    if: handle = 0 || c.dlsym(handle names[j]) = 0
+                        c.fprintf(c.stderr "%s: %s\n" libraries[i] c.dlerror())
+                        return: 1
+                    j += 1
+                c.dlclose(handle)
+                i += 1
+            v :int c.SDL_GetVersion()
+            if: v / 1000000 != 3
+                return: 1
+            c.printf("ncfont, nc_image, SDL 3.%d.%d," (v / 1000 % 1000) (v % 1000))
+            valid :int 0
+            i := 0
+            while: i < c.SDL_GetNumVideoDrivers()
+                driver :@char (cast: (@char) c.SDL_GetVideoDriver(i))
+                c.printf(" %s" driver)
+                valid := valid || desktop\valid(driver)
+                i += 1
+            if: valid = 0
+                c.puts("\nNo desktop video driver in libSDL3.so.0")
+                return: 1
+            c.puts(" PASS")
+            ok :int c.getenv("CHECK_OPEN") = 0 || start\open()
+            c.SDL_Quit()
+            return: ok = 0

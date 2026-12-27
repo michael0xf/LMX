@@ -60,10 +60,15 @@ case $mode in
     build)
         NC_SDL=1 sh "$native/build.sh" "$3" "$stage/bin" ;;
 esac
-if [ "$mode" = runtime ]; then
-    "${PYTHON:-python3}" -B "$here/check_window.py" "$stage/bin" --runtime
+# A copy-only installation can be made without the LMX compiler.
+checker=${TOOL:-}
+if [ "$mode" = build ]; then checker=$3; fi
+set -- "$stage/bin"
+if [ "$mode" = runtime ]; then set -- "$@" --runtime; fi
+if [ "$TARGET" = linux ] && [ -n "$checker" ]; then
+    sh "$here/check_window.sh" "$checker" "$@"
 else
-    "${PYTHON:-python3}" -B "$here/check_window.py" "$stage/bin"
+    "${PYTHON:-python3}" -B "$here/check_window.py" "$@"
 fi
 if [ "$mode" != runtime ]; then
     install_license() {

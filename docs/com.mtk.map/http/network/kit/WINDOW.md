@@ -5,14 +5,16 @@
 комплекту на той же машине. Сценарий оставляет терминал, профили и права как
 есть. При наличии `window` он остановится.
 
-Команды выполняются из корня исходников LMX в оболочке sh. Для проверки
-нужен Python 3 той же архитектуры, что и Commander. В Windows откройте
+Команды выполняются из корня исходников LMX в оболочке sh. В Linux
+[проверка на L2](check_window.lm2) использует Tool и компилятор C.
+В macOS, в Windows и при установке готовых библиотек без Tool нужен
+Python 3 той же архитектуры, что и Commander. В Windows откройте
 MSYS2 UCRT64 и используйте Python для Windows. Укажите свои пути.
 
 ```sh
 K=docs/com.mtk.map/http/network/kit
 KIT="$HOME/mix-kit"
-TOOL="$HOME/lmx-tool/lmx"
+export TOOL="$HOME/lmx-tool/lmx"
 ```
 
 ## Подготовка системы
@@ -99,6 +101,14 @@ KIT="$HOME/mix-new"
 окно, получит его поверхность и обновит её. Без `--open` проверяются
 загрузка библиотек и список драйверов, доступ к экрану не требуется.
 Наличие одних `dummy` и `offscreen` проверку не проходит.
+
+```sh
+sh "$K/check_window.sh" "$TOOL" "$KIT/window" --open
+```
+
+Для отдельного каталога библиотек используйте
+`sh "$K/check_window.sh" "$TOOL" "$SDL_RUNTIME" --runtime`.
+В macOS, Windows и Linux без Tool выполните
 
 ```sh
 "${PYTHON:-python3}" -B "$K/check_window.py" "$KIT/window" --open

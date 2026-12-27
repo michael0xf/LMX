@@ -32,7 +32,7 @@
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
 13. <a id="downloads"></a>**Скачать LMX 226-r2** (ZIP) · [Подписи и контрольные суммы](verify-downloads.ru.md)
     - Commander в окне и в терминале — [Linux x86-64 · 17,10 МБ](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip)
-    - Commander в терминале — [Linux x86-64 · 10,30 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip)
+    - Commander в терминале — [Linux x86-64 · 10,30 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) · [Linux ARM64 · 10,48 МБ](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip)
     - MP3-плеер для терминала — [Linux x86-64 · 0,84 МБ](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip)
     - [Архив 226 для Windows x64 и Linux](verify-downloads-226.ru.md) · Commander только с SQLite
 14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

@@ -1,13 +1,15 @@
+6aa46cd88853d6e0735cfe91bdd8a5c8b480d4767d514ceb0b6ec085e05c102f  LMX-Commander-226-r2-linux-arm64-gnu.zip
 b5d331358044aba08062ddedc9d287aff6f8315337431c1772f671c8fca442ab  LMX-Commander-226-r2-linux-x86_64.zip
 2e93ea0715ac4a48e41abf40207a7f96ef5074ba6f71e2d92e14a3983e1d5f08  LMX-Commander-Window-226-r2-linux-x86_64.zip
 3465ce32adbdf5b34e8803f13b8a28850c38d0d1544e45bcb67639c0f7b65e13  LMX-Embedded-226-r2-linux-x86_64.zip
 300c26952b9bfe1c1c86214d0928b0e9a3c4133ffe82ceb692ac14c41ef5af17  LMX-Player-226-r2-linux-x86_64.zip
 3099a7b9b57f99ccd872b1dea4076bb9471bd27e450b87a0279d2cde7fbf44a9  LMX-Tool-226-r2-linux-x86_64.zip
+57dab3d79c7a952c90dbe74d2e80abd1da892f469703bb697f72aefece84e590  LMX-Commander-226-r2-linux-arm64-gnu.zip.sig
 8f5f8df455cfb0acfa836debab665d1873d87d1880d9465f72dad62bfda6e227  LMX-Commander-226-r2-linux-x86_64.zip.sig
 5f86122d1916765c6783e1320efec182e97a3b0f1aef1da93a3812f71e7dbcbc  LMX-Commander-Window-226-r2-linux-x86_64.zip.sig
 be8eabc50cdf188370d5f177ba3eec717469c26d4da73c7e5fe4358269def72d  LMX-Embedded-226-r2-linux-x86_64.zip.sig
 74fba89af5a1516c204cb21a9bdf2a52649fa6d81e681699eeab94cbed85d7ce  LMX-Player-226-r2-linux-x86_64.zip.sig
 c115721db9d19bac8d281f4623c98308dd83849b495295f2d39cfc7c0013e8e7  LMX-Tool-226-r2-linux-x86_64.zip.sig
-717b06f27ec9030bdee3c14494ea3b163bee47f55a09fa006d5d297fdb359533  modules.lmx
+2716d496ba55cbc73936b66bd83fb07825d05df36952f4edbe155f08de060b17  modules.lmx
 e666528088d8afe4b2a36ed7528f215a8a23af33f2532cb2282dfc8112412cf5  modules.pub
 f6363a62204fa62f4ef58b4391039c03dd81d933a0f39860517f8ce23a234bba  LMX-Ed25519.pem

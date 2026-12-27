@@ -1,7 +1,7 @@
-# ed25519 81cf375f92d0156a486292cd9451824c23a73e5b4db67decb31b3ba17845deaad0c0290447fc412bcf5c3f6f5886eec23f89349a9840d9016f6b9b53dc62cb0b
+# ed25519 5425fe31c23a72dfb67c58ee642cb43e7dc80c08d96c5aad8964bd0d4b0128d4905fd98f0ca52b2fabff1a1e765d22ce1565dfa57e0d53fdc0cb1063b2928909
 catalogue:
     format: 1
-    serial: 5
+    serial: 6
     date: "2026-12-27"
     module:
         name: "toy"
@@ -393,6 +393,21 @@ catalogue:
         lmx: 225
         archive: "zip"
         entry: "tccbox/tcc_dist/tcc.exe"
+    module:
+        name: "commander"
+        version: "226-r2"
+        kind: "app"
+        platform: "linux-arm64-gnu"
+        needs: "-"
+        bytes: 10479849
+        path: "apps/LMX-Commander-226-r2-linux-arm64-gnu.zip"
+        primary: "https://michael0xf.github.io/LMX/html/downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip"
+        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip"
+        sha256: "6aa46cd88853d6e0735cfe91bdd8a5c8b480d4767d514ceb0b6ec085e05c102f"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX-Commander/mix"
     module:
         name: "commander"
         version: "226-r2"

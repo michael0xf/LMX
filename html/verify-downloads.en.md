@@ -16,6 +16,7 @@ Look for `Signature Verified Successfully`. If verification fails, do not run th
 |---|---|---|
 | Commander, window and terminal | [Linux x86-64 · 17.10 MB](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip.sig) |
 | Commander, terminal | [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
+| Commander, terminal | [Linux ARM64 · 10.48 MB](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip) | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip.sig) |
 | Terminal MP3 player | [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
 | Embeddable kernel | [Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
 

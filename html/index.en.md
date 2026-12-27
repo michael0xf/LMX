@@ -32,7 +32,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
 13. <a id="downloads"></a>**Download LMX 226-r2** (ZIP) · [Signatures and checksums](verify-downloads.en.md)
     - Commander, window and terminal — [Linux x86-64 · 17.10 MB](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip)
-    - Commander, terminal — [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip)
+    - Commander, terminal — [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) · [Linux ARM64 · 10.48 MB](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip)
     - Terminal MP3 player — [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip)
     - [Release 226 archive for Windows x64 and Linux](verify-downloads-226.en.md) · SQLite-only Commander
 14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

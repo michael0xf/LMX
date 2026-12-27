@@ -17,3 +17,8 @@
 По чтению: ни одному не нужен сам обход программы, кроме рабочих полей у `signature_canonical written` и `callee`/`top` у `value of` и `keyed`
 (они зовут ещё 21-25 методов Walk). Лечить сначала группу сигнатур (mac-numbers 2ed720d96): в ней большая часть входов и самые тяжёлые методы.
 Какой вход сколько из 584 методов тянет, не считал.
+
+Уточнение mac-numbers по чтению (27 декабря): `canonical written` берёт кроме arena только `state\want_*` и `stepped` (аргументы одного перечисления
+входов `state_container_cell_size_to_int\before`; дать перечислению свою запись, тогда остаются arena, `classify`, `formal declared`, а эти два из
+обходчика); `shape`, `said`, `satisfied` берут только arena (`satisfied` отказывает через `state_rule_to_int`); настоящий контекст обхода нужен только
+`value of`/`emitted`/`keyed` (`callee`, `top`) и `name_to_int_signature only` (`wanted`).

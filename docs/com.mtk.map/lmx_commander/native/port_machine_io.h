@@ -254,7 +254,7 @@ static char *nm_scratch(const char *extension) {
     if (dot) extension=dot+1;
     if (strlen(extension)>16 || strspn(extension,"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")!=strlen(extension))
         extension="";
-    snprintf(v->leaf,sizeof v->leaf,"view%s%s",*extension?".":"",extension);
+    snprintf(v->leaf,sizeof v->leaf,"view%s%.16s",*extension?".":"",extension);
     char base[NM_PATH];
 #ifdef _WIN32
     WCHAR temp[MAX_PATH];

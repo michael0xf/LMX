@@ -43,6 +43,7 @@ jobs:
         run: |
           set -eu
           export LMX_DB_BUILD="$RUNNER_TEMP/db"
+          export RELEASE_TARGET=arm64-gnu
           sh "$K/release.sh" "$TOOL" "$RUNNER_TEMP/dist"
           cd "$RUNNER_TEMP/dist"
           sha256sum -c SHA256SUMS

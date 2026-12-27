@@ -76,6 +76,8 @@ db_licenses() {
         db_notice 'MySQL (Trilogy)' trilogy/LICENSE
         db_notice 'PostgreSQL (libpq)' postgresql/COPYRIGHT
         db_notice 'libpq support libraries' postgresql/THIRD_PARTY_NOTICES.txt
+        notice postgresql/src/port/strlcpy.c 'Copyright.*Todd C. Miller' '^ [*]/'
+        notice postgresql/src/port/strlcat.c 'Copyright.*Todd C. Miller' '^ [*]/'
         notice mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c 'Copyright.*MongoDB, Inc' '^ [*]/'
         db_notice 'MongoDB C Driver - Apache License 2.0' mongo_c_driver/COPYING
         db_notice 'MongoDB C Driver' mongo_c_driver/THIRD_PARTY_NOTICES

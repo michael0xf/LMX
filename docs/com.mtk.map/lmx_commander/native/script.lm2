@@ -34,6 +34,7 @@ NcScript:
             if: result = 0
                 c.fprintf(c.stderr "%s: no memory for the result\n" path)
                 return: 2
+            Memory\destination_value_count\fill(result 0 sizeof(StaticValue))
             rule :@char 0
             # stdout may be a pipe. A running loop must not hide its output.
             c.setbuf(c.stdout 0)

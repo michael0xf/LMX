@@ -112,7 +112,11 @@ if(CMAKE_C_COMPILER_ARG1)
   string(APPEND _pq_cc " ${CMAKE_C_COMPILER_ARG1}")
 endif()
 set(_pq_cflags "-O2 -std=c99 -pedantic-errors")
+set(_pq_configure_env)
 if(LINUX AND LMX_C99_PREINCLUDE)
+  # The kit targets glibc 2.35. Build PostgreSQL's own BSD string routines
+  # even when the build host exports these symbols (glibc >= 2.38).
+  set(_pq_configure_env "${CMAKE_COMMAND}" -E env ac_cv_func_strlcpy=no ac_cv_func_strlcat=no)
   string(APPEND _pq_cflags " -include ${LMX_C99_PREINCLUDE}")
 endif()
 if(CMAKE_C_COMPILER_ID MATCHES "Clang")
@@ -143,13 +147,13 @@ if(APPLE)
 endif()
 # The adapter selects a single Release-like, non-LTO upstream compilation.
 # It deliberately does not inject application fast-math/sanitizer flags into
-# bundled authentication crypto. No probes are replaced with canned answers.
+# bundled authentication crypto. The Linux kit pins the two ABI choices above.
 ExternalProject_Add(lmx_pq_build
   PREFIX "${_pq_root}/lmx_pq_build-prefix"
   SOURCE_DIR "${_pq_source}"
   BINARY_DIR "${_pq_build}"
   DOWNLOAD_COMMAND "" UPDATE_COMMAND "" PATCH_COMMAND ""
-  CONFIGURE_COMMAND "${Python3_EXECUTABLE}" "${_pq_script}" configure
+  CONFIGURE_COMMAND ${_pq_configure_env} "${Python3_EXECUTABLE}" "${_pq_script}" configure
     --source "${_pq_source}" --build "${_pq_build}"
     --cc "${_pq_cc}" --cflags "${_pq_cflags}" --shell "${LMX_PQ_SHELL}"
     --ar "${CMAKE_AR}" --ranlib "${CMAKE_RANLIB}" ${_pq_platform_configure_args}

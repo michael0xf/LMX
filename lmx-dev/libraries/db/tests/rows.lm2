@@ -1,0 +1,191 @@
+include: "<lmx_sqlite3.c>"
+include: "<rows.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The test owns both database connections. A second writer must be able
+# to change the destination while Commander is waiting for confirmation.
+DbRows:
+    import: @layout
+    check:
+        db :@c.sqlite3
+        sql :@char
+        return: int
+        holds:
+            st :@c.sqlite3_stmt 0
+            if: c.sqlite3_prepare_v2(db sql -1 @st 0) != c.SQLITE_OK
+                return: 0
+            ok :int 0
+            if: c.sqlite3_step(st) = c.SQLITE_ROW
+                ok := c.sqlite3_column_int(st 0)
+            c.sqlite3_finalize(st)
+            return: ok
+    test:
+        return: int
+        run:
+            db :@c.sqlite3 0
+            peer :@c.sqlite3 0
+            if: c.sqlite3_open("rows.db" @db) != 0 || c.sqlite3_open("rows.db" @peer) != 0
+                return: 1
+            if: c.sqlite3_exec(db "PRAGMA foreign_keys=ON; CREATE TABLE target(qty INTEGER CHECK(qty>=0), id INTEGER PRIMARY KEY, extra TEXT DEFAULT 'new'); INSERT INTO target VALUES(99,2,'keep')" 0 0 0) != 0
+                return: 2
+            names :@@char (cast: (@@char) c.calloc(2U sizeof(@char)))
+            rows :@c.LmxRow (cast: (@c.LmxRow) c.calloc(2U sizeof(c.LmxRow)))
+            cells :@c.LmxCell (cast: (@c.LmxCell) c.calloc(4U sizeof(c.LmxCell)))
+            if: rows = 0 || cells = 0 || names = 0
+                return: 3
+            names[0] := "id"
+            names[1] := "qty"
+            i :int 0
+            while: i < 2
+                r :@c.LmxRow rows + i
+                key :@c.LmxCell cells + (i * 2)
+                qty :@c.LmxCell key + 1
+                r\cols := 2
+                r\names := names
+                r\cells := key
+                key\type := c.SQLITE_INTEGER
+                key\integer := i + 1
+                qty\type := c.SQLITE_INTEGER
+                qty\integer := i + 7
+                i += 1
+            plan :@c.LmxPlan 0
+            error :[256]char
+            text :@char @error[0]
+            if: c.lmx_rows_prepare(db "target" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 2
+                c.puts(text)
+                return: 4
+            if: c.lmx_rows_conflicts(plan) != 1 || c.strcmp(c.lmx_rows_conflict_key(plan) "id=2") != 0
+                return: 5
+            if: DbRows.check\holds(db "SELECT count(*)=1 AND qty=99 FROM target") = 0
+                return: 6
+            if: c.sqlite3_exec(peer "UPDATE target SET qty=15" 0 0 0) != 0
+                return: 7
+            if: c.lmx_rows_apply(plan text 256) != 0
+                return: 8
+            c.lmx_rows_free(plan)
+            if: DbRows.check\holds(db "SELECT count(*)=1 AND qty=15 FROM target") = 0
+                return: 9
+            # A failed second insert cannot leave the first one behind.
+            second :@c.LmxCell cells + 2
+            last :@c.LmxCell cells + 3
+            last\integer := -1
+            if: c.lmx_rows_prepare(db "target" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 0
+                return: 10
+            if: DbRows.check\holds(db "SELECT count(*)=1 AND qty=15 FROM target") = 0
+                return: 11
+            last\integer := 8
+            second\integer := 1
+            if: c.lmx_rows_prepare(db "target" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 0
+                return: 12
+            second\integer := 2
+            names[1] := "missing"
+            if: c.lmx_rows_prepare(db "target" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 0
+                return: 13
+            names[1] := "qty"
+            # Storage class must survive the insert, even for numeric text.
+            last\type := c.SQLITE_TEXT
+            last\bytes := 2
+            last\data := "08"
+            if: c.lmx_rows_prepare(db "target" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 0
+                return: 14
+            last\type := c.SQLITE_INTEGER
+            if: c.lmx_rows_prepare(db "target" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 2
+                return: 15
+            if: c.lmx_rows_apply(plan text 256) != 1 || c.lmx_rows_apply(plan text 256) != 0
+                return: 16
+            c.lmx_rows_free(plan)
+            if: DbRows.check\holds(db "SELECT qty=7 AND extra='new' FROM target WHERE id=1") = 0 || DbRows.check\holds(db "SELECT qty=8 AND extra='keep' FROM target WHERE id=2") = 0
+                return: 17
+            # A UNIQUE violation cannot replace a row with another key.
+            if: c.sqlite3_exec(db "CREATE TABLE plain(id INTEGER,qty INTEGER); CREATE TABLE keyed(id INTEGER PRIMARY KEY,qty INTEGER UNIQUE ON CONFLICT REPLACE); INSERT INTO keyed VALUES(3,8)" 0 0 0) != 0
+                return: 18
+            if: c.lmx_rows_prepare(db "keyed" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 0 || DbRows.check\holds(db "SELECT count(*)=1 AND id=3 FROM keyed") = 0
+                return: 19
+            if: c.lmx_rows_prepare(db "plain" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 1 || c.lmx_rows_apply(plan text 256) != 1
+                return: 20
+            c.lmx_rows_free(plan)
+            if: c.lmx_rows_prepare(db "plain" c.LMX_ROWS_DELETE rows 1 0 0 @plan text 256) != 0
+                return: 21
+            if: c.sqlite3_exec(db "DELETE FROM keyed; CREATE TABLE child(id REFERENCES keyed(id) ON DELETE CASCADE)" 0 0 0) != 0
+                return: 22
+            if: c.lmx_rows_prepare(db "keyed" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 1 || c.lmx_rows_apply(plan text 256) != 1
+                return: 23
+            c.lmx_rows_free(plan)
+            if: c.sqlite3_exec(db "INSERT INTO child VALUES(2)" 0 0 0) != 0
+                return: 24
+            if: c.lmx_rows_prepare(db "keyed" c.LMX_ROWS_DELETE rows 2 0 0 @plan text 256) != 0 || DbRows.check\holds(db "SELECT count(*)=2 FROM keyed") = 0 || DbRows.check\holds(db "SELECT count(*)=1 FROM child") = 0
+                return: 25
+            if: c.lmx_rows_prepare(db "keyed" c.LMX_ROWS_EDIT rows 1 0 last @plan text 256) != 0
+                return: 26
+            last\integer := 42
+            if: c.lmx_rows_prepare(db "keyed" c.LMX_ROWS_EDIT rows 1 1 last @plan text 256) != 1 || c.lmx_rows_apply(plan text 256) != 1
+                return: 27
+            c.lmx_rows_free(plan)
+            if: c.lmx_rows_prepare(db "keyed" c.LMX_ROWS_DELETE rows 1 0 0 @plan text 256) != 0
+                return: 28
+            updated :@c.LmxCell cells + 1
+            updated\integer := 42
+            if: c.lmx_rows_prepare(db "keyed" c.LMX_ROWS_DELETE rows 1 0 0 @plan text 256) != 1 || c.lmx_rows_apply(plan text 256) != 1 || DbRows.check\holds(db "SELECT count(*)=1 AND id=2 FROM keyed") = 0
+                return: 29
+            c.lmx_rows_free(plan)
+            # A different sort order cannot turn a conflict into an overwrite.
+            if: c.sqlite3_exec(db "CREATE TABLE skip(id INTEGER PRIMARY KEY, qty INTEGER UNIQUE ON CONFLICT IGNORE); INSERT INTO skip VALUES(1,10),(2,20); DELETE FROM keyed; INSERT INTO keyed SELECT * FROM skip" 0 0 0) != 0
+                return: 30
+            updated\integer := 30
+            last\integer := 10
+            nextRow :@c.LmxRow rows + 1
+            i := 0
+            while: i < 2
+                if: c.lmx_rows_prepare(db "keyed" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 0
+                    return: 31
+                if: c.lmx_rows_prepare(db "skip" c.LMX_ROWS_COPY rows 2 0 0 @plan text 256) != 0
+                    return: 32
+                swap :@c.LmxCell rows\cells
+                rows\cells := nextRow\cells
+                nextRow\cells := swap
+                i += 1
+            if: DbRows.check\holds(db "SELECT qty=10 FROM skip WHERE id=1") = 0 || DbRows.check\holds(db "SELECT qty=10 FROM keyed WHERE id=1") = 0
+                return: 33
+            # A typed NULL must never turn into a default, an empty string
+            # or an automatically assigned integer primary key.
+            if: c.sqlite3_exec(db "CREATE TABLE required_value(id INTEGER PRIMARY KEY, qty INTEGER NOT NULL ON CONFLICT REPLACE DEFAULT 13); CREATE TABLE optional(id INTEGER PRIMARY KEY,qty INTEGER)" 0 0 0) != 0
+                return: 34
+            updated\type := c.SQLITE_NULL
+            if: c.lmx_rows_prepare(db "required_value" c.LMX_ROWS_COPY rows 1 0 0 @plan text 256) != 0
+                return: 35
+            if: c.lmx_rows_prepare(db "optional" c.LMX_ROWS_COPY rows 1 0 0 @plan text 256) != 1 || c.lmx_rows_apply(plan text 256) != 1
+                return: 36
+            c.lmx_rows_free(plan)
+            if: DbRows.check\holds(db "SELECT qty IS NULL FROM optional WHERE id=1") = 0
+                return: 37
+            cells\type := c.SQLITE_NULL
+            if: c.lmx_rows_prepare(db "optional" c.LMX_ROWS_COPY rows 1 0 0 @plan text 256) != 0
+                return: 38
+            cells\type := c.SQLITE_TEXT
+            cells\data := "01"
+            cells\bytes := 2
+            if: c.lmx_rows_prepare(db "optional" c.LMX_ROWS_COPY rows 1 0 0 @plan text 256) != 0
+                return: 39
+            cells\type := c.SQLITE_INTEGER
+            updated\type := c.SQLITE_INTEGER
+            updated\integer := 2
+            # Missing keys can be supplied by the database. A generated
+            # NULL key cannot identify a new record on the next visit.
+            if: c.sqlite3_exec(db "CREATE TABLE auto(code INTEGER PRIMARY KEY,id INTEGER,qty INTEGER); CREATE TABLE missing(code TEXT PRIMARY KEY,id INTEGER,qty INTEGER); CREATE TABLE computed(id INTEGER PRIMARY KEY,qty INTEGER AS (id*2) STORED); INSERT INTO computed(id) VALUES(1)" 0 0 0) != 0
+                return: 40
+            if: c.lmx_rows_prepare(db "auto" c.LMX_ROWS_COPY rows 1 0 0 @plan text 256) != 1 || c.lmx_rows_apply(plan text 256) != 1
+                return: 41
+            c.lmx_rows_free(plan)
+            if: c.lmx_rows_prepare(db "missing" c.LMX_ROWS_COPY rows 1 0 0 @plan text 256) != 0
+                return: 42
+            if: c.lmx_rows_prepare(db "computed" c.LMX_ROWS_COPY rows 1 0 0 @plan text 256) != 0 || c.lmx_rows_prepare(db "computed" c.LMX_ROWS_EDIT rows 1 1 last @plan text 256) != 0
+                return: 43
+            c.free(cells)
+            c.free(rows)
+            c.free(names)
+            if: c.sqlite3_close(db) != 0 || c.sqlite3_close(peer) != 0
+                return: 44
+            c.puts("PASS: SQLite row operations")
+            return: 0

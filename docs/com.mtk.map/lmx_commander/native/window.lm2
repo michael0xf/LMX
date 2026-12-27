@@ -8,6 +8,17 @@ NcWindow:
     Page:
         folder :@ 0
         sample :@ 0
+        database :@ 0
+        dbRow :int 0
+        dbColumn :int 0
+        dbTop :int 0
+        dbLeft :int 0
+        dbMode :int 0
+        dbSuffix :int 0
+        dbNull :int 0
+        dbDetail :int 0
+        dbProfile :int -1
+        dbName :@char 0
         chat :int 0
         chatId :int 0
         chatFrom :@ 0
@@ -1010,6 +1021,9 @@ NcWindow:
             other :@Page side\get(1 - State\side)
             if: here
                 other := p
+            if: other\database != 0 && (op = 5 || op = 6)
+                State\note := "Select a file panel as the destination"
+                return: 1
             if: other\mode >= 11 && (op = 5 || op = 6)
                 return: NcMachine.action\start(p op)
             folder :@char NcDirectory\location\base(other\folder)
@@ -1140,6 +1154,9 @@ NcWindow:
             target :@char ""
             if: op = 5 || op = 6
                 peer :@Page side\get(1 - State\side)
+                if: peer\database != 0
+                    State\note := "Select a file panel as the destination"
+                    return: 1
                 target := NcDirectory\child\join(peer\folder leaf)
                 if: c.strcmp(target source) = 0 || c.strlen(State\line) > 0U
                     if: c.strlen(State\line) = 0U
@@ -1176,7 +1193,10 @@ NcWindow:
         edit :int
         return: int
         show:
-            State\side := 1 - State\side
+            # Keep an open database visible when editing an existing file.
+            opposite :@Page side\get(1 - State\side)
+            if: opposite\database = 0
+                State\side := 1 - State\side
             r :@Page side\get(State\side)
             if: r\mode = 11 || r\mode = 12
                 r\resumeMachine := r\mode
@@ -1341,7 +1361,7 @@ NcWindow:
             return: 1
         restore:
             State\detached := 0
-            if: c.nm_viewing() = 0
+            if: c.nm_viewing() = 0 && NcDbEditor\State\memory = 0
                 NcFind\view\remember(p State\filename)
             c.strcpy(State\query "")
             if: State\editable || p\lastRead = 0 || c.strcmp(p\lastRead State\filename) != 0
@@ -1539,7 +1559,10 @@ NcWindow:
                 mode := "Edit"
                 if: CmdText\view\dirty()
                     mode := "Edit *"
-            c.snprintf(s 16384U "%s  %s" mode c.nm_display(State\filename))
+            if: NcDbEditor\State\memory
+                c.snprintf(s 16384U "%s  Query" mode)
+            else:
+                c.snprintf(s 16384U "%s  %s" mode c.nm_display(State\filename))
             NcConsole\line\put(p\y p\x p\w 1 s)
             if: State\detached = 0
                 if: row < p\top
@@ -1580,10 +1603,19 @@ NcWindow:
             if: State\diagnostic != 0
                 c.snprintf(s 16384U "Reader %d at %d:%d  ^G Find   Esc Close" State\diagnostic State\problemLine State\problemColumn)
             if: State\editable
-                c.snprintf(s 16384U "%d:%d  F2 Save  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
+                c.snprintf(s 16384U "%d:%d  F2 Save  F9 Run query  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
+                if: NcDbEditor\State\memory
+                    c.snprintf(s 16384U "%d:%d  F9 Run query  Tab Database  Esc Close  F3 Expand  ^G Find" (row + 1) (col + 1))
+                if: NcDbEditor\State\prompt = 1
+                    c.strcpy(s "Run command? Y Confirm  N Cancel")
+                if: NcDbEditor\State\prompt = 2
+                    c.strcpy(s "Discard query? Y Discard  N Keep")
+                if: NcDbEditor\State\prompt = 3
+                    c.strcpy(s "Discard query and quit? Y/N")
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 s)
             return: 1
         close:
+            NcDbEditor.control\release()
             history\remember(p)
             coloring\clear()
             released :int CmdText\view\close()
@@ -1649,6 +1681,18 @@ NcWindow:
         return: int
         press:
             p :@Page (cast: (@Page) State\reader)
+            if: k = 1202 && State\editable
+                x :int NcConsole\Screen\mouseX
+                y :int NcConsole\Screen\mouseY
+                peer :@Page side\get(1 - State\side)
+                if: NcDbEditor\State\prompt = 0 && State\full = 0 && peer\database != 0 && x >= peer\x && x < peer\x + peer\w && y >= peer\y && y < peer\y + peer\h
+                    State\side := 1 - State\side
+                    return: NcDatabase.mouse\select(peer x y)
+                k := NcDbEditor.toolbar\draw(x y)
+                if: k = 0
+                    return: 1
+            if: NcDbEditor.command\press(k)
+                return: 1
             if: k = 27 && State\full
                 State\full := 0
                 return: 1
@@ -2377,6 +2421,9 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
+            if: action = 7
+                listing\close(p)
+                return: NcDatabase.panel\open(p)
             if: action = 6
                 listing\close(p)
                 return: chatPanel\show(p 0)
@@ -3058,6 +3105,8 @@ NcWindow:
         selected :int
         return: int
         paint:
+            if: p\database != 0
+                return: NcDatabase.view\paint(p selected)
             if: p\chat
                 return: chat\paint(p)
             if: p\mode = 13
@@ -3217,7 +3266,10 @@ NcWindow:
             if: State\shown
                 prompt := 1
                 topCode :int buttons\draw(State\top 0 -1 0)
-                bottomCode :int buttons\draw(State\bottom 1 -1 0)
+                if: State\editable && State\reader = side\get(State\side) && State\popup = 0 && State\inputMode = 0 && State\results = 0 && State\phase = 0
+                    NcDbEditor.toolbar\draw(-1 0)
+                else:
+                    buttons\draw(State\bottom 1 -1 0)
                 space :int h - 3 - State\stacked
                 i :int 0
                 while: i < 2
@@ -3274,6 +3326,8 @@ NcWindow:
             if: State\note != 0
                 NcConsole\line\put(prompt 0 w 4 State\note)
             focused :@Page side\get(State\side)
+            if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\database != 0 && State\results = 0
+                return: NcDatabase.bar\paint(focused w prompt)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\chat
                 if: focused\chatChoice >= 0 || focused\chatPreview != 0
                     NcConsole\cursor\finish(-1 0)
@@ -3718,6 +3772,9 @@ NcWindow:
         y :int
         return: int
         click:
+            active :@Page side\get(State\side)
+            if: active\database != 0 && (y < active\y || y >= NcConsole\device\height() - 2)
+                return: 1
             hit :int buttons\draw(State\top 0 x y)
             if: hit > 0
                 row :@KernelLmx rows\at(State\top (hit - 1))
@@ -3730,7 +3787,9 @@ NcWindow:
                 p :@Page side\get(i)
                 if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
                     State\side := i
-                    if: p\chat || p\mode = 13
+                    if: p\database != 0
+                        return: NcDatabase.mouse\select(p x y)
+                    if: p = State\reader || p\chat || p\mode = 13
                         return: 1
                     if: p\mode = 4 && y = p\y + p\h - 1
                         CommanderTools\slider\click(p\provider p\w x - p\x)
@@ -3755,6 +3814,8 @@ NcWindow:
         return: int
         press:
             State\note := 0
+            if: k >= 0 && k != 1201 && NcDbEditor\State\prompt
+                return: editing\press(k)
             if: State\popup = 4 && NcTreeDraft\State\base != 0 && k >= 0
                 if: NcTreeDraft\State\discard = 2
                     if: k = 27
@@ -3790,6 +3851,18 @@ NcWindow:
             current :@Page side\get(State\side)
             if: State\shown && State\inputMode = 0 && State\popup = 0 && State\results = 0
                 peer :@Page side\get(1 - State\side)
+                if: current\database != 0
+                    return: NcDatabase.keys\press(current peer k)
+                if: peer\database != 0 && k = 1397
+                    State\note := "Close the database panel first"
+                    return: 1
+                if: peer\database != 0 && current\mode != 13 && current\mode != 3
+                    if: k = 9
+                        State\full := 0
+                        State\side := 1 - State\side
+                        return: 1
+                    if: k = 21
+                        return: panels\swap()
                 if: (current\chat || peer\chat) && current\mode != 13
                     if: k = 9
                         State\full := 0
@@ -3818,7 +3891,7 @@ NcWindow:
                 return: noteKey\press(k)
             if: State\inputMode = 3
                 if: k = 9
-                    if: c.nm_viewing()
+                    if: c.nm_viewing() || NcDbEditor\State\memory
                         return: locate\next(1)
                     return: findAll\start()
                 if: k = 7 || k = 1102 || k = 14
@@ -4007,7 +4080,7 @@ NcWindow:
                 return: 0
             host :@Page side\get(State\side)
             other :@Page side\get(1 - State\side)
-            if: host\chat || other\chat || host\mode >= 11 || other\mode >= 11
+            if: host\database != 0 || other\database != 0 || host\chat || other\chat || host\mode >= 11 || other\mode >= 11
                 return: -2
             if: host\mode = 6 && NcEmbed\owner\active(host\sample)
                 return: -2
@@ -4100,6 +4173,10 @@ NcWindow:
                     if: NcRemoteTerm.tick\pump()
                         dirty := 1
                     State\polling := 0
+                if: left\database != 0 && NcDatabase.panel\tick(left)
+                    dirty := 1
+                if: right\database != 0 && NcDatabase.panel\tick(right)
+                    dirty := 1
                 if: left\chatPending != 0 && chat\tick(left)
                     dirty := 1
                 if: right\chatPending != 0 && chat\tick(right)
@@ -4221,6 +4298,8 @@ NcWindow:
             c.free(l\formula)
             c.free(l\answer)
             c.free(l\lastRead)
+            NcDbEditor.control\release()
+            NcDatabase.panel\close(l)
             chat\release(l)
             trailPage\release(l)
             NcDirectory\handle\close(l\folder)
@@ -4230,6 +4309,8 @@ NcWindow:
             c.free(r\formula)
             c.free(r\answer)
             c.free(r\lastRead)
+            NcDatabase.panel\close(r)
+            NcDatabase.profiles\release()
             chat\release(r)
             trailPage\release(r)
             NcDirectory\handle\close(r\folder)

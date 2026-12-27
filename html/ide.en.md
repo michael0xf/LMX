@@ -11,7 +11,7 @@ LMX IDE is a development environment where you can change data in a running [LMX
 
 In [Commander](commander.en.md#tools) choose **Alt+Y → Applications → LMX IDE**. Start a new program, open the file under the cursor or attach to a running program. If you have started the same program several times, select the instance you want. Its name and state appear in the panel heading.
 
-**Check** examines the text in the editor. Select a diagnostic message to go to the corresponding position. Once you have corrected the problem, choose **Run**. Press **F4** to return to the source from the messages or results.
+**Check** examines the text in the editor. Select a diagnostic message to go to the corresponding position. Once you have corrected the problem, press **F9** or choose **Run**. Press **F4** to return to the source from the messages or results.
 
 Press **F2** to save the text. The running program keeps its own version. If the versions differ, the IDE indicates this and offers to show the passage currently being executed.
 

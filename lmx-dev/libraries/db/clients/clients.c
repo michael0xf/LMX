@@ -6,27 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <trilogy.h>
-#include <trilogy/charset.h>
-#include <libpq-fe.h>
-#include <mongoc/mongoc.h>
-
-#if !defined(MONGOC_ENABLE_SSL) || !defined(MONGOC_ENABLE_CRYPTO)
-#error The LMX client package requires MongoDB TLS and password authentication support
-#endif
-
-enum driver { MYSQL, POSTGRESQL, MONGODB };
-struct client {
-    enum driver kind;
-    int ready, active, row, columns;
-    char error[512];
-    char *copy;
-    union {
-        struct { trilogy_conn_t conn; char **names; trilogy_value_t *values; } my;
-        struct { PGconn *conn; PGresult *result; int offset; } pg;
-        struct { mongoc_client_t *conn; mongoc_cursor_t *cursor; char *json; } mongo;
-    } u;
-};
+#include "client_internal.h"
 
 static int fail(struct client *p, const char *reason)
 {
@@ -52,6 +32,8 @@ static void clear_result(struct client *p)
         }
         free(p->u.my.names);
         free(p->u.my.values);
+        free(p->u.my.types);
+        p->u.my.types = NULL;
         p->u.my.names = NULL;
         p->u.my.values = NULL;
         break;
@@ -199,16 +181,22 @@ static int mysql_query(struct client *p, const char *sql)
     trilogy_conn_t *conn = &p->u.my.conn;
     int rc = trilogy_query(conn, sql, strlen(sql), &count);
     if (rc == TRILOGY_OK) return 0;
+    /* A complete SQL refusal leaves the session available for ROLLBACK.
+     * A partial reply still invalidates the connection. */
+    if (rc == TRILOGY_ERR && conn->error_code) return fail(p, trilogy_error(rc));
     if (rc != TRILOGY_HAVE_RESULTS) return mysql_error(p, rc);
     if (!count || count > INT_MAX) return mysql_error(p, TRILOGY_ERR);
     p->columns = (int)count;
     p->u.my.names = calloc(p->columns, sizeof *p->u.my.names);
     p->u.my.values = calloc(p->columns, sizeof *p->u.my.values);
-    if (!p->u.my.names || !p->u.my.values) return mysql_error(p, TRILOGY_MEM_ERROR);
+    p->u.my.types = calloc(p->columns, sizeof *p->u.my.types);
+    if (!p->u.my.names || !p->u.my.values || !p->u.my.types) return mysql_error(p, TRILOGY_MEM_ERROR);
     for (int i = 0; i < p->columns; ++i) {
         trilogy_column_t column;
         rc = trilogy_read_full_column(conn, &column);
         if (rc != TRILOGY_OK) return mysql_error(p, rc);
+        p->u.my.types[i].type = column.type;
+        p->u.my.types[i].charset = column.charset;
         p->u.my.names[i] = copy_bytes(column.name, column.name_len);
         if (!p->u.my.names[i]) return mysql_error(p, TRILOGY_MEM_ERROR);
     }
@@ -219,11 +207,18 @@ static int mysql_query(struct client *p, const char *sql)
 int lmx_db_query(void *h, const char *sql)
 {
     struct client *p = h;
+    if (p && p->kind == POSTGRESQL && sql && *sql) return lmx_pg_select(p, sql, NULL, 0, 0);
     if (begin(p)) return -1;
     if (!sql || !*sql) return fail(p, "SQL is empty");
     if (p->kind == MYSQL) return mysql_query(p, sql);
-    if (p->kind != POSTGRESQL) return fail(p, "Use find with a MongoDB client");
-    PGresult *r = p->u.pg.result = PQexecParams(p->u.pg.conn, sql, 0, NULL, NULL, NULL, NULL, 0);
+    return fail(p, "Use find with a MongoDB client");
+}
+
+int lmx_pg_select(struct client *p, const char *sql, const char *arg, int length, int binary)
+{
+    if (begin(p)) return -1;
+    Oid oid = binary ? 17 : 0; /* bytea, otherwise infer the type from the column */
+    PGresult *r = p->u.pg.result = PQexecParams(p->u.pg.conn, sql, arg != NULL, &oid, &arg, &length, &binary, 0);
     if (!r) {
         if (PQstatus(p->u.pg.conn) != CONNECTION_OK) p->ready = 0;
         return fail(p, PQerrorMessage(p->u.pg.conn));

@@ -32,5 +32,5 @@ fi
 if [ -f "$out/src/modules/transcript.lm2" ] || [ -f "$out/src/modules/mcp_probe.lm2" ] || [ -f "$out/src/modules/mix_session.lm2" ]; then
     set -- "$@" lmx-dev/libraries/process/process.c
 fi
-"${CC:-tcc}" $CFLAGS -std=c99 -I"$here" -I"$base/lmx_commander/native" -I"$vt/include" -I"$vt/../cjson" -Ilmx-dev/libraries/process \
+"${CC:-tcc}" $CFLAGS -std=c99 -I"$here" -I"$base/lmx_commander/native" -I"$vt/include" -I"$vt/../cjson" -I"$vt/../sqlite3" -Ilmx-dev/libraries/process \
     -o "$out/product/lmx" "$out/product/lmx.c" "$vt/src/"*.c "$vt/../cjson/cJSON.c" "$@" $LIBS

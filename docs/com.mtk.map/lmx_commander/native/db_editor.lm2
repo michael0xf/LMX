@@ -1,0 +1,208 @@
+include: "<navigator.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The ordinary editor owns the text. Pin the connection while a scratch
+# document or a confirmation belongs to it, even if the panels swap sides.
+NcDbEditor:
+    State:
+        memory :int 0
+        connection :@ 0
+        pending :@char 0
+        prompt :int 0
+    ---
+    control:
+        cancel:
+            c.free(State\pending)
+            State\pending := 0
+            State\prompt := 0
+            if: State\memory = 0
+                State\connection := 0
+        release:
+            State\memory := 0
+            control\cancel()
+    bound:
+        p :@NcWindow.Page
+        return: int
+        active:
+            return: p != 0 && p\database != 0 && p\database = State\connection
+        available:
+            return: p\mode = 0 && p\menu = 0 && p\chat = 0 && p\database = 0
+    show:
+        p :@NcWindow.Page
+        return: int
+        open:
+            other :@NcWindow.Page NcWindow\side\get(1 - NcWindow\State\side)
+            if: NcWindow\State\reader = other && NcWindow\State\editable
+                NcWindow\State\full := 0
+                NcWindow\State\side := 1 - NcWindow\State\side
+                return: 1
+            if: p\database = 0 || c.lmnav_level(p\database) = 0
+                NcWindow\State\note := "Connect to a database first"
+                return: 1
+            if: NcWindow\State\reader != 0 || bound\available(other) = 0
+                NcWindow\State\note := "Close the other panel's document first"
+                return: 1
+            if: CmdText\memory\open("") != 0
+                NcWindow\State\note := "Cannot open query editor"
+                return: 1
+            State\memory := 1
+            State\connection := p\database
+            NcWindow\State\full := 0
+            return: NcWindow\opened\show("" 1)
+    # Snapshot the complete piece table, including edits which have not
+    # been saved to disk. Never run just the prefix of a binary document.
+    document:
+        return: @char
+        read:
+            length :longlong CmdText\progress\size()
+            size :size_t (cast: (size_t) length)
+            if: length <= 0 || (cast: (longlong) size) != length || size + 1U = 0U
+                return: 0
+            if: State\memory = 0 && CmdText\io\verify() < 0
+                return: 0
+            data :@char (cast: (@char) c.malloc(size + 1U))
+            if: data = 0
+                return: 0
+            pos :longlong 0
+            while: pos < length
+                part :@char CmdText\span\get(pos)
+                n :int CmdText\State\available
+                if: part = 0 || n <= 0 || n > length - pos
+                    c.free(data)
+                    return: 0
+                c.memcpy(data + pos part (cast: (size_t) n))
+                pos += n
+            data[pos] := 0
+            if: c.memchr(data 0 size) != 0 || c.strspn(data " \r\n\t") = size || (State\memory = 0 && CmdText\io\verify() < 0)
+                c.free(data)
+                return: 0
+            return: data
+    request:
+        db :@NcWindow.Page
+        return: int
+        submit:
+            if: bound\active(db) = 0 || c.lmnav_busy(db\database) || c.lmnav_level(db\database) = 0
+                NcWindow\State\note := "Database unavailable"
+            else:
+                if: c.lmnav_command(db\database State\pending) = 0
+                    NcWindow\State\note := "Query rejected. See database panel"
+            control\cancel()
+            return: 1
+        run:
+            NcWindow\State\full := 0
+            if: db\database = 0
+                if: bound\available(db) = 0
+                    NcWindow\State\note := "Open a file panel opposite the editor"
+                    return: 1
+                opened :int NcDatabase.panel\open(db)
+                if: db\database != 0
+                    NcWindow\State\side := 1 - NcWindow\State\side
+                return: opened
+            if: c.lmnav_level(db\database) = 0
+                NcWindow\State\side := 1 - NcWindow\State\side
+                return: 1
+            if: c.lmnav_busy(db\database) || (State\memory && bound\active(db) = 0)
+                NcWindow\State\note := "Database unavailable"
+                return: 1
+            State\pending := document\read()
+            if: State\pending = 0
+                NcWindow\State\note := "Need a non-empty, readable query"
+                return: 1
+            State\connection := db\database
+            if: c.lmnav_readonly(db\database State\pending) = 1
+                return: request\submit(db)
+            State\prompt := 1
+            return: 1
+    # Render and hit-test from the same geometry. The left button changes
+    # from Run to Cancel so a double click cannot confirm a write.
+    toolbar:
+        hitX :int
+        hitY :int
+        return: int
+        draw:
+            w :int NcConsole\device\width()
+            h :int NcConsole\device\height()
+            if: w < 24 || h < 10
+                return: 0
+            count :int 4
+            if: State\prompt || (w < 48 && NcWindow\State\stacked = 0)
+                count := 2
+            cols :int count / (1 + NcWindow\State\stacked)
+            i :int 0
+            while: i < count
+                x :int w * (i % cols) / cols
+                endX :int w * (i % cols + 1) / cols
+                y :int h - 1 - NcWindow\State\stacked + i / cols
+                key :int 1009
+                label :@char "F9 Run query"
+                if: State\prompt
+                    key := 27
+                    label := "N Cancel"
+                    if: i = 1
+                        key := 'y'
+                        label := "Y Confirm"
+                else:
+                    if: i = count - 1
+                        key := 27
+                        label := "Esc Close"
+                        if: NcWindow\State\full
+                            label := "Esc Restore"
+                    else:
+                        if: i = 1
+                            key := 1002
+                            label := "F2 Save"
+                            if: State\memory
+                                key := 9
+                                label := "Tab Database"
+                        if: i = 2
+                            key := 1003
+                            label := "F3 Expand"
+                            if: NcWindow\State\full
+                                label := "F3 Restore"
+                if: hitX < 0
+                    NcConsole\line\put(y x endX - x 1 label)
+                else:
+                    if: y = hitY && hitX >= x && hitX < endX
+                        return: key
+                i += 1
+            return: 0
+    command:
+        k :int
+        return: int
+        press:
+            db :@NcWindow.Page NcWindow\side\get(1 - NcWindow\State\side)
+            if: State\prompt
+                if: k = 2000
+                    ch :@char NcConsole\text\key()
+                    if: ch[0] != 0 && ch[1] = 0
+                        k := ch[0]
+                if: k = 27 || k = 'n' || k = 'N'
+                    control\cancel()
+                    return: 1
+                if: k = 'y' || k = 'Y'
+                    if: State\prompt = 1
+                        return: request\submit(db)
+                    if: State\prompt = 3
+                        NcWindow\State\quit := 1
+                    return: NcWindow\reader\close((cast: (@NcWindow.Page) NcWindow\State\reader))
+                return: 1
+            if: k = 1009 && NcWindow\State\editable
+                return: request\run(db)
+            if: db\database != 0
+                if: k = 9
+                    NcWindow\State\full := 0
+                    NcWindow\State\side := 1 - NcWindow\State\side
+                    return: 1
+                if: k = 21
+                    return: NcWindow\panels\swap()
+            if: State\memory
+                if: k = 1002
+                    NcWindow\State\note := "F9 Run query"
+                    return: 1
+                if: (k = 1010 || (k = 27 && NcWindow\State\full = 0)) && CmdText\view\dirty()
+                    State\prompt := 2
+                    if: k = 1010
+                        State\prompt := 3
+                    return: 1
+            return: 0

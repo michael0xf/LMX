@@ -1,0 +1,304 @@
+include: "<lmx_sqlite3.c>"
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+# A real Commander, two panels and two private database files. Every assertion
+# reopens the file independently, so an uncommitted change cannot pass the test.
+DbPanels:
+    import: @layout
+    sql:
+        path :@char
+        text :@char
+        return: int
+        run:
+            conn :@c.sqlite3 0
+            ok :int c.sqlite3_open(path @conn) = c.SQLITE_OK
+            if: ok
+                ok := c.sqlite3_exec(conn text 0 0 0) = c.SQLITE_OK
+            if: ok = 0
+                c.fprintf(c.stderr "Fixture %s: %s\n" path c.sqlite3_errmsg(conn))
+            return: c.sqlite3_close(conn) = c.SQLITE_OK && ok
+    record:
+        path :@char
+        query :@char
+        expect:
+            if: check.terminal\failed()
+                return
+            conn :@c.sqlite3 0
+            st :@c.sqlite3_stmt 0
+            ok :int c.sqlite3_open_v2(path @conn c.SQLITE_OPEN_READONLY 0) = c.SQLITE_OK
+            if: ok
+                ok := c.sqlite3_prepare_v2(conn query -1 @st 0) = c.SQLITE_OK
+            if: ok
+                ok := c.sqlite3_step(st) = c.SQLITE_ROW && c.sqlite3_column_int(st 0) = 1 && c.sqlite3_step(st) = c.SQLITE_DONE
+            c.sqlite3_finalize(st)
+            c.sqlite3_close(conn)
+            Panels.expect\that(ok "Unexpected committed rows" query)
+    fixture:
+        name :@char
+        return: int
+        start:
+            if: Panels.folder\prepare(name) = 0
+                return: 0
+            if: sql\run("Left/left.db" "CREATE TABLE source(id INTEGER PRIMARY KEY,label TEXT NOT NULL,qty INTEGER,payload BLOB,note TEXT); INSERT INTO source VALUES(1,'green',0,x'00ff',''),(2,'blue',17,x'',NULL),(3,'orange',3,NULL,'чай')") = 0
+                return: 0
+            if: sql\run("Right/right.db" "CREATE TABLE target(label TEXT NOT NULL,id INTEGER PRIMARY KEY,qty INTEGER,payload BLOB,note TEXT,policy TEXT NOT NULL DEFAULT 'new'); INSERT INTO target VALUES ('old',2,5,NULL,'before','keep'); CREATE TABLE wrong(id INTEGER PRIMARY KEY,label TEXT,qty INTEGER)") = 0
+                return: 0
+            if: Panels.test\open() = 0
+                return: 0
+            check.window\resize(164 26)
+            check.screen\step("" "left.db")
+            return: 1
+    panels:
+        pair:
+            # Tools, End, Up opens Databases just above Chat.
+            check.screen\step("\033[B\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\r" "source")
+            check.screen\step("\r" "green")
+            check.screen\step("\t\033[B\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\r" "target")
+            check.screen\step("\r" "old")
+            check.screen\step("\t" "green")
+            check.line\has(0 "old")
+        untouched:
+            record\expect("Right/right.db" "SELECT count(*)=1 AND id=2 AND label='old' AND qty=5 AND note='before' AND policy='keep' FROM target")
+    copy:
+        return: int
+        run:
+            if: fixture\start("copy") = 0
+                return: 1
+            panels\pair()
+            # Row 1 would insert. Row 2 has a matching primary key.
+            # A rehearsal must leave neither visible before acceptance.
+            check.screen\step("\033[2~\033[2~\033[15~" "Overwrite 1 of 2")
+            panels\untouched()
+            check.screen\step("\033" "Cancelled")
+            panels\untouched()
+            check.screen\step("\033[15~" "Overwrite")
+            check.screen\step("y" "Copied")
+            record\expect("Right/right.db" "SELECT count(*)=2 AND sum(id=1 AND label='green' AND qty=0 AND payload=x'00ff' AND note='' AND policy='new')=1 AND sum(id=2 AND label='blue' AND qty=17 AND payload=x'' AND note IS NULL AND policy='keep')=1 FROM target")
+            # Swap sides, stay with the source and copy one unmarked row.
+            check.screen\step("\025\033[F\033[15~" "Copy 1 row")
+            check.screen\step("y" "Copied")
+            record\expect("Right/right.db" "SELECT count(*)=3 AND sum(id=3 AND label='orange' AND qty=3 AND payload IS NULL AND note='чай' AND policy='new')=1 FROM target")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=20 FROM source")
+            # The receiver lacks columns. No projection and no partial insert.
+            check.screen\step("\t\177" "wrong")
+            check.screen\step("\033[F\r" "(empty)")
+            check.screen\step("\t\033[15~" "Column names")
+            record\expect("Right/right.db" "SELECT count(*)=0 FROM wrong")
+            return: check.terminal\close()
+    modify:
+        return: int
+        run:
+            if: fixture\start("modify") = 0
+                return: 1
+            panels\pair()
+            # Edit a single cell. The quote and semicolon are plain text.
+            check.screen\step("\033[B\033[C\033OS" "blue")
+            check.screen\step("\025чай'; SELECT 1\r" "Save")
+            check.screen\step("n" "Cancelled")
+            record\expect("Left/left.db" "SELECT label='blue' FROM source WHERE id=2")
+            check.screen\step("\033OS\025чай'; SELECT 1\r" "Save")
+            check.screen\step("y" "Saved")
+            record\expect("Left/left.db" "SELECT label='чай''; SELECT 1' AND qty=17 AND payload=x'' AND note IS NULL FROM source WHERE id=2")
+            # A NULL value survives Enter unchanged. Clearing explicitly
+            # writes an empty string, which is distinct from NULL.
+            check.screen\step("\033[C\033[C\033[C\033OS\r" "NULL -> NULL")
+            check.screen\step("y" "Saved")
+            record\expect("Left/left.db" "SELECT note IS NULL FROM source WHERE id=2")
+            check.screen\step("\033OS\025\r" "Save")
+            check.screen\step("y" "Saved")
+            record\expect("Left/left.db" "SELECT note='' FROM source WHERE id=2")
+            check.screen\step("\033[H\033[2~\033[2~\033[19~" "Delete 2 row")
+            check.screen\step("\033" "Cancelled")
+            record\expect("Left/left.db" "SELECT count(*)=3 FROM source")
+            check.screen\step("\033[19~" "Delete 2 row")
+            check.screen\step("y" "Deleted")
+            record\expect("Left/left.db" "SELECT count(*)=1 AND id=3 AND label='orange' FROM source")
+            panels\untouched()
+            return: check.terminal\close()
+    changed:
+        return: int
+        run:
+            if: fixture\start("changed") = 0
+                return: 1
+            panels\pair()
+            # The prompt must release database locks. Change the destination
+            # in a separate connection while the overwrite decision is pending.
+            check.screen\step("\033[2~\033[2~\033[15~" "Overwrite")
+            Panels.expect\that(sql\run("Right/right.db" "UPDATE target SET label='newer' WHERE id=2") "Destination is locked" "Overwrite")
+            check.screen\step("y" "Database changed")
+            record\expect("Right/right.db" "SELECT count(*)=1 AND id=2 AND label='newer' FROM target")
+            check.screen\step("\033[15~" "Refresh destination")
+            check.screen\step("\t\022" "newer")
+            check.screen\step("\t\033[15~" "Overwrite")
+            Panels.expect\that(sql\run("Left/left.db" "UPDATE source SET label='revised' WHERE id=2") "Source is locked" "Overwrite")
+            check.screen\step("y" "Refresh source")
+            record\expect("Right/right.db" "SELECT count(*)=1 AND id=2 AND label='newer' FROM target")
+            check.screen\step("\022" "revised")
+            check.screen\step("\033[H\033[C\033OS\025pending\r" "Save")
+            Panels.expect\that(sql\run("Left/left.db" "UPDATE source SET label='other' WHERE id=1") "Source is locked" "Edit")
+            check.screen\step("y" "Database changed")
+            record\expect("Left/left.db" "SELECT label='other' FROM source WHERE id=1")
+            check.screen\step("\022" "other")
+            check.screen\step("\033[H\033[19~" "Delete 1 row")
+            Panels.expect\that(sql\run("Left/left.db" "UPDATE source SET qty=11") "Source is locked" "Delete")
+            check.screen\step("y" "Database changed")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=33 FROM source")
+            return: check.terminal\close()
+    pages:
+        return: int
+        run:
+            if: fixture\start("pages") = 0
+                return: 1
+            # Use a slow view rather than a wall-clock delay. Cancellation must
+            # leave the object list usable before any old reply can arrive.
+            Panels.expect\that(sql\run("Left/left.db" "CREATE TABLE tall(id INTEGER PRIMARY KEY,label TEXT,grouping INTEGER); WITH RECURSIVE seq(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM seq WHERE i<194) INSERT INTO tall SELECT i,printf('record%03d',i),i%2 FROM seq; CREATE VIEW wait AS WITH RECURSIVE seq(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM seq WHERE i<20000000) SELECT sum(i) FROM seq") "Cannot create test data" "tall")
+            check.screen\step("\033[B\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\r" "tall")
+            check.screen\step("\033[F\r" "Reading")
+            check.screen\step("\033" "Cancelled")
+            check.screen\step("\033[H\033[B\r" "record001")
+            # Equal groups keep their primary-key order across page boundaries.
+            check.screen\step("\033[C\033[C\023" "grouping ASC")
+            check.line\has(0 "record002")
+            check.screen\step("\033[F\033[6~" "record130")
+            check.screen\step("\033[F\033[6~" "record063")
+            check.screen\step("\033[F\033[6~" "record191")
+            check.screen\step("\033[H\033[5~" "record189")
+            check.screen\step("\033[H\033[5~" "record061")
+            check.screen\step("\033[H\033[5~" "record128")
+            check.screen\step("\023" "grouping DESC")
+            check.line\has(0 "record001")
+            return: check.terminal\close()
+    navigation:
+        return: int
+        run:
+            if: fixture\start("nav") = 0
+                return: 1
+            absent :[4200]char
+            path :[4200]char
+            folder :[4096]char
+            if: c.getcwd(@folder[0] 4096U) = 0
+                return: check.terminal\close() + 1
+            c.snprintf(@absent[0] 4200U "\033OQ%s/Left/does not exist.db\r" @folder[0])
+            c.snprintf(@path[0] 4200U "\033OQ%s/Left/left.db\r" @folder[0])
+            check.screen\step("\033y\033[F\033[A\r" "Databases")
+            check.screen\step(@absent[0] "Cannot open existing SQLite file")
+            Panels.expect\that((c.access("Left/does not exist.db" c.F_OK) != 0) "Missing file was created" "SQLite")
+            check.screen\step("\033[2~" "Name:")
+            check.screen\step("Orders\r" "Path / URI:")
+            check.screen\step(@path[0] + 3 "Orders")
+            check.screen\step("\033[F\r" "source")
+            check.screen\step("\r" "green")
+            check.screen\step("\033OR" "green")
+            check.line\lacks(0 "right.db")
+            check.screen\step("\033OR" "right.db")
+            # Reopen the same file on the other side, close just that session.
+            check.screen\step("\t\033y\033[F\033[A\r" "Databases")
+            check.line\has(0 "Orders")
+            PseudoTerminal.repeated\wait("\033[F\r" "source" 2)
+            PseudoTerminal.repeated\wait("\r" "green" 2)
+            check.screen\step("\006\025=2\r" "id=2")
+            Panels.expect\that((check.occurrences\count(0 "green") = 1) "Filter changed the other session" "left.db")
+            PseudoTerminal.repeated\wait("\014" "green" 2)
+            check.screen\step("\177" "source")
+            check.screen\step("\033" "right.db")
+            check.line\has(0 "green")
+            return: check.terminal\close()
+    query:
+        return: int
+        scratch:
+            if: fixture\start("query") = 0
+                return: 1
+            check.screen\step("\033[B\033y\033[F\033[A\r" "Databases")
+            check.screen\step("\r" "source")
+            check.screen\step("\033[20~" "Edit  Query")
+            check.screen\step("SELECT label\rFROM source WHERE id=1" "id=1")
+            check.line\lacks(0 "green")
+            check.screen\step("\033[20~" "green")
+            check.line\has(0 "Query result")
+            check.line\has(0 "SELECT label")
+            # Swap sides and execute the edited two-line query again.
+            check.screen\step("\025\1772\033[20~" "blue")
+            check.line\has(0 "id=2")
+            check.screen\step("\t\033OS" "Query result is read-only")
+            check.screen\step("\033" "Close the query draft")
+            check.screen\step("\t" "F9 Run query")
+            check.line\has(26 "F9 Run query")
+            check.screen\step("\033" "Discard query?")
+            check.screen\step("n" "F9 Run query")
+            check.line\has(0 "id=2")
+            check.screen\step("\033" "Discard query?")
+            check.screen\step("y" "right.db")
+            check.screen\step("\033[20~" "Edit  Query")
+            check.screen\step("UPDATE source SET qty=77 WHERE id=1\033[<0;4;26M" "Run command?")
+            record\expect("Left/left.db" "SELECT qty=0 FROM source WHERE id=1")
+            # The same mouse position now cancels instead of confirming.
+            check.screen\step("\033[<0;4;26M" "F9 Run query")
+            record\expect("Left/left.db" "SELECT qty=0 FROM source WHERE id=1")
+            check.screen\step("\033[20~" "Run command?")
+            check.screen\step("y" "Command completed")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=97 FROM source")
+            # A confirmed document with multiple statements still fails as a whole.
+            check.screen\step("\033" "Discard query?")
+            check.screen\step("y" "right.db")
+            check.screen\step("\033[20~" "Edit  Query")
+            check.screen\step("UPDATE source SET qty=0;\rDELETE FROM source\033[20~" "Run command?")
+            check.screen\step("y" "Run one statement at a time")
+            check.screen\step("\033[21~" "Discard query and quit?")
+            check.screen\step("n" "F9 Run query")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty)=97 FROM source")
+            check.screen\step("\033" "Discard query?")
+            check.screen\step("y" "right.db")
+            panels\untouched()
+            return: check.terminal\close()
+        file:
+            # An ordinary editor opens Databases on the opposite side first.
+            # Connecting never executes a document, including unsaved edits.
+            if: Panels.folder\prepare("file") = 0
+                return: 1
+            path :@char "Left/request.sql"
+            if: Panels.file\put("Right/reuse.sql" "SELECT upper(value) FROM a") = 0
+                return: 1
+            if: Panels.file\put(path "value FROM a") = 0 || sql\run("Right/test.db" "CREATE TABLE a(value TEXT); INSERT INTO a VALUES('answer234')") = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(164 26)
+            check.screen\step("" "request.sql")
+            check.screen\step("\033[B\033OS" "F9 Run query")
+            check.screen\step("SELECT " "Edit *")
+            check.screen\step("\033[20~" "Databases")
+            check.screen\step("\033" "/demo/Left")
+            check.line\has(0 "Edit *")
+            check.screen\step("\033[20~" "Databases")
+            folder :[4096]char
+            address :[4200]char
+            if: c.getcwd(@folder[0] 4096U) = 0
+                return: check.terminal\close() + 1
+            c.snprintf(@address[0] 4200U "\033OQ%s/Right/test.db\r" @folder[0])
+            check.screen\step(@address[0] "SQLite test.db")
+            check.line\lacks(0 "answer234")
+            check.screen\step("\t\033[20~" "answer234")
+            check.line\has(0 "SELECT value FROM a")
+            Panels.expect\that(Panels.file\same(path "value FROM a") "Executing saved the file" path)
+            check.screen\step("\033OQ" "SAVE")
+            check.screen\step("y" "Saved")
+            Panels.expect\that(Panels.file\same(path "SELECT value FROM a") "Saving the editor changed" path)
+            check.screen\step("\033" "reuse.sql")
+            # F4 now opens on the file side so the existing DB stays visible.
+            check.screen\step("\t\033[H\033[B\033OS" "SELECT upper(value)")
+            check.line\has(0 "Query result")
+            check.line\lacks(0 "ANSWER234")
+            check.screen\step("\033[20~" "ANSWER234")
+            check.line\has(0 "reuse.sql")
+            check.screen\step("\033" "/demo/Right")
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            if: copy\run() || modify\run() || changed\run() || pages\run()
+                return: 1
+            if: navigation\run() || query\scratch()
+                return: 1
+            return: query\file()

@@ -43,14 +43,16 @@ The current panel highlights the row under the cursor in turquoise. On the left,
 
 **Left** and **Right** open the menu for the corresponding panel. To find a file by name in the right directory, choose **Right**, then **Files** and **Find by name**. If you choose **Files** or **Commands** from the top row, Commander first asks which panel to use. **Options** and **F1** (Help) use the space of both panels.
 
-**F9** opens the top menu and **F2** opens the user menu. Choose **Tools** for the [built-in applications](#tools). The menu takes the current panel and leaves the other panel available.
+In a file panel, **F9** opens the top menu and **F2** opens the user menu. Choose **Tools** for the [built-in applications](#tools). The menu takes the current panel and leaves the other panel available.
+
+With the [database navigator](db-navigator.en.md#query) installed, **F9** runs a query in the standard editor. In the [IDE](ide.en.md) the same key runs the program.
 
 | Key | Function | Key | Function |
 | --- | --- | --- | --- |
 | F1 | Help | F6 | Rename or move |
 | F2 | User menu | F7 | Create a directory |
 | F3 | View a file | F8 | Delete |
-| F4 | Edit | F9 | Open the top menu |
+| F4 | Edit | F9 | File panel menu |
 | F5 | Copy | F10 | Exit the current workspace |
 
 <a id="roots"></a>

@@ -249,6 +249,10 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "DATABASES"
+                action: "databases"
+                caption: "Базы данных"
+            item:
                 key: "CHAT"
                 action: "chat"
                 caption: "Чат"

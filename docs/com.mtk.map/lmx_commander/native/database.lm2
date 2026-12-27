@@ -1,0 +1,516 @@
+include: "<navigator.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Each Page owns a cursor. Only the address book and the text copied
+# explicitly by the user belong to the whole application.
+NcDatabase:
+    import: @NcWindow
+    Book:
+        count :int 0
+        names :@@char 0
+        addresses :@@char 0
+        copied :@char 0
+    ---
+    profiles:
+        release:
+            while: Book\count > 0
+                Book\count -= 1
+                item :int Book\count
+                c.free(Book\names[item])
+                c.lmdb_erase(Book\addresses[item])
+                c.free(Book\addresses[item])
+            c.free(Book\addresses)
+            c.free(Book\names)
+            c.free(Book\copied)
+    profile:
+        index :int
+        return: int
+        remove:
+            if: index < 0 || index >= Book\count
+                return: 0
+            c.free(Book\names[index])
+            c.lmdb_erase(Book\addresses[index])
+            c.free(Book\addresses[index])
+            Book\count -= 1
+            while: index < Book\count
+                Book\names[index] := Book\names[index + 1]
+                Book\addresses[index] := Book\addresses[index + 1]
+                index += 1
+            return: 1
+    store:
+        index :int
+        label :@char
+        url :@char
+        return: int
+        save:
+            if: label = 0 || label[0] = 0 || url[0] = 0
+                return: 0
+            i :int 0
+            while: i < Book\count
+                if: i != index && c.strcmp(label Book\names[i]) = 0
+                    return: 0
+                i += 1
+            if: index < 0
+                bytes :size_t (cast: (size_t) (Book\count + 1)) * sizeof(@)
+                list :@@char (cast: (@@char) c.realloc(Book\names bytes))
+                if: list = 0
+                    return: 0
+                Book\names := list
+                list := (cast: (@@char) c.realloc(Book\addresses bytes))
+                if: list = 0
+                    return: 0
+                Book\addresses := list
+            data :@char c.lmdb_dup(url)
+            if: data = 0
+                return: 0
+            if: index < 0
+                index := Book\count
+                Book\count += 1
+            else:
+                c.free(Book\names[index])
+                c.lmdb_erase(Book\addresses[index])
+                c.free(Book\addresses[index])
+            Book\names[index] := label
+            Book\addresses[index] := data
+            return: 1
+    panel:
+        p :@Page
+        return: int
+        open:
+            if: p\database != 0
+                return: 1
+            name :@char ""
+            if: p\focus >= 0 && NcDirectory\info\folder(p\folder p\focus) = 0
+                name := NcDirectory\row\name(p\folder p\focus)
+            p\database := c.lmnav_create(NcDirectory\location\base(p\folder) name)
+            if: p\database = 0
+                State\note := "Cannot open Databases"
+            State\full := 0
+            return: 1
+        close:
+            c.lmnav_free(p\database)
+            p\database := 0
+            c.free(p\dbName)
+            p\dbName := 0
+            p\dbRow := 0
+            p\dbColumn := 0
+            p\dbMode := 0
+            p\dbLeft := 0
+            p\dbTop := 0
+            return: 1
+        tick:
+            done :int c.lmnav_tick(p\database)
+            if: done > 0
+                p\dbRow := c.lmnav_focus(p\database)
+                p\dbTop := 0
+                if: p\dbColumn >= c.lmnav_cols(p\database) || c.lmnav_level(p\database) != 2
+                    p\dbColumn := 0
+                p\dbDetail := 0
+            return: done != 0
+        rows:
+            if: c.lmnav_level(p\database) = 0
+                return: 4 + Book\count
+            return: c.lmnav_count(p\database)
+        width:
+            if: c.lmnav_level(p\database) != 2
+                return: p\w - 2
+            count :int (p\w - 2) / 13
+            if: count < 1
+                count := 1
+            if: count > c.lmnav_cols(p\database)
+                count := c.lmnav_cols(p\database)
+            return: (p\w - 2) / count
+    mouse:
+        p :@Page
+        x :int
+        y :int
+        return: int
+        select:
+            row :int y - p\y - 2 + p\dbTop
+            if: row >= p\dbTop && row < panel\rows(p) && y < p\y + p\h - 1
+                p\dbRow := row
+                col :int (x - p\x - 2) / panel\width(p) + p\dbLeft
+                if: col >= 0 && col < c.lmnav_cols(p\database)
+                    p\dbColumn := col
+            return: 1
+    view:
+        p :@Page
+        selected :int
+        return: int
+        paint:
+            db :@ p\database
+            h :int p\h - 3
+            if: h < 1 || p\w < 5
+                return: 1
+            color :int 46
+            if: selected
+                color := 4
+            NcConsole\line\put(p\y p\x p\w color c.lmnav_title(db))
+            rows :int panel\rows(p)
+            if: p\dbRow >= rows
+                p\dbRow := rows - 1
+            if: p\dbRow < 0
+                p\dbRow := 0
+            c.lmnav_position(db p\dbRow)
+            if: p\dbRow < p\dbTop
+                p\dbTop := p\dbRow
+            if: p\dbRow >= p\dbTop + h
+                p\dbTop := p\dbRow - h + 1
+            if: p\dbMode = 4
+                NcConsole\line\put(p\y + 1 p\x p\w 5 c.lmnav_type(db p\dbRow p\dbColumn))
+                text :@char c.lmnav_text(db p\dbRow p\dbColumn)
+                line :int 0
+                while: line < h + p\dbDetail && text[0] != 0
+                    if: line >= p\dbDetail
+                        NcConsole\line\put(p\y + 2 + line - p\dbDetail p\x p\w 40 text)
+                    rest :@char text
+                    NcConsole\span\cells(@rest text p\w 0)
+                    if: text = rest
+                        break
+                    text := rest
+                    line += 1
+                if: p\dbDetail >= line
+                    p\dbDetail := 0
+                NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Up/Down View   Ctrl+C Copy   Esc Back")
+                return: 1
+            size :int panel\width(p)
+            visible :int (p\w - 2) / size
+            if: p\dbColumn < p\dbLeft
+                p\dbLeft := p\dbColumn
+            if: p\dbColumn >= p\dbLeft + visible
+                p\dbLeft := p\dbColumn - visible + 1
+            if: p\dbLeft > 0 && p\dbLeft + visible > c.lmnav_cols(db)
+                p\dbLeft := c.lmnav_cols(db) - visible
+                if: p\dbLeft < 0
+                    p\dbLeft := 0
+            col :int p\dbLeft
+            while: col < c.lmnav_cols(db) && col < p\dbLeft + visible
+                x :int p\x + 2 + size * (col - p\dbLeft)
+                color := 46
+                if: col = p\dbColumn
+                    color := 5
+                NcConsole\line\put(p\y + 1 x size - 1 color c.lmnav_header(db col))
+                row :int p\dbTop
+                while: row < rows && row < p\dbTop + h
+                    y :int p\y + 2 + row - p\dbTop
+                    color := 40
+                    if: row = p\dbRow
+                        color := 46
+                        if: p\dbColumn = col && selected
+                            color := 41
+                    if: col = p\dbLeft && c.lmnav_mark(db row 0)
+                        NcConsole\line\put(y p\x 2 5 "*")
+                    if: c.lmnav_level(db) = 0 && row >= 4
+                        NcConsole\line\put(y x size - 1 color Book\names[row - 4])
+                    else:
+                        NcConsole\line\put(y x size - 1 color c.lmnav_text(db row col))
+                    row += 1
+                col += 1
+            if: rows = 0
+                NcConsole\line\put(p\y + 2 p\x p\w 40 "(empty)")
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 c.lmnav_status(db))
+            return: 1
+    bar:
+        p :@Page
+        w :int
+        y :int
+        return: int
+        paint:
+            db :@ p\database
+            mode :int p\dbMode
+            hint :@char "Enter Open   F2 Connect   F9 Query   Ctrl+R Refresh   Esc Close"
+            if: c.lmnav_level(db) = 0
+                hint := "Enter Open   F2 Path / URL   Ins Add profile   F4 Edit   F8 Forget"
+            if: c.lmnav_level(db) = 2
+                hint := "Ins Mark   F4 Edit   F5 Copy   F8 Delete   F9 Query   ^F Filter   ^S Sort   ^L Clear   ^C Copy value"
+            if: State\note != 0
+                hint := State\note
+            if: c.lmnav_busy(db)
+                hint := "Reading...  Esc Cancel"
+            if: mode = 3 || mode = 7
+                hint := "Y Confirm    N / Esc Cancel"
+                if: mode = 3
+                    NcConsole\line\put(y 0 w 5 c.lmnav_question(db))
+                else:
+                    NcConsole\line\put(y 0 w 5 "Forget connection profile? Database files stay intact.")
+            else:
+                if: mode = 0 || mode = 4
+                    if: c.lmnav_level(db) = 2 && panel\rows(p) > 0
+                        NcConsole\line\put(y 0 w 3 c.lmnav_type(db p\dbRow p\dbColumn))
+                    else:
+                        NcConsole\line\put(y 0 w 3 c.lmnav_title(db))
+                else:
+                    title :@char "Path / URI: "
+                    hint := "Enter Connect   Esc Cancel"
+                    if: mode = 2
+                        title := "Edit: "
+                        hint := "Enter Review   Ctrl+U Clear   Ctrl+N NULL   Esc Cancel"
+                    if: mode = 5
+                        title := "Filter: "
+                        hint := "Enter Apply   =  >=  <=  NULL   Ctrl+V Paste   Esc Cancel"
+                    if: mode = 6
+                        title := "Name: "
+                        hint := "Enter Next   Esc Cancel"
+                    if: mode = 8
+                        hint := "Enter Save connection   Esc Cancel"
+                    str :@char c.lmnav_input(db)
+                    if: (mode = 1 || mode = 8) && c.strstr(str "://") != 0
+                        str := "[server address hidden]"
+                    if: p\dbNull
+                        str := "NULL"
+                    at :int NcConsole\measure\length(title)
+                    NcConsole\line\put(y 0 at 5 title)
+                    NcConsole\line\put(y at w - at 3 str)
+                    NcConsole\line\put(NcConsole\device\height() - 1 0 w 4 hint)
+                    len :int (cast: (int) c.strlen(str))
+                    at += NcConsole\measure\length(str)
+                    if: p\dbSuffix <= len
+                        at -= NcConsole\measure\length(str + len - p\dbSuffix)
+                    if: at >= w
+                        at := w - 1
+                    NcConsole\cursor\finish(y at)
+                    return: 1
+            NcConsole\line\put(NcConsole\device\height() - 1 0 w 4 hint)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    entry:
+        p :@Page
+        mode :int
+        return: int
+        begin:
+            p\dbMode := mode
+            p\dbSuffix := 0
+            p\dbNull := 0
+            if: mode != 2
+                c.lmnav_clear(p\database)
+            return: 1
+    form:
+        p :@Page
+        k :int
+        return: int
+        press:
+            db :@ p\database
+            str :@char c.lmnav_input(db)
+            mode :int p\dbMode
+            if: mode = 3 || mode = 7
+                yes :int 0
+                if: k = 2000
+                    choice :@char NcConsole\text\key()
+                    yes := choice[0] = 'y' || choice[0] = 'Y'
+                    if: choice[0] = 'n' || choice[0] = 'N'
+                        k := 27
+                if: yes || k = 27
+                    if: mode = 7
+                        if: yes
+                            profile\remove(p\dbProfile)
+                    else:
+                        c.lmnav_apply(db yes)
+                    p\dbMode := 0
+                    p\dbNull := 0
+                return: 1
+            if: k = 27
+                c.lmnav_clear(db)
+                c.free(p\dbName)
+                p\dbName := 0
+                p\dbMode := 0
+                p\dbNull := 0
+                return: 1
+            if: k = 13
+                if: mode = 6
+                    if: str[0] = 0
+                        return: 1
+                    p\dbName := c.lmdb_dup(str)
+                    if: p\dbName = 0
+                        return: 1
+                    entry\begin(p 8)
+                    if: p\dbProfile >= 0 && p\dbProfile < Book\count
+                        c.strcpy(str Book\addresses[p\dbProfile])
+                    return: 1
+                if: mode = 8
+                    if: store\save(p\dbProfile p\dbName str) = 0
+                        State\note := "Enter a unique name and a nonempty address"
+                        c.free(p\dbName)
+                    else:
+                        State\note := "Connection saved"
+                    p\dbName := 0
+                if: mode = 1
+                    c.lmnav_open(db str)
+                if: mode = 5
+                    c.lmnav_filter(db p\dbRow p\dbColumn str)
+                if: mode = 2
+                    if: c.lmnav_prepare(db 0 3 p\dbRow p\dbColumn p\dbNull)
+                        p\dbMode := 3
+                        return: 1
+                c.lmnav_clear(db)
+                p\dbMode := 0
+                p\dbNull := 0
+                return: 1
+            if: k = 14 && mode = 2
+                p\dbNull := 1 - p\dbNull
+                return: 1
+            if: k = 21
+                c.lmnav_clear(db)
+                return: entry\begin(p mode)
+            if: k = 22 && Book\copied != 0 && (mode = 2 || mode = 5)
+                if: c.strlen(Book\copied) < 4096U
+                    c.strcpy(str Book\copied)
+                    p\dbSuffix := 0
+                    p\dbNull := 0
+                return: 1
+            if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
+                if: k = 8 || k = 2000 || k = 1110
+                    p\dbNull := 0
+                p\dbSuffix := NcWindow.inputLine\edit(str p\dbSuffix k)
+            return: 1
+    keys:
+        p :@Page
+        peer :@Page
+        k :int
+        return: int
+        press:
+            db :@ p\database
+            level :int c.lmnav_level(db)
+            rows :int panel\rows(p)
+            if: p\dbMode != 0 && p\dbMode != 4
+                return: form\press(p k)
+            if: k = 1010 && State\reader != 0
+                State\side := 1 - State\side
+                return: NcWindow.editing\press(k)
+            if: k = 9
+                State\side := 1 - State\side
+                State\full := 0
+                return: 1
+            if: k = 21
+                return: NcWindow.panels\swap()
+            if: k = 1003
+                State\full := 1 - State\full
+                return: 1
+            if: k = 1202
+                return: NcWindow.mouse\click(NcConsole\Screen\mouseX NcConsole\Screen\mouseY)
+            if: c.lmnav_busy(db)
+                if: k = 27
+                    c.lmnav_cancel(db)
+                return: 1
+            if: k = 3 && level = 2
+                copied :@char c.lmnav_copy(db p\dbRow p\dbColumn)
+                if: copied != 0
+                    c.free(Book\copied)
+                    Book\copied := copied
+                    State\note := "Copied value. Ctrl+V in an edit or filter"
+                return: 1
+            if: p\dbMode = 4
+                if: k = 27 || k = 13 || k = 8
+                    p\dbMode := 0
+                if: k = 1101 && p\dbDetail > 0
+                    p\dbDetail -= 1
+                if: k = 1102
+                    p\dbDetail += 1
+                if: k = 1105
+                    p\dbDetail := 0
+                return: 1
+            if: k = 27 && State\full
+                State\full := 0
+                return: 1
+            if: (k = 27 || k = 1002 || k = 8) && NcDbEditor.bound\active(p)
+                if: k != 8 || c.lmnav_level(db) = 1
+                    State\note := "Close the query draft before disconnecting"
+                    return: 1
+            if: k = 27
+                if: State\reader != 0
+                    State\side := 1 - State\side
+                return: panel\close(p)
+            if: k = 1002
+                return: entry\begin(p 1)
+            if: k = 8
+                c.lmnav_up(db)
+                p\dbColumn := 0
+                return: 1
+            if: k = 18
+                c.lmnav_refresh(db p\dbRow)
+                return: 1
+            if: k = 13
+                if: level = 2
+                    if: rows > 0
+                        p\dbMode := 4
+                        p\dbDetail := 0
+                    return: 1
+                if: level = 0
+                    if: p\dbRow >= 4 && p\dbRow - 4 < Book\count
+                        c.lmnav_open(db Book\addresses[p\dbRow - 4])
+                        return: 1
+                    if: p\dbRow > 0 || NcDirectory\info\folder(p\folder p\focus)
+                        entry\begin(p 1)
+                        if: p\dbRow = 1
+                            c.strcpy(c.lmnav_input(db) "postgresql://")
+                        if: p\dbRow = 2
+                            c.strcpy(c.lmnav_input(db) "mysql://")
+                        if: p\dbRow = 3
+                            c.strcpy(c.lmnav_input(db) "mongodb://")
+                        return: 1
+                c.lmnav_enter(db p\dbRow)
+                return: 1
+            if: level = 0
+                if: k = 1109
+                    p\dbProfile := -1
+                    return: entry\begin(p 6)
+                if: p\dbRow >= 4 && p\dbRow - 4 < Book\count
+                    p\dbProfile := p\dbRow - 4
+                    if: k = 1004
+                        entry\begin(p 6)
+                        c.strcpy(c.lmnav_input(db) Book\names[p\dbProfile])
+                        return: 1
+                    if: k = 1008
+                        return: entry\begin(p 7)
+            if: k = 1009 && level > 0
+                return: NcDbEditor.show\open(p)
+            if: level = 2
+                if: k = 1107 && p\dbColumn > 0
+                    p\dbColumn -= 1
+                if: k = 1108 && p\dbColumn + 1 < c.lmnav_cols(db)
+                    p\dbColumn += 1
+                if: k = 6
+                    return: entry\begin(p 5)
+                if: k = 12
+                    c.lmnav_filter(db p\dbRow p\dbColumn 0)
+                if: k = 19
+                    c.lmnav_sort(db p\dbColumn)
+                if: k = 1109
+                    c.lmnav_mark(db p\dbRow 1)
+                    if: p\dbRow + 1 < rows
+                        p\dbRow += 1
+                if: k = 1004
+                    prepared :int c.lmnav_edit(db p\dbRow p\dbColumn)
+                    if: prepared
+                        entry\begin(p 2)
+                        p\dbNull := prepared = 2
+                    return: 1
+                if: k = 1005 || k = 1008 || k = 1110
+                    op :int 2
+                    if: k = 1005
+                        op := 1
+                    if: c.lmnav_prepare(db peer\database op p\dbRow p\dbColumn 0)
+                        p\dbMode := 3
+            if: k = 1105
+                p\dbRow := 0
+            if: k = 1106 && rows
+                p\dbRow := rows - 1
+            if: k = 1101 || k = 1203 || k = 1103
+                if: p\dbRow = 0 && level > 0
+                    c.lmnav_page(db -1)
+                else:
+                    p\dbRow -= 1
+                    if: k = 1103
+                        p\dbRow -= p\h - 4
+            if: k = 1102 || k = 1204 || k = 1104
+                if: p\dbRow + 1 >= rows && level > 0
+                    c.lmnav_page(db 1)
+                else:
+                    p\dbRow += 1
+                    if: k = 1104
+                        p\dbRow += p\h - 4
+            if: p\dbRow >= rows
+                p\dbRow := rows - 1
+            if: p\dbRow < 0
+                p\dbRow := 0
+            return: 1

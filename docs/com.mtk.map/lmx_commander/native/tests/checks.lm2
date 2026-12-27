@@ -59,6 +59,8 @@ TerminalChecks:
                 return: ChatStream.start\run()
             if: c.strcmp(name "chat") = 0
                 return: ChatCheck.start\run()
+            if: c.strcmp(name "db_panels") = 0
+                return: DbPanels.start\run()
             if: c.strcmp(name "apps") = 0
                 return: AppsCheck.start\run()
             if: c.strcmp(name "terminal") = 0

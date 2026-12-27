@@ -1,0 +1,10 @@
+name	file	entry	exit	interp	note
+r_if_c	r_if_c.lm2	-	0	value:0	lead: a call in a root condition gives no exit value; the body is c.puts (LMX_semantics 17.1, root-exit-value)
+r_after_c	r_after_c.lm2	-	0	value:0	the last root statement is a C call: no exit value (compiled 0)
+r_if_body	r_if_body.lm2	-	0	value:0	the call is in the body of an if: forgotten, exit 0
+r_two_three	r_two_three.lm2	-	3	value:3	the last root statement is a call: its value
+r_assign_last	r_assign_last.lm2	-	0	value:0	the last root statement is an assignment: no value, exit 0
+root_call_control	root_call_control.lm2	-	7	value:7	control: a call that is a statement of the root gives its value
+root_cond_stmt	root_cond_stmt.lm2	-	0	-	item 2: a conditional as a root statement; compiled exit is 0; interpreter refuses by words, not yet a row
+root_cfile	root_cfile.lm2	-	0	-	item 3: a C TYPE place at the root with C calls; compiled writes x.txt; the interpreter dumps at the root (LM3), no row until it refuses by words
+probe_local_cfile	probe_local_cfile.lm2	main\run	0	-	item 3 probe: a C TYPE local inside a method: refused by words at c.fopen (right as it is); compiled row only

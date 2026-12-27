@@ -1,0 +1,7 @@
+main:
+    return: int
+    run:
+        f :@c.FILE c.fopen("x.txt" "w")
+        c.fputs("line" f)
+        c.fclose(f)
+        return: 0

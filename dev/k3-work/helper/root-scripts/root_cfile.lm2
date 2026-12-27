@@ -1,0 +1,3 @@
+f :@c.FILE c.fopen("x.txt" "w")
+c.fputs("line" f)
+c.fclose(f)

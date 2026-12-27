@@ -1,0 +1,5 @@
+Main:
+    return: int
+    run:
+        return: 7
+Main\run()

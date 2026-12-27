@@ -113,3 +113,11 @@ Mine (decimal): the graph needs the record, so the kernel encodes the decimal128
 (`[n]char` too), and in the root a bare `out :[n]uint32_t` is 11 «a head that is no word (a group or a language Array) has no C header form». A fixed `[4]uint32_t` local returns fine, by `[4]T` and by `[]T`.
 The lookup (kernel/walk.lm2, the method `headed`) takes a declaration Frame only where the head classifies to a TYPE, and a head with a run-time extent gives none. Asked opus: (a) write run-time local Arrays in the walk,
 or (b) bigint's library allocates its magnitude through the Arrays library and needs no `[n]` local.
+
+## A document's number that its TYPE does not hold on this platform (mac-opus, 27 December)
+
+Where `long` is four bytes (Windows), `b :long 2147483648L` of a document read by `sys.fromLmx` stays a declaration without a record and is told only at the
+read of the field, and in false words (`no route from the TYPE of the field to the TYPE of its place: b, from a TYPE of the program to long`; the interpreter:
+`a path that names no one value`). Wanted: words with the number, its TYPE and that it does not fit. It is about 13 lines in `names.lm2` `valued` (the
+declaration left as written is recognised there) and as much in the interpreter; not written, not tried (no such platform here). fable_pc's ruling for `08`
+(refuse where the value is read, not at the reading) argues for the words at the read, not in `sys.fromLmx`.

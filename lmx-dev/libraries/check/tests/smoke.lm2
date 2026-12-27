@@ -40,11 +40,11 @@ LiveSmoke:
             if: check.send\line(0 "") = 0 || LiveSmoke.expect\line(0 "") = 0 || check.child\finish(0) = 0
                 return: 10
             i :int 0
-            while: i < 8
+            while: i < 12
                 if: check.program\start(i "/bin/cat" env) = 0 || check.send\line(i "test") = 0
                     return: 14
                 i += 1
-            if: check.program\start(8 "/bin/cat" env)
+            if: check.program\start(12 "/bin/cat" env)
                 return: 15
             while: i > 0
                 i -= 1

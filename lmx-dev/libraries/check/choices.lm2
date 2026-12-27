@@ -1,0 +1,68 @@
+# Preserve integer-seeded random.Random choices from earlier model checks.
+# MT19937, one 32-bit seed word, rejection sampling as in randrange(n).
+TestChoices:
+    import: @layout
+    State:
+        words :[624]uint32_t
+        next :int 624
+    ---
+    seed:
+        word :uint32_t
+        start:
+            State\words[0] := 19650218U
+            i :int 1
+            while: i < 624
+                x :uint32_t State\words[i - 1]
+                State\words[i] := 1812433253U * (x ^ (x >> 30)) + (cast: (uint32_t) i)
+                i += 1
+            i := 1
+            n :int 0
+            while: n < 1247
+                prev :uint32_t State\words[i - 1]
+                mix :uint32_t prev ^ (prev >> 30)
+                if: n < 624
+                    State\words[i] := (State\words[i] ^ (mix * 1664525U)) + word
+                else:
+                    State\words[i] := (State\words[i] ^ (mix * 1566083941U)) - (cast: (uint32_t) i)
+                i += 1
+                if: i = 624
+                    State\words[0] := State\words[623]
+                    i := 1
+                n += 1
+            State\words[0] := 2147483648U
+            State\next := 624
+    sample:
+        return: uint32_t
+        word:
+            if: State\next = 624
+                i :int 0
+                while: i < 624
+                    pair :uint32_t (State\words[i] & 2147483648U) | (State\words[(i + 1) % 624] & 2147483647U)
+                    value :uint32_t State\words[(i + 397) % 624] ^ (pair >> 1)
+                    if: (pair & 1U) != 0U
+                        value := value ^ 2567483615U
+                    State\words[i] := value
+                    i += 1
+                State\next := 0
+            x :uint32_t State\words[State\next]
+            State\next += 1
+            x := x ^ (x >> 11)
+            x := x ^ ((x << 7) & 2636928640U)
+            x := x ^ ((x << 15) & 4022730752U)
+            return: x ^ (x >> 18)
+    choice:
+        count :int
+        return: int
+        below:
+            if: count < 1
+                return: -1
+            shift :int 32
+            n :int count
+            while: n > 0
+                n := n / 2
+                shift -= 1
+            while: 1
+                x :int (cast: (int) (sample\word() >> shift))
+                if: x < count
+                    return: x
+            return: -1

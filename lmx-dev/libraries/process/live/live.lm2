@@ -13,12 +13,12 @@ include: "<unistd.h>"
 ProcessLive:
     import: @layout
     Slots:
-        pid :[8]int
-        input :[8]int
-        output :[8]int
-        data :[8]@char
-        used :[8]int
-        skip :[8]int
+        pid :[12]int
+        input :[12]int
+        output :[12]int
+        data :[12]@char
+        used :[12]int
+        skip :[12]int
     ---
     fail:
         slot :int
@@ -127,7 +127,7 @@ ProcessLive:
         open:
             if: args = 0 || args[0] = 0
                 return: ProcessLive.fail\report(slot "expected a nonempty argument vector")
-            if: slot < 0 || slot >= 8 || Slots\pid[slot] != 0
+            if: slot < 0 || slot >= 12 || Slots\pid[slot] != 0
                 return: ProcessLive.fail\report(slot "invalid slot or child already running")
             if: exe = 0 || exe[0] = 0 || c.cJSON_IsObject(env) = 0
                 return: ProcessLive.fail\report(slot "expected a program path and environment object")
@@ -170,7 +170,7 @@ ProcessLive:
         slot :int
         return: int
         kill:
-            if: slot < 0 || slot >= 8
+            if: slot < 0 || slot >= 12
                 return: 0
             pid :int Slots\pid[slot]
             if: pid > 0
@@ -198,7 +198,7 @@ ProcessLive:
         quiet :int
         return: int
         wait:
-            if: slot < 0 || slot >= 8 || Slots\pid[slot] <= 0
+            if: slot < 0 || slot >= 12 || Slots\pid[slot] <= 0
                 return: ProcessLive.fail\report(slot "no child to finish")
             c.close(Slots\input[slot])
             Slots\input[slot] := -1
@@ -236,7 +236,7 @@ ProcessLive:
     all:
         stop:
             i :int 0
-            while: i < 8
+            while: i < 12
                 ProcessLive.child\kill(i)
                 i += 1
     transfer:
@@ -262,7 +262,7 @@ ProcessLive:
         text :@char
         return: int
         line:
-            if: slot < 0 || slot >= 8 || Slots\pid[slot] <= 0 || text = 0 || c.strchr(text '\n') != 0
+            if: slot < 0 || slot >= 12 || Slots\pid[slot] <= 0 || text = 0 || c.strchr(text '\n') != 0
                 return: ProcessLive.fail\report(slot "expected a running child and a single line")
             fd :int Slots\input[slot]
             deadline :uint64_t sys.platform\uint64_t\read() + 15000U
@@ -281,7 +281,7 @@ ProcessLive:
         ms :int
         return: @char
         line:
-            if: slot < 0 || slot >= 8 || Slots\pid[slot] <= 0 || ms <= 0
+            if: slot < 0 || slot >= 12 || Slots\pid[slot] <= 0 || ms <= 0
                 ProcessLive.fail\report(slot "expected a running child and a positive timeout")
                 return: 0
             fd :int Slots\output[slot]

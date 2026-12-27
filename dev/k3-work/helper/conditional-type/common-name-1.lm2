@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        n :int 3
+        flag :int 1
+        value :decimal flag ? 1.5 : n
+        return: (cast: (int) (value = 3))

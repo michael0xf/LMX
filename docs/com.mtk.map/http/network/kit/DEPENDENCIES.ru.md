@@ -53,7 +53,11 @@
 * [Клиенты](../../../../../lmx-dev/libraries/db/clients/CMakeLists.txt) используют Trilogy, libpq, libmongoc и libbson из дерева проекта. Внешние программы mysql, psql и mongosh не нужны. OpenSSL 3 входит статически без Zstandard.
 * SQLite, libvterm, cJSON, decNumber и другие компоненты перечислены в [описи](INVENTORY.md). Лицензии различаются. В частности, у [Zstandard](../../../../../third_party/lmx_c99_compact/vendor/zstd/LICENSE) выбран вариант BSD, у [miniz](../../../../../third_party/lmx_c99_compact/vendor/miniz/LICENSE) — MIT. Сборщик [собирает тексты лицензий](licenses.sh) отдельно от исполняемого кода.
 
-## Что остаётся на машине сборки
+## Инструменты по выбору
+
+Для разработки на LMX в готовом Commander доступны интерпретатор и встроенный генератор машинного кода SLJIT. Внешний компилятор C для этого не требуется. [TinyCC, GCC, Clang и Python](../../../../../lmx-dev/libraries/install/TOOLS.md) устанавливаются по запросу через `mix install`. Список подходящих версий показывает `mix install list`.
+
+## Пересборка самого дистрибутива из исходников
 
 | Этап | Инструменты |
 |---|---|

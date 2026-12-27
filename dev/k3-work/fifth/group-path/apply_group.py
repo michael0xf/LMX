@@ -35,6 +35,13 @@ edit("walk.lm2", [
                             Walk\\state_container_limit_into_to_int\\scan(state (cast: (@KernelLmx) cells[at]) (cast: (size_t) -1) @met)
                             if: met\\hits != 0
                                 return: head
+                            # a member written `x := v` or as a bare word (`@: a := 0, b := 0`, on one line or as a block) is declared by the group's own head
+                            group :@KernelLmx (cast: (@KernelLmx) cells[at])
+                            member :size_t 0U
+                            while: member < length(group)
+                                if: Walk\\state_member_to_ref_lmx\\declared(state group member) = name
+                                    return: head
+                                member := member + 1U
                     at := at + 1U
                 return: 0
         ---

@@ -1,0 +1,29 @@
+# through the word the interpreter reads the member
+GroupWordBox:
+    int: x := 10, y := 20
+GroupWord:
+    return: int
+    run:
+        return: GroupWordBox\int\x
+GroupWordDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            GroupWordDriver\result := value
+    ---
+    return: int
+    start:
+        GroupWordDriver\turns += 1
+        if: GroupWordDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\GroupWord\run()
+                answer:
+                    GroupWordDriver\receive\put
+        if: GroupWordDriver\turns < 20 && GroupWordDriver\result = 126
+            sys.endturn()
+        return: GroupWordDriver\result
+GroupWordDriver\start()

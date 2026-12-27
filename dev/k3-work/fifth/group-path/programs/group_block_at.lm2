@@ -1,0 +1,9 @@
+# a group written as a block under the bare @ is the same group
+GroupBlockBox:
+    @:
+        a := 0
+        b := 0
+GroupBlock:
+    return: int
+    run:
+        return: GroupBlockBox\a = 0

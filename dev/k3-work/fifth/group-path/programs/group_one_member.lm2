@@ -1,0 +1,7 @@
+# a group of one is a group: its member is reached through the word
+GroupOneBox:
+    int: x := 10
+GroupOne:
+    return: int
+    run:
+        return: GroupOneBox\x

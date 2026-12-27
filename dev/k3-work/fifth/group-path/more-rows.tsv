@@ -1,0 +1,5 @@
+group_letter	../programs/group_letter.lm2	-	126	the interpreter refuses the step past a group
+group_letter_word	../programs/group_letter_word.lm2	-	10	and reads through the word
+group_one_member	../programs/group_one_member.lm2	GroupOne\run	refused:11 a field of a declaring group is reached through the group's TYPE word: write GroupOneBox\int\x	a group of one member
+group_compound	../programs/group_compound.lm2	GroupCompound\run	refused:11 a group whose head is not one word gives its fields no step: declare s singly	a head of more than one word
+group_block_at	../programs/group_block_at.lm2	GroupBlock\run	refused:11 a group whose head is not one word gives its fields no step: declare a singly	a group written as a block

@@ -1,0 +1,11 @@
+# `@(Box\int\b)` and a store through it
+BlockAddress:
+    import: @layout
+    Box:
+        int: a := 5, b := 7
+    return: int
+    run:
+        q :@int @(Box\int\b)
+        q@ := 9
+        return: Box\int\a * 10 + Box\int\b
+end: BlockAddress

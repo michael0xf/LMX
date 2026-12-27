@@ -1,0 +1,29 @@
+# the interpreter refuses the step past a group too: a letter gets no answer, the driver ends with its own 126
+GroupLetterBox:
+    int: x := 10, y := 20
+GroupLetter:
+    return: int
+    run:
+        return: GroupLetterBox\x
+GroupLetterDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            GroupLetterDriver\result := value
+    ---
+    return: int
+    start:
+        GroupLetterDriver\turns += 1
+        if: GroupLetterDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\GroupLetter\run()
+                answer:
+                    GroupLetterDriver\receive\put
+        if: GroupLetterDriver\turns < 20 && GroupLetterDriver\result = 126
+            sys.endturn()
+        return: GroupLetterDriver\result
+GroupLetterDriver\start()

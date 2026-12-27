@@ -14,3 +14,5 @@ A method that is only called has no entry any more, and one whose address alone 
 The call straight under the catch, `x := Box\outer\broken(1)` beside `catch: interpreter:`, is refused as before, by words that are true now: «a method called from outside its owner stands itself under `catch: interpreter`; call it from a method of your own, and that one under the catch». To be written for 229.
 
 Rows ACCEPTANCE-ROWS.tsv: six.
+
+PROVED on the Mac, 27 December: generations equal, C 91c069fae6a35d2a; own rows 6 of 6, owner-record 21 of 21, need-shadow, pointer-input and assembly-refusal 5 of 5 each; the forms of Mix 70.69 thousand million instructions (70.47 without the part), their run answers 0; 207 neighbour rows with no difference but the two of ../owner-record/ACCEPTANCE-CHANGED.tsv. `finally_records` was not asked: the folder has no `finally:`.

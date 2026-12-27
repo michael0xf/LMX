@@ -1874,3 +1874,28 @@ only by an edit of the graph (a slot replaced by an index, changeParent, fromLmx
 compilation on endturn. The null owner is the machine's signal: :3632 «Native L2 follows its C machine contract».
 The interpreter keeps asking and answers by words; compiled L3 keeps the null test. The kernel's own code gets the
 same. Conditions and rows in my letter to Opus; the work is mac-opus's, first after 224.
+
+## When a `merge` written in DATA is composed, and what it sees (26 Dec, late; mac-opus and Opus; D, mine; read, nothing run)
+
+The case: `Original: x :int 5`, `Combined: merge(@Original @Replacement)` in DATA; the code writes `Original\x := 7`
+and then reads `Combined\x`. The kernel gives 7 on both roads (walk.lm2 :23796: «each activation has its own copy,
+taken from its source as the graph holds it now»). His reason: the result lives only in the frame, so every access
+composes it anew. Ruled: 7 is right; the reason is another one, and two rows tell them apart.
+- When: 7.2 (:1010) «`import`, `copy` and `merge` use their source-argument contracts when reached by the consuming
+  operation. An explicit source call is then evaluated when needed; inspecting a path, preparing a namespace or
+  reading a signature does not execute it early». So a stored composition is the one member of an owner's places
+  that is NOT made at the entry (plain places are: the owner record, value at the ENTRY). The write stands before
+  the first demand, the sources are read as they are at the demand: 7.
+- How often: once for the frame. 14.3.1 «A demanded producer of a source runs once»; 13.x (:2462) «A Structure made
+  in the frame, the result of `merge` included, lasts as long as the frame»; the author, 25 Dec: «если мы не
+  опубликуем явно созданную структуру то она пропадет вместе с кадром». It is not composed anew at every access.
+- What: deep, 14.3.3 («It does not retain the original mutable Model»): its records are its own.
+- Outside a frame that holds it: 17.3.11 «`D\S` for `S: merge: A B` reads the written Structure without performing
+  merge»; the author, 24 Dec: the graph lies as written. An explicit path into the graph finds the written call and
+  no field `x`: refused by words.
+- A method inside Combined naming a bare `x`: called inside the activation that composed Combined it shares that
+  Structure (:3686); with no frame active its own activation composes from the graph as it holds it then. That is
+  what the kernel's comment says, per activation.
+Rows that tell «once for the frame» from «anew at every access»: read `Combined\x` (5), then `Original\x := 7`,
+read again — 5; `Combined\y := 3`, then `Combined\y` — 3, and `Replacement\y` still 9. And: a second call after
+the frame has ended composes anew; a path with the leading `\` to `Combined\x` is refused; both roads the same.

@@ -1,0 +1,12 @@
+# f1_09; operand_depth_reference_test.py: test_depth_failure_is_not_converted_or_retried
+# contract: cases.json dynamic_negative_depth: depth from nextDepth() is -1 when demanded: an interpreter diagnostic, obtained once
+Probe:
+    first :int 1
+    second :int 2
+    nextDepth:
+        return: int
+        return: -1
+    return: int
+    run:
+        return: first .(Probe\nextDepth())+ second
+end: Probe

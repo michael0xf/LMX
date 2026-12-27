@@ -1,0 +1,9 @@
+# f2_03; operation_call_reference.py via the host test: test_decrement_before
+# contract: OPERATION_FORMS.md:181 (--x returns the new stored value)
+Probe:
+    return: int
+    run:
+        x :int 7
+        y :int (--x)
+        return: y * 10 + x
+end: Probe

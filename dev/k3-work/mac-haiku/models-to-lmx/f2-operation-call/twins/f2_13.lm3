@@ -1,0 +1,9 @@
+# f2_13; operation_call_reference.py via the host test: test_assignment_receiver_uses_base_name_and_named_depth (group part only)
+# contract: examples/operation_forms 002_assignment_levels: (a b) := (b a) assigns by position; the named depth of the host test is not in this program
+Probe:
+    return: int
+    run:
+        a :int 1
+        b :int 2
+        (a b) := (b a)
+        return: a * 10 + b

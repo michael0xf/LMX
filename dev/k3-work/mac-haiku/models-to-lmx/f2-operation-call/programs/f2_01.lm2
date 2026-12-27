@@ -1,0 +1,9 @@
+# f2_01; operation_call_reference.py via the host test: test_increment_before
+# contract: OPERATION_FORMS.md:282 (the update forms: ++x returns the new stored value); OPERATION_FORMS.md:181 (one place, two positions, two results)
+Probe:
+    return: int
+    run:
+        x :int 7
+        y :int (++x)
+        return: y * 10 + x
+end: Probe

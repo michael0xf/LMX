@@ -1,0 +1,16 @@
+program	host_test	contract_source	expected
+f1_01	test_custom_integer_is_not_given_standard_map_semantics_by_transport	cases.json negative_depth: return: 1 .(-1)+ 2 is refused (standard Map profile of +)	refusal
+f1_02	test_absent_depth_never_reads_same_named_dynamic_variable	README.md: "Одноимённая переменная вызывающего на выбор не влияет."; scalars: 1 + 2	3
+f1_03	test_ready_zero_one_and_large_values_are_numbers (depth 0)	README.md: depth 0 gives the same result as 2 for a 2x2 matrix; scalar 1 .(0)+ 2 is 3	3
+f1_04	test_ready_zero_one_and_large_values_are_numbers (depth 2)	README.md: depth 2 selects the numbers; scalar 1 .(2)+ 2 is 3	3
+f1_05	test_expression_uses_original_node_and_context_once	003_custom_dynamic_depth note: the depth expression is computed once; cases.json dynamic_negative_depth: obtain once	111
+f1_06	test_no_cache_across_invocations	a depth expression is obtained once per demand: two demands, two obtains (003 note, cases.json obtain once)	222
+f1_07	test_left_absence_and_right_identity_are_preserved	README.md: a prefix operation has only its right operand; 10 - 3 is 7	7
+f1_08a	test_invalid_value_has_no_implicit_conversion (negative)	cases.json negative_depth: 1 .(-1)+ 2 is a translator diagnostic	refusal
+f1_08b	test_invalid_value_has_no_implicit_conversion (non-int)	cases.json noninteger_depth: 1 .(1.5)+ 2 is a translator diagnostic	refusal
+f1_08c	test_invalid_value_has_no_implicit_conversion (empty)	cases.json empty_depth: 1 .()+ 2; a missing expression is not the default depth	refusal
+f1_08d	test_invalid_value_has_no_implicit_conversion (group)	cases.json multiple_depth_values: 1 .((1 2))+ 3; a group of two values is not one int	refusal
+f1_09	test_depth_failure_is_not_converted_or_retried	cases.json dynamic_negative_depth: depth from nextDepth() is -1 when demanded: an interpreter diagnostic, obtained once	refusal
+f1_10	test_unselected_conditional_arm_has_no_depth_effect	005_lazy_depth: chosen := 1 ? 42 : (5 .(get())+ 6) gives 42 and no get() call	42
+f1_11	test_selected_conditional_arm_gets_depth_once	005_lazy_depth and 003 note: the selected arm obtains its depth once; 5 .(1)+ 6 is 11	111
+f1_12	test_skipped_logical_rhs_has_no_depth_effect	005_lazy_depth: 0 && (...) is 0 and 1 || (...) is 1, with no get() call	1

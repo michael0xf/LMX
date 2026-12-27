@@ -1,0 +1,8 @@
+# f2_12; operation_call_reference.py via the host test: test_complete_compound_place_is_resolved_once
+# contract: OPERATION_FORMS.md:181 (one place, the old value returned): cells[1] is 11, so cells[1]++ returns 11 and stores 12
+Probe:
+    return: int
+    run:
+        cells :[2]int [3 11]
+        y :int (cells[1]++)
+        return: y * 100 + cells[1]

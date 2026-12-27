@@ -1,0 +1,8 @@
+# f2_16; operation_call_reference.py via the host test: test_decimal_keeps_its_type (double stand-in)
+# contract: the host test: Decimal 7.25 increments to 8.25 and keeps its type; the kernel stand-in is double 7.25 -> 8.25, read as 825
+Probe:
+    return: int
+    run:
+        x :double 7.25
+        y :double (++x)
+        return: (cast: (int) (y * 100))

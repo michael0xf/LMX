@@ -1,0 +1,6 @@
+# f1_08d; operand_depth_reference_test.py: test_invalid_value_has_no_implicit_conversion (group)
+# contract: cases.json multiple_depth_values: 1 .((1 2))+ 3; a group of two values is not one int
+Probe:
+    return: int
+    run:
+        return: 1 .((1 2))+ 3

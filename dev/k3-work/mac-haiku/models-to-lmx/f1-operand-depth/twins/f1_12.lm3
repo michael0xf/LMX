@@ -1,0 +1,13 @@
+# f1_12; operand_depth_reference_test.py: test_skipped_logical_rhs_has_no_depth_effect
+# contract: 005_lazy_depth: 0 && (...) is 0 and 1 || (...) is 1, with no get() call
+Probe:
+    calls :int 0
+    get:
+        return: int
+        Probe\calls := Probe\calls + 1
+        return: 1
+    return: int
+    run:
+        c :int (0 && (5 .(Probe\get())+ 6))
+        d :int (1 || (5 .(Probe\get())+ 6))
+        return: Probe\calls * 100 + c * 10 + d

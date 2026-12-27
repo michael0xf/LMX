@@ -1,0 +1,12 @@
+# f1_11; operand_depth_reference_test.py: test_selected_conditional_arm_gets_depth_once
+# contract: 005_lazy_depth and 003 note: the selected arm obtains its depth once; 5 .(1)+ 6 is 11
+Probe:
+    calls :int 0
+    get:
+        return: int
+        Probe\calls := Probe\calls + 1
+        return: 1
+    return: int
+    run:
+        chosen :int (1 ? (5 .(Probe\get())+ 6) : 42)
+        return: Probe\calls * 100 + chosen

@@ -1,0 +1,6 @@
+# f1_08a; operand_depth_reference_test.py: test_invalid_value_has_no_implicit_conversion (negative)
+# contract: cases.json negative_depth: 1 .(-1)+ 2 is a translator diagnostic
+Probe:
+    return: int
+    run:
+        return: 1 .(-1)+ 2

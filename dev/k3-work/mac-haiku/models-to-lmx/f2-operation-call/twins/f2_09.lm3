@@ -1,0 +1,8 @@
+# f2_09; operation_call_reference.py via the host test: test_named_depth_does_not_shift_receiver_positionals
+# contract: examples/operator_depth README: the depth is written before the operator (a .(1)+ b); scalar 2 .(2)+ 3 is 5
+Probe:
+    return: int
+    run:
+        a :int 2
+        b :int 3
+        return: a .(2)+ b

@@ -1,0 +1,12 @@
+# f1_10; operand_depth_reference_test.py: test_unselected_conditional_arm_has_no_depth_effect
+# contract: 005_lazy_depth: chosen := 1 ? 42 : (5 .(get())+ 6) gives 42 and no get() call
+Probe:
+    calls :int 0
+    get:
+        return: int
+        Probe\calls := Probe\calls + 1
+        return: 1
+    return: int
+    run:
+        chosen :int (1 ? 42 : (5 .(Probe\get())+ 6))
+        return: Probe\calls * 100 + chosen

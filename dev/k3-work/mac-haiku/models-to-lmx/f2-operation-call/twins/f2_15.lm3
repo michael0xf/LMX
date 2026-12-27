@@ -1,0 +1,7 @@
+# f2_15; operation_call_reference.py via the host test: test_resolution_failure_does_not_lower
+# contract: OPERATION_FORMS.md:274 (an ordinary name must be declared): z is not declared
+Probe:
+    return: int
+    run:
+        z :int (++nosuch)
+        return: z

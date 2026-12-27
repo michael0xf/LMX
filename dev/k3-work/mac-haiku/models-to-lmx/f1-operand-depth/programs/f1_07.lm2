@@ -1,0 +1,8 @@
+# f1_07; operand_depth_reference_test.py: test_left_absence_and_right_identity_are_preserved
+# contract: README.md: a prefix operation has only its right operand; 10 - 3 is 7
+Probe:
+    return: int
+    run:
+        b :int 3
+        return: 10 + (.(0)-b)
+end: Probe

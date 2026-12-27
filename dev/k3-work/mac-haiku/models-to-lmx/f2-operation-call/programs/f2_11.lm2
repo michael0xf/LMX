@@ -1,0 +1,9 @@
+# f2_11; operation_call_reference.py via the host test: test_attached_depth_does_not_become_a_dot_name
+# contract: OPERATION_FORMS.md:274 (no depth is extracted from an identifier); scalar: ++x with depth 3 stores 8 and returns 8
+Probe:
+    return: int
+    run:
+        x :int 7
+        y :int (.(3)++x)
+        return: y * 10 + x
+end: Probe

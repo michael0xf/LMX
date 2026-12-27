@@ -1,0 +1,9 @@
+# f2_05; operation_call_reference.py via the host test: test_parameter_name_is_not_part_of_pattern_name
+# contract: OPERATION_FORMS.md:181 (the pattern name does not depend on the operand name)
+Probe:
+    return: int
+    run:
+        counter :int 7
+        y :int (++counter)
+        return: y * 10 + counter
+end: Probe

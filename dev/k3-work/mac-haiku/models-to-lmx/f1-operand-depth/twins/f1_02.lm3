@@ -1,0 +1,9 @@
+# f1_02; operand_depth_reference_test.py: test_absent_depth_never_reads_same_named_dynamic_variable
+# contract: README.md: "Одноимённая переменная вызывающего на выбор не влияет."; scalars: 1 + 2
+Probe:
+    return: int
+    run:
+        depth :int 7
+        a :int 1
+        b :int 2
+        return: a + b

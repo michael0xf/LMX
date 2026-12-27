@@ -1,0 +1,9 @@
+# f2_14; operation_call_reference.py via the host test: test_place_failure_has_no_read_or_write
+# contract: OPERATION_FORMS.md:181 (a place is resolved before any read): cells[5] is outside the array
+Probe:
+    return: int
+    run:
+        cells :[2]int [3 11]
+        y :int (cells[5]++)
+        return: 1
+end: Probe

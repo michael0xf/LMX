@@ -1,0 +1,6 @@
+# f1_03; operand_depth_reference_test.py: test_ready_zero_one_and_large_values_are_numbers (depth 0)
+# contract: README.md: depth 0 gives the same result as 2 for a 2x2 matrix; scalar 1 .(0)+ 2 is 3
+Probe:
+    return: int
+    run:
+        return: 1 .(0)+ 2

@@ -1,0 +1,8 @@
+# f2_02; operation_call_reference.py via the host test: test_increment_after
+# contract: OPERATION_FORMS.md:181 (x++ returns the old value and stores the new one)
+Probe:
+    return: int
+    run:
+        x :int 7
+        y :int (x++)
+        return: y * 10 + x

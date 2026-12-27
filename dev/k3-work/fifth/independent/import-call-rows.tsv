@@ -1,0 +1,2 @@
+import_named_method	../programs/import_named_method.lm2	ImportNamed\run	refused:15 A call of a callable reached by a step is not written yet in this position	a method called import, defined and called by its path, is no directive (compiled: this call is not written on 226 either)
+import_named_method_interpreted	../programs/import_named_method_interpreted.lm2	-	5	the same on the interpreter

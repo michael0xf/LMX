@@ -1,0 +1,13 @@
+# a method called import, defined and called by its path: no directive of import
+ImportNamedSnap:
+    position :int
+    return: int
+    import:
+        if: position < 0
+            return: 0
+        return: position + 1
+ImportNamed:
+    return: int
+    run:
+        m :int ImportNamedSnap\import(4)
+        return: m

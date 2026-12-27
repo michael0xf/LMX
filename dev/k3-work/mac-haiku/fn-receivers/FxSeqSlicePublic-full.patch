@@ -1,8 +1,15 @@
 diff --git a/docs/spec/ARCHIVE_MANIFEST.json b/docs/spec/ARCHIVE_MANIFEST.json
-index 441fc25f3..9b73ab77d 100644
+index 441fc25f3..8cb7204f9 100644
 --- a/docs/spec/ARCHIVE_MANIFEST.json
 +++ b/docs/spec/ARCHIVE_MANIFEST.json
-@@ -8953,8 +8953,8 @@
+@@ -8948,13 +8948,13 @@
+     },
+     {
+       "path": "patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json",
+-      "bytes": 95354,
+-      "sha256": "cd0091dc38ce091b1efacc681becd6429b943cdd7b0cadf0f30d006e9511bbbb"
++      "bytes": 95366,
++      "sha256": "e6836d7ef758ced7a37e4bd370bab5610462f86f24a9a25488eb101cab61117d"
      },
      {
        "path": "patterns/LMX_Fn_Receivers/CATALOG.md",
@@ -93,14 +100,12 @@ index 441fc25f3..9b73ab77d 100644
      },
      {
        "path": "patterns/LMX_Fn_Receivers/src/sequences_core.lmx",
-@@ -9418,8 +9418,8 @@
-     },
+@@ -9419,7 +9419,7 @@
      {
        "path": "patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json",
--      "bytes": 1701,
+       "bytes": 1701,
 -      "sha256": "0dc8d02d4d52309a36786465c58114b84c5e556110ae9f820164a57a5137a358"
-+      "bytes": 1762,
-+      "sha256": "fa48533a02c291c91de1f6136906bff62e57f84687c64be3a3f189662953aeba"
++      "sha256": "3daaf5d90976202bd8cedcf4c1dc83b64b145f7eac9562613d97052d37251eee"
      },
      {
        "path": "patterns/LMX_Fn_Receivers/tests/adapter_acceptance.json",
@@ -140,6 +145,28 @@ index 441fc25f3..9b73ab77d 100644
      },
      {
        "path": "patterns/LMX_Fn_Receivers/tests/metadata_preservation.py",
+diff --git a/docs/spec/patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json b/docs/spec/patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json
+index b7b841c31..cdcd7928e 100644
+--- a/docs/spec/patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json
++++ b/docs/spec/patterns/LMX_Fn_Receivers/CANONICAL_MIGRATION.json
+@@ -420,7 +420,7 @@
+       "old": "slice",
+       "new": "slice",
+       "old_api": "FxSeqSlice\\slice",
+-      "new_api": "FxSeqSlice\\slice",
++      "new_api": "FxSeqSlicePublic\\slice",
+       "argument_migration": "preserve declared logical input order"
+     },
+     {
+@@ -1934,7 +1934,7 @@
+           "old": "slice",
+           "new": "slice",
+           "old_api": "FxSeqSlice\\slice",
+-          "new_api": "FxSeqSlice\\slice",
++          "new_api": "FxSeqSlicePublic\\slice",
+           "argument_migration": "preserve declared logical input order"
+         },
+         {
 diff --git a/docs/spec/patterns/LMX_Fn_Receivers/CATALOG.md b/docs/spec/patterns/LMX_Fn_Receivers/CATALOG.md
 index 55a6d0a24..3c2ed184d 100644
 --- a/docs/spec/patterns/LMX_Fn_Receivers/CATALOG.md
@@ -383,7 +410,7 @@ index 88d86f66f..978510b54 100644
      source :@
      return: @
 diff --git a/docs/spec/patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json b/docs/spec/patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json
-index cd16fdd92..c06820050 100644
+index cd16fdd92..75974b0ea 100644
 --- a/docs/spec/patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json
 +++ b/docs/spec/patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json
 @@ -3,14 +3,14 @@
@@ -403,15 +430,6 @@ index cd16fdd92..c06820050 100644
    "disabled_catalog_skeletons": [],
    "intentional_external_providers": [
      "FxKernel"
-@@ -56,5 +56,7 @@
-     "does not execute generated body text",
-     "does not verify allocator/lifetime or native ABI"
-   ],
--  "errors": []
-+  "errors": [
-+    "migration target absent from canonical family slice"
-+  ]
- }
 diff --git a/docs/spec/patterns/LMX_Fn_Receivers/tests/effect_contracts.json b/docs/spec/patterns/LMX_Fn_Receivers/tests/effect_contracts.json
 index 6f351b215..55bf1de55 100644
 --- a/docs/spec/patterns/LMX_Fn_Receivers/tests/effect_contracts.json

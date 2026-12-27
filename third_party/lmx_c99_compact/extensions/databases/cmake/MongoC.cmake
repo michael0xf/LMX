@@ -117,9 +117,17 @@ if(NOT _lmx_oid_count EQUAL 1)
 endif()
 list(FILTER _lmx_mongoc_sources EXCLUDE REGEX "/common-oid\\.c$")
 set_property(TARGET mongoc_static PROPERTY SOURCES "${_lmx_mongoc_sources}")
+# Diagnostics use __FILE__ in the private build-tree copy of the driver.
+# Keep the path within the driver, independent of the machine and build root.
+include(CheckCCompilerFlag)
+check_c_compiler_flag("-fmacro-prefix-map=/probe=." LMX_MONGO_MACRO_PREFIX_MAP)
 foreach(_target IN ITEMS bson_static mongoc_static utf8proc_obj)
     if(TARGET ${_target})
         lmx_c99_target(${_target})
+        if(LMX_MONGO_MACRO_PREFIX_MAP)
+            target_compile_options(${_target} PRIVATE
+                "-fmacro-prefix-map=${CMAKE_CURRENT_BINARY_DIR}/mongo-c-driver-source=mongo-c-driver")
+        endif()
     endif()
 endforeach()
 if(UNIX)

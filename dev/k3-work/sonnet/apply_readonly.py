@@ -154,6 +154,9 @@ patch("walk.lm2", [
                 arena :@KernelArena state\\arena
                 if: count = 0U || element = 0 || shape = 0 || length(shape) = 0U || source != 0 || state\\method = 0 || state\\method = state\\code_root
                     return: -1
+                # sys.translate of a selected Structure writes machine code from the unit's L1, which has no frame Array and no table: only where C is written
+                if: state\\protos != 0
+                    return: -1
                 system :@KernelLmx Types\\arena_type_to_ref_lmx\\system_name(arena element)
                 class :@KernelLmx Types\\item_to_ref_lmx\\numeric(element)
                 if: system = 0 || (Walk\\arena_type_to_int\\integral(arena element) = 0 && (class = 0 || class != Types\\arena_to_ref_lmx\\floating_class(arena)))

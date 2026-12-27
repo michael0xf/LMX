@@ -1,0 +1,39 @@
+# bare-deref (examples): result.lm2 of bare-array on the interpreter road; before: signal 11
+Std:
+    items :@
+    return: @
+    pick:
+        return: items
+Text:
+    items :[]char
+    return: []char
+    take:
+        return: (Std\pick(items))@
+Probe:
+    return: int
+    run:
+        t :[]char "abc"
+        r :[]char Text\take(t)
+        return: (cast: (int) length(r))
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

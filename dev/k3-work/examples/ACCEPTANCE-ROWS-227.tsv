@@ -5,8 +5,10 @@
 writer_view_graph_text	../programs/writer_view_graph_text.lm2	Probe\run	refused:11 the name is not declared FxKernel	writer-view
 type_input_written	../programs/type_input_written.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	type-input: 226 gives 14 with no words
 bare_array_result	../programs/bare_array_result.lm2	Probe\run	3	bare-array: a result
+bare_array_declared	../programs/bare_array_declared.lm2	Probe\run	3	bare-array: a declaration (needs the hash of 12:00)
 bare_array_argument	../programs/bare_array_argument.lm2	Probe\run	3	bare-array: an actual
 bare_array_other_element	../programs/bare_array_other_element.lm2	Probe\run	abort	bare-array: another element TYPE stops by words at run
+bare_array_extent	../programs/bare_array_extent.lm2	Probe\run	abort	bare-array: another length stops by words at run (needs the hash of 12:00)
 type_field_book	../programs/type_field_book.lm2	TYPE_FIELD_BOOK\run	1	guard (type-field, green on 226 with the seven): book s2177
 type_field_second	../programs/type_field_second.lm2	TYPE_FIELD_SECOND\run	1	guard (type-field): the second field
 type_fields_differ	../programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	guard (type-field): int and double are two TYPEs

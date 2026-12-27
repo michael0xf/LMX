@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# a signature alias `S :: (…)` in a file's frame (a program, or a file of a package) got the typedef named with the frame's name (`lmx_file_…_S`) or none at all, while its users spell `S`
-# (in a package `pack_S`): «a declaration spells a type word that is no system TYPE and no type of the unit» (opus, 27 December: 11 names of the library). The file frames inside a
-# package are read for aliases too; a file frame's name is no part of the typedef: the program's alias keeps its plain name, a package's takes the package's. Usage: apply.py KERNELFOLDER
+# A signature alias `S :: (…)` was refused («a declaration spells a type word that is no system TYPE and no type of the unit at the name S») whenever its result is a bare `@`: the typedef
+# was written with the word `@` alone, which names no TYPE; a bare `@` input came out as `void *`. The result is now `@void`. Beside it, the files of a package are read for aliases
+# (opus, 27 December: an alias deeper than one level was never looked at) and take the package's name. Usage: apply.py KERNELFOLDER
 import pathlib, sys
 
 p = pathlib.Path(sys.argv[1]) / "walk.lm2"
@@ -86,6 +86,29 @@ lay("""                                        module_name :@KernelLmx 0
                                                 if: module\\parent\\parent != 0
                                                     module_name := Names\\arena_address\\lookup(arena (cast: (@) module\\parent))
 """)
+lay("""                            result_name := Walk\\state_name_to_ref_lmx\\c_word(state result_name)
+                            if: result_name != 0 && length(result_name) != 0U
+                                while: pointers > 0U
+                                    if: LowerOut\\text_char_to_int\\put(text '@') != 0
+                                        return: 2
+                                    pointers := pointers - 1U
+                                if: LowerOut\\text_lmx_to_int\\add(text result_name) != 0
+                                    return: 2
+                                return: 0
+""", """                            result_name := Walk\\state_name_to_ref_lmx\\c_word(state result_name)
+                            if: result_name != 0 && length(result_name) != 0U
+                                while: pointers > 0U
+                                    if: LowerOut\\text_char_to_int\\put(text '@') != 0
+                                        return: 2
+                                    pointers := pointers - 1U
+                                if: LowerOut\\text_lmx_to_int\\add(text result_name) != 0
+                                    return: 2
+                                # a bare `@` names no TYPE: in C it is `void *`
+                                if: ((cast: (@char) result_name\\storage))[length(result_name) - 1U] = '@' && LowerOut\\text_word_to_int\\add(text "void") != 0
+                                    return: 2
+                                return: 0
+""")
+
 if crlf:
     t = t.replace("\n", "\r\n")
 open(p, "w", newline="").write(t)

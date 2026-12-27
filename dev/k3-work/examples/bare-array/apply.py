@@ -236,5 +236,23 @@ lay("walk.lm2", """                            if: had_array = 0
                             admitted_given :int Walk\\state_array_lengths_to_int\\admits(state wanted_array had_array 0 0)
 """)
 
+# the indented writer types the slot first: a slot held in a temporary is written by its name, as the node writer does
+lay("walk.lm2", """                wants_return :int (cast: (int) (state\\ret_word != 0))
+                state\\ret_word := 0
+""", """                wants_return :int (cast: (int) (state\\ret_word != 0))
+                state\\ret_word := 0
+                held_at :size_t 0U
+                while: held_at < state\\held_count
+                    if: state\\held_slots[held_at] = (cast: (@) slot)
+                        if: wants_return != 0
+                            state\\ret_done := 1
+                            if: LowerOut\\text_word_to_int\\add(text "return: ") != 0
+                                return: 2
+                        if: LowerOut\\text_word_to_int\\add(text "lm_v") != 0 || LowerOut\\text_number_to_int\\write(text state\\held_serials[held_at]) != 0
+                            return: 2
+                        return: 0
+                    held_at := held_at + 1U
+""")
+
 for name, text in texts.items():
     open(folder / name, "w", newline="").write(text)

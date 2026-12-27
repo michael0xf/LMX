@@ -12,6 +12,6 @@ Now in a Structure headed by the word of a system TYPE the search looks into its
 
 MEASURED, `-O2`, 100 million turns: the ordinary field `d\v` 75.3 instructions a turn, 74.3 before the part; `d\int\b`, which is two steps, 121.
 
-Generations equal, C 6177c2607f5b5358; nine rows of nine; pointers strict: clean. Not run yet: the neighbours.
+Generations equal, C 6177c2607f5b5358; nine rows of nine; pointers strict: clean. The neighbours, 149 rows by the names by_name, step, kept, group, deref, path: no difference made by the part (`silent_path_argument` was red once, by an old test program in the folder of the run, and is right with the released one).
 
 THE INTERPRETER of this stack takes `d\b` without the word, 7 and 4. `fifth`'s group-pointer (b94813b75) refuses such a path in the interpreter; whether for a pointer of no known model too was not asked.

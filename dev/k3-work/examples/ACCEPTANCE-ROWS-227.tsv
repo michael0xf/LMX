@@ -15,3 +15,4 @@ type_fields_differ	../programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	g
 type_field_same	../programs/type_field_same.lm2	TYPE_FIELD_SAME\run	1	guard (type-field): one field twice
 type_field_pointer	../programs/type_field_pointer.lm2	TYPE_FIELD_POINTER\run	1	guard (type-field): a pointer field
 type_field_bare	../programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	guard (type-field): the field by its bare name
+bare_deref_result	../programs/bare_deref_result.lm2	-	126	bare-deref: the interpreter road says by words that the value behind a bare `@` cannot be told (before: signal 11)

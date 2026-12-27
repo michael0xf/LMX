@@ -3,11 +3,9 @@ from contextlib import contextmanager
 from http.client import HTTPException
 from pathlib import Path
 import sys
-import json
-from subprocess import PIPE, Popen
 
 from check_restart import call, owner
-from test_keys import client_exe, line, system_env
+from test_keys import system_env
 
 
 # Synthetic identities, used only by the temporary loopback owner.
@@ -71,10 +69,6 @@ class Session:
     def editor(self, who, op, **params):
         return self.request(who, op, cursor=self.cursors[who], **params)
 
-    def edit(self, who, revision, source, old, new, **params):
-        return self.editor(who, 'edit', baseRevision=revision, text=new,
-                           **span(source, old), **params)
-
     def verify(self, text, revision):
         for who in EDITORS:
             same(self.editor(who, 'snapshot'), text, revision)
@@ -87,30 +81,3 @@ def session(exe, *, trace_owner=None, **options):
                LMX_WWM_PEERS=','.join(f'{k}={v}' for k, v in KEYS.items() if k != 'root'))
     with owner(exe, dict(env, **options), trace=trace_owner) as port:
         yield Session(port)
-
-
-@contextmanager
-def agent(exe, owner):
-    # No inherited user or operator settings. Only the agent's own fixture
-    # token reaches this process. The text port goes through the HTTP owner.
-    env = dict(system_env(), LMX_WWM_LOCAL='1', LMX_TREE_MODE='agent',
-               LMX_TREE_IP='127.0.0.1', LMX_TREE_PORT=str(owner.port),
-               LMX_TREE_TOKEN=KEYS['agent'])
-    with Popen([client_exe(exe)], env=env, stdin=PIPE, stdout=PIPE) as child:
-        def ask(op, *, error=None, request_id=None, **params):
-            command = dict(id=request_id or owner.fresh(), op=op, **params)
-            child.stdin.write(json.dumps(command, ensure_ascii=False).encode() + b'\n')
-            child.stdin.flush()
-            result = json.loads(line(child))
-            if error is None:
-                assert result['ok'], (command, result)
-            else:
-                assert not result['ok'] and result['error'] == error, (command, result)
-            return result
-        try:
-            yield ask
-            child.stdin.close()
-            assert child.wait(timeout=15) == 0
-        finally:
-            if child.poll() is None:
-                child.kill()

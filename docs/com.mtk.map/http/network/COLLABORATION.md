@@ -22,23 +22,25 @@
 
 ## Попробовать на одной машине
 
-[Демонстрация](demo_collaboration.py) запускает временного владельца на
+[Демонстрация](demo/demo.lm2) запускает временного владельца на
 `127.0.0.1`, два Commander и отдельный текстовый клиент. У каждого свой
-ключ. Нужны Python 3.8 или новее и [собранные программы](START.md#сборка-и-запуск).
+ключ. Нужны [собранные программы](START.md#сборка-и-запуск).
 Сохраните рядом с программами их графы `.lmx` и библиотеки.
 
-На Linux из корня репозитория выполните
+На Linux задайте путь к Tool в `TOOL` и из корня репозитория выполните
 
 ```sh
 N=docs/com.mtk.map/http/network
 B=/tmp/mix-build
-python3 -B "$N/demo_collaboration.py" "$B/commander/lmx_commander" "$B/tree/product/lmx"
+sh "$N/demo_collaboration.sh" "$TOOL" "$B/commander/lmx_commander" "$B/tree/product/lmx"
 ```
 
 Для терминальной сборки выполните две напечатанные команды в отдельных
-терминалах. Для оконной передайте первым аргументом путь к Commander
-с SDL3. В Windows с распакованным [комплектом](kit/README.md) команда
-для двух окон выглядит так
+терминалах. Каждая команда используется один раз. Ключи остаются
+в [закрытых каналах](demo/editor.lm2) до запуска соответствующего редактора.
+Для оконной сборки передайте вторым аргументом путь к Commander с SDL3.
+На Windows запустите [вариант для Python 3.8+](demo_collaboration.py)
+с распакованным [комплектом](kit/README.md). Команда для двух окон выглядит так
 
 ```bat
 py -3 -B docs\com.mtk.map\http\network\demo_collaboration.py C:\mix\window\lmx_commander.exe C:\mix\tree\lmx.exe

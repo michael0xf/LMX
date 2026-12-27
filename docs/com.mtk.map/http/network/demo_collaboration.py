@@ -1,13 +1,11 @@
-"""Два Commander и текстовый агент на одной машине. Нужен Python 3.8+.
+"""Два Commander и текстовый агент на Windows. Нужен Python 3.8+.
 
-    python3 -B demo_collaboration.py COMMANDER TREE
+    На Linux используйте demo_collaboration.sh TOOL COMMANDER TREE.
     py -3 -B demo_collaboration.py C:\\mix\\window\\lmx_commander.exe C:\\mix\\tree\\lmx.exe
 
 COMMANDER и TREE — пути к готовым программам вместе с их обычными библиотеками.
 На Windows рядом с папкой tree нужна client с lmx.exe. Консольные Commander
-получают отдельные консоли. На Linux оконная сборка с libSDL3.so.0 открывает
-два окна. Для терминальной сборки выполните каждую напечатанную команду
-в своём терминале один раз. Ключи передаются через временные каналы в памяти.
+получают отдельные консоли.
 
 В каждом Commander нажмите Alt+N и F4. В исходной консоли введите docs,
 затем read и offer 5. В редакторе F7 принимает предложение, F8 отклоняет.
@@ -23,15 +21,12 @@ import json
 import os
 from pathlib import Path
 import secrets
-import shlex
-import stat
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from threading import Timer
 
 
-WINDOWS = os.name == 'nt'
 IP = '127.0.0.1'
 
 
@@ -59,41 +54,8 @@ def editor(stack, commander, folder, env):
     (folder / 'Right').mkdir()
     (folder / 'Left' / (folder.name + '.txt')).touch()
     env.update(LMX_LEFT='Left', LMX_RIGHT='Right', HOME=str(folder))
-    if WINDOWS:
-        flags = 0 if commander.with_name('SDL3.dll').exists() else subprocess.CREATE_NEW_CONSOLE
-        start(stack, commander, folder, env, creationflags=flags)
-    elif commander.with_name('libSDL3.so.0').exists():
-        for key in ('DISPLAY', 'XAUTHORITY', 'WAYLAND_DISPLAY', 'XDG_RUNTIME_DIR', 'SDL_VIDEO_DRIVER'):
-            if key in os.environ:
-                env[key] = os.environ[key]
-        if 'XAUTHORITY' not in env:
-            env['XAUTHORITY'] = str(Path.home() / '.Xauthority')
-        start(stack, commander, folder, env, stdin=subprocess.DEVNULL)
-    else:
-        # Keep the token out of argv, shell history and regular files. A private
-        # FIFO can hold one launch record until the second terminal is ready.
-        pipe = folder / 'launch'
-        os.mkfifo(pipe, 0o600)
-        fd = os.open(pipe, os.O_RDWR | os.O_NONBLOCK)
-        stack.callback(os.close, fd)
-        os.write(fd, json.dumps(env).encode() + b'\n')
-        print(f'{folder.name} — run in a separate terminal:')
-        print(shlex.join([sys.executable, '-B', str(Path(__file__).resolve()),
-                          '--open', str(commander), str(pipe)]), flush=True)
-
-
-def terminal(commander, pipe):
-    with os.fdopen(os.open(pipe, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW), 'rb') as source:
-        info = os.fstat(source.fileno())
-        if not stat.S_ISFIFO(info.st_mode) or info.st_uid != os.getuid():
-            raise SystemExit('Invalid launch channel')
-        record = source.read(4096)
-        if not record:
-            raise SystemExit('This terminal has already been started')
-        env = json.loads(record)
-    env['TERM'] = os.environ.get('TERM', 'xterm-256color')
-    os.chdir(pipe.parent)
-    os.execve(commander, [commander], env)
+    flags = 0 if commander.with_name('SDL3.dll').exists() else subprocess.CREATE_NEW_CONSOLE
+    start(stack, commander, folder, env, creationflags=flags)
 
 
 def prompt(agent):
@@ -139,21 +101,15 @@ def prompt(agent):
 
 def demo(commander, tree):
     parent = tree.parent.parent if tree.parent.name.lower() == 'product' else tree.parent
-    client = parent.parent / 'client' / ('lmx.exe' if WINDOWS else 'lmx')
-    if not WINDOWS and (parent.name.lower() != 'tree' or not client.is_file()):
-        client = tree
-    base = dict(LMX_WWM_LOCAL='1')
-    if WINDOWS:
-        base.update(SystemRoot=os.environ['SystemRoot'], PATH=str(Path(os.environ['SystemRoot']) / 'System32'))
-    else:
-        base.update(PATH='/usr/bin:/bin', LC_ALL='C.UTF-8')
+    client = parent.parent / 'client' / 'lmx.exe'
+    base = dict(LMX_WWM_LOCAL='1', SystemRoot=os.environ['SystemRoot'],
+                PATH=str(Path(os.environ['SystemRoot']) / 'System32'))
     for exe in (tree, client, commander):
         if not exe.is_file():
             raise SystemExit(f'Missing executable: {exe}')
     with TemporaryDirectory(prefix='mix-') as temp, ExitStack() as stack:
         folder = Path(temp).resolve()
-        if WINDOWS:
-            base.update(TEMP=temp, TMP=temp)
+        base.update(TEMP=temp, TMP=temp)
         root, bob, agent = (secrets.token_hex(24) for _ in range(3))
         node = dict(base, LMX_TREE_MODE='node', LMX_WWM_TREE='1', LMX_WWM_SERVICE='root',
                     LMX_WWM_BIND=IP, LMX_WWM_PORT='0', LMX_WWM_TOKEN=root,
@@ -167,16 +123,16 @@ def demo(commander, tree):
         if not created.get('ok') or created.get('path') != '0':
             raise SystemExit('Cannot create the demonstration document')
         for who, token in [('root', root), ('bob', bob)]:
-            path = '/' + client.as_posix() if WINDOWS else str(client)
+            path = '/' + client.as_posix()
             editor(stack, commander, folder / who, dict(base, LMX_TREE_CLIENT=path, LMX_TREE_TOKEN=token))
         prompt(start(stack, client, folder, dict(base, LMX_TREE_MODE='agent', LMX_TREE_TOKEN=agent),
                      stdin=subprocess.PIPE, stdout=subprocess.PIPE))
 
 
 if __name__ == '__main__':
-    if len(sys.argv) == 4 and sys.argv[1] == '--open' and not WINDOWS:
-        terminal(Path(sys.argv[2]), Path(sys.argv[3]))
-    elif len(sys.argv) == 3:
+    if os.name != 'nt':
+        raise SystemExit('On Linux use demo_collaboration.sh TOOL COMMANDER TREE')
+    if len(sys.argv) == 3:
         try:
             demo(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
         except (KeyboardInterrupt, EOFError):

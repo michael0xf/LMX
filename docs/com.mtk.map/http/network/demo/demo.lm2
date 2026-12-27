@@ -1,0 +1,186 @@
+include: "<check_pty.h>"
+include: "<cJSON.h>"
+include: "<fcntl.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# One temporary local owner, two ordinary Commander instances and one
+# stdin/stdout agent. Every session gets independent keys from the OS.
+MixDemo:
+    import: @layout
+    State:
+        port :[16]char
+        serial :int 0
+    ---
+    base:
+        return: @c.cJSON
+        create:
+            env :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(env "PATH" "/usr/bin:/bin")
+            c.cJSON_AddStringToObject(env "LC_ALL" "C.UTF-8")
+            c.cJSON_AddStringToObject(env "LMX_WWM_LOCAL" "1")
+            return: env
+    client:
+        role :@char
+        token :@char
+        return: @c.cJSON
+        create:
+            env :@c.cJSON base\create()
+            c.cJSON_AddStringToObject(env "LMX_TREE_IP" "127.0.0.1")
+            c.cJSON_AddStringToObject(env "LMX_TREE_PORT" @(State\port[0]))
+            c.cJSON_AddStringToObject(env "LMX_TREE_TOKEN" token)
+            if: role != 0
+                c.cJSON_AddStringToObject(env "LMX_TREE_MODE" role)
+            return: env
+    owner:
+        root :@char
+        bob :@char
+        agent :@char
+        return: int
+        start:
+            peers :[128]char
+            c.snprintf(@peers[0] 128U "bob=%s,agent=%s" bob agent)
+            env :@c.cJSON base\create()
+            c.cJSON_AddStringToObject(env "LMX_TREE_MODE" "node")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TREE" "1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_BIND" "127.0.0.1")
+            c.cJSON_AddStringToObject(env "LMX_WWM_PORT" "0")
+            c.cJSON_AddStringToObject(env "LMX_WWM_SERVICE" "root")
+            c.cJSON_AddStringToObject(env "LMX_WWM_TOKEN" root)
+            c.cJSON_AddStringToObject(env "LMX_WWM_PEERS" @peers[0])
+            c.cJSON_AddStringToObject(env "LMX_WWM_ROLES" "bob=edit,agent=suggest")
+            ok :int check.program\start(0 c.getenv("DEMO_TREE") env)
+            c.cJSON_Delete(env)
+            if: ok = 0
+                return: 0
+            port :@char check.read\line(0 45000)
+            if: port = 0 || c.strlen(port) > 5U || c.strspn(port "0123456789") != c.strlen(port) || c.atoi(port) <= 0 || c.atoi(port) > 65535
+                return: 0
+            c.strcpy(@(State\port[0]) port)
+            admin :@c.cJSON client\create("admin" root)
+            ok := check.program\start(1 c.getenv("DEMO_CLIENT") admin)
+            c.cJSON_Delete(admin)
+            if: ok = 0
+                return: 0
+            msg :@c.cJSON c.cJSON_Parse("\173\"id\":\"init\",\"op\":\"create\",\"profile\":\"lmx\",\"pageBytes\":32,\"text\":\"a :int 1\\nb :int 2\"}")
+            got :@c.cJSON check.dialog\json(1 msg 45000)
+            path :@char MixSession.string\get(got "path")
+            ok := c.cJSON_IsTrue(MixSession.field\get(got "ok")) && path != 0 && c.strcmp(path "0") = 0 && ProcessLive.limit\wait(1 0 1 45000)
+            c.cJSON_Delete(msg)
+            c.cJSON_Delete(got)
+            if: ok = 0
+                c.fputs("Cannot create the demonstration document\n" c.stderr)
+            return: ok
+    exchange:
+        msg :@c.cJSON
+        return: @c.cJSON
+        run:
+            State\serial += 1
+            if: MixSession.field\get(msg "id") = 0
+                name :[40]char
+                c.snprintf(@name[0] 40U "demo%d" State\serial)
+                c.cJSON_AddStringToObject(msg "id" @name[0])
+            answer :@c.cJSON check.dialog\json(1 msg 45000)
+            c.cJSON_Delete(msg)
+            return: answer
+    # Keep a compact, single-line transcript. Spaces follow separators only
+    # outside JSON strings, including a quoted piece of an LMX program.
+    output:
+        answer :@c.cJSON
+        show:
+            text :@char c.cJSON_PrintUnformatted(answer)
+            if: text = 0
+                return
+            int: quote := 0, escaped := 0, i := 0
+            while: text[i] != 0
+                ch :int text[i]
+                c.putchar((cast: (byte) ch))
+                if: quote = 0 && (ch = ',' || ch = ':')
+                    c.putchar(32)
+                if: escaped = 0 && ch = '"'
+                    quote := quote = 0
+                escaped := escaped = 0 && ch = '\\'
+                i += 1
+            c.putchar(10)
+            c.cJSON_free(text)
+    command:
+        cmd :@char
+        return: int
+        run:
+            reply :@c.cJSON 0
+            if: c.strcmp(cmd "docs") = 0
+                reply := exchange\run(c.cJSON_Parse("\173\"op\":\"documents\"}"))
+            else:
+                if: c.strcmp(cmd "read") = 0 || c.strncmp(cmd "offer " 6U) = 0
+                    reply := exchange\run(c.cJSON_Parse("\173\"op\":\"fragment\",\"path\":\"0\",\"beginByte\":0,\"endByte\":9}"))
+                    if: cmd[0] = 'o' && c.cJSON_IsTrue(MixSession.field\get(reply "ok"))
+                        digit :@char cmd + 6
+                        digit := digit + c.strspn(digit " \t")
+                        text :@char MixSession.string\get(reply "text")
+                        if: c.strlen(digit) != 1U || c.strchr("0123456789" digit[0]) = 0 || text = 0 || c.strlen(text) != 9U || c.strncmp(text "a :int " 7U) != 0 || c.strchr("0123456789" text[7]) = 0 || text[8] != 10
+                            c.puts("offer expects one digit and a first line like \"a :int 1\". Use JSON for other edits.")
+                            c.cJSON_Delete(reply)
+                            return: 1
+                        patch :@c.cJSON c.cJSON_Parse("\173\"op\":\"propose\",\"path\":\"0\",\"beginByte\":7,\"endByte\":8}")
+                        c.cJSON_AddItemToObject(patch "baseRevision" c.cJSON_Duplicate(MixSession.field\get(reply "revision") 1))
+                        c.cJSON_AddStringToObject(patch "text" digit)
+                        c.cJSON_Delete(reply)
+                        reply := exchange\run(patch)
+                else:
+                    json :@c.cJSON c.cJSON_ParseWithOpts(cmd 0 1)
+                    if: c.cJSON_IsObject(json) = 0 || MixSession.field\get(json "op") = 0
+                        c.puts("Enter docs, read, offer 5, a JSON object with an op, or quit.")
+                        c.cJSON_Delete(json)
+                        return: 1
+                    reply := exchange\run(json)
+            if: reply = 0
+                return: 0
+            output\show(reply)
+            c.cJSON_Delete(reply)
+            return: 1
+    start:
+        return: int
+        prompt:
+            line :@char 0
+            size :size_t 0U
+            ok :int 1
+            c.puts("Both editors: Alt+N, F4. Agent: docs, read, offer 5, JSON or quit. F7 accept, F8 reject.")
+            while: ok
+                c.fputs("agent> " c.stdout)
+                c.fflush(c.stdout)
+                if: c.getline(@line @size c.stdin) < 0
+                    break
+                cmd :@char line + c.strspn(line " \r\n\t")
+                end :size_t c.strlen(cmd)
+                while: end > 0U && c.strchr(" \r\n\t" cmd[end - 1U]) != 0
+                    end -= 1U
+                cmd[end] := 0
+                if: c.strcmp(cmd "quit") = 0
+                    break
+                ok := command\run(cmd)
+            c.free(line)
+            return: ok
+        demo:
+            root :[49]char
+            bob :[49]char
+            agent :[49]char
+            if: CheckMcp.key\fresh(@root[0]) = 0 || CheckMcp.key\fresh(@bob[0]) = 0 || CheckMcp.key\fresh(@agent[0]) = 0
+                return: 0
+            if: owner\start(@root[0] @bob[0] @agent[0]) = 0 || DemoEditor.window\start(2 "root" @root[0]) = 0 || DemoEditor.window\start(3 "bob" @bob[0]) = 0
+                return: 0
+            env :@c.cJSON client\create("agent" @agent[0])
+            ok :int check.program\start(1 c.getenv("DEMO_CLIENT") env)
+            c.cJSON_Delete(env)
+            return: ok && start\prompt()
+        run:
+            if: c.getenv("DEMO_COMMANDER") = 0
+                return: 1
+            if: c.getenv("DEMO_OPEN") != 0
+                return: DemoEditor.start\terminal()
+            if: c.getenv("DEMO_WORK") = 0 || c.getenv("DEMO_RUNNER") = 0 || c.getenv("DEMO_CLIENT") = 0 || c.chdir(c.getenv("DEMO_WORK")) != 0
+                return: 1
+            good :int start\demo()
+            check.children\stop()
+            return: good = 0

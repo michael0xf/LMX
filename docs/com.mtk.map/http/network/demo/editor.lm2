@@ -1,0 +1,125 @@
+include: "<check_pty.h>"
+include: "<fcntl.h>"
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+# Only paths go into the printed command. The launch record is held in a
+# private, single-use FIFO until another terminal starts this very program.
+DemoEditor:
+    word:
+        text :@char
+        quote:
+            c.putchar(39)
+            while: text[0] != 0
+                if: text[0] = 39
+                    c.fputs("'\\''" c.stdout)
+                else:
+                    c.putchar((cast: (byte) text[0]))
+                text := text + 1
+            c.putchar(39)
+    record:
+        name :@char
+        folder :@char
+        env :@c.cJSON
+        return: int
+        publish:
+            if: c.mkfifo("launch" 384) != 0
+                return: 0
+            fd :int c.open("launch" (c.O_RDWR | c.O_NONBLOCK | c.O_NOFOLLOW))
+            if: fd < 0 || c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) < 0
+                return: 0
+            line :@char c.cJSON_PrintUnformatted(env)
+            if: line = 0
+                return: 0
+            n :size_t c.strlen(line)
+            ok :int n < 4096U && c.write(fd line n) = (cast: (int) n)
+            c.cJSON_free(line)
+            if: ok
+                c.printf("%s — run in a separate terminal:\nDEMO_COMMANDER=" name)
+                word\quote(c.getenv("DEMO_COMMANDER"))
+                c.fputs(" DEMO_OPEN=" c.stdout)
+                word\quote(folder)
+                c.putchar(32)
+                word\quote(c.getenv("DEMO_RUNNER"))
+                c.putchar(10)
+                c.fflush(c.stdout)
+            return: ok
+    window:
+        slot :int
+        name :@char
+        token :@char
+        return: int
+        start:
+            folder :[4096]char
+            file :[64]char
+            c.snprintf(@file[0] 64U "Left/%s.txt" name)
+            if: c.mkdir(name 448) != 0 || c.chdir(name) != 0 || c.getcwd(@folder[0] 4096U) = 0 || c.mkdir("Left" 448) != 0 || c.mkdir("Right" 448) != 0 || check.file\write(@file[0] "" 0U) = 0
+                return: 0
+            env :@c.cJSON MixDemo.client\create(0 token)
+            c.cJSON_AddStringToObject(env "LMX_TREE_CLIENT" c.getenv("DEMO_CLIENT"))
+            c.cJSON_AddStringToObject(env "HOME" @folder[0])
+            c.cJSON_AddStringToObject(env "LMX_LEFT" "Left")
+            c.cJSON_AddStringToObject(env "LMX_RIGHT" "Right")
+            ok :int 0
+            if: c.getenv("DEMO_WINDOW") != 0
+                keys :[]@char ["DISPLAY" "XAUTHORITY" "WAYLAND_DISPLAY" "XDG_RUNTIME_DIR" "SDL_VIDEO_DRIVER"]
+                i :int 0
+                while: i < 5
+                    if: c.getenv(keys[i]) != 0
+                        c.cJSON_AddStringToObject(env keys[i] c.getenv(keys[i]))
+                    i += 1
+                if: c.getenv("XAUTHORITY") = 0 && c.getenv("HOME") != 0
+                    path :[4096]char
+                    c.snprintf(@path[0] 4096U "%s/.Xauthority" c.getenv("HOME"))
+                    c.cJSON_AddStringToObject(env "XAUTHORITY" @path[0])
+                ok := check.program\start(slot c.getenv("DEMO_COMMANDER") env)
+            else:
+                ok := record\publish(name @folder[0] env)
+            c.cJSON_Delete(env)
+            return: c.chdir("..") = 0 && ok
+    start:
+        return: int
+        terminal:
+            if: c.chdir(c.getenv("DEMO_OPEN")) != 0
+                return: 1
+            fd :int c.open("launch" (c.O_RDONLY | c.O_NONBLOCK | c.O_NOFOLLOW))
+            info :c.CheckStat sys.c\zero(c.CheckStat)
+            if: fd < 0 || c.fstat(fd @info) != 0 || c.S_ISFIFO(info\st_mode) = 0 || info\st_uid != c.getuid() || (info\st_mode & 511U) != 384U
+                c.fputs("Invalid launch channel\n" c.stderr)
+                return: 1
+            text :[4097]char
+            n :int (cast: (int) c.read(fd @text[0] 4096U))
+            c.close(fd)
+            if: n <= 0
+                c.fputs("This terminal has already been started\n" c.stderr)
+                return: 1
+            text[n] := 0
+            env :@c.cJSON c.cJSON_ParseWithOpts(@text[0] 0 1)
+            if: c.cJSON_IsObject(env) = 0
+                return: 1
+            term :@char c.getenv("TERM")
+            if: term = 0
+                term := "xterm-256color"
+            c.cJSON_AddStringToObject(env "TERM" term)
+            data :[8192]char
+            vars :[16]@char
+            keys :[]@char ["PATH" "LC_ALL" "LMX_WWM_LOCAL" "LMX_TREE_IP" "LMX_TREE_PORT" "LMX_TREE_TOKEN" "LMX_TREE_CLIENT" "HOME" "LMX_LEFT" "LMX_RIGHT" "TERM"]
+            int: count := 0, at := 0
+            while: count < 11
+                key :@char keys[count]
+                value :@char MixSession.string\get(env key)
+                if: value = 0
+                    return: 1
+                vars[count] := @data[at]
+                room :int 8192 - at
+                used :int c.snprintf(vars[count] (cast: (size_t) room) "%s=%s" key value)
+                if: used <= 0 || used >= room
+                    return: 1
+                at += used + 1
+                count += 1
+            vars[count] := 0
+            nil :@char 0
+            args :[]@char [c.getenv("DEMO_COMMANDER") nil]
+            c.execve(args[0] @args[0] @vars[0])
+            c.perror(args[0])
+            return: 1

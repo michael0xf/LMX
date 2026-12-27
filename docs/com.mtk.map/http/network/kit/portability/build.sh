@@ -28,4 +28,6 @@ export CC
 sh lmx-dev/libraries/check/build.sh "$tool" "$work/driver" \
     'Dependencies.start\run()' "$here/dependencies.lm2" "$here/c99.lm2"
 sh "$here/inputs.sh" "$tool.build" "$work" > "$work/jobs"
-C99_CC="$CC" C99_OBJECT="$work/package.o" "$work/driver/product/lmx" < "$work/jobs"
+# These objects verify C99 compilation only. They are discarded after each
+# probe and never linked into a release.
+LMX_C99_PROBE=1 C99_CC="$CC" C99_OBJECT="$work/package.o" "$work/driver/product/lmx" < "$work/jobs"

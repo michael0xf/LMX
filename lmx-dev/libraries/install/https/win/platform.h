@@ -4,6 +4,7 @@
 #include <ws2tcpip.h>
 #include <stdio.h>
 #include <time.h>
+#ifdef __TINYC__
 typedef unsigned short ADDRESS_FAMILY;
 typedef struct { void *Ptr; } SRWLOCK, CONDITION_VARIABLE;
 #define SRWLOCK_INIT {0}
@@ -19,6 +20,7 @@ _CRTIMP int __cdecl strerror_s(char *, size_t, int);
 _CRTIMP int __cdecl wcscpy_s(wchar_t *, size_t, const wchar_t *);
 _CRTIMP int __cdecl wcsncpy_s(wchar_t *, size_t, const wchar_t *, size_t);
 _CRTIMP int __cdecl freopen_s(FILE **, const char *, const char *, FILE *);
+#endif
 
 #ifndef IPV6_V6ONLY
 #define IPV6_V6ONLY 27

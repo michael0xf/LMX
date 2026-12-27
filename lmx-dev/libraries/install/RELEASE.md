@@ -2,6 +2,26 @@
 
 [Загрузчик](README.md) · [Компактные программы и библиотека](compact/README.md) · [Терминальный и оконный Commander](../../../docs/com.mtk.map/http/network/kit/README.md) · [Плеер](../../../docs/com.mtk.map/lmx_commander/native/player/README.md)
 
+## Состав выпуска
+
+Все три сценария выпуска проверяют, что их компилятор — GCC. Для сборки на Linux укажите путь к готовому переводчику в `TOOL`. У каждого выхода должна быть своя новая папка.
+
+```sh
+export CC=gcc HOSTCC=gcc LMX_VERSION=226-r2
+D=lmx-dev/libraries/install
+K=docs/com.mtk.map/http/network/kit
+export INSTALL_LIST="$PWD/$D/modules.lmx" INSTALL_PUB="$PWD/$D/modules.pub"
+sh "$K/release.sh" "$TOOL" out-terminal
+LMX_KIT_WINDOW=1 sh "$K/release.sh" "$TOOL" out-window
+sh "$D/compact/release.sh" "$TOOL" out-embedded
+LMX_PRODUCT=tool sh "$D/compact/release.sh" "$TOOL" out-translator
+sh docs/com.mtk.map/lmx_commander/native/player/release.sh "$TOOL" out-player
+```
+
+Полный Commander включает SQLite и клиенты MySQL, PostgreSQL и MongoDB. Перед упаковкой проверяются уведомления о лицензиях и ответ программы на `--db-clients`. Для нативного ARM64 с glibc используется суффикс `linux-arm64-gnu`. Не выдавайте этот архив за совместимый с musl. Для выпуска без серверных клиентов нужно явно указать `LMX_DB_CLIENTS=0` и подписать его на сайте как вариант с SQLite.
+
+Встраиваемый комплект содержит одну динамическую библиотеку, заголовок и проверочный пример. Отдельный загрузчик выпускается по запросу `LMX_PRODUCT=loader`. Переводчик распространяется отдельным ZIP. Для него `prepare.sh` выбирает пакет GCC той же платформы из каталога. Если в каталоге нет подходящего GCC, создание записи останавливается. Встроенный список должен предшествовать списку с суммами готовых программ. После публикации обновите список командой `./mix install list --online --yes`.
+
 ## Подписанные программы на сайте
 
 Для версии 226 программы доступны в [списке загрузок](https://michael0xf.github.io/LMX/?lang=ru#downloads), библиотека, загрузчик и переводчик — в конце [статьи о языке](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru). Отдельные подписи и открытый ключ находятся [рядом с архивами](../../../html/downloads/226/). При установке загрузчик читает проверенный каталог и сверяет SHA-256 скачанного файла.

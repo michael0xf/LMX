@@ -31,13 +31,15 @@ case "$target" in
             aarch64|arm64) system=linux-arm64 ;;
             *) exit 2 ;;
         esac
-        cc=${CC:-tcc} ;;
-    mac) system=macos-$(uname -m); cc=${CC:-clang} ;;
+        cc=${CC:-gcc} ;;
+    mac) system=macos-$(uname -m); cc=${CC:-gcc} ;;
     win)
         system=windows-x64; suffix=.exe
-        if [ "$host" = win ]; then cc=${CC:-tcc}; else cc=${WINDOWS_CC:-x86_64-win32-tcc}; fi ;;
+        if [ "$host" = win ]; then cc=${CC:-gcc}; else cc=${WINDOWS_CC:-x86_64-w64-mingw32-gcc}; fi ;;
     *) exit 2 ;;
 esac
+. "$kit/release-gcc.sh"
+require_release_gcc "$cc" || exit 2
 name=LMX-Player-$version-$system.zip
 if [ -e "$out/$name" ] || [ -L "$out/$name" ]; then echo "$name already exists" >&2; exit 2; fi
 stage=$(mktemp -d "$out/.release.XXXXXXXX")

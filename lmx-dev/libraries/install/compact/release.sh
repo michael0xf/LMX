@@ -4,7 +4,7 @@ set -eu
 export LC_ALL=C TZ=UTC SOURCE_DATE_EPOCH=946684800 COPYFILE_DISABLE=1
 unset ZIP ZIPOPT UNZIP UNZIPOPT ZIPINFO ZIPINFOOPT
 umask 022
-[ "$#" = 2 ] || { echo 'usage: LMX_VERSION=... sh compact/release.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
+[ "$#" = 2 ] || { echo 'usage: LMX_VERSION=... LMX_PRODUCT=embedded|tool|loader|all sh compact/release.sh TOOL NEW_DIRECTORY' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 root=$(cd "$here/../../../.." && pwd -P)
 kit=$root/docs/com.mtk.map/http/network/kit
@@ -12,12 +12,18 @@ tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
 [ -x "$tool" ] && [ -s "$tool.c" ] && [ -s "$tool.lmx" ] && [ -s "$tool.build" ] || exit 2
 out=$(cd "$(dirname "$2")" && pwd -P)/$(basename "$2")
 [ ! -e "$out" ] && [ ! -L "$out" ] || { echo 'Use a new output folder.' >&2; exit 2; }
+product=${LMX_PRODUCT:-embedded}
+case "$product" in
+    embedded|tool|loader) products=$product ;;
+    all) products="loader tool embedded" ;;
+    *) echo 'LMX_PRODUCT must be embedded, tool, loader or all.' >&2; exit 2 ;;
+esac
 version=$LMX_VERSION
 case "$version" in ''|[!A-Za-z0-9]*|*[!a-zA-Z0-9._-]*) echo 'Invalid LMX_VERSION' >&2; exit 2 ;; esac
 [ "${#version}" -le 64 ] || exit 2
 case ${LMX_TEST_RELEASE:-0} in
     0)
-        [ -s "${INSTALL_LIST:-}" ] && [ -s "${INSTALL_PUB:-}" ] || {
+        [ "$product" = tool ] || { [ -s "${INSTALL_LIST:-}" ] && [ -s "${INSTALL_PUB:-}" ]; } || {
             echo 'Set INSTALL_LIST and INSTALL_PUB to the signed list and publisher public key. For a local test use LMX_TEST_RELEASE=1.' >&2
             exit 2
         } ;;
@@ -36,21 +42,24 @@ case "$host:$TARGET:$(uname -m)" in
     linux:linux:x86_64|linux:linux:aarch64|linux:linux:arm64)
         system=linux-x86_64
         if [ "$(uname -m)" != x86_64 ]; then system=linux-arm64; fi
-        compiler=${CC:-cc}
-        sdk_compiler=${SDK_CC:-cc} ;;
+        compiler=${CC:-gcc}
+        sdk_compiler=${SDK_CC:-$compiler} ;;
     mac:mac:arm64|mac:mac:x86_64)
         export MACOSX_DEPLOYMENT_TARGET=11.0
         system=macos-$(uname -m)
-        compiler=${CC:-clang}
+        compiler=${CC:-gcc}
         sdk_compiler=$compiler ;;
     linux:win:x86_64|win:win:x86_64)
         system=windows-x64
         suffix=.exe
-        if [ "$host" = win ]; then compiler=${CC:-tcc}; else compiler=${WINDOWS_CC:-x86_64-win32-tcc}; fi
+        if [ "$host" = win ]; then compiler=${CC:-gcc}; else compiler=${WINDOWS_CC:-x86_64-w64-mingw32-gcc}; fi
         sdk_compiler=$compiler ;;
     *) echo 'Unsupported target. Build on Linux, macOS or Win64 with a native compiler or target Win64 from x86-64 Linux.' >&2; exit 2 ;;
 esac
-for cmd in "$compiler" "$sdk_compiler" zip unzip; do
+. "$kit/release-gcc.sh"
+if [ "$product" != embedded ]; then require_release_gcc "$compiler" || exit 2; fi
+if [ "$product" = embedded ] || [ "$product" = all ]; then require_release_gcc "$sdk_compiler" || exit 2; fi
+for cmd in zip unzip; do
     command -v "$cmd" >/dev/null || { echo "Missing $cmd" >&2; exit 2; }
 done
 . "$kit/digest.sh"
@@ -58,15 +67,17 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' INT TERM HUP
 mkdir "$stage/zips" "$stage/home"
-# Freeze the pair before compiling either product.
-cp "${INSTALL_LIST:-$here/../modules.lmx}" "$stage/modules.lmx"
-cp "${INSTALL_PUB:-$here/../modules.pub}" "$stage/modules.pub"
-export INSTALL_LIST="$stage/modules.lmx" INSTALL_PUB="$stage/modules.pub"
-# Identify the test public key even if modules.pub now contains the
-# publisher's key. Never inspect a private key or sign an artifact.
-if [ "${LMX_TEST_RELEASE:-0}" = 0 ] && [ "$(cat "$INSTALL_PUB")" = "7e5b3fe7bde5a95d2900c316c40497a5b1a1be0325268bb8818bd366aa323e81" ]; then
-    echo 'The fixture key is for LMX_TEST_RELEASE=1 only.' >&2
-    exit 2
+if [ "$product" != tool ]; then
+    # Freeze the pair before compiling either product.
+    cp "${INSTALL_LIST:-$here/../modules.lmx}" "$stage/modules.lmx"
+    cp "${INSTALL_PUB:-$here/../modules.pub}" "$stage/modules.pub"
+    export INSTALL_LIST="$stage/modules.lmx" INSTALL_PUB="$stage/modules.pub"
+    # Identify the test public key even if modules.pub now contains the
+    # publisher's key. Never inspect a private key or sign an artifact.
+    if [ "${LMX_TEST_RELEASE:-0}" = 0 ] && [ "$(cat "$INSTALL_PUB")" = "7e5b3fe7bde5a95d2900c316c40497a5b1a1be0325268bb8818bd366aa323e81" ]; then
+        echo 'The fixture key is for LMX_TEST_RELEASE=1 only.' >&2
+        exit 2
+    fi
 fi
 cd "$root"
 export TARGET LMX_KIT_TARGET=$TARGET CC="$kit/release-cc.sh"
@@ -75,14 +86,7 @@ select_cc() {
     if [ "$TARGET" = linux ] && "$1" -std=c99 "$kit/portability/atomics.c" -o "$stage/link" 2>"$stage/link.log"; then
         export LMX_KIT_NO_ATOMIC=1
     fi
-    if [ "$TARGET" = linux ] && [ "$(basename "$1")" != tcc ]; then
-        export LI_CC="$1"
-        printf '%s\n' '#!/bin/sh' 'exec "$LI_CC" -Os -DNDEBUG -ffunction-sections -fdata-sections -Wl,--gc-sections "$@"' >"$stage/size-cc"
-        chmod +x "$stage/size-cc"
-        export LMX_KIT_CC="$stage/size-cc"
-    else
-        export LMX_KIT_CC="$1"
-    fi
+    export LMX_KIT_CC="$1"
 }
 notices() {
     mkdir "$1/licenses"
@@ -121,61 +125,66 @@ archive() {
 mkdir "$stage/source"
 sh "$kit/licenses.sh" "$stage/source" "$TARGET"
 
-loader=$stage/LMX-Loader
-sdk=$stage/LMX-Embedded
-sdktool=$stage/LMX-Tool
-mkdir "$loader" "$sdk" "$sdktool"
-select_cc "$compiler"
-sh "$here/../build.sh" "$tool" "$stage/loader" loader
-cp "$stage/loader/product/lmx-loader$suffix" "$loader/"
-notices "$loader"
-cp "$here/LOADER.md" "$loader/README.md"
-archive "$loader" "$loader/lmx-loader$suffix"
-
-sh "$here/tool.sh" "$tool" "$sdktool" "$stage/tool"
-mkdir "$sdktool/licenses"
-cp LICENSE "$sdktool/licenses/LMX.txt"
-cp "$stage/source/licenses/cjson.txt" "$sdktool/licenses/"
-cp "$here/TOOL.md" "$sdktool/README.md"
-archive "$sdktool" "$sdktool/lmx$suffix" "$sdktool/check$suffix"
-
-select_cc "$sdk_compiler"
-sh "$here/../build.sh" "$tool" "$stage/sdk" sdk
-case $TARGET in
-    linux) dll=liblmx_loader.so ;;
-    mac) dll=liblmx_loader.dylib ;;
-    win) dll=lmx_loader.dll; cp "$stage/sdk/product/lmx_loader.def" "$sdk/" ;;
-esac
-cp "$stage/sdk/product/$dll" "$stage/sdk/product/check$suffix" "$here/lmx_loader.h" "$here/check.c" "$sdk/"
-notices "$sdk"
-cp "$here/SDK.md" "$sdk/README.md"
-archive "$sdk" "$sdk/$dll" "$sdk/check$suffix"
-
-if [ "$host" = "$TARGET" ]; then
-    (
-        cd "$stage/home"
-        export HOME="$stage/home" PATH=''
-        "$loader/lmx-loader$suffix" about > "$stage/loader-about"
-        "$sdk/check$suffix" about > "$stage/sdk-about"
-        "$sdktool/lmx$suffix" about > "$stage/tool-about"
-        "$loader/lmx-loader$suffix" check
-        "$sdk/check$suffix"
-        "$sdktool/check$suffix"
-    )
-    for entry in loader sdk tool; do
+for item in $products; do
+    case $item in
+        loader)
+            loader=$stage/LMX-Loader
+            mkdir "$loader"
+            select_cc "$compiler"
+            sh "$here/../build.sh" "$tool" "$stage/loader" loader
+            cp "$stage/loader/product/lmx-loader$suffix" "$loader/"
+            notices "$loader"
+            cp "$here/LOADER.md" "$loader/README.md"
+            archive "$loader" "$loader/lmx-loader$suffix"
+            exe=$loader/lmx-loader$suffix
+            check=$exe ;;
+        tool)
+            sdktool=$stage/LMX-Tool
+            mkdir "$sdktool"
+            select_cc "$compiler"
+            sh "$here/tool.sh" "$tool" "$sdktool" "$stage/tool"
+            mkdir "$sdktool/licenses"
+            cp LICENSE "$sdktool/licenses/LMX.txt"
+            cp "$stage/source/licenses/cjson.txt" "$sdktool/licenses/"
+            cp "$here/TOOL.md" "$sdktool/README.md"
+            archive "$sdktool" "$sdktool/lmx$suffix" "$sdktool/check$suffix"
+            exe=$sdktool/lmx$suffix
+            check=$sdktool/check$suffix ;;
+        embedded)
+            sdk=$stage/LMX-Embedded
+            mkdir "$sdk"
+            select_cc "$sdk_compiler"
+            sh "$here/../build.sh" "$tool" "$stage/sdk" sdk
+            case $TARGET in
+                linux) dll=liblmx_loader.so ;;
+                mac) dll=liblmx_loader.dylib ;;
+                win) dll=lmx_loader.dll; cp "$stage/sdk/product/lmx_loader.def" "$sdk/" ;;
+            esac
+            cp "$stage/sdk/product/$dll" "$stage/sdk/product/check$suffix" "$here/lmx_loader.h" "$here/check.c" "$sdk/"
+            notices "$sdk"
+            cp "$here/SDK.md" "$sdk/README.md"
+            archive "$sdk" "$sdk/$dll" "$sdk/check$suffix"
+            exe=$sdk/check$suffix
+            check=$exe ;;
+    esac
+    if [ "$host" = "$TARGET" ]; then
+        (
+            cd "$stage/home"
+            export HOME="$stage/home" PATH=''
+            "$exe" about > "$stage/notice"
+            if [ "$item" = loader ]; then "$check" check; else "$check"; fi
+        )
         if [ "$TARGET" = win ]; then
-            # The Windows C runtime can write CRLF on stdout.
-            tr -d '\r' < "$stage/$entry-about" > "$stage/text"
+            tr -d '\r' < "$stage/notice" > "$stage/text"
             tr -d '\r' < LICENSE > "$stage/license"
             cmp "$stage/license" "$stage/text"
         else
-            cmp LICENSE "$stage/$entry-about"
+            cmp LICENSE "$stage/notice"
         fi
-    done
-else
-    echo "Cross-built $system. Run lmx-loader check and both check programs on the target."
-fi
-wc -c "$loader/lmx-loader$suffix" "$sdk/$dll" "$sdktool/lmx$suffix" "$sdktool/lmx.lmx"
+    else
+        echo "Cross-built $item for $system. Run its check on the target."
+    fi
+done
 mkdir "$out"
 mv "$stage/zips/"* "$out/"
 cat "$out/SHA256SUMS"

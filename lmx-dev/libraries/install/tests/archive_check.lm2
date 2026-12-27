@@ -25,6 +25,41 @@ ArchiveCheck:
                 c.fprintf(c.stderr "Unexpected files left by %s\n" name)
                 return: 0
             return: 1
+    pair:
+        return: int
+        check:
+            gccFile :@char "test home/.lmx-modules/gcc@1/runtime/bin/gcc.exe"
+            toolFile :@char "test home/.lmx-modules/lmx-tool@1/runtime/bin/cc"
+            source :@char "archive files"
+            # A dry run previews both signed rows even without network access.
+            if: LoaderCheck.call\expect("add" "lmx-tool" "1" 1 0 0 0 "Install lmx-tool 1" "Install gcc 1") = 0
+                return: 0
+            if: LoaderCheck.call\expect("add" "other" "1" 0 1 source 2 0 0) = 0 || LoaderCheck.call\expect("add" "lmx-tool" "2" 0 1 source 2 0 0) = 0
+                return: 0
+            if: LoaderCheck.call\expect("add" "lmx-tool" "legacy" 0 1 source 0 "Installed lmx-tool legacy" 0) = 0 || LoaderCheck.disk\check(gccFile 0) = 0
+                return: 0
+            if: LoaderCheck.call\expect("remove" "lmx-tool" "legacy" 0 1 0 0 0 0) = 0
+                return: 0
+            # Losing the second archive leaves neither component installed.
+            if: c.rename("archive files/gcc-1.tar.gz" "gcc.saved") != 0
+                return: 0
+            if: LoaderCheck.call\expect("add" "lmx-tool" "1" 0 1 source 2 "Verified " 0) = 0 || LoaderCheck.disk\check(toolFile 0) = 0 || LoaderCheck.disk\check(gccFile 0) = 0
+                return: 0
+            if: c.rename("gcc.saved" "archive files/gcc-1.tar.gz") != 0 || LoaderCheck.call\expect("add" "lmx-tool" "1" 0 1 source 0 "Installed gcc 1" "Installed lmx-tool 1") = 0
+                return: 0
+            if: LoaderCheck.disk\check(gccFile "expected") = 0 || LoaderCheck.disk\check(toolFile "expected") = 0
+                return: 0
+            # Removing the translator leaves the compiler alone. Reuse it
+            # without accessing the original compiler archive.
+            if: LoaderCheck.call\expect("remove" "lmx-tool" "1" 0 1 0 0 0 0) = 0 || c.remove("archive files/gcc-1.tar.gz") != 0
+                return: 0
+            if: LoaderCheck.call\expect("add" "lmx-tool" "1" 0 1 source 0 "Use installed GCC" "Installed lmx-tool 1") = 0
+                return: 0
+            if: LoaderCheck.call\expect("remove" "lmx-tool" "1" 0 1 0 0 0 0) = 0 || c.remove(gccFile) != 0
+                return: 0
+            if: LoaderCheck.call\expect("add" "lmx-tool" "1" 0 1 source 2 0 0) = 0 || LoaderCheck.disk\check(toolFile 0) = 0
+                return: 0
+            return: LoaderCheck.call\expect("remove" "gcc" "1" 0 1 0 0 0 0)
     start:
         return: int
         run:
@@ -66,5 +101,8 @@ ArchiveCheck:
                 return: 18
             if: LoaderCheck.disk\check("test home/.lmx-modules/ringpack@1/ringpack/ringpack.lm2" 0) = 0
                 return: 19
+            if: ArchiveCheck.pair\check() = 0
+                return: 20
+            c.puts("PASS optional Tool + GCC pair, consent, dependency, partial failure, reuse and removal.")
             c.puts("PASS signed offline ZIP, PAX, GNU tar, links, ringpack and removal. Rejected all nine malformed archives.")
             return: 0

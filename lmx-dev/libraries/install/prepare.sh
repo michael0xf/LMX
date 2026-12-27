@@ -61,7 +61,7 @@ if [ "$site_only" = 1 ]; then
 fi
 printf 'catalogue:\n    format: 1\n    serial: %s\n    date: "%s"\n' "$serial" "$day" >"$body"
 # Preserve external tools, their vendor URLs and hashes verbatim. No tool
-# is an implicit requirement of an LMX module or application.
+# is required for Embedded or Commander. Only the optional translator pulls GCC.
 awk -v site="$site_only" '/^    module:$/ {if (tool) printf "%s",row; row=""; tool=0}
     /^    module:$/ || length(row) {row=row $0 "\n"}
     /^        kind: "tool"$/ {tool=1}
@@ -190,6 +190,7 @@ for file do
     case "$base" in
         *-linux-x86_64.zip) system=linux-x86_64; platform=linux-x86_64-gnu ;;
         *-linux-musl-x86_64.zip) system=linux-musl-x86_64; platform=linux-x86_64-musl ;;
+        *-linux-arm64-gnu.zip) system=linux-arm64-gnu; platform=linux-arm64-gnu ;;
         *-linux-arm64.zip) system=linux-arm64; platform=linux-arm64-gnu ;;
         *-windows-x64.zip) system=windows-x64; platform=windows-x86_64; suffix=.exe ;;
         *-macos-arm64.zip) system=macos-arm64; platform=macos-arm64 ;;
@@ -218,7 +219,20 @@ for file do
     if [ "$name" = commander-window ]; then
         grep -Fxq "LMX-Commander/window/lmx_commander$suffix" "$work/entries" || fail "No window in $base"
     fi
-    row "$name" "$rev" app "$platform" - "apps/$base" "$entry$suffix" "MIT + notices"
+    needs=-
+    if [ "$name" = lmx-tool ]; then
+        # Resolve the matching native compiler from this signed catalogue, never PATH.
+        gcc_version=$(awk -F '"' -v target="$platform" '
+            /^    module:$/ {name=version=kind=""}
+            /^        name:/ {name=$2}
+            /^        version:/ {version=$2}
+            /^        kind:/ {kind=$2}
+            /^        platform:/ && $2==target && name=="gcc" && kind=="tool" {gcc=version}
+            END {print gcc}' "$body")
+        word "$gcc_version" || fail "No GCC package for lmx-tool on $platform."
+        needs=gcc@$gcc_version
+    fi
+    row "$name" "$rev" app "$platform" "$needs" "apps/$base" "$entry$suffix" "MIT + notices"
     # The standalone ARM64 Commander is statically linked. Other ARM64
     # products are native glibc builds and have no implicit musl variant.
     if [ "$system" = linux-arm64 ] && [ "$name" = commander ]; then

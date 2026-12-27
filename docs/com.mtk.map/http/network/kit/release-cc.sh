@@ -17,7 +17,13 @@ if [ "$(pwd -P)" = "$root" ]; then
         set -- "$@" "$arg"
     done
 fi
-if [ "$LMX_KIT_TARGET" = linux ]; then set -- -include "$here/linux-c99.h" "$@"; fi
+if [ "$LMX_KIT_TARGET" = linux ]; then
+    set -- -include "$here/linux-c99.h" "$@"
+    # Object-only C99 probes do not need link flags or optimization.
+    if [ "${LMX_C99_PROBE:-0}" != 1 ]; then
+        set -- -Os -ffunction-sections -fdata-sections -Wl,--gc-sections -s "$@"
+    fi
+fi
 if [ "$LMX_KIT_TARGET" = static ]; then
     # Built-in runtime objects can carry source and SDK paths even with -g0.
     # Strip the final ELF during the link, before hashing its bytes.

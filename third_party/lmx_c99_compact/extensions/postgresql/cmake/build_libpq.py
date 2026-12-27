@@ -187,7 +187,9 @@ def configure(args):
 
 def archive_objects(ar, archive):
     names = subprocess.check_output([ar, "t", str(archive)], text=True)
-    return [archive.parent / name for name in names.splitlines() if name]
+    # Darwin ar lists its symbol table among the object members.
+    indexes = {"__.SYMDEF", "__.SYMDEF SORTED", "__.SYMDEF_64", "__.SYMDEF_64 SORTED"}
+    return [archive.parent / name for name in names.splitlines() if name and name not in indexes]
 
 
 def symbols(nm, object_file):

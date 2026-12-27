@@ -338,7 +338,8 @@ loader:
             dispose\clear(book)
             return: answer
     select:
-        req :@Request
+        moduleName :@char
+        revision :@char
         book :@Index
         return: @Row
         find:
@@ -348,10 +349,10 @@ loader:
             while: i < book\count
                 r :@Row (cast: (@Row) items[i])
                 if: eligible\here(r)
-                    if: req\name = 0
+                    if: moduleName = 0
                         c.printf("%s %s  %s  %s  %d bytes  %s\n" r\name r\version r\kind r\platform (cast: int r\bytes) r\license)
                     else:
-                        if: c.strcmp(req\name r\name) = 0 && c.strcmp(req\version r\version) = 0
+                        if: c.strcmp(moduleName r\name) = 0 && c.strcmp(revision r\version) = 0
                             if: match = 0 || c.strcmp(r\platform "any") != 0
                                 match := r
                 i += 1
@@ -471,12 +472,13 @@ loader:
                     return: 0
                 one := more
             return: 1
-    publish:
+    delivery:
         req :@Request
         r :@Row
+        dir :@char
         return: int
-        add:
-            c.printf("Install %s %s (%s), %d bytes, %s\nDestination %s\n" r\name r\version r\platform (cast: int r\bytes) r\license req\dest)
+        plan:
+            c.printf("Install %s %s (%s), %d bytes, %s\nDestination %s\n" r\name r\version r\platform (cast: int r\bytes) r\license dir)
             if: req\online
                 c.printf("Source %s\n" r\primary)
                 if: c.strcmp(r\mirror "-") != 0
@@ -485,35 +487,83 @@ loader:
                 c.printf("Folder %s/%s\n" req\folder r\path)
             if: req\online = 0 && req\folder = 0
                 c.printf("Use --from DIR with %s or --online for %s\n" r\path r\primary)
-            if: dependencies\check(req r\needs) = 0
+            return: 1
+        stage:
+            file :[4096]char
+            path :[4096]char
+            if: c.li_join(@file[0] req\temp "payload") = 0 || c.li_join(@path[0] dir r\binary) = 0
                 return: 0
+            if: payload\obtain(req r @file[0]) = 0 || c.li_mkdir(dir) = 0
+                return: 0
+            if: c.strcmp(r\archive "file") = 0
+                if: c.li_move(@file[0] @path[0] 0) = 0
+                    return: 0
+            else:
+                if: c.li_unpack(r\archive @file[0] dir) = 0
+                    c.fputs("Cannot unpack the verified archive safely.\n" c.stderr)
+                    return: 0
+                if: c.li_remove(@file[0]) = 0
+                    return: 0
+            executable :int c.strcmp(r\kind "tool") = 0 || c.strcmp(r\kind "app") = 0
+            if: c.li_entry(@path[0] executable) = 0
+                c.fprintf(c.stderr "Missing entry %s. No files installed.\n" r\binary)
+                return: 0
+            return: c.li_join(@path[0] dir ".lmx-installed") && c.li_save(@path[0] r\hash)
+    # A signed Tool record may request exactly one GCC version. Only that
+    # explicit add pairs two downloads. Other dependencies stay manual.
+    publish:
+        req :@Request
+        book :@Index
+        r :@Row
+        return: int
+        add:
+            delivery\plan(req r req\dest)
+            compiler :@Row 0
+            gccDest :[4096]char
+            gccStage :[4096]char
+            if: c.strcmp(r\name "lmx-tool") = 0 && c.strcmp(r\kind "app") = 0 && c.strncmp(r\needs "gcc@" 4U) = 0
+                version :@char r\needs + 4
+                if: word\valid(version) = 0 || c.li_join(@gccDest[0] req\root r\needs) = 0
+                    return: 0
+                compiler := select\find("gcc" version book)
+                if: compiler = 0 || c.strcmp(compiler\kind "tool") != 0
+                    c.fprintf(c.stderr "No compatible GCC %s for %s. Use a separate LMX Tool archive with your system GCC.\n" version c.LI_PLATFORM)
+                    return: 0
+                if: c.li_kind(@gccDest[0]) != 0
+                    installedPath :@char c.li_app(req\root r\needs compiler\binary compiler\hash)
+                    if: installedPath = 0
+                        c.fputs("Existing GCC does not match the signed list or its entry is missing.\n" c.stderr)
+                        return: 0
+                    c.printf("Use installed GCC: %s\n" installedPath)
+                    c.free(installedPath)
+                    compiler := 0
+                else:
+                    delivery\plan(req compiler @gccDest[0])
+                    if: dependencies\check(req compiler\needs) = 0
+                        return: 0
+            else:
+                if: dependencies\check(req r\needs) = 0
+                    return: 0
             if: req\yes = 0
                 c.puts("Add --yes to install.")
                 return: 1
             if: c.li_kind(req\dest) != 0
                 c.fputs("Destination already exists. Keep it or remove this version first.\n" c.stderr)
                 return: 0
-            file :[4096]char
             stage :[4096]char
-            path :[4096]char
-            if: c.li_join(@file[0] req\temp "payload") = 0 || c.li_join(@stage[0] req\temp "module") = 0 || c.li_join(@path[0] @stage[0] r\binary) = 0
+            if: c.li_join(@stage[0] req\temp "module") = 0 || delivery\stage(req r @stage[0]) = 0
                 return: 0
-            if: payload\obtain(req r @file[0]) = 0 || c.li_mkdir(@stage[0]) = 0
-                return: 0
-            if: c.strcmp(r\archive "file") = 0
-                if: c.li_move(@file[0] @path[0] 0) = 0
+            # Check both payloads under the same lock before publishing either.
+            if: compiler != 0
+                if: c.li_join(@gccStage[0] req\temp "compiler") = 0 || delivery\stage(req compiler @gccStage[0]) = 0 || c.li_move(@gccStage[0] @gccDest[0] 0) = 0
                     return: 0
-            else:
-                if: c.li_unpack(r\archive @file[0] @stage[0]) = 0
-                    c.fputs("Cannot unpack the verified archive safely.\n" c.stderr)
-                    return: 0
-            executable :int c.strcmp(r\kind "tool") = 0 || c.strcmp(r\kind "app") = 0
-            if: c.li_entry(@path[0] executable) = 0
-                c.fprintf(c.stderr "Missing entry %s. No files installed.\n" r\binary)
-                return: 0
-            if: c.li_join(@path[0] @stage[0] ".lmx-installed") = 0 || c.li_save(@path[0] r\hash) = 0 || c.li_move(@stage[0] req\dest 0) = 0
+            if: c.li_move(@stage[0] req\dest 0) = 0
+                if: compiler != 0 && c.li_move(@gccDest[0] @gccStage[0] 0) = 0
+                    c.fprintf(c.stderr "GCC remains installed at %s.\n" @gccDest[0])
                 c.fputs("Cannot publish this module.\n" c.stderr)
                 return: 0
+            if: compiler != 0
+                c.printf("Installed gcc %s at %s/%s\n" compiler\version @gccDest[0] compiler\binary)
             c.printf("Installed %s %s at %s/%s\n" r\name r\version req\dest r\binary)
             return: 1
     operation:
@@ -541,14 +591,14 @@ loader:
             book :@Index lists\choose(req)
             if: book = 0
                 return: 0
-            r :@Row select\find(req book)
+            r :@Row select\find(req\name req\version book)
             ok :int 1
             if: req\name != 0
                 if: r = 0
                     c.fprintf(c.stderr "No compatible %s %s for %s on this OS and LMX version. Run install list.\n" req\name req\version c.LI_PLATFORM)
                     ok := 0
                 else:
-                    ok := publish\add(req r)
+                    ok := publish\add(req book r)
             dispose\clear(book)
             return: ok
     options:
@@ -592,6 +642,7 @@ loader:
         show:
             c.puts("mix install list [--online] [--from DIR] [--yes]")
             c.puts("mix install add NAME VERSION [--online] [--from DIR] [--yes]")
+            c.puts("For lmx-tool the plan includes its signed GCC dependency, if specified.")
             c.puts("mix install run NAME VERSION [ARG ...]")
             c.puts("mix install remove NAME VERSION [--yes]")
             c.puts("Without --yes: print the plan. Only --online --yes permits HTTPS.")

@@ -2,7 +2,7 @@
 # Run from the repository root, with zero or more pairs of target and directory.
 set -eu
 [ "$#" -ge 1 ] && [ $(( $# % 2 )) = 1 ] || {
-    echo 'usage: sh portability/check.sh TOOL [linux|win|mac|static KIT] ...' >&2
+    echo 'usage: sh portability/check.sh TOOL [linux|arm64-gnu|win|mac|static KIT] ...' >&2
     exit 2
 }
 here=$(cd "$(dirname "$0")" && pwd -P)

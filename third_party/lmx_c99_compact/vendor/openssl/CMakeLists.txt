@@ -43,6 +43,13 @@ configure_file(buildinf.h.in "${headers}/buildinf.h" @ONLY)
 
 add_library(lmx_crypto STATIC ${ossl_crypto})
 add_library(lmx_ssl STATIC ${ossl_ssl})
+if(LINUX AND LMX_C99_PREINCLUDE)
+    # rand_unix.c sets _GNU_SOURCE before the first header. Keep that order
+    # when using the caller's C99 declarations on glibc 2.38 and later.
+    set_source_files_properties(providers/implementations/rands/seeding/rand_unix.c
+        PROPERTIES COMPILE_DEFINITIONS "_GNU_SOURCE"
+        COMPILE_OPTIONS "-include;${LMX_C99_PREINCLUDE}")
+endif()
 foreach(lib crypto ssl)
     set_target_properties(lmx_${lib} PROPERTIES OUTPUT_NAME ${lib}
         C_STANDARD 99 C_STANDARD_REQUIRED YES C_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)

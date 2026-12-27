@@ -1,5 +1,5 @@
 #!/bin/sh
-# Sourced by build.sh for native Win64 TinyCC and x86_64-win32-tcc.
+# Sourced by build.sh for native Win64 and Linux-to-Win64 builds.
 # Build a real archive rather than passing 300 absolute paths to CreateProcess.
 cfg="$here/win"
 objects="$dir/win"
@@ -22,7 +22,15 @@ for src in $(awk '/^LIB_.*CFILES =/ { inlist=1; next } inlist && /\.c( |$)/ {pri
     win_compile "curl/lib/$src" -Icurl/include -Icurl/lib -include "$cfg/platform.h" \
         -DCURL_STATICLIB -DBUILDING_LIBCURL -DHAVE_CONFIG_H
 done
-family=msvcrt
-win_compile "$cfg/compat.c"
-(cd "$objects" && "$cc" -ar rcs "$dir/https.a" ./*.o)
-printf '%s\n' "$dir/https.a" "$cfg/bcrypt.def" "$cfg/kernel32.def" -lws2_32 > "$dir/libs"
+# MinGW-w64 supplies the Win32 declarations, intrinsics and import archives.
+# Older TinyCC developer builds use the local shims and built-in archiver.
+if "$cc" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __MINGW64__ '; then
+    archiver=${WINDOWS_AR:-$("$cc" -print-prog-name=ar)}
+    (cd "$objects" && "$archiver" rcs "$dir/https.a" ./*.o)
+    printf '%s\n' "$dir/https.a" -lbcrypt -lkernel32 -lws2_32 > "$dir/libs"
+else
+    family=msvcrt
+    win_compile "$cfg/compat.c"
+    (cd "$objects" && "$cc" -ar rcs "$dir/https.a" ./*.o)
+    printf '%s\n' "$dir/https.a" "$cfg/bcrypt.def" "$cfg/kernel32.def" -lws2_32 > "$dir/libs"
+fi

@@ -37,61 +37,75 @@ CC=cc sh docs/com.mtk.map/http/network/kit/build.sh nographics noaudio "$TOOL" "
 существующий каталог в доступной для записи папке. Сборка ничего не публикует.
 
 ```sh
-HOSTCC=cc LMX_VERSION=226-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
+HOSTCC=gcc LMX_VERSION=226-r2 sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/out"
 ```
 
-* На Linux x86-64 нужны системный компилятор Си, TinyCC для Windows
-  (`x86_64-win32-tcc`) и Binutils
-  (`readelf`, `objdump`). Получатся архивы для Linux x86-64 и Windows x64.
-  Имена компиляторов можно задать в `HOSTCC` и `WINDOWS_CC`. Если
-  [проба компоновки](portability/atomics.c) показывает, что компилятору
+Выпуски Commander, плеера и встраиваемой библиотеки собираются GCC.
+[Проверка компилятора](release-gcc.sh) выполняется до сборки. Она действует также
+для обёрток и кросс-компиляторов. Для рабочей сборки [build.sh](build.sh)
+можно выбирать другие компиляторы.
+
+По умолчанию получается один архив для машины сборки с SQLite и клиентами
+MySQL, PostgreSQL и MongoDB. Включён режим `LMX_DB_CLIENTS=1`.
+Для клиентов нужен CMake от 3.26. Их собирает тот же GCC, либо указанный
+отдельно в `LMX_DB_CC`. Для урезанного комплекта только с SQLite явно
+укажите `LMX_DB_CLIENTS=0`. Сборщик останавливается при отсутствии поддержки
+выбранной конфигурации. Перехода к урезанной сборке при ошибке нет.
+
+* В Linux нужна программа `readelf` из Binutils. Цель по умолчанию
+  для x86-64 — `linux`, для ARM64 с glibc — `arm64-gnu`.
+  Если [проба компоновки](portability/atomics.c) показывает, что компилятору
   нужна libatomic, путь к ней можно задать в `ATOMIC`.
-* На Mac нужны инструменты командной строки Xcode с Clang.
-  Получится архив для процессора этого Mac. Для всех программ в комплекте
-  сборщик устанавливает `MACOSX_DEPLOYMENT_TARGET=11.0`. [Загрузчик](../../../../../lmx-dev/libraries/install/https/build.sh)
-  сам подключает системные CoreFoundation и SystemConfiguration к libcurl.
+* Для кросс-сборки Windows с Linux x86-64 предусмотрен `RELEASE_TARGET=win`.
+  Компилятор `WINDOWS_CC` по умолчанию — `x86_64-w64-mingw32-gcc`.
+  Для проверки импорта нужен `objdump`. Клиент MySQL (Trilogy) требует
+  POSIX-сокеты. До переноса этого клиента полный выпуск для Windows закрыт.
+* На Mac нужны GCC и средства разработки Xcode. Укажите настоящий GCC
+  через `HOSTCC`, например `HOSTCC=gcc-15`, если командой `gcc` вызывается
+  Apple Clang. Цель по умолчанию — `mac`. Для всего комплекта сборщик
+  устанавливает `MACOSX_DEPLOYMENT_TARGET=11.0`. [Загрузчик](../../../../../lmx-dev/libraries/install/https/build.sh)
+  подключает системные CoreFoundation и SystemConfiguration к libcurl.
 * На машине сборки нужны также Info-ZIP (`zip`, `unzip`) и
   `sha256sum` или CMake. Как и для рабочей сборки, используйте путь
-  к исходникам без пробелов. В распакованном комплекте программ для
-  сборки нет. Для проверки одной цели задайте `RELEASE_TARGET=linux`,
-  `RELEASE_TARGET=win` или, на Mac, `RELEASE_TARGET=mac`.
+  к исходникам без пробелов. В распакованном комплекте компилятора нет.
 
 Для компьютера без glibc соберите отдельный статический архив. На машине
 сборки дополнительно нужен `musl-gcc`, его путь можно задать в `MUSL_CC`.
 Распакованным программам не требуются ни этот компилятор, ни установленная musl.
 
 ```sh
-HOSTCC=cc LMX_DB_CLIENTS=0 LMX_VERSION=226-test RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
+HOSTCC=gcc LMX_DB_CLIENTS=0 LMX_VERSION=226-r2 RELEASE_TARGET=static sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/musl-out"
 ```
 
 ### Linux ARM64
 
-На Linux x86-64 задайте в `ARM64_CC` путь к компилятору для little-endian AArch64
-с musl. На самой ARM64 по умолчанию выбирается `musl-gcc`. `HOSTCC` собирает
-локальную проверку, `ARM64_CC` — программы для целевой системы. Если компилятор
-требует нескольких слов, укажите путь к обёртке, передающей все аргументы.
+На ARM64 с glibc выполните обычную команду выпуска. Сборщик проверит
+little-endian AArch64 и соберёт `LMX-Commander-226-r2-linux-arm64-gnu.zip`.
+В каталоге загрузчика у этого архива единственная платформа `linux-arm64-gnu`.
+Как и на x86-64, требуемая версия glibc ограничена 2.35. При проверке
+импортов учитывается начальная версия символов glibc 2.17 для AArch64.
+
+Для отдельного статического комплекта с musl задайте `RELEASE_TARGET=arm64`.
+На Linux x86-64 укажите в `ARM64_CC` кросс-компилятор GCC для little-endian
+AArch64 с musl. На самой ARM64 эта цель использует `musl-gcc`.
+`HOSTCC` собирает локальную проверку, `ARM64_CC` — программы для целевой системы.
+Если компилятор требует нескольких слов, укажите путь к обёртке,
+передающей все аргументы.
 
 ```sh
 K=docs/com.mtk.map/http/network/kit
-HOSTCC=cc ARM64_CC=aarch64-linux-musl-gcc RELEASE_TARGET=arm64 LMX_VERSION=226 \
-    sh "$K/release.sh" "$TOOL" "$PWD/arm-out"
-```
-
-Подходит, например, обёртка над `zig cc` с такой командой в файле.
-
-```sh
-#!/bin/sh
-exec zig cc -target aarch64-linux-musl -O1 -g0 "$@"
+HOSTCC=gcc ARM64_CC=aarch64-linux-musl-gcc RELEASE_TARGET=arm64 LMX_VERSION=226-r2 \
+    LMX_DB_CLIENTS=0 sh "$K/release.sh" "$TOOL" "$PWD/arm-out"
 ```
 
 Для статических архивов ARM64 и x86-64 сборщик копирует в `licenses/musl.txt`
 [уведомления musl](portability/musl-COPYRIGHT.txt) из [исходников в Zig 0.14.1](https://github.com/ziglang/zig/blob/0.14.1/lib/libc/musl/COPYRIGHT).
 Если в вашем SDK файл отличается, укажите его путь в `MUSL_COPYRIGHT`.
 
-В ZIP `LMX-Commander-226-linux-arm64.zip` входят шесть статических программ
+В ZIP `LMX-Commander-226-r2-linux-arm64.zip` входят шесть статических программ
 и SQLite. Клиенты серверных БД в эту сборку не входят. До сборки проверяется
 [целевая архитектура](portability/arm64.c), после неё — заголовки всех шести ELF
-и отсутствие внешних импортов. Для списка модулей это `linux-arm64-musl`.
+и отсутствие внешних импортов. Статический архив подходит и для `linux-arm64-musl`, и для `linux-arm64-gnu`.
 Распакуйте ZIP на ARM64 и выполните `./mix check`. Для проверки на другой
 архитектуре Linux служит [самопроверка через QEMU](selfcheck/arm64.sh).
 
@@ -108,7 +122,7 @@ LMX через QEMU. Для дочерних программ он подста�
 
 ### Оконный выпуск
 
-Для окна задайте `LMX_KIT_WINDOW=1` и одну цель из `linux`, `mac`, `win`.
+Для окна задайте `LMX_KIT_WINDOW=1` и одну цель из `linux`, `arm64-gnu`, `mac`, `win`.
 На Linux и Mac сборщик [готовит библиотеки окна](window.sh) или берёт
 готовый комплект из `SDL_RUNTIME`. Для кросс-сборки Windows укажите в
 `SDL_RUNTIME` папку с `SDL3.dll`, `ncfont.dll`, `nc_image.dll` для x64.
@@ -116,11 +130,11 @@ LMX через QEMU. Для дочерних программ он подста�
 
 ```sh
 K=docs/com.mtk.map/http/network/kit
-HOSTCC=cc LMX_KIT_WINDOW=1 RELEASE_TARGET=linux LMX_VERSION=226 LMX_DB_CLIENTS=0 \
+HOSTCC=gcc LMX_KIT_WINDOW=1 RELEASE_TARGET=linux LMX_VERSION=226-r2 \
     sh "$K/release.sh" "$TOOL" "$PWD/window-out"
 ```
 
-Имя архива — `LMX-Commander-Window-226-linux-x86_64.zip`. Внутри есть и
+Имя архива — `LMX-Commander-Window-226-r2-linux-x86_64.zip`. Внутри есть и
 терминальная версия. `./mix` и `./mix window` открывают локальное окно,
 `./mix terminal` — терминал. Для работы вдвоём служат `./mix host-window IP`
 и `./mix window IP`. Проверка `./mix check` сверяет SHA-256 программы окна,
@@ -131,12 +145,16 @@ Commander без открытия окна. Проверку вывода на �
 
 Ключ `noaudio` убирает воспроизведение звука. Ключ `nographics` имеет
 приоритет над `LMX_KIT_WINDOW` и исключает всю папку `window` вместе с её
-библиотеками, в этом случае имя архива снова начинается с `LMX-Commander-226-`.
+библиотеками, в этом случае имя архива снова начинается с `LMX-Commander-226-r2-`.
 
 ### Что проверяет сборщик
 
 Перед упаковкой [проверка на LMX](portability/README.md) собирает C пакетов
-в режиме C99 и проверяет импорты всех шести программ терминального комплекта. В терминальном архиве
+в режиме C99 и проверяет импорты всех шести программ терминального комплекта.
+Для полной сборки [проверка клиентов](check-db.sh) требует уведомления о лицензиях
+и запускает `terminal/lmx_commander --db-clients` в пустом профиле без доступа
+к программам из PATH. Встроенная проверка выводит версии MySQL, PostgreSQL и MongoDB
+и выполняет локальные пробы без подключения к серверу. В терминальном архиве
 нет SDL3, проигрывателя и библиотек шрифтов. При `TERM=dumb` в Unix
 Commander выводит панели построчно, без цвета и перемещения курсора.
 
@@ -173,7 +191,7 @@ sh docs/com.mtk.map/http/network/kit/glibc.sh "$KIT/mix" "$KIT/terminal/lmx_comm
 
 ```sh
 (cd out && sha256sum -c SHA256SUMS)    # на Mac — shasum -a 256 -c SHA256SUMS
-HOSTCC=cc LMX_VERSION=226-test sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/again"
+HOSTCC=gcc LMX_VERSION=226-r2 sh docs/com.mtk.map/http/network/kit/release.sh "$TOOL" "$PWD/again"
 cmp out/SHA256SUMS again/SHA256SUMS
 for archive in out/*.zip; do cmp "$archive" "again/${archive##*/}" || exit 1; done
 ```

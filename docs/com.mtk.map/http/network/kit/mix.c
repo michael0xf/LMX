@@ -298,19 +298,52 @@ static void journal(const char *home,int init) {
     set("LMX_TREE_JOURNAL_KEYS",keys);
     set("LMX_TREE_JOURNAL_DATA",data);
 }
+static void location(char *app) {
+    char here[CAP],tmp[CAP];
+    binary(tmp);
+    resolve(tmp,here,0);
+    char *end=strrchr(here,SEP[0]);
+    if (!end || end==here) stop("Cannot locate kit.");
+    *end=0;
+    resolve(here,app,1);
+}
+
+#ifdef LMX_DISTRIBUTION
+#include "check_files.h"
+#endif
 static int usage(void) {
     fputs("LMX Commander\n"
+#ifdef LMX_DISTRIBUTION
+          "    mix                            mix check\n"
+          "    mix --version                  See README.en.md or README.ru.md.\n"
+#endif
           "    mix init                      mix documents IP [PORT]\n"
-          "    mix host-panel IP [PORT]       mix host-window IP [PORT]\n"
+          "    mix host-panel IP [PORT]       mix panel IP [PORT]\n"
+#ifndef LMX_DISTRIBUTION
+          "    mix host-window IP [PORT]      mix window IP [PORT]\n"
+#endif
           "    mix offer-agent IP [PAIR_PORT] mix join-agent IP [PAIR_PORT]\n"
           "    mix offer-agent2 IP [PAIR_PORT] mix join-agent2 IP [PAIR_PORT]\n"
           "    mix offer IP [PAIR_PORT]       mix join IP [PAIR_PORT]\n"
           "    mix node IP DIRECTORY [PORT]  (default policy denies all)\n"
-          "    mix panel IP [PORT]           mix window IP [PORT]\n"
-          "Defaults: 4480 for pairing, 4481 for Mix. See START.md.\n",stderr);
+          "Defaults: 4480 for pairing, 4481 for Mix.\n",stderr);
     return 2;
 }
 static int run(int argc,char **argv) {
+#ifdef LMX_DISTRIBUTION
+    if (argc==1 || (argc==2 && !strcmp(argv[1],"check"))) {
+        char app[CAP];
+        location(app);
+        return run_local(app,argc==2);
+    }
+    if (argc==2 && !strcmp(argv[1],"--version")) {
+        puts("LMX Commander " KIT_VERSION);
+        return 0;
+    }
+    if (argc==2 && !strcmp(argv[1],"--help")) { usage(); return 0; }
+    if (argc>1 && (!strcmp(argv[1],"window") || !strcmp(argv[1],"host-window")))
+        stop("Terminal edition. Use panel or host-panel.");
+#endif
     if (argc<2 || argc>5) return usage();
     const char *action=argv[1];
     int init=!strcmp(action,"init"), docs=!strcmp(action,"documents");
@@ -327,13 +360,8 @@ static int run(int argc,char **argv) {
     char *port=argc==4+node?argv[3+node]:(invite?"4480":"4481");
     if (!*port || strlen(port)>5 || strspn(port,"0123456789")!=strlen(port) ||
         atoi(port)>65535 || (!offer && !node && !docs && !atoi(port))) return usage();
-    char here[CAP],app[CAP],home[CAP],keys[CAP],tmp[CAP],exe[CAP],client[CAP];
-    binary(tmp);
-    resolve(tmp,here,0);
-    char *end=strrchr(here,SEP[0]);
-    if (!end || end==here) stop("Cannot locate kit.");
-    *end=0;
-    resolve(here,app,1);
+    char app[CAP],home[CAP],keys[CAP],tmp[CAP],exe[CAP],client[CAP];
+    location(app);
     profile(home);
     join(keys,home,init || docs || host || node || offer?"owner":second?"agent2":agent?"agent":"guest");
     if (invite) {

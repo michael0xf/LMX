@@ -1,0 +1,103 @@
+include: "<probe_port.h>"
+include: "<cJSON.h>"
+
+# The launcher's integrity check runs before this program. The probe uses
+# only its own profiles, a private working directory and loopback port zero.
+KitProbe:
+    import: @layout
+    State:
+        guest :[33]char
+    ---
+    guard:
+        good :int
+        what :@char
+        verify:
+            if: good = 0
+                c.fprintf(c.stderr "Mix check failed: %s.\n" what)
+                if: c.sc_finish() = 0
+                    c.fputs("Cannot clear the temporary check directory.\n" c.stderr)
+                c.exit(2)
+    terminal:
+        show:
+            original :@char "Left/first.txt"
+            content :@char "Two panels\n"
+            guard\verify((check.file\write(original content c.strlen(content)) && check.file\write("Right/second.txt" "" 0U)) "creating two temporary files")
+            guard\verify(c.sc_start(3 1 "terminal/lmx_commander" "Panel" 0 0 0 0) "starting Commander in a private terminal")
+            guard\verify((c.sc_expect(3 "first.txt" 0) != 0 && c.sc_expect(3 "second.txt" 0) != 0) "drawing the left and right panels")
+            guard\verify((c.sc_send(3 "\033[B\033[15~") && c.sc_expect(3 "Y Confirm" 0) != 0) "opening the F5 copy dialog")
+            guard\verify((c.sc_send(3 "y") && c.sc_expect(3 "Done" 0) != 0) "confirming the copy")
+            guard\verify((check.file\same(original content c.strlen(content)) && check.file\same("Right/first.txt" content c.strlen(content))) "matching both files byte for byte")
+            guard\verify(c.sc_stop(3 1) "closing Commander")
+    pair:
+        run:
+            guard\verify(c.sc_start(1 1 "mix" "Local" "offer" "127.0.0.1" "0" 0) "starting the first local profile")
+            address :@char c.sc_expect(1 "Listening " 1)
+            port :[6]char
+            guard\verify((address != 0 && c.sscanf(address "Listening 127.0.0.1 %5[0123456789]" @port[0]) = 1 && c.atoi(@port[0]) > 0) "listening on the loopback interface")
+            guard\verify(c.sc_start(2 1 "mix" "Guest" "join" "127.0.0.1" @port[0] 0) "starting the second local profile")
+            text :@char c.sc_expect(1 "Pair code " 1)
+            code :[16]char
+            guard\verify((text != 0 && c.sscanf(text "Pair code %12[0123456789abcdef]" @code[0]) = 1 && c.strlen(@code[0]) = 12U && c.sc_expect(2 "Enter the code" 0) != 0) "reading the local pairing prompt")
+            c.strcat(@code[0] "\r")
+            guard\verify((c.sc_send(2 @code[0]) && c.sc_expect(2 "Code matches" 0) != 0) "matching the two local profiles")
+            guard\verify((c.sc_send(2 "YES\r") && c.sc_expect(1 "Type YES" 0) != 0 && c.sc_send(1 "YES\r")) "confirming both test profiles")
+            guard\verify((c.sc_expect(1 "Both machines pinned" 0) != 0 && c.sc_expect(2 "Both machines pinned" 0) != 0 && c.sc_stop(1 0) && c.sc_stop(2 0)) "saving paired profiles")
+    document:
+        guest :int
+        start:
+            guard\verify(c.sc_start(4 0 "mix" "Local" "documents" "127.0.0.1" "0" 0) "starting the document owner")
+            line :@char c.sc_expect(4 "" 1)
+            port :[6]char
+            guard\verify((line != 0 && c.sscanf(line "%5[0123456789]" @port[0]) = 1 && c.atoi(@port[0]) > 0) "reading the local document port")
+            if: guest
+                guard\verify(c.sc_start(5 0 "client/lmx" "Guest" 0 0 @port[0] "guest") "opening with the paired profile")
+            else:
+                guard\verify(c.sc_start(5 0 "client/lmx" "Local" 0 0 @port[0] "owner") "opening with the local profile")
+    sample:
+        n :int
+        check:
+            row :@c.cJSON c.cJSON_Parse(ProbeData.example\get(n))
+            guard\verify(c.cJSON_GetArraySize(row) = 2 "reading the built-in document cases")
+            request :@char c.cJSON_PrintUnformatted(row\child)
+            guard\verify((request != 0 && c.sc_send(5 request) && c.sc_send(5 "\n")) "sending the document request")
+            c.cJSON_free(request)
+            line :@char c.sc_expect(5 "" 1)
+            guard\verify(line != 0 "receiving the document reply")
+            response :@c.cJSON c.cJSON_ParseWithOpts(line 0 1)
+            if: n = 7
+                people :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(response "people")
+                contact :@c.cJSON c.cJSON_GetArrayItem(people 1)
+                label :@char c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(contact "name"))
+                guard\verify((label != 0 && c.strlen(label) = 32U) "reading the paired identity")
+                c.strcpy(@(State\guest[0]) label)
+                c.cJSON_ReplaceItemInObjectCaseSensitive(contact "name" c.cJSON_CreateString("guest"))
+            if: n = 3
+                c.cJSON_ReplaceItemInObjectCaseSensitive(row\child\next "subject" c.cJSON_CreateString(@(State\guest[0])))
+            guard\verify(check.answer\same("Mix document" n row\child\next response) "verifying the document and permissions")
+            c.cJSON_Delete(response)
+            c.cJSON_Delete(row)
+    start:
+        return: int
+        run:
+            guard\verify(c.sc_prepare() "creating a private check directory")
+            terminal\show()
+            guard\verify((c.sc_start(4 0 "mix" "Local" "init" 0 0 0) && c.sc_stop(4 0)) "creating a local journal")
+            pair\run()
+            document\start(0)
+            sample\check(1)
+            sample\check(7)
+            sample\check(2)
+            guard\verify((c.sc_stop(5 1) && c.sc_stop(4 1)) "closing the first session")
+            document\start(1)
+            sample\check(3)
+            sample\check(4)
+            sample\check(5)
+            guard\verify((c.sc_stop(5 1) && c.sc_stop(4 1)) "closing the second session")
+            document\start(0)
+            sample\check(6)
+            if: c.sc_finish() = 0
+                c.fputs("Mix check failed: cannot clear the temporary check directory.\n" c.stderr)
+                return: 2
+            c.puts("OK: both panels, F5 copy, two local profiles, shared document, restart and edit.")
+            c.puts("Not tested: another machine, graphical display or sound.")
+            return: 0

@@ -1,0 +1,44 @@
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+# A command captures stdout. The fixed shell adapter merges stderr for
+# diagnostics only, and passes the executable as a separate argument.
+KitFailures:
+    output:
+        name :@char
+        return: int
+        mentions:
+            args :@c.cJSON c.cJSON_CreateArray()
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString("/bin/sh"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString("-c"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString("PATH=; export PATH; exec \"$1\" check 2>&1"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString("check"))
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(c.getenv("CHECK_MIX")))
+            text :@char check.command\run(args 0 10000U 2)
+            c.cJSON_Delete(args)
+            if: text = 0
+                return: 0
+            ok :int c.strstr(text name) != 0
+            if: ok = 0
+                c.fprintf(c.stderr "Expected %s in: %.500s\n" name text)
+            c.free(text)
+            return: ok
+    start:
+        return: int
+        run:
+            client :@char "../Kit with spaces/client/lmx"
+            graph :@char "../Kit with spaces/terminal/lmx_commander.lmx"
+            if: c.rename(client "../removed") != 0 || output\mentions("client/lmx") = 0 || c.rename("../removed" client) != 0
+                return: 1
+            file :@c.FILE c.fopen(graph "r+b")
+            if: file = 0
+                return: 1
+            byteValue :int c.fgetc(file)
+            if: byteValue = c.EOF || c.fseek(file 0 c.SEEK_SET) != 0 || c.fputc((byteValue ^ 1) file) = c.EOF || c.fclose(file) != 0
+                return: 1
+            if: output\mentions("terminal/lmx_commander.lmx") = 0
+                return: 1
+            c.puts("PASS missing client and changed Commander graph diagnosed before start")
+            return: 0

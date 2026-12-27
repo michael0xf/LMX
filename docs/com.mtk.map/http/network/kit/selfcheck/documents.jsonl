@@ -1,0 +1,7 @@
+[{"op":"create","profile":"text","text":"book","title":"Check","id":"new"},{"ok":true,"revision":0,"profile":"text","pageBytes":32768,"cells":["book"],"path":"0"}]
+[{"op":"invite","path":"0","role":"edit","code":"01ab01ab01ab01ab01ab01ab","id":"invite"},{"ok":true,"revision":0,"owner":"owner","path":"0"}]
+[{"op":"redeem","path":"0","code":"01ab01ab01ab01ab01ab01ab","id":"redeem"},{"ok":true,"revision":0,"subject":"guest","mask":3,"owner":"owner","path":"0"}]
+[{"op":"open","path":"0","id":"guest"},{"ok":true,"revision":0,"profile":"text","pageBytes":32768,"cells":["book"],"title":"Check","cursor":"c1","position":0,"offset":0,"bias":"right","owner":"owner","path":"0"}]
+[{"op":"edit","cursor":"c1","baseRevision":0,"beginByte":4,"endByte":4,"text":"s","id":"edit"},{"ok":true,"revision":1,"profile":"text","pageBytes":32768,"cells":["books"],"title":"Check","cursor":"c1","position":0,"offset":0,"bias":"right","owner":"owner"}]
+[{"op":"fragment","path":"0","beginByte":0,"endByte":5,"id":"read"},{"ok":true,"revision":1,"bytes":5,"text":"books","beginByte":0,"endByte":5,"owner":"owner","path":"0"}]
+[{"op":"members","path":"0","id":"members"},{"ok":true,"revision":0,"mask":15,"people":[{"name":"owner","mask":15,"online":false},{"name":"guest","mask":0,"online":false,"contact":"guest"}],"owner":"owner","path":"0"}]

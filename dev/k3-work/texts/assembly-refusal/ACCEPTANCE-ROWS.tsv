@@ -1,0 +1,5 @@
+assembly_refusal_address	../programs/assembly_refusal_address.lm2	As1\run	7	a method that only a field names takes the address of one that reads the graph
+assembly_refusal_given	../programs/assembly_refusal_given.lm2	As6\run	7	it gives that address to another method
+assembly_refusal_default	../programs/assembly_refusal_default.lm2	At1\run	7	an input of it has the call of such a method for its written value
+assembly_refusal_owner	../programs/assembly_refusal_owner.lm2	At6\run	7	it stands in a group whose owner has a place, and takes the address of its neighbour
+assembly_refusal_post	../programs/assembly_refusal_post.lm2	At10\run	7	it posts a call of such a method

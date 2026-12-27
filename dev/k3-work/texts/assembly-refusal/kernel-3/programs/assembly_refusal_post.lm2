@@ -1,0 +1,25 @@
+# it posts a call of such a method
+AsData:
+    v :int 5
+AsRead:
+    return: int
+    reads:
+        return: AsData\v
+AsK:
+    return: int
+    takes:
+        post:
+            ask:
+                AsRead\reads()
+            answer:
+                AsK\put
+        return: 1
+    put:
+        return: 0
+AsF:
+    g :@ @(AsK\takes)
+At10:
+    return: int
+    run:
+        return: 7
+end: At10

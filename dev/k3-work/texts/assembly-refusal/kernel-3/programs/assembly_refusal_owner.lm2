@@ -1,0 +1,24 @@
+# it stands in a group whose owner has a place, and takes the address of its neighbour
+AsData:
+    v :int 5
+AsRead:
+    return: int
+    reads:
+        return: AsData\v
+AsOwn:
+    place :int 3
+    AsIn:
+        return: int
+        takes:
+            place := AsRead\reads()
+            p :@ @(AsIn\other)
+            return: p != 0
+        other:
+            return: place + AsRead\reads()
+AsF:
+    g :@ @(AsOwn\AsIn\takes)
+At6:
+    return: int
+    run:
+        return: 7
+end: At6

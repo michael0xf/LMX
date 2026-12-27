@@ -1,0 +1,12 @@
+part 2 over clean a705e6c4e + apply_occ2.py + apply_part2.py (the tree of clean + apply_occ3 + apply_occ4 + apply_occ5)
+kernel=/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/a705p2
+generation1=/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/base223/seedout/1/lmx
+product 1, by generation 1: translate exit 0
+product 1: built by /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/block-l2/cc_o1.sh exit 0
+product 2, by product 1: translate exit 0
+product 2: built by /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/block-l2/cc_o1.sh exit 0
+product 3, by product 2: translate exit 0
+product 1 differs from product 2: the change alters what the translator writes
+=== GENERATIONS EQUAL
+the tool for the cases: /Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/a705p2-gen/b/3/lmx (product 2)
+product build/mac-haiku/a705p2-gen/b/3/lmx sha256 1c0909e2aa84966aae7c965dfa1067346eacdbc8462e8b5f965482ff91ea346b

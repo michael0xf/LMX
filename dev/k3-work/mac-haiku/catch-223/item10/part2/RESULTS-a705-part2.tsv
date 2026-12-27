@@ -1,0 +1,5 @@
+case	test file	entry	expected exit	tool	program exit	name or words	verdict
+p12a_tr	p12a_tr.lm2	Probe\run	11	11	none	name value	PASS
+p12a_in	p12a_in.lm2	C12AIn\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS
+p12b_tr	p12b_tr.lm2	Probe\run	11	11	none	name value	PASS
+p12b_in	p12b_in.lm2	C12BIn\check	0	0	0	no value: the run did not return | the binding is const: nothing writes it by name (LMX_semantics :1648)	PASS

@@ -1,0 +1,27 @@
+# the method of the owner itself writes the place, a stranger calls back, and the method reads what was written. Due 57
+ReadBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    return: int
+    once:
+        base := 50
+        seen :int ReadAside\pass\on(7)
+        if: seen != 57
+            return: seen
+        return: base
+ReadAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: ReadBox\inner\raise(x)
+RecordOwnReads:
+    return: int
+    run:
+        return: ReadBox\once()
+end: RecordOwnReads

@@ -1,0 +1,10 @@
+record_twice	../programs/record_twice.lm2	RecordTwice\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
+record_stored	../programs/record_stored.lm2	RecordStored\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
+record_array	../programs/record_array.lm2	RecordArray\run	55	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
+record_pointer	../programs/record_pointer.lm2	RecordPointer\run	34	the owner is active and does not read the place, a helper calls its method twice: 45, then 50
+record_shared	../programs/record_shared.lm2	RecordShared\run	50	a call inside the activation of an owner shares its places (LMX_semantics 17.2): the same method again adds to the same base. Due 50
+record_inputs	../programs/record_inputs.lm2	RecordInputs\run	17	the inputs are new at every activation of the method: a method inside reads those of the innermost one, and after its return those of the outer one. Due 17
+record_own	../programs/record_own.lm2	RecordOwn\run	55	the method of the owner itself is active and does not read the place: 45, then 50. Due 55
+record_own_reads	../programs/record_own_reads.lm2	RecordOwnReads\run	57	the method of the owner itself writes the place, a stranger calls back, and the method reads what was written. Due 57
+record_turn	../programs/record_turn.lm2	RecordTurn\run	40	sys.endturn leaves an activation of the owner: the next turn finds no record and takes the place from the graph. Due 40
+record_thrown	../programs/record_thrown.lm2	RecordThrown\run	refused:15 a method called back from outside its owner that can fail	a throw leaves two activations below the catch: the record of the owner is gone with them, so the search after it takes the place from the graph. Due 40

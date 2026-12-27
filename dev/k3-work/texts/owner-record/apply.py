@@ -64,6 +64,11 @@ edit('thread.lm2',[(r"""        raised_to_int:
                     if: at\owner = owner && at\index = index
                         return: at\place
                     at := (cast: (@OwnerPlace) at\before)
+                return: linked()
+            # the place of an activation that begins: a method of the owner itself, whose places are its own, links them at its head, and the entry it was called by unlinks them
+            linked:
+                if: fields = 0
+                    return: made
                 record\before := (fields\owners)@
                 record\owner := owner
                 record\index := index
@@ -84,6 +89,14 @@ edit('thread.lm2',[(r"""        raised_to_int:
 """,r"""                (fields\catching)@ := 0
                 (fields\owners)@ := 0
                 return: (fields\body_status)@
+""")])
+edit('unit.lm2',[(r"""                # what is refused before the body stops it: the body's writing forgets the note of the form (every expression starts with none)
+                outcome :int arrayed
+""",r"""                # a method of an owner whose places a stranger may ask for links them first
+                if: arrayed = 0 && prologued = 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
+                    prologued := Walk\state_group_text_to_int_linked\own(state state\group body_text)
+                # what is refused before the body stops it: the body's writing forgets the note of the form (every expression starts with none)
+                outcome :int arrayed
 """)])
 edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
 """,r"""        state_owner_place_to_int_doubtful:
@@ -350,6 +363,8 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                 group :@KernelLmx Walk\method_group_to_ref_lmx\of(state callee)
                 if: group = 0
                     return: 0
+                if: holds(state group) != 0
+                    return: 1
                 above :@KernelLmx group\parent
                 while: above != 0 && above\parent != 0
                     if: Walk\state_owner_to_int_doubtful\inside(state above state\group) = 0
@@ -362,6 +377,69 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                                     return: 1
                             at := at + 1U
                     above := above\parent
+                return: 0
+            # 1 where the group `callee` has a place of its own that a method of it takes when a stranger calls back: its own method links the place
+            holds:
+                if: state\flat = 0 || callee = 0 || callee\parent = 0
+                    return: 0
+                own_cells :@@ (cast: (@@) callee\storage)
+                one :size_t 0U
+                while: one < length(callee)
+                    own_label :@KernelLmx Names\arena_slot\lookup(state\arena own_cells + one)
+                    if: own_label != 0 && Printer\arena_place\field(state\arena own_cells + one) = Printer\field\record && Walk\state_owner_to_int_doubtful\brought(state callee own_label) != 0
+                        return: 1
+                    one := one + 1U
+                return: 0
+        ---
+        state_group_text_to_int_linked:
+            state :@WalkState
+            group :@KernelLmx
+            text :@LowerText
+            return: int
+            # the head of a method of the group: a record of each place of it that a method called back takes. 0 written, 1 refused, 2 where memory is short
+            own:
+                if: Walk\state_callee_to_int_entered\holds(state group) = 0
+                    return: 0
+                found :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "current_to_ref_ThreadFields" "found")
+                linking :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Thread" "owner_index_made_record_to_ref" "linked")
+                if: found = 0 || linking = 0
+                    return: Walk\state_form_to_int\note(state "the record of an owner without the kernel's Thread" 0)
+                kept_callee :@KernelLmx state\callee
+                kept_at :size_t state\want_at
+                state\callee := found
+                if: LowerOut\text_word_to_int\add(text "    lm_owns :@ThreadFields ") != 0 || Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "()\n") != 0
+                    return: 2
+                index :size_t 0U
+                while: index < (cast: (size_t) -1)
+                    state\want_name := 0
+                    state\want_on := 1
+                    state\want_at := index
+                    total :size_t 0U
+                    Walk\state_container_cell_size_to_int\before(state group 0 @total)
+                    state\want_on := 0
+                    name :@KernelLmx state\want_name
+                    if: name = 0
+                        break
+                    held :int Walk\state_slot_to_int_array\held(state state\want_cell)
+                    if: Walk\state_owner_to_int_doubtful\brought(state group name) != 0
+                        if: LowerOut\text_word_to_int\add(text "    lm_q") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text " :c.OwnerPlace\n    ") != 0
+                            return: 2
+                        state\callee := linking
+                        if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "(lm_owns, (cast: (@) ") != 0
+                            return: 2
+                        noded :int Walk\state_owner_text_to_int\graph_node(state group text)
+                        if: noded != 0
+                            return: noded
+                        if: LowerOut\text_word_to_int\add(text "), ") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text "U, (cast: (@) ") != 0
+                            return: 2
+                        if: held = 0 && LowerOut\text_char_to_int\put(text '@') != 0
+                            return: 2
+                        if: LowerOut\text_name_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "), @lm_q") != 0 || LowerOut\text_number_to_int\write(text index) != 0 || LowerOut\text_word_to_int\add(text ")\n") != 0
+                            return: 2
+                    index := index + 1U
+                state\callee := kept_callee
+                state\want_at := kept_at
+                state\want_name := 0
                 return: 0
         ---
         state_entry_text_to_int:
@@ -376,8 +454,29 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
 """),
 (r"""                if: state\guarded_count = 0U
                     LowerOut\text_bytes_count_to_int\add(made call\bytes call\used)
-""",r"""                if: state\guarded_count = 0U && state\record_lines = 0
+""",r"""                if: state\record_lines = 0 && Walk\state_callee_to_int_entered\holds(state group) != 0
+                    state\record_lines := LowerOut\to_ref_text\new()
+                    if: state\record_lines = 0
+                        return: 2
+                if: state\guarded_count = 0U && state\record_lines = 0
                     LowerOut\text_bytes_count_to_int\add(made call\bytes call\used)
+"""),
+(r"""                                copied :int Walk\state_owner_slot_name_text_to_int\copied(state above its_cell its_name text)
+                                if: copied != 0
+                                    return: copied
+""",r"""                                array_from :size_t text\used
+                                copied :int Walk\state_owner_slot_name_text_to_int\copied(state above its_cell its_name text)
+                                if: copied != 0
+                                    return: copied
+                                if: state\record_making != 0 && Walk\state_owner_to_int_doubtful\brought(state above its_name) != 0
+                                    array_type :@LowerText LowerOut\to_ref_text\new()
+                                    if: array_type = 0 || LowerOut\text_word_to_int\add(array_type "KernelLmx") != 0
+                                        return: 2
+                                    state\heads_serial := state\heads_serial + 1U
+                                    array_line :int Walk\state_owner_index_serial_text_to_int\recorded(state above index state\heads_serial array_type array_from text)
+                                    LowerOut\text_to_int\release(array_type)
+                                    if: array_line != 0
+                                        return: array_line
 """),
 (r"""                    state\callee := 0
                     skip :size_t 4U

@@ -1,0 +1,26 @@
+ArrayBox:
+    seen :[2]int [40 1]
+    inner:
+        x :int
+        return: int
+        raise:
+            seen[0] := seen[0] + x
+            return: seen[0]
+    outer:
+        by :int
+        return: int
+        twice:
+            first :int ArrayAside\pass\on(by)
+            second :int ArrayAside\pass\on(by)
+            return: (second - first) * 10 + first - 40
+ArrayAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: ArrayBox\inner\raise(x)
+RecordArray:
+    return: int
+    run:
+        return: ArrayBox\outer\twice(5)
+end: RecordArray

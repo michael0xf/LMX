@@ -1,0 +1,30 @@
+# a throw leaves two activations below the catch: the record of the owner is gone with them, so the search after it takes the place from the graph. Due 40
+ThrownBox:
+    base :int 40
+    inner:
+        return: int
+        give:
+            return: base
+    outer:
+        by :int
+        return: int
+        step:
+            throws: Negative
+            base := base + by
+            seen :int ThrownAside\pass\on()
+            if: by = 1
+                throw: Negative()
+            return: ThrownBox\outer\step(1) + seen
+ThrownAside:
+    pass:
+        return: int
+        on:
+            return: ThrownBox\inner\give()
+RecordThrown:
+    return: int
+    run:
+        catch:
+            Negative:
+                return: ThrownAside\pass\on()
+        return: ThrownBox\outer\step(5)
+end: RecordThrown

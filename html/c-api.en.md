@@ -1,32 +1,17 @@
 # Embeddable library API
 
-You can use all the features of LMX in your application. For example, you can build a microservice or store data in LMX format.
+LMX stores settings, tables and documents with markup in a single format. C and Python applications use the same library. You can embed it in an editor, a data processing application or a microservice.
 
-Let’s look at how to describe data in LMX. To change a setting, find the field by name, assign it a new value and save the document. In a table, you can select rows by key and sum the values in a column. In a Mix document, you can set a bookmark and copy a passage along with its annotations.
-
-A program needs to remember how many letters it has printed. One variable should do it. The next day, somebody wants a separate count for each department. Now the variable needs a table. On Friday, Accounting asks for a copy of the table.
-
-You could ask Accounting to tell you in advance what they’ll want next Friday. Or you could put the counter in an LMX document from the start.
-
-The LMX API is the set of library functions you can use to work with a document from C or Python. The [C header file](c-api/lmx.h) lists them all. For our counter we’ll need just five.
-
-[Fields](#fields) · [Tables and CSV](#tables) · [Mix documents](#mix) · [Working with documents](#recipes) · [Calling a method](#methods) · [Networking and the loader](#loader) · [Optional functions](#optional) · [Library catalog](#catalog) · [Python](#python)
+[Fields](#fields) · [LMX tables](#tables) · [Mix documents](#mix) · [Document operations](#recipes) · [Networking and the loader](#loader) · [Optional functions](#optional) · [Calling a method](#methods) · [Library catalog](#catalog) · [Python](#python)
 
 <a id="fields"></a>
-## Getting started
+## Reading and updating fields
 
-### A counter with nothing to count yet
-
-For now, our LMX document is just one line long.
-
-```lmx
-count: 0
-```
-
-We’ll read it from memory, find the field by name, get the number, add one and write the document back to memory. The original string stays intact. Your application decides what to call the file and where to keep it.
+`lmx_read` parses a document in memory without executing code. `lmx_get` looks up a field by name, `lmx_put_long` writes an integer and `lmx_write` returns the document as UTF-8 bytes. This example increments the `count` field by one.
 
 ```c
-doc = lmx_read(c, "count: 0\n", 9);
+static const char input[] = "count: 0\n";
+doc = lmx_read(c, input, sizeof input - 1);
 if (!doc) goto error;
 field = lmx_get(doc, "count");
 if (!field || lmx_as_long(field, &count) != LMX_OK)
@@ -38,125 +23,155 @@ text = lmx_write(doc);
 if (!text) goto error;
 ```
 
-We get `count: 1`. The 9 in the first call is the number of bytes, including the newline. In the [complete C example](c-api/example.c), `sizeof` does the counting for us.
+The result is `count: 1`. The call to `lmx_open(LMX_ABI_1)` creates context `c`. The constant `LMX_ABI_1` selects the version of the application binary interface (ABI) shared by the application and the library. The [complete C example](c-api/example.c) covers context creation, error handling and cleanup. [lmx.h](c-api/lmx.h) declares all the functions.
 
-We can now answer another question, too. Was there a counter in the first place? If the field is missing, `lmx_get` returns a null pointer and `lmx_status(c)` returns `LMX_NOT_FOUND`. Zero, an empty string and an empty structure (`count:`) give three different results. In all three cases the field is there. [Telling a missing value from zero](operators/maybe.en.md) · [Looking up a name](reading/maps-hashes.en.md#reading-content).
+`lmx_view` returns the buffer address and length. The buffer remains valid until you release `text`. Call `lmx_release` once for each handle you obtain, then close the context with `lmx_close(c)`. [Data lifetime](reading/memory.en.md#reading-content) · [Portable C](reading/portable-c.en.md#reading-content).
 
-The library keeps the state of your application in a context, `c`. Create it with `lmx_open(LMX_ABI_1)`. The **ABI**, or application binary interface, specifies how the compiled program and library pass arguments to each other. The 1 selects the first version of that agreement.
+### Lookup by name and index
 
-`doc`, `field` and `text` are handles that let you work with values. Call `lmx_release` on each one when you’ve finished with it, then call `lmx_close(c)`. Given `text`, the function `lmx_view` returns an address and a byte count. Write out or copy those bytes before you release `text`. [How long data lives](reading/memory.en.md#reading-content) · [Porting a C program](reading/portable-c.en.md#reading-content).
+- `lmx_get` looks for a single field. If no field matches, `lmx_status(c)` returns `LMX_NOT_FOUND`. If several match, it returns `LMX_AMBIGUOUS`. Zero, an empty string and an empty structure such as `count:` are distinct values. A lookup succeeds for all three.
+- `lmx_nth(doc, "tag", 3, 1)` selects the second `tag` field. The name is 3 bytes long and the occurrence index is 1, counting from zero.
+- Use `lmx_count`, `lmx_key` and `lmx_at` to traverse all fields in their original order, including unnamed fields.
+- `lmx_put` creates or replaces a field, `lmx_append` adds an occurrence and `lmx_erase` removes a field by index. After an edit, look up the child fields you need again.
 
-### What if three fields have the same name?
-
-A letter can have three recipients. That hardly entitles the mail carrier to cross two of them off the list.
-
-- `lmx_get(letter, "to")` looks for a single field. If the name occurs more than once, it reports an ambiguity.
-- `lmx_nth(letter, "to", 2, 1)` finds the second recipient. The 2 is the length of the name and the 1 is the occurrence number. Counting starts at zero.
-- `lmx_count`, `lmx_key` and `lmx_at` let you visit all the fields in their original order. This works for unnamed fields, too.
-- `lmx_put` replaces a unique field or creates a new one, `lmx_append` adds another occurrence and `lmx_erase` removes a field by index. After a change, look up the field you need again.
-
-[Structures and graphs](operators/graph.en.md#base-field-paths) · [The order of elements in a list](reading/arrays-lists.en.md#reading-content).
+[Fields and paths](operators/graph.en.md#base-field-paths) · [Missing values](operators/maybe.en.md) · [Key lookup](reading/maps-hashes.en.md#reading-content).
 
 <a id="tables"></a>
-## Now let’s count by department
+## LMX tables
+
+In this observing log, `title` holds the heading and `table` holds the exposures. Each row records the target designation, telescope details and exposure time in seconds.
 
 ```lmx
-mail:
-    columns: id department sent
-    rows:
-        1 "Purchasing Department"  12
-        2 "Accounting"              7
-        3 "Reception, Floor 2"      4
+logbook:
+    title: "Observations"
+    table:
+        columns: target telescope (int "seconds")
+        rows:
+            "M31" (id("T1") aperture(80))  60
+            "M42" (id("T2") aperture(120)) 30
+            "M31" (id("T1") aperture(80))  90
 ```
 
-We already have an [LMX table](read.html?doc=semantics&lang=en#registries). There are three columns in `columns` and nine cells in `rows`, so we have three rows. The first column holds the row key. We’ll need 23 envelopes in all. To add a fourth department, append three more values.
+The `columns` field contains three column descriptors. Parentheses group the type and name in `(int "seconds")` into a single descriptor. In `rows`, the same syntax groups the telescope ID and aperture in millimeters into one cell. The nine cells form three rows of three. Extra spaces align the columns.
 
-Read this report into a fresh `doc` with `lmx_read`. A whole family of related operations can share one call. The four arguments to `lmx_do` are the context, the operation name, the input data and the parameters. You can pass the result straight to any function that accepts it.
+[Table syntax in the LMX grammar](read.html?doc=grammar&lang=en#one-notation-for-data-and-marks) · [Table profile](read.html?doc=semantics&lang=en#registries).
+
+### Reading a field inside a cell
+
+Assume you have read the log into `doc`. The second cell in the second row has index `1 × 3 + 1 = 4` in the `rows` sequence. Read its `aperture` field just as you read `count`.
 
 ```c
-static const char sum_sent[] = "column: \"sent\"\n";
-mail = lmx_get(doc, "mail");
-if (!mail) goto error;
-t = lmx_do(c, "table.open", mail, NULL);
+book = lmx_get(doc, "logbook");
+if (!book) goto error;
+sheet = lmx_get(book, "table");
+if (!sheet) goto error;
+rows = lmx_get(sheet, "rows");
+if (!rows) goto error;
+scope = lmx_at(rows, 4);
+if (!scope) goto error;
+aperture = lmx_get(scope, "aperture");
+if (!aperture || lmx_as_long(aperture, &mm) != LMX_OK)
+    goto error;
+```
+
+The value of `mm` is `120`. Call `lmx_write(doc)` to save the entire log, including its title and nested fields. Reading the saved document restores the cell structure.
+
+### Selecting rows and summing a column
+
+`lmx_do` takes a context, an operation name, an input value and options. `table.open` checks the table structure and maps column names to indices without copying rows. To calculate the total exposure time, pass the column name `seconds` in the options for `table.sum`.
+
+```c
+static const char column[] = "column: \"seconds\"\n";
+t = lmx_do(c, "table.open", sheet, NULL);
 if (!t) goto error;
-opt = lmx_read(c, sum_sent, sizeof sum_sent - 1);
+opt = lmx_read(c, column, sizeof column - 1);
 if (!opt) goto error;
 sum = lmx_do(c, "table.sum", t, opt);
 if (!sum || lmx_as_long(sum, &total) != LMX_OK)
     goto error;
 ```
 
-`table.open` checks the layout and remembers where the columns are. There’s no need to copy all nine cells. We wrote the options for `table.sum` in LMX too. The variable `total` now holds 23.
+The three frames have a total exposure time of **180 s**. The exposures for `M31` total **150 s**.
 
-- **Look up one cell.** Give `table.cell` row number 1 and column `sent` and you get 7. What if Accounting has moved to the end of the list? Ask `table.find` for key 2. It returns the indices of all matching rows.
-- **Find out who’s behind.** Suppose each department was meant to send at least five letters. With the condition `sent < 5`, `table.where` returns index 2. That’s the third row, with key 3. Reception has already written the fifth letter. It’s addressed to us.
-- **Prepare a report.** `table.column` gives you one column. `table.order` returns row indices in sorted order. Pass these and the column names you need to `table.select`. Make two reports, one alphabetical and one by letter count, and keep the original in order of arrival.
-- **Keep a directory.** An LMX cell can hold an entire structure or a link to one. In place of a department name, store its contact card, complete with address and phone number. For mailing labels, select the fields you need from each card.
+- `table.find` searches the first column. For the key `"M31"` it returns row indices `0` and `2`. Pass these indices to `table.select` and apply `table.sum` to the selection.
+- `table.cell` returns `30` for row `1` and column `seconds`. For the same column, `table.column` returns all three values in their original order.
+- With `column: "seconds"`, `op: "ge"` and `value: 60`, `table.where` selects frames with exposures of at least one minute.
+- Sorting by `seconds` in ascending order with `table.order` returns the indices `1, 0, 2`. The log retains its original order.
 
-[Tables and providers by example](read.html?doc=guide&lang=en#tables-and-registries) · [Accessing an element](operators/seq.en.md#base-array-access) · [Spreadsheets](reading/spreadsheets.en.md#reading-content).
-
-### How shall we send it?
-
-Accounting asked for a table. They didn’t mention wanting a copy of our program as well. Let’s write the original report as **CSV**, a text file of comma-separated values.
-
-```c
-csv = lmx_do(c, "csv.write", t, NULL);
-if (!csv) goto error;
-```
-
-```text
-id,department,sent
-1,Purchasing Department,12
-2,Accounting,7
-3,"Reception, Floor 2",4
-```
-
-Take a look at the third department. Reception wanted an extra comma. If we simply joined the values with commas, Reception would get a fourth column into the bargain. That’s why the field goes in double quotes. A double quote inside the field is written twice.
-
-Change the delimiter to a tab for a tab-separated file. Without a type specification, `csv.read` keeps the postal code `00120` as a string. With one, you can read `sent` as a number. For the contact cards above, first choose the fields that fit in a flat table. [Working with files](operators/fs.en.md).
+[Tables and queries by example](read.html?doc=guide&lang=en#tables-and-registries) · [Indexed access](operators/seq.en.md#base-array-access) · [Arrays and lists](reading/arrays-lists.en.md#reading-content).
 
 <a id="mix"></a>
-## A Mix document on your desk
+## Mix documents
 
-The secretary has two pencils. Red marks urgent mail, blue marks anything that needs checking. You can underline the same passage twice. Now try rubbing out the red line without disturbing the blue one.
+A Mix document stores data and markup together. Marks define ranges that can overlap. In this frame description, the first two fields are bold and the last two are blue.
 
 ```lmx
-{style: urgent}
-recipient: "Purchasing"
+{style: bold}
+target: "M31"
 {color: blue}
-subject: "What happened to the 23 envelopes?"
-{end: urgent}
-copies: 2
+filter: "L"
+{end: bold}
+seconds: 60
 {end: blue}
 ```
 
-The program printing the letter reads three fields. An editor also needs the [Mix tags](read.html?doc=grammar&lang=en#mix). Each pair of braces encloses a little LMX document. Both tags apply to the subject. Just before the copy count, we close the first one and leave the second in force. That’s the beauty of [overlapping ranges](read.html?doc=semantics&lang=en#mix).
+Both marks apply to `filter`. Only the color applies to `seconds`. A data processing application reads three fields. An editor can also retrieve the range boundaries and contents.
 
-- **Open and inspect.** `mix.open` reads a document with its markup. `mix.at` lists the tags at a given position. `mix.ranges` returns a table of ranges with their boundaries and contents. Filter and sort it with the same operations you used for the report.
-- **Put in a bookmark.** `mix.cursor` marks a gap between cells. Use `mix.splice` to insert another line before the subject. Choose a right bias to keep the bookmark with the subject when inserting exactly at the bookmark. The more often you edit, the more arithmetic the library saves you.
-- **Mark and copy.** `mix.mark` attaches a note between two cursors. You can annotate a single row of the report this way. `mix.slice` copies a selection together with the portions of tags that fall inside it. `mix.write` saves the document with its markup.
+- `mix.open` opens a document in memory. `mix.at` returns the marks at a given position, and `mix.ranges` returns a table of ranges.
+- `mix.cursor` places a bookmark between cells. When `mix.splice` inserts content at the bookmark, the cursor’s affinity determines whether the bookmark stays before or after the insertion.
+- `mix.mark` adds a mark between two cursors. `mix.slice` copies a fragment along with the portions of each range that fall inside it. `mix.write` saves the document with its markup.
 
-You can do all this in memory and save the result in a local file. A cell can itself contain a document. An address like `3.17.4` gives its [position among other cells](read.html?doc=semantics&lang=en#worldwide). A field path selects a value within that document. Even [LMX Commander](read.html?doc=commander&lang=en#document) can be opened as a document.
+These operations run locally. A cell can itself hold a document. Its [cell address](read.html?doc=semantics&lang=en#worldwide) identifies its position in the tree, and a field path selects a value within the document. [Example in LMX Commander](read.html?doc=commander&lang=en#document).
 
-[Fields and paths](operators/graph.en.md#base-field-paths) · [Text and character counts](reading/unicode-text.en.md#reading-content).
+[Mix marks](read.html?doc=grammar&lang=en#mix) · [Overlapping ranges](read.html?doc=semantics&lang=en#mix) · [Text and encodings](reading/unicode-text.en.md#reading-content).
 
 <a id="recipes"></a>
-## Little favors a big document can do for you
+## Document operations
 
-Your application has already parsed the document. It knows the field names, the links between values and the order of the fields. Let’s see how many little programs that saves us writing.
+- **Settings.** `path.get` selects a value by a sequence of names and indices. `data.overlay` applies user settings over shared defaults, and `data.origin` identifies the source of a value. [Configuration files](reading/configuration.en.md#reading-content).
+- **Validation.** `schema.check` returns paths to missing fields and values of the wrong type. `data.pick` retains the specified fields.
+- **Changes.** `data.diff` compares two revisions. `data.patch` checks the original values and applies the changes or reports the path to a conflict. `data.invert` builds the reverse patch.
+- **References.** `graph.walk` visits document nodes, and `graph.refs` finds all paths to a given node. [Copying and links](operators/graph.en.md#operator-copy).
+- **Text positions.** `text.lines` lists the offsets of line starts. `text.position` maps an offset to a line and column. [Text operations](operators/text.en.md).
+- **Tables.** `table.index` builds a key index. `table.join` joins the log to an object catalog, `table.group` groups frames by target and `table.transpose` swaps rows and columns.
+- **Reuse.** `plan.make` saves a sequence of operations and their options. `plan.run` applies the sequence to another document with the same field names.
 
-- **Settings.** `path.get` follows a list of names and indices. If a field is literally called `printer.2`, just pass that one name. `data.overlay` applies personal settings on top of the shared ones. `data.origin` tells you which document supplied a particular value. Now you can find out who told the printer to work Sundays. [How settings work](reading/configuration.en.md#reading-content).
-- **Checking a form.** `schema.check` checks the fields against a description and lists missing fields and type mismatches along with their paths. `data.pick` keeps only the permitted fields. That comes in handy when Human Resources and the person compiling the phone directory use the same source. [Working with data descriptions](operators/document-schema.en.md).
-- **Two versions.** `data.diff` finds the changes. `data.patch` checks the old values before applying them. If somebody has already corrected the same amount, you’ll get the path to the discrepancy. `data.invert` swaps the old and new values. To undo an edit this way, all you need to save is the set of changes.
-- **Who else uses this?** `graph.walk` visits the document’s nodes and `graph.refs` collects the paths that lead to the same node. If a customer’s address appears on ten invoices, you can find out how many copies of the address you’re actually storing. [Copies and links](operators/graph.en.md#operator-copy).
-- **An index for a book.** `text.lines` lists the offsets where lines begin. Given an offset, `text.position` finds the line and column. `mix.at` selects every annotation covering that spot. A single passage can be part of a quotation and an entry in the subject index at the same time. [Text operations](operators/text.en.md) · [Counting characters](reading/unicode-text.en.md#reading-content).
-- **A card index.** `table.index` matches each key to its row indices once. With that index, `table.join` can put department names next to their numbers. `table.group` collects the rows for each department and `table.transpose` swaps rows and columns. [Arrays and lists](reading/arrays-lists.en.md#reading-content).
-- **The same report every month.** `plan.make` saves a sequence of operations and their parameters. `plan.run` applies it to the next report. The plan remembers the column names, so even if someone rearranges the columns on the form, you’ll still be adding up letters.
+<a id="loader"></a>
+## Networking and the loader
+
+The distribution includes the LMX kernel, a loader with built-in [libcurl](operators/net.en.md) and tools to verify and unpack files.
+
+- `http.get` returns the status code, headers and response body. Check the status code before parsing the document. `http.download` writes the data to a file with a size limit. [HTTP](reading/http.en.md#reading-content).
+- `module.list` lists available versions for the selected platform. `module.plan` reports the source, installation directory, dependencies and download size. The local list is sufficient to prepare a plan.
+- `module.apply` executes an approved installation plan. The loader verifies the signature on the list and checks the file size and checksum. It can retrieve files from GitHub, a GitLab mirror or a local directory. [Checksums](reading/checksums.en.md#reading-content).
+- `module.find` locates an installed version, `module.attach` attaches the module and `module.detach` detaches it.
+
+The full build of LMX Commander bundles the LMX modules. Compilers and Python are separate installations. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
+
+<a id="optional"></a>
+## Optional functions
+
+The embeddable library, including the kernel and loader, takes up about **9 MB**. All the libraries in the LMX catalog together take up less than **50 MB**, including [satellite orbit calculations](operators/orbit.en.md) and [netCDF-5 (CDF-5) support](operators/document-netcdf.en.md).
+
+### Finding a function in the catalog
+
+The LMX kernel can sum exposure times on its own. If your application also needs to calculate an orbit, search for `orbit` to find the relevant methods.
+
+```c
+query = lmx_text(c, "orbit", 5);
+if (!query) goto error;
+offers = lmx_do(c, "catalog.find", query, NULL);
+if (!offers) goto error;
+```
+
+`catalog.find` returns a table of operations with method names, libraries and availability. `catalog.describe` describes the arguments and result. Use `catalog.available` to determine whether you can call a method immediately, need to attach an installed module or need to download it first. Searching and planning leave the installation unchanged.
 
 <a id="methods"></a>
-## A field you can call
+### Calling a method
 
-If a field holds a number, you can read it. If it holds a method, you can pass it an argument. The [sample module toy](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/toy/toy.lm2) has a method that divides an integer by two. Let’s assume you’ve already attached `toy`.
+The [operator reference](operators.html?lang=en) describes library calls from LMX. A C or Python application uses the same [adapter](operators.en.md#adapter-use) to access a function by its LMX name. The adapter handles type conversions and argument order.
+
+Once you attach the [toy example module](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/toy/toy.lm2), you can call `decimal\half\of` to halve an integer.
 
 ```c
 half = lmx_bind(toy, "decimal\\half\\of");
@@ -167,81 +182,25 @@ five = lmx_invoke(half, 1, &ten, NULL);
 if (!five) goto error;
 ```
 
-Two backslashes in a C string give you one in the LMX name. `lmx_bind` looks up the method in the specified module. Pass `lmx_invoke` the method, the number of positional arguments, an array of those arguments and, if needed, a structure containing named arguments. The result is the integer 5. Next time you call the method, you can skip the lookup.
+`lmx_bind` looks up the method in the specified module. `lmx_invoke` takes the method handle, the number of positional arguments, an array of those arguments and a structure of named arguments. This call returns `5`. You can reuse the method handle for subsequent calls.
 
-Reading a document runs no code. When it’s time to make a call, the application chooses which module to trust with the job. [Methods and arguments](operators/call.en.md#base-call-forms) · [Passing messages](operators/message.en.md#base-message-operations) · [Events and waiting](reading/events-async.en.md#reading-content).
+[Methods and arguments](operators/call.en.md#base-call-forms) · [Message passing](operators/message.en.md#base-message-operations) · [Events and waiting](reading/events-async.en.md#reading-content).
 
-<a id="loader"></a>
-## What comes in the box?
+### Examples of optional operations
 
-The embeddable library includes the language kernel and the loader. To fetch your first library over the network, you need a library that can fetch libraries. So we put that one in the box. It’s [libcurl](operators/net.en.md). The package also includes the tools to verify and unpack files.
-
-- **Fetch data.** `http.get` returns the response status code, headers and body. It’s surprisingly easy to request a report, get a 404 and print it out for Accounting. Check the status code before you call `csv.read`. For large files, `http.download` writes to the file you specify and enforces a size limit. [How HTTP works](reading/http.en.md#reading-content).
-- **See what’s available.** `module.list` lists the known versions for your platform. `module.plan` tells you where to get the one you want, where it will go, how many bytes you’ll need to download and which dependencies it requires. You can check the local list even when you’re offline.
-- **Install a module.** Once you approve the plan, `module.apply` installs the selected version. The loader verifies the signed list, the file size and the checksum. The source can be GitHub, the GitLab mirror or a local folder. [Archives](operators/archive.en.md) · [What checksums are for](reading/checksums.en.md#reading-content).
-- **Use the module.** `module.find` locates the installed version, `module.attach` gives you access to its methods and `module.detach` releases that access. To build from source, you’ll need a compiler. The installer doesn’t run the program for you.
-
-The full build of LMX Commander already includes all the LMX modules. In both editions, you install the C compiler and Python separately. [How the loader works](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/README.md).
-
-<a id="optional"></a>
-## Optional functions
-
-You’ve just printed 23 envelopes. You can safely put the reference manual down now.
-
-### How much does a comma weigh?
-
-I’m scratching my head. I need to read a report, find the departments that sent fewer than five letters and print a barcode label for each of them. I ask an agent for help. The agent thinks for a moment and suggests downloading a gigabyte.
-
-“What’s in it?”
-
-“Everything we need.”
-
-“How much of that do we already have?”
-
-For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
-
-Embedded LMX takes up about **9 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
-
-Even if you download every library in the LMX catalog, the complete set takes up **less than 50 MB**. That includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
-
-Let’s ask the agent for an estimate first. It can start with the same search we’d use ourselves.
-
-```c
-query = lmx_text(c, "barcode", 7);
-if (!query) goto error;
-offers = lmx_do(c, "catalog.find", query, NULL);
-if (!offers) goto error;
-```
-
-`offers` is another table. Each row gives the operation, library, LMX method name and availability. Ask `catalog.describe` which arguments to pass and `catalog.available` whether you can call this particular implementation. If it’s already attached, bind the method. For a module already on disk, use `module.attach`. If the module isn’t installed, `module.plan` lists what you’d need to download and how many bytes it would take. The loader downloads nothing while we’re working out the cost.
-
-Good thing we stopped at the estimate. Reception just found a whole roll of printed labels.
-
-### From C to LMX and back to C
-
-In the [operator reference](operators.html?lang=en), an LMX programmer looks up how to call a C library. We came in through the other door. A C or Python program can use the names, types, argument order and result handling already worked out for LMX. You can choose a different library and still call it the same way.
-
-Suppose this month’s report arrives in [JSON format](reading/json.en.md#reading-content). Choose a [JSON library](operators/document-json.en.md) from the catalog and attach it. Now `json.read` turns bytes into data and `json.write` takes you back the other way for values that JSON can represent. From here on you can use the familiar `lmx_get` and `lmx_at`. If your document contains a cycle, you’ll have to decide what to put in place of the repeated reference before writing JSON.
-
-**Why keep the choice open?** To take a square root, you can use the default implementation or ask for [Cephes](operators/math.en.md) or SDL by name. Your application gets the method once with `lmx_bind` and calls it just as it called the method in `toy`. Each library has its own calling conventions. Its [adapter](operators.en.md#adapter-use) is the LMX method that takes care of the details, prepares the arguments and receives the result.
-
-### Somebody else has the other pencil
-
-When the secretary and the accountant share a copy of the letter, attach the [WorldWideMix service](operators/basic.en.md#wwm-api). With `wwm.open` each gets a separate cursor. The `wwm.edit` request includes the revision number along with the edit. If the document has changed in the meantime, read the relevant passage again before trying another edit. [Working together in Commander](read.html?doc=commander&lang=en#wwm) · [HTTP requests](reading/http.en.md#reading-content).
-
-### A few more jobs for the same interface
-
-- **The morning mail.** `archive.list` returns a table of filenames and sizes. Pick one row and pass it to `archive.read`. If the archive holds a thousand reports, there’s no need to unpack the other 999 onto your disk. [Compression](reading/compression.en.md#reading-content).
-- **Address labels.** `db.query` returns rows of order details. `barcode.encode` turns the order number into a barcode and `pdf.page` puts it next to the address. [SQL parameters](reading/sql.en.md#reading-content) · [Barcodes](reading/barcodes.en.md#reading-content) · [Printing](reading/pdf-print.en.md#reading-content).
-- **ID photos.** `image.info` reads the dimensions, `image.resize` changes them and `image.canvas` adds margins. [LMX Paint](read.html?doc=paint&lang=en#canvas) lets you see the difference. [How pixels are stored](reading/pixels.en.md#reading-content).
-- **A microphone test.** `audio.decode` gives you the samples and `signal.spectrum` breaks the sound down by frequency. The support ticket says “hums sometimes.” Now you can tell them how many hertz. [The Fourier transform](reading/fourier.en.md#reading-content).
-- **The ride home.** `geo.distance` measures the distance between successive points on your route. `table.sum` adds up the distances. If your bicycle covered six kilometers in two seconds, start by checking the timestamps in the original table. [Coordinates](reading/geodesy.en.md#reading-content).
-- **Keeping an eye on an instrument.** `sensor.read` takes a reading, `series.window` keeps the last ten and `mqtt.publish` sends a message when the average goes out of range. Your program sets the condition. [Messaging for devices](reading/mqtt.en.md#reading-content).
+- **Data exchange.** After you attach the [JSON module](operators/document-json.en.md), `json.read` converts input bytes to LMX values. `json.write` performs the reverse conversion for values that JSON can represent. [JSON format](reading/json.en.md#reading-content).
+- **Collaborative editing.** In [WorldWideMix](operators/basic.en.md#wwm-api), `wwm.open` starts a session with its own cursor. `wwm.edit` sends an edit with the revision number. If a conflict occurs, the application rereads the affected range. [Collaboration in Commander](read.html?doc=commander&lang=en#wwm).
+- **Archives.** `archive.list` returns a table of file names and sizes. `archive.read` extracts the selected file. [Operators](operators/archive.en.md) · [Data compression](reading/compression.en.md#reading-content).
+- **Labels.** `db.query` retrieves a sample record, `barcode.encode` encodes the sample ID and `pdf.page` places the barcode on a page. [SQL queries](reading/sql.en.md#reading-content) · [Barcodes](reading/barcodes.en.md#reading-content) · [Printing](reading/pdf-print.en.md#reading-content).
+- **Images.** `image.info` returns image dimensions, `image.resize` scales the image and `image.canvas` changes the canvas size. [LMX Paint](read.html?doc=paint&lang=en#canvas) · [Pixels](reading/pixels.en.md#reading-content).
+- **Audio.** `audio.decode` decodes a recording, and `signal.spectrum` computes its frequency spectrum. [Fourier transform](reading/fourier.en.md#reading-content).
+- **Coordinates.** `geo.distance` calculates the distance between consecutive points along a route. `table.sum` adds the segment lengths. [Geodesy](reading/geodesy.en.md#reading-content).
+- **Telemetry.** `sensor.read` takes a reading, and `series.window` selects the last ten values. When a specified condition holds, the application sends a message via `mqtt.publish`. [MQTT](reading/mqtt.en.md#reading-content).
 
 <a id="catalog"></a>
-### Find a library by task
+### Library catalog
 
-Select a task to open the corresponding [language operators](operators.html?lang=en). Click a library name for a worked example. The last link in each row takes you to [Further reading](read.html?doc=html/reading/index.en.md&lang=en). A library can help with several tasks. Some of the libraries here already come with LMX.
+Each task links to the relevant [language operators](operators.html?lang=en). Each library name links to a sample call. The final link in each row opens an article in [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en). The catalog also lists built-in libraries.
 
 <a id="catalog-groups"></a>
 
@@ -388,11 +347,11 @@ Select a task to open the corresponding [language operators](operators.html?lang
 </details>
 
 <a id="python"></a>
-## Python in both directions
+## LMX and Python
 
-### Python calls the LMX library
+### Calling LMX from Python
 
-This time a Python program gets to count the letters. Install the `lmx` package for your platform. Its job is to load the same shared library we used from C. Here’s the entire example that adds one to the counter.
+The `lmx` package loads the same shared library as a C application. A field with a single numeric value behaves like a Python number.
 
 ```python
 import lmx
@@ -403,18 +362,16 @@ with lmx.Context() as c:
         print(doc.dumps())
 ```
 
-Here a scalar field reads like an ordinary Python number. The [ctypes version](c-api/example.py) shows how Python’s standard library passes addresses, numbers and string lengths to the LMX library. You can see everything the wrapper does on a single page.
+The result is `count: 1`. The [ctypes example](c-api/example.py) shows how to call the library directly from Python and pass buffer addresses and sizes.
 
-### A C or LMX program calls Python
+### Calling Python from C and LMX
 
-Suppose the person at the next desk has already written the formula for your report. It’s in Python, it works beautifully, and if you’d like it rewritten, you’re very welcome to do it yourself.
+1. To install an interpreter, select a version in the loader and pass the approved plan to `python.install` (`installPython`). Skip this step if you use an external interpreter.
+2. Open a session with `python.open` (`openPython`). The session holds the available names and references to Python objects.
+3. The built-in function `py.abs(-7)` returns `7`. After you import `math`, `py.math.factorial(6)` returns `720`. You can call application functions such as `py.score(21)` the same way.
+4. Copy the results, release the references and close the session with `python.close` (`closePython`).
 
-1. If the application doesn’t have a suitable Python interpreter yet, choose a version through the loader and pass the approved plan to `installPython` via `python.install`. Skip this step if you’ve chosen an external interpreter.
-2. Use `python.open` to call `openPython`. The session is the environment where Python will look up names and keep the objects it creates.
-3. In this session, `py.abs(-7)` gives you 7. If you’ve bound the name `math` to the Python module, `py.math.factorial(6)` gives you 720. You can call your colleague’s function in exactly the same way with `py.score(21)`.
-4. Copy the data you need, release the references to the objects and end the session with `python.close` (`closePython`).
-
-Here’s the middle of that sequence from the C side. The session is already open in `session`. You don’t need to import anything to use `abs`.
+This C example calls `abs` in an open session named `session`.
 
 ```c
 fn = lmx_bind(session, "py.abs");
@@ -427,6 +384,6 @@ seven = lmx_do(c, "python.value", obj, NULL);
 if (!seven) goto error;
 ```
 
-`obj` holds a reference to a Python object. By now `seven` holds an independent LMX number. You get to keep the number after you close the session. No need to tell the person at the next desk.
+`obj` holds a reference to a Python object. The `python.value` operation copies the result into an LMX number. The handle `seven` remains valid after the session closes.
 
-[How py.* names are resolved](read.html?doc=semantics&lang=en#python-gateway) · [Python sessions](https://github.com/michael0xf/LMX/blob/main/include_languages/python/API.md) · [The LMX language](read.html?doc=language&lang=en)
+[Name resolution for py.*](read.html?doc=semantics&lang=en#python-gateway) · [Python sessions](https://github.com/michael0xf/LMX/blob/main/include_languages/python/API.md) · [LMX language](read.html?doc=language&lang=en)

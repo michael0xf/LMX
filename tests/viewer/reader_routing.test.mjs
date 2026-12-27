@@ -75,13 +75,17 @@ test("the retired introduction and catalog routes share the project index", () =
   assert.equal(pinned.searchParams.get("ref"), "a".repeat(40));
 });
 
-test("both editions render a stable project list and the language page links back to its anchor", () => {
+function documentRenderer() {
   const markdownit = createRequire(import.meta.url)("../../html/vendor/markdown-it.min.js");
   const md = runInNewContext(between("  function installBorderedTables(", "\n  function patternPath(") + "\nmd",
     { window: { markdownit } });
-  const { htmlDir } = routing();
-  const render = (name, lang) => md.render(readFileSync(
+  return (name, lang) => md.render(readFileSync(
     new URL(`../../html/${name}.${lang}.md`, import.meta.url), "utf8"));
+}
+
+test("both editions render a stable project list and the language page links back to its anchor", () => {
+  const { htmlDir } = routing();
+  const render = documentRenderer();
   const links = list => Array.from(list.matchAll(/<li><a href="([^"]+)"/g),
     ([, href]) => new URL(href.replaceAll("&amp;", "&"), htmlDir));
   const route = link => link.searchParams.get("doc") || link.pathname.split("/").pop();
@@ -110,13 +114,29 @@ test("both editions render a stable project list and the language page links bac
     const page = render("language", lang);
     const language = links(page.split("<ol>")[1].split("</ol>")[0]);
     assert.deepEqual(language.map(route), ["grammar", "semantics", "guide",
-      `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "c-api", "index.html"]);
+      `operators/types.${lang}.md`, "examples.html", "operators.html", "patterns.html", "LMX", "index.html"]);
     const apiLink = `href="read.html?doc=c-api&amp;lang=${lang}"`;
-    assert.equal(page.split(apiLink).length - 1, 2);
-    assert.ok(page.slice(page.lastIndexOf("<p>")).includes(apiLink));
+    assert.equal(page.split(apiLink).length - 1, 1);
+    assert.ok(page.includes(`<p><a ${apiLink}>`));
     assert.equal(language.at(-1).hash, "#project-documents");
     // the repository link (item 8) leads outside the site and carries no lang
     for (const link of [...contents.slice(0, 10), ...language.filter(item => item.hostname !== "github.com")]) assert.equal(link.searchParams.get("lang"), lang);
+  }
+});
+
+test("both C API guides show native LMX tables before optional modules", () => {
+  const render = documentRenderer();
+  for (const lang of ["ru", "en"]) {
+    const page = render("c-api", lang);
+    const anchor = name => page.indexOf(`id="md-${name}"`);
+    const start = anchor("tables"), end = anchor("mix"), optional = anchor("optional");
+    assert.ok(start >= 0 && start < end && end < optional, lang);
+    const tables = page.slice(start, end);
+    for (const fragment of ["columns:", "rows:", "lmx_at", "table.open", "table.sum", "lmx_write"]) {
+      assert.ok(tables.includes(fragment), `${lang} #tables ${fragment}`);
+    }
+    assert.doesNotMatch(page.slice(0, optional), /\b(csv|json|toy)\b/i, lang);
+    assert.ok(anchor("methods") > optional && anchor("catalog") > optional, lang);
   }
 });
 

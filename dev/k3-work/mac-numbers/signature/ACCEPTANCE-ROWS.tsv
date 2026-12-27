@@ -1,0 +1,3 @@
+signature_values	signature_values.lm2	SignatureValues\run	0	one signature for every way of writing it
+signature_values_interpreted	signature_values_interpreted.lm2	-	0	the same interpreted
+satisfies_signature_no_method	satisfies_signature_no_method.lm2	SatisfiesNoMethod\run	refused:11 `satisfies` of a signature takes a method by `@`	a signature is compared with a method

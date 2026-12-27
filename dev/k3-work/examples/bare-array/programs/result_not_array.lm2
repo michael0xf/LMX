@@ -1,0 +1,17 @@
+# the record behind the pointer is an int: stopped with words
+Std:
+    items :@
+    return: @
+    pick:
+        return: items
+Text:
+    items :@int
+    return: []char
+    take:
+        return: (Std\pick(items))@
+Probe:
+    return: int
+    run:
+        n :int 5
+        r :[]char Text\take(@n)
+        return: (cast: (int) length(r))

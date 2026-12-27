@@ -108,3 +108,56 @@ decisions of 16, 18, 20 and 23 December and the book's chapter on messages. He i
 When step 2 is in a kernel, the contract's paragraph on the start modes gets one sentence (mac-opus): in the
 compact mode the binary carries the machine code of those kernel methods only that the program reaches, and the
 interpreter is among them only when the program itself calls it.
+
+## Step 2 against the code: mac's page (27 December; D, mine)
+
+`dev/k3-work/mac/COMPACT-B-20261227.md` (223d4524b). I opened the three places it stands on; I ran nothing, and
+his trial of `sys.thread(@Worker)` on the tool of 225 is his.
+- `interpreter_post.lm2:115`: one turn of a Thread's main algorithm is `Interpreter\…\run(arena graph graph …)`.
+- `thread.lm2:56`: whether a new Thread has an algorithm of its own is asked of `InterpreterPost\…\main`.
+- `exchange.lm2:945-961`: «THE ONE CALL of a letter and of an answer … checked as an ordinary call, made once» is
+  `Interpreter\…\run(arena group method inputs value …)`; a path that leads to no method is refused at :949 with
+  «a letter calls a method that is not there» (`Exchange\served\refused`); :896-921 opens an interpreter state only
+  to read the `return:` line and learn whether the result is an address.
+
+So step 2 has two parts, not one: the incoming call, and the TURN of every Thread made by `sys.thread`, whose CODE
+is not compiled at all today (his trial). My sentence above, «an incoming call whose target is a compiled method of
+the program is executed natively», stands; «the interpreter is in every product because of the mail» was half of
+the cause.
+
+**1. The turn of a new Thread: accepted, in the general form.**
+- No rule special to `sys.thread`. What makes the translator print a method is a mention in translated text, by a
+  call or by an ADDRESS. `@Worker` is a mention by address of a Structure that has CODE. First to read in the
+  translator: what it does with `p :@ @(X\make)` when nobody calls `X\make`; `@Worker` goes the same road.
+- At run nobody asks which Structure arrived. `sys.thread(x)` asks the node for its row, and the row travels with
+  the copy of the graph (his finding, `graph_transfer.lm2:527`). So «arrives as a value → refused in a compact
+  product» is too wide: the address of a Structure the text mentions by address has a row and runs natively. The
+  refusal by words is at run, at `sys.thread`, for a node without a row.
+- THREE states, never two: a row with a turn; a row that says «no CODE» (a Structure of DATA only that the
+  translator saw handed over); no row (the translator never saw the node). «No row» is never read as «no CODE, it
+  only answers letters»: a Thread that quietly does nothing where the whole product runs its algorithm is a silent
+  difference, the one thing forbidden here. In a compact product «no row» is the refusal by words; in a product
+  that has the interpreter it decides as today.
+
+**2. The incoming call by the node's row and the thunk: accepted.**
+- The letter's actuals are checked as today, «as an ordinary call» (book 15.10): their count, names, required
+  inputs, and types through the recipient's conversion table. A letter with a wrong actual gets the same words on
+  both roads; rows of the table for it.
+- A method with hidden places: its general entry where one exists, words where it does not. Held as words, with a
+  count of the rows that call such a method by a letter; a count above zero makes it work to do, not a rule
+  («запреты нативного L2 введены ради скорости, а не из принципа»).
+- A node without a row is refused by the road of :949, with its own words; no new outcome.
+
+**3. The result's «is it an address» as one bit of the row: accepted, and it is the right source, not only the
+cheap one.** A change of the graph reaches compiled code at the compilation on `endturn`; the compiled method
+returns what it was compiled to return. The `return:` line read from the graph at run asks the graph about code
+that may be older than it.
+
+**4, 5: accepted** with the three states of point 1. For `sys.thread` the refusal comes at the call, not in a
+letter's answer.
+
+**The same road in every native Thread, of full products too.** It is the book's model (15.5.1), not a saving of
+the compact mode; the interpreter answers for a node without a row. Judge: the whole table alike before and after,
+and his estimate (2–5 times for a small method) becomes a measure.
+
+His order, the incoming call first and the turn after it, is taken.

@@ -1,15 +1,40 @@
 include: "<stddef.h>"
 include: "<string.h>"
 
-# cast_interpreted.lm2 (mac-numbers, 27 December): the same programs interpreted, refused in the words of the translator; 0, or the number of the one that was not
+# cast_interpreted.lm2 (mac-numbers, 27 December): the same programs interpreted; 0, or the number of the one that went wrong
 CastInterpreted:
     import: @layout
     text_expected:
         text :@char
+        expected :ulonglong
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    text_refused:
+        text :@char
         words :@char
         return: int
         # 1 where the text is refused with words that hold these
-        gives:
+        refused:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             refused :@P0Document 0
             graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
@@ -31,26 +56,28 @@ CastInterpreted:
             return: right
     return: int
     run:
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :bigint 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 1
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :bigint 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
             return: 2
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" 1ULL) = 0
             return: 3
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :decimal 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :decimal 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 4
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :decimal 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :decimal 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
             return: 5
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :decimal 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :decimal 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
             return: 6
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :real 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :real 37\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 7
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :real 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :real 37\n        d :double (cast: (double) x)\n        return: (cast: (int) d)\n" "does not convert a bigint, decimal or real") = 0
             return: 8
-        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :real 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        x :real 37\n        p :@void (cast: (@void) x)\n        return: (cast: (int) (p != 0))\n" "does not convert a bigint, decimal or real") = 0
             return: 9
-        if: CastInterpreted\text_expected\gives("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        return: (cast: (int) BgRec\\n)\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        return: (cast: (int) BgRec\\n)\n" "does not convert a bigint, decimal or real") = 0
             return: 10
-        if: CastInterpreted\text_expected\gives("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        p :@BgRec @BgRec\n        x :bigint p\\n\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
+        if: CastInterpreted\text_refused\refused("BgRec:\n    n :bigint 37\n\nmain:\n    return: int\n    run:\n        p :@BgRec @BgRec\n        x :bigint p\\n\n        return: (cast: (int) x)\n" "does not convert a bigint, decimal or real") = 0
             return: 11
+        if: CastInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        x :bigint 37\n        p :@void (cast: (@void) x)\n        y :bigint (cast: (bigint) p)\n        return: (cast: (int) (y = 37))\n" 1ULL) = 0
+            return: 12
         return: 0

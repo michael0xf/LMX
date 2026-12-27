@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# `cast:` converts no `bigint`, `decimal` or `real` (they are no machine TYPE): refused, not a cast of the address
+# a `bigint` is a reference to its words: its cast to a pointer and back is a machine cast of an address
 CastBigintPointer:
     return: int
     run:

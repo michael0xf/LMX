@@ -1,0 +1,16 @@
+# the address of the callee itself
+k :int 5
+NkLower:
+    n :int
+    k :int
+    return: int
+    left:
+        return: n - k
+Nk4:
+    return: int
+    run:
+        target :@ (cast: (@) @(NkLower\left))
+        if: target = 0
+            return: 1
+        return: 0
+end: Nk4

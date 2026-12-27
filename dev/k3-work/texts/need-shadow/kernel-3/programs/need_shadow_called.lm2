@@ -1,0 +1,21 @@
+# a plain call, and the place of the root read beside it
+k :int 5
+NkLow:
+    n :int
+    return: int
+    met:
+        k :int 0
+        while: k < 2 && NkLower\left(n k) != 0
+            k := k + 1
+        return: k
+NkLower:
+    n :int
+    k :int
+    return: int
+    left:
+        return: n - k
+Nk5:
+    return: int
+    run:
+        return: NkLow\met(1) * 10 + k
+end: Nk5

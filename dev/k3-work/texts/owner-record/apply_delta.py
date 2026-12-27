@@ -65,20 +65,5 @@ ed('unit.lm2',
                             from := state\\enter_from[edge - state\\call_count]
                             to := state\\enter_to[edge - state\\call_count]
                         edge := edge + 1U
-'''),
-('''                    if: found != 0U
-                        kept :@@ (cast: (@@) Arena\\arena_count_alignment\\allocate(arena, 2U * sizeof(@), sys.alignof(@)))
-''','''                    # one that is left out already and came back by a road that no record tells is nothing new: the next walk would be this one again
-                    known :int 0
-                    left_link :@@ (cast: (@@) arena\\aimed_left)
-                    while: found != 0U && left_link != 0 && known = 0
-                        if: (cast: (@byte) left_link[0]) = (cast: (@byte) record[0])
-                            known := 1
-                        left_link := (cast: (@@) left_link[1])
-                    if: known != 0
-                        state\\aimed_failed[found] := 0
-                        found := 0U
-                    if: found != 0U
-                        kept :@@ (cast: (@@) Arena\\arena_count_alignment\\allocate(arena, 2U * sizeof(@), sys.alignof(@)))
 '''))
 print('owner-record delta lies')

@@ -1,0 +1,5 @@
+need_shadow_both	../programs/need_shadow_both.lm2	Nk1\run	0	a local of the caller and an input of the callee both bear the name of a place of the root; the address of the caller is taken
+need_shadow_callee	../programs/need_shadow_callee.lm2	Nk2\run	0	only the input of the callee does
+need_shadow_caller	../programs/need_shadow_caller.lm2	Nk3\run	0	only the local of the caller does
+need_shadow_direct	../programs/need_shadow_direct.lm2	Nk4\run	0	the address of the callee itself
+need_shadow_called	../programs/need_shadow_called.lm2	Nk5\run	15	a plain call, and the place of the root read beside it

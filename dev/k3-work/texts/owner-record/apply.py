@@ -65,7 +65,8 @@ edit('thread.lm2',[(r"""        raised_to_int:
             owner :@char
             index :size_t
             made :@
-            record :@OwnerPlace
+            # an OwnerPlace of the caller. Its TYPE is not named here: the native row of this method is in products that declare no such record
+            record :@
             return: @
             # the active place `index` of the owner; where none is active, the one just made, whose record is linked. A chain is of one graph: what starts a body with another begins a new one, so the path tells the owner
             active:
@@ -81,10 +82,11 @@ edit('thread.lm2',[(r"""        raised_to_int:
             linked:
                 if: fields = 0
                     return: made
-                record\before := (fields\owners)@
-                record\owner := owner
-                record\index := index
-                record\place := made
+                mine :@OwnerPlace (cast: (@OwnerPlace) record)
+                mine\before := (fields\owners)@
+                mine\owner := owner
+                mine\index := index
+                mine\place := made
                 (fields\owners)@ := (cast: (@) record)
                 return: made
         raised_to_int:
@@ -422,15 +424,15 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
         ---
         state_owner_to_int_hidden:
 """),
-(r"""                if: at = 34U
-                    return: "Records\\owner_entry_to_ref_lmx"
-""",r"""                if: at = 34U
-                    return: "Records\\owner_entry_to_ref_lmx"
-                if: at = 35U
-                    return: "Thread\\owners_to_ref"
+(r"""                if: at = 35U
+                    return: "number\\power\\real_into"
+""",r"""                if: at = 35U
+                    return: "number\\power\\real_into"
                 if: at = 36U
-                    return: "Thread\\owners_to_int"
+                    return: "Thread\\owners_to_ref"
                 if: at = 37U
+                    return: "Thread\\owners_to_int"
+                if: at = 38U
                     return: "Thread\\owner_index_made_record_to_ref"
 """),
 (r"""                if: Walk\state_owner_to_int\needed(state owner group place) = 0
@@ -447,7 +449,7 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                     return: 1
                 return: passed()
 """),
-(r"""                        if: Walk\state_owner_to_int\needed(state above Walk\method_group_to_ref_lmx\of(state state\callee) state\want_name) = 0
+(r"""                        if: Walk\state_owner_to_int\needed(state above Walk\method_group_to_ref_lmx\of(state called) state\want_name) = 0
                             index := index + 1U
                             continue
                         if: passed != 0U && LowerOut\text_word_to_int\add(text ", ") != 0
@@ -462,19 +464,21 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
 """),
 (r"""                if: caller = 0 && state\r0 != 0 && state\method = state\code_root
                     caller := state\code_root
-                above :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\callee)\parent
+                called :@KernelLmx state\callee
+                above :@KernelLmx Walk\method_group_to_ref_lmx\of(state called)\parent
 """,r"""                entered :int 0
                 if: slot != 0
                     entered := Walk\state_callee_to_int_entered\due(state state\callee)
                 if: caller = 0 && state\r0 != 0 && state\method = state\code_root
                     caller := state\code_root
-                above :@KernelLmx Walk\method_group_to_ref_lmx\of(state state\callee)\parent
+                called :@KernelLmx state\callee
+                above :@KernelLmx Walk\method_group_to_ref_lmx\of(state called)\parent
 """),
-(r"""                taken :int Walk\state_holder_size_text_size_to_int\context_taken(state Walk\method_group_to_ref_lmx\of(state state\callee) passed text 0U)
+(r"""                taken :int Walk\state_holder_size_text_size_to_int\context_taken(state Walk\method_group_to_ref_lmx\of(state called) passed text 0U)
                 if: taken != 0
                     return: taken
 """,r"""                handed_from :size_t text\used
-                taken :int Walk\state_holder_size_text_size_to_int\context_taken(state Walk\method_group_to_ref_lmx\of(state state\callee) passed text 0U)
+                taken :int Walk\state_holder_size_text_size_to_int\context_taken(state Walk\method_group_to_ref_lmx\of(state called) passed text 0U)
                 if: taken != 0
                     return: taken
                 if: entered != 0

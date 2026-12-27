@@ -83,41 +83,64 @@ closed list of escapes, and `\w` is not in it; the reader accepts `"C:\work\a.lm
 define should be refused with its column: that catches the commonest Windows slip at the place where it is made.
 What the reader yields for `\w` today I did not check; the owner of the reader looks first.
 
-## 3. What the shell takes before us
+## 3. A path on a command line, and what the shell takes before us
 
-The text passes two readers, the shell's and ours. What each shell takes:
+**The shortest writing of a path (asked by Opus; tried on this machine, see the last section).**
+
+In a text that no shell touches — a recipe, a file of parameters — a path is written in ordinary quotes with `/`:
+`"src/app.lmx"`, `"C:/work/a.lmx"`. That is the shortest form the grammar has, and `/` is read by Windows too.
+
+On a command line that form cannot be the one advice, because the three shells do not agree on how double quotes
+are kept. What a program received, word for word:
+
+| Typed | Git Bash (the rules of `sh`) | Windows PowerShell 5.1 | cmd |
+| --- | --- | --- | --- |
+| `tool "src/app.lmx"` | `src/app.lmx` | `src/app.lmx` | `src/app.lmx` |
+| `tool '"src/app.lmx"'` | `"src/app.lmx"` | `src/app.lmx` | `'src/app.lmx'` |
+| `tool \"src/app.lmx\"` | `"src/app.lmx"` | as `'\"src/app.lmx\"'`: `"src/app.lmx"` | `"src/app.lmx"` |
+| `tool '''src/app.lmx'''` | `src/app.lmx` | `'src/app.lmx'` | `'''src/app.lmx'''` |
+| `tool "'''src/app.lmx'''"` | `'''src/app.lmx'''` | `'''src/app.lmx'''` | `'''src/app.lmx'''` |
+
+Only the last line gives the reader a text in all three. **So the advice for a person is one: a path in three
+single quotes, and the whole in double quotes,** `tool "'''src/app.lmx'''"`. The same holds for the whole text of
+the parameters:
+
+    tool "check '''src/app.lmx''' out: '''build-dir'''; jobs: 8"
+
+It came through whole in all three, with a blank in a path too (`"'''C:\work\my file.lmx'''"`). It works because
+LMX has two kinds of quotes for a raw text, and none of the three shells takes a single quote that stands inside
+double quotes. A backslash needs no care there, except in `sh`, where `\\` inside double quotes becomes one (a path
+`\\server\share` is typed with four).
+
+Shorter, for one shell only:
+
+    sh:    tool '"src/app.lmx"'                     tool 'check "src/app.lmx" out: "build-dir"; jobs: 8'
+    cmd:   tool '''src/app.lmx'''                   tool check '''src/app.lmx''' out: '''build-dir'''; jobs: 8
+
+In Windows PowerShell 5.1 the `sh` line loses every double quote (`check src/app.lmx out: build-dir; jobs: 8`
+arrived), so PowerShell has no shorter form than the common one.
+
+**When nothing needs quoting, nothing is quoted:** `tool check recipe.lm2`, `mix offer 192.168.1.20`,
+`tool recipe.lm2 out: build`. Names with dots, numbers and one named field at the end pass every shell bare.
+
+**What else a shell takes.** The first three lines were tried; the rest is what I know of the shells.
 
 | Written | sh, bash, zsh | PowerShell | cmd |
 | --- | --- | --- | --- |
 | `name: "a b"` | the quotes go: words `name:` and `a b`, read by us as two names | the same | the same (the C runtime's split removes them) |
+| `S\x` | the backslash goes: `Sx` | passes | passes |
+| `a, b` | passes | PowerShell makes a list: the comma is lost | passes |
 | `a; b` | `;` ends the command | `;` ends the command | passes |
 | `a & b`, `a | b`, `a > b` | operators | operators | operators (inside `"…"` they pass) |
 | `*.lmx` | replaced by file names | passes | passes |
-| `S\x` | the backslash goes: `Sx` | passes | passes |
 | `f(a b)` | a syntax error | a subexpression | passes |
 | `$name`, a backtick | substituted | substituted | pass |
-| `a, b` | passes | PowerShell makes a list: the comma is lost | passes |
 | `%NAME%`, `^` | pass | pass | substituted, removed |
 
-**The advice, one for the three shells: put the whole text of the parameters in ONE pair of double quotes, and
-write each text inside it in three single quotes.**
-
-    tool "check '''src/app.lmx''' out: '''build-dir'''; jobs: 8"
-
-It works because LMX has two kinds of quotes for a raw text, and no shell of the three takes a single quote that
-stands inside double quotes. The same line, as each shell allows it more plainly:
-
-    sh:          tool 'check "src/app.lmx" out: "build-dir"; jobs: 8'
-    PowerShell:  tool "check '''src/app.lmx''' out: '''build-dir'''; jobs: 8"
-    cmd:         tool check '''src/app.lmx''' out: '''build-dir'''; jobs: 8
-
-Limits of the advice, each a property of the shell: inside double quotes `sh` still substitutes `$name` and a
-backtick and makes `\\` one backslash (a path `\\server\share` needs the single-quoted line); PowerShell
-substitutes `$name` and the backtick. Windows PowerShell 5.1 loses double quotes that stand inside a word it hands
-to a program, which is why its line above has none.
-
-**When nothing needs quoting, nothing is quoted:** `tool check recipe.lm2`, `mix offer 192.168.1.20`,
-`tool recipe.lm2 out: build`. Names with dots, numbers and one named field at the end pass every shell bare.
+**A run of blanks.** The words are joined by ONE blank. A text with a blank in it that the shell did not keep as
+one word comes as several words (`'''C:\work\my file.lmx'''` typed bare in cmd came as two) and is joined back
+right, but two blanks in a row would come back as one. Inside the shell's double quotes the text is one word and
+nothing is lost: one more reason for the common form.
 
 ## 4. Several lines, and a file of parameters
 
@@ -319,8 +342,11 @@ the Russian 15.9; `html/operators/message.en.md`; `docs/DECISIONS.md` (the entri
 `executor_mail.lm2:1-125`, `tool.lm2:28-110`, `interpreter_post.lm2:100-125`, `thread.lm2:44-70`;
 `tools/lm3/README.md`; my `AGENT-API-20261223.md`.
 
-Ran: `check_file`, phase `syntax`, over the 34 texts of `launch-text-227/`. Nothing else: no build, no program, no
-shell line of section 3 was tried in a shell; what the three shells take is what I know of them.
+Ran: `check_file`, phase `syntax`, over the 34 texts of `launch-text-227/`. And the lines of the first table of
+section 3 and the two whole lines, typed to a program that prints the words it received (the project's Python, so
+the words are those of the MS C runtime), in the three shells of this machine: Git Bash 4.4.23, Windows PowerShell
+5.1, cmd. Not tried: an `sh` on Linux (Git Bash follows the same rules of quoting), PowerShell 7, and whether the
+kernel's own file methods on Windows take `/`. No build and no program of ours was run.
 
 Not asked of the author. He is told three things I chose, each of which he may turn: a refused text does not stop
 the start; `7` stays 7; the sentence added to 15.9.

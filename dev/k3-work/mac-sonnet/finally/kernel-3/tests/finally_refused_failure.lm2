@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# the translator, until slice 2: a failure that leaves a scope with an action
+FinallyRefusedFailure:
+    return: int
+    fail:
+        throws: Lost
+        throw: Lost()
+    run:
+        x :int 0
+        finally:
+            x := 1
+        FinallyRefusedFailure\fail()
+        catch:
+            Lost:
+                x := 2
+        return: x
+end: FinallyRefusedFailure

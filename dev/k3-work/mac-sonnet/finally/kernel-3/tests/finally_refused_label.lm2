@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# a labelled leap past a scope with an action
+FinallyRefusedLabel:
+    return: int
+    run:
+        int: i := 0, n := 0
+        outer: while: i < 3
+            i := i + 1
+            finally:
+                n := n * 10 + i
+            j :int 0
+            while: j < 3
+                j := j + 1
+                if: j = 2
+                    continue: outer
+        return: n
+end: FinallyRefusedLabel

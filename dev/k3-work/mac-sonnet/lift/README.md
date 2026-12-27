@@ -1,6 +1,7 @@
 # lift (mac-sonnet, 27 December 2026): for opus, 226. The second slice of lifting a call that can fail
 
-`python3 -I apply.py KERNELFOLDER`. walk.lm2 only. BASE: kernel 225 (677f60eed); lays alone, and after satisfies and slot-type.
+`python3 -I apply.py KERNELFOLDER`. walk.lm2 only. BASE: kernel 226 (d52cb02c7); lays on it unchanged and alone (first checked over 225).
+Over 226: generations equal, interpreter check failed 0, MAIN SAME.
 
 - `&&`, `||`, `? :` with such a call in a later operand: a local, and an `if` holding the calls of that side.
 - `while:` with such a call in its condition: `while: 1`, the calls, `if: !(cond) break`, the body; `continue` comes to the condition, `redo` does not;

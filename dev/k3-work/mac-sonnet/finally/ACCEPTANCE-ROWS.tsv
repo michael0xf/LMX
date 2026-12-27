@@ -1,0 +1,6 @@
+finally_order	finally_order.lm2	FinallyOrder\run	0	finally: registration, order, the result kept, an exit of an action, break and continue
+finally_restart	finally_restart.lm2	FinallyRestart\run	1	the specification example finish_restart: retry, redo, continue, break run the actions of the scopes left
+finally_refused_failure	finally_refused_failure.lm2	FinallyRefusedFailure\run	refused:11 a failure in a scope with `finally:` is not written yet	the translator, until slice 2: a failure that leaves a scope with an action
+finally_refused_label	finally_refused_label.lm2	FinallyRefusedLabel\run	refused:11 a leap to a label past a `finally:` is not written yet	a labelled leap past a scope with an action
+finally_refused_stop	finally_refused_stop.lm2	FinallyRefusedStop\run	refused:11 a stop in a program with `finally:` is not written yet	until slice 4: a stop leaps past the scopes
+finally_refused_stop_far	finally_refused_stop_far.lm2	FinallyRefusedStopFar\run	refused:11 a stop in a program with `finally:` is not written yet	a method that is called ends the turn: the leap passes the scope

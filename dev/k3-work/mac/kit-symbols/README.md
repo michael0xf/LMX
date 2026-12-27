@@ -1,5 +1,9 @@
-# nm -u of the six programs of the arm64 kit and the check of dependencies, macOS 26.4.1 (arm64), SDK 15.5, 27 December 2026
+# The Mac kit: what it asks of the system, 27 December 2026
 
-`nm -u` of each program in its own file (tool 225, the ZIP of release.sh).
+`portability/mac-report.sh` over main 51632d0c2 (with 9f185402b), tool 225: `README.txt`, `libraries.txt` (`otool -L`) and `nm -u -j` of the six programs.
 
-`sh docs/com.mtk.map/http/network/kit/portability/check.sh TOOL mac KIT` at 9ba5caec5 runs on the Mac as it stands, exit 0: «PASS C99: 58 object builds, 12 packages without separate C sources.» «PASS mac: imports of all six programs.»
+The report does not build on the Mac as main stands, so it was made with two changes on the outside (nothing in the tree):
+1. `LMX_DB_CLIENTS=0`. With the clients, `configure` of libpq fails: it is given `CFLAGS=-O2 -std=c99 -pedantic-errors ...`, and Apple clang turns the `int main()` of its test programs into an error (`-Wstrict-prototypes`): «C compiler cannot create executables» (`build/db-clients-Darwin-arm64/postgresql/upstream-build/config.log`; the flags are asked for by `extensions/postgresql/cmake/build_libpq.py:152`).
+2. `HOSTCC` = clang with `-framework CoreFoundation -framework SystemConfiguration`. Without them the link of `client/lmx` stops: the vendored libcurl (`https.a`, `Curl_macos_init`) wants `CFRelease` and `SCDynamicStoreCopyProxies`. The two frameworks are in `/System`; the wrapper gave them to all six programs, so `libraries.txt` shows them in each.
+
+The earlier `portability/check.sh` result of 9ba5caec5 was for the kit before the loader.

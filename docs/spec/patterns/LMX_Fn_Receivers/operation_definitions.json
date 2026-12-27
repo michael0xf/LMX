@@ -3147,7 +3147,7 @@
       "variants": [
         {
           "family": "default",
-          "api": "FxSeqSlice\\slice",
+          "api": "FxSeqSlicePublic\\slice",
           "source": "src/sequences.lmx",
           "roles": [
             "DECLARED_INPUT_ROLES"
@@ -3156,7 +3156,7 @@
           "throws": "finite declared source contract plus actually reached adaptive preparation",
           "publication_status": "ordinary_source_and_explicit_operator_registration; runtime_NOT_RUN",
           "call": {
-            "target": "FxSeqSlice\\slice",
+            "target": "FxSeqSlicePublic\\slice",
             "route": "existing-receiver",
             "argument_roles": [
               "DECLARED_INPUT_ROLES"
@@ -3175,7 +3175,7 @@
       ],
       "forms": {
         "call": {
-          "target": "FxSeqSlice\\slice",
+          "target": "FxSeqSlicePublic\\slice",
           "route": "existing-receiver",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"

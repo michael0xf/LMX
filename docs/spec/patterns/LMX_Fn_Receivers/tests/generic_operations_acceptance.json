@@ -4202,7 +4202,7 @@
       "scenario": "slice / default ordinary versus operand",
       "expected": {
         "call": {
-          "target": "FxSeqSlice\\slice",
+          "target": "FxSeqSlicePublic\\slice",
           "route": "existing-receiver",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -4235,10 +4235,11 @@
             "FxKernelFailure",
             "FxTypeToken",
             "ReceiverIndex",
-            "SequenceSize"
+            "SequenceSize",
+            "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @"
+          "source_declaration": "FxSeqSlicePublic:\n    source :@\n    int: begin end\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },

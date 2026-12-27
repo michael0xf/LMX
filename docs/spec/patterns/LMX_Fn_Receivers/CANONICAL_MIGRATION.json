@@ -420,7 +420,7 @@
       "old": "slice",
       "new": "slice",
       "old_api": "FxSeqSlice\\slice",
-      "new_api": "FxSeqSlice\\slice",
+      "new_api": "FxSeqSlicePublic\\slice",
       "argument_migration": "preserve declared logical input order"
     },
     {
@@ -1934,7 +1934,7 @@
           "old": "slice",
           "new": "slice",
           "old_api": "FxSeqSlice\\slice",
-          "new_api": "FxSeqSlice\\slice",
+          "new_api": "FxSeqSlicePublic\\slice",
           "argument_migration": "preserve declared logical input order"
         },
         {

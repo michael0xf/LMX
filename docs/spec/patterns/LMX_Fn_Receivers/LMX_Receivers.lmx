@@ -2432,6 +2432,14 @@ FxSeqSlice:
             i += 1
         return: out
 
+FxSeqSlicePublic:
+    source :@
+    int: begin end
+    return: @
+    slice:
+        throws: copy(@(FxSeqSlice\slice\throws)) SequenceStep
+        return: FxSeqSlice\slice(source begin end)
+
 FxSeqReverse:
     source :@
     return: @
@@ -8327,7 +8335,7 @@ StandardOperands:
         trampoline :@ FxAsOperand\asOperand(@(FxTrampoline\trampoline), @(FxOperatorTemplates\prefix))
         range_default :@ FxAsOperand\asOperand(@(FxSeqRange\range), @(FxOperatorTemplates\binary))
         range_profile :@ FxAsOperand\asOperand(@(FxProfileRange\range), @(FxOperatorTemplates\binary))
-        slice :@ FxAsOperand\asOperand(@(FxSeqSlice\slice), @(FxOperatorTemplates\binary))
+        slice :@ FxAsOperand\asOperand(@(FxSeqSlicePublic\slice), @(FxOperatorTemplates\binary))
         reverse :@ FxAsOperand\asOperand(@(FxSeqReverse\reverse), @(FxOperatorTemplates\prefix))
         concat :@ FxAsOperand\asOperand(@(FxSeqConcat\concat), @(FxOperatorTemplates\prefix))
         compress :@ FxAsOperand\asOperand(@(FxSeqCompress\compress), @(FxOperatorTemplates\binary))
@@ -8795,7 +8803,7 @@ PublishedFamilies:
     ---
     slice:
         default:
-            call :@ @(FxSeqSlice\slice)
+            call :@ @(FxSeqSlicePublic\slice)
             operand :@ StandardOperands\const\slice
     ---
     reverse:
@@ -9695,7 +9703,7 @@ fun:
         more :@ @(FxMore\more)
         trampoline :@ @(FxTrampoline\trampoline)
         range :@ @(FxSeqRange\range)
-        slice :@ @(FxSeqSlice\slice)
+        slice :@ @(FxSeqSlicePublic\slice)
         reverse :@ @(FxSeqReverse\reverse)
         concat :@ @(FxSeqConcat\concat)
         compress :@ @(FxSeqCompress\compress)
@@ -9914,7 +9922,7 @@ fun:
         call.more :@ @(FxMore\more)
         call.trampoline :@ @(FxTrampoline\trampoline)
         seq.range :@ @(FxSeqRange\range)
-        seq.slice :@ @(FxSeqSlice\slice)
+        seq.slice :@ @(FxSeqSlicePublic\slice)
         seq.reverse :@ @(FxSeqReverse\reverse)
         seq.concat :@ @(FxSeqConcat\concat)
         seq.compress :@ @(FxSeqCompress\compress)

@@ -57,6 +57,14 @@ FxSeqSlice:
             i += 1
         return: out
 
+FxSeqSlicePublic:
+    source :@
+    int: begin end
+    return: @
+    slice:
+        throws: copy(@(FxSeqSlice\slice\throws)) SequenceStep
+        return: FxSeqSlice\slice(source begin end)
+
 FxSeqReverse:
     source :@
     return: @

@@ -1830,6 +1830,13 @@
   "FxSeqSize\\sum": [
     "SequenceSize"
   ],
+  "FxSeqSlicePublic\\slice": [
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize",
+    "SequenceStep"
+  ],
   "FxSeqSlice\\slice": [
     "FxKernelFailure",
     "FxTypeToken",

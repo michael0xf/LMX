@@ -310,7 +310,7 @@ PublishedFamilies:
     ---
     slice:
         default:
-            call :@ @(FxSeqSlice\slice)
+            call :@ @(FxSeqSlicePublic\slice)
             operand :@ StandardOperands\const\slice
     ---
     reverse:

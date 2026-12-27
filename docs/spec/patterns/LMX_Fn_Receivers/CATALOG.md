@@ -67,7 +67,7 @@ Unary and binary user operators require explicit registration in `sys.operators`
 | `more` | `more(thunk)` | **default** [`FxMore\more`](src/containers.lmx) → `StandardOperands\const\more` (asOperand) |
 | `trampoline` | `trampoline(current)` | **default** [`FxTrampoline\trampoline`](src/containers.lmx) → `StandardOperands\const\trampoline` (asOperand) |
 | `range` | `range(start, stop, step=1) / range(start stop step profile)` | **default** [`FxSeqRange\range`](src/sequences.lmx) → `StandardOperands\const\range_default` (asOperand); **profile** [`FxProfileRange\range`](src/sequence_profiles.lmx) → `StandardOperands\const\range_profile` (asOperand) |
-| `slice` | `slice(source begin end)` | **default** [`FxSeqSlice\slice`](src/sequences.lmx) → `StandardOperands\const\slice` (asOperand) |
+| `slice` | `slice(source begin end)` | **default** [`FxSeqSlicePublic\slice`](src/sequences.lmx) → `StandardOperands\const\slice` (asOperand) |
 | `reverse` | `reverse(source)` | **default** [`FxSeqReverse\reverse`](src/sequences.lmx) → `StandardOperands\const\reverse` (asOperand) |
 | `concat` | `concat(parts)` | **default** [`FxSeqConcat\concat`](src/sequences.lmx) → `StandardOperands\const\concat` (asOperand) |
 | `compress` | `compress(source mask)` | **default** [`FxSeqCompress\compress`](src/sequences.lmx) → `StandardOperands\const\compress` (asOperand) |

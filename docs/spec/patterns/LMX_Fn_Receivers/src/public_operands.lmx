@@ -58,7 +58,7 @@ StandardOperands:
         trampoline :@ FxAsOperand\asOperand(@(FxTrampoline\trampoline), @(FxOperatorTemplates\prefix))
         range_default :@ FxAsOperand\asOperand(@(FxSeqRange\range), @(FxOperatorTemplates\binary))
         range_profile :@ FxAsOperand\asOperand(@(FxProfileRange\range), @(FxOperatorTemplates\binary))
-        slice :@ FxAsOperand\asOperand(@(FxSeqSlice\slice), @(FxOperatorTemplates\binary))
+        slice :@ FxAsOperand\asOperand(@(FxSeqSlicePublic\slice), @(FxOperatorTemplates\binary))
         reverse :@ FxAsOperand\asOperand(@(FxSeqReverse\reverse), @(FxOperatorTemplates\prefix))
         concat :@ FxAsOperand\asOperand(@(FxSeqConcat\concat), @(FxOperatorTemplates\prefix))
         compress :@ FxAsOperand\asOperand(@(FxSeqCompress\compress), @(FxOperatorTemplates\binary))

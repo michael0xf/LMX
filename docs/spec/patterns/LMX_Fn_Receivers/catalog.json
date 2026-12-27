@@ -5081,7 +5081,7 @@
     "id": 60,
     "name": "slice",
     "public_name": "slice",
-    "api": "FxSeqSlice\\slice",
+    "api": "FxSeqSlicePublic\\slice",
     "source": "src/sequences.lmx",
     "signature": "slice(source begin end)",
     "scope": "validated half-open selection preserving actual storage profile",
@@ -5094,7 +5094,7 @@
     "lmx_executed": false,
     "forms": {
       "call": {
-        "target": "FxSeqSlice\\slice",
+        "target": "FxSeqSlicePublic\\slice",
         "route": "existing-receiver",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
@@ -5112,7 +5112,7 @@
     "variants": [
       {
         "family": "default",
-        "api": "FxSeqSlice\\slice",
+        "api": "FxSeqSlicePublic\\slice",
         "source": "src/sequences.lmx",
         "roles": [
           "DECLARED_INPUT_ROLES"
@@ -5121,7 +5121,7 @@
         "throws": "finite declared source contract plus actually reached adaptive preparation",
         "publication_status": "ordinary_source_and_explicit_operator_registration; runtime_NOT_RUN",
         "call": {
-          "target": "FxSeqSlice\\slice",
+          "target": "FxSeqSlicePublic\\slice",
           "route": "existing-receiver",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -5151,10 +5151,11 @@
             "FxKernelFailure",
             "FxTypeToken",
             "ReceiverIndex",
-            "SequenceSize"
+            "SequenceSize",
+            "SequenceStep"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxSeqSlice:\n    source :@\n    int: begin end\n    return: @"
+          "source_declaration": "FxSeqSlicePublic:\n    source :@\n    int: begin end\n    return: @"
         },
         "operator_template": "FxOperatorTemplates\\binary"
       }

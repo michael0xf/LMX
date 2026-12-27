@@ -73,6 +73,8 @@ retain their existing contracts. Public `slice` takes an exclusive **end**,
 public `append` mutates, and public `concat` takes **one sequence of parts**.
 They are not aliases for those older helpers.
 
+`FxSeqSlicePublic\slice` is the published `slice`. Its strict body has no step; `SequenceStep` belongs to the profile `slice(source spec)`, which the suffix `x[a:b:c]` reaches today and which has no text of its own here yet. The four published references (`src/public.lmx` lines 65 and 284, `src/public_families.lmx` line 313, `src/public_operands.lmx` line 61) name `FxSeqSlicePublic\slice`, written by `tools/build_operation_catalog.py` from `operation_definitions.json`; the internal calls `FxSeqSlice\slice(...)` stay as they are.
+
 ## 3. Public export map
 
 These are direct entries of the current kernel, not a separately versioned
@@ -81,7 +83,7 @@ library. The sequence API additions have these 14 callable forms:
 | Public receiver | Implementation | Main result |
 | --- | --- | --- |
 | `range(start, stop, step := 1)` | `FxSeqRange\range` | Dense `[]int`, exclusive stop |
-| `slice(source begin end)` | `FxSeqSlice\slice` | New container of the source's element-storage profile |
+| `slice(source begin end)` | `FxSeqSlicePublic\slice` | New container of the source's element-storage profile |
 | `reverse(source)` | `FxSeqReverse\reverse` | Same profile, reverse physical order |
 | `concat(parts)` | `FxSeqConcat\concat` | Dense T only when every part is dense with the same complete T; otherwise `[]@` |
 | `compress(source mask)` | `FxSeqCompress\compress` | Same profile; zero excludes, nonzero int includes |

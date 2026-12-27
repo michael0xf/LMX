@@ -1,0 +1,80 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Disposable, single-run host checks. Read the input only once, including
+# original line endings. check.command supplies a zero-terminated text buffer.
+HostInput:
+    problem:
+        why :@char
+        fail:
+            c.fprintf(c.stderr "%s\n" why)
+            c.exit(1)
+    field:
+        row :@c.cJSON
+        key :@char
+        return: @c.cJSON
+        get:
+            item :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(row key)
+            if: item = 0
+                problem\fail(key)
+            return: item
+    string:
+        row :@c.cJSON
+        key :@char
+        return: @char
+        get:
+            item :@char c.cJSON_GetStringValue(field\get(row key))
+            if: item = 0
+                problem\fail(key)
+            return: item
+    file:
+        path :@char
+        return: @char
+        read:
+            args :@c.cJSON c.cJSON_Parse("[\"cat\",\"--\"]")
+            c.cJSON_AddItemToArray(args c.cJSON_CreateString(path))
+            raw :@char check.command\run(args 0 10000U 0)
+            c.cJSON_Delete(args)
+            if: raw = 0
+                problem\fail(path)
+            return: raw
+    document:
+        path :@char
+        hashes :@c.cJSON
+        return: @c.cJSON
+        load:
+            raw :@char file\read(path)
+            doc :@c.cJSON c.cJSON_ParseWithOpts(raw 0 1)
+            if: doc = 0 || hashes != 0 && c.strstr(raw "\\u0000") != 0
+                problem\fail(path)
+            if: hashes != 0
+                args :@c.cJSON c.cJSON_Parse("[\"sha256sum\"]")
+                hex :@char check.command\run(args raw 10000U 0)
+                if: hex = 0 || c.strspn(hex "0123456789abcdef") != 64U
+                    problem\fail(path)
+                hex[64] := 0
+                c.cJSON_AddStringToObject(hashes path hex)
+                c.free(hex)
+                c.cJSON_Delete(args)
+            c.free(raw)
+            return: doc
+    # jq only indents JSON, including empty dictionaries and quoted keys.
+    report:
+        value :@c.cJSON
+        path :@char
+        write:
+            args :@c.cJSON c.cJSON_Parse("[\"jq\",\"-M\",\".\"]")
+            raw :@char c.cJSON_PrintUnformatted(value)
+            text :@char check.command\run(args raw 10000U 0)
+            if: text = 0
+                problem\fail("Could not format report")
+            if: path = 0
+                c.fputs(text c.stdout)
+            else:
+                if: check.file\write(path text c.strlen(text)) = 0
+                    problem\fail(path)
+            c.cJSON_free(raw)
+            c.free(text)
+            c.cJSON_Delete(args)

@@ -41,8 +41,8 @@ Java/C/host receipts относятся к редакции 28 ноября 2026
 
 ```sh
 python3 docs/com.mtk.map/validation/static_check.py
-python3 docs/com.mtk.map/validation/check_coverage.py
-python3 docs/com.mtk.map/validation/p0_host_oracle.py
+sh docs/com.mtk.map/validation/run_host.sh "$TOOL" "$(mktemp -d)/coverage" check_coverage --report /tmp/coverage.json
+sh docs/com.mtk.map/validation/run_host.sh "$TOOL" "$(mktemp -d)/p0" p0_host_oracle --report /tmp/p0_host.json
 ```
 
 Команды перезаписывают только собственные JSON-отчёты. Первая не реализует
@@ -51,14 +51,23 @@ source/class/method/line ключи. Третья проверяет модел�
 и checkpoint (host oracle, не P0); её Unicode-проверки читают уже существующие
 parser fixtures.
 
-Поддерживаемые исходники проверок —
-[static_check.py](static_check.py), [check_coverage.py](check_coverage.py) и
-[p0_host_oracle.py](p0_host_oracle.py). Каждая берёт каталог своего файла и
-пишет туда свой отчёт. Дубли на снятом bootstrap-диалекте и соответствующие
-Windows-бинарники удалены: в этом документационном снимке нет ядра для их
-достоверного переноса и пересборки. Проверки на Python остаются host-проверками,
-а не исполнением LMX. Старые receipts сохраняют факты своих запусков и не
-подтверждают работу изменённых LMX-исходников.
+Для [проверки покрытия](check_coverage.lm2) и [проверки модели P0](p0_host_oracle.lm2)
+в Linux нужен Tool в переменной `TOOL`. [Сборщик](run_host.sh) принимает путь
+к нему, новый каталог и имя проверки. Необязательный `--report` задаёт путь
+относительно места запуска. Без этого параметра результат пишется в
+`coverage_summary.json` или `p0_host_report.json` рядом с исходником.
+[Чтение и вывод](host.lm2) используют пакет `check`, `cat`, `sha256sum` и `jq`
+для форматирования JSON. Если покрытие не совпадает, программа печатает
+отсутствующие и лишние ключи и оставляет прежний отчёт на месте.
+
+[Шесть образцов](p0_coordinates.json) привязаны к прежнему выводу P0.
+В `tests/parser/current/expectations.json` он теперь лежит в
+`historical_expectation.stdout_exact`. Проверка сопоставляет этот архив
+с координатами в байтах и символах исходных строк. Она не вызывает парсер
+ядра 3 и не переносит на него ожидания старого ядра.
+
+[Статическая проверка](static_check.py) пока запускается на Python.
+Старые отчёты относятся к своим исходникам.
 
 [MapJavaInventory.java](MapJavaInventory.java) — исходник извлечения AST.
 Он вызывает `JavacTask.parse()` без подстановки отсутствующих внешних

@@ -1,0 +1,97 @@
+# One JSON tuple per Java declaration. A line match alone is insufficient.
+MapCoverage:
+    index:
+        seen :@c.cJSON
+        statuses :@c.cJSON
+        hashes :@c.cJSON
+        file :@char
+        list :@char
+        pathKey :@char
+        marker :@char
+        method :@char
+        source :int
+        return: int
+        add:
+            doc :@c.cJSON HostInput.document\load(file hashes)
+            rows :@c.cJSON HostInput.field\get(doc list)
+            if: c.cJSON_IsArray(rows) = 0
+                HostInput.problem\fail(list)
+            row :@c.cJSON rows\child
+            while: row != 0
+                path :@char c.strstr(HostInput.string\get(row pathKey) marker)
+                line :@c.cJSON HostInput.field\get(row "line")
+                if: path = 0 || c.cJSON_IsNumber(line) = 0 || line\valuedouble != line\valueint
+                    HostInput.problem\fail(file)
+                tuple :@c.cJSON c.cJSON_CreateArray()
+                c.cJSON_AddItemToArray(tuple c.cJSON_CreateString(path + c.strlen(marker)))
+                c.cJSON_AddItemToArray(tuple c.cJSON_CreateString(HostInput.string\get(row "class")))
+                c.cJSON_AddItemToArray(tuple c.cJSON_CreateString(HostInput.string\get(row method)))
+                c.cJSON_AddItemReferenceToArray(tuple line)
+                key :@char c.cJSON_PrintUnformatted(tuple)
+                item :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(seen key)
+                if: item = 0
+                    item := c.cJSON_AddNumberToObject(seen key 0)
+                if: (item\valueint & source) != 0
+                    if: source = 4
+                        HostInput.problem\fail("AssertionError: duplicate inventory item")
+                    HostInput.problem\fail("AssertionError: duplicate mapping")
+                c.cJSON_SetNumberValue(item item\valueint + source)
+                c.cJSON_free(key)
+                c.cJSON_Delete(tuple)
+                if: source != 4
+                    label :@char HostInput.string\get(row "status")
+                    count :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(statuses label)
+                    if: count = 0
+                        count := c.cJSON_AddNumberToObject(statuses label 0)
+                    c.cJSON_SetNumberValue(count count\valueint + 1)
+                row := row\next
+            n :int c.cJSON_GetArraySize(rows)
+            c.cJSON_Delete(doc)
+            return: n
+    start:
+        return: int
+        run:
+            seen :@c.cJSON c.cJSON_CreateObject()
+            counts :@c.cJSON c.cJSON_CreateObject()
+            hashes :@c.cJSON c.cJSON_CreateObject()
+            inventory :@char "java_method_inventory.json"
+            total :int index\add(seen counts hashes inventory "declarations" "source_path" "java_original/" "name" 4)
+            storage :int index\add(seen counts hashes "coverage_storage.json" "entries" "source" "com.mtk.map/" "method" 1)
+            upper :int index\add(seen counts hashes "coverage_tags.json" "methods" "original_archive_path" "com.mtk.map/" "name" 2)
+            row :@c.cJSON seen\child
+            errors :int 0
+            while: row != 0
+                # Require exactly inventory + one owner for every key.
+                if: (row\valueint & 3) = 3
+                    HostInput.problem\fail("AssertionError: overlapping ownership")
+                if: row\valueint != 5 && row\valueint != 6
+                    label :@char "extra"
+                    if: row\valueint = 4
+                        label := "missing"
+                    c.fprintf(c.stderr "%s: %s\n" label row\string)
+                    errors += 1
+                row := row\next
+            if: errors != 0
+                return: 1
+            report :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(report "status" "EXACT_AST_COVERAGE_PASS")
+            c.cJSON_AddStringToObject(report "inventory" inventory)
+            c.cJSON_AddNumberToObject(report "total_declarations" total)
+            c.cJSON_AddNumberToObject(report "storage_declarations" storage)
+            c.cJSON_AddNumberToObject(report "upper_declarations" upper)
+            c.cJSON_AddNumberToObject(report "overlap" 0)
+            c.cJSON_AddNumberToObject(report "missing" 0)
+            c.cJSON_AddItemToObject(report "status_counts" counts)
+            c.cJSON_AddItemToObject(report "input_sha256" hashes)
+            c.cJSON_AddStringToObject(report "scope" "Source-to-draft mapping completeness; not LMX compilation or runtime acceptance")
+            path :@char c.getenv("MAP_REPORT")
+            if: path = 0
+                path := "coverage_summary.json"
+            HostInput.report\write(report path)
+            c.cJSON_DeleteItemFromObjectCaseSensitive(report "inventory")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(report "input_sha256")
+            c.cJSON_DeleteItemFromObjectCaseSensitive(report "scope")
+            HostInput.report\write(report 0)
+            c.cJSON_Delete(report)
+            c.cJSON_Delete(seen)
+            return: 0

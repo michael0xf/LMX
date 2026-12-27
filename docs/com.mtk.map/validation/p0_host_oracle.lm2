@@ -1,0 +1,196 @@
+include: "<time.h>"
+# Host arithmetic and archived coordinate samples only. No parser invocation.
+P0Host:
+    position:
+        point :int
+        start :int
+        stop :int
+        fresh :int
+        right :int
+        return: int
+        shift:
+            if: point < start
+                return: point
+            if: point > stop
+                return: point - stop + fresh
+            if: right || (point = stop && stop > start)
+                return: fresh
+            return: start
+    # The first edit has dirtied [a,b]. Map it through the second edit and
+    # compare the envelope with independently tabulated images of all gaps.
+    pair:
+        a :int
+        b :int
+        start :int
+        stop :int
+        fresh :int
+        size :int
+        expectLeft :int
+        expectRight :int
+        compare:
+            low :int position\shift(a start stop fresh 0)
+            high :int position\shift(b start stop fresh 1)
+            if: start < low
+                low := start
+            if: fresh > high
+                high := fresh
+            if: size >= 0
+                left :[9]int
+                right :[9]int
+                i :int 0
+                while: i <= size
+                    left[i] := i
+                    right[i] := i
+                    if: i >= start && i <= stop
+                        left[i] := start
+                        right[i] := fresh
+                        if: stop > start && i = stop
+                            left[i] := fresh
+                    if: i > stop
+                        left[i] += fresh - stop
+                        right[i] += fresh - stop
+                    i += 1
+                expectLeft := start
+                expectRight := fresh
+                if: left[a] < expectLeft
+                    expectLeft := left[a]
+                if: right[b] > expectRight
+                    expectRight := right[b]
+            if: low != expectLeft || high != expectRight
+                c.fprintf(c.stderr "Bad envelope [%d,%d] through %d,%d,%d\n" a b start stop fresh)
+                c.exit(1)
+    # Enumerate edits on 0..size, first selecting a range then adding 0..2
+    # characters. The second invocation sees the resulting document length.
+    edits:
+        size :int
+        a :int
+        b :int
+        return: int
+        count:
+            total :int 0
+            start :int 0
+            while: start <= size
+                stop :int start
+                while: stop <= size
+                    added :int (stop = start)
+                    while: added <= 2
+                        if: a < 0
+                            total += edits\count(size + start + added - stop start start + added)
+                        else:
+                            pair\compare(a b start stop start + added size 0 0)
+                            total += 1
+                        added += 1
+                    stop += 1
+                start += 1
+            return: total
+    checkpoints:
+        size :int
+        return: int
+        count:
+            total :int 0
+            flags :int 0
+            while: flags < (1 << size)
+                before :int 0
+                while: before <= size
+                    lo :int 0
+                    hi :int size
+                    while: lo < hi
+                        mid :int (lo + (hi - lo) / 2)
+                        if: mid < before || mid = 0
+                            lo := mid + 1
+                        else:
+                            hi := mid
+                    lo -= 1
+                    while: lo >= 0 && (flags & (1 << lo)) = 0
+                        lo -= 1
+                    expected :int -1
+                    at :int 0
+                    while: at < size
+                        if: (at < before || at = 0) && (flags & (1 << at)) != 0
+                            expected := at
+                        at += 1
+                    if: lo != expected
+                        HostInput.problem\fail("Checkpoint search differs from linear scan")
+                    total += 1
+                    before += 1
+                flags += 1
+            return: total
+    coordinates:
+        rows :@c.cJSON
+        verify:
+            fixtures :@c.cJSON HostInput.document\load("p0_coordinates.json" 0)
+            entries :@c.cJSON HostInput.document\load("../../../tests/parser/current/expectations.json" 0)
+            if: c.cJSON_GetArraySize(fixtures) != 6
+                HostInput.problem\fail("Expected six coordinate fixtures")
+            sample :@c.cJSON fixtures\child
+            while: sample != 0
+                if: c.cJSON_GetArraySize(sample) != 3 || c.cJSON_IsString(sample\child) = 0 || c.cJSON_IsString(sample\child\next) = 0 || c.cJSON_IsNumber(sample\child\next\next) = 0
+                    HostInput.problem\fail("Malformed coordinate sample")
+                name :@char sample\child\valuestring
+                raw :@char sample\child\next\valuestring
+                mark :@char c.strchr(raw 123)
+                points :int 0
+                here :@char raw
+                while: here[0] != 0 && here != mark
+                    if: (here[0] & 192) != 128
+                        points += 1
+                    here := here + 1U
+                entry :@c.cJSON entries\child
+                while: entry != 0 && c.strcmp(HostInput.string\get(entry "path") name) != 0
+                    entry := entry\next
+                if: mark = 0 || entry = 0 || points != sample\child\next\next\valueint
+                    HostInput.problem\fail(name)
+                path :[512]char
+                if: c.snprintf(@path[0] 512U "../../../%s" name) >= 512
+                    HostInput.problem\fail(name)
+                text :@char HostInput.file\read(@path[0])
+                old :@c.cJSON HostInput.field\get(entry "historical_expectation")
+                tag :@char c.strstr(HostInput.string\get(old "stdout_exact") "MIX at ")
+                if: c.strstr(text raw) = 0 || tag = 0 || tag[7] < '0' || tag[7] > '9' || c.strtol(tag + 7U 0 10) != points
+                    HostInput.problem\fail(name)
+                row :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddStringToObject(row "fixture" name)
+                c.cJSON_AddNumberToObject(row "source_token_codepoints" points)
+                c.cJSON_AddNumberToObject(row "source_token_utf8_bytes" mark - raw)
+                c.cJSON_AddNumberToObject(row "existing_expected_p0" points)
+                c.cJSON_AddItemToArray(rows row)
+                c.free(text)
+                sample := sample\next
+            c.cJSON_Delete(entries)
+            c.cJSON_Delete(fixtures)
+    start:
+        return: int
+        run:
+            arithmetic :int 0
+            checkpointsTotal :int 0
+            n :int 0
+            while: n <= 8
+                if: n <= 6
+                    arithmetic += edits\count(n -1 -1)
+                if: n > 0
+                    checkpointsTotal += checkpoints\count(n)
+                n += 1
+            pair\compare(8 12 0 0 2 -1 0 14)
+            pair\compare(4 4 1 1 4 -1 1 7)
+            if: arithmetic != 10220 || checkpointsTotal != 4096
+                HostInput.problem\fail("Incomplete enumeration")
+            rows :@c.cJSON c.cJSON_CreateArray()
+            coordinates\verify(rows)
+            report :@c.cJSON c.cJSON_CreateObject()
+            stamp :c.time_t c.time(0)
+            date :[32]char
+            c.strftime(@date[0] 32U "%Y-%m-%dT%H:%M:%S+00:00" c.gmtime(@stamp))
+            c.cJSON_AddStringToObject(report "generated_utc" @date[0])
+            c.cJSON_AddStringToObject(report "status" "HOST_ORACLE_PASS")
+            c.cJSON_AddStringToObject(report "runtime" "LMX host arithmetic and historical coordinates only")
+            c.cJSON_AddNumberToObject(report "two_edit_combinations" arithmetic)
+            c.cJSON_AddNumberToObject(report "checkpoint_combinations" checkpointsTotal)
+            c.cJSON_AddItemToObject(report "coordinate_fixture_checks" rows)
+            c.cJSON_AddItemToObject(report "not_run" c.cJSON_Parse("[\"LMX case execution\",\"production P0 parser\",\"incremental node reuse\",\"Message execution\"]"))
+            path :@char c.getenv("MAP_REPORT")
+            if: path = 0
+                path := "p0_host_report.json"
+            HostInput.report\write(report path)
+            c.printf("%c\"status\": \"HOST_ORACLE_PASS\", \"two_edit_combinations\": %d, \"checkpoint_combinations\": %d, \"coordinate_fixtures\": %d%c\n" 123 arithmetic checkpointsTotal c.cJSON_GetArraySize(rows) 125)
+            c.cJSON_Delete(report)
+            return: 0

@@ -25,3 +25,17 @@
 None of these, by the lines read, names the graph of the kernel: each takes the graph of its Thread or arena, which in an own product is the product's. **Not yet proved:** that nothing done with that pointer looks for a kernel cell; that is the next step, at these nine or ten places.
 
 **So the order for B:** (1) the incoming call by machine code, with no edge to the interpreter; (2) the judge takes these places as reads of the Thread's own graph.
+
+## The places, read by their text (join227)
+
+| Place | What it does with the pointer | Looks for a cell of the kernel? |
+| --- | --- | --- |
+| `Thread\item_to_ref_lmx\graph` (thread.lm2:113) | returns the Thread's own graph | no: what its callers do is below |
+| `Exchange\arena_root_path\method` (a caller of it, in every letter) | **walks from the root by the NAMES of the letter's path** | **yes, where the path names a cell of the kernel**: that is the one real case. Own only when every `post:` target is a method of the program, which the translator sees; finder's late refusals are the others |
+| `Thread\made_to_ref_lmx\of` (:41) | copies `program_graph`, copies the graph, puts a row for the body, finds `main` | no name of the kernel; `main` is asked through `InterpreterPost` (thread.lm2:56), which is the incoming-call edge to cut |
+| `Thread\item_entry\dispatch` (:982, :1013) | calls the body by the row of this graph, hands it `parent(graph)` | no: the row is found by the node, not by a name |
+| `Calls\arena_graph_body\row` | a table of the arena keyed by the graph node | no |
+| `Stub\begin\run` (stub.lm2:402) | writes `program_graph` | no read: marked by the field's name only (opus: let the judge ask the place) |
+| `Stub\again\turn`, four of `Door` | `Door\item_to_int\turned` returns at `arena\door = 0`; the door is opened only by door.lm2:22 and :39 | dead in a program without `sys.door`; with it, the door reads a text of LMX and evaluates it: **keep such a program whole** |
+
+So two conditions of the judge, both seen at translation: every `post:` target is a method of the program; no `sys.door`. Under them these places read only the Thread's own graph. **Still not proved:** that `parent(graph)` handed to a body is never climbed to a kernel cell; it is the next thing to read.

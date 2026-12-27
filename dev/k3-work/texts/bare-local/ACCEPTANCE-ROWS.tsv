@@ -9,3 +9,11 @@ bare_local_link_through	../programs/bare_local_link_through.lm2	Bk6\run	5	a step
 bare_local_link_compared	../programs/bare_local_link_compared.lm2	Bk7\run	2	the pointer against 0
 bare_local_no_structure	../programs/bare_local_no_structure.lm2	Ns1\run	abort	the address of a scalar: stops by words
 bare_local_null	../programs/bare_local_null.lm2	Ns3\run	abort	a null pointer: stops by words
+bare_local_other_model	../programs/bare_local_other_model.lm2	Probe\run	35	the place takes the address of another Structure: the field is found in it
+bare_local_other_model_link	../programs/bare_local_other_model_link.lm2	Probe\run	35	the same through a field that is a pointer
+bare_local_same_model	../programs/bare_local_same_model.lm2	Un1\run	33	0 and the same model again: the direct step stays
+bare_local_input_other	../programs/bare_local_input_other.lm2	Un2\run	5	an input with a written default, given another Structure
+bare_local_input_default	../programs/bare_local_input_default.lm2	Un3\run	3	the same input left out: the default
+bare_local_address_out	../programs/bare_local_address_out.lm2	Un4\run	5	the address of the place goes out and is written there
+bare_local_cycle	../programs/bare_local_cycle.lm2	Un5\run	16	one read in a cycle meets two Structures by turns
+bare_local_by_another	../programs/bare_local_by_another.lm2	Un6\run	5	the value comes from another bare place

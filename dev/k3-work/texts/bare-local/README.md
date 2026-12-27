@@ -8,4 +8,15 @@ For kernel 227, over `../owner-record`. 51 names of the author's library read so
 
 Not written, refused by words: a bare condition `if: p\ok`, `!p\ok`, `p\a && p\b` (nothing states the TYPE; the library writes `!= 0`). A store, `p\ok := 9`, gives C that does not build: next.
 
+## What the written value proves (fable_pc, WALK-NOTES «Section 57, the assumption withdrawn», 27 December)
+
+`o :@ @RecA`, then `o := @RecB`: `o\n` read the slot of RecA in RecB, 1 for 5, with no word; so did an input `o :@ @RecA` given another Structure. Found by mac-haiku. The written value tells what a bare place holds only where the text of the method proves it; else the step goes by name.
+
+- A local: proved where no value of another or of no known model is assigned to it in the method and its address is not taken. An assignment of 0 changes nothing. A name declared twice in one method counts as one: the slower way, never a wrong one.
+- An input: never proved, whatever default is written.
+- A field of the graph, `left :@ @SharedValue`: as before, a slice of its own after the count of mac-finder. KNOWN SILENT until then.
+- A TYPE written at the place, `o :@RecA`: the direct step, no cost.
+
+`state_cell_model_to_int_told\unsure`, asked by the two functions that tell the model of a written value; WalkState\told_depth ends `o := q`, `q := o`.
+
 Proof: two generations built, the rows right in compiled code; the interpreter asked of the six of the library, right. Equal generations, the neighbours and the cost are still to be run, over the commit of 226.

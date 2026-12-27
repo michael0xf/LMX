@@ -1,0 +1,15 @@
+RecA:
+    pad :int 1
+    n :int 3
+RecB:
+    n :int 5
+    pad :int 1
+Un6:
+    return: int
+    run:
+        o :@ @RecA
+        q :@ @RecB
+        o := q
+        r :int o\n
+        return: r
+end: Un6

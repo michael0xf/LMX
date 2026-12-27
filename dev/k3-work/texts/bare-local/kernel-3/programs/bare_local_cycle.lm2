@@ -1,0 +1,21 @@
+RecA:
+    pad :int 1
+    n :int 3
+RecB:
+    n :int 5
+    pad :int 1
+Un5:
+    return: int
+    run:
+        o :@ 0
+        sum :int 0
+        i :int 0
+        while: i < 4
+            o := @RecA
+            if: i % 2 = 1
+                o := @RecB
+            r :int o\n
+            sum := sum + r
+            i := i + 1
+        return: sum
+end: Un5

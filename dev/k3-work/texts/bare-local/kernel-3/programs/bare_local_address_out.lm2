@@ -1,0 +1,20 @@
+RecA:
+    pad :int 1
+    n :int 3
+RecB:
+    n :int 5
+    pad :int 1
+UnOut:
+    at :@@
+    return: int
+    turn:
+        at[0] := @RecB
+        return: 0
+Un4:
+    return: int
+    run:
+        o :@ @RecA
+        UnOut\turn(@o)
+        r :int o\n
+        return: r
+end: Un4

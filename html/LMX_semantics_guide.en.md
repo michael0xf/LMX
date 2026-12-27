@@ -1279,7 +1279,7 @@ Fill the whole Array with one value, then change only its second element:
 ScalarFill:
     return: @
     run:
-        throws: copy(@`.:`\throws) copy(@(slice\throws)) copy(@`:=`\throws) ReceiverIndex
+        throws: copy(@`.:`\throws) copy(@(slice\throws)) copy(@`:=`\throws)
         values :[]int [3 4 5]
         values[:] .: [7]
         values[1] := 8
@@ -1290,7 +1290,7 @@ First `values[:] .: [7]` writes `7` to all three cells. Then `values[1] := 8` ch
 
 ![The value 7 fills three positions. A second write changes only the middle value to 8.](figures/LMX_semantics_guide-fill.en.svg)
 
-The Array length stays three throughout. Indices [start at zero](reading/arrays-lists.en.md#reading-content). In `throws`, `ReceiverIndex` names a possible indexing failure.
+The Array length stays three throughout. Indices [start at zero](reading/arrays-lists.en.md#reading-content). In L3 and in interpreted L2 an index out of range is an [implicit failure](LMX_semantics.en.md#admission-failure-name): the language raises it itself under the name `interpreter`, so `throws` needs no line for it and catching it is optional.
 
 <a id="reflection-examples"></a>
 <a id="header-receivers"></a>

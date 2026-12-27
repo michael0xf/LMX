@@ -83,7 +83,7 @@ selected начинает указывать на other. Ссылка original �
 ReferenceRebinding:
     return: @
     run:
-        throws: copy(@(`:=`\throws)) ReceiverIndex
+        throws: copy(@(`:=`\throws))
         []int: source := [1 2 3], other := [7 8 9]
         @: selected := @source, original := selected
         selected := @other
@@ -103,7 +103,7 @@ ReferenceRebinding:
 ElementAssignmentIdentity:
     return: @
     run:
-        throws: copy(@(`:=`\throws)) ReceiverIndex
+        throws: copy(@(`:=`\throws))
         []int: values := [1 2 3], other := [7 8 9]
         alias :@ @values
         values := other
@@ -144,7 +144,7 @@ PlaceRotation:
 ScalarFill:
     return: @
     run:
-        throws: copy(@(`.:`\throws)) copy(@(slice\throws)) copy(@(`:=`\throws)) ReceiverIndex
+        throws: copy(@(`.:`\throws)) copy(@(slice\throws)) copy(@(`:=`\throws))
         values :[]int [3 4 5]
         values[:] .: [7]
         values[1] := 8
@@ -246,7 +246,7 @@ ReturnedArray:
 SiblingGroups:
     return: @
     run:
-        throws: copy(@(`:=`\throws)) ReceiverIndex
+        throws: copy(@(`:=`\throws))
         @: first second third
         (first second third) := (1 2) (3 4) (5 6)
         return: (first[0] first[1] second[0] second[1] third[0] third[1])
@@ -326,7 +326,7 @@ ComparisonAndAssignment:
 NestedPlaces:
     return: @
     run:
-        throws: copy(@(`:=`\throws)) ReceiverIndex
+        throws: copy(@(`:=`\throws))
         values :[]@ [(1 2) (3 4)]
         @: first := values[0], second := values[1]
         values := (second first)
@@ -367,7 +367,7 @@ DynamicDepth:
 FlatRowPlaces:
     return: @
     run:
-        throws: copy(@(`:=`\throws)) copy(@(`+=`\throws)) copy(@(slice\throws)) ReceiverIndex
+        throws: copy(@(`:=`\throws)) copy(@(`+=`\throws)) copy(@(slice\throws))
         values :[2][2]int [1 2; 3 4]
         alias :@ @values
         swapped :[2][2]int [values[2] values[3]; values[0] values[1]]

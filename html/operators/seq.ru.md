@@ -5278,7 +5278,7 @@ DictionarySize:
 ScalarFill:
     return: @
     run:
-        throws: copy(@`.:`\throws) copy(@(slice\throws)) copy(@`:=`\throws) ReceiverIndex
+        throws: copy(@`.:`\throws) copy(@(slice\throws)) copy(@`:=`\throws)
         values :[]int [3 4 5]
         values[:] .: [7]
         values[1] := 8

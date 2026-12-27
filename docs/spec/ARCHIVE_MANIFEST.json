@@ -3898,13 +3898,13 @@
     },
     {
       "path": "examples/assignment_forms/002_reference_rebinding.lm3",
-      "bytes": 312,
-      "sha256": "ccf4fa052b50623a89b4c417ed88cb2d0359f142c9d525026c959fd778f0ea5a"
+      "bytes": 298,
+      "sha256": "194175ccd544a7b7ae7d380baec9962f0518ef2da179c97a24fc4a4882416118"
     },
     {
       "path": "examples/assignment_forms/003_element_assignment_identity.lm3",
-      "bytes": 289,
-      "sha256": "7545e0e47f9a59b5680696703b2ebf69acf4fc41f63359d724407b6af78015ba"
+      "bytes": 275,
+      "sha256": "e2dec320057501236a04e66fe019474490a0748f7110fcb758bf2d7b18b04977"
     },
     {
       "path": "examples/assignment_forms/004_place_rotation.lm3",
@@ -3913,8 +3913,8 @@
     },
     {
       "path": "examples/assignment_forms/005_scalar_fill.lm3",
-      "bytes": 230,
-      "sha256": "f1afa7241a70882ef0f6941a6f3ad596c0dd0510727f83bc73298d1982bab894"
+      "bytes": 216,
+      "sha256": "69665b12f667cd9e8e360309def0438bf3a0bd3d0559f844dcb2d376e92f43c6"
     },
     {
       "path": "examples/assignment_forms/006_compound_updates.lm3",
@@ -3938,8 +3938,8 @@
     },
     {
       "path": "examples/assignment_forms/010_sibling_groups.lm3",
-      "bytes": 243,
-      "sha256": "dca83761d68ef996b583cf3569eb682559a8bf1a75f758d25a2f55b4fd126dcd"
+      "bytes": 229,
+      "sha256": "d8e30c31dd1f7fcd1925cbc410a885c36719870d6f44a25ff928f377f6a646ba"
     },
     {
       "path": "examples/assignment_forms/011_conditional_rhs.lm3",
@@ -3958,8 +3958,8 @@
     },
     {
       "path": "examples/assignment_forms/017_nested_places.lm3",
-      "bytes": 301,
-      "sha256": "03272274a8327dac7ecb6b5db5588246be040bd402b4fcc2dc1e6d44726cdd43"
+      "bytes": 287,
+      "sha256": "e6a8d54f77dc1bb9b99330306238718fbaba54c9c46a226eb7080bdd08c7c6e7"
     },
     {
       "path": "examples/assignment_forms/018_dynamic_depth.lm3",
@@ -3968,8 +3968,8 @@
     },
     {
       "path": "examples/assignment_forms/021_flat_row_places.lm3",
-      "bytes": 343,
-      "sha256": "e788f9eb86c3365a5e037358e30269cd80fd4d09e1043354013e248a992c00b5"
+      "bytes": 329,
+      "sha256": "75f39955d160abb67d94202858d3181eb31aa985e2905f6f9d89e21643ba2b9c"
     },
     {
       "path": "examples/assignment_forms/022_flat_fused_places.lm3",
@@ -3978,8 +3978,8 @@
     },
     {
       "path": "examples/assignment_forms/README.md",
-      "bytes": 25104,
-      "sha256": "055a2c29168f3a68ce9f5cbeeb2e72940c2469832cd74de6e350d2cdcd81a779"
+      "bytes": 25020,
+      "sha256": "249e2f8578572f6a8c8f9ef665ded55d5cacfaeebc9d999bd8f1e4dfff12c337"
     },
     {
       "path": "examples/assignment_forms/cases.json",
@@ -4008,13 +4008,13 @@
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__002_reference_rebinding.lm3",
-      "bytes": 312,
-      "sha256": "ccf4fa052b50623a89b4c417ed88cb2d0359f142c9d525026c959fd778f0ea5a"
+      "bytes": 298,
+      "sha256": "194175ccd544a7b7ae7d380baec9962f0518ef2da179c97a24fc4a4882416118"
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__003_element_assignment_identity.lm3",
-      "bytes": 289,
-      "sha256": "7545e0e47f9a59b5680696703b2ebf69acf4fc41f63359d724407b6af78015ba"
+      "bytes": 275,
+      "sha256": "e2dec320057501236a04e66fe019474490a0748f7110fcb758bf2d7b18b04977"
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__004_place_rotation.lm3",
@@ -4023,8 +4023,8 @@
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__005_scalar_fill.lm3",
-      "bytes": 230,
-      "sha256": "f1afa7241a70882ef0f6941a6f3ad596c0dd0510727f83bc73298d1982bab894"
+      "bytes": 216,
+      "sha256": "69665b12f667cd9e8e360309def0438bf3a0bd3d0559f844dcb2d376e92f43c6"
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__006_compound_updates.lm3",
@@ -4048,8 +4048,8 @@
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__010_sibling_groups.lm3",
-      "bytes": 243,
-      "sha256": "dca83761d68ef996b583cf3569eb682559a8bf1a75f758d25a2f55b4fd126dcd"
+      "bytes": 229,
+      "sha256": "d8e30c31dd1f7fcd1925cbc410a885c36719870d6f44a25ff928f377f6a646ba"
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__011_conditional_rhs.lm3",
@@ -4083,8 +4083,8 @@
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__017_nested_places.lm3",
-      "bytes": 301,
-      "sha256": "03272274a8327dac7ecb6b5db5588246be040bd402b4fcc2dc1e6d44726cdd43"
+      "bytes": 287,
+      "sha256": "e6a8d54f77dc1bb9b99330306238718fbaba54c9c46a226eb7080bdd08c7c6e7"
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__018_dynamic_depth.lm3",
@@ -4103,8 +4103,8 @@
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__021_flat_row_places.lm3",
-      "bytes": 343,
-      "sha256": "e788f9eb86c3365a5e037358e30269cd80fd4d09e1043354013e248a992c00b5"
+      "bytes": 329,
+      "sha256": "75f39955d160abb67d94202858d3181eb31aa985e2905f6f9d89e21643ba2b9c"
     },
     {
       "path": "examples/assignment_forms/doc_examples/src/assignment_forms__022_flat_fused_places.lm3",
@@ -11504,7 +11504,7 @@
     {
       "path": "tools/ternary_slices_reference.py",
       "bytes": 8862,
-      "sha256": "17edb757edd8dc17e9bf9837b273846bbe9daa19a48e8a70cb51a921567c19f6"
+      "sha256": "f694355eea7167696be71b5fe9676c1b422083b1b20b0cfbd4cf0297c1a1fe18"
     },
     {
       "path": "tools/test_array_expression_reference.py",
@@ -11644,7 +11644,7 @@
     {
       "path": "validation/assignment_forms_examples_20261214.json",
       "bytes": 27721,
-      "sha256": "ff6f8b955e5bc3c4c9b2fc111c63a84aa2839105da60e969893c2af6d8950429"
+      "sha256": "ffd51f289a90869f020ade17696561f75ef82a967c8809243c537ceeddcdbb1a"
     },
     {
       "path": "validation/base_docs_revision_20261130.json",
@@ -11833,8 +11833,8 @@
     },
     {
       "path": "validation/ternary_slices_reference_test.py",
-      "bytes": 9618,
-      "sha256": "e17c1b3f67b2771db40307e210321620763ce2b18043bbd1ec1f69f80080a7c5"
+      "bytes": 9616,
+      "sha256": "c5533a7ca63c7e86eab209bd7aeb440ca497f43aae9b44fbefb2cd9c4bd9e21c"
     },
     {
       "path": "validation/type_declaration_checks.json",

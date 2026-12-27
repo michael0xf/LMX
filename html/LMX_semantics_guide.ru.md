@@ -1279,7 +1279,7 @@ OverlapShift:
 ScalarFill:
     return: @
     run:
-        throws: copy(@`.:`\throws) copy(@(slice\throws)) copy(@`:=`\throws) ReceiverIndex
+        throws: copy(@`.:`\throws) copy(@(slice\throws)) copy(@`:=`\throws)
         values :[]int [3 4 5]
         values[:] .: [7]
         values[1] := 8
@@ -1290,7 +1290,7 @@ ScalarFill:
 
 ![Значение 7 занимает три позиции. Затем только средний элемент меняется на 8.](figures/LMX_semantics_guide-fill.ru.svg)
 
-Длина массива на обоих шагах равна трём. Индексы отсчитываются [от нуля](reading/arrays-lists.ru.md#reading-content). В `throws` имя `ReceiverIndex` обозначает возможный отказ при индексации.
+Длина массива на обоих шагах равна трём. Индексы отсчитываются [от нуля](reading/arrays-lists.ru.md#reading-content). В L3 и в интерпретируемом L2 выход индекса за границу — [неявный отказ](LMX_semantics.ru.md#admission-failure-name): язык выдаёт его сам под именем `interpreter`, поэтому в `throws` для него ничего не пишут, а перехватывать его необязательно.
 
 <a id="reflection-examples"></a>
 <a id="header-receivers"></a>

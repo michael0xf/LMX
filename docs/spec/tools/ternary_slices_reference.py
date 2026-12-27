@@ -111,14 +111,14 @@ def scalar_index_offset(length: int, index: int, *, checked=True):
     """
     integer(index, "index")
     if checked and not 0 <= index < length:
-        raise SliceFailure("ReceiverIndex", "scalar index outside array")
+        raise SliceFailure("interpreter", "scalar index outside array")
     return index
 
 
 def check_known_scalar_index(index: int):
     """Translation-time admission for a ready scalar index in any level."""
     if integer(index, "index") < 0:
-        raise SliceFailure("ReceiverIndex", "known negative scalar index")
+        raise SliceFailure("IndexDiagnostic", "known negative scalar index")
     return index
 
 

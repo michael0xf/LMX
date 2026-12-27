@@ -76,9 +76,9 @@ class Contracts(unittest.TestCase):
         self.assertEqual(strict_slice_values(source, 0, 2), out)
 
     def test_scalar_negative_never_means_from_end(self):
-        self.failure("ReceiverIndex", lambda: check_known_scalar_index(-1))
-        self.failure("ReceiverIndex", lambda: scalar_index_offset(7, -1))
-        self.failure("ReceiverIndex", lambda: scalar_index_offset(7, 7))
+        self.failure("IndexDiagnostic", lambda: check_known_scalar_index(-1))
+        self.failure("interpreter", lambda: scalar_index_offset(7, -1))
+        self.failure("interpreter", lambda: scalar_index_offset(7, 7))
         self.assertEqual(scalar_index_offset(7, -1, checked=False), -1)
         # The unchecked case calculates an invalid offset; no memory access.
 

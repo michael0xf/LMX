@@ -2012,7 +2012,7 @@ Assignment fills an existing Array. A pointer provides access to the original Ar
 ArrayCopyProbe:
     return: @
     run:
-        throws: copy(@`:=`\throws) ReceiverIndex
+        throws: copy(@`:=`\throws)
         destination :[]int [1 2 3]
         source :[3]int [8 13 21]
         destination := source

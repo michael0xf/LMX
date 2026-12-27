@@ -1,0 +1,3 @@
+left_known_entry	../programs/left_known_entry.lm2	Lkn1\run	7	two methods named only by fields: one is refused, the other takes its address in the group that owns a place; under a limit of time
+left_known_call	../programs/left_known_call.lm2	Lkn2\run	7	the other calls the refused one; under a limit of time
+left_known_address	../programs/left_known_address.lm2	Lkn3\run	7	the other takes the address of the refused one; under a limit of time

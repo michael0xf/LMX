@@ -1,0 +1,20 @@
+# the other takes the address of the refused one
+LkPlain:
+    a :int
+LkOne:
+    return: int
+    bad:
+        return: LkPlain\a
+LkTwo:
+    return: int
+    takes:
+        p :@ @(LkOne\bad)
+        return: p != 0
+LkF:
+    f :@ @(LkOne\bad)
+    g :@ @(LkTwo\takes)
+Lkn3:
+    return: int
+    run:
+        return: 7
+end: Lkn3

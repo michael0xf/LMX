@@ -1,0 +1,19 @@
+# the other calls the refused one
+LkPlain:
+    a :int
+LkOne:
+    return: int
+    bad:
+        return: LkPlain\a
+LkTwo:
+    return: int
+    takes:
+        return: LkOne\bad()
+LkF:
+    f :@ @(LkOne\bad)
+    g :@ @(LkTwo\takes)
+Lkn2:
+    return: int
+    run:
+        return: 7
+end: Lkn2

@@ -8,4 +8,4 @@ Now such a call goes through a function of its own, `<group>_lm_landed`: the hea
 
 A method that takes a place by `context:` stays refused when a stranger calls it.
 
-PROVED on the Mac: generations equal, C ae866dd72aa22aa0, pointers strict: clean; own rows 7 of 7, owner-record 21 of 21, owner-direct 5 of 6, the sixth being the row of ACCEPTANCE-CHANGED.tsv; the forms of Mix 70.61 thousand million instructions, their run answers 0. The neighbours are queued. The interpreter was not asked these programs.
+PROVED on the Mac: generations equal, C ae866dd72aa22aa0, pointers strict: clean; own rows 7 of 7, owner-record 21 of 21, owner-direct 5 of 6, the sixth being the row of ACCEPTANCE-CHANGED.tsv; the forms of Mix 70.61 thousand million instructions, their run answers 0. 207 neighbour rows of 207. The interpreter answers the seven programs alike.

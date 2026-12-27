@@ -1,6 +1,6 @@
-# LETTERS WITH TEXT OR OUTSIDE TARGETS, 226 commit 677f60eed (finder, 27 December 2026). Read from git objects, no checkout.
+# LETTERS WITH TEXT OR OUTSIDE TARGETS, 225 commit 677f60eed (the kernel of 225; the 226 tree is in the worktree join226) (finder, 27 December 2026). Read from git objects, no checkout.
 # Letter forms in the sources: post: with ask: and answer: blocks (sys.ask / sys.post / sys.answer do not occur in this commit: 0 hits).
-# Group acceptance = the 2357 rows of tools/lmx_dev/acceptance_cases.tsv at 677f60eed (the rows named ../programs and ../../libraries resolved from lmx-dev/kernel-3/tests).
+# Group acceptance = the 2357 rows of tools/lmx_dev/acceptance_cases.tsv at 677f60eed (225) (the rows named ../programs and ../../libraries resolved from lmx-dev/kernel-3/tests).
 # Group docs+libraries = every .lm2/.lmx under docs/com.mtk.map and lmx-dev/libraries (397 files).
 # Verdicts: natively answerable = target is a method of this file whose root is declared here (actuals may be data or code); refused later = target through a pointer to a kernel type, a kernel path, or a method name that exists nowhere here; undecided = target root or method lies in another file (not resolved by this scan); whole = the file asks for the kernel graph (sys.fromLmx / sys.toLmx / GraphTransfer / graph_tool / sys.translate / sys.interpret / sys.descriptor / sys.graph token), not touched.
 # Text at run: none found. Actuals: none = no argument; data = literal or name; code = a name of a structure with methods here; data+code = mixed. Not checked: a call chained in a call inside an actual.

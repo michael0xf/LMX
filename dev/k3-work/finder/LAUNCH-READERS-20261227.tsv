@@ -685,3 +685,4 @@ caller	lmx-dev/libraries/process/check/lmx/run.sh		1 lines that pass words or a 
 caller	lmx-dev/libraries/crypto/tests/kx.sh		1 lines that pass words or a file to an LMX program (grep count at origin/main)	sh or py caller, counted by file	rewritten by the plan (not read here)	
 caller	lmx-dev/libraries/check/pty/build.sh		1 lines that pass words or a file to an LMX program (grep count at origin/main)	sh or py caller, counted by file	rewritten by the plan (not read here)	
 caller	lmx-dev/libraries/check/build.sh		1 lines that pass words or a file to an LMX program (grep count at origin/main)	sh or py caller, counted by file	rewritten by the plan (not read here)	
+note			origin/main 71f826fca is read; the kernel and the acceptance table equal 677f60eed (225); the only change under lmx-dev/kernel-3 is tests/sljit_emit.lm2 (+21 lines, not a launch reader). The 226 tree (join226) is not read here.			

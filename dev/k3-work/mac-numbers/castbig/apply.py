@@ -38,6 +38,19 @@ edit("interpreter.lm2", [(
                 # `cast:` converts no `bigint`, `decimal` or `real`: C has no such TYPE, and a machine cast of one would be of its address (as the translator refuses it)
                 if: answer\\type != 0 && (Types\\arena_type_to_int\\decimal_cell(arena kind) != Types\\arena_type_to_int\\decimal_cell(arena answer\\type) || Types\\arena_type_to_int\\bigint_cell(arena kind) != Types\\arena_type_to_int\\bigint_cell(arena answer\\type) || Types\\arena_type_to_int\\real_cell(arena kind) != Types\\arena_type_to_int\\real_cell(arena answer\\type)) && !(Types\\arena_type_to_int\\bigint_cell(arena kind) != 0 && Walk\\arena_type_to_int\\pointer(arena answer\\type) != 0 || Types\\arena_type_to_int\\bigint_cell(arena answer\\type) != 0 && Walk\\arena_type_to_int\\pointer(arena kind) != 0)
                     return: Interpreter\\state_rule_to_int\\refuse(state "cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want")
+                # a `bigint` is a reference to its words: to a pointer it gives the address its cell holds, and an address gives the value back
+                if: answer\\type != 0 && answer\\floating = 3 && Types\\arena_type_to_int\\bigint_cell(arena answer\\type) != 0 && Interpreter\\state_type_to_int\\pointered(state kind) != 0
+                    answer\\magnitude := answer\\cell_low
+                    answer\\negative := 0
+                    answer\\floating := 0
+                    answer\\type := kind
+                    return: Interpreter\\flows\\next
+                if: Types\\arena_type_to_int\\bigint_cell(arena kind) != 0 && answer\\floating = 0 && answer\\type != 0 && Walk\\arena_type_to_int\\pointer(arena answer\\type) != 0
+                    answer\\cell_low := answer\\magnitude
+                    answer\\cell_high := 0ULL
+                    answer\\floating := 3
+                    answer\\type := kind
+                    return: Interpreter\\flows\\next
                 if: Interpreter\\state_type_to_int\\pointered(state kind) != 0
                     lost :longlong Interpreter\\state_type_value_to_longlong\\bare(state kind answer)''', 1)])
 

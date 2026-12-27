@@ -3,7 +3,8 @@ Each row both tables hold is compared in the table's own order (words normalised
 answer). A row that differs is classified, in this order:
   NOT JUDGED  the second tool's product carries the TYPE index verify function (arena_type_index_check): with the five TYPE-index hashes at 0
               the verify (which computes the slot by the real hash) disagrees with the index by construction (27 Dec: join_index); not a finding;
-  TIMING      the only difference is in the `ms N` times the program prints (27 Dec: service_text): not a finding;
+  TIMING      the only difference is in the times the program measures with its clock (`ms N`, or `microseconds per exchange: N`), and
+              the product of each tool calls the clock (27 Dec: service_text, exchange_loop): not a finding;
   NOISY       the only difference is in the output, and an output holds unreadable bytes (memory read as text, 27 Dec: walk_check names);
   DIFFERENCE  anything else: a finding, printed at once (with `all` it goes on; without it stops at the first).
 It ends when both tables hold all TOTAL rows (DONE, with the counts), or when neither table has grown for 40 minutes (STALLED).
@@ -20,7 +21,7 @@ OUT = "/tmp/k3-haiku-hunt/out"
 TABLE = os.environ.get("HUNT_TABLE", "/tmp/k3-haiku-hunt/root226/tools/lmx_dev/acceptance_cases.tsv")
 FIELDS = ["translate", "words", "build", "run", "outsha"]
 VERIFY = "l_Types_arena_type_index_check_verify"
-TIME_TOKEN = re.compile(r"\bms \d+\b")
+TIME_TOKEN = re.compile(r"\bms \d+\b|microseconds per exchange: -?\d+")
 STALL_S = 40 * 60
 POLL_S = 60
 
@@ -90,6 +91,16 @@ def noisy(ra, rb):
     return same_rest and garbage and ra["outsha"] != rb["outsha"]
 
 
+def reads_clock(name, case):
+    """the program reads the clock: its product calls a Clock function, so the times it prints are measured, not computed"""
+    path = os.path.join(OUT, name, "rows", case, "product", "lmx.c")
+    try:
+        with open(path, "rb") as f:
+            return b"l_Clock_" in f.read()
+    except OSError:
+        return False
+
+
 def only_output(ra, rb):
     return all(ra[f] == rb[f] for f in ("translate", "words", "build", "run"))
 
@@ -117,7 +128,7 @@ def main(argv):
             if carries_verify(b, case):
                 counts["NOT JUDGED"] += 1
                 continue
-            if only_output(ra, rb) and ra["outsha"] != rb["outsha"] and timing_only(a, b, case):
+            if only_output(ra, rb) and ra["outsha"] != rb["outsha"] and reads_clock(a, case) and reads_clock(b, case) and timing_only(a, b, case):
                 counts["TIMING"] += 1
                 continue
             if noisy(ra, rb):

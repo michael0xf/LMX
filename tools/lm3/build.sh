@@ -188,7 +188,8 @@ else
 fi
 
 echo "== tool, four arguments"
-( cd "$T/case" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$T/case/sources/recipe.lm2" "$T/case/sources" "$T/case/sources/program.lm2" "$T/case/product" > "$T/case/tool.out" 2> "$T/case/tool.err" )
+# macOS refuses an address-space limit and has no `timeout`: both are host.sh's (26 December: every case of a table of 226 failed to prepare on a Mac)
+( . "$TOOLS/host.sh" && cd "$T/case" && lmx_limit $((1212 * 1024)) && lmx_exec_timeout 900 "$TOOL" "$T/case/sources/recipe.lm2" "$T/case/sources" "$T/case/sources/program.lm2" "$T/case/product" > "$T/case/tool.out" 2> "$T/case/tool.err" )
 trc=$?
 echo "tool exit $trc"
 if [ "$trc" != 0 ] || [ ! -f "$T/case/product/lmx.c" ]; then echo "the tool refused:" >&2; head -n 20 "$T/case/tool.out" >&2; exit 4; fi

@@ -2485,3 +2485,22 @@ Ruled: `p[i]`, where `p` holds the address of a Structure, is the i-th entry of 
 - A store `p[i] := address` is the admission into a place of TYPE `@` of section 48: no name relation, no parent.
 Rows asked: bare `:@` and `:@Body` give the same; index = length refused in the operation; a null pointer; a
 comment cell counted; `type(p[i]@)` for an int field, a nested Structure and an Array field; both roads the same.
+
+**Section 65, the collision with the row pointer_deref_field (26 Dec, late; mac-opus; D, mine; read, nothing run).**
+The row (Opus, 22 Dec, 0dea91170; `Rec: x :int 3, y :longlong 10`, `p :@Rec @Rec`) takes `p[0]\x`, `p@\x` and `p\x`
+for one read, `p[0]` being the Structure itself as `*p` in C; the interpreter reads the same and refuses any other
+number. Ruled: the rule stands with no exception, `p[0]` is entry 0. For this Rec `p[0]\x` is refused at
+translation (entry 0 is the record of an int; a scalar has no fields); the row keeps `p@\x` and `p\x`, a row of
+the refusal is added, and one row that the two readings answer differently: `Rec: In: (x :int 8), x :int 3` gives
+`p@\x` 3 and `p[0]\x` 8.
+- No sentence stands behind `p[0]` = `p@` for a structural target: none in the books or docs/DECISIONS.md (grep);
+  the row's own citation («the dereference binds before `\`») speaks of `p@\x`. And :1976 excludes it: an Array
+  pointer indexed gives the element, not the Array.
+- The kernel's own code indexes pointers to records of the C layout laid side by side in raw memory
+  (`steps :@BuilderStep`, builder.lm2 :37-43; `state\forms[0]\node`, writer.lm2 :207-208; walk.lm2 :27091-27103).
+  Those are not graph Structures: they have no header and no entries, and `p[i]` there is the machine's step over
+  values of that TYPE (native L2 follows its C contract; L3 has no such arithmetic, :3574). So the whole rule: an
+  index through a pointer is the target's own indexing where the target is a sequence (an Array: the element; a
+  Structure: the entry), and the machine's step where the target is a dense C value (a scalar, a pointer, a record
+  of the layout). The walk tells the two by the predicate `p\x` already uses. Condition: the kernel's C byte-equal
+  by two tools, before and after the form.

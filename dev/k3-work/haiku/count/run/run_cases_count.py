@@ -35,7 +35,11 @@ TESTS = Path("lmx-dev/kernel-3/tests")
 HEADER = "# case\ttest file\tentry\texpected exit\tnote"
 WORDS = ["same", "note", "different", "crash", "hang", "not-run"]
 ORDER = {word: number for number, word in enumerate(["different", "crash", "hang", "note", "not-run", "same"])}
-FLOWS = {0: "next", 2: "refused with no words", 3: "memory", 4: "broken", 5: "continued", 6: "thrown", 7: "leaving"}
+# The flows of a step: the table `flows:` at the head of Interpreter (lmx-dev/kernel-3/kernel/interpreter.lm2 on main, 27 December).
+# 8 `ended` is the turn that ended (sys.endturn or a stopped Thread): a row with sys.endturn is judged only after its next turn begins (Opus).
+FLOWS = {0: "next", 1: "returned", 2: "refused with no words", 3: "memory", 4: "broken", 5: "continued", 6: "thrown", 7: "leaving",
+         8: "ended: the turn ended; judged only after its next turn begins", 9: "uncaught", 10: "supplied", 11: "redone", 12: "retried",
+         13: "broken_to", 14: "continued_to", 15: "redone_to", 16: "retried_to", 17: "yielded"}
 # Static\states in lmx-dev/kernel-3/kernel/static.lm2: none 0, known 1, undefined 2. A returned value is a known value only in state known.
 KNOWN = 1
 STATES = {0: "none", 2: "undefined"}

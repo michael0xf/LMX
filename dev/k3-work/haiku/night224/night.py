@@ -17,7 +17,8 @@ HERE = Path(__file__).resolve().parent
 DAILY = {'layouts': ['typed_head_letters'], 'address': ['@self', 'physical'],
          'memory': ['@self', 'interpreter_check'], 'thread': THREADS}
 # Use cumulative deadlines, so a short stage gives the next stage more time.
-MINUTES = {'layouts': 14, 'thread': 27, 'memory': 39, 'address': 59}
+# 27 December (Opus): the memory section first, then the threads, then the layouts and the address. The minutes are cumulative deadlines.
+MINUTES = {'memory': 25, 'thread': 42, 'layouts': 50, 'address': 59}
 
 
 def rotate(rows, fixed, first):
@@ -34,6 +35,7 @@ def invoke(cmd, deadline, log, fixed):
     # the room passes the command's exit code through, so 75 (BUSY) and 0/1 keep their meaning
     room = os.environ.get('NIGHT_ROOM', '/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/room_wsl_q.sh')
     env = dict(os.environ, ROOM_WHO='night-224')
+    # LD_PRELOAD is set by the layouts section itself (layouts.py: seeds 57 and 89 with libjemalloc.so.2, seed 145 with libtbbmalloc_proxy.so.2); it is not removed here
     proc = subprocess.Popen(['bash', room, *cmd], stdout=log, stderr=subprocess.STDOUT, start_new_session=True, env=env)
     try:
         code = proc.wait(timeout=left)

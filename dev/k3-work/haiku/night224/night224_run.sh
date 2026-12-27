@@ -4,6 +4,8 @@
 # A series that fails with an error (exit above 1) or lasts under two minutes ends the cycle; a finished series with a failed check (exit 1) goes on.
 # /tmp/k3-night224/STOP ends the cycle after the running check.
 export WATCH_CLANG=/home/mtk/.local/opt/lmx-clang14/clang WATCH_FREE_MIB=2300 WATCH_DISK_MIB=780
+# 27 December (Opus): the sanitized runs (thread, memory, address) go with ASLR off, see mend_sanitize.py
+export WATCH_NO_ASLR=1
 S=/tmp/k3-night224
 OUT=$S/nights
 END=$(date -d "$([ $(date +%-H) -ge 12 ] && echo tomorrow || echo today) 08:00" +%s)

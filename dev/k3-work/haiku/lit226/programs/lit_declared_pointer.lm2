@@ -1,5 +1,5 @@
 Probe:
     return: int
     run:
-        d :@lmx sys.fromLmx("A:\n    x :int 5\n")
+        d :lmx sys.fromLmx("A:\n    x :int 5\n")
         return: length(d)

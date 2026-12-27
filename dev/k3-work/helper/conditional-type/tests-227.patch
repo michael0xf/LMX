@@ -1,0 +1,71 @@
+diff -ruN a/lmx-dev/kernel-3/tests/cond_common_0.lm2 b/lmx-dev/kernel-3/tests/cond_common_0.lm2
+--- a/lmx-dev/kernel-3/tests/cond_common_0.lm2	1969-12-31 21:00:00.000000000 -0300
++++ b/lmx-dev/kernel-3/tests/cond_common_0.lm2	2026-12-27 10:41:42.899286786 -0300
+@@ -0,0 +1,7 @@
++Probe:
++    return: int
++    run:
++        n :int 3
++        flag :int 0
++        value :decimal flag ? 1.5 : n
++        return: (cast: (int) (value = 3))
+diff -ruN a/lmx-dev/kernel-3/tests/cond_common_1.lm2 b/lmx-dev/kernel-3/tests/cond_common_1.lm2
+--- a/lmx-dev/kernel-3/tests/cond_common_1.lm2	1969-12-31 21:00:00.000000000 -0300
++++ b/lmx-dev/kernel-3/tests/cond_common_1.lm2	2026-12-27 10:41:42.903872257 -0300
+@@ -0,0 +1,7 @@
++Probe:
++    return: int
++    run:
++        n :int 3
++        flag :int 1
++        value :decimal flag ? 1.5 : n
++        return: (cast: (int) (value = 3))
+diff -ruN a/lmx-dev/kernel-3/tests/cond_untaken_other.lm2 b/lmx-dev/kernel-3/tests/cond_untaken_other.lm2
+--- a/lmx-dev/kernel-3/tests/cond_untaken_other.lm2	1969-12-31 21:00:00.000000000 -0300
++++ b/lmx-dev/kernel-3/tests/cond_untaken_other.lm2	2026-12-27 10:41:42.894524611 -0300
+@@ -0,0 +1,8 @@
++Probe:
++    return: int
++    run:
++        x :int 0
++        y :int 5
++        flag :int 0
++        value :int flag ? (x := 4) : (y := 9)
++        return: x * 100 + y * 10 + value
+diff -ruN a/lmx-dev/kernel-3/tests/cond_untaken_taken.lm2 b/lmx-dev/kernel-3/tests/cond_untaken_taken.lm2
+--- a/lmx-dev/kernel-3/tests/cond_untaken_taken.lm2	1969-12-31 21:00:00.000000000 -0300
++++ b/lmx-dev/kernel-3/tests/cond_untaken_taken.lm2	2026-12-27 10:41:42.890239135 -0300
+@@ -0,0 +1,8 @@
++Probe:
++    return: int
++    run:
++        x :int 0
++        y :int 5
++        flag :int 1
++        value :int flag ? (x := 4) : (y := 9)
++        return: x * 100 + y * 10 + value
+diff -ruN a/lmx-dev/kernel-3/tests/interpreter_check.lm2 b/lmx-dev/kernel-3/tests/interpreter_check.lm2
+--- a/lmx-dev/kernel-3/tests/interpreter_check.lm2	2026-12-27 09:22:34.000000000 -0300
++++ b/lmx-dev/kernel-3/tests/interpreter_check.lm2	2026-12-27 10:41:42.872267594 -0300
+@@ -443,6 +443,10 @@
+         failed := failed + InterpreterCheck\text_edited_to_int\twice()
+         # the values of a failure that left the started method, for the caller that asks for them
+         failed := failed + InterpreterCheck\text_thrown_to_int\values()
++        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        y :int 5\n        flag :int 1\n        value :int flag ? (x := 4) : (y := 9)\n        return: x * 100 + y * 10 + value" 454 0 "" 0 0)
++        failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        y :int 5\n        flag :int 0\n        value :int flag ? (x := 4) : (y := 9)\n        return: x * 100 + y * 10 + value" 99 0 "" 0 0)
++        failed := failed + InterpreterCheck\text_value_rule_to_int\one("n :int 3\n        flag :int 0\n        value :decimal flag ? 1.5 : n\n        return: (cast: (int) (value = 3))" 0 "a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet" "" 0 0)
++        failed := failed + InterpreterCheck\text_value_rule_to_int\one("n :int 3\n        flag :int 1\n        value :decimal flag ? 1.5 : n\n        return: (cast: (int) (value = 3))" 0 "a written number with a fraction is decimal, which the interpreter does not hold yet" "" 0 0)
+         Platform\text_code\line("interpreter check: failed " failed)
+         if: failed != 0
+             return: 1
+diff -ruN a/tools/lmx_dev/acceptance_cases.tsv b/tools/lmx_dev/acceptance_cases.tsv
+--- a/tools/lmx_dev/acceptance_cases.tsv	2026-12-27 09:22:34.000000000 -0300
++++ b/tools/lmx_dev/acceptance_cases.tsv	2026-12-27 10:41:42.878517131 -0300
+@@ -2513,3 +2513,7 @@
+ entry_lmx_link_step	../programs/entry_lmx_link_step.lm2	ElLinkStep\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`p[0] += 1` moves no address in the graph
+ entry_lmx_group_number	../programs/entry_lmx_group_number.lm2	ElGroupNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	the group form asks it too
+ entry_lmx_link_more	../programs/entry_lmx_link_more.lm2	ElLinkMore\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`++p[1]` moves no address in the graph
++cond_untaken_taken	cond_untaken_taken.lm2	Probe\run	198	conditional: the untaken branch is an assignment, its TYPE is the TYPE of its place; the value 454 by exit code (454 mod 256)
++cond_untaken_other	cond_untaken_other.lm2	Probe\run	99	conditional: the untaken branch is an assignment (flag 0); the value 99 by exit code
++cond_common_0	cond_common_0.lm2	Probe\run	1	conditional: decimal of a declared TYPE, the untaken name is int; value = 3 holds (exit 1)
++cond_common_1	cond_common_1.lm2	Probe\run	0	conditional: decimal, flag 1 takes 1.5; value = 3 does not hold (exit 0)

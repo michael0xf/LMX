@@ -1,0 +1,4 @@
+cond_untaken_taken	cond_untaken_taken.lm2	Probe\run	198	conditional: the untaken branch is an assignment, its TYPE is the TYPE of its place; the value 454 by exit code (454 mod 256)
+cond_untaken_other	cond_untaken_other.lm2	Probe\run	99	conditional: the untaken branch is an assignment (flag 0); the value 99 by exit code
+cond_common_0	cond_common_0.lm2	Probe\run	1	conditional: decimal of a declared TYPE, the untaken name is int; value = 3 holds (exit 1)
+cond_common_1	cond_common_1.lm2	Probe\run	0	conditional: decimal, flag 1 takes 1.5; value = 3 does not hold (exit 0)

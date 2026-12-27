@@ -1,0 +1,4 @@
+cond_common_0	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE value
+cond_common_1	REFUSED the tool's exit 11: the conversion table has no route from the TYPE of the initial value to the declared TYPE value
+cond_untaken_other	PASS
+cond_untaken_taken	PASS

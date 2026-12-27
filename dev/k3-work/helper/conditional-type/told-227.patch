@@ -1,0 +1,31 @@
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -2977,7 +2977,16 @@
+                 what :int Printer\arena_place\field(arena slot)
+                 if: what = Printer\field\atom || what = Printer\field\literal
+                     if: Interpreter\state_slot_to_int\computed(state slot) != Interpreter\flows\next
+-                        return: 0
++                        # a name the flow did not reach (the other branch of a conditional): its TYPE is the TYPE of its place (opus, 27 December)
++                        if: what != Printer\field\atom
++                            return: 0
++                        unreached_name :@KernelLmx Names\arena_slot\lookup(arena slot)
++                        if: unreached_name = 0
++                            return: 0
++                        unreached_place :@@ Interpreter\state_name_to_ref_ref\visible(state unreached_name)
++                        if: unreached_place = 0
++                            return: 0
++                        return: Records\value\type_of((cast: (@byte) unreached_place@))
+                     value :@StaticValue state\answer
+                     if: value\type = 0 && value\floating = 0
+                         return: Static\arena_negative_magnitude_to_ref_lmx\holding(arena value\negative value\magnitude)
+@@ -2995,6 +3004,10 @@
+                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                 word :@KernelLmx Names\arena_address\lookup(arena (cast: (@) holder))
+                 cells :@@ (cast: (@@) holder\storage)
++                # `A := B`, a cell named := over the two cells of its place and its value: its TYPE is the TYPE of A, told from the left side (opus, 27 December)
++                assign_name :@KernelLmx Names\arena_slot\lookup(arena slot)
++                if: assign_name != 0 && length(holder) = 2U && Printer\arena_name_word\equals(arena assign_name ":=") != 0
++                    return: Interpreter\state_slot_to_ref_lmx\told(state cells)
+                 if: word = 0
+                     return: 0
+                 whole :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "int" 3U))

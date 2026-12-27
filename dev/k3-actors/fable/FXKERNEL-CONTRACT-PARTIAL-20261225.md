@@ -204,8 +204,9 @@ kernel method stands under these two names.
 What the kernel owes is the form itself on the compiled road: an index through a place whose Array is known only at
 run is not written there. It is the family of plan item 37 (a step found at run: section 65 of WALK-NOTES gave the
 entry of a Structure; the element of an Array by its descriptor is the next slice), and by the author's word of 26
-December such a refusal is for speed, not a principle. On the interpreter's road it is to be run first: one program
-through `source :@` over `[]int`, `[]@` and a Structure.
+December such a refusal is for speed, not a principle. examples ran it the same day on the released 225 (five
+programs, both roads): none passes on either road, so the kernel owes the interpreter too. The rule and what to
+learn on 226 stand in WALK-NOTES-20261222.md, section 65, «completed».
 `normalizeType`: of a value, `type(x)`; of a description, the kernel's canonical intern (a TYPE is an address, so
 equal descriptions must give one address). K, as on 25 December.
 

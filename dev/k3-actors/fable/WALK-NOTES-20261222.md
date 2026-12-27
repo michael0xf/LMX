@@ -2529,3 +2529,27 @@ decides, not the TYPE asked.
 - A `cast:` states the TYPE of its result, so `(cast: (int) item\n) + 1` is ordinary arithmetic above it: the
   program's second way out of the exact-match refusal; the refusal's words may name it beside «declare a place».
 Rows: the six writings above for `@Body` and for a bare `:@`; `x :int b[1]` refused; both roads the same.
+
+**Section 65, completed: the pointer designates an ARRAY (27 Dec; examples' probes; D, mine; nothing run by me).**
+examples ran five programs on the released 225, both roads (`dev/k3-work/examples/fxkernel-probes`, not on main
+when I looked): `source[index]` through `source :@` over `[]int`, `[]@` and a Structure, and
+`target[index] := value` over `[]int` and `[]double`. None passes: the translator says 15 «an operation whose
+operands only a conversion joins», the interpreter «arithmetic on a pointer is not interpreted yet». 225 is before
+mac-opus's `index-entry` (for 226), which gives the Structure's entry on both roads; the Array is in no kernel.
+Ruled, one sentence for both targets: **`p[i]` through a pointer is the index operation of what `p` designates.**
+- A Structure answers with its entry i, an address (as above). An Array answers with its element i, of the TYPE
+  its descriptor states; for an Array of `@` that is an address too. :1976 «Typed pointers to structural data
+  support their target's operations»; the book's index is one operation over the descriptor («An L3 element pointer
+  holds a reference to the array descriptor and an explicit index»).
+- Through a bare `@` it is never pointer arithmetic: a bare `@` has no size of an element to step by. Arithmetic
+  belongs to a typed pointer to a scalar (`@@`, `@int`), where the size is written, as the kernel's own code uses
+  it. So the interpreter's «arithmetic on a pointer» is the wrong reading of this writing, not a part left undone.
+- The TYPE of the read is set by its place, checked once at the find (the second step of 26 December): `x :int
+  p[i]` over an Array of int is the element; over a Structure it is refused, an address has no route to an int;
+  `v :@ p[i]` over an Array of int is refused the same way, and the element's address is written `@p[i]`.
+- A store `p[i] := value` admits the value into the element by the table of the actor.
+- Compiled code reads the header for `storage` already; whether it is a Structure or an Array is one comparison
+  at that read. It is the choice of the operation, not a check added to native L2, so «native L2 does not check
+  that the address designates a Structure» does not excuse a wrong element here: over a dense Array the entry read
+  as an address would be a silent wrong value. To learn first, on 226: what compiled code answers for `[]int`
+  through a bare `@` today.

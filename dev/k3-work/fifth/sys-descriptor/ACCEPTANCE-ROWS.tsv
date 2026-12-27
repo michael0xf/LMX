@@ -1,0 +1,2 @@
+sys_descriptor	../programs/sys_descriptor.lm2	SysDescriptor\run	110	sys.descriptor of a system TYPE gives the description itself
+sys_descriptor_interpreted	../programs/sys_descriptor_interpreted.lm2	-	110	the same on the interpreter

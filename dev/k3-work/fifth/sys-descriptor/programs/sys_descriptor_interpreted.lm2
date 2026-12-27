@@ -1,0 +1,39 @@
+# the same on the interpreter: Probe\run is called by a letter only
+Probe:
+    return: int
+    run:
+        a :[]int [1 2]
+        b :[2]int [1 2]
+        saved :lmx type(a)
+        x :@ sys.descriptor(type(a))
+        y :@ sys.descriptor(saved)
+        r :int 0
+        if: x = type(a)
+            r += 100
+        if: y = saved
+            r += 10
+        if: y = type(b)
+            r += 1
+        return: r
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

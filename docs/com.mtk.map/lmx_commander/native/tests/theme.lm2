@@ -4,14 +4,15 @@ ThemeCheck:
     palette:
         light :int
         verify:
+            # The background colour of the old passive cursor must never appear.
             if: light
                 PseudoTerminal.style\has("\033[48;2;220;248;255;38;2;8;29;71m")
                 PseudoTerminal.style\has("\033[48;2;146;223;235;38;2;2;20;59m")
-                PseudoTerminal.style\has("\033[48;2;146;223;235;38;2;8;29;71m")
+                PseudoTerminal.style\lacks("\033[48;2;146;223;235;38;2;8;29;71m")
             else:
                 PseudoTerminal.style\has("\033[48;2;6;36;92;38;2;210;251;255m")
                 PseudoTerminal.style\has("\033[48;2;71;209;221;38;2;2;20;59m")
-                PseudoTerminal.style\has("\033[48;2;22;72;134;38;2;210;251;255m")
+                PseudoTerminal.style\lacks("\033[48;2;22;72;134;38;2;210;251;255m")
     menu:
         options:
             check.screen\step("\033[20~\033[B\033[B\033[B\033[B\033[B\r" "Настройки")

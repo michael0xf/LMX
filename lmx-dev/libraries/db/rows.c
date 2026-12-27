@@ -14,6 +14,7 @@ struct LmxPlan {
     int action, count, column, conflicts, used;
     sqlite3_int64 changes;
     int version, schema;
+    const char *catalog;
 };
 
 enum { FIELD = 1, KEY = 2, GENERATED = 3 };
@@ -110,13 +111,16 @@ static int describe(Batch *b, int *keyed, sqlite3_str *omitted)
     const LmxRow *r = p->rows;
     sqlite3_stmt *s = NULL;
     int rc, i, pk = 0, found = 0, total = 0, ok = 0;
-    if (!metadata(b,
-        "SELECT 1 FROM pragma_table_list WHERE schema='main' AND name=?1 "
+    char *sql = sqlite3_mprintf(
+        "SELECT 1 FROM pragma_table_list WHERE schema=%Q AND name=?1 "
         "AND type='table' AND lower(substr(name,1,7)) <> 'sqlite_' "
-        "AND NOT EXISTS (SELECT 1 FROM main.sqlite_schema WHERE type='trigger' "
+        "AND NOT EXISTS (SELECT 1 FROM %s.sqlite_schema WHERE type='trigger' "
         " AND tbl_name=?1 COLLATE NOCASE) "
         "AND NOT EXISTS (SELECT 1 FROM temp.sqlite_schema WHERE type='trigger' "
-        " AND tbl_name=?1 COLLATE NOCASE)", &s)) goto done;
+        " AND tbl_name=?1 COLLATE NOCASE)", p->catalog, p->catalog);
+    int ready = sql && metadata(b, sql, &s);
+    sqlite3_free(sql);
+    if (!ready) goto done;
     rc = sqlite3_step(s);
     if (rc != SQLITE_ROW) {
         if (rc != SQLITE_DONE) driver_error(b);
@@ -125,8 +129,8 @@ static int describe(Batch *b, int *keyed, sqlite3_str *omitted)
     }
     sqlite3_finalize(s);
     s = NULL;
-    if (!metadata(b, "SELECT name,pk,hidden FROM pragma_table_xinfo(?1,'main')", &s))
-        goto done;
+    if (!metadata(b, "SELECT name,pk,hidden FROM pragma_table_xinfo(?1,?2)", &s) ||
+        sqlite3_bind_text(s, 2, p->catalog, -1, SQLITE_STATIC) != SQLITE_OK) goto done;
     while ((rc = sqlite3_step(s)) == SQLITE_ROW) {
         const char *name = (const char *)sqlite3_column_text(s, 0);
         int key = sqlite3_column_int(s, 1) != 0;
@@ -199,17 +203,54 @@ static void predicate(sqlite3_str *str, const Batch *b)
     }
 }
 
-static int set_field(const Batch *b, int i)
+static const LmxCell *replacement(const LmxPlan *p, const LmxRow *r, int i)
+{
+    if (p->action != LMX_ROWS_EDIT) return NULL;
+    if (r->edit_count) return lmx_row_edit(r, i);
+    return p->column == i ? &p->value[r - p->rows] : NULL;
+}
+
+static int set_field(const Batch *b, const LmxRow *r, int i)
 {
     return b->plan->action == LMX_ROWS_COPY ? b->kind[i] == FIELD :
-           b->plan->action == LMX_ROWS_EDIT && b->plan->column == i;
+           replacement(b->plan, r, i) != NULL;
+}
+
+static int change_statement(Batch *b, const LmxRow *r)
+{
+    LmxPlan *p = b->plan;
+    sqlite3_str *str;
+    int i, first = 1;
+    for (i = 0; i < r->edit_count; i++) {
+        int col = r->edits[i].column;
+        if (col < 0 || col >= r->cols || b->kind[col] != FIELD || !valid(&r->edits[i].value))
+            return refuse(b, "Primary keys, generated columns or invalid values cannot be written.");
+    }
+    str = sqlite3_str_new(p->db);
+    if (p->action == LMX_ROWS_DELETE) {
+        sqlite3_str_appendf(str, "DELETE FROM %s.\"%w\"", p->catalog, p->table);
+    } else {
+        sqlite3_str_appendf(str, "UPDATE OR ABORT %s.\"%w\" SET ", p->catalog, p->table);
+        for (i = 0; i < r->cols; ++i) if (set_field(b, r, i)) {
+            sqlite3_str_appendf(str, "%s\"%w\"=?%d", first ? "" : ",", r->names[i], i + 1);
+            first = 0;
+        }
+        if (first) {
+            sqlite3_free(sqlite3_str_finish(str));
+            return 1; /* A key-only selection may still be inserted. */
+        }
+    }
+    predicate(str, b);
+    sqlite3_str_appendall(str, " RETURNING ");
+    columns(str, r);
+    return compile_sql(b, str, &b->change);
 }
 
 static int statements(Batch *b)
 {
     LmxPlan *p = b->plan;
     const LmxRow *r = p->rows;
-    int i, first = 1, keyed = 0;
+    int i, keyed = 0;
     sqlite3_str *str;
     sqlite3_str *omitted = sqlite3_str_new(p->db);
     char *check_keys;
@@ -221,7 +262,7 @@ static int statements(Batch *b)
     check_keys = sqlite3_str_finish(omitted);
     if (p->action == LMX_ROWS_COPY) {
         str = sqlite3_str_new(p->db);
-        sqlite3_str_appendf(str, "INSERT OR ABORT INTO main.\"%w\"(", p->table);
+        sqlite3_str_appendf(str, "INSERT OR ABORT INTO %s.\"%w\"(", p->catalog, p->table);
         columns(str, r);
         sqlite3_str_appendall(str, ") VALUES(");
         for (i = 0; i < r->cols; ++i) sqlite3_str_appendall(str, i ? ",?" : "?");
@@ -236,27 +277,10 @@ static int statements(Batch *b)
     str = sqlite3_str_new(p->db);
     sqlite3_str_appendall(str, "SELECT ");
     columns(str, r);
-    sqlite3_str_appendf(str, " FROM main.\"%w\"", p->table);
+    sqlite3_str_appendf(str, " FROM %s.\"%w\"", p->catalog, p->table);
     predicate(str, b);
     if (!compile_sql(b, str, &b->lookup)) return 0;
-    str = sqlite3_str_new(p->db);
-    if (p->action == LMX_ROWS_DELETE) {
-        sqlite3_str_appendf(str, "DELETE FROM main.\"%w\"", p->table);
-    } else {
-        sqlite3_str_appendf(str, "UPDATE OR ABORT main.\"%w\" SET ", p->table);
-        for (i = 0; i < r->cols; ++i) if (set_field(b, i)) {
-            sqlite3_str_appendf(str, "%s\"%w\"=?%d", first ? "" : ",", r->names[i], i + 1);
-            first = 0;
-        }
-        if (first) {
-            sqlite3_free(sqlite3_str_finish(str));
-            return 1; /* A key-only selection may still be inserted. */
-        }
-    }
-    predicate(str, b);
-    sqlite3_str_appendall(str, " RETURNING ");
-    columns(str, r);
-    return compile_sql(b, str, &b->change);
+    return r->edit_count || change_statement(b, r);
 }
 
 /* Keep the human-readable key on one line, even with arbitrary cell data. */
@@ -330,6 +354,8 @@ static int write_row(Batch *b, const LmxRow *r, int alone)
     sqlite3_int64 before;
     int exists, i;
     if (!locate(b, r, &exists)) return 0;
+    if (exists && r->cell_insert)
+        return refuse(b, "Cannot insert a new row with an existing key.");
     if (!alone && exists && p->action == LMX_ROWS_COPY) {
         const LmxRow *earlier;
         for (earlier = p->rows; earlier != r; ++earlier) {
@@ -342,19 +368,26 @@ static int write_row(Batch *b, const LmxRow *r, int alone)
             if (!p->key) return refuse(b, "Cannot describe the key.");
         }
     }
+    if (r->edit_count) {
+        /* Marked columns can differ by row. One UPDATE per row also
+           lets constraints see all replacements in that row together. */
+        sqlite3_finalize(b->change);
+        b->change = NULL;
+        if (!change_statement(b, r)) return 0;
+    }
     s = exists ? b->change : b->insert;
     if (!s) return refuse(b, "No non-key fields to overwrite.");
     for (i = 0; i < r->cols; ++i) {
-        const LmxCell *v = p->action == LMX_ROWS_EDIT && i == p->column ?
-                           p->value : &r->cells[i];
-        if ((!exists || b->kind[i] == KEY || set_field(b, i)) &&
+        const LmxCell *v = replacement(p, r, i);
+        if (!v) v = &r->cells[i];
+        if ((!exists || b->kind[i] == KEY || set_field(b, r, i)) &&
             bind_cell(s, i + 1, v) != SQLITE_OK) return driver_error(b);
     }
     before = sqlite3_total_changes64(p->db);
     if (sqlite3_step(s) != SQLITE_ROW) return driver_error(b);
     for (i = 0; i < r->cols; ++i) {
-        const LmxCell *v = p->action == LMX_ROWS_EDIT && i == p->column ?
-                           p->value : &r->cells[i];
+        const LmxCell *v = replacement(p, r, i);
+        if (!v) v = &r->cells[i];
         if (b->kind[i] != GENERATED && !matches(s, i, v))
             return refuse(b, "The destination would convert a value. No changes made.");
     }
@@ -399,7 +432,40 @@ static int version(Batch *b, const char *sql, int *value)
     return ok;
 }
 
-static int execute(LmxPlan *p, int apply, char *error, int capacity)
+/* A move executes the second half through the same connection and SQL
+ * transaction. Its key and full before-image are checked again here. */
+static int remove_source(LmxPlan *source, sqlite3 *db, const char *catalog,
+                         char *error, int capacity)
+{
+    LmxPlan local = *source;
+    Batch b = {&local, error, capacity, 0, 1, NULL, NULL, NULL, NULL};
+    int ok, i;
+    local.db = db;
+    local.catalog = catalog;
+    b.kind = calloc((size_t)local.rows->cols, 1);
+    if (!b.kind) return refuse(&b, "Out of memory.");
+    ok = statements(&b);
+    for (i = 0; ok && i < local.count; ++i) ok = write_row(&b, local.rows + i, 0);
+    sqlite3_finalize(b.lookup);
+    sqlite3_finalize(b.insert);
+    sqlite3_finalize(b.change);
+    free(b.kind);
+    return ok;
+}
+
+static int unchanged(LmxPlan *p, char *error, int capacity)
+{
+    Batch b = {p, error, capacity, 0, 1, NULL, NULL, NULL, NULL};
+    int data, schema;
+    if (!version(&b, "PRAGMA main.data_version", &data) ||
+        !version(&b, "PRAGMA main.schema_version", &schema)) return 0;
+    return (p->version == data && p->schema == schema &&
+            p->changes == sqlite3_total_changes64(p->db)) ||
+           refuse(&b, "Database changed. Refresh and confirm again.");
+}
+
+static int execute(LmxPlan *p, int apply, LmxPlan *source, const char *catalog,
+                   char *error, int capacity)
 {
     sqlite3 *db = p->db;
     Batch b = {p, error, capacity, 0, apply, NULL, NULL, NULL, NULL};
@@ -420,12 +486,14 @@ static int execute(LmxPlan *p, int apply, char *error, int capacity)
         refuse(&b, "Database changed. Refresh and confirm again.");
         goto done;
     }
+    if (source && !unchanged(source, error, capacity)) goto done;
     b.kind = calloc((size_t)p->rows->cols, 1);
     if (!b.kind) { refuse(&b, "Out of memory."); goto done; }
     if (!statements(&b)) goto done;
     if (!apply && p->count > 1 && !individually(&b)) goto done;
     for (i = 0; i < p->count; ++i)
         if (!write_row(&b, &p->rows[i], 0)) goto done;
+    if (source && !remove_source(source, db, catalog, error, capacity)) goto done;
     /* The rehearsal rolls back, so deferred constraints never reach COMMIT. */
     if (sqlite3_db_status(db, SQLITE_DBSTATUS_DEFERRED_FKS, &deferred, &peak, 0) != SQLITE_OK ||
         deferred) {
@@ -458,7 +526,7 @@ done:
     return ok;
 }
 
-int lmx_rows_prepare(sqlite3 *db, const char *table, int action, const LmxRow *rows,
+static int prepare(sqlite3 *db, const char *table, int action, const LmxRow *rows,
                      int count, int column, const LmxCell *value, LmxPlan **out,
                      char *error, int capacity)
 {
@@ -469,10 +537,11 @@ int lmx_rows_prepare(sqlite3 *db, const char *table, int action, const LmxRow *r
     if (!db || !table || !*table || !out || !rows || count <= 0 || rows->cols <= 0 ||
         rows->cols > sqlite3_limit(db, SQLITE_LIMIT_COLUMN, -1) ||
         action < LMX_ROWS_COPY || action > LMX_ROWS_EDIT ||
-        (action == LMX_ROWS_EDIT && (count != 1 || column < 0 || column >= rows->cols ||
+        (action == LMX_ROWS_EDIT && (column < 0 || column >= rows->cols ||
                                     !value || !valid(value))))
         return refuse(&b, "Invalid row operation.");
     for (n = 0; n < count; ++n) {
+        if (action == LMX_ROWS_EDIT && !valid(&value[n])) return refuse(&b, "Invalid cell value.");
         if (rows[n].display_only) return refuse(&b, "This row is for display only.");
         if (!rows[n].names || !rows[n].cells || rows[n].cols != rows->cols)
             return refuse(&b, "Selection contains incompatible rows.");
@@ -485,14 +554,32 @@ int lmx_rows_prepare(sqlite3 *db, const char *table, int action, const LmxRow *r
     p->table = sqlite3_mprintf("%s", table);
     if (!p->table) { free(p); return refuse(&b, "Out of memory."); }
     p->db = db;
+    p->catalog = "main";
     p->action = action;
     p->rows = rows;
     p->count = count;
     p->column = column;
     p->value = value;
-    if (!execute(p, 0, error, capacity)) { lmx_rows_free(p); return 0; }
+    if (!execute(p, 0, NULL, NULL, error, capacity)) { lmx_rows_free(p); return 0; }
     *out = p;
     return p->conflicts ? 2 : 1;
+}
+
+int lmx_rows_prepare(sqlite3 *db, const char *table, int action, const LmxRow *rows,
+                     int count, int column, const LmxCell *value, LmxPlan **out,
+                     char *error, int capacity)
+{
+    if (action == LMX_ROWS_EDIT && count != 1) {
+        if (out) *out = NULL;
+        return 0;
+    }
+    return prepare(db, table, action, rows, count, column, value, out, error, capacity);
+}
+
+int lmx_rows_edit(sqlite3 *db, const char *table, const LmxRow *rows, int count,
+                  int column, const LmxCell *values, LmxPlan **out, char *error, int capacity)
+{
+    return prepare(db, table, LMX_ROWS_EDIT, rows, count, column, values, out, error, capacity);
 }
 
 int lmx_rows_conflicts(const LmxPlan *p) { return p ? p->conflicts : 0; }
@@ -508,7 +595,37 @@ int lmx_rows_apply(LmxPlan *p, char *error, int capacity)
         return 0;
     }
     p->used = 1;
-    return execute(p, 1, error, capacity);
+    return execute(p, 1, NULL, NULL, error, capacity);
+}
+
+int lmx_rows_move(LmxPlan *dest, LmxPlan *source, int same_file, char *error, int capacity)
+{
+    sqlite3_stmt *s = NULL;
+    sqlite3 *db;
+    int ok;
+    if (!dest || !source || source->used || dest->used || source->action == LMX_ROWS_COPY)
+        return 0;
+    dest->used = source->used = 1;
+    db = dest->db;
+    if (same_file) return execute(dest, 1, source, "main", error, capacity);
+    const char *path = sqlite3_db_filename(source->db, "main");
+    int moved = 0;
+    if (sqlite3_file_control(source->db, "main", SQLITE_FCNTL_HAS_MOVED, &moved) == SQLITE_OK && moved) {
+        sqlite3_snprintf(capacity, error, "Source file changed. Reopen the database.");
+        return 0;
+    }
+    if (!path || !*path ||
+        sqlite3_prepare_v2(db, "ATTACH DATABASE ?1 AS lmx_origin", -1, &s, NULL) != SQLITE_OK ||
+        sqlite3_bind_text(s, 1, path, -1, SQLITE_STATIC) != SQLITE_OK ||
+        sqlite3_step(s) != SQLITE_DONE) {
+        sqlite3_finalize(s);
+        sqlite3_snprintf(capacity, error, "Cannot attach the source file for an atomic move.");
+        return 0;
+    }
+    sqlite3_finalize(s);
+    ok = execute(dest, 1, source, "lmx_origin", error, capacity);
+    sqlite3_exec(db, "DETACH DATABASE lmx_origin", NULL, NULL, NULL);
+    return ok;
 }
 
 void lmx_rows_free(LmxPlan *p)

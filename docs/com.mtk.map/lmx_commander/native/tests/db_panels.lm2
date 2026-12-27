@@ -60,6 +60,8 @@ DbPanels:
             check.screen\step("\r" "old")
             check.screen\step("\t" "green")
             check.line\has(0 "old")
+        untouchedCell:
+            record\expect("Right/right.db" "SELECT count(*)=2 AND sum(qty)=29 FROM target")
         untouched:
             record\expect("Right/right.db" "SELECT count(*)=1 AND id=2 AND label='old' AND qty=5 AND note='before' AND policy='keep' FROM target")
     copy:
@@ -87,6 +89,115 @@ DbPanels:
             check.screen\step("\033[F\r" "(empty)")
             check.screen\step("\t\033[15~" "Column names")
             record\expect("Right/right.db" "SELECT count(*)=0 FROM wrong")
+            return: check.terminal\close()
+    moveRows:
+        return: int
+        run:
+            if: fixture\start("move-rows") = 0
+                return: 1
+            panels\pair()
+            # A destination mark cannot change the source from rows to cells.
+            check.screen\step("\t\033[2~\t\033[H\033[2~\033[2~\033[17~" "Move: Overwrite 1 of 2")
+            check.screen\step("n" "Cancelled")
+            panels\untouched()
+            record\expect("Left/left.db" "SELECT count(*)=3 FROM source")
+            check.screen\step("\033[17~" "Move: Overwrite 1 of 2")
+            check.screen\step("y" "orange")
+            record\expect("Left/left.db" "SELECT count(*)=1 AND id=3 FROM source")
+            record\expect("Right/right.db" "SELECT count(*)=2 AND sum(label='green' AND policy='new')=1 AND sum(label='blue' AND policy='keep')=1 FROM target")
+            return: check.terminal\close()
+    cells:
+        return: int
+        run:
+            if: fixture\start("cells") = 0
+                return: 1
+            Panels.expect\that(sql\run("Right/right.db" "INSERT INTO target(label,id,qty) VALUES('spare',4,24)") "Cannot insert second recipient" "target")
+            panels\pair()
+            # Without marks, try an INSERT of qty alone. Required label
+            # is absent. Never use the remembered position as a fallback.
+            check.screen\step("\033[C\033[C\033[B\r\033[15~" "NOT NULL")
+            panels\untouchedCell()
+            check.screen\step("\t\033[2~\033[2~\t\033[15~" "Copy 1 cell")
+            check.line\has(0 "2 target.qty")
+            check.screen\step("n" "Cancelled")
+            panels\untouchedCell()
+            check.screen\step("\033[15~" "Copy 1 cell")
+            check.screen\step("y" "Copied")
+            record\expect("Right/right.db" "SELECT count(*)=2 AND min(qty)=17 AND max(qty)=17 AND sum(label='old')=1 AND sum(label='spare')=1 FROM target")
+            # Mark two source cells but only one recipient. No prefix copy.
+            check.screen\step("\t\033[H\033[2~\t\033[H\033[2~\033[2~\r\033[17~" "same number")
+            record\expect("Left/left.db" "SELECT sum(qty)=20 FROM source")
+            check.screen\step("\t\033[2~\t\033[17~" "Move 2 cell")
+            check.line\has(0 "clear source to NULL")
+            check.screen\step("y" "NULL")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty IS NULL)=2 AND sum(qty)=3 FROM source")
+            record\expect("Right/right.db" "SELECT count(*)=2 AND sum(id=2 AND qty=0 AND label='old')=1 AND sum(id=4 AND qty=17 AND label='spare')=1 FROM target")
+            return: check.terminal\close()
+    newRows:
+        return: int
+        run:
+            if: fixture\start("new-rows") = 0
+                return: 1
+            panels\pair()
+            # A key collision must never turn a single-field insert into UPDATE.
+            check.screen\step("\033[B\r\033[15~" "existing key")
+            panels\untouched()
+            check.screen\step("\033\033[C\r\033[15~" "1 new row")
+            check.screen\step("n" "Cancelled")
+            panels\untouched()
+            check.screen\step("\033[15~" "1 new row")
+            check.screen\step("y" "Copied")
+            record\expect("Right/right.db" "SELECT count(*)=2 AND sum(id=3 AND label='blue' AND qty IS NULL AND policy='new')=1 AND sum(id=2 AND label='old')=1 FROM target")
+            # Empty destination, two values, two new generated keys.
+            check.screen\step("\t\177" "wrong")
+            check.screen\step("\033[F\r" "(empty)")
+            check.screen\step("\t\033[H\033[C\033[2~\033[2~\r\033[17~" "2 new row")
+            check.screen\step("y" "NULL")
+            record\expect("Right/right.db" "SELECT count(*)=2 AND sum(id=1 AND qty=0 AND label IS NULL)=1 AND sum(id=2 AND qty=17 AND label IS NULL)=1 FROM wrong")
+            record\expect("Left/left.db" "SELECT count(*)=3 AND sum(qty IS NULL)=2 AND sum(qty)=3 FROM source")
+            return: check.terminal\close()
+    explicitCells:
+        return: int
+        run:
+            if: fixture\start("explicit-cells") = 0
+                return: 1
+            Panels.expect\that(sql\run("Right/right.db" "INSERT INTO target(label,id,qty) VALUES('spare',4,24)") "Cannot insert second recipient" "target")
+            panels\pair()
+            # Mark note and label in row 1, label in row 2. Move elsewhere
+            # before Tab. The inactive position is unrelated to all three.
+            check.screen\step("\t\033[C\033[C\033[C\033[C\r\033[2~" "*before")
+            check.screen\step("\033[D\033[D\033[D\033[D\r\033[2~\033[B\r\033[2~" "*spare")
+            check.screen\step("\033[C\033[C\033[2~\t\033[C\r\033[15~" "either destination rows")
+            panels\untouchedCell()
+            check.screen\step("\t\033[2~\t\033[15~" "3 marked cell")
+            check.screen\step("n" "Cancelled")
+            panels\untouchedCell()
+            check.screen\step("\033[15~" "3 marked cell")
+            check.screen\step("y" "Copied")
+            record\expect("Right/right.db" "SELECT count(*)=2 AND sum(label='green')=2 AND sum(id=2 AND note='green' AND policy='keep')=1 AND sum(qty)=29 FROM target")
+            # A key in the selection blocks the entire group. Unmark it
+            # and move source.note into target.label in the other column.
+            check.screen\step("\t\033[H\033[D\r\033[2~\033[D\r\033[2~\t\033[F\033[C\033[C\033[C\r\033[17~" "Primary keys")
+            record\expect("Left/left.db" "SELECT count(*)=1 FROM source WHERE note='чай'")
+            check.screen\step("\t\033[C\r\033[2~\t\033[17~" "1 marked cell")
+            check.screen\step("y" "NULL")
+            record\expect("Right/right.db" "SELECT count(*)=1 FROM target WHERE id=2 AND label='чай' AND note='green' AND qty=5")
+            record\expect("Left/left.db" "SELECT count(*)=1 FROM source WHERE id=3 AND note IS NULL")
+            return: check.terminal\close()
+    names:
+        return: int
+        run:
+            if: fixture\start("case-sensitive") = 0
+                return: 1
+            Panels.expect\that(sql\run("Right/right.db" "ALTER TABLE target RENAME COLUMN qty TO Qty") "Cannot prepare different field name" "target")
+            panels\pair()
+            check.screen\step("\t\033[2~\t\033[C\033[C\r\033[15~" "same name")
+            panels\untouched()
+            check.screen\step("\033[17~" "same name")
+            panels\untouched()
+            check.screen\step("\033\033[D\r\033[17~" "NOT NULL")
+            record\expect("Left/left.db" "SELECT count(*)=3 FROM source")
+            panels\untouched()
             return: check.terminal\close()
     modify:
         return: int
@@ -298,6 +409,10 @@ DbPanels:
         return: int
         run:
             if: copy\run() || modify\run() || changed\run() || pages\run()
+                return: 1
+            if: moveRows\run() || cells\run() || names\run()
+                return: 1
+            if: newRows\run() || explicitCells\run()
                 return: 1
             if: navigation\run() || query\scratch()
                 return: 1

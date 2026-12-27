@@ -135,7 +135,7 @@ vf=
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
 objects=
 i=0
-for source in $LMX_CSOURCES "$lib/db/page.c" "$lib/db/navigator.c" "$lib/db/rows.c"; do
+for source in $LMX_CSOURCES "$lib/db/page.c" "$lib/db/navigator.c" "$lib/db/rows.c" "$lib/db/transfer.c"; do
     # Names such as utils.c need not be unique across packages.
     i=$((i+1))
     obj=$dir/$i.o

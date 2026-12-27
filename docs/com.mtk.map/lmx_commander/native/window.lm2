@@ -1546,6 +1546,7 @@ NcWindow:
             return: 1
     reader:
         p :@Page
+        selected :int
         return: int
         paint:
             if: State\results
@@ -1563,7 +1564,7 @@ NcWindow:
                 c.snprintf(s 16384U "%s  Query" mode)
             else:
                 c.snprintf(s 16384U "%s  %s" mode c.nm_display(State\filename))
-            NcConsole\line\put(p\y p\x p\w 1 s)
+            NcConsole\line\put(p\y p\x p\w selected s)
             if: State\detached = 0
                 if: row < p\top
                     p\top := row
@@ -1581,7 +1582,7 @@ NcWindow:
                 c.snprintf(@digits[0] 32U "%5d " (n + 1))
                 style :int 0
                 start :int 0
-                if: n = row
+                if: selected && n = row
                     style := 8
                     end :int prefix\length(s col)
                     next :char s[end]
@@ -3119,7 +3120,7 @@ NcWindow:
             if: p\mode = 6
                 return: NcEmbed\view\paint(p\sample p\x p\y p\w p\h (p = side\get(State\side)))
             if: p\mode = 3
-                return: reader\paint(p)
+                return: reader\paint(p selected)
             if: p\mode = 9
                 p\count := Journal\commands
             if: p\mode = 10
@@ -3166,10 +3167,8 @@ NcWindow:
                             mark := "*"
                             style := 4
                         c.snprintf(@buf[0] 512U "%3d %s%s" (i + 1) mark leaf)
-                if: i = p\focus
-                    style := 8
-                    if: selected
-                        style := 1
+                if: selected && i = p\focus
+                    style := 1
                 NcConsole\line\put(p\y + 1 + i - p\top p\x p\w (40 + style) @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d  %s" (p\focus + 1) p\count State\title)

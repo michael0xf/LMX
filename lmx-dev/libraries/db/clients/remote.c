@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "client_internal.h"
+#include "write.h"
 
 struct LmxRemote {
     struct client *db;
@@ -192,16 +192,21 @@ static int init_row(LmxRow *row, int cols)
     return 1;
 }
 
+void lmx_write_free_row(LmxRow *row)
+{
+    for (int j = 0; j < row->cols; ++j) {
+        free(row->names[j]);
+        free(row->cells[j].data);
+    }
+    free(row->names);
+    free(row->cells);
+    free(row->bson);
+    memset(row, 0, sizeof *row);
+}
+
 static void free_page(LmxRow *page, int count)
 {
-    for (int i = 0; i < count; ++i) {
-        for (int j = 0; j < page[i].cols; ++j) {
-            free(page[i].names[j]);
-            free(page[i].cells[j].data);
-        }
-        free(page[i].names);
-        free(page[i].cells);
-    }
+    for (int i = 0; i < count; ++i) lmx_write_free_row(page + i);
     free(page);
 }
 
@@ -260,7 +265,7 @@ static int scalar(LmxRow *row, int i, enum field_kind kind, const void *data, si
         }
         kind = DISPLAY;
     }
-    if (kind == DISPLAY) row->display_only = 1;
+    if (kind == DISPLAY) { row->display_only = 1; c->representation = LMX_DISPLAY; }
     return set_cell(c, kind == BINARY ? SQLITE_BLOB : SQLITE_TEXT, data, n);
 }
 
@@ -275,6 +280,8 @@ static int sql_row(struct client *p, LmxRow *row)
         } else if (p->kind == MYSQL) {
             trilogy_value_t *v = p->u.my.values + i;
             if (!scalar(row, i, mysql_kind(p->u.my.types + i), v->data, v->data_len)) return 0;
+            if (p->u.my.types[i].type == TRILOGY_TYPE_FLOAT && row->cells[i].type == SQLITE_FLOAT)
+                row->cells[i].real = (double)(float)row->cells[i].real;
         } else {
             PGresult *res = p->u.pg.result;
             enum field_kind kind = pg_kind(PQftype(res, i));
@@ -287,9 +294,21 @@ static int sql_row(struct client *p, LmxRow *row)
                 PQfreemem(raw);
                 if (!ok) return 0;
             } else if (!scalar(row, i, kind, text, PQgetlength(res, p->u.pg.offset-1, i))) return 0;
+            if (PQftype(res, i) == 700 && row->cells[i].type == SQLITE_FLOAT)
+                row->cells[i].real = (double)(float)row->cells[i].real;
         }
     }
     return 1;
+}
+
+int lmx_write_read_sql(struct client *db, LmxRow *row)
+{
+    return sql_row(db, row);
+}
+
+struct client *lmx_write_client(LmxRemote *r)
+{
+    return r && clear_stream(r, 1) ? r->db : NULL;
 }
 
 static int sql_page(struct client *db, int skip, int limit, int list, LmxRow *out, int *count)
@@ -691,9 +710,17 @@ static int bson_cell(bson_iter_t *it, LmxCell *c)
         return set_cell(c, SQLITE_TEXT, text, n);
     case BSON_TYPE_BINARY:
         bson_iter_binary(it, &subtype, &n, &data);
+        if (subtype != BSON_SUBTYPE_BINARY) c->representation = LMX_DISPLAY;
         return set_cell(c, SQLITE_BLOB, data, n);
+    case BSON_TYPE_OID: {
+        char hex[25];
+        bson_oid_to_string(bson_iter_oid(it), hex);
+        c->representation = LMX_OID_HEX;
+        return set_cell(c, SQLITE_TEXT, hex, 24);
+    }
     default: {
-        /* Preserve e.g. $oid, $date, $numberDecimal and empty objects. */
+        c->representation = LMX_DISPLAY;
+        /* Preserve e.g. $date, $numberDecimal and empty objects for viewing. */
         bson_t wrapper = BSON_INITIALIZER;
         char *json = BSON_APPEND_VALUE(&wrapper, "value", bson_iter_value(it))
                      ? bson_as_canonical_extended_json(&wrapper, NULL) : NULL;
@@ -717,6 +744,7 @@ static int document_fields(bson_iter_t *it, const char *prefix, int array,
         if (!name) return 0;
         if (BSON_ITER_HOLDS_ARRAY(it) || BSON_ITER_HOLDS_DOCUMENT(it)) {
             bson_iter_t sub;
+            row->display_only = 1;
             int old = row->cols;
             int ok = bson_iter_recurse(it, &sub) &&
                 document_fields(&sub, name, BSON_ITER_HOLDS_ARRAY(it), row, room, depth + 1);
@@ -741,6 +769,7 @@ static int document_fields(bson_iter_t *it, const char *prefix, int array,
         sqlite3_free(name);
         memset(&row->cells[i], 0, sizeof row->cells[i]);
         if (!row->names[i] || !bson_cell(it, &row->cells[i])) return 0;
+        if (row->cells[i].representation == LMX_DISPLAY) row->display_only = 1;
         for (int j = 0; j < i; ++j) if (!strcmp(row->names[i], row->names[j])) return 0;
     }
     return 1;
@@ -755,8 +784,10 @@ static int mongo_rows(mongoc_cursor_t *cursor, int limit, LmxRow *out, int *coun
         bson_iter_t it;
         LmxRow *row = out + (*count)++;
         int room = 0;
-        row->display_only = 1;
-        ok = bson_iter_init(&it, doc) && document_fields(&it, "", 0, row, &room, 0) && row->cols;
+        row->bson = bytes_dup(bson_get_data(doc), doc->len);
+        row->bson_bytes = (int)doc->len;
+        ok = row->bson && bson_iter_init(&it, doc) &&
+             document_fields(&it, "", 0, row, &room, 0) && row->cols;
     }
     bson_error_t error;
     ok = ok && !mongoc_cursor_error(cursor, &error);

@@ -50,17 +50,37 @@ The result panel shows the first 64 rows. Refine the query to see other rows. Re
 <a id="records"></a>
 ## Rows and cells
 
-To copy rows, open a table in each panel. Suppose the table on the left has `id` and `name`, while the one on the right has `name`, `id` and `note`. Column order can differ. When inserting a new row, the database supplies the value for `note`. If the key `id` already exists, Commander asks whether to overwrite the row. If you agree, it updates `name` and keeps the existing `note`.
+Open orders on the left and stock on the right. There is one cursor. **Tab** switches panels and restores your last position. Only your explicit marks remain visible on the other panel. Its saved position has no effect on the write.
 
-| Key | Action |
+**F5** copies and **F6** moves. Both keys work on entire rows in the grid. To transfer just a value, use the arrow keys to reach its cell, press **Enter**, then **F5** or **F6**. Press **Esc** to return to the grid.
+
+### Where the value goes
+
+Prepare the destination panel first. Suppose the order stores the number of books in a column named `qty`.
+
+| Your selection at the destination | What happens when you copy a `qty` cell |
 | --- | --- |
-| Arrows, Enter | Move to a cell and expand its value. Esc returns to the table |
-| Insert | Mark or unmark a row. You can mark several rows on the current page |
-| F5 | Copy the marked rows to the opposite table. With no marks, copy the current row |
-| F4 | Edit a cell. Ctrl+U clears the input, Ctrl+N toggles NULL and Enter shows the proposed change |
-| F8 or Delete | Delete the marked rows or the current row |
+| Open a cell with **Enter**, then press **Insert** | The value goes into that exact cell. You can mark several cells in any columns, such as `received` and `available` |
+| Press **Insert** on rows in the grid | Only `qty` changes in each marked row. Names must match exactly, including case. A column named `Qty` does not qualify |
+| Leave the destination unmarked | Commander tries to insert a new row supplying only `qty`. The database must supply the key and remaining fields. A missing required value or an existing key stops the insert |
 
-The grid supports writes to SQLite tables. Column names must match exactly. An overwrite requires exactly one row with the same complete primary key. Edits and deletions require the original row and key. Key and binary cells are read-only. A type conversion, constraint violation or change to the reviewed data cancels the whole operation. Press **Y** to confirm or **N** or **Esc** to leave the data intact.
+**Enter** followed by **Insert** returns to the grid and places a star beside the value. Repeat the sequence to unmark that cell. To unmark a row, press **Insert** again in the grid. If you mark both rows and individual cells at the destination, Commander asks you to keep just one kind of mark.
+
+Press **Tab** to return to orders. You can send one value to every marked location. To transfer several values from one column, mark the source rows with **Insert**, open a cell in that column and press **F5** or **F6**. The number of marked destinations must then equal the number of values. The order is top to bottom and left to right within each row. With no destination marks, each value creates a separate row. A cell move with **F6** leaves the source rows in place and sets the source cells to `NULL`. The move is refused if the column cannot accept it.
+
+### Working with rows
+
+In the grid, **Insert** marks rows on the current page. With no source marks, the row under the cursor is used. Marks on the other panel do not change what **F5** and **F6** do in the grid. Columns match by name and may appear in a different order. If the entire primary key matches, Commander asks before overwriting the record. Additional fields at the destination keep their values. A row move with **F6** removes the source records after the destination write succeeds.
+
+**F4** opens the cell editor. **Ctrl+U** clears the text, **Ctrl+N** toggles `NULL` and **Enter** previews the change. **F8** or **Delete** removes rows. Updates and deletions need an unambiguous record identity. Primary keys are protected from edits. **Y** confirms the operation. **N** or **Esc** cancels it.
+
+### Checks before writing
+
+Either panel can use SQLite, PostgreSQL, MySQL or MongoDB. When copying whole records, the confirmation shows any unambiguous mapping between `id` and `_id`. It also shows when an ObjectId will be sent to SQL as hexadecimal text. Commander rejects ambiguous or lossy writes and changes to records that have been modified since review.
+
+Use ordinary tables on PostgreSQL 12 or later. MySQL requires InnoDB and a visible direct `TRIGGER` grant to verify the absence of triggers. Changing several MongoDB documents in one operation requires a replica set.
+
+SQLite to SQLite moves use one transaction. When a server is involved, the destination and source commit separately. If the destination write succeeds but source cleanup is unconfirmed, check both sides before retrying, especially after a disconnect.
 
 <a id="order"></a>
 ## Orders and shipments

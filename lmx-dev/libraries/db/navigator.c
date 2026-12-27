@@ -1,27 +1,46 @@
-/* The cursor owns a page of typed driver results, a pending read and a
+/* The panel owns a page of typed driver results, a pending read and a
  * single-use write plan. Navigation never opens a transaction. */
 #include "navigator.h"
 #include "page.h"
-#include "rows.h"
+#include "transfer.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <limits.h>
 #include <string.h>
 
+typedef struct { int row, col; } Mark;
 typedef struct Nav Nav;
 struct Nav {
     LmxPage *page, *next, *behind;
     int behind_focus, reusing;
     int focus, requested, restore, back[2], origin[2];
     unsigned char marks[PAGE_ROWS];
-    LmxPlan *plan;
-    LmxRow selected[PAGE_ROWS];
-    LmxCell replacement;
-    Nav *target;
-    int action, source;
+    Mark *cells; /* Explicit marks in display order, independent of focus. */
+    int cell_count;
+    LmxTransfer *plan;
+    Nav *target, *owner;
+    int source, column, cancelled, cell;
     char *local, *display;
     char input[4096], note[DB_MESSAGE], question[1024], label[1024];
 };
+
+static void clear_marks(Nav *n)
+{
+    memset(n->marks, 0, sizeof n->marks);
+    free(n->cells);
+    n->cells = NULL;
+    n->cell_count = 0;
+}
+
+static int finish_write(Nav *n);
+static void drop_write(Nav *n)
+{
+    if (n->target) n->target->owner = NULL;
+    n->target = NULL;
+    lmdb_dispose_transfer(n->plan);
+    n->plan = NULL;
+    lmnav_clear(n);
+}
 
 static int error(Nav *n, const char *why)
 {
@@ -51,13 +70,23 @@ void lmnav_free(void *handle)
 {
     Nav *n = handle;
     if (!n) return;
-    lmx_rows_free(n->plan);
+    /* A transfer borrows both pages until the reply is published. */
+    Nav *owner = n->owner ? n->owner : n;
+    if (owner->plan) {
+        if (owner->next) {
+            while (!lmdb_received(owner->next)) sqlite3_sleep(2);
+            lmdb_destroy(owner->next);
+            owner->next = NULL;
+        }
+        drop_write(owner);
+    }
     lmdb_destroy(n->behind);
     lmdb_destroy(n->page);
     lmdb_cancel(n->next);
     lmnav_clear(n);
     free(n->display);
     free(n->local);
+    free(n->cells);
     free(n);
 }
 
@@ -91,7 +120,7 @@ int lmnav_cols(void *handle)
 static int submit(Nav *n, LmxPage *p, int focus, int preserve, int reuse)
 {
     if (!p) return error(n, "Out of memory");
-    if (n->next || n->plan) { lmdb_destroy(p); return error(n, "Request pending"); }
+    if (n->next || n->plan || n->owner) { lmdb_destroy(p); return error(n, "Request pending"); }
     if (reuse) {
         p->session = n->page->session;
         memset(&n->page->session, 0, sizeof p->session);
@@ -136,23 +165,6 @@ int lmnav_command(void *handle, const char *text)
     return submit(n, p, 0, 0, 1);
 }
 
-static int same_key(const LmxRow *a, const LmxRow *b, const int *key)
-{
-    int i, found = 0;
-    for (i = 0; i < a->cols; ++i) if (key ? key[i] : !strcmp(a->names[i], "_id")) {
-        int j;
-        LmxCell *x = &a->cells[i], *y;
-        for (j = 0; j < b->cols; ++j) if (!strcmp(a->names[i], b->names[j])) break;
-        if (j == b->cols) return 0;
-        y = &b->cells[j];
-        if (x->type == SQLITE_NULL ||
-            x->type != y->type || x->integer != y->integer || x->real != y->real ||
-            x->bytes != y->bytes || (x->bytes && memcmp(x->data, y->data, x->bytes))) return 0;
-        found = 1;
-    }
-    return found;
-}
-
 int lmnav_tick(void *handle)
 {
     Nav *n = handle;
@@ -160,6 +172,11 @@ int lmnav_tick(void *handle)
     int i, count;
     if (!n || !(p = n->next) || !lmdb_received(p)) return 0;
     n->next = NULL;
+    if (p->work) {
+        lmdb_destroy(p);
+        int confirm = !n->plan->apply && !n->cancelled && n->plan->result;
+        return finish_write(n) && confirm ? 2 : -2;
+    }
     old = n->page;
     if (*p->error) {
         error(n, p->error);
@@ -186,15 +203,15 @@ int lmnav_tick(void *handle)
     count = lmnav_count(n);
     n->focus = n->requested;
     if (n->restore && old && n->requested >= 0 && n->requested < old->count &&
-        (old->key || (old->table && !strncmp(old->q.address, "mongodb://", 10)))) {
+        (old->key || (old->table && !strncmp(old->q.address, "mongodb", 7)))) {
         for (i = 0; i < count; ++i)
-            if (same_key(&old->rows[n->requested], &p->rows[i], old->key)) break;
+            if (lmdb_same_key(&old->rows[n->requested], &p->rows[i], old->key)) break;
         if (i < count) n->focus = i;
         else error(n, "Position changed: previous key not on this page");
     }
     if (n->focus >= count) n->focus = count-1;
     if (n->focus < 0) n->focus = 0;
-    memset(n->marks, 0, sizeof n->marks);
+    clear_marks(n);
     if (p->command) {
         if (old && !old->command) n->behind = old;
         else lmdb_destroy(old);
@@ -213,6 +230,10 @@ int lmnav_tick(void *handle)
 void lmnav_cancel(void *handle)
 {
     Nav *n = handle;
+    if (n->plan) {
+        if (!n->plan->apply) n->cancelled = 1;
+        return;
+    }
     int uncertain = n->next && n->next->command && !n->next->readonly;
     lmdb_cancel(n->next);
     n->next = NULL;
@@ -271,7 +292,7 @@ void lmnav_up(void *handle)
         n->page = NULL;
         n->note[0] = 0;
         n->focus = 0;
-        memset(n->marks, 0, sizeof n->marks);
+        clear_marks(n);
         return;
     }
     p = lmdb_request(NULL, old->q.address);
@@ -299,7 +320,7 @@ void lmnav_page(void *handle, int direction)
     if (n->page && n->page->command) return;
     if (!n->page || (direction < 0 && !n->page->q.offset) ||
         (direction > 0 && (n->page->count <= PAGE_ROWS || n->page->q.offset > INT_MAX-2*PAGE_ROWS))) return;
-    if (lmnav_marked(n)) { error(n, "Finish the marked rows on this page first"); return; }
+    if (lmnav_marked(n) || n->cell_count) { error(n, "Finish the marked rows or cells on this page first"); return; }
     p = lmdb_request(n->page, NULL);
     if (p) p->q.offset += direction * PAGE_ROWS;
     submit(n, p, direction < 0 ? PAGE_ROWS-1 : 0, 0, 1);
@@ -378,6 +399,36 @@ int lmnav_mark(void *handle, int row, int toggle)
     return n->marks[row];
 }
 
+int lmnav_mark_cell(void *handle, int row, int col, int toggle)
+{
+    Nav *n = handle;
+    int i = 0, end = n->cell_count;
+    while (i < end) {
+        int m = i + (end - i) / 2;
+        Mark p = n->cells[m];
+        if (p.row < row || (p.row == row && p.col < col)) i = m + 1;
+        else end = m;
+    }
+    int marked = i < n->cell_count && n->cells[i].row == row && n->cells[i].col == col;
+    if (!toggle || n->plan || n->owner || n->next) return marked;
+    n->note[0] = 0;
+    if (marked) {
+        --n->cell_count;
+        memmove(n->cells + i, n->cells + i + 1, (size_t)(n->cell_count - i) * sizeof(Mark));
+        return 0;
+    }
+    if (!at(n, row, col) || !n->page->table || n->page->command)
+        return error(n, "Choose a table cell to mark");
+    if (n->cell_count >= INT_MAX / (int)sizeof(Mark)) return error(n, "Too many marks");
+    Mark *v = realloc(n->cells, (size_t)(n->cell_count + 1) * sizeof(Mark));
+    if (!v) return error(n, "Out of memory");
+    n->cells = v;
+    memmove(v + i + 1, v + i, (size_t)(n->cell_count - i) * sizeof(Mark));
+    ++n->cell_count;
+    v[i] = (Mark){row, col};
+    return 1;
+}
+
 char *lmnav_title(void *handle)
 {
     Nav *n = handle;
@@ -404,13 +455,15 @@ char *lmnav_status(void *handle)
 {
     Nav *n = handle;
     LmxQuery *q;
+    if (n->plan && n->next)
+        return n->plan->apply ? "Writing..." : n->cancelled ? "Cancelling..." : "Checking...  Esc Cancel";
     if (n->next) return "Reading...  Esc Cancel";
     if (*n->note) return n->note;
     if (!n->page) return "Enter Open   F2 Path / URL   Esc Files";
     q = &n->page->q;
-    snprintf(n->label, sizeof n->label, "%d-%d%s  %d marked  %s%s%s  %s%s",
+    snprintf(n->label, sizeof n->label, "%d-%d%s  %d marked  %d cells  %s%s%s  %s%s",
              q->offset + (n->page->count != 0), q->offset + lmnav_count(n),
-             n->page->count > PAGE_ROWS ? "+" : "", lmnav_marked(n),
+             n->page->count > PAGE_ROWS ? "+" : "", lmnav_marked(n), n->cell_count,
              q->where ? q->where : "", q->where ? q->comparison : "",
              q->where && q->storage != SQLITE_NULL ? q->operand : "",
              q->order ? q->order : "", q->order ? (q->descending ? " DESC" : " ASC") : "");
@@ -505,7 +558,9 @@ int lmnav_edit(void *handle, int row, int col)
     LmxCell *v = at(n, row, col);
     char *s;
     if (n->page && n->page->command) return error(n, "Query result is read-only");
-    if (!v || !n->page->session.base) return error(n, "Choose an editable SQLite cell");
+    if (!v || v->representation) return error(n, "Choose an editable cell");
+    if (n->page->rows[row].bson && !strcmp(n->page->names[col], "_id"))
+        return error(n, "Primary key is read-only");
     if (n->page->key && n->page->key[col]) return error(n, "Primary key is read-only");
     if (v->type == SQLITE_BLOB) return error(n, "BLOB is read-only");
     lmnav_clear(n);
@@ -521,83 +576,244 @@ int lmnav_edit(void *handle, int row, int col)
     return 1;
 }
 
-int lmnav_prepare(void *handle, void *peer, int action, int row, int col, int as_null)
+/* A BSON document's own field order can differ from the grid. */
+static int column_index(Nav *n, int row, int col)
 {
-    Nav *n = handle, *target = action == LMX_ROWS_COPY ? peer : n;
-    LmxPage *p = n->page, *to;
-    LmxCell *value = NULL;
-    int i, count = 0, rc, length, marked = lmnav_marked(n);
-    const char *table;
-    if (p && p->command) return error(n, "Query result is read-only");
-    if (n->plan || n->next || !p || !p->table || row < 0 || row >= lmnav_count(n))
-        return error(n, "Select a row");
-    if (!target || target->next || !(to = target->page) || !to->table ||
-        !to->session.base || to->q.depth != 1)
-        return error(n, "Open a writable SQLite table in the destination");
-    if (!lmdb_current(p)) return error(n, "Database changed. Refresh source (Ctrl+R)");
-    if (to != p && !lmdb_current(to)) return error(n, "Database changed. Refresh destination (Ctrl+R)");
-    table = to->q.path[0];
-    if (action == LMX_ROWS_EDIT) {
-        LmxCell *old = at(n, row, col);
-        if (!old || old->type == SQLITE_BLOB) return error(n, "Cannot edit this field");
-        value = &n->replacement;
-        if (!lmdb_parse(value, as_null ? SQLITE_NULL :
-                        old->type == SQLITE_NULL ? SQLITE_TEXT : old->type, n->input))
-            return error(n, "Invalid value for the original type");
-    }
-    for (i = 0; i < lmnav_count(n); i++)
-        if ((marked && !value) ? n->marks[i] : i == row) n->selected[count++] = p->rows[i];
-    n->note[0] = 0;
-    rc = lmx_rows_prepare(to->session.base, table, action, n->selected, count, col, value,
-                          &n->plan, n->note, sizeof n->note);
-    if (!rc) return 0;
-    if (!lmdb_current(to)) {
-        lmx_rows_free(n->plan);
-        n->plan = NULL;
-        return error(n, "Database changed. Refresh destination (Ctrl+R)");
-    }
-    n->action = action;
-    n->target = target;
-    n->source = row;
-    if (rc == 2)
-        length = snprintf(n->question, sizeof n->question, "Overwrite %d of %d row(s) %s in %s / %s?",
-                 lmx_rows_conflicts(n->plan), count, lmx_rows_conflict_key(n->plan),
-                 leaf(to->q.address), table);
-    else if (value)
-        length = snprintf(n->question, sizeof n->question, "Save %s / %s: %s -> %s?", table,
-                 p->names[col], lmnav_text(n, row, col), as_null ? "NULL" : n->input);
-    else
-        length = snprintf(n->question, sizeof n->question, "%s %d row(s) %s %s / %s?",
-                 action == LMX_ROWS_COPY ? "Copy" : "Delete", count,
-                 action == LMX_ROWS_COPY ? "to" : "from", leaf(to->q.address), table);
-    if (length < 0 || (size_t)length >= sizeof n->question) {
-        lmx_rows_free(n->plan);
-        n->plan = NULL;
-        n->target = NULL;
-        return error(n, "Confirmation too long. No changes made");
-    }
-    return rc;
+    LmxCell *v = at(n, row, col);
+    return v ? (int)(v - n->page->rows[row].cells) : -1;
 }
 
-char *lmnav_question(void *handle) { return ((Nav *)handle)->question; }
-
-int lmnav_apply(void *handle, int accept)
+static int describe_write(Nav *n)
 {
-    Nav *n = handle, *target = n->target;
-    int ok = 0;
-    if (!n->plan) return 0;
-    if (accept && n != target && !lmdb_current(n->page))
-        error(n, "Database changed. Refresh source (Ctrl+R)");
-    else if (accept) ok = lmx_rows_apply(n->plan, n->note, sizeof n->note);
-    else error(n, "Cancelled");
-    lmx_rows_free(n->plan);
-    n->plan = NULL;
-    n->target = NULL;
-    lmnav_clear(n);
-    if (ok) {
-        memset(n->marks, 0, sizeof n->marks);
+    LmxTransfer *t = n->plan;
+    LmxPage *d = t->to;
+    const char *table = d->q.path[d->q.depth - 1];
+    const char *base = d->session.base ? leaf(d->q.address) : d->server_name;
+    int op = t->action, move = op == LMX_ROWS_MOVE || op == LMX_CELL_MOVE;
+    const char *how = move ? "Move" : "Copy";
+    const char *alias = t->alias ? t->alias : "";
+    const char *oid = t->oid ? " ObjectId -> hex" : "";
+    int len;
+    if (t->edit_count) {
+        len = snprintf(n->question, sizeof n->question,
+                       "%s %d cell(s) %s -> %d marked cell(s) in %s.%s, overwrite %d%s%s?",
+                       how, t->count, t->selected->names[t->column], t->edit_count, table, t->marked_column,
+                       t->conflicts, move ? ", clear source to NULL" : "", oid);
+    } else if ((op == LMX_CELL_COPY || op == LMX_CELL_MOVE) && !t->targets) {
+        len = snprintf(n->question, sizeof n->question,
+                       "%s %d cell(s) -> %d new row(s) in %s / %s.%s%s%s?",
+                       how, t->count, t->count, base, table, t->selected->names[t->column],
+                       move ? ", clear source to NULL" : "", oid);
+    } else if (op == LMX_CELL_COPY || op == LMX_CELL_MOVE) {
+        len = snprintf(n->question, sizeof n->question,
+                       "%s %d cell(s) %s -> %d %s.%s, overwrite %d%s%s?",
+                       how, t->count, t->selected->names[t->column], t->targets, table,
+                       t->recipients->names[t->dest_column], t->conflicts,
+                       move ? ", clear source to NULL" : "", oid);
+    } else if (op == LMX_ROWS_EDIT)
+        len = snprintf(n->question, sizeof n->question, "Save %s / %s: %s -> %s?",
+                       table, t->selected->names[t->column],
+                       lmnav_text(n, n->source, n->column),
+                       t->value.type == SQLITE_NULL ? "NULL" : n->input);
+    else if (t->conflicts)
+        len = snprintf(n->question, sizeof n->question, "%sOverwrite %d of %d row(s) %s%s %s in %s / %s?",
+                       move ? "Move: " : "", t->conflicts, t->count, alias, oid, t->key, base, table);
+    else
+        len = snprintf(n->question, sizeof n->question, "%s %d row(s) %s%s %s %s / %s?",
+                       op == LMX_ROWS_DELETE ? "Delete" : how, t->count, alias, oid,
+                       op == LMX_ROWS_DELETE ? "from" : "to", base, table);
+    if (len < 0 || (size_t)len >= sizeof n->question)
+        return error(n, "Confirmation too long. No changes made");
+    return t->result;
+}
+
+static int finish_write(Nav *n)
+{
+    LmxTransfer *t = n->plan;
+    Nav *target = n->target;
+    int ok = t->result, op = t->action;
+    int move = op == LMX_ROWS_MOVE || op == LMX_CELL_MOVE;
+    int changed = t->apply && (ok || t->committed);
+    int refresh_source = move || t->same_file;
+    if (n->cancelled) ok = error(n, "Cancelled");
+    else if (!ok) error(n, t->error);
+    else if (!t->apply) {
+        ok = describe_write(n);
+        if (ok) return ok;
+    }
+    drop_write(n);
+    if (changed) {
+        n->cell = 0;
+        char msg[DB_MESSAGE];
+        snprintf(msg, sizeof msg, "%s", n->note);
+        clear_marks(n);
         lmnav_refresh(target, n == target ? n->source : target->focus);
-        error(n, n->action == LMX_ROWS_COPY ? "Copied" : n->action == LMX_ROWS_EDIT ? "Saved" : "Deleted");
+        if (refresh_source && target != n) lmnav_refresh(n, n->source);
+        error(n, !ok ? msg : move ? "Moved" : op == LMX_ROWS_EDIT ? "Saved" :
+                 op == LMX_ROWS_DELETE ? "Deleted" : "Copied");
     }
     return ok;
 }
+
+static int run_write(Nav *n, int async)
+{
+    LmxTransfer *t = n->plan;
+    if (async && (!t->from->session.base || !t->to->session.base)) {
+        LmxPage *p = lmdb_request(NULL, "");
+        if (p) {
+            p->job = t;
+            p->work = lmdb_transfer;
+            if (lmdb_submit(p)) { n->next = p; return 3; }
+            lmdb_destroy(p);
+        }
+        drop_write(n);
+        return error(n, "Cannot start database worker");
+    }
+    lmdb_transfer(t);
+    return finish_write(n);
+}
+
+static int prepare(Nav *n, Nav *peer, int op, int row, int col, int as_null, int async)
+{
+    Nav *target = op == LMX_ROWS_EDIT || op == LMX_ROWS_DELETE ? n : peer;
+    n->cell = op == LMX_CELL_MOVE || op == LMX_CELL_COPY;
+    LmxPage *s = n->page, *d;
+    if (s && s->command) return error(n, "Query result is read-only");
+    if (n->plan || n->next || n->owner || !s || !s->table || row < 0 || row >= lmnav_count(n))
+        return error(n, "Select a row");
+    if (!target || target->next || target->owner || !(d = target->page) ||
+        !d->table || d->command || !d->q.depth)
+        return error(n, "Open a table or collection in the destination");
+    int src = column_index(n, row, col);
+    int cell = op == LMX_CELL_MOVE || op == LMX_CELL_COPY;
+    if (src < 0 && op == LMX_ROWS_EDIT) return error(n, "Missing source field");
+    LmxTransfer *t = calloc(1, sizeof *t);
+    if (!t) return error(n, "Out of memory");
+    t->from = s;
+    t->to = d;
+    t->action = op;
+    int marked = op != LMX_ROWS_EDIT && lmnav_marked(n);
+    for (int i = 0; i < lmnav_count(n); ++i) {
+        if (marked ? !n->marks[i] : i != row) continue;
+        int field = column_index(n, i, col);
+        if (cell && field < 0) { free(t); return error(n, "Missing source field"); }
+        t->src_columns[t->count] = field;
+        t->selected[t->count++] = s->rows[i];
+    }
+    t->column = t->src_columns[0];
+    if (cell && target->cell_count) {
+        if (lmnav_marked(target)) {
+            free(t);
+            return error(n, "Choose either destination rows or individual cells");
+        }
+        if (t->count > 1 && t->count != target->cell_count) {
+            free(t);
+            return error(n, "Mark one source or the same number of cells on each side");
+        }
+        t->edit_count = target->cell_count;
+        /* Leave one slot per record for clearing a different source
+           column in this same record during a local move. */
+        t->edits = calloc((size_t)t->edit_count + PAGE_ROWS, sizeof *t->edits);
+        if (!t->edits) { free(t); return error(n, "Out of memory"); }
+        for (int i = 0; i < t->edit_count; i++) {
+            Mark m = target->cells[i];
+            int at = column_index(target, m.row, m.col);
+            if (at < 0 || d->rows[m.row].cells[at].representation) {
+                lmdb_dispose_transfer(t);
+                return error(n, "Missing or non-editable destination cell");
+            }
+            if (!i || target->cells[i - 1].row != m.row) {
+                t->dst_columns[t->targets] = at;
+                LmxRow *r = &t->recipients[t->targets++];
+                *r = d->rows[m.row];
+                r->edits = t->edits + i + (t->targets - 1);
+                r->edit_count = 0;
+            }
+            LmxRow *r = &t->recipients[t->targets - 1];
+            r->edits[r->edit_count++].column = at;
+            if (!i) t->marked_column = r->names[at];
+            else if (strcmp(t->marked_column, r->names[at])) t->marked_column = "(multiple columns)";
+        }
+        t->dest_column = t->dst_columns[0];
+    } else if (cell) {
+        /* Only marks select existing rows. With none, the driver
+           must insert a new row for each selected source cell. */
+        const char *name = t->selected->names[t->column];
+        for (int i = 0; i < lmnav_count(target); ++i) {
+            if (!target->marks[i]) continue;
+            int field = -1;
+            for (int j = 0; j < d->rows[i].cols; ++j) {
+                if (strcmp(name, d->rows[i].names[j])) continue;
+                if (field >= 0) { free(t); return error(n, "Duplicate destination field"); }
+                field = j;
+            }
+            if (field < 0 || d->rows[i].cells[field].representation) {
+                free(t);
+                return error(n, "Missing or non-editable field of the same name");
+            }
+            t->dst_columns[t->targets] = field;
+            t->recipients[t->targets++] = d->rows[i];
+        }
+        if (t->targets && t->count > 1 && t->count != t->targets) {
+            free(t);
+            return error(n, "Mark one source or the same number of rows on each side");
+        }
+        t->dest_column = t->dst_columns[0];
+    }
+    if (op == LMX_ROWS_EDIT) {
+        LmxCell *old = &s->rows[row].cells[src];
+        if (old->representation || old->type == SQLITE_BLOB ||
+            !lmdb_parse(&t->value, as_null ? SQLITE_NULL :
+                        old->type == SQLITE_NULL ? SQLITE_TEXT : old->type, n->input)) {
+            free(t);
+            return error(n, "Invalid value for the original type");
+        }
+    }
+    n->note[0] = 0;
+    n->source = row;
+    n->column = col;
+    n->target = target;
+    target->owner = n;
+    n->plan = t;
+    n->cancelled = 0;
+    return run_write(n, async);
+}
+
+int lmnav_begin(void *n, void *peer, int action, int row, int col, int as_null)
+{
+    return prepare(n, peer, action, row, col, as_null, 1);
+}
+
+int lmnav_prepare(void *n, void *peer, int action, int row, int col, int as_null)
+{
+    return prepare(n, peer, action, row, col, as_null, 0);
+}
+
+int lmnav_retry_cell(void *handle) { return ((Nav *)handle)->cell; }
+char *lmnav_notice(void *handle) { return ((Nav *)handle)->note; }
+char *lmnav_question(void *handle) { return ((Nav *)handle)->question; }
+
+char *lmnav_decision(void *handle)
+{
+    LmxTransfer *t = ((Nav *)handle)->plan;
+    if (t && (t->action == LMX_ROWS_MOVE || t->action == LMX_CELL_MOVE)) {
+        if (!t->from->session.base || !t->to->session.base)
+            return t->action == LMX_CELL_MOVE ?
+                   "Y Copy then set source to NULL (two commits)   N / Esc Cancel" :
+                   "Y Copy then delete source (two commits)   N / Esc Cancel";
+        return t->action == LMX_CELL_MOVE ? "Y Move and set source to NULL   N / Esc Cancel" :
+                                           "Y Move and delete source rows   N / Esc Cancel";
+    }
+    return "Y Confirm    N / Esc Cancel";
+}
+
+static int decide(Nav *n, int accept, int async)
+{
+    if (!n->plan || n->next) return 0;
+    if (!accept) { drop_write(n); return error(n, "Cancelled"); }
+    n->plan->apply = 1;
+    return run_write(n, async);
+}
+
+int lmnav_confirm(void *n, int accept) { return decide(n, accept, 1); }
+int lmnav_apply(void *n, int accept) { return decide(n, accept, 0); }

@@ -25,6 +25,8 @@ typedef struct {
 typedef struct {
     LmxQuery q;
     LmxSession session;
+    void (*work)(void *);
+    void *job;
     LmxRow *rows;
     int count, table, cols, readonly;
     sqlite3_int64 changes, data_version;

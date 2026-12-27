@@ -105,13 +105,14 @@ NcEmbed:
         y :int
         width :int
         height :int
+        focused :int
         return: int
         draw:
             doc :@KernelLmx pane\data(v side)
             pos :int v\left
             if: side
                 pos := v\right
-            selected :int v\active && side = v\side
+            selected :int focused && v\active && side = v\side
             NcConsole\line\put(y x width selected NcWindow\literal\read(doc "title"))
             i :int 0
             while: i < height - 1
@@ -139,10 +140,10 @@ NcEmbed:
             i :int 0
             while: i < 3
                 row :@KernelLmx NcWindow\rows\at(v\bar i)
-                active :int v\active = 0 && v\focus = 1 && v\button = i
+                active :int selected && v\active = 0 && v\focus = 1 && v\button = i
                 NcConsole\line\put(y + 2 x + i * w / 3 w / 3 active NcWindow\literal\read(row "caption"))
                 i += 1
-            NcConsole\line\put(y + 3 x w (v\focus = 2) NcWindow\literal\read(NcWindow\rows\at(v\doc 2) "caption"))
+            NcConsole\line\put(y + 3 x w (selected && v\focus = 2) NcWindow\literal\read(NcWindow\rows\at(v\doc 2) "caption"))
             prompt :int y + 4
             if: v\hidden
                 prompt := y + h - 3
@@ -154,8 +155,8 @@ NcEmbed:
                     i += 1
                 scope\swap(v)
             else:
-                body\draw(v 0 x y + 5 w / 2 - 1 h - 7)
-                body\draw(v 1 x + w / 2 y + 5 w - w / 2 h - 7)
+                body\draw(v 0 x y + 5 w / 2 - 1 h - 7 selected)
+                body\draw(v 1 x + w / 2 y + 5 w - w / 2 h - 7 selected)
             NcConsole\line\put(prompt x 2 3 "> ")
             NcConsole\line\put(prompt x + 2 w - 2 3 v\line)
             if: v\active && selected

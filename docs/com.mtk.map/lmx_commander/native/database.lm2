@@ -2,8 +2,8 @@ include: "<navigator.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 
-# Each Page owns a cursor. Only the address book and the text copied
-# explicitly by the user belong to the whole application.
+# Only the active panel paints the cursor. Tab restores the saved position.
+# The address book and explicitly copied text belong to the application.
 NcDatabase:
     import: @NcWindow
     Book:
@@ -101,7 +101,14 @@ NcDatabase:
             return: 1
         tick:
             done :int c.lmnav_tick(p\database)
-            if: done > 0
+            if: done = 2
+                p\dbMode := 3
+            if: done = -2
+                p\dbMode := 0
+                if: c.lmnav_retry_cell(p\database)
+                    p\dbMode := 4
+                p\dbNull := 0
+            if: done = 1
                 p\dbRow := c.lmnav_focus(p\database)
                 p\dbTop := 0
                 if: p\dbColumn >= c.lmnav_cols(p\database) || c.lmnav_level(p\database) != 2
@@ -158,7 +165,10 @@ NcDatabase:
             if: p\dbRow >= p\dbTop + h
                 p\dbTop := p\dbRow - h + 1
             if: p\dbMode = 4
-                NcConsole\line\put(p\y + 1 p\x p\w 5 c.lmnav_type(db p\dbRow p\dbColumn))
+                color := 46
+                if: selected
+                    color := 5
+                NcConsole\line\put(p\y + 1 p\x p\w color c.lmnav_type(db p\dbRow p\dbColumn))
                 text :@char c.lmnav_text(db p\dbRow p\dbColumn)
                 line :int 0
                 while: line < h + p\dbDetail && text[0] != 0
@@ -172,7 +182,7 @@ NcDatabase:
                     line += 1
                 if: p\dbDetail >= line
                     p\dbDetail := 0
-                NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Up/Down View   Ctrl+C Copy   Esc Back")
+                NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Ins Mark cell   F5 Copy   F6 Move   Esc Back")
                 return: 1
             size :int panel\width(p)
             visible :int (p\w - 2) / size
@@ -188,23 +198,31 @@ NcDatabase:
             while: col < c.lmnav_cols(db) && col < p\dbLeft + visible
                 x :int p\x + 2 + size * (col - p\dbLeft)
                 color := 46
-                if: col = p\dbColumn
+                if: col = p\dbColumn && selected
                     color := 5
                 NcConsole\line\put(p\y + 1 x size - 1 color c.lmnav_header(db col))
                 row :int p\dbTop
                 while: row < rows && row < p\dbTop + h
                     y :int p\y + 2 + row - p\dbTop
                     color := 40
-                    if: row = p\dbRow
+                    if: c.lmnav_mark(db row 0)
+                        color := 5
+                    if: row = p\dbRow && selected
                         color := 46
-                        if: p\dbColumn = col && selected
+                        if: p\dbColumn = col
                             color := 41
                     if: col = p\dbLeft && c.lmnav_mark(db row 0)
                         NcConsole\line\put(y p\x 2 5 "*")
-                    if: c.lmnav_level(db) = 0 && row >= 4
-                        NcConsole\line\put(y x size - 1 color Book\names[row - 4])
+                    if: c.lmnav_mark_cell(db row col 0)
+                        NcConsole\line\put(y x 1 5 "*")
+                        if: selected = 0 || row != p\dbRow || col != p\dbColumn
+                            color := 5
+                        NcConsole\line\put(y (x + 1) (size - 2) color c.lmnav_text(db row col))
                     else:
-                        NcConsole\line\put(y x size - 1 color c.lmnav_text(db row col))
+                        if: c.lmnav_level(db) = 0 && row >= 4
+                            NcConsole\line\put(y x size - 1 color Book\names[row - 4])
+                        else:
+                            NcConsole\line\put(y x size - 1 color c.lmnav_text(db row col))
                     row += 1
                 col += 1
             if: rows = 0
@@ -223,21 +241,35 @@ NcDatabase:
             if: c.lmnav_level(db) = 0
                 hint := "Enter Open   F2 Path / URL   Ins Add profile   F4 Edit   F8 Forget"
             if: c.lmnav_level(db) = 2
-                hint := "Ins Mark   F4 Edit   F5 Copy   F8 Delete   F9 Query   ^F Filter   ^S Sort   ^L Clear   ^C Copy value"
+                hint := "Ins Mark   Enter Cell   F4 Edit   F5 Copy rows   F6 Move rows   F8 Delete   F9 Query   ^F Filter   ^S Sort   ^L Clear"
+                if: mode = 4
+                    hint := "Ins Mark cell   F5 Copy cell   F6 Move cell   Ctrl+C Copy text   Up/Down View   Esc Back"
+                    if: c.lmnav_marked(db)
+                        hint := "Ins Mark cell   F5 Copy marked cells   F6 Move marked cells   Ctrl+C Copy text   Esc Back"
             if: State\note != 0
                 hint := State\note
             if: c.lmnav_busy(db)
-                hint := "Reading...  Esc Cancel"
+                hint := c.lmnav_status(db)
+            if: mode = 9
+                NcConsole\line\put(y 0 w 5 hint)
+                NcConsole\line\put(NcConsole\device\height() - 1 0 w 4 "")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
             if: mode = 3 || mode = 7
                 hint := "Y Confirm    N / Esc Cancel"
                 if: mode = 3
+                    hint := c.lmnav_decision(db)
                     NcConsole\line\put(y 0 w 5 c.lmnav_question(db))
                 else:
                     NcConsole\line\put(y 0 w 5 "Forget connection profile? Database files stay intact.")
             else:
                 if: mode = 0 || mode = 4
                     if: c.lmnav_level(db) = 2 && panel\rows(p) > 0
-                        NcConsole\line\put(y 0 w 3 c.lmnav_type(db p\dbRow p\dbColumn))
+                        note :@char c.lmnav_notice(db)
+                        if: note[0] != 0
+                            NcConsole\line\put(y 0 w 3 note)
+                        else:
+                            NcConsole\line\put(y 0 w 3 c.lmnav_type(db p\dbRow p\dbColumn))
                     else:
                         NcConsole\line\put(y 0 w 3 c.lmnav_title(db))
                 else:
@@ -293,6 +325,10 @@ NcDatabase:
             db :@ p\database
             str :@char c.lmnav_input(db)
             mode :int p\dbMode
+            if: mode = 9
+                if: k = 27
+                    c.lmnav_cancel(db)
+                return: 1
             if: mode = 3 || mode = 7
                 yes :int 0
                 if: k = 2000
@@ -305,8 +341,12 @@ NcDatabase:
                         if: yes
                             profile\remove(p\dbProfile)
                     else:
-                        c.lmnav_apply(db yes)
+                        if: c.lmnav_confirm(db yes) = 3
+                            p\dbMode := 9
+                            return: 1
                     p\dbMode := 0
+                    if: mode = 3 && c.lmnav_retry_cell(db)
+                        p\dbMode := 4
                     p\dbNull := 0
                 return: 1
             if: k = 27
@@ -339,8 +379,11 @@ NcDatabase:
                 if: mode = 5
                     c.lmnav_filter(db p\dbRow p\dbColumn str)
                 if: mode = 2
-                    if: c.lmnav_prepare(db 0 3 p\dbRow p\dbColumn p\dbNull)
+                    result :int c.lmnav_begin(db 0 3 p\dbRow p\dbColumn p\dbNull)
+                    if: result
                         p\dbMode := 3
+                        if: result = 3
+                            p\dbMode := 9
                         return: 1
                 c.lmnav_clear(db)
                 p\dbMode := 0
@@ -399,7 +442,27 @@ NcDatabase:
                     Book\copied := copied
                     State\note := "Copied value. Ctrl+V in an edit or filter"
                 return: 1
+            # Only Enter on the source selects a cell. Marks on the
+            # opposite panel never turn a row operation into a cell edit.
+            if: level = 2 && (k = 1005 || k = 1006 || (p\dbMode != 4 && (k = 1008 || k = 1110)))
+                op :int 2
+                if: k = 1005 || k = 1006
+                    op := 1
+                    if: k = 1006
+                        op := 4
+                    if: p\dbMode = 4
+                        op := k - 1000
+                result :int c.lmnav_begin(db peer\database op p\dbRow p\dbColumn 0)
+                if: result
+                    p\dbMode := 3
+                    if: result = 3
+                        p\dbMode := 9
+                return: 1
             if: p\dbMode = 4
+                if: k = 1109
+                    c.lmnav_mark_cell(db p\dbRow p\dbColumn 1)
+                    p\dbMode := 0
+                    return: 1
                 if: k = 27 || k = 13 || k = 8
                     p\dbMode := 0
                 if: k = 1101 && p\dbDetail > 0
@@ -485,12 +548,6 @@ NcDatabase:
                         entry\begin(p 2)
                         p\dbNull := prepared = 2
                     return: 1
-                if: k = 1005 || k = 1008 || k = 1110
-                    op :int 2
-                    if: k = 1005
-                        op := 1
-                    if: c.lmnav_prepare(db peer\database op p\dbRow p\dbColumn 0)
-                        p\dbMode := 3
             if: k = 1105
                 p\dbRow := 0
             if: k = 1106 && rows

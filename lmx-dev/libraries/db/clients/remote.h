@@ -22,4 +22,19 @@ int lmx_remote_read(LmxRemote *r, int depth, const char **path, int offset, int 
 /* Only for the explicitly confirmed editor command. Never replay on refresh. */
 int lmx_remote_command(LmxRemote *r, const char *text, int limit, LmxRow **out,
                        int *count, char *error, int capacity);
+typedef struct LmxRemotePlan LmxRemotePlan;
+/* The caller holds the selected rows and connection until plan disposal. */
+int lmx_remote_stage(LmxRemote *r, const char **path, int action,
+                     const LmxRow *rows, int count, int column, const LmxCell *value,
+                     LmxRemotePlan **out, char *error, int capacity);
+int lmx_remote_edit(LmxRemote *r, const char **path, const LmxRow *rows, int count,
+                    const int *columns, const LmxCell *values, LmxRemotePlan **out,
+                    char *error, int capacity);
+int lmx_remote_same_collection(const LmxRemotePlan *a, const LmxRemotePlan *b);
+int lmx_remote_recheck(LmxRemotePlan *p, char *error, int capacity);
+int lmx_remote_commit(LmxRemotePlan *p, char *error, int capacity);
+int lmx_remote_conflicts(const LmxRemotePlan *p);
+const char *lmx_remote_key(const LmxRemotePlan *p);
+int lmx_remote_aliased(const LmxRemotePlan *p);
+void lmx_remote_discard(LmxRemotePlan *p);
 #endif

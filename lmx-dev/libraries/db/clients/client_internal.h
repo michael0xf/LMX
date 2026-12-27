@@ -1,5 +1,7 @@
 #ifndef LMX_CLIENT_INTERNAL_H
 #define LMX_CLIENT_INTERNAL_H
+#include <stdlib.h>
+#include <string.h>
 #include <trilogy.h>
 #include <trilogy/charset.h>
 #include <libpq-fe.h>

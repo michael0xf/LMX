@@ -1,7 +1,7 @@
 #ifndef LMX_DB_NAVIGATOR_H
 #define LMX_DB_NAVIGATOR_H
 
-/* One cursor per panel. Read calls submit an immutable page request.
+/* One active cursor. Each panel remembers its Tab position. Read calls submit an immutable page request.
  * All parameters and returned strings, except the clipboard copy, are borrowed. */
 void *lmnav_create(const char *directory, const char *file);
 void lmnav_free(void *handle);
@@ -27,6 +27,7 @@ int lmnav_focus(void *handle);
 void lmnav_position(void *handle, int row);
 int lmnav_mark(void *handle, int row, int toggle);
 int lmnav_marked(void *handle);
+int lmnav_mark_cell(void *handle, int row, int col, int toggle);
 char *lmnav_title(void *handle);
 char *lmnav_status(void *handle);
 char *lmnav_header(void *handle, int col);
@@ -36,7 +37,14 @@ char *lmnav_copy(void *handle, int row, int col);
 char *lmnav_input(void *handle);
 void lmnav_clear(void *handle);
 int lmnav_edit(void *handle, int row, int col);
+/* UI calls may return 3 while a review or commit owns both panels.
+ * tick returns 2 for confirmation, -2 when the operation has finished. */
+int lmnav_begin(void *handle, void *peer, int action, int row, int col, int as_null);
+int lmnav_confirm(void *handle, int accept);
 int lmnav_prepare(void *handle, void *peer, int action, int row, int col, int as_null);
+int lmnav_retry_cell(void *handle);
+char *lmnav_notice(void *handle);
 char *lmnav_question(void *handle);
+char *lmnav_decision(void *handle);
 int lmnav_apply(void *handle, int accept);
 #endif

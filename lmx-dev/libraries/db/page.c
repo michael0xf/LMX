@@ -38,6 +38,7 @@ static void dispose_row(LmxRow *r)
         if (r->names) free(r->names[i]);
         if (r->cells) free(r->cells[i].data);
     }
+    free(r->bson);
     free(r->names);
     free(r->cells);
 }
@@ -445,7 +446,8 @@ static void *read_page(void *raw)
 #endif
 {
     LmxPage *p = raw;
-    if (!read_request(p) && !p->error[0]) fail(p, "Cannot read page");
+    if (p->work) p->work(p->job);
+    else if (!read_request(p) && !p->error[0]) fail(p, "Cannot read page");
     if (exchange(p, 1) < 0) lmdb_destroy(p);
     return 0;
 }

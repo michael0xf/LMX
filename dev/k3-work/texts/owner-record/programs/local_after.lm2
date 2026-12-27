@@ -1,0 +1,14 @@
+# the owner's place is read before the local of its name is declared: 40 and 3
+LBox:
+    base :int 40
+    outer:
+        return: int
+        own:
+            before :int base
+            base :int 3
+            return: before + base
+LocalAfter:
+    return: int
+    run:
+        return: LBox\outer\own()
+end: LocalAfter

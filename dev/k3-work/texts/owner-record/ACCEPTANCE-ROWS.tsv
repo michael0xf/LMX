@@ -15,3 +15,7 @@ record_both	../programs/record_both.lm2	RecordBoth\run	12	the active method hold
 record_both_inside	../programs/record_both_inside.lm2	RecordBothInside\run	12	the same, called by a method that stands in the owner of the level above and hands its place on. Due 12
 record_failing	../programs/record_failing.lm2	RecordFailing\run	52	the method that a stranger calls back can fail, and hands a value with the failure: it writes the place of the active owner first, the owner catches, and reads what was written. Due 45 + 7 = 52
 guarded_place	../programs/guarded_place.lm2	GuardedPlace\run	42	a call under `catch: interpreter` of a method that takes a place of the level above
+record_local	../programs/record_local.lm2	RecordLocal\run	58	the active method has a local of the name of the place: the local is its own, and the place that it holds for another is the owner's. Due (50 - 45) * 10 + 45 - 40 + 3 = 58
+record_local_single	../programs/record_local_single.lm2	RecordLocalSingle\run	58	the active method has a local of the name of the place: the local is its own, and the place that it holds for another is the owner's. Due (50 - 45) * 10 + 45 - 40 + 3 = 58
+local_alone	../programs/local_alone.lm2	LocalAlone\run	3	a local that bears the name of the owner's place, declared in a group of its TYPE: it is the method's own
+local_after	../programs/local_after.lm2	LocalAfter\run	43	the owner's place is read before the local of its name is declared: 40 and 3

@@ -1164,10 +1164,37 @@ edit('walk.lm2',[(r"""        state_owner_to_int_hidden:
                     general := 0
                     refused_here := 1
                 if: general != 0 && Walk\state_entry_to_int\keep(state named_method) != 0
+"""),
+(r"""        ---
+        # THE NAMES A BODY HOLDS ITSELF: a declaration or a record, a loop head in parentheses, the names of a block headed by a TYPE (`int: a b`, `int: a := 3`), under `@` or `const`
+        state_slot_name_to_int_declaring:
+""",r"""            # 1 where a word of the methods of the group itself ends at the place, 0 where what they call alone needs it; asked after needed, 1 where the table does not tell
+            named:
+                at :size_t 0U
+                while: at < state\need_count
+                    entry :@NeedTable (state\needs + at)
+                    at := at + 1U
+                    if: (cast: (@byte) entry\owner) != (cast: (@byte) owner) || entry\overflow != 0
+                        continue
+                    place_at :size_t 0U
+                    while: place_at < entry\place_count && (cast: (@byte) entry\places[place_at]) != (cast: (@byte) place)
+                        place_at := place_at + 1U
+                    node_at :size_t 0U
+                    while: node_at < entry\node_count && (cast: (@byte) entry\nodes[node_at]) != (cast: (@byte) group)
+                        node_at := node_at + 1U
+                    if: place_at < entry\place_count && node_at < entry\node_count
+                        return: (cast: (int) (((entry\masks[node_at * entry\words + place_at / 64U]) >> (place_at % 64U)) & (cast: (ulonglong) 1)))
+                return: 1
+        ---
+        # THE NAMES A BODY HOLDS ITSELF: a declaration or a record, a loop head in parentheses, the names of a block headed by a TYPE (`int: a b`, `int: a := 3`), under `@` or `const`
+        state_slot_name_to_int_declaring:
 """)])
 edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                                     failed := Interpreter\head_label_slot_open_kind_to_int\listed(head label cells + at 0 its_kind)
-""",r"""                                if: its_kind >= 0
+""",r"""                                # a local of this method bears the name, and what it calls takes the owner's place: the two stand apart
+                                if: its_kind = 0 && Walk\state_owner_to_int\named(walking here group label) = 0 && Walk\state_list_name_to_int\named(walking method label) != 0
+                                    its_kind := 5
+                                if: its_kind >= 0
                                     failed := Interpreter\head_label_slot_open_kind_to_int\listed(head label cells + at 0 its_kind)
                             # a place that this method does not take, and that a method of the owner takes when a stranger calls it back: this activation makes it, holds it and hands it on
                             if: known = 0 && Walk\state_owner_to_int\needed(walking here group label) = 0 && Walk\state_owner_to_int_doubtful\brought(walking here label) != 0
@@ -1250,4 +1277,21 @@ edit('interpreter.lm2',[(r"""                                if: its_kind >= 0
                 return: met
         ---
         state_slot_label_to_int:
+"""),
+(r"""                            # the method names it as its own declaration, and what it calls takes the owner's: the entry is the owner's place, handed on
+""",r"""                            # the word of the method that put the name here is a name of its own, a local or an input of a call: the owner's place leaves the list, or, where what the method calls takes
+                            # it, stands apart from that name
+                            if: known != 0 && head\kinds[each - 1U] = 0 && head\slots[each - 1U] = (cast: (@) (cells + at))
+                                called_takes :int Walk\state_owner_to_int\needed(walking here group label)
+                                if: Walk\state_owner_to_int\named(walking here group label) = 0
+                                    head\slots[each - 1U] := 0
+                                    if: called_takes != 0 || Walk\state_owner_to_int_doubtful\brought(walking here label) != 0
+                                        head\slots[each - 1U] := (cast: (@) (cells + at))
+                                        head\kinds[each - 1U] := 5
+                            # the list holds a local of the method under the name already
+                            else:
+                                if: known != 0 && head\kinds[each - 1U] = 0 && Walk\state_shadow_to_int\between(walking group here label) = 0
+                                    if: Walk\state_owner_to_int\needed(walking here group label) != 0 || Walk\state_owner_to_int_doubtful\brought(walking here label) != 0
+                                        failed := Interpreter\head_label_slot_open_kind_to_int\listed(head label cells + at 0 5)
+                            # the method names it as its own declaration, and what it calls takes the owner's: the entry is the owner's place, handed on
 """)])

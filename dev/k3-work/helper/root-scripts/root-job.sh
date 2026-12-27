@@ -17,6 +17,8 @@ tar -x -f "$TAR" -C "$T" || exit 2
 if [ "${APPLY:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_exit.py" "$T" || exit 2; fi
 # the conditional at the root (TERN=1, on top of APPLY=1): its own script over the tree that apply_root_exit.py has laid (opus: a separate share)
 if [ "${TERN:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_ternary.py" "$T" || exit 2; fi
+# the increments as the last root line (UPD=1, on top of APPLY=1 TERN=1): apply_root_update.py, the translator's two places and the interpreter's one (28 December)
+if [ "${UPD:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_update.py" "$T" || exit 2; fi
 # every case of the table of scripts (the names of scripts.tsv) plus the conditional and interpreter rows of the base
 NAMES="cond_untaken_taken cond_untaken_other interpreter_check $(tr -d '\r' < "$ROOTS/scripts.tsv" | tail -n +2 | cut -f1 | tr '\n' ' ')"
 cp "$ROWS/untaken-taken.lm2" "$T/lmx-dev/kernel-3/tests/cond_untaken_taken.lm2" || exit 2

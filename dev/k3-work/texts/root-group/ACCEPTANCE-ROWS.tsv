@@ -1,0 +1,4 @@
+root_group_field	../programs/root_group_field.lm2	Rs1\run	10	a method reads a field of the unnamed Structure given to a declaration of the root
+root_group_store	../programs/root_group_store.lm2	Rs5\run	50	a method stores into its field and reads both
+root_group_occurrence	../programs/root_group_occurrence.lm2	Ow_h_path_read_book\run	20	the example of the book, 13.1.1: an occurrence chosen by a number known at run
+root_group_named	../programs/root_group_named.lm2	Rs2\run	10	a named Structure given to it: as before

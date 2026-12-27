@@ -1,0 +1,9 @@
+# a named Structure given to it: as before
+RsT:
+    field :int 10
+Rs :@ @RsT
+Rs2:
+    return: int
+    run:
+        return: Rs\field
+end: Rs2

@@ -36,3 +36,5 @@ The last form, over the kernel of 226 as it stood that morning (225 with index-e
 - `entry_own_through` stands in `programs/` with a signature of its own name; the older text in `../entries/open` gives its Structure to `Calls\Host`, which 225 refuses for another reason.
 - An address of a method that itself needs a place of an owner, KEPT in a variable, is refused by words as in 225; handed to a call, it is right.
 - `record_turn` was asked of compiled code alone.
+
+The numbers of `size_t_to_ref_char_group`: 35 to 39 are taken in the joint tree of 227 (39 is `number\power\real_into`, which had 35 as well and was never seen). New rows begin at 40.

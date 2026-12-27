@@ -1,0 +1,14 @@
+# the example of the book, 13.1.1: an occurrence chosen by a number known at run
+S :@ (
+    field :int 10
+    7
+    field :int 20
+    7
+)
+Ow_h_path_read_book:
+    return: int
+    run:
+        i :size_t 1
+        selected :int S\(i)field
+        return: selected
+end: Ow_h_path_read_book

@@ -1,0 +1,18 @@
+F:
+    x :int 0
+    depth :int 0
+    return: int
+    f:
+        return: x + depth
+G:
+    y :int 0
+    return: int
+    g:
+        return: y * 2
+Probe:
+    return: int
+    run:
+        sum :int 0
+        for: (i :int 0) (i < 3) i++
+            sum += G\g(.(i)F\f(1))
+        return: sum

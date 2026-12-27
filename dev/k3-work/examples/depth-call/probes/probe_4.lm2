@@ -1,0 +1,22 @@
+Callee:
+    x :int 0
+    depth :int 0
+    return: int
+    f:
+        throws: Lost
+        if: x > 0
+            throw: Lost(x + depth * 100)
+        return: x
+Probe:
+    return: int
+    run:
+        seen :int 0
+        v :int 0
+        if: seen = 0
+            v := .(2)Callee\f(1)
+            seen := v
+            catch:
+                number :int
+                Lost:
+                    seen := number
+        return: seen

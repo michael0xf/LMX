@@ -156,6 +156,21 @@ lay_in("walk.lm2", [
                 if: field = Printer\\field\\literal || field = Printer\\field\\record
                     return: literal()
 """),
+("""            whole:
+                arena :@KernelArena state\\arena
+                place :@@ value
+                while: place != 0
+                    if: place = call
+""", """            whole:
+                arena :@KernelArena state\\arena
+                place :@@ value
+                while: place != 0
+                    # the value may be `.(d)F(…)`: the call that stands in this cell is the one with `depth := (d)`
+                    dotted_value :@@ Walk\\state_slot_to_ref_ref_depthed\\call(state place)
+                    if: dotted_value != 0
+                        place := dotted_value
+                    if: place = call
+"""),
 ("""            node:
                 # a call that was taken out before the statement: its value is held in a local
                 taken :size_t 0U

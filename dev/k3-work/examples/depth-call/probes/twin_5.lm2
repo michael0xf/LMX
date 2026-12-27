@@ -1,0 +1,14 @@
+Callee:
+    x :int 0
+    depth :int 0
+    return: int
+    f:
+        throws: Lost
+        if: x > 0
+            throw: Lost(x + depth * 100)
+        return: x
+Probe:
+    return: int
+    run:
+        v :int Callee\f(1, depth := 2)
+        return: v

@@ -1,0 +1,16 @@
+k :int 9
+Callee:
+    x :int 0
+    depth :int 0
+    return: int
+    f:
+        return: x + k + depth * 100
+Caller:
+    return: int
+    go:
+        k :int 3
+        return: Callee\f(1, depth := 2)
+Probe:
+    return: int
+    run:
+        return: Caller\go()

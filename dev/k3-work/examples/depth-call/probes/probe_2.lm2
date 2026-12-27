@@ -1,0 +1,12 @@
+Callee:
+    return: int
+    x :int 0
+    depth :int 0
+    context: k :int
+    f:
+        return: x + k + depth * 100
+Probe:
+    return: int
+    run:
+        context: k :int 3
+        return: .(2)Callee\f(1)

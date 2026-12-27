@@ -1,0 +1,17 @@
+Box:
+    base :int 40
+    Inner:
+        x :int 0
+        depth :int 0
+        return: int
+        give:
+            return: x + base + depth * 100
+    Outer:
+        return: int
+        asked:
+            base := 1
+            return: .(2)Box\Inner\give(1)
+Probe:
+    return: int
+    run:
+        return: Box\Outer\asked()

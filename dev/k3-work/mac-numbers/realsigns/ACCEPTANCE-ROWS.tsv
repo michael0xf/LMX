@@ -1,0 +1,2 @@
+real_decimal_signs	real_decimal_signs.lm2	RealDecimalSigns\run	0	packages: number; `%` of decimal and real, `**` of real
+real_decimal_signs_interpreted	real_decimal_signs_interpreted.lm2	-	0	packages: number; the same interpreted

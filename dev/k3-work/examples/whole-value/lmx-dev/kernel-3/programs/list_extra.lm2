@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+# a list and one piece too many
+LIST_EXTRA:
+    return: int
+    run:
+        a :[3]int [1 2 3] 4
+        return: a[0]

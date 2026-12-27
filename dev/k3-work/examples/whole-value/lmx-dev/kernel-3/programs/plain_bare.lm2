@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# a value with no parentheses, taken whole: 7
+PLAIN_BARE:
+    return: int
+    run:
+        a :int 2
+        x :int a * 2 + 3
+        return: x

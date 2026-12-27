@@ -1,0 +1,6 @@
+broadcast_times	../programs/broadcast_times.lm2	BROADCAST_TIMES\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
+broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
+scalar_broadcast	../programs/scalar_broadcast.lm2	SCALAR_BROADCAST\run	refused:15 A field named as an operand is not written yet in this position	examples: the value of a declaration is taken whole or refused by words
+list_extra	../programs/list_extra.lm2	LIST_EXTRA\run	refused:15 A statement that is a literal is not written yet	examples: the value of a declaration is taken whole or refused by words
+plain_group	../programs/plain_group.lm2	PLAIN_GROUP\run	6	examples: the value of a declaration is taken whole or refused by words
+plain_bare	../programs/plain_bare.lm2	PLAIN_BARE\run	7	examples: the value of a declaration is taken whole or refused by words

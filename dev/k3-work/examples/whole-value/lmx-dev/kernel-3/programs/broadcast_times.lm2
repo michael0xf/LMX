@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# a .(0)* b, elementwise: 32, or words
+BROADCAST_TIMES:
+    return: int
+    run:
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        p :[2][2]int (a .(0)* b)
+        return: p[3]

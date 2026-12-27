@@ -1,0 +1,5 @@
+# The value of a declaration is taken whole or refused (opus, 26 December; for 225)
+
+`p :[2][2]int (a .(0)* b)` and `(a .(0)[*] b)` answered 0 on 223 and on 224: the value in parentheses is opened to what is inside it, and the check of an unread value of an Array saw only an atom, a frame or a group. `apply.py` over 224 (a705e6c4e): every piece of an Array's value that is not taken (no written list, no written text, no Array to copy) is refused by words with the declared name; comments, Mix marks and disabled forms are no pieces of the value.
+
+Other places did not lose pieces before: a scalar place, a piece too many after a value or after a list are refused by words on the translator and the interpreter (probes). Verified: generations 2 and 3 equal (over the base of 225); 53 of 55 array, text and declaration rows there, the two on the difference of that base from 224 (both pass with the patch over 224); over 224 the probes: 6, 7, refused by words naming `p`. Rows: `ACCEPTANCE-ROWS.tsv`.

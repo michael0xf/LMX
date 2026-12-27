@@ -20,7 +20,7 @@ The record of the active places of an owner (plan item 33, the owner-record of t
 
 ## The ground: the places of the root (coder, `apply_rootowner.py`, ROOT-OWNER.md; read, not run)
 
-For kernel 227, by the word of `opus`, over coder's part of 226. The root hands its places down to the methods it calls as hidden inputs, and `state_root_place_to_size_t\\next` lists which places go. A composed Structure is one more such place:
+For kernel 227, by the word of `opus`, over coder's part of 226. The root hands its places down to the methods it calls as hidden inputs, and `state_root_place_to_size_t\next` lists which places go. A composed Structure is one more such place:
 
 - The list takes `Combined` where a method names a field that its `merge` gives. What goes down is the address of a slot of the holder, null at first.
 - The first use, a read or a store, finds null, composes, and keeps the address in the slot. Every later use under the same activation finds it there.

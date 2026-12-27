@@ -38,4 +38,8 @@ ArrayAddressTranslate:
             return: 3
         if: ArrayAddressTranslate\source_words\answers("H:\n    p :@\nP:\n    return: int\n    run:\n        a :[]int [5]\n        H\\p := a\n        return: 1\nP\\run()\n" "an Array is no address: the address of the Array is written, @a") = 0
             return: 4
+        if: ArrayAddressTranslate\source_words\answers("Get:\n    source :@[]int\n    int: index\n    return: int\n    read:\n        return: source[index]\nP:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        u :@[]int @a\n        later :@[]int\n        later := u\n        w :@[]int u\n        return: Get\\read(later 1) * 100 + Get\\read(w 2)\nP\\run()\n", 0) = 0
+            return: 5
+        if: ArrayAddressTranslate\source_words\answers("P:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        b :[]int [1 1 1]\n        later :@[]int @b\n        later := a\n        a[0] := 9\n        return: later[0] * 10 + b[0]\nP\\run()\n", 0) = 0
+            return: 6
         return: 0

@@ -219,3 +219,13 @@ Count done: 3 of 2513 rows (admit_array_model_bare words, group_pointer_takes_ar
 
 ## 27 December, 12:05
 228 pieces in the folder: apply_call.py (interpreter, proven), apply_callstatic.py (translator; hook moved into framed, because a call that is not "a sys word" goes to called() before plain()), apply_parent.py (parent(S) without layout imported: rows lexical_parent_*), apply_post.py (answer under sys.translate keeps the method's node; row post_node; not built yet). Scratch builds: csgen2.sh (call+parent) running. Next: build post over the same, then the pointer target of call, then share.
+
+## 27 December, 12:12 — URGENT 227 delta
+opus: interpreter refused a POINTER to an Array (arrayed follows the pointer). Delta apply_arraypointer.py (interpreter.lm2) over the joint tree; scratch ptrgen.sh runs interpreter_*/array_*/elem_*/entry_* rows. Then share, one hash to opus. 228 build g228gen.sh stopped for it (rerun after).
+
+## 27 December, 12:34
+227 delta apply_arraypointer.py: first run 251/260 (two causes mine: `:=` Array into `@[]T` is a copy of elements; a group of Array inputs is no pointer input). Mended, rerunning ptrgen.sh (260 rows). Then share and hash to opus.
+228 after it: apply_callstatic.py now also handles a statement `call(...)` (its own frame was found as a Structure named call); apply_parent.py casts `parent(@(x))`; rebuild csgen2.sh, then g228gen.sh.
+
+## 27 December, 13:09
+Delta now also skips an input of an automatic TYPE (`value :T`, is_type); ptrgen.sh takes decnumber from join227; running all 260 rows (b031c57qd). Then k3_share and one hash to opus.

@@ -17,6 +17,13 @@ assert s.count(old) == 1, s.count(old)
 s = s.replace(old, '''                if: held = 0
                     held := Types\\arena_to_ref_lmx\\lmx_pointer(arena)
 ''')
+# `parent(@(A\Item))`: the address is read out of a storage of bare pointers and is written as the header's, as `length` of a frame is
+old = '''                    frame_operand :int (cast: (int) (Walk\\lmx_text_to_int\\among(name "length") != 0 && (length_bare != 0 || Printer\\arena_place\\field(arena operands) = Printer\\field\\frame || Walk\\state_local_to_ref_lmx\\pointed(state operands) != 0 || Walk\\state_element_to_int\\structure(state operands) != 0)))
+'''
+assert s.count(old) == 1, s.count(old)
+s = s.replace(old, old + '''                    if: Walk\\lmx_text_to_int\\among(name "parent") != 0 && Printer\\arena_place\\field(arena operands) = Printer\\field\\frame && Names\\arena_slot\\lookup(arena operands) != 0 && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena operands) "@") != 0
+                        frame_operand := 1
+''')
 p.write_bytes(s.replace('\n', '\r\n' if b'\r\n' in b else '\n').encode('utf-8'))
 print('applied parent')
 # the rows: the two book programs (the semantics of sys.changeParent and the query of a parent), which need no layout

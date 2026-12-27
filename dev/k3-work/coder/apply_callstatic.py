@@ -125,6 +125,16 @@ GROUPS = '''        # THE CALL OF A WRITTEN TARGET: `call(@C)`, `call(args := @A
                     root\\parent := holder
                 return: root
         ---
+        # 1 where `call` is the word of the language: no Structure of the program is named so, but for the frame that is the call itself, which a statement of its own declares
+        state_holder_to_int_call:
+            state :@WalkState
+            name :@KernelLmx
+            holder :@KernelLmx
+            return: int
+            own_word:
+                found :@KernelLmx Walk\\state_name_to_ref_lmx\\structure(state name)
+                return: (cast: (int) (found = 0 || found = holder))
+        ---
         # the written path of an address: `@A`, `@(A\\B)`, `@A\\B`
         state_slot_text_to_int_path:
             state :@WalkState
@@ -177,7 +187,7 @@ sub('''                if: label != 0 && Printer\\arena_name_word\\equals(arena 
                     out\\sort := Operations\\sorts\\value
                     out\\type := Literal\\arena_spelled\\system(arena "int")
                     return: 0
-                if: label != 0 && Printer\\arena_name_word\\equals(arena label "call") != 0 && Walk\\state_name_to_ref_lmx\\structure(state label) = 0
+                if: label != 0 && Printer\\arena_name_word\\equals(arena label "call") != 0 && Walk\\state_holder_to_int_call\\own_word(state label (cast: (@KernelLmx) slot@)) != 0
                     unfolded_of :@KernelLmx Walk\\state_holder_to_ref_lmx_call\\unfolded(state (cast: (@KernelLmx) slot@))
                     if: unfolded_of != 0
                         return: Walk\\state_slot_out_to_int\\type(state (cast: (@@) unfolded_of\\storage) out)
@@ -192,7 +202,7 @@ sub('''                arena :@KernelArena state\\arena
 ''', '''                arena :@KernelArena state\\arena
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 name :@KernelLmx Names\\arena_slot\\lookup(arena slot)
-                if: name != 0 && Printer\\arena_name_word\\equals(arena name "call") != 0 && Walk\\state_name_to_ref_lmx\\structure(state name) = 0
+                if: name != 0 && Printer\\arena_name_word\\equals(arena name "call") != 0 && Walk\\state_holder_to_int_call\\own_word(state name holder) != 0
                     written_call :@KernelLmx Walk\\state_holder_to_ref_lmx_call\\unfolded(state holder)
                     if: written_call != 0
                         if: state\\fault_value = slot

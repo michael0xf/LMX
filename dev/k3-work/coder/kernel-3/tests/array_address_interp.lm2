@@ -42,4 +42,8 @@ ArrayAddressInterp:
             return: 2
         if: ArrayAddressInterp\text_expected\gives("P:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        p :@ a\n        return: 1\n", (cast: (ulonglong) 0) "an Array is no address: the address of the Array is written, @a") = 0
             return: 3
+        if: ArrayAddressInterp\text_expected\gives("Get:\n    source :@[]int\n    int: index\n    return: int\n    read:\n        return: source[index]\nP:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        u :@[]int @a\n        later :@[]int\n        later := u\n        w :@[]int u\n        return: Get\\read(later 1) * 100 + Get\\read(w 2)\n", (cast: (ulonglong) 607) 0) = 0
+            return: 4
+        if: ArrayAddressInterp\text_expected\gives("P:\n    return: int\n    run:\n        a :[]int [5 6 7]\n        b :[]int [1 1 1]\n        later :@[]int @b\n        later := a\n        a[0] := 9\n        return: later[0] * 10 + b[0]\n", (cast: (ulonglong) 55) 0) = 0
+            return: 5
         return: 0

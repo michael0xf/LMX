@@ -9,10 +9,7 @@ FinallyRefusedLabel:
             i := i + 1
             finally:
                 n := n * 10 + i
-            j :int 0
-            while: j < 3
-                j := j + 1
-                if: j = 2
-                    continue: outer
+            if: i = 2
+                continue: outer
         return: n
 end: FinallyRefusedLabel

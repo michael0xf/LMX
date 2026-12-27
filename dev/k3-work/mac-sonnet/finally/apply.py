@@ -94,6 +94,15 @@ lay('walk.lm2', """            statement:
                 if: state\\literal_text != 0
 """)
 
+# the check of `running` is a leap: none is written inside a scope with an action (until slice 4)
+lay('walk.lm2', """            polled:
+                arena :@KernelArena state\\arena
+""", """            polled:
+                arena :@KernelArena state\\arena
+                if: state\\fin_count > 0U && Walk\\state_to_int\\kernel_method(state) = 0
+                    return: Walk\\state_rule_to_int\\refuse(state "a stop in a method with `finally:` is not written yet")
+""")
+
 # a loop that holds a `finally:`, or stands inside one, is not cut into pieces: the pieces have no scope of their own
 lay('walk.lm2', """                        if: unsteady = 0
                             in_pieces := Walk\\state_slot_indent_text_to_int_pieces\\counted(state slot 0U 0)
@@ -125,6 +134,91 @@ lay('walk.lm2', '        state_slot_indent_text_to_int_piece:\n', """        sta
                         return: 1
                     at := at + 1U
                 return: 0
+        state_slot_names_to_int_finally:
+            state :@WalkState
+            slot :@@
+            names :@@
+            count :@size_t
+            return: int
+            # 1 where a loop, a `retry` or an `until:` stands inside the slot, or more names are met than are kept. The heads that may be calls of the
+            # program are added to the names
+            gathered:
+                arena :@KernelArena state\\arena
+                field :int Printer\\arena_place\\field(arena slot)
+                if: field != Printer\\field\\frame && field != Printer\\field\\group && field != Printer\\field\\square && field != Printer\\field\\atom
+                    return: 0
+                name :@KernelLmx Names\\arena_slot\\lookup(arena slot)
+                if: name != 0 && (field = Printer\\field\\atom || field = Printer\\field\\frame) && Printer\\arena_name\\composite(arena name) = 0
+                    if: Walk\\lmx_text_to_int\\among(name "while retry until") != 0
+                        return: 1
+                    if: field = Printer\\field\\frame && length(name) != 0U
+                        first :char ((cast: (@char) name\\storage))[0]
+                        if: ((first >= 'a' && first <= 'z') || (first >= 'A' && first <= 'Z') || first = '_') && Walk\\lmx_text_to_int\\among(name "if else for each retryable finally catch throw throws return break continue redo int size_t char double float bool void") = 0
+                            at :size_t 0U
+                            while: at < count@ && (cast: (@byte) names[at]) != (cast: (@byte) name)
+                                at := at + 1U
+                            if: at = count@
+                                if: count@ >= 256U
+                                    return: 1
+                                names[at] := (cast: (@) name)
+                                count@ := at + 1U
+                if: field = Printer\\field\\atom
+                    return: 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\\storage)
+                step :size_t 0U
+                while: step < length(holder)
+                    if: Walk\\state_slot_names_to_int_finally\\gathered(state cells + step names count) != 0
+                        return: 1
+                    step := step + 1U
+                return: 0
+        state_slot_wanted_to_int_finally:
+            state :@WalkState
+            slot :@@
+            wanted :@KernelLmx
+            names :@@
+            count :@size_t
+            return: int
+            # what stands under the head `wanted` anywhere inside the slot is gathered
+            found:
+                arena :@KernelArena state\\arena
+                field :int Printer\\arena_place\\field(arena slot)
+                if: field != Printer\\field\\frame && field != Printer\\field\\group && field != Printer\\field\\square
+                    return: 0
+                if: field = Printer\\field\\frame && Names\\arena_slot\\lookup(arena slot) = wanted
+                    return: Walk\\state_slot_names_to_int_finally\\gathered(state slot names count)
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells :@@ (cast: (@@) holder\\storage)
+                step :size_t 0U
+                while: step < length(holder)
+                    if: Walk\\state_slot_wanted_to_int_finally\\found(state cells + step wanted names count) != 0
+                        return: 1
+                    step := step + 1U
+                return: 0
+        state_slot_calls_to_int_finally:
+            state :@WalkState
+            slot :@@
+            return: int
+            # 1 where what the slot runs may ask `running`: a loop inside it, or in a method of the program that it calls, by name and through calls
+            reaches:
+                names :@@ (cast: (@@) Memory\\count_size\\allocate(256U sizeof(@)))
+                if: names = 0
+                    return: 1
+                count :size_t 0U
+                met :int Walk\\state_slot_names_to_int_finally\\gathered(state slot names @count)
+                whole :@KernelLmx state\\method
+                while: whole\\parent != 0
+                    whole := whole\\parent
+                all_cells :@@ (cast: (@@) whole\\storage)
+                i :size_t 0U
+                while: met = 0 && i < count
+                    c :size_t state\\arena\\kernel_end
+                    while: met = 0 && c < length(whole)
+                        met := Walk\\state_slot_wanted_to_int_finally\\found(state all_cells + c (cast: (@KernelLmx) names[i]) names @count)
+                        c := c + 1U
+                    i := i + 1U
+                Memory\\address\\free((cast: (@) names))
+                return: met
         state_name_number_to_int_finally:
             state :@WalkState
             name :@KernelLmx
@@ -230,12 +324,12 @@ lay('walk.lm2', '        state_slot_indent_text_to_int_piece:\n', """        sta
                         return: Walk\\state_rule_to_int\\refuse(state "a `finally:` in a method with `until:` is not written yet")
                     over := over + 1U
                 # a stop leaps past the scopes, also one that a method called from here makes: until slice 4 no program that ends its turn has a `finally:`
-                # the program's own cells of the root stand behind those of the library (system_method)
+                # the program's own cells of the root stand behind the kernel's, packages among them (kernel_method)
                 whole :@KernelLmx state\\method
                 while: whole\\parent != 0
                     whole := whole\\parent
                 all_cells :@@ (cast: (@@) whole\\storage)
-                over := state\\arena\\system_end
+                over := state\\arena\\kernel_end
                 while: over < length(whole)
                     if: Walk\\state_slot_words_to_int_finally\\word(state all_cells + over "sys.endturn") != 0
                         return: Walk\\state_rule_to_int\\refuse(state "a stop in a program with `finally:` is not written yet")
@@ -244,9 +338,11 @@ lay('walk.lm2', '        state_slot_indent_text_to_int_piece:\n', """        sta
                 while: over < length(code)
                     if: Walk\\state_slot_to_int_fails\\inside(state cells + over) != 0 || Walk\\state_slot_words_to_int_finally\\word(state cells + over "throw catch") != 0
                         return: Walk\\state_rule_to_int\\refuse(state "a failure in a scope with `finally:` is not written yet")
-                    if: Walk\\state_to_int\\system_method(state) != 0 && Walk\\state_slot_words_to_int_finally\\word(state cells + over "while") != 0
+                    if: Walk\\state_slot_calls_to_int_finally\\reaches(state cells + over) != 0
                         return: Walk\\state_rule_to_int\\refuse(state "a stop in a method with `finally:` is not written yet")
                     over := over + 1U
+                if: Walk\\state_slot_calls_to_int_finally\\reaches(state slot) != 0
+                    return: Walk\\state_rule_to_int\\refuse(state "a stop in a method with `finally:` is not written yet")
                 if: state\\fin_count >= 32U
                     return: Walk\\state_rule_to_int\\refuse(state "more than 32 scopes with `finally:` one inside another are not written yet")
                 if: state\\fin_lists = 0

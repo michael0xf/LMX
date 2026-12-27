@@ -104,6 +104,16 @@ FinallyOrder:
                 t := t + 1
             if: i != 3 || n != 123 || t != 1
                 return: 6
+            int: j := 0, m := 0, again := 0
+            while: j < 2
+                j := j + 1
+                finally:
+                    m := m * 10 + j
+                if: j = 1 && again = 0
+                    again := 1
+                    redo
+            if: j != 2 || m != 12
+                return: 10
         ---
         return: 0
 end: FinallyOrder

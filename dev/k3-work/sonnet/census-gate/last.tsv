@@ -1,0 +1,159 @@
+t_absent_places	right	
+t_array_assign	right	
+t_array_fill	right	
+t_array_links_copy	right	
+t_array_of_structures	right	
+t_array_run_length_short	right	
+t_arrays	right	
+t_arrays_growth_pointer_m14	right	
+t_atoms_in_graph	right	
+t_base	right	
+t_bigint_divide	refused by the emitter	a local of this TYPE x0 :bigint
+t_bigint_power	refused by the emitter	a local of this TYPE zero :bigint
+t_block_defaults	right	
+t_book_e105	right	
+t_book_g023	right	
+t_c4_unit_reader_refused	right	
+t_c_call_compare_strstr	right	
+t_c_call_printf_double	right	
+t_c_call_strstr	right	
+t_c_call_taken_returned	right	
+t_c_type_result	refused by the emitter	a local of this TYPE a :c.timespec
+t_callback	refused by the emitter	a local of this TYPE outer_target :Callback_Entry
+t_catalogue_text	right	
+t_catch_before_call_control	right	
+t_catch_nested_blocks_control	right	
+t_child	right	
+t_choose_uint_or_ulong	right	
+t_collision_assertions	refused by the emitter	a call of a compiled method that takes an owner l_L1EmitFn_L1EmitFn_unit_text_705187c06e621bb7
+t_conditional	right	
+t_context_chain_through	right	
+t_context_missing_unused	right	
+t_context_type_block	right	
+t_control_calls_c23	right	
+t_conversion_memory	right	
+t_copy_merge_frame	right	
+t_copy_path_stored	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) answer
+t_decimal_add	refused by the emitter	a local of this TYPE set :c.decContext
+t_decimal_compare	refused by the emitter	a local of this TYPE set :c.decContext
+t_decimal_fold_quantum	refused by the emitter	a local of this TYPE lm_first1 :decimal
+t_decimal_int_sign	refused by the emitter	a local of this TYPE a :decimal
+t_decimal_places	refused by the emitter	a local of this TYPE set :c.decContext
+t_decimal_signs	refused by the emitter	a local of this TYPE set :c.decContext
+t_decimal_type_keep	refused by the emitter	a local of this TYPE set :c.decContext
+t_deep_pointer	right	
+t_dl_07_dyn_longer	right	
+t_dl_12_2d_same	right	
+t_doc_examples	right	
+t_dot_call	right	
+t_double_control	refused by the emitter	the literal 6.5L
+t_each_forms	right	
+t_endturn_deep	right	
+t_enter_probe	right	
+t_family_types_control	right	
+t_fold_bases	right	
+t_folded_field	right	
+t_graph_tool_types	refused by the emitter	cast
+t_group_elements	right	
+t_group_pointer	right	
+t_group_structure	right	
+t_immutable_frame_copy	right	
+t_in_08_2d_flat_six	right	
+t_include_unreached	right	
+t_int_pow	right	
+t_interpreter_copy	right	
+t_interpreter_fill	right	
+t_interpreter_heads	right	
+t_interpreter_lent	right	
+t_interpreter_number	right	
+t_interpreter_parent	refused by the emitter	cast
+t_interpreter_random_s3	right	
+t_interpreter_sizeof	right	
+t_interpreter_stopped	refused by the emitter	cast
+t_interpreter_turns_hold	refused by the emitter	a call of a compiled method that takes an owner l_InterpreterPost_arena_item_to_int_turned_380cfbc19d81deba
+t_iterate_named	refused by the emitter	the declaration of lm_cx1 :lm_context
+t_keep_bare	right	
+t_l1_emit_expr	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_Calls_arena_graph_body_put_8b39ec5f5848790a
+t_l1_graph	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_l1_text	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_Calls_arena_graph_body_put_8b39ec5f5848790a
+t_layout_import	right	
+t_left_out_unread	right	
+t_linear_grouping	right	
+t_lmx_places	right	
+t_losses	right	
+t_losses_return_local	refused by the emitter	lm_cells
+t_mail	refused by the emitter	a call whose input or result has this TYPE l_ThreadMail_arena_item_model_admit_result_0f481beac85c1ced
+t_mail_admit_takes	refused by the emitter	a call whose input or result has this TYPE l_ThreadMail_arena_item_model_admit_result_0f481beac85c1ced
+t_memory_returned	right	
+t_name_identity	right	
+t_names_index	right	
+t_number_in_record	refused by the emitter	cast
+t_omitted_under_shadow	right	
+t_os_native_rows	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_own_thread	other	REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)na
+t_p0_right_tail	right	
+t_parser_parallel	refused by sys.translate	a place above the translated Structure is read, and its parent is only lent by sys.translate; while naming the library method Reco
+t_parser_stream	refused by sys.translate	a place above the translated Structure is read, and its parent is only lent by sys.translate; while naming the library method Reco
+t_path_through_root	right	
+t_places	refused by sys.translate	duplicate type name in header unit
+t_platform_names	right	
+t_point_numerals	refused by the emitter	the literal .25L
+t_pointer_field	right	
+t_pointer_part	right	
+t_post_actual_fails	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) timeout
+t_post_catch_values	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) catch
+t_post_graphs	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) answer
+t_post_main_fails	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) undelivered
+t_post_open_wait	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) answer
+t_post_timeout	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) unanswered
+t_power_check	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_number_power_case_ldouble_by_4d8e408c6d73e835
+t_power_real	refused by the emitter	a call of a compiled method whose input or result has this TYPE l_number_power_ldouble_real_run_e0291d19cf1f2fe1
+t_refused_rows_d	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_repair_graph	right	
+t_returned_cell	right	
+t_root_for_forms	right	
+t_root_group_three	right	
+t_root_int_write	right	
+t_root_slot	other	REFUSED the tool's exit 15: A reference to a method that is hidden here is not written yet
+t_root_turns_three	right	
+t_rows_interpreted	refused by the emitter	the name c.lm_native_rows
+t_running_endless	right	
+t_shared_ref_3	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_signature_inline	refused by sys.translate	the TYPE of the place names nothing SumSignature
+t_sized_literals	refused by the emitter	a call whose input or result has this TYPE l_Takes4_Takes4_given_back_1e3a84f9958bbacc
+t_splice_check	right	
+t_stack_left	right	
+t_stale_interp	right	
+t_struct_occurrence	right	
+t_sys_thread	right	
+t_test_data_group	right	
+t_test_of_requirement	right	
+t_thread_names	refused by sys.translate	the conversion table has no route from the TYPE of the initial value to the declared TYPE one
+t_throws_copy_operator	right	
+t_throws_in_argument_control	right	
+t_throws_in_sum_control	right	
+t_throws_propagate_control	right	
+t_throws_value_control	right	
+t_throws_value_rethrow_control	right	
+t_throws_value_shared_control	right	
+t_throws_value_two_control	right	
+t_translate_asked	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_two_threads	refused by sys.translate	post (an answer is named from the root of the Thread, and the translated Structure stands in no tree of it) answer
+t_type_body_reads	right	
+t_type_from_actual	refused by the emitter	a local of this TYPE half :decimal
+t_type_of_primitive	right	
+t_type_word_names	right	
+t_unread_default	right	
+t_unset_locals_96	refused by the emitter	more than 64 locals in scope v64 :int
+t_valued_path_read	right	
+t_walk_random_c1_branch_control	right	
+t_walk_random_c2_negative_control	right	
+t_walk_random_gen	refused by the emitter	a call of a compiled method that takes an owner l_sys_sys_fromLmx_1dd8eedeb88c3e2e
+t_walk_random_s1_negative_control	right	
+t_walk_random_s3	right	
+t_walk_v3_hand9_negative_control	right	
+t_walk_v3_p1_explicit_negative_control	right	
+t_walk_v3_s1	right	
+t_walk_v3_s3	right	
+t_writer_marks	right	
+t_zero_last_value	right	

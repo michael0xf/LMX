@@ -1,0 +1,151 @@
+include: "<check_pty.h>"
+include: "<unistd.h>"
+include: "<errno.h>"
+# Rows: method, target, status, expected bytes, extra request headers, body,
+# response headers. A byte array is [repeat count, byte, ...].
+HttpAppProbe:
+    data:
+        value :@c.cJSON
+        buf :@char
+        return: int
+        expand:
+            if: c.cJSON_IsString(value)
+                n :size_t c.strlen(value\valuestring)
+                if: n > 65536U
+                    return: -1
+                c.memcpy(buf value\valuestring n)
+                return: (cast: (int) n)
+            if: c.cJSON_IsArray(value) = 0 || c.cJSON_GetArraySize(value) < 2
+                return: -1
+            repeat :int value\child\valueint
+            used :int 0
+            while: repeat > 0
+                item :@c.cJSON value\child\next
+                while: item != 0
+                    if: used >= 65536 || item\valueint < 0 || item\valueint > 255
+                        return: -1
+                    buf[used] := (cast: (char) item\valueint)
+                    used += 1
+                    item := item\next
+                repeat -= 1
+            return: used
+    response:
+        fd :int
+        status :int
+        body :@char
+        bytes :int
+        headers :@c.cJSON
+        headOnly :int
+        return: int
+        verify:
+            reply :[81921]char
+            used :size_t 0U
+            while: used < 81920U
+                if: Loopback.socket\ready(fd 4000) <= 0
+                    return: 0
+                got :int (cast: (int) c.read(fd @reply[used] 81920U - used))
+                # An early 413 leaves unread request bytes. Linux can report
+                # reset after delivering the complete zero-length response.
+                if: got < 0 && status = 413 && c.errno = c.ECONNRESET
+                    break
+                if: got < 0
+                    return: 0
+                if: got = 0
+                    break
+                used += (cast: (size_t) got)
+            reply[used] := 0
+            split :@char c.strstr(@reply[0] "\r\n\r\n")
+            if: split = 0 || used = 81920U || bytes < 0
+                return: 0
+            split[2] := 0
+            start :size_t (cast: (size_t) (split - @reply[0])) + 4U
+            prefix :[512]char
+            n :int c.snprintf(@prefix[0] 512U "HTTP/1.1 %d " status)
+            if: c.strncmp(@reply[0] @prefix[0] n) != 0 || c.strstr(@reply[0] "\r\nConnection: close\r\n") = 0
+                return: 0
+            if: status != 204 && headOnly = 0
+                c.snprintf(@prefix[0] 512U "\r\nContent-Length: %d\r\n" bytes)
+                if: c.strstr(@reply[0] @prefix[0]) = 0
+                    return: 0
+            if: status = 204 && c.strstr(@reply[0] "\r\nContent-Length:") != 0
+                return: 0
+            while: headers != 0
+                if: c.snprintf(@prefix[0] 512U "\r\n%s\r\n" headers\valuestring) >= 512 || c.strstr(@reply[0] @prefix[0]) = 0
+                    return: 0
+                headers := headers\next
+            return: check.bytes\same(@reply[start] used - start body bytes)
+    exchange:
+        port :int
+        row :@c.cJSON
+        return: int
+        run:
+            method :@char row\child\valuestring
+            path :@char row\child\next\valuestring
+            body :[65536]char
+            n :int data\expand(c.cJSON_GetArrayItem(row 5) @body[0])
+            headers :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(row 4))
+            fd :int Loopback.remote\connect(port)
+            if: fd < 0 || n < 0
+                return: 0
+            head :[4096]char
+            length :int c.snprintf(@head[0] 4096U "%s %s HTTP/1.1\r\nHost: 127.0.0.1:%d\r\n%sContent-Length: %d\r\n\r\n" method path port headers n)
+            ok :int length > 0 && length < 4096 && c.send(fd @head[0] length c.MSG_NOSIGNAL) = length
+            if: n > 0 && ok
+                ok := c.send(fd @body[0] n c.MSG_NOSIGNAL) = n
+            if: ok
+                n := data\expand(c.cJSON_GetArrayItem(row 3) @body[0])
+                ok := response\verify(fd row\child\next\next\valueint @body[0] n row\child\prev\child (c.strcmp(method "HEAD") = 0))
+            c.close(fd)
+            return: ok
+    # Leave a binary POST incomplete until a second connection has finished.
+    slow:
+        port :int
+        row :@c.cJSON
+        return: int
+        run:
+            fd :int Loopback.remote\connect(port)
+            if: fd < 0
+                return: 0
+            head :@char "POST /echo HTTP/1.1\r\nHost: localhost\r\nContent-Length: 4\r\n\r\na"
+            ok :int c.send(fd head c.strlen(head) c.MSG_NOSIGNAL) > 0
+            c.usleep(30000U)
+            body :[4]char
+            body[0] := 'a'
+            body[1] := 0
+            body[2] := 'b'
+            body[3] := 'c'
+            if: ok && exchange\run(port row) && c.send(fd @body[1] 3U c.MSG_NOSIGNAL) = 3
+                ok := response\verify(fd 200 @body[0] 4 0 0)
+            else:
+                ok := 0
+            c.close(fd)
+            return: ok
+    start:
+        return: int
+        run:
+            cases :@c.cJSON HostInput.document\load(c.getenv("CHECK_ROWS") 0)
+            env :@c.cJSON c.cJSON_CreateObject()
+            if: c.cJSON_GetArraySize(cases) != 46 || check.program\start(0 c.getenv("CHECK_APP") env) = 0
+                return: 1
+            port :int check.child\port(0)
+            row :@c.cJSON cases\child
+            concurrent :int 0
+            while: port > 0 && row != 0
+                ok :int 0
+                if: c.strcmp(row\child\next\valuestring "/hello?name=other") = 0
+                    ok := slow\run(port row)
+                    concurrent += 1
+                else:
+                    ok := exchange\run(port row)
+                if: ok = 0
+                    c.fprintf(c.stderr "Unexpected reply to %s %s, expected status %d and matching headers and bytes\n" row\child\valuestring row\child\next\valuestring row\child\next\next\valueint)
+                    break
+                row := row\next
+            done :int row = 0 && concurrent = 1 && check.child\finish(0)
+            check.children\stop()
+            c.cJSON_Delete(cases)
+            c.cJSON_Delete(env)
+            if: done = 0
+                return: 1
+            c.puts("http app OK: routes, segment boundary, query, forms, headers, statuses, binary body, two clients, shutdown")
+            return: 0

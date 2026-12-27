@@ -78,7 +78,7 @@ lmx_target "$T/lmx.build" ""
 sh third_party/lmx_c99_compact/extensions/systems/prepare_dyad.sh "$NET" "$P/prepared/dyad"
 gcc $CFLAGS -O0 -I"$HTTP/include" -I"$NET" -o "$P/out/lmx" \
     "$P/out/lmx.c" "$HTTP"/src/*.c "$P/prepared/dyad/dyad.c" $LIBS
-python3 -B docs/com.mtk.map/validation/temporary/http_app.py "$P/out/lmx"
+sh docs/com.mtk.map/validation/temporary/http_app.sh "$T/lmx" "$P/client" "$P/out/lmx"
 ```
 
 24 декабря 2026 года на Linux x86-64 прошли проверки шести HTTP-методов, заголовков, экранированного пути, границы сегмента, параметров UTF-8 и POST-форм, двоичного тела с нулями, отказов 400, 404, 405, 413 и 415, двух одновременных клиентов, защиты от двойного ответа и завершения цикла.

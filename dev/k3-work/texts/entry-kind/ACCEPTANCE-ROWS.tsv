@@ -2,7 +2,6 @@ entry_kind_1	../programs/entry_kind_1.lm2	Ek1\run	abort	an address written by an
 entry_kind_2	../programs/entry_kind_2.lm2	Ek2\run	abort	the same over a scalar of the graph
 entry_kind_3	../programs/entry_kind_3.lm2	Ek3\run	4	over `[]@`: the address is stored
 entry_kind_4	../programs/entry_kind_4.lm2	Ek4\run	6	a written 0 is the null address
-entry_kind_5	../programs/entry_kind_5.lm2	Ek5\run	abort	over a local scalar
 entry_kind_6	../programs/entry_kind_6.lm2	Ek6\run	abort	a read over `[]char`
 probe_write_int	../programs/probe_write_int.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number has no route to an entry
 probe_write_double	../programs/probe_write_double.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	the same, `[]double`

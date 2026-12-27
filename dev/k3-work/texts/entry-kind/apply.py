@@ -6,26 +6,40 @@ def ed(f,*prs):
     for a,c in prs:
         assert t.count(a)==1,(f,t.count(a),a[:120]); t=t.replace(a,c)
     open(K+f,'w',encoding='utf-8').write(t)
+HEAD="""        # ENTRY i OF THE STRUCTURE THAT A POINTER HOLDS, `p[i]`"""
+ed('records.lm2',(HEAD,"""        # 1 where the TYPE is of the family of a Structure, or that of an Array whose elements are addresses; else the program stops by words
+        type_to_int_entries:
+            type :@KernelLmx
+            return: int
+            addresses:
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) type\\storage)
+                family :@KernelTypeFields (cast: (@KernelTypeFields) shape\\family\\storage)
+                if: (family\\bytes)@ = sizeof(KernelLmx) && (family\\target)@ = 0
+                    return: 1
+                if: (family\\bytes)@ = sizeof(KernelLmx) && (shape\\target)@ != 0
+                    # the element: a number of any TYPE has its numeric class, an address and a Structure have none
+                    element :@KernelTypeFields (cast: (@KernelTypeFields) (cast: (@KernelLmx) (shape\\target)@)\\storage)
+                    element_family :@KernelTypeFields (cast: (@KernelTypeFields) element\\family\\storage)
+                    if: (element\\numeric)@ = 0 && (element_family\\bytes)@ >= sizeof(@) && (element_family\\target)@ = 0
+                        return: 1
+                Platform\\text\\abort("an index through a pointer that holds no Structure and no Array of addresses is not written yet")
+                return: 0
+            ---
+"""+HEAD))
 ed('records.lm2',('''                if: owner = 0
                     Platform\\text\\abort("a dereference of a null pointer")
                 if: index < 0LL || (cast: (ulonglong) index) >= (cast: (ulonglong) length(owner))
                     Platform\\text\\abort("an index beyond the length of the Structure that the pointer holds")
 ''','''                if: owner = 0
                     Platform\\text\\abort("a dereference of a null pointer")
-                # the entries are addresses in a Structure and in an Array of addresses alone: an Array of numbers has elements of another width
+                # the entries are addresses in a Structure and in an Array of addresses alone: an Array of numbers has elements of another width. A Structure is told here, by the fields of the
+                # record's own TYPE and with no question to the Thread: it is its own family, as wide as a node, and has no target. All the rest is asked in a method of its own, so that this one stays small
                 typed :@KernelLmx Records\\value\\type_of((cast: (@byte) owner))
-                arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
-                if: typed != Types\\arena_to_ref_lmx\\structure(arena)
-                    addresses :int 0
-                    if: typed != 0
-                        fields :@KernelTypeFields (cast: (@KernelTypeFields) typed\\storage)
-                        if: fields\\family = Types\\arena_to_ref_lmx\\characters(arena)
-                            element :@KernelLmx (cast: (@KernelLmx) (fields\\target)@)
-                            if: element != 0 && Types\\arena_type_to_int\\bigint_cell(arena element) = 0
-                                element_family :@KernelLmx (cast: (@KernelTypeFields) element\\storage)\\family
-                                addresses := (cast: (int) (element_family = Types\\arena_to_ref_lmx\\pointer(arena) || element_family = Types\\arena_to_ref_lmx\\structure(arena)))
-                    if: addresses = 0
-                        Platform\\text\\abort("an index through a pointer that holds no Structure and no Array of addresses is not written yet")
+                if: typed = 0
+                    Platform\\text\\abort("an index through a pointer that holds no Structure and no Array of addresses is not written yet")
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) typed\\storage)
+                if: shape\\family != typed || (shape\\bytes)@ != sizeof(KernelLmx) || (shape\\target)@ != 0
+                    Records\\type_to_int_entries\\addresses(typed)
                 if: index < 0LL || (cast: (ulonglong) index) >= (cast: (ulonglong) length(owner))
                     Platform\\text\\abort("an index beyond the length of the Structure that the pointer holds")
 '''))

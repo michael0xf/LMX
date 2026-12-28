@@ -337,3 +337,6 @@ code() 17/18: only refused_code_address changed (value of piece() with `@Done\ta
 
 ## 27 December, 22:21
 code() 18/19: only `@Count\bump` written (no parens) at a statement-called input: not recognised as an address (written as a piece statement). Debugging the node's form (scratch dbg4.py, g420.sh).
+
+## 27 December, 22:31
+08fcc70b1: code() 19/19 on both roads; told opus. Owed: bare field Holder\code(). Next: A2 (the conversions out of the interpreter into a module without state, rows of all the numbers).

@@ -252,6 +252,10 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "MARKDOWN"
+                action: "markdown"
+                caption: "Markdown"
+            item:
                 key: "DUPLICATES"
                 action: "duplicates"
                 caption: "Дубликаты"
@@ -354,6 +358,9 @@ document:
             item:
                 key: "DUPLICATES"
                 caption: "Дубликаты"
+            item:
+                key: "MARKDOWN"
+                caption: "Markdown"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

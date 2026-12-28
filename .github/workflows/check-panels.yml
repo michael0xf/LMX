@@ -97,6 +97,7 @@ jobs:
             third_party/lmx_c99_compact/vendor/quirc
             third_party/lmx_c99_compact/vendor/sqlite3
             third_party/lmx_c99_compact/vendor/stb
+            third_party/lmx_c99_compact/vendor/md4c
             third_party/lmx_c99_compact/vendor/xxhash
             third_party/lmx_c99_compact/vendor/xlsxio
             third_party/lmx_c99_compact/vendor/zlib

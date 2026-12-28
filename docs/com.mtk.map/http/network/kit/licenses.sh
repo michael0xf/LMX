@@ -27,6 +27,7 @@ for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib qoi stb quir
     cp "$name/LICENSE" "$dest/$name.txt"
 done
 cat kissfft/COPYING kissfft/LICENSES/BSD-3-Clause > "$dest/kissfft.txt"
+cp md4c/LICENSE.md "$dest/md4c.txt"
 cp curl/COPYING "$dest/curl.txt"
 cp libssh2/COPYING "$dest/libssh2.txt"
 cp qrcodegen/LICENSE_NOTICE.txt "$dest/qrcodegen.txt"

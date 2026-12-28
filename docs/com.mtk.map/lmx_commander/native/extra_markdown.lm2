@@ -1,0 +1,287 @@
+include: "<port_source_view.h>"
+include: "<port_markdown.h>"
+
+NcReadView:
+    target:
+        return: @char
+        file:
+            p :@NcWindow.Page NcPair.page\main()
+            if: p\mode != 0 || p\focus < 0 || p\focus >= p\count || NcDirectory.info\folder(p\folder p\focus)
+                return: 0
+            leaf :@char NcDirectory.row\name(p\folder p\focus)
+            path :@char NcDirectory.child\join(p\folder leaf)
+            if: path = 0 || NcDirectory.check\safe(path) = 0
+                return: 0
+            return: path
+    source:
+        v :@c.NcSourceView
+        p :@NcWindow.Page
+        start :int
+        cursor :int
+        pan :int
+        return: int
+        draw:
+            i :int start
+            while: i < v\lines && i - start < p\h - 1
+                text :@char c.nc_sv_slice(v i pan)
+                y :int p\y + 1 + i - start
+                label :[24]char
+                c.snprintf(@label[0] 24U "%6d " (i + 1))
+                NcConsole.line\put(y p\x 7 6 @label[0])
+                NcConsole.line\put(y p\x + 7 p\w - 7 (40 + (i = cursor)) text)
+                i += 1
+            return: 1
+    panel:
+        p :@NcWindow.Page
+        selected :int
+        title :@char
+        return: int
+        begin:
+            i :int 0
+            while: i < p\h
+                NcConsole.line\put(p\y + i p\x p\w 0 "")
+                i += 1
+            if: p\h < 3 || p\w < 10
+                return: 0
+            NcConsole.line\put(p\y p\x p\w selected title)
+            return: 1
+    exit:
+        return: int
+        close:
+            if: NcWindow\State\full
+                NcWindow\State\full := 0
+                return: 1
+            return: NcPair.session\close()
+
+NcMarkdown:
+    State:
+        source :@c.NcSourceView 0
+        md :@c.NcMd 0
+        phase :int 0
+        from :int 0
+        to :int 0
+        left :int 0
+        right :int 0
+        pan :int 0
+        at :int 0
+        width :int 0
+        rows :@int 0
+        parts :@@char 0
+        count :int 0
+    ---
+    session:
+        return: int
+        release:
+            c.nc_md_free(State\md)
+            c.nc_sv_free(State\source)
+            c.free(State\rows)
+            c.free(State\parts)
+            State\rows := 0
+            State\parts := 0
+            State\width := 0
+            State\at := 0
+            State\count := 0
+            State\md := 0
+            State\source := 0
+            State\phase := 0
+            return: 1
+        open:
+            session\release()
+            State\from := 0
+            State\to := 0
+            State\left := 0
+            State\right := 0
+            State\pan := 0
+            path :@char NcReadView.target\file()
+            if: path != 0
+                State\source := c.nc_sv_open(path)
+            State\phase := -1
+            if: State\source != 0
+                State\phase := 1
+            return: 1
+        busy:
+            return: State\phase > 0
+        tick:
+            if: State\phase <= 0
+                return: 0
+            v :@c.NcSourceView State\source
+            rc :int c.nc_sv_read(v)
+            if: rc = 0
+                return: 0
+            State\phase := -1
+            if: rc = 1
+                State\md := c.nc_md_parse(v\data v\size)
+                if: State\md != 0
+                    State\phase := 0
+            return: 1
+    layout:
+        width :int
+        return: int
+        wrap:
+            if: State\width = width
+                return: 1
+            md :@c.NcMd State\md
+            State\count := 0
+            State\right := 0
+            cap :int 0
+            i :int 0
+            while: i < md\count
+                text :@char c.nc_md_text(md i)
+                while: 1
+                    if: State\count = cap
+                        if: cap >= 1048576
+                            return: 0
+                        cap := cap * 2 + 64
+                        rows :@int (cast: (@int) c.realloc(State\rows (cast: (size_t) cap) * sizeof(int)))
+                        if: rows = 0
+                            return: 0
+                        State\rows := rows
+                        parts :@@char (cast: (@@char) c.realloc(State\parts (cast: (size_t) cap) * sizeof(@)))
+                        if: parts = 0
+                            return: 0
+                        State\parts := parts
+                    if: i = State\to && State\parts != 0 && (State\count = 0 || State\rows[State\count - 1] != i)
+                        State\at := State\count
+                    State\rows[State\count] := i
+                    State\parts[State\count] := text
+                    State\count += 1
+                    rest :@char text
+                    NcConsole.span\cells(@rest text width 0)
+                    if: rest = text || rest[0] = 0
+                        break
+                    text := rest
+                i += 1
+            State\width := width
+            return: 1
+    select:
+        pos :int
+        return: int
+        nearest:
+            lo :int 0
+            hi :int State\count
+            while: lo + 1 < hi
+                mid :int (lo + hi) / 2
+                if: State\rows[mid] < pos
+                    lo := mid
+                else:
+                    hi := mid
+            if: pos = 0 || hi >= State\count
+                return: 0
+            return: hi
+        preview:
+            State\at := pos
+            State\to := State\rows[pos]
+            State\from := c.nc_sv_line(State\source c.nc_md_offset(State\md State\to))
+            State\pan := 0
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 27
+                return: NcReadView.exit\close()
+            if: k = 1005
+                return: session\open()
+            p :@NcWindow.Page NcPair.page\current()
+            main :int p = NcPair.page\main()
+            click :int -1
+            if: k = 1202
+                y :int NcConsole.device\mouseY()
+                if: y = NcConsole.device\height() - 1
+                    code :int NcConsole.device\mouseX() * 4 / NcConsole.device\width()
+                    if: code = 0
+                        return: NcPair.event\press(1003)
+                    return: key\press(1004 + code)
+                click := y - p\y - 1
+            if: State\phase != 0 || State\count = 0
+                return: 1
+            v :@c.NcSourceView State\source
+            md :@c.NcMd State\md
+            h :int p\h - 1
+            if: k = 1006 || k = 1007
+                step :int 1
+                if: k = 1006
+                    step := -1
+                i :int State\to + step
+                while: i >= 0 && i < md\count
+                    if: c.nc_md_kind(md i) = 1
+                        return: select\preview(select\nearest(i))
+                    i += step
+                return: 1
+            if: main
+                if: k = 1107 || k = 1108
+                    State\pan += ((k = 1108) * 2 - 1) * 16
+                    if: State\pan < 0
+                        State\pan := 0
+                    return: 1
+                State\from := NcCells.motion\row(State\from v\lines h k)
+                if: click >= 0 && click + State\left < v\lines
+                    State\from := click + State\left
+                lo :int 0
+                hi :int md\count
+                while: lo + 1 < hi
+                    mid :int (lo + hi) / 2
+                    if: c.nc_sv_line(v c.nc_md_offset(md mid)) <= State\from
+                        lo := mid
+                    else:
+                        hi := mid
+                State\to := lo
+                State\at := select\nearest(lo)
+                State\pan := 0
+                return: 1
+            at :int State\at
+            at := NcCells.motion\row(at State\count h k)
+            if: click >= 0 && click + State\right < State\count
+                at := click + State\right
+            return: select\preview(at)
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            main :int p = NcPair.page\main()
+            title :@char "Markdown · Просмотр"
+            if: main
+                title := "Markdown · Исходник"
+            if: NcReadView.panel\begin(p selected title) = 0
+                return: 1
+            if: State\phase < 0
+                NcConsole.line\put(p\y + 1 p\x p\w 4 "Нужен доступный файл UTF-8 до 4 МиБ")
+                return: 1
+            if: State\phase > 0
+                NcConsole.line\put(p\y + 1 p\x p\w 6 "Чтение Markdown")
+                return: 1
+            if: main
+                State\left := NcCells.track\follow(State\from State\left (p\h - 1))
+                return: NcReadView.source\draw(State\source p State\left State\from State\pan)
+            if: layout\wrap(p\w) = 0
+                State\phase := -1
+                return: 1
+            at :int State\at
+            State\right := NcCells.track\follow(at State\right (p\h - 1))
+            i :int State\right
+            while: i < State\count && i - State\right < p\h - 1
+                kind :int c.nc_md_kind(State\md State\rows[i])
+                style :int 0
+                if: kind = 1
+                    style := 6
+                if: kind = 2
+                    style := 3
+                if: i = at
+                    style := 41
+                NcConsole.line\put(p\y + 1 + i - State\right p\x p\w style State\parts[i])
+                i += 1
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            NcConsole.line\put(y 0 w 6 "Tab Панель   ← → Сдвиг исходника   Esc Выход")
+            bottom :int NcConsole.device\height() - 1
+            NcConsole.line\put(bottom 0 w / 4 46 "F3 Размер")
+            NcConsole.line\put(bottom w / 4 w / 4 46 "F5 Обновить")
+            NcConsole.line\put(bottom w / 2 w / 4 46 "F6 Пред. заголовок")
+            NcConsole.line\put(bottom w * 3 / 4 w - w * 3 / 4 46 "F7 След. заголовок")
+            NcConsole.cursor\finish(-1 0)
+            return: 1

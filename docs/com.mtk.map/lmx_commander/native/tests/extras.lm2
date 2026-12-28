@@ -31,10 +31,27 @@ ExtraChecks:
             check.screen\step("\033[15~" "Групп 2 · файлов 4")
             check.screen\step("\033" "other")
             return: check.terminal\close()
+        markdown:
+            if: Panels.folder\prepare("markdown") = 0 || Panels.file\put("Left/guide.md" "# Первый\n\n**Пример** и [ссылка](local.txt)\n\n- элемент\n\n## Второй\n\n~~~\nabc\n~~~\n") = 0
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("\033[B" "guide.md")
+            tools\open(10 "Пример и ссылка")
+            check.line\has(0 "Второй")
+            check.screen\step("\033[18~" "Второй")
+            check.screen\step("\t\033OR" "Markdown · Просмотр")
+            check.line\lacks(0 "**Пример**")
+            check.screen\step("\033" "Markdown · Исходник")
+            check.screen\step("\033" "guide.md")
+            return: check.terminal\close()
     start:
         return: int
         run:
             if: cases\duplicates()
+                return: 1
+            if: cases\markdown()
                 return: 1
             c.puts("PASS Extra panels PTY")
             return: 0

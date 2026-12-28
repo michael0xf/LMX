@@ -1,0 +1,150 @@
+name: LMX Commander Windows build and checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/commander-windows-build.yml']
+
+permissions:
+  contents: read
+
+env:
+  LMX_VERSION: '230-r1'
+  K: docs/com.mtk.map/http/network/kit
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      HOSTCC: gcc
+      CC: gcc
+      WINDOWS_CC: x86_64-w64-mingw32-gcc-posix
+      LMX_DB_CC: x86_64-w64-mingw32-gcc-posix
+      RELEASE_TARGET: win
+      LMX_KIT_WINDOW: '1'
+      LMX_DB_CLIENTS: '1'
+      LMX_DB_JOBS: '3'
+      LMX_START: full
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install the native and cross compilers
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential binutils \
+            gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64 mingw-w64-x86-64-dev \
+            cmake ninja-build bison flex m4 perl python3 openssl zip unzip
+          test "$("$WINDOWS_CC" -dumpmachine)" = x86_64-w64-mingw32
+          "$WINDOWS_CC" -v 2>&1 | grep -Fx 'Thread model: posix'
+          cmake --version
+      - name: Build the Linux host Tool from the pinned repository seed
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum --check - <<'SUMS'
+          b1da5c2934d9418626b7cb8604f06cf8ba8298e23c2cb558a81f26e6017bc8e3  seed/linux/lmx.c
+          6df9674c27dafca88701ee7fb6362df1d40877a31ecea2913626de569c8fcf7b  seed/linux/lmx.lmx
+          556bb5a48174994f796b208a29421dbdcb024e72973313326fc935a8223e1a5b  seed/linux/lmx.build
+          SUMS
+          tool="$RUNNER_TEMP/tool"
+          mkdir "$tool"
+          cp seed/linux/lmx.{c,lmx,build} "$tool/"
+          sh tools/lmx_dev/about.sh "$tool/lmx_about.h"
+          . tools/lmx_dev/target_row.sh
+          lmx_target "$tool/lmx.build" ""
+          gcc $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
+          "$tool/lmx" about | cmp LICENSE -
+      - name: Verify 229-r3, extract SDL3 and ncfont, rebuild nc_image with PDF support
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/runtime"
+          mkdir "$runtime"
+          (
+            cd html/downloads/229-r3
+            zip=LMX-Commander-Window-229-r3-windows-x64.zip
+            echo 'f6363a62204fa62f4ef58b4391039c03dd81d933a0f39860517f8ce23a234bba  LMX-Ed25519.pem' | sha256sum -c -
+            for file in SHA256SUMS "$zip"; do
+              openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem \
+                -rawin -in "$file" -sigfile "$file.sig"
+            done
+            grep -F "  $zip" SHA256SUMS | sha256sum -c -
+            unzip -j "$zip" LMX-Commander/window/SDL3.dll LMX-Commander/window/ncfont.dll -d "$runtime"
+          )
+          IMAGE_TARGET=win PLATFORM_CC="$WINDOWS_CC" SOURCE_DATE_EPOCH=946684800 \
+            sh docs/com.mtk.map/lmx_commander/native/gui/build_image.sh "$runtime"
+          for dll in SDL3 ncfont nc_image; do
+            x86_64-w64-mingw32-objdump -f "$runtime/$dll.dll" | grep -F 'file format pei-x86-64'
+          done
+          x86_64-w64-mingw32-objdump -p "$runtime/nc_image.dll" > "$RUNNER_TEMP/image.txt"
+          grep -F 'nc_pdf_' "$RUNNER_TEMP/image.txt"
+      - name: Build and inspect the Windows x64 release with both interfaces and all database clients
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SDL_RUNTIME="$RUNNER_TEMP/runtime" LMX_DB_BUILD="$RUNNER_TEMP/db-win"
+          sh "$K/release.sh" "$RUNNER_TEMP/tool/lmx" "$RUNNER_TEMP/dist"
+          cd "$RUNNER_TEMP/dist"
+          sha256sum -c SHA256SUMS
+          unzip -tq "LMX-Commander-Window-$LMX_VERSION-windows-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LMX-Commander-Window-${{ env.LMX_VERSION }}-windows-x64
+          path: ${{ runner.temp }}/dist/
+          if-no-files-found: error
+          compression-level: 0
+
+  check-windows:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/com.mtk.map/http/network/kit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: LMX-Commander-Window-${{ env.LMX_VERSION }}-windows-x64
+          path: ${{ runner.temp }}/dist/
+      - name: Verify ZIP hash and run the installed Commander on Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dist = Join-Path $env:RUNNER_TEMP 'dist'
+          $zip = "LMX-Commander-Window-$env:LMX_VERSION-windows-x64.zip"
+          $file = Join-Path $dist $zip
+          $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLowerInvariant()
+          $manifest = (Get-Content -Raw -LiteralPath (Join-Path $dist 'SHA256SUMS')).Trim()
+          if ($manifest -cne "$digest  $zip") { throw 'Windows ZIP checksum mismatch' }
+          Write-Host $manifest
+          $out = Join-Path $env:RUNNER_TEMP 'unpacked'
+          Expand-Archive -LiteralPath $file -DestinationPath $out
+          $env:LMX_KIT_HOME = Join-Path $env:RUNNER_TEMP 'profile'
+          $checker = Join-Path $env:GITHUB_WORKSPACE "$env:K/check_window.py"
+          Set-Location (Join-Path $out 'LMX-Commander')
+          $version = & .\mix.exe --version
+          if ($LASTEXITCODE -ne 0 -or $version -ne "LMX Commander $env:LMX_VERSION") { throw 'Wrong version' }
+          & .\mix.exe check
+          if ($LASTEXITCODE -ne 0) { throw 'mix check failed' }
+          foreach ($mode in 'terminal','window') {
+            $output = Join-Path $env:RUNNER_TEMP "$mode-db.txt"
+            $app = Resolve-Path ".\$mode\lmx_commander.exe"
+            $p = Start-Process -FilePath $app.Path -ArgumentList '--db-clients' -Wait -PassThru -NoNewWindow -RedirectStandardOutput $output
+            $clients = Get-Content -Raw -LiteralPath $output
+            Write-Host "$mode $clients"
+            if ($p.ExitCode -ne 0 -or $clients -notmatch '^MySQL Trilogy .+, PostgreSQL libpq .+, MongoDB .+') {
+              throw "Embedded database client checks failed in $mode"
+            }
+          }
+          python -B $checker .\window --open
+          if ($LASTEXITCODE -ne 0) { throw 'Opening a desktop SDL window failed' }

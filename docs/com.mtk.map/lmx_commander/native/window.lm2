@@ -1395,10 +1395,16 @@ NcWindow:
         p :@Page
         key :int
         return: int
+        # The window editor has its own command bar at the bottom.
+        # Put the position in the title and use the last line for text.
+        height:
+            if: p = State\reader && State\editable && State\results = 0 && p != NcIde\State\owner && NcDbEditor\State\prompt = 0 && NcKeyPanel\control\available()
+                return: p\h - 1
+            return: p\h - 2
         # In F3 the wheel and page keys scroll the text without moving the
         # cursor. Probe only the next screen, even for a multi-gigabyte file.
         scroll:
-            h :int p\h - 2
+            h :int height()
             if: h < 1
                 return: 1
             total :int p\top + 2 * h + 3
@@ -1445,7 +1451,7 @@ NcWindow:
                 CmdText\State\last := -1
                 row :int p\top
                 if: direction < 0
-                    row += p\h - 2
+                    row += viewport\height(p 0)
                 anchor :longlong CmdText\line\start(row)
                 if: anchor < 0
                     anchor := CmdText\progress\size()
@@ -1581,19 +1587,23 @@ NcWindow:
                 mode := "Edit"
                 if: CmdText\view\dirty()
                     mode := "Edit *"
-            if: NcDbEditor\State\memory
-                c.snprintf(s 16384U "%s  Query" mode)
+            visible :int viewport\height(p 0)
+            name :@char "Query"
+            if: NcDbEditor\State\memory = 0
+                name := c.nm_display(State\filename)
+            if: visible = p\h - 1
+                c.snprintf(s 16384U "%s  %d:%d  %s" mode (row + 1) (col + 1) name)
             else:
-                c.snprintf(s 16384U "%s  %s" mode c.nm_display(State\filename))
+                c.snprintf(s 16384U "%s  %s" mode name)
             NcConsole\line\put(p\y p\x p\w selected s)
             if: State\detached = 0
                 if: row < p\top
                     p\top := row
-                if: row >= p\top + p\h - 2
-                    p\top := row - p\h + 3
+                if: row >= p\top + visible
+                    p\top := row - visible + 1
             i :int 0
             State\caretY := -1
-            while: i < p\h - 2
+            while: i < visible
                 n :int p\top + i
                 if: State\editable = 0 && CmdText\line\start(n) >= CmdText\progress\size()
                     break
@@ -1623,6 +1633,12 @@ NcWindow:
                 i += 1
             if: p = NcIde\State\owner
                 return: NcIde\paint\draw(p selected)
+            if: visible = p\h - 1
+                # Keep the editor background up to the edge of its panel.
+                while: i < visible
+                    NcConsole\line\put(p\y + 1 + i p\x p\w 0 "")
+                    i += 1
+                return: 1
             c.snprintf(s 16384U "%d:%d  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
             if: State\diagnostic != 0
                 c.snprintf(s 16384U "Reader %d at %d:%d  ^G Find   Esc Close" State\diagnostic State\problemLine State\problemColumn)

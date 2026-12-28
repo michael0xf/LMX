@@ -51,10 +51,16 @@ def press(ui, *labels):
         ui.event(f'tapkey {cap.row} {cap.index}')
 
 
+def cell_row(row):
+    # The search lenses each occupy two terminal cells in the SDL frame.
+    return row.replace('🔍', '🔍 ').replace('🔎↓', '🔎↓ ')
+
+
 def tap(ui, label):
     # The panel toggle and confirmation dialog still use terminal cells.
     frame = ui.wait(label, 5)
     for y, row in enumerate(frame.splitlines()):
+        row = cell_row(row)
         if label in row:
             ui.event(f'tap {row.index(label) + len(label) // 2} {y}')
             return
@@ -161,11 +167,11 @@ def check_circles(ui):
         assert all((x - k.x) ** 2 + (y - k.y) ** 2 > k.radius ** 2 for k in caps), (x, y)
         ui.event(f'pixel {x} {y}')
         frame = ui.frame()
-        assert '1:1  F2 Save' in frame and 'Edit *' not in frame, frame
+        assert '  1:1  ' in frame and 'Edit *' not in frame, frame
     ui.event(f'pixel {space.x} {space.y}')
-    ui.wait('1:2  F2 Save', 5)
+    ui.wait('  1:2  ', 5)
     press(ui, '⌫')
-    ui.wait('1:1  F2 Save', 5)
+    ui.wait('  1:1  ', 5)
     ui.event(f'pixel {a.x} {a.y}')
     ui.wait('aхвост', 5)
 
@@ -175,11 +181,13 @@ def launcher(ui):
     # rendered control work, not just the cell under the icon.
     for side in (0, 1):
         frame = ui.wait('[Kbd]', 5)
-        buttons = [(x, y) for y, line in enumerate(frame.splitlines())
+        buttons = [(x, y) for y, line in enumerate(map(cell_row, frame.splitlines()))
                    for x in range(len(line)) if line.startswith('[Kbd]', x)]
         assert len(buttons) == 2, frame
         x, y = buttons[side]
-        ui.event(f'tap {x + side * 4} {y}')
+        assert frame.splitlines()[y].count('[Kbd]🔎↓') == 2, frame
+        # Both the upper and lower halves of a tall search bar are active.
+        ui.event(f'tap {x + side * 4} {y - side}')
         key(ui, 'US')
         frame = ui.frame()
         assert 'demo.txt' in frame and 'other.txt' in frame, frame
@@ -253,7 +261,7 @@ def compose(ui):
     # the text nor the caret. Backspace and Esc each cancel just the accent.
     press(ui, 'PT', '~')
     frame = ui.wait('aхвост', 5)
-    assert '1:2  F2 Save' in frame, frame
+    assert '  1:2  ' in frame, frame
     press(ui, '⌫', '´', 'Esc')
     ui.wait('aхвост', 5)
     entered = ''
@@ -276,7 +284,16 @@ def compose(ui):
     type_keys('~', '#+=', '~')
     press(ui, 'US', *('⌫' for _ in entered))
     frame = ui.wait('aхвост', 5)
-    assert '1:2  F2 Save' in frame, frame
+    assert '  1:2  ' in frame, frame
+
+
+def check_editor_bar(ui, lines):
+    frame = ui.frame()
+    body = frame.splitlines()[:-lines]
+    assert frame.count('F9 Run query') == frame.count('F2 Save') == 1, frame
+    assert not any('F9 Run query' in row or 'F2 Save' in row or '^G Find' in row for row in body), frame
+    assert any('Edit ' in row and '  1:' in row and '[Kbd]' not in row for row in body), frame
+    assert '[Kbd]🔎↓' in frame, frame
 
 
 def layouts(ui):
@@ -288,6 +305,7 @@ def layouts(ui):
     press(ui, 'F3')
     wide = check_grid(ui, 2, side_block=True)
     block = sorted((k for k in wide if k.row == 2), key=lambda k: (k.y, k.x))
+    check_editor_bar(ui, 1)
     assert ui.frame().splitlines()[-1].startswith('F9 Run query')
     press(ui, 'a', '←', 'Del')
     ui.wait('aхвост', 5)
@@ -327,6 +345,7 @@ def layouts(ui):
         assert abs(rhythm(layout, False) - rhythm(large, True)) <= 1/layout[0].radius
 
     # The wrapped editor toolbar offsets the upper line by half a button.
+    check_editor_bar(ui, 2)
     upper, lower = ui.frame().splitlines()[-2:]
     assert (upper.index('F9 Run query'), upper.index('F2 Save')) == (9, 27), upper
     assert (lower.index('F3 Restore'), lower.index('Esc Restore')) == (0, 18), lower
@@ -344,7 +363,7 @@ def layouts(ui):
     symbols(ui)
     ui.wait('aB яжЖ αβ çéё@хвост', 5)
     press(ui, '⇄', '↵')
-    ui.wait('2:1  F2 Save', 5)
+    ui.wait('  2:1  ', 5)
 
 
 PROMPT = (
@@ -500,7 +519,7 @@ def exercise(exe, chat, keyboard=None):
                 press(ui, 'GB', '⇧', '£')
                 ui.wait('£хвост', 5)
                 press(ui, '⌫')
-                ui.wait('1:1  F2 Save', 5)
+                ui.wait('  1:1  ', 5)
             correction(ui, keyboard or chat)
             expected = 'private кот привет хвост'
             if keyboard:

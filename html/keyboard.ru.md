@@ -1,6 +1,6 @@
 # Клава
 
-Клава — экранная клавиатура [LMX Commander](read.html?doc=commander&lang=ru). Откройте файл по **F4** и нажмите **⌨** в заголовке редактора или **Alt+K**. Клава займёт половину панели редактора. Курсор останется в тексте, и можно сразу печатать.
+Клава — экранная клавиатура [LMX Commander](read.html?doc=commander&lang=ru). Откройте файл по **F4** и нажмите **⌨** в правом конце поля **Поиск** или **Alt+K**. Клава займёт половину панели редактора. Курсор останется в тексте, и можно сразу печатать.
 
 [Размер и положение](#panel) · [Ввод в терминале](#terminal) · [Раскладки](#layouts) · [Символы](#symbols) · [Сочетания клавиш](#shortcuts) · [Опечатки](#typos)
 
@@ -17,7 +17,7 @@
 
 [![Клавиши под текстом](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png) [![Клавиши над текстом после нажатия ⇄](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)
 
-Чтобы убрать Клаву, снова нажмите **⌨** в заголовке редактора или **Alt+K**. Редактор снова займёт всю панель.
+Чтобы убрать Клаву, снова нажмите **⌨** в правом конце поля **Поиск** или **Alt+K**. Редактор снова займёт всю панель.
 
 <a id="terminal"></a>
 ## Как вводить команды и видеть результат

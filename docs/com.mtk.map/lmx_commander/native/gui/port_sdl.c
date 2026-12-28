@@ -273,7 +273,8 @@ void nc_present(const NcFrame *f) {
         if (!p->width) continue;
         int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
         if (p->role==NC_KEY_BUTTON && nc_launcher_at(f,i%f->cols,i/f->cols)) {
-            nc_draw_launcher(x,y);
+            int extra=nc_nav_extra(f,i);
+            nc_draw_launcher(x,y-extra,ui.ch+extra);
             i+=NC_KEY_BUTTON_WIDTH-1;
             continue;
         }
@@ -540,6 +541,11 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
                 int role=frame->cells[*y*frame->cols+*x].role;
                 if (role==NC_NAV_TOP && *y+1<frame->rows) {
                     role=frame->cells[(*y+1)*frame->cols+*x].role;
+                    if (role==NC_KEY_BUTTON && nc_launcher_at(frame,*x,*y+1)) {
+                        ++*y;
+                        ui.select=0;
+                        return 1526;
+                    }
                     if (role<NC_NAV || role>NC_NAV_MISS) break;
                     ++*y;
                 }

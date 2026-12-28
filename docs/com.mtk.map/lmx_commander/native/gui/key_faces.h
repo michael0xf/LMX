@@ -13,8 +13,8 @@ static int nc_launcher_at(const NcFrame *f,int col,int row) {
         if (line[left+j].role!=NC_KEY_BUTTON || (j && line[left+j].start)) return 0;
     return 1;
 }
-static void nc_draw_launcher(int x,int y) {
-    int w=NC_KEY_BUTTON_WIDTH*ui.cw,h=ui.ch;
+static void nc_draw_launcher(int x,int y,int h) {
+    int w=NC_KEY_BUTTON_WIDTH*ui.cw;
     unsigned ink=0xff09224d,face=0xffffdb74;
     nc_fill(x,y,w,h,ink);
     int cut=SDL_max(1,h/6);

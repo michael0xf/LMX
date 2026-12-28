@@ -1,6 +1,6 @@
 # Klava
 
-Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=en). Open a file with **F4**, then tap **⌨** in the editor’s title bar or press **Alt+K**. Klava takes half the editor panel. The cursor stays in the document so you can start typing.
+Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=en). Open a file with **F4**, then tap **⌨** at the right end of the search field or press **Alt+K**. Klava takes half the editor panel. The cursor stays in the document so you can start typing.
 
 [Size and position](#panel) · [Terminal input](#terminal) · [Layouts](#layouts) · [Symbols](#symbols) · [Shortcuts](#shortcuts) · [Typos](#typos)
 
@@ -17,7 +17,7 @@ Turn the device sideways. If your hands cover the last line, tap **⇄** to move
 
 [![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png) [![Keys above the document after tapping ⇄](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)
 
-To close Klava and give the editor its full area back, tap **⌨** in the editor header again or press **Alt+K**.
+To close Klava and give the editor its full area back, tap **⌨** at the right end of the search field again or press **Alt+K**.
 
 <a id="terminal"></a>
 ## Typing commands while watching the output

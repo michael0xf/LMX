@@ -11,6 +11,7 @@ NcNav:
         editing :@ 0
         suffix :int 0
         raised :int 0
+        launcher :int 0
         caretX :int 0
         caretY :int -1
         logOffset :int 0
@@ -21,6 +22,7 @@ NcNav:
         return: int
         begin:
             State\caretY := -1
+            State\launcher := 0
             if: State\header = 0
                 State\header := MixaData\lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "header" 0U)
                 State\first := NcWindow\State\left
@@ -49,6 +51,7 @@ NcNav:
         p :@NcWindow.Page
         return: int
         prepare:
+            State\launcher := 0
             State\raised := p\w >= 18 && p\h >= 5 && State\header != 0
             if: State\raised
                 if: p\h >= 11
@@ -197,11 +200,16 @@ NcNav:
                     State\editing := 0
                 if: State\localSlot = pane\slot(p)
                     State\localSlot := -1
-            button :int width / 10
-            if: button < 2
+            # Reserve the end of the query field before sizing its neighbours.
+            available :int width - State\launcher
+            button :int available / 10
+            if: button < 2 && available >= 17
                 button := 2
             if: button > 6
                 button := 6
+            edge :int button
+            if: available - 7 * button < 5
+                edge := 1
             mask :int pane\capabilities(p)
             i :int 0
             while: i < 9
@@ -215,14 +223,18 @@ NcNav:
                     n :int button
                     bit :int 4
                     if: action = 1 || action = 8
+                        n := edge
                         bit := 1
                     if: action = 2 || action = 7
                         bit := 2
                     if: action = 4
                         bit := 8
                     if: action = 5
-                        n := width - 7 * button
-                        field\draw(p x y n mask caption)
+                        n := width - 5 * button - 2 * edge
+                        queryWidth :int n - State\launcher
+                        field\draw(p x y queryWidth mask caption)
+                        if: State\launcher
+                            NcConsole\line\put(y (x + queryWidth) State\launcher c.NC_KEY_BUTTON "[Kbd]")
                     else:
                         role :int c.NC_NAV + action
                         if: (mask & bit) = 0
@@ -237,7 +249,7 @@ NcNav:
         action :int
         return: int
         step:
-            h :int p\h - 2
+            h :int NcWindow\viewport\height(p 0)
             if: action = 2 || action = 7
                 h := (2 * h + 1) / 3
             if: action < 3

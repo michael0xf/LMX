@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from keyboard_sdl import Sdl, keycaps, press, tap
+from keyboard_sdl import Sdl, cell_row, keycaps, press, tap
 
 
 def buttons(ui, side=0):
@@ -11,7 +11,7 @@ def buttons(ui, side=0):
     labels = ('⎗', '↑▭', '↑🔍', 'all', '🔎↓', '▭↓', '⎘')
     hits = []
     for y, row in enumerate(ui.frame().splitlines()):
-        cells = row.replace('🔍', '🔍 ').replace('🔎↓', '🔎↓ ')
+        cells = cell_row(row)
         while '⎗' in cells:
             start = cells.index('⎗')
             names = [cells.index(label, start) for label in labels]
@@ -68,6 +68,20 @@ def laptop(ui):
         ui.event(event)
         assert ui.frame() == after
     tap(ui, '[Kbd]')
+
+
+def long_query(ui):
+    click(ui, 0, 'find')
+    ui.event('text 012345678901234567890123456789-last')
+    frame = ui.wait('-last', 5)
+    assert frame.count('[Kbd]🔎↓') == 2, frame
+    tap(ui, '[Kbd]')
+    press(ui, 'US', '⌫', 'x')
+    frame = ui.wait('-lasx', 5)
+    assert frame.count('[Kbd]🔎↓') == 2, frame
+    tap(ui, '[Kbd]')
+    assert not keycaps(ui)
+    ui.event('Escape')
 
 
 def terminal(ui):
@@ -170,6 +184,7 @@ def exercise(exe):
             assert document.read_bytes() == original.encode()
             if sys.platform.startswith('linux'):
                 terminal(ui)
+            long_query(ui)
         finally:
             ui.close()
     print('PASS SDL pane headers, paging, wrapped find, all, keyboard and draft isolation')

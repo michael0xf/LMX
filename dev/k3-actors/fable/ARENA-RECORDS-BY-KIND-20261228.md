@@ -13,6 +13,28 @@ and the builder (who makes what for a cell); speed's full account and sonnet's a
 пожалуйста, не продолжайте разработку!» · «Убирайте и тщательно исследуйте всё остальное. Нет ли там ещё мусора. Потому что
 в 10 раз — тоже подозрительно много. Пока не сократить до минимума — нет смысла работать, ядро бракованное и нерабочее».
 
+## THE KERNEL'S GRAPH IS NEEDED IN NO APPLICATION (the author, 28 December, late evening, my chat) — read this first
+
+His words, slips corrected: «Всё или ничего относилось к либам, а не к графу, но это не важно, или точней важно, но вопрос
+в другом, так как это вы поняли. Граф ядра не нужен и в приложении полном. То есть приложение полное — это компактная сборка
++ все графы всех программ, если их загрузить. Запишите это всё.»
+
+- «Всё или ничего» of 26 December is about which LIBRARIES a product is built with. It never chose a mode of the kernel's
+  graph; that was my reading (memory note of 26 December, marked there as mine), and Opus's and fifth's work followed it.
+- The kernel's own graph is in memory in NO application, the full one included. A full application is the compact build
+  and the graphs of the programs that are loaded.
+- So every number on this page that measures «the start of the tool» measures a thing that should not be there at all:
+  152.6 MB today, 27.8 MB by the book's forms — the right number for the kernel's graph at a start is 0, and what remains
+  is the native part (2.2 MB measured on a gcc build of the tree of 231: 2.03 MB of code, 0.14 MB of data) and the graphs
+  of the programs.
+- The forms ruled on this page stay: they are the forms of every graph, a program's first of all. What changes is the
+  target and one part of the order: the tool must start with no graph of the kernel; road C (plan item 49, a table of
+  commands that builds the kernel's graph at the start) has no purpose any more; the contract's sentence that the kernel's
+  binary «in its full mode» builds its whole graph (kernel-implementation.en.md :153-161) is to be mended.
+- **To be found before any design (not ruled):** who reads the kernel's graph at run today — the tool's walk of the kernel's
+  methods for a product, the interpreter's finding of a kernel method, the binding of native rows by the kernel's nodes
+  (stub.lm2 :292-296), `sys.native`, the debugger — each with what it really needs of it (a name, a signature, an entry).
+
 ## The author's measure of the whole (28 December, evening, my chat): the graph is not much larger than its source
 
 «Бинарник + Граф в памяти, а последний не сильно больше исходника.» And he asked the width of `size_t` and of a pointer on

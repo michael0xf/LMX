@@ -1,2 +1,2 @@
-copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	0	(b) under section 8: a target outside the copied part is carried; the copy is written and read (60), the maker keeps 6
+copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	0	(b) a pointer place to a target outside the copied Structure: the target is copied too, read as 6 and written in the copy, the maker keeps 6
 post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made Thread: native where the method takes no graph; `through` writes and reads its copy of the Structure of the maker (9), the maker keeps its own

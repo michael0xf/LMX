@@ -1,9 +1,7 @@
-**Held, 28 December: neither joined nor deleted.** fable_pc: the question is now the author's (COPIED-METHOD-ROW section 10): the actor has its own copy of what its code names, as this does, or its Structure only. The author's textbook program (`html/textbook/Kukushka_Martyshka.lmx`, `Screen`) cannot run under «nothing above».
+# The copy of a made Thread takes what its code names, in one pass (mac, 28 December; COPIED-METHOD-ROW section 11; for 231, over 230's `merge-held`)
 
-# The copy of a made Thread carries the Structures its code names (mac, 27 December; COPIED-METHOD-ROW §8)
+`apply.py KERNELFOLDER`: the flag `lexical` of a Thread's copy; `context_structure\filled` calls `free_carry` for each tree of its own; `copy_free` no longer scans the root
+alone; `merge` byte for byte as before. An `independent` `immutable` branch is copied like any other in this slice (retention between arenas is an item of its own). Not built yet.
 
-`apply.py KERNELFOLDER` (graph_transfer.lm2 `free_carry`): takes a `frame` cell too, and scans what it carries for the names it reads and does not declare, by the one map.
-
-Proven over 227: generations equal; `copied_reads` (2730), `copied_deep` (12), `copied_root_name` (9) pass; 41 of 44 rows with `sys.thread` pass, and the three red are:
-- `copied_deep` was the test's own fault (it called a group, not its method), mended: 12;
-- `copy_path_outside` (expects 2) and `post_native_made` (expects 0, got 4): both **written for the old rule**, that a Structure outside the copied part is refused by words (`Outside\cell`, `Heard\bumps` of the maker); under §8 it is carried and read, so copy_path_outside exits 0 (its own note names this) and `through` of post_native_made answers. To rule: change the two rows, or keep the refusal for them.
+Rows (rows.tsv, tests/): copy_path_outside 0, post_native_made 0; copied_reads of ../copied-rows 30/7/2; the four root_worker_* as they are. Owed with it: time and memory of
+making a Thread on these rows, before and after.

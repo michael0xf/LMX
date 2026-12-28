@@ -28,6 +28,8 @@ FILE=$DIR/$PROG
 [ -f "$FILE" ] || fail "в папке $DIR нет программы $PROG"
 ENTRY=$(tr -d '\r' < "$FILE" | sed -n 's/^end: *//p' | head -n 1)
 [ -n "$ENTRY" ] || fail "в $FILE нет строки end: ИМЯ, по ней берётся вход"
+# the entry of the acceptance table is group\method (mac, 28 December): the method `turn` of the group named by end:; COUNT_ENTRY sets another
+if [ -n "${COUNT_ENTRY:-}" ]; then ENTRY="$COUNT_ENTRY"; else ENTRY="$ENTRY"'\turn'; fi
 ROOT=${LMX_REPO:-$(cd "$(dirname "$0")/../../../../.." && pwd)}
 [ -f "$ROOT/tools/lmx_dev/prepare_case.sh" ] || fail "нет корня чекаута LMX (задайте LMX_REPO): $ROOT"
 KERNEL3=$(cd "${LMX_KERNEL3:-$(dirname "$TOOL")/../sources}" 2> /dev/null && pwd)

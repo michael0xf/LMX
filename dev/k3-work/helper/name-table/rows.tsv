@@ -1,0 +1,4 @@
+rowtable_hashed	rowtable_hashed.lm2	RowTableHashedCheck\run	0	name table, hashed road, width 2: 300 puts with the growth, every key found, a replaced word, the even keys removed, settle after zeroing a third of the rest
+rowtable_width1	rowtable_width1.lm2	RowTableWidth1Check\run	0	name table, width 1: 100 keys with the growth, a duplicate, the first half removed, absent keys and key 0
+rowtable_width3	rowtable_width3.lm2	RowTableWidth3Check\run	0	name table, width 3: 40 appends with the growth, the cells read back, a donor prepended
+rowtable_judge	rowtable_judge.lm2	RowTableJudgeCheck\run	0	name table judge (mac-opus): room 8, header saved by hand, a zeroed journal, 13 new keys with the growth and replaced words, header restored, undone to 0, the old keys found, no new key found

@@ -1,0 +1,147 @@
+include: "<stddef.h>"
+# rowtable_width3.lm2 (helper, 28 December 2026; for fifth's name-table module). Width 3: rows appended in order, the Array grown twice, the cells read
+# back, a donor table of width 3 joined in front (prepend), and a second join that passes the capacity. A return of N names the first check that fails;
+# 0 = every check holds.
+#    1 the arena of the thread            2 the table, the donor and the row buffer are made
+#    3 each of the 40 appends answers its row number     4 the count after each append is its row number plus 1
+#    5 the capacity is 64 (16 doubled twice)             6 each of the 40 rows reads back its three cells (3r + c + 1)
+#    7 the donor's five appends answer their numbers      8 prepend answers 0
+#    9 the count is 45                    10 the donor's rows stand at 0..4 (1000 + 3r + c)
+#   11 the table's rows stand at 5..44 (3r + c + 1)
+#   12 the donor keeps its five rows and its last cell reads 1014
+#   13 a second table and a 30-row donor are made      14 its 40 appends answer their numbers
+#   15 the capacity is 64 after the 40 appends         16 the donor's 30 appends answer their numbers
+#   17 prepend answers 0 (70 rows exceed 64: the Array grows to 128)
+#   18 the count is 70                                 19 the capacity is 128
+#   20 the donor's rows stand at 0..29 (2000 + 3r + c) 21 the table's rows stand at 30..69 (3(r - 30) + c + 1)
+RowTableWidth3Check:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: 1
+        kind :@KernelLmx Types\arena_to_ref_lmx\pointer_array(arena)
+        table :@KernelLmx RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena kind arena\root 0 3U 0U)
+        donor :@KernelLmx RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena kind arena\root 0 3U 0U)
+        rowcells :@@ (cast: (@@) Memory\count_size\allocate(3U sizeof(@)))
+        if: table = 0 || donor = 0 || rowcells = 0
+            return: 2
+        cellp :@@ 0
+        number :long 0L
+        i :size_t 0U
+        c :size_t 0U
+        while: i < 40U
+            c := 0U
+            while: c < 3U
+                rowcells[c] := (cast: (@) (3U * i + c + 1U))
+                c := c + 1U
+            number := RowTable\arena_table_width_row_to_long\append(arena table 3U rowcells)
+            if: number != (cast: (long) i)
+                return: 3
+            if: RowTable\table_to_size_t\counted(table) != i + 1U
+                return: 4
+            i := i + 1U
+        if: RowTable\table_width_to_size_t\capacity(table 3U) != 64U
+            return: 5
+        i := 0U
+        while: i < 40U
+            c := 0U
+            while: c < 3U
+                cellp := RowTable\table_width_row_column_to_ref_ref\cell(table 3U i c)
+                if: cellp@ != (cast: (@) (3U * i + c + 1U))
+                    return: 6
+                c := c + 1U
+            i := i + 1U
+        i := 0U
+        while: i < 5U
+            c := 0U
+            while: c < 3U
+                rowcells[c] := (cast: (@) (1000U + 3U * i + c))
+                c := c + 1U
+            number := RowTable\arena_table_width_row_to_long\append(arena donor 3U rowcells)
+            if: number != (cast: (long) i)
+                return: 7
+            i := i + 1U
+        if: RowTable\arena_table_width_donor_to_int\prepend(arena table 3U donor) != 0
+            return: 8
+        if: RowTable\table_to_size_t\counted(table) != 45U
+            return: 9
+        i := 0U
+        while: i < 5U
+            c := 0U
+            while: c < 3U
+                cellp := RowTable\table_width_row_column_to_ref_ref\cell(table 3U i c)
+                if: cellp@ != (cast: (@) (1000U + 3U * i + c))
+                    return: 10
+                c := c + 1U
+            i := i + 1U
+        i := 5U
+        while: i < 45U
+            c := 0U
+            while: c < 3U
+                cellp := RowTable\table_width_row_column_to_ref_ref\cell(table 3U i c)
+                if: cellp@ != (cast: (@) (3U * (i - 5U) + c + 1U))
+                    return: 11
+                c := c + 1U
+            i := i + 1U
+        if: RowTable\table_to_size_t\counted(donor) != 5U
+            return: 12
+        cellp := RowTable\table_width_row_column_to_ref_ref\cell(donor 3U 4U 2U)
+        if: cellp@ != (cast: (@) 1014U)
+            return: 12
+        # a second join that passes the capacity: 40 rows and a 30-row donor make 70, so the Array grows to 128
+        table2 :@KernelLmx RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena kind arena\root 0 3U 0U)
+        donor2 :@KernelLmx RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena kind arena\root 0 3U 0U)
+        if: table2 = 0 || donor2 = 0
+            return: 13
+        i := 0U
+        while: i < 40U
+            c := 0U
+            while: c < 3U
+                rowcells[c] := (cast: (@) (3U * i + c + 1U))
+                c := c + 1U
+            number := RowTable\arena_table_width_row_to_long\append(arena table2 3U rowcells)
+            if: number != (cast: (long) i)
+                return: 14
+            i := i + 1U
+        if: RowTable\table_width_to_size_t\capacity(table2 3U) != 64U
+            return: 15
+        i := 0U
+        while: i < 30U
+            c := 0U
+            while: c < 3U
+                rowcells[c] := (cast: (@) (2000U + 3U * i + c))
+                c := c + 1U
+            number := RowTable\arena_table_width_row_to_long\append(arena donor2 3U rowcells)
+            if: number != (cast: (long) i)
+                return: 16
+            i := i + 1U
+        if: RowTable\arena_table_width_donor_to_int\prepend(arena table2 3U donor2) != 0
+            return: 17
+        if: RowTable\table_to_size_t\counted(table2) != 70U
+            return: 18
+        if: RowTable\table_width_to_size_t\capacity(table2 3U) != 128U
+            return: 19
+        i := 0U
+        while: i < 30U
+            c := 0U
+            while: c < 3U
+                cellp := RowTable\table_width_row_column_to_ref_ref\cell(table2 3U i c)
+                if: cellp@ != (cast: (@) (2000U + 3U * i + c))
+                    return: 20
+                c := c + 1U
+            i := i + 1U
+        i := 30U
+        while: i < 70U
+            c := 0U
+            while: c < 3U
+                cellp := RowTable\table_width_row_column_to_ref_ref\cell(table2 3U i c)
+                if: cellp@ != (cast: (@) (3U * (i - 30U) + c + 1U))
+                    return: 21
+                c := c + 1U
+            i := i + 1U
+        Platform\text\line("row table width 3: PASS")
+        return: 0
+    ---
+end: RowTableWidth3Check

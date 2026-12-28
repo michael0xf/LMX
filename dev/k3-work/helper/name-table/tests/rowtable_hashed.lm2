@@ -1,0 +1,114 @@
+include: "<stddef.h>"
+# rowtable_hashed.lm2 (helper, 28 December 2026; for fifth's name-table module, kernel/row_table.lm2 on main 5539150f5). The hashed road of the dense
+# tables with width 2: 300 keys with the growth, every key found with its word, a replaced word, the even keys removed, settle after zeroing a third of
+# the remaining keys. A return of N names the first check that fails; 0 = every check holds.
+#    1 the arena of the thread            2 made gives a table                3 the 300 puts answer 0
+#    4 the capacity is 512                5 the count is 300                  6 each key 1..300 is found with its word 3k+1
+#    7 the absent key 301 is not found   8 the key 0 is not found            9 the put of key 0 answers 1 (refused)
+#   10 the put of a replaced word answers 0          11 the replaced word reads 999        12 the count stays 300
+#   13 the even keys 2..300 are removed, each answers 0                     14 the count is 150
+#   15 the removed keys are not found    16 the odd keys are found with their words
+#   17 the odd keys below 100 are zeroed in their rows (50 keys: the owner's write, outside a checkpoint)
+#   18 settle answers 0                  19 the count is 100                 20 the zeroed keys are not found
+#   21 the kept keys 101..299 are found with their words
+#   22 the capacity is 16 after the 12th put; 23 it is 32 after the 13th (the growth comes before the 13th)
+#   24 remove of key 2 (already removed) answers 0; 25 remove of key 0 answers 0; 26 the count stays 150
+RowTableHashedCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: 1
+        kind :@KernelLmx Types\arena_to_ref_lmx\pointer_array(arena)
+        table :@KernelLmx RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena kind arena\root 0 2U 0U)
+        if: table = 0
+            return: 2
+        found :@@ 0
+        k :size_t 1U
+        while: k < 301U
+            if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U (cast: (@) k) (cast: (@) (3U * k + 1U))) != 0
+                return: 3
+            if: k = 12U && RowTable\table_width_to_size_t\capacity(table 2U) != 16U
+                return: 22
+            if: k = 13U && RowTable\table_width_to_size_t\capacity(table 2U) != 32U
+                return: 23
+            k := k + 1U
+        if: RowTable\table_width_to_size_t\capacity(table 2U) != 512U
+            return: 4
+        if: RowTable\table_to_size_t\counted(table) != 300U
+            return: 5
+        k := 1U
+        while: k < 301U
+            found := RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) k))
+            if: found = 0 || found@ != (cast: (@) (3U * k + 1U))
+                return: 6
+            k := k + 1U
+        if: RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) 301U)) != 0
+            return: 7
+        if: RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) 0U)) != 0
+            return: 8
+        if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U (cast: (@) 0U) (cast: (@) 5U)) != 1
+            return: 9
+        if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U (cast: (@) 6U) (cast: (@) 999U)) != 0
+            return: 10
+        found := RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) 6U))
+        if: found = 0 || found@ != (cast: (@) 999U)
+            return: 11
+        if: RowTable\table_to_size_t\counted(table) != 300U
+            return: 12
+        k := 2U
+        while: k < 301U
+            if: RowTable\arena_table_width_key_to_int\remove(arena table 2U (cast: (@) k)) != 0
+                return: 13
+            k := k + 2U
+        if: RowTable\table_to_size_t\counted(table) != 150U
+            return: 14
+        if: RowTable\arena_table_width_key_to_int\remove(arena table 2U (cast: (@) 2U)) != 0
+            return: 24
+        if: RowTable\arena_table_width_key_to_int\remove(arena table 2U (cast: (@) 0U)) != 0
+            return: 25
+        if: RowTable\table_to_size_t\counted(table) != 150U
+            return: 26
+        k := 2U
+        while: k < 301U
+            if: RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) k)) != 0
+                return: 15
+            k := k + 2U
+        k := 1U
+        while: k < 301U
+            found := RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) k))
+            if: found = 0 || found@ != (cast: (@) (3U * k + 1U))
+                return: 16
+            k := k + 2U
+        zeroed :size_t 0U
+        at :size_t 0U
+        capacity :size_t RowTable\table_width_to_size_t\capacity(table 2U)
+        while: at < capacity
+            cellword :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 2U at 0U)
+            keyval :size_t (cast: (size_t) cellword@)
+            if: keyval != 0U && keyval < 100U && (keyval & 1U) = 1U
+                cellword@ := (cast: (@) 0U)
+                zeroed := zeroed + 1U
+            at := at + 1U
+        if: zeroed != 50U
+            return: 17
+        if: RowTable\arena_table_width_to_int\settle(arena table 2U) != 0
+            return: 18
+        if: RowTable\table_to_size_t\counted(table) != 100U
+            return: 19
+        k := 1U
+        while: k < 100U
+            if: RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) k)) != 0
+                return: 20
+            k := k + 2U
+        k := 101U
+        while: k < 301U
+            found := RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) k))
+            if: found = 0 || found@ != (cast: (@) (3U * k + 1U))
+                return: 21
+            k := k + 2U
+        Platform\text\line("row table hashed: PASS")
+        return: 0
+    ---
+end: RowTableHashedCheck

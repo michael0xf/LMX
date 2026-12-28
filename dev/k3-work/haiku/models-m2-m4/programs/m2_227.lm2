@@ -1,0 +1,12 @@
+# m2_227: an ordinary ++x on a machine type (uchar) at its top value: an update of a uchar wraps.
+# test of origin: test_step_failure_propagates_without_write (the failing step belongs to a registered profile; this is the ordinary form beside it).
+# contract: html/LMX_semantics.en.md:227 (the conversion between integer types keeps the low bits: u16(256) -> u8 gives 0); html/LMX_semantics.en.md:2483 (integer operations do not check for overflow; the result keeps the low bits).
+# expected: 0 (C99 low bits). First written as "refused"; that expectation was wrong (corrected by opus, 27 Dec, after the run of the tool of 227: exit 0).
+# row: form: registered operators (the failing step of the test is a registered profile's step, which an ordinary ++x does not have).
+Probe:
+    return: int
+    run:
+        counter :uchar 255
+        bumped :uchar (++counter)
+        return: counter
+end: Probe

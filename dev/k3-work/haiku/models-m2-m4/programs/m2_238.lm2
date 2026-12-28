@@ -1,0 +1,11 @@
+# m2_238 (test_store_admission_failure_propagates): an update whose destination admission refuses the stepped value; the failure propagates, the destination keeps its value.
+# contract: OPERATION_FORMS.md:251 (checks shape and admission before writes), LMX_semantics.en.md:1407-1408 (a failed admission propagates its real failure)
+# expected, written before the run: refused (the destination admission refuses 256 for uchar; counter keeps 255, nothing is written).
+# If LMX wraps the stepped value silently (counter 0, no refusal), this row is a silent difference, as in m2_227.
+Probe:
+    return: int
+    run:
+        counter :uchar 255
+        bumped :uchar (counter++)
+        return: counter
+end: Probe

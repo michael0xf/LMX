@@ -1,5 +1,8 @@
 # `yield` in the body of `each:` (mac-sonnet, 28 December 2026): for opus
 
+**Do not lay into a release as it is** (28 December): every compiled `yield` costs +87 % and one shape grows memory without bound, COUNT.md.
+A new share follows fable_pc's choice.
+
 `python3 -I apply.py KERNELFOLDER` (kernel-3/kernel), **over join229** (228, then join229, then this). It patches turn.lm2, walk.lm2 and
 interpreter.lm2 and copies its tests and programs.
 

@@ -1,0 +1,7 @@
+# a mark between the TYPE and the value stands before the declaration: the mark, then the record
+Record:
+    value :int {red} 7
+MarkProbe:
+    return: int
+    run:
+        return: Record\value * 10 + (cast: (int) length(@Record))

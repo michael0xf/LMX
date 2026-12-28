@@ -1,0 +1,31 @@
+# the same in the code of a method, by a letter
+Record:
+    value :int 1
+MarkProbe:
+    return: int
+    run:
+        x :int {red} 5
+        y :int x {m} + 2
+        return: y + Record\value
+MarkDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            MarkDriver\result := value
+    ---
+    return: int
+    start:
+        MarkDriver\turns += 1
+        if: MarkDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\MarkProbe\run()
+                answer:
+                    MarkDriver\receive\put
+        if: MarkDriver\turns < 20 && MarkDriver\result = 126
+            sys.endturn()
+        return: MarkDriver\result
+MarkDriver\start()

@@ -1,0 +1,9 @@
+# the same in the code of a method
+Record:
+    value :int 1
+MarkProbe:
+    return: int
+    run:
+        x :int {red} 5
+        y :int x {m} + 2
+        return: y + Record\value

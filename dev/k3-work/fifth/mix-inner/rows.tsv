@@ -1,0 +1,11 @@
+mark_leading_value	../programs/mark_leading_value.lm2	MarkProbe\run	72	a mark between the TYPE and the value stands before the declaration: the mark, then the record
+mark_leading_value_letter	../programs/mark_leading_value_letter.lm2	-	72	the same by a letter
+mark_in_sum	../programs/mark_in_sum.lm2	MarkProbe\run	82	a mark before a sign in the value: 8, the mark before the declaration
+mark_in_sum_letter	../programs/mark_in_sum_letter.lm2	-	82	the same by a letter
+mark_in_code	../programs/mark_in_code.lm2	MarkProbe\run	8	the same in the code of a method
+mark_in_code_letter	../programs/mark_in_code_letter.lm2	-	8	the same by a letter
+mark_around_value	../programs/mark_around_value.lm2	MarkTrip\run	105	toLmx, fromLmx, toLmx; three marks and two records
+mark_leading_text	../programs/mark_leading_text.lm2	MarkProbe\run	36	a mark before a text value; marks inside a string stay
+mark_leading_text_letter	../programs/mark_leading_text_letter.lm2	-	36	the same by a letter
+mark_line_in_method	../programs/mark_line_in_method.lm2	MarkProbe\run	5	marks on their own lines in a method (230: the program did not start)
+mark_line_in_method_letter	../programs/mark_line_in_method_letter.lm2	-	5	the same by a letter

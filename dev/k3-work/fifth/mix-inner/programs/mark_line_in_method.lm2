@@ -1,0 +1,8 @@
+# marks on their own lines in the code of a method: the text beside the product is read back
+MarkProbe:
+    return: int
+    run:
+        {n}
+        s :int 5
+        {m}
+        return: s

@@ -1,0 +1,4 @@
+mark_inside_leading	../programs/mark_inside_leading.lm2	MarkProbe\run	7	a mark between the TYPE and the value: read, the mark standing before (was refused by words)
+mark_inside_leading_letter	../programs/mark_inside_leading_letter.lm2	-	7	a mark between the TYPE and the value: read, the mark standing before (was refused by words)
+mark_inside_before_sign	../programs/mark_inside_before_sign.lm2	MarkProbe\run	8	a mark before a sign in the value: 8 (was refused by words)
+mark_inside_before_sign_letter	../programs/mark_inside_before_sign_letter.lm2	-	8	a mark before a sign in the value: 8 (was refused by words)

@@ -175,7 +175,11 @@ def main():
         address = f'        method :@ @({path})\n        return: method != 0'
         actuals = arguments(variant)
         call = f'        fixture :[3]int [1 2 3]\n        {path}({actuals})\n        return: 1'
+        call_throws = f'        throws: copy(@({path}\\throws))\n' + call
         result = probe(tool, runner, graph, address, call, args.timeout, path)
+        if 'neither caught nor declared' in result[3]:
+            # the refusal says the method's failure is not declared by the caller: only then the caller declares it
+            result = probe(tool, runner, graph, address, call_throws, args.timeout, path)
         return name, variant['family'], path, variant['source'], size, actuals, *result
 
     writer = csv.writer(sys.stdout, dialect='excel-tab', lineterminator='\n')

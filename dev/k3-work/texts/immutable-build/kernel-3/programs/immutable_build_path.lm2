@@ -1,0 +1,15 @@
+# immutable Holder reaches the mutable Mutable through the path Outer\Mutable: refused before publication
+Probe:
+    import: @layout
+    Outer:
+        Mutable:
+            n :int 4
+    ---
+    immutable:
+        Holder:
+            link :@ @(Outer\Mutable)
+    return: int
+    run:
+        h :@Holder @Holder
+        return: 0
+end: Probe

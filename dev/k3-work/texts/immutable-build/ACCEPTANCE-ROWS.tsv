@@ -1,0 +1,7 @@
+immutable_build_plain	../programs/immutable_build_plain.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	a reference to an ordinary Structure
+immutable_build_path	../programs/immutable_build_path.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	the same by a path
+immutable_build_nested	../programs/immutable_build_nested.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	in a Structure inside the branch
+immutable_build_one_line	../programs/immutable_build_one_line.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	`immutable: Holder: link :@ @Mutable` on one line
+immutable_build_inside	../programs/immutable_build_inside.lm2	Probe\run	3	a reference into the branch
+immutable_build_method	../programs/immutable_build_method.lm2	Probe\run	9	the address of a method, called through the field
+immutable_build_const	../programs/immutable_build_const.lm2	Probe\run	5	`const:` is not named by the rule

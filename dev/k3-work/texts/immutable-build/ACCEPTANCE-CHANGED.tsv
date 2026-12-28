@@ -1,0 +1,2 @@
+merge_held_mutable	../programs/merge_held_mutable.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before
+merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before

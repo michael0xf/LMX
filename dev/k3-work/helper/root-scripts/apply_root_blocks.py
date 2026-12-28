@@ -8,15 +8,18 @@
 #   - an `else:` that is the last cell passes the flag into its body (the body is written by cells, which reads the flag at its entry);
 #   - a loop (while, for, each, until) passes nothing down (rows: block_call_while 0);
 #   - inside a body that holds the flag, the last cell is the flagged cell by the same rules as the root's last cell (one function, not a copy:
-#     the rules are moved out of cells, unchanged, into state_last_ret_to_int\mark; the root's behaviour is the same);
+#     the rules are moved out of cells, unchanged, into the method state_last_ret_to_int\mark; the root's behaviour is the same);
 #   - a fallback `return: 0` of the root stays at its end.
+#
+# The function is a Structure with one method, as the kernel writes them (state_slot_indent_text_to_int\cells is the same form): its call is
+# Walk\state_last_ret_to_int\mark(...). A call is made from the root's loop and from the if/while body loop.
 #
 # Edits (each anchor is one line that must occur exactly once in its file, else nothing is written and the script exits 2):
 #   L. layout.lm2: the flag ret_block of WalkState, beside ret_word and ret_done;
-#   H. walk.lm2: the function state_last_ret_to_int\mark (its rules are the root's last-cell rules, moved from cells, with `here` for the root's flag and
-#      `count` for the body's length; it sets the flag word for an expression and returns the flag of a block);
+#   H. walk.lm2: the Structure state_last_ret_to_int with its method mark (the rules of the root's last cell, moved from cells, with `here` for the
+#      root's flag and `count` for the body's length; it sets the flag word for an expression and returns the flag of a block);
 #   C1. cells: the flag of the body is read at its entry (ret_inside), and the body holds it when it is the root's body or a flagged block (chain_here);
-#   C2. cells: the rule block is replaced by one call of the function, and the flag of the block is set for the statement written next;
+#   C2. cells: the rule block is replaced by one call of the method, and the flag of the block is set for the statement written next;
 #   S.  statement_told: the block flag is kept and put back beside the root's flag (the second writing of a line that has failing calls);
 #   I1. the if/while writer reads the flag of its own block (if_block_here) at its start;
 #   I2. its body loop: the same call and flag as cells, for each body cell; the flag word is put away after each statement.
@@ -82,13 +85,11 @@ def insert_before(content, eol, i, new_lines):
 lay_c, lay_e = load(LAYOUT)
 i = find_once(lay_c, '            ret_word :int, ret_done :int', 'layout ret_word')
 lay_c[i] = '            ret_word :int, ret_done :int, ret_block :int'
-# the flag of a block that holds the root's flag (apply_root_blocks.py, 229): read and set by the body writers, never by an expression
-i2 = find_once(lay_c, '            ret_word :int, ret_done :int, ret_block :int', 'layout check')
 
 # ---- walk.lm2
 w_c, w_e = load(WALK)
 
-# H: the rule block of cells, cut out and moved into the function (dedented by eight, the rule prefix made the function's)
+# H: the rule block of cells, cut out and moved into the method (its lines dedented by eight, then indented by four for the method's body)
 start_rule = None
 for j, c in enumerate(w_c):
     if c == '                        last_name :@KernelLmx Names\\arena_slot\\lookup(arena inner + at)' and w_c[j - 1] == (
@@ -99,7 +100,6 @@ assert start_rule is not None, 'the first rule of the root is not found'
 ends = [j for j, c in enumerate(w_c) if j > start_rule and c.startswith('                    # `context: x :int 5` in a body declares a place')]
 assert len(ends) == 1, ends
 end_rule = ends[0]
-assert end_rule > start_rule
 rule_lines = w_c[start_rule:end_rule]
 assert len(rule_lines) == 41, len(rule_lines)
 for l in rule_lines:
@@ -109,33 +109,34 @@ assert sum(l.count(PREFIX) for l in rule_lines) == 7
 assert all('root_code' not in l.replace(PREFIX, '') for l in rule_lines)
 moved = []
 for l in rule_lines:
-    # the rules were at twenty spaces in cells; the function body is at twelve: dedent by eight, then the root's prefix becomes the flag of the body
-    t = l[8:]
+    # the rules were at twenty spaces in cells; the method's body is at sixteen: dedent by four, then the root's prefix becomes the flag of the body
+    t = l[4:]
     t = t.replace(PREFIX, 'rules_here != 0 && at + 1U = count &&')
     assert 'body' not in t, t[:100]
-    assert t != '' and t.startswith(' ' * 12), repr(t[:40])
+    assert t != '' and t.startswith(' ' * 16), repr(t[:40])
     moved.append(t)
 
 HELPER = [
-    '        state_last_ret_to_int\\mark:',
-    '            state :@WalkState',
-    '            inner :@@',
-    '            at :size_t',
-    '            count :size_t',
-    '            here :int',
-    '            return: int',
-    '            # the flags of the root\'s exit value for the cell at `at` of a body of `count` cells (helper, 28 December; opus, 229). A block that is the last cell of',
-    '            # the body, or the `if:` before a last `else:`, is no value: it hands the root\'s flag to its own body as its return value (the body reads the flag at its',
-    '            # entry); a last cell that is an expression of a kind the root writes as its value gets the flag word (state\\ret_word, consumed by expression). `here` is 1 where',
-    '            # the body is the root\'s, or the body of a block that holds the root\'s flag. The rules below are those of the root\'s last cell, moved here unchanged.',
-    '            arena :@KernelArena state\\arena',
-    '            named_if :int (cast: (int) (Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena inner + at) "if") != 0 || Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena inner + at) "else") != 0))',
-    '            block_flag :int 0',
-    '            if: here != 0 && named_if != 0 && (at + 1U = count || (at + 2U = count && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena inner + at + 1U) "else") != 0))',
-    '                block_flag := 1',
-    '            rules_here :int (cast: (int) (here != 0 && named_if = 0))',
+    '        state_last_ret_to_int:',
+    '            mark:',
+    '                state :@WalkState',
+    '                inner :@@',
+    '                at :size_t',
+    '                count :size_t',
+    '                here :int',
+    '                return: int',
+    '                # the flags of the root\'s exit value for the cell at `at` of a body of `count` cells (helper, 28 December; opus, 229). A block that is the last cell of',
+    '                # the body, or the `if:` before a last `else:`, is no value: it hands the root\'s flag to its own body as its return value (the body reads the flag at its',
+    '                # entry); a last cell that is an expression of a kind the root writes as its value gets the flag word (state\\ret_word, consumed by expression). `here` is 1 where',
+    '                # the body is the root\'s, or the body of a block that holds the root\'s flag. The rules below are those of the root\'s last cell, moved here unchanged.',
+    '                arena :@KernelArena state\\arena',
+    '                named_if :int (cast: (int) (Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena inner + at) "if") != 0 || Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena inner + at) "else") != 0))',
+    '                block_flag :int 0',
+    '                if: here != 0 && named_if != 0 && (at + 1U = count || (at + 2U = count && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena inner + at + 1U) "else") != 0))',
+    '                    block_flag := 1',
+    '                rules_here :int (cast: (int) (here != 0 && named_if = 0))',
 ] + moved + [
-    '            return: block_flag',
+    '                return: block_flag',
     '        ---',
 ]
 i_helper = find_once(w_c, '        state_slot_indent_text_to_int:', 'helper anchor')
@@ -190,9 +191,9 @@ w_c[i_piece:i_piece + 1] = [
 ]
 w_e[i_piece:i_piece + 1] = [w_e[i_piece], w_e[i_piece], w_e[i_piece], w_e[i_piece]]
 
-# ---- checks before writing: the whole set of edits is in the lists; the counts below are the ones the design requires
+# ---- checks before writing: the counts below are the ones the design requires
 joined = '\n'.join(w_c)
-assert joined.count('state_last_ret_to_int\\mark:') == 1
+assert joined.count('        state_last_ret_to_int:') == 1
 assert joined.count('Walk\\state_last_ret_to_int\\mark(') == 2, joined.count('Walk\\state_last_ret_to_int\\mark(')  # the root loop and the if/while body loop
 assert joined.count('ret_inside :int state\\ret_block') == 1
 assert joined.count('kept_block :int state\\ret_block') == 1
@@ -202,4 +203,4 @@ assert len(lay_c) == len(lay_e)
 
 save(LAYOUT, lay_c, lay_e)
 save(WALK, w_c, w_e)
-print('apply_root_blocks: layout.lm2 (ret_block) and walk.lm2 (state_last_ret_to_int\\mark, cells, statement_told, if/while writer) written')
+print('apply_root_blocks: layout.lm2 (ret_block) and walk.lm2 (state_last_ret_to_int:mark, cells, statement_told, if/while writer) written')

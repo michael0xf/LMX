@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+# coder's plan, round 3 (helper, 28 December 2026; measurement only). The addresses of the two cells of the call compared: parts[0] = parts[1] is expected
+# to be false (two different cells, both words a). The return is 1 where they are the same, 2 where they differ.
+ProbeIdx3SameCell:
+    import: @layout
+    return: int
+    run:
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            Platform\text\line("graph refused: sys.fromLmx gave 0")
+            return: 3
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        parts :@@ (cast: (@@) call\storage)
+        if: parts[0] = parts[1]
+            Platform\text\line("parts[0] and parts[1] are the same cell")
+            return: 1
+        Platform\text\line("parts[0] and parts[1] are different cells")
+        return: 2

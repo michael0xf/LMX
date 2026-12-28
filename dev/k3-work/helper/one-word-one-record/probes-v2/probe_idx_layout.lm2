@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+# coder's plan, round 2, step 1 (helper, 28 December 2026; measurement only, nothing is fixed). The text "f(a a)\n" is read by sys.fromLmx;
+# its first cell is the call. Printed: the text of the call (sys.toLmx), then the text of each cell of the call, counted (Platform text_count line).
+# The return is length(call). No sys.indexof here: its refusal exits 16 (records.lm2:497 and :536).
+ProbeIdxLayout:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            Platform\text\line("graph refused: sys.fromLmx gave 0")
+            return: 1
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        whole :@KernelLmx sys.toLmx(arena call)
+        if: whole = 0
+            Platform\text\line("call refused: sys.toLmx gave 0")
+        if: whole != 0
+            wchars :@char (cast: (@char) whole\storage)
+            Platform\text_count\line(wchars length(whole))
+        parts :@@ (cast: (@@) call\storage)
+        i :size_t 0U
+        while: i < length(call)
+            cell :@KernelLmx (cast: (@KernelLmx) parts[i])
+            piece :@KernelLmx sys.toLmx(arena cell)
+            if: piece = 0
+                Platform\text\line("cell refused: sys.toLmx gave 0")
+            if: piece != 0
+                pchars :@char (cast: (@char) piece\storage)
+                Platform\text_count\line(pchars length(piece))
+            i := i + 1U
+        return: (cast: (int) length(call))

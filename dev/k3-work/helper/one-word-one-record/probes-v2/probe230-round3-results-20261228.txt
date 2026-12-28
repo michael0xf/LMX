@@ -1,0 +1,31 @@
+rows: 6; tabs per line: 4 
+== the released kernel 230, round 2 of the one-word probes; the tool /home/<user>/k3-tool/lmx
+=== prepare: program c13d0854a0110f15 (prepare program c13d0854a0110f15 kept (key 052b2882c83af682, built by the given tool); table 1 s)
+=== the acceptance by the tool: /home/<user>/k3-tool/lmx (94cad3737360d726…); the sources: /tmp/k3-helper-probe230b/tree/lmx-dev/kernel-3 (104 files of the kernel); 6 cases; 1 at once
+probe_idx3_occ_absent      | PASS
+probe_idx3_occ_first       | PASS
+probe_idx3_occ_second      | PASS
+probe_idx3_same_cell       | PASS
+probe_idx3_unique_first    | PASS
+probe_idx3_unique_second   | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 6 other rows 5.4 s
+=== 6 of 6 PASS; 0 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 6 start compact (6 products)
+refusals told by the number alone: 0
+acceptance exit 0
+== results
+# prepare: program c13d0854a0110f15 (prepare program c13d0854a0110f15 kept (key 052b2882c83af682, built by the given tool); table 1 s)
+probe_idx3_occ_absent	PASS
+probe_idx3_occ_first	PASS
+probe_idx3_occ_second	PASS
+probe_idx3_same_cell	PASS
+probe_idx3_unique_first	PASS
+probe_idx3_unique_second	PASS
+== done
+queued round-3 probes in room: 0
+19:21:06
+
+[exited with code 0]

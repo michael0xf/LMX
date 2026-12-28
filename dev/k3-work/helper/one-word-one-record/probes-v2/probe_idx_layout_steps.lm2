@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+# coder's plan, round 2, step 1 with markers (helper, 28 December 2026; measurement only, nothing is fixed). The first run of probe_idx_layout
+# (exit 139, a segmentation fault, no output) is repeated here with a marker before each step. Platform\text\warn writes its line to stderr and
+# flushes it, so the last marker in run.err shows where the run stopped. The return is length(call).
+ProbeIdxLayoutSteps:
+    import: @layout
+    return: int
+    run:
+        Platform\text\warn("step 1: the program starts")
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            Platform\text\warn("step 1b: sys.fromLmx gave 0")
+            return: 1
+        Platform\text\warn("step 2: the graph is read")
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        Platform\text\warn("step 3: the call is taken from cells[0]")
+        n :size_t length(call)
+        Platform\text\warn("step 4: the length of the call is taken")
+        parts :@@ (cast: (@@) call\storage)
+        i :size_t 0U
+        while: i < n
+            Platform\text\warn("step 5: a cell is taken from the call")
+            cell :@KernelLmx (cast: (@KernelLmx) parts[i])
+            Platform\text\warn("step 6: sys.toLmx of the cell is called")
+            piece :@KernelLmx sys.toLmx(arena cell)
+            Platform\text\warn("step 7: sys.toLmx of the cell returned")
+            if: piece != 0
+                pchars :@char (cast: (@char) piece\storage)
+                Platform\text_count\line(pchars length(piece))
+            i := i + 1U
+        Platform\text\warn("step 8: all cells are printed")
+        return: (cast: (int) n)

@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+# coder's plan, round 3 (helper, 28 December 2026; measurement only). Control: the occurrence form with index 1U for the first a (parts[0]). By address the field
+# stands once, so there is no occurrence number 1: the refusal is expected, and it exits 16 by itself (records.lm2:536).
+ProbeIdx3OccAbsent:
+    import: @layout
+    return: int
+    run:
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            Platform\text\line("graph refused: sys.fromLmx gave 0")
+            return: 1
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        parts :@@ (cast: (@@) call\storage)
+        first :@ parts[0]
+        return: (cast: (int) sys.indexof(first 1U call))

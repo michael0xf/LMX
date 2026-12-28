@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+# coder's plan, round 3 (helper, 28 December 2026; measurement only). Round 2 facts: length(call) = 2, the cells are the words a: parts[0] and parts[1].
+# Here: the unique form for the second a (parts[1]). Expected 1 (its physical index). A refusal of sys.indexof exits 16 by itself.
+ProbeIdx3UniqueSecond:
+    import: @layout
+    return: int
+    run:
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            Platform\text\line("graph refused: sys.fromLmx gave 0")
+            return: 1
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        parts :@@ (cast: (@@) call\storage)
+        second :@ parts[1]
+        return: (cast: (int) sys.indexof(second call))

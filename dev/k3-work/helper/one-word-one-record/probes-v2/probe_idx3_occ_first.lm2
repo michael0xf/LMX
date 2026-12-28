@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+# coder's plan, round 3 (helper, 28 December 2026; measurement only). The occurrence form sys.indexof(field index parent) with index 0U for the first a
+# (parts[0]). Expected 0. A refusal of sys.indexof exits 16 by itself.
+ProbeIdx3OccFirst:
+    import: @layout
+    return: int
+    run:
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            Platform\text\line("graph refused: sys.fromLmx gave 0")
+            return: 1
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        parts :@@ (cast: (@@) call\storage)
+        first :@ parts[0]
+        return: (cast: (int) sys.indexof(first 0U call))

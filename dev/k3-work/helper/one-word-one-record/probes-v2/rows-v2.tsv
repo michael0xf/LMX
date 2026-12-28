@@ -1,0 +1,6 @@
+probe_idx3_unique_first	probe_idx3_unique_first.lm2	ProbeIdx3UniqueFirst\run	0	coder round 3: sys.indexof unique form of the first a (parts[0]); expected its index 0
+probe_idx3_unique_second	probe_idx3_unique_second.lm2	ProbeIdx3UniqueSecond\run	1	coder round 3: sys.indexof unique form of the second a (parts[1]); expected its index 1
+probe_idx3_occ_first	probe_idx3_occ_first.lm2	ProbeIdx3OccFirst\run	0	coder round 3: sys.indexof occurrence form, index 0, the first a; expected 0
+probe_idx3_occ_second	probe_idx3_occ_second.lm2	ProbeIdx3OccSecond\run	1	coder round 3: sys.indexof occurrence form, index 0, the second a; expected 1
+probe_idx3_occ_absent	probe_idx3_occ_absent.lm2	ProbeIdx3OccAbsent\run	16	coder round 3 control: occurrence 1 of the first a does not exist by address; refusal exits 16
+probe_idx3_same_cell	probe_idx3_same_cell.lm2	ProbeIdx3SameCell\run	2	coder round 3: address comparison of parts[0] and parts[1]; 2 = different cells

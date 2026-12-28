@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+# coder's plan, round 3 (helper, 28 December 2026; measurement only). Round 2 facts: the graph of "f(a a)\n" is written as "f: a a"; its first cell is the call,
+# length(call) = 2, the two cells are the words a: parts[0] and parts[1]. sys.indexof(field parent) compares the field by its address (records.lm2:464).
+# Here: the unique form for the first a. Expected 0 (its physical index). A refusal of sys.indexof exits 16 by itself (records.lm2:497 and :536).
+ProbeIdx3UniqueFirst:
+    import: @layout
+    return: int
+    run:
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            Platform\text\line("graph refused: sys.fromLmx gave 0")
+            return: 1
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        parts :@@ (cast: (@@) call\storage)
+        first :@ parts[0]
+        return: (cast: (int) sys.indexof(first call))

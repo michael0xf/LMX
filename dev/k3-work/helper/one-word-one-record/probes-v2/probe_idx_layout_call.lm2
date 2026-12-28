@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+# coder's plan, round 2, step 2 (helper, 28 December 2026; measurement only, nothing is fixed). The marker run (probe_idx_layout_steps) segfaulted inside
+# sys.toLmx of parts[0], a cell cast to @KernelLmx: the cells of a call are not all Structures. This probe takes sys.toLmx of the whole graph and of the
+# whole call, without casting any cell, with a warn marker before and after each step, and prints the texts. The return is length(call).
+ProbeIdxLayoutCall:
+    import: @layout
+    return: int
+    run:
+        Platform\text\warn("step 1: the program starts")
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            Platform\text\warn("step 1b: sys.fromLmx gave 0")
+            return: 1
+        Platform\text\warn("step 2: the graph is read")
+        wholegraph :@KernelLmx sys.toLmx(arena graph)
+        Platform\text\warn("step 3: sys.toLmx of the graph returned")
+        if: wholegraph != 0
+            gchars :@char (cast: (@char) wholegraph\storage)
+            Platform\text_count\line(gchars length(wholegraph))
+            Platform\text\warn("step 3b: the text of the graph is printed")
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        Platform\text\warn("step 4: the call is taken from cells[0]")
+        n :size_t length(call)
+        Platform\text\warn("step 5: the length of the call is taken")
+        callwhole :@KernelLmx sys.toLmx(arena call)
+        Platform\text\warn("step 6: sys.toLmx of the call returned")
+        if: callwhole != 0
+            cchars :@char (cast: (@char) callwhole\storage)
+            Platform\text_count\line(cchars length(callwhole))
+            Platform\text\warn("step 7: the text of the call is printed")
+        return: (cast: (int) n)

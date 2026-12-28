@@ -1,0 +1,88 @@
+include: "<stddef.h>"
+
+# bookfloor.lm2 (mac-numbers, 28 December; asked by opus and fable_pc): the graph of one source, as the Builder leaves it, one line for every step of the walk. The bytes the book asks
+# are counted from these lines by book_floor.py. A line: step (B a Structure begins, L a leaf, E it ends), the kind of the cell (Printer field), 1 where the address was met before,
+# the TYPE code of a leaf (A<element bytes>x<count> an Array of characters or another dense Array, P<bytes> a primitive, S a Structure, - none), the count of the fields of a Structure,
+# the name (its bytes, control bytes as \xNN). The source is named by BOOKFLOOR_SOURCE.
+BookFloor:
+    import: @layout
+    return: int
+    run:
+        path :@char Platform\name\environment("BOOKFLOOR_SOURCE")
+        if: path = 0
+            return: 2
+        arena :@KernelArena Arena\chunk_size\create(65536U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        count :size_t 0U
+        bytes :@char Platform\path_out_count\read(path @count)
+        if: bytes = 0
+            return: 2
+        doc :@P0Document Reader\arena_source_count\read(arena bytes count)
+        if: doc = 0 || doc\code != 0
+            return: 1
+        if: Builder\arena_root\graph(arena doc\root) != 0
+            return: 3
+        walk :@GraphWalkState GraphWalk\arena_structure\open(arena doc\root)
+        line :@LowerText LowerOut\to_ref_text\new()
+        if: walk = 0 || line = 0
+            return: 4
+        step :int GraphWalk\walk_to_int\step(walk)
+        while: step != GraphWalk\step\over && step != GraphWalk\step\short
+            line\used := 0U
+            if: step = GraphWalk\step\end
+                LowerOut\text_word_to_int\add(line "E")
+            else:
+                if: step = GraphWalk\step\begin
+                    LowerOut\text_word_to_int\add(line "B ")
+                else:
+                    LowerOut\text_word_to_int\add(line "L ")
+                LowerOut\text_number_to_int\write(line (cast: (size_t) walk\kind))
+                LowerOut\text_char_to_int\put(line ' ')
+                LowerOut\text_number_to_int\write(line (cast: (size_t) walk\again))
+                LowerOut\text_char_to_int\put(line ' ')
+                if: step = GraphWalk\step\begin
+                    node :@KernelLmx (cast: (@KernelLmx) walk\value)
+                    LowerOut\text_char_to_int\put(line 'S')
+                    LowerOut\text_char_to_int\put(line ' ')
+                    LowerOut\text_number_to_int\write(line length(node))
+                else:
+                    shaped :int 0
+                    if: walk\type != 0
+                        shape :@KernelTypeFields (cast: (@KernelTypeFields) walk\type\storage)
+                        if: shape\family = Types\arena_to_ref_lmx\characters(arena) && (shape\target)@ != 0
+                            array :@KernelLmx (cast: (@KernelLmx) walk\value)
+                            LowerOut\text_char_to_int\put(line 'A')
+                            LowerOut\text_number_to_int\write(line Types\item\bytes((cast: (@KernelLmx) (shape\target)@)))
+                            LowerOut\text_char_to_int\put(line 'x')
+                            LowerOut\text_number_to_int\write(line length(array))
+                            shaped := 1
+                        else:
+                            LowerOut\text_char_to_int\put(line 'P')
+                            LowerOut\text_number_to_int\write(line Types\item\bytes(walk\type))
+                            shaped := 1
+                    if: shaped = 0
+                        LowerOut\text_char_to_int\put(line '-')
+                    LowerOut\text_word_to_int\add(line " 0")
+                LowerOut\text_char_to_int\put(line ' ')
+                if: walk\name != 0
+                    at :size_t 0U
+                    while: at < length(walk\name)
+                        ch :byte ((cast: (@byte) walk\name\storage))[at]
+                        code :size_t (cast: (size_t) ch)
+                        if: code >= 32U && code < 127U && code != 92U
+                            LowerOut\text_char_to_int\put(line (cast: (char) ch))
+                        else:
+                            LowerOut\text_char_to_int\put(line '\\')
+                            LowerOut\text_char_to_int\put(line 'x')
+                            digits :@char "0123456789abcdef"
+                            LowerOut\text_char_to_int\put(line digits[code / 16U])
+                            LowerOut\text_char_to_int\put(line digits[code % 16U])
+                        at := at + 1U
+            Platform\text_count\line(line\bytes line\used)
+            step := GraphWalk\walk_to_int\step(walk)
+        GraphWalk\walk\close(walk)
+        LowerOut\text_to_int\release(line)
+        if: step = GraphWalk\step\short
+            return: 4
+        return: 0

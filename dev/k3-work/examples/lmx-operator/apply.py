@@ -208,11 +208,9 @@ lay_in(pw, [
 ("""                outcome :int Walk\\state_slot_out_to_int\\type(state operands tested)
 """, """                outcome :int Walk\\state_slot_out_to_int\\type(state Walk\\state_slot_to_ref_ref_unfolded\\of(state operands) tested)
 """),
-("""            node:
-                # a call that was taken out before the statement: its value is held in a local
+("""                # a call that was taken out before the statement: its value is held in a local
                 taken :size_t 0U
-""", """            node:
-                unfolded_at :size_t 0U
+""", """                unfolded_at :size_t 0U
                 while: unfolded_at < state\\unfold_count
                     if: state\\unfold_from[unfolded_at] = (cast: (@) slot)
                         slot := (cast: (@@) state\\unfold_to[unfolded_at])

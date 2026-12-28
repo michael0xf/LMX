@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        return: 7
+numbers :[]int [3 5 7]
+Probe\run()

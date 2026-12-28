@@ -34,7 +34,10 @@ case $(uname -s) in
         PROG_TCC_LIBDIR=${TCC_LIBDIR:-/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc}
         ;;
 esac
+# the compiler of the program's C (28 December, Opus): gcc -O1 where Linux has one — the same case folders byte for byte, half the processor time of each
+# preparation (speed: 0.46 -> 0.22 s user a row) — else TinyCC. The compiler and its version are in the key, so a kept program of TinyCC is not taken for gcc's
 PROG_CC=tcc
+if [ "$(uname -s)" != Darwin ] && command -v gcc > /dev/null 2>&1; then PROG_CC=gcc; fi
 
 # sha256 of standard input, the first 16 hex digits: sha256sum, else shasum -a 256
 sha_stdin() {
@@ -84,6 +87,7 @@ key_of() {
             [ ! -f "$(dirname "$k_tool")/lmx.build" ] || sha16 "$(dirname "$k_tool")/lmx.build"
             vendor_named "$(dirname "$k_tool")/lmx.build"
             [ ! -f "$PROG_TCC" ] || sha16 "$PROG_TCC"
+            [ "$PROG_CC" != gcc ] || gcc -dumpfullversion
             printf 'LM3_TARGET=linux CC=%s TCC_LIBDIR=%s ENTRY=Prepare\\run uname=%s\n' "$PROG_CC" "$PROG_TCC_LIBDIR" "$(uname -s)"
         } | sha_stdin
     )

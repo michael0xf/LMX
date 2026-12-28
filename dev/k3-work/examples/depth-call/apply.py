@@ -214,7 +214,7 @@ lay_in("interpreter.lm2", [
 """),
 ("""            computed:
                 arena :@KernelArena state\\arena
-""", """            computed:
+                if: Printer\\arena_place\\field(arena slot) = Printer\\field\\frame || (""", """            computed:
                 arena :@KernelArena state\\arena
                 if: Printer\\arena_place\\field(arena slot) = Printer\\field\\depth
                     walking_depth :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)
@@ -223,5 +223,5 @@ lay_in("interpreter.lm2", [
                     dotted :@@ Walk\\state_slot_to_ref_ref_depthed\\call(walking_depth slot)
                     if: dotted != 0
                         slot := dotted
-"""),
+                if: Printer\\arena_place\\field(arena slot) = Printer\\field\\frame || ("""),
 ])

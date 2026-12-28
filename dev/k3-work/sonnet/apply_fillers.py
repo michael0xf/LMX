@@ -106,4 +106,66 @@ if path.exists():
             return: 2
 """)
     path.write_bytes(text.replace("\n", nl).encode("utf-8"))
+
+
+def load(name):
+    global path, text, nl
+    path = pathlib.Path(sys.argv[1]) / "lmx-dev/kernel-3/tests" / name
+    if not path.exists():
+        return False
+    data = path.read_bytes()
+    nl = "\r\n" if b"\r\n" in data else "\n"
+    text = data.decode("utf-8").replace("\r\n", "\n")
+    return True
+
+
+def keep():
+    path.write_bytes(text.replace("\n", nl).encode("utf-8"))
+
+
+if load("graph_tables.lm2"):
+    once("""        absent_type :@KernelLmx Types\\arena_item\\absent(arena Types\\arena_to_ref_lmx\\pointer(arena))
+        if: Records\\value\\type_of((cast: (@byte) slots[0])) != absent_type || Types\\item\\bytes(absent_type) != 0U
+            return: 3
+        if: Records\\value\\type_of((cast: (@byte) slots[1])) != absent_type || Records\\value\\type_of((cast: (@byte) slots[2])) != absent_type || Records\\value\\type_of((cast: (@byte) slots[3])) != absent_type
+            return: 22
+""", """        # a new Structure's field holds nothing until its maker sets it
+        if: slots[0] != 0 || slots[1] != 0 || slots[2] != 0 || slots[3] != 0
+            return: 3
+        absent_type :@KernelLmx Types\\arena_item\\absent(arena Types\\arena_to_ref_lmx\\pointer(arena))
+""")
+    keep()
+if load("name_identity.lm2"):
+    once("""            slots_b :@@ (cast: (@@) data_b\\storage)
+""", """            slots_b :@@ (cast: (@@) data_b\\storage)
+            # a new Structure's field holds nothing until it is set: the names below are bound to records of the test's own
+            slots_a[0] := (cast: (@) Records\\arena_description\\fresh(child_a Types\\arena_to_ref_lmx\\absent_pointer(child_a)))
+            slots_b[0] := (cast: (@) Records\\arena_description\\fresh(child_b Types\\arena_to_ref_lmx\\absent_pointer(child_b)))
+            if: slots_a[0] = 0 || slots_b[0] = 0
+                return: 22
+""", 2)
+    once("""            slots :@@ (cast: (@@) data\\storage)
+            if: Names\\arena_slot_bytes_count\\bind(child @slots[0] "name" 4U) != 0
+""", """            slots :@@ (cast: (@@) data\\storage)
+            slots[0] := (cast: (@) Records\\arena_description\\fresh(child Types\\arena_to_ref_lmx\\absent_pointer(child)))
+            if: slots[0] = 0
+                return: 62
+            if: Names\\arena_slot_bytes_count\\bind(child @slots[0] "name" 4U) != 0
+""")
+    keep()
+if load("root_rows_interp2.lm2"):
+    once("""            root :@KernelLmx Graph\\arena_parent_count\\create(home 0 2U)
+            if: root = 0
+                return: 0
+""", """            root :@KernelLmx Graph\\arena_parent_count\\create(home 0 2U)
+            if: root = 0
+                return: 0
+            # the two reserved cells of the root stay without a value: each takes its own record
+            reserved :@@ (cast: (@@) root\\storage)
+            reserved[0] := (cast: (@) Records\\arena_description\\fresh(home Types\\arena_to_ref_lmx\\absent_pointer(home)))
+            reserved[1] := (cast: (@) Records\\arena_description\\fresh(home Types\\arena_to_ref_lmx\\absent_pointer(home)))
+            if: reserved[0] = 0 || reserved[1] = 0
+                return: 0
+""", 2)
+    keep()
 print("applied fillers")

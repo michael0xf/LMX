@@ -1,0 +1,4 @@
+array_strides	array_strides.lm2	Probe\run	0	strides through a pointer whose TYPE writes no inner extent are the target's
+array_strides_letter	array_strides_letter.lm2	-	77	the same, run by the interpreter for a letter
+array_strides_formal	array_strides_formal.lm2	Probe\run	refused:15 An index of this Array needs an extent	an Array input keeps its own TYPE: [][] has no strides
+array_strides_unknown	array_strides_unknown.lm2	Probe\run	abort	two extents unknown to the TYPE and the length: the failure interpreter

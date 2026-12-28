@@ -1,0 +1,14 @@
+# array_strides_formal.lm2: an Array input keeps the TYPE of its declaration (:2093), so `m[i][j]` of `[][]` is the diagnostic at translation
+include: "<stddef.h>"
+
+Take:
+    return: int
+    m :[][]int
+    take:
+        return: m[1][2]
+
+Probe:
+    return: int
+    run:
+        a :[2][3]int [[1 2 3] [4 5 6]]
+        return: Take\take(a)

@@ -1,4 +1,4 @@
-# array_queries_letter.lm2 (mac-numbers, 27 December): the five queries of an Array in a method that the interpreter runs, asked by a letter; 0, or the number of the check
+# array_queries_letter.lm2 (mac-numbers, 27 December): the five queries of an Array in a method that the interpreter runs, asked by a letter; 77, or the number of the check
 include: "<stddef.h>"
 
 Open:
@@ -39,6 +39,9 @@ Probe:
             reason :@char
             ArrayQueryError:
                 r := 90
+        # 77, not 0: a letter whose method fails ends the Thread and the program ends 0
+        if: r = 0
+            return: 77
         return: r
 
 BookDriver:

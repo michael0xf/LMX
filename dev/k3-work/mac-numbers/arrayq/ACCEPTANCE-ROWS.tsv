@@ -1,5 +1,5 @@
 array_queries	array_queries.lm2	Probe\run	0	the five queries of an Array and their failures
 array_queries_compact	array_queries.lm2	Probe\run	0	start: compact; the queries are carried by reach
-array_queries_letter	array_queries_letter.lm2	-	0	the same, run by the interpreter for a letter
+array_queries_letter	array_queries_letter.lm2	-	77	the same, run by the interpreter for a letter
 array_queries_letter_axis	array_queries_letter_axis.lm2	-	90	by a letter: no such axis, the declared failure
 array_queries_letter_null	array_queries_letter_null.lm2	-	90	by a letter: no Array, the declared failure

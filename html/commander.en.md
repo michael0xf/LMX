@@ -182,7 +182,9 @@ The time is back to six. The audience will still enter from the riverside and go
 
 Save your draft. Press **Ctrl+F**, type `кассе` and press **Enter**. **Enter** again finds the next occurrence, **F3** the previous one. The search is case-sensitive.
 
-Press **Tab** and type `фойе` to change the box office to the foyer. **F4** replaces one occurrence, **F7** replaces them all. The others see the result immediately. Commander skips any matches a colleague has already edited. If `Skipped` appears, review these passages with **PgUp** and **PgDn**. Press **Esc** to leave the search. If you want to undo the entire replacement, press **Ctrl+Z**.
+Press **Tab** and type `фойе` to change the box office to the foyer. **F4** replaces the current match. **F7** replaces all matches in the current document. The others see the result immediately. Commander skips any matches a colleague has already edited. If `Skipped` appears, review these passages with **PgUp** and **PgDn**.
+
+Press **Esc** to leave the search. Press **Ctrl+Z** once to undo all the replacements you just made with **F7**. Your colleagues’ edits elsewhere stay in place. If anyone has since edited even one of the replaced passages, Commander leaves the entire batch intact.
 
 The print shop needs a file. Press **Esc** to leave the editor. Press **F5** in the tree and enter a filename. **Ctrl+U** clears the name field. If the file on disk has changed, **D** leaves both versions alone, **A** lets you choose another name and **M** overwrites the file with the shared text.
 

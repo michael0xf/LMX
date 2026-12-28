@@ -5,6 +5,7 @@ include: "<string.h>"
 # `next` to its return; writes refused (an earlier stand, another value seen, a fraction and a text into an int, a const) and made (300 into a char is 44, 0.8 into the rate);
 # the observation; `continue`; the worker answers 80. Exit 0 = every answer as the page says and the value 80; else the number of the first answer that is not
 Worker:
+    zero :int 0
     calc:
         return: int
         main:
@@ -13,8 +14,9 @@ Worker:
             n :int 5
             unused :int
             const: limit :int 9
-            return: (cast: (int) (rate * 100.0))
+            return: (cast: (int) (rate * 100.0)) + Worker\zero
 Seen:
+    import: @layout
     step :int 0
     bad :int 0
     value :int 0

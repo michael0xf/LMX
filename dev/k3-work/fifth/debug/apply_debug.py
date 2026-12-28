@@ -74,14 +74,6 @@ edit("interpreter.lm2", [
             walked:
                 flow :int Interpreter\flows\next
                 # a block that a suspended activation stands in has its level already"""),
-# a `next` whose reply still waits when the run ends is told that it ended
-(r"""                result\rule := failure
-                rule@ := state\rule
-""", r"""                if: state\began != 0
-                    InterpreterDebug\state_flow_result_to_int\finished(state flow result)
-                result\rule := failure
-                rule@ := state\rule
-"""),
 # the point before a statement
 (r"""                    if: walking != 0 && Walk\state_slot_to_int\disabled(walking cells + at) != 0
                         at := at + 1U
@@ -104,5 +96,19 @@ a = s.index("        state_structure_to_int:\n")
 b = s.index("            statements:\n                if: Interpreter\\state_to_size_t\\spent(state) != 0", a)
 s = s[:b] + "            step_list:\n" + s[b + len("            statements:\n"):]
 io.open(K + "/interpreter.lm2", "w", encoding="utf-8", newline="\n").write(s)
+# the end of a turn that ran a method, on both roads (by the row and interpreted): a control call still kept and no stand made is answered (fable_pc, 28 December)
+edit("exchange.lm2", [
+(r"""            called:
+                words@ := 0
+""", r"""            called:
+                made :int made_once()
+                current :@KernelLmx Thread\ref_lmx\current()
+                if: current != 0
+                    InterpreterDebug\thread_value_to_int\ended(current value made)
+                return: made
+            made_once:
+                words@ := 0
+"""),
+])
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "interpreter_debug.lm2"), K + "/interpreter_debug.lm2")
 print("ok the point, the stand, the numbers and the observation")

@@ -1,1 +1,2 @@
 debug_slice	../programs/debug_slice.lm2	-	0	the debugger, rows 1 to 5 and 7 of DEBUG-STAND-AND-STEP: pause, next, write made and refused, observe, continue
+debug_finished	../programs/debug_finished.lm2	-	0	a pause kept on a Thread, a letter whose method runs by its row: no point is met, the reply is finished with the value

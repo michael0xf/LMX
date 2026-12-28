@@ -1,0 +1,52 @@
+# WHAT IS OWED (OPEN, short list): 6 (3); 12 (1); 13 (1); 17 (33); 22 (0); 29 (22); 30 (9); 31 (9); 32 (0); 33 (1); 34 (6); 35 (11); 36 (1); 37 (6); 40 (42); 41 (6); 43 (42); 44 (8); 46 (9); 49 (7); 51 (7); 52 (7); 53 (3); 54 (11); 57 (11); 58 (2); 59 (5); 60 (1); 61 (1); 62 (17); 64 (0); 65 (3); 66 (8)
+# holders left out (8,10,14,26,9,15,5,18,21,16,23,24,25,27,28), closed 3 and 7 (opus), not checked here.
+rank	program	expected (CHECKS-225-all, col 4)	verdict	words (kernel vs expected)
+2	s3611/03b.lm2	отказ required, x заполнен из активного вызова без явного аргумента	RIGHT	refusal required; the kernel refuses with the same words (opus run, exit 16)
+4	g0577/04b.lm2	отказ при завершении тела значение не возвращено	DIFFERENT	kernel: exit 106 with no words; the expected words are a refusal at the end of a body with no value returned
+6	s2113/04a.lm2	3	OPEN	expected value 3; the kernel refuses sys.descriptor (not interpreted yet): the form is owed
+11	s3611/03b.lm2	отказ required, x заполнен из активного вызова без явного аргумента	RIGHT	same refusal as rank 2 (same program)
+12	g0596/01a.lm2	1	OPEN	expected value 1; the kernel refuses the ambiguous group
+13	g0596/01a.lm2	1	OPEN	expected value 1; the kernel refuses the ambiguous group (LETTER road)
+17	s2046/03a.lm2	33	OPEN	expected value 33; the kernel refuses a place of this TYPE
+19	s0618/04a.lm2	7	OPEN	expected value 7 but the program is not located (see the line note)
+20	s0618/04a.lm2	7	OPEN	expected value 7 but the program is not located (see the line note)
+22	s1548/03a.lm2	0	OPEN	expected value 0; the kernel refuses a bare word statement
+29	s3527/01a.lm2	22	OPEN	expected value 22 (the 221 verdict is stale; the answers are the same); kernel refuses a call of what is not one method
+30	s2542/01a.lm2	9	OPEN	expected value 9; the kernel refuses the path into a merged Structure
+31	s2542/01a.lm2	9	OPEN	expected value 9; the kernel refuses the path into a merged Structure (LETTER road)
+32	s1652/01a.lm2	0	OPEN	expected value 0; the kernel refuses a path whose Structure is not found
+33	s3611/04a.lm2	1	OPEN	expected value 1; the kernel refuses a place of this TYPE
+34	s0599/01a.lm2	6	OPEN	expected value 6; the kernel refuses an expression of this form
+35	g0728/03a.lm2	11	OPEN	expected value 11; the kernel refuses the address of what a path does not reach
+36	s2560/01a.lm2	1	OPEN	no kernel text (words are not the kernel's); expected value 1
+37	s0618/02a.lm2	6	OPEN	expected value 6; the kernel refuses steps taken from the result of a call
+38	s0710/01a.lm2	19	DIFFERENT	expected value 19 with other refusal words; kernel: the operator sign is not written
+39	g0577/04b.lm2	отказ при завершении тела значение не возвращено	DIFFERENT	"kernel words are ""a call that gives no value is used as a value""; expected words are the end-of-body refusal"
+40	s1140/01b.lm2	42	OPEN	expected value 42; the kernel refuses a local that points to a Structure of the source
+41	s0618/02a.lm2	6	OPEN	expected value 6; the kernel refuses a method whose group describes no integer result
+42	s3921/04a.lm2	1	DIFFERENT	expected value 1 with other refusal words; kernel: a path through a call that gives no pointer to a record of C
+43	s1140/01b.lm2	42	OPEN	expected value 42; the kernel refuses a place of this TYPE
+44	s2433/04a.lm2	8	OPEN	expected value 8; the kernel refuses a statement of this form
+45	s1646/01b.lm2	отказ поле Inner отсутствует непосредственно в D	DIFFERENT	kernel words: the field stands under a modifier; expected: the field Inner is not directly in D
+46	s2499/03a.lm2	9	OPEN	expected value 9; the kernel refuses a step through a bare @
+47	s0710/02a.lm2	32	DIFFERENT	expected value 32 with other refusal words; kernel: a value that is no number is not interpreted yet
+48	s0710/01a.lm2	19	DIFFERENT	expected value 19 with other refusal words; kernel: an operation of this sign is not interpreted yet
+49	s1430/05a.lm2	7	OPEN	expected value 7; the kernel refuses an operation whose operands only a conversion joins
+50	s2370/03b.lm2	отказ несколько вхождений одной ссылки	RIGHT	kernel: the field does not stand once among the elements; expected: several occurrences of one reference
+51	s3215/01a.lm2	7	OPEN	expected value 7; the kernel refuses a field that is a declaration
+52	s0983/02a.lm2	7	OPEN	expected value 7; the kernel refuses the running program holds no machine code
+53	s0211/01a.lm2	3	OPEN	expected value 3; the kernel refuses throws list (copy of no list)
+54	g1081/02a.lm2	11	OPEN	expected value 11; the kernel refuses a call of what is not one method
+55	s0785/01a.lm2	12	DIFFERENT	expected value 12 with other refusal words; kernel: a failure of the called method is neither caught nor declared
+56	s2113/04a.lm2	3	DIFFERENT	expected value 3 with other refusal words; kernel: the sys operations are not written in this slice
+57	g0728/03a.lm2	11	OPEN	expected value 11; the kernel refuses a call of a method reached through a path
+58	g0941/01a.lm2	2	OPEN	expected value 2; the kernel refuses an Array of Structures in this declaration form
+59	g0771/01a.lm2	5	OPEN	expected value 5; the kernel refuses an index of this form
+60	s2177/03a.lm2	1	OPEN	expected value 1; the kernel refuses a name that no place has
+61	s2177/03a.lm2	1	OPEN	expected value 1; the kernel refuses a name that is not declared here
+62	s1913/03a.lm2	17	OPEN	expected value 17; the kernel refuses a step with no Structure, no place and no TYPE word
+63	s2177/04a.lm2	1	DIFFERENT	expected value 1 with other refusal words; kernel: an Array declared from a value that is no written list
+64	s1652/01a.lm2	0	OPEN	expected value 0; the kernel refuses a name declared more than once
+65	s0896/01a.lm2	3	OPEN	expected value 3; the kernel refuses a throws payload
+66	s2433/04a.lm2	8	OPEN	expected value 8; the kernel refuses an operator applied to a whole Array
+67	s0710/02a.lm2	32	DIFFERENT	expected value 32 with other refusal words; kernel: an Array declared from a value that is no written list

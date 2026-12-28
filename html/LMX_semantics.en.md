@@ -685,7 +685,8 @@ Statically known expressions can be analyzed before execution. If an argument's 
 `linear` evaluates the expression left to right at its own level, without priority comparisons. Each nested group's contents are processed within their own region; single-element wrappers simplify under the common rule. Side count, argument roles and short-circuit behavior still belong to the selected operations.
 
 ```lmx
-int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
+int:
+    normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ```
 
 The values are 14 and 20 respectively. This is a change in grouping order, not a source-graph rewrite.
@@ -829,7 +830,8 @@ FlatDepth:
     return: @
     run:
         throws: copy(@`[*]`\throws) copy(@`*`\throws)
-        [2][2]int: a := [1 2 3 4], b := [5 6 7 8]
+        [2][2]int:
+            a := [1 2 3 4], b := [5 6 7 8]
         return: (a [*] b, a .(1)[*] b, a * b)
 ```
 
@@ -1884,7 +1886,8 @@ Greeting:
 
 Hello:
     run:
-        int: first := 0, second := 0
+        int:
+            first := 0, second := 0
         ---
             catch:
                 RetryGreeting:
@@ -2195,7 +2198,8 @@ Negative relative pointer offsets, such as `(p - 1)@`, follow the pointer's allo
 A raw storage-address write uses the `[]@` view:
 
 ```lmx
-@[]@: destination := @myStruct, source := @templates
+@[]@:
+    destination := @myStruct, source := @templates
 destination[0] := source[0]
 ```
 
@@ -2224,8 +2228,10 @@ For Structures, `satisfies` applies the common structural admission algorithm. P
 Constructors such as `[]T`, `[N]T`, `@T` and `->` form complete type descriptions. `types` returns a sequence of references to selected field types.
 
 ```lmx
-[]int: short := [1 2], longer := [1 2 3]
-lmx: shortType := type(short), longerType := type(longer)
+[]int:
+    short := [1 2], longer := [1 2 3]
+lmx:
+    shortType := type(short), longerType := type(longer)
 ```
 
 Both queried descriptions are the same `[]int` type. Resizing or reserve does not change it. A saved TypeRef continues to refer to that immutable description even if some place is rebound later.

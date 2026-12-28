@@ -7,7 +7,8 @@ Body:
         a :[]int [7 8 9]
         d :@ sys.descriptor(a)
         # the three fields of the book, one after another
-        if: (cast: (@byte) (d\parent)@) = 0
+        # the parent of the header is what `parent` answers, and the field is live
+        if: (cast: (@byte) (d\parent)@) != (cast: (@byte) parent(a))
             return: 1
         if: (cast: (int) (d\length)@) != 3
             return: 2

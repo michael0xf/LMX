@@ -1,0 +1,11 @@
+fence3_ok	../programs/fence/fence3_ok.lmx	Probe\run	0	a pure line of 3 hashes opens and closes a raw comment; the body is text
+fence80_ok	../programs/fence/fence80_ok.lmx	Probe\run	0	80 hashes: the longest fence
+hash81_comment	../programs/fence/hash81_comment.lmx	Probe\run	refused:9 unexpected character	as today: the released reader refuses it too (`#` glued to the next sign is no comment)
+hash_text_comment	../programs/fence/hash_text_comment.lmx	Probe\run	refused:9 unexpected character	as today: the released reader refuses it too (`#` glued to the next sign is no comment)
+hash_two_comment	../programs/fence/hash_two_comment.lmx	Probe\run	refused:9 unexpected character	as today: the released reader refuses it too (`#` glued to the next sign is no comment)
+hash_indented_comment	../programs/fence/hash_indented_comment.lmx	Probe\run	refused:9 unexpected character	as today: the released reader refuses it too (`#` glued to the next sign is no comment)
+hash3_unclosed	../programs/fence/hash3_unclosed.lmx	-	refused:9 unterminated raw comment	an unclosed hash fence: refused by words
+rt_printer_hash	../programs/fence/rt_printer_hash.lmx	Probe\run	0	round trip of a raw comment inside a group: the text written, read and written again is the same; the fence is longer than every pure line inside
+memory_many_comments	../programs/fence/memory_many_comments.lmx	Probe\run	0	4000 ordinary comments and no fence: the memory of before (674 MB), no growth per comment
+fence_end_no_newline	../programs/fence/fence_end_no_newline.lmx	Probe\run	0	a fence at the very end of the file, without a newline
+hash_space_comment	../programs/fence/hash_space_comment.lmx	Probe\run	0	a line comment with a space after the sign and `###` words inside: accepted, as today

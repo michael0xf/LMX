@@ -1,0 +1,35 @@
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws) ReceiverIndex
+        a :[2][1][1]int [3 5]
+        b :[2][1][1]int [4 6]
+        p :[2][1][1]int (a [*] b)
+        return: p[0]
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+                catch:
+                    reason :@char
+                    ReceiverIndex:
+                        BookDriver\result := 90
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

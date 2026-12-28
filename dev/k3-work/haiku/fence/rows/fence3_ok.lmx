@@ -1,0 +1,7 @@
+###
+body: text with ### inside, {marks, quotes ' and " and a line that looks like code: x :int 7
+###
+Probe:
+    return: int
+    run:
+        return: 0

@@ -1,0 +1,7 @@
+***
+body of an old star fence
+***
+Probe:
+    return: int
+    run:
+        return: 0

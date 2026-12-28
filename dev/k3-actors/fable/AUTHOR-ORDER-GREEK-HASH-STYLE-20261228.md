@@ -130,16 +130,14 @@ Russian, in place of the paragraph at :657:
 > строка закрывает его. После оград допустимы только пробелы и табуляции. Внутри допустимы любые символы, включая символ с
 > кодом 0; скобки и отступы остаются текстом. Из слова длиной M > N, состоящего из решёток, удаляется один знак: остаётся
 > M − 1, и слово остаётся содержимым. Более короткие серии сохраняются целиком. Ограды не вкладываются; закрывающая ограда
-> обязательна. Строка из одной или двух решёток, из более чем 80, с отступом или с текстом после решёток остаётся обычным
-> комментарием.
+> обязательна. Строка из одной или двух решёток, из более чем 80, с отступом или с текстом после решёток оградой не является и читается по общим правилам знака `#`.
 
 English, in place of the paragraph at :657:
 
 > A pure column-zero line of N hash signs `#`, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.
 > Only trailing spaces or tabs are allowed on those fences. Inside, any characters are allowed, including the character with
 > code 0; brackets and indentation remain text. A word of M hash signs, where M > N, loses one character: M − 1 remain, and
-> the word stays content. Shorter runs are kept in full. Fences do not nest; a closing fence is required. A line of one or two
-> hash signs, of more than 80, an indented one, or one with text after the hash signs remains an ordinary comment.
+> the word stays content. Shorter runs are kept in full. Fences do not nest; a closing fence is required. A line of one or two hash signs, of more than 80, an indented one, or one with text after the hash signs is no fence and is read by the general rules of the sign `#`.
 
 EBNF, both editions: `raw_block_content("#", N)`; `raw_comment_fence(N) ::= ровно N символов "#" в колонке 0` / `exactly N "#"
 characters at column 0`. Every other mention of the asterisks of this fence in the two editions and in docs/spec is found by
@@ -149,7 +147,7 @@ DECISIONS, a new entry:
 «### Ограда сырого файлового комментария — строка из решёток, а не из звёздочек
 **Правило.** Чистая строка из N решёток `#`, 3 ≤ N ≤ 80, в нулевой колонке открывает сырой файловый комментарий, такая же по
 длине закрывает. Остальное прежнее: слово из M > N решёток теряет один знак, ограды не вкладываются, закрывающая обязательна.
-Строка из одной или двух решёток, из более чем 80, с отступом или с текстом после решёток — обычный комментарий.
+Строка из одной или двух решёток, из более чем 80, с отступом или с текстом после решёток оградой не является и читается по общим правилам знака `#`.
 **Слова автора.** 28 декабря 2026 года: «мелкую правку в парсер: `***` (3..80) меняем на `###` (3..80)».
 **С какого дня.** 28 декабря 2026 года; читатель ядра — с 231.
 **В книге.** Грамматика 2.7 и EBNF.»
@@ -162,3 +160,12 @@ The last sentence of the rule («Строка из одной или двух �
 To my «after the change any other non-ASCII name in executed code becomes a refusal and has to be written in backquotes; `число
 :int 2` in a method's body works today» he answered: «это у нас в правилах, да, мне не нравится разрешать весь хаос utf-8».
 So the consequence is his decision, not only my reading: the row russian_name is a refusal by words from 231.
+
+## The wording of my added sentence corrected by the author (28 December)
+
+He, to «строка из одной-двух решёток … остаётся обычным комментарием» (slips corrected): «у нас по правилам строка из двух
+решёток — это получается комментарий из себя самого :))) так как одна решётка без пробела комментирует логический блок, а не
+строку». Grammar 2.7: `#` followed by a space, a tab or the end of the line begins a comment; `#` adjoining a structure
+disables that structure. So `##` is a hash that disables the comment after it, not «an ordinary comment». The sentence now
+says only what is certain: such a line «оградой не является и читается по общим правилам знака `#`». The three places above
+(ru, en, DECISIONS) are changed to it.

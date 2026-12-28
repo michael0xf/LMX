@@ -31,6 +31,12 @@ His words, slips corrected: «Всё или ничего относилось к
   target and one part of the order: the tool must start with no graph of the kernel; road C (plan item 49, a table of
   commands that builds the kernel's graph at the start) has no purpose any more; the contract's sentence that the kernel's
   binary «in its full mode» builds its whole graph (kernel-implementation.en.md :153-161) is to be mended.
+- **The author to Astra-2, the same evening** (docs/DECISIONS.md#no-kernel-graph-in-memory, acd24825b): «Запиши правило для
+  компактной сборки: граф пакуем только загрузчика. Граф ядра по новому правилу … не хранится никогда в памяти и,
+  соответственно, не поставляется ни с какими сборками. В полную сборку также не входит граф ядра, он только в git.» The
+  contract says it at #start-modes, both editions, with the present kernel's two modes written apart as a state of
+  transition (read by me in place). So the text beside a product holds no item of the kernel, and a build of a product
+  from the kernel's text is a developer's work on the Git tree, never a delivered application's.
 - **To be found before any design (not ruled):** who reads the kernel's graph at run today — the tool's walk of the kernel's
   methods for a product, the interpreter's finding of a kernel method, the binding of native rows by the kernel's nodes
   (stub.lm2 :292-296), `sys.native`, the debugger — each with what it really needs of it (a name, a signature, an entry).

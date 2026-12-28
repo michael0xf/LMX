@@ -1,0 +1,66 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<time.h>"
+
+# The time of a copy whose source holds an eternal branch of many records (mac-sonnet, 29 December; the judge of fable_pc for the branch tables). BC_N records in a
+# branch; a value of two cells refers to the branch and to a record inside it; BC_K copies of the value, the branch named as an eternal root, into one arena
+BranchCopyTime:
+    import: @layout
+    return: int
+    run:
+        said_n :@char Platform\name\environment("BC_N")
+        said_k :@char Platform\name\environment("BC_K")
+        if: said_n = 0 || said_k = 0
+            return: 1
+        n :size_t (cast: (size_t) c.atol(said_n))
+        k :size_t (cast: (size_t) c.atol(said_k))
+        canonical :@KernelArena Message\chunk_size\open(8192U)
+        if: canonical = 0
+            return: 2
+        source :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        destination :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        if: source = 0 || destination = 0 || Message\arena_graph\plain(source source\root) = 0 || Message\arena_graph\plain(destination destination\root) = 0
+            return: 3
+        branch :@KernelLmx Graph\arena_parent_count\create(source 0 n)
+        if: branch = 0
+            return: 4
+        cells :@@ (cast: (@@) branch\storage)
+        at :size_t 0U
+        while: at < n
+            cells[at] := RuntimeRecords\arena_value_to_ref_int\make(source (cast: (int) at))
+            if: cells[at] = 0
+                return: 5
+            at := at + 1U
+        roots :@KernelLmx Graph\arena_parent_count\create(source 0 1U)
+        value :@KernelLmx Graph\arena_parent_count\create(source 0 2U)
+        if: roots = 0 || value = 0
+            return: 6
+        held :@@ (cast: (@@) roots\storage)
+        held[0] := branch
+        given :@@ (cast: (@@) value\storage)
+        given[0] := branch
+        given[1] := cells[n / 2U]
+        chunk :@KernelChunk destination\first
+        before_bytes :size_t 0U
+        while: chunk != 0
+            before_bytes := before_bytes + chunk\used
+            chunk := chunk\next
+        begun :long (cast: (long) c.clock())
+        copied :@KernelLmx 0
+        i :size_t 0U
+        while: i < k
+            copied := GraphTransfer\source_destination_graph_eternal_roots\copy(source destination value roots)
+            if: copied = 0
+                return: 7
+            i := i + 1U
+        ended :long (cast: (long) c.clock())
+        out :@@ (cast: (@@) copied\storage)
+        if: out[0] != (cast: (@) branch) || out[1] != cells[n / 2U]
+            return: 8
+        chunk := destination\first
+        after_bytes :size_t 0U
+        while: chunk != 0
+            after_bytes := after_bytes + chunk\used
+            chunk := chunk\next
+        c.printf("branch records=%zu copies=%zu us_per_copy=%ld bytes_per_copy=%zu\n" n k (ended - begun) / (cast: (long) k) (after_bytes - before_bytes) / k)
+        return: 0

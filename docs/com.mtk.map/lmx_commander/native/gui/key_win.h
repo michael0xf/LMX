@@ -8,6 +8,10 @@
 /* Older TinyCC headers predate Vista locale names. */
 #define LOCALE_SNAME 0x0000005c
 #endif
+#ifndef MAPVK_VSC_TO_VK
+/* the same headers hold no names of MapVirtualKey's modes */
+#define MAPVK_VSC_TO_VK 1
+#endif
 
 /* Before Windows 10 1607 ToUnicodeEx can consume a pending dead key even
    when asked not to. Import languages only on those versions. */

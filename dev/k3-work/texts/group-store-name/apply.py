@@ -11,11 +11,13 @@ ed('''            # the sign of the statement: `:=`, a compound one, or a step b
 ''','''            # the sign of the statement: `:=`, a compound one, or a step by one, which has no second cell
             word :@KernelLmx
             # a place of a group: its value stands at `other`; half 1 holds the value and answers 7 with the number of its local in state\\put_serial, half 2 stores the local of the number `known`
-            other :@@ 0
-            half :int 0
-            known :size_t 0U
+            # No defaults: a call that leaves one out reads it from the graph, and the method that calls, with all that call it, takes the graph then
+            other :@@
+            half :int
+            known :size_t
             return: int
 ''')
+ed('''stored(state inner indent text word)''','''stored(state inner indent text word 0 0 0U)''')
 i=s.index('        state_slot_indent_text_to_int_named:'); j=s.index('\n        ---\n',i); m=s[i:j]
 a='                value :@@ pair + 1U\n'; assert m.count(a)==1
 m=m.replace(a,a+'                if: other != 0\n                    value := other\n')
@@ -33,7 +35,7 @@ seg='                serial :size_t known\n                if: half != 2\n'+''.j
 '''
 m=m[:x]+seg+m[y:]; s=s[:i]+m+s[j:]
 ed('''                    return: Walk\\state_form_to_int\\note(state "a field found by name among the places of a group assignment" 0)
-''','''                    return: Walk\\state_slot_indent_text_to_int_named\\stored(state place indent text Names\\arena_bytes_count\\intern(arena ":=" 2U) value 1)
+''','''                    return: Walk\\state_slot_indent_text_to_int_named\\stored(state place indent text Names\\arena_bytes_count\\intern(arena ":=" 2U) value 1 0U)
 ''')
 ed('''                    if: done = 6
                         arrays[i] := 4

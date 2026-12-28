@@ -1,0 +1,27 @@
+строка	файл	линия_счёта	счётчик	оператор	N	линия_endturn	линия_после	что_проверяется_после	вид
+post_nine	tests/post_nine.lm2	46	PostNine\turns	=	1	58	62	asked :@ PostNine\camera	явно другой поток
+post_main	tests/post_main.lm2	20	Box\turns	<	3	21	42	PostMain\worker := sys.thread(@MainCounter)	явно другой поток
+post_main	tests/post_main.lm2	39	PostMain\turns	>	4000	44	48	asked :@ PostMain\worker	явно другой поток
+post_main	tests/post_main.lm2	41	PostMain\turns	=	1	44	48	asked :@ PostMain\worker	явно другой поток
+post_main_fails	tests/post_main_fails.lm2	25	Box\turns	<	3	26	48	PostMainFails\worker := sys.thread(@MainCounter)	явно другой поток
+post_main_fails	tests/post_main_fails.lm2	45	PostMainFails\turns	>	4000	50	53	asked :@ PostMainFails\worker	явно другой поток
+post_main_fails	tests/post_main_fails.lm2	47	PostMainFails\turns	=	1	50	53	asked :@ PostMainFails\worker	явно другой поток
+post_main_fails	tests/post_main_fails.lm2	49	PostMainFails\turns	<	200	50	53	asked :@ PostMainFails\worker	явно другой поток
+post_main_fails	tests/post_main_fails.lm2	52	PostMainFails\turns	=	200	61	62	if: arena\waits != 0	только arena\waits (не другой поток)
+door_turns	tests/door_turns.lm2	52	DoorTurns\Box\turns	=	1	56	62	if: arena\waits != 0	только arena\waits (не другой поток)
+door_turns	tests/door_turns.lm2	55	DoorTurns\Box\turns	<	40	56	62	if: arena\waits != 0	только arena\waits (не другой поток)
+post_ends_native	tests/post_ends_native.lm2	45	PostEndsNative\turns	>	100000	48	52	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+post_ends_native	tests/post_ends_native.lm2	47	PostEndsNative\turns	<	400	48	52	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+post_ends_turn	tests/post_ends_turn.lm2	44	PostEndsTurn\turns	<	400	45	49	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+post_native_made	tests/post_native_made.lm2	69	PostNativeMade\turns	>	100000	74	85	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+post_native_made	tests/post_native_made.lm2	73	PostNativeMade\turns	<	400	74	85	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+copy_path_inside	tests/copy_path_inside.lm2	27	PostCopyInside\turns	=	1	36	41	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+copy_path_inside	tests/copy_path_inside.lm2	35	PostCopyInside\turns	<	400	36	41	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+copy_path_outside	tests/copy_path_outside.lm2	31	PostCopyOutside\turns	=	1	40	47	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+copy_path_outside	tests/copy_path_outside.lm2	39	PostCopyOutside\turns	<	400	40	47	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+copy_path_block	tests/copy_path_block.lm2	32	PostCopyBlock\turns	=	1	41	44	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+copy_path_block	tests/copy_path_block.lm2	40	PostCopyBlock\turns	<	400	41	44	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+copy_path_stored	tests/copy_path_stored.lm2	30	PostCopyStored\turns	=	1	40	45	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+copy_path_stored	tests/copy_path_stored.lm2	39	PostCopyStored\turns	<	400	40	45	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+package_deep_row	tests/package_deep_row.lm2	16	PackageDeepRow\turns	=	1	23	26	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)
+package_deep_row	tests/package_deep_row.lm2	22	PackageDeepRow\turns	<	400	23	26	return: (cast: (int) (arena\waits != 0))	только arena\waits (не другой поток)

@@ -40,6 +40,22 @@ And DECISIONS (26 December): «Имена графа, построенного �
    live ones in a chunk stays for ever. And the kernel's arena is sealed at the start and never walked (stub.lm2 :286-303).
 So the drafts live «неограниченной жизнью», which the book forbids in so many words.
 
+### The arenas at `sys.fromLmx` in 231 (coder's facts, 28 December; his reading of the code, not checked by me)
+
+1. **The calling Thread's arena:** the reader builds the graph AND its drafts straight in it (reader `state\arena`), the
+   builder works there too (l1_graph.lm2 :95-122).
+2. **The canonical arena:** owned by the first Thread — the descriptions and the kernel's tables; the others only read it.
+3. **The document's scratch arena** (source_document.lm2, chunks of 4096): owned by P0Document, holds the reader's lists,
+   freed at `document\close` («the graph holds nothing of the scratch arena»); on a refusal it stays with the caller.
+   **This is the arena of a special kind that the author's words refuse:** in the form it is the builder's own arena, with
+   the same content and the ordinary rule.
+4. The collector of an arena runs only at the end of its Thread's turn (turn.lm2 :197), never while the graph is built.
+5. The name rows are weak: the collection keeps a row only where its record is reached, so in a PROGRAM's arena the rows of
+   the drafts are unlinked at the next collection — but the memory of a dead record or row is given back only where its
+   whole chunk is dead (collection.lm2 :413-414; mac-sonnet measures what the collection frees and costs).
+6. The start's drafts never go: the kernel reads its texts into sealed chunks (stub.lm2 :278-300), and the collector does
+   not touch what is sealed. 138 377 draft rows, 28.7 MB of 152.
+
 ## The form
 
 1. **The builder is an actor like any other** — reader, parser and builder together: a Thread with its own arena. Its
@@ -62,26 +78,44 @@ So the drafts live «неограниченной жизнью», which the book
    to R0; then R0 receives its launch Message. The builder's arena is collected after each text and is empty when R0
    starts.
 
-## How the finished graph gets into the Message: two ways to the same form
+## The builder is written anew: it CREATES another's graph (the author, my chat, 28 December, after this page)
 
-The builder of today rewrites the reader's tree in place, so finished and unfinished records lie mixed.
-- **(i) The one copier.** The builder goes on working in place, in its OWN arena; preparing the outgoing Message copies the
-  reachable graph into the Message's arena, by the one map that merge, `sys.thread` and every letter use. Little new code.
-  Its price is the copier's, and the copier is faulty today (coder: 21.5 s for 1.16 M records; speed profiles it). It is
-  what I called (b); only the words change — the builder's own arena and the ordinary collection, in place of «scratch».
-- **(ii) The makers take the owner's arena.** Every maker of a record already takes the arena as its first input; a
-  builder that asks the outgoing Message's arena for each FINISHED record, and its own for everything else, needs no copy.
-  It is the builder written anew (it walks back over what it has built; 3 289 lines), and I do not propose it now.
-**Ruled:** (i), after the copier is mended and measured; (ii) only if the measured copy is too dear.
-For the kernel's own graph the end is road C (plan item 49): a table of commands that puts the finished graph straight into
-the sealed part — the «builder» there keeps no working data at all.
+His words, slips corrected: «Каким образом построитель может класть в арену того, кого он строит, свои данные? Кто такой
+этот построитель? Он может быть только сам программой lmx со своей ареной. Тогда никакой проблемы нет — он строит чужой
+граф, служебная информация в его графе, уходит вместе с ним или уборщиком мусора. КАК вы умудрились сделать баг, при котором
+построитель хранит свои переменные в том графе, который строит?» And to my offer of two ways — to go on rewriting the tree
+in place in the builder's own arena and copy the finished graph out, or to write the builder anew: «В общем переделывайте
+все.»
+
+**Ruled (D, my reading of his word, not asked again):** the builder is written anew.
+- The result of the parse is the builder's own data in its own arena. The book's first paragraph on the graph says the
+  same: «Из результата разбора построитель создаёт **чистый граф**» — two things, not one rewritten in place.
+- Every finished record is made ONCE, in the arena of the graph's owner (every maker takes the arena as its first input).
+  Nothing of the builder's own is ever put there, nothing is replaced in place, and at no moment does a draft exist in the
+  owner's arena.
+- No copier in the reading. «In place, then the one copier» (what I called (b), and way (i) of the first version of this
+  page) is **withdrawn**: it would still build its own graph and then copy it. The copier's fault (21.5 s for 1.16 M
+  records) is mended on its own line, for merge, `sys.thread` and the letters.
+- For the kernel's own graph road C (plan item 49) is the same form with no parse at all: a table of commands creates the
+  finished graph in the sealed part.
+
+**How the bug came about** (told to him; from the code and git): reader and builder were written from their first versions
+(14 to 16 December) as procedures of the kernel that work in the arena they are handed, the arena of the graph; they have no
+Thread. On 24 December the consequence was written into builder.lm2 as «THE LIMIT» (e9c49862c) and worked around by plain
+memory. Astra's architecture page has the same in-place step (03-KERNEL-3-ARCHITECTURE.ru.md :62) beside a `SyntaxGraph`
+of constructors that nothing but a test calls (:28, :163). My part: on 24 December I applied «the kernel is actors» to R0
+and the stub and never to the builder; on the 28th I proposed a scratch arena.
+
+**Next:** the design of the new builder, one page with slices and judges, after the draft is read (`SyntaxGraph`; the
+architecture's order of completion, steps 1 and 2), the entries of the reader and the builder, the stub's load, the making
+of a Thread, and finder's list. No code of the reading before it.
 
 ## What must be true before code of the reading
 
 - the names are a table (fifth) and the fillers are gone (sonnet): the builder's arena then holds what the reading really
   needs;
-- the copier is mended, and the copy of the start measured again — bytes, time, and what the copier does not carry
-  (type_rows, reserves, modifiers, cells that wait for a Model, TYPE descriptions made in the builder's arena): each ruled;
+- what the new builder makes in the owner's arena beside the graph is named and ruled: type_rows, reserves, modifiers,
+  TYPE descriptions of the text, cells that wait for a Model;
 - the builder's «THE LIMIT» is lifted: it runs in a Thread, and its local Arrays are local Arrays;
 - a collection of an arena with no reachable record is shown to free every chunk (a row).
 
@@ -91,3 +125,10 @@ the sealed part — the «builder» there keeps no working data at all.
   builder's arena. The form is the same either way: the drafts are not in the caller's arena. finder's list first.
 - The cells that wait for a Model across texts (`arena_root_from`): they are the builder's knowledge of what it has sent;
   how it keeps that between turns is a design point of its own.
+
+## The collector of 230, read by mac-sonnet (dev/k3-work/mac-sonnet/COLLECTOR-20261228.md, 6f638a36a; by the text, part 1)
+
+The collection runs only at the end of a turn; the stack of a running method is not walked; only whole empty chunks are
+freed and there is no free list; the walk does not go through a sealed record; a name does not hold a value. So the
+form above asks nothing new of it: an arena whose turn has ended with nothing reachable gives back every chunk. Its cost
+and a probe of `sys.fromLmx` follow on his page.

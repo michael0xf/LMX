@@ -1,5 +1,5 @@
 # f1_11; operand_depth_reference_test.py: test_selected_conditional_arm_gets_depth_once
-# contract: PENDING by fable_pc (expectation not fixed): 005_lazy_depth and 003 note: the selected arm obtains its depth once; 5 .(1)+ 6 is 11
+# contract: PENDING by fable_pc (expectation not fixed): the selected arm is not fixed by the examples: 005_lazy_depth line 16 has its depth in the unselected arm only; the depth values differ (header 1, get() returns 0, the test obtains 2, test line 99); 5 .(1)+ 6 would be 11
 Probe:
     calls :int 0
     return: int

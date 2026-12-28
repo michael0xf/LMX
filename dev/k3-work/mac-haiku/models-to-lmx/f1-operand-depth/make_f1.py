@@ -71,7 +71,7 @@ CASES = [
      '005_lazy_depth: chosen := 1 ? 42 : (5 .(get())+ 6) gives 42 and no get() call', '42',
      program('', COUNTER, '        chosen :int (1 ? 42 : (5 .(Probe\\get())+ 6))\n        return: Probe\\calls * 100 + chosen\n')),
     ('f1_11', 'test_selected_conditional_arm_gets_depth_once',
-     '005_lazy_depth and 003 note: the selected arm obtains its depth once; 5 .(1)+ 6 is 11', '111',
+     'the selected arm is not fixed by the examples: 005_lazy_depth line 16 has its depth in the unselected arm only; the depth values differ (header 1, get() returns 0, the test obtains 2, test line 99); 5 .(1)+ 6 would be 11', '111',
      program('', COUNTER, '        chosen :int (1 ? (5 .(Probe\\get())+ 6) : 42)\n        return: Probe\\calls * 100 + chosen\n')),
     ('f1_12', 'test_skipped_logical_rhs_has_no_depth_effect',
      '005_lazy_depth: 0 && (...) is 0 and 1 || (...) is 1, with no get() call', '1',
@@ -87,6 +87,22 @@ _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from one_return import one_return
 
 
+
+DISPOSITION = [
+    ('test_custom_integer_is_not_given_standard_map_semantics_by_transport', 'owed (form): the depth form is not written; expectation pending by fable_pc (f1_01)'),
+    ('test_absent_depth_never_reads_same_named_dynamic_variable', 'program: f1_02 (3 on both roads)'),
+    ('test_ready_zero_one_and_large_values_are_numbers', 'owed (form): depth forms not written (f1_03, f1_04); depth 1, 10 and 1000 have no program'),
+    ('test_expression_uses_original_node_and_context_once', 'owed (form): the depth expression is refused in words on both roads (f1_05)'),
+    ('test_no_cache_across_invocations', 'owed (form): pending depth expression (f1_06)'),
+    ('test_left_absence_and_right_identity_are_preserved', 'owed (form) for the depth side; the ordinary-call side is f1_nil_a, f1_nil_b, f1_nil_c (refusal, record, 0)'),
+    ('test_nested_values_are_never_flattened_by_transport', 'owed (form): the admission diagnostic needs a depth form; no program; classed owed to match test 6'),
+    ('test_invalid_value_has_no_implicit_conversion', 'owed (form): four programs (f1_08a-d) refused in words: the depth forms are not written'),
+    ('test_depth_failure_is_not_converted_or_retried', 'owed (form): f1_09 is refused in words and does not test the throw path (no throw, no counter)'),
+    ('test_unselected_conditional_arm_has_no_depth_effect', 'owed (form): f1_10 (42) is refused: the depth form in the unselected arm is not written; the probe f1p_10_written_branch is not a cover'),
+    ('test_selected_conditional_arm_gets_depth_once', 'owed (form): f1_11 expectation pending by fable_pc (the depth values of the sources differ)'),
+    ('test_skipped_logical_rhs_has_no_depth_effect', 'owed (form): f1_12 refused on the translator (the depth form of the right operand); the interpreter answers 1, so not both roads'),
+]
+
 def main():
     expected, manifest = ['program\texpected'], ['program\thost_test\tcontract_source\texpected']
     for name, test, source, value, text in CASES:
@@ -101,6 +117,10 @@ def main():
         expected.append(f'{name}\t{value}')
         manifest.append('\t'.join([name, test, source, value]))
     (M / 'EXPECTED.tsv').write_text('\n'.join(expected) + '\n', encoding='utf-8', newline='\n')
+    manifest.append('')
+    manifest.append('# all 12 host tests and their disposition')
+    for test, disposition in DISPOSITION:
+        manifest.append('\t'.join(['-', test, disposition, '', 'disposition']))
     (M / 'MANIFEST.tsv').write_text('\n'.join(manifest) + '\n', encoding='utf-8', newline='\n')
     print('programs:', len(CASES))
 

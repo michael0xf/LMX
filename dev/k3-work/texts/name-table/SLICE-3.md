@@ -16,10 +16,14 @@ Order: opus, after the author's word that the graph is to stand as the specifica
 
 arrays.lm2 `arena_item\find`, `arena_item_capacity_count\put`; the second word is a number, not an address: it is never marked. `find` gives the address of the capacity (`@size_t`), and arrays.lm2 :319 writes through it: to be read before the table can grow between the two.
 
-## marks (modifiers.lm2 :56-90)
+## marks (modifiers.lm2 :56-90): into a table of one cell a row, NOT cut
 
-No caller in the kernel, the programs or the tools; tests/repair_graph.lm2 alone (its codes 5-8). Proposed: cut, with these lines of the test.
+I proposed to cut them for want of a caller; that was wrong. The sets of marked addresses are the author's decision (lmx-dev/redesign/astra/01-LMX-rules.ru.md :120) and modifiers.lm2 is Astra's draft of them, not joined yet (03-KERNEL-3-ARCHITECTURE.ru.md :127-131, :166); the kernel reads the word above a node in the meantime (fable_pc, 28 December). So each set becomes a table whose row is one address, by the common module with the width 1; the judge is tests/repair_graph.lm2 :27-33 as it stands. The five places of the contract stay. Joining the sets to the builder, the checkpoint and the collection is a line of the plan for later: it changes behaviour.
 
 ## Judges
 
 Generations equal; the C and the stored text of a product byte for byte as before; every row with Threads, letters, checkpoints, collection, resize, sys.compile; under ASan; mac's measure of live blocks before and after.
+
+## State
+
+slice3/apply.py: tables.lm2, native_rows.lm2, thread.lm2, calls.lm2, arrays.lm2, layout.lm2, over base231 and pair_table.lm2 of fifth. It lies; NOTHING IS BUILT. Left: the marks (the width 1), stub.lm2 (the sealed table of `native`), collection, ownership, checkpoint (after fifth's slice 2; a join and a return clear arena\\context\\graph), graph_transfer, the root's field native_index and KernelReserveFields out of layout.lm2 and types.lm2, and the lines of tests/memory.lm2 :333-350 and tests/sljit_places.lm2 :137, :212-219 that name them.

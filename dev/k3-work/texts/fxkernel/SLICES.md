@@ -7,7 +7,7 @@ Drafts, read before anything is written: Astra's docs/spec/patterns/LMX_Fn_Recei
 | Slice | Names | Library names that reach them | Who | Beside |
 | --- | --- | --- | --- | --- |
 | 1 | the module with the group `FxKernel` and all nineteen signatures as Astra wrote them; `fieldNames`; `acceptsRequirement` over `satisfies` | 88 by acceptsRequirement | mac-sonnet | a name whose body is not written yet throws `FxKernelFailure`, which the contract gives for "unresolved", and never answers a made-up value |
-| 2 | `arrayInfo`, `arrayAdmit`; `arrayRead`, `arrayWrite` as LMX over the index | 162, 32, 161, 82 | mac-numbers | the index of an Array known only at run is his arrvalue (a951d3f6a) |
+| 2 | `arrayInfo`, `arrayAdmit`; `arrayRead`, `arrayWrite` as LMX over the index | 162, 32, 161, 82 | mac-numbers | the index of an Array known only at run is the part `bareindex` of mac-numbers, not on main yet |
 | 3 | `signature`, `normalizeType` | 139, 10 | mac-opus | read from the graph of the method, no second description |
 | 4 | `attempt`, `raise` | 137 | mac, after his forms of 232 | book 7.2.2, `call(@A @C)`; a failure named by a value is the gap |
 | 5 | `currentCall`, `prepare`, `enter`, `releaseCall`, `frameSlot` | 20 and fewer | mac | views of the interpreter's running frame |

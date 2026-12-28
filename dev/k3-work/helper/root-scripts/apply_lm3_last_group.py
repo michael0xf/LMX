@@ -6,8 +6,8 @@
 # The README says the closing markers are optional and the script is the last method of its last group. So this change takes as the group the last cell that is
 # no comment, no skip, no mark and no closing marker `end`; a cell after it that is no group is a line of the root, which the runner does not run: it is refused in
 # words with exit 5 (no exit code of the runner's is 5; the README's codes stay 0, 1 and 2).
-# A named structure at the top (`Probe:`) is a Printer\field\record (the kernel's walk finds a named structure by that kind); a bracket group is not one.
-# haiku's runs (28 December): the first version tested the group kind and refused the four lines, so the test is the record kind now. It edits TREE/tools/lm3/lm3.lm2 in place. The old line must occur
+# A named structure at the top (`Probe:`) is a Printer\field\frame whose value is a Structure: the kernel's own test (interpreter.lm2:212 and :343); a bracket group is a group.
+# haiku's runs (28 December): the group kind refused the four lines, and so did the record kind (graph.lm2 kind(): a named Structure is a frame); the test is frame plus Structure value. It edits TREE/tools/lm3/lm3.lm2 in place. The old line must occur
 # exactly once; otherwise nothing is written.
 import os
 import shutil
@@ -60,7 +60,7 @@ NEW = r"""            # the runner starts the last method of the last group (hel
                 last := last - 1U
             fits :int 0
             if: last > 0U
-                fits := (cast: (int) (Printer\arena_place\field(arena cells + (last - 1U)) = Printer\field\record))
+                fits := (cast: (int) (Printer\arena_place\field(arena cells + (last - 1U)) = Printer\field\frame && Records\value\type_of((cast: (@byte) cells[last - 1U])) = Types\arena_to_ref_lmx\structure(arena)))
             if: fits = 0
                 c.puts("lm3: this runner starts the last method of the text; a line of the root after it is not run: put it into a method, or run the text by the Commander")
                 Memory\address\free(text)

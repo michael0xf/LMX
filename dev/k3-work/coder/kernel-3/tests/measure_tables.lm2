@@ -1,0 +1,44 @@
+# measure_tables.lm2 (coder, 28 December 2026): measure_rows.lm2 for the dense tables: at a whole start, the rows of the TYPE descriptions, conversions and common
+# TYPEs, the bytes each table holds (its Structure, its Array, its count), and the chunk bytes. Prints, and exits 0
+include: "<stdio.h>"
+MeasureTables:
+    import: @layout
+    one:
+        name :@char
+        table :@KernelLmx
+        width :size_t
+        return: int
+        shown:
+            if: table = 0
+                c.printf("%s: no table\n" name)
+                return: 0
+            parts :@@ (cast: (@@) table\storage)
+            rows :@KernelLmx (cast: (@KernelLmx) parts[0])
+            c.printf("%s: rows %zu, the Array holds %zu cells = %zu B, with the Structure, the Array's header and the count about %zu B\n" name RowTable\table_to_size_t\counted(table) length(rows) length(rows) * sizeof(@) length(rows) * sizeof(@) + 32U + 24U + 32U + 16U)
+            c.fflush(c.stdout)
+            return: 0
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+        MeasureTables\one\shown("type_rows" (cast: (@KernelLmx) (roots\type_rows)@) 1U)
+        MeasureTables\one\shown("conversions" (cast: (@KernelLmx) (roots\conversions)@) 3U)
+        MeasureTables\one\shown("common" (cast: (@KernelLmx) (roots\common_rows)@) 3U)
+        used :size_t 0U
+        chunk :@KernelChunk arena\first
+        while: chunk != 0
+            used += chunk\used
+            chunk := chunk\next
+        sealed_used :size_t 0U
+        chunk := arena\eternal_first
+        while: chunk != 0
+            sealed_used += chunk\used
+            chunk := chunk\next
+        c.printf("chunks used %zu sealed used %zu\n" used sealed_used)
+        c.fflush(c.stdout)
+        # never run: a method that reads the graph makes the start whole
+        if: used = 0U
+            made :@KernelLmx sys.translate(@MeasureTables)
+            if: made = 0
+                return: 2
+        return: 0

@@ -3281,3 +3281,54 @@ and never a number (2.2: «There is no universal missing-value encoding»).
 **Rows.** g0577/04b: 0 on both roads. Row 247 as it stands. `Part\read() + 1` with that `read`: the interpreter,
 the implicit `interpreter`; the translator, the `warning`, and C's rule at run. The book's `1 ? 42 :
 Unselected\fail()` and `total += Squares\next(4)`: no warning.
+
+## 78. Written code stored into a field and called later (27 Dec, late; coder through Opus; D, mine; read, nothing run)
+
+coder's two readings: (1) the call is lawful while the writer's activation lives, words after; (2) the field gets the
+Structure of the written code and it runs without the writer's frame. His probe (1ebf754fd over join228, told by
+letter): today both roads refuse the call in every case, the interpreter by «a call through a field of machine code
+that is no method of this program is not interpreted yet»; the store passes. Read by me: the book, 17.3 (:3690,
+:3696), :2880; interpreter.lm2 :155, :408, :5142, `state_group_to_ref_InterpreterFrame` (`active`, `owning`), :9969,
+:10872; native_rows.lm2 :278.
+
+**The book decides, and it is neither reading whole.**
+- «keeping a CODE reference alone neither captures nor prolongs the old frame»; «It cannot revive an ended
+  activation» (:3696); «hidden copying cannot repair an ended activation» (:2880).
+- «A call made inside an owner's activation shares the owner's places; a copy is taken from the graph only when no
+  frame of the owner is active» (:3690).
+- «Once the owning DATA activation ends, a later call creates new places from ordinary sources» (:3696).
+- The author, 24 December: «какая разница между структурой и "переданной структурой"?»
+So:
+1. **What the field holds** is the address of the Structure of the written code: the node of the graph where its
+   lines stand, inside the writer's method. It is what `Holder\code := @(Count\bump)` stores (section 69). No frame
+   and no record of {entry, context}. Today the store puts something the call takes for foreign machine code: the
+   fault is at the store.
+2. **The call** follows the one rule of any code that stands inside an owner, by whatever road it is reached (a
+   name, an input, a field): where an activation of the owner is active on the chain of callers, its places, the
+   nearest one; where none is, new places from the cells of the graph. After the writer has ended the call is
+   lawful, with no word said for that. (1) is right until the writer ends and wrong after; (2) is right after and
+   wrong before.
+3. **No «piece of that activation».** The written code is one Structure for every activation of its writer. A field
+   written by one activation and called inside a later one shares the later one's places.
+4. **The interpreter has the rule for methods:** `active` and `owning` find the frame of an owner on the chain;
+   `started` (:10872) gives «a name of an outer level that no active owner supplies … its working place now, from
+   the graph's cell as it stands». A piece reached through a field goes that road once the field holds its
+   Structure.
+5. **Compiled.** The field holds the same address. A piece that names nothing of its writer has a row without bit 2
+   and is called as a method is (section 69, S2). A piece that names its writer's places (bit 2) needs them handed:
+   the words of today stay for 229 («… takes places of the levels around it, where the call does not know them, is
+   not written yet for compiled code», native_rows.lm2 :278). For 230, to be designed after a count of the writers
+   that store code into a place: such a writer links a record of its places into a chain of the Thread while it is
+   active (frame, not graph), and the entry of the piece asks the chain or fills new places from the graph. A piece
+   handed straight as an input keeps {entry, context}: the same rule where the translator sees that the writer is
+   the active owner.
+6. **Transfers, mine; the author may turn them.** Inside an active writer `return: value` in the piece leaves the
+   writer (the author, 24 December). With no active owner the call made the places and is the activation: `return`
+   ends it and gives its value to the caller of the field. A `break`, `continue`, `redo` or `retry` aimed at a block
+   of the writer that is not running has nothing to leave: words at that statement.
+**Rows.** (a) the writer stores a piece `n += 1` over its local `n :int 10` and calls the field twice inside itself:
+its `n` is 12. (b) the writer has returned and another method calls the field: a new `n` from the graph's cell, 11
+inside the call, and 11 again at the next call. (c) the writer is called again and calls the field before it stores:
+the second activation's `n` changes. (d) a piece that names nothing of the writer: the same value on both roads.
+(e) compiled, a piece that names its writer's place, through the field: the words of point 5. (f) what `sys.toLmx`
+prints for the field after the store: not judged; a row that shows it first.

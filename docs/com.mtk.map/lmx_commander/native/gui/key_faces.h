@@ -115,14 +115,14 @@ static double nc_row_top(int line) {
 static double nc_main_slot(int row,int col) {
     if (row==0) {
         if (col==0) return 0; /* Esc lines up with Tab in both layouts. */
-        /* Keep the other header keys in their original slots. */
+        /* Align compact Backspace with Caps Lock at the right edge. */
         int extra=(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
         double start=pad.side_block?0:(extra?0.5:1);
         if (col<3) return start+col;
-        if (col==9) return start+(extra?11:10);
+        if (col==9) return pad.side_block && !extra?11:12;
         return start+col+1+(col==8)-(col>=7?2-extra:0);
     }
-    if (row==1) return col+0.5; /* Align the function and number rows. */
+    if (row==1) return col+(col>=9); /* F1 at the left edge, one empty slot before F10. */
     if (row==6) {
         /* Keep the arrow pairs together on either side of Space. */
         return 0.5+1.5*col-0.5*((col>=3)+(col>=7));

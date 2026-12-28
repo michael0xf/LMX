@@ -1,0 +1,65 @@
+diff --git a/docs/spec/LMX_semantics.en.md b/docs/spec/LMX_semantics.en.md
+index 04de4036d..81fad03bb 100644
+--- a/docs/spec/LMX_semantics.en.md
++++ b/docs/spec/LMX_semantics.en.md
+@@ -63,7 +63,7 @@ L2 code is placed under `L2:`. This record remains in the graph and tells the ex
+ 
+ A file is also a Structure. Once its environment and graph are ready, the program executes this structure from the beginning as an ordinary L3 Thread. This root entry is called **R0**; there is no separate `main` function. The names `Main` and `start`, a service profile or a host-selected method do not designate another process entry. In `.lm2`, the root contains the implied `L2:` record.
+ 
+-R0 accepts neither DATA nor user actual arguments. The stub starts the root as any other actor and sends it the first Message, which carries the parameters of the launch as an LMX graph. The root declares no result value, so its `return` has no argument. The file's exit value is the value of the last statement the root executed, where that statement is an expression whose value nobody took and the value has a route to `int`; otherwise it is 0. An assignment, a declaration, a condition and a transfer supply none; a call counts whoever is called. The [R0 description](#root-entry) gives the startup details.
++R0 accepts neither DATA nor user actual arguments. The stub starts the root as any other actor and sends it the first Message, which carries the parameters of the launch as an LMX graph. The root declares no result TYPE. Its value is the file's exit value: a `return: value` in the root's code gives it; where the root ends without one, it is the value of the last statement the root executed, where that statement is an expression whose value nobody took. An assignment, a declaration, the condition of an `if:` or of a loop, a bare `return` and another transfer supply none; a call counts whoever is called. Where there is no value, or it has no route to `int`, the exit value is 0. The [R0 description](#root-entry) gives the startup details.
+ 
+ The simplest script-profile program is:
+ 
+diff --git a/docs/spec/LMX_semantics.ru.md b/docs/spec/LMX_semantics.ru.md
+index 5f4b568e5..b101598f1 100644
+--- a/docs/spec/LMX_semantics.ru.md
++++ b/docs/spec/LMX_semantics.ru.md
+@@ -63,7 +63,7 @@ L3 предназначен для высокоуровневых програм
+ 
+ Файл тоже является Structure. После подготовки окружения и графа программа исполняет её с начала как обычный L3 Thread. Этот корневой вход называется **R0**; отдельной функции `main` нет. Имена `Main` и `start`, профиль сервиса и выбор метода хостом не назначают другую точку входа. В `.lm2` корень содержит подразумеваемую запись `L2:`.
+ 
+-R0 не принимает DATA или пользовательские фактические аргументы. Заглушка запускает корень как любого другого актора и посылает ему первый Message с параметрами запуска в виде графа LMX. Корень не объявляет значения результата, поэтому `return` в нём пишется без аргумента. Выходное значение файла — значение последнего оператора, выполненного корнем, если он — выражение, значение которого никто не взял, и у значения есть маршрут в `int`; иначе оно равно 0. Присваивание, объявление, условие и переход значения не дают; вызов считается, кого бы ни вызывали. Подробности запуска приведены в [описании R0](#root-entry).
++R0 не принимает DATA или пользовательские фактические аргументы. Заглушка запускает корень как любого другого актора и посылает ему первый Message с параметрами запуска в виде графа LMX. Корень не объявляет TYPE результата. Его значение — это выходное значение файла: его даёт `return: value` в коде корня, а если корень закончился без него, берётся значение последнего оператора, выполненного корнем, когда этот оператор — выражение, значение которого никто не взял. Присваивание, объявление, условие `if:` или цикла, `return` без значения и любой другой переход значения не дают; вызов считается, кого бы ни вызывали. Если значения нет или у него нет маршрута в `int`, выходное значение равно 0. Подробности запуска приведены в [описании R0](#root-entry).
+ 
+ Простейшая программа скриптового профиля:
+ 
+diff --git a/html/LMX_semantics.en.md b/html/LMX_semantics.en.md
+index 11f5cd8ca..3a4e62707 100644
+--- a/html/LMX_semantics.en.md
++++ b/html/LMX_semantics.en.md
+@@ -3640,7 +3640,7 @@ This gives the same startup behavior for interpretation and prepared native exec
+ <a id="root-reference-boundary"></a>
+ If an accessible child is an actual immediate child of the root, `parent(child)` supplies the root reference. This is conditional on that graph relationship; writing a CODE call does not manufacture the child. R0 has no enclosing lexical scope. `parent()` and `sys.descriptor()` default to DATA and are not implicit R0 self-references. The ordinary call parameter code is likewise not a reserved root reference. No universal root source name is required by these operations.
+ 
+-The root's last evaluated expression supplies the file's exit value. It is the value of the last statement the root executed, where that statement is an expression whose value nobody took: an assignment, a declaration, a condition or a transfer supplies none, as does a value that has no route to `int`, and the exit value is then 0. R0 itself declares no result, so return at that entry is bare. Inputs sent by a supervising parent arrive in an ordinary Message rather than becoming hidden user actuals or DATA for R0.
++The root's value is the file's exit value. A `return: value` in the root's code gives it. Where the root ends without one, it is the value of the last statement the root executed, where that statement is an expression whose value nobody took: an assignment, a declaration, the condition of an `if:` or of a loop, a bare `return` or another transfer supplies none. A value that has no route to `int` supplies none either, and the exit value is then 0. R0 declares no result TYPE and takes no inputs. Inputs sent by a supervising parent arrive in an ordinary Message rather than becoming hidden user actuals or DATA for R0.
+ 
+ The way back is the same. A program that has something to report sends the stub a final Message, and the stub gives the exit value in it to the operating system. Another actor can start the program and receive its result exactly as the stub does.
+ 
+diff --git a/html/LMX_semantics.ru.md b/html/LMX_semantics.ru.md
+index 0d289305f..68d0ebfba 100644
+--- a/html/LMX_semantics.ru.md
++++ b/html/LMX_semantics.ru.md
+@@ -3641,7 +3641,7 @@ Parent, равный 0, — обычное состояние Structure. Оно
+ <a id="root-reference-boundary"></a>
+ Если доступная child является непосредственным фактическим ребёнком корня, `parent(child)` даёт ссылку на корень. Это зависит от настоящей связи графа; запись вызова в CODE не создаёт ребёнка. У R0 нет вышестоящего лексического окружения. `parent()` и `sys.descriptor()` по умолчанию используют DATA и не служат неявной ссылкой R0 на себя. Обычный параметр вызова code также не является зарезервированной корневой ссылкой. Универсального исходного имени корня эти операции не требуют.
+ 
+-Последнее вычисленное выражение корня задаёт выходное значение файла. Это значение последнего оператора, выполненного корнем, если он — выражение, значение которого никто не взял: присваивание, объявление, условие и переход значения не дают, как и значение, у которого нет маршрута в `int`, и выходное значение тогда равно 0. Сам R0 не объявляет результата, поэтому return в этой точке входа записывается без значения. Входы, отправленные надзирающим родителем, приходят обычным Message, а не становятся скрытыми фактическими аргументами или DATA для R0.
++Значение корня — это выходное значение файла. Его даёт `return: value` в коде корня. Если корень закончился без него, берётся значение последнего оператора, выполненного корнем, когда этот оператор — выражение, значение которого никто не взял: присваивание, объявление, условие `if:` или цикла, `return` без значения и любой другой переход значения не дают. Не даёт его и значение, у которого нет маршрута в `int`; выходное значение тогда равно 0. R0 не объявляет TYPE результата и не принимает входов. Входы, отправленные надзирающим родителем, приходят обычным Message, а не становятся скрытыми фактическими аргументами или DATA для R0.
+ 
+ Обратная дорога такая же. Программа, которой есть что сообщить, посылает заглушке финальный Message, а заглушка отдаёт выходное значение из него операционной системе. Запустить программу и получить её результат может и другой актор, точно так же, как это делает заглушка.
+ 
+diff --git a/provenance/semantics-book.md b/provenance/semantics-book.md
+index a39d883a9..254a8c5b8 100644
+--- a/provenance/semantics-book.md
++++ b/provenance/semantics-book.md
+@@ -115,7 +115,7 @@ L2 code is placed under `L2:`. This record remains in the graph and tells the ex
+ 
+ A file is also a Structure. Once its environment and graph are ready, the program executes this structure from the beginning as an ordinary L3 Thread. This root entry is called **R0**; there is no separate `main` function. The names `Main` and `start`, a service profile or a host-selected method do not designate another process entry. In `.lm2`, the root contains the implied `L2:` record.
+ 
+-R0 accepts neither DATA nor user actual arguments. The stub starts the root as any other actor and sends it the first Message, which carries the parameters of the launch as an LMX graph. The root declares no result value, so its `return` has no argument. The file's exit value is the value of the last statement the root executed, where that statement is an expression whose value nobody took and the value has a route to `int`; otherwise it is 0. An assignment, a declaration, a condition and a transfer supply none; a call counts whoever is called. The [R0 description](#root-entry) gives the startup details.
++R0 accepts neither DATA nor user actual arguments. The stub starts the root as any other actor and sends it the first Message, which carries the parameters of the launch as an LMX graph. The root declares no result TYPE. Its value is the file's exit value: a `return: value` in the root's code gives it; where the root ends without one, it is the value of the last statement the root executed, where that statement is an expression whose value nobody took. An assignment, a declaration, the condition of an `if:` or of a loop, a bare `return` and another transfer supply none; a call counts whoever is called. Where there is no value, or it has no route to `int`, the exit value is 0. The [R0 description](#root-entry) gives the startup details.
+ 
+ The simplest script-profile program is:
+ 

@@ -77,7 +77,7 @@ def road_a(name):
     source.write_text(renamed_text(program, entry, name), encoding='utf-8', newline='\n')
     run = subprocess.run(
         [sys.executable, '-B', 'dev/k3-work/mac-haiku/block-l2/run_case_full.py', str(KERNEL), str(TOOL),
-         str(source), (cap(name) if entry else 'Probe') + '\\run', str(folder)],
+         str(source), ('-' if name in ROOT_CODE else (cap(name) if entry else 'Probe') + '\\run'), str(folder)],
         cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=1800)
     text = run.stdout
     tool = re.search(r'^tool: (\d+) (.*)$', text, re.M)
@@ -145,6 +145,8 @@ names = sys.argv[4].split(',') if len(sys.argv) > 4 else sorted(EXP)
 print('\t'.join(['program', 'expected', 'translator kind', 'translator value', 'interpreter kind',
                  'interpreter value', 'verdict translator', 'verdict interpreter']))
 SKIP_A = {n for n in os.environ.get('MT_SKIP_COMPILED', '').split(',') if n}
+# MT_ROOT_CODE: the names whose file is root code (no structure): the entry is '-' (prepare_case.sh takes the file as the program)
+ROOT_CODE = {n for n in os.environ.get('MT_ROOT_CODE', '').split(',') if n}
 for name in names:
     if name in SKIP_A:
         ak, av = 'not run', 'compiled road not run: out of range by the book, LMX_semantics.en.md:3574'

@@ -1,0 +1,8 @@
+# literal_mid_method: a literal statement in the middle of a method is evaluated and its value dropped: 70 + 7 = 77 (opus, 27 Dec)
+LiteralMidMethod:
+    return: int
+    run:
+        total :int 70
+        7
+        total += 7
+        return: total

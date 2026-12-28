@@ -1,0 +1,9 @@
+# case	test file	entry	expected exit	note
+# rows for opus (27 December 2026): the form of a literal as a statement; the programs are beside this table, the translator road runs now, the interpreter waits for the runner				
+literal_mid_method	literal_mid_method.lm2	LiteralMidMethod\run	77	a literal statement in the middle of a method is evaluated and dropped
+text_mid_method	text_mid_method.lm2	TextMidMethod\run	77	a text statement in the middle of a method is evaluated and dropped
+root_seven_last	root_seven_last.lm2	-	7	the literal 7 last in the root is the exit value
+root_text_last	root_text_last.lm2	-	0	a text last in the root has no int route and gives no exit value
+root_seven_then_call	root_seven_then_call.lm2	-	5	7 followed by a call that gives 5: the call value is the exit
+book_g0164_01a	book_g0164_01a.lm2	Probe\run	9	the author book program 01a (dev/k3-work/astra-web/books/g0164/01a.lm2)
+book_g1180_01b	book_g1180_01b.lm2	Probe\run	1	the author book program 01b (dev/k3-work/astra-web/books/g1180/01b.lm2); expected 1 from CHECKS-225-all.tsv

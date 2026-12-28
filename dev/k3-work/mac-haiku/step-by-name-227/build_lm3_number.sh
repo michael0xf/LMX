@@ -113,6 +113,8 @@ if [ -n "${LM3_SOURCES:-}" ]; then
     done
     mkdir -p "$T/lmx-dev/libraries/door/json" "$T/lmx-dev/libraries/crypto" "$T/tools" "$T/third_party/lmx_c99_compact" || exit 2
     cp -r "$SRC/lmx-dev/kernel-3" "$T/lmx-dev/" || exit 2
+    # the preparation program is built from the tree beside it: its sources are tools/lm3 (case, build.sh, lm3.lm2), which this branch did not copy (27 Dec, mac-haiku)
+    cp -r "$SRC/tools/lm3" "$T/tools/" || exit 2
     cp "$SRC/lmx-dev/libraries/door/json/values.lm2" "$T/lmx-dev/libraries/door/json/" || exit 2
     cp -r "$SRC/lmx-dev/libraries/crypto/." "$T/lmx-dev/libraries/crypto/" || exit 2
     mkdir -p "$T/lmx-dev/libraries/number" && cp -r "$SRC/lmx-dev/libraries/number/." "$T/lmx-dev/libraries/number/" || exit 2

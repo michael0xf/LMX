@@ -3672,3 +3672,24 @@ row copy_merge_frame has it); the text as written is a row of the refusal. One s
 Asked of mac-opus, to bring and not to change: what the kernel does today for a path from outside into a Structure written as
 `copy(@A)` (he says it finds the name among A's fields), and how many programs lean on it — the author's answer of 24 December
 was given on exactly `Copied\x`.
+
+## 88. A path from outside into a Structure written as a `copy`: the same rule as `merge` (28 Dec; mac-opus's facts; D, mine)
+
+mac-opus's runs on released 230: `Copied\y` gives the source's 8 on both roads; `Copied\y := 3` writes the source's record (row
+copy_path_store, 33; the translator — the interpreter's store not yet asked); `Original\x := 7` is seen by `Copied\x`
+(copy_path_shared, 7). The code says so on purpose: «`Copied\x` where the Structure is written `copy(@A)`: the field of the source
+(LMX_semantics 14.3.1)». mac-finder's count (COPY-FROM-OUTSIDE-20261228.tsv): three rows (copy_path_shared, copy_path_other,
+copy_path_store) and two of Astra's programs, s2499/02a and 02b, from which the rows were made; no library, nothing of the
+Commander or of the kernel; copy_merge_frame is not touched (it calls the Structure's own methods).
+
+Opened: 14.3.1 with its example, section 24 above, my note of the author's words. Nothing run. **Refused by words, as for merge.**
+- Section 24 put to the author exactly this: (A) the result in the graph, `Copied\x` a field, with look-ups through the written
+  cell; (B) in the frame only. He: «Разумеется это только кадр! Граф лежит как написан только без форматирования!!»
+- 14.3.1: «Запись `copy` сохраняется в исходном графе; окружающее пространство имён потребляет результат операции, когда этого
+  требует его роль. Просмотр или разбор исходного текста не выполняет операцию.» The book's own example takes the copy into the
+  frame: `copied :@ (copy(@SharedPair))`, then `copied\left\value := 21`; it never reads a path into the written Structure.
+- Today's behaviour came with Astra's two programs, not with a word of his or a ruling of mine; and it was already taken as a
+  precedent for merge.
+What moves: both roads refuse with the words of merge; the three rows as written are rows of the refusal, and 7, 8, 33 are shown
+through the frame (`c :@ (copy(@Original))`, `c\x`, `c\y`, `c\y := 3`); s2499/02a, 02b mended to the frame form. A sentence for
+14.3.1, both editions, the twin of 14.3.2's, to be published with the kernel that refuses. Told to the author.

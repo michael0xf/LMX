@@ -1,0 +1,59 @@
+# the kinds of the root cells as the Reader's graph shows them (the source), runner built from BASE with my overlay; Printer kinds: atom 0, literal 1, comment 3, frame 13, group 5
+== root_text_last
+cell 0 kind 3
+  named 1 structure 0
+  method 0 data 0
+cell 1 kind 13
+  named 1 structure 1
+  method 1 data 0
+  member 0 kind 13 named 1
+    method 0 data 0
+  member 1 kind 13 named 1
+    method 1 data 0
+cell 2 kind 13
+  named 1 structure 1
+  method 0 data 0
+  member 0 kind 0 named 1
+    method 0 data 0
+  member 1 kind 13 named 1
+    method 0 data 0
+cell 3 kind 1
+  named 0 structure 0
+  method 0 data 1
+== root_seven_last
+cell 0 kind 3
+  named 1 structure 0
+  method 0 data 0
+cell 1 kind 13
+  named 1 structure 1
+  method 1 data 0
+  member 0 kind 13 named 1
+    method 0 data 0
+  member 1 kind 13 named 1
+    method 1 data 0
+cell 2 kind 13
+  named 1 structure 1
+  method 0 data 0
+  member 0 kind 0 named 1
+    method 0 data 0
+  member 1 kind 13 named 1
+    method 0 data 0
+cell 3 kind 1
+  named 1 structure 0
+  method 0 data 1
+== book_g0164_01a
+cell 0 kind 13
+  named 1 structure 1
+  method 0 data 0
+  member 0 kind 13 named 1
+    method 0 data 0
+  member 1 kind 13 named 1
+    method 0 data 0
+cell 1 kind 13
+  named 1 structure 1
+  method 1 data 0
+  member 0 kind 13 named 1
+    method 0 data 0
+  member 1 kind 13 named 1
+    method 1 data 0
+a return: with a value where the group describes no result is not interpreted yet

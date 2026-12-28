@@ -1,0 +1,54 @@
+# probe_kinds (mac-haiku, 28 December 2026; opus's order: the kind of each cell of the root, its TYPE, and what is_method and is_data say, for the program with a text last,
+# for the program with the number 7 last, and for the book 01a). Read by the runner: it prints the lines and changes no kernel file. A printf takes plain
+# variables only: a cast inside its arguments breaks the runner's count of them.
+ProbeKinds:
+    of:
+        path :@char
+        return: int
+        probe:
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(path @count)
+            if: text = 0
+                c.puts("cannot read the file")
+                return: 1
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text count @refused)
+            if: graph = 0
+                c.puts("the file does not build")
+                return: 1
+            cells :@@ (cast: (@@) graph\storage)
+            at :size_t 0U
+            while: at < length(graph)
+                index :int (cast: (int) at)
+                kind :int Printer\arena_place\field(arena cells + at)
+                item :@KernelLmx (cast: (@KernelLmx) cells[at])
+                named :int (cast: (int) (Names\arena_slot\lookup(arena cells + at) != 0))
+                structure :int (cast: (int) (Records\value\type_of((cast: (@byte) item)) = Types\arena_to_ref_lmx\structure(arena)))
+                meth :int (cast: (int) UnitDeclarations\arena_slot_to_int\is_method(arena cells + at))
+                dat :int (cast: (int) UnitDeclarations\arena_slot_to_int\is_data(arena cells + at))
+                c.printf("cell %d kind %d\n", index, kind)
+                c.printf("  named %d structure %d\n", named, structure)
+                c.printf("  method %d data %d\n", meth, dat)
+                if: kind = Printer\field\frame || kind = Printer\field\group
+                    inner :@@ (cast: (@@) item\storage)
+                    slot :size_t 0U
+                    while: slot < length(item)
+                        slot_index :int (cast: (int) slot)
+                        slot_kind :int Printer\arena_place\field(arena inner + slot)
+                        slot_named :int (cast: (int) (Names\arena_slot\lookup(arena inner + slot) != 0))
+                        slot_meth :int (cast: (int) UnitDeclarations\arena_slot_to_int\is_method(arena inner + slot))
+                        slot_dat :int (cast: (int) UnitDeclarations\arena_slot_to_int\is_data(arena inner + slot))
+                        c.printf("  member %d kind %d named %d\n", slot_index, slot_kind, slot_named)
+                        c.printf("    method %d data %d\n", slot_meth, slot_dat)
+                        slot := slot + 1U
+                at := at + 1U
+            return: 0
+    run:
+        c.puts("== root_text_last")
+        r1 :int ProbeKinds\of\probe("/Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/literal-statement/programs/root_text_last.lm2")
+        c.puts("== root_seven_last")
+        r2 :int ProbeKinds\of\probe("/Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/literal-statement/programs/root_seven_last.lm2")
+        c.puts("== book_g0164_01a")
+        r3 :int ProbeKinds\of\probe("/Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/literal-statement/programs/book_g0164_01a.lm2")
+        return: r1 + r2 + r3

@@ -1,0 +1,13 @@
+# probe_printf (mac-haiku, 28 December 2026): the printf with a cast argument and a size_t, and with a plain int argument, to see which form the runner takes.
+ProbePrintf:
+    one:
+        return: int
+        check:
+            value :int 7
+            at :size_t 3U
+            c.printf("cast %d\n", (int) at)
+            c.printf("cast and plain %d %d\n", (int) at, value)
+            return: 0
+    run:
+        r :int ProbePrintf\one\check()
+        return: r

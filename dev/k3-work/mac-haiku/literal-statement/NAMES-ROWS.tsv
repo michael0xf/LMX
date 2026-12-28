@@ -1,0 +1,2 @@
+names_plain	../programs/names_plain.lm2	Probe\run	4	a field x with the value 4, Names\x without a space (opus, 28 December)
+names_space	../programs/names_space.lm2	Probe\run	9	a field whose name has a space, value 9: data, not a method

@@ -1,6 +1,7 @@
 # apply_inner.py KERNELFOLDER (over 230 with dev/k3-work/fifth/mix-decl, or 231): a Mix mark inside a declaration of one value stands before the declaration (fable_pc,
 # 28 December: a ready declaration is one record of name, TYPE and value, and marks stand between cells; LMX_grammar 2.8.1, a leading mark takes the place before the
-# element). `x :int {red} 7` and `x :int 7 {m} + 1` are read so; a declaration of several values or of a computed one keeps its marks among its own cells
+# element). `x :int {red} 7`, `x :int 7 {m} + 1` and `y :int x {m} + 2` are read so; a declaration of several values, or with a call as its value, keeps its marks among
+# its own cells. With it: a mark on its own line in the code of a method is written with no comma (230 wrote `{n},`, which did not read back, and the program did not start)
 import io, sys
 p = sys.argv[1] + "/reader.lm2"
 raw = io.open(p, encoding="utf-8", newline="").read()

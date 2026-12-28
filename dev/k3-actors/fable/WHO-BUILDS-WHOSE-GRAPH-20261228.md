@@ -149,3 +149,21 @@ live record can hold half of all the arena ever asked for — for ANY actor, not
 «стабильный адрес не даёт недостижимому объекту неограниченной жизни» wants a bound on what a live record can hold: chunks
 of one modest size (a large request takes a chunk of its own) bound it by that size with no new mechanism; room reused
 inside a chunk is a larger step and only if a measure asks for it.
+
+**How the chunks grow** (mac-sonnet, arena.lm2 of be5e0b91d): the first chunk has the arena's `chunk_size` (4096 for a
+program's root, stub.lm2 :374; a child takes its parent's); each next ordinary chunk is twice the last (:122-133), up to
+16 MiB (:69-70); a request that does not fit the arena's own size takes a chunk of exactly its size and does not take part
+in the growth (:102, :156). So one live record can hold 16 MiB, and half of all that was asked while the whole is under
+32 MiB. His probe with chunks of one size, 64 KiB, is in the queue: one live record, sixteen, one a chunk.
+
+**Chunks of one size, measured (mac-sonnet, COLLECTOR-20261228.md, 6487aaead; the cap turned in a copy, the kernel
+untouched).** One live record after a turn: doubling holds 0.53, 8.4 and 16.8 MB of 1, 16.8 and 100.7 MB; chunks of
+64 KiB hold 0.13 MB. Sixteen live records spread evenly: doubling holds 1.02, 16.5 and 94 MB — nearly all; chunks of
+64 KiB hold 0.98, 1.1 and 1.1 MB. One live record in every chunk: all, either way. The collection of 1 465 chunks costs
+0.5 ms.
+**RULED (D), 28 December:** an arena's chunks have ONE size and do not grow by doubling; a request larger than the size
+takes a chunk of exactly its own (as today). The size is the arena's own `chunk_size`, which exists already — by the
+author's word of the same evening on the wait's period, «это настройка каждого актора, как и всё остальное» — with a
+default of 64 KiB. What a live record can hold is then bounded by that size, and the chunks' unused room (31 MB at the
+start today, speed) by one chunk an arena. Judges: mac-sonnet's three rows on the kernel itself; the start's time and the
+whole table's beside the last; speed's «unused room».

@@ -47,6 +47,12 @@ literals 62 831; 9 470 distinct spellings.
 - The work is in the kernel's habits: whatever is kept «by the address of a cell» for a word is kept by the slot; the
   line of a refusal; `sys.indexof` with one word twice under one owner. Lists and rows asked before the code.
 - 311 448 records and as many entries go: the lower bound, 27.8 MB. Into the Emit of the new builder from its first day.
+- **What breaks, read by sonnet** (dev/k3-work/sonnet/ADDRESS-OF-A-WORD-20261228.md, fd608dd55): two places only.
+  `sys.indexof(field parent)` (records.lm2 :463, interpreter :5613) counts every cell that holds the address, so a word
+  twice under one owner gives «does not stand once» — the right answer by :2417, its words to name the form with the
+  occurrence number; a count of who calls it so. `ask` (exchange.lm2 :301, :427) renames the record of the last actual:
+  it must be the letter's own record — no other name is bound to a word's record. The rest goes by the slot, by the
+  Structure or by the line; refusals take no line from the graph.
 - The free number literals are the same rule (key: TYPE and spelling), a step later, after a row showing that nothing
   writes into a free literal's record by a path of its name.
 - The heads of Structures keep their names: each is the name of its own record.
@@ -126,7 +132,10 @@ allocations, of which 60 stay in the graph; five name rows where one is asked.
 | 16 | Fillers: `Graph\arena_parent_count\create` (graph.lm2 :23) gives every field of a new Structure its own `absent` record of 8 bytes, overwritten at once | 990 408 records, 7.9 MB | none | **Go.** A field holds 0 until it is set; no shared «empty» record either (two names would meet on one address; records.lm2 :676, contract :210). A place WRITTEN without a value keeps its own record of a TypeRef alone (:133), made where it is left. sonnet, four points agreed |
 | 17 | The reader's second graph: the reader makes Structures of its own (reader.lm2 :298, :361, :392, :625), the builder makes the graph, the first stays in the arena; two literals of 12 bytes for one number (numbers.lm2 :66, types.lm2 :1307, literal.lm2 :664) | part of the Structures' 24.6 MB: not split yet | none | **Goes** with line 14: the same form |
 | 18 | **A group of a TYPE is not dense.** `int: a := 1, b := 2` lies as a Structure `int` of two Structures `:=`: 224 bytes kept where the book's form is 80 | count awaited (sonnet: groups by case, and who reads them) | semantics 3.5, :300 — «сохраняется именованным полем `int` с плотным `[2]int`. Значения расположены подряд, имена элементов получаются из той же таблицы»; grammar :134; the author, 23 December: «лежит в памяти как массив int фиксированной длины, его элементы именованы в address->name» | **A fault of form,** ruled already on 26 December (WALK-NOTES section 69). After the names, the drafts and the fillers, since it changes what translator, interpreter, writer and `sys.translate` read. Not ruled yet: a member whose value is a computation, and a group in CODE — the book beside it: «У `x :int f()` сохраняется целое вычисление» |
-| 19 | Whatever else the accounts show | — | — | Comes onto this page with its line |
+| 19 | `aimed_methods` and `aimed_addresses`: chains of bare nodes in the arena, 2 or 3 words each (record, next, kind), no TypeRef, searched by walking (builder.lm2 :700) | count awaited (sonnet) | none | **Become tables of dense rows** on the common module: a part of the finished graph (native_rows.lm2 :293 and unit.lm2 :2673 read them), created by the Emit |
+| 20 | Reads that allocate: a Structure of one cell at every read of a declaration (builder.lm2 :3172-3177), a canonised word (:2399), a copy of a declaration for the writers (:2414-2421) | count awaited (sonnet) | none; a read does not create (:2391) | **Go:** the parts go back by the call's outputs |
+| 21 | The builder's own lists in the owner's arena: `waiting_cells`, `waiting_lost`, `packages_found` (builder.lm2 :160-175, :1187-1205) | — | none | **Move to the builder** (BUILDER-AS-ACTOR-20261228.md) |
+| 22 | Whatever else the accounts show | — | — | Comes onto this page with its line |
 
 ## The drafts: what the copy measured, and the road (28 December, evening)
 

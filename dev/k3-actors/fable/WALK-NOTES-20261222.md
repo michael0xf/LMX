@@ -3542,3 +3542,20 @@ value 2 lies inside it. B, `second` from column 0 after the blank line: `Doc` an
 blank line: one field `Doc` of length 2. The indent is not dropped: A is not B. So the released reader builds exactly the reading
 the author chose, and the refusal of A comes from the block with no name run as CODE. The row of g0596/01a (refused by words, both
 roads) and its control C can be laid.
+
+## 82. A field that holds the address of a method with an automatic TYPE: the node (28 Dec; coder through Opus)
+
+coder's fact (kernel 229 + path; his run): `operation :@ @(Plain\addPercent)` of an ordinary method holds the address of its C
+function (`held_record` 0, `held_value` 0, `NativeRows\arena_address_to_ref_lmx\coded` finds the method). For a method with an
+automatic TYPE (`T :lmx`, `T: left right`; the book program dev/k3-work/astra-web/books/s0618/01b.lm2, `sys.operators`,
+`operation :@ @(Percent\addPercent)`) there is no one C function, and the kernel refuses the field's declaration with «a
+declaration spells a type word that is no system TYPE…» in any group of the root.
+
+D, mine; read my page and the program; nothing run. Not a new rule — CALL-THROUGH-A-FIELD-20261225.md, «What the place holds in a
+compiled program»: the completed value of a record that aims at a method is its machine entry where it has one; «a method without
+machine code keeps its node». A method with an automatic TYPE has no ONE entry, so the field holds its node. The declaration
+takes an address only (semantics :2981, :1964), so the refusal is a fault; 01b passes with the field written.
+A call through such a field (section 79, find 2) is a slice of its own: written by the method named in the field's declaration
+with `T` filled from the actuals; at run a word inside the rows' entries is called through, the written method's node goes to the
+variant chosen at translation, any other node is refused by words on the compiled road; the interpreter calls what the place
+holds. Owed with it: the cost of the comparison, rows (two actual TYPEs; another method stored; a node with no variant).

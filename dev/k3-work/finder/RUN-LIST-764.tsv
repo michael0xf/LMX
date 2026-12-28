@@ -1,0 +1,765 @@
+rank	road	prog	role	verdict	exp
+R764	DIRECT	b0039/01a.lm2	book	expected_221	73
+R764	DIRECT	b0039/01b.lm2	book	expected_221	77
+R764	DIRECT	b0057/01a.lm2	book	expected_221	48
+R764	DIRECT	b0057/01b.lm2	book	expected_221	48
+R764	DIRECT	b0073/01a.lm2	book	expected_221	77
+R764	DIRECT	b0073/01b.lm2	book	expected_221	57
+R764	DIRECT	b0171/01a.lm2	book	expected_221	20
+R764	DIRECT	b0171/01b.lm2	book	expected_221	101
+R764	DIRECT	b0186/01a.lm2	book	expected_221	0
+R764	DIRECT	b0186/01b.lm2	book	expected_221	11
+R764	DIRECT	b0212/01a.lm2	book	expected_221	15
+R764	DIRECT	b0212/01b.lm2	book	expected_221	0
+R764	DIRECT	g0011/01a.lm2	book	expected_221	5
+R764	DIRECT	g0011/01b.lm2	book	expected_221	отказ результат 5 не отвечает требованию @int
+R764	DIRECT	g0011/02a.lm2	book	expected_221	0
+R764	DIRECT	g0011/02b.lm2	book	expected_221	3
+R764	DIRECT	g0144/01a.lm2	book	expected_221	8
+R764	DIRECT	g0144/01b.lm2	book	expected_221	5
+R764	DIRECT	g0144/02a.lm2	book	expected_221	11
+R764	DIRECT	g0144/02b.lm2	book	expected_221	17
+R764	DIRECT	g0144/03a.lm2	book	expected_221	6
+R764	DIRECT	g0144/03b.lm2	book	expected_221	отказ у внутреннего + в S1 нет правого операнда
+R764	DIRECT	g0144/04a.lm2	book	expected_221	3
+R764	DIRECT	g0144/04b.lm2	book	expected_221	7
+R764	DIRECT	g0164/01a.lm2	book	expected_221	9
+R764	DIRECT	g0164/01b.lm2	book	expected_221	4
+R764	DIRECT	g0193/01a.lm2	book	expected_221	4
+R764	DIRECT	g0193/01b.lm2	book	expected_221	5
+R764	DIRECT	g0193/02a.lm2	book	expected_221	3
+R764	DIRECT	g0193/02b.lm2	book	expected_221	отказ для двоичной операции нужны разделители с обеих сторон
+R764	DIRECT	g0193/03a.lm2	book	expected_221	3
+R764	DIRECT	g0193/03b.lm2	book	expected_221	4
+R764	DIRECT	g0217/01a.lm2	book	expected_221	2
+R764	DIRECT	g0217/01b.lm2	book	expected_221	отказ после закрывающей кавычки требуется граница поля
+R764	DIRECT	g0247/01a.lm2	book	expected_221	0
+R764	DIRECT	g0247/01b.lm2	book	expected_221	1
+R764	DIRECT	g0286/01a.lm2	book	expected_221	1
+R764	DIRECT	g0286/01b.lm2	book	expected_221	отказ нет закрывающей границы блочного текста в нулевой колонке
+R764	DIRECT	g0330/01a.lm2	book	expected_221	137
+R764	DIRECT	g0330/01b.lm2	book	expected_221	137
+R764	DIRECT	g0350/01a.lm2	book	expected_221	1
+R764	DIRECT	g0350/01b.lm2	book	expected_221	2
+R764	DIRECT	g0350/02a.lm2	book	expected_221	2
+R764	DIRECT	g0350/02b.lm2	book	expected_221	1
+R764	DIRECT	g0376/01a.lm2	book	expected_221	2
+R764	DIRECT	g0376/01b.lm2	book	expected_221	1
+R764	DIRECT	g0376/02a.lm2	book	expected_221	14
+R764	DIRECT	g0376/02b.lm2	book	expected_221	отказ две группы вместо трёх числовых аргументов
+R764	DIRECT	g0427/01a.lm2	book	expected_221	6
+R764	DIRECT	g0427/01b.lm2	book	expected_221	отказ отступ не возвращается ни к одному из установленных уровней
+R764	DIRECT	g0482/01a.lm2	book	expected_221	1
+R764	DIRECT	g0482/01b.lm2	book	expected_221	отказ продолжение внутри скобок должно быть глубже открывающей строки
+R764	DIRECT	g0482/02a.lm2	book	expected_221	1
+R764	DIRECT	g0482/02b.lm2	book	expected_221	отказ к уровню открытия может вернуться только строка с закрывающей скобкой в начале
+R764	DIRECT	g0482/03a.lm2	book	expected_221	4
+R764	DIRECT	g0482/03b.lm2	book	expected_221	3
+R764	DIRECT	g0482/04a.lm2	book	expected_221	9
+R764	DIRECT	g0482/04b.lm2	book	expected_221	отказ отдельная скобка не задаёт индекс arr
+R764	DIRECT	g0508/01a.lm2	book	expected_221	5
+R764	DIRECT	g0508/01b.lm2	book	expected_221	1
+R764	DIRECT	g0525/01a.lm2	book	expected_221	1
+R764	DIRECT	g0525/01b.lm2	book	expected_221	отказ маркер уровня не может пропускать уровень
+R764	DIRECT	g0560/02a.lm2	book	expected_221	2
+R764	DIRECT	g0560/02b.lm2	book	expected_221	отказ требуется соответствующая закрывающая скобка )
+R764	DIRECT	g0577/01a.lm2	book	expected_221	8
+R764	DIRECT	g0577/01b.lm2	book	expected_221	2
+R764	DIRECT	g0577/02a.lm2	book	expected_221	16
+R764	DIRECT	g0577/02b.lm2	book	expected_221	25
+R764	DIRECT	g0577/03a.lm2	book	expected_221	1
+R764	DIRECT	g0577/03b.lm2	book	expected_221	3
+R764	DIRECT	g0577/04a.lm2	book	expected_221	6
+R764	DIRECT	g0577/04b.lm2	book	expected_221	отказ при завершении тела значение не возвращено
+R764	DIRECT	g0577/05a.lm2	book	expected_221	3
+R764	DIRECT	g0577/05b.lm2	book	expected_221	отказ у вызова нет описания результата в DATA
+R764	DIRECT	g0596/01a.lm2	book	expected_221	1
+R764	DIRECT	g0596/01b.lm2	book	expected_221	3
+R764	DIRECT	g0621/01a.lm2	book	expected_221	6
+R764	DIRECT	g0621/01b.lm2	book	expected_221	отказ в отключённой структуре требуется парная скобка )
+R764	DIRECT	g0621/02a.lm2	book	expected_221	8
+R764	DIRECT	g0621/02b.lm2	book	expected_221	отказ нет чистой закрывающей границы блочного комментария
+R764	DIRECT	g0653/01a.lm2	book	expected_221	7
+R764	DIRECT	g0653/01b.lm2	book	expected_221	отказ в Doc нет поля count
+R764	DIRECT	g0653/02a.lm2	book	expected_221	3
+R764	DIRECT	g0653/02b.lm2	book	expected_221	1
+R764	DIRECT	g0653/03a.lm2	book	expected_221	2
+R764	DIRECT	g0653/03b.lm2	book	expected_221	отказ фигурная скобка } без пары
+R764	DIRECT	g0690/01a.lm2	book	expected_221	2
+R764	DIRECT	g0690/01b.lm2	book	expected_221	отказ скобка ) без пары внутри Mix
+R764	DIRECT	g0710/01a.lm2	book	expected_221	14
+R764	DIRECT	g0710/01b.lm2	book	expected_221	отказ число значений и мест группового присваивания различно
+R764	DIRECT	g0710/02a.lm2	book	expected_221	5
+R764	DIRECT	g0710/02b.lm2	book	expected_221	отказ у сложения отсутствует числовой правый операнд
+R764	DIRECT	g0728/01a.lm2	book	expected_221	21
+R764	DIRECT	g0728/01b.lm2	book	expected_221	12
+R764	DIRECT	g0728/02a.lm2	book	expected_221	9
+R764	DIRECT	g0728/02b.lm2	book	expected_221	отказ адрес места ptr имеет тип @@int вместо @int
+R764	DIRECT	g0728/03a.lm2	book	expected_221	11
+R764	DIRECT	g0728/03b.lm2	book	expected_221	10
+R764	DIRECT	g0766/01a.lm2	book	expected_221	26
+R764	DIRECT	g0766/01b.lm2	book	expected_221	20
+R764	DIRECT	g0771/01a.lm2	book	expected_221	5
+R764	DIRECT	g0771/01b.lm2	book	expected_221	4
+R764	DIRECT	g0810/01a.lm2	book	expected_221	85
+R764	DIRECT	g0810/01b.lm2	book	expected_221	105
+R764	DIRECT	g0834/01a.lm2	book	expected_221	1
+R764	DIRECT	g0834/01b.lm2	book	expected_221	6
+R764	DIRECT	g0834/02a.lm2	book	expected_221	9
+R764	DIRECT	g0834/02b.lm2	book	expected_221	отказ результат сложения не является адресуемым местом
+R764	DIRECT	g0889/01a.lm2	book	expected_221	3
+R764	DIRECT	g0889/01b.lm2	book	expected_221	0
+R764	DIRECT	g0904/01a.lm2	book	expected_221	9
+R764	DIRECT	g0904/01b.lm2	book	expected_221	9
+R764	DIRECT	g0941/01a.lm2	book	expected_221	2
+R764	DIRECT	g0941/01b.lm2	book	expected_221	отказ глубина указателя не может быть неуказанной
+R764	DIRECT	g0991/01a.lm2	book	expected_221	4
+R764	DIRECT	g0991/01b.lm2	book	expected_221	2
+R764	DIRECT	g1004/01a.lm2	book	expected_221	8
+R764	DIRECT	g1004/01b.lm2	book	expected_221	4
+R764	DIRECT	g1081/01a.lm2	book	expected_221	7
+R764	DIRECT	g1081/01b.lm2	book	expected_221	9
+R764	DIRECT	g1081/02a.lm2	book	expected_221	11
+R764	DIRECT	g1081/02b.lm2	book	expected_221	13
+R764	DIRECT	g1081/03a.lm2	book	expected_221	1
+R764	DIRECT	g1081/03b.lm2	book	expected_221	отказ сразу после закрывающей кавычки нужна граница поля
+R764	DIRECT	g1138/01a.lm2	book	expected_221	8
+R764	DIRECT	g1138/01b.lm2	book	expected_221	отказ для продолжения пути нужен указатель
+R764	DIRECT	g1142/01a.lm2	book	expected_221	7
+R764	DIRECT	g1142/01b.lm2	book	expected_221	8
+R764	DIRECT	g1142/02a.lm2	book	expected_221	5
+R764	DIRECT	g1142/02b.lm2	book	expected_221	отказ неоднозначному имени x нужен номер вхождения
+R764	DIRECT	g1180/01a.lm2	book	expected_221	2
+R764	DIRECT	g1180/01b.lm2	book	expected_221	1
+R764	DIRECT	g1180/02a.lm2	book	expected_221	1
+R764	DIRECT	g1180/02b.lm2	book	expected_221	отказ не закрыта круглая скобка
+R764	DIRECT	g1189/01a.lm2	book	expected_221	5
+R764	DIRECT	g1189/01b.lm2	book	expected_221	отказ знаки : и = не образуют двустороннее присваивание
+R764	DIRECT	g1189/02a.lm2	book	expected_221	2
+R764	DIRECT	g1189/02b.lm2	book	expected_221	5
+R764	DIRECT	g1189/03a.lm2	book	expected_221	6
+R764	DIRECT	g1189/03b.lm2	book	expected_221	10
+R764	DIRECT	g1225/01a.lm2	book	expected_221	1
+R764	DIRECT	g1225/01b.lm2	book	expected_221	отказ отсутствует граница исходной длины 4
+R764	DIRECT	g1225/02a.lm2	book	expected_221	1
+R764	DIRECT	g1225/02b.lm2	book	expected_221	0
+R764	DIRECT	g1256/01a.lm2	book	expected_221	1
+R764	DIRECT	g1256/01b.lm2	book	expected_221	отказ == не является оператором LMX
+R764	DIRECT	g1256/02a.lm2	book	expected_221	9
+R764	DIRECT	g1256/02b.lm2	book	expected_221	отказ ::: не является оператором LMX
+R764	DIRECT	m6394/01a.lm2	book	expected_221	51
+R764	DIRECT	m6394/01b.lm2	book	expected_221	64
+R764	DIRECT	m6440/01a.lm2	book	expected_221	35
+R764	DIRECT	m6440/01b.lm2	book	expected_221	44
+R764	DIRECT	o-basic0131/01a.lm2	book	expected_221	0
+R764	DIRECT	o-basic0131/01b.lm2	book	expected_221	2
+R764	DIRECT	o-basic0131/02a.lm2	book	expected_221	13
+R764	DIRECT	o-basic0131/02b.lm2	book	expected_221	123
+R764	DIRECT	o-basic0131/03a.lm2	book	expected_221	22
+R764	DIRECT	o-basic0131/03b.lm2	book	expected_221	26
+R764	DIRECT	o-basic0131/04a.lm2	book	expected_221	7
+R764	DIRECT	o-basic0131/04b.lm2	book	expected_221	2
+R764	DIRECT	o-basic0345/01a.lm2	book	expected_221	3
+R764	DIRECT	o-basic0345/01b.lm2	book	expected_221	8
+R764	DIRECT	o-call0100/01a.lm2	book	expected_221	37
+R764	DIRECT	o-call0100/01b.lm2	book	expected_221	39
+R764	DIRECT	o-call0100/02a.lm2	book	expected_221	38
+R764	DIRECT	o-call0100/02b.lm2	book	expected_221	53
+R764	DIRECT	o-call0127/01a.lm2	book	expected_221	0
+R764	DIRECT	o-call0127/01b.lm2	book	expected_221	14
+R764	DIRECT	o-call0127/02a.lm2	book	expected_221	1
+R764	DIRECT	o-call0127/02b.lm2	book	expected_221	0
+R764	DIRECT	o-sys0009/01a.lm2	book	expected_221	6
+R764	DIRECT	o-sys0009/01b.lm2	book	expected_221	9
+R764	DIRECT	o-sys0050/01a.lm2	book	expected_221	192
+R764	DIRECT	o-sys0050/01b.lm2	book	expected_221	242
+R764	DIRECT	o-sys0091/01a.lm2	book	expected_221	0
+R764	DIRECT	o-sys0091/01b.lm2	book	expected_221	42
+R764	DIRECT	o-types0010/01a.lm2	book	expected_221	66
+R764	DIRECT	o-types0010/01b.lm2	book	expected_221	66
+R764	DIRECT	o-types0010/02a.lm2	book	expected_221	2
+R764	DIRECT	o-types0010/02b.lm2	book	expected_221	5
+R764	DIRECT	o-types0069/01a.lm2	book	expected_221	0
+R764	DIRECT	o-types0069/01b.lm2	book	expected_221	1
+R764	DIRECT	o-types0229/01a.lm2	book	expected_221	99
+R764	DIRECT	o-types0229/01b.lm2	book	expected_221	99
+R764	DIRECT	o-types0235/01a.lm2	book	expected_221	77
+R764	DIRECT	o-types0235/01b.lm2	book	expected_221	10
+R764	DIRECT	q5366/01a.lm2	book	expected_221	9
+R764	DIRECT	q5366/01b.lm2	book	expected_221	1
+R764	DIRECT	q5395/01a.lm2	book	expected_221	50
+R764	DIRECT	q5395/01b.lm2	book	expected_221	50
+R764	DIRECT	s0056/01a.lm2	book	expected_221	35
+R764	DIRECT	s0056/01b.lm2	book	expected_221	38
+R764	DIRECT	s0056/01c.lm2	book	expected_221	1
+R764	DIRECT	s0056/01d.lm2	book	expected_221	отказ 08 нельзя записать как готовое целое
+R764	DIRECT	s0056/02a.lm2	book	expected_221	16
+R764	DIRECT	s0056/02b.lm2	book	expected_221	4
+R764	DIRECT	s0056/03a.lm2	book	expected_221	3
+R764	DIRECT	s0056/03b.lm2	book	expected_221	отказ 08 нельзя записать как готовое целое
+R764	DIRECT	s0115/01a.lm2	book	expected_221	2
+R764	DIRECT	s0115/01b.lm2	book	expected_221	отказ у length один аргумент, переданы два
+R764	DIRECT	s0115/02a.lm2	book	expected_221	2
+R764	DIRECT	s0115/02b.lm2	book	expected_221	8
+R764	DIRECT	s0115/03a.lm2	book	expected_221	2
+R764	DIRECT	s0115/03b.lm2	book	expected_221	отказ обязательный аргумент n пропущен
+R764	DIRECT	s0115/04a.lm2	book	expected_221	6
+R764	DIRECT	s0115/04b.lm2	book	expected_221	отказ адрес не отвечает требованию int
+R764	DIRECT	s0115/05a.lm2	book	expected_221	8
+R764	DIRECT	s0115/05b.lm2	book	expected_221	отказ отсутствующему значению поля графа не отведено места для записи
+R764	DIRECT	s0169/01a.lm2	book	expected_221	0
+R764	DIRECT	s0169/01b.lm2	book	expected_221	1
+R764	DIRECT	s0169/02a.lm2	book	expected_221	1
+R764	DIRECT	s0169/02b.lm2	book	expected_221	отказ чтение локального места без значения
+R764	DIRECT	s0211/01a.lm2	book	expected_221	3
+R764	DIRECT	s0211/01b.lm2	book	expected_221	1
+R764	DIRECT	s0221/01a.lm2	book	expected_221	1
+R764	DIRECT	s0221/01b.lm2	book	expected_221	отказ преобразование 1.5 в i32 требует явного правила числового профиля
+R764	DIRECT	s0237/02a.lm2	book	expected_221	12
+R764	DIRECT	s0237/02b.lm2	book	expected_221	13
+R764	DIRECT	s0254/01a.lm2	book	expected_221	1
+R764	DIRECT	s0254/01b.lm2	book	expected_221	0
+R764	DIRECT	s0273/01a.lm2	book	expected_221	3
+R764	DIRECT	s0273/01b.lm2	book	expected_221	8
+R764	DIRECT	s0273/02a.lm2	book	expected_221	11
+R764	DIRECT	s0273/02b.lm2	book	expected_221	19
+R764	DIRECT	s0296/01a.lm2	book	expected_221	10
+R764	DIRECT	s0296/01b.lm2	book	expected_221	отказ поле x не является прямым полем S
+R764	DIRECT	s0377/01a.lm2	book	expected_221	17
+R764	DIRECT	s0377/01b.lm2	book	expected_221	2
+R764	DIRECT	s0377/02a.lm2	book	expected_221	9
+R764	DIRECT	s0377/02b.lm2	book	expected_221	отказ неоднозначному импортированному имени read нужен номер вхождения
+R764	DIRECT	s0387/01a.lm2	book	expected_221	4
+R764	DIRECT	s0387/01b.lm2	book	expected_221	0
+R764	DIRECT	s0405/01a.lm2	book	expected_221	7
+R764	DIRECT	s0405/01b.lm2	book	expected_221	12
+R764	DIRECT	s0405/02a.lm2	book	expected_221	6
+R764	DIRECT	s0405/02b.lm2	book	expected_221	отказ чтение b без начального значения
+R764	DIRECT	s0437/01a.lm2	book	expected_221	7
+R764	DIRECT	s0437/01b.lm2	book	expected_221	отказ context требует явно указанного типа x
+R764	DIRECT	s0476/01a.lm2	book	expected_221	5
+R764	DIRECT	s0476/01b.lm2	book	expected_221	отказ для вызова i нужна вызываемая цель
+R764	DIRECT	s0476/02a.lm2	book	expected_221	9
+R764	DIRECT	s0476/02b.lm2	book	expected_221	отказ у Holder нет прямого поля x
+R764	DIRECT	s0476/03a.lm2	book	expected_221	4
+R764	DIRECT	s0476/03b.lm2	book	expected_221	отказ одноимённым методам read требуется номер вхождения
+R764	DIRECT	s0504/01a.lm2	book	expected_221	8
+R764	DIRECT	s0504/01b.lm2	book	expected_221	отказ x не является вызываемой целью
+R764	DIRECT	s0536/01a.lm2	book	expected_221	15
+R764	DIRECT	s0536/01b.lm2	book	expected_221	отказ у группы три значения при двух местах
+R764	DIRECT	s0536/02a.lm2	book	expected_221	1
+R764	DIRECT	s0536/02b.lm2	book	expected_221	отказ отсутствует обязательный аргумент data
+R764	DIRECT	s0536/03a.lm2	book	expected_221	8
+R764	DIRECT	s0536/03b.lm2	book	expected_221	18
+R764	DIRECT	s0569/01a.lm2	book	expected_221	64
+R764	DIRECT	s0569/01b.lm2	book	expected_221	8
+R764	DIRECT	s0569/02a.lm2	book	expected_221	18
+R764	DIRECT	s0569/02b.lm2	book	expected_221	36
+R764	DIRECT	s0586/01a.lm2	book	expected_221	24
+R764	DIRECT	s0586/01b.lm2	book	expected_221	25
+R764	DIRECT	s0599/01a.lm2	book	expected_221	6
+R764	DIRECT	s0599/01b.lm2	book	expected_221	9
+R764	DIRECT	s0599/02a.lm2	book	expected_221	15
+R764	DIRECT	s0599/02b.lm2	book	expected_221	5
+R764	DIRECT	s0618/01a.lm2	book	expected_221	84
+R764	DIRECT	s0618/01b.lm2	book	expected_221	84
+R764	DIRECT	s0618/02a.lm2	book	expected_221	6
+R764	DIRECT	s0618/02b.lm2	book	expected_221	отказ нет источника значения для входа T
+R764	DIRECT	s0618/03a.lm2	book	expected_221	0
+R764	DIRECT	s0618/03b.lm2	book	expected_221	1
+R764	DIRECT	s0618/04a.lm2	book	expected_221	7
+R764	DIRECT	s0618/04b.lm2	book	expected_221	отказ required для пропущенного левого операнда
+R764	DIRECT	s0618/05a.lm2	book	expected_221	4
+R764	DIRECT	s0618/05b.lm2	book	expected_221	16
+R764	DIRECT	s0618/06a.lm2	book	expected_221	11
+R764	DIRECT	s0618/06b.lm2	book	expected_221	10
+R764	DIRECT	s0618/07a.lm2	book	expected_221	10
+R764	DIRECT	s0618/07b.lm2	book	expected_221	11
+R764	DIRECT	s0652/01a.lm2	book	expected_221	3
+R764	DIRECT	s0652/01b.lm2	book	expected_221	0
+R764	DIRECT	s0652/02a.lm2	book	expected_221	50
+R764	DIRECT	s0652/02b.lm2	book	expected_221	23
+R764	DIRECT	s0652/03a.lm2	book	expected_221	12
+R764	DIRECT	s0652/03b.lm2	book	expected_221	14
+R764	DIRECT	s0652/04a.lm2	book	expected_221	отказ у внутреннего + нет правого операнда
+R764	DIRECT	s0652/04b.lm2	book	expected_221	15
+R764	DIRECT	s0682/01a.lm2	book	expected_221	20
+R764	DIRECT	s0682/01b.lm2	book	expected_221	14
+R764	DIRECT	s0682/02a.lm2	book	expected_221	30
+R764	DIRECT	s0682/02b.lm2	book	expected_221	42
+R764	DIRECT	s0697/01a.lm2	book	expected_221	14
+R764	DIRECT	s0697/01b.lm2	book	expected_221	17
+R764	DIRECT	s0710/01a.lm2	book	expected_221	19
+R764	DIRECT	s0710/01b.lm2	book	expected_221	отказ двусторонняя операция [*] не принимает скаляры
+R764	DIRECT	s0710/02a.lm2	book	expected_221	32
+R764	DIRECT	s0710/02b.lm2	book	expected_221	отказ размеры осей обхода не совпадают
+R764	DIRECT	s0726/01a.lm2	book	expected_221	1
+R764	DIRECT	s0726/01b.lm2	book	expected_221	0
+R764	DIRECT	s0739/01a.lm2	book	expected_221	7
+R764	DIRECT	s0739/01b.lm2	book	expected_221	отказ размер источника не равен ни единице, ни размеру назначения
+R764	DIRECT	s0739/02a.lm2	book	expected_221	19
+R764	DIRECT	s0739/02b.lm2	book	expected_221	31
+R764	DIRECT	s0739/03a.lm2	book	expected_221	35
+R764	DIRECT	s0739/03b.lm2	book	expected_221	12
+R764	DIRECT	s0785/01a.lm2	book	expected_221	12
+R764	DIRECT	s0785/01b.lm2	book	expected_221	отказ не совпадают размеры осей пакета матриц
+R764	DIRECT	s0785/02a.lm2	book	expected_221	1
+R764	DIRECT	s0785/02b.lm2	book	expected_221	отказ вырожденная матрица коэффициентов B
+R764	DIRECT	s0785/03a.lm2	book	expected_221	3
+R764	DIRECT	s0785/03b.lm2	book	expected_221	1
+R764	DIRECT	s0785/04a.lm2	book	expected_221	41
+R764	DIRECT	s0785/04b.lm2	book	expected_221	87
+R764	DIRECT	s0785/05a.lm2	book	expected_221	1
+R764	DIRECT	s0785/05b.lm2	book	expected_221	0
+R764	DIRECT	s0896/01a.lm2	book	expected_221	3
+R764	DIRECT	s0896/01b.lm2	book	expected_221	7
+R764	DIRECT	s0896/03a.lm2	book	expected_221	5
+R764	DIRECT	s0896/03b.lm2	book	expected_221	отказ имя later ещё не видно
+R764	DIRECT	s0911/01a.lm2	book	expected_221	2
+R764	DIRECT	s0911/01b.lm2	book	expected_221	3
+R764	DIRECT	s0911/02a.lm2	book	expected_221	19
+R764	DIRECT	s0911/02b.lm2	book	expected_221	9
+R764	DIRECT	s0924/01a.lm2	book	expected_221	8
+R764	DIRECT	s0924/01b.lm2	book	expected_221	5
+R764	DIRECT	s0924/02a.lm2	book	expected_221	19
+R764	DIRECT	s0924/02b.lm2	book	expected_221	92
+R764	DIRECT	s0947/01a.lm2	book	expected_221	64
+R764	DIRECT	s0947/01b.lm2	book	expected_221	36
+R764	DIRECT	s0983/01a.lm2	book	expected_221	8
+R764	DIRECT	s0983/01b.lm2	book	expected_221	отказ в D нет непосредственного поля n
+R764	DIRECT	s0983/02a.lm2	book	expected_221	7
+R764	DIRECT	s0983/02b.lm2	book	expected_221	отказ у фактического родителя const нет описания результата
+R764	DIRECT	s1011/01a.lm2	book	expected_221	6
+R764	DIRECT	s1011/01b.lm2	book	expected_221	10
+R764	DIRECT	s1023/01a.lm2	book	expected_221	6
+R764	DIRECT	s1023/01b.lm2	book	expected_221	отказ сигнатура процедуры не допускает результата int
+R764	DIRECT	s1023/02a.lm2	book	expected_221	7
+R764	DIRECT	s1023/02b.lm2	book	expected_221	17
+R764	DIRECT	s1023/03a.lm2	book	expected_221	5
+R764	DIRECT	s1023/03b.lm2	book	expected_221	6
+R764	DIRECT	s1081/01a.lm2	book	expected_221	6
+R764	DIRECT	s1081/01b.lm2	book	expected_221	отказ различаются размеры массива у цели указателя сигнатуры
+R764	DIRECT	s1081/02a.lm2	book	expected_221	1
+R764	DIRECT	s1081/02b.lm2	book	expected_221	0
+R764	DIRECT	s1110/01a.lm2	book	expected_221	3
+R764	DIRECT	s1110/01b.lm2	book	expected_221	отказ в сигнатуре нет публичной метки n
+R764	DIRECT	s1110/02a.lm2	book	expected_221	3
+R764	DIRECT	s1110/02b.lm2	book	expected_221	отказ порядок типов входов не совпадает с сигнатурой
+R764	DIRECT	s1140/01a.lm2	book	expected_221	42
+R764	DIRECT	s1140/01b.lm2	book	expected_221	42
+R764	DIRECT	s1140/02a.lm2	book	expected_221	39
+R764	DIRECT	s1140/02b.lm2	book	expected_221	отказ p0 не является публичной меткой входа
+R764	DIRECT	s1140/03a.lm2	book	expected_221	1
+R764	DIRECT	s1140/03b.lm2	book	expected_221	0
+R764	DIRECT	s1140/04a.lm2	book	expected_221	1
+R764	DIRECT	s1140/04b.lm2	book	expected_221	отказ нет обязательного аргумента y
+R764	DIRECT	s1140/05a.lm2	book	expected_221	1
+R764	DIRECT	s1140/05b.lm2	book	expected_221	0
+R764	DIRECT	s1180/01a.lm2	book	expected_221	19
+R764	DIRECT	s1180/01b.lm2	book	expected_221	отказ после нарушения порядка все аргументы должны быть именованными
+R764	DIRECT	s1180/02a.lm2	book	expected_221	19
+R764	DIRECT	s1180/02b.lm2	book	expected_221	отказ после нарушения порядка требуется имя c
+R764	DIRECT	s1198/01a.lm2	book	expected_221	24
+R764	DIRECT	s1198/01b.lm2	book	expected_221	4
+R764	DIRECT	s1223/01a.lm2	book	expected_221	7
+R764	DIRECT	s1223/01b.lm2	book	expected_221	отказ чтение неинициализированного входа n
+R764	DIRECT	s1242/01a.lm2	book	expected_221	1
+R764	DIRECT	s1242/01b.lm2	book	expected_221	0
+R764	DIRECT	s1242/02a.lm2	book	expected_221	1
+R764	DIRECT	s1242/02b.lm2	book	expected_221	0
+R764	DIRECT	s1242/03a.lm2	book	expected_221	0
+R764	DIRECT	s1242/03b.lm2	book	expected_221	1
+R764	DIRECT	s1242/04a.lm2	book	expected_221	3
+R764	DIRECT	s1242/04b.lm2	book	expected_221	отказ неизвестная публичная метка a
+R764	DIRECT	s1242/05a.lm2	book	expected_221	2
+R764	DIRECT	s1242/05b.lm2	book	expected_221	1
+R764	DIRECT	s1242/06a.lm2	book	expected_221	4
+R764	DIRECT	s1242/06b.lm2	book	expected_221	1
+R764	DIRECT	s1268/01a.lm2	book	expected_221	12
+R764	DIRECT	s1268/01b.lm2	book	expected_221	6
+R764	DIRECT	s1268/02a.lm2	book	expected_221	6
+R764	DIRECT	s1268/02b.lm2	book	expected_221	отказ неизвестный именованный аргумент total
+R764	DIRECT	s1349/01a.lm2	book	expected_221	13
+R764	DIRECT	s1349/01b.lm2	book	expected_221	18
+R764	DIRECT	s1366/01a.lm2	book	expected_221	18
+R764	DIRECT	s1366/01b.lm2	book	expected_221	3
+R764	DIRECT	s1384/01a.lm2	book	expected_221	2
+R764	DIRECT	s1384/01b.lm2	book	expected_221	5
+R764	DIRECT	s1406/01a.lm2	book	expected_221	1
+R764	DIRECT	s1406/01b.lm2	book	expected_221	0
+R764	DIRECT	s1414/01a.lm2	book	expected_221	1
+R764	DIRECT	s1414/01b.lm2	book	expected_221	0
+R764	DIRECT	s1419/01a.lm2	book	expected_221	1
+R764	DIRECT	s1419/01b.lm2	book	expected_221	0
+R764	DIRECT	s1430/01a.lm2	book	expected_221	8
+R764	DIRECT	s1430/01b.lm2	book	expected_221	отказ отсутствует требуемое поле x
+R764	DIRECT	s1430/02a.lm2	book	expected_221	1
+R764	DIRECT	s1430/02b.lm2	book	expected_221	0
+R764	DIRECT	s1430/03a.lm2	book	expected_221	1
+R764	DIRECT	s1430/03b.lm2	book	expected_221	0
+R764	DIRECT	s1430/04a.lm2	book	expected_221	32
+R764	DIRECT	s1430/04b.lm2	book	expected_221	отказ отсутствует используемое поле y
+R764	DIRECT	s1430/05a.lm2	book	expected_221	7
+R764	DIRECT	s1430/05b.lm2	book	expected_221	отказ отсутствует вложенное поле position\x
+R764	DIRECT	s1516/02a.lm2	book	expected_221	24
+R764	DIRECT	s1516/02b.lm2	book	expected_221	отказ interpreter при выходе за границы массива
+R764	DIRECT	s1548/01a.lm2	book	expected_221	0
+R764	DIRECT	s1548/01b.lm2	book	expected_221	11
+R764	DIRECT	s1548/02a.lm2	book	expected_221	1
+R764	DIRECT	s1548/02b.lm2	book	expected_221	0
+R764	DIRECT	s1548/03a.lm2	book	expected_221	0
+R764	DIRECT	s1548/03b.lm2	book	expected_221	1
+R764	DIRECT	s1596/01a.lm2	book	expected_221	отказ чтение неинициализированного примитивного входа n
+R764	DIRECT	s1596/01b.lm2	book	expected_221	0
+R764	DIRECT	s1636/02a.lm2	book	expected_221	8
+R764	DIRECT	s1636/02b.lm2	book	expected_221	отказ запись в постоянную привязку n
+R764	DIRECT	s1646/01a.lm2	book	expected_221	3
+R764	DIRECT	s1646/01b.lm2	book	expected_221	отказ поле Inner отсутствует непосредственно в D
+R764	DIRECT	s1652/01a.lm2	book	expected_221	0
+R764	DIRECT	s1652/01b.lm2	book	expected_221	3
+R764	DIRECT	s1675/01a.lm2	book	expected_221	3
+R764	DIRECT	s1675/01b.lm2	book	expected_221	отказ внешнее имя n недоступно без родительской связи
+R764	DIRECT	s1696/01a.lm2	book	expected_221	15
+R764	DIRECT	s1696/01b.lm2	book	expected_221	16
+R764	DIRECT	s1696/02a.lm2	book	expected_221	15
+R764	DIRECT	s1696/02b.lm2	book	expected_221	15
+R764	DIRECT	s1696/03a.lm2	book	expected_221	22
+R764	DIRECT	s1696/03b.lm2	book	expected_221	21
+R764	DIRECT	s1696/04a.lm2	book	expected_221	2
+R764	DIRECT	s1696/04b.lm2	book	expected_221	отказ у retry нет блока retryable
+R764	DIRECT	s1746/01a.lm2	book	expected_221	42
+R764	DIRECT	s1746/01b.lm2	book	expected_221	отказ необработанный NotChosen
+R764	DIRECT	s1746/02a.lm2	book	expected_221	0
+R764	DIRECT	s1746/02b.lm2	book	expected_221	1
+R764	DIRECT	s1785/01a.lm2	book	expected_221	4
+R764	DIRECT	s1785/01b.lm2	book	expected_221	отказ для Invalid нет catch и объявления throws
+R764	DIRECT	s1801/01a.lm2	book	expected_221	11
+R764	DIRECT	s1801/01b.lm2	book	expected_221	12
+R764	DIRECT	s1801/02a.lm2	book	expected_221	3
+R764	DIRECT	s1801/02b.lm2	book	expected_221	отказ два обработчика Lost на одном уровне
+R764	DIRECT	s1826/01a.lm2	book	expected_221	21
+R764	DIRECT	s1826/01b.lm2	book	expected_221	11
+R764	DIRECT	s1826/02a.lm2	book	expected_221	5
+R764	DIRECT	s1826/02b.lm2	book	expected_221	отказ чтение неинициализированного поля detail
+R764	DIRECT	s1888/01a.lm2	book	expected_221	12
+R764	DIRECT	s1888/01b.lm2	book	expected_221	22
+R764	DIRECT	s1888/02a.lm2	book	expected_221	34
+R764	DIRECT	s1888/02b.lm2	book	expected_221	37
+R764	DIRECT	s1888/03a.lm2	book	expected_221	17
+R764	DIRECT	s1888/03b.lm2	book	expected_221	19
+R764	DIRECT	s1888/04a.lm2	book	expected_221	7
+R764	DIRECT	s1888/04b.lm2	book	expected_221	42
+R764	DIRECT	s1913/01a.lm2	book	expected_221	1
+R764	DIRECT	s1913/01b.lm2	book	expected_221	2
+R764	DIRECT	s1913/02a.lm2	book	expected_221	2
+R764	DIRECT	s1913/02b.lm2	book	expected_221	7
+R764	DIRECT	s1913/03a.lm2	book	expected_221	17
+R764	DIRECT	s1913/03b.lm2	book	expected_221	11
+R764	DIRECT	s1913/04a.lm2	book	expected_221	2
+R764	DIRECT	s1913/04b.lm2	book	expected_221	3
+R764	DIRECT	s1941/01a.lm2	book	expected_221	1
+R764	DIRECT	s1941/01b.lm2	book	expected_221	отказ элемент lmx требует адреса структуры в арене
+R764	DIRECT	s1950/01a.lm2	book	expected_221	3
+R764	DIRECT	s1950/01b.lm2	book	expected_221	отказ несовпадение фиксированных длин массивов
+R764	DIRECT	s1976/01a.lm2	book	expected_221	1
+R764	DIRECT	s1976/01b.lm2	book	expected_221	0
+R764	DIRECT	s1976/02a.lm2	book	expected_221	99
+R764	DIRECT	s1976/02b.lm2	book	expected_221	8
+R764	DIRECT	s1998/01a.lm2	book	expected_221	4
+R764	DIRECT	s1998/01b.lm2	book	expected_221	5
+R764	DIRECT	s1998/02a.lm2	book	expected_221	8
+R764	DIRECT	s1998/02b.lm2	book	expected_221	7
+R764	DIRECT	s2023/01a.lm2	book	expected_221	3
+R764	DIRECT	s2023/01b.lm2	book	expected_221	4
+R764	DIRECT	s2029/01a.lm2	book	expected_221	1
+R764	DIRECT	s2029/01b.lm2	book	expected_221	0
+R764	DIRECT	s2046/01a.lm2	book	expected_221	5
+R764	DIRECT	s2046/01b.lm2	book	expected_221	отказ неизвестны размеры осей
+R764	DIRECT	s2046/02a.lm2	book	expected_221	5
+R764	DIRECT	s2046/02b.lm2	book	expected_221	отказ interpreter при нарушении заданного размера массива
+R764	DIRECT	s2046/03a.lm2	book	expected_221	33
+R764	DIRECT	s2046/03b.lm2	book	expected_221	30
+R764	DIRECT	s2046/04a.lm2	book	expected_221	0
+R764	DIRECT	s2046/04b.lm2	book	expected_221	отказ число осей должно быть положительным
+R764	DIRECT	s2092/01a.lm2	book	expected_221	6
+R764	DIRECT	s2092/01b.lm2	book	expected_221	отказ нарушены заданные размеры массива
+R764	DIRECT	s2092/02a.lm2	book	expected_221	2
+R764	DIRECT	s2092/02b.lm2	book	expected_221	отказ interpreter при разных длинах во время присваивания
+R764	DIRECT	s2092/02c.lm2	book	expected_221	7
+R764	DIRECT	s2092/02d.lm2	book	expected_221	42
+R764	DIRECT	s2113/01a.lm2	book	expected_221	0
+R764	DIRECT	s2113/01b.lm2	book	expected_221	0
+R764	DIRECT	s2113/02a.lm2	book	expected_221	1
+R764	DIRECT	s2113/02b.lm2	book	expected_221	отказ у массива фиксированного размера нет capacity
+R764	DIRECT	s2113/03a.lm2	book	expected_221	3
+R764	DIRECT	s2113/03b.lm2	book	expected_221	отказ interpreter при выходе за границы массива
+R764	DIRECT	s2113/04a.lm2	book	expected_221	3
+R764	DIRECT	s2113/04b.lm2	book	expected_221	отказ interpreter при выходе за границы массива
+R764	DIRECT	s2148/01a.lm2	book	expected_221	19
+R764	DIRECT	s2148/01b.lm2	book	expected_221	отказ interpreter при выходе линейного индекса за границы массива
+R764	DIRECT	s2177/01a.lm2	book	expected_221	1
+R764	DIRECT	s2177/01b.lm2	book	expected_221	0
+R764	DIRECT	s2177/02a.lm2	book	expected_221	1
+R764	DIRECT	s2177/02b.lm2	book	expected_221	0
+R764	DIRECT	s2177/03a.lm2	book	expected_221	1
+R764	DIRECT	s2177/03b.lm2	book	expected_221	0
+R764	DIRECT	s2177/04a.lm2	book	expected_221	1
+R764	DIRECT	s2177/04b.lm2	book	expected_221	0
+R764	DIRECT	s2177/05a.lm2	book	expected_221	17
+R764	DIRECT	s2177/05b.lm2	book	expected_221	7
+R764	DIRECT	s2177/06a.lm2	book	expected_221	1
+R764	DIRECT	s2177/06b.lm2	book	expected_221	0
+R764	DIRECT	s2207/01a.lm2	book	expected_221	2
+R764	DIRECT	s2207/01b.lm2	book	expected_221	1
+R764	DIRECT	s2207/02a.lm2	book	expected_221	1
+R764	DIRECT	s2207/02b.lm2	book	expected_221	0
+R764	DIRECT	s2232/01a.lm2	book	expected_221	5
+R764	DIRECT	s2232/01b.lm2	book	expected_221	8
+R764	DIRECT	s2232/02a.lm2	book	expected_221	11
+R764	DIRECT	s2232/02b.lm2	book	expected_221	7
+R764	DIRECT	s2232/03a.lm2	book	expected_221	8
+R764	DIRECT	s2232/03b.lm2	book	expected_221	отказ неоднозначное имя n требует номера вхождения
+R764	DIRECT	s2255/01a.lm2	book	expected_221	9
+R764	DIRECT	s2255/01b.lm2	book	expected_221	4
+R764	DIRECT	s2255/02a.lm2	book	expected_221	9
+R764	DIRECT	s2255/02b.lm2	book	expected_221	4
+R764	DIRECT	s2255/03a.lm2	book	expected_221	9
+R764	DIRECT	s2255/03b.lm2	book	expected_221	отказ у выбранной ветви нет метода black
+R764	DIRECT	s2255/04a.lm2	book	expected_221	6
+R764	DIRECT	s2255/04b.lm2	book	expected_221	9
+R764	DIRECT	s2293/01a.lm2	book	expected_221	10
+R764	DIRECT	s2293/01b.lm2	book	expected_221	20
+R764	DIRECT	s2311/01a.lm2	book	expected_221	4
+R764	DIRECT	s2311/01b.lm2	book	expected_221	отказ неоднозначное имя value без номера вхождения
+R764	DIRECT	s2311/01c.lm2	book	expected_221	4
+R764	DIRECT	s2311/01d.lm2	book	expected_221	9
+R764	DIRECT	s2327/01a.lm2	book	expected_221	1
+R764	DIRECT	s2327/01b.lm2	book	expected_221	отказ у фиксированного массива нет capacity
+R764	DIRECT	s2344/01a.lm2	book	expected_221	2
+R764	DIRECT	s2344/01b.lm2	book	expected_221	3
+R764	DIRECT	s2344/02a.lm2	book	expected_221	3
+R764	DIRECT	s2344/02b.lm2	book	expected_221	отказ у дескриптора нет поля capacity
+R764	DIRECT	s2353/01a.lm2	book	expected_221	0
+R764	DIRECT	s2353/01b.lm2	book	expected_221	1
+R764	DIRECT	s2353/02a.lm2	book	expected_221	5
+R764	DIRECT	s2353/02b.lm2	book	expected_221	2
+R764	DIRECT	s2360/01a.lm2	book	expected_221	1
+R764	DIRECT	s2360/01b.lm2	book	expected_221	0
+R764	DIRECT	s2370/03a.lm2	book	expected_221	1
+R764	DIRECT	s2370/03b.lm2	book	expected_221	отказ несколько вхождений одной ссылки
+R764	DIRECT	s2370/05a.lm2	book	expected_221	3
+R764	DIRECT	s2370/05b.lm2	book	expected_221	6
+R764	DIRECT	s2383/01a.lm2	book	expected_221	97
+R764	DIRECT	s2383/01b.lm2	book	expected_221	98
+R764	DIRECT	s2402/01a.lm2	book	expected_221	3
+R764	DIRECT	s2402/01b.lm2	book	expected_221	отказ слева от присваивания нет доступного для записи места
+R764	DIRECT	s2402/02a.lm2	book	expected_221	77
+R764	DIRECT	s2402/02b.lm2	book	expected_221	0
+R764	DIRECT	s2408/02a.lm2	book	expected_221	8
+R764	DIRECT	s2408/02b.lm2	book	expected_221	отказ запись через привязку const
+R764	DIRECT	s2408/03a.lm2	book	expected_221	отказ изменение immutable
+R764	DIRECT	s2408/03b.lm2	book	expected_221	8
+R764	DIRECT	s2433/01a.lm2	book	expected_221	1
+R764	DIRECT	s2433/01b.lm2	book	expected_221	9
+R764	DIRECT	s2433/02a.lm2	book	expected_221	41
+R764	DIRECT	s2433/02b.lm2	book	expected_221	14
+R764	DIRECT	s2433/03a.lm2	book	expected_221	8
+R764	DIRECT	s2433/03b.lm2	book	expected_221	отказ interpreter при разных длинах во время присваивания
+R764	DIRECT	s2433/04a.lm2	book	expected_221	8
+R764	DIRECT	s2433/04b.lm2	book	expected_221	отказ правая ось 2 не совпадает с 3 и не равна единице
+R764	DIRECT	s2499/01a.lm2	book	expected_221	6
+R764	DIRECT	s2499/01b.lm2	book	expected_221	5
+R764	DIRECT	s2499/02a.lm2	book	expected_221	7
+R764	DIRECT	s2499/02b.lm2	book	expected_221	8
+R764	DIRECT	s2499/03a.lm2	book	expected_221	9
+R764	DIRECT	s2499/03b.lm2	book	expected_221	8
+R764	DIRECT	s2499/04a.lm2	book	expected_221	1
+R764	DIRECT	s2499/04b.lm2	book	expected_221	0
+R764	DIRECT	s2542/01a.lm2	book	expected_221	9
+R764	DIRECT	s2542/01b.lm2	book	expected_221	5
+R764	DIRECT	s2560/01a.lm2	book	expected_221	1
+R764	DIRECT	s2560/01b.lm2	book	expected_221	0
+R764	DIRECT	s2560/01c.lm2	book	expected_221	1
+R764	DIRECT	s2560/01d.lm2	book	expected_221	0
+R764	DIRECT	s2575/01a.lm2	book	expected_221	0
+R764	DIRECT	s2575/01b.lm2	book	expected_221	9
+R764	DIRECT	s2599/01a.lm2	book	expected_221	13
+R764	DIRECT	s2599/01b.lm2	book	expected_221	15
+R764	DIRECT	s2607/02a.lm2	book	expected_221	43
+R764	DIRECT	s2607/02b.lm2	book	expected_221	40
+R764	DIRECT	s2607/03a.lm2	book	expected_221	13
+R764	DIRECT	s2607/03b.lm2	book	expected_221	23
+R764	DIRECT	s2643/01a.lm2	book	expected_221	23
+R764	DIRECT	s2643/01b.lm2	book	expected_221	отказ после заполнения префикса входов нет
+R764	DIRECT	s2643/02a.lm2	book	expected_221	1
+R764	DIRECT	s2643/02b.lm2	book	expected_221	отказ у optional только левый операнд
+R764	DIRECT	s2772/01a.lm2	book	expected_221	7
+R764	DIRECT	s2772/01b.lm2	book	expected_221	9
+R764	DIRECT	s2772/02a.lm2	book	expected_221	4
+R764	DIRECT	s2772/02b.lm2	book	expected_221	8
+R764	DIRECT	s2772/03a.lm2	book	expected_221	0
+R764	DIRECT	s2772/03b.lm2	book	expected_221	1
+R764	DIRECT	s2781/01a.lm2	book	expected_221	1
+R764	DIRECT	s2781/01b.lm2	book	expected_221	0
+R764	DIRECT	s2781/02a.lm2	book	expected_221	1
+R764	DIRECT	s2781/02b.lm2	book	expected_221	0
+R764	DIRECT	s2790/01a.lm2	book	expected_221	23
+R764	DIRECT	s2790/01b.lm2	book	expected_221	53
+R764	DIRECT	s2790/03a.lm2	book	expected_221	3
+R764	DIRECT	s2790/03b.lm2	book	expected_221	4
+R764	DIRECT	s2823/01a.lm2	book	expected_221	13
+R764	DIRECT	s2823/01b.lm2	book	expected_221	5
+R764	DIRECT	s2823/02a.lm2	book	expected_221	6
+R764	DIRECT	s2823/02b.lm2	book	expected_221	отказ нет входа x в остаточной сигнатуре
+R764	DIRECT	s2823/03a.lm2	book	expected_221	90
+R764	DIRECT	s2823/03b.lm2	book	expected_221	120
+R764	DIRECT	s2823/04a.lm2	book	expected_221	10
+R764	DIRECT	s2823/04b.lm2	book	expected_221	7
+R764	DIRECT	s2823/06a.lm2	book	expected_221	отказ отсутствует обязательный аргумент x
+R764	DIRECT	s2823/06b.lm2	book	expected_221	9
+R764	DIRECT	s2889/01a.lm2	book	expected_221	1
+R764	DIRECT	s2889/01b.lm2	book	expected_221	1
+R764	DIRECT	s2889/03a.lm2	book	expected_221	12
+R764	DIRECT	s2889/03b.lm2	book	expected_221	42
+R764	DIRECT	s2898/01a.lm2	book	expected_221	37
+R764	DIRECT	s2898/01b.lm2	book	expected_221	отказ захвачено больше аргументов, чем принимает цель
+R764	DIRECT	s2922/01a.lm2	book	expected_221	1
+R764	DIRECT	s2922/01b.lm2	book	expected_221	0
+R764	DIRECT	s2922/01c.lm2	book	expected_221	36
+R764	DIRECT	s2922/01d.lm2	book	expected_221	35
+R764	DIRECT	s2922/02a.lm2	book	expected_221	10
+R764	DIRECT	s2922/02b.lm2	book	expected_221	11
+R764	DIRECT	s2933/01a.lm2	book	expected_221	9
+R764	DIRECT	s2933/01b.lm2	book	expected_221	отказ имя limit не введено в пространство вызывающего
+R764	DIRECT	s2933/02a.lm2	book	expected_221	15
+R764	DIRECT	s2933/02b.lm2	book	expected_221	отказ изменяемое поле counter не импортировано
+R764	DIRECT	s2986/01a.lm2	book	expected_221	2
+R764	DIRECT	s2986/01b.lm2	book	expected_221	2
+R764	DIRECT	s3001/01a.lm2	book	expected_221	7
+R764	DIRECT	s3001/01b.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3020/01a.lm2	book	expected_221	неверная программа (нет canonical_chunk_size), см. 01c
+R764	DIRECT	s3020/01b.lm2	book	expected_221	неверная программа (нет canonical_chunk_size), см. 01d
+R764	DIRECT	s3020/01c.lm2	book	expected_221	11
+R764	DIRECT	s3020/01d.lm2	book	expected_221	10
+R764	DIRECT	s3054/01a.lm2	book	expected_221	1
+R764	DIRECT	s3054/01b.lm2	book	expected_221	0
+R764	DIRECT	s3054/02a.lm2	book	expected_221	6
+R764	DIRECT	s3054/02b.lm2	book	expected_221	8
+R764	DIRECT	s3085/01a.lm2	book	expected_221	1
+R764	DIRECT	s3085/01b.lm2	book	expected_221	0
+R764	DIRECT	s3085/02a.lm2	book	expected_221	9
+R764	DIRECT	s3085/02b.lm2	book	expected_221	3
+R764	DIRECT	s3097/01a.lm2	book	expected_221	1
+R764	DIRECT	s3097/01b.lm2	book	expected_221	0
+R764	DIRECT	s3097/02a.lm2	book	expected_221	1
+R764	DIRECT	s3097/02b.lm2	book	expected_221	0
+R764	DIRECT	s3129/01a.lm2	book	expected_221	1
+R764	DIRECT	s3129/01b.lm2	book	expected_221	0
+R764	DIRECT	s3129/02a.lm2	book	expected_221	1
+R764	DIRECT	s3129/02b.lm2	book	expected_221	0
+R764	DIRECT	s3129/03a.lm2	book	expected_221	1
+R764	DIRECT	s3129/03b.lm2	book	expected_221	0
+R764	DIRECT	s3129/04a.lm2	book	expected_221	1
+R764	DIRECT	s3129/04b.lm2	book	expected_221	0
+R764	DIRECT	s3129/05a.lm2	book	expected_221	0
+R764	DIRECT	s3129/05b.lm2	book	expected_221	1
+R764	DIRECT	s3145/01a.lm2	book	expected_221	1
+R764	DIRECT	s3145/01b.lm2	book	expected_221	0
+R764	DIRECT	s3215/01a.lm2	book	expected_221	7
+R764	DIRECT	s3215/01b.lm2	book	expected_221	7
+R764	DIRECT	s3261/01a.lm2	book	expected_221	11
+R764	DIRECT	s3261/01b.lm2	book	expected_221	10
+R764	DIRECT	s3261/02a.lm2	book	expected_221	73
+R764	DIRECT	s3261/02b.lm2	book	expected_221	33
+R764	DIRECT	s3283/01a.lm2	book	expected_221	8
+R764	DIRECT	s3283/01b.lm2	book	expected_221	6
+R764	DIRECT	s3320/01a.lm2	book	expected_221	58
+R764	DIRECT	s3320/01b.lm2	book	expected_221	55
+R764	DIRECT	s3320/02a.lm2	book	expected_221	2
+R764	DIRECT	s3320/02b.lm2	book	expected_221	1
+R764	DIRECT	s3320/03a.lm2	book	expected_221	2
+R764	DIRECT	s3320/03b.lm2	book	expected_221	1
+R764	DIRECT	s3371/01a.lm2	book	expected_221	9
+R764	DIRECT	s3371/01b.lm2	book	expected_221	2
+R764	DIRECT	s3387/01a.lm2	book	expected_221	1
+R764	DIRECT	s3387/01b.lm2	book	expected_221	0
+R764	DIRECT	s3527/01a.lm2	book	expected_221	22
+R764	DIRECT	s3527/01b.lm2	book	expected_221	11
+R764	DIRECT	s3585/01a.lm2	book	expected_221	2
+R764	DIRECT	s3585/01b.lm2	book	expected_221	9
+R764	DIRECT	s3585/02a.lm2	book	expected_221	1
+R764	DIRECT	s3585/02b.lm2	book	expected_221	0
+R764	DIRECT	s3611/01a.lm2	book	expected_221	10
+R764	DIRECT	s3611/01b.lm2	book	expected_221	10
+R764	DIRECT	s3611/02a.lm2	book	expected_221	5
+R764	DIRECT	s3611/02b.lm2	book	expected_221	10
+R764	DIRECT	s3611/03a.lm2	book	expected_221	5
+R764	DIRECT	s3611/03b.lm2	book	expected_221	отказ required, x заполнен из активного вызова без явного аргумента
+R764	DIRECT	s3611/04a.lm2	book	expected_221	1
+R764	DIRECT	s3611/04b.lm2	book	expected_221	8
+R764	DIRECT	s3660/01a.lm2	book	expected_221	3
+R764	DIRECT	s3660/01b.lm2	book	expected_221	8
+R764	DIRECT	s3675/01a.lm2	book	expected_221	6
+R764	DIRECT	s3675/01b.lm2	book	expected_221	6
+R764	DIRECT	s3675/02a.lm2	book	expected_221	9
+R764	DIRECT	s3675/02b.lm2	book	expected_221	отказ прямая запись в место вызывающего без context
+R764	DIRECT	s3696/01a.lm2	book	expected_221	4
+R764	DIRECT	s3696/01b.lm2	book	expected_221	отказ нет источника типа T и значения x для типизированного чтения
+R764	DIRECT	s3696/02a.lm2	book	expected_221	6
+R764	DIRECT	s3696/02b.lm2	book	expected_221	12
+R764	DIRECT	s3696/03a.lm2	book	expected_221	5
+R764	DIRECT	s3696/03b.lm2	book	expected_221	5
+R764	DIRECT	s3696/04a.lm2	book	expected_221	отказ uninit:int при чтении x как int
+R764	DIRECT	s3696/04b.lm2	book	expected_221	6
+R764	DIRECT	s3731/01a.lm2	book	expected_221	5
+R764	DIRECT	s3731/01b.lm2	book	expected_221	отказ прямая запись в место вызывающего без context
+R764	DIRECT	s3756/01a.lm2	book	expected_221	22
+R764	DIRECT	s3756/01b.lm2	book	expected_221	29
+R764	DIRECT	s3772/01a.lm2	book	expected_221	10
+R764	DIRECT	s3772/01b.lm2	book	expected_221	21
+R764	DIRECT	s3814/01a.lm2	book	expected_221	5
+R764	DIRECT	s3814/01b.lm2	book	expected_221	9
+R764	DIRECT	s3814/02a.lm2	book	expected_221	5
+R764	DIRECT	s3814/02b.lm2	book	expected_221	9
+R764	DIRECT	s3814/03a.lm2	book	expected_221	3
+R764	DIRECT	s3814/03b.lm2	book	expected_221	7
+R764	DIRECT	s3834/01a.lm2	book	expected_221	9
+R764	DIRECT	s3834/01b.lm2	book	expected_221	4
+R764	DIRECT	s3834/02a.lm2	book	expected_221	6
+R764	DIRECT	s3834/02b.lm2	book	expected_221	5
+R764	DIRECT	s3834/03a.lm2	book	expected_221	отказ прямая запись в место вызывающего без context
+R764	DIRECT	s3834/03b.lm2	book	expected_221	8
+R764	DIRECT	s3834/04a.lm2	book	expected_221	3
+R764	DIRECT	s3834/04b.lm2	book	expected_221	8
+R764	DIRECT	s3855/01a.lm2	book	expected_221	9
+R764	DIRECT	s3855/01b.lm2	book	expected_221	12
+R764	DIRECT	s3874/01a.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3874/01b.lm2	book	expected_221	5
+R764	DIRECT	s3874/02a.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3874/02b.lm2	book	expected_221	10
+R764	DIRECT	s3874/03a.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3874/03b.lm2	book	expected_221	9
+R764	DIRECT	s3874/04a.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3874/04b.lm2	book	expected_221	5
+R764	DIRECT	s3874/05a.lm2	book	expected_221	7
+R764	DIRECT	s3874/05b.lm2	book	expected_221	7
+R764	DIRECT	s3874/06a.lm2	book	expected_221	0
+R764	DIRECT	s3874/06b.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3874/07a.lm2	book	expected_221	7
+R764	DIRECT	s3874/07b.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3874/08a.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3874/08b.lm2	book	expected_221	7
+R764	DIRECT	s3874/09a.lm2	book	expected_221	отказ required, в этом вызове не передан явный аргумент a
+R764	DIRECT	s3874/09b.lm2	book	expected_221	8
+R764	DIRECT	s3874/10a.lm2	book	expected_221	17
+R764	DIRECT	s3874/10b.lm2	book	expected_221	отказ uninit:int при чтении x как int
+R764	DIRECT	s3921/01a.lm2	book	expected_221	11
+R764	DIRECT	s3921/01b.lm2	book	expected_221	12
+R764	DIRECT	s3921/02a.lm2	book	expected_221	5
+R764	DIRECT	s3921/02b.lm2	book	expected_221	9
+R764	DIRECT	s3921/03a.lm2	book	expected_221	0
+R764	DIRECT	s3921/03b.lm2	book	expected_221	1
+R764	DIRECT	s3921/04a.lm2	book	expected_221	1
+R764	DIRECT	s3921/04b.lm2	book	expected_221	0
+R764	DIRECT	s4001/01a.lm2	book	expected_221	6
+R764	DIRECT	s4001/01b.lm2	book	expected_221	10

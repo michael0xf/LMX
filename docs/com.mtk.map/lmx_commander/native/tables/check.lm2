@@ -78,7 +78,7 @@ SheetCheck:
     start:
         return: int
         run:
-            d :@Book (cast: (@Book) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Book)))
+            d :@Book books\make()
             if: d = 0
                 return: 1
             result :int suite\run(d)

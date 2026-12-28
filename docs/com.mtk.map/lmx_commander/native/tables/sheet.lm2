@@ -37,6 +37,10 @@ NcSheet:
         ready :int 0
         revision :int 0
     ---
+    books:
+        return: @Book
+        make:
+            return: (cast: (@Book) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Book)))
     # A row index includes its end sentinel. Never wrap a signed count or
     # multiply an unbounded number of rows by the widest record.
     index:

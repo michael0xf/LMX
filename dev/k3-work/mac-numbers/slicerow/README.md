@@ -8,3 +8,5 @@ Not yet: two slices in one chain (a result of two axes), a store into a chain (`
 
 черновик: docs/spec/TERNARY_AND_SLICES.en.md:99-109 (правило книги); в черновиках форма ядра не записана (dev/k3-actors/fable/ARRAY-OPERATORS-20261228.md:208 называет её ненаписанной; DRAFTS-SLICES.md mac-finder).
 си-библиотека: не нужна (форма языка).
+
+**Состояние (28 декабря, остановка):** над 230 проверено (check232c, 176 из 176, поколения 2=3); над 231 не проверялось.

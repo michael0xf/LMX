@@ -7,3 +7,5 @@ The translator refused these. The interpreter wrote a written list as garbage wi
 
 черновик: docs/spec/TERNARY_AND_SLICES.en.md, раздел 4 (правило книги); форма ядра названа ненаписанной в dev/k3-actors/fable/ARRAY-OPERATORS-20261228.md:208.
 си-библиотека: не нужна (форма языка).
+
+**Состояние (28 декабря, остановка): НЕ ДОКАЗАНО.** Свои три строки зелёные на одном поколении; проверка соседей (check232d) и равенство поколений не выполнены.

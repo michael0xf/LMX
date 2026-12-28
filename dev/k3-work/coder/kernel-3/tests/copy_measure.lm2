@@ -1,0 +1,289 @@
+# copy_measure.lm2 (coder, 28 December 2026; fable_pc's measure before the form «read in the scratch arena, copy the graph alone»): at a whole start, the graph the
+# program loaded is copied by GraphTransfer into a fresh arena; what both arenas hold is counted by kind (everything a cell, a pointer or an Array of pointers
+# reaches, and the TYPE descriptions of those records), with the chunk bytes and the names; then each text of the list COPY_LIST is read and built in its own fresh
+# arena, whose bytes are counted and given back. Prints and exits 0; nothing in the kernel is changed
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<time.h>"
+CopyMeasure:
+    import: @layout
+    slots :@@ 0
+    mask :size_t 0U
+    stack :@@ 0
+    held :size_t 0U
+    room :size_t 0U
+    numbers :@size_t 0
+    sizes :@size_t 0
+    set:
+        key :@
+        return: int
+        put:
+            table :@@ CopyMeasure\slots
+            at :size_t (((cast: (size_t) (cast: (uintptr_t) key)) >> 3) * 0x9E3779B97F4A7C15U >> 17) & CopyMeasure\mask
+            while: table[at] != 0
+                if: table[at] = key
+                    return: 0
+                at := (at + 1U) & CopyMeasure\mask
+            table[at] := key
+            return: 1
+    push:
+        arena :@KernelArena
+        value :@
+        return: int
+        one:
+            if: value = 0 || Arena\arena_address\held_value(arena value) = 0
+                return: 0
+            if: CopyMeasure\set\put(value) = 0
+                return: 0
+            if: CopyMeasure\held >= CopyMeasure\room
+                return: 1
+            stacked :@@ CopyMeasure\stack
+            stacked[CopyMeasure\held] := value
+            CopyMeasure\held := CopyMeasure\held + 1U
+            return: 0
+    tally:
+        kind :size_t
+        size :size_t
+        return: int
+        add:
+            many :@size_t CopyMeasure\numbers
+            much :@size_t CopyMeasure\sizes
+            many[kind] := many[kind] + 1U
+            much[kind] := much[kind] + size
+            return: 0
+    word:
+        size :size_t
+        return: size_t
+        up:
+            return: (size + 7U) / 8U * 8U
+    description:
+        arena :@KernelArena
+        type :@KernelLmx
+        return: int
+        is_one:
+            if: type = 0
+                return: 0
+            # the descriptions of the system TYPEs stand in the canonical arena
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            if: Arena\arena_address\held_value(arena (cast: (@byte) type)) = 0 && (canonical = 0 || Arena\arena_address\held_value(canonical (cast: (@byte) type)) = 0)
+                return: 0
+            return: (cast: (int) (Records\value\type_of((cast: (@byte) type)) = Types\arena_to_ref_lmx\meta(arena)))
+    one:
+        arena :@KernelArena
+        value :@byte
+        return: int
+        visit:
+            type :@KernelLmx Records\value\type_of(value)
+            # a pointer may lead into the middle of a storage: what stands before it is no description then (kind 7, not followed)
+            if: type = 0 || CopyMeasure\description\is_one(arena type) = 0
+                CopyMeasure\tally\add(7U 0U)
+                return: 0
+            if: CopyMeasure\set\put((cast: (@) type)) != 0
+                CopyMeasure\tally\add(1U 8U + 24U + length(type) * 8U)
+            if: type = Types\arena_to_ref_lmx\structure(arena)
+                inner :@KernelLmx (cast: (@KernelLmx) value)
+                # a Structure: kind 0 its header record, kind 2 its storage
+                CopyMeasure\tally\add(0U 8U + 24U)
+                if: length(inner) != 0U
+                    CopyMeasure\tally\add(2U length(inner) * 8U)
+                cells :@@ (cast: (@@) inner\storage)
+                at :size_t 0U
+                while: at < length(inner)
+                    if: CopyMeasure\push\one(arena cells[at]) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+            if: type = Types\arena_to_ref_lmx\characters(arena)
+                text :@KernelLmx (cast: (@KernelLmx) value)
+                # an Array of characters: its header record and its bytes
+                CopyMeasure\tally\add(3U 8U + 24U + CopyMeasure\word\up(length(text) + 1U))
+                return: 0
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                # a pointer value: kind 4, and its target
+                CopyMeasure\tally\add(4U 16U)
+                return: CopyMeasure\push\one(arena (cast: (@@) value)@)
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                items :@KernelLmx (cast: (@KernelLmx) value)
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                CopyMeasure\tally\add(5U 8U + 24U + CopyMeasure\word\up(length(items) * Types\item\bytes(element)))
+                if: CopyMeasure\description\is_one(arena element) = 0
+                    return: 0
+                element_fields :@KernelTypeFields (cast: (@KernelTypeFields) element\storage)
+                if: element_fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    entries :@@ (cast: (@@) items\storage)
+                    at_entry :size_t 0U
+                    while: at_entry < length(items)
+                        if: CopyMeasure\push\one(arena entries[at_entry]) != 0
+                            return: 1
+                        at_entry := at_entry + 1U
+                return: 0
+            # any other value record: kind 6, its TYPE's bytes behind the TYPE word
+            CopyMeasure\tally\add(6U 8U + CopyMeasure\word\up((fields\bytes)@))
+            return: 0
+    graph:
+        arena :@KernelArena
+        top :@KernelLmx
+        return: int
+        counted:
+            table :@@ CopyMeasure\slots
+            at :size_t 0U
+            while: at <= CopyMeasure\mask
+                table[at] := 0
+                at := at + 1U
+            many :@size_t CopyMeasure\numbers
+            much :@size_t CopyMeasure\sizes
+            kind :size_t 0U
+            while: kind < 8U
+                many[kind] := 0U
+                much[kind] := 0U
+                kind := kind + 1U
+            CopyMeasure\held := 0U
+            if: CopyMeasure\push\one(arena (cast: (@) top)) != 0
+                return: 1
+            while: CopyMeasure\held != 0U
+                CopyMeasure\held := CopyMeasure\held - 1U
+                stacked :@@ CopyMeasure\stack
+                if: CopyMeasure\one\visit(arena (cast: (@byte) stacked[CopyMeasure\held])) != 0
+                    return: 1
+            total :size_t 0U
+            total_bytes :size_t 0U
+            kind := 0U
+            while: kind < 8U
+                total += many[kind]
+                total_bytes += much[kind]
+                kind := kind + 1U
+            c.printf("  no TYPE before the address, not followed: %zu\n" many[7])
+            c.printf("  reached: Structures %zu / %zu B, descriptions %zu / %zu B, storages %zu / %zu B, strings %zu / %zu B, pointers %zu / %zu B, other Arrays %zu / %zu B, values %zu / %zu B; all %zu / %zu B\n" many[0] much[0] many[1] much[1] many[2] much[2] many[3] much[3] many[4] much[4] many[5] much[5] many[6] much[6] total total_bytes)
+            c.fflush(c.stdout)
+            return: 0
+    names:
+        arena :@KernelArena
+        return: int
+        counted:
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            rows :size_t 0U
+            structures :size_t 0U
+            strings :size_t 0U
+            others :size_t 0U
+            row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+            while: row != 0
+                assoc :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                row := (cast: (@KernelLmx) (assoc\next)@)
+                rows += 1U
+                key :@byte (cast: (@byte) (assoc\key)@)
+                if: key = 0
+                    continue
+                type :@KernelLmx Records\value\type_of(key)
+                if: type = Types\arena_to_ref_lmx\structure(arena)
+                    structures += 1U
+                if: type = Types\arena_to_ref_lmx\characters(arena)
+                    strings += 1U
+                if: type != Types\arena_to_ref_lmx\structure(arena) && type != Types\arena_to_ref_lmx\characters(arena)
+                    others += 1U
+            c.printf("  name rows %zu (of Structures %zu, strings %zu, values %zu), 88 B a row = %zu B\n" rows structures strings others rows * 88U)
+            c.fflush(c.stdout)
+            return: 0
+    used:
+        arena :@KernelArena
+        return: size_t
+        chunks:
+            total :size_t 0U
+            chunk :@KernelChunk arena\first
+            while: chunk != 0
+                total += chunk\used
+                chunk := chunk\next
+            chunk := arena\eternal_first
+            while: chunk != 0
+                total += chunk\used
+                chunk := chunk\next
+            return: total
+    one_text:
+        arena :@KernelArena
+        path :@char
+        return: size_t
+        read:
+            file :@c.FILE c.fopen(path "rb")
+            if: file = 0
+                return: 0U
+            c.fseek(file 0L c.SEEK_END)
+            size :long c.ftell(file)
+            c.fseek(file 0L c.SEEK_SET)
+            data :@char (cast: (@char) c.malloc((cast: (size_t) size) + 1U))
+            if: data = 0
+                return: 0U
+            got :size_t c.fread(data 1U (cast: (size_t) size) file)
+            c.fclose(file)
+            scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+            if: scratch = 0
+                return: 0U
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(scratch data got @refused)
+            taken :size_t CopyMeasure\used\chunks(scratch)
+            if: graph = 0
+                c.printf("  refused alone: %s (%zu B taken)\n" path taken)
+            c.free(data)
+            Ownership\arena\release(scratch)
+            return: taken
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        CopyMeasure\room := 8388608U
+        CopyMeasure\slots := (cast: (@@) c.calloc(CopyMeasure\room sizeof(@)))
+        CopyMeasure\stack := (cast: (@@) c.malloc(CopyMeasure\room * sizeof(@)))
+        CopyMeasure\mask := CopyMeasure\room - 1U
+        CopyMeasure\numbers := (cast: (@size_t) c.calloc(8U sizeof(size_t)))
+        CopyMeasure\sizes := (cast: (@size_t) c.calloc(8U sizeof(size_t)))
+        if: CopyMeasure\slots = 0 || CopyMeasure\stack = 0 || arena\program_graph = 0
+            return: 2
+        c.printf("CPU to here (the whole start) %ld ms; root of the program's graph has %zu cells\n" (cast: (long) c.clock()) / 1000L length(arena\program_graph))
+        c.printf("SOURCE: chunk bytes %zu\n" CopyMeasure\used\chunks(arena))
+        c.fflush(c.stdout)
+        if: CopyMeasure\graph\counted(arena arena\program_graph) != 0
+            return: 3
+        CopyMeasure\names\counted(arena)
+        fresh :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+        if: fresh = 0
+            return: 4
+        before :long (cast: (long) c.clock())
+        copy :@KernelLmx GraphTransfer\source_destination_graph_eternal_roots\copy(arena fresh arena\program_graph 0)
+        after :long (cast: (long) c.clock())
+        if: copy = 0
+            c.printf("COPY FAILED\n")
+            return: 5
+        c.printf("COPY: %ld ms of CPU; chunk bytes %zu\n" (after - before) / 1000L CopyMeasure\used\chunks(fresh))
+        if: CopyMeasure\graph\counted(fresh copy) != 0
+            return: 6
+        CopyMeasure\names\counted(fresh)
+        list :@char c.getenv("COPY_LIST")
+        if: list != 0
+            names_file :@c.FILE c.fopen(list "rb")
+            if: names_file != 0
+                line :[512]char
+                largest_name :[512]char
+                largest_name[0] := '\0'
+                texts :size_t 0U
+                all :size_t 0U
+                largest :size_t 0U
+                while: c.fgets(@line[0] 512 names_file) != 0
+                    end :size_t c.strlen(@line[0])
+                    while: end > 0U && (line[end - 1U] = '\n' || line[end - 1U] = '\r')
+                        end := end - 1U
+                        line[end] := '\0'
+                    if: end = 0U
+                        continue
+                    taken_now :size_t CopyMeasure\one_text\read(arena @line[0])
+                    texts += 1U
+                    all += taken_now
+                    if: taken_now > largest
+                        largest := taken_now
+                        c.strcpy(@largest_name[0] @line[0])
+                c.fclose(names_file)
+                c.printf("TEXTS %zu read and built each alone in a fresh arena: all %zu B, the largest %zu B (%s)\n" texts all largest @largest_name[0])
+        c.fflush(c.stdout)
+        # never run: a method that reads the graph makes the start whole
+        if: CopyMeasure\room = 0U
+            made :@KernelLmx sys.translate(@CopyMeasure)
+            if: made = 0
+                return: 7
+        return: 0

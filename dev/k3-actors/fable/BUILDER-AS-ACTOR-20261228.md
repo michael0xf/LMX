@@ -142,3 +142,11 @@ after each record at its bind, a filler for each field right after each new Stru
    one is settled by a later append); a late settle replaces the address in the slot and the judge counts the dead record.
 The judge of the layout: speed's walk of the whole graph — instructions, seconds and cache misses — beside the same walk
 of today's arena.
+
+**S2 (the dense TYPE group) is PARKED, with its count kept** (28 December, night; the author: no small things that give no
+many-fold gain and ask a large rework). finder's rough count by lines (dev/k3-work/finder/GROUPS-AND-CREATE-20261228.md):
+group lines `TYPE: …` — kernel 817 (464 with `:=`, 94 of them a computation), tests 881 (426, 99), programs 221 (68, 7);
+members by value in the kernel: DATA 334 ready, 351 without a value, 78 a computation; CODE 36 / 2 / 16. Readers of a
+group's members: builder.lm2 :2863, :2918; interpreter.lm2 :6048, :7625, :7670; unit.lm2 :2864; walk.lm2 :13733; the
+Writer by `colon_headed` and roles. Not ruled, and the case to rule when S2 comes: a member that is a computation.
+**The order of the author (same night): the arena — S1 — is the second many-fold work, ahead of the kernel's graph.**

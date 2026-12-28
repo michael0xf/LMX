@@ -1,5 +1,12 @@
 # An application without the kernel's graph: what a program still needs of the kernel, and where it lies (fable_pc, 28 December 2026; the third big work; a design, no code)
 
+**PARKED BY THE AUTHOR, 28 December, night (my chat, slips corrected):** «Короче, третье откладываем пока вообще.
+Подозреваю, вы опять что-то недодумали. Наоборот, фиксим компактную сборку — пусть пока держит полный граф в памяти.»
+K1–K5 are stopped; what fifth and mac-opus wrote stays in their folders, not connected. The hole I name myself: how an
+application without the kernel's text BUILDS another product (the Commander's IDE) — left below as «a second step»; the
+work does not go on before that is thought through. The work in force is the two fixes with the kernel's graph loaded as
+today: the tables (231) and the arena (S1).
+
 D, mine: the form and the slices. The rule is the author's. **Read:** finder's list of the readers
 (dev/k3-work/finder/KERNEL-GRAPH-READERS-20261228.md, incomplete by its own word); coder's page on what a call reads from a
 kernel method's node (dev/k3-work/coder/KERNEL-CALL-READS-20261228.md, cc518dc6d); fifth's five difficulties (his letter);
@@ -77,3 +84,46 @@ code, and of all its constants and TYPEs, only those members need anything at ru
 
 How many members a program can name by a package path; the bytes of their signatures; how many package TYPEs the
 signatures name; which rows of the acceptance name a kernel-internal group from a program's part (section 96).
+
+## Two additions of fifth, accepted (28 December, night)
+
+6. **A method-value between actors is not copied.** A copy, a letter and a join do not carry the descriptor: the receiver
+   takes its own by the path, as spellings are interned in the receiving context. The actor's table {path → descriptor}
+   goes through the checkpoint's journal like every row table. One correction of mine to his wording: the table is NOT a
+   root of the collection — it is swept like the name table: a row whose descriptor nothing else reaches leaves, and a
+   later naming makes the descriptor again (nobody held the old address, so nobody can tell).
+7. **The way back, «which method stands at this address of code»** (native_rows.lm2 :225; the printer, the translator):
+   an index by entry computed at the build as well. If the rows are laid in the order of their entries, the way back is
+   a halving and needs no second table — the one who writes K1 chooses by the bytes.
+
+## The form of the signature CHANGED to mac-opus's proposal (28 December, night; dev/k3-work/texts/no-kernel-graph/K2-FORM.md, 4172801eb)
+
+My points 3 and 4 give way. mac-opus read the code: a row has entry, shape, path, takes and address already; only the
+signature is missing; a dotted name is resolved in two places and both look for an ordinary Structure of the package;
+everything about a signature the interpreter asks of the group's DATA, by the same methods for the kernel and a program.
+**Ruled (D):** the row carries the member's declaration as LMX TEXT — a declaration without a body. At the first naming
+of a member the common parser reads that text into the actor's arena under a Structure named as the package and binds the
+row, as the start does today; afterwards the member is found by the ordinary step.
+- Why: the interpreter gets no second form of each question about a signature and `by_row` does not change; K3 comes by
+  itself (that Structure is the member's descriptor, one an actor); a constant and a TYPE are the same kind of row. The
+  price is a read of 50 to 150 bytes at the first naming and records for the named members only. The author's word of the
+  night: no large rework without a many-fold gain — this is the small one.
+- Fixed with it: only the declaration, never a body; the texts are written by the translator at the kernel's build (K1);
+  a member is read at its first naming, one by one — `import: pkg.*` and a bare name through an import ask the table by
+  the path and do not read a whole package; hidden inputs stay bits of `takes`, the kernel's inner TYPEs are `@` in the
+  text; between actors a member is not copied; there is no table {path → descriptor} of an actor — the package's
+  Structure stands for it (my «swept» of addition 6 is withdrawn).
+- Named for K5: `sys.translate` at run takes the kernel's own helpers by path today (`Platform\\no_local_memory` and the
+  like); they are no names of a program and will not be in the table — the translator knows them by their entries.
+
+## The counts are in (coder and finder, 28 December, night) — they decide sizes, and the sizes are small
+
+- Methods under `sys:` — 41, with 70 inputs; the bytes of their signatures about 2.0 KB (paths 1 074, input names 369,
+  TYPEs 431, results 169). `math\` in the kernel — 0. (dev/k3-work/finder/SYS-SIGNATURES-20261228.tsv)
+- Native rows — 3 406; by a path `sys\…` only two of them (`sys\sys\toLmx`, `sys\sys\endturn`): every other `sys.` method
+  is found by the interpreter in the graph today. So the members' table maps the path to the row's number, and K1 takes
+  that number from the node's own native row at the kernel's build.
+- The translator's helpers taken by name — 99 methods, 157 places, through two methods (mac-finder, e4903b181).
+So the two tables together are about 140 rows and a few kilobytes of declarations, against 114 MB of the kernel's graph at
+the start today. The question of point 5 (package TYPEs at the bring-up or at the first naming) falls away: a member is
+read at its first naming, and there are 41.

@@ -12,7 +12,7 @@
 | 4 | docs/spec/OPERATOR_DEPTH.en.md:19 | «There are no general `.op`, `..op` or `...op` abbreviations. … A dot immediately followed by `(` starts this modifier rather than a decimal fraction.» |
 | 5 | docs/spec/OPERATOR_DEPTH.en.md:96 | «Here `A .(1)* B` does not secretly perform row dots or another automatic scalar Map: the scalar base `*` needs an explicit admission for Array cells, otherwise it diagnoses them.» |
 | 6 | docs/spec/ARRAY_EXPRESSIONS.en.md:183 | «Automatic `[*]` contracts the last axis of A with the penultimate axis of B. Earlier batch shapes match exactly; absent or singleton batch axes do not broadcast.» |
-| 7 | docs/spec/FUSION.en.md:9 | «Ordinary Array operations are elementwise. `.(d)op` specifies one outer traversal; explicit depth 0 means ma[ximum]…» |
+| 7 | docs/spec/FUSION.en.md:9 | «Ordinary Array operations are elementwise. `.(d)op` specifies one outer traversal; explicit depth 0 means maximum depth and scalar cells. `[op ...]` retains its selected indexed/whole-object contract inside fuse. General `.op` abbreviations and depth-based callable aliases are not used.» |
 | 8 | html/LMX_semantics.en.md:2288 (и docs/spec/LMX_semantics.en.md:944) | «Here `math` is an ordinary Structure declared in the same text. The path `math\case\double` selects one of its branches. To access the kernel package of the same name, put a dot after `math`» |
 | 9 | html/operators.en.md:929 | «In `math.sdl\sqrt`, `math` comes from the file name [math.lm2](../docs/core_catalog/bindings/math.lm2).» |
 

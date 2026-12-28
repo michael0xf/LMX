@@ -28,4 +28,4 @@ canonical_assign_element	../programs/canonical_assign_element.lm2	Probe\run	198	
 library_path_own	../programs/library_path_own.lm2	Probe\run	5	a program with its own `slice`: its own list is taken
 library_path_own_letter	../programs/library_path_own_letter.lm2	-	5	a program with its own `slice`: its own list is taken (the interpreter, by a letter)
 library_path_nobody	../programs/library_path_nobody.lm2	Probe\run	refused:15 The program has no method of this name. nobody	a first name of a path that nobody has
-# the list of the library's own `slice` and `split` (programs rows-229/programs/library_path_slice, _split) need the library's folder beside the sources as `lmx_library`, which the runner does not lay: no row
+# the list of the library's own `slice` (programs/library_path_slice: 2) and `split` (library_path_split: 7) need the library beside the sources as `lmx_library`, which the runner does not lay: no rows

@@ -1,0 +1,7 @@
+# library-path: the first name of a path by the library (WALK-NOTES-20261222, section 71)
+
+`apply.py KERNELFOLDER`, over 227 (also lays over mac-opus's kc2). `throws: copy(@(slice\throws))`: a first name that no level declares stands for the public name of the connected library, as the head of a bare call does; one method, `state_library_face_to_ref_lmx\faced`, asked by the call and by the reader of a list. A name nobody has is refused as an undeclared call («no method of this name»), so the tool reads the library and walks once more.
+
+Proof over 227: generations equal, neighbours 46 of 47 (`field_call_empty`), rows `library_path_own`, `_own_letter`, `_nobody` of ACCEPTANCE-ROWS-229.tsv.
+
+With the library laid beside the sources as `lmx_library` (the books' `docs/spec/patterns/LMX_Fn_Receivers/src`), over kc2 with package-alias: `rows-229/programs/library_path_slice.lm2` **2** (the list read through two copies, the public face of slice, and a bracket slice), `library_path_split.lm2` **7** (the list of split on a method that is called), a bare call `some(1)` 7. The runner of the table does not lay the library, so these two are no rows. On released 227 both are refused («throws list»). The interpreter does not interpret a bracket slice yet. The tool reads the library only for a program that lies in `programs/`; for the same program in `tests/` it answered «no method of this name» on 227.

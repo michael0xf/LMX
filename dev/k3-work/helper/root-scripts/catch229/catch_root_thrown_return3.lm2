@@ -1,0 +1,14 @@
+Risky:
+    value :int
+    return: int
+    attempt:
+        throws: Missed
+        if: value = 0
+            throw: Missed()
+        return: value
+Risky\attempt(7)
+---
+    Risky\attempt(0)
+    catch:
+        Missed:
+            return: 3

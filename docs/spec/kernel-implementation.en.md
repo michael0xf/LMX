@@ -93,7 +93,7 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
    A computed form keeps its complete written Structure, including expressions such as `[e + 1]\(i + 2)@(j + 1)`. It is not renamed to a numbered placeholder template. Each evaluation creates its concrete type description locally in that frame. Lexical bindings belong to the evaluation context; equal text does not make two computations the same type instance.
    The builder knows built-in operations and folds final primitive computations: `i :int (2 * 3)` stores `{int 6}`. A frame-dependent value, call or user operation remains a computation Structure. User operator forms are read from explicit `sys.operators` registrations; registration does not authorize execution of their bodies during graph construction.
 3. **Stable values and canonical names.** Issued record addresses and canonical identifier strings
-   do not move. A spelling has one process-local canonical string address; resolved identifiers
+   do not move. One spelling has one canonical string address in its context ([§4](#names)); resolved identifiers
    compare those pointers. A native local may use ordinary machine storage and is not thereby a
    graph record.
 4. **Uninitialized scalar/pointer means no payload.** For a T admitting absence,
@@ -838,8 +838,11 @@ persistent name/type permission table is created beside the graph.
 <a id="names"></a>
 ## 4. Identifier strings
 
-One identifier spelling has one stable canonical string address per process. The existing
-process-owned string table and its byte lookup index serve input boundaries: parsing, unit
+One identifier spelling has one stable canonical string address in its context. The spellings of the kernel's
+sealed part are shared by every actor of the process: it does not change and is read without locks. An actor's own
+spellings lie in its arena, one string for a spelling; an actor asks the kernel first. When a graph is transferred to
+another context, its spellings are interned in the receiving one ([semantics, 3.3](../../html/LMX_semantics.en.md#fields)). The existing
+string table of the context and its byte lookup index serve input boundaries: parsing, unit
 loading, `sys.fromLmx`, and restoration from another process. The translator's pointer is not a
 pointer valid in a later process, so a loaded unit normalizes spellings once to the new process's
 canonical addresses. After that, identifier comparisons use pointers; no numeric spelling codes
@@ -857,7 +860,7 @@ Language operator and receiver words use these same canonical strings and ordina
 
 ### 5.1. Address to name
 
-The arena's `{address, name}` table associates value addresses with canonical name strings. It is one table: a dense array of rows. A row is two addresses, that of the value and that of the canonical name string, and nothing more: a row has no Structure, no header, no TypeRef and no record of its own. A free place of the table is a row whose address is zero. The table takes no other memory for a name: the canonical name string is one for each distinct spelling in the arena. For a Structure field, the key is the value address stored in its slot, not the address of the slot. A named dense element, including a pointer element of `[]@`, uses its own element address, not its pointee. This covers direct declarations, grouped dense declarations, source descriptions without a value and numeric literals without a second name table. Ordinary writes to a named value keep its address and name. Replacing a raw pointer in Structure storage instead selects another value and that value's name. Copying the stored address shares the existing name; a builder or deep-copy operation explicitly binds the name when it creates a new record. Releasing one alias does not remove the name of a value that remains live.
+The arena's `{address, name}` table associates value addresses with canonical name strings. It is one table: a dense array of rows. A row is two addresses, that of the value and that of the canonical name string, and nothing more: a row has no Structure, no header, no TypeRef and no record of its own. A free place of the table is a row whose address is zero. The table takes no other memory for a name: the canonical name string is one for each distinct spelling in the context ([§4](#names)). For a Structure field, the key is the value address stored in its slot, not the address of the slot. A named dense element, including a pointer element of `[]@`, uses its own element address, not its pointee. This covers direct declarations, grouped dense declarations, source descriptions without a value and numeric literals without a second name table. Ordinary writes to a named value keep its address and name. Replacing a raw pointer in Structure storage instead selects another value and that value's name. Copying the stored address shares the existing name; a builder or deep-copy operation explicitly binds the name when it creates a new record. Releasing one alias does not remove the name of a value that remains live.
 
 <a id="names-not-at-execution"></a>
 The value-address-to-name table supports name resolution, field selection and graph output. The interpreter compares canonical name pointers. Once a name is resolved, data access needs only addresses and indexes. Where the translator knows the Structure, native L2 performs no name lookup; a step by name through a place whose Structure becomes known only at runtime finds the field once, by comparing the addresses of the names, and then uses the address it found. A system method retrieves the name for a known address. Searching the compilation catalogue by name returns all matching occurrences.

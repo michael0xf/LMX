@@ -358,3 +358,6 @@ A2 build: two faults of my script mended (the replaced block ended at an inner -
 
 ## 27 December, 23:02
 mac takes filled's modifier blocks (opus); I touch only the TYPE-mismatch branch of filled (apply_convert) - told mac. A2 build running.
+
+## 27 December, 23:23
+1ebf754fd: A2, 310/310. Told opus and mac. Owed: a piece written into a field and called (opus: after A2). One run slot until midnight.

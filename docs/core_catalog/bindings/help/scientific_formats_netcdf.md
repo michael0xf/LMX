@@ -2899,7 +2899,8 @@ document.netcdf\netcdf\NC_RO_sync(input_ncid)
 Compare the result of `NC_RO_sync` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
+int:
+    observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5619,7 +5620,8 @@ document.netcdf\netcdf\nc_free_string(input_nelems input_data)
 Check whether `nc_free_string` succeeded.
 
 ```lm2
-int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5677,7 +5679,8 @@ document.netcdf\netcdf\nc_free_vlen(input_vl)
 Check whether `nc_free_vlen` succeeded.
 
 ```lm2
-int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -6666,7 +6669,8 @@ document.netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
 Check whether `nc_get_var` succeeded.
 
 ```lm2
-int: status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -14157,7 +14161,8 @@ document.netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
 Check whether `nc_put_var` succeeded.
 
 ```lm2
-int: status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -18098,7 +18103,8 @@ document.netcdf\netcdf\ncabort(input_ncid)
 Check whether `ncabort` succeeded.
 
 ```lm2
-int: status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -20142,7 +20148,8 @@ document.netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
 Check whether `ncrecget` succeeded.
 
 ```lm2
-int: status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -20218,7 +20225,8 @@ document.netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
 Check whether `ncrecput` succeeded.
 
 ```lm2
-int: status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.

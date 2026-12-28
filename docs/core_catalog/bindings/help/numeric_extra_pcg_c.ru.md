@@ -112,7 +112,8 @@ random.pcg_c\pcg32_boundedrand(input_bound)
 Получим номер грани игрального кубика.
 
 ```lm2
-uint32_t: sides := 6, face := random.pcg_c\pcg32_boundedrand(sides) + 1
+uint32_t:
+    sides := 6, face := random.pcg_c\pcg32_boundedrand(sides) + 1
 ```
 
 Вызов даёт число от 0 до 5. После прибавления единицы доступны грани 1–6.

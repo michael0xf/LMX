@@ -910,7 +910,8 @@ archive.miniz\mz_deflateEnd(input_pStream)
 Compare the result of `mz_deflateEnd` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected
+int:
+    observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1150,7 +1151,8 @@ archive.miniz\mz_inflateEnd(input_pStream)
 Compare the result of `mz_inflateEnd` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
+int:
+    observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

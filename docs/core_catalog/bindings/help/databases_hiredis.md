@@ -2566,7 +2566,8 @@ db.redis\hiredis\redisBufferRead(input_c)
 Compare the result of `redisBufferRead` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected
+int:
+    observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2618,7 +2619,8 @@ db.redis\hiredis\redisBufferWrite(input_c input_done)
 Compare the result of `redisBufferWrite` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected
+int:
+    observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4343,7 +4345,8 @@ db.redis\hiredis\redisLibevAttach(input_ac)
 Compare the result of `redisLibevAttach` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected
+int:
+    observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6536,7 +6539,8 @@ db.redis\hiredis\redisPollGetNow()
 Measure how far the result of `redisPollGetNow` lies from `reference`.
 
 ```lm2
-double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference
+double:
+    observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -6884,7 +6888,8 @@ db.redis\hiredis\redisReconnect(input_c)
 Compare the result of `redisReconnect` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected
+int:
+    observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

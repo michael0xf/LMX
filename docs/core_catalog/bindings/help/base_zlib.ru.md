@@ -1303,7 +1303,8 @@ archive.zlib\deflateReset(input_strm)
 Сверим ответ `deflateReset` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := archive.zlib\deflateReset(strm), matches := observed = expected
+int:
+    observed := archive.zlib\deflateReset(strm), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2994,7 +2995,8 @@ archive.zlib\inflate(input_strm input_flush)
 Сверим ответ `inflate` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := archive.zlib\inflate(strm flush), matches := observed = expected
+int:
+    observed := archive.zlib\inflate(strm flush), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

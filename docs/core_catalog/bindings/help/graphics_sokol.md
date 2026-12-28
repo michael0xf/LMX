@@ -502,7 +502,8 @@ image.gpu\sokol\sapp_frame_duration()
 Convert average frame duration from seconds to milliseconds.
 
 ```lm2
-double: seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
+double:
+    seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
 ```
 
 At 60 frames per second each frame takes about 16.67 ms.
@@ -859,7 +860,8 @@ image.gpu\sokol\sapp_heightf()
 Divide the screen horizontally between two players.
 
 ```lm2
-float: height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
+float:
+    height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
 ```
 
 At 1080 pixels high, each view gets 540 pixels.
@@ -1731,7 +1733,8 @@ image.gpu\sokol\sapp_widthf()
 Measure how far the result of `sapp_widthf` lies from `reference`.
 
 ```lm2
-float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
+float:
+    observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -10491,7 +10494,8 @@ image.gpu\sokol\sgl_deg(input_rad)
 Convert a camera’s half-turn to degrees.
 
 ```lm2
-float: radians := 3.14159265, degrees := image.gpu\sokol\sgl_deg(radians)
+float:
+    radians := 3.14159265, degrees := image.gpu\sokol\sgl_deg(radians)
 ```
 
 A half-turn gives 180°.
@@ -11284,7 +11288,8 @@ image.gpu\sokol\sgl_num_vertices()
 Compare the result of `sgl_num_vertices` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
+int:
+    measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

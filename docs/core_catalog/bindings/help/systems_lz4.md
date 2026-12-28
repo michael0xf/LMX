@@ -11,7 +11,8 @@ Reserve four bytes for a block header before compressing ten bytes with LZ4.
 BlockWithHeader:
     return: int
     run:
-        int: sourceBytes := 10, capacity := archive.lz4\compressBound(sourceBytes)
+        int:
+            sourceBytes := 10, capacity := archive.lz4\compressBound(sourceBytes)
         if: capacity = 0
             return: 0
         return: capacity + 4
@@ -556,7 +557,8 @@ archive.lz4\LZ4F_compressionLevel_max()
 Compare the result of `LZ4F_compressionLevel_max` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = expected
+int:
+    observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

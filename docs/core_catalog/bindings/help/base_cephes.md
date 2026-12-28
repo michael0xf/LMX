@@ -11,7 +11,8 @@ Find the probability below the centre of a standard normal distribution. At the 
 NormalMidpoint:
     return: double
     run:
-        double: offset := 0.0, errorFunction := math.cephes\erf(offset)
+        double:
+            offset := 0.0, errorFunction := math.cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -451,7 +452,8 @@ With both parameters set to one, the beta integral has a constant integrand.
 UniformWeight:
     return: double
     run:
-        double: first := 1.0, second := 1.0
+        double:
+            first := 1.0, second := 1.0
         return: math.cephes\beta(first second)
 ```
 
@@ -525,7 +527,8 @@ math.cephes\cabs(input_z)
 Measure how far the result of `cabs` lies from `reference`.
 
 ```lm2
-double: observed := math.cephes\cabs(z), difference := observed - reference
+double:
+    observed := math.cephes\cabs(z), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2335,7 +2338,8 @@ Find the diagonal of a 12 cm by 5 cm screen.
 ScreenDiagonal:
     return: double
     run:
-        double: width := 12.0, height := 5.0
+        double:
+            width := 12.0, height := 5.0
         return: math.cephes\hypot(width height)
 ```
 
@@ -3403,7 +3407,8 @@ math.cephes\mtherr(input_name input_code)
 Compare the result of `mtherr` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := math.cephes\mtherr(name code), matches := observed = expected
+int:
+    observed := math.cephes\mtherr(name code), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4424,7 +4429,8 @@ math.cephes\struve(input_v input_x)
 Measure how far the result of `struve` lies from `reference`.
 
 ```lm2
-double: observed := math.cephes\struve(v x), difference := observed - reference
+double:
+    observed := math.cephes\struve(v x), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.

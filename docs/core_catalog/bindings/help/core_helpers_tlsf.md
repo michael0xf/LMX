@@ -251,7 +251,8 @@ os.memory\tlsf\tlsf_check(input_tlsf)
 Compare the result of `tlsf_check` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
+int:
+    observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

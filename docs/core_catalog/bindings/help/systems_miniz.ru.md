@@ -910,7 +910,8 @@ archive.miniz\mz_deflateEnd(input_pStream)
 Сверим ответ `mz_deflateEnd` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected
+int:
+    observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1150,7 +1151,8 @@ archive.miniz\mz_inflateEnd(input_pStream)
 Сверим ответ `mz_inflateEnd` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
+int:
+    observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -2060,7 +2060,8 @@ video.pl_mpeg\plm_get_width(input_self)
 Compare the result of `plm_get_width` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
+int:
+    measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

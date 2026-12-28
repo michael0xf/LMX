@@ -11,7 +11,8 @@
 SavedFlag:
     return: uint32_t
     run:
-        uint32_t: status := 5, mask := 1
+        uint32_t:
+            status := 5, mask := 1
         return: number.decimal\decnumber\decContextTestSavedStatus(status mask)
 ```
 

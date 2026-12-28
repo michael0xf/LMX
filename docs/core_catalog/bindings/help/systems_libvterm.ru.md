@@ -163,7 +163,8 @@ ui.terminal\libvterm\vterm_color_is_equal(input_a input_b)
 Сохраним ответ `vterm_color_is_equal` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := ui.terminal\libvterm\vterm_color_is_equal(a b)
+int:
+    matches := 0, flag := ui.terminal\libvterm\vterm_color_is_equal(a b)
 if: flag
     matches += 1
 ```

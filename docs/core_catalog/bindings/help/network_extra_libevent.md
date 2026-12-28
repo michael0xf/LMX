@@ -10761,7 +10761,8 @@ net.event\libevent\remove_timer(input_ev)
 Check whether `remove_timer` succeeded.
 
 ```lm2
-int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0
+int:
+    status := net.event\libevent\remove_timer(ev), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -13289,7 +13290,8 @@ net.event\libevent\evhttp_request_is_owned(input_req)
 Record the answer from `evhttp_request_is_owned` and count true results.
 
 ```lm2
-int: matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
+int:
+    matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
 if: flag
     matches += 1
 ```
@@ -15362,7 +15364,8 @@ net.event\libevent\evrpc_make_request(input_ctx)
 Check whether `evrpc_make_request` succeeded.
 
 ```lm2
-int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
+int:
+    status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -17070,7 +17073,8 @@ net.event\libevent\evutil_closesocket(input_sock)
 Check whether `evutil_closesocket` succeeded.
 
 ```lm2
-int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
+int:
+    status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.

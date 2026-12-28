@@ -2885,7 +2885,8 @@ image.stb\stbi_is_hdr(input_filename)
 Сохраним ответ `stbi_is_hdr` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := image.stb\stbi_is_hdr(filename)
+int:
+    matches := 0, flag := image.stb\stbi_is_hdr(filename)
 if: flag
     matches += 1
 ```
@@ -4516,7 +4517,8 @@ image.stb\stbir_build_samplers(input_resize)
 Сверим ответ `stbir_build_samplers` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
+int:
+    observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4716,7 +4718,8 @@ image.stb\stbir_resize_extended(input_resize)
 Сверим ответ `stbir_resize_extended` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
+int:
+    observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -8210,7 +8213,8 @@ text.font\stb\stbtt_GetNumberOfFonts(input_data)
 Сравним результат `stbtt_GetNumberOfFonts` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
+int:
+    measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

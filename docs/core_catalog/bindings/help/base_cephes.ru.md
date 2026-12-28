@@ -11,7 +11,8 @@
 NormalMidpoint:
     return: double
     run:
-        double: offset := 0.0, errorFunction := math.cephes\erf(offset)
+        double:
+            offset := 0.0, errorFunction := math.cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -451,7 +452,8 @@ math.cephes\beta(input_a input_b)
 UniformWeight:
     return: double
     run:
-        double: first := 1.0, second := 1.0
+        double:
+            first := 1.0, second := 1.0
         return: math.cephes\beta(first second)
 ```
 
@@ -525,7 +527,8 @@ math.cephes\cabs(input_z)
 Измерим отклонение результата `cabs` от опорного значения `reference`.
 
 ```lm2
-double: observed := math.cephes\cabs(z), difference := observed - reference
+double:
+    observed := math.cephes\cabs(z), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2335,7 +2338,8 @@ math.cephes\hypot(input_x input_y)
 ScreenDiagonal:
     return: double
     run:
-        double: width := 12.0, height := 5.0
+        double:
+            width := 12.0, height := 5.0
         return: math.cephes\hypot(width height)
 ```
 
@@ -3403,7 +3407,8 @@ math.cephes\mtherr(input_name input_code)
 Сверим ответ `mtherr` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := math.cephes\mtherr(name code), matches := observed = expected
+int:
+    observed := math.cephes\mtherr(name code), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4424,7 +4429,8 @@ math.cephes\struve(input_v input_x)
 Измерим отклонение результата `struve` от опорного значения `reference`.
 
 ```lm2
-double: observed := math.cephes\struve(v x), difference := observed - reference
+double:
+    observed := math.cephes\struve(v x), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

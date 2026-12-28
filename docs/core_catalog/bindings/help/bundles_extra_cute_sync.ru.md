@@ -333,7 +333,8 @@ os.thread\cute_sync\cute_core_count()
 Оставим один логический процессор для интерфейса программы, остальные выделим рабочим потокам.
 
 ```lm2
-int: cores := os.thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1
+int:
+    cores := os.thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1
 ```
 
 При восьми процессорах получим семь рабочих потоков. Если процессор один или число неизвестно, создадим один поток.

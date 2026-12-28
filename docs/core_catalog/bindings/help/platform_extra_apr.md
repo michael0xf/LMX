@@ -5991,7 +5991,8 @@ text.apr\fnmatch_test(input_pattern)
 Compare the result of `fnmatch_test` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := text.apr\fnmatch_test(pattern), matches := observed = expected
+int:
+    observed := text.apr\fnmatch_test(pattern), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -8976,7 +8977,8 @@ os.apr\os_thread_equal(input_tid1 input_tid2)
 Compare the result of `os_thread_equal` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
+int:
+    observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -16414,7 +16416,8 @@ net.apr\sockaddr_is_wildcard(input_addr)
 Record the answer from `sockaddr_is_wildcard` and count true results.
 
 ```lm2
-int: matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
+int:
+    matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
 if: flag
     matches += 1
 ```

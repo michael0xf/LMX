@@ -12,7 +12,8 @@ SelectIcon:
     icons :@image.libnsbmp\ico_collection
     return: @image.libnsbmp\bmp_image
     run:
-        uint16_t: width := 32, height := 32
+        uint16_t:
+            width := 32, height := 32
         return: image.libnsbmp\ico_find(icons width height)
 ```
 

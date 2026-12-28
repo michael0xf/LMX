@@ -1317,7 +1317,8 @@ number.real\libbf\is_nan(input_a)
 Сверим ответ `is_nan` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := number.real\libbf\is_nan(a), matches := observed = expected
+int:
+    observed := number.real\libbf\is_nan(a), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2154,7 +2155,8 @@ number.real\libbf\resize(input_r input_len)
 Сверим ответ `resize` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := number.real\libbf\resize(r len), matches := observed = expected
+int:
+    observed := number.real\libbf\resize(r len), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3150,7 +3152,8 @@ number.real\libbf\bfdec_get_int32(input_pres input_a)
 Сверим ответ `bfdec_get_int32` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
+int:
+    observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -5154,7 +5154,8 @@ os.apr_util\ldap_is_ldap_url(input_url)
 Сохраним ответ `ldap_is_ldap_url` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
+int:
+    matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
 if: flag
     matches += 1
 ```
@@ -11093,7 +11094,8 @@ os.apr_util\ldap_info(input_pool input_result_err)
 
 ```lm2
 info :@os.apr_util\apr_ldap_err_t
-int: status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
+int:
+    status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
 ```
 
 При успехе поле reason содержит название реализации. Прочитайте его до очистки пула.
@@ -11261,7 +11263,8 @@ os.apr_util\ldap_ssl_deinit()
 Перед перезапуском службы закроем все соединения LDAP и завершим работу подсистемы TLS.
 
 ```lm2
-int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
+int:
+    status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
 ```
 
 При успехе получим 1. На платформах, где отдельная очистка не нужна, функция тоже возвращает код 0.
@@ -11304,7 +11307,8 @@ os.apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type i
 
 ```lm2
 detail :@os.apr_util\apr_ldap_err_t
-int: status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
+int:
+    status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
 ```
 
 Код 0 подтверждает завершение инициализации. Для проверки сертификата сервера потребуются настройки доверенных центров сертификации.

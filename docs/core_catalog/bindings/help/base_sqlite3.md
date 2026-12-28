@@ -470,7 +470,8 @@ db.sql\sqlite3\backup_pagecount(input_p)
 Compare the result of `backup_pagecount` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
+int:
+    measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2411,7 +2412,8 @@ db.sql\sqlite3\column_count(input_pStmt)
 Compare the result of `column_count` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16
+int:
+    measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -10941,7 +10943,8 @@ db.sql\sqlite3\str_length(input_arg1)
 Compare the result of `str_length` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
+int:
+    measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

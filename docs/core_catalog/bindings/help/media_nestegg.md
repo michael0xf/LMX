@@ -826,7 +826,8 @@ video.nestegg\nestegg_read_reset(input_context)
 Compare the result of `nestegg_read_reset` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
+int:
+    observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

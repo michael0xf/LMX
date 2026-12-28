@@ -1829,7 +1829,8 @@ crypto.mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
 Check whether `mbedtls_asn1_get_len` succeeded.
 
 ```lm2
-int: status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
+int:
+    status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -10437,7 +10438,8 @@ crypto.mbedtls\mbedtls_ecdsa_can_do(input_gid)
 Compare the result of `mbedtls_ecdsa_can_do` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
+int:
+    observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -12955,7 +12957,8 @@ crypto.mbedtls\mbedtls_ecp_is_zero(input_pt)
 Compare the result of `mbedtls_ecp_is_zero` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
+int:
+    observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -19955,7 +19958,8 @@ crypto.mbedtls\mbedtls_mpi_lset(input_X input_z)
 Check whether `mbedtls_mpi_lset` succeeded.
 
 ```lm2
-int: status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
+int:
+    status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -21732,7 +21736,8 @@ net.mbedtls\mbedtls_net_set_block(input_ctx)
 Check whether `mbedtls_net_set_block` succeeded.
 
 ```lm2
-int: status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
+int:
+    status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -36069,7 +36074,8 @@ net.tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
 Record the answer from `mbedtls_ssl_is_handshake_over` and count true results.
 
 ```lm2
-int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+int:
+    matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
 if: flag
     matches += 1
 ```
@@ -36710,7 +36716,8 @@ net.tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
 Check whether `mbedtls_ssl_session_reset` succeeded.
 
 ```lm2
-int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
+int:
+    status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -39533,7 +39540,8 @@ crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
 Record the answer from `mbedtls_x509_crt_is_revoked` and count true results.
 
 ```lm2
-int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+int:
+    matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
 if: flag
     matches += 1
 ```
@@ -40989,7 +40997,8 @@ crypto.certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
 Record the answer from `mbedtls_x509_time_is_past` and count true results.
 
 ```lm2
-int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
+int:
+    matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
 if: flag
     matches += 1
 ```
@@ -48000,7 +48009,8 @@ crypto.mbedtls\psa_key_id_is_builtin(input_key_id)
 Record the answer from `psa_key_id_is_builtin` and count true results.
 
 ```lm2
-int: matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
+int:
+    matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
 if: flag
     matches += 1
 ```

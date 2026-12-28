@@ -1086,7 +1086,8 @@ db.flash\flashdb\fdb_tsl_max_blob_count(input_db)
 Журнал получает одно измерение в минуту. Узнаем, хватит ли его ёмкости на сутки, если каждое измерение займёт максимально допустимое место.
 
 ```lm2
-size_t: minutes := 1440, capacity := db.flash\flashdb\fdb_tsl_max_blob_count(logStore)
+size_t:
+    minutes := 1440, capacity := db.flash\flashdb\fdb_tsl_max_blob_count(logStore)
 fullDay :int (capacity >= minutes)
 ```
 

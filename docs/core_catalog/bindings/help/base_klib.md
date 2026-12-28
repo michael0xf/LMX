@@ -11,7 +11,8 @@ Find the probability of exceeding the mean of a standard normal distribution. He
 UpperHalf:
     return: double
     run:
-        double: offset := 0.0, tail := seq.klib\kf_erfc(offset)
+        double:
+            offset := 0.0, tail := seq.klib\kf_erfc(offset)
         return: tail / 2.0
 ```
 
@@ -296,7 +297,8 @@ seq.klib\bgzf_is_bgzf(input_fn)
 Record the answer from `bgzf_is_bgzf` and count true results.
 
 ```lm2
-int: matches := 0, flag := seq.klib\bgzf_is_bgzf(fn)
+int:
+    matches := 0, flag := seq.klib\bgzf_is_bgzf(fn)
 if: flag
     matches += 1
 ```
@@ -2216,7 +2218,8 @@ seq.klib\kf_gammap(input_s input_z)
 Measure how far the result of `kf_gammap` lies from `reference`.
 
 ```lm2
-double: observed := seq.klib\kf_gammap(s z), difference := observed - reference
+double:
+    observed := seq.klib\kf_gammap(s z), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2290,7 +2293,8 @@ seq.klib\kf_lgamma(input_z)
 Measure how far the result of `kf_lgamma` lies from `reference`.
 
 ```lm2
-double: observed := seq.klib\kf_lgamma(z), difference := observed - reference
+double:
+    observed := seq.klib\kf_lgamma(z), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -3784,7 +3788,8 @@ seq.klib\ks_resize(input_s input_size)
 Compare the result of `ks_resize` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := seq.klib\ks_resize(s size), matches := observed = expected
+int:
+    observed := seq.klib\ks_resize(s size), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

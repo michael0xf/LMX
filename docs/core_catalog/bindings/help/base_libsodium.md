@@ -269,7 +269,8 @@ crypto.libsodium\crypto_aead_aegis128l_keybytes()
 How much space does a hexadecimal display of `crypto_aead_aegis128l_keybytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -420,7 +421,8 @@ crypto.libsodium\crypto_aead_aegis256_abytes()
 How much space does a hexadecimal display of `crypto_aead_aegis256_abytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -5559,7 +5561,8 @@ crypto.libsodium\crypto_core_ed25519_is_valid_point(input_p)
 Record the answer from `crypto_core_ed25519_is_valid_point` and count true results.
 
 ```lm2
-int: matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)
+int:
+    matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)
 if: flag
     matches += 1
 ```
@@ -6584,7 +6587,8 @@ crypto.libsodium\crypto_core_ristretto255_is_valid_point(input_p)
 Record the answer from `crypto_core_ristretto255_is_valid_point` and count true results.
 
 ```lm2
-int: matches := 0, flag := crypto.libsodium\crypto_core_ristretto255_is_valid_point(p)
+int:
+    matches := 0, flag := crypto.libsodium\crypto_core_ristretto255_is_valid_point(p)
 if: flag
     matches += 1
 ```
@@ -7953,7 +7957,8 @@ crypto.libsodium\crypto_generichash_bytes()
 How much space does a hexadecimal display of `crypto_generichash_bytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -8433,7 +8438,8 @@ crypto.libsodium\crypto_hash_sha256_bytes()
 How much space does a hexadecimal display of `crypto_hash_sha256_bytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -8625,7 +8631,8 @@ crypto.libsodium\crypto_hash_sha3256_bytes()
 How much space does a hexadecimal display of `crypto_hash_sha3256_bytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -9147,7 +9154,8 @@ crypto.libsodium\crypto_ipcrypt_bytes()
 How much space does a hexadecimal display of `crypto_ipcrypt_bytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -11354,7 +11362,8 @@ crypto.libsodium\crypto_kem_seedbytes()
 How much space does a hexadecimal display of `crypto_kem_seedbytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -11902,7 +11911,8 @@ crypto.libsodium\crypto_kx_seedbytes()
 How much space does a hexadecimal display of `crypto_kx_seedbytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -17652,7 +17662,8 @@ crypto.libsodium\crypto_sign_bytes()
 How much space does a hexadecimal display of `crypto_sign_bytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -19403,7 +19414,8 @@ crypto.libsodium\crypto_stream_keybytes()
 How much space does a hexadecimal display of `crypto_stream_keybytes()` bytes take?
 
 ```lm2
-size_t: bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
+size_t:
+    bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
 ```
 
 One byte gives two digits. For 32 bytes the display takes 64 characters.

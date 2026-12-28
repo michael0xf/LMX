@@ -11,7 +11,8 @@
 UpperHalf:
     return: double
     run:
-        double: offset := 0.0, tail := seq.klib\kf_erfc(offset)
+        double:
+            offset := 0.0, tail := seq.klib\kf_erfc(offset)
         return: tail / 2.0
 ```
 
@@ -296,7 +297,8 @@ seq.klib\bgzf_is_bgzf(input_fn)
 Сохраним ответ `bgzf_is_bgzf` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := seq.klib\bgzf_is_bgzf(fn)
+int:
+    matches := 0, flag := seq.klib\bgzf_is_bgzf(fn)
 if: flag
     matches += 1
 ```
@@ -2209,7 +2211,8 @@ seq.klib\kf_gammap(input_s input_z)
 Измерим отклонение результата `kf_gammap` от опорного значения `reference`.
 
 ```lm2
-double: observed := seq.klib\kf_gammap(s z), difference := observed - reference
+double:
+    observed := seq.klib\kf_gammap(s z), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2283,7 +2286,8 @@ seq.klib\kf_lgamma(input_z)
 Измерим отклонение результата `kf_lgamma` от опорного значения `reference`.
 
 ```lm2
-double: observed := seq.klib\kf_lgamma(z), difference := observed - reference
+double:
+    observed := seq.klib\kf_lgamma(z), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -3775,7 +3779,8 @@ seq.klib\ks_resize(input_s input_size)
 Сверим ответ `ks_resize` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := seq.klib\ks_resize(s size), matches := observed = expected
+int:
+    observed := seq.klib\ks_resize(s size), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -11,7 +11,8 @@
 ScalePositions:
     return: int
     run:
-        int: samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)
+        int:
+            samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)
         return: scales * samples
 ```
 

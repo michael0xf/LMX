@@ -1682,7 +1682,8 @@ crypto.mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
 Проверим, успешно ли завершился вызов `mbedtls_asn1_get_len`.
 
 ```lm2
-int: status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
+int:
+    status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -9805,7 +9806,8 @@ crypto.mbedtls\mbedtls_ecdsa_can_do(input_gid)
 Сверим ответ `mbedtls_ecdsa_can_do` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
+int:
+    observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -12197,7 +12199,8 @@ crypto.mbedtls\mbedtls_ecp_is_zero(input_pt)
 Сверим ответ `mbedtls_ecp_is_zero` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
+int:
+    observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -18851,7 +18854,8 @@ crypto.mbedtls\mbedtls_mpi_lset(input_X input_z)
 Проверим, успешно ли завершился вызов `mbedtls_mpi_lset`.
 
 ```lm2
-int: status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
+int:
+    status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -20559,7 +20563,8 @@ net.mbedtls\mbedtls_net_set_block(input_ctx)
 Проверим, успешно ли завершился вызов `mbedtls_net_set_block`.
 
 ```lm2
-int: status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
+int:
+    status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -33783,7 +33788,8 @@ net.tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
 Сохраним ответ `mbedtls_ssl_is_handshake_over` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+int:
+    matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
 if: flag
     matches += 1
 ```
@@ -34313,7 +34319,8 @@ net.tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
 Проверим, успешно ли завершился вызов `mbedtls_ssl_session_reset`.
 
 ```lm2
-int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
+int:
+    status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -36854,7 +36861,8 @@ crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(input_crt input_crl)
 Сохраним ответ `mbedtls_x509_crt_is_revoked` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+int:
+    matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
 if: flag
     matches += 1
 ```
@@ -38198,7 +38206,8 @@ crypto.certificate\mbedtls\mbedtls_x509_time_is_past(input_to)
 Сохраним ответ `mbedtls_x509_time_is_past` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
+int:
+    matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
 if: flag
     matches += 1
 ```
@@ -44309,7 +44318,8 @@ crypto.mbedtls\psa_key_id_is_builtin(input_key_id)
 Сохраним ответ `psa_key_id_is_builtin` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
+int:
+    matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
 if: flag
     matches += 1
 ```

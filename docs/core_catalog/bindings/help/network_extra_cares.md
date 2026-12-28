@@ -111,7 +111,8 @@ net.dns\cares\ares_create_query(input_name input_dnsclass input_recordType input
 Prepare an IPv4 address query for the C string name containing example.com. Class Internet and record type A both have code 1. Use identifier 42 to match the reply.
 
 ```lm2
-int: dnsClass := 1, recordType := 1
+int:
+    dnsClass := 1, recordType := 1
 queryId :ushort 42
 packet :@uchar
 int:
@@ -3136,7 +3137,8 @@ net.dns\cares\ares_library_init(input_flags)
 Compare the result of `ares_library_init` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net.dns\cares\ares_library_init(flags), matches := observed = expected
+int:
+    observed := net.dns\cares\ares_library_init(flags), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

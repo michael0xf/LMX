@@ -640,7 +640,8 @@ geo.shapelib\DBFGetRecordCount(input_psDBF)
 Compare the result of `DBFGetRecordCount` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
+int:
+    measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

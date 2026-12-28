@@ -1848,7 +1848,8 @@ image.tiff\libtiff\TIFFFlush(input_tif)
 Compare the result of `TIFFFlush` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
+int:
+    observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2926,7 +2927,8 @@ image.tiff\libtiff\TIFFIsTiled(input_arg1)
 Record the answer from `TIFFIsTiled` and count true results.
 
 ```lm2
-int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
+int:
+    matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
 if: flag
     matches += 1
 ```
@@ -3868,7 +3870,8 @@ image.tiff\libtiff\TIFFReadDirectory(input_tif)
 Compare the result of `TIFFReadDirectory` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
+int:
+    observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

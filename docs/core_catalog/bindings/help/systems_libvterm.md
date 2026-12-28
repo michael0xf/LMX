@@ -163,7 +163,8 @@ ui.terminal\libvterm\vterm_color_is_equal(input_a input_b)
 Record the answer from `vterm_color_is_equal` and count true results.
 
 ```lm2
-int: matches := 0, flag := ui.terminal\libvterm\vterm_color_is_equal(a b)
+int:
+    matches := 0, flag := ui.terminal\libvterm\vterm_color_is_equal(a b)
 if: flag
     matches += 1
 ```

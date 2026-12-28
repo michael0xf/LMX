@@ -12124,7 +12124,8 @@ document.xml\libxml2\xmlDictSize(input_dict)
 Compare the result of `xmlDictSize` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
+int:
+    measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -16668,7 +16669,8 @@ document.xml\libxml2\xmlHashSize(input_hash)
 Compare the result of `xmlHashSize` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
+int:
+    measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -44501,7 +44503,8 @@ document.xml\libxml2\xmlUTF8Size(input_utf)
 Buffer `utf` starts with the Cyrillic letter “я” in UTF-8. Find the byte length of its first character.
 
 ```lm2
-int: bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
+int:
+    bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
 ```
 
 The letter “я” occupies two bytes. A result of −1 is an error and cannot be used as a length.
@@ -48596,7 +48599,8 @@ document.xpath\libxml2\xmlXPathIsInf(input_val)
 Record the answer from `xmlXPathIsInf` and count true results.
 
 ```lm2
-int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
+int:
+    matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
 if: flag
     matches += 1
 ```

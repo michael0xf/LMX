@@ -11,7 +11,8 @@
 AnimatedPosition:
     return: float
     run:
-        float: time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)
+        float:
+            time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1045,7 +1046,8 @@ math.linear\cglm\aabb_size(input_box)
 Коробка box имеет размеры 3 × 4 × 12. Найдём радиус сферы с центром в середине коробки, проходящей через её вершины.
 
 ```lm2
-float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
+float:
+    diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
 ```
 
 Диагональ равна 13, радиус равен 6,5.
@@ -2041,7 +2043,8 @@ math.linear\cglm\ease_exp_in(input_t)
 Путь анимации равен 320 пикселям. Как далеко объект продвинется за первую половину времени при экспоненциальном разгоне?
 
 ```lm2
-float: elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)
+float:
+    elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)
 ```
 
 Пройдена 1/32 пути, то есть 10 пикселей. Основное движение придётся на вторую половину.
@@ -4491,7 +4494,8 @@ math.linear\cglm\ivec2_dot(input_a input_b)
 Проверим, перпендикулярны ли два ненулевых вектора сетки с координатами (2, 1) и (−1, 2).
 
 ```lm2
-int: product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
+int:
+    product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
 ```
 
 Скалярное произведение равно −2 + 2 = 0. Направления образуют прямой угол.
@@ -6464,7 +6468,8 @@ math.linear\cglm\ivec3_norm(input_v)
 Сверим ответ `ivec3_norm` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
+int:
+    observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -9125,7 +9130,8 @@ math.linear\cglm\mat2_det(input_m)
 Измерим отклонение результата `mat2_det` от опорного значения `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference
+float:
+    observed := math.linear\cglm\mat2_det(m), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -10193,7 +10199,8 @@ math.linear\cglm\mat3_det(input_mat)
 Измерим отклонение результата `mat3_det` от опорного значения `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
+float:
+    observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -14243,7 +14250,8 @@ math.linear\cglm\perlin_vec4(input_point)
 Измерим отклонение результата `perlin_vec4` от опорного значения `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
+float:
+    observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -17127,7 +17135,8 @@ math.linear\cglm\project_z(input_v input_m)
 Измерим отклонение результата `project_z` от опорного значения `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\project_z(v m), difference := observed - reference
+float:
+    observed := math.linear\cglm\project_z(v m), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -17371,7 +17380,8 @@ math.linear\cglm\quat_angle(input_q)
 Кватернион q задаёт поворот камеры на четверть оборота. Выразим угол в градусах.
 
 ```lm2
-float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
+float:
+    radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
 ```
 
 Из 1,57 радиана получим примерно 90°.
@@ -17742,7 +17752,8 @@ math.linear\cglm\quat_imaglen(input_q)
 Измерим отклонение результата `quat_imaglen` от опорного значения `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
+float:
+    observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -19792,7 +19803,8 @@ math.linear\cglm\smooth(input_t)
 Найдём середину плавного перехода.
 
 ```lm2
-float: t := 0.5, weight := math.linear\cglm\smooth(t)
+float:
+    t := 0.5, weight := math.linear\cglm\smooth(t)
 ```
 
 При `t = 0.5` вес равен 0,5.
@@ -24494,7 +24506,8 @@ math.linear\cglm\vec3_hadd(input_v)
 Измерим отклонение результата `vec3_hadd` от опорного значения `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
+float:
+    observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -27339,7 +27352,8 @@ math.linear\cglm\vec4_hadd(input_v)
 Вектор readings хранит четыре температуры — 18, 20, 21 и 21 градус. Вычислим среднее.
 
 ```lm2
-float: total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0
+float:
+    total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0
 ```
 
 Сумма равна 80, средняя температура равна 20 градусам.

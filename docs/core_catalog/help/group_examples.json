@@ -135,7 +135,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := db.redis\\hiredis\\redisBufferRead(c), matches := observed = expected"
+      "int:",
+      "    observed := db.redis\\hiredis\\redisBufferRead(c), matches := observed = expected"
     ]
   },
   "capi_0199d8daa46d846b": {
@@ -149,7 +150,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := archive.zlib\\deflateReset(strm), matches := observed = expected"
+      "int:",
+      "    observed := archive.zlib\\deflateReset(strm), matches := observed = expected"
     ]
   },
   "capi_01dc87e22e99ad90": {
@@ -197,7 +199,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := text.apr\\fnmatch_test(pattern), matches := observed = expected"
+      "int:",
+      "    observed := text.apr\\fnmatch_test(pattern), matches := observed = expected"
     ]
   },
   "capi_02859286543d80c9": {
@@ -651,7 +654,8 @@
       "The cosine is 0.5, so the projection is four metres."
     ],
     "code": [
-      "double: angle := 1.0471975512, metres := 8.0 * math.sdl\\cos(angle)"
+      "double:",
+      "    angle := 1.0471975512, metres := 8.0 * math.sdl\\cos(angle)"
     ]
   },
   "capi_06031fdb66c1548b": {
@@ -716,7 +720,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := document.pdf\\pdfgen\\pdf_height(pdf), difference := observed - reference"
+      "float:",
+      "    observed := document.pdf\\pdfgen\\pdf_height(pdf), difference := observed - reference"
     ]
   },
   "capi_066c3c725df59ae6": {
@@ -843,7 +848,8 @@
       "The result is 2750 grams. The input uses a decimal point."
     ],
     "code": [
-      "double: kilos := text.sdl\\atof(weight), grams := kilos * 1000.0"
+      "double:",
+      "    kilos := text.sdl\\atof(weight), grams := kilos * 1000.0"
     ]
   },
   "capi_0817dbcfc406c738": {
@@ -857,7 +863,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.real\\libbf\\resize(r len), matches := observed = expected"
+      "int:",
+      "    observed := number.real\\libbf\\resize(r len), matches := observed = expected"
     ]
   },
   "capi_083771a9cc950cc0": {
@@ -1218,7 +1225,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := crypto.mbedtls\\mbedtls_ecdsa_can_do(gid), matches := observed = expected"
+      "int:",
+      "    observed := crypto.mbedtls\\mbedtls_ecdsa_can_do(gid), matches := observed = expected"
     ]
   },
   "capi_0b81c4a5c435e9ca": {
@@ -1478,7 +1486,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := ui.nuklear\\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := ui.nuklear\\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16"
     ]
   },
   "capi_0d88fc9c0d0eaf71": {
@@ -1492,7 +1501,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := net.lwip\\sys_mbox_valid(mbox), matches := observed = expected"
+      "int:",
+      "    observed := net.lwip\\sys_mbox_valid(mbox), matches := observed = expected"
     ]
   },
   "capi_0dc543cb77af2d6b": {
@@ -1671,7 +1681,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := image.capture\\sdl\\GetNumCameraDrivers(), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := image.capture\\sdl\\GetNumCameraDrivers(), atLeast16 := measured >= 16"
     ]
   },
   "capi_0f32d2228a61ca86": {
@@ -1734,7 +1745,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := net.ssh\\libssh2\\session_handshake(session sock), succeeded := status = 0"
+      "int:",
+      "    status := net.ssh\\libssh2\\session_handshake(session sock), succeeded := status = 0"
     ]
   },
   "capi_0fb0e028e13e6874": {
@@ -1781,7 +1793,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := crypto.certificate\\mbedtls\\mbedtls_x509_time_is_past(to)",
+      "int:",
+      "    matches := 0, flag := crypto.certificate\\mbedtls\\mbedtls_x509_time_is_past(to)",
       "if: flag",
       "    matches += 1"
     ]
@@ -1877,7 +1890,8 @@
       "About 1.57 radians converts to 90°."
     ],
     "code": [
-      "float: radians := math.linear\\cglm\\quat_angle(q), degrees := radians * 57.29578"
+      "float:",
+      "    radians := math.linear\\cglm\\quat_angle(q), degrees := radians * 57.29578"
     ]
   },
   "capi_10e912279224607b": {
@@ -1957,7 +1971,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_118ab28167165076": {
@@ -2712,7 +2727,8 @@
       "The result is approximately 45° north."
     ],
     "code": [
-      "double: latitude := 0.785398163397, degrees := geo.h3\\radsToDegs(latitude)"
+      "double:",
+      "    latitude := 0.785398163397, degrees := geo.h3\\radsToDegs(latitude)"
     ]
   },
   "capi_18d0684aa9520dc0": {
@@ -2726,7 +2742,8 @@
       "The letter “я” occupies two bytes. A result of −1 is an error and cannot be used as a length."
     ],
     "code": [
-      "int: bytes := document.xml\\libxml2\\xmlUTF8Size(utf), twoBytes := bytes = 2"
+      "int:",
+      "    bytes := document.xml\\libxml2\\xmlUTF8Size(utf), twoBytes := bytes = 2"
     ]
   },
   "capi_190857a67dbf4492": {
@@ -2965,7 +2982,8 @@
       "A half-turn gives 180°."
     ],
     "code": [
-      "float: radians := 3.14159265, degrees := image.gpu\\sokol\\sgl_deg(radians)"
+      "float:",
+      "    radians := 3.14159265, degrees := image.gpu\\sokol\\sgl_deg(radians)"
     ]
   },
   "capi_1b2e4bdc5810f645": {
@@ -3406,7 +3424,8 @@
       "Eight processors give seven workers. If only one is available or the count is unknown, use one worker."
     ],
     "code": [
-      "int: cores := os.thread\\cute_sync\\cute_core_count(), workers := cores > 1 ? cores - 1 : 1"
+      "int:",
+      "    cores := os.thread\\cute_sync\\cute_core_count(), workers := cores > 1 ? cores - 1 : 1"
     ]
   },
   "capi_1e5d955c16e22d2a": {
@@ -3469,7 +3488,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := audio.dsp\\liquid_dsp\\qnsearch_step(_g), matches := observed = expected"
+      "int:",
+      "    observed := audio.dsp\\liquid_dsp\\qnsearch_step(_g), matches := observed = expected"
     ]
   },
   "capi_1f24662b2c8e3974": {
@@ -3529,7 +3549,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := image.gpu\\sokol\\sgl_num_vertices(), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := image.gpu\\sokol\\sgl_num_vertices(), atLeast16 := measured >= 16"
     ]
   },
   "capi_1f5dab2d7c1602eb": {
@@ -3720,7 +3741,8 @@
       "ScreenDiagonal:",
       "    return: double",
       "    run:",
-      "        double: width := 12.0, height := 5.0",
+      "        double:",
+      "            width := 12.0, height := 5.0",
       "        return: math.cephes\\hypot(width height)"
     ]
   },
@@ -3780,7 +3802,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_217fa96c0d098830": {
@@ -3849,7 +3872,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := astro.erfa\\eraFad03(t), difference := observed - reference"
+      "double:",
+      "    observed := astro.erfa\\eraFad03(t), difference := observed - reference"
     ]
   },
   "capi_222b6bf6e6ff7fc2": {
@@ -3897,7 +3921,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := ml.kann\\kad_size_var(n v), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := ml.kann\\kad_size_var(n v), atLeast16 := measured >= 16"
     ]
   },
   "capi_227a9c57f3389ea0": {
@@ -3911,7 +3936,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := ui.terminal\\libvterm\\vterm_color_is_equal(a b)",
+      "int:",
+      "    matches := 0, flag := ui.terminal\\libvterm\\vterm_color_is_equal(a b)",
       "if: flag",
       "    matches += 1"
     ]
@@ -4549,7 +4575,8 @@
       "Row numbers start at zero. Swapping rows 0 and 2 leaves the middle row intact. Zero in `status` means success."
     ],
     "code": [
-      "uint: rows := 3, columns := 2",
+      "uint:",
+      "    rows := 3, columns := 2",
       "status :int audio.dsp\\liquid_dsp\\matrixcf_swaprows(samples rows columns 0 2)"
     ]
   },
@@ -4613,7 +4640,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := crypto.libsodium\\crypto_core_ed25519_is_valid_point(p)",
+      "int:",
+      "    matches := 0, flag := crypto.libsodium\\crypto_core_ed25519_is_valid_point(p)",
       "if: flag",
       "    matches += 1"
     ]
@@ -4662,7 +4690,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_generichash_bytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_generichash_bytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_29307a865beabd73": {
@@ -4692,7 +4721,8 @@
       "The total is 37.5. Check the node type first because other types yield NaN."
     ],
     "code": [
-      "double: unitPrice := document.json\\cjson\\GetNumberValue(item), total := 3.0 * unitPrice"
+      "double:",
+      "    unitPrice := document.json\\cjson\\GetNumberValue(item), total := 3.0 * unitPrice"
     ]
   },
   "capi_2991a9ea85b46c5e": {
@@ -4706,7 +4736,8 @@
       "The diagonal is 13 and the radius is 6.5."
     ],
     "code": [
-      "float: diagonal := math.linear\\cglm\\aabb_size(box), radius := diagonal / 2.0"
+      "float:",
+      "    diagonal := math.linear\\cglm\\aabb_size(box), radius := diagonal / 2.0"
     ]
   },
   "capi_29b7bbdb871e3583": {
@@ -4751,7 +4782,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := math.cephes\\mtherr(name code), matches := observed = expected"
+      "int:",
+      "    observed := math.cephes\\mtherr(name code), matches := observed = expected"
     ]
   },
   "capi_2a1d5121729b5dcd": {
@@ -4882,7 +4914,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := text.font\\stb\\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := text.font\\stb\\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16"
     ]
   },
   "capi_2b2c64b0a60be730": {
@@ -5079,7 +5112,8 @@
       "JulianEpoch:",
       "    return: double",
       "    run:",
-      "        double: day := 2451545.0, fraction := 0.0",
+      "        double:",
+      "            day := 2451545.0, fraction := 0.0",
       "        return: astro.erfa\\eraEpj(day fraction)"
     ]
   },
@@ -5256,7 +5290,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_kx_seedbytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_kx_seedbytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_2eca16938b6c5ecc": {
@@ -5492,7 +5527,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := image.gpu\\sdl\\GetNumGPUDrivers(), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := image.gpu\\sdl\\GetNumGPUDrivers(), atLeast16 := measured >= 16"
     ]
   },
   "capi_30f0ce05a599554a": {
@@ -5586,7 +5622,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := geo.h3\\getBaseCellNumber(h), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := geo.h3\\getBaseCellNumber(h), atLeast16 := measured >= 16"
     ]
   },
   "capi_31aaf36b0a60203d": {
@@ -5967,7 +6004,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := math.linear\\cglm\\perlin_vec4(point), difference := observed - reference"
+      "float:",
+      "    observed := math.linear\\cglm\\perlin_vec4(point), difference := observed - reference"
     ]
   },
   "capi_35a323ac58e0482d": {
@@ -6041,7 +6079,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := db.sql\\sqlite3\\str_length(inputSqlite3Str1), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := db.sql\\sqlite3\\str_length(inputSqlite3Str1), atLeast16 := measured >= 16"
     ]
   },
   "capi_366f8f706ec4ad61": {
@@ -6055,7 +6094,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := net.ssh\\libssh2\\sftp_shutdown(sftp), matches := observed = expected"
+      "int:",
+      "    observed := net.ssh\\libssh2\\sftp_shutdown(sftp), matches := observed = expected"
     ]
   },
   "capi_36934106ae02bb12": {
@@ -6203,7 +6243,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := image.nanojpeg\\njGetHeight(), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := image.nanojpeg\\njGetHeight(), atLeast16 := measured >= 16"
     ]
   },
   "capi_383a53f98977704b": {
@@ -6437,7 +6478,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := net.dns\\cares\\ares_library_init(flags), matches := observed = expected"
+      "int:",
+      "    observed := net.dns\\cares\\ares_library_init(flags), matches := observed = expected"
     ]
   },
   "capi_3a6ee1d1e020d8f3": {
@@ -6515,7 +6557,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := image.stb\\stbir_build_samplers(resize), matches := observed = expected"
+      "int:",
+      "    observed := image.stb\\stbir_build_samplers(resize), matches := observed = expected"
     ]
   },
   "capi_3b1a44b875dcf302": {
@@ -6825,7 +6868,8 @@
       "UniformWeight:",
       "    return: double",
       "    run:",
-      "        double: first := 1.0, second := 1.0",
+      "        double:",
+      "            first := 1.0, second := 1.0",
       "        return: math.cephes\\beta(first second)"
     ]
   },
@@ -7006,7 +7050,8 @@
       "At `t = 0.5` the weight is 0.5."
     ],
     "code": [
-      "float: t := 0.5, weight := math.linear\\cglm\\smooth(t)"
+      "float:",
+      "    t := 0.5, weight := math.linear\\cglm\\smooth(t)"
     ]
   },
   "capi_3e7359a2f60634b1": {
@@ -7267,7 +7312,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := db.sql\\postgresql_libpq\\lo_tell(conn fd), matches := observed = expected"
+      "int:",
+      "    observed := db.sql\\postgresql_libpq\\lo_tell(conn fd), matches := observed = expected"
     ]
   },
   "capi_4189fea112c1b213": {
@@ -7413,7 +7459,8 @@
       "The displacement is seven metres. Straight-line motion gives an average speed of 3.5 m/s."
     ],
     "code": [
-      "float: metres := math.linear\\linmath\\vec3_len(shift), speed := metres / 2.0"
+      "float:",
+      "    metres := math.linear\\linmath\\vec3_len(shift), speed := metres / 2.0"
     ]
   },
   "capi_42f6fb76f9a66ed1": {
@@ -7588,7 +7635,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := db.redis\\hiredis\\redisReconnect(c), matches := observed = expected"
+      "int:",
+      "    observed := db.redis\\hiredis\\redisReconnect(c), matches := observed = expected"
     ]
   },
   "capi_44585ec9065a82ba": {
@@ -7781,7 +7829,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := audio.dsp\\liquid_dsp\\sincf(_x), difference := observed - reference"
+      "float:",
+      "    observed := audio.dsp\\liquid_dsp\\sincf(_x), difference := observed - reference"
     ]
   },
   "capi_461d2d4ceb40b242": {
@@ -8030,7 +8079,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := seq.klib\\kf_gammap(s z), difference := observed - reference"
+      "double:",
+      "    observed := seq.klib\\kf_gammap(s z), difference := observed - reference"
     ]
   },
   "capi_488ec7a9ef294808": {
@@ -8189,7 +8239,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := net.event\\libevent\\remove_timer(ev), succeeded := status = 0"
+      "int:",
+      "    status := net.event\\libevent\\remove_timer(ev), succeeded := status = 0"
     ]
   },
   "capi_49ec1769a1b6a84b": {
@@ -8252,7 +8303,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := net.ssh\\libssh2\\publickey_shutdown(pkey), matches := observed = expected"
+      "int:",
+      "    observed := net.ssh\\libssh2\\publickey_shutdown(pkey), matches := observed = expected"
     ]
   },
   "capi_4a3a9444a318050c": {
@@ -8382,7 +8434,8 @@
     ],
     "code": [
       "info :@os.apr_util\\apr_ldap_err_t",
-      "int: status := os.apr_util\\ldap_info(pool, @info), ready := status = 0 && info != 0"
+      "int:",
+      "    status := os.apr_util\\ldap_info(pool, @info), ready := status = 0 && info != 0"
     ]
   },
   "capi_4b42b46f466d7ec0": {
@@ -8463,7 +8516,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := net.ssh\\libssh2\\channel_eof(channel), matches := observed = expected"
+      "int:",
+      "    observed := net.ssh\\libssh2\\channel_eof(channel), matches := observed = expected"
     ]
   },
   "capi_4c00eede778f1dfd": {
@@ -8891,7 +8945,8 @@
       "It covers 1/32 of the distance, or 10 pixels. Most movement happens in the second half."
     ],
     "code": [
-      "float: elapsed := 0.5, pixels := 320.0 * math.linear\\cglm\\ease_exp_in(elapsed)"
+      "float:",
+      "    elapsed := 0.5, pixels := 320.0 * math.linear\\cglm\\ease_exp_in(elapsed)"
     ]
   },
   "capi_501cd816b56f49a3": {
@@ -8920,7 +8975,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := geo.h3\\isValidVertex(vertex), matches := observed = expected"
+      "int:",
+      "    observed := geo.h3\\isValidVertex(vertex), matches := observed = expected"
     ]
   },
   "capi_507b59813c4fb107": {
@@ -8966,7 +9022,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := audio.dsp\\liquid_dsp\\cvsd_print(_q), matches := observed = expected"
+      "int:",
+      "    observed := audio.dsp\\liquid_dsp\\cvsd_print(_q), matches := observed = expected"
     ]
   },
   "capi_5158685a8abf0c25": {
@@ -9061,7 +9118,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := archive.lz4\\LZ4F_compressionLevel_max(), matches := observed = expected"
+      "int:",
+      "    observed := archive.lz4\\LZ4F_compressionLevel_max(), matches := observed = expected"
     ]
   },
   "capi_51bbd504ea7aa380": {
@@ -9165,7 +9223,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := net.tls\\mbedtls\\mbedtls_ssl_is_handshake_over(ssl)",
+      "int:",
+      "    matches := 0, flag := net.tls\\mbedtls\\mbedtls_ssl_is_handshake_over(ssl)",
       "if: flag",
       "    matches += 1"
     ]
@@ -9825,7 +9884,8 @@
     ],
     "code": [
       "step :ui.microui\\mu_Real 0.5",
-      "int: flags := ui.microui\\mu_number_ex(ctx amount step format options), redraw := flags = 4"
+      "int:",
+      "    flags := ui.microui\\mu_number_ex(ctx amount step format options), redraw := flags = 4"
     ]
   },
   "capi_585cd8a103801b75": {
@@ -9941,7 +10001,8 @@
       "The result is approximately 0.577216."
     ],
     "code": [
-      "double: x := 1.0, gamma := 0.0 - math.integrate\\stroud_rule\\lmx_stroud_r8_psi(x)"
+      "double:",
+      "    x := 1.0, gamma := 0.0 - math.integrate\\stroud_rule\\lmx_stroud_r8_psi(x)"
     ]
   },
   "capi_5957a98128561320": {
@@ -9955,7 +10016,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := image.stb\\stbi_is_hdr(filename)",
+      "int:",
+      "    matches := 0, flag := image.stb\\stbi_is_hdr(filename)",
       "if: flag",
       "    matches += 1"
     ]
@@ -9986,7 +10048,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := io.input\\sdl\\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := io.input\\sdl\\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16"
     ]
   },
   "capi_5a1d0cfd383b2367": {
@@ -10254,7 +10317,8 @@
       "CompoundGrowth:",
       "    return: double",
       "    run:",
-      "        double: factor := 1.5, periods := 2.0",
+      "        double:",
+      "            factor := 1.5, periods := 2.0",
       "        return: math.sdl\\pow(factor periods)"
     ]
   },
@@ -10331,7 +10395,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := seq.stc\\cco_time(), difference := observed - reference"
+      "double:",
+      "    observed := seq.stc\\cco_time(), difference := observed - reference"
     ]
   },
   "capi_5e151f02904689d3": {
@@ -10427,7 +10492,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := crypto.certificate\\mbedtls\\mbedtls_x509_crt_is_revoked(crt crl)",
+      "int:",
+      "    matches := 0, flag := crypto.certificate\\mbedtls\\mbedtls_x509_crt_is_revoked(crt crl)",
       "if: flag",
       "    matches += 1"
     ]
@@ -10655,7 +10721,8 @@
       "ClockHours:",
       "    return: double",
       "    run:",
-      "        double: elapsed := 53.5, period := 24.0",
+      "        double:",
+      "            elapsed := 53.5, period := 24.0",
       "        return: math.sdl\\fmod(elapsed period)"
     ]
   },
@@ -10701,7 +10768,8 @@
       "The strings compare equal and the command is recognized."
     ],
     "code": [
-      "int: order := text.unicode\\sdl\\wcscasecmp(typed command), recognized := order = 0"
+      "int:",
+      "    order := text.unicode\\sdl\\wcscasecmp(typed command), recognized := order = 0"
     ]
   },
   "capi_618bdcb3cef9e74d": {
@@ -10878,7 +10946,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := db.sql\\sqlite3\\backup_pagecount(p), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := db.sql\\sqlite3\\backup_pagecount(p), atLeast16 := measured >= 16"
     ]
   },
   "capi_6355911b98313bfc": {
@@ -11020,7 +11089,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := document.xpath\\libxml2\\xmlXPathIsInf(val)",
+      "int:",
+      "    matches := 0, flag := document.xpath\\libxml2\\xmlXPathIsInf(val)",
       "if: flag",
       "    matches += 1"
     ]
@@ -11068,7 +11138,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := seq.stc\\c_popcount(x), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := seq.stc\\c_popcount(x), atLeast16 := measured >= 16"
     ]
   },
   "capi_663a1ea8da87e7af": {
@@ -11326,7 +11397,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := net.event\\libevent\\evutil_closesocket(sock), succeeded := status = 0"
+      "int:",
+      "    status := net.event\\libevent\\evutil_closesocket(sock), succeeded := status = 0"
     ]
   },
   "capi_687bed36b02f2175": {
@@ -11453,7 +11525,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := seq.stc\\crand32_real(), difference := observed - reference"
+      "double:",
+      "    observed := seq.stc\\crand32_real(), difference := observed - reference"
     ]
   },
   "capi_69c7250e3bd01b34": {
@@ -11467,7 +11540,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.real\\libtomfloat\\mpf_ln(a b), matches := observed = expected"
+      "int:",
+      "    observed := number.real\\libtomfloat\\mpf_ln(a b), matches := observed = expected"
     ]
   },
   "capi_6a5b88abb3794986": {
@@ -11762,7 +11836,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := os.memory\\tlsf\\tlsf_check(tlsf), matches := observed = expected"
+      "int:",
+      "    observed := os.memory\\tlsf\\tlsf_check(tlsf), matches := observed = expected"
     ]
   },
   "capi_6cf4d2e35be6982c": {
@@ -11837,7 +11912,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := crypto.mbedtls\\psa_key_id_is_builtin(key_id)",
+      "int:",
+      "    matches := 0, flag := crypto.mbedtls\\psa_key_id_is_builtin(key_id)",
       "if: flag",
       "    matches += 1"
     ]
@@ -12068,7 +12144,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := image.libspng\\spng_get_bkgd(ctx bkgd), matches := observed = expected"
+      "int:",
+      "    observed := image.libspng\\spng_get_bkgd(ctx bkgd), matches := observed = expected"
     ]
   },
   "capi_6fd247c65a86bf2c": {
@@ -12424,7 +12501,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := db.redis\\hiredis\\redisPollGetNow(), difference := observed - reference"
+      "double:",
+      "    observed := db.redis\\hiredis\\redisPollGetNow(), difference := observed - reference"
     ]
   },
   "capi_7485ae620a95019d": {
@@ -12475,7 +12553,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := document.netcdf\\netcdf\\nc_free_vlen(vl), succeeded := status = 0"
+      "int:",
+      "    status := document.netcdf\\netcdf\\nc_free_vlen(vl), succeeded := status = 0"
     ]
   },
   "capi_7530c861ac4d0567": {
@@ -12818,7 +12897,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := image.tiff\\libtiff\\TIFFIsTiled(inputTIFF1)",
+      "int:",
+      "    matches := 0, flag := image.tiff\\libtiff\\TIFFIsTiled(inputTIFF1)",
       "if: flag",
       "    matches += 1"
     ]
@@ -12885,7 +12965,8 @@
     ],
     "code": [
       "detail :@os.apr_util\\apr_ldap_err_t",
-      "int: status := os.apr_util\\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0"
+      "int:",
+      "    status := os.apr_util\\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0"
     ]
   },
   "capi_7a49946b58b65c95": {
@@ -13068,7 +13149,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := math.linear\\cglm\\ivec3_norm(v), matches := observed = expected"
+      "int:",
+      "    observed := math.linear\\cglm\\ivec3_norm(v), matches := observed = expected"
     ]
   },
   "capi_7bac9f5c9d6251d3": {
@@ -13117,7 +13199,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := ui.nuklear\\nk_window_get_width(ctx), difference := observed - reference"
+      "float:",
+      "    observed := ui.nuklear\\nk_window_get_width(ctx), difference := observed - reference"
     ]
   },
   "capi_7bf81d9788fd6f6e": {
@@ -13184,7 +13267,8 @@
       "DirectionAngle:",
       "    return: double",
       "    run:",
-      "        double: vertical := 1.0, horizontal := 1.0",
+      "        double:",
+      "            vertical := 1.0, horizontal := 1.0",
       "        return: math.sdl\\atan2(vertical horizontal)"
     ]
   },
@@ -13445,7 +13529,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := audio.dsp\\liquid_dsp\\fft_execute(_p), matches := observed = expected"
+      "int:",
+      "    observed := audio.dsp\\liquid_dsp\\fft_execute(_p), matches := observed = expected"
     ]
   },
   "capi_7f7a1620a0dc5748": {
@@ -13525,7 +13610,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := document.netcdf\\netcdf\\nc_get_var(ncid varid ip), succeeded := status = 0"
+      "int:",
+      "    status := document.netcdf\\netcdf\\nc_get_var(ncid varid ip), succeeded := status = 0"
     ]
   },
   "capi_80af339b8f766ce5": {
@@ -13539,7 +13625,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := document.netcdf\\pnetcdf\\ncmpi_sync_numrecs(ncid), succeeded := status = 0"
+      "int:",
+      "    status := document.netcdf\\pnetcdf\\ncmpi_sync_numrecs(ncid), succeeded := status = 0"
     ]
   },
   "capi_813038b6eb65600d": {
@@ -13904,7 +13991,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.real\\libtomfloat\\mpf_normalize(a), matches := observed = expected"
+      "int:",
+      "    observed := number.real\\libtomfloat\\mpf_normalize(a), matches := observed = expected"
     ]
   },
   "capi_851ec29a8dbf6da2": {
@@ -14078,7 +14166,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := net.discovery\\mdns\\mdns_is_string_ref(val)",
+      "int:",
+      "    matches := 0, flag := net.discovery\\mdns\\mdns_is_string_ref(val)",
       "if: flag",
       "    matches += 1"
     ]
@@ -14244,7 +14333,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.real\\libtomfloat\\mpf_abs(a b), matches := observed = expected"
+      "int:",
+      "    observed := number.real\\libtomfloat\\mpf_abs(a b), matches := observed = expected"
     ]
   },
   "capi_88633d986700ea3c": {
@@ -14275,7 +14365,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := document.netcdf\\netcdf\\NC_RO_sync(ncid), matches := observed = expected"
+      "int:",
+      "    observed := document.netcdf\\netcdf\\NC_RO_sync(ncid), matches := observed = expected"
     ]
   },
   "capi_88c9b1946c8b541d": {
@@ -14306,7 +14397,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := geo.collision\\cute_c2\\c2Dot(a b), difference := observed - reference"
+      "float:",
+      "    observed := geo.collision\\cute_c2\\c2Dot(a b), difference := observed - reference"
     ]
   },
   "capi_88f00d0f2121579f": {
@@ -14354,7 +14446,8 @@
       "On success the status is zero. The first three elements of `readings` now hold the former second row and the next three hold the first."
     ],
     "code": [
-      "uint: rows := 2, columns := 3",
+      "uint:",
+      "    rows := 2, columns := 3",
       "status :int audio.dsp\\liquid_dsp\\matrix_swaprows(readings rows columns 0 1)"
     ]
   },
@@ -14478,7 +14571,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_sign_bytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_sign_bytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_8a6b8dfd0594c33f": {
@@ -14634,7 +14728,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := document.netcdf\\netcdf\\ncrecget(ncid recnum datap), succeeded := status = 0"
+      "int:",
+      "    status := document.netcdf\\netcdf\\ncrecget(ncid recnum datap), succeeded := status = 0"
     ]
   },
   "capi_8c58b7861cf116e2": {
@@ -14757,7 +14852,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := net.mbedtls\\mbedtls_net_set_block(ctx), succeeded := status = 0"
+      "int:",
+      "    status := net.mbedtls\\mbedtls_net_set_block(ctx), succeeded := status = 0"
     ]
   },
   "capi_8d121012a0f9d66e": {
@@ -14932,7 +15028,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := audio.dsp\\liquid_dsp\\freqdem_print(_q), matches := observed = expected"
+      "int:",
+      "    observed := audio.dsp\\liquid_dsp\\freqdem_print(_q), matches := observed = expected"
     ]
   },
   "capi_8e7131031ffefe61": {
@@ -15091,7 +15188,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := video.pl_mpeg\\plm_get_width(self), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := video.pl_mpeg\\plm_get_width(self), atLeast16 := measured >= 16"
     ]
   },
   "capi_8f9847aea7bbb0c2": {
@@ -15152,7 +15250,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := io.device\\sdl\\hid_write(dev data length), matches := observed = expected"
+      "int:",
+      "    observed := io.device\\sdl\\hid_write(dev data length), matches := observed = expected"
     ]
   },
   "capi_8fbd39dd6cbf1134": {
@@ -15243,7 +15342,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := os.memory\\sdl\\GetNumAllocations(), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := os.memory\\sdl\\GetNumAllocations(), atLeast16 := measured >= 16"
     ]
   },
   "capi_90399fc52058e896": {
@@ -15480,7 +15580,8 @@
       "On success finished is 1. Platforms that need no separate cleanup also return status 0."
     ],
     "code": [
-      "int: status := os.apr_util\\ldap_ssl_deinit(), finished := status = 0"
+      "int:",
+      "    status := os.apr_util\\ldap_ssl_deinit(), finished := status = 0"
     ]
   },
   "capi_9224b9376933d079": {
@@ -15570,7 +15671,8 @@
       "At 1080 pixels high, each view gets 540 pixels."
     ],
     "code": [
-      "float: height := image.gpu\\sokol\\sapp_heightf(), halfHeight := height / 2.0"
+      "float:",
+      "    height := image.gpu\\sokol\\sapp_heightf(), halfHeight := height / 2.0"
     ]
   },
   "capi_92ec5eff87bb8ad3": {
@@ -15714,7 +15816,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := net.tls\\mbedtls\\mbedtls_ssl_session_reset(ssl), succeeded := status = 0"
+      "int:",
+      "    status := net.tls\\mbedtls\\mbedtls_ssl_session_reset(ssl), succeeded := status = 0"
     ]
   },
   "capi_949a89670e975fe7": {
@@ -15763,7 +15866,8 @@
       "Both names identify the same host."
     ],
     "code": [
-      "int: order := net.lwip\\lwip_stricmp(host canonical), sameHost := order = 0"
+      "int:",
+      "    order := net.lwip\\lwip_stricmp(host canonical), sameHost := order = 0"
     ]
   },
   "capi_94d289b68256a79d": {
@@ -15822,7 +15926,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := document.netcdf\\netcdf\\nc_free_string(nelems data), succeeded := status = 0"
+      "int:",
+      "    status := document.netcdf\\netcdf\\nc_free_string(nelems data), succeeded := status = 0"
     ]
   },
   "capi_9590823e0c0b715a": {
@@ -15869,7 +15974,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := seq.klib\\bgzf_is_bgzf(fn)",
+      "int:",
+      "    matches := 0, flag := seq.klib\\bgzf_is_bgzf(fn)",
       "if: flag",
       "    matches += 1"
     ]
@@ -15951,7 +16057,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := net.event\\libevent\\evrpc_make_request(ctx), succeeded := status = 0"
+      "int:",
+      "    status := net.event\\libevent\\evrpc_make_request(ctx), succeeded := status = 0"
     ]
   },
   "capi_96872cdb91f2a04a": {
@@ -16011,7 +16118,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := archive.miniz\\mz_inflateEnd(pStream), matches := observed = expected"
+      "int:",
+      "    observed := archive.miniz\\mz_inflateEnd(pStream), matches := observed = expected"
     ]
   },
   "capi_9714d42c8d32bca2": {
@@ -16159,7 +16267,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := net.apr\\sockaddr_is_wildcard(addr)",
+      "int:",
+      "    matches := 0, flag := net.apr\\sockaddr_is_wildcard(addr)",
       "if: flag",
       "    matches += 1"
     ]
@@ -16302,7 +16411,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := seq.klib\\ks_resize(s size), matches := observed = expected"
+      "int:",
+      "    observed := seq.klib\\ks_resize(s size), matches := observed = expected"
     ]
   },
   "capi_99022c396b0b89b3": {
@@ -16387,7 +16497,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := text.unicode\\sdl\\iconv_close(cd), succeeded := status = 0"
+      "int:",
+      "    status := text.unicode\\sdl\\iconv_close(cd), succeeded := status = 0"
     ]
   },
   "capi_997c2493e3e5d4c7": {
@@ -16449,7 +16560,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := io.input\\sdl\\GetNumJoystickHats(joystick), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := io.input\\sdl\\GetNumJoystickHats(joystick), atLeast16 := measured >= 16"
     ]
   },
   "capi_9a9c67a15c857a86": {
@@ -16719,7 +16831,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := os.sdl\\GetNumLogicalCPUCores(), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := os.sdl\\GetNumLogicalCPUCores(), atLeast16 := measured >= 16"
     ]
   },
   "capi_9dba7c51be2d0216": {
@@ -17022,7 +17135,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := io.input\\sdl\\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := io.input\\sdl\\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16"
     ]
   },
   "capi_a023738841552e12": {
@@ -17211,7 +17325,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := crypto.libsodium\\crypto_core_ristretto255_is_valid_point(p)",
+      "int:",
+      "    matches := 0, flag := crypto.libsodium\\crypto_core_ristretto255_is_valid_point(p)",
       "if: flag",
       "    matches += 1"
     ]
@@ -17291,7 +17406,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := astro.erfa\\eraEpv00(date1 date2 pvh pvb), matches := observed = expected"
+      "int:",
+      "    observed := astro.erfa\\eraEpv00(date1 date2 pvh pvb), matches := observed = expected"
     ]
   },
   "capi_a1d43ad08f523e3c": {
@@ -17399,7 +17515,8 @@
       "The dimensions are written to `rows` and `columns`. If the call succeeds and the two counts agree, `square` equals 1."
     ],
     "code": [
-      "uint: rows := 0, columns := 0",
+      "uint:",
+      "    rows := 0, columns := 0",
       "int:",
       "    status := audio.dsp\\liquid_dsp\\smatrixb_size(matrix @rows @columns)",
       "    square := status = 0 && rows = columns"
@@ -17631,7 +17748,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := db.redis\\hiredis\\redisBufferWrite(c done), matches := observed = expected"
+      "int:",
+      "    observed := db.redis\\hiredis\\redisBufferWrite(c done), matches := observed = expected"
     ]
   },
   "capi_a540549d3eed5b8a": {
@@ -17645,7 +17763,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := math.ode\\liblsoda\\lsoda_prepare(ctx opt), matches := observed = expected"
+      "int:",
+      "    observed := math.ode\\liblsoda\\lsoda_prepare(ctx opt), matches := observed = expected"
     ]
   },
   "capi_a540d99b5d4e2cfc": {
@@ -17678,7 +17797,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := archive.zlib\\inflate(strm flush), matches := observed = expected"
+      "int:",
+      "    observed := archive.zlib\\inflate(strm flush), matches := observed = expected"
     ]
   },
   "capi_a5ac14d4475c244a": {
@@ -17756,7 +17876,8 @@
       "At 60 frames per second each frame takes about 16.67 ms."
     ],
     "code": [
-      "double: seconds := image.gpu\\sokol\\sapp_frame_duration(), milliseconds := seconds * 1000.0"
+      "double:",
+      "    seconds := image.gpu\\sokol\\sapp_frame_duration(), milliseconds := seconds * 1000.0"
     ]
   },
   "capi_a690eca7f174f7ec": {
@@ -18161,7 +18282,8 @@
       "WordCharacter:",
       "    return: int",
       "    run:",
-      "        int: code := 55, result := text.sdl\\isalnum(code)",
+      "        int:",
+      "            code := 55, result := text.sdl\\isalnum(code)",
       "        return: result != 0"
     ]
   },
@@ -18176,7 +18298,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := archive.kuba_zip\\zip_entry_close(zip), succeeded := status = 0"
+      "int:",
+      "    status := archive.kuba_zip\\zip_entry_close(zip), succeeded := status = 0"
     ]
   },
   "capi_aa549ecdc1e6355d": {
@@ -18574,7 +18697,8 @@
       "They sum to 80 and average 20 degrees."
     ],
     "code": [
-      "float: total := math.linear\\cglm\\vec4_hadd(readings), mean := total / 4.0"
+      "float:",
+      "    total := math.linear\\cglm\\vec4_hadd(readings), mean := total / 4.0"
     ]
   },
   "capi_af828884b3263df4": {
@@ -18603,7 +18727,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := net.dyad\\dyad_getTime(), difference := observed - reference"
+      "double:",
+      "    observed := net.dyad\\dyad_getTime(), difference := observed - reference"
     ]
   },
   "capi_b02965e9348bc565": {
@@ -18884,7 +19009,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := document.netcdf\\netcdf\\ncabort(ncid), succeeded := status = 0"
+      "int:",
+      "    status := document.netcdf\\netcdf\\ncabort(ncid), succeeded := status = 0"
     ]
   },
   "capi_b34f901217b6203d": {
@@ -19216,7 +19342,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_ipcrypt_bytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_ipcrypt_bytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_b59815fbe3f89038": {
@@ -19355,7 +19482,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := net.ssh\\libssh2\\session_free(session), matches := observed = expected"
+      "int:",
+      "    observed := net.ssh\\libssh2\\session_free(session), matches := observed = expected"
     ]
   },
   "capi_b69266aa468fc95e": {
@@ -19369,7 +19497,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_hash_sha256_bytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_hash_sha256_bytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_b6beaacb0d6c64bb": {
@@ -19508,7 +19637,8 @@
       "Position 0.5 is halfway between the two extremes."
     ],
     "code": [
-      "float: left := 0.0, right := 1.0",
+      "float:",
+      "    left := 0.0, right := 1.0",
       "audio.cute_sound\\cs_set_global_pan((left + right) / 2.0)"
     ]
   },
@@ -19540,7 +19670,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.real\\libbf\\is_nan(a), matches := observed = expected"
+      "int:",
+      "    observed := number.real\\libbf\\is_nan(a), matches := observed = expected"
     ]
   },
   "capi_b7e4be03eb413e17": {
@@ -19755,7 +19886,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := document.xml\\libxml2\\xmlHashSize(hash), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := document.xml\\libxml2\\xmlHashSize(hash), atLeast16 := measured >= 16"
     ]
   },
   "capi_b9d51b47c6d6f568": {
@@ -19873,7 +20005,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_kem_seedbytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_kem_seedbytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_baa5a20a052977bd": {
@@ -20071,7 +20204,8 @@
       "Their dot product is −2 + 2 = 0. They form a right angle."
     ],
     "code": [
-      "int: product := math.linear\\cglm\\ivec2_dot(first second), perpendicular := product = 0"
+      "int:",
+      "    product := math.linear\\cglm\\ivec2_dot(first second), perpendicular := product = 0"
     ]
   },
   "capi_bbdb65bfaabc7fe9": {
@@ -20102,7 +20236,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.real\\libbf\\bfdec_get_int32(pres a), matches := observed = expected"
+      "int:",
+      "    observed := number.real\\libbf\\bfdec_get_int32(pres a), matches := observed = expected"
     ]
   },
   "capi_bbefdb203fce0d67": {
@@ -20381,7 +20516,8 @@
     ],
     "code": [
       "nextTime :double 2.0",
-      "int: status := math.ode\\liblsoda\\lsoda(solver value time nextTime), reached := status = 2"
+      "int:",
+      "    status := math.ode\\liblsoda\\lsoda(solver value time nextTime), reached := status = 2"
     ]
   },
   "capi_bed88f9e91f5635b": {
@@ -21061,7 +21197,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := math.linear\\cglm\\vec3_hadd(v), difference := observed - reference"
+      "float:",
+      "    observed := math.linear\\cglm\\vec3_hadd(v), difference := observed - reference"
     ]
   },
   "capi_c819d89ca70b8a41": {
@@ -21277,7 +21414,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := math.cephes\\cabs(z), difference := observed - reference"
+      "double:",
+      "    observed := math.cephes\\cabs(z), difference := observed - reference"
     ]
   },
   "capi_c9859e51e3df01aa": {
@@ -21550,7 +21688,8 @@
       "The binary spelling 00110101 has four set bits."
     ],
     "code": [
-      "uint: mask := 0x35, active := audio.dsp\\liquid_dsp\\liquid_count_ones(mask)"
+      "uint:",
+      "    mask := 0x35, active := audio.dsp\\liquid_dsp\\liquid_count_ones(mask)"
     ]
   },
   "capi_cbe044c35f1a5049": {
@@ -22058,7 +22197,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := ui.nuklear\\nk_nine_slice_is_sub9slice(img)",
+      "int:",
+      "    matches := 0, flag := ui.nuklear\\nk_nine_slice_is_sub9slice(img)",
       "if: flag",
       "    matches += 1"
     ]
@@ -22222,7 +22362,8 @@
       "Status 0 yields a 29-byte packet. The final zero omits extension fields. Release the packet with ares_free_string when done."
     ],
     "code": [
-      "int: dnsClass := 1, recordType := 1",
+      "int:",
+      "    dnsClass := 1, recordType := 1",
       "queryId :ushort 42",
       "packet :@uchar",
       "int:",
@@ -22256,7 +22397,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := math.linear\\cglm\\mat3_det(mat), difference := observed - reference"
+      "float:",
+      "    observed := math.linear\\cglm\\mat3_det(mat), difference := observed - reference"
     ]
   },
   "capi_d40215d10b5e8da7": {
@@ -22317,7 +22459,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := audio.dsp\\liquid_dsp\\liquid_modem_is_psk(_ms)",
+      "int:",
+      "    matches := 0, flag := audio.dsp\\liquid_dsp\\liquid_modem_is_psk(_ms)",
       "if: flag",
       "    matches += 1"
     ]
@@ -22348,7 +22491,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.real\\libtomfloat\\mpf_cos(a b), matches := observed = expected"
+      "int:",
+      "    observed := number.real\\libtomfloat\\mpf_cos(a b), matches := observed = expected"
     ]
   },
   "capi_d60bf58590b56047": {
@@ -22462,7 +22606,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := db.redis\\hiredis\\redisLibevAttach(ac), matches := observed = expected"
+      "int:",
+      "    observed := db.redis\\hiredis\\redisLibevAttach(ac), matches := observed = expected"
     ]
   },
   "capi_d6adce4a84795977": {
@@ -22540,7 +22685,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := math.linear\\cglm\\quat_imaglen(q), difference := observed - reference"
+      "float:",
+      "    observed := math.linear\\cglm\\quat_imaglen(q), difference := observed - reference"
     ]
   },
   "capi_d7513c337714ce3d": {
@@ -23008,7 +23154,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_dc4c752f7b206c5b": {
@@ -23137,7 +23284,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := document.xml\\libxml2\\xmlDictSize(dict), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := document.xml\\libxml2\\xmlDictSize(dict), atLeast16 := measured >= 16"
     ]
   },
   "capi_dceece65b10dd4fa": {
@@ -23527,7 +23675,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := crypto.mbedtls\\mbedtls_asn1_get_len(p end len), succeeded := status = 0"
+      "int:",
+      "    status := crypto.mbedtls\\mbedtls_asn1_get_len(p end len), succeeded := status = 0"
     ]
   },
   "capi_e02146d541f2a062": {
@@ -23755,7 +23904,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := image.stb\\stbir_resize_extended(resize), matches := observed = expected"
+      "int:",
+      "    observed := image.stb\\stbir_resize_extended(resize), matches := observed = expected"
     ]
   },
   "capi_e27e9e53b0f35970": {
@@ -24028,7 +24178,8 @@
       "The call yields 0 through 5. Adding one produces 1 through 6."
     ],
     "code": [
-      "uint32_t: sides := 6, face := random.pcg_c\\pcg32_boundedrand(sides) + 1"
+      "uint32_t:",
+      "    sides := 6, face := random.pcg_c\\pcg32_boundedrand(sides) + 1"
     ]
   },
   "capi_e5782e156d4eac67": {
@@ -24161,7 +24312,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := archive.minizip\\unzClose(file), matches := observed = expected"
+      "int:",
+      "    observed := archive.minizip\\unzClose(file), matches := observed = expected"
     ]
   },
   "capi_e638e5dbaeef4456": {
@@ -24260,7 +24412,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := math.cephes\\struve(v x), difference := observed - reference"
+      "double:",
+      "    observed := math.cephes\\struve(v x), difference := observed - reference"
     ]
   },
   "capi_e6bbc38e2bdf5f70": {
@@ -24306,7 +24459,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := video.nestegg\\nestegg_read_reset(context), matches := observed = expected"
+      "int:",
+      "    observed := video.nestegg\\nestegg_read_reset(context), matches := observed = expected"
     ]
   },
   "capi_e6daeed1dae0a129": {
@@ -24401,7 +24555,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := math.linear\\cglm\\project_z(v m), difference := observed - reference"
+      "float:",
+      "    observed := math.linear\\cglm\\project_z(v m), difference := observed - reference"
     ]
   },
   "capi_e7d30974669dabfa": {
@@ -24533,7 +24688,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := crypto.mbedtls\\mbedtls_mpi_lset(X z), succeeded := status = 0"
+      "int:",
+      "    status := crypto.mbedtls\\mbedtls_mpi_lset(X z), succeeded := status = 0"
     ]
   },
   "capi_e9f0444ab9f7c29e": {
@@ -24547,7 +24703,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := image.tiff\\libtiff\\TIFFReadDirectory(tif), matches := observed = expected"
+      "int:",
+      "    observed := image.tiff\\libtiff\\TIFFReadDirectory(tif), matches := observed = expected"
     ]
   },
   "capi_e9f8f3732a9cfb93": {
@@ -24675,7 +24832,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := net.event\\libevent\\evhttp_request_is_owned(req)",
+      "int:",
+      "    matches := 0, flag := net.event\\libevent\\evhttp_request_is_owned(req)",
       "if: flag",
       "    matches += 1"
     ]
@@ -24691,7 +24849,8 @@
       "The estimated number of filter coefficients is stored in `taps`."
     ],
     "code": [
-      "float: transition := 0.1, attenuation := 60.0",
+      "float:",
+      "    transition := 0.1, attenuation := 60.0",
       "taps :uint audio.dsp\\liquid_dsp\\estimate_req_filter_len(transition attenuation)"
     ]
   },
@@ -24820,7 +24979,8 @@
       "DirectedSpeed:",
       "    return: double",
       "    run:",
-      "        double: speed := 4.5, direction := -1.0",
+      "        double:",
+      "            speed := 4.5, direction := -1.0",
       "        return: math.sdl\\copysign(speed direction)"
     ]
   },
@@ -25118,7 +25278,8 @@
       "After this call the count is 1 for true and 0 for false."
     ],
     "code": [
-      "int: matches := 0, flag := os.apr_util\\ldap_is_ldap_url(url)",
+      "int:",
+      "    matches := 0, flag := os.apr_util\\ldap_is_ldap_url(url)",
       "if: flag",
       "    matches += 1"
     ]
@@ -25308,7 +25469,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := net.ssh\\libssh2\\channel_free(channel), matches := observed = expected"
+      "int:",
+      "    observed := net.ssh\\libssh2\\channel_free(channel), matches := observed = expected"
     ]
   },
   "capi_f1c3ad50ee95cf3c": {
@@ -25454,7 +25616,8 @@
       "One byte gives two digits. For 32 bytes the display takes 64 characters."
     ],
     "code": [
-      "size_t: bytes := crypto.libsodium\\crypto_stream_keybytes(), hexDigits := bytes * 2"
+      "size_t:",
+      "    bytes := crypto.libsodium\\crypto_stream_keybytes(), hexDigits := bytes * 2"
     ]
   },
   "capi_f300d6ea54c56519": {
@@ -25674,7 +25837,8 @@
       "One day requires 1,440 entries. The capacity estimate covers the entire log, including space already in use."
     ],
     "code": [
-      "size_t: minutes := 1440, capacity := db.flash\\flashdb\\fdb_tsl_max_blob_count(logStore)",
+      "size_t:",
+      "    minutes := 1440, capacity := db.flash\\flashdb\\fdb_tsl_max_blob_count(logStore)",
       "fullDay :int (capacity >= minutes)"
     ]
   },
@@ -25802,7 +25966,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := image.tiff\\libtiff\\TIFFFlush(tif), matches := observed = expected"
+      "int:",
+      "    observed := image.tiff\\libtiff\\TIFFFlush(tif), matches := observed = expected"
     ]
   },
   "capi_f64970a89ff9f956": {
@@ -25937,7 +26102,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.real\\libtomfloat\\mpf_const_0(a), matches := observed = expected"
+      "int:",
+      "    observed := number.real\\libtomfloat\\mpf_const_0(a), matches := observed = expected"
     ]
   },
   "capi_f73beff92e8eee36": {
@@ -26017,7 +26183,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := seq.klib\\kf_lgamma(z), difference := observed - reference"
+      "double:",
+      "    observed := seq.klib\\kf_lgamma(z), difference := observed - reference"
     ]
   },
   "capi_f851946feb817339": {
@@ -26129,7 +26296,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := geo.shapelib\\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := geo.shapelib\\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16"
     ]
   },
   "capi_f8c98d4361137977": {
@@ -26143,7 +26311,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "double: observed := astro.erfa\\eraAnpm(a), difference := observed - reference"
+      "double:",
+      "    observed := astro.erfa\\eraAnpm(a), difference := observed - reference"
     ]
   },
   "capi_f92ead9a2b6be6b9": {
@@ -26259,7 +26428,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := image.gpu\\sokol\\sapp_widthf(), difference := observed - reference"
+      "float:",
+      "    observed := image.gpu\\sokol\\sapp_widthf(), difference := observed - reference"
     ]
   },
   "capi_f96eeef53aa2484b": {
@@ -26288,7 +26458,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := crypto.mbedtls\\mbedtls_ecp_is_zero(pt), matches := observed = expected"
+      "int:",
+      "    observed := crypto.mbedtls\\mbedtls_ecp_is_zero(pt), matches := observed = expected"
     ]
   },
   "capi_f9eb8dcdc35706b4": {
@@ -26334,7 +26505,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := random.sdl\\randf(), difference := observed - reference"
+      "float:",
+      "    observed := random.sdl\\randf(), difference := observed - reference"
     ]
   },
   "capi_fa19884b4c447a37": {
@@ -26441,7 +26613,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := number.decimal\\mpdecimal\\exp_digits(exp), matches := observed = expected"
+      "int:",
+      "    observed := number.decimal\\mpdecimal\\exp_digits(exp), matches := observed = expected"
     ]
   },
   "capi_fb06337e95c622d7": {
@@ -26486,7 +26659,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := math.linear\\linmath\\vec4_len(v), difference := observed - reference"
+      "float:",
+      "    observed := math.linear\\linmath\\vec4_len(v), difference := observed - reference"
     ]
   },
   "capi_fbb2e1839d1607d5": {
@@ -26515,7 +26689,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := document.netcdf\\netcdf\\nc_put_var(ncid varid op), succeeded := status = 0"
+      "int:",
+      "    status := document.netcdf\\netcdf\\nc_put_var(ncid varid op), succeeded := status = 0"
     ]
   },
   "capi_fc270ae18b6eaf82": {
@@ -26544,7 +26719,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := math.linear\\cglm\\mat2_det(m), difference := observed - reference"
+      "float:",
+      "    observed := math.linear\\cglm\\mat2_det(m), difference := observed - reference"
     ]
   },
   "capi_fc3a42549028395c": {
@@ -26658,7 +26834,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := archive.miniz\\mz_deflateEnd(pStream), matches := observed = expected"
+      "int:",
+      "    observed := archive.miniz\\mz_deflateEnd(pStream), matches := observed = expected"
     ]
   },
   "capi_fd684eab918b6822": {
@@ -26703,7 +26880,8 @@
       "The sign gives the direction. For 2.5 and 2 the difference is 0.5."
     ],
     "code": [
-      "float: observed := document.binary\\sdl\\SwapFloat(x), difference := observed - reference"
+      "float:",
+      "    observed := document.binary\\sdl\\SwapFloat(x), difference := observed - reference"
     ]
   },
   "capi_fe09e61d9d12d481": {
@@ -26748,7 +26926,8 @@
       "The call runs once. On a mismatch both the actual and expected values remain available."
     ],
     "code": [
-      "int: observed := os.apr\\os_thread_equal(tid1 tid2), matches := observed = expected"
+      "int:",
+      "    observed := os.apr\\os_thread_equal(tid1 tid2), matches := observed = expected"
     ]
   },
   "capi_fe32af449fdb6bfb": {
@@ -26867,7 +27046,8 @@
       "Success gives 1. On failure `status` retains the original diagnostic code."
     ],
     "code": [
-      "int: status := document.netcdf\\netcdf\\ncrecput(ncid recnum datap), succeeded := status = 0"
+      "int:",
+      "    status := document.netcdf\\netcdf\\ncrecput(ncid recnum datap), succeeded := status = 0"
     ]
   },
   "capi_ff861ef6b2869495": {
@@ -26936,7 +27116,8 @@
       "The test is false for 15 and true for 16. The measured value remains available."
     ],
     "code": [
-      "int: measured := db.sql\\sqlite3\\column_count(pStmt), atLeast16 := measured >= 16"
+      "int:",
+      "    measured := db.sql\\sqlite3\\column_count(pStmt), atLeast16 := measured >= 16"
     ]
   },
   "capi_ffe28c23608dfadc": {

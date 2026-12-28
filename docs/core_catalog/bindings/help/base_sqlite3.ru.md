@@ -470,7 +470,8 @@ db.sql\sqlite3\backup_pagecount(input_p)
 Сравним результат `backup_pagecount` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
+int:
+    measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2411,7 +2412,8 @@ db.sql\sqlite3\column_count(input_pStmt)
 Сравним результат `column_count` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16
+int:
+    measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -10941,7 +10943,8 @@ db.sql\sqlite3\str_length(input_arg1)
 Сравним результат `str_length` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
+int:
+    measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

@@ -1093,7 +1093,8 @@ geo.h3\getBaseCellNumber(input_h)
 Compare the result of `getBaseCellNumber` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16
+int:
+    measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2192,7 +2193,8 @@ geo.h3\isValidVertex(input_vertex)
 Compare the result of `isValidVertex` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := geo.h3\isValidVertex(vertex), matches := observed = expected
+int:
+    observed := geo.h3\isValidVertex(vertex), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2661,7 +2663,8 @@ geo.h3\radsToDegs(input_radians)
 Convert latitude from radians to degrees for a map label.
 
 ```lm2
-double: latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)
+double:
+    latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)
 ```
 
 The result is approximately 45° north.

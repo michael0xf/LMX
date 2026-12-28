@@ -12,7 +12,8 @@ StartAnimation:
     encoder :@image.msf_gif\MsfGifState
     return: int
     run:
-        int: width := 16, height := 16
+        int:
+            width := 16, height := 16
         return: image.msf_gif\msf_gif_begin(encoder width height)
 ```
 

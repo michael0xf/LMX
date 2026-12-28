@@ -5257,7 +5257,8 @@ os.apr_util\ldap_is_ldap_url(input_url)
 Record the answer from `ldap_is_ldap_url` and count true results.
 
 ```lm2
-int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
+int:
+    matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
 if: flag
     matches += 1
 ```
@@ -11245,7 +11246,8 @@ Find the LDAP toolkit used by this build. Supply an active APR memory pool and s
 
 ```lm2
 info :@os.apr_util\apr_ldap_err_t
-int: status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
+int:
+    status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
 ```
 
 On success the reason field names the toolkit. Read it before clearing the pool.
@@ -11413,7 +11415,8 @@ os.apr_util\ldap_ssl_deinit()
 Close all LDAP connections before restarting the service, then finish using its TLS subsystem.
 
 ```lm2
-int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
+int:
+    status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
 ```
 
 On success finished is 1. Platforms that need no separate cleanup also return status 0.
@@ -11456,7 +11459,8 @@ Initialize LDAP support for TLS without supplying a certificate file at this sta
 
 ```lm2
 detail :@os.apr_util\apr_ldap_err_t
-int: status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
+int:
+    status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
 ```
 
 Status 0 confirms initialization. Server certificate verification also requires trusted certificate authorities.

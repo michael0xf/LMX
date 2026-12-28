@@ -10336,7 +10336,8 @@ net.event\libevent\remove_timer(input_ev)
 Проверим, успешно ли завершился вызов `remove_timer`.
 
 ```lm2
-int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0
+int:
+    status := net.event\libevent\remove_timer(ev), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -12804,7 +12805,8 @@ net.event\libevent\evhttp_request_is_owned(input_req)
 Сохраним ответ `evhttp_request_is_owned` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
+int:
+    matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
 if: flag
     matches += 1
 ```
@@ -14831,7 +14833,8 @@ net.event\libevent\evrpc_make_request(input_ctx)
 Проверим, успешно ли завершился вызов `evrpc_make_request`.
 
 ```lm2
-int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
+int:
+    status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -16523,7 +16526,8 @@ net.event\libevent\evutil_closesocket(input_sock)
 Проверим, успешно ли завершился вызов `evutil_closesocket`.
 
 ```lm2
-int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
+int:
+    status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

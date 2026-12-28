@@ -9461,7 +9461,8 @@ audio.dsp\liquid_dsp\cvsd_print(input__q)
 Сверим ответ `cvsd_print` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
+int:
+    observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -15244,7 +15245,8 @@ audio.dsp\liquid_dsp\estimate_req_filter_len(input__df input__as)
 Для фильтра с шириной перехода 0,1 зададим подавление 60 дБ.
 
 ```lm2
-float: transition := 0.1, attenuation := 60.0
+float:
+    transition := 0.1, attenuation := 60.0
 taps :uint audio.dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
 ```
 
@@ -16932,7 +16934,8 @@ audio.dsp\liquid_dsp\fft_execute(input__p)
 Сверим ответ `fft_execute` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
+int:
+    observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -30065,7 +30068,8 @@ audio.dsp\liquid_dsp\freqdem_print(input__q)
 Сверим ответ `freqdem_print` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
+int:
+    observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -40610,7 +40614,8 @@ audio.dsp\liquid_dsp\liquid_count_ones(input__x)
 Посчитаем активные флаги в байте 0x35.
 
 ```lm2
-uint: mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
+uint:
+    mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
 ```
 
 В двоичной записи 00110101 четыре единицы.
@@ -44242,7 +44247,8 @@ audio.dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
 Сохраним ответ `liquid_modem_is_psk` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+int:
+    matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
 if: flag
     matches += 1
 ```
@@ -47866,7 +47872,8 @@ audio.dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input_
 В каждой из двух строк матрицы хранятся три измерения. Поменяем строки местами в том же буфере.
 
 ```lm2
-uint: rows := 2, columns := 3
+uint:
+    rows := 2, columns := 3
 status :int audio.dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
 ```
 
@@ -49950,7 +49957,8 @@ audio.dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 inpu
 В матрице комплексных чисел из трёх строк и двух столбцов поменяем местами первую и последнюю строки.
 
 ```lm2
-uint: rows := 3, columns := 2
+uint:
+    rows := 3, columns := 2
 status :int audio.dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
 ```
 
@@ -63288,7 +63296,8 @@ audio.dsp\liquid_dsp\qnsearch_step(input__g)
 Сверим ответ `qnsearch_step` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
+int:
+    observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -71740,7 +71749,8 @@ audio.dsp\liquid_dsp\sincf(input__x)
 Измерим отклонение результата `sincf` от опорного значения `reference`.
 
 ```lm2
-float: observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference
+float:
+    observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -72319,7 +72329,8 @@ audio.dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
 Выясним, квадратная ли разреженная матрица. Передадим два адреса для количества строк и столбцов.
 
 ```lm2
-uint: rows := 0, columns := 0
+uint:
+    rows := 0, columns := 0
 int:
     status := audio.dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
     square := status = 0 && rows = columns

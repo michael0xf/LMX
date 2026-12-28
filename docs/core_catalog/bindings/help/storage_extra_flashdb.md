@@ -1085,7 +1085,8 @@ db.flash\flashdb\fdb_tsl_max_blob_count(input_db)
 A log receives one reading per minute. Check whether its total capacity covers a day if each reading uses the maximum allowed space.
 
 ```lm2
-size_t: minutes := 1440, capacity := db.flash\flashdb\fdb_tsl_max_blob_count(logStore)
+size_t:
+    minutes := 1440, capacity := db.flash\flashdb\fdb_tsl_max_blob_count(logStore)
 fullDay :int (capacity >= minutes)
 ```
 

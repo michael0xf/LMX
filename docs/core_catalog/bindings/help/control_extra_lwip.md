@@ -7493,7 +7493,8 @@ net.lwip\lwip_stricmp(input_str1 input_str2)
 Compare the host names Example.ORG and example.org ignoring ASCII case.
 
 ```lm2
-int: order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
+int:
+    order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
 ```
 
 Both names identify the same host.
@@ -13892,7 +13893,8 @@ net.lwip\sys_mbox_valid(input_mbox)
 Compare the result of `sys_mbox_valid` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
+int:
+    observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

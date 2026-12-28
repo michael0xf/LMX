@@ -251,7 +251,8 @@ seq.stc\c_popcount(input_x)
 Сравним результат `c_popcount` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16
+int:
+    measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -836,7 +837,8 @@ seq.stc\cco_time()
 Измерим отклонение результата `cco_time` от опорного значения `reference`.
 
 ```lm2
-double: observed := seq.stc\cco_time(), difference := observed - reference
+double:
+    observed := seq.stc\cco_time(), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1120,7 +1122,8 @@ seq.stc\crand32_real()
 Измерим отклонение результата `crand32_real` от опорного значения `reference`.
 
 ```lm2
-double: observed := seq.stc\crand32_real(), difference := observed - reference
+double:
+    observed := seq.stc\crand32_real(), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

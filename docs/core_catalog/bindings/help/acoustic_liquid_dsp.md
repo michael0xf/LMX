@@ -9468,7 +9468,8 @@ audio.dsp\liquid_dsp\cvsd_print(input__q)
 Compare the result of `cvsd_print` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
+int:
+    observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -15253,7 +15254,8 @@ audio.dsp\liquid_dsp\estimate_req_filter_len(input__df input__as)
 Set a transition width of 0.1 and 60 dB of attenuation.
 
 ```lm2
-float: transition := 0.1, attenuation := 60.0
+float:
+    transition := 0.1, attenuation := 60.0
 taps :uint audio.dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
 ```
 
@@ -16944,7 +16946,8 @@ audio.dsp\liquid_dsp\fft_execute(input__p)
 Compare the result of `fft_execute` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
+int:
+    observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -30078,7 +30081,8 @@ audio.dsp\liquid_dsp\freqdem_print(input__q)
 Compare the result of `freqdem_print` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
+int:
+    observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -40647,7 +40651,8 @@ audio.dsp\liquid_dsp\liquid_count_ones(input__x)
 Count the flags set in the byte 0x35.
 
 ```lm2
-uint: mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
+uint:
+    mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
 ```
 
 The binary spelling 00110101 has four set bits.
@@ -44296,7 +44301,8 @@ audio.dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
 Record the answer from `liquid_modem_is_psk` and count true results.
 
 ```lm2
-int: matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+int:
+    matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
 if: flag
     matches += 1
 ```
@@ -47918,7 +47924,8 @@ audio.dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input_
 Each row of a two-row matrix holds three readings. Swap the rows in the original buffer.
 
 ```lm2
-uint: rows := 2, columns := 3
+uint:
+    rows := 2, columns := 3
 status :int audio.dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
 ```
 
@@ -49984,7 +49991,8 @@ audio.dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 inpu
 Swap the first and last rows of a three-by-two complex matrix.
 
 ```lm2
-uint: rows := 3, columns := 2
+uint:
+    rows := 3, columns := 2
 status :int audio.dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
 ```
 
@@ -63317,7 +63325,8 @@ audio.dsp\liquid_dsp\qnsearch_step(input__g)
 Compare the result of `qnsearch_step` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
+int:
+    observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -71750,7 +71759,8 @@ audio.dsp\liquid_dsp\sincf(input__x)
 Measure how far the result of `sincf` lies from `reference`.
 
 ```lm2
-float: observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference
+float:
+    observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -72331,7 +72341,8 @@ audio.dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
 Check whether a sparse matrix is square. Pass two addresses for the row and column counts.
 
 ```lm2
-uint: rows := 0, columns := 0
+uint:
+    rows := 0, columns := 0
 int:
     status := audio.dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
     square := status = 0 && rows = columns

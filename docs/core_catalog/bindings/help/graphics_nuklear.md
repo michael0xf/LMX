@@ -12799,7 +12799,8 @@ ui.nuklear\nk_nine_slice_is_sub9slice(input_img)
 Record the answer from `nk_nine_slice_is_sub9slice` and count true results.
 
 ```lm2
-int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
+int:
+    matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
 if: flag
     matches += 1
 ```
@@ -16561,7 +16562,8 @@ ui.nuklear\nk_str_len(input_arg1)
 Compare the result of `nk_str_len` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
+int:
+    measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -21548,7 +21550,8 @@ ui.nuklear\nk_window_get_width(input_ctx)
 Measure how far the result of `nk_window_get_width` lies from `reference`.
 
 ```lm2
-float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
+float:
+    observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.

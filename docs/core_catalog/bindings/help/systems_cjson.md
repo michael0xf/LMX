@@ -2168,7 +2168,8 @@ document.json\cjson\GetNumberValue(input_item)
 The number node item stores a unit price of 12.5. Find the cost of three items.
 
 ```lm2
-double: unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
+double:
+    unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
 ```
 
 The total is 37.5. Check the node type first because other types yield NaN.

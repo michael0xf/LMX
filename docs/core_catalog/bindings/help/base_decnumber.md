@@ -11,7 +11,8 @@ Bits 0 and 2 are set in a saved decimal status word, giving the value 5. Mask 1 
 SavedFlag:
     return: uint32_t
     run:
-        uint32_t: status := 5, mask := 1
+        uint32_t:
+            status := 5, mask := 1
         return: number.decimal\decnumber\decContextTestSavedStatus(status mask)
 ```
 

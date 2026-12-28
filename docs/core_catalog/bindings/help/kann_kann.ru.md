@@ -1849,7 +1849,8 @@ ml.kann\kad_size_var(input_n input_v)
 Сравним результат `kad_size_var` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
+int:
+    measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

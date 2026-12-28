@@ -11,7 +11,8 @@ A square has area 81. Take the square root to get the side length and then calcu
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math.sdl\sqrt(area)
+        double:
+            area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -26121,7 +26122,8 @@ os.memory\sdl\GetNumAllocations()
 Compare the result of `GetNumAllocations` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
+int:
+    measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26237,7 +26239,8 @@ image.capture\sdl\GetNumCameraDrivers()
 Compare the result of `GetNumCameraDrivers` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
+int:
+    measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26299,7 +26302,8 @@ image.gpu\sdl\GetNumGPUDrivers()
 Compare the result of `GetNumGPUDrivers` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16
+int:
+    measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26398,7 +26402,8 @@ io.input\sdl\GetNumGamepadTouchpads(input_gamepad)
 Compare the result of `GetNumGamepadTouchpads` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
+int:
+    measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26617,7 +26622,8 @@ io.input\sdl\GetNumJoystickButtons(input_joystick)
 Compare the result of `GetNumJoystickButtons` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
+int:
+    measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26677,7 +26683,8 @@ io.input\sdl\GetNumJoystickHats(input_joystick)
 Compare the result of `GetNumJoystickHats` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
+int:
+    measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -26736,7 +26743,8 @@ os.sdl\GetNumLogicalCPUCores()
 Compare the result of `GetNumLogicalCPUCores` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
+int:
+    measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -57813,7 +57821,8 @@ document.binary\sdl\SwapFloat(input_x)
 Measure how far the result of `SwapFloat` lies from `reference`.
 
 ```lm2
-float: observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
+float:
+    observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -62743,7 +62752,8 @@ A vector points one unit up and one unit right. Pass the vertical component firs
 DirectionAngle:
     return: double
     run:
-        double: vertical := 1.0, horizontal := 1.0
+        double:
+            vertical := 1.0, horizontal := 1.0
         return: math.sdl\atan2(vertical horizontal)
 ```
 
@@ -62942,7 +62952,8 @@ text.sdl\atof(input_str)
 The C string weight holds 2.75 kilograms. Convert it to grams.
 
 ```lm2
-double: kilos := text.sdl\atof(weight), grams := kilos * 1000.0
+double:
+    kilos := text.sdl\atof(weight), grams := kilos * 1000.0
 ```
 
 The result is 2750 grams. The input uses a decimal point.
@@ -63407,7 +63418,8 @@ The speed is 4.5 m/s and a negative number indicates the direction.
 DirectedSpeed:
     return: double
     run:
-        double: speed := 4.5, direction := -1.0
+        double:
+            speed := 4.5, direction := -1.0
         return: math.sdl\copysign(speed direction)
 ```
 
@@ -63527,7 +63539,8 @@ math.sdl\cos(input_x)
 Project an eight-metre ray inclined at 60° onto the horizontal axis. Supply the angle in radians.
 
 ```lm2
-double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
+double:
+    angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
 ```
 
 The cosine is 0.5, so the projection is four metres.
@@ -64137,7 +64150,8 @@ A total of 53.5 hours has elapsed since midnight. Find the time of day.
 ClockHours:
     return: double
     run:
-        double: elapsed := 53.5, period := 24.0
+        double:
+            elapsed := 53.5, period := 24.0
         return: math.sdl\fmod(elapsed period)
 ```
 
@@ -65444,7 +65458,8 @@ io.device\sdl\hid_write(input_dev input_data input_length)
 Compare the result of `hid_write` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
+int:
+    observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -65573,7 +65588,8 @@ text.unicode\sdl\iconv_close(input_cd)
 Check whether `iconv_close` succeeded.
 
 ```lm2
-int: status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
+int:
+    status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -65736,7 +65752,8 @@ Pass the ASCII code 55 for digit 7. Test whether it is a letter or a digit.
 WordCharacter:
     return: int
     run:
-        int: code := 55, result := text.sdl\isalnum(code)
+        int:
+            code := 55, result := text.sdl\isalnum(code)
         return: result != 0
 ```
 
@@ -67592,7 +67609,8 @@ A value grows by a factor of 1.5 twice.
 CompoundGrowth:
     return: double
     run:
-        double: factor := 1.5, periods := 2.0
+        double:
+            factor := 1.5, periods := 2.0
         return: math.sdl\pow(factor periods)
 ```
 
@@ -68108,7 +68126,8 @@ random.sdl\randf()
 Measure how far the result of `randf` lies from `reference`.
 
 ```lm2
-float: observed := random.sdl\randf(), difference := observed - reference
+float:
+    observed := random.sdl\randf(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -71501,7 +71520,8 @@ text.unicode\sdl\wcscasecmp(input_str1 input_str2)
 Compare the wide command strings Open and OPEN ignoring case.
 
 ```lm2
-int: order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
+int:
+    order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
 ```
 
 The strings compare equal and the command is recognized.

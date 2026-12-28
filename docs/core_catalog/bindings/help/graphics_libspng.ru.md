@@ -604,7 +604,8 @@ image.libspng\spng_get_bkgd(input_ctx input_bkgd)
 Сверим ответ `spng_get_bkgd` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := image.libspng\spng_get_bkgd(ctx bkgd), matches := observed = expected
+int:
+    observed := image.libspng\spng_get_bkgd(ctx bkgd), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

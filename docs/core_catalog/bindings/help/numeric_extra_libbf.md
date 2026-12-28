@@ -1323,7 +1323,8 @@ number.real\libbf\is_nan(input_a)
 Compare the result of `is_nan` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number.real\libbf\is_nan(a), matches := observed = expected
+int:
+    observed := number.real\libbf\is_nan(a), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2160,7 +2161,8 @@ number.real\libbf\resize(input_r input_len)
 Compare the result of `resize` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number.real\libbf\resize(r len), matches := observed = expected
+int:
+    observed := number.real\libbf\resize(r len), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3158,7 +3160,8 @@ number.real\libbf\bfdec_get_int32(input_pres input_a)
 Compare the result of `bfdec_get_int32` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
+int:
+    observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

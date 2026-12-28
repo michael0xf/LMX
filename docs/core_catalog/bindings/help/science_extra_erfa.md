@@ -268,7 +268,8 @@ astro.erfa\eraAnpm(input_a)
 Measure how far the result of `eraAnpm` lies from `reference`.
 
 ```lm2
-double: observed := astro.erfa\eraAnpm(a), difference := observed - reference
+double:
+    observed := astro.erfa\eraAnpm(a), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2609,7 +2610,8 @@ Convert Julian date 2451545.0 to a Julian epoch.
 JulianEpoch:
     return: double
     run:
-        double: day := 2451545.0, fraction := 0.0
+        double:
+            day := 2451545.0, fraction := 0.0
         return: astro.erfa\eraEpj(day fraction)
 ```
 
@@ -2686,7 +2688,8 @@ astro.erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
 Compare the result of `eraEpv00` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := astro.erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected
+int:
+    observed := astro.erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2824,7 +2827,8 @@ astro.erfa\eraFad03(input_t)
 Measure how far the result of `eraFad03` lies from `reference`.
 
 ```lm2
-double: observed := astro.erfa\eraFad03(t), difference := observed - reference
+double:
+    observed := astro.erfa\eraFad03(t), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.

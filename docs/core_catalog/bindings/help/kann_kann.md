@@ -1851,7 +1851,8 @@ ml.kann\kad_size_var(input_n input_v)
 Compare the result of `kad_size_var` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
+int:
+    measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

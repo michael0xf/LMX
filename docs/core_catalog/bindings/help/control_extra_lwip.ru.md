@@ -7434,7 +7434,8 @@ net.lwip\lwip_stricmp(input_str1 input_str2)
 Сравним имена узлов Example.ORG и example.org без учёта регистра латинских букв.
 
 ```lm2
-int: order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
+int:
+    order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
 ```
 
 При разном регистре букв имена всё равно совпадают.
@@ -13802,7 +13803,8 @@ net.lwip\sys_mbox_valid(input_mbox)
 Сверим ответ `sys_mbox_valid` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
+int:
+    observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

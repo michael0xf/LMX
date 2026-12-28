@@ -1051,7 +1051,8 @@ audio.cute_sound\cs_set_global_pan(input_pan_0_to_1)
 Поместим звук в центр стереополя.
 
 ```lm2
-float: left := 0.0, right := 1.0
+float:
+    left := 0.0, right := 1.0
 audio.cute_sound\cs_set_global_pan((left + right) / 2.0)
 ```
 

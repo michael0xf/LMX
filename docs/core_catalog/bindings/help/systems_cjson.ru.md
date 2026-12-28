@@ -2168,7 +2168,8 @@ document.json\cjson\GetNumberValue(input_item)
 В числовом узле item хранится цена 12,5. Найдём стоимость трёх штук.
 
 ```lm2
-double: unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
+double:
+    unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
 ```
 
 Получим 37,5. Тип узла проверяют до расчёта, поскольку для другого типа функция возвращает NaN.

@@ -542,7 +542,8 @@ net.discovery\mdns\mdns_is_string_ref(input_val)
 Record the answer from `mdns_is_string_ref` and count true results.
 
 ```lm2
-int: matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)
+int:
+    matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)
 if: flag
     matches += 1
 ```

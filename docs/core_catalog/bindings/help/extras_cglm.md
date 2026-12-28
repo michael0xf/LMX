@@ -11,7 +11,8 @@ A point travels 100 pixels with quadratic easing. Find its position halfway thro
 AnimatedPosition:
     return: float
     run:
-        float: time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)
+        float:
+            time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1057,7 +1058,8 @@ math.linear\cglm\aabb_size(input_box)
 A box measures 3 by 4 by 12. Find the radius of the sphere through its corners.
 
 ```lm2
-float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
+float:
+    diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
 ```
 
 The diagonal is 13 and the radius is 6.5.
@@ -2054,7 +2056,8 @@ math.linear\cglm\ease_exp_in(input_t)
 An animation travels 320 pixels. How far does exponential easing move the object by the midpoint?
 
 ```lm2
-float: elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)
+float:
+    elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)
 ```
 
 It covers 1/32 of the distance, or 10 pixels. Most movement happens in the second half.
@@ -4529,7 +4532,8 @@ math.linear\cglm\ivec2_dot(input_a input_b)
 Test whether the nonzero grid vectors (2, 1) and (−1, 2) are perpendicular.
 
 ```lm2
-int: product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
+int:
+    product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
 ```
 
 Their dot product is −2 + 2 = 0. They form a right angle.
@@ -6502,7 +6506,8 @@ math.linear\cglm\ivec3_norm(input_v)
 Compare the result of `ivec3_norm` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
+int:
+    observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -9193,7 +9198,8 @@ math.linear\cglm\mat2_det(input_m)
 Measure how far the result of `mat2_det` lies from `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference
+float:
+    observed := math.linear\cglm\mat2_det(m), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -10265,7 +10271,8 @@ math.linear\cglm\mat3_det(input_mat)
 Measure how far the result of `mat3_det` lies from `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
+float:
+    observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -14328,7 +14335,8 @@ math.linear\cglm\perlin_vec4(input_point)
 Measure how far the result of `perlin_vec4` lies from `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
+float:
+    observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -17212,7 +17220,8 @@ math.linear\cglm\project_z(input_v input_m)
 Measure how far the result of `project_z` lies from `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\project_z(v m), difference := observed - reference
+float:
+    observed := math.linear\cglm\project_z(v m), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -17456,7 +17465,8 @@ math.linear\cglm\quat_angle(input_q)
 The quaternion q turns a camera by a quarter turn. Express the angle in degrees.
 
 ```lm2
-float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
+float:
+    radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
 ```
 
 About 1.57 radians converts to 90°.
@@ -17827,7 +17837,8 @@ math.linear\cglm\quat_imaglen(input_q)
 Measure how far the result of `quat_imaglen` lies from `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
+float:
+    observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -19929,7 +19940,8 @@ math.linear\cglm\smooth(input_t)
 Find the midpoint of a smooth transition.
 
 ```lm2
-float: t := 0.5, weight := math.linear\cglm\smooth(t)
+float:
+    t := 0.5, weight := math.linear\cglm\smooth(t)
 ```
 
 At `t = 0.5` the weight is 0.5.
@@ -24655,7 +24667,8 @@ math.linear\cglm\vec3_hadd(input_v)
 Measure how far the result of `vec3_hadd` lies from `reference`.
 
 ```lm2
-float: observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
+float:
+    observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -27506,7 +27519,8 @@ math.linear\cglm\vec4_hadd(input_v)
 The vector readings holds four temperatures of 18, 20, 21 and 21 degrees. Find their mean.
 
 ```lm2
-float: total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0
+float:
+    total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0
 ```
 
 They sum to 80 and average 20 degrees.

@@ -15,7 +15,8 @@ ReadRectangle:
     return: image.svg\libsvgtiny\svgtiny_code
     run:
         length :size_t 108
-        int: width := 16, height := 8
+        int:
+            width := 16, height := 8
         return: image.svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
 ```
 

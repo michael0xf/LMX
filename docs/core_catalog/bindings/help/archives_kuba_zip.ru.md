@@ -405,7 +405,8 @@ archive.kuba_zip\zip_entry_close(input_zip)
 Проверим, успешно ли завершился вызов `zip_entry_close`.
 
 ```lm2
-int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
+int:
+    status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

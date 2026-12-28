@@ -11,7 +11,8 @@
 BlockWithHeader:
     return: int
     run:
-        int: sourceBytes := 10, capacity := archive.lz4\compressBound(sourceBytes)
+        int:
+            sourceBytes := 10, capacity := archive.lz4\compressBound(sourceBytes)
         if: capacity = 0
             return: 0
         return: capacity + 4
@@ -550,7 +551,8 @@ archive.lz4\LZ4F_compressionLevel_max()
 Сверим ответ `LZ4F_compressionLevel_max` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = expected
+int:
+    observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

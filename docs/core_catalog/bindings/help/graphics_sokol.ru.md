@@ -502,7 +502,8 @@ image.gpu\sokol\sapp_frame_duration()
 Переведём среднюю длительность кадра из секунд в миллисекунды.
 
 ```lm2
-double: seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
+double:
+    seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
 ```
 
 При частоте 60 кадров в секунду кадр длится около 16,67 мс.
@@ -859,7 +860,8 @@ image.gpu\sokol\sapp_heightf()
 Разделим экран горизонтально между двумя игроками.
 
 ```lm2
-float: height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
+float:
+    height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
 ```
 
 При высоте 1080 пикселей каждый вид получит по 540.
@@ -1731,7 +1733,8 @@ image.gpu\sokol\sapp_widthf()
 Измерим отклонение результата `sapp_widthf` от опорного значения `reference`.
 
 ```lm2
-float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
+float:
+    observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -10491,7 +10494,8 @@ image.gpu\sokol\sgl_deg(input_rad)
 Камера повернулась на пол-оборота. Выведем угол в градусах.
 
 ```lm2
-float: radians := 3.14159265, degrees := image.gpu\sokol\sgl_deg(radians)
+float:
+    radians := 3.14159265, degrees := image.gpu\sokol\sgl_deg(radians)
 ```
 
 Пол-оборота соответствует 180°.
@@ -11284,7 +11288,8 @@ image.gpu\sokol\sgl_num_vertices()
 Сравним результат `sgl_num_vertices` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
+int:
+    measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

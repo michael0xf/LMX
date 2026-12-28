@@ -251,7 +251,8 @@ os.memory\tlsf\tlsf_check(input_tlsf)
 Сверим ответ `tlsf_check` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
+int:
+    observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

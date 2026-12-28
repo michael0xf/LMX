@@ -72,7 +72,8 @@ math.ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 
 ```lm2
 nextTime :double 2.0
-int: status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
+int:
+    status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
 ```
 
 Проверяем код до чтения обновлённого значения. При коде 2 можно использовать следующий отсчёт.
@@ -275,7 +276,8 @@ math.ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 Сверим ответ `lsoda_prepare` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
+int:
+    observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

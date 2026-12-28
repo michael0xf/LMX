@@ -1447,7 +1447,8 @@ Display a number field with step 0.5. Redraw the related graph only if the value
 
 ```lm2
 step :ui.microui\mu_Real 0.5
-int: flags := ui.microui\mu_number_ex(ctx amount step format options), redraw := flags = 4
+int:
+    flags := ui.microui\mu_number_ex(ctx amount step format options), redraw := flags = 4
 ```
 
 Dragging to a new value sets `MU_RES_CHANGE`, which has value 4. This makes `redraw` equal to 1.

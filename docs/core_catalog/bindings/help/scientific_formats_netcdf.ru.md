@@ -2899,7 +2899,8 @@ document.netcdf\netcdf\NC_RO_sync(input_ncid)
 Сверим ответ `NC_RO_sync` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
+int:
+    observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5362,7 +5363,8 @@ document.netcdf\netcdf\nc_free_string(input_nelems input_data)
 Проверим, успешно ли завершился вызов `nc_free_string`.
 
 ```lm2
-int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -5416,7 +5418,8 @@ document.netcdf\netcdf\nc_free_vlen(input_vl)
 Проверим, успешно ли завершился вызов `nc_free_vlen`.
 
 ```lm2
-int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -6381,7 +6384,8 @@ document.netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
 Проверим, успешно ли завершился вызов `nc_get_var`.
 
 ```lm2
-int: status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -13759,7 +13763,8 @@ document.netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
 Проверим, успешно ли завершился вызов `nc_put_var`.
 
 ```lm2
-int: status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -17595,7 +17600,8 @@ document.netcdf\netcdf\ncabort(input_ncid)
 Проверим, успешно ли завершился вызов `ncabort`.
 
 ```lm2
-int: status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -19620,7 +19626,8 @@ document.netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
 Проверим, успешно ли завершился вызов `ncrecget`.
 
 ```lm2
-int: status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -19696,7 +19703,8 @@ document.netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
 Проверим, успешно ли завершился вызов `ncrecput`.
 
 ```lm2
-int: status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
+int:
+    status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

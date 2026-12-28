@@ -11,7 +11,8 @@ A network predicted 3 when the expected output was 1. Measure the loss as half t
 PredictionLoss:
     return: double
     run:
-        double: prediction := 3.0, target := 1.0
+        double:
+            prediction := 3.0, target := 1.0
         return: ml.afan_neural_network\compute_error(prediction target)
 ```
 

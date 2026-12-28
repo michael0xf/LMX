@@ -822,7 +822,8 @@ video.nestegg\nestegg_read_reset(input_context)
 Сверим ответ `nestegg_read_reset` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
+int:
+    observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

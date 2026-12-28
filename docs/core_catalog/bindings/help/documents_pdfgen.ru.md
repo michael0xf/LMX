@@ -987,7 +987,8 @@ document.pdf\pdfgen\pdf_height(input_pdf)
 Измерим отклонение результата `pdf_height` от опорного значения `reference`.
 
 ```lm2
-float: observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed - reference
+float:
+    observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

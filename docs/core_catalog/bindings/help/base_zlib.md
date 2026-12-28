@@ -1434,7 +1434,8 @@ archive.zlib\deflateReset(input_strm)
 Compare the result of `deflateReset` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive.zlib\deflateReset(strm), matches := observed = expected
+int:
+    observed := archive.zlib\deflateReset(strm), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3356,7 +3357,8 @@ archive.zlib\inflate(input_strm input_flush)
 Compare the result of `inflate` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive.zlib\inflate(strm flush), matches := observed = expected
+int:
+    observed := archive.zlib\inflate(strm flush), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

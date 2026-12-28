@@ -72,7 +72,8 @@ Continue the same solver from time 1 to time 2.
 
 ```lm2
 nextTime :double 2.0
-int: status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
+int:
+    status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2
 ```
 
 Check the status before reading the updated value. Status 2 makes the next sample available.
@@ -275,7 +276,8 @@ math.ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 Compare the result of `lsoda_prepare` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
+int:
+    observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

@@ -1475,7 +1475,8 @@ math.linear\linmath\vec3_len(input_v)
 За две секунды объект сместился по трём осям на 2, 3 и 6 метров. Вектор shift хранит эти три числа.
 
 ```lm2
-float: metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0
+float:
+    metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0
 ```
 
 Длина перемещения равна 7 м. При прямолинейном движении средняя скорость равна 3,5 м/с.
@@ -1917,7 +1918,8 @@ math.linear\linmath\vec4_len(input_v)
 Измерим отклонение результата `vec4_len` от опорного значения `reference`.
 
 ```lm2
-float: observed := math.linear\linmath\vec4_len(v), difference := observed - reference
+float:
+    observed := math.linear\linmath\vec4_len(v), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

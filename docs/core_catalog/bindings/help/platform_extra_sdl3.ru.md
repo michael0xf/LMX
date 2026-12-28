@@ -11,7 +11,8 @@
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math.sdl\sqrt(area)
+        double:
+            area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -24327,7 +24328,8 @@ os.memory\sdl\GetNumAllocations()
 Сравним результат `GetNumAllocations` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
+int:
+    measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24437,7 +24439,8 @@ image.capture\sdl\GetNumCameraDrivers()
 Сравним результат `GetNumCameraDrivers` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
+int:
+    measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24493,7 +24496,8 @@ image.gpu\sdl\GetNumGPUDrivers()
 Сравним результат `GetNumGPUDrivers` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16
+int:
+    measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24592,7 +24596,8 @@ io.input\sdl\GetNumGamepadTouchpads(input_gamepad)
 Сравним результат `GetNumGamepadTouchpads` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
+int:
+    measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24803,7 +24808,8 @@ io.input\sdl\GetNumJoystickButtons(input_joystick)
 Сравним результат `GetNumJoystickButtons` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
+int:
+    measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24862,7 +24868,8 @@ io.input\sdl\GetNumJoystickHats(input_joystick)
 Сравним результат `GetNumJoystickHats` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
+int:
+    measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -24919,7 +24926,8 @@ os.sdl\GetNumLogicalCPUCores()
 Сравним результат `GetNumLogicalCPUCores` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
+int:
+    measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -53819,7 +53827,8 @@ document.binary\sdl\SwapFloat(input_x)
 Измерим отклонение результата `SwapFloat` от опорного значения `reference`.
 
 ```lm2
-float: observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
+float:
+    observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -58445,7 +58454,8 @@ math.sdl\atan2(input_y input_x)
 DirectionAngle:
     return: double
     run:
-        double: vertical := 1.0, horizontal := 1.0
+        double:
+            vertical := 1.0, horizontal := 1.0
         return: math.sdl\atan2(vertical horizontal)
 ```
 
@@ -58629,7 +58639,8 @@ text.sdl\atof(input_str)
 В строке C weight записано 2.75 килограмма. Переведём массу в граммы.
 
 ```lm2
-double: kilos := text.sdl\atof(weight), grams := kilos * 1000.0
+double:
+    kilos := text.sdl\atof(weight), grams := kilos * 1000.0
 ```
 
 Получим 2750 г. Десятичный разделитель в исходной строке — точка.
@@ -59083,7 +59094,8 @@ math.sdl\copysign(input_x input_y)
 DirectedSpeed:
     return: double
     run:
-        double: speed := 4.5, direction := -1.0
+        double:
+            speed := 4.5, direction := -1.0
         return: math.sdl\copysign(speed direction)
 ```
 
@@ -59200,7 +59212,8 @@ math.sdl\cos(input_x)
 Луч длиной 8 м наклонён на 60°. Найдём его горизонтальную проекцию, передав угол в радианах.
 
 ```lm2
-double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
+double:
+    angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
 ```
 
 Косинус угла равен 0,5. Проекция составит 4 м.
@@ -59780,7 +59793,8 @@ math.sdl\fmod(input_x input_y)
 ClockHours:
     return: double
     run:
-        double: elapsed := 53.5, period := 24.0
+        double:
+            elapsed := 53.5, period := 24.0
         return: math.sdl\fmod(elapsed period)
 ```
 
@@ -61012,7 +61026,8 @@ io.device\sdl\hid_write(input_dev input_data input_length)
 Сверим ответ `hid_write` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
+int:
+    observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -61125,7 +61140,8 @@ text.unicode\sdl\iconv_close(input_cd)
 Проверим, успешно ли завершился вызов `iconv_close`.
 
 ```lm2
-int: status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
+int:
+    status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -61284,7 +61300,8 @@ text.sdl\isalnum(input_x)
 WordCharacter:
     return: int
     run:
-        int: code := 55, result := text.sdl\isalnum(code)
+        int:
+            code := 55, result := text.sdl\isalnum(code)
         return: result != 0
 ```
 
@@ -63052,7 +63069,8 @@ math.sdl\pow(input_x input_y)
 CompoundGrowth:
     return: double
     run:
-        double: factor := 1.5, periods := 2.0
+        double:
+            factor := 1.5, periods := 2.0
         return: math.sdl\pow(factor periods)
 ```
 
@@ -63531,7 +63549,8 @@ random.sdl\randf()
 Измерим отклонение результата `randf` от опорного значения `reference`.
 
 ```lm2
-float: observed := random.sdl\randf(), difference := observed - reference
+float:
+    observed := random.sdl\randf(), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -66696,7 +66715,8 @@ text.unicode\sdl\wcscasecmp(input_str1 input_str2)
 Сравним две широкие строки с названиями команды, Open и OPEN, без учёта регистра.
 
 ```lm2
-int: order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
+int:
+    order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
 ```
 
 Строки равны по этому правилу. Команда будет распознана.

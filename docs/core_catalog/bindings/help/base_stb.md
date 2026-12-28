@@ -2885,7 +2885,8 @@ image.stb\stbi_is_hdr(input_filename)
 Record the answer from `stbi_is_hdr` and count true results.
 
 ```lm2
-int: matches := 0, flag := image.stb\stbi_is_hdr(filename)
+int:
+    matches := 0, flag := image.stb\stbi_is_hdr(filename)
 if: flag
     matches += 1
 ```
@@ -4516,7 +4517,8 @@ image.stb\stbir_build_samplers(input_resize)
 Compare the result of `stbir_build_samplers` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
+int:
+    observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4719,7 +4721,8 @@ image.stb\stbir_resize_extended(input_resize)
 Compare the result of `stbir_resize_extended` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
+int:
+    observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -8250,7 +8253,8 @@ text.font\stb\stbtt_GetNumberOfFonts(input_data)
 Compare the result of `stbtt_GetNumberOfFonts` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
+int:
+    measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.

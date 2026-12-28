@@ -796,7 +796,8 @@ net.ssh\libssh2\channel_eof(input_channel)
 Compare the result of `channel_eof` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
+int:
+    observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1031,7 +1032,8 @@ net.ssh\libssh2\channel_free(input_channel)
 Compare the result of `channel_free` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
+int:
+    observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3460,7 +3462,8 @@ net.ssh\libssh2\publickey_shutdown(input_pkey)
 Compare the result of `publickey_shutdown` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
+int:
+    observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4025,7 +4028,8 @@ net.ssh\libssh2\session_free(input_session)
 Compare the result of `session_free` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net.ssh\libssh2\session_free(session), matches := observed = expected
+int:
+    observed := net.ssh\libssh2\session_free(session), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4214,7 +4218,8 @@ net.ssh\libssh2\session_handshake(input_session input_sock)
 Check whether `session_handshake` succeeded.
 
 ```lm2
-int: status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
+int:
+    status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5514,7 +5519,8 @@ net.ssh\libssh2\sftp_shutdown(input_sftp)
 Compare the result of `sftp_shutdown` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
+int:
+    observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

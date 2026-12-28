@@ -5645,7 +5645,8 @@ math.integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
 Вычислим постоянную Эйлера с помощью дигамма-функции. В точке 1 её значение равно этой постоянной с обратным знаком.
 
 ```lm2
-double: x := 1.0, gamma := 0.0 - math.integrate\stroud_rule\lmx_stroud_r8_psi(x)
+double:
+    x := 1.0, gamma := 0.0 - math.integrate\stroud_rule\lmx_stroud_r8_psi(x)
 ```
 
 Получим приблизительно 0,577216.

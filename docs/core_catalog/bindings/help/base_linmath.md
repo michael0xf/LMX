@@ -1475,7 +1475,8 @@ math.linear\linmath\vec3_len(input_v)
 In two seconds an object moves 2, 3 and 6 metres along the three axes. The vector shift stores those components.
 
 ```lm2
-float: metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0
+float:
+    metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0
 ```
 
 The displacement is seven metres. Straight-line motion gives an average speed of 3.5 m/s.
@@ -1917,7 +1918,8 @@ math.linear\linmath\vec4_len(input_v)
 Measure how far the result of `vec4_len` lies from `reference`.
 
 ```lm2
-float: observed := math.linear\linmath\vec4_len(v), difference := observed - reference
+float:
+    observed := math.linear\linmath\vec4_len(v), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.

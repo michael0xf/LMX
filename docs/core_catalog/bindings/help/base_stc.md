@@ -251,7 +251,8 @@ seq.stc\c_popcount(input_x)
 Compare the result of `c_popcount` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16
+int:
+    measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -848,7 +849,8 @@ seq.stc\cco_time()
 Measure how far the result of `cco_time` lies from `reference`.
 
 ```lm2
-double: observed := seq.stc\cco_time(), difference := observed - reference
+double:
+    observed := seq.stc\cco_time(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1134,7 +1136,8 @@ seq.stc\crand32_real()
 Measure how far the result of `crand32_real` lies from `reference`.
 
 ```lm2
-double: observed := seq.stc\crand32_real(), difference := observed - reference
+double:
+    observed := seq.stc\crand32_real(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.

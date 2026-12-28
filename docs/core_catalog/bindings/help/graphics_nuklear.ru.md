@@ -12785,7 +12785,8 @@ ui.nuklear\nk_nine_slice_is_sub9slice(input_img)
 Сохраним ответ `nk_nine_slice_is_sub9slice` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
+int:
+    matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
 if: flag
     matches += 1
 ```
@@ -16523,7 +16524,8 @@ ui.nuklear\nk_str_len(input_arg1)
 Сравним результат `nk_str_len` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
+int:
+    measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -21501,7 +21503,8 @@ ui.nuklear\nk_window_get_width(input_ctx)
 Измерим отклонение результата `nk_window_get_width` от опорного значения `reference`.
 
 ```lm2
-float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
+float:
+    observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

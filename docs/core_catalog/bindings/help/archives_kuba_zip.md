@@ -406,7 +406,8 @@ archive.kuba_zip\zip_entry_close(input_zip)
 Check whether `zip_entry_close` succeeded.
 
 ```lm2
-int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
+int:
+    status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.

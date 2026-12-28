@@ -11891,7 +11891,8 @@ document.xml\libxml2\xmlDictSize(input_dict)
 Сравним результат `xmlDictSize` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
+int:
+    measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -16375,7 +16376,8 @@ document.xml\libxml2\xmlHashSize(input_hash)
 Сравним результат `xmlHashSize` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
+int:
+    measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -43708,7 +43710,8 @@ document.xml\libxml2\xmlUTF8Size(input_utf)
 В начале буфера `utf` находится буква «я» в UTF-8. Проверим, сколько байтов занимает первый знак.
 
 ```lm2
-int: bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
+int:
+    bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
 ```
 
 Для «я» получим 2. Если функция вернёт −1, использовать результат как длину нельзя.
@@ -47741,7 +47744,8 @@ document.xpath\libxml2\xmlXPathIsInf(input_val)
 Сохраним ответ `xmlXPathIsInf` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
+int:
+    matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
 if: flag
     matches += 1
 ```

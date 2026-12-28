@@ -260,7 +260,8 @@ archive.minizip\unzClose(input_file)
 Сверим ответ `unzClose` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := archive.minizip\unzClose(file), matches := observed = expected
+int:
+    observed := archive.minizip\unzClose(file), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

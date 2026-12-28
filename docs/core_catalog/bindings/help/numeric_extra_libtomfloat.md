@@ -70,7 +70,8 @@ number.real\libtomfloat\mpf_abs(input_a input_b)
 Compare the result of `mpf_abs` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected
+int:
+    observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -576,7 +577,8 @@ number.real\libtomfloat\mpf_const_0(input_a)
 Compare the result of `mpf_const_0` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected
+int:
+    observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1403,7 +1405,8 @@ number.real\libtomfloat\mpf_cos(input_a input_b)
 Compare the result of `mpf_cos` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected
+int:
+    observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1973,7 +1976,8 @@ number.real\libtomfloat\mpf_ln(input_a input_b)
 Compare the result of `mpf_ln` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected
+int:
+    observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2227,7 +2231,8 @@ number.real\libtomfloat\mpf_normalize(input_a)
 Compare the result of `mpf_normalize` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected
+int:
+    observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.

@@ -3458,3 +3458,16 @@ words until the next slice.
 passed; an input with a value of its own left out of `args`; branches of `x` and of `x`, `y`: data `x` takes the
 first, data `x`, `y` the second; `int` data before an owner with a `double` branch only: refused at translation; the
 same found while running in the interpreter: `interpreter`, caught by the caller.
+
+**Section 56, my addendum of 28 December on an input left out is WITHDRAWN (Opus, urgent, before 229).** I wrote
+that a call which leaves out an input whose written value is no number is refused «also where the method never
+reads it», and told Opus to give haiku's mend out. The table holds the opposite since 226 (d52cb02c7), green on 228:
+`written_default_unread` — `R: a :int 08`, `b :int 0x`, `check:` returns 5 and reads neither; `R\check()` answers 5,
+«a value no method reads stops nothing». I had not seen it: my search of the table found its sister
+`written_default_read` and I did not look for the pair.
+**The row stands; haiku's change goes back; 229 is as 226–228.** It is section 56's own rule («Refused where it is
+READ»), and the book's: grammar 1.3 «an error when a number is required»; :66 «the selected bodies and the data
+they use»; 17.3.11 «evaluates the computed defaults of the unsupplied inputs that the method reads … An unused
+computed input does not execute». An input no method reads is not data the body uses. That the compiled call must
+hand the parameter something proves nothing: it hands 0, and nobody reads it.
+What remains of the addendum: (B) for `value :int 08` that nobody reads, and `x: 08`.

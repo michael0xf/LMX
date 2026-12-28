@@ -1,0 +1,146 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+
+# THE MEMBERS OF THE PACKAGES, BY THE TABLE IN THE BINARY (the author, 28 December: no application holds the kernel's graph; dev/k3-actors/fable/NO-KERNEL-GRAPH-20261228.md,
+# K2; the form dev/k3-work/texts/no-kernel-graph/K2-FORM.md). A program names of the kernel the members of packages alone, `sys.capacity`. Each has a row in the constant
+# table lm_member_rows (K1): its path as a program writes it, its kind, the number of its machine code in lm_native_rows, and its DECLARATION as a text of LMX, no body.
+# At the first naming in an actor the common reader reads this text into the actor's arena, under a Structure of the package's name, and the machine code is bound to it as
+# the start binds a method. From then on it is an ordinary member of an ordinary Structure: whoever asks of its inputs, its result or its address asks as of any method.
+# One member at a time: a member that nobody names costs nothing. Not copied between actors: each reads its own
+immutable:
+    Members:
+        import: @layout
+        kinds:
+            method :uint 1U
+            constant :uint 2U
+            type :uint 3U
+            # beside the kind: the first input of the text is the hidden arena of the `sys` operators
+            hidden_arena :uint 8U
+        bytes_count_to_ref_member_row:
+            const: bytes :@char
+            count :size_t
+            return: @c.lm_member_row
+            # the row of the path as a program writes it, 0 where no package has such a member. The places were computed at the build: a power of two, at most half of them taken
+            found:
+                rows :@c.lm_member_row (cast: (@c.lm_member_row) c.lm_member_rows)
+                slots :@uint32_t (cast: (@uint32_t) c.lm_member_slots)
+                places :size_t ((cast: (@size_t) c.lm_member_slot_count))@
+                if: bytes = 0 || count = 0U || places = 0U
+                    return: 0
+                at :size_t ((cast: (size_t) Names\text_count_to_uint32_t\hash(bytes count)) & (places - 1U))
+                while: slots[at] != 0U
+                    row :@c.lm_member_row rows + (slots[at] - 1U)
+                    if: Memory\text\measure(row\path) = count && Memory\left_right_count\compare(row\path bytes count) = 0
+                        return: row
+                    at := (at + 1U) & (places - 1U)
+                return: 0
+        ---
+        arena_owner_value_to_int:
+            arena :@KernelArena
+            owner :@KernelLmx
+            value :@
+            return: int
+            # value becomes the last cell of owner: its name hangs on its own address and comes along. 0, or 1 where memory is short
+            added:
+                kept :size_t length(owner)
+                cells :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, (kept + 1U) * sizeof(@), sys.alignof(@)))
+                if: cells = 0
+                    return: 1
+                if: kept != 0U
+                    Memory\destination_source_count\copy(cells owner\storage kept * sizeof(@))
+                cells[kept] := value
+                owner\storage := cells
+                owner\length := kept + 1U
+                return: 0
+        ---
+        arena_word_to_ref_lmx:
+            arena :@KernelArena
+            # the name of the package, a string of the arena
+            word :@KernelLmx
+            return: @KernelLmx
+            # the package's Structure in this actor, 0 where the actor has asked nothing of it yet
+            package:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                held :@KernelLmx (cast: (@KernelLmx) (roots\members)@)
+                if: held = 0 || word = 0
+                    return: 0
+                cells :@@ (cast: (@@) held\storage)
+                at :size_t 0U
+                while: at < length(held)
+                    if: Names\arena_slot\lookup(arena cells + at) = word
+                        return: (cast: (@KernelLmx) cells[at])
+                    at := at + 1U
+                return: 0
+            # the same, made empty at the first asking; 0 where memory is short
+            opened:
+                standing :@KernelLmx package()
+                if: standing != 0 || word = 0
+                    return: standing
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                held :@KernelLmx (cast: (@KernelLmx) (roots\members)@)
+                if: held = 0
+                    held := Graph\arena_parent_count\create(arena 0 0U)
+                    if: held = 0
+                        return: 0
+                    (roots\members)@ := (cast: (@) held)
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+                if: made = 0 || Members\arena_owner_value_to_int\added(arena held (cast: (@) made)) != 0
+                    return: 0
+                cells :@@ (cast: (@@) held\storage)
+                if: Names\arena_slot_record\bind(arena cells + (length(held) - 1U) word) != 0
+                    return: 0
+                return: made
+        ---
+        arena_name_to_ref_ref:
+            arena :@KernelArena
+            # `package.member`, one word, as the program writes it
+            name :@KernelLmx
+            return: @@
+            # the cell of the member in the package's Structure of this actor, read from its row at the first naming; 0 where no package has it, or memory is short. The cell holds
+            # the group of a method (its method stands in it under the same name), a constant's record, or the Structure of a TYPE. The address of the cell is good until the
+            # next member of the package is read: what is kept is the value in it
+            cell:
+                if: arena = 0 || arena\root = 0 || name = 0 || length(name) < 3U
+                    return: 0
+                chars :@char (cast: (@char) name\storage)
+                dot :size_t 0U
+                while: dot < length(name) && chars[dot] != '.'
+                    dot := dot + 1U
+                if: dot = 0U || dot + 1U >= length(name)
+                    return: 0
+                package_word :@KernelLmx Names\arena_bytes_count\intern(arena chars dot)
+                member_word :@KernelLmx Names\arena_bytes_count\intern(arena chars + dot + 1U length(name) - dot - 1U)
+                package :@KernelLmx Members\arena_word_to_ref_lmx\package(arena package_word)
+                cells :@@ 0
+                at :size_t 0U
+                if: package != 0
+                    cells := (cast: (@@) package\storage)
+                    while: at < length(package)
+                        if: Names\arena_slot\lookup(arena cells + at) = member_word
+                            return: cells + at
+                        at := at + 1U
+                row :@c.lm_member_row Members\bytes_count_to_ref_member_row\found(chars length(name))
+                if: row = 0
+                    return: 0
+                refused :@P0Document 0
+                graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena row\text Memory\text\measure(row\text) @refused)
+                if: graph = 0 || length(graph) != 1U
+                    return: 0
+                package := Members\arena_word_to_ref_lmx\opened(arena package_word)
+                value :@ ((cast: (@@) graph\storage))[0]
+                if: package = 0 || Members\arena_owner_value_to_int\added(arena package value) != 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                    member :@KernelLmx (cast: (@KernelLmx) value)
+                    sys.changeParent(member package)
+                    # the method of the group, its one Structure of the same name, gets the machine code
+                    if: (row\kind & 7U) = Members\kinds\method
+                        inner :@@ (cast: (@@) member\storage)
+                        under :size_t 0U
+                        while: under < length(member)
+                            if: Names\arena_slot\lookup(arena inner + under) = member_word && Records\value\type_of((cast: (@byte) inner[under])) = Types\arena_to_ref_lmx\structure(arena)
+                                if: NativeRows\arena_method_number\kept(arena (cast: (@KernelLmx) inner[under]) (cast: (size_t) row\row)) != 0
+                                    return: 0
+                            under := under + 1U
+                return: (cast: (@@) package\storage) + (length(package) - 1U)
+        ---

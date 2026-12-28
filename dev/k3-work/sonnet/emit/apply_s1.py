@@ -24,15 +24,19 @@ assert not (kernel / "emit.lm2").exists(), "emit.lm2 is there already"
 shutil.copyfile(here / "kernel/emit.lm2", kernel / "emit.lm2")
 
 mend(kernel / "layout.lm2", [("""        KernelArena:
-""", """        # the working data of one Emit (kernel/emit.lm2): the table of the addresses met (its queue), the record made for each, and one record for each spelling of a free atom
+""", """        # the working data of one Emit (kernel/emit.lm2): the records met, in their order, the record made for each, the spellings with their string and the one free atom of
+        # each, and the Structures open in the walk
         KernelEmit:
             from :@KernelArena, to :@KernelArena
             map :@AddressTableFields
             made :@@
             made_room :size_t
             spellings :@AddressTableFields
-            atoms :@@
-            atoms_room :size_t
+            texts :@@, atoms :@@
+            spellings_room :size_t
+            open :@@
+            next :@size_t
+            open_count :size_t, open_room :size_t
             failed :int
         KernelArena:
 """)])
@@ -72,6 +76,6 @@ mend(kernel / "l1_graph.lm2", [("""                document :@P0Document Reader\
 """)])
 
 layout = tree / "tools/layout_src.sh"
-if layout.exists():
+if layout.exists() and b"graph builder emit fold" not in layout.read_bytes():
     mend(layout, [("graph builder fold", "graph builder emit fold")])
 print("applied S1")

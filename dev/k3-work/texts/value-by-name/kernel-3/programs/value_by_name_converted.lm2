@@ -1,0 +1,19 @@
+# an int into a double and a char into an int, by the TYPE of the record found
+VnH:
+    a :int 3
+    x :double 0.0
+VnO:
+    p :double 2.5
+    m :int 9
+    c :char 'A'
+Vn2:
+    return: int
+    run:
+        d :@ 0
+        d := @VnH
+        e :@ 0
+        e := @VnO
+        d\x := e\m
+        d\a := e\c
+        return: VnH\a + (cast: (int) VnH\x)
+end: Vn2

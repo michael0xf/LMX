@@ -7,8 +7,8 @@ lay() { # MARK FILE SCRIPT: nothing where the mark stands in the file
 }
 lay 'carried_rows' layout.lm2 "$R/dev/k3-work/speed/carried/apply.py"
 lay 'slot_bytes_count_spelled_value_kept_to_int:' names.lm2 "$X/store-name/apply.py"
-for p in bare-local graph-field unnamed-field owner-landed group-by-name compact-stranger compound-by-name group-store-name; do python3 -I "$X/$p/apply.py" "$K/kernel" || { echo "STOP at $p"; exit 1; }; done
-for p in store-name bare-local graph-field unnamed-field owner-landed group-by-name compound-by-name group-store-name; do
+for p in bare-local graph-field unnamed-field owner-landed group-by-name compact-stranger compound-by-name group-store-name value-by-name; do python3 -I "$X/$p/apply.py" "$K/kernel" || { echo "STOP at $p"; exit 1; }; done
+for p in store-name bare-local graph-field unnamed-field owner-landed group-by-name compound-by-name group-store-name value-by-name; do
     for d in programs tests; do if [ -d "$X/$p/kernel-3/$d" ]; then cp -R "$X/$p/kernel-3/$d/." "$K/$d/"; fi; done
 done
 echo "the stack lies"

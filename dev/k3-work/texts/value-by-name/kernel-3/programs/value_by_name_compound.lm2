@@ -1,0 +1,19 @@
+# `d\a += e\m`, `d\x *= e\p`
+VnH:
+    a :int 3
+    x :double 1.0
+VnO:
+    p :double 2.5
+    m :int 9
+    c :char 'A'
+Vn5:
+    return: int
+    run:
+        d :@ 0
+        d := @VnH
+        e :@ 0
+        e := @VnO
+        d\a += e\m
+        d\x *= e\p
+        return: VnH\a * 10 + (cast: (int) (VnH\x * 2.0))
+end: Vn5

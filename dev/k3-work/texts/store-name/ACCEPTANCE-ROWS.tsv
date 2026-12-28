@@ -10,4 +10,4 @@ store_name_no_route	../programs/store_name_no_route.lm2	StNoRoute\run	abort	an a
 store_name_no_field	../programs/store_name_no_field.lm2	StNoField\run	abort	no field of the name: words
 store_name_cycle	../programs/store_name_cycle.lm2	StCycle\run	78	one store in a cycle meets two Structures by turns
 store_name_immutable	../programs/store_name_immutable.lm2	Probe\run	abort	a field under `immutable`: words, nothing is written
-store_name_group	../programs/store_name_group.lm2	Probe\run	refused:15 a field found by name among the places of a group assignment	the group form is not written
+store_name_group	../programs/store_name_group.lm2	Probe\run	12	a group of two fields found by name (`../group-store-name`)

@@ -1,0 +1,7 @@
+value_by_name_int	../programs/value_by_name_int.lm2	Vn1\run	94	`d\a := e\m`, both found by name
+value_by_name_converted	../programs/value_by_name_converted.lm2	Vn2\run	74	an int into a double and a char into an int, by the TYPE of the record found
+value_by_name_no_route	../programs/value_by_name_no_route.lm2	Vn3\run	abort	a double into an int: no route, words
+value_by_name_swap	../programs/value_by_name_swap.lm2	Vn4\run	43	`(d\a d\b) := (d\b d\a)`: every value is held before the first store
+value_by_name_compound	../programs/value_by_name_compound.lm2	Vn5\run	125	`d\a += e\m`, `d\x *= e\p`
+value_by_name_address	../programs/value_by_name_address.lm2	Vn6\run	9	an address from a field into a bare field
+value_by_name_cycle	../programs/value_by_name_cycle.lm2	Vn7\run	13	a found value beside a computed one, in a cycle

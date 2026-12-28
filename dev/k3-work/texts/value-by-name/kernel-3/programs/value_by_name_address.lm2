@@ -1,0 +1,19 @@
+# an address from a field into a bare field
+VnH:
+    q :@ 0
+    r :@ @VnO
+VnO:
+    p :double 2.5
+    m :int 9
+    c :char 'A'
+Vn6:
+    return: int
+    run:
+        d :@ 0
+        d := @VnH
+        e :@ 0
+        e := @VnO
+        d\q := d\r
+        f :@ (d\q)
+        return: f\m
+end: Vn6

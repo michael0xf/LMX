@@ -1,0 +1,15 @@
+# a found value beside a computed one, in a cycle
+VnH:
+    a :int 1
+    b :int 1
+Vn7:
+    return: int
+    run:
+        d :@ 0
+        d := @VnH
+        i :int 0
+        while: i < 5
+            (d\a d\b) := (d\b (VnH\a + VnH\b))
+            i := i + 1
+        return: VnH\b
+end: Vn7

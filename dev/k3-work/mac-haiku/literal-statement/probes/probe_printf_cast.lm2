@@ -1,0 +1,11 @@
+# probe_printf_cast (mac-haiku, 28 December 2026): the smallest program that the runner refuses: one c.printf whose argument is a cast (LMX words: the count of its arguments).
+ProbePrintfCast:
+    one:
+        return: int
+        check:
+            at :size_t 3U
+            c.printf("cast %d\n", (int) at)
+            return: 0
+    run:
+        r :int ProbePrintfCast\one\check()
+        return: r

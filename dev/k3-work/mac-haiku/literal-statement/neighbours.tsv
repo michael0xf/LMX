@@ -1,35 +1,35 @@
-# case	reason	source
+# case\treason\tsource
 absent_places	a left-out input takes nothing from a place with no value	table
 branch_copy	a branch copied between arenas: ancestors are links of the chain, one copy for one Structure (semantics :2422)	table
 places_graph		table
 return_of_address	the address of a named Structure is one value in every spelling: returned, assigned, held	table
 skip_read	a read of a skipped position ends aloud	table
-signed_numbers		table
+signed_numbers	unary minus over floating values and floating numbers written with a minus	table
 recipe	the fields of a recipe; PASS	table
 names_index		table
 thread_methods	methods of Thread that the translation shells call; PASS	table
-stack_left		table
+stack_left	the stack of the current thread left, less where the call stands deeper	table
 join_index	a join adds its rows to the made indexes of names and TYPE rows, which are not made again	table
 choose_type	a computed step (choose(type(x))) takes the first case branch of the TYPE; a path names case	table
 catch_break	packages: sljit; throws, throw and catch without values	table
 conversion_rule	one rule by class, sign and rank gives the kind of every pair of arithmetic TYPEs; the 76 rows it replaced are the proof	table
 c_type_result	a C TYPE as a result, by value and as a pointer: received by a declaration, by := and as an actual	table
-turn_lent	a lent turn: the runner gets the letter, answers it and gives the turn back; the child's next turn ends the program with	table
+turn_lent	a lent turn: the runner gets the letter, answers it and gives the turn back; the child's next turn ends the program with 0	table
 translate_asked	sys.translate asked by a running program: errors as data with their numbers	table
 platforms_same	two system TYPEs are one where they are one on every platform of the product	table
-native_row	the native row: five rows sorted by ordinal with gaps, find of present and absent ordinals, call by shape through the th	table
+native_row	the native row: five rows sorted by ordinal with gaps, find of present and absent ordinals, call by shape through the thunk that calls its entry, a failure, an empty slot and a shape out of range	table
 sljit_int	packages: sljit; SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)	table
 conversion_memory	kernel conversions of memory; the verdict is the return code (0, 1 or 2)	table
 orphan_carry	a carried orphan: 0 retired (carried), 2 not retired	table
 orphan_print_after_adopt	the print after an adopt; the return is the last statement	table
-immutable_frame_copy	an immutable frame copied; returns 83, the program value v * 10 + Libalue (8 and 3)	table
+immutable_frame_copy	an immutable frame copied; returns 83, the program value v * 10 + Lib\value (8 and 3)	table
 root_turns_three	the root takes three turns: each ends by sys.endturn and the next begins at the entry (LMX_semantics 17.7)	table
 door_input	the text door: lines of the input into documents, documents into the queue between two lanes	table
 exchange	a call carried by a letter: the reply comes to its wait, letters leave at the end of a turn	table
 bell	the bell of the platform: a ring is kept, a wait ends by its time	table
 book_e105	the author book program e105: a root declaration read from a method	table
 post_form	post: with ask and answer as a program writes it	table
-keep_count	a count written by 	table
+keep_count	a count written by \count lives across three turns of the root (LMX_semantics 17.7)	table
 keep_bare	a local of a turn begins anew in the next one	table
 keep_outer	a bare write to a place of the module is the turn's own: the next turn reads the graph again (17.3.4)	table
 service_text	the service of text writes and reads as the place does, every source of the pair and of the printer	table

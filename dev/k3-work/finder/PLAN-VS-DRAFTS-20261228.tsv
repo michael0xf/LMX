@@ -1,0 +1,49 @@
+topic	draft_path	line	text
+числа decimal/real/bigint/**	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	122	### B-01 — `add5`: compose a real default, retain the explicit argument
+числа decimal/real/bigint/**	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	2819	## M. Message isolation and real integration boundaries
+числа decimal/real/bigint/**	docs/spec/patterns/05_cloud_and_resilience/extended_comparisons/097_retry_library_implementation_generalized_comparision.md	211	# Deep merge constructs the real job owner before external refs.
+числа decimal/real/bigint/**	docs/spec/patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md	55	## 2. The binding point and the real source namespace
+числа decimal/real/bigint/**	всего заголовков: 63		
+срезы	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	809	# Historical helper contract is reference-vector start/count. The public slice
+срезы	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	2133	# The SAME snapshot/admission/write algorithm serves := and slice .:.
+срезы	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	2135	# .: prepares right-aligned broadcast to the already fixed slice shape.
+срезы	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	2177	# destination := fuse(expr) and slice .: fuse(expr) obtain the final fresh value
+срезы	всего заголовков: 12		
+последовательности	docs/spec/patterns/LMX_Design_Patterns.en.md	309	## 8. Template Method — a fixed sequence of chosen steps
+последовательности	docs/spec/patterns/LMX_examples_and_analogies.ru.md	2554	### M07. Параллельность владельцев и последовательность одного владельца
+последовательности	docs/spec/patterns/LMX_examples_and_analogies.ru.md	2673	### 8.3. Минимальная последовательность для Fable
+последовательности	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	1916	### P08 — Template Method: replace one step, preserve the sequence
+последовательности	всего заголовков: 65		
+регистрация операторов	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	934	### OP01 — A registered binary form calls an ordinary method
+регистрация операторов	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	1415	### OP15 — sys.priority consults the registered operation without invoking it
+регистрация операторов	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	2	# Редакция 2026-12-14, явная регистрация унарных и двусторонних операторов, локальные входы каждого вызова. Со
+регистрация операторов	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	699	# Registered unary/binary forms share ordinary DATA; see OPERATOR_REGISTRATION_MIGRATION.md.
+регистрация операторов	всего заголовков: 30		
+глубина .(d)	docs/spec/patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md	373	## PD01 — operandDepthContext(frame; arguments)
+глубина .(d)	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	47	# Active lexical DATA ancestors remain live through arbitrary DATA depth;
+глубина .(d)	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	61	# PD01 prepares a depth-dependent VALUE operand context; it does not execute
+глубина .(d)	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	67	# automatic type and named depth service roles are excluded. It is computed
+глубина .(d)	всего заголовков: 26		
+ограничения времени / опрос ребёнка	docs/spec/patterns/LMX_examples_and_analogies.ru.md	2615	### 8.1. Где находится каждый обсуждавшийся вопрос
+ограничения времени / опрос ребёнка	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	3748	# A timeout is not cancellation. Ordinary stop exits run registered finally blocks.
+ограничения времени / опрос ребёнка	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4168	# Timeout/cancel stop this policy, NOT an operation already running elsewhere.
+ограничения времени / опрос ребёнка	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4172	# an arena still retained by any ordinary post route. timeoutMs > maxDelay
+ограничения времени / опрос ребёнка	всего заголовков: 9		
+copy/merge	docs/spec/patterns/LMX_examples_and_analogies.ru.md	383	### H05. Dynamic and lexical binding after a graph copy
+copy/merge	docs/spec/patterns/LMX_examples_and_analogies.ru.md	672	### H08. Owned formal copy versus caller place
+copy/merge	docs/spec/patterns/LMX_examples_and_analogies.ru.md	854	### R01. Merge an existing record and add a field
+copy/merge	docs/spec/patterns/LMX_examples_and_analogies.ru.md	945	### R02. Copy a field stream into group assignment
+copy/merge	всего заголовков: 57		
+отладчик	docs/runtime_server/src/core.lmx	78	# step acts on the supplied execution, not on an implicit global debugger.
+отладчик	всего заголовков: 1		
+regex	docs/spec/patterns/LMX_regression_examples.to_fable.en.md	1526	### V01. Full-string validation: the earlier RegEx question
+regex	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	149	# Common physical Array access used by sequence algorithms and Regex.
+regex	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4632	# SOURCE: src/regex/support.lmx
+regex	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4633	# REGEX: ordinary callable Structures and explicit matching state.
+regex	всего заголовков: 21		
+sys.thread / актёры	docs/spec/patterns/03_factory_method_node_prototype_comparison.en.md	1	# 03. Factory: LMX and seven other languages
+sys.thread / актёры	docs/spec/patterns/03_factory_method_node_prototype_comparison.md	1	# 03. Factory: LMX и семь других языков
+sys.thread / актёры	docs/spec/patterns/20_abstract_factory_comparison.en.md	1	# 20. Abstract Factory: LMX and seven other languages
+sys.thread / актёры	docs/spec/patterns/20_abstract_factory_comparison.md	1	# 20. Abstract Factory: LMX и семь других языков
+sys.thread / актёры	всего заголовков: 55		
+immutable	нет (заголовка в черновиках не найдено)		

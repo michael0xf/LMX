@@ -1,0 +1,104 @@
+== 1 hello.c with no flags
+exit 0
+42
+run exit 0
+== 2 rich.c with no flags (expected: 6 3.00 6148914691236517205 1)
+exit 0
+6 3.00 6148914691236517205 1
+run exit 0
+== 3 compile only: tcc -c hello.c -o hello.o
+exit 0
+hello.o bytes: 1257
+== 4 from another folder (cd /), the source given by its full path
+exit 0
+42
+run exit 0
+== 5 a program with a syntax error (expected: refusal, exit not 0)
+exit 1
+bad.c:5: error: ',' expected (got 'return')
+== 6 through a symlink named tcc in another folder (the installer may link it onto the PATH)
+exit 0
+42
+run exit 0
+== 7 -lm: h.c (expected: 42 1.41)
+exit 0
+42 1.41
+run exit 0
+== 8 -E: the preprocessed text of hello.c (expected: exit 0 and the line int main)
+exit 0
+int main lines: 1
+== 9 -S: this tcc has no -S (expected: the launcher and the wheel's tcc refuse it alike)
+launcher exit 1
+tcc: error: invalid option -- '-S'
+wheel tcc exit 1
+tcc: error: invalid option -- '-S'
+same output
+== 10 -shared: s.c into libs.so (expected: exit 0 and a file)
+exit 0
+libs.so bytes: 3825
+== 11 a program that calls the library: usesh.c with -L. -ls (expected: 14)
+exit 0
+14
+run exit 0
+== 12 -v: the launcher and the wheel's tcc must print and exit alike
+launcher exit 0
+tcc version 0.9.28rc 2025-10-17 mob@01d1b7b (x86_64 Linux)
+wheel tcc exit 0
+tcc version 0.9.28rc 2025-10-17 mob@01d1b7b (x86_64 Linux)
+same output
+== 13 no arguments: the launcher and the wheel's tcc must print and exit alike
+launcher exit 0
+Tiny C Compiler 0.9.28rc - Copyright (C) 2001-2006 Fabrice Bellard
+wheel tcc exit 0
+Tiny C Compiler 0.9.28rc - Copyright (C) 2001-2006 Fabrice Bellard
+same output
+== 14 -h: the launcher and the wheel's tcc must print and exit alike
+launcher exit 0
+Tiny C Compiler 0.9.28rc - Copyright (C) 2001-2006 Fabrice Bellard
+wheel tcc exit 0
+Tiny C Compiler 0.9.28rc - Copyright (C) 2001-2006 Fabrice Bellard
+same output
+== 15 --version: the launcher and the wheel's tcc must print and exit alike
+launcher exit 0
+tcc version 0.9.28rc 2025-10-17 mob@01d1b7b (x86_64 Linux)
+wheel tcc exit 0
+tcc version 0.9.28rc 2025-10-17 mob@01d1b7b (x86_64 Linux)
+same output
+== 16 -run: hello.c run in memory (expected: 42)
+exit 0
+42
+== 17 -nostdlib given by the user: hello.c (expected: refusal, the start files are not added)
+exit 1
+tcc: error: undefined symbol 'printf'
+== 18 -print-search-dirs: the launcher and the wheel's tcc must print alike
+launcher exit 0
+install: tcc_dist/lib/tcc
+wheel tcc exit 0
+install: tcc_dist/lib/tcc
+same output
+== 19 -ar: the wheel's tool mode, passed unchanged (expected: the same exit and output as the wheel's tcc)
+launcher exit 0
+libx.a bytes: 1400
+wheel tcc exit 0
+libx2.a bytes: 1400
+same output
+== 20 -nostdinc: the user refuses the system headers (expected: refusal for stdio.h, no multiarch folder added)
+exit 1
+hello.c:1: error: include file 'stdio.h' not found
+== 21 -static: hello.c linked statically (recorded: this build may or may not link it)
+exit 1
+tcc: error: undefined symbol '__ehdr_start'
+tcc: error: undefined symbol '__gcc_personality_v0'
+== 22 -pthread: hello.c with the thread library flag (recorded)
+exit 0
+42
+run exit 0
+== 23 -O2 -Wall -g: optimisation and warning flags accepted (expected: exit 0 and 42)
+exit 0
+42
+run exit 0
+== done
+queued in room: 0
+17:50:35
+
+[exited with code 0]

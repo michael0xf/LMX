@@ -343,3 +343,6 @@ code() 18/19: only `@Count\bump` written (no parens) at a statement-called input
 
 ## 27 December, 22:33
 opus: 08fcc70b1 taken for 229; bare field Holder\code() first, then A2. apply_field.py (over apply_code): the field's read parsed as text, called by record in return and as a statement; interpreter the same. Rows field-rows.tsv. Building (g422.sh).
+
+## 27 December, 22:40
+76537cf15: bare field call 23/23; told opus. Now A2: move the run-time conversions out of the interpreter into a module without state (one place everybody asks - compiled code at run time too), with the rows of all the numbers. opus: a separate share by itself.

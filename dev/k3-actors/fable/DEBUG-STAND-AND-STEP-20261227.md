@@ -133,9 +133,11 @@ checks, in this order, and at the first that fails answers by words and changes 
    «seen» is what the edit wrote.
 5. **The right:** a `const`, an `immutable`, a protected branch are refused by the checks an assignment in the
    program meets there.
-6. **The TYPE:** the new value is admitted as the written value of a declaration of that TYPE is (`name :T value`),
-   through the owner's own conversion table, which is the actor's and may have changed. A value the TYPE does not
-   admit is refused: 300 for a `char`, a fraction for an `int`, a text for a number. No low bits are kept.
+6. **The TYPE** (corrected on 28 December, see the last section): the new value goes into the place by the owner's
+   own assignment, `place := value`, through the owner's conversion table, which is the actor's and may have
+   changed. The debugger adds no check of its own. Between integer types the built-in route keeps the low bits and
+   does not fail (the book, 2.6: 300 into a `char` is 44); where the table has no route the write is refused by
+   words (a fraction into an `int`, a text into a number); a converter the program supplied may check and refuse.
 The answer of a write that was made carries the former and the new value.
 
 Left to the slice of the task's acceptance 3, and named here so that nobody settles it in passing: how the client
@@ -195,7 +197,8 @@ Rows:
    file and the source are byte for byte what they were.
 2. A write that names an earlier stand: refused; the value stands.
 3. A write whose «seen» differs: refused, with the present value.
-4. 300 into a `char`, a fraction into an `int`, a text into a number: refused by words; the value stands.
+4. 300 into a `char`: written, 44, as `c := 300` of the program gives; a fraction into an `int`, a text into a
+   number: refused by words; the value stands.
 5. A write into a `const` and into an `immutable`: refused.
 6. Recursion with one local name: two numbers; a write into one leaves the other; after the inner call ended, a
    write by its number is refused, and the same method called again has a new number.
@@ -213,7 +216,7 @@ The book gives `interpreter`, `target`, `mode: debug`, `action: next`, and the m
 for him to turn: the actions `pause`, `continue`, `observe`, `write`; the inputs of a write (`stand`, `call`,
 `place`, `seen`, `value`); the fields `outcome`, `stand`, `position`, `value`, `diagnostic`, `calls` and the five
 outcomes; that a write is an action of `interpreter` and not an operation of its own. And two rules: a key is of
-one stand; a written value is admitted as a declaration's written value, with no low bits kept.
+one stand; a write is the owner's own assignment, with the program's conversion and no check of the debugger's.
 
 ## The first probe of section 3 (fifth, on the released 228, by letter, 28 December; his run, not mine)
 
@@ -276,3 +279,19 @@ letter is formed as for any call. Who writes it is Opus's to say. Until it is in
 ordinary LMX program, so it belongs to the first slice.
 **Not in this slice:** who may send a control call (15.15.5, «Inspection and mutation obey the same access/export
 rules»); a driver that is another Thread than the target.
+
+## Check 6 corrected: a write has no admission of its own (Opus, by fifth's measure on the released 228; 28 December)
+
+fifth, both roads, the released 228: `c :char 300` gives 44; `n :int 3000000000` the low bits; `n :int 2.5` is
+refused («no route from a written number with a fraction to int»). My check 6 and row 4 said that 300 into a `char`
+is refused «as the written value of a declaration is». That was wrong on both ends:
+- a declaration's written value is admitted so: 2.5 (:217) «When a direct initializer has a known destination type,
+  the builder reads the original spelling under the admission rules and creates the destination's value record», and
+  2.6 (:227) «The built-in conversion between integer types keeps the low bits of the value and does not fail …
+  A converter that the program supplies can check the range and refuse. Converting `1.5 → i32` … requires an explicit
+  numeric-profile rule». It is what I had said to the author on 26 December of every receiving place (a declaration,
+  an assignment, an input, a result), and his answer was only that the table is the actor's and changes;
+- so there is ONE rule for every way into a place, and the debugger's write is one more way: the owner's `:=`.
+**Nothing changes in the language or in 228.** `c :char 300` is 44 and is right; no refusal is owed at a declaration,
+and no count is needed. Three passages of this page are rewritten above (check 6, row 4, the last of «Names»). A
+number that fits NO numeric TYPE is another thing (the grammar, 1.3: an error where a number is required).

@@ -1,0 +1,9 @@
+# f2_07; operation_call_reference.py via the host test: test_exact_names_are_opaque
+# contract: OPERATION_FORMS.md:274 (an exact name goes through ordinary lookup; `++counter` does not change counter)
+Probe:
+    return: int
+    run:
+        counter :int 7
+        `++counter` :int 5
+        return: `++counter` * 10 + counter
+end: Probe

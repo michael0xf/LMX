@@ -1,0 +1,26 @@
+# the list of slice and a bracket slice: no call of the library at all
+SliceList:
+    return: int
+    run:
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
+        s :[]int nums[::2]
+        return: s[1]
+Probe:
+    return: int
+    run:
+        v :int 0
+        if: v = 0
+            v := SliceList\run()
+            catch:
+                FxKernelFailure:
+                    v := 100
+                FxTypeToken:
+                    v := 101
+                ReceiverIndex:
+                    v := 102
+                SequenceSize:
+                    v := 103
+                SequenceStep:
+                    v := 104
+        return: v

@@ -1,0 +1,6 @@
+# a name that nobody has
+Probe:
+    return: int
+    run:
+        throws: copy(@(nobody\throws))
+        return: 1

@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        x :int 7
+        y :int (`var++`(x))
+        return: y * 10 + x

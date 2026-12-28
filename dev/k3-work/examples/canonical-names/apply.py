@@ -124,6 +124,30 @@ lay("""                dotted :@@ Walk\\state_slot_to_ref_ref_depthed\\call(stat
                         slot := (cast: (@@) ((cast: (@KernelLmx) slot@))\\storage)
                 scoped_at :int""")
 
+# a sign written by its canonical name writes as the sign does: else an Array that only `` `var++`(items[0]) `` writes is made a constant table, and the program dies writing it
+lay("""                        if: Walk\\lmx_text_to_int\\among(label "@ var@ ++ --") != 0
+                            below := 1
+""", """                        if: length(label) > 2U && ((cast: (@char) label\\storage))[0] = '`'
+                            written_sign :@KernelLmx Names\\arena_bytes_count\\intern(arena (cast: (@char) label\\storage) + 1U length(label) - 2U)
+                            if: written_sign != 0 && Walk\\lmx_text_to_int\\among(written_sign "var++ ++var var-- --var ++ -- @ var@ := += -= *= /= %= &= |= ^= <<= >>= **=") != 0
+                                below := 1
+                        if: Walk\\lmx_text_to_int\\among(label "@ var@ ++ --") != 0
+                            below := 1
+""")
+
+# the same in the other analysis of an Array that is only read (the one that makes it a constant table)
+lay("""                field :int Printer\\arena_place\\field(arena slot)
+                word :@KernelLmx Names\\arena_slot\\lookup(arena slot)
+                if: field = Printer\\field\\atom
+                    return: (cast: (int) (Walk\\lmx_lmx_to_int_holds\\bounded(word name) = 0))
+""", """                field :int Printer\\arena_place\\field(arena slot)
+                word :@KernelLmx Names\\arena_slot\\lookup(arena slot)
+                if: field = Printer\\field\\atom
+                    return: (cast: (int) (Walk\\lmx_lmx_to_int_holds\\bounded(word name) = 0))
+                if: word != 0 && field = Printer\\field\\frame && length(word) > 2U && ((cast: (@char) word\\storage))[0] = '`'
+                    word := Names\\arena_bytes_count\\intern(arena (cast: (@char) word\\storage) + 1U length(word) - 2U)
+""")
+
 if crlf:
     t = t.replace("\n", "\r\n")
 open(p, "w", newline="").write(t)

@@ -1,0 +1,7 @@
+Box:
+    n :int 7
+Probe:
+    return: int
+    run:
+        y :int (`var++`(Box\n))
+        return: y * 10 + Box\n

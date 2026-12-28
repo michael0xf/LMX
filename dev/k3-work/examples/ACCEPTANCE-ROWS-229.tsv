@@ -1,0 +1,31 @@
+# examples' rows for 229: the canonical names of the operators (over depth-call). Programs: rows-229/programs/.
+canonical_increment	../programs/canonical_increment.lm2	Probe\run	8	`` `++var`(x) `` is `++x`
+canonical_increment_letter	../programs/canonical_increment_letter.lm2	-	8	`` `++var`(x) `` is `++x` (the interpreter, by a letter)
+canonical_exact_name	../programs/canonical_exact_name.lm2	Probe\run	57	a declared `` `++counter` `` is an ordinary name and changes nothing
+canonical_exact_name_letter	../programs/canonical_exact_name_letter.lm2	-	57	a declared `` `++counter` `` is an ordinary name and changes nothing (the interpreter, by a letter)
+canonical_lazy_branch	../programs/canonical_lazy_branch.lm2	Probe\run	42	`` `?:`(0, Unselected\fail(), 42) `` obtains only the chosen branch, caught by the caller
+canonical_lazy_branch_letter	../programs/canonical_lazy_branch_letter.lm2	-	42	`` `?:`(0, Unselected\fail(), 42) `` obtains only the chosen branch, caught by the caller (the interpreter, by a letter)
+canonical_plus	../programs/canonical_plus.lm2	Probe\run	3	`` `+`(1, 2) `` is `1 + 2`
+canonical_plus_letter	../programs/canonical_plus_letter.lm2	-	3	`` `+`(1, 2) `` is `1 + 2` (the interpreter, by a letter)
+canonical_conditional	../programs/canonical_conditional.lm2	Probe\run	42	`` `?:`(0, 1, 42) ``
+canonical_conditional_letter	../programs/canonical_conditional_letter.lm2	-	42	`` `?:`(0, 1, 42) `` (the interpreter, by a letter)
+canonical_own	../programs/canonical_own.lm2	Probe\run	101	a program's own `` `var++` `` is called, with a value
+canonical_own_letter	../programs/canonical_own_letter.lm2	-	101	a program's own `` `var++` `` is called, with a value (the interpreter, by a letter)
+canonical_assign_inside	../programs/canonical_assign_inside.lm2	Probe\run	88	`` `+` `` and `` `:=` `` inside an expression
+canonical_assign_inside_letter	../programs/canonical_assign_inside_letter.lm2	-	88	`` `+` `` and `` `:=` `` inside an expression (the interpreter, by a letter)
+canonical_update_plain	../programs/canonical_update_plain.lm2	Probe\run	78	`` `var++`(x) `` as `x++`
+canonical_update_plain_letter	../programs/canonical_update_plain_letter.lm2	-	78	`` `var++`(x) `` as `x++` (the interpreter, by a letter)
+canonical_lazy_undeclared	../programs/canonical_lazy_undeclared.lm2	Probe\run	refused:11 a failure of the method called is neither caught nor declared	a declared failure of the branch not chosen is asked at the call
+canonical_no_such_sign	../programs/canonical_no_such_sign.lm2	Probe\run	refused:15 The program has no method of this name. `.+`	`` `.+` `` is no row of the signs
+canonical_update_element	../programs/canonical_update_element.lm2	Probe\run	34	`` `var++`(items[0]) `` writes the element: the Array is not made a constant table
+canonical_update_element_letter	../programs/canonical_update_element_letter.lm2	-	34	`` `var++`(items[0]) `` writes the element: the Array is not made a constant table (the interpreter, by a letter)
+canonical_update_index_once	../programs/canonical_update_index_once.lm2	Probe\run	134	`` `var++`(items[n++]) `` computes the index once
+canonical_update_index_once_letter	../programs/canonical_update_index_once_letter.lm2	-	134	`` `var++`(items[n++]) `` computes the index once (the interpreter, by a letter)
+canonical_update_field	../programs/canonical_update_field.lm2	Probe\run	78	`` `var++` `` of a field
+canonical_update_field_letter	../programs/canonical_update_field_letter.lm2	-	78	`` `var++` `` of a field (the interpreter, by a letter)
+canonical_assign_element	../programs/canonical_assign_element.lm2	Probe\run	198	`` `:=` `` and `` `+=` `` of elements inside an expression
+# the public name of the library as the first name of a path (section 71)
+library_path_own	../programs/library_path_own.lm2	Probe\run	5	a program with its own `slice`: its own list is taken
+library_path_own_letter	../programs/library_path_own_letter.lm2	-	5	a program with its own `slice`: its own list is taken (the interpreter, by a letter)
+library_path_nobody	../programs/library_path_nobody.lm2	Probe\run	refused:15 The program has no method of this name. nobody	a first name of a path that nobody has
+# the list of the library's own `slice` and `split` (programs rows-229/programs/library_path_slice, _split) need the library's folder beside the sources as `lmx_library`, which the runner does not lay: no row

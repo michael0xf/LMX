@@ -1,0 +1,33 @@
+# f4_12; expression_grouping_reference_test.py: test_direct_and_grouped_use_one_method_and_one_formal_order (direct call)
+# contract: OPERATION_FORMS.md:5: `+`(a, b) selects the method with the exact name +; `+`(1, 2) is 3
+F4_12:
+    return: int
+    run:
+        return: `+`(1, 2)
+end: F4_12
+Probe:
+    return: int
+    run:
+        return: F4_12\run()
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

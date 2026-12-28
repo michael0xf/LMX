@@ -15,13 +15,16 @@
 <a id="availability"></a>
 ## Какая библиотека нужна
 
-[LMX-Embedded с API 1 · Linux x86-64 · ZIP 2,90 МБ](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · после распаковки 10,04 МБ · [Подпись и контрольная сумма](verify-downloads.ru.md#abi1)
+**LMX-Embedded 229-abi1-preview1 · ABI 1** · [Подписи и контрольные суммы](verify-downloads.ru.md#abi1)
+
+- [Linux x86-64 · ZIP 3,01 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · 10,47 МБ после распаковки
+- [Windows x64 · ZIP 3,05 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · 10,44 МБ после распаковки
 
 Для [примера на C](c-api/example.c) и [примера на Python](c-api/example.py) нужна одна и та же библиотека с функциями из [lmx.h](c-api/lmx.h). Соглашение о том, как программа вызывает эти функции и получает результаты, называется ABI. В этой статье описана версия 1. Для проверки версии служит [`lmx_abi`](#lmx_abi).
 
 Для работы с документами выберите [комплект LMX-Embedded](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/README.md) с файлом `lmx.h`. В Linux библиотека называется `liblmx.so`, в macOS — `liblmx.dylib`, в Windows — `lmx.dll`. Возьмите заголовок и библиотеку одной версии для архитектуры вашего приложения. В прежних комплектах 226 и 226-r2 у библиотеки есть суффикс `_loader`. Они предоставляют только [две функции загрузчика](#loader-api).
 
-В выпуске `227-abi1-preview2` для Linux x86-64 можно отправлять сообщения и работать с данными из C и Python. Если вы пользуетесь прежним комплектом для работы с документами, обновите и заголовок, и библиотеку, чтобы вызвать `lmx_message`.
+В выпуске `229-abi1-preview1` можно отправлять сообщения и работать с данными из C и Python. Если вы пользуетесь прежним комплектом для работы с документами, обновите и заголовок, и библиотеку, чтобы вызвать `lmx_message`.
 
 <a id="messages"></a>
 ## Как обратиться к актору
@@ -153,7 +156,7 @@ if (!region || lmx_view(region, &p, &n) != LMX_OK)
 
 ### Выборка и расчёт по столбцу
 
-В `227-abi1-preview2` ядро выполняет все восемь [табличных операций](#table-calls). Программа на C вызывает их через `lmx_do`, а [программа на Python](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) обращается к той же библиотеке через объект `Table`.
+В `229-abi1-preview1` ядро выполняет все восемь [табличных операций](#table-calls). Программа на C вызывает их через `lmx_do`, а [программа на Python](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) обращается к той же библиотеке через объект `Table`.
 
 Функция `lmx_do` принимает контекст, имя операции, входное значение и параметры. `table.open` проверяет структуру таблицы и сопоставляет имена столбцов с номерами без копирования строк. Для подсчёта общего урожая передадим в `table.sum` имя столбца `tons`.
 
@@ -635,9 +638,9 @@ seconds: 60
 
 Тут мы с агентом впервые заглянули в одну и ту же [книжку](#catalog). Оказалось, что ведомость мы прочитали ещё в начале главы, а приёмную уже нашли. Не хватало штрихкода.
 
-Сама библиотека `liblmx.so` с графом ядра и загрузчиком после распаковки занимает **9,93 МБ**. Сколько придётся получить сверх того, зависит от того, что вы собрались делать.
+Сама библиотека с графом ядра и загрузчиком занимает **10,36 МБ** (Linux x86-64, `liblmx.so`) и **10,30 МБ** (Windows x64, `lmx.dll`). Сколько придётся получить сверх того, зависит от того, что вы собрались делать.
 
-Полная сборка [LMX Commander 227-r4](verify-downloads.ru.md#commander) для Linux x86-64 занимает 17,45 МБ в ZIP-архиве и 53,65 МБ после распаковки. В каталоге LMX есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
+Полная сборка [LMX Commander 227-r4](verify-downloads.ru.md#commander) для Linux x86-64 занимает 17,45 МБ в архиве и 53,65 МБ после распаковки. [LMX Commander 229-r1](verify-downloads.ru.md#commander) для Windows x64 занимает 16,14 МБ в архиве и 48,90 МБ после распаковки. В каталоге LMX есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

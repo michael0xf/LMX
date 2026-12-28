@@ -15,13 +15,16 @@ The LMX program determines which actions are available. In the [adapter example]
 <a id="availability"></a>
 ## Choosing a library
 
-[LMX-Embedded with ABI 1 · Linux x86-64 · ZIP 2.90 MB](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · 10.04 MB unpacked · [Signature and checksum](verify-downloads.en.md#abi1)
+**LMX-Embedded 229-abi1-preview1 · ABI 1** · [Signatures and checksums](verify-downloads.en.md#abi1)
+
+- [Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · 10.47 MB unpacked
+- [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · 10.44 MB unpacked
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
 For document access, choose an [LMX-Embedded kit](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/install/compact/SDK.md) that includes `lmx.h`. Look for `liblmx.so` on Linux, `liblmx.dylib` on macOS or `lmx.dll` on Windows. Use the header and library from the same version for your application’s architecture. The older 226 and 226-r2 kits have `_loader` in the library name and provide only the [two loader functions](#loader-api).
 
-The `227-abi1-preview2` Linux x86-64 kit supports messages and data operations from both C and Python. If you have an earlier kit for working with documents, update both the header and the library to use `lmx_message`.
+The `229-abi1-preview1` kit supports messages and data operations from both C and Python. If you have an earlier kit for working with documents, update both the header and the library to use `lmx_message`.
 
 <a id="messages"></a>
 ## Sending a message to an actor
@@ -153,7 +156,7 @@ if (!region || lmx_view(region, &p, &n) != LMX_OK)
 
 ### Selecting rows and summing a column
 
-In `227-abi1-preview2` the kernel provides all eight [table operations](#table-calls). C programs call `lmx_do`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) uses a `Table` object backed by the same library.
+In `229-abi1-preview1` the kernel provides all eight [table operations](#table-calls). C programs call `lmx_do`. The [Python client](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/api/python/tests/test_table.py) uses a `Table` object backed by the same library.
 
 `lmx_do` takes a context, an operation name, an input value and options. `table.open` checks the table structure and maps column names to indices without copying rows. To calculate the total harvest, pass the column name `tons` in the options for `table.sum`.
 
@@ -635,9 +638,9 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-Once unpacked, `liblmx.so` takes up **9.93 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
+The library itself, including the kernel graph and loader, takes up **10.36 MB** (Linux x86-64, `liblmx.so`) and **10.30 MB** (Windows x64, `lmx.dll`). What else you need to download depends on the job.
 
-The full [LMX Commander 227-r4](verify-downloads.en.md#commander) package for Linux x86-64 takes up 17.45 MB as a ZIP and 53.65 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+The full release of [LMX Commander 227-r4](verify-downloads.en.md#commander) for Linux x86-64 takes up 17.45 MB zipped and 53.65 MB unpacked. [LMX Commander 229-r1](verify-downloads.en.md#commander) for Windows x64 takes up 16.14 MB zipped and 48.90 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

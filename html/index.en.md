@@ -30,9 +30,10 @@ For example, in a folder of drawings it helps to see the price of each part alon
 10. [Agent chat](read.html?doc=chat&lang=en) — ask about the document, selection or recording in the current pane.
 11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
-13. <a id="downloads"></a>**Download LMX Commander 227-r4** · [Signatures and checksums](verify-downloads.en.md)
-    - Full graphical edition — [Linux x86-64 · ZIP 17.45 MB](downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip) · 53.65 MB unpacked
-    ## What’s included in the full LMX Commander package (about 54 MB)
+13. <a id="downloads"></a>**Download LMX Commander** · [Signatures and checksums](verify-downloads.en.md)
+    - Full graphical edition — [Linux x86-64 · 227-r4 · ZIP 17.45 MB](downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip) · 53.65 MB unpacked
+    - Full graphical edition — [Windows x64 · 229-r1 · ZIP 16.14 MB](downloads/229-r1/LMX-Commander-Window-229-r1-windows-x64.zip) · 48.90 MB unpacked
+    ## What’s included in the full LMX Commander package
     > LMX Commander is a standalone application with windowed and terminal modes. The same **F5** key copies a directory tree to [another computer](read.html?doc=commander&lang=en#remote) or a single cell from MySQL to MongoDB.
     - **A two-pane file manager** with a [distinctive way to select groups of files](read.html?doc=commander&lang=en#selection). Select files from different directories as a group. For example, select an entire project, exclude the build directory, then add back just the latest build log.
     - **The LMX two-pane [database navigator](read.html?doc=db-navigator&lang=en#records)** moves selected cells or entire rows from one database to another with a single press of **F6**. Open SQLite, MySQL, PostgreSQL or MongoDB in either pane. Commander matches columns by name.

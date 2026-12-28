@@ -1,7 +1,7 @@
-# ed25519 4e9494a348f4e54fbc26006c5a6d0066549e688581bdc9d81075f02383e68162f3639a77bb0beee9962112b94a56b7f8f4881767ce1e3a5bc0659ddf29f3ef0d
+# ed25519 5b3984914d2b2962693c8235cb0edad9573f2041c58af78f1a03bd63bce31e19b0591bf74d8e7db2d9fc7d43590da138a254a2a2d501bfd457041daacce7600b
 catalogue:
     format: 1
-    serial: 12
+    serial: 14
     date: "2026-12-28"
     module:
         name: "toy"
@@ -483,3 +483,18 @@ catalogue:
         lmx: 226
         archive: "zip"
         entry: "LMX-Commander/mix"
+    module:
+        name: "commander-window"
+        version: "229-r1"
+        kind: "app"
+        platform: "windows-x86_64"
+        needs: "-"
+        bytes: 16136258
+        path: "apps/LMX-Commander-Window-229-r1-windows-x64.zip"
+        primary: "https://michael0xf.github.io/LMX/html/downloads/229-r1/LMX-Commander-Window-229-r1-windows-x64.zip"
+        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/229-r1/LMX-Commander-Window-229-r1-windows-x64.zip"
+        sha256: "8716a4403cff590ff91f3b07855d6f2498fb5163c148305524a7671f4bfe8179"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX-Commander/mix.exe"

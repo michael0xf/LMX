@@ -4014,3 +4014,11 @@ with three waiters (D; honest interpreter rows; the interpreted actor of the aut
 what is written (dev/k3-work/finder/INTERPRETER-ON-PURPOSE-20261228.md); (2) the rows «by a letter» move onto it; (3) D.
 **Until then, a guard asked of Opus and fifth:** the acceptance counts how many of its letter rows ended in the interpreter
 and says the number at the end of a table. C (a table of C99 header names in the kernel) is not laid.
+
+**Section 93 CORRECTED by sonnet itself (28 December): there is NO silent wrong from the mask.** It had read the lines with the
+shift without the line above them. All four places that set the bit stand under `if: used < 64U` (interpreter.lm2 :2168,
+:9742, :9822, :9885), and a read past the limit refuses by words — «a required input past the sixty-fourth is not interpreted
+yet» (:8180-8181, :9651-9652). What remains of step 1 is one place: :9666 (`required: a b` in DATA) refuses an input past the
+64th by other words («does not supply a required input»). Step 2 (no limit; the mask by the method's number of inputs) stays
+as it was, not urgent: the three «methods of more than 64 inputs» of finder's heuristic counted the body's locals
+(tests/l1_state `checks` has one input). I had told the author «a silent wrong found»; told him the correction.

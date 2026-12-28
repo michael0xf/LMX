@@ -7,11 +7,13 @@ On a remote computer, change to the directory containing a program, fix a mistak
 <a id="connect"></a>
 ## Connecting
 
+On **Linux and macOS**, Commander runs the system OpenSSH client at `/usr/bin/ssh`. On **Windows**, the SSH connection command is unavailable. You can still use the [local terminal](read.html?doc=commander&lang=en#terminal) on Windows.
+
 In [LMX Commander](commander.en.md#tools), press **Alt+Y** and choose **Applications → SSH — New connection**. SSH (Secure Shell) gives you access to a command shell on another computer.
 
 Enter an address and press **Enter**. For example, `anna@server:2222` connects to the host `server` as `anna` on port `2222`. Enclose an IPv6 address in square brackets, as in `anna@[2001:db8::7]`. You can omit the username and port. The usual SSH port is 22.
 
-On Linux and macOS, Commander starts the system OpenSSH client. You can enter a host alias from `~/.ssh/config`. OpenSSH reads connection settings such as the path to a key file from there as well.
+If your [OpenSSH configuration](https://man.openbsd.org/ssh_config) in `~/.ssh/config` has a `Host work` entry with the machine name in `HostName`, enter just `work`. OpenSSH reads these settings itself. The optional `IdentityFile` setting specifies a key file. A port entered in Commander takes precedence over the configured port.
 
 On your first connection, compare the server key fingerprint with the one supplied by the administrator. If they match, confirm that you want to save the key. If the key changes, the connection stops. Find out why before replacing the saved key. Enter your password or key passphrase when OpenSSH prompts you.
 

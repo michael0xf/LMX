@@ -313,6 +313,26 @@ immutable:
                 held[0] := (cast: (@) grown)
                 return: 0
         ---
+        # a new row of zeros at the end of an appended table, for a caller that cannot keep the words of a row in a local Array (at the start of the TYPEs a method has no arena
+        # of a Thread for one): it writes the cells itself. The number of the row, -1 where memory is short
+        arena_table_width_to_long:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            return: long
+            opened:
+                if: RowTable\arena_table_width_extra_to_int\reserve(arena table width 1U) != 0
+                    return: -1L
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                number :size_t counted@
+                column :size_t 0U
+                while: column < width
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table width number column) 0) != 0
+                        return: -1L
+                    column := column + 1U
+                counted@ := number + 1U
+                return: (cast: (long) number)
+        ---
         # a join of appended tables: the donor's rows stand before those of the table; with the room made (reserve) nothing is allocated. 0, or 1
         arena_table_width_donor_to_int:
             arena :@KernelArena

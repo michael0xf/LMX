@@ -34,4 +34,11 @@ mend("arena.lm2", [("""                arena\\kernel_spellings := 0
 """, """                arena\\kernel_spellings := 0
                 arena\\journal := 0
 """)])
+# the module is listed among the components of src/ (tools/layout_src.sh), where the tree holds the script
+script = os.path.join(kernel, "..", "..", "..", "tools", "layout_src.sh")
+if os.path.exists(script):
+    text = io.open(script, encoding="utf-8", newline="").read()
+    listed = 'records) echo "records runtime_records arrays" ;;'
+    assert text.count(listed) == 1, ("layout_src.sh", text.count(listed))
+    io.open(script, "w", encoding="utf-8", newline="").write(text.replace(listed, 'records) echo "records runtime_records arrays row_table" ;;'))
 print("ok the module of the tables and the journal of a checkpoint")

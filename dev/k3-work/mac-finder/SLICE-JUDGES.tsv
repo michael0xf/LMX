@@ -1,0 +1,43 @@
+путь	формы 1–4 (эвристика)	ожидаемое из cases.json дословно	источник в cases.json	примечание
+expression_slices/001_author_slices.lm3	2,3	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/002_slice_omission.lm3	2,3	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/003_lazy_conditional.lm3	-	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/004_conditional_receiver.lm3	-	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/005_overlap_reverse.lm3	2,3	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/006_group_rotation.lm3	-	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/007_pointer_neighbor.lm3	2	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/008_nested_conditional.lm3	-	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/009_conditional_bound.lm3	2	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+expression_slices/010_slice_zero_step.lm3	2,3	нет cases.json; см. README.md	-	эвристика по тексту, проверить вручную
+assignment_forms/001_scalar_place.lm3	-	"{""value"": 42}"	assignment_forms/cases.json:assignment_forms__001_scalar_place	эвристика по тексту, проверить вручную
+assignment_forms/002_reference_rebinding.lm3	3	"{""value"": [1, 1, 70, 70]}"	assignment_forms/cases.json:assignment_forms__002_reference_rebinding	эвристика по тексту, проверить вручную
+assignment_forms/003_element_assignment_identity.lm3	3	"{""value"": [7, 80, 7, 80, 8]}"	assignment_forms/cases.json:assignment_forms__003_element_assignment_identity	эвристика по тексту, проверить вручную
+assignment_forms/004_place_rotation.lm3	-	"{""value"": [2, 3, 1]}"	assignment_forms/cases.json:assignment_forms__004_place_rotation	эвристика по тексту, проверить вручную
+assignment_forms/005_scalar_fill.lm3	2,3,4	"{""value"": [7, 8, 7]}"	assignment_forms/cases.json:assignment_forms__005_scalar_fill	эвристика по тексту, проверить вручную
+assignment_forms/006_compound_updates.lm3	2	"{""value"": [13, 15, 17]}"	assignment_forms/cases.json:assignment_forms__006_compound_updates	эвристика по тексту, проверить вручную
+assignment_forms/007_overlap_shift.lm3	2,3	"{""value"": [0, 0, 1, 2, 3]}"	assignment_forms/cases.json:assignment_forms__007_overlap_shift	эвристика по тексту, проверить вручную
+assignment_forms/008_reverse_places.lm3	2,3	"{""value"": [4, 3, 2, 1]}"	assignment_forms/cases.json:assignment_forms__008_reverse_places	эвристика по тексту, проверить вручную
+assignment_forms/009_returned_array.lm3	2	"{""value"": [20, 30, 10]}"	assignment_forms/cases.json:assignment_forms__009_returned_array	эвристика по тексту, проверить вручную
+assignment_forms/010_sibling_groups.lm3	-	"{""value"": [1, 2, 3, 4, 5, 6], ""assigned_values"": [[1, 2], [3, 4], [5, 6]]}"	assignment_forms/cases.json:assignment_forms__010_sibling_groups	эвристика по тексту, проверить вручную
+assignment_forms/011_conditional_rhs.lm3	3	"{""inputs"": [0, 1], ""values"": [[7, 8, 9], [5, 5, 5]]}"	assignment_forms/cases.json:assignment_forms__011_conditional_rhs	эвристика по тексту, проверить вручную
+assignment_forms/012_fused_assignment.lm3	-	"{""value"": [3, 5, 7], ""target_identity"": ""preserved"", ""fuse_final_arrays"": 1, ""fuse_internal_intermediate_arrays"": 0}"	assignment_forms/cases.json:assignment_forms__012_fused_assignment	эвристика по тексту, проверить вручную
+assignment_forms/013_comparison_is_not_assignment.lm3	3	"{""value"": [[1, 0, 1], [1, 1, 1]]}"	assignment_forms/cases.json:assignment_forms__013_comparison_is_not_assignment	эвристика по тексту, проверить вручную
+assignment_forms/017_nested_places.lm3	-	"{""value"": [[[3, 4], [1, 2]], [3, 4], [1, 2]]}"	assignment_forms/cases.json:assignment_forms__017_nested_places	эвристика по тексту, проверить вручную
+assignment_forms/018_dynamic_depth.lm3	1	"{""value"": [[10, 20], [30, 40]], ""obtained_depth"": 0}"	assignment_forms/cases.json:assignment_forms__018_dynamic_depth	эвристика по тексту, проверить вручную
+assignment_forms/021_flat_row_places.lm3	1	"{""shape"": [2, 2], ""flat_values"": [13, 14, 11, 12], ""returned_references_same_identity"": true}"	assignment_forms/cases.json:assignment_forms__021_flat_row_places	эвристика по тексту, проверить вручную
+assignment_forms/022_flat_fused_places.lm3	1	"{""shape"": [2, 2], ""flat_values"": [3, 5, 7, 9], ""returned_references_same_identity"": true, ""fuse_final_arrays"": 1, ""fuse_internal_intermediate_arrays"": 0}"	assignment_forms/cases.json:assignment_forms__022_flat_fused_places	эвристика по тексту, проверить вручную
+array_storage/001_flat_and_coordinates.lm3	1	"{""value"": [8, 6, 6, 3, 6], ""source_extents"": [2, 2, 2], ""selection_extents"": [3]}"	array_storage/cases.json:001_flat_and_coordinates	эвристика по тексту, проверить вручную
+array_storage/002_same_place.lm3	1	"{""value"": 42, ""source_flat_storage"": [1, 2, 3, 4, 5, 42, 7, 8], ""source_extents"": [2, 2, 2]}"	array_storage/cases.json:002_same_place	эвристика по тексту, проверить вручную
+array_storage/003_inline_whole_value.lm3	2,3	"{""value"": [1, 21, 0], ""wrapper_child_identity"": ""arr2""}"	array_storage/cases.json:003_inline_whole_value	эвристика по тексту, проверить вручную
+array_storage/004_ordinary_structure_paths.lm3	-	"{""value"": [21, 21, 21], ""same_field_identity"": true, ""replacement_record_shared"": true, ""slot_name_preserved"": true}"	array_storage/cases.json:004_ordinary_structure_paths	эвристика по тексту, проверить вручную
+array_storage/005_axis_depth.lm3	1	"{""value"": [8, 6, 16, 16], ""source_extents"": [2, 2, 2], ""result_extents"": [2, 2, 2]}"	array_storage/cases.json:005_axis_depth	эвристика по тексту, проверить вручную
+array_storage/006_rectangular_initializers.lm3	1,2	"{""array_extents"": [null, null, null, null], ""flat_values"": [[1, 2, 3, 1, 2, 4, 1, 2, 3], [1, 2, 3, 1, 2, 4, 1, 2, 3], [1, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6]]}"	array_storage/cases.json:006_rectangular_initializers	эвристика по тексту, проверить вручную
+array_storage/009_data_structure_groups.lm3	-	"{""value"": [3, 3, 3, 4, 4, 4], ""data_field_lengths"": [3, 3, 4], ""square_round_fields_equal"": true}"	array_storage/cases.json:009_data_structure_groups	эвристика по тексту, проверить вручную
+array_storage/012_flatten_rank1.lm3	-	"{""type"": ""[]int"", ""shape"": [8], ""length"": 8, ""flat_storage"": [1, 2, 3, 4, 5, 6, 7, 8]}"	array_storage/cases.json:012_flatten_rank1	эвристика по тексту, проверить вручную
+array_storage/014_flat_lines_width3.lm3	1,2	"{""type"": ""[][3]int"", ""shape"": [4, 3], ""length"": 12, ""flat_storage"": [1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3]}"	array_storage/cases.json:014_flat_lines_width3	эвристика по тексту, проверить вручную
+array_storage/016_nested_rank3.lm3	1,2	"{""type"": ""[][2][2]int"", ""shape"": [4, 2, 2], ""length"": 16, ""flat_storage"": [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4]}"	array_storage/cases.json:016_nested_rank3	эвристика по тексту, проверить вручную
+array_storage/017_partial_rank3.lm3	1,2	"{""type"": ""[][2][2]int"", ""shape"": [2, 2, 2], ""length"": 8, ""flat_storage"": [1, 2, 3, 4, 5, 6, 7, 8]}"	array_storage/cases.json:017_partial_rank3	эвристика по тексту, проверить вручную
+array_storage/020_mixed_nesting_depth.lm3	1,2	"{""type"": ""[][2][2]int"", ""shape"": [2, 2, 2], ""length"": 8, ""flat_storage"": [1, 2, 3, 4, 5, 6, 7, 8]}"	array_storage/cases.json:020_mixed_nesting_depth	эвристика по тексту, проверить вручную
+array_storage/021_declaration_and_array_copy.lm3	2,3	"{""value"": [0, 8, 13, 2], ""destination_descriptor"": ""same"", ""destination_storage_pointer"": ""same"", ""destination_type"": ""[2]int"", ""fixed_has_capacity"": false}"	array_storage/cases.json:021_declaration_and_array_copy	эвристика по тексту, проверить вручную
+array_storage/022_pointer_assignment_dispatch.lm3	3	"{""value"": [8, 13, 21, 7], ""pointer_rhs"": ""rebinds p to second"", ""integer_zero"": ""admitted address zero; pointer becomes null and scalar remains 7"", ""array_rhs"": ""writes through to first"", ""numeric_rhs"": ""bare @ admits 16384 as an address without a target-type requirement""}"	array_storage/cases.json:022_pointer_assignment_dispatch	эвристика по тексту, проверить вручную
+array_storage/023_pointer_target_type_only.lm3	1,2	"{""array_type"": ""[][3]int materialized/interned"", ""pointer_types"": [""@[][3]int"", ""@@[][3]int""], ""target_array_instances"": 0, ""pointer_payload"": ""uninitialized""}"	array_storage/cases.json:023_pointer_target_type_only	эвристика по тексту, проверить вручную

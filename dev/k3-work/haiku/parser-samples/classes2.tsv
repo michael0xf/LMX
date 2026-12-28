@@ -1,0 +1,159 @@
+name	class	expectation	expectation_source	draft_expect	book_expect	released	patched	reader_change	conflict	sentence	where
+standalone_fence	right	accepted	book	accepted	accepted	accepted	accepted			A fence of 3–80 dashes after the leading zone serves the same purpose.	html/LMX_grammar.en.md:542
+nest	right	accepted	book	accepted	accepted	accepted	accepted			When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field.	html/LMX_grammar.en.md:347
+chain	right	accepted	book	accepted	accepted	accepted	accepted			When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field.	html/LMX_grammar.en.md:347
+chain_empty	right	accepted	book	accepted	accepted	accepted	accepted			An empty opening-line tail can receive a nonempty vertical body.	html/LMX_grammar.en.md:371
+anonymous	right	accepted	book	none	accepted	accepted	accepted			A deeper line after a scalar opens an anonymous Structure field.	html/LMX_grammar.en.md:459
+dedent_mid	right	accepted	book	accepted	accepted	accepted	accepted			A decrease to any established level closes the intervening blocks in DATA and CODE.	html/LMX_grammar.en.md:459
+blank	right	accepted	book	refused	accepted	accepted	accepted		DRAFT-VS-BOOK	The root has two fields: `Doc` and an anonymous Structure that holds `second: 2`.	html/LMX_grammar.en.md:623
+blank_spaces	right	accepted	book	accepted	accepted	accepted	accepted			A physical line is blank when nothing, or only spaces and tabs, occurs between one line ending and the next.	html/LMX_grammar.en.md:598
+fence_open	right	accepted	book	none	accepted	accepted	accepted			A fence of 3–80 dashes after the leading zone serves the same purpose.	html/LMX_grammar.en.md:542
+fence_close	right	accepted	book	none	accepted	accepted	accepted			The indented fences delimit two anonymous child sections within `match`.	html/LMX_grammar.en.md:555
+fence_root_deeper	right	accepted	book	none	accepted	accepted	accepted			A fence of 3–80 dashes after the leading zone serves the same purpose.	html/LMX_grammar.en.md:542
+fence_end	right	accepted	book	accepted	accepted	accepted	accepted			A fence of 3–80 dashes after the leading zone serves the same purpose.	html/LMX_grammar.en.md:542
+fence_twice	right	accepted	book	none	accepted	accepted	accepted			One marker can complete the preceding anonymous section and begin the next.	html/LMX_grammar.en.md:527
+fence_indented	right	accepted	book	none	accepted	accepted	accepted			A fence of 3–80 dashes after the leading zone serves the same purpose.	html/LMX_grammar.en.md:542
+fence_long	right	accepted	book	refused	accepted	accepted	accepted		DRAFT-VS-BOOK	A fence of 3–80 dashes after the leading zone serves the same purpose.	html/LMX_grammar.en.md:542
+dots	right	accepted	book	none	accepted	accepted	accepted			In dotted notation, leading dots set the level; spaces and tabs between them do not change it.	html/LMX_grammar.en.md:431
+dot_first	right	accepted	book	none	accepted	accepted	accepted			If children at K + 1 follow, it opens an anonymous Structure at K.	html/LMX_grammar.en.md:527
+dot_gap	right	accepted	book	none	accepted	accepted	accepted			A decrease to an established level is sufficient in DATA and CODE.	html/LMX_grammar.en.md:510
+dot_root	right	accepted	book	none	accepted	accepted	accepted			A line containing only level dots, optionally followed by a comment, marks its own level K.	html/LMX_grammar.en.md:527
+dot_item	right	accepted	book	none	accepted	accepted	accepted			Its level is counted from the root: a line indented by one level opens an anonymous Structure in the root, as a deeper line after a scalar does.	html/LMX_grammar.en.md:614
+dot_items	right	accepted	book	none	accepted	accepted	accepted			A deeper line after a scalar opens an anonymous Structure field.	html/LMX_grammar.en.md:459
+dot_comment	no verdict	none	draft	none	none	accepted	accepted				html/LMX_grammar.en.md:632
+wrap_fence	right	accepted	book	accepted	accepted	accepted	accepted			The indented fences delimit two anonymous child sections within `match`.	html/LMX_grammar.en.md:555
+wrap_fence_child	right	accepted	book	none	accepted	accepted	accepted			The indented fences delimit two anonymous child sections within `match`.	html/LMX_grammar.en.md:555
+wrap_block	right	accepted	book	none	accepted	accepted	accepted			A deeper line after a scalar opens an anonymous Structure field.	html/LMX_grammar.en.md:459
+wrap_deeper	right	accepted	book	none	accepted	accepted	accepted			When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field.	html/LMX_grammar.en.md:347
+wrap_inner	right	accepted	book	accepted	accepted	accepted	accepted			When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field.	html/LMX_grammar.en.md:347
+wrap_declaration	right	accepted	book	accepted	accepted	accepted	accepted			A deeper line after a scalar opens an anonymous Structure field.	html/LMX_grammar.en.md:459
+soft_then_zero	right	accepted	book	accepted	accepted	accepted	accepted			Closes it. After `n :int 0` a line `\p := m` at the same indentation begins the next item.	html/LMX_grammar.en.md:515
+end_inside	right	accepted	book	accepted	accepted	accepted	accepted			In `end: head`, the parser retains an ordinary Frame at the level of that line.	html/LMX_grammar.en.md:562
+block	right	accepted	book	none	accepted	accepted	accepted			After `x:` the text forms its body.	html/LMX_grammar.en.md:310
+block_root	right	accepted	book	none	accepted	accepted	accepted			With no marker or open head the text belongs to the document root.	html/LMX_grammar.en.md:312
+block_empty	right	accepted	book	none	accepted	accepted	accepted			A value that ends with a line break is written with an empty line before the closing fence; fences on adjacent lines give an empty value.	html/LMX_grammar.en.md:297
+block_fence	right	accepted	book	none	accepted	accepted	accepted			Text after a marker belongs one level below it.	html/LMX_grammar.en.md:312
+block_chain	right	accepted	book	none	accepted	accepted	accepted			After `a: b` an anonymous Structure containing the text sits beside `b`.	html/LMX_grammar.en.md:310
+block_blank	right	accepted	book	none	accepted	accepted	accepted			Inside an exact identifier, raw text or a raw comment, blank lines remain contents and do not close outer blocks.	html/LMX_grammar.en.md:627
+block_signs	right	accepted	book	refused	accepted	accepted	accepted		DRAFT-VS-BOOK	The text may contain any characters, including the character with code 0.	html/LMX_grammar.en.md:299
+raw	right with #	accepted	book	none	accepted	refused	accepted	FENCE-CHANGE		A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	html/LMX_grammar.en.md:657
+raw_stars	right with #	accepted	book	none	accepted	refused	accepted	FENCE-CHANGE		Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text.	LMX_grammar.en.md:657
+raw_at_end	right with #	accepted	book	none	accepted	refused	accepted	FENCE-CHANGE		A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	LMX_grammar.en.md:657
+column_jump	right	accepted	book	none	accepted	accepted	accepted			In indented notation, each new, deeper indentation opens one level regardless of the number of spaces.	html/LMX_grammar.en.md:431
+column_first	right	accepted	book	accepted	accepted	accepted	accepted			In indented notation, each new, deeper indentation opens one level regardless of the number of spaces.	html/LMX_grammar.en.md:431
+tabs	differs	refused	book	none	refused	accepted	accepted			Запись, которую общие правила читают двояко, получает отказ; частного правила для неё не вводят.	docs/DECISIONS.md:171
+dash_comment	right	accepted	book	accepted	accepted	accepted	accepted			It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup.	html/LMX_grammar.en.md:542
+bom	right	accepted	book	none	accepted	accepted	accepted			An unquoted name may contain any characters except those the grammar uses for structure and expression signs.	html/LMX_grammar.en.md:146
+crlf	right	accepted	book	accepted	accepted	accepted	accepted			Unicode is accepted. A line ends with LF; CR is ignored.	html/LMX_grammar.en.md:1280
+no_final_break	right	accepted	book	accepted	accepted	accepted	accepted			The document end completes short and vertical forms.	html/LMX_grammar.en.md:1197
+numbers	right	accepted	book	accepted	accepted	accepted	accepted			Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding suffixes and exponents.	html/LMX_grammar.en.md:197
+declarations	right	accepted	book	accepted	accepted	accepted	accepted			single_declaration  ::= name horizontal_space+ ":" type_head	html/LMX_grammar.en.md:1498
+refused_dedent	right	refused	book	refused	refused	refused	refused			A dedent returns to one of the established levels.	LMX_grammar.en.md:431
+refused_dedent_wrap	right	refused	book	refused	refused	refused	refused			A dedent returns to one of the established levels.	LMX_grammar.en.md:431
+refused_unmatched	right	refused	book	refused	refused	refused	refused			A dedent returns to one of the established levels.	LMX_grammar.en.md:431
+refused_increase	right	refused	book	refused	refused	refused	refused			| Increase by more than one | Invalid jump |	LMX_grammar.en.md:455
+refused_first_level	right	refused	book	refused	refused	refused	refused			| Increase by more than one | Invalid jump |	LMX_grammar.en.md:455
+refused_dashes_text	right	refused	book	refused	refused	refused	refused			It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup.	LMX_grammar.en.md:542
+refused_dashes_long	right	refused	draft	refused	none	refused	refused			A fence of 3–80 dashes after the leading zone serves the same purpose.	LMX_grammar.en.md:542
+refused_raw_open	right with #	refused	book	refused	refused	refused	refused			Fences do not nest; a closing fence is required.	LMX_grammar.en.md:657
+refused_raw_text	right with #	refused	book	refused	refused	refused	refused			Fences do not nest; a closing fence is required.	LMX_grammar.en.md:657
+refused_raw_long	right with #	refused	reader-230 on the # text	refused	by-reader	refused	refused				LMX_grammar.en.md:657
+refused_block_open	right	refused	book	refused	refused	refused	refused			A closing fence is required; fences do not nest.	LMX_grammar.en.md:308
+refused_block_text	right	refused	book	refused	refused	refused	refused			Both fences start at column zero; only spaces or tabs may follow the characters.	LMX_grammar.en.md:288
+refused_block_long	right	refused	draft	refused	none	refused	refused			A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters, where 3 ≤ N ≤ 80.	LMX_grammar.en.md:288
+call	right	accepted	book	accepted	accepted	accepted	accepted			A compact Frame bounds its body with parentheses.	html/LMX_grammar.en.md:332
+stars	no verdict	none	draft	none	none	accepted	accepted				
+dedent_many	right	accepted	book	accepted	accepted	accepted	accepted			Returning to the indentation of a parent closes the intervening blocks, even if there are several.	html/LMX_grammar.en.md:13
+dot_dedent	right	accepted	book	none	accepted	accepted	accepted			The root has three fields, `a`, an anonymous Structure containing `b`, and finally `c`.	html/LMX_grammar.en.md:540
+refused_delimiter	right	refused	book	refused	refused	refused	refused			A marker cannot skip a level.	LMX_grammar.en.md:531
+marker_below	right	accepted	book	none	accepted	accepted	accepted			The indented fences delimit two anonymous child sections within `match`.	html/LMX_grammar.en.md:555
+dot_numbers	right	accepted	book	accepted	accepted	accepted	accepted			A dot followed by a digit begins a number even at the start of a line.	html/LMX_grammar.en.md:206
+dot_levels	right	accepted	book	none	accepted	accepted	accepted			`.5` at the start of a line is the number 0.5 at level 0, `..5` is the number `.5` at level 1, and the number 5 at level 1 is written `. 5`.	html/LMX_grammar.en.md:433
+dot_words	differs	refused	draft	refused	none	accepted	accepted				html/LMX_grammar.en.md:150
+number_spellings	right	accepted	book	refused	accepted	accepted	accepted		DRAFT-VS-BOOK	Each of `08`, `0x` and `1e` remains intact in the graph. Compilation reports an error when a number is required.	html/LMX_grammar.en.md:210
+depth_parts	no verdict	none	draft	none	none	refused	refused				html/LMX_grammar.en.md:1038
+refused_zero_word	right	refused	book	refused	refused	refused	refused			A name cannot contain a zero byte.	LMX_grammar.en.md:148
+refused_zero_exact	right	refused	book	refused	refused	refused	refused			Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.	LMX_grammar.en.md:166
+refused_zero_string	right	refused	draft	refused	none	refused	refused			Double-quoted string literals and single-quoted character constants follow C99, including `L"..."`, `L'...'`, escapes and physical-line splicing.	LMX_grammar.en.md:219
+zero_raw	right with #	accepted	book	none	accepted	refused	accepted	FENCE-CHANGE		Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text.	html/LMX_grammar.en.md:657
+end_words	right	accepted	book	accepted	accepted	accepted	accepted			The parser retains written `end` and `return` forms as fields; the following subsections describe how they are processed when executing code or reading data.	html/LMX_grammar.en.md:510
+double_equals	differs	accepted	book	none	accepted	refused	refused			Headless atoms, sequences of operator tokens and empty groups can all be fields of a body.	html/LMX_grammar.en.md:373
+group_lines	right	accepted	book	none	accepted	accepted	accepted			It has four fields: `a`, `b`, an anonymous Structure with the single field `c`, then `d`.	html/LMX_grammar.en.md:495
+group_dots	right	accepted	book	none	accepted	accepted	accepted			Inside a bounded form, a continued physical line must be deeper than the line that opened it.	html/LMX_grammar.en.md:484
+group_comma	right	accepted	book	accepted	accepted	accepted	accepted			An ordinary nonblank line break inside a continuing bounded form adds no group boundary.	html/LMX_grammar.en.md:1000
+comma_expressions	right	accepted	book	accepted	accepted	accepted	accepted			If that expression spans several fields, they form one anonymous Structure.	html/LMX_grammar.en.md:412
+comma_between	right	accepted	book	accepted	accepted	accepted	accepted			It ends the current expression (Expression).	html/LMX_grammar.en.md:412
+comma_body	right	accepted	book	accepted	accepted	accepted	accepted			It ends the current expression (Expression).	html/LMX_grammar.en.md:412
+comma_colon_frame	right	accepted	book	accepted	accepted	accepted	accepted			A single field, including an entire Frame, stays as it is.	html/LMX_grammar.en.md:412
+comma_segments	right	accepted	book	accepted	accepted	accepted	accepted			In a bounded or vertical body with no open short form, a semicolon divides the contents into segments, each of which becomes an anonymous Structure.	html/LMX_grammar.en.md:378
+comma_skipped	right	accepted	book	accepted	accepted	accepted	accepted			Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position in every written form, on one line or over several; a leading separator can skip the first.	html/LMX_grammar.en.md:410
+comma_trailing	right	accepted	book	accepted	accepted	accepted	accepted			One trailing separator is allowed, including at file root.	html/LMX_grammar.en.md:410
+group_nested	differs	refused	book	none	refused	accepted	accepted			Запись, которую общие правила читают двояко, получает отказ; частного правила для неё не вводят.	docs/DECISIONS.md:171
+group_blank	right	refused	book	refused	refused	refused	refused			Complete block closure does not supply missing `)` or `]` characters: an unmatched bracket pair is an error at that boundary.	html/LMX_grammar.en.md:629
+group_shallow	right	refused	book	none	refused	refused	refused			Запись, которую общие правила читают двояко, получает отказ; частного правила для неё не вводят.	docs/DECISIONS.md:171
+mix_mark	right	accepted	book	none	accepted	accepted	accepted			Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block.	html/LMX_grammar.en.md:682
+mix_inline	right	accepted	book	none	accepted	accepted	accepted			Inline and trailing marks belong to the current field sequence.	html/LMX_grammar.en.md:680
+mix_waits	right	accepted	book	none	accepted	accepted	accepted			Marks on separate, unindented lines belong to the next ordinary item.	html/LMX_grammar.en.md:682
+mix_end	right	accepted	book	none	accepted	accepted	accepted			Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block.	html/LMX_grammar.en.md:682
+mix_end_inline	right	accepted	book	none	accepted	accepted	accepted			Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block.	html/LMX_grammar.en.md:682
+mix_blank	right	accepted	book	none	accepted	accepted	accepted			Its level is counted from the root: a line indented by one level opens an anonymous Structure in the root, as a deeper line after a scalar does.	html/LMX_grammar.en.md:614
+mix_leading	right	accepted	book	none	accepted	accepted	accepted			A leading mark is placed before the ordinary item at that item's level.	html/LMX_grammar.en.md:680
+mix_dashes	right	accepted	book	refused	accepted	accepted	accepted		DRAFT-VS-BOOK	It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup.	html/LMX_grammar.en.md:542
+mix_comment	right	accepted	book	refused	accepted	accepted	accepted		DRAFT-VS-BOOK	Within a Mix document, the closing `}` ends a line comment. Consequently `{# )}` is valid: the `)` is comment text and `}` closes the local document.	html/LMX_grammar.en.md:659
+mix_empty	no verdict	none	draft	none	none	accepted	accepted				
+mix_spaced	right	accepted	book	none	accepted	accepted	accepted			Marks on separate, unindented lines belong to the next ordinary item.	html/LMX_grammar.en.md:682
+mix_multiline	right	accepted	book	none	accepted	accepted	accepted			A bracket inside Mix cannot close an outer bracket; internal line endings do not change outer nesting.	html/LMX_grammar.en.md:684
+string_mark	right	accepted	book	accepted	accepted	accepted	accepted			Mix marks inside a string belong to that string and remain in its text.	html/LMX_grammar.en.md:703
+string_mark_faults	right	accepted	book	accepted	accepted	accepted	accepted			A malformed candidate inside a string is ignored as a mark without invalidating the string:	html/LMX_grammar.en.md:705
+string_mark_unmatched	right	accepted	book	none	accepted	accepted	accepted			A malformed candidate inside a string is ignored as a mark without invalidating the string:	html/LMX_grammar.en.md:705
+string_mark_nested	right	accepted	book	none	accepted	accepted	accepted			A malformed candidate inside a string is ignored as a mark without invalidating the string:	html/LMX_grammar.en.md:705
+string_mark_group	right	accepted	book	accepted	accepted	accepted	accepted			Mix marks inside a string belong to that string and remain in its text.	html/LMX_grammar.en.md:703
+off_atom	right	refused	book	accepted	refused	refused	refused		DRAFT-VS-BOOK	Neither `#abc` nor `#)` supplies a comment delimiter or a suitable Structure. Both are errors.	html/LMX_grammar.en.md:645
+off_paren	right	refused	book	accepted	refused	refused	refused		DRAFT-VS-BOOK	Neither `#abc` nor `#)` supplies a comment delimiter or a suitable Structure. Both are errors.	html/LMX_grammar.en.md:645
+off_mark_paren	right	refused	book	refused	refused	refused	refused			Neither `#abc` nor `#)` supplies a comment delimiter or a suitable Structure. Both are errors.	html/LMX_grammar.en.md:645
+off_remainder	right	refused	draft	refused	none	refused	refused				
+off_frame	right	accepted	book	accepted	accepted	accepted	accepted			A space after `#` distinguishes a comment from a disabled Structure.	html/LMX_grammar.en.md:641
+off_block	right	accepted	book	none	accepted	accepted	accepted			The `#` applies to `Draft` together with its two nested lines.	html/LMX_grammar.en.md:655
+off_after_atom	right	accepted	book	accepted	accepted	accepted	accepted			The same applies to `#block: a b` and `#(a b)`.	html/LMX_grammar.en.md:641
+off_composite	right	accepted	book	accepted	accepted	accepted	accepted			A space after `#` distinguishes a comment from a disabled Structure.	html/LMX_grammar.en.md:641
+off_path	differs	accepted	book	accepted	accepted	refused	refused			A space after `#` distinguishes a comment from a disabled Structure.	html/LMX_grammar.en.md:641
+off_square	right	accepted	book	accepted	accepted	accepted	accepted			A space after `#` distinguishes a comment from a disabled Structure.	html/LMX_grammar.en.md:641
+off_anonymous	right	accepted	book	accepted	accepted	accepted	accepted			The same applies to `#block: a b` and `#(a b)`.	html/LMX_grammar.en.md:641
+off_after_comma	right	accepted	book	accepted	accepted	accepted	accepted			A single field, including an entire Frame, stays as it is.	html/LMX_grammar.en.md:412
+off_in_call	right	accepted	book	refused	accepted	accepted	accepted		DRAFT-VS-BOOK	The same applies to `#block: a b` and `#(a b)`.	html/LMX_grammar.en.md:641
+off_declaration	right	accepted	book	accepted	accepted	accepted	accepted			A space after `#` distinguishes a comment from a disabled Structure.	html/LMX_grammar.en.md:641
+off_nested	right	accepted	book	accepted	accepted	accepted	accepted			In `#Draft:` the whole Structure and its nested fields are disabled.	html/LMX_grammar.en.md:641
+off_group	right	accepted	book	none	accepted	accepted	accepted			The translator skips such names, but indentation, brackets and literals must still be valid.	html/LMX_grammar.en.md:643
+off_lost	right	refused	book	accepted	refused	refused	refused		DRAFT-VS-BOOK	The translator skips such names, but indentation, brackets and literals must still be valid.	html/LMX_grammar.en.md:643
+comment_places	right	accepted	book	accepted	accepted	accepted	accepted			`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.	html/LMX_grammar.en.md:634
+comment_column0	right	accepted	book	accepted	accepted	accepted	accepted			# a comment-only line is not a blank line	html/LMX_grammar.en.md:638
+comment_deeper	right	accepted	book	accepted	accepted	accepted	accepted			# a comment-only line is not a blank line	html/LMX_grammar.en.md:638
+comment_order	right	accepted	book	accepted	accepted	accepted	accepted			`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.	html/LMX_grammar.en.md:634
+comment_blank	right	accepted	book	accepted	accepted	accepted	accepted			A blank physical line closes all open blocks to the current document root and resets the level counter to 0.	html/LMX_grammar.en.md:598
+comment_blank_root	right	accepted	book	accepted	accepted	accepted	accepted			A blank physical line closes all open blocks to the current document root and resets the level counter to 0.	html/LMX_grammar.en.md:598
+comment_last	right	accepted	book	accepted	accepted	accepted	accepted			`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.	html/LMX_grammar.en.md:634
+comment_raw	right with #	accepted	book	none	accepted	refused	accepted	FENCE-CHANGE		A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	html/LMX_grammar.en.md:657
+comment_raw_empty	right with #	accepted	book	none	accepted	refused	accepted	FENCE-CHANGE		A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	html/LMX_grammar.en.md:657
+comment_dashes	right	accepted	book	accepted	accepted	accepted	accepted			It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup.	html/LMX_grammar.en.md:542
+comment_dots	no verdict	none	draft	none	none	accepted	accepted				
+comment_before_dashes	right	accepted	book	accepted	accepted	accepted	accepted			A fence of 3–80 dashes after the leading zone serves the same purpose.	html/LMX_grammar.en.md:542
+comment_tail_only	right	accepted	book	accepted	accepted	accepted	accepted			`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.	html/LMX_grammar.en.md:634
+comment_tail_wrap	right	accepted	book	accepted	accepted	accepted	accepted			`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.	html/LMX_grammar.en.md:634
+comment_anonymous	right	accepted	book	none	accepted	accepted	accepted			# a comment-only line is not a blank line	html/LMX_grammar.en.md:638
+comment_head	right	accepted	book	accepted	accepted	accepted	accepted			The preceding source is parsed normally.	html/LMX_grammar.en.md:634
+comment_spaced_forms	right	accepted	book	accepted	accepted	accepted	accepted			`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.	html/LMX_grammar.en.md:634
+comment_in_mark	right	accepted	book	refused	accepted	accepted	accepted		DRAFT-VS-BOOK	Consequently `{# )}` is valid: the `)` is comment text and `}` closes the local document.	html/LMX_grammar.en.md:659
+comment_spaces	right	accepted	book	accepted	accepted	accepted	accepted			`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.	html/LMX_grammar.en.md:634
+comment_group	right	accepted	book	accepted	accepted	accepted	accepted			The preceding source is parsed normally.	html/LMX_grammar.en.md:634
+comment_disabled	right	accepted	book	accepted	accepted	accepted	accepted			In `#Draft:` the whole Structure and its nested fields are disabled.	html/LMX_grammar.en.md:641
+comment_mix	right	accepted	book	none	accepted	accepted	accepted			lines indented under `y: {` stand one level below the local root and form an anonymous Structure in the Mix	html/LMX_grammar.en.md:666
+comment_before_mark	no verdict	none	draft	none	none	accepted	accepted				
+old_raw	right for today's book, out of date from 231	accepted	book	none	accepted	accepted	refused	FENCE-CHANGE		A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	html/LMX_grammar.en.md:657
+old_raw_stars	right for today's book, out of date from 231	accepted	book	none	accepted	accepted	refused	FENCE-CHANGE		Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text.	LMX_grammar.en.md:657
+old_raw_at_end	right for today's book, out of date from 231	accepted	book	none	accepted	accepted	refused	FENCE-CHANGE		A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	LMX_grammar.en.md:657
+old_refused_raw_open	right for today's book, out of date from 231	refused	book	refused	refused	refused	refused			Fences do not nest; a closing fence is required.	LMX_grammar.en.md:657
+old_refused_raw_text	right for today's book, out of date from 231	refused	book	refused	refused	refused	refused			Fences do not nest; a closing fence is required.	LMX_grammar.en.md:657
+old_refused_raw_long	right for today's book, out of date from 231	refused	draft	refused	by-reader	refused	refused				LMX_grammar.en.md:657
+old_zero_raw	right for today's book, out of date from 231	accepted	book	none	accepted	accepted	refused	FENCE-CHANGE		Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text.	html/LMX_grammar.en.md:657
+old_comment_raw	right for today's book, out of date from 231	accepted	book	none	accepted	accepted	refused	FENCE-CHANGE		A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	html/LMX_grammar.en.md:657
+old_comment_raw_empty	right for today's book, out of date from 231	accepted	book	none	accepted	accepted	refused	FENCE-CHANGE		A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.	html/LMX_grammar.en.md:657

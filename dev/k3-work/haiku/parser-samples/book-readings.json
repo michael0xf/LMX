@@ -1,0 +1,1194 @@
+[
+ {
+  "name": "anonymous",
+  "expect": "accepted",
+  "sentence": "A deeper line after a scalar opens an anonymous Structure field.",
+  "where": "html/LMX_grammar.en.md:459",
+  "place_governs": "no",
+  "note": "No place was given. Line 459 governs: the deeper lines open an anonymous Structure field after the scalar x, which has no fields (128)."
+ },
+ {
+  "name": "blank",
+  "expect": "accepted",
+  "sentence": "The root has two fields: `Doc` and an anonymous Structure that holds `second: 2`.",
+  "where": "html/LMX_grammar.en.md:623",
+  "place_governs": "yes",
+  "note": "The draft says refused, but the book's example at 616-623 accepts this shape. The blank line closes the open block to the root (598), and the deeper line opens an anonymous Structure there."
+ },
+ {
+  "name": "blank_spaces",
+  "expect": "accepted",
+  "sentence": "A physical line is blank when nothing, or only spaces and tabs, occurs between one line ending and the next.",
+  "where": "html/LMX_grammar.en.md:598",
+  "place_governs": "yes",
+  "note": "A line of spaces and a tab is blank (598), so the blank-line rule and the root-relative level apply (614, 623)."
+ },
+ {
+  "name": "block",
+  "expect": "accepted",
+  "sentence": "After `x:` the text forms its body.",
+  "where": "html/LMX_grammar.en.md:310",
+  "place_governs": "yes",
+  "note": "The book's own example at 313-322 is this text, and `y` is a root field (322)."
+ },
+ {
+  "name": "block_blank",
+  "expect": "accepted",
+  "sentence": "Inside an exact identifier, raw text or a raw comment, blank lines remain contents and do not close outer blocks.",
+  "where": "html/LMX_grammar.en.md:627",
+  "place_governs": "yes",
+  "note": "Blank lines inside raw text are contents (627), and an empty line before a closing fence is part of the value (297). So the passage closes at its fence and `y` is a root field (322)."
+ },
+ {
+  "name": "block_chain",
+  "expect": "accepted",
+  "sentence": "After `a: b` an anonymous Structure containing the text sits beside `b`.",
+  "where": "html/LMX_grammar.en.md:310",
+  "place_governs": "yes",
+  "note": "The example at 310 names a: b; the tail c adds no head, so the innermost open head is still b. The text therefore sits beside b by the same rule."
+ },
+ {
+  "name": "block_empty",
+  "expect": "accepted",
+  "sentence": "A value that ends with a line break is written with an empty line before the closing fence; fences on adjacent lines give an empty value.",
+  "where": "html/LMX_grammar.en.md:297",
+  "place_governs": "yes",
+  "note": "Adjacent fences give an empty value (297). `a` is a bare atom, not an open head, so the text belongs to the document root (312)."
+ },
+ {
+  "name": "block_fence",
+  "expect": "accepted",
+  "sentence": "Text after a marker belongs one level below it.",
+  "where": "html/LMX_grammar.en.md:312",
+  "place_governs": "no",
+  "note": "Line 525 governs only the fence, and line 542 makes a dash fence serve as a marker. The text rule at 312 lies outside the 40-line window of 525."
+ },
+ {
+  "name": "block_root",
+  "expect": "accepted",
+  "sentence": "With no marker or open head the text belongs to the document root.",
+  "where": "html/LMX_grammar.en.md:312",
+  "place_governs": "yes",
+  "note": "The book's example at 290-297 is this shape, and `y` is a root field (322)."
+ },
+ {
+  "name": "block_signs",
+  "expect": "accepted",
+  "sentence": "The text may contain any characters, including the character with code 0.",
+  "where": "html/LMX_grammar.en.md:299",
+  "place_governs": "yes",
+  "note": "The draft says refused, but a 3-sign word in a 4-sign passage is ordinary content (299). Only a pure line of four signs closes it (288)."
+ },
+ {
+  "name": "bom",
+  "expect": "accepted",
+  "sentence": "An unquoted name may contain any characters except those the grammar uses for structure and expression signs.",
+  "where": "html/LMX_grammar.en.md:146",
+  "place_governs": "no",
+  "note": "The book has no BOM rule. U+FEFF is neither a separator nor a structure sign, so the first name is U+FEFF plus a (146)."
+ },
+ {
+  "name": "call",
+  "expect": "accepted",
+  "sentence": "A compact Frame bounds its body with parentheses.",
+  "where": "html/LMX_grammar.en.md:332",
+  "place_governs": "no",
+  "note": "No place was given. The example at 335 has the same compact form."
+ },
+ {
+  "name": "chain",
+  "expect": "accepted",
+  "sentence": "When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field.",
+  "where": "html/LMX_grammar.en.md:347",
+  "place_governs": "no",
+  "note": "No place was given. The colon form at 347 opens a body at N + 1, so c is a separate field after the inline tail."
+ },
+ {
+  "name": "chain_empty",
+  "expect": "accepted",
+  "sentence": "An empty opening-line tail can receive a nonempty vertical body.",
+  "where": "html/LMX_grammar.en.md:371",
+  "place_governs": "no",
+  "note": "No place was given. The empty opening-line tail `b:` takes the vertical child c."
+ },
+ {
+  "name": "column_first",
+  "expect": "accepted",
+  "sentence": "In indented notation, each new, deeper indentation opens one level regardless of the number of spaces.",
+  "where": "html/LMX_grammar.en.md:431",
+  "place_governs": "no",
+  "note": "No place was given. Eight spaces after the head is one level, as the sentence says."
+ },
+ {
+  "name": "column_jump",
+  "expect": "accepted",
+  "sentence": "In indented notation, each new, deeper indentation opens one level regardless of the number of spaces.",
+  "where": "html/LMX_grammar.en.md:431",
+  "place_governs": "no",
+  "note": "No place was given. Four to eight spaces is one level, so the Invalid jump row at 455 does not apply."
+ },
+ {
+  "name": "comma_between",
+  "expect": "accepted",
+  "sentence": "It ends the current expression (Expression).",
+  "where": "html/LMX_grammar.en.md:412",
+  "place_governs": "yes",
+  "note": "Commas separate fields (378), and the comma ends `b + c` as one argument, as the table at 418 shows for `f(a + 1, b)`."
+ },
+ {
+  "name": "comma_body",
+  "expect": "accepted",
+  "sentence": "It ends the current expression (Expression).",
+  "where": "html/LMX_grammar.en.md:412",
+  "place_governs": "yes",
+  "note": "The comma ends `x := y` (412), so `p@ := m` and `return: 0` are separate fields. The parser retains `return` as a field (510)."
+ },
+ {
+  "name": "comma_colon_frame",
+  "expect": "accepted",
+  "sentence": "A single field, including an entire Frame, stays as it is.",
+  "where": "html/LMX_grammar.en.md:412",
+  "place_governs": "yes",
+  "note": "The comma ends the single expression `p@ := m`, which stays one field (412)."
+ },
+ {
+  "name": "comma_expressions",
+  "expect": "accepted",
+  "sentence": "If that expression spans several fields, they form one anonymous Structure.",
+  "where": "html/LMX_grammar.en.md:412",
+  "place_governs": "yes",
+  "note": "The table at lines 414-420 gives the arguments of each of these five notations. The comma rule is in section 2.3."
+ },
+ {
+  "name": "comma_segments",
+  "expect": "accepted",
+  "sentence": "In a bounded or vertical body with no open short form, a semicolon divides the contents into segments, each of which becomes an anonymous Structure.",
+  "where": "html/LMX_grammar.en.md:378",
+  "place_governs": "yes",
+  "note": "The semicolon sits inside f(...) with no short form open, so it makes segments. The comma inside a segment separates fields."
+ },
+ {
+  "name": "comma_skipped",
+  "expect": "accepted",
+  "sentence": "Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position in every written form, on one line or over several; a leading separator can skip the first.",
+  "where": "html/LMX_grammar.en.md:410",
+  "place_governs": "yes",
+  "note": "The book names the double comma as a preserved skipped position. The later field keeps its position."
+ },
+ {
+  "name": "comma_trailing",
+  "expect": "accepted",
+  "sentence": "One trailing separator is allowed, including at file root.",
+  "where": "html/LMX_grammar.en.md:410",
+  "place_governs": "yes",
+  "note": "A single trailing comma inside a bounded form is the one trailing separator the book allows."
+ },
+ {
+  "name": "comment_anonymous",
+  "expect": "accepted",
+  "sentence": "# a comment-only line is not a blank line",
+  "where": "html/LMX_grammar.en.md:638",
+  "place_governs": "yes",
+  "note": "A comment-only line is not blank and has no source of its own, so it closes no block. The indented y then nests under x."
+ },
+ {
+  "name": "comment_before_dashes",
+  "expect": "accepted",
+  "sentence": "A fence of 3–80 dashes after the leading zone serves the same purpose.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "A column-0 fence of three dashes closes the open body of a. The comment line inside that body is not blank."
+ },
+ {
+  "name": "comment_before_mark",
+  "expect": "none",
+  "sentence": "",
+  "where": "",
+  "place_governs": "no",
+  "note": "Nothing within 40 lines of line 632 decides a comment line between a mark and the next item. The attachment rule is at html/LMX_grammar.en.md:682, outside the window."
+ },
+ {
+  "name": "comment_blank",
+  "expect": "accepted",
+  "sentence": "A blank physical line closes all open blocks to the current document root and resets the level counter to 0.",
+  "where": "html/LMX_grammar.en.md:598",
+  "place_governs": "yes",
+  "note": "The blank line after the comment closes f, so b is a root field."
+ },
+ {
+  "name": "comment_blank_root",
+  "expect": "accepted",
+  "sentence": "A blank physical line closes all open blocks to the current document root and resets the level counter to 0.",
+  "where": "html/LMX_grammar.en.md:598",
+  "place_governs": "yes",
+  "note": "The column-0 comment is not blank, so the following blank line is the one that closes f. Then b is a root field."
+ },
+ {
+  "name": "comment_column0",
+  "expect": "accepted",
+  "sentence": "# a comment-only line is not a blank line",
+  "where": "html/LMX_grammar.en.md:638",
+  "place_governs": "yes",
+  "note": "The column-0 comment is not blank and carries no source, so only the next indented line matters: b continues f."
+ },
+ {
+  "name": "comment_dashes",
+  "expect": "accepted",
+  "sentence": "It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "The fence may carry a # comment after it, so the line '--- # done' is valid."
+ },
+ {
+  "name": "comment_deeper",
+  "expect": "accepted",
+  "sentence": "# a comment-only line is not a blank line",
+  "where": "html/LMX_grammar.en.md:638",
+  "place_governs": "yes",
+  "note": "The deeper comment-only line is not blank and carries no source, so it adds no field. Then b is a root field after f."
+ },
+ {
+  "name": "comment_disabled",
+  "expect": "accepted",
+  "sentence": "In `#Draft:` the whole Structure and its nested fields are disabled.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "#x: 1 is a disabled Structure because there is no space after #. The trailing # off is a comment, matching DECISIONS hash-disables-a-structure."
+ },
+ {
+  "name": "comment_dots",
+  "expect": "none",
+  "sentence": "",
+  "where": "",
+  "place_governs": "no",
+  "note": "Nothing within 40 lines of line 632 decides a level-dot marker with a comment. The governing rule is html/LMX_grammar.en.md:527, outside the window."
+ },
+ {
+  "name": "comment_group",
+  "expect": "accepted",
+  "sentence": "The preceding source is parsed normally.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "The comment is cut at the line end and f(a, parses normally. The continued line is deeper, under the bounded rule at html/LMX_grammar.en.md:484, outside the window."
+ },
+ {
+  "name": "comment_head",
+  "expect": "accepted",
+  "sentence": "The preceding source is parsed normally.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "The comment after a: is removed, and the head a: parses as usual before its body."
+ },
+ {
+  "name": "comment_in_mark",
+  "expect": "accepted",
+  "sentence": "Consequently `{# )}` is valid: the `)` is comment text and `}` closes the local document.",
+  "where": "html/LMX_grammar.en.md:659",
+  "place_governs": "yes",
+  "note": "Line 659 makes the Mix mark {# )} valid, so the draft's refused expectation is contradicted by the book."
+ },
+ {
+  "name": "comment_last",
+  "expect": "accepted",
+  "sentence": "`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "A comment may run to the current document end, so the final comment without a newline is valid."
+ },
+ {
+  "name": "comment_mix",
+  "expect": "accepted",
+  "sentence": "lines indented under `y: {` stand one level below the local root and form an anonymous Structure in the Mix",
+  "where": "html/LMX_grammar.en.md:666",
+  "place_governs": "no",
+  "note": "The indented b} line under x: { forms an anonymous Structure in the Mix. The # comment ends at its physical line end."
+ },
+ {
+  "name": "comment_order",
+  "expect": "accepted",
+  "sentence": "`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "A comment-only line is not blank (line 627), so b stays under f. The comment rule decides the # lines."
+ },
+ {
+  "name": "comment_places",
+  "expect": "accepted",
+  "sentence": "`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "Indented and trailing comments follow the same rule. The preceding source stays parsed normally."
+ },
+ {
+  "name": "comment_raw",
+  "expect": "accepted",
+  "sentence": "A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.",
+  "where": "html/LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "Decided with # in place of asterisks per the author's order of 28 Dec (section 2); the book still says asterisks. Blank lines inside stay content (line 627)."
+ },
+ {
+  "name": "comment_raw_empty",
+  "expect": "accepted",
+  "sentence": "A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.",
+  "where": "html/LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "Two fence lines with nothing between them form an empty raw comment; # per the author's order of 28 Dec."
+ },
+ {
+  "name": "comment_spaced_forms",
+  "expect": "accepted",
+  "sentence": "`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "A # followed by a space and a bare # at line end both start comments."
+ },
+ {
+  "name": "comment_spaces",
+  "expect": "accepted",
+  "sentence": "`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "CR before LF is ignored (line 1280), so the comment ends at the line end. Tabs and spaces inside the comment are text."
+ },
+ {
+  "name": "comment_tail_only",
+  "expect": "accepted",
+  "sentence": "`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "A comment-only line is not blank (line 627). b at level 0 then returns to the root."
+ },
+ {
+  "name": "comment_tail_wrap",
+  "expect": "accepted",
+  "sentence": "`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first.",
+  "where": "html/LMX_grammar.en.md:634",
+  "place_governs": "yes",
+  "note": "A comment-only line is not blank (line 627). The deeper line after the scalar opens an anonymous Structure (line 614)."
+ },
+ {
+  "name": "crlf",
+  "expect": "accepted",
+  "sentence": "Unicode is accepted. A line ends with LF; CR is ignored.",
+  "where": "html/LMX_grammar.en.md:1280",
+  "place_governs": "yes",
+  "note": "The batch place was not matched; the EBNF newline rule decides it. With CR ignored, the text reads as its LF form."
+ },
+ {
+  "name": "dash_comment",
+  "expect": "accepted",
+  "sentence": "It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "A three-dash fence may carry a # comment after it. The batch place is confirmed."
+ },
+ {
+  "name": "declarations",
+  "expect": "accepted",
+  "sentence": "single_declaration  ::= name horizontal_space+ \":\" type_head",
+  "where": "html/LMX_grammar.en.md:1498",
+  "place_governs": "yes",
+  "note": "The batch place was not matched; the colon touches the type head (line 1500). The parser takes as a head whatever its syntax does not forbid (line 1478)."
+ },
+ {
+  "name": "dedent_many",
+  "expect": "accepted",
+  "sentence": "Returning to the indentation of a parent closes the intervening blocks, even if there are several.",
+  "where": "html/LMX_grammar.en.md:13",
+  "place_governs": "yes",
+  "note": "The batch place was not matched; the rule covers several closed blocks at once."
+ },
+ {
+  "name": "dedent_mid",
+  "expect": "accepted",
+  "sentence": "A decrease to any established level closes the intervening blocks in DATA and CODE.",
+  "where": "html/LMX_grammar.en.md:459",
+  "place_governs": "yes",
+  "note": "The batch place was not matched; d returns to the established level of b, so the block of c closes and d stays under a."
+ },
+ {
+  "name": "depth_parts",
+  "expect": "none",
+  "sentence": "",
+  "where": "html/LMX_grammar.en.md:1038",
+  "place_governs": "yes",
+  "note": "Section 5.6 defines the form only with an operation after the closing parenthesis (line 1038). The book does not say whether the reader must refuse a bare or spaced .(2)."
+ },
+ {
+  "name": "dot_comment",
+  "expect": "none",
+  "sentence": "",
+  "where": "html/LMX_grammar.en.md:632",
+  "place_governs": "no",
+  "note": "Lines 592-672 decide only the # part; the level-marker rule for a dot line with a comment is at line 527, outside the 40-line window."
+ },
+ {
+  "name": "dot_dedent",
+  "expect": "accepted",
+  "sentence": "The root has three fields, `a`, an anonymous Structure containing `b`, and finally `c`.",
+  "where": "html/LMX_grammar.en.md:540",
+  "place_governs": "yes",
+  "note": "The sample is the book's own example at lines 533-538."
+ },
+ {
+  "name": "dot_first",
+  "expect": "accepted",
+  "sentence": "If children at K + 1 follow, it opens an anonymous Structure at K.",
+  "where": "html/LMX_grammar.en.md:527",
+  "place_governs": "yes",
+  "note": "The marker with a child opens an anonymous Structure (line 527), and a first line at level 1 sits in the root (line 614)."
+ },
+ {
+  "name": "dot_gap",
+  "expect": "accepted",
+  "sentence": "A decrease to an established level is sufficient in DATA and CODE.",
+  "where": "html/LMX_grammar.en.md:510",
+  "place_governs": "yes",
+  "note": "The second dot line returns to level 1, the level the first marker established, so the decrease is a valid boundary."
+ },
+ {
+  "name": "dot_item",
+  "expect": "accepted",
+  "sentence": "Its level is counted from the root: a line indented by one level opens an anonymous Structure in the root, as a deeper line after a scalar does.",
+  "where": "html/LMX_grammar.en.md:614",
+  "place_governs": "yes",
+  "note": "The first line is an indented line at level 1 in the root. The author's 28 Dec ruling for the line after a blank line gives the same result (docs/DECISIONS.md:237)."
+ },
+ {
+  "name": "dot_items",
+  "expect": "accepted",
+  "sentence": "A deeper line after a scalar opens an anonymous Structure field.",
+  "where": "html/LMX_grammar.en.md:459",
+  "place_governs": "no",
+  "note": "The named 2.6.x place does not govern this; leading dots set the level (line 431) and a deeper line after the scalar a opens an anonymous Structure (line 459)."
+ },
+ {
+  "name": "dot_levels",
+  "expect": "accepted",
+  "sentence": "`.5` at the start of a line is the number 0.5 at level 0, `..5` is the number `.5` at level 1, and the number 5 at level 1 is written `. 5`.",
+  "where": "html/LMX_grammar.en.md:433",
+  "place_governs": "no",
+  "note": "The book gives this exact example at line 433; the named 2.6.x place does not govern it."
+ },
+ {
+  "name": "dot_numbers",
+  "expect": "accepted",
+  "sentence": "A dot followed by a digit begins a number even at the start of a line.",
+  "where": "html/LMX_grammar.en.md:206",
+  "place_governs": "no",
+  "note": "Covers .5, .5e3 and .713e12 (lines 197 and 206) and the unary -.5 after a comma (line 417, a unary minus adjoins its operand)."
+ },
+ {
+  "name": "dot_root",
+  "expect": "accepted",
+  "sentence": "A line containing only level dots, optionally followed by a comment, marks its own level K.",
+  "where": "html/LMX_grammar.en.md:527",
+  "place_governs": "yes",
+  "note": "The dot-only marker is valid when source_level > 0 (EBNF line 1402), and x then returns to level 0 (2.4 table, line 456)."
+ },
+ {
+  "name": "dot_words",
+  "expect": "none",
+  "sentence": "",
+  "where": "html/LMX_grammar.en.md:150",
+  "place_governs": "no",
+  "note": "The book keeps a dot inside a word as part of the name (line 150) and gives the depth form with an operation (line 1038). Nothing decides trailing '..' or an operation-less '.(2)'."
+ },
+ {
+  "name": "dots",
+  "expect": "accepted",
+  "sentence": "In dotted notation, leading dots set the level; spaces and tabs between them do not change it.",
+  "where": "html/LMX_grammar.en.md:431",
+  "place_governs": "no",
+  "note": "Levels 1, 2, 1, 0 follow the 2.4 table with no jump above one (line 455); the named 2.6.x place does not govern."
+ },
+ {
+  "name": "double_equals",
+  "expect": "accepted",
+  "sentence": "Headless atoms, sequences of operator tokens and empty groups can all be fields of a body.",
+  "where": "html/LMX_grammar.en.md:373",
+  "place_governs": "no",
+  "note": "The reader keeps '==' as operator-token fields; semantics line 547 and DECISIONS line 307 say only that the translator refuses it."
+ },
+ {
+  "name": "end_inside",
+  "expect": "accepted",
+  "sentence": "In `end: head`, the parser retains an ordinary Frame at the level of that line.",
+  "where": "html/LMX_grammar.en.md:562",
+  "place_governs": "no",
+  "note": "The batch place was name-only; DECISIONS.md line 806 agrees (the parser keeps end: as an ordinary Frame)."
+ },
+ {
+  "name": "end_words",
+  "expect": "accepted",
+  "sentence": "The parser retains written `end` and `return` forms as fields; the following subsections describe how they are processed when executing code or reading data.",
+  "where": "html/LMX_grammar.en.md:510",
+  "place_governs": "no",
+  "note": "The batch place was name-only; until stays at its written level (line 593)."
+ },
+ {
+  "name": "fence_close",
+  "expect": "accepted",
+  "sentence": "The indented fences delimit two anonymous child sections within `match`.",
+  "where": "html/LMX_grammar.en.md:555",
+  "place_governs": "yes",
+  "note": "Same shape as the example at lines 544-553; the child section ends at the lower level of 'd' (line 557) and the level-0 fence completes the block."
+ },
+ {
+  "name": "fence_end",
+  "expect": "accepted",
+  "sentence": "A fence of 3–80 dashes after the leading zone serves the same purpose.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "A 3-dash fence at level 0 closes the open tail (table line 518) and nothing is open; DECISIONS.md line 117 agrees."
+ },
+ {
+  "name": "fence_indented",
+  "expect": "accepted",
+  "sentence": "A fence of 3–80 dashes after the leading zone serves the same purpose.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "Indentation is the leading zone; the fence has no deeper child, so it separates a section (line 527), and 'y' continues as a sibling (2.4 table)."
+ },
+ {
+  "name": "fence_long",
+  "expect": "accepted",
+  "sentence": "A fence of 3–80 dashes after the leading zone serves the same purpose.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "The line has exactly 80 dashes (counted in the batch file), so it is a valid fence and the draft's refused does not match the book; the level-1 'b' opens an anonymous Structure at level 0 (line 527)."
+ },
+ {
+  "name": "fence_open",
+  "expect": "accepted",
+  "sentence": "A fence of 3–80 dashes after the leading zone serves the same purpose.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "A fence at level 0 with a child at level 1 opens an anonymous Structure at level 0 (line 527); 'c' at level 0 closes it (2.4 table)."
+ },
+ {
+  "name": "fence_root_deeper",
+  "expect": "accepted",
+  "sentence": "A fence of 3–80 dashes after the leading zone serves the same purpose.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "The same rule at the document start: a child at level 1 opens an anonymous Structure at level 0 (line 527)."
+ },
+ {
+  "name": "fence_twice",
+  "expect": "accepted",
+  "sentence": "One marker can complete the preceding anonymous section and begin the next.",
+  "where": "html/LMX_grammar.en.md:527",
+  "place_governs": "yes",
+  "note": "The first fence completes the empty section and the second begins the next one with child 'c' (lines 527 and 542)."
+ },
+ {
+  "name": "group_blank",
+  "expect": "refused",
+  "sentence": "Complete block closure does not supply missing `)` or `]` characters: an unmatched bracket pair is an error at that boundary.",
+  "where": "html/LMX_grammar.en.md:629",
+  "place_governs": "yes",
+  "note": "The six-space line is a blank physical line (line 598), so the open '(' is unmatched at that boundary; EBNF line 1393 rejects unmatched pairs."
+ },
+ {
+  "name": "group_comma",
+  "expect": "accepted",
+  "sentence": "An ordinary nonblank line break inside a continuing bounded form adds no group boundary.",
+  "where": "html/LMX_grammar.en.md:1000",
+  "place_governs": "yes",
+  "note": "The comma ends the expression, giving (a + 1) and b (lines 412 and 418); the line break adds no boundary and 'b' is deeper than the opener (line 484)."
+ },
+ {
+  "name": "group_dots",
+  "expect": "accepted",
+  "sentence": "Inside a bounded form, a continued physical line must be deeper than the line that opened it.",
+  "where": "html/LMX_grammar.en.md:484",
+  "place_governs": "no",
+  "note": "Dotted '. a' and '. b' are level 1 inside the bounded form, and ')' at level 0 returns to the opener's level (line 484, second sentence)."
+ },
+ {
+  "name": "group_lines",
+  "expect": "accepted",
+  "sentence": "It has four fields: `a`, `b`, an anonymous Structure with the single field `c`, then `d`.",
+  "where": "html/LMX_grammar.en.md:495",
+  "place_governs": "yes",
+  "note": "The input place was unmatched; the sample is the book's own example at lines 487-492. A deeper line after `b` opens an anonymous Structure, and `d` returns to the level of `a` and `b`."
+ },
+ {
+  "name": "group_nested",
+  "expect": "refused",
+  "sentence": "Запись, которую общие правила читают двояко, получает отказ; частного правила для неё не вводят.",
+  "where": "docs/DECISIONS.md:171",
+  "place_governs": "yes",
+  "note": "The 4-space line follows an 8-space line: it is a dedent to a column that is not established (grammar 431 and EBNF 1386), yet it is deeper than the opener (EBNF 1591-1592). The author's ambiguity rule refuses this two-way reading."
+ },
+ {
+  "name": "group_shallow",
+  "expect": "refused",
+  "sentence": "Запись, которую общие правила читают двояко, получает отказ; частного правила для неё не вводят.",
+  "where": "docs/DECISIONS.md:171",
+  "place_governs": "yes",
+  "note": "The 4-space line after the 8-space line is not an established column (grammar 431 and EBNF 1386), yet it is deeper than the opener (EBNF 1591-1592). The ambiguity rule therefore refuses it."
+ },
+ {
+  "name": "marker_below",
+  "expect": "accepted",
+  "sentence": "The indented fences delimit two anonymous child sections within `match`.",
+  "where": "html/LMX_grammar.en.md:555",
+  "place_governs": "yes",
+  "note": "Every increase is one level and the only dedent returns to column 0 (grammar 431). The indented fence serves as a level marker (line 542)."
+ },
+ {
+  "name": "mix_blank",
+  "expect": "accepted",
+  "sentence": "Its level is counted from the root: a line indented by one level opens an anonymous Structure in the root, as a deeper line after a scalar does.",
+  "where": "html/LMX_grammar.en.md:614",
+  "place_governs": "yes",
+  "note": "The `{m}` line stays in the current block before the blank line (line 682). DECISIONS line 239 gives the same reading of the indented line after the blank line."
+ },
+ {
+  "name": "mix_comment",
+  "expect": "accepted",
+  "sentence": "Within a Mix document, the closing `}` ends a line comment. Consequently `{# )}` is valid: the `)` is comment text and `}` closes the local document.",
+  "where": "html/LMX_grammar.en.md:659",
+  "place_governs": "yes",
+  "note": "The `)` inside the comment does not close `f(`, which closes at the last `)`. The draft's refusal is contradicted by the book."
+ },
+ {
+  "name": "mix_dashes",
+  "expect": "accepted",
+  "sentence": "It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "A fence followed by a separately attached mark is valid; the EBNF level_fence rule says the same (lines 1405-1407). The draft's refusal is contradicted by the book."
+ },
+ {
+  "name": "mix_empty",
+  "expect": "none",
+  "sentence": "",
+  "where": "",
+  "place_governs": "no",
+  "note": "No sentence in lines 622-702 of the grammar or in semantics 15.12 names an empty `{}`. The book does not decide it."
+ },
+ {
+  "name": "mix_end",
+  "expect": "accepted",
+  "sentence": "Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block.",
+  "where": "html/LMX_grammar.en.md:682",
+  "place_governs": "yes",
+  "note": "The mark on its own unindented line is followed by the document end, so it stays in the current block. Semantics 15.12 (line 3281) keeps an unclosed entry to the document boundary rather than refusing it."
+ },
+ {
+  "name": "mix_end_inline",
+  "expect": "accepted",
+  "sentence": "Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block.",
+  "where": "html/LMX_grammar.en.md:682",
+  "place_governs": "yes",
+  "note": "The same rule as mix_end applies: the mark follows `a: x` and the document ends next. Semantics line 3281 treats an unclosed entry as tracked, not as an error."
+ },
+ {
+  "name": "mix_inline",
+  "expect": "accepted",
+  "sentence": "Inline and trailing marks belong to the current field sequence.",
+  "where": "html/LMX_grammar.en.md:680",
+  "place_governs": "yes",
+  "note": "The same shape is the book's example `item: {color: red} value` at line 671."
+ },
+ {
+  "name": "mix_leading",
+  "expect": "accepted",
+  "sentence": "A leading mark is placed before the ordinary item at that item's level.",
+  "where": "html/LMX_grammar.en.md:680",
+  "place_governs": "yes",
+  "note": "The leading mark `{c}` is placed before `b` at level 0, as in the book's example `{color: red}    item: value` at line 673."
+ },
+ {
+  "name": "mix_mark",
+  "expect": "accepted",
+  "sentence": "Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block.",
+  "where": "html/LMX_grammar.en.md:682",
+  "place_governs": "yes",
+  "note": "A bare mark on its own line followed by the document end stays in the current block. Bare marks such as `{gray}` appear in the book's examples (line 98)."
+ },
+ {
+  "name": "mix_multiline",
+  "expect": "accepted",
+  "sentence": "A bracket inside Mix cannot close an outer bracket; internal line endings do not change outer nesting.",
+  "where": "html/LMX_grammar.en.md:684",
+  "place_governs": "yes",
+  "note": "The `(` opened inside the mark is closed inside it, and the continuation at column 3 is deeper than its opener (line 484)."
+ },
+ {
+  "name": "mix_spaced",
+  "expect": "accepted",
+  "sentence": "Marks on separate, unindented lines belong to the next ordinary item.",
+  "where": "html/LMX_grammar.en.md:682",
+  "place_governs": "yes",
+  "note": "The `{ x }` line is a mark on its own unindented line. The `)` at column 0 is the matching closer and may return to the opener level (line 484)."
+ },
+ {
+  "name": "mix_waits",
+  "expect": "accepted",
+  "sentence": "Marks on separate, unindented lines belong to the next ordinary item.",
+  "where": "html/LMX_grammar.en.md:682",
+  "place_governs": "yes",
+  "note": "The mark at column 0 closes the body of `a:` and attaches to the indented item `c`. The book sets no indentation limit for the next item."
+ },
+ {
+  "name": "nest",
+  "expect": "accepted",
+  "sentence": "When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field.",
+  "where": "html/LMX_grammar.en.md:347",
+  "place_governs": "yes",
+  "note": "The `d` line is a separate field under `a`, and `e` returns to the level of `b`, which ends the short form (DECISIONS line 104)."
+ },
+ {
+  "name": "no_final_break",
+  "expect": "accepted",
+  "sentence": "The document end completes short and vertical forms.",
+  "where": "html/LMX_grammar.en.md:1197",
+  "place_governs": "yes",
+  "note": "A missing final newline is not an error: each logical line ends at a newline or at EOF (EBNF line 1378)."
+ },
+ {
+  "name": "number_spellings",
+  "expect": "accepted",
+  "sentence": "Each of `08`, `0x` and `1e` remains intact in the graph. Compilation reports an error when a number is required.",
+  "where": "html/LMX_grammar.en.md:210",
+  "place_governs": "yes",
+  "note": "The reader keeps every spelling and the error comes at compilation (DECISIONS line 351 agrees). Line 208 keeps `1.2.foo`, `1..5` and `1e+x` as single fields."
+ },
+ {
+  "name": "numbers",
+  "expect": "accepted",
+  "sentence": "Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding suffixes and exponents.",
+  "where": "html/LMX_grammar.en.md:197",
+  "place_governs": "yes",
+  "note": "The batch place had no text match; section 1.3 (heading at line 193) governs. C99 suffixes cover 2U and 0x10 is hex, and the indented g is a separate field (2.1, line 347)."
+ },
+ {
+  "name": "off_after_atom",
+  "expect": "accepted",
+  "sentence": "The same applies to `#block: a b` and `#(a b)`.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "The `#(y + 1)` after `x` is a `#`-glued group, so it is a disabled Structure. Its brackets are valid, so the text is accepted."
+ },
+ {
+  "name": "off_after_comma",
+  "expect": "accepted",
+  "sentence": "A single field, including an entire Frame, stays as it is.",
+  "where": "html/LMX_grammar.en.md:412",
+  "place_governs": "yes",
+  "note": "Each `#`-glued Frame is a disabled Structure (line 641). The comma leaves each single field as it is, so the text is accepted."
+ },
+ {
+  "name": "off_anonymous",
+  "expect": "accepted",
+  "sentence": "The same applies to `#block: a b` and `#(a b)`.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "`#(a b)` is the disabled anonymous group the book names, and the trailing `c` is an ordinary field."
+ },
+ {
+  "name": "off_atom",
+  "expect": "refused",
+  "sentence": "Neither `#abc` nor `#)` supplies a comment delimiter or a suitable Structure. Both are errors.",
+  "where": "html/LMX_grammar.en.md:645",
+  "place_governs": "yes",
+  "note": "`#x` is `#` glued to a bare atom, the same case as `#abc`, which the book calls an error. The draft's accepted contradicts this line."
+ },
+ {
+  "name": "off_block",
+  "expect": "accepted",
+  "sentence": "The `#` applies to `Draft` together with its two nested lines.",
+  "where": "html/LMX_grammar.en.md:655",
+  "place_governs": "yes",
+  "note": "The text is the book's own example at lines 648-653. Line 655 places `Published` outside the disabled fragment, so the text is valid."
+ },
+ {
+  "name": "off_composite",
+  "expect": "accepted",
+  "sentence": "A space after `#` distinguishes a comment from a disabled Structure.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "`#a[i]: 1` is a `#`-glued Frame, so it is disabled; its brackets are valid, so the text is accepted."
+ },
+ {
+  "name": "off_declaration",
+  "expect": "accepted",
+  "sentence": "A space after `#` distinguishes a comment from a disabled Structure.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "`#int: x 5` is a disabled Frame; the translator skips it and its brackets and literals are valid (line 643)."
+ },
+ {
+  "name": "off_frame",
+  "expect": "accepted",
+  "sentence": "A space after `#` distinguishes a comment from a disabled Structure.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "`#x: 1` is a disabled Frame, and `y` on the next line is an ordinary root field."
+ },
+ {
+  "name": "off_group",
+  "expect": "accepted",
+  "sentence": "The translator skips such names, but indentation, brackets and literals must still be valid.",
+  "where": "html/LMX_grammar.en.md:643",
+  "place_governs": "yes",
+  "note": "The disabled `#b:` inside the group keeps valid indentation, and the group is closed by its `)`."
+ },
+ {
+  "name": "off_in_call",
+  "expect": "accepted",
+  "sentence": "The same applies to `#block: a b` and `#(a b)`.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "`#(b)` is a disabled group argument, and the book gives no rule refusing a disabled Structure inside a call. Its brackets are valid (line 643), so the draft's refused has no basis in the book."
+ },
+ {
+  "name": "off_lost",
+  "expect": "refused",
+  "sentence": "The translator skips such names, but indentation, brackets and literals must still be valid.",
+  "where": "html/LMX_grammar.en.md:643",
+  "place_governs": "yes",
+  "note": "The stray `)` in `a ) b` is an unmatched bracket, and line 643 keeps bracket validity even for a skipped Structure. The draft's accepted contradicts this."
+ },
+ {
+  "name": "off_mark_paren",
+  "expect": "refused",
+  "sentence": "Neither `#abc` nor `#)` supplies a comment delimiter or a suitable Structure. Both are errors.",
+  "where": "html/LMX_grammar.en.md:645",
+  "place_governs": "yes",
+  "note": "`{#)}` contains `#)`, an error by this line; line 659 allows only the spaced form `{# )}`."
+ },
+ {
+  "name": "off_nested",
+  "expect": "accepted",
+  "sentence": "In `#Draft:` the whole Structure and its nested fields are disabled.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "The nested `#y: 1` lies inside the disabled `#x: f`, and both keep valid indentation, so the text is accepted."
+ },
+ {
+  "name": "off_paren",
+  "expect": "refused",
+  "sentence": "Neither `#abc` nor `#)` supplies a comment delimiter or a suitable Structure. Both are errors.",
+  "where": "html/LMX_grammar.en.md:645",
+  "place_governs": "yes",
+  "note": "`#)` after `x` is neither a comment (no space follows `#`) nor a Structure, so it is an error."
+ },
+ {
+  "name": "off_path",
+  "expect": "accepted",
+  "sentence": "A space after `#` distinguishes a comment from a disabled Structure.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "The `#` glued to a Frame with a path head disables it; line 643 checks only indentation, brackets and literals, so the text is accepted."
+ },
+ {
+  "name": "off_remainder",
+  "expect": "none",
+  "sentence": "",
+  "where": "",
+  "place_governs": "no",
+  "note": "No sentence in line 2.7 or its 40-line window (lines 592-699) mentions `%`, so the book does not decide this text there. The spacing rule that may refuse it (a binary operation needs a separator on both sides, line 204) lies outside that window."
+ },
+ {
+  "name": "off_square",
+  "expect": "accepted",
+  "sentence": "A space after `#` distinguishes a comment from a disabled Structure.",
+  "where": "html/LMX_grammar.en.md:641",
+  "place_governs": "yes",
+  "note": "`a[i]` is a square-bracket Structure (line 327), so `#a[i]` disables it and the trailing `y` stays an ordinary field. The text is accepted."
+ },
+ {
+  "name": "raw",
+  "expect": "accepted",
+  "sentence": "A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.",
+  "where": "html/LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "The book still says asterisks; under the author's # rule (order of 28 December, section 2) the `###` lines are fences of N=3, so the text is accepted. The `a` and `b` stay ordinary fields."
+ },
+ {
+  "name": "raw_at_end",
+  "expect": "accepted",
+  "sentence": "A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.",
+  "where": "LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "Read with # in place of * per the author's order of 28 Dec (section 2). The ### opener is closed by the next ### line, so the empty raw comment is valid."
+ },
+ {
+  "name": "raw_stars",
+  "expect": "accepted",
+  "sentence": "Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text.",
+  "where": "LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "With # in place of * (author's order, 28 Dec), the #### line and the ** x line are content of a 3-sign raw comment. That comment closes at ### and the b line is a field."
+ },
+ {
+  "name": "refused_block_long",
+  "expect": "none",
+  "sentence": "A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters, where 3 ≤ N ≤ 80.",
+  "where": "LMX_grammar.en.md:288",
+  "place_governs": "yes",
+  "note": "The 3–80 range keeps an 81-sign line from being a fence. Nothing else in the book says what such a line is, so the book does not decide it."
+ },
+ {
+  "name": "refused_block_open",
+  "expect": "refused",
+  "sentence": "A closing fence is required; fences do not nest.",
+  "where": "LMX_grammar.en.md:308",
+  "place_governs": "yes",
+  "note": "The opening === has no closing fence before the end of input. The book requires one, so the text is refused."
+ },
+ {
+  "name": "refused_block_text",
+  "expect": "refused",
+  "sentence": "Both fences start at column zero; only spaces or tabs may follow the characters.",
+  "where": "LMX_grammar.en.md:288",
+  "place_governs": "yes",
+  "note": "The x after the opening === breaks this rule, so the text is refused. The closing === then has no opener."
+ },
+ {
+  "name": "refused_dashes_long",
+  "expect": "none",
+  "sentence": "A fence of 3–80 dashes after the leading zone serves the same purpose.",
+  "where": "LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "The 3–80 range keeps an 81-dash line from being a fence. The book says nothing else about such a line, so it is undecided."
+ },
+ {
+  "name": "refused_dashes_text",
+  "expect": "refused",
+  "sentence": "It can be followed by horizontal whitespace, a `#` comment and separately attached Mix markup.",
+  "where": "LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "The x after the dashes is none of the three allowed followers, so the text is refused."
+ },
+ {
+  "name": "refused_dedent",
+  "expect": "refused",
+  "sentence": "A dedent returns to one of the established levels.",
+  "where": "LMX_grammar.en.md:431",
+  "place_governs": "yes",
+  "note": "Input place was unmatched; the indentation rule is in 2.4. The 2-space line is neither 0 nor the established 4, so the text is refused."
+ },
+ {
+  "name": "refused_dedent_wrap",
+  "expect": "refused",
+  "sentence": "A dedent returns to one of the established levels.",
+  "where": "LMX_grammar.en.md:431",
+  "place_governs": "yes",
+  "note": "Input place was unmatched; the rule is in 2.4. The 4-space line after the 8-space line is no established level (0 and 8), so the text is refused."
+ },
+ {
+  "name": "refused_delimiter",
+  "expect": "refused",
+  "sentence": "A marker cannot skip a level.",
+  "where": "LMX_grammar.en.md:531",
+  "place_governs": "yes",
+  "note": "Three dots on their own are a level-3 marker directly under the root, a skipped level. The table row at LMX_grammar.en.md:455 (Invalid jump) says the same; input place was unmatched."
+ },
+ {
+  "name": "refused_first_level",
+  "expect": "refused",
+  "sentence": "| Increase by more than one | Invalid jump |",
+  "where": "LMX_grammar.en.md:455",
+  "place_governs": "yes",
+  "note": "The three dots at the root make level 3 from level 0, an increase by more than one. Input place was unmatched."
+ },
+ {
+  "name": "refused_increase",
+  "expect": "refused",
+  "sentence": "| Increase by more than one | Invalid jump |",
+  "where": "LMX_grammar.en.md:455",
+  "place_governs": "yes",
+  "note": "The three dots after a: make level 3 from level 0, an increase by more than one. Input place was unmatched."
+ },
+ {
+  "name": "refused_raw_long",
+  "expect": "by-reader",
+  "sentence": "",
+  "where": "LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "The 3–80 range keeps an 81-sign line outside the fence, and the book does not say what it is. The reader decides."
+ },
+ {
+  "name": "refused_raw_open",
+  "expect": "refused",
+  "sentence": "Fences do not nest; a closing fence is required.",
+  "where": "LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "With # in place of * (author's order, 28 Dec), the ### opener has no closing line. The book requires one, so the text is refused."
+ },
+ {
+  "name": "refused_raw_text",
+  "expect": "refused",
+  "sentence": "Fences do not nest; a closing fence is required.",
+  "where": "LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "With # in place of * (author's order, 28 Dec), the *** line is no fence and the ### opener never closes. The text is refused."
+ },
+ {
+  "name": "refused_unmatched",
+  "expect": "refused",
+  "sentence": "A dedent returns to one of the established levels.",
+  "where": "LMX_grammar.en.md:431",
+  "place_governs": "yes",
+  "note": "Input place was unmatched; the rule is in 2.4. The 5-space line is neither 4 nor 8, the established levels, so the text is refused."
+ },
+ {
+  "name": "refused_zero_exact",
+  "expect": "refused",
+  "sentence": "Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.",
+  "where": "LMX_grammar.en.md:166",
+  "place_governs": "yes",
+  "note": "The NUL byte inside the backticks is the excluded zero byte. Input place was unmatched; DECISIONS line 521 says the same."
+ },
+ {
+  "name": "refused_zero_string",
+  "expect": "none",
+  "sentence": "Double-quoted string literals and single-quoted character constants follow C99, including `L\"...\"`, `L'...'`, escapes and physical-line splicing.",
+  "where": "LMX_grammar.en.md:219",
+  "place_governs": "yes",
+  "note": "Ordinary quotes defer to C99, and the book says nothing about a raw NUL there. Code 0 is admitted only in raw forms (LMX_grammar.en.md:251)."
+ },
+ {
+  "name": "refused_zero_word",
+  "expect": "refused",
+  "sentence": "A name cannot contain a zero byte.",
+  "where": "LMX_grammar.en.md:148",
+  "place_governs": "yes",
+  "note": "The bare word holds a zero byte, which the name rule forbids. Input place was unmatched."
+ },
+ {
+  "name": "soft_then_zero",
+  "expect": "accepted",
+  "sentence": "Closes it. After `n :int 0` a line `\\p := m` at the same indentation begins the next item.",
+  "where": "html/LMX_grammar.en.md:515",
+  "place_governs": "no",
+  "note": "No located place; row 515 of section 2.6 closes a short form when a line returns to its level. The nested `a: b: x` has the same ownership as `r: twice: 3` (line 470)."
+ },
+ {
+  "name": "standalone_fence",
+  "expect": "accepted",
+  "sentence": "A fence of 3–80 dashes after the leading zone serves the same purpose.",
+  "where": "html/LMX_grammar.en.md:542",
+  "place_governs": "yes",
+  "note": "EBNF line_content admits a level_fence line on its own (lines 1397 and 1405), and nothing in section 2.6.1 forbids it."
+ },
+ {
+  "name": "stars",
+  "expect": "none",
+  "sentence": "",
+  "where": "",
+  "place_governs": "no",
+  "note": "Line 657 only rules out a fence here (N is 2 and the line is not pure); no sentence within 40 lines of it decides whether `**` may start a line."
+ },
+ {
+  "name": "string_mark",
+  "expect": "accepted",
+  "sentence": "Mix marks inside a string belong to that string and remain in its text.",
+  "where": "html/LMX_grammar.en.md:703",
+  "place_governs": "yes",
+  "note": "The string-marks section is 2.8.3 (line 701). The mark {m} stays in the string text, so the string is valid."
+ },
+ {
+  "name": "string_mark_faults",
+  "expect": "accepted",
+  "sentence": "A malformed candidate inside a string is ignored as a mark without invalidating the string:",
+  "where": "html/LMX_grammar.en.md:705",
+  "place_governs": "yes",
+  "note": "A malformed mark such as {(} inside the string is ignored and the string stays valid; the well-formed {z} remains a mark."
+ },
+ {
+  "name": "string_mark_group",
+  "expect": "accepted",
+  "sentence": "Mix marks inside a string belong to that string and remain in its text.",
+  "where": "html/LMX_grammar.en.md:703",
+  "place_governs": "yes",
+  "note": "The bounded form D: ( ... ) with its closer at column 0 is valid under section 2.5 (lines 486-493)."
+ },
+ {
+  "name": "string_mark_nested",
+  "expect": "accepted",
+  "sentence": "A malformed candidate inside a string is ignored as a mark without invalidating the string:",
+  "where": "html/LMX_grammar.en.md:705",
+  "place_governs": "yes",
+  "note": "The outer triple-quoted string stays valid whether or not the inner mark is well formed; a mark inside the inner quoted string belongs to that string (line 703)."
+ },
+ {
+  "name": "string_mark_unmatched",
+  "expect": "accepted",
+  "sentence": "A malformed candidate inside a string is ignored as a mark without invalidating the string:",
+  "where": "html/LMX_grammar.en.md:705",
+  "place_governs": "yes",
+  "note": "The unclosed {z inside the string is ignored, and the literal closes at its exact run of three quotes (line 249)."
+ },
+ {
+  "name": "tabs",
+  "expect": "refused",
+  "sentence": "Запись, которую общие правила читают двояко, получает отказ; частного правила для неё не вводят.",
+  "where": "docs/DECISIONS.md:171",
+  "place_governs": "no",
+  "note": "No located place; tab is admitted as indentation (EBNF line 1380), but 8 spaces after two tabs have no fixed comparison (line 431), so the line has two readings."
+ },
+ {
+  "name": "wrap_block",
+  "expect": "accepted",
+  "sentence": "A deeper line after a scalar opens an anonymous Structure field.",
+  "where": "html/LMX_grammar.en.md:459",
+  "place_governs": "no",
+  "note": "No located place; line 310 puts the block text beside x in a, and the deeper y opens a field alongside it, as at line 479."
+ },
+ {
+  "name": "wrap_declaration",
+  "expect": "accepted",
+  "sentence": "A deeper line after a scalar opens an anonymous Structure field.",
+  "where": "html/LMX_grammar.en.md:459",
+  "place_governs": "no",
+  "note": "No located place; the tail 5 is a scalar, and the deeper y is a separate field not merged into the tail (line 347)."
+ },
+ {
+  "name": "wrap_deeper",
+  "expect": "accepted",
+  "sentence": "When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field.",
+  "where": "html/LMX_grammar.en.md:347",
+  "place_governs": "no",
+  "note": "No located place; each deeper line after the inline tail opens a separate field, and the return from c to the level of b is a sibling step (lines 452-453)."
+ },
+ {
+  "name": "wrap_fence",
+  "expect": "accepted",
+  "sentence": "The indented fences delimit two anonymous child sections within `match`.",
+  "where": "html/LMX_grammar.en.md:555",
+  "place_governs": "yes",
+  "note": "The fence at level 1 closes the open tail down to its level (line 518), and c then begins the next child section (line 555)."
+ },
+ {
+  "name": "wrap_fence_child",
+  "expect": "accepted",
+  "sentence": "The indented fences delimit two anonymous child sections within `match`.",
+  "where": "html/LMX_grammar.en.md:555",
+  "place_governs": "yes",
+  "note": "The same shape as the match example at lines 546-551: an indented fence followed by deeper children, and end of input closes it (line 520)."
+ },
+ {
+  "name": "wrap_inner",
+  "expect": "accepted",
+  "sentence": "When vertical children follow an inline tail, entering and leaving their level creates a separate Structure field.",
+  "where": "html/LMX_grammar.en.md:347",
+  "place_governs": "no",
+  "note": "No located place; the deeper d after the inline tail `b: x` is a separate field of a, not merged into that tail."
+ },
+ {
+  "name": "zero_raw",
+  "expect": "accepted",
+  "sentence": "Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text.",
+  "where": "html/LMX_grammar.en.md:657",
+  "place_governs": "yes",
+  "note": "The book still says asterisks; with # (author order 28 Dec, section 2) `###` at column 0 is a fence, and NUL is admitted in the raw literal (251), block text (299) and raw comment (657)."
+ }
+]

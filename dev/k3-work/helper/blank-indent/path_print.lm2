@@ -1,0 +1,54 @@
+include: "<stdio.h>"
+include: "<stddef.h>"
+include: "<string.h>"
+FromLmxA:
+    import: @layout
+    show:
+        arena :@KernelArena
+        cell :@@
+        depth :int
+        return: int
+        walk:
+            name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            value :@KernelLmx cell@
+            kids :int 0
+            if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                kids := (cast: (int) length(value))
+            if: name != 0
+                c.printf("depth %d name=[%.*s] kids %d\n" depth (cast: (int) length(name)) (cast: (@char) name\storage) kids)
+            else:
+                c.printf("depth %d name=0 kids %d\n" depth kids)
+            if: kids != 0
+                i :size_t 0U
+                while: i < length(value)
+                    FromLmxA\show\walk(arena (cast: (@@) value\storage) + i depth + 1)
+                    i := i + 1U
+            return: 0
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text_1 :[]char "Binary:\n    left :int 1\n    right :int 1\nsys.operators:\n    item_1:\n        operation :@ @(Percent\\addPercent)\n        template :lmx @Binary\nProbe:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\n"
+        graph_1 :@KernelLmx sys.fromLmx(arena text_1)
+        c.printf("TEXT 1\n")
+        if: graph_1 = 0
+            c.printf("text 1: the reader refused\n")
+        else:
+            c.printf("text 1: length of the result %d\n" (cast: (int) length(graph_1)))
+            cells_1 :@@ (cast: (@@) graph_1\storage)
+            i_1 :size_t 0U
+            while: i_1 < length(graph_1)
+                FromLmxA\show\walk(arena cells_1 + i_1 0)
+                i_1 := i_1 + 1U
+        text_2 :[]char "Probe:\n    return: int\n    run:\n        return: a + b\n"
+        graph_2 :@KernelLmx sys.fromLmx(arena text_2)
+        c.printf("TEXT 2\n")
+        if: graph_2 = 0
+            c.printf("text 2: the reader refused\n")
+        else:
+            c.printf("text 2: length of the result %d\n" (cast: (int) length(graph_2)))
+            cells_2 :@@ (cast: (@@) graph_2\storage)
+            i_2 :size_t 0U
+            while: i_2 < length(graph_2)
+                FromLmxA\show\walk(arena cells_2 + i_2 0)
+                i_2 := i_2 + 1U
+        return: 0

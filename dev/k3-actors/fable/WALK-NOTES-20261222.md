@@ -3535,3 +3535,10 @@ of Astra are mended on her side. The clarification for grammar 2.6.4 and DECISIO
 mac-opus; read by me). The contract's sentence that stood before — «Отступ следующей строки проверяется от корня и не может заново
 открыть завершённую форму» — already said (2); my search request to finder had named `html/` only. Still owed: helper's fact about
 the tree the released reader builds for the line, then the row of g0596/01a (refused) and its control without the blank line.
+
+**Section 81, the tree (helper, 28 Dec; released 229, tree 96304a03b, the tool /home/mtk/k3-tool/lmx, coder's probe print; his run).**
+A, as Astra wrote it (four spaces after the blank line): the root holds `Doc` and a structure with no head, and `second` with the
+value 2 lies inside it. B, `second` from column 0 after the blank line: `Doc` and `second`, a direct field of the root. C, no
+blank line: one field `Doc` of length 2. The indent is not dropped: A is not B. So the released reader builds exactly the reading
+the author chose, and the refusal of A comes from the block with no name run as CODE. The row of g0596/01a (refused by words, both
+roads) and its control C can be laid.

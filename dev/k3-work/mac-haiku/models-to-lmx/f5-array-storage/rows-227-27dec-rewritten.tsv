@@ -1,0 +1,4 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+f5_t104	17	answer	17	answer	17	ok	ok
+f5_t508	record	answer	20	crash	no output, exit -10	record	record
+f5_t508b	record	answer	20	words	a path that names no one value is not interpreted yet	record	record

@@ -1,0 +1,5 @@
+handler_called	handler_called.lm2	HandlerCalled\run	3	a handler of a catch called by its path (books s0896_1)
+handler_called_own	handler_called_own.lm2	HandlerCalledOwn\run	7	the handler's own place shadows the run's
+thrown_text	thrown_text.lm2	ThrownText\run	4	a text written at the throw into a place :@char
+thrown_text_place	thrown_text_place.lm2	ThrownTextPlace\run	116	the same read through the pointer
+thrown_variable	thrown_variable.lm2	ThrownVariable\run	refused:15 throws payload (a value of another TYPE than its place)	an Array named at the throw, as at a call

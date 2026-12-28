@@ -1,0 +1,74 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sys/mman.h>"
+
+# How much of the memory of an arena the process gives back to the system when the arena has ended (mac-sonnet, 28 December, asked by fable_pc). The chunks are
+# taken as the kernel takes them (kernel/arena.lm2: the header by calloc, the bytes by malloc), or by mmap; every byte is written; then all is freed.
+# RP_SIZE: the size of a chunk in bytes, 0 the released rule (4096, then twice the last, at most 16 MiB). RP_KIND: malloc or mmap. 100 MiB in all.
+# macOS and Linux (the resident size is asked of ps)
+Resident:
+    return: long
+    now:
+        command :[64]char
+        line :[64]char
+        c.snprintf(@command[0] 64U "ps -o rss= -p %d" (cast: (int) c.getpid()))
+        pipe :@c.FILE c.popen(@command[0] "r")
+        if: pipe = 0
+            return: -1L
+        got :long -1L
+        if: c.fgets(@line[0] 64 pipe) != 0
+            got := c.atol(@line[0])
+        c.pclose(pipe)
+        return: got
+
+ReturnProbe:
+    import: @layout
+    return: int
+    run:
+        said_size :@char Platform\name\environment("RP_SIZE")
+        said_kind :@char Platform\name\environment("RP_KIND")
+        if: said_size = 0 || said_kind = 0
+            return: 1
+        size :size_t (cast: (size_t) c.atol(said_size))
+        mapped :int (cast: (int) (c.strcmp(said_kind "mmap") = 0))
+        total :size_t 104857600U
+        heads :@@ (cast: (@@) c.calloc(40000U sizeof(@)))
+        bodies :@@ (cast: (@@) c.calloc(40000U sizeof(@)))
+        sizes :@size_t (cast: (@size_t) c.calloc(40000U sizeof(size_t)))
+        if: heads = 0 || bodies = 0 || sizes = 0
+            return: 2
+        before :long Resident\now()
+        made :size_t 0U
+        sum :size_t 0U
+        next :size_t 4096U
+        while: sum < total
+            one :size_t size
+            if: size = 0U
+                one := next
+                if: next < 16777216U
+                    next := next * 2U
+            heads[made] := c.calloc(1U 64U)
+            if: mapped != 0
+                bodies[made] := c.mmap(0 one c.PROT_READ | c.PROT_WRITE c.MAP_PRIVATE | c.MAP_ANON -1 0)
+            else:
+                bodies[made] := c.malloc(one)
+            if: heads[made] = 0 || bodies[made] = 0 || bodies[made] = c.MAP_FAILED
+                return: 3
+            c.memset(bodies[made] 1 one)
+            sizes[made] := one
+            made := made + 1U
+            sum := sum + one
+        held :long Resident\now()
+        at :size_t 0U
+        while: at < made
+            if: mapped != 0
+                c.munmap(bodies[at] sizes[at])
+            else:
+                c.free(bodies[at])
+            c.free(heads[at])
+            at := at + 1U
+        after :long Resident\now()
+        c.printf("chunk=%zu kind=%s chunks=%zu asked=%zu resident KiB: before=%ld held=%ld after=%ld\n" size said_kind made sum before held after)
+        return: 0

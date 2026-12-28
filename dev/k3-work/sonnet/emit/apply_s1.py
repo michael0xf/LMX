@@ -63,8 +63,11 @@ mend(kernel / "l1_graph.lm2", [("""                document :@P0Document Reader\
                     Arena\\arena\\release(builder)
                     return: 0
                 if: document\\code != 0
-                    # the document of a refusal is the caller's and may hold words of the builder's arena, which is left standing
+                    # the words of a refusal lie in the document's own memory, and nobody reads a tree of a refused text: the builder's arena goes at once
+                    document\\arena := arena
+                    document\\root := 0
                     refusal@ := document
+                    Arena\\arena\\release(builder)
                     return: 0
                 graph :@KernelLmx document\\root
                 Document\\document\\close(document)

@@ -111,13 +111,12 @@ immutable:
                 if: type = Types\arena_to_ref_lmx\meta(from)
                     return: 0
                 name :@KernelLmx Names\arena_address\lookup(from (cast: (@) value))
-                if: name != 0 && name != (cast: (@KernelLmx) value) && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(from)
+                # a name that is no spelling is a record of the builder's arena as any other: it goes with the graph
+                if: name != 0 && name != (cast: (@KernelLmx) value) && Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(from)
                     Emit\emit_value_to_int\met(emit (cast: (@byte) name))
                 described :@KernelLmx type
                 while: described != 0 && Arena\arena_address\owns_value(from (cast: (@byte) described)) != 0
                     own :@KernelTypeFields (cast: (@KernelTypeFields) described\storage)
-                    if: (own\axes)@ != 0
-                        Emit\emit_value_to_int\met(emit (cast: (@byte) (own\axes)@))
                     target :@KernelLmx (cast: (@KernelLmx) (own\target)@)
                     if: target != 0 && own\family = Types\arena_to_ref_lmx\structure(from)
                         Emit\emit_value_to_int\met(emit (cast: (@byte) target))
@@ -248,9 +247,8 @@ immutable:
                         target := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) target)))
                     else:
                         target := localize(emit target)
+                # the axes go as they are: the description keeps a copy of its own of them (Types arena_source_parent preserve)
                 axes :@KernelLmx (cast: (@KernelLmx) (own\axes)@)
-                if: axes != 0
-                    axes := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) axes)))
                 made :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(emit\to own\family (own\bytes)@ (own\alignment)@ target axes 0 0 (cast: (@KernelLmx) (own\rank)@))
                 if: made = 0
                     Emit\emit_text_to_int\fail(emit "no TYPE in the owner's arena")
@@ -273,20 +271,22 @@ immutable:
                     cells :@@ (cast: (@@) old\storage)
                     Emit\emit_value_to_int\met(emit (cast: (@byte) cells[i]))
                 return: 0
-            # what stands beside the graph in the builder's arena and goes with it
+            # what stands beside the graph in the builder's arena and goes with it: the native rows (their key and descriptor), the Methods aimed, the cells that wait
             listed:
                 from :@KernelArena emit\from
                 roots :@KernelRootFields (cast: (@KernelRootFields) from\root\storage)
-                row :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
-                fields :@KernelAssociationFields 0
-                while: row != 0 && emit\failed = 0
-                    fields := (cast: (@KernelAssociationFields) row\storage)
-                    if: Arena\arena_address\owns_value(from (cast: (@byte) (fields\key)@)) != 0
-                        Emit\emit_value_to_int\met(emit (cast: (@byte) (fields\key)@))
+                table :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                size_t: place := 0U, places := 0U
+                if: table != 0
+                    places := RowTable\table_width_to_size_t\capacity(table 2U)
+                while: place < places && emit\failed = 0
+                    pair :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 2U place 0U)
+                    if: pair[0] != 0 && Arena\arena_address\owns_value(from (cast: (@byte) pair[0])) != 0
+                        Emit\emit_value_to_int\met(emit (cast: (@byte) pair[0]))
                         contained()
-                        Emit\emit_value_to_int\met(emit (cast: (@byte) fields\value))
+                        Emit\emit_value_to_int\met(emit (cast: (@byte) pair[1]))
                         contained()
-                    row := (cast: (@KernelLmx) (fields\next)@)
+                    place += 1U
                 aimed :@@ (cast: (@@) from\aimed_methods)
                 while: aimed != 0 && emit\failed = 0
                     Emit\emit_value_to_int\met(emit (cast: (@byte) aimed[0]))
@@ -370,43 +370,55 @@ immutable:
                     Emit\emit_value_made_to_int\filled(emit (cast: (@byte) emit\map\met[at]) (cast: (@byte) emit\made[at]))
                     at += 1U
                 return: 0
-            # the lists beside the graph, in `to`: each in the order it had, in front of what `to` holds. 0, or 1 where memory is short
+            # the tables and lists beside the graph, in `to`, under the new addresses; each list keeps its order, in front of what `to` holds. 0, or 1 where memory is short
             carried:
                 from :@KernelArena emit\from
                 to :@KernelArena emit\to
                 roots :@KernelRootFields (cast: (@KernelRootFields) from\root\storage)
-                count :size_t 0U
-                row :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
-                fields :@KernelAssociationFields 0
-                while: row != 0
-                    fields := (cast: (@KernelAssociationFields) row\storage)
-                    if: Arena\arena_address\owns_value(from (cast: (@byte) (fields\key)@)) != 0
-                        count += 1U
-                    row := (cast: (@KernelLmx) (fields\next)@)
-                if: count != 0U
-                    kept :@@ (cast: (@@) Memory\count_size\allocate(count sizeof(@)))
-                    if: kept = 0
-                        return: 1
-                    n :size_t 0U
-                    row := (cast: (@KernelLmx) (roots\native)@)
-                    while: row != 0
-                        fields := (cast: (@KernelAssociationFields) row\storage)
-                        if: Arena\arena_address\owns_value(from (cast: (@byte) (fields\key)@)) != 0
-                            kept[n] := (cast: (@) row)
-                            n += 1U
-                        row := (cast: (@KernelLmx) (fields\next)@)
-                    # the oldest first, so that the newest stands in front again
-                    while: n > 0U
-                        n := n - 1U
-                        older :@KernelLmx (cast: (@KernelLmx) kept[n])
-                        fields := (cast: (@KernelAssociationFields) older\storage)
-                        if: Tables\arena_key_value\native(to (cast: (@) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) (fields\key)@))) (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) fields\value)))) != 0
-                            Memory\address\free(kept)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                size_t: place := 0U, places := 0U
+                pair :@@ 0
+                if: table != 0
+                    places := RowTable\table_width_to_size_t\capacity(table 2U)
+                while: place < places
+                    pair := RowTable\table_width_row_column_to_ref_ref\cell(table 2U place 0U)
+                    if: pair[0] != 0 && Arena\arena_address\owns_value(from (cast: (@byte) pair[0])) != 0
+                        key :@byte Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) pair[0]))
+                        descriptor :@KernelLmx (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) pair[1])))
+                        if: Tables\arena_key_value\native(to (cast: (@) key) descriptor) != 0
                             return: 1
-                    Memory\address\free(kept)
+                    place += 1U
+                table := (cast: (@KernelLmx) (roots\reserves)@)
+                places := 0U
+                if: table != 0
+                    places := RowTable\table_width_to_size_t\capacity(table 2U)
+                place := 0U
+                while: place < places
+                    pair := RowTable\table_width_row_column_to_ref_ref\cell(table 2U place 0U)
+                    if: pair[0] != 0 && Arena\arena_address\owns_value(from (cast: (@byte) pair[0])) != 0
+                        held :@byte Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) pair[0]))
+                        if: Arrays\arena_address_capacity_to_int\reserved(to (cast: (@) held) (cast: (size_t) (cast: (uintptr_t) pair[1]))) != 0
+                            return: 1
+                    place += 1U
                 if: Emit\emit_to_int\aimed(emit) != 0
                     return: 1
+                marked()
                 return: Emit\emit_to_int\waited(emit)
+            # what the interning of a word told the arena it was read in: the owner of the graph is told the same
+            marked:
+                from :@KernelArena emit\from
+                to :@KernelArena emit\to
+                if: from\import_met != 0
+                    to\import_met := 1
+                read :@KernelRootFields (cast: (@KernelRootFields) from\root\storage)
+                owner :@KernelRootFields (cast: (@KernelRootFields) to\root\storage)
+                if: read\decimal_written != 0
+                    owner\decimal_written := owner\decimal_class
+                if: read\real_written != 0
+                    owner\real_written := owner\real_class
+                if: read\bigint_written != 0
+                    owner\bigint_written := owner\bigint_class
+                return: 0
             aimed:
                 from :@KernelArena emit\from
                 to :@KernelArena emit\to
@@ -512,14 +524,13 @@ immutable:
                 name :@KernelLmx Names\arena_address\lookup(from (cast: (@) value))
                 if: name != 0 && name != (cast: (@KernelLmx) value)
                     carried :@KernelLmx 0
-                    if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(from)
-                        carried := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) name)))
-                    else:
+                    if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(from)
                         k :int AddressTable\table_address\find(emit\spellings (cast: (@) name))
-                        if: k >= 0
-                            carried := (cast: (@KernelLmx) emit\texts[k])
-                        else:
-                            carried := name
+                        if: k < 0
+                            return: Emit\emit_text_to_int\fail(emit "a spelling that the walk did not take")
+                        carried := (cast: (@KernelLmx) emit\texts[k])
+                    else:
+                        carried := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) name)))
                     if: Names\arena_address_record\bind(to (cast: (@) made) carried) != 0
                         return: Emit\emit_text_to_int\fail(emit "a name that is not bound")
                 if: Types\item\bytes(type) = 0U

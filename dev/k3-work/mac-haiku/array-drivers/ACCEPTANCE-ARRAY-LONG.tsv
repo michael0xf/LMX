@@ -1,0 +1,8 @@
+drv_matrix_expression	../programs/drv_matrix_expression.lm2	Probe\run	0	MatrixExpression\run(a b e) on the contract source, a driver checks the elements (compiled road)
+drv_elementwise_expression	../programs/drv_elementwise_expression.lm2	Probe\run	0	ElementwiseExpression\run(a b e) on the contract source, a driver checks the elements (compiled road)
+drv_same_coordinates	../programs/drv_same_coordinates.lm2	Probe\run	0	SameCoordinates\run(left right) on the contract source, a driver checks the elements (compiled road)
+drv_fused_update	../programs/drv_fused_update.lm2	Probe\run	0	FusedUpdate\run([1 2 3], 2, 1) on the contract source, a driver checks the elements (compiled road)
+drv_conditional_fusion_1	../programs/drv_conditional_fusion_1.lm2	Probe\run	0	ConditionalFusion\run([1 2 3], 1, 2, 1) on the contract source, a driver checks the elements (compiled road)
+drv_conditional_fusion_0	../programs/drv_conditional_fusion_0.lm2	Probe\run	0	ConditionalFusion\run([1 2 3], 0, 2, 1) on the contract source, a driver checks the elements (compiled road)
+drv_inline_chain	../programs/drv_inline_chain.lm2	Probe\run	0	InlineChain\run() on the contract source, a driver checks the elements (compiled road)
+drv_inline_matrix_chain	../programs/drv_inline_matrix_chain.lm2	Probe\run	0	InlineMatrixChain\run() on the contract source, a driver checks the elements (compiled road)

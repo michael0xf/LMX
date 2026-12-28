@@ -67,5 +67,18 @@ edit('links.lm2', [
     (138, '                return: 16', '                SljitState\\cells_sizes\\closed(local counters)\n                return: 16'),
     (143, '                return: outcome', '                SljitState\\cells_sizes\\closed(local counters)\n                return: outcome'),
     (145, '            return: 0', '            SljitState\\cells_sizes\\closed(local counters)\n            return: 0'),
+    (140, '            outcome :int RuntimeSljit\\native\\emit(@local[0] @counters[0] body @signature[0] (row + 2))',
+          '            outcome :int RuntimeSljit\\native\\emit(local counters body @signature[0] (row + 2))'),
+    # candidate\accepts: the same pair, the inspect call, the place types of local and spec, closed before each return after the open
+    (333, '            local :[212]@', '            local :@@ SljitState\\to_cells\\new()'),
+    (334, '            counters :[10]size_t', '            counters :@size_t SljitState\\to_sizes\\new()'),
+    (335, '            if: RuntimeSljit\\shape\\inspect(@local[0] @counters[0] body\\parent body 0) != 0',
+          '            if: RuntimeSljit\\shape\\inspect(local counters body\\parent body 0) != 0'),
+    (336, '                return: 0', '                SljitState\\cells_sizes\\closed(local counters)\n                return: 0'),
+    (338, '                return: 0', '                SljitState\\cells_sizes\\closed(local counters)\n                return: 0'),
+    (341, '                if: local[135U + i] != spec[135U + i]',
+          '                if: SljitState\\place\\type(local i) != SljitState\\place\\type(spec i)'),
+    (342, '                    return: 0', '                    SljitState\\cells_sizes\\closed(local counters)\n                    return: 0'),
+    (344, '            return: 1', '            SljitState\\cells_sizes\\closed(local counters)\n            return: 1'),
 ])
 print('links.lm2 part: init hook, bind pair, place type, closed before the returns of bind')

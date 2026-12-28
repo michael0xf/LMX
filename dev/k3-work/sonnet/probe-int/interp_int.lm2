@@ -1,0 +1,39 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# Which paths to a field the interpreter reads from a graph of a text: with and without case:, the branch or field named int or inta.
+InterpInt:
+    import: @layout
+    return: int
+    one:
+        number :int
+        text :@char
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                c.printf("== %d: not read\n" number)
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            words :@char "-"
+            if: rule != 0
+                words := rule
+            c.printf("== %d: flow %d value %llu %s\n" number flow (cast: (ulonglong) value\magnitude) words)
+            Memory\address\free(value)
+            return: 0
+    run:
+        InterpInt\one\run(1 "Tree:\n    case:\n        inta:\n            value :int 8\nProbe:\n    return: int\n    read:\n        return: Tree\\case\\inta\\value\n")
+        InterpInt\one\run(2 "Tree:\n    case:\n        int:\n            value :int 8\nProbe:\n    return: int\n    read:\n        return: Tree\\case\\int\\value\n")
+        InterpInt\one\run(3 "Tree:\n    int:\n        value :int 8\nProbe:\n    return: int\n    read:\n        return: Tree\\int\\value\n")
+        InterpInt\one\run(4 "Tree:\n    inta:\n        value :int 8\nProbe:\n    return: int\n    read:\n        return: Tree\\inta\\value\n")
+        return: 0

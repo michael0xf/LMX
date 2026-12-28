@@ -1,5 +1,6 @@
 include: "<stddef.h>"
 include: "<stdio.h>"
+include: "<string.h>"
 
 # Which graph with a field named by a TYPE word has no spelling (g1138; opus, 28 December): each text is read into a graph and written back.
 ToLmxInt:
@@ -18,9 +19,26 @@ ToLmxInt:
                 return: 0
             back :@KernelLmx sys.toLmx(arena graph)
             if: back = 0
-                c.printf("== %d: no spelling\n" number)
+                made :@KernelLmx 0
+                place :@KernelLmx 0
+                # the writer's own code of the failure (kernel/writer.lm2 Writer failure: 3 name, 6 square, 7 alone, 8 shape, 9 target, 20 and more kind)
+                code :int Writer\arena_structure_to_int\refusal(arena graph @made @place 1)
+                c.printf("== %d: no spelling, code %d\n" number code)
                 return: 0
             c.printf("== %d: written\n%.*s\n" number (cast: (int) length(back)) (cast: (@char) back\storage))
+            # the text written, read again, is written the same
+            again :@KernelLmx sys.fromLmx(arena back)
+            if: again = 0
+                c.printf("== %d: the written text is not read\n" number)
+                return: 0
+            twice :@KernelLmx sys.toLmx(arena again)
+            if: twice = 0
+                c.printf("== %d: the read text is not written\n" number)
+                return: 0
+            if: length(twice) != length(back) || c.memcmp((cast: (@char) twice\storage) (cast: (@char) back\storage) length(back)) != 0
+                c.printf("== %d: read back DIFFERS\n%.*s\n" number (cast: (int) length(twice)) (cast: (@char) twice\storage))
+            else:
+                c.printf("== %d: read back equal\n" number)
             return: 0
     run:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())

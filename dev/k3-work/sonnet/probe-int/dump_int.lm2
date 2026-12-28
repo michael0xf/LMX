@@ -1,0 +1,45 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# What the graph of `Tree: int: value :int 8` is: each cell's place, field code (Printer field) and name. Beside it the same under inta.
+DumpInt:
+    import: @layout
+    return: int
+    cells:
+        arena :@KernelArena
+        node :@KernelLmx
+        depth :int
+        return: int
+        run:
+            slots :@@ (cast: (@@) node\storage)
+            i :size_t 0U
+            while: i < length(node)
+                name :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                field :int Printer\arena_place\field(arena slots + i)
+                size :size_t 0U
+                word :@char ""
+                if: name != 0 && Printer\arena_name\composite(arena name) = 0
+                    size := length(name)
+                    word := (cast: (@char) name\storage)
+                c.printf("%*sat %d field %d name %.*s\n" depth * 2 "" (cast: (int) i) field (cast: (int) size) word)
+                if: (field = Printer\field\frame || field = Printer\field\group || field = Printer\field\declaration) && depth < 5
+                    DumpInt\cells\run(arena (cast: (@KernelLmx) slots[i]) depth + 1)
+                i := i + 1U
+            return: 0
+    one:
+        arena :@KernelArena
+        source :@char
+        return: int
+        run:
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            c.printf("== %s" source)
+            DumpInt\cells\run(arena graph 0)
+            return: 0
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        DumpInt\one\run(arena "Tree:\n    int:\n        value :int 8\n")
+        DumpInt\one\run(arena "Tree:\n    inta:\n        value :int 8\n")
+        return: 0

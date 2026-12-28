@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# the compiled road to a field named by a TYPE word: 0 where the path reads 8
+Tree:
+    case:
+        int:
+            value :int 8
+CpCase:
+    return: int
+    run:
+        if: Tree\case\int\value != 8
+            return: 1
+        return: 0

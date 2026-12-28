@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# g1138/01a, the text of the grammar book (LMX_grammar 1117-1131) as astra wrote it: a computed step over branches under case:.
+Tree:
+    case:
+        int:
+            value :int 8
+Probe:
+    return: int
+    run:
+        x :int 1
+        return: Tree\(choose(type(x)))\value
+

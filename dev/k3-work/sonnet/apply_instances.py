@@ -43,5 +43,41 @@ once("""            made :@KernelLmx Arrays\\structure_levels_axes_count_to_ref_
 """)
 assert "physical" not in text[text.index("\nSljitArrays:\n"):text.index("\nSljitArrays:\n") + 12000]
 
+# Arrays\arena_description\dense gives no TYPE for an Array of instances: the access to an element and the assignment of a whole Array ask the emitter's own
+once("""    item:
+        index :size_t
+        array :@KernelLmx
+        return: @
+        checked:
+""", """    # the element TYPE an Array's record names: a number's or a pointer's as the kernel's dense view gives it, the Model of an Array of instances, else 0
+    stored:
+        arena :@KernelArena
+        description :@KernelLmx
+        return: @KernelLmx
+        element:
+            item :@KernelLmx Arrays\\arena_description\\dense(arena description)
+            if: item != 0
+                return: item
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) description\\storage)
+            target :@KernelLmx (cast: (@KernelLmx) (fields\\target)@)
+            if: target = 0 || Walk\\arena_type_to_int\\structure(arena target) = 0
+                return: 0
+            return: target
+    ---
+    item:
+        index :size_t
+        array :@KernelLmx
+        return: @
+        checked:
+""")
+once("""            item :@KernelLmx Arrays\\arena_description\\dense(arena Records\\value\\type_of((cast: (@byte) array)))
+""", """            item :@KernelLmx SljitArrays\\stored\\element(arena Records\\value\\type_of((cast: (@byte) array)))
+""")
+once("""            item :@KernelLmx Arrays\\arena_description\\dense(arena stored)
+            if: item = 0 || item != Arrays\\arena_description\\dense(arena Records\\value\\type_of((cast: (@byte) source)))
+""", """            item :@KernelLmx SljitArrays\\stored\\element(arena stored)
+            if: item = 0 || item != SljitArrays\\stored\\element(arena Records\\value\\type_of((cast: (@byte) source)))
+""")
+
 path.write_bytes(text.replace("\n", nl).encode("utf-8"))
 print("applied instances")

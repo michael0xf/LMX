@@ -1,0 +1,6 @@
+row	road	group	file:line	driver
+kw_bare	KwBare\run	Thread	lmx-dev/kernel-3/programs/kw_bare.lm2:8	no-driver
+kw_bare_compound	KwBareCompound\run	Thread	lmx-dev/kernel-3/programs/kw_bare_compound.lm2:8	no-driver
+bare_call	BareCall\run	Platform	lmx-dev/kernel-3/programs/bare_call.lm2:5	no-driver
+bare_path	BarePath\run	Exchange	lmx-dev/kernel-3/programs/bare_path.lm2:5	no-driver
+bare_thread_path	BareThreadPath\run	Thread	lmx-dev/kernel-3/programs/bare_thread_path.lm2:6	no-driver

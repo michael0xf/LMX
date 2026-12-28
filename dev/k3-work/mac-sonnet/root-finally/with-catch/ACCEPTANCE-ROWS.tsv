@@ -1,0 +1,5 @@
+finally_catch_fails	finally_catch_fails.lm2	-	6	a root with a `finally:` whose last call fails under a `catch:` of the root: the handler gives the root's value
+finally_catch_ok	finally_catch_ok.lm2	-	6	the same where the call does not fail: its value is the root's
+finally_catch_group_fails	finally_catch_group_fails.lm2	-	6	the call and the `catch:` in a group after `---`: the handler's value
+finally_catch_group_ok	finally_catch_group_ok.lm2	-	6	the same group where the call does not fail
+finally_catch_once	finally_catch_once.lm2	-	6	the action runs once: a turn ends in the handler, the next turn reads one run

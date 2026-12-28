@@ -1,0 +1,18 @@
+# finally_catch_once (mac-haiku, 28 December 2026): the finally runs once per turn: turn 1 goes through the handler and ends; turn 2 exits with ran * 6 (6 if once, 12 if twice). Expected 6.
+Probe:
+    return: int
+    turns :int 0
+    ran :int 0
+    fail:
+        throws: Missed
+        throw: Missed()
+---
+finally:
+    Probe\ran := Probe\ran + 1
+Probe\turns := Probe\turns + 1
+if: Probe\turns = 2
+    return: Probe\ran * 6
+Probe\fail()
+catch:
+    Missed:
+        sys.endturn()

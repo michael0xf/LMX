@@ -1,0 +1,15 @@
+# finally_catch_ok (mac-haiku, 28 December 2026): the same catch, but the call does not throw and returns 6. Expected 6.
+Probe:
+    return: int
+    seen :int 0
+    six:
+        return: 6
+    ok:
+        return: 6
+---
+finally:
+    Probe\seen := 100
+Probe\ok()
+catch:
+    Missed:
+        Probe\six()

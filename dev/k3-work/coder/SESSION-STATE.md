@@ -421,3 +421,6 @@ fable: a generic method's field holds its node; apply_generic.py (unit.lm2 state
 
 ## 28 December, 09:30
 230 closed by opus at 09:20 with seven of mine. apply_generic published for 231 (bdad54313). sys.toLmx writes nothing for a group with a method address (ordinary too) - helper probing. s0618/01a page: OPERATOR-S0618-20261228.md (231), after finder's notes. Base on 230 when out (~noon).
+
+## 28 December, 09:36
+toLmx "empty" = writer's refusal by words (reference outside the written structure), not silent; helper probes a Box holding both. Operator part (231+): grouping is in the Reader (operations.lm2 sign table; reader.lm2:89 template; writer.lm2 prints by the table too) - a registered PATH must take a row and the grouper must match a path item. Start after helper's 01a words.

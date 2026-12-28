@@ -1,1 +1,2 @@
 operators_registry_generic	../programs/operators_registry_generic.lm2	Probe\run	84	s0618/01b: a registry with a method of an automatic TYPE, called by name
+generic_field_printed	../programs/generic_field_printed.lm2	GenericFieldPrinted\run	0	the address of a method of an automatic TYPE in a field is printed as its path from a Structure that holds both

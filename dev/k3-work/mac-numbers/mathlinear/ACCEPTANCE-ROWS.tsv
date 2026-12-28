@@ -1,0 +1,5 @@
+math_linear	math_linear.lm2	Probe\run	0	packages: math; norm, cond, slogdet
+math_linear_letter	math_linear_letter.lm2	-	77	packages: math; the same by a letter
+math_linear_vector	math_linear_vector.lm2	Probe\run	abort	packages: math; what is no matrix is the failure interpreter
+math_linear_empty_cond	math_linear_empty_cond.lm2	Probe\run	abort	packages: math; the condition number of an empty matrix is undefined
+math_linear_oblong	math_linear_oblong.lm2	Probe\run	abort	packages: math; slogdet takes a square matrix

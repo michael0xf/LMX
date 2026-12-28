@@ -23,3 +23,5 @@ Base: release 227 (`7098bae00`). The open-input check of the test needs `inputty
 **Not done:** `docs/core_catalog/types/array_descriptors/` still describes the draft with a port.
 
 Proved on macOS, 27 December: generations 2 = 3; 133 of 133 rows (the five rows here, the four of `inputtype`, the four rows of `start:`, 120 rows with Arrays). The full table was not run.
+
+**Over release 228** (`6a9eb0ed1`): `condplace/`, `condinterp/`, `inputtype/` are in it; apply `arrayq/`, `strides/`, `autoarray/`, `mathlinear/` in this order. Proved over 228 on macOS, 28 December: generations 2 = 3; 214 of 214 rows (20 of the four folders). The full table was not run.

@@ -1,0 +1,238 @@
+include: "<stddef.h>"
+
+# The package `math`: `math.linear` (LMX_semantics :803; docs/spec/TENSOR_EXPRESSIONS.md 7): norm (Frobenius), slogdet and cond (order 2) of one real matrix of `double`, by C99
+# alone (opus, 27 December). A matrix is an Array of two axes. What is no matrix, an element that is no finite number where a method factorizes, and an empty matrix for cond
+# are the implicit failure `interpreter` (their throws lists are empty: THROWS-LISTS-OF-OPERATIONS-20261226.md). The groups `over` and `over_slogdet` take the ADDRESS of the
+# matrix: the working methods, NOT the public record. The public one, `math.linear\norm(A)`, takes `A :[][]double` and waits for an Array input that keeps the shape of its actual.
+linear:
+    # THE PUBLIC RECORD, as the books write it: `math.linear\norm(A)`, `math.linear\cond(A)`. The matrix arrives with its whole TYPE (the automatic TYPE input, :642; fable_pc,
+    # 27 December), so its extents are known; the elements are copied into the input (:1598). `slogdet` gives a Structure, and a group writes one result, so its public record
+    # waits for a verb with a result of its own (mac-numbers asked opus)
+    T :lmx
+    A :T
+    return: double
+    norm:
+        return: linear_at\values\norm(@A)
+    cond:
+        return: linear_at\values\cond(@A)
+
+# the working methods over the ADDRESS of a matrix: inner, not the public record (`slogdet` is reached here only, for now)
+linear_at:
+    include: "<math.h>"
+    include: "<float.h>"
+    # what `slogdet` gives (TENSOR_EXPRESSIONS 7.42): det = sign * exp(logAbsDet), and for a singular matrix sign 0 and logAbsDet minus infinity
+    SlogdetParts:
+        sign :double 0.0
+        logAbsDet :double 0.0
+    matrix:
+        import: @layout
+        A :@
+        @size_t: rows columns
+        return: @double
+        # the elements of A, in the order of its storage, and its two extents; the failure where A is no matrix of `double`
+        elements:
+            size_t: rank := 0U
+            if: A = 0 || Arrays\query_source_axis_to_int\held(A, 0U, @rank, rows) != 0 || rank != 2U || Arrays\query_source_axis_to_int\held(A, 1U, @rank, columns) != 0
+                Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear takes a matrix, an Array of two axes whose extents are known\n", 1)
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            type :@KernelLmx Records\value\type_of((cast: (@byte) A))
+            element :@KernelLmx (cast: (@KernelLmx) (((cast: (@KernelTypeFields) type\storage))\target)@)
+            if: element != Literal\arena_spelled\system(arena "double")
+                Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear computes with a matrix of double\n", 1)
+                return: 0
+            return: (cast: (@double) (((cast: (@KernelLmx) A))\storage))
+    ---
+    values:
+        A :@
+        return: double
+        # Frobenius, by the scaled sum of squares (no overflow and no underflow of a square); an infinity gives infinity, a NaN gives NaN; an empty matrix gives 0
+        norm:
+            size_t: rows := 0U, columns := 0U, i := 0U
+            values :@double linear_at\matrix\elements(A, @rows, @columns)
+            double: scale := 0.0, sum := 1.0
+            int: infinite := 0, unordered := 0
+            while: values != 0 && i < rows * columns
+                x :double c.fabs(values[i])
+                if: x != x
+                    unordered := 1
+                else:
+                    if: x > c.DBL_MAX
+                        infinite := 1
+                    else:
+                        if: x != 0.0
+                            if: scale < x
+                                ratio :double scale / x
+                                sum := 1.0 + sum * ratio * ratio
+                                scale := x
+                            else:
+                                part :double x / scale
+                                sum := sum + part * part
+                i += 1U
+            if: unordered != 0
+                return: 0.0 * c.HUGE_VAL
+            if: infinite != 0
+                return: c.HUGE_VAL
+            return: scale * c.sqrt(sum)
+        # order 2: the largest singular value by the least, both by one-sided Jacobi rotations (Hestenes) of the columns, of the transposed matrix where it has more columns than
+        # rows; a zero least value gives infinity
+        cond:
+            size_t: rows := 0U, columns := 0U, i := 0U, j := 0U
+            values :@double linear_at\matrix\elements(A, @rows, @columns)
+            if: values = 0
+                return: 0.0
+            size_t: count := columns, height := rows
+            if: rows < columns
+                count := rows
+                height := columns
+            if: count = 0U
+                Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear: the condition number of an empty matrix is undefined\n", 1)
+                return: 0.0
+            largest :double 0.0
+            while: i < rows * columns
+                x :double c.fabs(values[i])
+                if: !(x <= c.DBL_MAX)
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear: the condition number takes finite numbers\n", 1)
+                    return: 0.0
+                if: x > largest
+                    largest := x
+                i += 1U
+            if: largest = 0.0
+                return: c.HUGE_VAL
+            work :@double (cast: (@double) Memory\count_size\allocate(count * height, sizeof(double)))
+            if: work = 0
+                Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear: no memory\n", 1)
+                return: 0.0
+            # column j of the work matrix, height values from j * height, the numbers divided by the largest: cond does not depend on the scale
+            while: j < count
+                i := 0U
+                while: i < height
+                    if: rows < columns
+                        work[j * height + i] := values[j * columns + i] / largest
+                    else:
+                        work[j * height + i] := values[i * columns + j] / largest
+                    i += 1U
+                j += 1U
+            int: rotated := 1, sweep := 0
+            while: rotated != 0 && sweep < 60
+                rotated := 0
+                size_t: p := 0U
+                while: p + 1U < count
+                    size_t: q := p + 1U
+                    while: q < count
+                        double: alpha := 0.0, beta := 0.0, gamma := 0.0
+                        r :size_t 0U
+                        while: r < height
+                            alpha := alpha + work[p * height + r] * work[p * height + r]
+                            beta := beta + work[q * height + r] * work[q * height + r]
+                            gamma := gamma + work[p * height + r] * work[q * height + r]
+                            r += 1U
+                        if: c.fabs(gamma) > c.DBL_EPSILON * c.sqrt(alpha * beta)
+                            zeta :double (beta - alpha) / (2.0 * gamma)
+                            sign :double 1.0
+                            if: zeta < 0.0
+                                sign := -1.0
+                            t :double sign / (c.fabs(zeta) + c.sqrt(1.0 + zeta * zeta))
+                            cosine :double 1.0 / c.sqrt(1.0 + t * t)
+                            sine :double cosine * t
+                            r := 0U
+                            while: r < height
+                                double: left := work[p * height + r], right := work[q * height + r]
+                                work[p * height + r] := cosine * left - sine * right
+                                work[q * height + r] := sine * left + cosine * right
+                                r += 1U
+                            rotated := 1
+                        q += 1U
+                    p += 1U
+                sweep += 1
+            double: high := 0.0, low := c.HUGE_VAL
+            j := 0U
+            while: j < count
+                square :double 0.0
+                i := 0U
+                while: i < height
+                    square := square + work[j * height + i] * work[j * height + i]
+                    i += 1U
+                length_of :double c.sqrt(square)
+                if: length_of > high
+                    high := length_of
+                if: length_of < low
+                    low := length_of
+                j += 1U
+            Memory\address\free(work)
+            if: low = 0.0
+                return: c.HUGE_VAL
+            return: high / low
+    ---
+    parts:
+        import: @layout
+        A :@
+        return: @SlogdetParts
+        # LU with the largest pivot of each column; the logarithms are added, the product of the diagonal is never made (7.42)
+        slogdet:
+            size_t: rows := 0U, columns := 0U, i := 0U, j := 0U, k := 0U
+            values :@double linear_at\matrix\elements(A, @rows, @columns)
+            double: sign := 1.0, total := 0.0
+            if: values != 0 && rows != columns
+                Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear: slogdet takes a square matrix\n", 1)
+                return: 0
+            while: values != 0 && i < rows * columns
+                if: !(c.fabs(values[i]) <= c.DBL_MAX)
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear: slogdet takes finite numbers\n", 1)
+                    return: 0
+                i += 1U
+            work :@double 0
+            if: values != 0 && rows != 0U
+                work := (cast: (@double) Memory\count_size\allocate(rows * rows, sizeof(double)))
+                if: work = 0
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear: no memory\n", 1)
+                    return: 0
+                Memory\destination_source_count\copy(work, values, rows * rows * sizeof(double))
+            while: work != 0 && k < rows && sign != 0.0
+                size_t: pivot := k
+                i := k + 1U
+                while: i < rows
+                    if: c.fabs(work[i * rows + k]) > c.fabs(work[pivot * rows + k])
+                        pivot := i
+                    i += 1U
+                if: work[pivot * rows + k] = 0.0
+                    sign := 0.0
+                    total := 0.0 - c.HUGE_VAL
+                else:
+                    if: pivot != k
+                        j := 0U
+                        while: j < rows
+                            held :double work[k * rows + j]
+                            work[k * rows + j] := work[pivot * rows + j]
+                            work[pivot * rows + j] := held
+                            j += 1U
+                        sign := 0.0 - sign
+                    diagonal :double work[k * rows + k]
+                    if: diagonal < 0.0
+                        sign := 0.0 - sign
+                    total := total + c.log(c.fabs(diagonal))
+                    i := k + 1U
+                    while: i < rows
+                        factor :double work[i * rows + k] / diagonal
+                        j := k + 1U
+                        while: j < rows
+                            work[i * rows + j] := work[i * rows + j] - factor * work[k * rows + j]
+                            j += 1U
+                        i += 1U
+                k += 1U
+            if: work != 0
+                Memory\address\free(work)
+            # a new Structure of the two, made as it runs, its cells named as the model's, so that a method the interpreter runs finds them by name
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            made :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: made = 0
+                Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear: no memory\n", 1)
+                return: 0
+            cells :@@ (cast: (@@) made\storage)
+            number :@KernelLmx Literal\arena_spelled\system(arena "double")
+            cells[0] := Records\arena_description_source\write(arena number @sign)
+            cells[1] := Records\arena_description_source\write(arena number @total)
+            if: cells[0] = 0 || cells[1] = 0 || Names\arena_slot_bytes_count\bind(arena @cells[0] "sign" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @cells[1] "logAbsDet" 9U) != 0
+                Thread\raise_to_int\failed("lmx: the failure interpreter: math.linear: no memory\n", 1)
+                return: 0
+            return: (cast: (@SlogdetParts) made)

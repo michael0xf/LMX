@@ -1,0 +1,6 @@
+array_automatic	array_automatic.lm2	Probe\run	0	T :lmx, A :T: elements by both coordinates, type, a copy, the shape by the queries
+array_automatic_letter	array_automatic_letter.lm2	-	77	the same by a letter
+array_formal_taken	array_formal_taken.lm2	Probe\run	65	[][3] takes [2][3] and a flat six; [][] takes [2][3] with its count and elements
+array_formal_swapped	array_formal_swapped.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	[][3] given [3][2] is refused at translation
+array_formal_seven	array_formal_seven.lm2	Probe\run	abort	[][3] given seven elements: the failure interpreter at the call
+array_formal_open_index	array_formal_open_index.lm2	Probe\run	refused:15 An index of this Array needs an extent	m[1][2] of an [][] input is the diagnostic

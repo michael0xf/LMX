@@ -17,3 +17,5 @@ Base: release 227 (`7098bae00`); it needs `arrayq/` for its helper.
 **Not done:** `m[i, j]` (the axis list form) through a pointer was not tried.
 
 Proved on macOS, 27 December: generations 2 = 3; 164 of 164 rows (13 of the three folders, 4 of `start:`, 67 with two indices or more, 80 with Arrays). The full table was not run.
+
+**Over release 228** (`6a9eb0ed1`): `condplace/`, `condinterp/`, `inputtype/` are in it; apply `arrayq/`, `strides/`, `autoarray/`, `mathlinear/` in this order. Proved over 228 on macOS, 28 December: generations 2 = 3; 214 of 214 rows (20 of the four folders). The full table was not run.

@@ -1,0 +1,2 @@
+# math: C99 libm (read by packages.sh)
+default.libraries=m

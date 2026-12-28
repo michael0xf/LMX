@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        a :[2][3]double [[1.0 2.0 3.0] [4.0 5.0 6.0]]
+        p :@math.linear_at\SlogdetParts math.linear_at\parts\slogdet(@a)
+        return: (cast: (int) p\sign)

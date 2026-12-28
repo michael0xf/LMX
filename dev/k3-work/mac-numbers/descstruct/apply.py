@@ -169,6 +169,7 @@ edit("interpreter.lm2", [
                     if: Records\\value\\type_of(pointed_type) != Types\\arena_to_ref_lmx\\meta(arena)
 ''', 1),
     ('''                    if: state\\answer\\type != Interpreter\\state_word_to_ref_lmx\\typed(state Names\\arena_bytes_count\\intern(arena "lmx" 3U)) || state\\answer\\magnitude = 0ULL
+                        return: Interpreter\\state_rule_to_int\\refuse(state "sys.descriptor of a value is not interpreted yet")
 ''', '''                    # a pointer to a Structure: the Structure it holds the address of
                     if: state\\answer\\type != 0 && state\\answer\\magnitude != 0ULL && Interpreter\\state_type_to_int\\pointered(state state\\answer\\type) != 0
                         through_fields :@KernelTypeFields (cast: (@KernelTypeFields) state\\answer\\type\\storage)
@@ -179,6 +180,7 @@ edit("interpreter.lm2", [
                             state\\answer\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) of_pointed))
                             return: Interpreter\\flows\\next
                     if: state\\answer\\type != Interpreter\\state_word_to_ref_lmx\\typed(state Names\\arena_bytes_count\\intern(arena "lmx" 3U)) || state\\answer\\magnitude = 0ULL
+                        return: Interpreter\\state_rule_to_int\\refuse(state "sys.descriptor of a value is not interpreted yet")
 ''', 1),
 ])
 if (here / "ACCEPTANCE-ROWS.tsv").exists():

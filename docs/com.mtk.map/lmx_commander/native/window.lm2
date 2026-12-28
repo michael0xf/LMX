@@ -989,6 +989,8 @@ NcWindow:
                 return: 0
             if: c.strcmp(pending "EDIT_AUDIO") = 0
                 return: 0
+            if: c.strcmp(pending "TRACK_GPS") = 0
+                return: 0
             if: c.strcmp(pending "RENAME_GROUP") = 0
                 return: 0
             if: c.strcmp(pending "MARKS") = 0
@@ -2539,7 +2541,7 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action >= 9 && action <= 12
+            if: action >= 9 && action <= 13
                 return: NcPair.start\open(p (action - 1))
             if: action = 8
                 listing\close(p)
@@ -4024,6 +4026,8 @@ NcWindow:
                         return: NcPair.event\press(k)
                     if: NcPair\State\kind = 9 && NcRenameUi.session\guard()
                         return: 1
+                    if: NcPair\State\kind = 12 && NcGpsUi.session\guard()
+                        return: 1
                     if: NcPair\State\kind = 11 && NcAudioUi.session\guard()
                         return: 1
                     if: NcPair\State\kind = 10 && NcPdfUi.session\guard()
@@ -4382,6 +4386,8 @@ NcWindow:
                 pause :int 60
                 if: NcPair\State\kind = 9 && NcRenameUi\State\mode = 7
                     pause := 0
+                if: NcPair\State\kind = 12 && NcGpsUi.session\busy()
+                    pause := 0
                 if: NcPair\State\kind = 11 && NcAudioUi.session\busy()
                     pause := 2
                 if: NcPair\State\kind = 10 && NcPdfUi.session\busy()
@@ -4427,6 +4433,8 @@ NcWindow:
                         dirty := 1
                     State\polling := 0
                 if: NcPair\State\kind = 9 && NcRenameUi.session\tick()
+                    dirty := 1
+                if: NcPair\State\kind = 12 && NcGpsUi.session\tick()
                     dirty := 1
                 if: NcPair\State\kind = 11 && NcAudioUi.session\tick()
                     dirty := 1

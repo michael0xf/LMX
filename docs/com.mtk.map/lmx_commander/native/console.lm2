@@ -242,7 +242,7 @@ NcConsole:
                 if: (b & 16) && Screen\tool >= 10 && Screen\table
                     return: 1821 + (b & 1)
                 return: 1203 + (b & 1)
-            if: (b & 35) = 32 && Screen\tool = 11 && Screen\table
+            if: (b & 35) = 32 && Screen\tool >= 11 && Screen\table
                 return: 1823
             if: (b & 16) != 0 && Screen\table
                 return: 1817

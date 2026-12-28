@@ -46,6 +46,10 @@
 
 Динамическую загрузку драйвера видно в коде [miniaudio](../../../../../third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h). В таблице прямых импортов она может отсутствовать. Аналогично отдельно проверяются модули, открываемые библиотеками на ходу.
 
+## Обработка треков
+
+[GPS-треки](../../../lmx_commander/native/README.md#gps-треки) читают GPX через ту же Expat, что и Таблицы. Расстояние на эллипсоиде WGS 84 вычисляется функцией [geod_inverse](../../../../../third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.h) из исходников проекта. Для этой части не требуется сетевой доступ.
+
 ## Что уже включено
 
 * [Загрузчик](../../../../../lmx-dev/libraries/install/README.md) использует встроенные libcurl, Mbed TLS, zlib, libsodium и miniz. Программы curl, openssl, unzip и Python для установки из комплекта не требуются.

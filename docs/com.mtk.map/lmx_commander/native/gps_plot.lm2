@@ -1,0 +1,566 @@
+include: "<gps/port_gps_plot.h>"
+include: "<math.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Projection is independent of table order. One dense pair of doubles
+# per physical row, a viewport raster and only the candidates at a click.
+# No geometry in this view is used for measurement or export.
+NcGpsPlot:
+    import: @NcGpsPlan
+    State:
+        mode :int 0
+        time :int 0
+        xyz :@double 0
+        rows :int 0
+        revision :int -1
+        version :int -1
+        first :int -1
+        last :int -1
+        x :int 0
+        y :int 0
+        w :int 0
+        h :int 0
+        pixels :@uint 0
+        capacity :int 0
+        width :int 0
+        height :int 0
+        minX :double 0.0
+        minY :double 0.0
+        maxX :double 0.0
+        maxY :double 0.0
+        origin :double 0.0
+        cx :double 0.0
+        cy :double 0.0
+        sx :double 1.0
+        sy :double 1.0
+        zoom :double 1.0
+        from :int -1
+        to :int -1
+        hidden :int -1
+        anchor :int -1
+        candidates :@int 0
+        room :int 0
+        count :int 0
+        picked :int 0
+        mx :double 0.0
+        my :double 0.0
+        best :double 0.0
+        bestEnd :int -1
+        radius :double 0.0
+    ---
+    session:
+        return: int
+        forget:
+            State\from := -1
+            State\to := -1
+            State\hidden := -1
+            State\anchor := -1
+            State\count := 0
+            State\picked := 0
+            return: 1
+        close:
+            c.nc_qr_layer(0 0 0 0 0)
+            c.free(State\pixels)
+            c.free(State\xyz)
+            c.free(State\candidates)
+            State\pixels := 0
+            State\xyz := 0
+            State\candidates := 0
+            State\capacity := 0
+            State\room := 0
+            State\rows := 0
+            State\first := -1
+            State\last := -1
+            State\w := 0
+            State\h := 0
+            State\revision := -1
+            State\mode := 0
+            State\time := 0
+            State\zoom := 1.0
+            return: session\forget()
+        update:
+            State\revision := -1
+            State\zoom := 1.0
+            return: session\forget()
+        cycle:
+            return: kind\set(((State\mode + 1) % 3))
+        axis:
+            if: State\mode = 0
+                return: 0
+            State\time := 1 - State\time
+            return: session\update()
+        fit:
+            State\zoom := 1.0
+            return: session\update()
+        selected:
+            if: NcGpsPlan\State\marked < 1 || session\prepare() = 0
+                return: 0
+            return: bounds\fit(1)
+        next:
+            if: State\count < 2
+                return: 0
+            State\picked := (State\picked + 1) % State\count
+            return: choose\focus(0)
+        # Unwrap connected longitudes before fitting, even when a filter
+        # hides part of the segment. Map metres are for display only.
+        prepare:
+            d :@NcSheet.Book data\book()
+            if: d = 0 || d\rows < 1 || d\rows > 67108864
+                return: 0
+            n :int d\rows
+            # Filtering, revealing and sorting affect only visibility.
+            # Keep the fitted box, zoom and pan across those operations.
+            if: State\revision >= 0 && State\version = NcGpsPlan\State\version && State\rows = n
+                State\revision := NcGpsPlan\State\revision
+                return: State\first >= 0
+            xy :@double (cast: (@double) c.realloc(State\xyz (cast: (size_t) n) * 2U * sizeof(double)))
+            if: xy = 0
+                return: 0
+            State\xyz := xy
+            State\first := -1
+            State\last := -1
+            State\rows := n
+            State\version := NcGpsPlan\State\version
+            State\revision := NcGpsPlan\State\revision
+            i :int 0
+            while: i < n
+                xy[2 * i] := c.NAN
+                xy[2 * i + 1] := c.NAN
+                if: row\active(i) && row\valid(i)
+                    u :double 0.0
+                    v :double 0.0
+                    if: State\mode = 0
+                        u := real\lon(i)
+                        v := real\lat(i)
+                        prev :int row\previous(i)
+                        if: prev < 0
+                            prev := State\first
+                        if: prev >= 0
+                            ref :double xy[2 * prev]
+                            u -= 360.0 * c.round(((u - ref) / 360.0))
+                    else:
+                        u := real\path(i)
+                        if: State\time
+                            u := real\time(i)
+                        v := real\height(i)
+                        if: State\mode = 2
+                            v := real\speed(i)
+                    if: c.isfinite(u)
+                        xy[2 * i] := u
+                        if: c.isfinite(v)
+                            xy[2 * i + 1] := v
+                            if: State\first < 0
+                                State\first := i
+                            State\last := i
+                i += 1
+            if: State\first < 0
+                return: 0
+            if: State\mode = 0
+                lo :double xy[2 * State\first + 1]
+                hi :double lo
+                i := State\first
+                while: i <= State\last
+                    lat :double xy[2 * i + 1]
+                    if: lat < lo
+                        lo := lat
+                    if: lat > hi
+                        hi := lat
+                    i += 1
+                refLat :double (lo + hi) / 2.0
+                east :double 111319.49079327358 * c.cos(refLat * 0.017453292519943295)
+                refLon :double xy[2 * State\first]
+                i := State\first
+                while: i <= State\last
+                    xy[2 * i] := (xy[2 * i] - refLon) * east
+                    xy[2 * i + 1] := (xy[2 * i + 1] - refLat) * 111132.0
+                    i += 1
+            return: bounds\fit(0)
+    bounds:
+        only :int
+        return: int
+        fit:
+            xy :@double State\xyz
+            used :int 0
+            i :int State\first
+            if: i < 0
+                return: 0
+            while: i <= State\last
+                u :double xy[2 * i]
+                v :double xy[2 * i + 1]
+                if: c.isfinite(v) && (only = 0 || row\marked(i))
+                    if: used = 0 || u < State\minX
+                        State\minX := u
+                    if: used = 0 || u > State\maxX
+                        State\maxX := u
+                    if: State\mode = 2
+                        prev :int row\previous(i)
+                        if: prev >= 0 && (only = 0 || row\marked(prev))
+                            if: xy[2 * prev] < State\minX
+                                State\minX := xy[2 * prev]
+                    if: used = 0 || v < State\minY
+                        State\minY := v
+                    if: used = 0 || v > State\maxY
+                        State\maxY := v
+                    used += 1
+                i += 1
+            if: used = 0
+                return: 0
+            if: only = 0
+                State\origin := 0.0
+                if: State\time && State\mode != 0
+                    State\origin := State\minX
+            State\cx := (State\minX + State\maxX) / 2.0
+            State\cy := (State\minY + State\maxY) / 2.0
+            State\zoom := 1.0
+            return: 1
+    kind:
+        mode :int
+        return: int
+        set:
+            if: mode < 0 || mode > 2
+                return: 0
+            State\mode := mode
+            return: session\update()
+    scale:
+        step :int
+        return: int
+        zoom:
+            if: State\first < 0
+                return: 0
+            factor :double 1.5
+            if: step < 0
+                factor := 1.0 / factor
+            if: State\zoom * factor < 0.1 || State\zoom * factor > 1000000.0
+                return: 0
+            # Keep the current marker stationary when zooming around it.
+            i :int action\current()
+            if: point\exists(i)
+                x :double State\xyz[2 * i]
+                y :double State\xyz[2 * i + 1]
+                if: c.fabs((x - State\cx) * State\sx) <= State\width / 2.0 && c.fabs((y - State\cy) * State\sy) <= State\height / 2.0
+                    State\cx := x + (State\cx - x) / factor
+                    State\cy := y + (State\cy - y) / factor
+            State\zoom *= factor
+            return: 1
+    motion:
+        dx :int
+        dy :int
+        return: int
+        pan:
+            if: State\first < 0 || State\sx <= 0.0 || State\sy <= 0.0
+                return: 0
+            State\cx += dx * State\width / (4.0 * State\sx)
+            State\cy -= dy * State\height / (4.0 * State\sy)
+            return: 1
+    point:
+        i :int
+        return: int
+        exists:
+            return: i >= 0 && i < State\rows && c.isfinite(State\xyz[2 * i + 1])
+        # A real route edge survives sorting. Graphs additionally require
+        # two known heights or speeds and a positive time interval.
+        before:
+            prev :int row\previous(i)
+            if: point\exists(prev) = 0
+                return: i
+            if: State\mode != 0 && State\time && State\xyz[2 * i] <= State\xyz[2 * prev]
+                return: i
+            return: prev
+        outgoing:
+            j :int i + 1
+            while: j <= State\last && row\active(j) = 0
+                j += 1
+            return: j <= State\last && point\exists(j) && row\visible(j) && point\before(j) = i
+    pixel:
+        i :int
+        return: double
+        x:
+            return: (State\xyz[2 * i] - State\cx) * State\sx + (State\width - 1) / 2.0
+        y:
+            return: (State\cy - State\xyz[2 * i + 1]) * State\sy + (State\height - 1) / 2.0
+    # A candidate stores the data endpoint and the closest vertex. In a
+    # speed profile the value at i always refers to the edge ending at i.
+    candidate:
+        i :int
+        nearest :int
+        return: int
+        add:
+            if: State\count >= State\room
+                room :int 16 + State\room * 2
+                buf :@int (cast: (@int) c.realloc(State\candidates (cast: (size_t) room) * 2U * sizeof(int)))
+                if: buf = 0
+                    return: 0
+                State\room := room
+                State\candidates := buf
+            State\candidates[State\count * 2] := i
+            State\candidates[State\count * 2 + 1] := nearest
+            State\count += 1
+            return: 1
+    choose:
+        drag :int
+        return: int
+        focus:
+            index :int State\picked * 2
+            i :int State\candidates[index]
+            id :int State\candidates[index + 1]
+            prev :int point\before(i)
+            if: State\mode = 2
+                prev := row\previous(i)
+            if: prev < 0
+                prev := i
+            State\from := prev
+            State\to := i
+            State\hidden := -1
+            if: drag = 0 || State\anchor < 0
+                State\anchor := id
+            if: drag
+                section\select(State\anchor id)
+            if: locate\focus(id 0) < 0
+                State\hidden := id
+                return: -1
+            return: 1
+    mouse:
+        x :int
+        y :int
+        drag :int
+        return: int
+        hit:
+            x -= State\x
+            y -= State\y
+            if: x < 0 || x >= State\w || y < 0 || y >= State\h || State\first < 0
+                return: 0
+            if: State\revision != NcGpsPlan\State\revision
+                return: 0
+            State\mx := (x + 0.5) * c.nc_qr_cw() - 0.5
+            State\my := (y + 0.5) * c.nc_qr_ch() - 0.5
+            State\count := 0
+            State\best := c.HUGE_VAL
+            State\bestEnd := -1
+            strokes\pass(1)
+            if: c.isfinite(State\best) = 0
+                return: 0
+            # Include other segments passing through the same cell, then
+            # cycle them in physical order starting with the nearest.
+            State\radius := c.hypot(c.nc_qr_cw() c.nc_qr_ch()) * 0.5
+            if: State\radius < State\best
+                State\radius := State\best
+            State\picked := 0
+            if: strokes\pass(2) = 0 || State\count = 0
+                return: 0
+            return: choose\focus(drag)
+    strokes:
+        passNo :int
+        return: int
+        pass:
+            i :int State\first
+            arrowStart :int -1
+            while: i <= State\last
+                if: point\exists(i)
+                    j :int point\before(i)
+                    x :double pixel\x(j)
+                    y :double pixel\y(j)
+                    u :double pixel\x(i)
+                    v :double pixel\y(i)
+                    # The first speed in each uninterrupted series
+                    # belongs to the whole measured interval. A segment
+                    # of two points therefore has a clickable profile.
+                    if: State\mode = 2 && j = i
+                        prev :int row\previous(i)
+                        if: prev >= 0 && row\visible(prev)
+                            x := pixel\x(prev)
+                    visible :int row\visible(i)
+                    if: visible = 0 || row\visible(j) = 0
+                        # Show a hidden point as a dim pickable dot. No
+                        # edge may bridge the omitted part of the track.
+                        j := i
+                        x := u
+                        y := v
+                    if: passNo = 0
+                        ink :uint c.NC_GP_LINE
+                        if: visible = 0
+                            ink := c.NC_GP_GHOST
+                        if: row\marked(i) && row\marked(j)
+                            ink := c.NC_GP_MARK
+                        if: j != i || x != u
+                            arrow :int State\mode = 0 && c.hypot((u - x) (v - y)) > c.nc_qr_cw() * 4
+                            c.nc_gp_line(State\pixels State\width State\height x y u v ink arrow)
+                            if: State\mode = 0
+                                if: arrowStart < 0 || arrow
+                                    arrowStart := i
+                                ax :double pixel\x(arrowStart)
+                                ay :double pixel\y(arrowStart)
+                                if: c.hypot((u - ax) (v - ay)) > c.nc_qr_cw() * 9
+                                    c.nc_gp_arrow(State\pixels State\width State\height ax ay u v)
+                                    arrowStart := i
+                        else:
+                            arrowStart := i
+                        if: row\marked(i)
+                            ink := c.NC_GP_MARK
+                        c.nc_gp_dot(State\pixels State\width State\height u v ink)
+                    else:
+                        # An isolated vertex is pickable. The first vertex
+                        # of a line is already included in its first edge.
+                        if: j = i && visible && State\mode != 2 && point\outgoing(i)
+                            i += 1
+                            continue
+                        dx :double u - x
+                        dy :double v - y
+                        den :double dx * dx + dy * dy
+                        t :double 1.0
+                        if: den > 0.0
+                            t := ((State\mx - x) * dx + (State\my - y) * dy) / den
+                            if: t < 0.0
+                                t := 0.0
+                            if: t > 1.0
+                                t := 1.0
+                        d :double c.hypot((x + t * dx - State\mx) (y + t * dy - State\my))
+                        if: passNo = 1
+                            if: d < State\best || (d = State\best && j != i)
+                                State\best := d
+                                State\bestEnd := i
+                        else:
+                            if: d <= State\radius
+                                id :int i
+                                last :int i
+                                if: t < 0.5
+                                    id := j
+                                if: State\mode = 2
+                                    last := id
+                                if: State\count = 0 || State\candidates[(State\count - 1) * 2] != last
+                                    if: candidate\add(last id) = 0
+                                        return: 0
+                                if: i = State\bestEnd
+                                    State\picked := State\count - 1
+                i += 1
+            return: 1
+    frame:
+        w :int
+        h :int
+        return: int
+        start:
+            pw :int w * c.nc_qr_cw()
+            ph :int h * c.nc_qr_ch()
+            if: pw < 2 || ph < 2 || pw > 16777216 / ph
+                return: 0
+            if: State\capacity < pw * ph
+                buffer :@uint (cast: (@uint) c.realloc(State\pixels (cast: (size_t) (pw * ph)) * sizeof(uint)))
+                if: buffer = 0
+                    return: 0
+                State\capacity := pw * ph
+                State\pixels := buffer
+            State\width := pw
+            State\height := ph
+            State\w := w
+            State\h := h
+            dx :double State\maxX - State\minX
+            dy :double State\maxY - State\minY
+            if: dx < 0.001
+                dx := 1.0
+            if: dy < 0.001
+                dy := 1.0
+            State\sx := (pw - 1) * 0.90 * State\zoom / dx
+            State\sy := (ph - 1) * 0.84 * State\zoom / dy
+            if: State\mode = 0
+                if: State\sx > State\sy
+                    State\sx := State\sy
+                else:
+                    State\sy := State\sx
+            c.nc_gp_clear(State\pixels pw ph)
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            c.nc_qr_layer(0 0 0 0 0)
+            State\w := 0
+            State\h := 0
+            x :int p\x
+            y :int p\y
+            w :int p\w
+            h :int p\h
+            k :int 0
+            while: k < h
+                NcConsole.line\put(y + k x w 0 "")
+                k += 1
+            if: w < 6 || h < 6
+                return: 1
+            text :[1024]char
+            title :@char "Маршрут"
+            axis :@char "Путь"
+            units :@char "м"
+            suffix :@char "м"
+            if: State\mode = 1
+                title := "Высота"
+            if: State\mode = 2
+                title := "Скорость"
+                units := "км/ч"
+            if: State\time
+                axis := "Время от начала"
+                suffix := "с"
+            if: State\mode = 0
+                c.snprintf(@text[0] 1024U "%s · ● Старт → ■ Финиш" title)
+            else:
+                c.snprintf(@text[0] 1024U "%s · %s · %s" title units axis)
+            NcConsole.line\put(y x w selected @text[0])
+            if: session\prepare() = 0
+                NcConsole.line\put(y + 1 x w 6 "Нет данных для этого графика")
+                return: 1
+            if: frame\start(w (h - 4)) = 0
+                NcConsole.line\put(y + 1 x w 4 "Слишком большой кадр")
+                return: 1
+            State\x := x
+            State\y := y + 2
+            strokes\pass(0)
+            pw :int State\width
+            ph :int State\height
+            if: State\mode = 0
+                if: row\visible(State\first)
+                    c.nc_gp_dot(State\pixels pw ph pixel\x(State\first) pixel\y(State\first) c.NC_GP_FIRST)
+                if: row\visible(State\last)
+                    c.nc_gp_dot(State\pixels pw ph pixel\x(State\last) pixel\y(State\last) c.NC_GP_LAST)
+            i :int action\current()
+            if: point\exists(i)
+                c.nc_gp_dot(State\pixels pw ph pixel\x(i) pixel\y(i) c.NC_GP_CURSOR)
+            c.nc_gp_present(State\pixels x (y + 2) w (h - 4))
+            span :double (pw - 1) / State\sx
+            if: State\mode = 0
+                c.snprintf(@text[0] 1024U "Ширина ≈ %.2f м · север ↑ · ×%.2f" span State\zoom)
+            else:
+                half :double (ph - 1) / (2.0 * State\sy)
+                c.snprintf(@text[0] 1024U "%.1f…%.1f %s · %.1f…%.1f %s" (State\cx - State\origin - span / 2.0) (State\cx - State\origin + span / 2.0) suffix (State\cy - half) (State\cy + half) units)
+            NcConsole.line\put(y + 1 x w 6 @text[0])
+            if: State\count > 0 && State\from >= 0 && State\to >= 0
+                c.snprintf(@text[0] 1024U "%d/%d · сегмент %d · №%d → №%d" (State\picked + 1) State\count row\segment(State\to) (State\from + 1) (State\to + 1))
+                NcConsole.line\put(y + h - 2 x w 6 @text[0])
+                a :@char cell\read(State\from 0)
+                b :@char cell\read(State\to 0)
+                # Two UTC timestamps exceed a normal half-window by two
+                # columns. Elide a repeated date before losing seconds.
+                if: c.strlen(a) >= 19U && c.strlen(b) >= 19U && (a[10] = 'T' || a[10] = ' ') && (b[10] = 'T' || b[10] = ' ')
+                    limit :size_t (cast: (size_t) w)
+                    if: c.strlen(a) + c.strlen(b) + 3U > limit && c.strncmp(a b 10U) = 0
+                        b += 11
+                        if: c.strlen(a) + c.strlen(b) + 3U > limit
+                            a += 11
+                    else:
+                        if: c.strlen(a) + c.strlen(b) + 3U > limit && c.strncmp(a b 5U) = 0
+                            b += 5
+                            a += 5
+                c.snprintf(@text[0] 1024U "%s → %s" a b)
+                NcConsole.line\put(y + h - 1 x w 0 @text[0])
+            else:
+                if: i >= 0 && i < State\rows
+                    c.snprintf(@text[0] 1024U "№%d · сегмент %d · %s" (i + 1) row\segment(i) cell\read(i 0))
+                    NcConsole.line\put(y + h - 2 x w 6 @text[0])
+                    if: point\exists(i) = 0
+                        NcConsole.line\put(y + h - 1 x w 4 "Нет данных для этой точки")
+                    else:
+                        if: State\mode = 0
+                            c.snprintf(@text[0] 1024U "%.6f°  %.6f°" real\lat(i) real\lon(i))
+                        else:
+                            c.snprintf(@text[0] 1024U "%.2f %s · %.2f %s" (State\xyz[2 * i] - State\origin) suffix State\xyz[2 * i + 1] units)
+                        NcConsole.line\put(y + h - 1 x w 0 @text[0])
+            return: 1

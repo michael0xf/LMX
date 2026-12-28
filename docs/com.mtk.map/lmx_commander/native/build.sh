@@ -45,8 +45,8 @@ cp "$here"/table_*.lm2 "$dir/src/modules/"
 for name in qr link; do
     cp "$here/qr/$name.lm2" "$dir/src/modules/qr_$name.lm2"
 done
-cp "$here/panels/rename.lm2" "$here/panels/pages.lm2" "$here/panels/spectrum.lm2" "$dir/src/modules/"
-for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2 "$here"/pdf_*.lm2 "$here"/audio_*.lm2; do
+cp "$here/panels/rename.lm2" "$here/panels/pages.lm2" "$here/panels/spectrum.lm2" "$here/panels/track.lm2" "$dir/src/modules/"
+for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2 "$here"/pdf_*.lm2 "$here"/audio_*.lm2 "$here"/gps_*.lm2; do
     if [ -f "$source" ]; then cp "$source" "$dir/src/modules/"; fi
 done
 if [ "${NC_SDL:-0}" = 1 ]; then
@@ -203,6 +203,11 @@ for name in kiss_fft kiss_fftr; do
     "${CC:-tcc}" $vf -std=c99 -Dkiss_fft_scalar=double -c "$kfft/$name.c" -o "$dir/$name.o"
     objects="$objects $dir/$name.o"
 done
+# GPS uses the Expat linked with the sheet reader and WGS 84 geodesics.
+earth=$vendor/geodesic/src
+CFLAGS="$CFLAGS -I$here/panels -I$earth -I$vendor/expat/lib -DXML_STATIC"
+"${CC:-tcc}" $vf -std=c99 -c "$earth/geodesic.c" -o "$dir/geodesic.o"
+objects="$objects $dir/geodesic.o"
 qr=$vendor/qrcodegen/c
 scan=$vendor/quirc/lib
 CFLAGS="$CFLAGS -I$qr -I$scan"

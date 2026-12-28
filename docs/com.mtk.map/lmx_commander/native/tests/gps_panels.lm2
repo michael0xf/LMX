@@ -1,0 +1,135 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# Real terminal events, XML and CSV files. Never use the display order
+# to infer which points should be neighbours in the exported track.
+GpsPanels:
+    fixture:
+        name :@char
+        path :@char
+        text :@char
+        return: int
+        open:
+            if: Panels.folder\prepare(name) = 0 || Panels.file\put(path text) = 0 || Panels.file\put("Right/peer.txt" "neighbour") = 0
+                return: 0
+            if: Panels.test\open() = 0
+                return: 0
+            check.window\resize(190 38)
+            check.screen\step("" "peer.txt")
+            check.screen\step("\033[B\033y" "GPS-треки")
+            return: 1
+    file:
+        path :@char
+        expected :int
+        return: int
+        segments:
+            f :@c.FILE c.fopen(path "rb")
+            if: f = 0
+                return: 0
+            bytes :[8192]char
+            n :size_t c.fread(@bytes[0] 1U 8191U f)
+            bytes[n] := 0
+            if: c.fclose(f) != 0
+                return: 0
+            s :@char @bytes[0]
+            if: c.strstr(s "</gpx>") = 0
+                return: 0
+            count :int 0
+            while: 1
+                s := c.strstr(s "<trkseg>")
+                if: s = 0
+                    return: count = expected
+                s := s + 8
+                count += 1
+    cases:
+        return: int
+        equator:
+            src :@char "latitude,longitude,time,elevation\n0,0,12:00:00,10\n0,0.001,12:00:10,14\n0,0.002,12:00:20,11\n"
+            if: fixture\open("equator" "Left/route.csv" src) = 0
+                return: 1
+            check.screen\step("\033[F\033[A\033[A\033[A\033[A\033[A\033[A\033[A\033[A\r" "Столбцы")
+            check.screen\step("\r" "Часовой пояс")
+            check.screen\step("+00:00\r" "Проверьте точки")
+            check.screen\step("\r" "222.64 м")
+            check.line\has(0 "20.00 с")
+            check.line\has(0 "40.08 км/ч")
+            check.line\has(0 "↑4.00 ↓3.00")
+            check.screen\step("\033[C\033[C\033[C\023" "Изменился только порядок")
+            check.line\has(0 "222.64 м")
+            check.screen\step("\033[H\033[2~\033[2~" "выбрано 2")
+            check.line\has(0 "0.00 м")
+            check.screen\step("\004\033[17~" "Высота")
+            check.screen\step("\033[17~t" "Скорость")
+            check.line\has(0 "Время")
+            check.screen\step("\025\033OR" "222.64 м")
+            check.screen\step("\033OR\025\033OQ" "Сохранить трек")
+            check.screen\step("out.gpx\r" "Трек сохранён")
+            Panels.expect\that(file\segments("Left/out.gpx" 1) "Sort split the route" "out.gpx")
+            check.screen\step("\033" "peer.txt")
+            Panels.expect\that(Panels.file\same("Left/route.csv" src) "Changed source" "route.csv")
+            return: check.terminal\close()
+        dateline:
+            src :@char "<g:gpx xmlns:g='http://www.topografix.com/GPX/1/1' version='1.1' creator='test'><g:trk><g:trkseg><g:trkpt lat='0' lon='179.999'><g:time>2026-01-01T12:00:00-03:00</g:time></g:trkpt><g:trkpt lat='0' lon='-179.999'><g:time>2026-01-01T15:00:20Z</g:time></g:trkpt></g:trkseg><g:trkseg><g:trkpt lat='30' lon='30'/></g:trkseg></g:trk></g:gpx>"
+            if: fixture\open("dateline" "Left/route.gpx" src) = 0
+                return: 1
+            check.screen\step("\033[F\033[A\033[A\033[A\033[A\033[A\033[A\033[A\033[A\r" "222.64 м")
+            check.line\has(0 "40.08 км/ч")
+            check.line\has(0 "сегментов 2")
+            check.line\has(0 "без высоты 1")
+            if: c.link("Left/route.gpx" "Left/alias.gpx") != 0
+                return: 1
+            check.screen\step("\033OQalias.gpx\r" "Нельзя заменить исходный файл")
+            check.screen\step("\033" "Маршрут")
+            check.screen\step("\033" "peer.txt")
+            Panels.expect\that(Panels.file\same("Left/route.gpx" src) "Changed alias" "route.gpx")
+            return: check.terminal\close()
+        repair:
+            src :@char "<gpx><trk><trkseg><trkpt lat='0' lon='0'/><trkpt lat='1' lon='0.001'/><trkpt lat='0' lon='0.002'/></trkseg></trk></gpx>"
+            if: fixture\open("repair" "Left/route.gpx" src) = 0
+                return: 1
+            check.screen\step("\033[F\033[A\033[A\033[A\033[A\033[A\033[A\033[A\033[A\r" "точек 3")
+            check.screen\step("\033[B\033[19~" "Соединить соседей")
+            check.screen\step("\r" "→ 222.64 м")
+            check.screen\step("\r" "точек 2")
+            check.line\has(0 "222.64 м")
+            check.screen\step("\032" "точек 3")
+            check.screen\step("\033[19~\033[B\r" "→ 0.00 м")
+            check.screen\step("\r" "сегментов 2")
+            check.screen\step("\033OQgap.gpx\r" "Трек сохранён")
+            Panels.expect\that(file\segments("Left/gap.gpx" 2) "Wrong GPX segments" "gap.gpx")
+            check.screen\step("\033" "peer.txt")
+            check.screen\step("\033[H\033[B\033y\033[F\033[A\033[A\033[A\033[A\033[A\033[A\033[A\033[A\r" "сегментов 2")
+            check.line\has(0 "точек 2")
+            check.line\has(0 "0.00 м")
+            check.screen\step("\033" "peer.txt")
+            Panels.expect\that(Panels.file\same("Left/route.gpx" src) "Changed source" "route.gpx")
+            return: check.terminal\close()
+        selected:
+            src :@char "<gpx><trk><name>First</name><trkseg><trkpt lat='0' lon='0'/><trkpt lat='91' lon='0.001'/><trkpt lat='0' lon='0.002'/></trkseg></trk><trk><name>Other</name><trkseg><trkpt lat='31' lon='20'/></trkseg></trk></gpx>"
+            if: fixture\open("selected" "Left/track.gpx" src) = 0
+                return: 1
+            check.screen\step("\033[F\033[A\033[A\033[A\033[A\033[A\033[A\033[A\033[A\r" "Треки GPX")
+            check.screen\step("1\r" "Ошибка в точке 2")
+            check.screen\step("\033[B\033[C\033OS0\r" "222.64 м")
+            check.screen\step("\032" "Ошибка в точке 2")
+            check.screen\step("\033OS0\r" "222.64 м")
+            check.screen\step("\033[H\033[2~\033[B\033[2~" "выбрано 2")
+            check.line\has(0 "0.00 м")
+            check.screen\step("\033OQ\rparts.gpx\r" "Трек сохранён")
+            Panels.expect\that(file\segments("Left/parts.gpx" 2) "Bridged a gap" "parts.gpx")
+            check.screen\step("\004\033OQfull.tsv\r" "Трек сохранён")
+            check.screen\step("\033[15~" "Копия в новом листе")
+            check.screen\step("\r" "latitude")
+            check.screen\step("\033" "Сохранить")
+            check.screen\step("\033[B\r" "peer.txt")
+            Panels.expect\that(Panels.file\same("Left/track.gpx" src) "Changed source" "track.gpx")
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            if: cases\equator() || cases\dateline() || cases\repair() || cases\selected()
+                return: 1
+            c.puts("PASS GPS PTY, mapping, UTC, sorted selection, date line, gaps, exclusion, undo and GPX reopen")
+            return: 0

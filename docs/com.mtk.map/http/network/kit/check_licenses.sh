@@ -25,6 +25,7 @@ cmp "$root/third_party/lmx_c99_compact/vendor/libtiff/LICENSE.md" "$tmp/old/lice
 cmp "$root/third_party/lmx_c99_compact/vendor/pdfio/LICENSE" "$tmp/old/licenses/pdfio.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/pdfio/NOTICE" "$tmp/old/licenses/pdfio-NOTICE.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/xlsxio/LICENSE.txt" "$tmp/old/licenses/xlsxio.txt"
+cmp "$root/third_party/lmx_c99_compact/vendor/geodesic/LICENSE.txt" "$tmp/old/licenses/geodesic.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/expat/COPYING" "$tmp/old/licenses/expat.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/LICENSE.Info-Zip" "$tmp/old/licenses/Info-Zip.txt"
 grep -Fq 'Gilles Vollant' "$tmp/old/licenses/NOTICES.txt"

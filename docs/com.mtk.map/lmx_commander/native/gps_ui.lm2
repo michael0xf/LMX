@@ -1,0 +1,757 @@
+include: "<port_table_input.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<math.h>"
+
+NcGpsUi:
+    import: @NcGpsPlan
+    State:
+        # 1 reading, 2 tracks, 3 columns, 4 zone, 5 mapped preview,
+        # 6 cell, 7 filter, 8 menu, 9 join or gap, 10 preview change,
+        # 11 export scope, 12 path, 13 replace, 14 writing,
+        # 15 discard, 16 hidden, 17 summary, 18 import error, 19 sheet
+        mode :int 0
+        line :@char 0
+        msg :@char 0
+        note :@char 0
+        source :@char 0
+        suffix :int 0
+        choice :int 0
+        column :int 0
+        sort :int -1
+        descending :int 0
+        top :int 0
+        scope :int 0
+        id :int -1
+        sheet :int 0
+        editing :int 0
+        cell :int 0
+    ---
+    say:
+        text :@char
+        return: int
+        show:
+            State\note := text
+            return: 1
+    prompt:
+        mode :int
+        return: int
+        open:
+            State\mode := mode
+            State\line[0] := 0
+            State\suffix := 0
+            State\choice := 0
+            State\editing := 0
+            State\note := 0
+            return: 1
+    session:
+        return: int
+        open:
+            p :@NcWindow.Page NcPair.page\main()
+            State\sheet := 0
+            State\column := 0
+            State\sort := -1
+            State\top := 0
+            State\mode := 0
+            if: p\mode != 0 || p\focus < 0 || p\focus >= p\count || NcDirectory.info\folder(p\folder p\focus)
+                NcWindow\State\note := "Выберите файл GPX, CSV или TSV"
+                return: 0
+            leaf :@char NcDirectory.row\name(p\folder p\focus)
+            path :@char NcDirectory.child\join(p\folder leaf)
+            if: path = 0 || NcDirectory.check\safe(path) = 0
+                return: 0
+            State\source := c.strdup(path)
+            State\line := (cast: (@char) c.calloc(4096U 1U))
+            State\msg := (cast: (@char) c.calloc(1024U 1U))
+            if: State\source = 0 || State\line = 0 || State\msg = 0
+                return: 0
+            c.nc_panel_motion(1)
+            if: NcGpsFile.input\open(State\source) = 0
+                return: prompt\open(18)
+            return: prompt\open(1)
+        release:
+            c.nc_panel_motion(0)
+            NcGpsPlot.session\close()
+            NcGpsFile.session\close()
+            action\close()
+            c.free(State\source)
+            c.free(State\line)
+            c.free(State\msg)
+            State\source := 0
+            State\line := 0
+            State\msg := 0
+            State\mode := 0
+            State\sheet := 0
+            return: 1
+        guard:
+            if: State\mode = 14
+                NcGpsFile.action\cancel()
+                return: prompt\open(0)
+            if: State\mode = 10
+                action\cancel()
+            if: NcGpsPlan\State\dirty
+                return: prompt\open(15)
+            return: 0
+        busy:
+            return: State\mode = 1 || State\mode = 14
+        tick:
+            if: session\busy() = 0
+                return: 0
+            old :int NcGpsFile\State\progress
+            rc :int NcGpsFile.session\tick()
+            if: rc = 0
+                return: old != NcGpsFile\State\progress
+            if: rc < 0
+                if: State\mode != 14
+                    return: prompt\open(18)
+                State\mode := 0
+                return: say\show(NcGpsFile.label\error())
+            if: rc <= 3
+                State\top := 0
+                return: prompt\open((rc + 1))
+            if: rc = 4
+                NcGpsPlot.session\update()
+                if: NcGpsFile\State\gpx = 0
+                    return: prompt\open(5)
+                return: prompt\open(0)
+            if: State\scope = 0
+                action\clean()
+            p :@NcWindow.Page NcPair.page\main()
+            if: p\mode = 0 && p\menu = 0
+                NcWindow.listing\refresh(p)
+            State\mode := 0
+            return: say\show("Трек сохранён")
+        save:
+            if: NcGpsPlan\State\count = 0
+                return: say\show("Нет точек для записи")
+            State\scope := 0
+            if: NcGpsPlan\State\marked
+                return: prompt\open(11)
+            return: prompt\open(12)
+        export:
+            name :@char State\line
+            if: name[0] = 0
+                name := "track.gpx"
+            p :@NcWindow.Page NcPair.page\main()
+            path :@char NcDirectory.child\join(p\folder name)
+            if: path = 0 || NcDirectory.check\safe(path) = 0
+                return: say\show("Проверьте имя файла")
+            rc :int NcGpsFile.output\start(path State\scope)
+            if: rc = 2
+                State\mode := 13
+                return: 1
+            if: rc = 1
+                return: prompt\open(14)
+            return: say\show(NcGpsFile.label\error())
+        send:
+            p :@NcWindow.Page NcPair.page\other()
+            if: State\sheet && p\tables != 0
+                return: prompt\open(19)
+            if: p\tables != 0 || p\mode != 0 || p\chat || p\menu != 0 || p\database != 0
+                return: say\show("Для копии нужна свободная соседняя панель")
+            s :@NcTable.Panel NcTable.session\begin(p)
+            if: s = 0
+                return: say\show("Панель занята")
+            s\doc := NcTable.storage\take()
+            f :@NcTable.File NcTable.links\file(s)
+            s\header := 1
+            if: f = 0 || NcGpsPlan.send\copy(NcTable.bound\data(s)) = 0 || NcTable.layoutData\attach(s) = 0
+                NcTable.life\close(p)
+                return: say\show("Не удалось создать лист")
+            f\saved := -1
+            State\sheet := 1
+            NcWindow\State\full := 0
+            return: prompt\open(19)
+        summary:
+            s :@NcTrack.Summary NcGpsPlan.summary\get()
+            if: s = 0
+                return: say\show("Нет сводки")
+            c.snprintf(State\msg 1024U "Длина %.2f м, подъём %.2f м, спуск %.2f м, разрывов %d." s\path s\climb s\descent s\gaps)
+            return: prompt\open(17)
+        draft:
+            p :@NcWindow.Page NcPair.page\current()
+            other :@NcWindow.Page NcWindow.side\get((1 - NcWindow\State\side))
+            State\mode := 0
+            if: NcPair\State\chat != 0 || other\chat
+                return: say\show("Сначала закройте соседний чат")
+            if: NcWindow.conversation\create(other) = 0
+                return: say\show("Не удалось создать черновик")
+            dialog :@NcWindow.Conversation (cast: (@NcWindow.Conversation) other\chatCurrent)
+            c.strcpy(dialog\draft State\msg)
+            NcWindow.chatPanel\show(other p)
+            if: other\chat
+                NcPair\State\chat := other
+            return: 1
+        sort:
+            NcGpsPlot.session\forget()
+            if: State\sort = State\column
+                State\descending := 1 - State\descending
+            else:
+                State\sort := State\column
+                State\descending := 0
+            if: NcGpsPlan.sort\by(State\column State\descending) = 0
+                return: say\show("Не удалось отсортировать")
+            return: say\show("Изменился только порядок строк таблицы")
+    change:
+        op :int
+        return: int
+        preview:
+            State\mode := 0
+            if: propose\start(op action\current()) = 0
+                return: say\show("Изменение недоступно · проверьте отметки и границы")
+            return: prompt\open(10)
+        done:
+            State\mode := 0
+            if: op = 0
+                return: say\show("Нет изменений")
+            NcGpsPlot.session\update()
+            return: 1
+    field:
+        return: int
+        apply:
+            m :int State\mode
+            line :@char State\line
+            if: m >= 2 && m <= 4
+                if: NcGpsFile.choice\apply(line) = 0
+                    return: say\show(NcGpsFile.label\error())
+                return: prompt\open(1)
+            if: m = 6
+                if: edit\set(State\id State\cell line) = 0
+                    return: say\show("Проверьте значение точки")
+                return: change\done(1)
+            if: m = 7
+                State\mode := 0
+                NcGpsPlot.session\forget()
+                if: filter\set(line) = 0
+                    return: say\show("Не удалось применить отбор")
+                return: 1
+            return: session\export()
+    item:
+        i :int
+        return: @char
+        heading:
+            if: i = 0
+                return: "Время"
+            if: i = 1
+                return: "Широта °"
+            if: i = 2
+                return: "Долгота °"
+            if: i = 3
+                return: "Высота м"
+            if: i = 4
+                return: "Шаг м"
+            if: i = 5
+                return: "Путь м"
+            if: i = 6
+                return: "км/ч"
+            if: i = 7
+                return: "Датчик м/с"
+            if: i = 8
+                return: "Трек"
+            if: i = 9
+                return: "Сегмент"
+            return: "Исх. №"
+        label:
+            if: i = 0
+                return: "Сортировать по столбцу"
+            if: i = 1
+                return: "Разделить сегмент"
+            if: i = 2
+                return: "Оставить отмеченные участки"
+            if: i = 3
+                return: "Вписать выделение"
+            if: i = 4
+                return: "Весь путь"
+            if: i = 5
+                return: "Ось пути или времени"
+            if: i = 6
+                return: "Другое пересечение"
+            if: i = 7
+                return: "Снять отметки"
+            if: i = 8
+                return: "Снять отбор"
+            if: i = 9
+                return: "Сводка для чата"
+            if: i = 10
+                return: "Маршрут"
+            if: i = 11
+                return: "Высота"
+            return: "Скорость"
+    hit:
+        result :int
+        return: int
+        show:
+            if: result < 0
+                return: prompt\open(16)
+            return: 1
+    menu:
+        i :int
+        return: int
+        run:
+            State\mode := 0
+            if: i = 0
+                return: session\sort()
+            if: i = 1
+                return: change\preview(4)
+            if: i = 2
+                return: change\preview(3)
+            if: i = 3
+                if: NcGpsPlot.session\selected() = 0
+                    return: say\show("Отметьте участок")
+                return: 1
+            if: i = 4
+                NcGpsPlot.session\fit()
+                return: 1
+            if: i = 5
+                NcGpsPlot.session\axis()
+                return: 1
+            if: i = 6
+                return: hit\show(NcGpsPlot.session\next())
+            if: i = 7
+                action\clear()
+                return: 1
+            if: i = 8
+                if: NcGpsPlan\State\revealed
+                    action\restore()
+                else:
+                    filter\set("")
+                return: 1
+            if: i = 9
+                return: session\summary()
+            NcGpsPlot.kind\set((i - 10))
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            m :int State\mode
+            p :@NcWindow.Page NcPair.page\current()
+            State\note := 0
+            if: m = 1 || m = 14
+                if: k = 27
+                    NcGpsFile.action\cancel()
+                    if: m = 1
+                        return: NcPair.session\close()
+                    return: prompt\open(0)
+                return: 1
+            if: m != 0
+                if: k = 27
+                    if: m <= 5 || m = 18
+                        return: NcPair.session\close()
+                    if: m = 10
+                        action\cancel()
+                    if: m = 13
+                        NcGpsFile.action\cancel()
+                    return: prompt\open(0)
+                if: m = 18
+                    if: k = 13
+                        return: NcPair.session\close()
+                    return: 1
+                if: m = 2 || m = 3 || m = 4 || m = 6 || m = 7 || m = 12
+                    if: k = 13
+                        return: field\apply()
+                    if: k = 4
+                        return: prompt\open(m)
+                    if: m = 2 && k >= 1101 && k <= 1106
+                        State\top := NcCells.motion\row(State\top NcGpsFile\State\tracks (p\h - 3) k)
+                        return: 1
+                    if: k = 1815 && c.nc_table_paste != 0 && c.strlen(c.nc_table_paste) < 4090U
+                        c.strcpy(State\line c.nc_table_paste)
+                        State\suffix := 0
+                        State\editing := 0
+                        return: 1
+                    if: State\editing && k = 2000
+                        State\line[0] := 0
+                    State\editing := 0
+                    State\suffix := NcCells.input\edit(State\line State\suffix k)
+                    return: 1
+                if: m = 8 || m = 9
+                    count :int 13
+                    if: m = 9
+                        count := 2
+                    State\choice := NcCells.motion\row(State\choice count (p\h - 2) k)
+                    if: k = 1202
+                        pos :int NcConsole.device\mouseY() - p\y - 1 + NcCells.track\follow(State\choice 0 (p\h - 1))
+                        if: pos >= 0 && pos < count
+                            State\choice := pos
+                            k := 13
+                    if: k = 13
+                        if: m = 9
+                            return: change\preview((State\choice + 1))
+                        return: menu\run(State\choice)
+                    return: 1
+                if: k = 1002 && m = 15
+                    return: session\save()
+                if: m = 11 && (k = 1002 || k = 13)
+                    State\scope := k = 13
+                    return: prompt\open(12)
+                if: k != 13
+                    return: 1
+                if: m = 5
+                    return: prompt\open(0)
+                if: m = 10
+                    return: change\done(action\accept())
+                if: m = 13
+                    if: NcGpsFile.action\confirm() = 0
+                        State\mode := 0
+                        return: say\show(NcGpsFile.label\error())
+                    return: prompt\open(14)
+                if: m = 15
+                    return: NcPair.session\close()
+                if: m = 16
+                    action\show()
+                    locate\focus(NcGpsPlot\State\hidden 0)
+                    State\mode := 0
+                    return: say\show("Отбор приостановлен · Ctrl+L Вернуть отбор")
+                if: m = 17
+                    return: session\draft()
+                if: m = 19
+                    if: session\guard()
+                        return: 1
+                    other :@NcWindow.Page NcPair.page\other()
+                    NcPair.session\close()
+                    return: NcPair.focus\set(other)
+                return: 1
+            if: k = 27
+                if: NcWindow\State\full
+                    NcWindow\State\full := 0
+                    return: 1
+                if: session\guard()
+                    return: 1
+                return: NcPair.session\close()
+            main :int p = NcPair.page\main()
+            v :@NcGrid.View grid\view()
+            id :int action\current()
+            if: k = 1202 || k = 1823
+                mx :int NcConsole.device\mouseX()
+                my :int NcConsole.device\mouseY()
+                if: k = 1202 && my = NcConsole.device\height() - 1
+                    return: key\press(1002 + mx * 8 / NcConsole.device\width())
+                if: main = 0
+                    return: hit\show(NcGpsPlot.mouse\hit(mx my (k = 1823)))
+                if: mx >= p\x + 6 && mx < p\x + p\w
+                    pos :int v\left + (mx - p\x - 6) / 13
+                    if: pos < 11
+                        State\column := pos
+                if: my = p\y + 1
+                    return: session\sort()
+                idx :int my - p\y - 2 + v\top
+                if: idx >= v\top && idx < v\visible && my < p\y + p\h - 3
+                    NcGpsPlot.session\forget()
+                    locate\focus(v\order[idx] (k = 1823))
+                return: 1
+            if: k = 1002
+                return: session\save()
+            if: k = 1004 && id >= 0
+                if: State\column > 3
+                    return: say\show("Выберите время, координату или высоту")
+                value :@char cell\read(id State\column)
+                if: value = 0 || c.strlen(value) >= 4090U
+                    return: say\show("Слишком длинное поле")
+                prompt\open(6)
+                State\id := id
+                State\cell := State\column
+                c.strcpy(State\line value)
+                State\editing := 1
+                return: 1
+            if: k = 1005
+                return: session\send()
+            if: k = 1006
+                NcGpsPlot.session\cycle()
+                return: 1
+            if: k = 1007
+                return: prompt\open(7)
+            if: k = 1008 && id >= 0
+                return: prompt\open(9)
+            if: k = 1009
+                return: prompt\open(8)
+            if: k = 26
+                return: change\done(action\undo())
+            if: k = 4
+                return: menu\run(7)
+            if: k = 12
+                return: menu\run(8)
+            if: k = 19
+                return: session\sort()
+            if: k = 13
+                return: menu\run(6)
+            if: k = 2000
+                ch :@char NcConsole.text\key()
+                if: ch[0] = '+'
+                    k := 1821
+                if: ch[0] = '-'
+                    k := 1822
+                if: ch[0] = '0'
+                    return: menu\run(4)
+                if: ch[0] = 't' || ch[0] = 'T'
+                    return: menu\run(5)
+                if: ch[0] = 'f' || ch[0] = 'F'
+                    return: menu\run(3)
+            if: k = 1821 || k = 1822
+                NcGpsPlot.scale\zoom(((k = 1821) - (k = 1822)))
+                return: 1
+            if: k = 1109 && id >= 0
+                NcGpsPlot.session\forget()
+                row\toggle(id)
+                if: v\cursor + 1 < v\visible
+                    locate\focus(v\order[v\cursor + 1] 0)
+                return: 1
+            if: main = 0 && k >= 1101 && k <= 1108
+                if: k = 1101 || k = 1102 || k = 1107 || k = 1108
+                    NcGpsPlot.motion\pan(((k = 1108) - (k = 1107)) ((k = 1102) - (k = 1101)))
+                    return: 1
+            if: k = 1107 && State\column > 0
+                State\column -= 1
+            if: k = 1108 && State\column < 10
+                State\column += 1
+            shift :int k >= 1801 && k <= 1808
+            if: shift
+                k -= 700
+                if: k = 1107 || k = 1108
+                    k -= 6
+            if: v\visible && ((k >= 1101 && k <= 1106) || k = 1203 || k = 1204)
+                at :int NcCells.motion\row(v\cursor v\visible (p\h - 5) k)
+                if: at >= 0 && at < v\visible
+                    NcGpsPlot.session\forget()
+                    locate\focus(v\order[at] shift)
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            x :int p\x
+            y :int p\y
+            w :int p\w
+            h :int p\h
+            m :int State\mode
+            main :int p = NcPair.page\main()
+            line :[1024]char
+            i :int 0
+            while: i < h
+                NcConsole.line\put(y + i x w 0 "")
+                i += 1
+            if: h < 7 || w < 8
+                return: 1
+            if: (m = 8 || m = 9) && selected
+                count :int 13
+                if: m = 9
+                    count := 2
+                first :int NcCells.track\follow(State\choice 0 (h - 1))
+                NcConsole.line\put(y x w selected "GPS · Действия")
+                i := first
+                while: i < count && i - first < h - 1
+                    label :@char item\label(i)
+                    if: m = 9
+                        label := "Соединить соседей"
+                        if: i
+                            label := "Оставить разрыв"
+                    NcConsole.line\put(y + 1 + i - first x w (40 + (i = State\choice)) label)
+                    i += 1
+                return: 1
+            if: m = 18 || (m >= 1 && m <= 4)
+                NcConsole.line\put(y x w selected "GPS · Открытие")
+                if: main = 0
+                    if: m = 3
+                        NcConsole.line\put(y + 1 x w 6 "Введите номера столбцов по порядку")
+                        NcConsole.line\put(y + 2 x w 0 "Широта и долгота в градусах")
+                        NcConsole.line\put(y + 3 x w 0 "Время · ISO 8601, чч:мм:сс, Unix")
+                        NcConsole.line\put(y + 4 x w 0 "Высота в метрах, скорость в м/с")
+                        NcConsole.line\put(y + 5 x w 0 "Последнее число · 1 с заголовком, 0 без")
+                    if: m = 2
+                        NcConsole.line\put(y + 1 x w 6 "Выберите треки по номерам")
+                    if: m = 4
+                        NcConsole.line\put(y + 1 x w 6 "Время без часового пояса")
+                        NcConsole.line\put(y + 2 x w 0 "Укажите смещение относительно UTC")
+                    return: 1
+                if: m = 18
+                    NcConsole.line\put(y + 1 x w 4 NcGpsFile.label\error())
+                if: m = 3
+                    NcConsole.line\put(y + 1 x w 6 NcGpsFile.label\mapping())
+                    i := 0
+                    while: i < 5 && i < h - 2
+                        value :@char NcGpsFile.preview\line(i)
+                        if: value != 0
+                            NcConsole.line\put(y + 2 + i x w 0 value)
+                        i += 1
+                if: m = 2
+                    i := State\top
+                    while: i < NcGpsFile\State\tracks && i - State\top < h - 2
+                        c.snprintf(@line[0] 1024U "%d  %s" (i + 1) NcGpsFile.preview\line(i))
+                        NcConsole.line\put(y + 1 + i - State\top x w 0 @line[0])
+                        i += 1
+                return: 1
+            if: main = 0
+                if: m = 19
+                    return: NcTable.surface\paint(p selected)
+                return: NcGpsPlot.surface\paint(p selected)
+            v :@NcGrid.View grid\view()
+            if: v = 0
+                return: 1
+            c.snprintf(@line[0] 1024U "GPS · точек %d · сегментов %d · выбрано %d" NcGpsPlan\State\count NcGpsPlan\State\segments NcGpsPlan\State\marked)
+            NcConsole.line\put(y x w selected @line[0])
+            cols :int (w - 6) / 13
+            if: cols < 1
+                cols := 1
+            if: cols > 11
+                cols := 11
+            v\left := NcCells.track\follow(State\column v\left cols)
+            v\top := NcCells.track\follow(v\cursor v\top (h - 5))
+            NcConsole.line\put(y + 1 x 6 6 "№")
+            i := v\left
+            while: i < v\left + cols && i < 11
+                span :int 13
+                if: span > w - 6
+                    span := w - 6
+                NcConsole.line\put(y + 1 x + 6 + (i - v\left) * 13 span (40 + (i = State\column)) item\heading(i))
+                i += 1
+            i := v\top
+            while: i < v\visible && i - v\top < h - 5
+                id :int v\order[i]
+                style :int 0
+                if: row\valid(id) = 0
+                    style := 4
+                if: id = NcGpsPlot\State\from || id = NcGpsPlot\State\to
+                    style := 6
+                if: i = v\cursor
+                    style := 41
+                c.snprintf(@line[0] 1024U "%d" (id + 1))
+                yy :int y + 2 + i - v\top
+                NcCells.cell\draw(yy x 6 style row\marked(id) @line[0])
+                col :int v\left
+                while: col < v\left + cols && col < 11
+                    span :int 13
+                    if: span > w - 6
+                        span := w - 6
+                    value :@char cell\read(id col)
+                    NcConsole.line\put(yy x + 6 + (col - v\left) * 13 span style value)
+                    col += 1
+                i += 1
+            id :int action\current()
+            if: id >= 0
+                c.snprintf(@line[0] 1024U "%s %s · сегм. %d · №%s" item\heading(State\column) cell\read(id State\column) row\segment(id) cell\read(id 10))
+                prev :int row\previous(id)
+                if: prev >= 0 && c.isfinite(real\time(id)) && c.isfinite(real\time(prev)) && real\time(id) <= real\time(prev)
+                    c.snprintf(@line[0] 1024U "Время не растёт · точки %d и %d" (prev + 1) (id + 1))
+                if: row\valid(id) = 0
+                    c.snprintf(@line[0] 1024U "Ошибка в точке %d · %s, %s" (id + 1) cell\read(id 1) cell\read(id 2))
+                NcConsole.line\put(y + h - 3 x w 4 @line[0])
+            s :@NcTrack.Summary NcGpsPlan.summary\get()
+            if: s != 0
+                if: s\seconds > 0.0
+                    c.snprintf(@line[0] 1024U "%.2f м · %.2f с · %.2f км/ч · ↑%.2f ↓%.2f м" s\path s\seconds NcTrack.speed\kmh(s) s\climb s\descent)
+                else:
+                    c.snprintf(@line[0] 1024U "%.2f м · скорость — · ↑%.2f ↓%.2f м" s\path s\climb s\descent)
+                NcConsole.line\put(y + h - 2 x w 6 @line[0])
+                c.snprintf(@line[0] 1024U "Разрывы %d · без времени %d · без высоты %d · ошибок %d" s\gaps s\missingTime s\missingHeight s\invalid)
+                NcConsole.line\put(y + h - 1 x w 6 @line[0])
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            m :int State\mode
+            hint :@char "Ins Отметить   Ctrl+S Сортировка   Ctrl+L Отбор   Ctrl+Z Отмена   +/− Масштаб   0 Вписать   T Ось"
+            bottom :@char "Enter Принять   Esc Отменить"
+            line :[1024]char
+            cy :int -1
+            cx :int 0
+            if: m = 0 && NcGpsPlan\State\filter != 0
+                hint := "Действует отбор · Ctrl+L Снять отбор"
+                if: NcGpsPlan\State\revealed
+                    hint := "Отбор приостановлен · Ctrl+L Вернуть отбор"
+            if: m = 0 && NcGpsPlan\State\invalid > 0
+                bad :int NcGpsPlan\State\bad
+                col :int NcGpsPlan\State\field
+                if: bad >= 0 && col >= 0
+                    c.snprintf(@line[0] 1024U "Ошибка в точке %d · %s · %s" (bad + 1) item\heading(col) cell\read(bad col))
+                    hint := @line[0]
+            if: m = 1 || m = 14
+                verb :@char "Чтение"
+                if: m = 14
+                    verb := "Запись"
+                c.snprintf(@line[0] 1024U "%s · %d%%" verb NcGpsFile\State\progress)
+                hint := @line[0]
+                bottom := "Esc Прервать"
+            if: m = 2 || m = 3 || m = 4 || m = 6 || m = 7 || m = 12
+                hint := State\line
+                cy := y
+                cx := NcConsole.measure\length(hint) - NcConsole.measure\length(hint + c.strlen(hint) - State\suffix)
+                if: m = 2
+                    bottom := "Треки GPX · Enter Все или номера 1,3-5"
+                if: m = 3
+                    bottom := "Столбцы · широта,долгота,время,высота,скорость,заголовок · 0 нет · Enter Принять"
+                if: m = 4
+                    bottom := "Часовой пояс · смещение +00:00 или -03:00 · Enter Не учитывать время без зоны"
+                if: m = 6
+                    c.snprintf(@line[0] 1024U "Точка %d · %s · Enter Принять" (State\id + 1) item\heading(State\cell))
+                    bottom := @line[0]
+                if: m = 7
+                    bottom := "Отбор по тексту · Enter Применить"
+                if: m = 12
+                    bottom := "Сохранить трек · GPX, CSV или TSV · Enter track.gpx"
+                    if: NcGpsFile\State\extensions
+                        bottom := "Сохранить трек · имена и расширения GPX не переносятся · Enter track.gpx"
+            if: m = 5
+                hint := "Проверьте точки · градусы, метры, м/с · время ISO 8601, чч:мм:сс или Unix"
+                bottom := "Enter Подтвердить соответствие   Esc Отмена"
+            if: m = 8
+                hint := "Действия с треком"
+            if: m = 9
+                hint := "Как исключить точку?"
+            if: m = 10
+                c.snprintf(@line[0] 1024U "Длина пути · %.2f → %.2f м" NcGpsPlan\State\length NcGpsPlan\State\preview)
+                hint := @line[0]
+                bottom := "Enter Подтвердить изменение   Esc Отмена"
+            if: m = 11
+                hint := "Что записать?   Enter Отмеченные участки   F2 Весь трек"
+            if: m = 13
+                hint := State\line
+                if: State\line[0] = 0
+                    hint := "track.gpx"
+                bottom := "Заменить существующий файл?   Enter Да   Esc Нет"
+            if: m = 15
+                hint := "Закрыть без сохранения?   Enter Закрыть   F2 Сохранить   Esc Продолжить"
+            if: m = 16
+                hint := "Точка скрыта · Enter Показать   Ctrl+L затем вернёт отбор"
+            if: m = 17
+                hint := State\msg
+                bottom := "Только сводка · Enter В новый черновик чата   Esc Отмена"
+            if: m = 18
+                hint := "Не удалось открыть трек"
+                bottom := "Esc К каталогу"
+            if: m = 19
+                hint := "Копия в новом листе · Enter Перейти к таблице   Esc Продолжить с треком"
+            if: State\note != 0
+                hint := State\note
+                cy := -1
+            NcConsole.line\put(y 0 w 4 hint)
+            y := NcConsole.device\height() - 1
+            if: m = 0
+                i :int 0
+                while: i < 8
+                    x :int (i * w + 7) / 8
+                    edge :int ((i + 1) * w + 7) / 8
+                    b :@char "F2 Сохранить"
+                    if: i = 1
+                        b := "F3 Размер"
+                    if: i = 2
+                        b := "F4 Правка"
+                    if: i = 3
+                        b := "F5 В лист"
+                    if: i = 4
+                        b := "F6 График"
+                    if: i = 5
+                        b := "F7 Отбор"
+                    if: i = 6
+                        b := "F8 Исключить"
+                    if: i = 7
+                        b := "F9 Меню"
+                    NcConsole.line\put(y x edge - x 46 b)
+                    i += 1
+            else:
+                NcConsole.line\put(y 0 w 46 bottom)
+            NcConsole.cursor\finish(cy cx)
+            return: 1

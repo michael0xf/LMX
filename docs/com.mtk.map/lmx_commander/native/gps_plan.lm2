@@ -1,0 +1,802 @@
+include: "<gps/port_gps_plan.h>"
+include: "<port_geodesic.h>"
+include: "<math.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# Table row IDs are permanent. Its order is the order on disk, including
+# erroneous and later excluded points. Only the grid's order vector moves.
+# One byte per point records membership, a break before it and a mark.
+NcGpsPlan:
+    import: @NcSheet
+    import: @NcGrid
+    State:
+        sheet :@ 0
+        grid :@ 0
+        totals :@ 0
+        metrics :@ 0
+        flags :@char 0
+        scratch :@int 0
+        text :@char 0
+        filter :@char 0
+        history :@ 0
+        sort :int 0
+        revealed :int 0
+        anchor :int -1
+        marked :int 0
+        count :int 0
+        processed :int 0
+        segments :int 0
+        invalid :int 0
+        bad :int -1
+        field :int -1
+        stale :int 1
+        dirty :int 0
+        depth :int 0
+        saved :int 0
+        serial :int 0
+        version :int 0
+        revision :int 0
+        length :double 0.0
+        preview :double 0.0
+        op :int 0
+        target :int -1
+    ---
+    data:
+        return: @Book
+        book:
+            return: (cast: (@Book) State\sheet)
+    grid:
+        return: @View
+        view:
+            return: (cast: (@View) State\grid)
+    point:
+        i :int
+        return: @c.NcGpsMetric
+        get:
+            base :@c.NcGpsMetric State\metrics
+            return: base + i
+    row:
+        i :int
+        return: int
+        active:
+            return: (State\flags[i] & 1) != 0
+        valid:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\segment > 0
+        visible:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\position >= 0
+        marked:
+            return: (State\flags[i] & 4) != 0
+        previous:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\previous
+        segment:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\segment
+        toggle:
+            d :@Book data\book()
+            if: i < 0 || i >= d\rows || row\active(i) = 0
+                return: 0
+            if: row\marked(i)
+                State\flags[i] -= 4
+                State\marked -= 1
+            else:
+                State\flags[i] += 4
+                State\marked += 1
+            State\stale := 1
+            State\anchor := -1
+            return: 1
+    real:
+        i :int
+        return: double
+        lat:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\lat
+        lon:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\lon
+        time:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\utc
+        height:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\elevation
+        step:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\step
+        path:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\path
+        speed:
+            p :@c.NcGpsMetric point\get(i)
+            return: p\kmh
+    scalar:
+        text :@char
+        return: double
+        read:
+            if: text = 0 || text[0] = 0 || c.strspn(text "+-0123456789.eE") != c.strlen(text)
+                return: c.NAN
+            tail :@char 0
+            n :double c.strtod(text @tail)
+            if: tail[0] != 0 || c.isfinite(n) = 0
+                return: c.NAN
+            return: n
+    numeric:
+        i :int
+        col :int
+        return: double
+        value:
+            p :@c.NcGpsMetric point\get(i)
+            if: col = 0
+                return: p\utc
+            if: col = 1
+                return: p\lat
+            if: col = 2
+                return: p\lon
+            if: col = 3
+                return: p\elevation
+            if: col = 4
+                return: p\step
+            if: col = 5
+                return: p\path
+            if: col = 6
+                return: p\kmh
+            return: scalar\read(NcSheet.value\read(data\book() i col))
+    cell:
+        i :int
+        col :int
+        return: @char
+        read:
+            if: col < 4 || col > 6
+                return: NcSheet.value\read(data\book() i col)
+            n :double numeric\value(i col)
+            if: c.isfinite(n) = 0
+                return: ""
+            text :@char State\text + (col - 4) * 64
+            c.snprintf(text 64U "%.3f" n)
+            return: text
+    put:
+        d :@Book
+        text :@char
+        return: int
+        field:
+            if: text != 0 && text[0] != 0
+                length :size_t c.strlen(text)
+                if: length > 1048576U
+                    return: 0
+                n :int (cast: (int) length)
+                if: pool\reserve(d n) = 0
+                    return: 0
+                c.memcpy(d\bytes + d\used text length)
+                d\used += n
+                d\mode := 1
+            return: record\fieldEnd(d)
+    integer:
+        d :@Book
+        n :int
+        return: int
+        field:
+            tmp :c.NcGpsDigits sys.c\zero(c.NcGpsDigits)
+            c.snprintf(tmp\number 64U "%d" n)
+            return: put\field(d tmp\number)
+    input:
+        time :@char
+        lat :@char
+        lon :@char
+        height :@char
+        speed :@char
+        track :int
+        segment :int
+        number :int
+        return: int
+        append:
+            d :@Book data\book()
+            if: d = 0 || d\ready || d\bytes = 0
+                return: 0
+            if: put\field(d time) = 0 || put\field(d lat) = 0 || put\field(d lon) = 0 || put\field(d height) = 0
+                return: 0
+            if: put\field(d 0) = 0 || put\field(d 0) = 0 || put\field(d 0) = 0 || put\field(d speed) = 0
+                return: 0
+            if: integer\field(d track) = 0 || integer\field(d segment) = 0 || integer\field(d number) = 0
+                return: 0
+            return: record\rowEnd(d)
+    # A display predicate never alters the edge list. Compute coordinates
+    # and distances in the original order, skipping only explicit exclusions.
+    # An excluded break is carried forward until the next included point.
+    geometry:
+        op :int
+        id :int
+        start :int
+        stop :int
+        return: double
+        length:
+            d :@Book data\book()
+            earth :c.NcGeodesic sys.c\zero(c.NcGeodesic)
+            c.geod_init(@earth 6378137.0 (1.0 / 298.257223563))
+            prev :int -1
+            len :double 0.0
+            segments :int 0
+            if: start > 0
+                # Import batches have no exclusions. The preceding row is
+                # the only possible predecessor, subject to its validity.
+                len := State\length
+                segments := State\segments
+                if: row\valid((start - 1))
+                    prev := start - 1
+            if: start = 0 && op = 0
+                State\count := 0
+                State\invalid := 0
+                State\bad := -1
+                State\field := -1
+                State\marked := 0
+            i :int start
+            while: i < stop
+                p :@c.NcGpsMetric point\get(i)
+                if: op = 0
+                    p\previous := -1
+                    p\segment := 0
+                    p\path := len
+                    p\kmh := c.NAN
+                    p\step := c.NAN
+                if: (State\flags[i] & 2) || (op = 4 && id = i)
+                    prev := -1
+                if: row\active(i) = 0
+                    i += 1
+                    continue
+                if: (op = 3 && row\marked(i) = 0) || ((op = 1 || op = 2) && i = id)
+                    if: op != 1
+                        prev := -1
+                    i += 1
+                    continue
+                if: op = 0
+                    State\count += 1
+                    State\marked += row\marked(i)
+                    p\lat := scalar\read(cell\read(i 1))
+                    p\lon := scalar\read(cell\read(i 2))
+                    p\elevation := scalar\read(cell\read(i 3))
+                    p\utc := NcGpsFile.date\utc(cell\read(i 0))
+                if: c.isfinite(p\lat) = 0 || c.fabs(p\lat) > 90.0 || c.isfinite(p\lon) = 0 || c.fabs(p\lon) > 180.0
+                    if: op = 0
+                        State\invalid += 1
+                        if: State\bad < 0
+                            State\bad := i
+                            State\field := 2
+                            if: c.isfinite(p\lat) = 0 || c.fabs(p\lat) > 90.0
+                                State\field := 1
+                    prev := -1
+                    i += 1
+                    continue
+                if: prev >= 0
+                    last :@c.NcGpsMetric point\get(prev)
+                    distance :double 0.0
+                    c.geod_inverse(@earth last\lat last\lon p\lat p\lon @distance 0 0)
+                    len += distance
+                    if: op = 0
+                        p\step := distance
+                        if: p\utc > last\utc
+                            p\kmh := distance * 3.6 / (p\utc - last\utc)
+                else:
+                    segments += 1
+                if: op = 0
+                    p\path := len
+                    p\segment := segments
+                    p\previous := prev
+                prev := i
+                i += 1
+            if: op = 0
+                State\segments := segments
+            return: len
+    summary:
+        return: @NcTrack.Summary
+        get:
+            s :@NcTrack.Summary (cast: (@NcTrack.Summary) State\totals)
+            if: s = 0 || State\stale = 0
+                return: s
+            s\path := 0.0
+            s\timed := 0.0
+            s\seconds := 0.0
+            s\climb := 0.0
+            s\descent := 0.0
+            s\missingTime := 0
+            s\missingHeight := 0
+            s\invalid := 0
+            s\gaps := 0
+            previous :int -1
+            d :@Book data\book()
+            i :int 0
+            while: i < d\rows
+                if: row\active(i) && (State\marked = 0 || row\marked(i))
+                    p :@c.NcGpsMetric point\get(i)
+                    prev :int p\previous
+                    if: p\segment = 0
+                        s\invalid += 1
+                    else:
+                        if: previous >= 0 && previous != prev
+                            s\gaps += 1
+                        previous := i
+                    if: prev >= 0 && (State\marked = 0 || row\marked(prev))
+                        last :@c.NcGpsMetric point\get(prev)
+                        s\path += p\step
+                        if: p\utc > last\utc
+                            s\seconds += p\utc - last\utc
+                            s\timed += p\step
+                        else:
+                            s\missingTime += 1
+                        if: c.isfinite(p\elevation) && c.isfinite(last\elevation)
+                            delta :double p\elevation - last\elevation
+                            if: delta >= 0.0
+                                s\climb += delta
+                            else:
+                                s\descent -= delta
+                        else:
+                            s\missingHeight += 1
+                i += 1
+            State\stale := 0
+            return: s
+    # Compare the parsed keys. Timestamps are normalized to UTC, not
+    # sorted by their source spelling. Blanks have no numerical value.
+    pair:
+        a :int
+        b :int
+        key :int
+        return: int
+        before:
+            col :int c.abs(key) - 1
+            x :double numeric\value(a col)
+            y :double numeric\value(b col)
+            if: c.isfinite(x) = 0
+                return: c.isfinite(y) = 0
+            if: c.isfinite(y) = 0
+                return: 1
+            if: key < 0
+                return: x >= y
+            return: x <= y
+    arrange:
+        id :int
+        return: int
+        order:
+            d :@Book data\book()
+            v :@View grid\view()
+            v\visible := 0
+            v\cursor := 0
+            v\top := 0
+            State\anchor := -1
+            i :int 0
+            while: i < d\rows
+                p :@c.NcGpsMetric point\get(i)
+                p\position := -1
+                if: row\active(i)
+                    take :int 1
+                    if: State\filter != 0 && State\revealed = 0
+                        take := 0
+                        j :int 0
+                        while: j < 11
+                            if: c.strstr(cell\read(i j) State\filter) != 0
+                                take := 1
+                                break
+                            j += 1
+                    if: take
+                        v\order[v\visible] := i
+                        v\visible += 1
+                i += 1
+            v\hidden := State\count - v\visible
+            width :int 1
+            if: State\sort && v\visible > 1
+                tmp :@int State\scratch
+                while: width < v\visible
+                    first :int 0
+                    while: first < v\visible
+                        mid :int first + width
+                        last :int mid + width
+                        if: mid > v\visible
+                            mid := v\visible
+                        if: last > v\visible
+                            last := v\visible
+                        a :int first
+                        b :int mid
+                        dest :int first
+                        while: dest < last
+                            if: b = last || (a < mid && pair\before(v\order[a] v\order[b] State\sort))
+                                tmp[dest] := v\order[a]
+                                a += 1
+                            else:
+                                tmp[dest] := v\order[b]
+                                b += 1
+                            dest += 1
+                        first := last
+                    c.memcpy(v\order tmp (cast: (size_t) v\visible) * sizeof(int))
+                    width *= 2
+            i := 0
+            while: i < v\visible
+                at :@c.NcGpsMetric point\get(v\order[i])
+                at\position := i
+                if: v\order[i] = id
+                    v\cursor := i
+                i += 1
+            State\revision += 1
+            return: 1
+    sort:
+        col :int
+        descending :int
+        return: int
+        by:
+            if: col < -1 || col >= 11
+                return: 0
+            if: col >= 0 && State\scratch = 0
+                d :@Book data\book()
+                State\scratch := index\larger(0 d\rows)
+                if: State\scratch = 0
+                    return: 0
+            State\sort := col + 1
+            if: descending
+                State\sort := 0 - State\sort
+            return: arrange\order(action\current())
+    filter:
+        text :@char
+        return: int
+        set:
+            next :@char 0
+            if: text != 0 && text[0] != 0
+                next := c.strdup(text)
+                if: next = 0
+                    return: 0
+            c.free(State\filter)
+            State\filter := next
+            State\revealed := 0
+            return: arrange\order(action\current())
+    section:
+        a :int
+        b :int
+        return: int
+        select:
+            d :@Book data\book()
+            if: a < 0 || b < 0 || a >= d\rows || b >= d\rows
+                return: 0
+            action\clear()
+            i :int a
+            step :int 1
+            if: a > b
+                step := -1
+            while: 1
+                if: row\active(i)
+                    State\flags[i] += 4
+                    State\marked += 1
+                if: i = b
+                    break
+                i += step
+            State\stale := 1
+            return: 1
+    locate:
+        id :int
+        shift :int
+        return: int
+        focus:
+            d :@Book data\book()
+            v :@View grid\view()
+            if: id < 0 || id >= d\rows || row\active(id) = 0
+                return: 0
+            p :@c.NcGpsMetric point\get(id)
+            if: p\position < 0
+                return: -1
+            if: shift
+                anchor :int State\anchor
+                if: anchor < 0
+                    anchor := v\cursor
+                action\clear()
+                State\anchor := anchor
+                i :int anchor
+                step :int 1
+                if: anchor > p\position
+                    step := -1
+                while: 1
+                    State\flags[v\order[i]] += 4
+                    State\marked += 1
+                    if: i = p\position
+                        break
+                    i += step
+                State\stale := 1
+            else:
+                State\anchor := -1
+            v\cursor := p\position
+            return: 1
+    # Preserve just the flags, cursor and, for a cell correction, its
+    # previous pool offset. No historical copy of coordinates or geometry.
+    capture:
+        slot :int
+        return: int
+        save:
+            d :@Book data\book()
+            bytes :size_t (cast: (size_t) d\rows)
+            copy :@char (cast: (@char) c.malloc(bytes))
+            if: copy = 0
+                return: 0
+            c.memcpy(copy State\flags bytes)
+            h :@c.NcGpsUndo State\history
+            while: State\depth && (State\depth >= 128 || State\depth >= 33554432 / d\rows)
+                c.free(h\flags)
+                State\depth -= 1
+                c.memmove(h h + 1 (cast: (size_t) State\depth) * sizeof(c.NcGpsUndo))
+            rec :@c.NcGpsUndo h + State\depth
+            rec\flags := copy
+            rec\cursor := action\current()
+            rec\slot := slot
+            rec\version := State\version
+            rec\used := d\used
+            if: slot >= 0
+                rec\offset := d\slots[slot]
+            State\depth += 1
+            State\serial += 1
+            State\version := State\serial
+            return: 1
+    edit:
+        id :int
+        col :int
+        text :@char
+        return: int
+        set:
+            d :@Book data\book()
+            if: id < 0 || id >= d\rows || row\active(id) = 0 || col < 0 || col > 3 || text = 0
+                return: 0
+            if: c.strcmp(text cell\read(id col)) = 0 || c.strlen(text) > 4095U
+                return: 0
+            if: col = 0 && text[0] != 0 && c.isfinite(NcGpsFile.date\utc(text)) = 0
+                return: 0
+            if: col != 0 && (col != 3 || text[0] != 0)
+                val :double scalar\read(text)
+                if: c.isfinite(val) = 0 || (col = 1 && c.fabs(val) > 90.0) || (col = 2 && c.fabs(val) > 180.0)
+                    return: 0
+            slot :int place\slot(d id col)
+            if: slot < 0 || pool\reserve(d ((cast: (int) c.strlen(text)) + 2)) = 0 || capture\save(slot) = 0
+                return: 0
+            kind :int field\kind(text 46)
+            if: text[0] = 0
+                kind := 0
+            d\slots[slot] := NcChange.append\store(d text kind 46)
+            return: action\rebuild()
+    propose:
+        op :int
+        id :int
+        return: int
+        start:
+            action\cancel()
+            d :@Book data\book()
+            if: op < 1 || op > 4
+                return: 0
+            if: op = 3
+                if: State\marked = 0 || State\marked = State\count
+                    return: 0
+            else:
+                if: id < 0 || id >= d\rows || row\active(id) = 0
+                    return: 0
+                if: op = 4 && row\previous(id) < 0
+                    return: 0
+                if: op != 4 && State\count <= 1
+                    return: 0
+            State\op := op
+            State\target := id
+            State\preview := geometry\length(op id 0 d\rows)
+            return: 1
+    action:
+        return: int
+        current:
+            v :@View grid\view()
+            if: v = 0 || v\cursor < 0 || v\cursor >= v\visible
+                return: -1
+            return: v\order[v\cursor]
+        show:
+            State\revealed := 1
+            return: arrange\order(action\current())
+        restore:
+            State\revealed := 0
+            return: arrange\order(action\current())
+        clear:
+            if: State\marked
+                d :@Book data\book()
+                i :int 0
+                while: i < d\rows
+                    State\flags[i] := State\flags[i] & 3
+                    i += 1
+            State\marked := 0
+            State\anchor := -1
+            State\stale := 1
+            return: 1
+        undo:
+            if: State\depth = 0
+                return: 0
+            d :@Book data\book()
+            h :@c.NcGpsUndo State\history
+            State\depth -= 1
+            rec :@c.NcGpsUndo h + State\depth
+            if: rec\slot >= 0
+                at :int rec\slot
+                d\slots[at] := rec\offset
+            d\used := rec\used
+            State\version := rec\version
+            c.free(State\flags)
+            State\flags := rec\flags
+            rec\flags := 0
+            action\rebuild()
+            return: arrange\order(rec\cursor)
+        clean:
+            State\saved := State\version
+            State\dirty := 0
+            return: 1
+        cancel:
+            State\op := 0
+            State\target := -1
+            State\preview := State\length
+            return: 1
+        accept:
+            op :int State\op
+            id :int State\target
+            if: op = 0 || capture\save(-1) = 0
+                return: 0
+            if: op = 3
+                d :@Book data\book()
+                i :int 0
+                while: i < d\rows
+                    if: row\active(i) && row\marked(i) = 0
+                        State\flags[i] := 2
+                    i += 1
+            else:
+                if: op = 4
+                    State\flags[id] := State\flags[id] | 2
+                else:
+                    State\flags[id] := State\flags[id] & 2
+                    if: op = 2
+                        State\flags[id] := 2
+            return: action\rebuild()
+        rebuild:
+            d :@Book data\book()
+            State\length := geometry\length(0 -1 0 d\rows)
+            State\stale := 1
+            State\dirty := State\version != State\saved
+            action\cancel()
+            return: arrange\order(action\current())
+        open:
+            action\close()
+            if: State\sheet = 0
+                State\sheet := books\make()
+            if: State\grid = 0
+                State\grid := views\make()
+            if: State\totals = 0
+                State\totals := NcTrack.summaries\make()
+            if: State\sheet = 0 || State\grid = 0 || State\totals = 0
+                return: 0
+            return: dialect\begin(data\book() 44 46 34)
+        allocate:
+            d :@Book data\book()
+            if: d = 0 || d\rows < 1 || record\finish(d) = 0 || attach\open(grid\view() d 0) = 0
+                return: 0
+            n :size_t (cast: (size_t) d\rows)
+            State\flags := (cast: (@char) c.malloc(n))
+            State\history := c.calloc(128U sizeof(c.NcGpsUndo))
+            State\metrics := c.calloc(n sizeof(c.NcGpsMetric))
+            State\text := (cast: (@char) c.malloc(192U))
+            if: State\flags = 0 || State\history = 0 || State\metrics = 0 || State\text = 0
+                return: 0
+            return: 1
+        # A complete batch is a cancellation point. No pending reader or
+        # other actor receives a partly built grid. Until publication the
+        # owner can simply drop both arrays and the source table on Esc.
+        advance:
+            d :@Book data\book()
+            if: d = 0 || d\rows < 1
+                return: -1
+            if: State\processed = 0 && action\allocate() = 0
+                return: -1
+            i :int State\processed
+            if: i >= d\rows
+                return: 1
+            end :int i + 2048
+            if: end > d\rows
+                end := d\rows
+            while: i < end
+                State\flags[i] := 1
+                if: i = 0 || c.strcmp(cell\read(i 8) cell\read((i - 1) 8)) != 0 || c.strcmp(cell\read(i 9) cell\read((i - 1) 9)) != 0
+                    State\flags[i] := 3
+                p :@c.NcGpsMetric point\get(i)
+                p\position := i
+                i += 1
+            State\length := geometry\length(0 -1 State\processed end)
+            State\processed := end
+            if: end < d\rows
+                return: 0
+            State\stale := 1
+            State\revision += 1
+            return: action\cancel()
+        finish:
+            status :int action\advance()
+            while: status = 0
+                status := action\advance()
+            return: status > 0
+        close:
+            if: State\grid != 0
+                NcGrid.view\release(grid\view())
+            if: State\sheet != 0
+                document\release(data\book())
+            h :@c.NcGpsUndo State\history
+            while: State\depth > 0
+                State\depth -= 1
+                rec :@c.NcGpsUndo h + State\depth
+                c.free(rec\flags)
+            c.free(State\history)
+            c.free(State\filter)
+            c.free(State\flags)
+            c.free(State\metrics)
+            c.free(State\scratch)
+            c.free(State\text)
+            State\history := 0
+            State\filter := 0
+            State\flags := 0
+            State\metrics := 0
+            State\scratch := 0
+            State\text := 0
+            State\marked := 0
+            State\stale := 1
+            State\bad := -1
+            State\field := -1
+            State\invalid := 0
+            State\sort := 0
+            State\count := 0
+            State\processed := 0
+            State\segments := 0
+            State\revealed := 0
+            State\dirty := 0
+            State\serial := 0
+            State\version := 0
+            State\saved := 0
+            State\length := 0.0
+            return: action\cancel()
+    heading:
+        col :int
+        return: @char
+        title:
+            if: col = 0
+                return: "time"
+            if: col = 1
+                return: "latitude"
+            if: col = 2
+                return: "longitude"
+            if: col = 3
+                return: "elevation"
+            if: col = 4
+                return: "distance_m"
+            if: col = 5
+                return: "path_m"
+            if: col = 6
+                return: "speed_kmh"
+            if: col = 7
+                return: "device_m_s"
+            if: col = 8
+                return: "source_track"
+            if: col = 9
+                return: "source_segment"
+            return: "source_point"
+    send:
+        dst :@Book
+        return: int
+        copy:
+            d :@Book data\book()
+            if: dst = 0 || dst = d || dst\bytes != 0 || State\count = 0 || dialect\begin(dst 44 46 34) = 0
+                return: 0
+            i :int -1
+            while: i < d\rows
+                if: i < 0 || (row\active(i) && (State\marked = 0 || row\marked(i)))
+                    j :int 0
+                    while: j < 11
+                        text :@char heading\title(j)
+                        if: i >= 0
+                            text := cell\read(i j)
+                        if: put\field(dst text) = 0
+                            document\release(dst)
+                            return: 0
+                        j += 1
+                    if: record\rowEnd(dst) = 0
+                        document\release(dst)
+                        return: 0
+                i += 1
+            return: record\finish(dst)

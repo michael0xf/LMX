@@ -1,0 +1,344 @@
+include: "<gps/port_gps_file.h>"
+
+# One panel owner, one read or write operation. GPX yields at point
+# boundaries. CSV and TSV share the incremental Tables reader, including
+# its quote, UTF-8, BOM and CRLF state across input blocks.
+NcGpsFile:
+    State:
+        source :@char 0
+        stamp :@ 0
+        reader :@ 0
+        csv :@ 0
+        # 1 GPX index, 2 CSV reader, 3..5 questions, 6..7 points,
+        # 8 calculations, 9 write, 10 confirm replace
+        phase :int 0
+        gpx :int 0
+        progress :int 0
+        tracks :int 0
+        extensions :int 0
+        zone :int 2000
+        local :int 0
+        cursor :int 0
+        error :@char 0
+        target :@char 0
+        prior :@ 0
+        writer :@ 0
+        subset :int 0
+        previous :int -1
+        segment :int 0
+        kind :int 0
+    ---
+    date:
+        text :@char
+        return: double
+        utc:
+            return: c.nc_gps_utc(text State\zone)
+    label:
+        return: @char
+        error:
+            if: State\error != 0
+                return: State\error
+            return: "Не удалось прочитать трек"
+        mapping:
+            r :@c.NcGpsReader (cast: (@c.NcGpsReader) State\reader)
+            if: r = 0
+                return: ""
+            return: r\mapping
+    preview:
+        i :int
+        return: @char
+        line:
+            r :@c.NcGpsReader (cast: (@c.NcGpsReader) State\reader)
+            if: r = 0
+                return: ""
+            if: State\gpx
+                return: c.nc_gps_track_name(r i)
+            d :@NcSheet.Book (cast: (@NcSheet.Book) State\csv)
+            if: d = 0 || i < 0 || i >= d\rows
+                return: ""
+            j :int 0
+            while: j < d\columns && j < 64
+                c.nc_gps_show(r j NcSheet.value\read(d i j))
+                j += 1
+            return: r\preview
+    fail:
+        text :@char
+        return: int
+        retry:
+            State\error := text
+            return: 0
+        stop:
+            action\cancel()
+            State\error := text
+            return: -1
+    action:
+        return: int
+        release:
+            c.nc_gps_free(State\reader)
+            State\reader := 0
+            if: State\csv != 0
+                NcSheet.document\release((cast: (@NcSheet.Book) State\csv))
+            return: 1
+        cancel:
+            action\release()
+            c.nc_gps_abort(State\writer)
+            State\writer := 0
+            c.free(State\target)
+            c.free(State\prior)
+            State\target := 0
+            State\prior := 0
+            State\phase := 0
+            return: 1
+        confirm:
+            if: State\phase != 10 || State\target = 0
+                return: 0
+            if: c.nc_gps_allowed(State\source State\stamp State\target State\prior)
+                State\writer := c.nc_gps_begin(State\target State\prior)
+            if: State\writer = 0
+                action\cancel()
+                return: fail\retry("Не удалось создать временный файл")
+            State\phase := 9
+            State\progress := 0
+            State\previous := -1
+            State\segment := 0
+            State\cursor := 0
+            return: 1
+        complete:
+            if: c.nc_tf_current(State\stamp State\source) = 0
+                return: fail\stop("Исходный файл изменился во время чтения")
+            action\release()
+            if: State\local
+                State\phase := 5
+                return: 3
+            State\phase := 8
+            return: 0
+    input:
+        path :@char
+        return: int
+        open:
+            session\close()
+            State\error := 0
+            State\progress := 0
+            State\tracks := 0
+            State\extensions := 0
+            State\local := 0
+            State\zone := 2000
+            kind :int c.nc_gps_kind(path)
+            if: kind = 0
+                return: fail\retry("Выберите GPX, CSV или TSV")
+            State\gpx := kind = 1
+            State\source := c.strdup(path)
+            State\stamp := c.nc_tf_capture(path)
+            if: State\source = 0 || State\stamp = 0
+                return: 0
+            r :@c.NcGpsReader c.nc_gps_open(path State\stamp State\gpx)
+            State\reader := r
+            if: r = 0 || NcGpsPlan.action\open() = 0
+                return: 0
+            State\phase := 1
+            if: State\gpx = 0
+                State\phase := 2
+                if: State\csv = 0
+                    State\csv := NcSheet.books\make()
+                d :@NcSheet.Book (cast: (@NcSheet.Book) State\csv)
+                if: d = 0 || NcSheet.dialect\begin(d c.nc_gps_separator(r (kind = 3)) 46 34) = 0
+                    return: 0
+            return: 1
+    choice:
+        line :@char
+        return: int
+        apply:
+            r :@c.NcGpsReader (cast: (@c.NcGpsReader) State\reader)
+            if: line = 0
+                return: 0
+            if: State\phase = 3
+                n :int 0
+                ids :@int 0
+                if: line[0] != 0
+                    bad :int 0
+                    n := NcPageRange.selection\parse(line State\tracks 0 0 @bad)
+                    if: n <= 0 || n > 1000000
+                        return: fail\retry("Проверьте номера треков")
+                    ids := (cast: (@int) c.calloc((cast: (size_t) n) sizeof(int)))
+                    if: ids = 0 || NcPageRange.selection\parse(line State\tracks ids n @bad) != n
+                        c.free(ids)
+                        return: fail\retry("Не удалось выбрать треки")
+                ok :int c.nc_gps_select(r ids n)
+                c.free(ids)
+                if: ok = 0
+                    return: fail\retry("Не удалось перечитать GPX")
+                State\phase := 6
+                return: 1
+            if: State\phase = 4
+                d :@NcSheet.Book (cast: (@NcSheet.Book) State\csv)
+                if: c.nc_gps_map(r d\columns line) = 0 || r\map[5] >= d\rows
+                    return: fail\retry("Проверьте столбцы и наличие заголовка")
+                State\cursor := r\map[5]
+                State\phase := 7
+                return: 1
+            if: State\phase = 5
+                zone :int c.nc_gps_offset(line)
+                if: zone > 2000
+                    return: fail\retry("Укажите смещение UTC, например -03:00 или +02:00")
+                State\zone := zone
+                State\phase := 8
+                return: 1
+            return: 0
+    output:
+        path :@char
+        selected :int
+        return: int
+        start:
+            if: State\phase != 0 || State\source = 0 || path = 0
+                return: 0
+            State\kind := c.nc_gps_kind(path)
+            if: State\kind = 0
+                return: fail\retry("Укажите расширение .gpx, .csv или .tsv")
+            State\target := c.strdup(path)
+            State\prior := c.nc_tf_capture(path)
+            if: State\target = 0 || c.nc_gps_allowed(State\source State\stamp State\target State\prior) = 0
+                action\cancel()
+                return: fail\retry("Нельзя заменить исходный файл")
+            State\subset := selected
+            State\phase := 10
+            if: State\prior != 0
+                return: 2
+            return: action\confirm()
+    # An omitted or invalid point is never bridged by a selection.
+    # A deliberate Join edit changes previous(i), so its edge survives.
+    write:
+        i :int
+        return: int
+        point:
+            prev :int State\previous
+            boundary :int 0
+            track :@char NcGpsPlan.cell\read(i 8)
+            if: prev < 0 || c.strcmp(NcGpsPlan.cell\read(prev 8) track) != 0
+                boundary := 2
+                State\segment := 0
+            else:
+                if: NcGpsPlan.row\previous(i) != prev
+                    boundary := 1
+            if: boundary
+                State\segment += 1
+            State\previous := i
+            return: c.nc_gps_row(State\writer boundary NcGpsPlan.cell\read(i 0) NcGpsPlan.cell\read(i 1) NcGpsPlan.cell\read(i 2) NcGpsPlan.cell\read(i 3) NcGpsPlan.cell\read(i 7) track State\segment NcGpsPlan.cell\read(i 10) State\zone)
+    session:
+        return: int
+        close:
+            action\cancel()
+            c.free(State\stamp)
+            c.free(State\source)
+            State\stamp := 0
+            State\source := 0
+            return: 1
+        save:
+            d :@NcSheet.Book NcGpsPlan.data\book()
+            i :int State\cursor
+            while: i < d\rows && i - State\cursor < 512
+                if: NcGpsPlan.row\active(i) && (State\subset = 0 || NcGpsPlan.row\marked(i))
+                    if: State\kind = 1 && NcGpsPlan.row\valid(i) = 0
+                        return: fail\stop("Для GPX исправьте или исключите ошибочные точки")
+                    if: write\point(i) = 0
+                        return: fail\stop("Проверьте время и доступность носителя")
+                i += 1
+            State\cursor := i
+            if: i < d\rows
+                State\progress := (cast: (int) (i * 100.0 / d\rows))
+                return: 0
+            if: State\previous < 0
+                return: fail\stop("Нет выбранных точек")
+            w :@c.NcGpsWriter (cast: (@c.NcGpsWriter) State\writer)
+            if: c.nc_gps_seal(w) = 0 || c.nc_gps_allowed(State\source State\stamp State\target State\prior) = 0 || c.nc_tf_commit(@(w\tmp) State\target State\prior) != 1
+                return: fail\stop("Ошибка записи или файл назначения изменился")
+            action\cancel()
+            State\progress := 100
+            return: 5
+        tick:
+            phase :int State\phase
+            if: phase = 9
+                return: session\save()
+            if: phase = 8
+                status :int NcGpsPlan.action\advance()
+                if: status = 0
+                    points :@NcSheet.Book NcGpsPlan.data\book()
+                    if: points != 0 && points\rows > 0
+                        State\progress := 90 + (cast: (int) (NcGpsPlan\State\processed * 10.0 / points\rows))
+                    return: 0
+                if: status < 0
+                    return: fail\stop("Нет точек или не удалось построить маршрут")
+                State\phase := 0
+                State\progress := 100
+                return: 4
+            if: phase >= 3 && phase <= 5
+                return: phase - 2
+            r :@c.NcGpsReader (cast: (@c.NcGpsReader) State\reader)
+            if: r = 0
+                return: -1
+            if: phase = 1 || phase = 6
+                left :int 512
+                while: left > 0
+                    rc :int c.nc_gps_next(r)
+                    State\progress := c.nc_gps_progress(r) * 45 / 100
+                    if: phase = 6
+                        State\progress += 45
+                    if: rc < 0
+                        return: fail\stop("Ошибка GPX · проверьте XML и пространство имён")
+                    if: rc = 0
+                        return: 0
+                    if: rc = 2
+                        if: phase = 6
+                            return: action\complete()
+                        State\tracks := r\total
+                        State\extensions := r\extensions
+                        if: State\tracks < 1
+                            return: fail\stop("В GPX нет треков")
+                        State\phase := 3
+                        if: State\tracks > 1
+                            return: 1
+                        if: choice\apply("") = 0
+                            return: fail\stop("Не удалось открыть GPX")
+                        return: 0
+                    if: State\local = 0 && c.nc_gps_local(r\time)
+                        State\local := 1
+                    if: NcGpsPlan.input\append(r\time r\lat r\lon r\height r\speed r\track r\segment r\point) = 0
+                        return: fail\stop("Недостаточно памяти для точек")
+                    left -= 1
+                return: 0
+            d :@NcSheet.Book (cast: (@NcSheet.Book) State\csv)
+            if: phase = 2
+                n :int c.nc_gps_read(r)
+                if: n < 0 || NcSheet.chunk\feed(d r\bytes n) = 0
+                    return: fail\stop("Проверьте CSV или TSV и кодировку UTF-8")
+                State\progress := c.nc_gps_progress(r) * 45 / 100
+                if: r\final = 0
+                    return: 0
+                if: NcSheet.record\finish(d) = 0 || d\rows < 1 || d\columns < 2
+                    return: fail\stop("Требуются столбцы широты и долготы")
+                col :int 0
+                while: col < d\columns && col < 1024
+                    c.nc_gps_column(r col NcSheet.value\read(d 0 col))
+                    col += 1
+                c.nc_gps_mapping(r d\columns)
+                State\phase := 4
+                return: 2
+            i :int State\cursor
+            while: i < d\rows && i - State\cursor < 512
+                time :@char NcSheet.value\read(d i (r\map[2] - 1))
+                lat :@char c.nc_gps_decimal(NcSheet.value\read(d i (r\map[0] - 1)))
+                lon :@char c.nc_gps_decimal(NcSheet.value\read(d i (r\map[1] - 1)))
+                h :@char c.nc_gps_decimal(NcSheet.value\read(d i (r\map[3] - 1)))
+                speed :@char c.nc_gps_decimal(NcSheet.value\read(d i (r\map[4] - 1)))
+                track :int c.nc_gps_index(NcSheet.value\read(d i (r\map[6] - 1)) 1)
+                seg :int c.nc_gps_index(NcSheet.value\read(d i (r\map[7] - 1)) 1)
+                number :int c.nc_gps_index(NcSheet.value\read(d i (r\map[8] - 1)) (i + 1))
+                if: State\local = 0 && c.nc_gps_local(time)
+                    State\local := 1
+                if: NcGpsPlan.input\append(time lat lon h speed track seg number) = 0
+                    return: fail\stop("Недостаточно памяти для точек")
+                i += 1
+            State\cursor := i
+            State\progress := 45 + (cast: (int) (i * 45.0 / d\rows))
+            if: i = d\rows
+                return: action\complete()
+            return: 0

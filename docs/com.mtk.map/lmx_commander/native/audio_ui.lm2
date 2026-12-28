@@ -520,7 +520,7 @@ NcAudioUi:
                 my :int NcConsole.device\mouseY()
                 mx :int NcConsole.device\mouseX()
                 if: m = 0 && k = 1202 && my = NcConsole.device\height() - 1
-                    return: key\press(1002 + mx * 8 / NcConsole.device\width())
+                    return: NcPair.event\press(1002 + mx * 8 / NcConsole.device\width())
                 if: v\extent > 0 && my >= p\y + 2 && my < p\y + p\h - 2 && mx >= p\x && mx < p\x + p\w
                     at :int v\start + NcAudioPlot.interval\scale((mx - p\x) v\extent p\w)
                     if: k = 1823 && mx = p\x + p\w - 1

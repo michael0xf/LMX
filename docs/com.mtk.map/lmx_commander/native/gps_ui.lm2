@@ -427,7 +427,7 @@ NcGpsUi:
                 mx :int NcConsole.device\mouseX()
                 my :int NcConsole.device\mouseY()
                 if: k = 1202 && my = NcConsole.device\height() - 1
-                    return: key\press(1002 + mx * 8 / NcConsole.device\width())
+                    return: NcPair.event\press(1002 + mx * 8 / NcConsole.device\width())
                 if: main = 0
                     return: hit\show(NcGpsPlot.mouse\hit(mx my (k = 1823)))
                 if: mx >= p\x + 6 && mx < p\x + p\w

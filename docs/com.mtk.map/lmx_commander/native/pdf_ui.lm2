@@ -384,7 +384,7 @@ NcPdfUi:
             if: k = 1202
                 y :int NcConsole.device\mouseY()
                 if: y = NcConsole.device\height() - 1
-                    return: key\press(1002 + NcConsole.device\mouseX() * 8 / NcConsole.device\width())
+                    return: NcPair.event\press(1002 + NcConsole.device\mouseX() * 8 / NcConsole.device\width())
                 if: p = NcPair.page\main() && y > p\y && y < p\y + p\h - 1
                     move\cursor((y - p\y - 1 + State\top) 0)
                 return: 1

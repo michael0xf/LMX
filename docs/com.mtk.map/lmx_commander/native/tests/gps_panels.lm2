@@ -56,6 +56,10 @@ GpsPanels:
             check.line\has(0 "20.00 с")
             check.line\has(0 "40.08 км/ч")
             check.line\has(0 "↑4.00 ↓3.00")
+            # Click F3 twice and keep the same track totals.
+            check.screen\step("\033[<0;30;38M" "222.64 м")
+            check.line\lacks(0 "Маршрут ·")
+            check.screen\step("\033[<0;30;38M" "Маршрут ·")
             check.screen\step("\033[C\033[C\033[C\023" "Изменился только порядок")
             check.line\has(0 "222.64 м")
             check.screen\step("\033[H\033[2~\033[2~" "выбрано 2")

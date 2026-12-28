@@ -109,7 +109,15 @@ TablePanels:
                 return: 1
             check.screen\step("\033y\033[F\033[A\033[A\r" "Пустой лист")
             check.screen\step("\r" "A1")
-            check.screen\step("demo\r" "A2")
+            check.screen\step("\033OR" "A1")
+            check.line\lacks(0 "order.tsv")
+            check.screen\step("\t" "order.tsv")
+            check.line\has(0 "A1")
+            check.screen\step("\t\033OR" "A1")
+            check.line\lacks(0 "order.tsv")
+            check.screen\step("demo\t" "order.tsv")
+            check.line\has(3 "A1")
+            check.screen\step("\t\033[B" "A2")
             check.screen\step("\033OQdemo.tsv\r" "Сохранено и проверено")
             f :@c.FILE c.fopen("Left/demo.tsv" "rb")
             if: f = 0

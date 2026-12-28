@@ -15,6 +15,14 @@ AppsCheck:
                 PseudoTerminal.picture\save("applications.txt")
             Panels.expect\that((check.occurrences\count(0 "Пример") = 1) "Hidden launcher or symlink appeared" side)
             check.line\has(0 other)
+            check.line\has(0 "Таблицы")
+            check.line\has(0 "QR-код")
+            check.line\has(0 "Переименование")
+            check.line\has(0 "Собрать PDF")
+            check.line\has(0 "Редактор звука")
+            check.line\has(0 "GPS-треки")
+            check.line\has(0 "Базы данных")
+            check.line\has(0 "Чат")
             check.screen\step("\033[F\r" "viewer.desktop")
             check.line\lacks(0 "touch ran")
             Panels.expect\that((c.access("ran" c.F_OK) != 0) "Opening a launcher executed it" side)
@@ -77,6 +85,7 @@ AppsCheck:
                 return: 1
             if: Panels.environment\start("LMX_APPLICATIONS=Applications") = 0
                 return: 1
+            check.window\resize(156 36)
             check.screen\step("" "Left.txt")
             panel\run("Left.txt" "Right.txt" 1)
             check.screen\step("\t" "Right.txt")

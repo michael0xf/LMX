@@ -149,6 +149,10 @@ PdfPanels:
             check.screen\step("2\r" "Предпросмотр недоступен")
             check.line\has(0 "Сборка PDF")
             check.line\has(0 "Страниц 4")
+            # Expand the list via its F3 button and restore the preview.
+            check.screen\step("\033[<0;30;40M" "Сборка PDF")
+            check.line\lacks(0 "Предпросмотр недоступен")
+            check.screen\step("\033[<0;30;40M" "Предпросмотр недоступен")
             check.screen\step("\033[F\033OS\033[D" "3  E.tif  №2  90°")
             check.line\has(0 "4  D.png  №1  0°")
             check.screen\step("\025\033OR" "E.tif")

@@ -1074,6 +1074,7 @@ NcTable:
                     if: s\moveKey = 13
                         v\cursor := NcCells.motion\row(v\cursor v\visible 1 1102)
                 if: s\moveKey = 9
+                    NcWindow\State\full := 0
                     NcWindow\State\side := 1 - NcWindow\State\side
             if: op = 4
                 c.free(s\paste)
@@ -1772,6 +1773,7 @@ NcTable:
             if: k = 21
                 return: NcWindow.panels\swap()
             if: k = 9 && s\mode != 9 && s\mode != 19 && s\mode != 18 && s\mode != 21 && s\mode != 17
+                NcWindow\State\full := 0
                 NcWindow\State\side := 1 - NcWindow\State\side
                 return: 1
             if: k = 1003

@@ -1,20 +1,36 @@
-Left         Files         Commands      Terminals    Tools         Options       Right
+Left                  Files                 Commands              Terminals              Tools                 Options               Right
 >
-Left > Tools > Приложения                       /demo/Right
-  1  📁   Файлы                                    1 /..
-  2  🧮   Калькулятор                              2  10.MP3
-  3  🎧   MP3-плеер                                3  2.mp3
-  4  SSH — Подключения                            4  Right.txt
+Left > Tools > Приложения                                                     /demo/Right
+  1  📁   Файлы                                                                  1 /..
+  2  🧮   Калькулятор                                                            2  10.MP3
+  3  🎧   MP3-плеер                                                              3  2.mp3
+  4  SSH — Подключения                                                          4  Right.txt
   5  📝   Блокнот
   6  🗄  Архивы
   7  🖥  Процессы
   8  ❓   Справка
   9  LMX IDE
- 10  📱   Устройство
- 11  Пример  [orange]
+ 10  Таблицы
+ 11  QR-код
+ 12  Переименование
+ 13  Собрать PDF
+ 14  Редактор звука
+ 15  GPS-треки
+ 16  Базы данных
+ 17  Чат
+ 18  📱   Устройство
+ 19  Пример  [orange]
 
 
 
 
- 1 / 11  LMX Commander                           1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
-1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+
+
+
+
+
+
+
+
+ 1 / 19  LMX Commander                                                         1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
+1 Help         2 Menu          3 View         4 Edit          5 Copy          6 RenMov       7 MkDir         8 Delete       9 PullDn        10 Quit

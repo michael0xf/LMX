@@ -154,6 +154,10 @@ AudioPanels:
             if: fixture\open("copy" 48000 0) = 0
                 return: 1
             edit\half()
+            # The F3 button hides the other track without losing our selection.
+            check.screen\step("\033[<0;30;38M" "24000 кадров · 0.500 с")
+            check.line\lacks(0 "peer.wav")
+            check.screen\step("\033[<0;30;38M" "peer.wav")
             check.screen\step("\033[15~" "120000 кадров")
             check.screen\step("\033[15~" "144000 кадров")
             check.screen\step("\t" "Курсор 144000")

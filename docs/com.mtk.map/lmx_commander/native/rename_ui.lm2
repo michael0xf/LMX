@@ -342,7 +342,7 @@ NcRenameUi:
                 y :int NcConsole\device\mouseY()
                 x :int NcConsole\device\mouseX()
                 if: y = NcConsole\device\height() - 1
-                    return: key\press(1002 + (x * 8 / NcConsole\device\width()))
+                    return: NcPair.event\press(1002 + (x * 8 / NcConsole\device\width()))
                 at :int y - p\y - 2 + v\top
                 if: at >= v\top && at < v\visible
                     v\cursor := at

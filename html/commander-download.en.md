@@ -45,6 +45,22 @@ Open the destination folder in one panel. Select a file in the other, press **F5
 
 **LMX Paint in window mode.** Open an image with **F4**, press **F2** and choose a format with **Tab** or type the extension. For a multipage PDF or TIFF, first press **F3**, select a page with **PgUp** and **PgDn**, then press **F4**. Paint extracts a single embedded image from a PDF page or SVG at its original resolution. You can place a JPEG photo in a PDF and extract it again without recompression. No additional libraries are required.
 
+<a id="applications"></a>
+## Commander applications
+
+Press **Alt+Y** in a directory. Choose a tool directly or open **Приложения** (Applications) to see the full list. The menu labels below are the ones displayed in Commander.
+
+| Menu entry | First steps |
+| --- | --- |
+| Таблицы (Tables) | Press **F4** on a CSV, TSV or XLSX file. Choose **Alt+Y → Таблицы** for a second view. Saving as XLSX creates a copy of the selected sheet. |
+| QR-код (QR code) | Open a text file or photo. In the editor, select text and press **Alt+Y**. Press **F2** on the code side to save a PNG. |
+| Переименование (Batch rename) | Mark files with **Insert**. Use **F4** for one name, **F6** to number a group, **F5** to check the plan and **F2** to review it before confirming. |
+| Собрать PDF (Assemble PDF) | Mark PDFs and images. Enter a page order such as `3,1,2`. **F2** saves the document. You can preview images and inspect PDF page properties. |
+| Редактор звука (Audio editor) | Open a WAV or MP3 file. Set boundaries with **F4**, view the spectrum with **F7** and save a WAV file with **F2**. Playback requires the windowed edition. |
+| GPS-треки (GPS tracks) | Open GPX, CSV or TSV. **F6** switches between route, elevation and speed. **F5** transfers points to a new sheet. **F2** exports the track. |
+
+Paint, Math, the on-screen keyboard and MP3 playback are available in the windowed edition. **LMX IDE** checks syntax and runs drafts. The step debugger is not yet available.
+
 <a id="pair"></a>
 ## Work with someone on another computer
 

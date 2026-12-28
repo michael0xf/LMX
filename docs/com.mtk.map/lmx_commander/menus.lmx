@@ -324,6 +324,30 @@ document:
                 key: "IDE"
                 caption: "LMX IDE"
             item:
+                key: "TABLES"
+                caption: "Таблицы"
+            item:
+                key: "QR"
+                caption: "QR-код"
+            item:
+                key: "RENAME_GROUP"
+                caption: "Переименование"
+            item:
+                key: "MAKE_PDF"
+                caption: "Собрать PDF"
+            item:
+                key: "EDIT_AUDIO"
+                caption: "Редактор звука"
+            item:
+                key: "TRACK_GPS"
+                caption: "GPS-треки"
+            item:
+                key: "DATABASES"
+                caption: "Базы данных"
+            item:
+                key: "CHAT"
+                caption: "Чат"
+            item:
                 key: "DEVICE"
                 caption: "📱  Устройство"
             item:

@@ -564,7 +564,7 @@ NcQrUi:
                 if: i = 7
                     label := "F9 Меню"
                 if: hit >= x && hit < edge
-                    return: key\press(code)
+                    return: NcPair.event\press(code)
                 if: hit < 0
                     NcConsole\line\put((NcConsole\device\height() - 1) x (edge - x) 46 label)
                 i += 1

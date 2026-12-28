@@ -2997,7 +2997,7 @@ NcWindow:
             # The user may have switched back to the document and closed
             # it while the chat was visible. A directory is never full-screen.
             origin :@Page (cast: (@Page) p\chatFrom)
-            State\full := p\chatFull && ((State\reader != 0 && p\chatFrom = State\reader) || (origin != 0 && (origin\terminalId > 0 || origin\tables != 0)))
+            State\full := p\chatFull && ((State\reader != 0 && p\chatFrom = State\reader) || (origin != 0 && (origin\terminalId > 0 || origin\tables != 0 || NcPair\State\chat = p)))
             if: p\chatFrom != 0
                 State\side := (p\chatFrom = State\right)
             p\terminalId := p\chatHidden

@@ -108,9 +108,9 @@ void nc_keycap(int row,int col,int role,const char *label) {
     int d=2*pad.r+1, line=row;
     double slot=6+offset*0.5;
     if (pad.numeric && row==2) {
-        /* Calculator order: 789, 456, 123, 0-=. Align with the last four rows. */
+        /* Wrap the original row in groups of three, including shifted symbols. */
         slot=13+col%3;
-        line=col<9?4-col/3:5;
+        line=2+col/3;
     } else if (pad.numeric && row>2) --line;
     double x=slot*d+(slot+0.5+(slot>=13))*pad.gap_x;
     double y=line*d+(line+0.5+(line>=1)+(line>=2)+(line==6-pad.numeric))*pad.gap_y;

@@ -100,7 +100,7 @@ def check_grid(ui, extra, numeric=False):
     right = rows[1][-1].x
     if numeric:
         block = sorted(rows[2], key=lambda k: (k.y, k.x))
-        assert ''.join(k.label for k in block) == '7894561230-='
+        assert ''.join(k.label for k in block) == '1234567890-='
         assert abs(block[0].x - right - d - 2*gap) <= 1.01
         for i, k in enumerate(block):
             assert k.y == main[2+i//3][0].y
@@ -252,9 +252,16 @@ def layouts(ui):
     block = sorted((k for k in wide if k.row == 2), key=lambda k: (k.y, k.x))
     for k in block:
         ui.event(f'pixel {k.x} {k.y}')
-    ui.wait('a7894561230-=хвост', 5)
-    press(ui, '⇧', '!', 'RU', 'Á', '₽')
-    ui.wait('a7894561230-=!₽хвост', 5)
+    ui.wait('a1234567890-=хвост', 5)
+    # The side block wraps the original number row, including all modifiers.
+    press(ui, '⇧')
+    shifted = sorted((k for k in keycaps(ui) if k.row == 2), key=lambda k: (k.y, k.x))
+    assert ''.join(k.label for k in shifted) == '!@#$%^&*()_+'
+    assert [(k.x, k.y) for k in shifted] == [(k.x, k.y) for k in block]
+    press(ui, '!', 'RU', 'Á')
+    eight = block[7]
+    ui.event(f'pixel {eight.x} {eight.y}')
+    ui.wait('a1234567890-=!₽хвост', 5)
     press(ui, 'US', *(['⌫'] * 14), 'F3')
     ui.wait('aхвост', 5)
     check_grid(ui, 2)

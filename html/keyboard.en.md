@@ -11,7 +11,7 @@ Hold your phone upright and press **F3** to expand the editor across both panels
 
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
-When three more columns fit on the right, the number row moves there to form a keypad. Its bottom row holds `0`, `-` and `=`. Narrow the editor panel and the numbers return to the row above the letters.
+When there’s room on the right, Klava wraps the entire number row into four rows of three keys, in the original order — `123`, `456`, `789`, `0-=`. All symbols you type with **⇧** and **Á** (AltGr) move with their keys. Narrow the panel and the keys return to a single row above the letters.
 
 Turn the device sideways. If your hands cover the last line, tap **⇄** to move the keys above the document. Tap it again to move them back.
 

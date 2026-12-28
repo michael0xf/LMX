@@ -1,0 +1,93 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# QUEUED, for the judges of the arena chunks (mac-haiku for mac-sonnet, 28 December 2026).
+# 1000 letters wait in the queue of a Thread that does not take its turn: they are all posted in the first turn, and that turn is not
+# given back before the measure. Prints the resident size in KiB before the letters, while they wait, and after they are answered;
+# and the allocation count (счёт выделений: KernelArena\allocated, how many allocations the arena has made, not bytes) of the sender's
+# arena and of the recipient's arena, before and while the letters wait. The growth of that count is the queue's. Returns 0 when 1000 answers came.
+Resident:
+    return: long
+    now:
+        command :[64]char
+        line :[64]char
+        c.snprintf(@command[0] 64U "ps -o rss= -p %d" (cast: (int) c.getpid()))
+        pipe :@c.FILE c.popen(@command[0] "r")
+        if: pipe = 0
+            return: -1L
+        got :long -1L
+        if: c.fgets(@line[0] 64 pipe) != 0
+            got := c.atol(@line[0])
+        c.pclose(pipe)
+        return: got
+
+QueueWorker:
+    kept :int 0
+    take:
+        i :int
+        return: int
+        one:
+            QueueWorker\kept := QueueWorker\kept + 1
+            return: 1
+
+QueueSeen:
+    calls :int 0
+    take:
+        value :int
+        accept:
+            QueueSeen\calls := QueueSeen\calls + value
+
+QueueMain:
+    import: @layout
+    turns :int 0
+    queued :int 0
+    worker :@KernelLmx 0
+    res_before :long 0
+    res_queued :long 0
+    res_drained :long 0
+    main_before :size_t 0U
+    main_queued :size_t 0U
+    recipient_before :size_t 0U
+    recipient_queued :size_t 0U
+    return: int
+    send:
+        w :@KernelLmx
+        n :int
+        return: int
+        one:
+            post:
+                ask:
+                    w\take\one(n)
+                answer:
+                    QueueSeen\take\accept
+            return: 0
+    turn:
+        QueueMain\turns := QueueMain\turns + 1
+        if: QueueMain\turns > 20000
+            return: 9
+        if: QueueMain\turns = 1
+            QueueMain\res_before := Resident\now()
+            QueueMain\worker := sys.thread(@QueueWorker)
+            if: QueueMain\worker = 0
+                return: 1
+            mine :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            theirs :@KernelArena Thread\item_to_ref_KernelArena\arena(QueueMain\worker)
+            QueueMain\main_before := mine\allocated
+            QueueMain\recipient_before := theirs\allocated
+            while: QueueMain\queued < 1000
+                QueueMain\send\one(QueueMain\worker, QueueMain\queued)
+                QueueMain\queued := QueueMain\queued + 1
+            QueueMain\res_queued := Resident\now()
+            QueueMain\main_queued := mine\allocated
+            QueueMain\recipient_queued := theirs\allocated
+            sys.endturn()
+        if: QueueSeen\calls < 1000
+            sys.endturn()
+        QueueMain\res_drained := Resident\now()
+        c.printf("1000 letters in a queue, resident KiB: before=%ld queued=%ld drained=%ld; счёт выделений арены отправителя: before=%zu queued=%zu; получателя: before=%zu queued=%zu\n" QueueMain\res_before QueueMain\res_queued QueueMain\res_drained QueueMain\main_before QueueMain\main_queued QueueMain\recipient_before QueueMain\recipient_queued)
+        if: QueueSeen\calls != 1000
+            return: 2
+        return: 0
+end: QueueMain

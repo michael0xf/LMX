@@ -1,0 +1,9 @@
+# примеры для mac-haiku (правило 9.3.2, LMX_semantics :1657); только чтение; без повторов
+# Оговорки: строки вида 1 — из refused_rows_c.lm2, там LMX записан внутри строк ask(...), это не настоящие поля; настоящих полей Структуры под immutable+const по этой проверке не найдено. Вида 2б (immutable: Name: в одной строке) в tests и programs нет: 0 строк.
+вид	файл	строка	три строки контекста
+1 :@Structure @значение, файл с immutable: и const:	lmx-dev/kernel-3/tests/refused_rows_c.lm2	74	        if: RefusedRowsC\first\ask("# a table of method references that is not `immutable`, read by a path and called: a |             if: bad = 0 |                 Platform\text_code\line("the first row that differs: method_table_by_path", 0)
+1 :@Structure @значение, файл с immutable: и const:	lmx-dev/kernel-3/tests/refused_rows_c.lm2	78	        if: RefusedRowsC\first\ask("include: \"<stddef.h>\"\n\n# the address of a named Structure goes into a place `@Ke |             if: bad = 0 |                 Platform\text_code\line("the first row that differs: address_other_layout_refused", 0)
+2а поле держит адрес метода @( (файл с immutable:)	lmx-dev/kernel-3/tests/field_signed_fixed.lm2	19	            bare :@ @(addition\add) |     asked: |         h :@S
+3 sys.thread(	lmx-dev/kernel-3/tests/copy_path_block.lm2	33	            PostCopyBlock\worker := sys.thread(@Shared) |             asked :@ PostCopyBlock\worker |             post:
+3 sys.thread(	lmx-dev/kernel-3/tests/post_ends_turn.lm2	32	            PostEndsTurn\worker := sys.thread(@EndsMade) |             asked :@ PostEndsTurn\worker |             post:
+3 sys.thread(	lmx-dev/kernel-3/tests/post_nine.lm2	47	            camera :@KernelLmx sys.thread(@NineCamera) |             PostNine\camera := camera |             post:

@@ -70,6 +70,8 @@ launch record: the record of the build (`Thread\item_to_ref_lmx\launch`) is not 
 
 The product prints the script's value on one line when the run returns and the value is known; otherwise it prints the refusal sentence. Exit 0
 when the run returns a known value, 1 otherwise. The script is the last method of the script's last group, as in `checks/answer.lm3`.
+Exit 5 with a sentence: a line of the root stands after the last group; the runner starts the last method of the last group and runs no root line.
+Comments and closing markers (`end: Name`) after the group are allowed.
 
 ## What a script can call
 

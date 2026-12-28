@@ -280,15 +280,19 @@ group("chain_spelling", """        # THE TABLE OF THE STRINGS (width 1): a cell 
                 if: grown = 0
                     return: 1
                 Memory\\destination_value_count\\fill(grown\\storage 0 2U * size * sizeof(@))
-                cells[0] := (cast: (@) grown)
                 from :@@ (cast: (@@) old\\storage)
                 into :@@ (cast: (@@) grown\\storage)
+                mask :size_t 2U * size - 1U
                 at :size_t 0U
                 while: at < size
                     if: from[at] != 0
-                        to :size_t Names\\table_spelling_to_size_t\\placed(table (cast: (@KernelLmx) from[at]))
+                        spelled :@KernelLmx (cast: (@KernelLmx) from[at])
+                        to :size_t (Names\\text_count_to_size_t\\hash((cast: (@char) spelled\\storage) length(spelled)) & mask)
+                        while: into[to] != 0
+                            to := (to + 1U) & mask
                         into[to] := from[at]
                     at := at + 1U
+                cells[0] := (cast: (@) grown)
                 return: 0
             # after a collection zeroed the cells of dead strings, the others are put again
             settled_spellings:
@@ -472,6 +476,14 @@ save(k("names.lm2"), names, names_nl)
 # ---------------------------------------------------------------- layout.lm2
 mend(k("layout.lm2"), [
     ("            names_index :@@, spellings_index :@@\n", "            spellings_index :@@\n"),
+    ("# The primary value-address -> name relation. The rows are the relation; names_index and spellings_index (below) are derived tables over the same rows.",
+     "# The two tables of names (kernel/row_table.lm2): `names` holds the relation value address -> name, `spellings_index` (below) the strings by their text."),
+    ("""            # the derived indexes of the names relation, each the cell of a KernelNameIndex, 0 until Names makes it: the address table (the row of an
+            # address) and the spelling table (the spelling of a text). They only find a row faster and never answer what a walk of the rows from the
+            # newest would not; Names makes them again after a revert, a collection or a join dropped them
+""", """            # the table of the strings of the arena, one for each spelling, placed by its text; 0 until the first name that is a string is bound
+"""),
+    ("made by the same methods as names_index at the first lookup, dropped where the rows change", "made at the first lookup, dropped where the rows change"),
     ("""            names :@@, native :@@, reserves :@@, owner :@@, thread :@@, execution_roots :@@
             opened :@int
 """, """            names :@@, native :@@, reserves :@@, owner :@@, thread :@@, execution_roots :@@
@@ -734,7 +746,9 @@ mend(k("ownership.lm2"), [
                         row := (cast: (@KernelLmx) (fields\\next)@)
                     row := (cast: (@KernelLmx) (roots\\native)@)
                     pass := pass + 1
-""", """                own_names :@KernelLmx (cast: (@KernelLmx) (roots\\names)@)
+""", """                # a key that names a dropped description is rewritten in the donor's own cell: its place in the table is then wrong, which is no matter, since the join walks the cells
+                # and leaves the table
+                own_names :@KernelLmx (cast: (@KernelLmx) (roots\\names)@)
                 if: own_names != 0
                     size_t: place := 0U, places := RowTable\\table_width_to_size_t\\capacity(own_names 2U)
                     while: place < places

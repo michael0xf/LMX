@@ -7,7 +7,8 @@ include: "<stddef.h>"
 # TWO USES: found by hashing the first cell (put, find, remove, settle; a free row has the key 0; open addressing, linear probing, never more than three rows of four
 # taken; the capacity a power of two), or appended in order (append, prepend). While a checkpoint is open (arena journal) every write into a row is recorded with what
 # stood, so that a return undoes the trial's own writes and not the whole table. A table that actors of other threads read (the canonical arena's) is made with room for all
-# it will hold: a growth replaces its Array, and the old one is the collector's
+# it will hold: a growth replaces its Array, and the old one is the collector's. The canonical arena's tables of names are complete at its start and are never written after.
+# A new Array is filled before the table is given it, and a row's words are written before its key
 immutable:
     RowTable:
         import: @layout
@@ -164,13 +165,14 @@ immutable:
                     return: 1
                 at :size_t RowTable\table_width_key_to_size_t\placed(table width key)
                 first :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width at 0U)
+                if: width > 1U
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table first + 1U word) != 0
+                        return: 1
                 if: first@ = 0
                     if: RowTable\arena_table_cell_word_to_int\written(arena table first key) != 0
                         return: 1
                     counted@ := counted@ + 1U
-                if: width = 1U
-                    return: 0
-                return: RowTable\arena_table_cell_word_to_int\written(arena table first + 1U word)
+                return: 0
         ---
         arena_table_width_key_to_int:
             arena :@KernelArena
@@ -183,7 +185,8 @@ immutable:
                 if: table = 0 || key = 0
                     return: 0
                 at :size_t RowTable\table_width_key_to_size_t\placed(table width key)
-                if: RowTable\table_width_row_column_to_ref_ref\cell(table width at 0U)@ = 0
+                here :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width at 0U)
+                if: here@ = 0
                     return: 0
                 mask :size_t RowTable\table_width_to_size_t\capacity(table width) - 1U
                 next :size_t at
@@ -224,14 +227,18 @@ immutable:
                 if: grown = 0
                     return: 1
                 Memory\destination_value_count\fill(grown\storage 0 2U * capacity * width * sizeof(@))
-                held[0] := (cast: (@) grown)
                 from :@@ (cast: (@@) old\storage)
+                into :@@ (cast: (@@) grown\storage)
+                mask :size_t 2U * capacity - 1U
                 at :size_t 0U
                 while: at < capacity
                     if: from[at * width] != 0
-                        to :size_t RowTable\table_width_key_to_size_t\placed(table width from[at * width])
-                        Memory\destination_source_count\copy((cast: (@@) grown\storage) + to * width from + at * width width * sizeof(@))
+                        to :size_t (Names\address_to_size_t\hash(from[at * width]) & mask)
+                        while: into[to * width] != 0
+                            to := (to + 1U) & mask
+                        Memory\destination_source_count\copy(into + to * width from + at * width width * sizeof(@))
                     at := at + 1U
+                held[0] := (cast: (@) grown)
                 return: 0
             # after an owner set the keys of dead rows to 0 (not journalled: a collection runs at the end of a turn, a trial ends inside it), the others are put again
             settle:
@@ -328,7 +335,8 @@ immutable:
                     column := 0U
                     while: column < width
                         cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width number + before column)
-                        word :@ (RowTable\table_width_row_column_to_ref_ref\cell(table width number column))@
+                        source :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width number column)
+                        word :@ source@
                         if: RowTable\arena_table_cell_word_to_int\written(arena table cell word) != 0
                             return: 1
                         column := column + 1U
@@ -336,7 +344,8 @@ immutable:
                     column := 0U
                     while: column < width
                         cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width number column)
-                        word :@ (RowTable\table_width_row_column_to_ref_ref\cell(donor width number column))@
+                        source :@@ RowTable\table_width_row_column_to_ref_ref\cell(donor width number column)
+                        word :@ source@
                         if: RowTable\arena_table_cell_word_to_int\written(arena table cell word) != 0
                             return: 1
                         column := column + 1U

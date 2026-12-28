@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    return: int
+    run:
+        return: 1

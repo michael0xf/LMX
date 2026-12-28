@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    inner:
+        return: int
+        get:
+            return: 3
+    run:
+        return: 7

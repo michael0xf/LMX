@@ -1,5 +1,7 @@
 # K2: a member of a package by its row (texts, 28 December 2026; the form is accepted by fable_pc, the layout agreed with fifth; nothing built)
 
+**POSTPONED by the author, 28 December 2026 (relayed by fable_pc):** «Короче, третье откладываем пока вообще. Подозреваю, вы опять что-то недодумали. Наоборот, фиксим компактную сборку — пусть пока держит полный граф в памяти.» The form below is accepted and waits; nothing of it is connected or built. Open before the work resumes: how an application without the kernel's text BUILDS another product (the IDE in the Commander).
+
 Page of the work: dev/k3-actors/fable/NO-KERNEL-GRAPH-20261228.md. Read for this: interpreter.lm2 (`by_row`, `modeled`, the actuals of a call), walk.lm2 `state_sys_to_ref_lmx\method`, `state_dotted_to_int\valued`, native_rows.lm2, layout.lm2 `KernelNativeRow`, coder's KERNEL-CALL-READS. Nothing was run.
 
 ## What is so today

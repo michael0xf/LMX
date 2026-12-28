@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 include: "<stdint.h>"
 
+# POSTPONED (the author, 28 December 2026): not connected, never built; see ../../K2-FORM.md
 # THE MEMBERS OF THE PACKAGES, BY THE TABLE IN THE BINARY (the author, 28 December: no application holds the kernel's graph; dev/k3-actors/fable/NO-KERNEL-GRAPH-20261228.md,
 # K2; the form dev/k3-work/texts/no-kernel-graph/K2-FORM.md). A program names of the kernel the members of packages alone, `sys.capacity`. Each has a row in the constant
 # table lm_member_rows (K1): its path as a program writes it, its kind, the number of its machine code in lm_native_rows, and its DECLARATION as a text of LMX, no body.

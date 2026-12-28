@@ -17,7 +17,7 @@ cite-haiku	крючок проверки букв в state_base_step_to_ref_lmx\
 3	signature, contract, ::, callable	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:7	«Name :: DATA и -> строят одинаковый позиционный тип, кроме сохранённого отношения именованной сигнатуры…» — сигнатура с сохранённым именем
 3	contract	docs/spec/patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md:8	ссылка на «integrated semantics, adapter behavior» как авторитетный контракт
 3	callable	docs/spec/patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md:20	«Inspect and invoke the actual reached callable» — вызов достигнутого callable
-4	path, record, field, does not call	docs/spec/API.md:215 (LMX_Fn_Receivers/API.md:215)	«Безымянная Structure не вызывается» — правило вызова
+4	path, record, field, does not call	docs/spec/patterns/LMX_Fn_Receivers/API.md:215	«Безымянная Structure не вызывается» — правило вызова
 4	does not call	docs/spec/patterns/LMX_Fn_Receivers/tests/adapter_acceptance.json:277	ожидаемый ответ приёмки адаптера, не про путь через вызов
 4	path through a call to a record	—	нет; искал «path…record», «does not call», «не вызыва» в перечисленных папках
 5	model, satisfies, nested field	docs/runtime_server/sljit/check/returns.lm2:103	«Change a returned array through one of its nested fields» — пример вложенного поля

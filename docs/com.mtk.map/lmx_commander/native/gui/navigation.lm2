@@ -1,0 +1,487 @@
+include: "<string.h>"
+
+# One header per document pane. Query buffers follow a pane across a swap.
+# The first row of the normal painter still holds its title. Lifting that
+# row preserves all native hit tests for the body and the status line.
+NcNav:
+    import: @layout
+    State:
+        header :@ 0
+        first :@ 0
+        editing :@ 0
+        suffix :int 0
+        raised :int 0
+        caretX :int 0
+        caretY :int -1
+        logOffset :int 0
+        localSlot :int -1
+        localStep :int 0
+    ---
+    screen:
+        return: int
+        begin:
+            State\caretY := -1
+            if: State\header = 0
+                State\header := MixaData\lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "header" 0U)
+                State\first := NcWindow\State\left
+            if: NcWindow\State\shown
+                State\logOffset := 0
+            return: 0
+        # Standalone views have no panel header. Reserve their last row.
+        extra:
+            if: NcConsole\Screen\rows < 11 || NcConsole\Screen\cols < 24 || c.nc_paint_active() || NcMath\State\active
+                return: 0
+            return: NcWindow\State\popup >= 3 || NcWindow\State\shown = 0
+        blocked:
+            return: NcWindow\State\phase || NcDbEditor\State\prompt || NcIde\State\prompt || NcWindow\State\inputMode = 13
+    screenEnd:
+        row :int
+        col :int
+        finish:
+            if: screen\extra()
+                standalone :@NcWindow.Page (cast: (@NcWindow.Page) NcWindow\State\overlay)
+                bar\draw(standalone 0 (NcConsole\Screen\rows - 1) NcConsole\Screen\cols)
+            if: State\caretY >= 0
+                row := State\caretY
+                col := State\caretX
+            else:
+                State\editing := 0
+            c.nc_frame_finish(row col)
+    pane:
+        p :@NcWindow.Page
+        return: int
+        prepare:
+            State\raised := p\w >= 18 && p\h >= 5 && State\header != 0
+            if: State\raised
+                if: p\h >= 11
+                    State\raised := 2
+                p\y += State\raised
+                p\h -= State\raised
+            return: 0
+        paint:
+            if: State\raised
+                c.nc_nav_lift(p\x p\y p\w State\raised)
+                return: bar\draw(p p\x p\y p\w)
+            return: 0
+        docked:
+            return: NcWindow\State\dockId > 0 && p = NcWindow\side\get(NcWindow\State\dockSide)
+        slot:
+            if: p = NcWindow\State\overlay
+                return: 2
+            return: p != State\first
+        # Page, short step, find, all and local visible-text search.
+        # 21 and 23 limit search to rendered rows, e.g. a terminal.
+        capabilities:
+            if: screen\blocked()
+                return: 0
+            if: screen\extra()
+                if: NcWindow\State\shown = 0
+                    if: NcWindow\State\active > 0
+                        return: 21
+                    return: 23
+                if: NcWindow\State\popup = 3
+                    if: NcShared\State\subject
+                        return: 0
+                    return: 23
+                if: NcTreeDraft\State\base != 0
+                    if: NcTreeDraft\State\discard || NcLive\State\assigning
+                        return: 0
+                    if: NcRevisions\State\mode || NcImages\State\mode || NcTreeDraft\State\compare
+                        return: 1
+                    return: 7
+                return: 23
+            if: NcWindow\State\inputMode != 0 && NcWindow\State\inputMode != 3 && NcWindow\State\inputMode != 12
+                return: 0
+            if: NcWindow\State\popup = 2
+                return: 23
+            if: docked() || p\mode = 13
+                return: 21
+            if: p = NcWindow\State\reader && c.nc_picture_active()
+                return: 1
+            if: NcWindow\State\results
+                return: 3 * (p = NcWindow\State\reader)
+            if: NcWindow\Names\shown
+                return: 3 * (p = NcWindow\Names\owner)
+            if: NcWindow\State\inputMode = 3 && p != NcWindow\State\reader
+                return: 0
+            if: NcWindow\State\inputMode = 12 && p != NcWindow\Names\owner
+                return: 0
+            if: p\database != 0
+                if: p\dbMode = 4
+                    return: 7
+                if: p\dbMode != 0
+                    return: 0
+            if: p\chat && p\chatChoice >= 0
+                return: 3
+            if: p = NcIde\State\owner && NcIde\State\view
+                if: NcIde\State\view = 2 || NcIde\State\view = 3 || NcIde\State\view = 5
+                    return: 7
+                return: 0
+            if: p = NcWindow\State\reader && (c.nm_viewing() || NcDbEditor\State\memory)
+                return: 7
+            if: p\mode = 6
+                return: 21
+            if: p\mode = 1 || p\mode >= 11 || (NcWindow\State\reader != 0 && p != NcWindow\State\reader && p\chat = 0 && p\database = 0)
+                return: 7
+            return: 15
+    field:
+        p :@NcWindow.Page
+        x :int
+        y :int
+        width :int
+        mask :int
+        hint :@char
+        draw:
+            slot :int pane\slot(p)
+            enabled :int mask & 4
+            text :@char c.nc_nav_query(slot)
+            role :int c.NC_NAV + 5
+            if: enabled = 0
+                role := c.NC_NAV_OFF + 5
+            if: width > 6
+                NcConsole\line\put(y x 1 role "")
+                x += 1
+                width -= 1
+            if: enabled && State\editing = p
+                role := c.NC_NAV_FOCUS
+                at :int (cast: (int) c.strlen(text)) - State\suffix
+                last :char text[at]
+                text[at] := 0
+                start :@char text
+                n :int NcConsole\measure\length(text)
+                if: n >= width
+                    skip :int NcConsole\span\cells(@start text (n - width + 2) 0)
+                State\caretX := x + NcConsole\measure\length(start)
+                State\caretY := y
+                text[at] := last
+                text := start
+            else:
+                if: NcWindow\State\inputMode = 3 && p = NcWindow\State\reader
+                    text := NcWindow\State\line
+                if: NcWindow\State\inputMode = 12 && p = NcWindow\Names\owner
+                    text := NcWindow\State\line
+                if: (mask & 16) && slot = State\localSlot
+                    found :int 0
+                    if: screen\extra()
+                        found := c.nc_nav_visible(slot 0 0 NcConsole\Screen\cols (NcConsole\Screen\rows - 1) State\localStep)
+                    else:
+                        found := c.nc_nav_visible(slot p\x (p\y + 1) p\w (p\y + p\h) State\localStep)
+                    State\localStep := 0
+                    if: found = 0
+                        role := c.NC_NAV_MISS
+                if: text[0] = 0 || enabled = 0
+                    if: enabled
+                        role := c.NC_NAV_HINT
+                    text := hint
+            NcConsole\line\put(y x width role text)
+    bar:
+        p :@NcWindow.Page
+        x :int
+        y :int
+        width :int
+        return: int
+        draw:
+            context :int p\mode
+            if: p\chat
+                context := 20
+            if: p\database != 0
+                context := 21
+            if: pane\docked(p)
+                context := 22
+            if: p = NcIde\State\owner
+                context := 30 + NcIde\State\view
+            if: p = NcWindow\State\overlay
+                context := 50 + NcWindow\State\popup
+            if: c.nc_nav_bind(pane\slot(p) context)
+                if: State\editing = p
+                    State\editing := 0
+                if: State\localSlot = pane\slot(p)
+                    State\localSlot := -1
+            button :int width / 10
+            if: button < 2
+                button := 2
+            if: button > 6
+                button := 6
+            mask :int pane\capabilities(p)
+            i :int 0
+            while: i < 9
+                item :@KernelLmx NcWindow\rows\at(State\header i)
+                if: item = 0
+                    break
+                i += 1
+                action :int c.nc_nav_action(NcWindow\literal\read(item "key"))
+                if: action
+                    caption :@char NcWindow\literal\read(item "caption")
+                    n :int button
+                    bit :int 4
+                    if: action = 1 || action = 8
+                        bit := 1
+                    if: action = 2 || action = 7
+                        bit := 2
+                    if: action = 4
+                        bit := 8
+                    if: action = 5
+                        n := width - 7 * button
+                        field\draw(p x y n mask caption)
+                    else:
+                        role :int c.NC_NAV + action
+                        if: (mask & bit) = 0
+                            role := c.NC_NAV_OFF + action
+                        NcConsole\line\put(y x n role caption)
+                    x += n
+            if: screen\extra() = 0 && State\raised = 2
+                c.nc_nav_double(x - width y width)
+            return: 1
+    scroll:
+        p :@NcWindow.Page
+        action :int
+        return: int
+        step:
+            h :int p\h - 2
+            if: action = 2 || action = 7
+                h := (2 * h + 1) / 3
+            if: action < 3
+                return: -h
+            return: h
+        list:
+            if: action = 1 || action = 8
+                return: NcWindow\shift\move(p (3 + (action = 8)))
+            p\focus += step()
+            return: NcWindow\shift\move(p 9)
+        document:
+            if: action = 1 || action = 8
+                return: NcWindow\editing\press(1103 + (action = 8))
+            if: NcWindow\State\editable = 0
+                if: action = 2
+                    return: NcWindow\viewport\scroll(p 21)
+                return: NcWindow\viewport\scroll(p 4)
+            NcWindow\State\detached := 0
+            return: move\caret(step())
+    move:
+        delta :int
+        return: int
+        caret:
+            row :int CmdText\State\row + delta
+            if: row < 0
+                row := 0
+            if: CmdText\line\start(row) < 0
+                row := CmdText\State\rows - 1
+            CmdText\caret\place(row CmdText\State\column CmdText\progress\size())
+            return: 1
+    standalone:
+        action :int
+        query :@char
+        return: int
+        press:
+            k :int 1103 + (action = 8)
+            delta :int NcConsole\device\height() - 2
+            if: action = 2 || action = 7
+                delta := (2 * delta + 1) / 3
+            if: action <= 2
+                delta := -delta
+            if: NcWindow\State\shown = 0
+                if: NcWindow\State\active > 0
+                    return: NcWindow\child\forward(k)
+                State\logOffset -= delta
+                if: State\logOffset < 0
+                    State\logOffset := 0
+                return: 1
+            if: NcWindow\State\popup = 3
+                delta := NcConsole\device\height() - 11
+                if: delta < 1
+                    delta := 1
+                if: action = 2 || action = 7
+                    delta := (delta * 2 + 1) / 3
+                if: action <= 2
+                    delta := -delta
+                if: NcShared\State\document != 0
+                    while: delta != 0
+                        NcShared\keyboard\press(1103 + (delta > 0))
+                        delta += 1 - 2 * (delta > 0)
+                return: 1
+            if: NcTreeDraft\State\base != 0
+                if: action = 3 || action = 6
+                    if: c.strlen(query) < 512U && NcLive\tick\busy() = 0 && NcShared\State\retry = 0
+                        if: NcSearch\State\active = 0
+                            NcTree\keyboard\press(7)
+                        if: NcSearch\State\active
+                            if: c.strcmp(NcSearch\State\query query) != 0
+                                NcSearch\view\clear()
+                                c.strcpy(NcSearch\State\query query)
+                            return: NcSearch\key\press(1101 + (action = 6))
+                    return: 1
+                if: NcTreeDraft\State\compare
+                    while: delta != 0
+                        NcTree\keyboard\press(1101 + (delta > 0))
+                        delta += 1 - 2 * (delta > 0)
+                    return: 1
+                if: action = 1 || action = 8
+                    return: NcTree\keyboard\press(k)
+                if: NcSearch\State\active = 0 && NcLive\tick\busy() = 0
+                    return: move\caret(delta)
+                return: 1
+            if: NcTree\State\doc != 0 && NcTree\State\mode = 0
+                while: delta != 0
+                    NcTree\keyboard\press(1101 + (delta > 0))
+                    delta += 1 - 2 * (delta > 0)
+            return: 1
+    search:
+        p :@NcWindow.Page
+        action :int
+        query :@char
+        return: int
+        document:
+            # locate and findAll consume the search prompt. The command line
+            # may already contain a shell command, so lend them a copy.
+            copy :[4096]char
+            c.strcpy(@copy[0] query)
+            saved :@char NcWindow\State\line
+            NcWindow\State\line := @copy[0]
+            if: action = 4
+                NcWindow\findAll\start()
+            else:
+                NcWindow\locate\next(1 - 2 * (action = 3))
+            NcWindow\State\line := saved
+            return: 1
+        list:
+            if: action = 4
+                files :int p\mode = 0 && p\menu = 0
+                if: NcWindow\namePrompt\show(p (7 * (1 - files)))
+                    c.strcpy(NcWindow\State\line query)
+                    return: NcWindow\nameKey\press(9)
+                return: 1
+            direction :int 1 - 2 * (action = 3)
+            at :int p\focus
+            remaining :int p\count
+            buf :[4128]char
+            while: remaining > 0
+                at := MixaViewer\search\advance(p\count at direction)
+                text :@char @buf[0]
+                if: p\mode = 1
+                    NcWindow\terminalRow\paint(at text)
+                else:
+                    if: p\mode >= 11
+                        c.nm_row((cast: (@c.NmDir) p\machine) at text)
+                    else:
+                        text := NcWindow\caption\text(p at)
+                if: NcFind\caption\contains(text query)
+                    p\focus := at
+                    c.strcpy(NcWindow\Names\previous query)
+                    return: NcWindow\shift\move(p 9)
+                remaining -= 1
+            NcWindow\State\note := "No matching row"
+            return: 1
+    command:
+        p :@NcWindow.Page
+        action :int
+        return: int
+        apply:
+            text :@char c.nc_nav_query(pane\slot(p))
+            paging :int action < 3 || action > 6
+            State\localSlot := -1
+            if: paging = 0 && (action = 5 || text[0] = 0)
+                State\editing := p
+                State\suffix := 0
+                return: 1
+            State\editing := 0
+            if: paging = 0 && (pane\capabilities(p) & 16)
+                State\localSlot := pane\slot(p)
+                State\localStep := 1 - 2 * (action = 3)
+                return: 1
+            if: screen\extra()
+                return: standalone\press(action text)
+            k :int 1103 + (action = 8)
+            if: pane\docked(p)
+                return: NcWindow\child\forward(k)
+            if: p\mode = 13
+                return: NcMachine.keys\press(p k)
+            if: p\mode = 6
+                return: NcEmbed\input\press(p\sample k NcDirectory\location\base(p\folder))
+            if: NcWindow\State\results
+                return: scroll\list((cast: (@NcWindow.Page) NcWindow\State\overlay) action)
+            if: NcWindow\Names\shown
+                return: scroll\list((cast: (@NcWindow.Page) NcWindow\Names\list) action)
+            if: NcWindow\State\popup = 2 && c.strcmp(p\caption "ABOUT") = 0
+                p\top += scroll\step(p action)
+                return: 1
+            if: p\chat
+                if: p\chatChoice >= 0
+                    p\chatChoice += scroll\step(p action)
+                    if: p\chatChoice < 0
+                        p\chatChoice := 0
+                    if: p\chatChoice > p\chatCount + 2
+                        p\chatChoice := p\chatCount + 2
+                    return: 1
+                return: NcChatNav\bar\press(p action text)
+            if: p\database != 0 || (p = NcIde\State\owner && (NcIde\State\view = 2 || NcIde\State\view = 3))
+                return: NcDataNav\bar\press(p action text)
+            if: p = NcWindow\State\reader
+                if: paging
+                    return: scroll\document(p action)
+                return: search\document(p action text)
+            if: paging
+                return: scroll\list(p action)
+            return: search\list(p action text)
+    event:
+        k :int
+        return: int
+        route:
+            if: k = 0 || k = 1201 || k < 0
+                return: k
+            if: k > c.NC_NAV_TAP && k <= c.NC_NAV_TAP + 8
+                action :int k - c.NC_NAV_TAP
+                x :int NcConsole\Screen\mouseX
+                y :int NcConsole\Screen\mouseY
+                p :@NcWindow.Page (cast: (@NcWindow.Page) NcWindow\State\overlay)
+                if: NcWindow\State\shown && NcWindow\State\popup = 0
+                    i :int 0
+                    while: i < 2
+                        q :@NcWindow.Page NcWindow\side\get(i)
+                        if: q != NcKeyPanel\State\page && (NcWindow\State\full = 0 || i = NcWindow\State\side) && y = q\y && x >= q\x && x < q\x + q\w
+                            p := q
+                            if: NcWindow\State\reader = 0 || p = NcWindow\State\reader || p\database != 0 || p\chat
+                                NcWindow\State\side := i
+                            if: NcWindow\State\dockId > 0
+                                NcWindow\State\active := 0
+                                if: pane\docked(p)
+                                    NcWindow\State\active := NcWindow\State\dockId
+                            break
+                        i += 1
+                    if: i = 2
+                        return: 0
+                NcCorrection\control\reset()
+                NcWindow\State\note := 0
+                if: NcWindow\State\inputMode = 12 && NcWindow\Names\shown = 0
+                    if: action = 4
+                        NcWindow\nameKey\press(9)
+                    if: action = 3 || action = 6
+                        NcWindow\nameKey\press(14 + 2 * (action = 3))
+                    if: action >= 3 && action <= 6
+                        return: 0
+                if: NcWindow\State\inputMode = 3 && action >= 3 && action <= 6
+                    if: action = 5
+                        return: 0
+                    if: action = 4
+                        return: 9
+                    return: 14 + 2 * (action = 3)
+                command\apply(p action)
+                return: 0
+            if: State\editing != 0
+                target :@NcWindow.Page (cast: (@NcWindow.Page) State\editing)
+                if: k = 2000 || k = 8 || k = 1110 || (k >= 1105 && k <= 1108)
+                    c.nc_nav_reset(pane\slot(target))
+                    text :@char c.nc_nav_query(pane\slot(target))
+                    State\suffix := NcWindow\inputLine\edit(text State\suffix k)
+                    return: 0
+                if: k = 13 || k = 1101 || k = 1102 || k = 9
+                    action :int 6
+                    if: k = 1101
+                        action := 3
+                    if: k = 9 && (pane\capabilities(target) & 8)
+                        action := 4
+                    command\apply(target action)
+                    return: 0
+                State\editing := 0
+                if: k = 27
+                    return: 0
+            return: k

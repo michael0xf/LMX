@@ -1,0 +1,203 @@
+include: "<navigator.h>"
+include: "<string.h>"
+
+NcDataNav:
+    # Output scroll is measured from the end. Several hits may share the
+    # last screen, so retain the actual row as well as the viewport.
+    Output:
+        owner :@ 0
+        rows :int 0
+        scroll :int 0
+        hit :int -1
+    ---
+    ide:
+        p :@NcWindow.Page
+        delta :int
+        direction :int
+        query :@char
+        return: int
+        move:
+            output :int NcIde\State\view = 2
+            rows :int NcIde\State\count
+            row :int NcIde\State\choice
+            if: output
+                rows := NcSessions\tick\lines()
+                row := rows - (p\h - 2) - NcIde\State\scroll
+                if: row < 0
+                    row := 0
+                if: delta = 0 && Output\owner = NcIde\State\console && Output\rows = rows && Output\scroll = NcIde\State\scroll && Output\hit >= 0
+                    row := Output\hit
+                Output\hit := -1
+            if: delta = 0
+                left :int rows
+                table :@int NcIde\State\items
+                while: left > 0
+                    row := MixaViewer\search\advance(rows row direction)
+                    label :@char "New file..."
+                    if: output
+                        label := NcSessions\text\log(row)
+                    else:
+                        if: row > 0
+                            label := NcDirectory\row\name(p\folder table[row])
+                    if: NcFind\caption\contains(label query)
+                        break
+                    left -= 1
+                if: left = 0
+                    NcWindow\State\note := "Text not found"
+                    return: 1
+            else:
+                row += delta
+                if: row >= rows
+                    row := rows - 1
+                if: row < 0
+                    row := 0
+            if: output
+                scroll :int rows - (p\h - 2) - row
+                if: scroll < 0
+                    scroll := 0
+                NcIde\State\scroll := scroll
+                if: delta = 0
+                    Output\owner := NcIde\State\console
+                    Output\rows := rows
+                    Output\scroll := scroll
+                    Output\hit := row
+            else:
+                NcIde\State\choice := row
+            return: 1
+    # Search the same values as the grid, including saved profile names.
+    # Never inspect connection strings or fetch another page for a match.
+    grid:
+        p :@NcWindow.Page
+        action :int
+        direction :int
+        query :@char
+        return: int
+        find:
+            db :@ p\database
+            rows :int NcDatabase.panel\rows(p)
+            cols :int c.lmnav_cols(db)
+            row :int p\dbRow
+            col :int p\dbColumn
+            left :int rows
+            if: action = 4
+                left := rows * cols
+            while: left > 0
+                if: action = 4
+                    col := MixaViewer\search\advance(cols col 1)
+                if: action != 4 || col = 0
+                    row := MixaViewer\search\advance(rows row direction)
+                label :@char 0
+                if: c.lmnav_level(db) = 0 && row >= 4
+                    names :@@char NcDatabase\Book\names
+                    label := names[row - 4]
+                else:
+                    label := c.lmnav_text(db row col)
+                if: NcFind\caption\contains(label query)
+                    p\dbRow := row
+                    p\dbColumn := col
+                    return: 1
+                left -= 1
+            NcWindow\State\note := "Text not found"
+            return: 1
+    # Detail is one cell wrapped in display columns. Use the same boundaries
+    # as NcDatabase.view, even when the needle crosses a display line.
+    detail:
+        p :@NcWindow.Page
+        delta :int
+        direction :int
+        query :@char
+        return: int
+        move:
+            if: delta < 0
+                p\dbDetail += delta
+                if: p\dbDetail < 0
+                    p\dbDetail := 0
+                return: 1
+            text :@char c.lmnav_text(p\database p\dbRow p\dbColumn)
+            stop :@char text
+            n :int 0
+            if: delta = 0
+                n := (cast: (int) c.strlen(query))
+                stop := text + c.strlen(text)
+            row :int 0
+            hit :int -1
+            wrap :int -1
+            while: text[0] != 0
+                rest :@char text
+                NcConsole\span\cells(@rest text p\w 0)
+                if: rest = text
+                    break
+                if: delta = 0
+                    while: text < rest && stop - text >= n
+                        if: (text[0] & 192) != 128 && CmdText\compare\same(text query n)
+                            if: direction < 0
+                                wrap := row
+                                if: row < p\dbDetail
+                                    hit := row
+                            else:
+                                if: row > p\dbDetail
+                                    p\dbDetail := row
+                                    return: 1
+                                if: wrap < 0
+                                    wrap := row
+                            break
+                        text += 1
+                row += 1
+                text := rest
+                if: delta > 0 && row >= p\dbDetail + delta + p\h - 3
+                    break
+            if: delta > 0
+                if: row - (p\h - 3) > p\dbDetail
+                    p\dbDetail := row - (p\h - 3)
+            else:
+                if: hit < 0
+                    hit := wrap
+                if: hit < 0
+                    NcWindow\State\note := "Text not found"
+                else:
+                    p\dbDetail := hit
+            return: 1
+    bar:
+        p :@NcWindow.Page
+        action :int
+        query :@char
+        return: int
+        press:
+            height :int p\h - 2
+            if: p\database != 0
+                height -= 1
+                if: c.lmnav_busy(p\database) || (p\dbMode != 0 && p\dbMode != 4)
+                    return: 1
+            if: height < 1
+                return: 1
+            direction :int 1
+            if: action <= 3
+                direction := -1
+            delta :int 0
+            if: action = 1 || action = 8
+                delta := direction * height
+            if: action = 2 || action = 7
+                delta := direction * ((height * 2 + 1) / 3)
+            if: p\database != 0
+                if: p\dbMode = 4
+                    return: detail\move(p delta direction query)
+                if: delta = 0
+                    return: grid\find(p action direction query)
+                if: action = 1 || action = 8
+                    peer :@NcWindow.Page NcWindow\side\get(1 - NcWindow\State\side)
+                    return: NcDatabase.keys\press(p peer (1103 + (action = 8)))
+                p\dbRow += delta
+                rows :int NcDatabase.panel\rows(p)
+                if: p\dbRow >= rows
+                    p\dbRow := rows - 1
+                if: p\dbRow < 0
+                    p\dbRow := 0
+                return: 1
+            if: NcIde\State\view = 2
+                v :@NcEmbed.Local (cast: (@NcEmbed.Local) NcIde\State\console)
+                if: v != 0
+                    NcEmbed\scope\swap(v)
+                    ide\move(p delta direction query)
+                    NcEmbed\scope\swap(v)
+                return: 1
+            return: ide\move(p delta direction query)

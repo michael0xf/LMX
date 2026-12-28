@@ -40,7 +40,7 @@ typedef struct {
 } NcFace;
 static struct {
     int x,y,w,h,dx,dy,r,n;
-    NcFace face[87];
+    NcFace face[84];
 } pad;
 
 void nc_keyboard_begin(int x,int y,int w,int h) {
@@ -57,16 +57,33 @@ void nc_keyboard_begin(int x,int y,int w,int h) {
     if (pad.r>256) pad.r=256;
 }
 void nc_keycap(int row,int col,int role,const char *label) {
-    if (pad.n>=87 || pad.r<1 || !label || !*label) return;
+    if (pad.n>=84 || pad.r<1 || !label || !*label) return;
     int n=12+(row&1);
     NcFace *b=&pad.face[pad.n++];
     b->row=row; b->col=col; b->role=role;
     b->x=pad.x+(pad.w+(2*col+1-n)*pad.dx)/2;
-    /* Adjacent disks share a tangent between two consecutive pixel centres.
-       Keep the rest of the bottom row on its normal staggered grid. */
-    if (row==6 && (col==5 || col==6))
-        b->x=pad.x+pad.w/2+(col==5?-pad.r-1:pad.r);
-    b->y=pad.y+(pad.h+(2*row-6)*pad.dy)/2;
+    /* Keep the outer controls on the same staggered edges. Distribute
+       spare room even when only one or no optional layout is installed. */
+    if (!row || row==6) {
+        int last=row?10:9;
+        if (!row) {
+            for (int i=2;i<=3;i++) if (!*nc_key_title(i)) {
+                --last;
+                if (b->col>i+1) --col;
+            }
+        }
+        b->x=pad.x+(pad.w+(2*col-last)*pad.dx*11/last)/2;
+        if (row==6 && (col==4 || col==5)) {
+            int join=pad.x+(pad.w-pad.dx*11/10)/2;
+            b->x=join+(col==4?-pad.r-1:pad.r);
+        }
+    }
+    /* Keep the letter block intact. Share the two outer margins
+       between the gaps above and below F1...F10 and above Ctrl. */
+    int spare=pad.h-6*pad.dy-(2*pad.r+1);
+    int gap=SDL_max(0,(spare-2*SDL_max(1,pad.r/4))/3);
+    int band=row==0?-3:row==1?-1:row==6?3:1;
+    b->y=pad.y+(pad.h+(2*row-6)*pad.dy+band*gap)/2;
     snprintf(b->label,sizeof b->label,"%s",label);
 }
 static int nc_key_hit(float x,float y) {
@@ -140,7 +157,7 @@ static void nc_draw_keys(int light) {
             for (int x=-r;x<=r;++x) {
                 int d=r*r-x*x-y*y;
                 if (d<0) continue;
-                if (d>=r || (b->row==6 && !y && ((b->col==5 && x==r) || (b->col==6 && x==-r)))) p[x]=bg;
+                if (d>=r || (b->row==6 && !y && ((b->col==4 && x==r) || (b->col==5 && x==-r)))) p[x]=bg;
                 else {
                     unsigned a=128+127*d/r, z=256-a, prev=p[x];
                     p[x]=0xff000000u|((((bg&0xff00ff)*a+(prev&0xff00ff)*z)>>8)&0xff00ff)|

@@ -63,19 +63,27 @@ def tap(ui, label):
 def check_circles(ui):
     a, s = key(ui, 'a'), key(ui, 's')
     caps = keycaps(ui)
-    assert len(caps) == 87
-    for row, count in enumerate((12, 13, 12, 13, 12, 13, 12)):
+    assert len(caps) == 84
+    for row, count in enumerate((10, 13, 12, 13, 12, 13, 11)):
         assert sorted(k.index for k in caps if k.row == row) == list(range(count)), (row, caps)
     assert [k.label for k in caps if k.row == 1] == [
         'Esc', *(f'F{i}' for i in range(1, 11)), 'Ins', 'Del']
     assert [k.label for k in caps if k.row == 6][-5:] == ['←', '→', '↑', '↓', '↵']
-    assert not any(k.label == 'Fn' for k in caps)
+    assert not any(k.label in ('Fn', 'P↑', 'P↓', 'AltGr') for k in caps)
     assert a.radius > 3 and all(cap.radius == a.radius for cap in caps)
     assert s.y == a.y and s.x > a.x
+    centers = [next(k.y for k in caps if k.row == row) for row in range(7)]
+    gaps = [b - a for a, b in zip(centers, centers[1:])]
+    assert gaps[2] == gaps[3] == gaps[4]
+    assert min(gaps[0], gaps[1], gaps[5]) > gaps[3], gaps
     row = [k for k in caps if k.row == 6]
+    assert [k.label for k in row[:4]] == ['Ctrl', 'Alt', 'Hom', 'End']
+    assert key(ui, 'Á').row == 0
+    assert key(ui, 'US').x - key(ui, 'AI').x > s.x - a.x
+    assert row[1].x - row[0].x > s.x - a.x
     left, right = [k for k in row if k.label == '␣']
     assert right.x - left.x == 2 * a.radius + 1
-    assert min(left.x - row[4].x, row[7].x - right.x) > right.x - left.x
+    assert min(left.x - row[3].x, row[6].x - right.x) > right.x - left.x
     gap = ((a.x + s.x) // 2, a.y)
     corner = (a.x + a.radius - 1, a.y + a.radius - 1)
     for x, y in (gap, corner):
@@ -164,9 +172,41 @@ def symbols(ui):
     press(ui, '@', 'US')
 
 
+def compose(ui):
+    # The caret is between a and хвост. A pending accent changes neither
+    # the text nor the caret. Backspace and Esc each cancel just the accent.
+    press(ui, 'PT', '~')
+    frame = ui.wait('aхвост', 5)
+    assert '1:2  F2 Save' in frame, frame
+    press(ui, '⌫', '´', 'Esc')
+    ui.wait('aхвост', 5)
+    entered = ''
+
+    def type_keys(expected, *labels):
+        nonlocal entered
+        press(ui, *labels)
+        entered += expected
+        ui.wait('a' + entered + 'хвост', 5)
+
+    type_keys('aãÉ', 'a', '~', 'a', '´', '⇧', 'E')
+    type_keys('êàü', '⇧', '^', 'e', '⇧', '`', 'a', '⇧', '¨', 'u')
+    type_keys('~´', '~', '␣', '´', '´')
+    type_keys('~b', '~', 'b')  # no composition, emit both characters
+    type_keys('~é', '~', '´', 'e')  # new dead key starts a second pair
+    type_keys('άΪ', 'EL', '΄', 'α', '⇧', '¨', '⇧', 'Ι')
+    # The same tilde is literal on PT AltGr, US Shift and the symbol page.
+    type_keys('~a', 'PT', 'Á', '~', 'a')
+    type_keys('~a', 'US', '⇧', '~', 'a')
+    type_keys('~', '#+=', '~')
+    press(ui, 'US', *('⌫' for _ in entered))
+    frame = ui.wait('aхвост', 5)
+    assert '1:2  F2 Save' in frame, frame
+
+
 def layouts(ui):
     press(ui, 'US')
     check_circles(ui)
+    compose(ui)
     ui.event('text !')
     ui.wait('a!хвост', 5)
     press(ui, '⌫', '⇧', 'B', '␣', 'RU', 'я')
@@ -180,7 +220,7 @@ def layouts(ui):
     press(ui, 'ж', '⇧', 'Ж', '␣', 'EL', 'α', 'β', 'PT', 'ç')
     ui.wait('aB яжЖ αβçхвост', 5)
     # Both arrows cross a whole UTF-8 character.
-    press(ui, '←', '␣', '→', 'US', 'Á', 'é', 'ё')
+    press(ui, '←', '␣', '→', '´', 'e', 'RU', 'ё')
     symbols(ui)
     ui.wait('aB яжЖ αβ çéё@хвост', 5)
     press(ui, '⇄', '↵')

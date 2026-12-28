@@ -5,8 +5,15 @@ void nc_keyboard_active(int on);
 void nc_keyboard_begin(int x,int y,int w,int h);
 void nc_keycap(int row,int col,int role,const char *label);
 int nc_key_default(void);
+int nc_key_nav(int layout,int index,int shift,int altgr,char *label);
+int nc_key_shortcut(int code,int ascii,int shift,int chord,char *out);
 char *nc_key_title(int layout);
 int nc_key_letter(int layout,int ascii,int shift,int altgr,char *out);
+/* Dead key ID is its literal accent, or zero. In a buffer of >=5 bytes,
+   compose a single UTF-8 scalar in place. Failure preserves the input. */
+int nc_key_dead(int layout,int ascii,int shift,int altgr);
+int nc_key_compose(int dead,char *text);
+int nc_key_miss(int pending,const char *next,int dead,char *out);
 int nc_key_symbol(int position,int page,char *out);
 int nc_key_pages(void);
 #endif

@@ -2,6 +2,83 @@
 #define NC_PORT_SDL_H
 /* The platform owns the window. L2 supplies the font list in document order. */
 static inline void nc_key_frame(void) { nc_frame.keypad=1; }
+/* IDs come from the same layout document as the desktop viewer.
+   Keep both query and cursor out of the shell command / editor text. */
+#define NC_NAV 60
+#define NC_NAV_OFF 70
+#define NC_NAV_FOCUS 85
+#define NC_NAV_HINT 86
+#define NC_NAV_MISS 87
+#define NC_NAV_MATCH 4
+#define NC_NAV_TOP 90
+#define NC_NAV_TAP 1540
+static inline int nc_nav_action(const char *id) {
+    static const char *const names[]={"prev-page","half-page-up","find-up","search-all",
+                                      "find-input","find-down","half-page-down","next-page"};
+    for (int i=0;i<8;i++) if (!strcmp(id,names[i])) return i+1;
+    return 0;
+}
+static inline char *nc_nav_query(int slot) {
+    static char queries[3][4096];
+    return queries[slot];
+}
+/* Local screen search has no access to the child process. Match complete
+   UTF-8 cells and keep the terminal's own colours and attributes intact. */
+static int nc_nav_match[3]={-1,-1,-1};
+static inline int nc_nav_visible(int slot,int x,int from,int w,int limit,int direction) {
+    NcFrame *f=&nc_frame;
+    const char *query=nc_nav_query(slot);
+    if (f->failed || !*query || x<0 || w<=0 || x+w>f->cols ||
+        from<0 || from>=limit || limit>f->rows) return 0;
+    int total=w*(limit-from),pos=nc_nav_match[slot];
+    if (pos<0 || pos>=total) pos=direction<0?0:total-1;
+    int count=direction?total:1;
+    size_t length=strlen(query);
+    while (count--) {
+        pos=(pos+direction+total)%total;
+        int col=pos%w;
+        NcCell *line=f->cells+(from+pos/w)*f->cols+x;
+        if (!line[col].width) continue;
+        size_t bytes=0;
+        int end=col;
+        while (end<w && bytes<length) {
+            NcCell *cell=line+end;
+            const char *s=cell->len?f->text+cell->off:" ";
+            size_t n=cell->len?cell->len:1;
+            if (n>length-bytes || memcmp(query+bytes,s,n)) break;
+            bytes+=n;
+            end+=cell->width?cell->width:1;
+        }
+        if (bytes==length) {
+            nc_nav_match[slot]=pos;
+            for (int i=col;i<end && i<w;i++) line[i].attrs|=NC_NAV_MATCH;
+            return 1;
+        }
+    }
+    nc_nav_match[slot]=-1;
+    return 0;
+}
+static inline void nc_nav_reset(int slot) { nc_nav_match[slot]=-1; }
+static inline int nc_nav_bind(int slot,int context) {
+    static int last[3];
+    if (last[slot]==context) return 0;
+    last[slot]=context;
+    nc_nav_reset(slot);
+    *nc_nav_query(slot)=0;
+    return 1;
+}
+static inline void nc_nav_double(int x,int y,int w) {
+    nc_frame_line(y-1,x,w,NC_NAV_TOP);
+}
+/* The body and all its existing mouse handlers use y+1. Only the title
+   is drawn one row higher to free a line for the document's header. */
+static inline void nc_nav_lift(int x,int y,int w,int rows) {
+    NcFrame *f=&nc_frame;
+    if (!f->failed && y>=rows && y<f->rows && x>=0 && w>0 && x+w<=f->cols) {
+        NcCell *row=f->cells+y*f->cols+x;
+        memcpy(row-rows*f->cols,row,(size_t)w*sizeof *row);
+    }
+}
 void nc_gui_family(const char *family);
 int nc_gui_open(int height);
 void nc_gui_close(void);

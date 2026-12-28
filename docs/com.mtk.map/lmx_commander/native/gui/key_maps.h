@@ -5,18 +5,30 @@
    is changed. A map with only a language tag can use a known preset. */
 typedef struct {
     uint32_t ch[4][128];
+    int nav[4][5]; /* Left, Right, Up, Down, Backspace by level. Zero = unspecified. */
+    uint8_t dead[128]; /* one bit per level, independent of the glyph */
     char name[8];
     int english,known;
 } NcKeyMap;
+static void nc_key_set(NcKeyMap *m,int level,int key,uint32_t ch,int dead) {
+    m->ch[level][key]=ch;
+    if (dead) m->dead[key]|=1u<<level;
+    else m->dead[key]&=~(1u<<level);
+}
+static int nc_same_keys(const NcKeyMap *a,const NcKeyMap *b) {
+    return !memcmp(a->ch,b->ch,sizeof a->ch) && !memcmp(a->dead,b->dead,sizeof a->dead);
+}
 static struct {
     NcKeyMap fixed[2],imported[40],*shown[4];
     int count,ready,initial;
+    int device[4][5];
     uint32_t symbols[1024];
     int length;
 } keymaps;
 #ifdef NC_SDL_TEST
 static char nc_test_layouts[512];
 #endif
+#include "key_compose.h"
 #include "key_presets.h"
 static NcKeyMap *nc_add_layout(const char *tag) {
     if (!tag || !*tag || keymaps.count>=40) return NULL;
@@ -72,10 +84,40 @@ static void nc_key_locales(void) {
     SDL_free(locales);
 }
 static const char nc_positions[]="`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./";
+static int nc_motion(SDL_Keycode key) {
+    switch (key) {
+    case SDLK_UP: return 1101;
+    case SDLK_DOWN: return 1102;
+    case SDLK_PAGEUP: return 1103;
+    case SDLK_PAGEDOWN: return 1104;
+    case SDLK_HOME: return 1105;
+    case SDLK_END: return 1106;
+    case SDLK_LEFT: return 1107;
+    case SDLK_RIGHT: return 1108;
+    default: return 0;
+    }
+}
+/* SDL may return the plain key for any missing level. Keep only explicit
+   changes, so an unmodified arrow cannot mask a native XKB assignment. */
+static const int nc_plain_nav[]={1107,1108,1101,1102,8};
+static void nc_device_keys(void) {
+    static const SDL_Scancode scan[]={SDL_SCANCODE_LEFT,SDL_SCANCODE_RIGHT,
+        SDL_SCANCODE_UP,SDL_SCANCODE_DOWN,SDL_SCANCODE_BACKSPACE};
+    for (int i=0;i<5;i++) {
+        for (int level=0;level<4;level++) {
+            SDL_Keymod mods=(level&1?SDL_KMOD_SHIFT:0)|(level&2?SDL_KMOD_MODE:0);
+            SDL_Keycode k=SDL_GetKeyFromScancode(scan[i],mods,false);
+            int code=i==4?(k==SDLK_DELETE?1110:k==SDLK_BACKSPACE?8:0):nc_motion(k);
+            int base=keymaps.device[0][i]?keymaps.device[0][i]:nc_plain_nav[i];
+            if (code && code!=base) keymaps.device[level][i]=code;
+        }
+    }
+}
 /* Match the SDL physical map against the imported ones. A guess based on
    the device locale must never change the fixed US or Greek buttons. */
 static int nc_key_active(void) {
     if (!SDL_HasKeyboard()) return -1;
+    nc_device_keys();
     int best=-1,score=0;
     NcKeyMap actual={0};
     for (const char *s=nc_positions;*s;s++) {
@@ -104,7 +146,8 @@ static int nc_key_active(void) {
     NcKeyMap *m=&keymaps.imported[best];
     for (int level=0;level<4;level++) for (int k=0;k<128;k++) {
         uint32_t ch=actual.ch[level][k];
-        if (ch && (level<2 || (!m->ch[level][k] && ch!=actual.ch[level-2][k])))
+        /* SDL may expose only a fallback glyph for a native dead key. */
+        if (ch && !(m->dead[k]&(1u<<level)) && (level<2 || (!m->ch[level][k] && ch!=actual.ch[level-2][k])))
             m->ch[level][k]=ch;
     }
     return best;
@@ -172,9 +215,9 @@ static void nc_key_prepare(void) {
         for (int i=0;i<keymaps.count && slots<4;i++) {
             NcKeyMap *m=&keymaps.imported[i];
             if (m->english!=english || !strcmp(m->name,"US") || !strcmp(m->name,"EL")) continue;
-            if (!m->known && !memcmp(m->ch,keymaps.fixed[0].ch,sizeof m->ch)) continue;
+            if (!m->known && nc_same_keys(m,&keymaps.fixed[0])) continue;
             if (slots==3 && !strcmp(keymaps.shown[2]->name,m->name)) {
-                if (!memcmp(keymaps.shown[2]->ch,m->ch,sizeof m->ch)) continue;
+                if (nc_same_keys(keymaps.shown[2],m)) continue;
                 strcat(m->name,"2");
             }
             keymaps.shown[slots++]=m;
@@ -184,6 +227,13 @@ static void nc_key_prepare(void) {
     if (active>=0) {
         NcKeyMap *a=&keymaps.imported[active];
         for (int i=0;i<slots;i++) if (!strcmp(a->name,keymaps.shown[i]->name)) keymaps.initial=i;
+    }
+    /* The fixed language buttons keep their alphabets. Laptop navigation
+       belongs to the device even if its active language has no button. */
+    if (keymaps.count) {
+        NcKeyMap *current=&keymaps.imported[active>=0?active:0];
+        for (int i=0;i<2;i++)
+            memcpy(keymaps.fixed[i].nav,current->nav,sizeof current->nav);
     }
     /* The first 12 symbols sit below the entire US number row. Collect
        all user maps, including those without a visible language button. */
@@ -216,14 +266,45 @@ static int nc_key_utf(uint32_t ch,char *out) {
     *SDL_UCS4ToUTF8(ch,out)=0;
     return 1;
 }
-int nc_key_letter(int layout,int ascii,int shift,int altgr,char *out) {
-    if (!*nc_key_title(layout) || ascii<0 || ascii>=128) return 0;
-    NcKeyMap *m=keymaps.shown[layout];
+static int nc_key_level(const NcKeyMap *m,int ascii,int shift,int altgr) {
     int base=altgr && m->ch[2][ascii]?2:0;
     uint32_t lo=m->ch[base][ascii],hi=m->ch[base+1][ascii];
-    int upper=shift==1 || (shift==2 && !nc_is_sign(lo) && !nc_is_sign(hi) && (lo<'0' || lo>'9'));
-    if (altgr && shift==1 && m->ch[3][ascii]) hi=m->ch[3][ascii];
-    return nc_key_utf(upper && hi?hi:lo,out);
+    if (altgr && shift==1 && m->ch[3][ascii]) return 3;
+    int upper=shift==1 || (shift==2 && !(m->dead[ascii]&(3u<<base)) &&
+              !nc_is_sign(lo) && !nc_is_sign(hi) && (lo<'0' || lo>'9'));
+    return upper && hi?base+1:base;
+}
+int nc_key_letter(int layout,int ascii,int shift,int altgr,char *out) {
+    if (!*nc_key_title(layout) || ascii<0 || ascii>=128) return 0;
+    const NcKeyMap *m=keymaps.shown[layout];
+    return nc_key_utf(m->ch[nc_key_level(m,ascii,shift,altgr)][ascii],out);
+}
+int nc_key_dead(int layout,int ascii,int shift,int altgr) {
+    if (!*nc_key_title(layout) || ascii<0 || ascii>=128) return 0;
+    const NcKeyMap *m=keymaps.shown[layout];
+    int level=nc_key_level(m,ascii,shift,altgr);
+    return (m->dead[ascii]&(1u<<level))?(int)m->ch[level][ascii]:0;
+}
+int nc_key_nav(int layout,int index,int shift,int altgr,char *label) {
+    static const int laptop[]={1105,1106,1103,1104};
+    static const char *const names[]={"↑","↓","PgU","PgD","Hom","End","←","→"};
+    nc_key_prepare();
+    if (index<0 || index>=5) return 0;
+    const NcKeyMap *m=layout>=0 && layout<4 && keymaps.shown[layout]?
+                      keymaps.shown[layout]:keymaps.shown[0];
+    int level=(shift==1)+2*!!altgr;
+    int code=keymaps.device[level][index];
+    if (!code) code=m->nav[level][index];
+    if (!code && level==3) {
+        code=keymaps.device[2][index];
+        if (!code) code=m->nav[2][index];
+    }
+    if (!code && altgr && index<4) code=laptop[index];
+    if (!code) code=keymaps.device[0][index];
+    if (!code) code=m->nav[0][index];
+    if (!code) code=nc_plain_nav[index];
+    strcpy(label,index==4?(code==1110?"Del":"⌫"):names[code-1101]);
+    return code;
 }
 int nc_key_pages(void) {
     nc_key_prepare();

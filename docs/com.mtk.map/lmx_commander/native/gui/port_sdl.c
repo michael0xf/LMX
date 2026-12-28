@@ -231,9 +231,14 @@ static int nc_preedit(int x,int y,int right) {
     if (caret<0) caret=x;
     return caret+ui.cw>right?right-ui.cw:caret;
 }
+static int nc_nav_extra(const NcFrame *f,int i) {
+    return i>=f->cols && f->cells[i-f->cols].role==NC_NAV_TOP ? ui.ch : 0;
+}
 static void nc_caret(const NcFrame *f) {
     if (f->y<0 || f->x<0) return;
     int x=f->x*ui.cw,y=f->y*ui.ch;
+    int at=f->y*f->cols+f->x;
+    if (f->cells[at].role==NC_NAV_FOCUS) y-=nc_nav_extra(f,at)/2;
     if (ui.editing && *ui.editing) {
         int right=f->cols;
         const NcCell *row=f->cells+f->y*f->cols;
@@ -249,6 +254,7 @@ static void nc_caret(const NcFrame *f) {
     SDL_SetTextInputArea(ui.window,&r,0);
 }
 #include "key_faces.h"
+#include "nav_faces.h"
 void nc_present(const NcFrame *f) {
     ui.frame=f;
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
@@ -263,10 +269,27 @@ void nc_present(const NcFrame *f) {
             i+=NC_KEY_BUTTON_WIDTH-1;
             continue;
         }
+        if (p->role>NC_NAV && p->role<=NC_NAV_OFF+8 && p->role%10!=5) {
+            int span=1;
+            while (i%f->cols+span<f->cols && p[span].role==p->role && !p[span].start) span++;
+            int extra=nc_nav_extra(f,i);
+            nc_draw_nav(x,y-extra,span*ui.cw,ui.ch+extra,p->role%10,p->role<NC_NAV_OFF,f->light);
+            i+=span-1;
+            continue;
+        }
         NcInk ink=nc_cell_ink(p,f->light);
+        int extra=0;
+        if (p->role==NC_NAV+5 || p->role==NC_NAV_HINT || p->role==NC_NAV_MISS || p->role==NC_NAV_OFF+5 || p->role==NC_NAV_FOCUS) {
+            extra=nc_nav_extra(f,i);
+            ink.bg=f->light?0xf4fbff:0x0d141c;
+            if (p->role==NC_NAV_MISS) ink.fg=f->light?0x8c131e:0xff9780;
+            if (p->role==NC_NAV_OFF+5 || p->role==NC_NAV_HINT) ink.fg=f->light?0x517284:0x7c929e;
+        }
+        if (p->attrs&NC_NAV_MATCH) ink=(NcInk){0x06245c,0xffdb74};
         if (ui.select && i>=lo && i<=hi && (!ui.terminalSelection || p->role==NC_VT)) ink=(NcInk){0,0xa0dfff};
-        nc_fill(x,y,w,ui.ch,nc_pixel(ink.bg));
-        if (p->len) nc_draw(x,y,w,f->text+p->off,p->len,nc_pixel(ink.fg));
+        nc_fill(x,y-extra,w,ui.ch+extra,nc_pixel(ink.bg));
+        if (p->len) nc_draw(x,y-extra/2,w,f->text+p->off,p->len,nc_pixel(ink.fg));
+        if (p->role==NC_NAV_FOCUS) nc_fill(x,y+ui.ch-1,w,1,0xff48e9eb);
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
@@ -334,6 +357,13 @@ static int nc_queue(const char *value,char *out) {
     ui.input=strdup(value); ui.offset=0;
     return nc_next_text(out);
 }
+int nc_key_miss(int pending,const char *next,int dead,char *out) {
+    char pair[9];
+    char *tail=SDL_UCS4ToUTF8((uint32_t)pending,pair);
+    if (dead) { *tail=0; strcpy(out,pair); return 2000; }
+    strcpy(tail,next);
+    return nc_queue(pair,out);
+}
 static int nc_zoom(int height) {
     return nc_typeface(height) && nc_size()?1201:0;
 }
@@ -341,7 +371,13 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     SDL_Keycode k=event->key;
     SDL_Keymod m=event->mod;
     int alt=(m&SDL_KMOD_ALT)!=0,ctrl=(m&SDL_KMOD_CTRL)!=0;
-    if ((ui.editing && *ui.editing) || (alt && ctrl) || (m&SDL_KMOD_MODE)) return 0;
+    if (ui.editing && *ui.editing) return 0;
+    /* A layout may have translated AltGr + an arrow to a navigation key.
+       Keep that result without treating text-level AltGr as Ctrl+Alt. */
+    if ((alt && ctrl) || (m&SDL_KMOD_MODE)) {
+        if (k==SDLK_DELETE && event->scancode==SDL_SCANCODE_BACKSPACE) return 1110;
+        return nc_motion(k);
+    }
     if (alt && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return 1510;
     if (ctrl && k==SDLK_TAB) return 1511;
     if (ctrl && (k==SDLK_EQUALS || k==SDLK_PLUS || k==SDLK_KP_PLUS)) return nc_zoom(ui.height+1);
@@ -363,18 +399,33 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     case SDLK_ESCAPE: return 27;
     case SDLK_BACKSPACE: return 8;
     case SDLK_TAB: return (m&SDL_KMOD_SHIFT)?1111:9;
-    case SDLK_UP: return 1101;
-    case SDLK_DOWN: return 1102;
-    case SDLK_PAGEUP: return 1103;
-    case SDLK_PAGEDOWN: return 1104;
-    case SDLK_HOME: return ctrl ? 1112 : 1105;
-    case SDLK_END: return ctrl ? 1113 : 1106;
-    case SDLK_LEFT: return 1107;
-    case SDLK_RIGHT: return 1108;
+    case SDLK_HOME: if (ctrl) return 1112; break;
+    case SDLK_END: if (ctrl) return 1113; break;
     case SDLK_INSERT: return 1109;
     case SDLK_DELETE: return 1110;
-    default: return 0;
     }
+    return nc_motion(k);
+}
+/* Use the same local dispatch as SDL, including clipboard and zoom.
+   No OS input events are posted. */
+int nc_key_shortcut(int code,int ascii,int shift,int chord,char *out) {
+    SDL_KeyboardEvent key={0};
+    key.mod=(shift?SDL_KMOD_LSHIFT:0)|(chord==3002?SDL_KMOD_LCTRL:chord==3003?SDL_KMOD_LALT:0);
+    switch (code) {
+    case 9: key.key=SDLK_TAB; break;
+    case 13: key.key=SDLK_RETURN; break;
+    case 1105: key.key=SDLK_HOME; break;
+    case 1106: key.key=SDLK_END; break;
+    case 1109: key.key=SDLK_INSERT; break;
+    case 2000:
+        key.scancode=nc_key_position(ascii);
+        key.key=ascii;
+        break;
+    default:
+        if (code<1001 || code>1010) return code;
+        key.key=SDLK_F1+code-1001;
+    }
+    return nc_key_event(&key,out);
 }
 static int nc_hit(float x,float y,int *col,int *row) {
     if (x<0 || y<0 || x>=ui.logicalW || y>=ui.logicalH) return 0;
@@ -466,8 +517,23 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         if (e.button.button==SDL_BUTTON_LEFT && nc_hit(e.button.x,e.button.y,x,y)) {
             int hit=nc_key_hit(e.button.x,e.button.y);
             if (hit<0) break;
-            if (hit>0) { ui.select=0; return hit; }
+            if (hit>0) return hit;
             if (nc_launcher_at(ui.frame,*x,*y)) { ui.select=0; return 1526; }
+            const NcFrame *frame=ui.frame;
+            if (frame && !frame->failed && *x<frame->cols && *y<frame->rows) {
+                int role=frame->cells[*y*frame->cols+*x].role;
+                if (role==NC_NAV_TOP && *y+1<frame->rows) {
+                    role=frame->cells[(*y+1)*frame->cols+*x].role;
+                    if (role<NC_NAV || role>NC_NAV_MISS) break;
+                    ++*y;
+                }
+                if (role==NC_NAV_FOCUS || role==NC_NAV_HINT || role==NC_NAV_MISS) role=NC_NAV+5;
+                if (role>NC_NAV && role<=NC_NAV_OFF+8) {
+                    ui.select=0;
+                    if (role>=NC_NAV_OFF) break;
+                    return NC_NAV_TAP+role-NC_NAV;
+                }
+            }
             if (nc_on_divider(*x,*y)) { ui.drag=1; break; }
             if (SDL_GetModState()&SDL_KMOD_SHIFT) {
                 const NcFrame *f=ui.frame;

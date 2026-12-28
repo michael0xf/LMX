@@ -1,0 +1,174 @@
+"""Use mouse presses on both headers of an NC_SDL_CHECK build."""
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+
+from keyboard_sdl import Sdl, keycaps, press, tap
+
+
+def buttons(ui, side=0):
+    # Use the real layout captions. A double-cell lens takes two cells.
+    labels = ('⎗', '↑▭', '↑🔍', 'all', '🔎↓', '▭↓', '⎘')
+    hits = []
+    for y, row in enumerate(ui.frame().splitlines()):
+        cells = row.replace('🔍', '🔍 ').replace('🔎↓', '🔎↓ ')
+        while '⎗' in cells:
+            start = cells.index('⎗')
+            names = [cells.index(label, start) for label in labels]
+            assert names == sorted(names), row
+            hits.append((y, names))
+            cells = cells[:start] + ' ' + cells[start+1:]
+    return hits[side]
+
+
+def click(ui, side, name, upper=False):
+    y, (prev, up, backward, all_, forward, down, next_) = buttons(ui, side)
+    b = (up - prev)
+    x = {'prev': prev, 'up': up, 'back': backward, 'all': all_, 'find': all_ + b,
+         'forward': forward, 'down': down, 'next': next_}[name]
+    ui.event(f'tap {x + b//2} {y - int(upper)}')
+
+
+def laptop(ui):
+    # Check the labelled disks, including the two additional Hom/End
+    # positions. Test with no system override for the navigation layer.
+    def arrows():
+        return [k.label for k in keycaps(ui) if k.row == 6][6:10]
+
+    ui.event('layouts')
+    tap(ui, '[Kbd]')
+    press(ui, 'US')
+    ui.event('Ctrl+Home')
+    press(ui, 'Á')
+    assert arrows() == ['Hom', 'End', 'PgU', 'PgD']
+    press(ui, 'PgD')
+    assert arrows() == ['←', '→', '↑', '↓']
+    paged = ui.frame()
+    press(ui, 'Á', 'PgU')
+    first = ui.frame()
+    assert first != paged
+    ui.event('PageDown')
+    assert ui.frame() == paged
+    ui.event('PageUp')
+    assert ui.frame() == first
+    for button, event in ((6, 'Home'), (7, 'End')):
+        ui.event('Right')
+        before = ui.frame()
+        press(ui, 'Á')
+        ui.event(f'tapkey 6 {button}')
+        after = ui.frame()
+        ui.event(event)
+        assert before != after and ui.frame() == after
+    for button, event in (('End', 'Ctrl+End'), ('Hom', 'Ctrl+Home')):
+        press(ui, 'Ctrl', button)
+        after = ui.frame()
+        ui.event(event)
+        assert ui.frame() == after
+    press(ui, '×')
+
+
+def terminal(ui):
+    # Two copies per line (TTY echo and cat). Only the query field should
+    # contribute a third ELL. A leaked Return would also add a blank line.
+    ui.event('text pty cat')
+    ui.event('Return')
+    ui.wait('cat', 5)
+    ui.event('text HELLO')
+    ui.event('Return')
+    ui.wait('HELLO', 5, occurrences=2)
+    click(ui, 0, 'find')
+    ui.event('text ELL')
+    ui.event('Return')
+    ui.event('text WORLD')
+    ui.event('Return')
+    frame = ui.wait('WORLD', 5, occurrences=2)
+    assert frame.count('ELL') == 3 and 'HELLO\nHELLO\nWORLD\nWORLD' in frame, frame
+    ui.event('Ctrl+D')
+    ui.wait('Left-00.txt', 6)
+
+
+def exercise(exe):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for directory in ['Left', 'Right']:
+            (root / directory).mkdir()
+            for i in range(75):
+                (root / directory / f'{directory}-{i:02d}.txt').touch()
+        document = root / 'Left/Left-00.txt'
+        original = ''.join(f'row {i:03d}\n' for i in range(130))
+        document.write_bytes(original.encode())
+        ui = Sdl(str(exe), root)
+        try:
+            ui.wait('Left-00.txt', 8)
+            for side in (0, 1):
+                click(ui, side, 'next', upper=True)
+                after = ui.frame()
+                click(ui, side, 'prev')
+                ui.wait(('Left', 'Right')[side]+'-00.txt', 4)
+                ui.event('PageDown')
+                assert ui.frame() == after
+                ui.event('Home')
+                click(ui, side, 'down')
+                part = ui.frame()
+                assert after != part
+                click(ui, side, 'up')
+                assert ui.frame() != part
+                ui.event('Home')
+            ui.event('text unfinished')
+            click(ui, 0, 'find')
+            ui.event('text left-64')
+            click(ui, 0, 'forward')
+            ui.wait('Left-64.txt', 4)
+            click(ui, 1, 'find')
+            ui.event('text right-51')
+            ui.event('Return')
+            frame = ui.wait('Right-51.txt', 4)
+            assert 'unfinished' in frame and 'left-64' in frame and 'right-51' in frame, frame
+            click(ui, 0, 'all')
+            ui.wait('Matches 1', 4)
+            ui.event('Escape')
+            ui.wait('unfinished', 4)
+            ui.event('Escape')
+            ui.event('Home')
+            ui.event('Down')
+            ui.event('F3')
+            ui.wait('row 000', 4)
+            click(ui, 1, 'next')
+            after = ui.frame()
+            click(ui, 1, 'prev')
+            ui.wait('row 000', 4)
+            ui.event('PageDown')
+            assert ui.frame() == after
+            click(ui, 1, 'prev')
+            click(ui, 1, 'find')
+            ui.event('text row 093')
+            click(ui, 1, 'back')
+            ui.wait('row 093', 4)
+            click(ui, 1, 'all')
+            ui.wait('All documents', 4)
+            ui.event('Escape')
+            ui.event('F4')
+            ui.wait('F2 Save', 4)
+            laptop(ui)
+            ui.event('portrait')
+            ui.wait('Bottom', 5)
+            click(ui, 1, 'find')
+            tap(ui, '[Kbd]')
+            press(ui, 'US', 'Hom', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del',
+                  '1', '2', '0', '↵')
+            ui.wait('row 120', 4)
+            click(ui, 0, 'prev')
+            assert 'Edit *' not in ui.frame()
+            press(ui, '×')
+            ui.event('Escape')
+            ui.wait('Left-00.txt', 4)
+            assert document.read_bytes() == original.encode()
+            if sys.platform.startswith('linux'):
+                terminal(ui)
+        finally:
+            ui.close()
+    print('PASS SDL pane headers, paging, wrapped find, all, keyboard and draft isolation')
+
+
+if __name__ == '__main__':
+    exercise(Path(sys.argv[1]).resolve())

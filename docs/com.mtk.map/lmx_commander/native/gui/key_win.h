@@ -42,7 +42,7 @@ static void nc_win_fill(NcKeyMap *map,HKL layout) {
                     c=0x10000+((c-0xd800)<<10)+(text[1]-0xdc00);
                 else if (n!=1 && n!=-1) continue;
                 if (c<32 || (c>=127 && c<160) || (c>=0xd800 && c<=0xdfff) || c==0xfffd) continue;
-                map->ch[level][(unsigned char)rows[r].keys[i]]=c;
+                nc_key_set(map,level,(unsigned char)rows[r].keys[i],c,n<0);
             }
         }
     }

@@ -87,6 +87,22 @@ static void nc_xkb_gnome(NcXkbNames *names) {
         }
     }
     if (sources) g_variant_unref(sources);
+    /* Options apply to the whole list of GNOME input sources. */
+    void *options=names->layout[0]?dconf_client_read(client,"/org/gnome/desktop/input-sources/xkb-options"):NULL;
+    if (options && g_variant_is_of_type(options,"as")) {
+        size_t count=g_variant_n_children(options),used=0;
+        for (size_t i=0;i<count && i<64;i++) {
+            const char *option=NULL;
+            g_variant_get_child(options,i,"&s",&option);
+            if (!option || !*option) continue;
+            size_t len=strlen(option);
+            if (used+(used!=0)+len>=sizeof names->options) break;
+            if (used) names->options[used++]=',';
+            memcpy(names->options+used,option,len+1);
+            used+=len;
+        }
+    }
+    if (options) g_variant_unref(options);
     g_object_unref(client);
 }
 
@@ -219,8 +235,7 @@ static void nc_import_linux(void) {
         char *id=nc_xkb_next(&layouts),*variant=nc_xkb_next(&variants);
         const char *token="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-";
         if (!*id || strspn(id,token)!=strlen(id) || (variant && strspn(variant,token)!=strlen(variant))) continue;
-        /* XKB uses country codes for pt and br. Seed the appropriate
-           spacing accents for dead keys that XKB cannot turn into text. */
+        /* XKB uses country codes for pt and br. */
         const char *tag=!strcmp(id,"pt")?"pt-PT":!strcmp(id,"br")?"pt-BR":id;
         if (!ctx) { nc_add_layout(tag); continue; }
         NcXkbRuleNames rules={NULL,names.model,id,variant?variant:"",names.options};
@@ -232,7 +247,7 @@ static void nc_import_linux(void) {
         if (map) for (int row=0;row<7;row++) {
             const char *keys=row<4?rows[row]:row==4?"`":row==5?"\\":" ";
             for (int j=0;keys[j];j++) {
-                char key[8];
+                char key[16];
                 if (row<4) snprintf(key,sizeof key,"A%c%02d","EDCB"[row],j+1);
                 else strcpy(key,row==4?"TLDE":row==5?"BKSL":"SPCE");
                 uint32_t code=xkb_keymap_key_by_name(keymap,key);
@@ -240,10 +255,36 @@ static void nc_import_linux(void) {
                 for (int level=0;level<4;level++) {
                     const uint32_t *syms=NULL;
                     if (xkb_keymap_key_get_syms_by_level(keymap,code,0,level,&syms)!=1) continue;
-                    uint32_t ch=xkb_keysym_to_utf32(syms[0]);
+                    /* Dead keysyms have no direct UTF-32 mapping. A
+                       nodeadkeys variant can give the same glyph as a
+                       literal, so import both the glyph and its role. */
+                    uint32_t sym=syms[0];
+                    int dead=sym>=0xfe50 && sym<=0xfe6e;
+                    uint32_t ch=dead?nc_accents[sym-0xfe50].spacing:xkb_keysym_to_utf32(sym);
                     if (ch>=32 && (ch<127 || ch>=160) && ch!=0xfffd && ch<=0x10ffff && !(ch>=0xd800 && ch<=0xdfff))
-                        map->ch[level][(unsigned char)keys[j]]=ch;
+                        nc_key_set(map,level,(unsigned char)keys[j],ch,dead);
                 }
+            }
+        }
+        /* Some laptop maps put Home/End and Prior/Next on level 3.
+           A navigation position must never become a deletion key. */
+        static const char *const nav[]={"LEFT","RGHT","UP","DOWN","BKSP"};
+        /* XKB Home, Left, Up, Right, Down, Prior, Next, End. */
+        static const int motion[]={1105,1107,1101,1108,1102,1103,1104,1106};
+        if (map) for (int j=0;j<5;j++) {
+            uint32_t code=xkb_keymap_key_by_name(keymap,nav[j]);
+            if (code==UINT32_MAX) continue;
+            for (int level=0;level<4;level++) {
+                const uint32_t *syms=NULL;
+                if (xkb_keymap_key_get_syms_by_level(keymap,code,0,level,&syms)!=1) continue;
+                uint32_t sym=syms[0];
+                if (j==4) {
+                    if (sym==0xff08) map->nav[level][j]=8;
+                    if (sym==0xffff || sym==0xff9f) map->nav[level][j]=1110;
+                } else if (sym>=0xff50 && sym<=0xff57)
+                    map->nav[level][j]=motion[sym-0xff50];
+                else if (sym>=0xff95 && sym<=0xff9c)
+                    map->nav[level][j]=motion[sym-0xff95];
             }
         }
         xkb_keymap_unref(keymap);

@@ -19,13 +19,20 @@ static void nc_mac_fill(NcKeyMap *map,const UCKeyboardLayout *layout) {
             UniCharCount n=0;
             UInt32 dead=0;
             if (UCKeyTranslate(layout,code,kUCKeyActionDown,mods>>8,type,
-                               kUCKeyTranslateNoDeadKeysMask,&dead,8,&n,text)!=noErr || !n) continue;
+                               0,&dead,8,&n,text)!=noErr) continue;
+            if (dead) {
+                /* Read the spacing glyph with a fresh local state. */
+                UInt32 initial=0;
+                if (UCKeyTranslate(layout,code,kUCKeyActionDown,mods>>8,type,
+                                   kUCKeyTranslateNoDeadKeysMask,&initial,8,&n,text)!=noErr) continue;
+            }
+            if (!n) continue;
             uint32_t c=text[0];
             if (n==2 && c>=0xd800 && c<=0xdbff && text[1]>=0xdc00 && text[1]<=0xdfff)
                 c=0x10000+((c-0xd800)<<10)+(text[1]-0xdc00);
             else if (n!=1) continue;
             if (c<32 || (c>=127 && c<160) || (c>=0xd800 && c<=0xdfff) || c==0xfffd) continue;
-            map->ch[level][ascii]=c;
+            nc_key_set(map,level,ascii,c,dead!=0);
         }
     }
 }

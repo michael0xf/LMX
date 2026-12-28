@@ -3793,3 +3793,12 @@ The second sentence («При построении текста построит
 3. The tool already calls methods of the graph it read by the interpreter (the recipe's `checks`, tool.lm2 ~:2071-2110), but
    after the product is written, and tests only.
 The two open facts of point 1 and 2 passed to Opus as facts, not tasks.
+
+**Section 89, the mirror added by the author (28 December, my chat, slips corrected):** «То есть понятно, что зеркально надо
+сделать утилиту регистрации в ядро из исходников — тут уже компиляция, но желательно без пересборки ядра.»
+So item 48 has two halves: (a) registration in a running program (the store, the builder reading it, the interpreter and
+SLJIT; no compilation); (b) a UTILITY: from sources of operators, with compilation, registering them into the kernel, the
+kernel itself not rebuilt. (b) is a design I owe; no code before it. First: finder's search of the drafts for how separately
+compiled code is added to a ready kernel, and what the kernel has for loading code; fifth's facts above serve again. My
+reading, said back to him: after the utility the kernel has the operators at every start; the operators' methods are compiled
+apart from the kernel and the kernel takes them without being recompiled.

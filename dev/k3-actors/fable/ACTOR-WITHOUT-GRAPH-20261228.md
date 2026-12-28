@@ -1,5 +1,10 @@
 # An actor gives up its graph and keeps its machine code: `sys.dropGraph()` (fable_pc, 28 December 2026; a design, no code)
 
+**WITHDRAWN BY THE AUTHOR, 28 December, night (my chat, slips corrected):** «В общем, убирайте пока инструмент, который
+должен был удалять граф из актора; Астра подтверждает моё подозрение, что язык не будет правильно работать без графа.»
+Nothing of this page is built; plan item 59 and the entry in docs/DECISIONS.md go. The page stays as a record of a design
+that is NOT in force. It is not to be restarted without his word.
+
 D, mine: the name and every point below; the order is the author's. **Read:** semantics ru :58 («Программа состоит из полного
 графа LMX и скомпилированных методов. Граф доступен для интерпретации, просмотра, редактирования и дальнейшей компиляции»),
 the table of `sys` operations (:4004-4014), 15.6 (the collection), :4046-4047 (the native descriptor); my pages of today.

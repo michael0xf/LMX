@@ -136,7 +136,8 @@ after each record at its bind, a filler for each field right after each new Stru
    leaves one after another; names in the table, apart; no filler, no draft, no row between two records of the graph.
 2. **A record with a storage of known length is one request:** header and storage together.
 3. **Data and text in chunks of their own:** the value records of declared places apart from the Structures of the text,
-   so that an actor that gives up its graph (`sys.dropGraph()`) gives back whole chunks and a program's data lie together.
+   so that a program's data lie together. (The other reason given here, `sys.dropGraph()`, is withdrawn by the author on
+   the same night; the point itself is among the parked optimizations.)
 4. **A word is made once** (one record for a spelling in the context).
 5. **A declaration that waits for a Model is emitted as written at once** (sonnet: 25 653 wait at the tool's start and not
    one is settled by a later append); a late settle replaces the address in the slot and the judge counts the dead record.

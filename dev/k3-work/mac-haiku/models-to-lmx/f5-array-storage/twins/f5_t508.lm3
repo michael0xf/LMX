@@ -1,0 +1,11 @@
+# f5_t508; array_storage_reference_test.py: test_slot_replacement_preserves_name_and_new_record_parent
+# contract: ARRAY_STORAGE.ru.md:451 (in the raw storage of a Structure, replacing a pointer selects another record and its name) and :445 (the name is bound to the slot address): second reads the new record; expected 21
+f5_t508:
+    import: @layout
+    second :int 20
+    return: int
+    run:
+        slots :@[]@ @f5_t508
+        replacement :int 21
+        slots[0] := @replacement
+        return: f5_t508\second

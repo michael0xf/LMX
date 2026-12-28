@@ -1,0 +1,8 @@
+# f5_t435; array_storage_reference_test.py: test_explicit_structure_width_is_checked_before_total_count
+# contract: ARRAY_STORAGE.ru.md:689 and :717: explicit rows that contradict the written width are refused although the total count 8 fits
+F5_T435:
+    return: int
+    run:
+        m :[][2]int [[1 2 3 4] [5 6 7 8]]
+        return: m[0][0]
+end: F5_T435

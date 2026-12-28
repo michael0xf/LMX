@@ -1,0 +1,8 @@
+# f5_t043; array_storage_reference_test.py: test_fixed_zero_extent_still_has_a_descriptor_and_no_capacity
+# contract: ARRAY_STORAGE.ru.md:224 (a zero-volume value has an instance descriptor); ARRAY_STORAGE.ru.md:647 (an explicit [2][0][3]int keeps its empty shape)
+F5_T043:
+    return: int
+    run:
+        z :[2][0][3]int
+        return: (cast: (int) length(z))
+end: F5_T043

@@ -1,0 +1,9 @@
+# f5_t214; array_storage_reference_test.py: test_existing_final_element_policy_does_not_gain_axis_checks
+# contract: ARRAY_STORAGE.ru.md:536-537 (a full scalar chain computes one row-major index and checks only the final element); ARRAY_STORAGE.ru.md:493 (0 to length-1)
+# m[0][3] is row-major index 0*3+3 = 3, inside 0..5: the final element of the chain is the one checked
+F5_T214:
+    return: int
+    run:
+        m :[2][3]int [[0 1 2] [3 4 5]]
+        return: m[0][3]
+end: F5_T214

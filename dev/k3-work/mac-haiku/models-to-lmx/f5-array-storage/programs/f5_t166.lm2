@@ -1,0 +1,11 @@
+# f5_t166; array_storage_reference_test.py: test_lmx_link_address_has_same_target_value_but_a_distinct_type
+# contract: ARRAY_STORAGE.ru.md:437-439 (an lmx value points to this structure, not a newly allocated pointer array or a copy of its header): write 5 through the structure, read 5 through the link; expected 5
+# not tested: the refusal of a link value in a pointer place (dispositions.tsv note) is not stated in ARRAY_STORAGE.ru.md
+f5_t166:
+    n :int 3
+    return: int
+    run:
+        link :lmx @f5_t166
+        f5_t166\n := 5
+        return: link\n
+end: f5_t166

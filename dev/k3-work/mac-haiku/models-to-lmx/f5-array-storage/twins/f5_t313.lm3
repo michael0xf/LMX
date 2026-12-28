@@ -1,0 +1,11 @@
+# f5_t313; array_storage_reference_test.py: test_inline_singleton_and_typed_reference_leaf_do_not_flatten
+# contract: ARRAY_STORAGE.ru.md:674-675 (a ready Array initializer keeps ordinary reference identity); ARRAY_STORAGE.ru.md:691-692 (a ready Array element does not become a stream)
+F5_T313:
+    return: int
+    run:
+        child :[2]int [10 20]
+        outer :[]@[]int [@child]
+        child[1] := 21
+        if: length(outer) != 1
+            return: 1
+        return: outer[0][1]

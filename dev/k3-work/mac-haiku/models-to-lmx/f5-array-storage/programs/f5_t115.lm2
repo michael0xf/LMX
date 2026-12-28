@@ -1,0 +1,17 @@
+# f5_t115; array_storage_reference_test.py: test_numeric_rhs_uses_address_admission_without_target_write_fallback
+# contract: LMX_semantics :1988 checks the number as an address candidate; :1994 p := address does not store the integer into the pointed-to cell
+# x (7) is the pointed-to cell before p := a and must stay 7; p then holds the admitted address of y (11): 7 * 10 + 11 = 81
+# not tested: the refused candidate (ProfileError in the test); the contract says a failed check does not change the interpretation and states no refusal
+# forms: routed_places.lm2:15-16 (a :size_t (cast: (size_t) p); p := a), deep_pointer.lm2:14 (p1 :@int @x)
+F5_T115:
+    import: @layout
+    return: int
+    run:
+        x :int 7
+        y :int 11
+        p :@int @x
+        q :@int @y
+        a :size_t (cast: (size_t) q)
+        p := a
+        return: x * 10 + p@
+end: F5_T115

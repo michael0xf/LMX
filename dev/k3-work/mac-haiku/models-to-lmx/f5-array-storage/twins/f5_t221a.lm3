@@ -1,0 +1,7 @@
+# f5_t221a; array_storage_reference_test.py: test_bad_flat_and_partial_coordinate_access, flat index -1
+# contract: ARRAY_STORAGE.ru.md:493 (arr[k] is one linear index from 0 to length-1); ARRAY_STORAGE.ru.md:531 (an invalid negative Array index does not become a count from the end)
+F5_T221A:
+    return: int
+    run:
+        m :[2][2][2]int
+        return: m[-1]

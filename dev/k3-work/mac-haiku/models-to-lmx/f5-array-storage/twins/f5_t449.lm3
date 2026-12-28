@@ -1,0 +1,9 @@
+# f5_t449; array_storage_reference_test.py: test_rank_three_complete_and_partial_structure_nesting
+# contract: ARRAY_STORAGE.ru.md:625 and :681-689: complete nested, flat and mixed groups give the same source-order stream; a[3][1][1] = 4, b[2][0][1] = 2, c[1][1][0] = 3, so 423
+F5_T449:
+    return: int
+    run:
+        a :[][2][2]int [[[1 2] [3 4]] [[1 2] [3 4]] [[1 2] [3 4]] [[1 2] [3 4]]]
+        b :[][2][2]int [[1 2 3 4] [1 2 3 4] [1 2 3 4] [1 2 3 4]]
+        c :[][2][2]int [[1 2 3 4] [[1 2] [3 4]] [1 2 3 4] [[1 2] [3 4]]]
+        return: a[3][1][1] * 100 + b[2][0][1] * 10 + c[1][1][0]

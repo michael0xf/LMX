@@ -1,0 +1,10 @@
+# f5_t475; array_storage_reference_test.py: test_explicit_link_value_copy_shares_existing_descriptor_and_parent
+# contract: ARRAY_STORAGE.ru.md:805 (an explicitly copied lmx value keeps pointing at the same descriptor) and :468-469: write 9 through the Structure, read 9 through the copy; expected 9
+f5_t475:
+    n :int 7
+    return: int
+    run:
+        first :lmx @f5_t475
+        second :lmx first
+        f5_t475\n := 9
+        return: second\n

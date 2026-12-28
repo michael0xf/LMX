@@ -7,6 +7,7 @@
 # with their disposition). Run from the repository root:
 #   python3 -B dev/k3-work/mac-haiku/models-to-lmx/f6-array-expression/make_f6.py
 import pathlib
+from design_cases import DESIGN_CASES
 
 M = pathlib.Path('dev/k3-work/mac-haiku/models-to-lmx/f6-array-expression')
 P, TW = M / 'programs', M / 'twins'
@@ -95,6 +96,9 @@ DISPOSITION = [
     ('test_failed_fuse_rhs_leaves_outside_destination_unchanged', 'host-only: fuse failures (not written)'),
     ('test_no_dotted_callable_alias', 'host-only: no dotted callable alias in the model'),
 ]
+
+
+CASES.extend(DESIGN_CASES)
 
 
 def main():

@@ -1,0 +1,10 @@
+# f5_t441; array_storage_reference_test.py: test_flat_multiline_data_has_no_structure_boundaries
+# contract: ARRAY_STORAGE.ru.md:104-106: a line break does not set an axis or row boundary; 12 values give shape (4, 3), so m[3][2] is 12
+F5_T441:
+    return: int
+    run:
+        m :[][3]int [1 2
+            3 4 5 6
+            7 8 9 10 11 12]
+        return: m[3][2]
+end: F5_T441

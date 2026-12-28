@@ -1,0 +1,16 @@
+# f5_t139; array_storage_reference_test.py: test_void_pointer_accepts_numeric_addresses_and_zero_by_same_admission
+# contract: LMX_semantics :1950 a single @ is a void pointer; :2058 void-pointer addresses are raw; :1988 the number is checked as an address candidate; :1994 address zero is admitted as null
+# the test asserts NumericAddress(16384) at line 142: 16384 >> 8 = 64; the null read back is 0: answer 64 + 0 = 64
+# not tested: -8 (line 143): the contract does not say whether a negative address is admitted
+# forms: adm_assign_at_lit.lm2:4-5 (p :@ 0; p := 4; acceptance_cases.tsv:1182), lit_address.lm2:10 (z :@ 0; acceptance_cases.tsv:1433), lit_address_default.lm2:8 (cast read), terra_arena_page_index.lm2:37 (>> 12U)
+F5_T139:
+    import: @layout
+    return: int
+    run:
+        p :@ 0
+        p := 16384
+        a :int (cast: (int) ((cast: (uintptr_t) p) >> 8U))
+        p := 0
+        b :int (cast: (int) (cast: (uintptr_t) p))
+        return: a + b
+end: F5_T139

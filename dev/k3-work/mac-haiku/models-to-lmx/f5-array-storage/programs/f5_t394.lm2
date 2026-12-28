@@ -1,0 +1,9 @@
+# f5_t394; array_storage_reference_test.py: test_dynamic_resize_is_separate_from_element_assignment
+# contract: ARRAY_STORAGE.ru.md:789 (resize changes length/storage, keeping the instance and TypeRef): sys.resize(a, 4) gives length 4
+F5_T394:
+    return: int
+    run:
+        a :[]int [1 2]
+        sys.resize(a, 4)
+        return: length(a)
+end: F5_T394

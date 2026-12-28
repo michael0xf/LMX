@@ -1,0 +1,14 @@
+# f5_t022; array_storage_reference_test.py: test_array_declaration_without_initializer_has_an_instance_value
+# contract: ARRAY_STORAGE.ru.md:5 (the declaration invents no empty array); ARRAY_STORAGE.ru.md:225 (dynamic when an axis is unspecified)
+F5_T022:
+    return: int
+    run:
+        v :[]int
+        w :[]int
+        if: length(v) != 0
+            return: 1
+        sys.resize(v, 3)
+        if: length(v) != 3
+            return: 2
+        return: (cast: (int) length(v)) * 10 + (cast: (int) length(w))
+end: F5_T022

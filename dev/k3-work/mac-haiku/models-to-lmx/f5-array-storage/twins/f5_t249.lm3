@@ -1,0 +1,12 @@
+# f5_t249; array_storage_reference_test.py: test_semicolon_and_grouped_rows_use_one_constructor
+# contract: ARRAY_STORAGE.ru.md:589-596 (';' ends an anonymous Structure; the nested form gives the same boundary; the two forms are equal)
+F5_T249:
+    return: int
+    run:
+        a :[][]int [1 2; 3 4; 5 6]
+        b :[][]int [[1 2] [3 4] [5 6]]
+        if: length(a) != length(b)
+            return: 1
+        if: a[0] != b[0] || a[1] != b[1] || a[2] != b[2] || a[3] != b[3] || a[4] != b[4] || a[5] != b[5]
+            return: 2
+        return: (cast: (int) length(a)) * 10 + a[5]

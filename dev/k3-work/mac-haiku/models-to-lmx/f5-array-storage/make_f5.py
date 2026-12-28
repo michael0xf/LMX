@@ -9,6 +9,7 @@
 #   python3 -B dev/k3-work/mac-haiku/models-to-lmx/f5-array-storage/make_f5.py
 import pathlib
 from t469_cases import T469_CASES
+from design_cases import DESIGN_CASES
 
 M = pathlib.Path('dev/k3-work/mac-haiku/models-to-lmx/f5-array-storage')
 P, TW = M / 'programs', M / 'twins'
@@ -90,8 +91,9 @@ CASES = [
      PROBE),
 ]
 CASES.extend(T469_CASES)
+CASES.extend(DESIGN_CASES)
 
-INTERPRETER_ONLY = {'f5_06'}
+INTERPRETER_ONLY = {'f5_06', 'f5_t221a', 'f5_t221b', 'f5_t221c', 'f5_t435'}
 
 # every host test with its disposition: ('program' | 'acceptance' | 'host-only', text)
 DISPOSITION = [

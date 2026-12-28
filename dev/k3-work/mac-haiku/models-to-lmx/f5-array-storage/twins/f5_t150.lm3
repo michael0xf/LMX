@@ -1,0 +1,15 @@
+# f5_t150; array_storage_reference_test.py: test_repeated_pointer_depth_preserves_rhs_type_dispatch
+# contract: LMX_semantics :1970 a pointer to a pointer has depth two, written :@@int here (deep_pointer.lm2:15); :1987 the admitted address is stored; :2279 postfix @ dereferences
+# n is the number of the place of inner; it is admitted for outer, so outer@@ reads x through inner: 7 (test lines 159-160: target stays 7)
+# not tested: a depth-one pointer value into the depth-two place (ProfileError in the test); the contract says admitted, not refused
+F5_T150:
+    import: @layout
+    return: int
+    run:
+        x :int 7
+        inner :@int @x
+        outer :@@int 0
+        place :@@int @inner
+        n :size_t (cast: (size_t) place)
+        outer := n
+        return: outer@@

@@ -1,0 +1,8 @@
+# f5_t221c; array_storage_reference_test.py: test_bad_flat_and_partial_coordinate_access, partial coordinate list (1, 0) on a rank-3 Array
+# contract: ARRAY_STORAGE.ru.md:519-520 (a partial scalar coordinate chain gets no hidden view; one linear index or the full coordinate set is needed)
+F5_T221C:
+    return: int
+    run:
+        m :[2][2][2]int
+        return: m[1][0]
+end: F5_T221C

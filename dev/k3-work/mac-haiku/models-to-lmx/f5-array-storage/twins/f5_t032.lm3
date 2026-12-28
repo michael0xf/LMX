@@ -1,0 +1,7 @@
+# f5_t032; array_storage_reference_test.py: test_fixed_declaration_allocates_slots_without_invented_zero_fill
+# contract: ARRAY_STORAGE.ru.md:138 (storage of ten elements, fixed, no capacity); the name is arr, not var, because no working program declares var
+F5_T032:
+    return: int
+    run:
+        arr :[2][5]int [[1 2 3 4 5] [6 7 8 9 10]]
+        return: (cast: (int) length(arr)) * 100 + arr[1][4]

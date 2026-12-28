@@ -41,7 +41,6 @@ OVR = {
     ('M2', 220): dict(cat='owed', reason='an error at intake of the current actual stops the later effects (OPERATION_FORMS.md:255); not written as a program'),
     ('M2', 227): dict(cat='owed', reason='a failed step propagates its real failure without a partial success (LMX_semantics.en.md:1407-1408); no program with a failing step'),
     ('M2', 238): dict(cat='owed', reason='a failed admission propagates its real failure (LMX_semantics.en.md:1407-1408; html/LMX_semantics.en.md:2479); no program'),
-    ('M2', 267): dict(cat='owed', reason='the omitted side receives nil and an explicit nil supplies it (OPERATION_FORMS.md:253); the test pins ABSENT on the host'),
     ('M2', 313): dict(cat='owed', programs='f2_15', reason='f2_15 is refused on the interpreter in words ("a write to what is no place of an activation is not interpreted yet"), so it is not a program'),
     ('M3', 100): dict(cat='owed', programs='f3_08a,f3_08b,f3_08c', reason='partial: f3_08a-c give 10, 20, 30 on both roads (value part); the failure part (lines 107-109) is LMX-visible (html/LMX_semantics.en.md:1795) and not written as a program'),
     ('M4', 76): dict(cat='owed', reason='partial: the prefix half is covered by a program; the suffix check plan(5, "++") at line 78 is not'),
@@ -67,7 +66,6 @@ OVR = {
     ('M5', 214): dict(cat='owed', reason='partial: array_two_axes_index covers the identity m[0][3] = m[1][0]; the scalar_offset ShapeDiagnostic (line 219) is outside the row'),
     ('M5', 405): dict(cat='owed', reason='partial: rule_s2093_01a covers (0, None) and (2, 0); (None, 3) giving (0, 3) (lines 411-412) is not covered'),
     ('M5', 71): dict(cat='acceptance', acc='rule_s1990_01a', reason='same: copy into the existing storage, preserving descriptor, parent, TypeRef, length and storage pointer (rule_s1990_01a)'),
-    ('M5', 469): dict(cat='host-only', reason='the rank-two refusal of the model call with three group levels (axes (None, 2)); not the rank-one clause of f5_07; the LMX rank-two refusal is not written yet (open)'),
     ('M6', 314): dict(cat='host-only', reason='borderline: the only contract text is the error-list clause (ARRAY_EXPRESSIONS.ru.md:265), which states no LMX form'),
     ('M6', 37): dict(cat='owed', programs='', reason='owed: the form .(1)[*] is pending by fable_pc; MANIFEST maps f6_04 here, but f6_04 is the .(1)* form of line 45'),
 }
@@ -90,20 +88,18 @@ for key, cite in HOST_TO_OWED.items():
     OVR[key] = dict(cat='owed', reason='LMX-visible rule cited (' + cite + '); no program or row covers it')
 
 # second pass: mac-finder's four asserts (Workflow wuf4x5nvk) and opus's rule on the order of the slice bounds
-R469 = "host-only, pending the author: the test asserts ShapeDiagnostic for ints(nested, axes=(None, 2)) on three group levels at rank two (lines 470-472; rank 2 is the default of the helper ints, line 17). ARRAY_STORAGE.en.md:682-686 reads both ways (a flat remainder at any depth; explicit boundaries are checked) and no sentence states the refusal. The model refuses at array_storage_reference.py:280-281, a rule the spec does not state. Author ruling needed: does a group inside the last axis break an explicit boundary?"
 R253 = "partial: value 50 on both roads from f4_07 (10 * (2 + 3), EXPRESSION_ALGORITHM.md:125; the same tree as the test). The fuse assertion (tensor.fuse == 50, line 270) is owed: fuse is not written on 226 (FUSION.ru.md:5 and TENSOR_EXPRESSIONS.md 7.40 make it a standard receiver). The tree shape (line 266) has no LMX form and stays host-only."
 R278 = "owed (form: the named depth argument given twice). Duplicate supply is an error (L1_spec_en.md:200); the general rules refuse checks before the arguments are evaluated (html/LMX_semantics.en.md:1226; CORE.md:675), and a duplicate check never evaluates the depth expression. The named depth form is not written on 226. If the author reads 1226 as limited to unknown names, this becomes host-only."
-R53 = "owed (form: depth forms, pending by fable_pc). The test pins ABSENT for the omitted side at the transport layer (prepareInvocation; ABSENT at line 56, right at 57, depth at 58). OPERATION_FORMS.md:253 gives the omitted side nil; the reference docstring says the adapter passes None (operation_call_reference.py:85). Author ruling needed: nil or ABSENT."
-R267 = "owed (blocked: the author's ruling on nil or ABSENT for the omitted side: OPERATION_FORMS.md:253 says nil, and invoke_method counts any non-ABSENT value as supplied, operation_call_reference.py:92). The test checks host CallFrame values."
-R111 = "split: the order assert (line 125, calls == ['source', 'start', 'step']) is host-only, because the contract defines no order (TERNARY_AND_SLICES.en.md:61). The length read after the bound effects (lines 123-124) is owed: the slice index forms are not written on 226 (throws list)."
-OVR[('M5', 469)] = dict(cat='host-only', reason=R469)
+R53 = "form: the test pins ABSENT for the omitted side at the transport layer (prepareInvocation; ABSENT at line 56, right at 57, depth at 58; the test is lines 53-58). The spec gives nil for an omitted side in an admitted registered form (html/LMX_semantics.en.md:648) and in operator notation (html/LMX_semantics.en.md:3747; OPERATION_FORMS.md:253 for the declared side), while html/LMX_semantics.en.md:3745 says omission and an explicit nil are different. The spec does not say that nil is given only in a registered form. Ruling of opus (27 Dec): the test stays form; the ordinary-call cases are programs f1_nil_a (refusal), f1_nil_b (record) and f1_nil_c (0), both roads. Open for opus: whether 3745 against 3747 makes this an author question."
+R267 = "form: the same ruling as test 53 (opus, 27 Dec): the spec states nil for an omitted side in an admitted registered form (html/LMX_semantics.en.md:648) and in operator notation (html/LMX_semantics.en.md:3747), and it does not say that nil is given only in a registered form; the host check of the omitted side stays a form row. The ordinary-call part is covered by f1_nil_a, f1_nil_b and f1_nil_c (M1 folder)."
+R111 = "split: the order assert (line 125, calls == ['source', 'start', 'step']) is host-only, because the contract defines no order (TERNARY_AND_SLICES.en.md:61: the order between start, stop and step is not defined). Lines 123-124 check the evaluated slice [0, 1, 2, 3] after the bound effects; the read of the length happens inside evaluated_slice (docs/spec/tools/ternary_slices_reference.py:99), and the slice index forms are not written on 226 (throws list), so that part is owed."
 OVR[('M4', 253)] = dict(cat='owed', programs='f4_07', reason=R253)
 OVR[('M2', 278)] = dict(cat='owed', programs='', reason=R278)
 OVR[('M1', 53)] = dict(cat='owed', programs='f1_nil_a,f1_nil_b,f1_nil_c', reason=R53)
-OVR[('M2', 267)] = dict(cat='owed', reason=R267)
+OVR[('M2', 267)] = dict(cat='owed', programs='f1_nil_a,f1_nil_b,f1_nil_c', reason=R267)
 OVR[('M3', 111)] = dict(cat='owed', programs='', reason=R111)
 OVR[('M5', 355)] = dict(cat='acceptance', acc='type_of_array', reason='same for the identity of the type: two []int of lengths 2 and 3 share one description (type_of_array.lm2, the row expected 0); the shapes (lines 358) are instance facts, not in this row')
-OVR[('M5', 469)] = dict(cat='program', programs='f5_t469a,f5_t469b', reason='superseded (opus, 27 Dec) by ARRAY_STORAGE.en.md:679-683: the nested groups are admitted, the stream is 1 2 3 4, length 4 and v[1][0] is 3 on both roads (f5_t469a, f5_t469b). The refusal beside it, [[1 2 3]] into [][2]int (f5_t469c), is refused by the interpreter with the shape diagnostic; the translator refuses it with the unequal-row words of the form (see M5 267)')
+OVR[('M5', 469)] = dict(cat='program', programs='f5_t469a,f5_t469b', reason='superseded (opus, 27 Dec) by ARRAY_STORAGE.en.md:679-686: the nested groups are admitted, the stream is 1 2 3 4, length 4 and v[1][0] is 3 on both roads (f5_t469a, f5_t469b). The refusal beside it, [[1 2 3]] into [][2]int (f5_t469c), is refused by the interpreter with the shape diagnostic; the translator refuses it with the unequal-row words of the form (see M5 267)')
 
 KINDS = json.load(open(os.path.join(HERE, 'owed-kinds.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'owed-kinds.json')) else {}
 MODELS = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6']

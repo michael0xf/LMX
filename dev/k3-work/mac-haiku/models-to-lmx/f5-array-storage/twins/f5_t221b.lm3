@@ -1,0 +1,7 @@
+# f5_t221b; array_storage_reference_test.py: test_bad_flat_and_partial_coordinate_access, flat index 8 on eight elements
+# contract: ARRAY_STORAGE.ru.md:493 (arr[k] is one linear index from 0 to length-1); ARRAY_STORAGE.ru.md:517 (extents [2,2,2]: flat indexes select one place)
+F5_T221B:
+    return: int
+    run:
+        m :[2][2][2]int
+        return: m[8]

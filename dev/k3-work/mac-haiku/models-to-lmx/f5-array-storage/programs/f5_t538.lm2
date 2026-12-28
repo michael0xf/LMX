@@ -1,0 +1,8 @@
+# f5_t538; array_storage_reference_test.py: test_dense_int_and_lmx_array_store_declared_elements_directly
+# contract: ARRAY_STORAGE.ru.md:429-430: the []int storage is the sequence of declared int values; stored 3, 5, 8 give 358
+F5_T538:
+    return: int
+    run:
+        a :[]int [3 5 8]
+        return: a[0] * 100 + a[1] * 10 + a[2]
+end: F5_T538

@@ -1,0 +1,8 @@
+# f5_t370; array_storage_reference_test.py: test_one_unknown_extent_is_derived_from_type_and_length
+# contract: ARRAY_STORAGE.ru.md:696-698 (one remaining size is derived by exact division); ARRAY_STORAGE.ru.md:790 ([][3]int keeps width 3)
+F5_T370:
+    return: int
+    run:
+        m :[][3]int [1 2 3 4 5 6]
+        return: (cast: (int) length(m)) * 10 + m[1][2]
+end: F5_T370

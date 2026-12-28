@@ -1,0 +1,12 @@
+# f5_t488; array_storage_reference_test.py: test_lmx_widens_to_raw_pointer_storage_without_replacing_slots
+# contract: ARRAY_STORAGE.ru.md:436-437 (the storage of the Structure holds the address of each typed value record: one here) and :439-440 (lmx is admitted into []@ under the ordinary receiving contract): the widened []@ keeps that one slot; expected 1
+# not tested: the reverse refusal (an implicit lmx from []@) named in dispositions.tsv is not stated in ARRAY_STORAGE.ru.md
+f5_t488:
+    import: @layout
+    n :int 5
+    return: int
+    run:
+        link :lmx @f5_t488
+        raw :[]@ link
+        return: length(raw)
+end: f5_t488

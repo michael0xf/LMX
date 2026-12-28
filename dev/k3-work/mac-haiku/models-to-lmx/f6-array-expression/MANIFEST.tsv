@@ -4,6 +4,8 @@ f6_02	test_matrix_multiply_is_explicit	ARRAY_EXPRESSIONS.ru.md:48 and 4.1: the a
 f6_03	test_depth_zero_is_maximum_and_positive_two_matches (depth 0)	ARRAY_EXPRESSIONS.ru.md section 3: depth 0 selects all axes (the componentwise result); pending by fable_pc for the depth form	record	both roads
 f6_04	test_depth_one_rows_reach_base_dot (depth 1)	ARRAY_EXPRESSIONS.ru.md section 3 (lines 98-104): depth 1 gives rows to the base operation; pending by fable_pc	record	both roads
 f6_05	test_depth_exceeding_rank_is_diagnostic_not_clipped	ARRAY_EXPRESSIONS.ru.md section 3 and OPERATOR_DEPTH: a depth above the rank is a diagnostic, not a clip; pending by fable_pc	record	both roads
+f6_t234	test_whole_array_assignment_copies_elements_without_rebinding	ARRAY_STORAGE.en.md:346-349: the assignment copies elements into the destination and keeps its identity; the source stays its own instance; alias[0] is 5	5	both roads
+f6_t248	test_fixed_has_no_capacity_but_equal_length_dynamic_remains_dynamic	ARRAY_STORAGE.en.md:237-239: the capacity query returns length for a dynamic instance with no entry	2	both roads
 
 # all 45 host tests and their disposition
 -	test_plain_multiply_is_componentwise	program f6_01 (componentwise `A * B`)		disposition

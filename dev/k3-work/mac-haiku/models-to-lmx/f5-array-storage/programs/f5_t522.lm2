@@ -1,0 +1,15 @@
+# f5_t522; array_storage_reference_test.py: test_copy_moves_stored_addresses_not_slot_addresses_or_records
+# contract: ARRAY_STORAGE.ru.md:806-807 (a field copy moves the stored record addresses into the destination slots, without copying records or changing their parent): a write through the copy is read through the original; expected 13
+f5_t522:
+    import: @layout
+    x :int 5
+    y :int 8
+    return: int
+    run:
+        src :[]@ [@x @y]
+        dst :[]@ src
+        p :@int dst[0]
+        p@ := 13
+        original :@int src[0]
+        return: original@
+end: f5_t522

@@ -1,0 +1,15 @@
+# f5_t180; array_storage_reference_test.py: test_address_of_ordinary_pointer_addresses_its_place
+# contract: LMX_semantics :1948 @p is the address of the pointer's own place; :2279 prefix @ takes the address of a variable's place; :1970 depth two
+# q is @p with depth two; after p := @y, q@@ reads y (9): q addresses the place of p, not of x
+# forms: deep_pointer.lm2:14-15 (p1 :@int @x; p2 :@@int @p1), routed_places.lm2:14 (p := @x), deep_pointer.lm2:18 (p4@@@@)
+# citation note: the array_pointer disposition cites LMX_semantics :1920, which is blank
+F5_T180:
+    import: @layout
+    return: int
+    run:
+        x :int 7
+        y :int 9
+        p :@int @x
+        q :@@int @p
+        p := @y
+        return: q@@

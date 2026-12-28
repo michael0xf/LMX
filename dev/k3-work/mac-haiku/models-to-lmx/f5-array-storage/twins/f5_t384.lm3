@@ -1,0 +1,10 @@
+# f5_t384; array_storage_reference_test.py: test_reserve_entry_is_independent_of_canonical_type
+# contract: ARRAY_STORAGE.ru.md:231 (the reserve value does not create a new TypeRef); the assignment copies 3 and 4 into a, so a[0] * 10 + a[1] is 34
+F5_T384:
+    return: int
+    run:
+        a :[]int [1 2]
+        b :[]int [3 4]
+        sys.reserve(b, 8)
+        a := b
+        return: a[0] * 10 + a[1]

@@ -1,0 +1,8 @@
+# f5_t405; array_storage_reference_test.py: test_zero_constraints_do_not_invent_unknown_extent
+# contract: ARRAY_STORAGE.ru.md:718 ([][3]int: [] has length=0 and derivable shape [0,3]): length 0
+F5_T405:
+    return: int
+    run:
+        z :[][3]int []
+        return: length(z)
+end: F5_T405

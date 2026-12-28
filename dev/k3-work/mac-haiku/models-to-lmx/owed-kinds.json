@@ -17,7 +17,7 @@
  },
  "M1:53": {
   "kind": "form",
-  "note": "form: nil is given only by a registered operator form (LMX_semantics.en.md:648; sys.operators). The ordinary-call parts are covered by f1_nil_a (refusal, both roads), f1_nil_b (refusal, both roads; the contract says only \"remains uninitialized\", LMX_semantics.en.md:1603) and f1_nil_c (0, both roads)"
+  "note": "form: the test pins ABSENT for the omitted side at the transport layer (ABSENT at line 56, right at 57, depth at 58). The spec gives nil for an omitted side in an admitted registered form (html/LMX_semantics.en.md:648) and in operator notation (html/LMX_semantics.en.md:3747), and omission and an explicit nil are different (html/LMX_semantics.en.md:3745). It does not say nil is given only in a registered form. Ruling of opus (27 Dec): form. The ordinary-call cases are programs f1_nil_a, f1_nil_b, f1_nil_c."
  },
  "M1:60": {
   "kind": "form",
@@ -329,7 +329,7 @@
  },
  "M2:267": {
   "kind": "form",
-  "note": "form: nil is given only by a registered operator form (LMX_semantics.en.md:648; sys.operators). The ordinary-call parts are covered by f1_nil_a (refusal, both roads), f1_nil_b (refusal, both roads; the contract says only \"remains uninitialized\", LMX_semantics.en.md:1603) and f1_nil_c (0, both roads); the same programs live in the M1 folder, haiku does not touch 267"
+  "note": "form: the test pins ABSENT for the omitted side at the transport layer (ABSENT at line 56, right at 57, depth at 58). The spec gives nil for an omitted side in an admitted registered form (html/LMX_semantics.en.md:648) and in operator notation (html/LMX_semantics.en.md:3747), and omission and an explicit nil are different (html/LMX_semantics.en.md:3745). It does not say nil is given only in a registered form. Ruling of opus (27 Dec): form. The ordinary-call cases are programs f1_nil_a, f1_nil_b, f1_nil_c. The same programs live in the M1 folder; haiku does not touch 267."
  },
  "M2:278": {
   "kind": "draft:form",

@@ -1,0 +1,11 @@
+# f6_t234; array_expression tests: test_whole_array_assignment_copies_elements_without_rebinding
+# contract: ARRAY_STORAGE.en.md:346-349: the assignment copies elements into the destination and keeps its identity; the source stays its own instance; alias[0] is 5
+F6_T234:
+    return: int
+    run:
+        target :[3]int [1 2 3]
+        source :[3]int [5 6 7]
+        alias :@[]int @target
+        target := source
+        source[0] := 99
+        return: alias[0]

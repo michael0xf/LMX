@@ -8,6 +8,7 @@
 # Writes programs/, twins/, EXPECTED.tsv, MANIFEST.tsv and SKIP.txt. Run from the repository root:
 #   python3 -B dev/k3-work/mac-haiku/models-to-lmx/f3-ternary-slices/make_f3.py
 import pathlib
+from design_cases import DESIGN_CASES
 
 M = pathlib.Path('dev/k3-work/mac-haiku/models-to-lmx/f3-ternary-slices')
 P, TW = M / 'programs', M / 'twins'
@@ -342,6 +343,9 @@ HOST_ONLY = [
     ('test_nested_conditional_and_failure_propagation (failure propagation)', 'a Python exception from the unselected branch; the value parts are f3_08a–c'),
     ('test_omitted_stop_is_not_minus_one (empty list)', 'an empty Array literal with step -1 is not written in this file; the non-empty rows are f3_02a and f3_02b'),
 ]
+
+
+CASES.extend(DESIGN_CASES)
 
 
 def main():

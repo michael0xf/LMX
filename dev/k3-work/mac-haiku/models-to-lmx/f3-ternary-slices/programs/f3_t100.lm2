@@ -1,0 +1,17 @@
+# f3_t100; ternary_slices_reference_test.py: test_nested_conditional_and_failure_propagation, failure part (lines 107-109)
+# contract: LMX_semantics.en.md:1795 (propagates to the caller); LMX_semantics.en.md:1813 (a caller provides a catch); the handler's return is 7 (LMX_semantics.en.md:1867)
+# one structure: fail is a method inside NestedFailure; forms as in f3_03b and lmx-dev/kernel-3/tests/throws_in_sum.lm2
+NestedFailure:
+    return: int
+    fail:
+        throws: ChosenFailure
+        throw: ChosenFailure()
+    run:
+        first :int 1
+        value :int
+        value := first ? NestedFailure\fail() : 0
+        catch:
+            ChosenFailure:
+                return: 7
+        return: value
+end: NestedFailure

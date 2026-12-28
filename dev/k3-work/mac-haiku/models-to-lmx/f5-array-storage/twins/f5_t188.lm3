@@ -1,0 +1,13 @@
+# f5_t188; array_storage_reference_test.py: test_pointer_obtained_from_link_writes_existing_array_slots
+# contract: ARRAY_STORAGE.ru.md:440-441 (writing an existing []@ copies the elements of the source storage into the destination storage, keeping its descriptor) and :445 (the name is bound to the slot address): the name x still reaches the slot, which now holds five; expected 5
+f5_t188:
+    import: @layout
+    x :int 3
+    return: int
+    run:
+        link :lmx @f5_t188
+        slots :@[]@ @f5_t188
+        five :int 5
+        src :[]@ [@five]
+        slots := src
+        return: link\x

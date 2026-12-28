@@ -19,3 +19,4 @@ import_own_path_method	../programs/import_own_path_method.lm2	Probe\run	3	a path
 import_own_path_group	../programs/import_own_path_group.lm2	Probe\run	5	a step of a path takes the group written in the Structure; what its `import:` line gives is of a frame (LMX_semantics 5.4.1, 7.1, 17.3.11)
 import_own_group_bare	../programs/import_own_group_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name tool in Own\asked\run	the first name of a path is looked up from within: a group of the level and one of its `import:` line (LMX_semantics 5.4.1, 7.1, 17.3.11)
 import_own_group_inside	../programs/import_own_group_inside.lm2	Probe\run	5	the same by its full path, as the Commander writes it (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_path_value	../programs/import_own_path_value.lm2	Probe\run	2	a path to a value reads what is written in the Structure, though its `import:` line gives the name too (LMX_semantics 5.4.1, 7.1, 17.3.11)

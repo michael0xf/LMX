@@ -9,4 +9,4 @@ Beside it: `return: S\f()` without actuals went by the table of rows at run even
 
 **Rows** (ACCEPTANCE-ROWS.tsv): 37 the owner's place and the failure caught; 78 another method stored into the field, called by its address, its failure caught too; 44 a failure that carries a value; 6 no input at all. The interpreter gives the same four.
 
-**Proven** over 230 with the other parts of mine: generations 2 and 3 equal, C 7f2bcdd6087bb517, 48 prototypes with the graph, pointers clean, 4 of 4 and 214 neighbours of 214. Over the clean 230: being asked.
+**Proven** over 230 with the other parts of mine: generations 2 and 3 equal, C 7f2bcdd6087bb517, 48 prototypes with the graph, pointers clean, 4 of 4 and 214 neighbours of 214. Over the clean 230 (be5e0b91d): generations equal, C 1dc01b939c63b982, 48, pointers clean, 29 of 29 (its four rows and every row of a call through a field or by an address). In the library: laid over mac-numbers' tree it takes the refusal out of `splice`. The whole table and Mix were not run with it.

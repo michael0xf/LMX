@@ -1,0 +1,1 @@
+omitted_default_signature	../programs/omitted_default_signature.lm2	Probe\run	0	an input left out of a call through a pointer to a signature takes the called method's default

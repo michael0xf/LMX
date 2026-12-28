@@ -382,3 +382,12 @@ stored: the statement path reaches the hand-off method (handed) — check moved 
 
 ## 28 December, 01:53
 URGENT: apply_convert has a silent wrong value (filled converted decimal/bigint/real by the primitive road; mac found). Fix apply_convfix.py + convfix-rows.tsv (filled_decimal, letters_library_numbers) over join229; building g470.sh (/tmp/k3-coder-cf). opus holds 229 for my hash. The stored build bvxyn4zka runs too.
+
+## 28 December, 02:33
+63edccca8: apply_convfix (278/278 over join229) sent to opus - 229 can go. apply_stored 12/12 for 230. Next: (a) method in a field with a result TYPE named by path (scratch prg/mn_field.lm2, mac-numbers mathlinear), (b) type(x) of a scalar automatic input (prg/mn_type.lm2), (c) s0911/01a omitted input through a signature pointer (prg/om_0911.lm2). Tool to probe: /tmp/k3-coder-cf/gens/tool-gcc/lmx.
+
+## 28 December, 02:44
+apply_omitted.py (p() through a signature pointer goes by the record: called method's defaults), row omitted_default_signature, building g479.sh over join229. mac-numbers' two items not reproduced (asked mac-numbers for minimal programs).
+
+## 28 December, 03:22
+omitted (p() through a signature takes the called method's defaults) 437/438; the one refused, written_default_unread (08), checked in the debug build. apply_debug.py (sys.interpreter letter on both roads, inputs declared once in walk) building g484.sh (/tmp/k3-coder-dbg). mac-numbers finds in dev/k3-work/mac-numbers/finds/ (path result + type(A) of scalar T) next.

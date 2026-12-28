@@ -1,0 +1,1 @@
+post_interpreter_debug	../programs/post_interpreter_debug.lm2	-	0	the debugger control letter posted to a worker (DEBUG-STAND-AND-STEP section 5); the worker does not know the operation yet

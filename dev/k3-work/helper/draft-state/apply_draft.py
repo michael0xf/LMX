@@ -39,8 +39,14 @@ edit('runtime.lm2', [
           '                formal :@KernelLmx (cast: (@KernelLmx) SljitState\\place\\type(s i))'),
     # build\compile: the local arrays become the emitter's cells and sizes; the calls pass them as they are
     (271, '            s :[212]@', '            s :@@ SljitState\\to_cells\\new()'),
-    (272, '            n :[10]size_t', '            n :@size_t SljitState\\to_sizes\\new()'),
+    (272, '            n :[10]size_t',
+          '            n :@size_t SljitState\\to_sizes\\new()\n            if: s = 0 || n = 0\n                return: 16'),
     (273, '            if: RuntimeSljit\\shape\\inspect(@s[0] @n[0] group method strict) != 0',
           '            if: RuntimeSljit\\shape\\inspect(s n group method strict) != 0'),
+    # every return after the cells are open closes them first (the check at 272 returns before they are in use)
+    (274, '                return: 15', '                SljitState\\cells_sizes\\closed(s n)\n                return: 15'),
+    (285, '                return: 16', '                SljitState\\cells_sizes\\closed(s n)\n                return: 16'),
+    (302, '                return: fault', '                SljitState\\cells_sizes\\closed(s n)\n                return: fault'),
+    (315, '            return: 0', '            SljitState\\cells_sizes\\closed(s n)\n            return: 0'),
 ])
 print('part 1 done: runtime.lm2 (links.lm2 and the closed calls are not in this file yet)')

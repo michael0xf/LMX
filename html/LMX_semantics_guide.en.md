@@ -32,11 +32,12 @@ Two distinct cells can hold the same number. Two references can point to the sam
 ### 1.1 Single declarations and variable groups
 
 ```lmx
-x :int 5
-int: a := 1, b := 2
+λ :int 5
+int:
+    α := 1, β := 2
 ```
 
-The first record declares one place x. The second keeps two variables in an int type group. In the graph, x is a direct named field, while int is a dense `[2]int` whose a and b names come from the arena's `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
+The first record declares one place λ. The second keeps two variables in an int type group. In the graph, λ is a direct named field, while int is a dense `[2]int` whose α and β names come from the arena's `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
 
 ```lmx
 Counter:
@@ -279,7 +280,8 @@ For `copy`, `merge` and `import` the source of the fields is explicit. If a meth
 Grouping determines which occurrences form each operator's operands, using its form and priority. The operation's method then obtains what it needs—for example, a number for addition or a place for assignment. Selecting an operand does not by itself require executing it. Compare ordinary operator priority with left-to-right processing:
 
 ```lmx
-int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
+int:
+    normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ```
 
 `normal` gets 14. Multiplication yields 12, then addition adds 2. The value of `sequential` is 20 because [`linear`](LMX_semantics.en.md#expression-notation) processes this level from left to right, starting by adding 2 and 3.
@@ -446,8 +448,8 @@ The address can also be supplied explicitly: `@S` supplies the address of S as o
 Exact identifiers name the same operations as their operator spellings. Each pair below gives alternative forms:
 
 ```lmx
-a + b
-`+`(a, b)
+α + β
+`+`(α, β)
 
 items[next()]++
 `var++`(items[next()])
@@ -593,15 +595,15 @@ In the CODE role, `Producer()` calls method Producer; in the DATA role it remain
 
 **Argument names are optional as long as arguments follow declaration order. Once an argument breaks that order, all remaining arguments in the call must be named.**
 
-Suppose method `f` declares input `a` first and `b` second. All three calls supply `1` to `a` and `2` to `b`.
+Suppose method `f` declares input `α` first and `β` second. All three calls supply `1` to `α` and `2` to `β`.
 
 ```lmx
-f(a := 1, b := 2)
-f(a := 1, 2)
-f(b := 2, a := 1)
+f(α := 1, β := 2)
+f(α := 1, 2)
+f(β := 2, α := 1)
 ```
 
-In the second line, `a` is in its declared position, so the next argument can go unnamed. In the third line we started with `b`, skipping `a`. Omitting the name in `f(b := 2, 1)` would therefore be an error.
+In the second line, `α` is in its declared position, so the next argument can go unnamed. In the third line we started with `β`, skipping `α`. Omitting the name in `f(β := 2, 1)` would therefore be an error.
 
 <a id="named-pair"></a>
 To check the mapping, choose a function whose result changes if the two digits trade places.
@@ -775,7 +777,7 @@ A **TypeRef** is a [reference to a type description](LMX_semantics.en.md#type-re
 `Name :: DATA` gives a signature a constant name. Here Name is the name being declared, and DATA is one complete description of inputs and result. Its requirements are read without executing initializers. This creates a call-interface description; the executable body is defined separately:
 
 ```lmx
-SumSignature :: (int: a b; return: int)
+SumSignature :: (int: α β; return: int)
 
 SumContext:
     int: lhs rhs
@@ -786,14 +788,14 @@ SumContext:
 sumPtr :@SumSignature @(SumContext\sum)
 ```
 
-In the declaration of sumPtr, `@SumSignature` checks the already selected method sum for two int inputs and an int result. The method's own data remain in SumContext. The signature matches complete requirements by position, so its names a and b can differ from lhs and rhs:
+In the declaration of sumPtr, `@SumSignature` checks the already selected method sum for two int inputs and an int result. The method's own data remain in SumContext. The signature matches complete requirements by position, so its names α and β can differ from lhs and rhs:
 
 ```lmx
-sumPtr(b := 3, a := 2)
+sumPtr(β := 3, α := 2)
 SumContext\sum(rhs := 3, lhs := 2)
 ```
 
-Both calls return 5. Through sumPtr, public name b selects the second position, rhs, and a selects the first, lhs. Each right-hand side is evaluated once; the order between them is not defined, as in C. This name mapping does not rename sum itself or make lhs and rhs additional names for calls through sumPtr.
+Both calls return 5. Through sumPtr, public name β selects the second position, rhs, and α selects the first, lhs. Each right-hand side is evaluated once; the order between them is not defined, as in C. This name mapping does not rename sum itself or make lhs and rhs additional names for calls through sumPtr.
 
 Order is significant even when names match:
 
@@ -1392,12 +1394,12 @@ An ordinary generic call substitutes its type-description argument under the com
 Arithmetic:
     T :lmx
     T:
-        a
-        b
-        c
+        α
+        β
+        γ
     return: T
     calculate:
-        return: a * b + c
+        return: α * β + γ
 ```
 
 A computed type retains its source expression, and its concrete description is created afresh in the current frame's local type descriptor. Group storage `[3]T` is created after its type and values are available. Type reference T is not a call of the type it describes.

@@ -1,0 +1,47 @@
+# THE TARGET OUTSIDE, under COPIED-METHOD-ROW section 8 (fable_pc, 27 December; the book :2597): `p :@int @(Outside\cell)` names `Outside`, so a made
+# Thread that copies `Shared` carries `Outside` too and reads its own copy. It writes 60 into its copy and answers what `p` reads: 60. The maker's
+# `Outside\cell` stays 6: nothing of the maker is read or written. Exit 0 = both held.
+Outside:
+    cell :int 6
+Shared:
+    p :@int @(Outside\cell)
+    read:
+        return: int
+        one:
+            Outside\cell := 60
+            return: p@
+Heard:
+    done :int 0
+    got :int 0
+    a:
+        value :int
+        note:
+            Heard\got := value
+            Heard\done := Heard\done + 1
+PostCopyOutside:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostCopyOutside\turns := PostCopyOutside\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PostCopyOutside\turns = 1
+            PostCopyOutside\worker := sys.thread(@Shared)
+            asked :@ PostCopyOutside\worker
+            post:
+                ask:
+                    asked\read\one()
+                answer:
+                    Heard\a\note
+        if: PostCopyOutside\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\done != 1
+            return: 2
+        if: Heard\got != 60
+            return: 3
+        if: Outside\cell != 6
+            return: 4
+        return: (cast: (int) (arena\waits != 0))
+end: PostCopyOutside

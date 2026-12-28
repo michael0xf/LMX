@@ -21,7 +21,8 @@
 # `case | PREPARE <first line of the preparation's own refusal>` (26 December: a refusal of the preparation is never the translator's REFUSED),
 #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
 #        output of the case).
-#        LMX_KEEP=0 in the environment: a green case keeps its verdict, its outputs and one line of its class (product/lmx.c holds only the line that says
+#        a green case keeps its verdict only (since 28 December: a whole table left 40 GB); LMX_KEEP=1 in the environment keeps every product.
+#        LMX_KEEP=0, the default: a green case keeps its verdict, its outputs and one line of its class (product/lmx.c holds only the line that says
 #        kernel_end — a whole start — or nothing, a start by its own text); its product, sources and built files go as soon as it is judged. A red case
 #        keeps everything. For a table whose folder is only read for its sum (a whole table kept in full is some 8 GB).
 # Exit: 0 where every case that can run PASSED (N/A cases are counted apart); 1 otherwise; 2 a wrong call.
@@ -152,9 +153,9 @@ PHASE=${PHASE:-}
 [ "$PHASE" = rest ] && [ -f "$folder/result.tsv" ] && exit 0
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
-# LMX_KEEP=0 (the usage above): what a green case does not keep goes when the case ends, however it ends
+# LMX_KEEP=0, the default (the usage above): what a green case does not keep goes when the case ends, however it ends
 drop_green() {
-    [ "${LMX_KEEP:-1}" = 0 ] || return 0
+    [ "${LMX_KEEP:-0}" = 0 ] || return 0
     # the C of these is read once more after the table, by win32_check.sh below
     case "$name" in callback|executor_mail|held_bytes|deadline_expiry) return 0 ;; esac
     case "$(cut -f2 "$folder/result.tsv" 2> /dev/null)" in PASS*) ;; *) return 0 ;; esac

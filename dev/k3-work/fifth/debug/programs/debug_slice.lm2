@@ -26,8 +26,16 @@ Seen:
         show:
             Seen\step := Seen\step + 1
             text :@KernelLmx sys.toLmx(got)
-            said :@char (cast: (@char) c.calloc((cast: (size_t) length(text)) + 1U, 1U))
-            c.memcpy(said, (cast: (@char) text\storage), (cast: (size_t) length(text)))
+            # the reply as a string of C: its bytes copied here, a zero after them
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
             c.printf("%d: %s\n", Seen\step, said)
             ok :int 0
             if: Seen\step = 1
@@ -50,7 +58,6 @@ Seen:
                 ok := (cast: (int) (c.strstr(said, "rate :double 0.8") != 0 && c.strstr(said, "letter :char ','") != 0 && c.strstr(said, "limit :int 9") != 0 && c.strstr(said, "unused :int") != 0 && c.strstr(said, "unused :int 0") = 0))
             if: Seen\step = 16
                 ok := (cast: (int) (c.strstr(said, "outcome: running") != 0))
-            c.free(said)
             if: ok = 0 && Seen\bad = 0
                 Seen\bad := Seen\step
             other :@ Client\worker

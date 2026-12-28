@@ -21,12 +21,19 @@ Seen:
         show:
             Seen\replies := Seen\replies + 1
             text :@KernelLmx sys.toLmx(got)
-            said :@char (cast: (@char) c.calloc((cast: (size_t) length(text)) + 1U, 1U))
-            c.memcpy(said, (cast: (@char) text\storage), (cast: (size_t) length(text)))
+            # the reply as a string of C: its bytes copied here, a zero after them
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
             c.printf("pause answered: %s\n", said)
             if: c.strstr(said, "outcome: finished") != 0 && c.strstr(said, "value: 42") != 0
                 Seen\bad := 0
-            c.free(said)
     result:
         number :int
         take:

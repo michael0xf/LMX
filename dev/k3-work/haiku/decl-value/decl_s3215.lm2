@@ -1,0 +1,6 @@
+Record:
+    {color: red} value :int 7 {end: red}
+Probe:
+    return: int
+    run:
+        return: Record\value

@@ -1,6 +1,7 @@
 # the text of a record with marks, read back and written again, is the same text
 Record:
-    {color: red} value :int 7 {end: red}
+    {color: red}
+    value :int 7 {end: red}
     other :int 7 {m} 8
     third :int 1 {m} + 2
 MarkTrip:

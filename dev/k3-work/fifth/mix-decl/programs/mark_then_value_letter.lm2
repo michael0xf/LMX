@@ -4,7 +4,7 @@ Record:
 MarkProbe:
     return: int
     run:
-        return: Record\x * 10 + (cast: (int) length(Record))
+        return: Record\x * 10 + (cast: (int) length(@Record))
 MarkDriver:
     turns :int 0
     result :int 126

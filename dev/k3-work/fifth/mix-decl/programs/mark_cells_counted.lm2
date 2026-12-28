@@ -4,4 +4,4 @@ Record:
 MarkProbe:
     return: int
     run:
-        return: (cast: (int) length(Record))
+        return: (cast: (int) length(@Record))

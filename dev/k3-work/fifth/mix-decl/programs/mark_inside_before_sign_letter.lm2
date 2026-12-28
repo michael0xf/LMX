@@ -1,5 +1,6 @@
+# a mark before a sign stays in the expression: refused by the same words, by a letter
 Record:
-    value :int {red} 7
+    value :int 7 {m} + 1
 MarkProbe:
     return: int
     run:

@@ -2,8 +2,10 @@ mark_after_value	../programs/mark_after_value.lm2	MarkProbe\run	7	s3215/01a: the
 mark_after_value_letter	../programs/mark_after_value_letter.lm2	-	7	the same by a letter
 mark_cells_counted	../programs/mark_cells_counted.lm2	MarkProbe\run	3	the mark, the declaration, the mark
 mark_cells_counted_letter	../programs/mark_cells_counted_letter.lm2	-	3	the same by a letter
-mark_before_sign	../programs/mark_before_sign.lm2	MarkProbe\run	8	a mark before a sign stays in the expression
-mark_before_sign_letter	../programs/mark_before_sign_letter.lm2	-	8	the same by a letter
 mark_then_value	../programs/mark_then_value.lm2	MarkProbe\run	73	x is 7; the mark and 8 are the next two cells
 mark_then_value_letter	../programs/mark_then_value_letter.lm2	-	73	the same by a letter
+mark_inside_leading	../programs/mark_inside_leading.lm2	MarkProbe\run	refused:15 the field is a declaration with a Mix mark inside it: write the mark before the declaration or behind its whole value	a mark between the TYPE and the value stays: refused by words until the value is taken past it
+mark_inside_leading_letter	../programs/mark_inside_leading_letter.lm2	-	126	the same by a letter
+mark_inside_before_sign	../programs/mark_inside_before_sign.lm2	MarkProbe\run	refused:15 the field is a declaration with a Mix mark inside it: write the mark before the declaration or behind its whole value	a mark before a sign stays in the expression: refused by the same words
+mark_inside_before_sign_letter	../programs/mark_inside_before_sign_letter.lm2	-	126	the same by a letter
 mark_round_trip	../programs/mark_round_trip.lm2	MarkTrip\run	0	toLmx, fromLmx, toLmx: the same text

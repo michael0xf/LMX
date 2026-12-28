@@ -1,6 +1,6 @@
-# a mark before a sign stays in the expression, by a letter
+# a mark between the TYPE and the value stays: refused by words until the value is taken past it, by a letter
 Record:
-    value :int 7 {m} + 1
+    value :int {red} 7
 MarkProbe:
     return: int
     run:

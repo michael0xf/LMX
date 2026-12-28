@@ -188,3 +188,28 @@ block again at once; what stays after a burst is bounded by the small blocks ali
 measured. (3) No empty chunks kept by a lane (64 to 128 KiB an actor, idle too), no pool shared by lanes (a lock outside
 the mail). Judges (mac-sonnet): letters a second before and after; resident after a burst of ten thousand letters and
 after it drains; the same for one-turn Threads; a thousand letters lying queued.
+
+## The same class at the other services (28 December, night) — judged from finder's list and speed's account
+
+The author: «Арена не должна быть мусоркой, как и таблица имён.» «Эти две вещи плохи не столько тем, что жрут память,
+сколько тем, что это жестокие баги архитектуры.» **Read:** finder's WHOSE-ARENA-20261228 (2bbc82bad); walk.lm2 :21-34 (the
+state's open), the callees of walk.lm2's `…(arena` creators by count; unit.lm2 :36; tool.lm2 :1828-1838; speed's account of
+the kernel translating itself (f11806491). **Not read:** the 12 `Graph\arena_parent_count\create` of walk.lm2 one by one,
+the interpreter's 19. **Nothing run.**
+
+| Service | Where its working data lie today | Verdict |
+| --- | --- | --- |
+| The reader and the builder | in the arena of the graph they build | the fault the author found; S1 |
+| **The translator** (Walk, Unit) | its state is a C-heap struct (walk.lm2 :26); its table of signs and list of operations are made in the arena it is given (:30-34); that arena is the one the program's graph was read into — the tool opens ONE arena, `own`, for the recipe, the texts, the graph and the translation (tool.lm2 :127, :332, :1834; unit.lm2 :36); no arena is opened in walk.lm2 or unit.lm2. At the peak of the kernel translating itself that arena holds, beside the graph, 53 MB of text records (literals and the printed C) | **the same fault**: a service's working data and its product in the graph it works on |
+| Every lookup by a spelling | `Names\arena_bytes_count\intern(arena …)` — find OR ADD — 148 places in walk.lm2, 62 in interpreter.lm2: asking for a name that is not there adds its spelling to the arena asked (sonnet: 137 new spellings at the start) | **a fault**: a lookup writes |
+| The interpreter | works in the arena of the actor it runs, which it is (an interpreted actor is a clone of the interpreter) | lawful, the lookups apart |
+| The printer (`sys.toLmx`) | writes into the arena its caller gives | lawful: the text is the caller's value |
+| The copier | opens a scratch arena of its own (graph_transfer.lm2 :1193, :1230, :1256) | lawful |
+
+**Invariants (the judges):** (1) a lookup adds nothing to the arena it asks — the number of spellings of an arena before and
+after a translation of its graph is the same; (2) after a translation the arena of the translated graph holds what it held
+before; the translator's working data and the C it printed lie in the translator's own arena and leave with it.
+**Form, the same as the builder's:** the translator is given TWO arenas — the graph's, which it only reads, and its own,
+where everything it makes is made; a lookup uses a `find` that does not add. **Order:** the lookups — mechanical, right
+after S1 (with «the reads that allocate», which they are); the translator's own arena — the next work of this kind after
+S1, its slices to be cut when S1 is green.

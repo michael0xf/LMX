@@ -1,0 +1,68 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<windows.h>"
+
+# The same question as return_probe.lm2, on Windows (mac-sonnet, 28 December, asked by fable_pc; helper runs it): the chunks by malloc or by VirtualAlloc.
+# RP_SIZE: the size of a chunk in bytes, 0 the released rule (4096, then twice the last, at most 16 MiB). RP_KIND: malloc or virtual. 100 MiB in all.
+# The resident size is told by tasklist: its own line, «Mem Usage» in K
+Resident:
+    return: int
+    told:
+        command :[96]char
+        c.snprintf(@command[0] 96U "tasklist /FI \"PID eq %lu\" /NH" (cast: (ulong) c.GetCurrentProcessId()))
+        c.fflush(c.stdout)
+        c.system(@command[0])
+        return: 0
+
+ReturnProbe:
+    import: @layout
+    return: int
+    run:
+        said_size :@char Platform\name\environment("RP_SIZE")
+        said_kind :@char Platform\name\environment("RP_KIND")
+        if: said_size = 0 || said_kind = 0
+            return: 1
+        size :size_t (cast: (size_t) c.atol(said_size))
+        direct :int (cast: (int) (c.strcmp(said_kind "virtual") = 0))
+        total :size_t 104857600U
+        heads :@@ (cast: (@@) c.calloc(40000U sizeof(@)))
+        bodies :@@ (cast: (@@) c.calloc(40000U sizeof(@)))
+        sizes :@size_t (cast: (@size_t) c.calloc(40000U sizeof(size_t)))
+        if: heads = 0 || bodies = 0 || sizes = 0
+            return: 2
+        c.printf("chunk=%zu kind=%s before:\n" size said_kind)
+        Resident\told()
+        made :size_t 0U
+        sum :size_t 0U
+        next :size_t 4096U
+        while: sum < total
+            one :size_t size
+            if: size = 0U
+                one := next
+                if: next < 16777216U
+                    next := next * 2U
+            heads[made] := c.calloc(1U 64U)
+            if: direct != 0
+                bodies[made] := c.VirtualAlloc(0 one c.MEM_RESERVE | c.MEM_COMMIT c.PAGE_READWRITE)
+            else:
+                bodies[made] := c.malloc(one)
+            if: heads[made] = 0 || bodies[made] = 0
+                return: 3
+            c.memset(bodies[made] 1 one)
+            sizes[made] := one
+            made := made + 1U
+            sum := sum + one
+        c.printf("held, chunks=%zu asked=%zu:\n" made sum)
+        Resident\told()
+        at :size_t 0U
+        while: at < made
+            if: direct != 0
+                c.VirtualFree(bodies[at] 0U c.MEM_RELEASE)
+            else:
+                c.free(bodies[at])
+            c.free(heads[at])
+            at := at + 1U
+        c.printf("after everything is freed:\n")
+        Resident\told()
+        return: 0

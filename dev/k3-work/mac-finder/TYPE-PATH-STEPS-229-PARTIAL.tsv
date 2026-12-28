@@ -1,0 +1,16 @@
+# ЧАСТИЧНО: TYPE, записанный путём A\B, разбирается по шагам. Ядро 96304a03b. Только чтение. Не полный список: builder.lm2, walk.lm2, interpreter.lm2 разобраны только в местах ниже.
+# Проверено по коду; «видит поле в блоке модификатора» — да/нет по тексту функции.
+файл:строка	группа\метод	как ищется очередной шаг (lookup/level)	видит поле в блоке модификатора
+walk.lm2:21377-21386	Walk\state_type_slot_to_ref_lmx\step	имя шага — Names\arena_slot\lookup; member через state_type_name_to_ref_lmx\member	да (через scan по cells контейнера, см. ниже)
+walk.lm2:21390-21420 (member)	Walk\state_type_name_to_ref_lmx\member	сначала прямые cells с этим именем (Frame), затем Walk\state_container_limit_into_to_int\scan с level 2; единственное совпадение, иначе 0	да: scan читает блок modifier (const: и др.) как cells того же контейнера (walk.lm2:9431-9432)
+walk.lm2:29018	state_type_slot_to_ref_lmx\step (вызов)	state\pathtype обновляется шаг за шагом	—
+walk.lm2:29446	state_type_name_to_ref_lmx\member (вызов)	held по state\pathtype и member	—
+walk.lm2:18809-18813	путь в объявлении TYPE (`action :@Calls\Host entry`)	голова — Walk\state_slot_origin_to_ref_lmx\head	не разобрано
+walk.lm2:20819-20850	path: шаги a\b\c	первый операнд ходит, каждый шаг — имя члена; вычисляемый шаг: Walk\state_to_ref_type\cell	не разобрано для обычного шага
+builder.lm2:2204-2225	arena_head\type → arena_head_status_to_ref_lmx\classify	status 0 → 0; голова уже TYPE → она сама; иначе Builder\arena_word\base	не разобрано
+builder.lm2:2240-2247	classify: квадратная часть и Frame в месте основы	Builder\arena_slot_to_size_t\type_square; для Frame — Builder\arena_slot_depth_to_ref_lmx\pointed	—
+interp229:1608-1627	Interpreter stepping (вычисляемый шаг, computed_step)	Operations\list_slot_to_size_t\computed_step	не разобрано
+interp229:1932-1944	шаг перед последним: «system TYPE word» головы	одиночные объявления TYPE и группы под словом, по порядку	не разобрано
+interp229:2016	шаг перед последним `S\int\a`	заголовок функции	не разобрано
+interp229:770	один шаг пути по имени в base	по имени; вычисляемый шаг `(choose(type(x)))` — по TYPE place x	не разобрано
+Не сделано: полный обход всех шагов в builder, walk, interpreter; общий список мест. Нужна отдельная проверка, если examples хочет полный список.

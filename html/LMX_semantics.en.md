@@ -3060,6 +3060,10 @@ To follow a letter, distinguish [message creation](operators/message.en.md#base-
 
 A child actor inherits its parent's conversion table. Other data and references—parent state, bootstrap settings, method Arrays, eternal branches and service references—are supplied explicitly when creating `lmx_message` or `lmx_thread`. An ordinary L3 Thread can use the same facilities as R0 when given the necessary values. Sending a Message to an unrelated actor does not change the recipient's conversion table.
 
+The template itself—the Structure an actor is created from—need not be passed piece by piece. It is copied together with everything its code uses: the actor receives its own copies of the Structures that this code names, as they are written in the graph at the moment of creation. The copy follows the [rules of merge](#merge-graph-copy); branches that those rules keep shared are not duplicated ([15.8.1](#message-construction)).
+
+Values from the creator's frame do not enter the copy, and after creation two actors share nothing: a write by one is not visible to the other. What is supplied explicitly is what the template's code does not name: addresses of other actors, values computed by the creator, settings.
+
 Follow [the launch of two drawing actors (in Russian)](textbook/textbook.ru.md#actors). Both use the same `Painter` code. Each keeps its own next step, so one can draw a square while the other draws a triangle.
 
 <a id="one-owner-one-active-turn"></a>
@@ -3144,11 +3148,12 @@ Admitted local Message operations use physical memory addresses. For distributed
 
 The destination Thread owns its mailbox and mail API. An explicitly supplied delivery service resolves an address and submits a letter to mailbox admission. It neither reads the mailbox, executes the recipient, schedules turns, nor maintains child membership.
 
+<a id="message-construction"></a>
 #### 15.8.1. Transfer and construction
 
 Delivery of an existing nonexecuting Message may transfer its storage to the receiving Message without moving the data. Its blocks join the recipient's one arena, and the old owner ceases releasing them. Lexical links stay intact. The application explicitly attaches the received root if it needs to retain it; ownership transfer is not a second independent copy.
 
-Creating an executing Message from a template instead uses deep graph construction and a separate arena. Mutable settings are copied; admitted eternal branches and reusable native implementations retain references under the same exception as merge. Shallow slot copy, supervision handoff, transfer of stopped storage, and remote serialization remain distinct operations.
+Creating an executing Message from a template instead uses [deep graph construction](#merge-graph-copy) and a separate arena. Mutable settings are copied; admitted eternal branches and reusable native implementations retain references under the same exception as merge. Shallow slot copy, supervision handoff, transfer of stopped storage, and remote serialization remain distinct operations.
 
 #### 15.8.2. Ordering complete operations
 
@@ -3632,7 +3637,7 @@ A parent equal to 0 is an ordinary Structure state. It occurs at every Thread's 
 In interpreted execution and checked L3, an impossible access through null throws through the ordinary mechanism. Native L2 follows its C machine contract, which does not provide an automatic language-level throw for that access. Handler lookup and failure propagation use existing links. A program may clear parent even inside catch, so whether a handler can be reached depends on the actual context at the moment of throw.
 
 <a id="thread-independence"></a>
-Each L3 Thread is independent in lexical context and memory. Supervisory Thread.parent and Thread.children relationships are not parent(R0), a shared lexical frame or a shared program graph. A sender or parent stub does not become the lexical parent through a Message. Sharing a binary shares machine methods, while each Thread retains its own graph and state.
+Each L3 Thread is independent in lexical context and memory. Supervisory Thread.parent and Thread.children relationships are not parent(R0), a shared lexical frame or a shared program graph. A sender or parent stub does not become the lexical parent through a Message. Sharing a binary shares machine methods, while each Thread retains its own graph and state. A Thread receives its graph when it is created: a copy of its template and of what the template uses ([15.5](#messages)).
 
 <a id="root-startup-observations"></a>
 This gives the same startup behavior for interpretation and prepared native execution: the root starts at its beginning, ordinary locals work without DATA, received Messages use their reached method's actual DATA, and no Main wrapper or alternate root dispatch is inferred.

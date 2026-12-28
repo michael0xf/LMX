@@ -1014,7 +1014,7 @@
 **Правило.** Новый Thread получает глубокую копию структуры в своей арене, как у `merge`: саму структуру, цели её ссылок и то, что называет её код у своих владельцев, какими они были при создании. Кадр создателя не копируется. Ветви `independent` и `immutable` и готовый машинный код остаются общими. Дальше потоки ничего не делят: запись идёт в свою копию. Копирование того, что называет код, входит в ядро 231.
 
 **С какого дня.** 23 декабря 2026 года; что копируется, уточнено 28 декабря.
-**В книге.** [Семантика](../html/LMX_semantics.ru.md#messages), 15.8.1 и 14.3.3.
+**В книге.** [Семантика](../html/LMX_semantics.ru.md#messages), 15.5; [15.8.1](../html/LMX_semantics.ru.md#message-construction); [14.3.3](../html/LMX_semantics.ru.md#merge-graph-copy). **В договоре.** docs/spec/LMX_semantics.en.md, «Creating a new executing Message from a template».
 
 <a id="another-thread-is-reached-by-post"></a>
 ### Другой L3 Thread достигается только через `post`

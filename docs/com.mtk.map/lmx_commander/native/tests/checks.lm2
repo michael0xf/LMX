@@ -65,14 +65,23 @@ TerminalChecks:
                 return: AppsCheck.start\run()
             if: c.strcmp(name "terminal") = 0
                 return: TerminalSample.start\run()
-            if: c.strcmp(name "keyboard") = 0
+            if: c.strcmp(name "typo") = 0
                 gate :int TypoCheck.tests\run()
                 if: gate != 0
                     c.fprintf(c.stderr "Typo policy test %d failed\n" gate)
                     return: 1
-                return: KeyboardCheck.start\run()
-            if: c.strcmp(name "keyboard_ai") = 0
-                return: KeyboardAI.start\run()
+                # Terminal panels must stay accessible when the graphical
+                # on-screen keyboard is unavailable.
+                if: Panels.test\prepare() = 0 || Panels.file\put("Left/left.txt" "") = 0 || Panels.file\put("Right/right.txt" "") = 0 || Panels.test\open() = 0
+                    return: 1
+                Panels.frame\step("" "left.txt")
+                check.line\lacks(0 "[Kbd]")
+                check.screen\step("\033ktyped" "typed")
+                check.line\has(0 "left.txt")
+                check.line\has(0 "right.txt")
+                check.line\lacks(0 "[Kbd]")
+                check.screen\step("\033" "left.txt")
+                return: check.terminal\close()
             if: c.strcmp(name "ide") = 0
                 return: IdeCheck.start\run()
             if: c.strcmp(name "scripts") = 0

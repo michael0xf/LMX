@@ -8,7 +8,9 @@ NcKeyboard:
     import: @layout
     State:
         layout :int 0
-        locale :int 0
+        page :int 0
+        manual :int 0
+        altgr :int 0
         shift :int 0
         chord :int 0
         extra :int 0
@@ -19,11 +21,8 @@ NcKeyboard:
             State\shift := 0
             State\chord := 0
             State\extra := 0
+            State\altgr := 0
             return: 0
-        language:
-            if: State\layout = 0
-                return: State\locale
-            return: State\layout - 1
     # Pick one UTF-8 character, including in rows of mixed byte widths.
     scalar:
         row :@char
@@ -46,88 +45,6 @@ NcKeyboard:
                     return: 1
                 index -= 1
             return: 0
-    letters:
-        row :int
-        shifted :int
-        lang :int
-        return: @char
-        symbols:
-            if: lang = 1
-                if: shifted
-                    if: row = 0
-                        return: "!\"№;%:?*()_+"
-                    if: row = 1
-                        return: "ЙЦУКЕНГШЩЗХЪ"
-                    if: row = 2
-                        return: "ФЫВАПРОЛДЖЭ"
-                    return: "ЯЧСМИТЬБЮ,"
-                if: row = 1
-                    return: "йцукенгшщзхъ"
-                if: row = 2
-                    return: "фывапролджэ"
-                if: row = 3
-                    return: "ячсмитьбю."
-            if: lang = 2
-                if: row = 2
-                    if: shifted
-                        return: "ASDFGHJKLÇ^"
-                    return: "asdfghjklç~"
-                if: row = 1
-                    if: shifted
-                        return: "QWERTYUIOP`{"
-                    return: "qwertyuiop´["
-                if: row = 0 && shifted
-                    return: "!@#$%¨&*()_+"
-                if: row = 3
-                    if: shifted
-                        return: "ZXCVBNM<>:"
-                    return: "zxcvbnm,.;"
-            if: shifted
-                if: row = 0
-                    return: "!@#$%^&*()_+"
-                if: row = 1
-                    return: "QWERTYUIOP{}"
-                if: row = 2
-                    return: "ASDFGHJKL:\""
-                return: "ZXCVBNM<>?"
-            if: row = 0
-                return: "1234567890-="
-            if: row = 1
-                return: "qwertyuiop[]"
-            if: row = 2
-                return: "asdfghjkl;'"
-            return: "zxcvbnm,./"
-    symbol:
-        row :int
-        index :int
-        out :@char
-        return: int
-        read:
-            if: State\extra
-                if: row = 1
-                    scalar\copy("`~\\|[]{}<>/?" index out)
-                if: row = 2
-                    scalar\copy("!@#$%^&*()_+" index out)
-                if: row = 3
-                    if: State\shift
-                        scalar\copy("ЁÁÀÂÃÉÊÍÓÔÕÚ" index out)
-                    else:
-                        scalar\copy("ёáàâãéêíóôõú" index out)
-                return: 0
-            base :@char letters\symbols(row 0 0)
-            key :int base[index]
-            shift :int State\shift
-            if: State\layout = 0 && c.nc_keyboard_key(key shift out 8) = 1
-                return: key
-            lang :int keys\language()
-            if: shift = 2
-                shift := key >= 'a' && key <= 'z'
-                if: lang = 1
-                    shift := row != 0 && (row != 3 || index < 9)
-                if: lang = 2 && row = 2 && index = 9
-                    shift := 1
-            scalar\copy(letters\symbols(row shift lang) index out)
-            return: key
     send:
         code :int
         ascii :int
@@ -144,10 +61,16 @@ NcKeyboard:
                 else:
                     State\chord := code
                 return: 0
+            if: code = 3005
+                State\altgr := 1 - State\altgr
+                State\chord := 0
+                return: 0
             if: code = 3004
+                State\altgr := 0
                 State\extra := 1 - State\extra
                 State\chord := 0
                 return: 0
+            State\altgr := 0
             if: State\shift = 1
                 State\shift := 0
             chord :int State\chord
@@ -172,7 +95,7 @@ NcKeyboard:
             c.strcpy(out label)
             return: 2000
 
-# The same rectangles draw and hit-test every key. The suspended pane
+# The SDL port returns the row and column of a visible disk. The covered pane
 # remains intact and never receives a cursor or an input event.
 NcKeyPanel:
     import: @layout
@@ -183,6 +106,8 @@ NcKeyPanel:
     ---
     control:
         return: int
+        available:
+            return: 1
         close:
             if: State\page != 0
                 NcCorrection\control\reset()
@@ -209,118 +134,144 @@ NcKeyPanel:
                 return: control\close()
             target :int NcWindow\State\side
             active :@NcWindow.Page NcWindow\side\get(target)
+            if: NcWindow\State\dockId && NcWindow\State\dockSide = target
+                index := 1 - target
             if: NcWindow\State\reader != 0 || active\chat || active\database != 0 || active\mode = 13 || active\mode = 6 || NcWindow\State\inputMode != 0 || NcWindow\State\line[0] != 0 || NcWindow\State\full
                 index := 1 - target
             State\restore := NcWindow\State\full
             NcWindow\State\full := 0
             State\page := NcWindow\side\get(index)
             NcWindow\State\side := 1 - index
-            NcKeyboard\State\locale := c.nc_keyboard_locale()
             NcKeyboard\keys\reset()
             c.nc_keyboard_active(1)
             return: 0
-    button:
-        x :int
-        y :int
-        w :int
-        h :int
-        role :int
-        text :@char
-        paint:
-            if: w < 1 || h < 1
-                return
-            label :int NcConsole\measure\length(text)
-            if: c.NC_KEY_PIXELS = 0
-                if: w >= 3 && w > label
-                    w -= 1
-                if: h >= 3
-                    h -= 1
-            offset :int (w - label) / 2
-            if: offset < 0
-                offset := 0
-            row :int 0
-            while: row < h
-                NcConsole\line\put(y + row x w role "")
-                row += 1
-            NcConsole\line\put(y + (h - 1) / 2 x + offset w - offset role text)
-            c.nc_keycap(x y w h label)
     header:
-        p :@NcWindow.Page
-        x :int
-        y :int
-        height :int
+        col :int
+        hit :int
         return: int
-        draw:
-            start :int p\x
-            w :int p\w
-            if: w >= 50
-                if: x < 0
-                    NcConsole\line\put(y + (height - 1) / 2 start 8 46 "Keyboard")
-                start += 8
-                w -= 8
-            if: x < 0
+        show:
+            label :@char ""
+            role :int 6
+            code :int 0
+            if: col = 0
+                if: hit
+                    return: NcCorrection\control\toggle()
+                label := "AI"
                 if: NcCorrection\State\enabled
-                    button\paint(start y 4 height 4 "AI+")
+                    label := "AI+"
+                    role := 4
+            if: col >= 1 && col <= 5
+                index :int col - 1
+                if: index = 4
+                    label := "#+="
                 else:
-                    button\paint(start y 4 height 48 "AI")
-            if: x >= start && x < start + 4
-                return: NcCorrection\control\toggle()
-            start += 4
-            w -= 4
-            i :int 0
-            while: i < 6
-                a :int start + w * i / 6
-                b :int start + w * (i + 1) / 6
-                if: x < 0
-                    label :@char "SYS"
-                    if: i = 1
-                        label := "EN"
-                    if: i = 2
-                        label := "RU"
-                    if: i = 3
-                        label := "PT"
-                    if: i = 4
-                        label := "Swap"
-                        if: b - a < 5
-                            label := "<>"
-                    if: i = 5
-                        label := "X"
-                    role :int 48
-                    if: i = NcKeyboard\State\layout
-                        role := 1
-                    if: i = 5
-                        role := 5
-                    button\paint(a y b - a height role label)
-                else:
-                    if: x >= a && x < b
-                        if: i = 5
-                            return: control\close()
-                        if: i = 4
-                            NcWindow\panels\swap()
-                            return: 0
-                        NcKeyboard\State\layout := i
-                        NcKeyboard\State\locale := c.nc_keyboard_locale()
-                        return: NcKeyboard\keys\reset()
-                i += 1
+                    label := c.nc_key_title(index)
+                if: label[0] = 0
+                    return: 0
+                if: hit
+                    NcKeyboard\State\layout := index
+                    NcKeyboard\State\manual := 1
+                    NcKeyboard\State\page := 0
+                    return: NcKeyboard\keys\reset()
+                if: index = NcKeyboard\State\layout && NcKeyboard\State\extra = 0
+                    role := 4
+            if: col = 6
+                label := "Á"
+                code := 3004
+                if: NcKeyboard\State\extra
+                    role := 4
+            if: col = 7
+                label := "⇪"
+                if: hit
+                    if: NcKeyboard\State\shift = 2
+                        NcKeyboard\State\shift := 0
+                    else:
+                        NcKeyboard\State\shift := 2
+                    return: 0
+                if: NcKeyboard\State\shift = 2
+                    role := 4
+            if: col = 8
+                label := "P↑"
+                code := 1103
+            if: col = 9
+                label := "P↓"
+                code := 1104
+            if: col = 10
+                label := "⇄"
+                if: hit
+                    if: NcWindow\State\dockId > 0
+                        NcWindow\State\dockSide := 1 - NcWindow\State\dockSide
+                    NcWindow\panels\swap()
+                    return: 0
+            if: col = 11
+                label := "×"
+                role := 5
+                if: hit
+                    return: control\close()
+            if: hit
+                return: NcKeyboard\send\press(code 0 label NcConsole\Screen\keys)
+            c.nc_keycap(0 col role label)
             return: 0
     key:
         row :int
         col :int
-        x :int
-        y :int
-        w :int
-        h :int
         hit :int
         return: int
         show:
-            value :[8]char
+            if: row = 0
+                return: header\show(col hit)
+            value :[12]char
             text :@char @value[0]
             text[0] := 0
-            ascii :int 0
-            code :int 2000
-            role :int 48
             extra :int NcKeyboard\State\extra
+            shift :int NcKeyboard\State\shift
+            layoutId :int NcKeyboard\State\layout
+            symbols :int layoutId = 4 && extra = 0
+            code :int 2000
+            role :int 1
+            ascii :int 0
+            index :int -1
+            if: row = 1
+                if: col = 0
+                    text := "Esc"
+                    code := 27
+                if: col >= 1 && col <= 10
+                    c.snprintf(text 12U "F%d" col)
+                    code := 1000 + col
+                if: col = 11
+                    text := "Ins"
+                    code := 1109
+                if: col = 12
+                    text := "Del"
+                    code := 1110
+            if: row = 2
+                positions :@char "1234567890-="
+                ascii := positions[col]
+            if: row = 3
+                if: col = 0
+                    text := "Tab"
+                    code := 9
+                else:
+                    index := col - 1
             if: row = 4
+                if: col = 11
+                    text := "⌫"
+                    code := 8
+                else:
+                    index := 12 + col
+            if: row = 5
+                if: col = 12
+                    ascii := 96
+                if: col = 0
+                    text := "⇧"
+                    code := 3001
+                    if: shift
+                        role := 4
+                if: col = 11
+                    ascii := 92
+                if: col >= 1 && col <= 10
+                    index := 23 + col - 1
+            if: row = 6
                 if: col = 0
                     text := "Ctrl"
                     code := 3002
@@ -328,162 +279,65 @@ NcKeyPanel:
                     text := "Alt"
                     code := 3003
                 if: col = 2
-                    text := "Fn"
-                    code := 3004
-                    if: extra
-                        text := "ABC"
+                    text := "AltGr"
+                    code := 3005
+                    if: NcKeyboard\State\altgr
+                        role := 4
+                    if: symbols
+                        text := "…"
+                        if: hit
+                            NcKeyboard\State\page := (NcKeyboard\State\page + 1) % c.nc_key_pages()
+                            return: 0
                 if: col = 3
-                    text := " "
-                    if: hit = 0
-                        text := "Space"
+                    text := "Home"
+                    code := 1105
                 if: col = 4
+                    text := "End"
+                    code := 1106
+                if: col = 5 || col = 6
+                    text := "␣"
+                    if: hit
+                        text := " "
+                if: col = 7
                     text := "←"
                     code := 1107
-                if: col = 5
-                    text := "↓"
-                    code := 1102
-                if: col = 6
+                if: col = 8
                     text := "→"
                     code := 1108
+                if: col = 9
+                    text := "↑"
+                    code := 1101
+                if: col = 10
+                    text := "↓"
+                    code := 1102
+                if: col = 11
+                    text := "↵"
+                    code := 13
+                    role := 4
+            if: index >= 0
+                keys :@char "qwertyuiop[]asdfghjkl;'zxcvbnm,./"
+                ascii := keys[index]
                 if: extra
-                    if: col = 0
-                        text := "Esc"
-                        code := 27
-                    if: col = 1
-                        text := "Tab"
-                        code := 9
-                    if: col = 3
-                        text := "Shift"
-                        code := 3001
-                    if: col = 4
-                        text := "Home"
-                        code := 1105
-                    if: col = 5
-                        text := "PgUp"
-                        code := 1103
-                    if: col = 6
-                        text := "PgDn"
-                        code := 1104
-                    if: col = 7
-                        text := "End"
-                        code := 1106
-                    if: col = 8
-                        text := "Enter"
-                        code := 13
-            else:
-                if: row = 0 && col = 12
-                    text := "BS"
-                    code := 8
-                else:
-                    if: extra
-                        if: row = 0
-                            if: col < 10
-                                c.snprintf(text 8U "F%d" (col + 1))
-                                code := 1001 + col
-                            if: col = 10
-                                text := "Ins"
-                                code := 1109
-                            if: col = 11
-                                text := "Del"
-                                code := 1110
-                        else:
-                            ascii := NcKeyboard\symbol\read(row col text)
+                    accents :@char "ёáàâãéêíóôõúüäëïöçñèìòùάέήίόύώϊϋς"
+                    if: shift
+                        accents := "ЁÁÀÂÃÉÊÍÓÔÕÚÜÄËÏÖÇÑÈÌÒÙΆΈΉΊΌΎΏΪΫΣ"
+                    NcKeyboard\scalar\copy(accents index text)
+                if: symbols
+                    c.nc_key_symbol(index NcKeyboard\State\page text)
+            if: ascii != 0
+                role := 48
+                if: index < 0 || (symbols = 0 && extra = 0)
+                    if: layoutId = 4
+                        c.nc_key_letter(0 ascii 0 0 text)
                     else:
-                        if: row = 2 && col = 11
-                            text := "Enter"
-                            if: w < 6
-                                text := "↵"
-                            code := 13
-                        if: row = 3 && col = 0
-                            text := "Shift"
-                            if: w < 6
-                                text := "⇧"
-                            code := 3001
-                        if: row = 3 && col = 11
-                            text := "↑"
-                            code := 1101
-                        if: code = 2000
-                            ascii := NcKeyboard\symbol\read(row col - (row = 3) text)
+                        c.nc_key_letter(layoutId ascii shift NcKeyboard\State\altgr text)
+            if: text[0] = 0
+                return: 0
             if: hit
                 return: NcKeyboard\send\press(code ascii text NcConsole\Screen\keys)
-            if: code != 2000
-                role := 1
-            if: (code = 3001 && NcKeyboard\State\shift) || code = NcKeyboard\State\chord || (code = 3004 && extra)
+            if: code = NcKeyboard\State\chord
                 role := 4
-            if: code = 3001 && NcKeyboard\State\shift = 2
-                text := "CAPS"
-            if: w < 5
-                if: code = 13
-                    text := "↵"
-                if: code = 3001 && NcKeyboard\State\shift != 2
-                    text := "⇧"
-                if: code = 1103
-                    text := "P↑"
-                if: code = 1104
-                    text := "P↓"
-                if: code = 1105
-                    text := "H"
-            if: code = 13
-                role := 4
-            if: code = 3002 && w < 4
-                text := "Ctl"
-            if: code = 3001 && w < 4 && NcKeyboard\State\shift = 2
-                text := "CAP"
-            button\paint(x y w h role text)
-            return: 0
-    grid:
-        p :@NcWindow.Page
-        x :int
-        y :int
-        return: int
-        draw:
-            top :int p\y
-            end :int p\y + p\h
-            if: top = 2 && NcWindow\State\inputMode != 0
-                top += 1
-            if: p\w < 13 || end - top < 6
-                if: x >= 0
-                    return: control\close()
-                NcConsole\line\put(top p\x p\w 5 "Close keyboard")
-                return: 0
-            # Let the layout and AI switches grow with the touch keys.
-            headerRows :int 1
-            if: c.NC_KEY_PIXELS && end - top >= 12
-                headerRows := 2
-                if: end - top >= 24
-                    headerRows := 3
-            if: x < 0
-                NcKeyboard\State\locale := c.nc_keyboard_locale()
-                header\draw(p -1 top headerRows)
-            else:
-                if: y >= top && y < top + headerRows
-                    return: header\draw(p x top headerRows)
-            top += headerRows
-            row :int 0
-            while: row < 5
-                a :int top + (end - top) * row / 5
-                b :int top + (end - top) * (row + 1) / 5
-                if: x < 0 || (y >= a && y < b)
-                    units :int 12
-                    if: row = 0
-                        units := 13
-                    if: row = 4
-                        units := 9
-                    col :int 0
-                    i :int 0
-                    while: i < units
-                        left :int p\x + p\w * i / units
-                        i += 1
-                        if: row = 4 && col = 3 && NcKeyboard\State\extra = 0
-                            i += 2
-                        right :int p\x + p\w * i / units
-                        if: x < 0
-                            key\show(row col left a right - left b - a 0)
-                        else:
-                            if: x >= left && x < right
-                                return: key\show(row col left a right - left b - a 1)
-                        col += 1
-                row += 1
+            c.nc_keycap(row col role text)
             return: 0
     panel:
         p :@NcWindow.Page
@@ -491,8 +345,27 @@ NcKeyPanel:
         paint:
             if: NcWindow\State\phase != 0
                 return: 0
+            top :int p\y
+            if: top = 2 && NcWindow\State\inputMode != 0
+                top += 1
+            height :int p\y + p\h - top
+            if: height < 3 || p\w < 12
+                NcConsole\line\put(top p\x p\w 5 "Close keyboard")
+                return: 0
+            selected :@char c.nc_key_title(NcKeyboard\State\layout)
+            if: NcKeyboard\State\manual = 0 || (NcKeyboard\State\layout != 4 && selected[0] = 0)
+                NcKeyboard\State\layout := c.nc_key_default()
             State\visible := 1
-            return: grid\draw(p -1 -1)
+            c.nc_key_frame()
+            c.nc_keyboard_begin(p\x top p\w height)
+            row :int 0
+            while: row < 7
+                col :int 0
+                while: col < 12 + row % 2
+                    key\show(row col 0)
+                    col += 1
+                row += 1
+            return: 1
         toggle:
             if: p\w >= 16 && NcWindow\State\phase = 0
                 NcConsole\line\put(p\y p\x + p\w - 5 5 4 "[Kbd]")
@@ -501,8 +374,19 @@ NcKeyPanel:
         k :int
         return: int
         input:
-            if: NcWindow\State\shown = 0 || NcWindow\State\popup != 0
+            if: NcWindow\State\popup != 0
                 return: k
+            if: NcWindow\State\shown = 0
+                if: NcWindow\State\active <= 0 || (k != 1407 && (k != 1202 || NcConsole\Screen\mouseY != 0 || NcConsole\Screen\mouseX < NcConsole\device\width() - 5))
+                    return: k
+                NcWindow\State\dockId := NcWindow\State\active
+                NcWindow\State\dockSide := NcWindow\State\side
+                NcWindow\State\shown := 1
+                return: pane\open(1 - NcWindow\State\side)
+            if: k >= 1600 && k < 1712
+                if: State\page != 0 && State\visible && NcWindow\State\phase = 0
+                    return: key\show((k - 1600) / 16 (k - 1600) % 16 1)
+                return: 0
             if: k = 1525
                 return: NcKeyboard\keys\reset()
             if: k = 1407 && NcWindow\State\phase = 0
@@ -523,8 +407,10 @@ NcKeyPanel:
                                 return: 2000
                     return: k
                 p :@NcWindow.Page (cast: (@NcWindow.Page) State\page)
-                if: State\visible && x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
-                    return: grid\draw(p x y)
+                if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
+                    if: State\visible = 0
+                        return: control\close()
+                    return: 0
                 return: k
             if: NcWindow\State\phase != 0
                 return: k

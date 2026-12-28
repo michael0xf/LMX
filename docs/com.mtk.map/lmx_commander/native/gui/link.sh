@@ -7,6 +7,7 @@ set -- "$gui/port_sdl.c"
 case $target in
     win)
         # MinGW can resolve imports from the actual runtime DLLs.
+        LIBS="$LIBS -luser32"
         if "${CC:-tcc}" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __MINGW64__ '; then
             set -- "$@" "$out/nc_image.dll" "$out/SDL3.dll" "$out/ncfont.dll" -mwindows
         else
@@ -14,7 +15,7 @@ case $target in
             {
                 echo 'LIBRARY SDL3.dll'
                 echo EXPORTS
-                grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$gui/picture.h" "$gui/paint.h" "$gui/math_plot.h" "$gui/editor_test.h" "$here/tests"/sdl_*.h |
+                grep -hEo 'SDL_[a-zA-Z0-9_]+\(' "$gui/port_sdl.c" "$gui/key_maps.h" "$gui/key_faces.h" "$gui/picture.h" "$gui/paint.h" "$gui/math_plot.h" "$gui/editor_test.h" "$here/tests"/sdl_*.h |
                     tr -d '(' | grep -E '^SDL_[A-Z][a-z]' | grep -v '^SDL_CreateThread$' | sort -u
                 echo SDL_CreateThreadRuntime
                 echo SDL_IOFromDynamicMem
@@ -29,5 +30,8 @@ case $target in
     linux)
         set -- "$@" "-L$out" -lSDL3 -lncfont -lnc_image '-Wl,-rpath=$ORIGIN' ;;
     mac)
+        if "${CC:-tcc}" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __clang__ '; then
+            set -- "$@" -framework Carbon -framework CoreFoundation
+        fi
         set -- "$@" "-L$out" -lSDL3 -lncfont -lnc_image ;;
 esac

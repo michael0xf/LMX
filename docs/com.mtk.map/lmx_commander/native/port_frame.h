@@ -15,7 +15,7 @@ typedef struct { unsigned off; unsigned short len; unsigned char width, role, st
 } NcCell;
 typedef struct {
 #if defined(NC_GUI) || defined(NC_MIRROR)
-    int imageX,imageY,imageWidth,imageHeight;
+    int imageX,imageY,imageWidth,imageHeight,keypad;
 #endif
     NcCell *cells;
     char *text;
@@ -42,7 +42,7 @@ static void nc_frame_begin(int w,int h,int light) {
         f->capacity=n;
     }
 #if defined(NC_GUI) || defined(NC_MIRROR)
-    f->imageWidth=f->imageHeight=0;
+    f->imageWidth=f->imageHeight=f->keypad=0;
 #endif
     f->cols=w; f->rows=h; f->light=light;
     f->x=f->y=f->previous=-1;

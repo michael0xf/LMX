@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-/demo/Left                    [Kbd]             Edit *  /demo/Left/order.lmx  [Kbd]
+/demo/Left                                      Edit *  /demo/Left/order.lmx
   1 /..                                             1 # Тест
   2  order.lmx                                      2 order:
                                                     3     id: "A17"

@@ -1,0 +1,38 @@
+# The non-graphical target owns no screen keyboard, map or agent.
+NcKeyPanel:
+    import: @layout
+    State:
+        page :@ 0
+    ---
+    control:
+        return: int
+        available:
+            return: 0
+        update:
+            return: 0
+        close:
+            return: 0
+    panel:
+        p :@NcWindow.Page
+        return: int
+        paint:
+            return: 0
+        toggle:
+            return: 0
+    route:
+        k :int
+        return: int
+        input:
+            return: k
+NcCorrection:
+    key:
+        k :int
+        return: int
+        before:
+            return: k
+    drive:
+        return: int
+        typed:
+            return: 0
+        tick:
+            return: 0

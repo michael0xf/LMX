@@ -2459,7 +2459,7 @@ NcWindow:
             NcConsole\line\put(row + 1 0 width 4 hint)
             if: State\note != 0
                 NcConsole\line\put(row + 1 0 width 5 State\note)
-            if: NcKeyPanel\State\page = 0 && State\shown
+            if: NcKeyPanel\control\available() && NcKeyPanel\State\page = 0 && State\shown
                 NcConsole\line\put(row + 1 (width - 5) 5 4 "[Kbd]")
             NcConsole\cursor\finish(row (2 + col))
             return: 1
@@ -3422,7 +3422,7 @@ NcWindow:
                     NcRemoteTerm.menu\paint(prompt + 1 w h)
                 if: State\inputMode = 10
                     NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
-                if: NcKeyPanel\State\page = 0 && State\shown && State\inputMode != 13
+                if: NcKeyPanel\control\available() && NcKeyPanel\State\page = 0 && State\shown && State\inputMode != 13
                     NcConsole\line\put(prompt + 1 (w - 5) 5 4 "[Kbd]")
             if: State\machineJob && State\phase = 2
                 NcConsole\line\put(prompt 0 w 1 c.nb_status())

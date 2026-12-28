@@ -19,7 +19,7 @@ typedef struct {
     const NcFrame *frame;
     char *input,*editing;
     int offset,editStart,editLength,terminalSelection;
-    int keyboard,keyboardLocale,restoreKeyboard;
+    int keyboard,restoreKeyboard;
     int select,anchor,extent,editor;
     int split,divider,stacked,total,drag,panels;
     SDL_Cursor *ew,*ns;
@@ -49,39 +49,7 @@ static SDL_Scancode nc_key_position(int ascii) {
     default: return SDL_SCANCODE_UNKNOWN;
     }
 }
-int nc_keyboard_key(int ascii,int shift,char *out,int capacity) {
-    if (!out || capacity<1) return 0;
-    out[0]=0;
-    SDL_Scancode scan=nc_key_position(ascii);
-    /* Without a keyboard SDL can supply synthetic US defaults. In
-       particular Android's IME does not supply a physical keymap. */
-    if (scan==SDL_SCANCODE_UNKNOWN || !SDL_HasKeyboard()) return 0;
-    /* false keeps the active layout and modifiers, bypassing shortcut rules.
-       Let the layout decide which punctuation keys are letters under Caps. */
-    SDL_Keymod mods=shift==2?SDL_KMOD_CAPS:shift?SDL_KMOD_SHIFT:SDL_KMOD_NONE;
-    SDL_Keycode c=SDL_GetKeyFromScancode(scan,mods,false);
-    if (c<32 || (c>=127 && c<160) || (c>=0xd800 && c<=0xdfff) ||
-        c==0xfffd || c>0x10ffff) return 0;
-    char buf[4];
-    int n=(int)(SDL_UCS4ToUTF8(c,buf)-buf);
-    if (capacity<=n) return 0;
-    memcpy(out,buf,n);
-    out[n]=0;
-    return 1;
-}
-int nc_keyboard_locale(void) {
-    /* SDL queries the OS (via JNI on Android). Cache that answer while
-       painting the keys. A locale is only a fallback for a missing map. */
-    if (!ui.keyboardLocale) {
-        SDL_Locale **locales=SDL_GetPreferredLocales(NULL);
-        const char *lang=locales && locales[0]?locales[0]->language:NULL;
-        ui.keyboardLocale=1;
-        if (lang && !SDL_strcasecmp(lang,"ru")) ui.keyboardLocale=2;
-        if (lang && !SDL_strcasecmp(lang,"pt")) ui.keyboardLocale=3;
-        SDL_free(locales);
-    }
-    return ui.keyboardLocale-1;
-}
+#include "key_maps.h"
 static int nc_start_input(void) {
 #ifdef SDL_PLATFORM_ANDROID
     /* Start hardware input without asking Android to open the IME. This
@@ -109,7 +77,7 @@ static void nc_hide_keyboard(void) {
 void nc_keyboard_active(int on) {
     if (!ui.window || ui.keyboard==!!on) return;
     ui.keyboard=!!on;
-    ui.keyboardLocale=0;
+    nc_key_invalidate();
     if (on) nc_hide_keyboard();
     else if (ui.restoreKeyboard) {
         nc_start_input();
@@ -280,16 +248,8 @@ static void nc_caret(const NcFrame *f) {
         ui.cw*ui.logicalW/ui.px,ui.ch*ui.logicalH/ui.py};
     SDL_SetTextInputArea(ui.window,&r,0);
 }
-/* Pixel gutters keep adjacent keys distinct even in a three-column
-   touch target. Centre labels to half a cell after filling all faces. */
-static NcInk nc_key_ink(int role,int light) {
-    if (role==1) return (NcInk){0xe6f9ff,0x0b607c};
-    if (role==4) return (NcInk){0x042039,0x6ce5d2};
-    if (role==5) return (NcInk){0xfff5f3,0x974551};
-    return nc_ink(48,light);
-}
+#include "key_faces.h"
 void nc_present(const NcFrame *f) {
-    int first=-1,last=-1;
     ui.frame=f;
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
     int hi=ui.anchor>ui.extent?ui.anchor:ui.extent;
@@ -298,15 +258,6 @@ void nc_present(const NcFrame *f) {
         const NcCell *p=f->cells+i;
         if (!p->width) continue;
         int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
-        if (p->attrs&NC_KEY_FACE) {
-            if (first<0) first=i;
-            last=i;
-            int gap=ui.cw>=10?2:1;
-            int l=p->attrs&NC_KEY_L?gap:0, r=p->attrs&NC_KEY_R?gap:0;
-            int t=p->attrs&NC_KEY_T?gap:0, b=p->attrs&NC_KEY_B?gap:0;
-            nc_fill(x+l,y+t,w-l-r,ui.ch-t-b,nc_pixel(nc_key_ink(p->role,f->light).bg));
-            continue;
-        }
         NcInk ink=nc_cell_ink(p,f->light);
         if (ui.select && i>=lo && i<=hi && (!ui.terminalSelection || p->role==NC_VT)) ink=(NcInk){0,0xa0dfff};
         nc_fill(x,y,w,ui.ch,nc_pixel(ink.bg));
@@ -314,16 +265,10 @@ void nc_present(const NcFrame *f) {
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
-    if (first>=0) for (int i=first;i<=last;++i) {
-        const NcCell *p=f->cells+i;
-        if (!(p->attrs&NC_KEY_FACE) || !p->len) continue;
-        int x=(i%f->cols)*ui.cw+((p->attrs&NC_KEY_DX)?ui.cw/2:0);
-        int y=(i/f->cols)*ui.ch+((p->attrs&NC_KEY_DY)?ui.ch/2:0);
-        nc_draw(x,y,p->width*ui.cw,f->text+p->off,p->len,nc_pixel(nc_key_ink(p->role,f->light).fg));
-    }
     if (brush.active) nc_blit_paint(f);
     else nc_blit_picture(f);
     nc_math_blit();
+    if (f->keypad && ui.keyboard) nc_draw_keys(f->light);
     nc_caret(f);
     SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
     if (dest && SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
@@ -479,7 +424,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_KEYMAP_CHANGED: case SDL_EVENT_LOCALE_CHANGED:
     case SDL_EVENT_KEYBOARD_ADDED: case SDL_EVENT_KEYBOARD_REMOVED:
     case SDL_EVENT_WINDOW_FOCUS_GAINED:
-        ui.keyboardLocale=0;
+        nc_key_invalidate();
         return ui.keyboard?1201:0;
     case SDL_EVENT_SCREEN_KEYBOARD_SHOWN:
         /* The Android show request can complete after our panel opens. */
@@ -514,6 +459,9 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     }
     case SDL_EVENT_MOUSE_BUTTON_DOWN:
         if (e.button.button==SDL_BUTTON_LEFT && nc_hit(e.button.x,e.button.y,x,y)) {
+            int hit=nc_key_hit(e.button.x,e.button.y);
+            if (hit<0) break;
+            if (hit>0) { ui.select=0; return hit; }
             if (nc_on_divider(*x,*y)) { ui.drag=1; break; }
             if (SDL_GetModState()&SDL_KMOD_SHIFT) {
                 const NcFrame *f=ui.frame;

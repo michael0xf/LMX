@@ -5,6 +5,9 @@ section=="State:" && $1=="active" {
     print "        dockSide :int 0"
     state++
 }
+section=="console:" && $0=="                while: y < h" {
+    print "                NcConsole\\line\\put(0 (w - 5) 5 4 \"[Kbd]\")"
+}
 section=="console:" && $0=="            if: id > 0" {
     print
     print "                resized :int NcSessions\\viewport\\fit(id h w)"

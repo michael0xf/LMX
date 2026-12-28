@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-Left > Tools > Приложения                 [Kbd] /demo/Right                   [Kbd]
+Left > Tools > Приложения                       /demo/Right
   1  📁   Файлы                                    1 /..
   2  🧮   Калькулятор                              2  10.MP3
   3  🎧   MP3-плеер                                3  2.mp3

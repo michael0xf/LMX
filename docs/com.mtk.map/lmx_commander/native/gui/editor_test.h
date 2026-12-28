@@ -37,15 +37,45 @@ static void nc_test_shared(void) {
     else if (!strcmp(command,"snapshot")) {
         nc_test_assert(ui.canvas && SDL_SaveBMP(ui.canvas,"sdl.bmp"),"save keyboard frame");
     }
-    else if (!strncmp(command,"tap ",4)) {
-        int x,y;
-        nc_test_assert(sscanf(command+4,"%d %d",&x,&y)==2 && x>=0 && x<ui.cols &&
-                       y>=0 && y<ui.rows,"tap inside a visible cell");
+    else if (!strcmp(command,"layouts") || !strncmp(command,"layouts ",8)) {
+        const char *list=command[7]?command+8:"ru pt gb fr";
+        nc_test_assert(strlen(list)<sizeof nc_test_layouts,"layout fixtures");
+        strcpy(nc_test_layouts,list);
+        nc_key_invalidate();
+        SDL_Event e={0};
+        e.type=SDL_EVENT_KEYMAP_CHANGED;
+        nc_test_assert(SDL_PushEvent(&e),"layout change");
+    }
+    else if (!strcmp(command,"keylabels")) {
+        FILE *keys=fopen("sdl.keys","wb");
+        nc_test_assert(keys!=NULL,"key list");
+        if (ui.frame->keypad) for (int i=0;i<pad.n;i++) {
+            NcFace *b=&pad.face[i];
+            fprintf(keys,"%d %d %d %d %d %s\n",b->row,b->col,b->x,b->y,pad.r,b->label);
+        }
+        nc_test_assert(fclose(keys)==0,"close key list");
+    }
+    else if (!strncmp(command,"tap ",4) || !strncmp(command,"tapkey ",7) ||
+             !strncmp(command,"pixel ",6)) {
+        int x=-1,y=-1;
+        if (!strncmp(command,"tap ",4)) {
+            int col,row;
+            nc_test_assert(sscanf(command+4,"%d %d",&col,&row)==2 && col>=0 && col<ui.cols &&
+                           row>=0 && row<ui.rows,"tap inside a visible cell");
+            x=col*ui.cw+ui.cw/2; y=row*ui.ch+ui.ch/2;
+        } else if (!strncmp(command,"tapkey ",7)) {
+            int row,col;
+            nc_test_assert(ui.frame->keypad && sscanf(command+7,"%d %d",&row,&col)==2,"key address");
+            for (int i=0;i<pad.n;i++) if (pad.face[i].row==row && pad.face[i].col==col) {
+                x=pad.face[i].x; y=pad.face[i].y;
+            }
+        } else nc_test_assert(sscanf(command+6,"%d %d",&x,&y)==2,"pixel position");
+        nc_test_assert(x>=0 && x<ui.px && y>=0 && y<ui.py,"tap inside window");
         SDL_Event e={0};
         e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
         e.button.button=SDL_BUTTON_LEFT;
-        e.button.x=(x+0.5f)*ui.cw*ui.logicalW/ui.px;
-        e.button.y=(y+0.5f)*ui.ch*ui.logicalH/ui.py;
+        e.button.x=(x+0.5f)*ui.logicalW/ui.px;
+        e.button.y=(y+0.5f)*ui.logicalH/ui.py;
         nc_test_assert(SDL_PushEvent(&e),"tap key");
         e.type=SDL_EVENT_MOUSE_BUTTON_UP;
         nc_test_assert(SDL_PushEvent(&e),"release key");

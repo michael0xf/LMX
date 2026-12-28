@@ -86,7 +86,7 @@ InterpreterSlice:
         if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        s :[]int nums[::2]\n        return: (cast: (int) length(s)) * 10 + s[3]\n" 46ULL) = 0
             return: 16
         # each bound is obtained once
-        if: InterpreterSlice\text_expected\gives("Probe:\n    calls :int 0\n    return: int\n    start:\n        Probe\\calls := Probe\\calls + 1\n        return: 0\n    return: int\n    stop:\n        Probe\\calls := Probe\\calls + 1\n        return: 3\n    return: int\n    step:\n        Probe\\calls := Probe\\calls + 1\n        return: 1\nmain:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        s :[]int nums[Probe\\start():Probe\\stop():Probe\\step()]\n        return: Probe\\calls\n" 3ULL) = 0
+        if: InterpreterSlice\text_expected\gives("Probe:\n    calls :int 0\n    return: int\n    start:\n        Probe\\calls := Probe\\calls + 1\n        return: 0\n    stop:\n        Probe\\calls := Probe\\calls + 1\n        return: 3\n    step:\n        Probe\\calls := Probe\\calls + 1\n        return: 1\nmain:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        s :[]int nums[Probe\\start():Probe\\stop():Probe\\step()]\n        return: Probe\\calls\n" 3ULL) = 0
             return: 17
         return: 0
 end: InterpreterSlice

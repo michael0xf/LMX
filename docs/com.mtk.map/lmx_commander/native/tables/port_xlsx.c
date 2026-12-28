@@ -36,8 +36,12 @@ int nc_xlsx_state(xlsxioreadersheet h)
     if (!h || !h->zipfile || !h->processcallbackdata.xmlparser) return -1;
     XML_ParsingStatus state;
     XML_GetParsingStatus(h->processcallbackdata.xmlparser, &state);
-    if (state.parsing == XML_FINISHED)
-        return XML_GetErrorCode(h->processcallbackdata.xmlparser) == XML_ERROR_NONE ? 1 : -1;
+    if (state.parsing == XML_FINISHED && state.finalBuffer) {
+        /* The iterator requests a buffer after resuming the last row. Expat
+         * reports XML_ERROR_FINISHED on that request after a clean EOF. */
+        enum XML_Error error = XML_GetErrorCode(h->processcallbackdata.xmlparser);
+        return error == XML_ERROR_NONE || error == XML_ERROR_FINISHED ? 1 : -1;
+    }
     return 0;
 }
 

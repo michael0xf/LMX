@@ -1,4 +1,6 @@
 include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
 include: "<minizip/zip.h>"
 include: "<port_xlsx.h>"
 
@@ -51,16 +53,37 @@ WorkbookCheck:
             c.xlsxioread_close(reader)
             c.printf("xlsx result=%d rows=%d cols=%d warnings=%d\n" result d\rows d\columns d\warnings)
             return: result = 1 && d\columns = 4 && d\rows = 2
+    snapshot:
+        buffer :@char
+        return: int
+        take:
+            file :@c.FILE c.fopen("input.xlsx" "rb")
+            if: file = 0
+                return: -1
+            n :int (cast: (int) c.fread(buffer 1U 16384U file))
+            valid :int c.feof(file) && c.ferror(file) = 0
+            if: c.fclose(file) != 0 || valid = 0
+                return: -1
+            return: n
     suite:
         d :@Book
         return: int
         run:
+            path :[64]char
+            c.strcpy(@path[0] "tables-test-XXXXXX")
+            if: c.mkdtemp(@path[0]) = 0 || c.chdir(@path[0]) != 0
+                return: 70
             z :@ c.zipOpen("input.xlsx" 0)
             if: z = 0
                 return: 71
             ok :int fixture\build(z)
             if: c.zipClose(z 0) != 0 || ok = 0
                 return: 72
+            before :[16384]char
+            after :[16384]char
+            n :int snapshot\take(@before[0])
+            if: n <= 0
+                return: 81
             if: read\load(d "input.xlsx" 1) = 0
                 return: 73
             if: (d\warnings & 6) != 6 || c.strcmp(value\read(d 0 0) "00123") || place\offset(d 0 1) != 0 || d\bytes[place\offset(d 0 2)] != 3 || c.strcmp(value\read(d 0 3) "42")
@@ -81,5 +104,9 @@ WorkbookCheck:
                 return: 79
             if: d\bytes[place\offset(d 1 0)] != 1 || place\offset(d 1 1) || c.strcmp(value\read(d 1 2) "0")
                 return: 80
+            if: snapshot\take(@after[0]) != n || c.memcmp(@before[0] @after[0] (cast: (size_t) n)) != 0
+                return: 82
+            if: c.remove("input.xlsx") || c.remove("values.xlsx") || c.chdir("..") || c.rmdir(@path[0])
+                return: 83
             c.puts("PASS second sheet, gap, uncached and cached formulas, explicit blank, text code, XLSX export")
             return: 0

@@ -1,0 +1,9 @@
+code_input_value	../programs/code_input_value.lm2	Probe\run	0	code() of an input whose value is taken: the address given, by its target
+code_input_stmt	../programs/code_input_stmt.lm2	Probe\run	0	code() of an input called as a statement, an address given: by its target
+code_input_both	../programs/code_input_both.lm2	Probe\run	0	one method given an address by one caller and written code by another
+code_local	../programs/code_local.lm2	Probe\run	0	p() of a local bare @
+code_null	../programs/code_null.lm2	Probe\run	11	p() of a null bare @: words
+code_interp	code_interp.lm2	CodeInterp\run	0	the same by the interpreter
+code_root	../programs/code_root.lm2	Probe\run	7	q() of a variable of the root: its target
+code_input_stmt_at	../programs/code_input_stmt_at.lm2	Probe\run	0	an address written at the call of an input called as a statement: by its target
+refused_code_address	refused_code_address.lm2	RefusedCodeAddress\run	7	an address handed to an input whose code() value is taken is called by its target

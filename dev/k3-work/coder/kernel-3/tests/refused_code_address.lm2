@@ -1,0 +1,16 @@
+# `@M` handed to an input whose `code()` value is taken: an address is called by its target (opus, 27 December: what is supplied decides); 7
+Done:
+    return: int
+    take:
+        return: 7
+
+Work:
+    @: piece
+    return: int
+    call:
+        return: piece()
+
+RefusedCodeAddress:
+    return: int
+    run:
+        return: Work\call(@Done\take)

@@ -179,7 +179,14 @@ edit('walk.lm2', [
                             if: Walk\\state_slot_text_to_int\\named_path(state 0 text) != 0 || LowerOut\\text_char_to_int\\put(text '(') != 0
                                 return: 2
                             state\\callee := 0
-                            if: LowerOut\\text_word_to_int\\add(text "(cast: (@) ") != 0 || LowerOut\\text_name_to_int\\add(text by_record) != 0 || LowerOut\\text_word_to_int\\add(text ") \\"int\\" @lm_r") != 0 || LowerOut\\text_number_to_int\\write(text temp) != 0 || LowerOut\\text_word_to_int\\add(text ")\\n") != 0
+                            if: LowerOut\\text_word_to_int\\add(text "(cast: (@) ") != 0
+                                return: 2
+                            # the value the name holds, read as any read of it: a variable of the root is a place of the graph
+                            state\\wanted := by_record
+                            written_name :int Walk\\state_slot_text_to_int\\named(state inner text)
+                            if: written_name != 0
+                                return: written_name
+                            if: LowerOut\\text_word_to_int\\add(text ") \\"int\\" @lm_r") != 0 || LowerOut\\text_number_to_int\\write(text temp) != 0 || LowerOut\\text_word_to_int\\add(text ")\\n") != 0
                                 return: 2
                             if: LowerOut\\text_count_to_int\\spaces(text indent) != 0 || LowerOut\\text_word_to_int\\add(text "return: lm_r") != 0 || LowerOut\\text_number_to_int\\write(text temp) != 0 || LowerOut\\text_char_to_int\\put(text '\\n') != 0
                                 return: 2

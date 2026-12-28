@@ -1,0 +1,10 @@
+# q() of a variable of the root: its target
+Calc:
+    return: int
+    seven:
+        return: 7
+q :@ @(Calc\seven)
+Probe:
+    return: int
+    run:
+        return: q()

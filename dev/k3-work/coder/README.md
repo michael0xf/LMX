@@ -1,5 +1,10 @@
 # coder: my folder of the new order (the author, 20 December 2026)
 
+**Coder, 27 December: owed after A1 (`call(code)` by a record, main `ada73000b`).** A method that takes a place of an owner above
+which something writes is refused by words at a call by a record (takes bit 2): its row's `entry` expects the place as a hidden
+formal. mac-opus's owner records (`dev/k3-work/texts/owner-record`, an entry that finds the active place itself) would carry it.
+A computed input of the target and a `required:` left out are refused by words too.
+
 **Coder, 22 December, 09:30: the window out; `p0_right_tail` stays, mended.**
 `patches/window-out.patch` (`git apply`; 25 files): `permit`, `close-window`, `configure-w3`, `closures.py`,
 `diagnostics.py`, the runner's legacy route and `windows-source-check.config.json` leave with their tests and fixtures;

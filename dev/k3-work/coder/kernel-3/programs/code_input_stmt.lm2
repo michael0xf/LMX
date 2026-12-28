@@ -1,0 +1,16 @@
+# code() by a bare place: what is supplied decides (opus, :922)
+Count:
+    n :int 0
+    bump:
+        Count\n += 1
+Via:
+    code :@
+    go:
+        code()
+        code()
+Probe:
+    return: int
+    run:
+        p :@ @(Count\bump)
+        Via\go(p)
+        return: Count\n - 2

@@ -1,0 +1,15 @@
+# the address written at the call of an input called as a statement: by its target
+Count:
+    n :int 0
+    bump:
+        Count\n += 1
+Via:
+    code :@
+    go:
+        code()
+        code()
+Probe:
+    return: int
+    run:
+        Via\go(@Count\bump)
+        return: Count\n - 2

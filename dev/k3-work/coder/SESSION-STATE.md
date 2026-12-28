@@ -325,3 +325,15 @@ A1 build 24/28: code() is written on NEITHER road (translator: the actual taken 
 
 ## 27 December, 20:39
 ada73000b: A1 slice 1 (call(code) on both roads) and filled, 28/28 over join228; told mac and opus. Not written: code() by a bare place on either road (pre-existing refusals). Asked opus: A2 next or code() first. Then: drop my /tmp/k3-coder-a1 etc.
+
+## 27 December, 20:57
+opus: what is supplied decides code() (written code = piece; a place with an address = by target), no refusal by declaration; a row with both for one method. apply_code.py (over apply_bare): value-position code() is no piece; address actual makes an lm_record with entry Calls\code_word_piece_to_int; wanted 0 = no value. Probes: local ok, null words, root `q() - 7` refused, field probe rerunning. Building (g415.sh). Then interpreter.
+
+## 27 December, 21:00
+code() build 2 (g415.sh): interpreter part added (bare p() by target; a piece that is the name of an address place), rows code_local/null/root/interp; apply_bare reads the value through named() (root variable). Not done: a bare field `Holder\code()` (path walk: separate branch) - report to opus.
+
+## 27 December, 21:15
+code() 17/18: only refused_code_address changed (value of piece() with `@Done\take` supplied: now by target, 7). Added: written `@G\m` supplied to a statement-called input, both roads; rows code_input_stmt_at, refused_code_address (7). mac was promised filled ~21:00-21:30 - delivered ada73000b. Building (g415.sh).
+
+## 27 December, 22:21
+code() 18/19: only `@Count\bump` written (no parens) at a statement-called input: not recognised as an address (written as a piece statement). Debugging the node's form (scratch dbg4.py, g420.sh).

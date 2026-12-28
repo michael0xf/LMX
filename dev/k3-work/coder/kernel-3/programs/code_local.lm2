@@ -1,0 +1,10 @@
+# p() of a local bare @: its target
+Calc:
+    return: int
+    seven:
+        return: 7
+Probe:
+    return: int
+    run:
+        p :@ @(Calc\seven)
+        return: p() - 7

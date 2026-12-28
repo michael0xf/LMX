@@ -428,16 +428,16 @@
   "note": "finding: program written; both roads fail (defect), see the reason in the table"
  },
  "M5:115": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "defect",
+  "note": "silent: the interpreter answers 0 for f5_c115a; the contract requires a refusal (LMX_semantics_guide.en.md:1093, :1095)"
  },
  "M5:139": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "defect",
+  "note": "the translator C does not build for f5_c139b (a numeric address into a bare @; ARRAY_STORAGE.ru.md:476)"
  },
  "M5:150": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "interpreter",
+  "note": "f5_c150b is refused by the interpreter only; the compiled road is not run for it"
  },
  "M5:166": {
   "kind": "form",
@@ -453,7 +453,7 @@
  },
  "M5:214": {
   "kind": "interpreter",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): interpreter owed; see the reason in the table"
+  "note": "f5_c214a is refused by the implicit failure of the interpreter only"
  },
  "M5:221": {
   "kind": "interpreter",
@@ -468,12 +468,12 @@
   "note": "form: slice index form with a negative step (SliceSpec(step=-1) over a zero-extent Array). The probe scalar_offset(source, (0,)), past the end of length 0, is an interpreter-only check (README Narrowing). The zero-extent rank part is a program."
  },
  "M5:249": {
-  "kind": "interpreter",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): interpreter owed; see the reason in the table"
+  "kind": "form",
+  "note": "the kernel refuses the open inner extent in words that are a limit, not the contract diagnostic"
  },
  "M5:259": {
-  "kind": "interpreter",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): interpreter owed; see the reason in the table"
+  "kind": "form",
+  "note": "the kernel refuses the missing geometry in words that are a limit, not the contract diagnostic"
  },
  "M5:267": {
   "kind": "form",
@@ -508,8 +508,8 @@
   "note": "form: the named depth argument (`depth := val`, LMX_semantics.en.md:646; the Python test writes depth=1) with the canonical operator call apply('+', ...), which f4_12 shows is refused on both roads; pending by fable_pc. The shape-None assertion is model-only."
  },
  "M5:370": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "interpreter",
+  "note": "f5_c370a is refused by the implicit failure of the interpreter only"
  },
  "M5:384": {
   "kind": "program",
@@ -532,12 +532,12 @@
   "note": "interpreter refuses in form words; the translator road is not run by design"
  },
  "M5:441": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "interpreter",
+  "note": "f5_c441e is refused by the implicit failure of the interpreter only"
  },
  "M5:449": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "interpreter",
+  "note": "f5_c449p to r are refused by the implicit failure of the interpreter only"
  },
  "M5:458": {
   "kind": "form",
@@ -556,11 +556,11 @@
   "note": "fault: the interpreter signal -10 with import: @layout; the translator reads 20 before the edit, as field_slot_replaced"
  },
  "M5:522": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "form",
+  "note": "the pointer into slot 0 (dst[0] := @y) is written in no working program"
  },
  "M5:538": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "form",
+  "note": "the []lmx array with an lmx initializer and the indexing links are written in no working program"
  }
 }

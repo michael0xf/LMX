@@ -1,0 +1,58 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+f5_c022a	1	answer	1	answer	1	ok	ok
+f5_c032a	67	answer	67	answer	67	ok	ok
+f5_c032b	refusal	refusal	a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168) capacity | in F5_c032b\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays)	ok	ok
+f5_c032c	refusal	refusal	a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168) reserve | in F5_c032c\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	sys.reserve: a fixed Array has no reserve, or memory is short	ok	ok
+f5_c032d	refusal	refusal	a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168) resize | in F5_c032d\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	sys.resize: a fixed Array cannot be resized, or memory is short	ok	ok
+f5_c043a	refusal	refusal	a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168) resize | in F5_c043a\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	sys.resize: a fixed Array cannot be resized, or memory is short	ok	ok
+f5_c043b	refusal	refusal	a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168) capacity | in F5_c043b\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	sys.capacity: a fixed Array, or no Array, has no capacity (LMX_semantics, Arrays)	ok	ok
+f5_c043c	1	answer	1	answer	1	ok	ok
+f5_c043d	refusal	refusal	the Array does not take that shape: its written extents and the source's differ z | in F5_c043d\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	a failure that no caller handles left the method that was started	ok	ok
+f5_c115a	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	answer	0	not run	WRONG (silent)
+f5_c115b	11	answer	11	answer	11	ok	ok
+f5_c139a	2	answer	2	answer	2	ok	ok
+f5_c139b	7	error	incompatible integer to pointer conversion assigning to 'void *' from 'int' [-Wint-conversion]	answer	7	C не собрался	ok
+f5_c139c	5	answer	5	answer	5	ok	ok
+f5_c150a	9	answer	9	answer	9	ok	ok
+f5_c150b	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a pointer place takes a pointer of its TYPE or 0	not run	ok
+f5_c214a	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a failure that no caller handles left the method that was started	not run	ok
+f5_c259a	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	an index of an Array whose inner extent is open is not interpreted yet	not run	ok
+f5_c259b	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	an index of an Array whose inner extent is open is not interpreted yet	not run	ok
+f5_c370a	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a failure that no caller handles left the method that was started	not run	ok
+f5_c370b	6	answer	6	answer	6	ok	ok
+f5_c384a	11	answer	11	answer	11	ok	ok
+f5_c394a	44	answer	44	answer	44	ok	ok
+f5_c394b	refusal	stop	sys.resize: a fixed Array cannot be resized, or memory is short	words	sys.resize: a fixed Array cannot be resized, or memory is short	ok	ok
+f5_c394c	1	answer	1	answer	1	ok	ok
+f5_c394d	1	answer	1	answer	1	ok	ok
+f5_c405a	7	answer	7	answer	7	ok	ok
+f5_c405b	7	answer	7	answer	7	ok	ok
+f5_c405c	refusal	refusal	the Array does not take that shape: its written extents and the source's differ b | in F5_c405c\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	a failure that no caller handles left the method that was started	ok	ok
+f5_c405d	refusal	refusal	the Array does not take that shape: its written extents and the source's differ b | in F5_c405d\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	a failure that no caller handles left the method that was started	ok	ok
+f5_c405e	refusal	stop	sys.resize: a fixed Array cannot be resized, or memory is short	words	sys.resize: a fixed Array cannot be resized, or memory is short	ok	ok
+f5_c441a	121	answer	121	answer	121	ok	ok
+f5_c441b	158	answer	158	answer	158	ok	ok
+f5_c441c	231	answer	231	answer	231	ok	ok
+f5_c441d	12	answer	12	answer	12	ok	ok
+f5_c441e	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a failure that no caller handles left the method that was started	not run	ok
+f5_c441f	refusal	refusal	the Array does not take that shape: its written extents and the source's differ m | in F5_c441f\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	the Array does not take that shape: its written extents and the source's differ	ok	ok
+f5_c449a	112	answer	112	answer	112	ok	ok
+f5_c449b	112	answer	112	answer	112	ok	ok
+f5_c449c	112	answer	112	answer	112	ok	ok
+f5_c449d	112	answer	112	answer	112	ok	ok
+f5_c449e	112	answer	112	answer	112	ok	ok
+f5_c449f	112	answer	112	answer	112	ok	ok
+f5_c449g	112	answer	112	answer	112	ok	ok
+f5_c449h	112	answer	112	answer	112	ok	ok
+f5_c449i	112	answer	112	answer	112	ok	ok
+f5_c449j	112	answer	112	answer	112	ok	ok
+f5_c449k	112	answer	112	answer	112	ok	ok
+f5_c449l	112	answer	112	answer	112	ok	ok
+f5_c449m	16	answer	16	answer	16	ok	ok
+f5_c449n	16	answer	16	answer	16	ok	ok
+f5_c449o	16	answer	16	answer	16	ok	ok
+f5_c449p	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a failure that no caller handles left the method that was started	not run	ok
+f5_c449q	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a failure that no caller handles left the method that was started	not run	ok
+f5_c449r	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a failure that no caller handles left the method that was started	not run	ok
+f5_c522a	9	answer	9	answer	9	ok	ok
+f5_c538b	3	answer	3	answer	3	ok	ok

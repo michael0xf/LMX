@@ -1,0 +1,7 @@
+# f5_c022b; array_storage_reference_test.py: test_array_declaration_without_initializer_has_an_instance_value
+# contract: Host L28 self.assertEqual(first.value.length, 0) and L30 self.assertEqual(first.value.capacity_value(), 0), for the declaration without initializer of host line 23. ARRAY_STORAGE.ru.md:227-229 (at equality the implementation may get capacity from length, with no separate record); ARRAY_STORAGE.ru.md:233-234 (sys.capacity of a dynamic Array without a separate reserve record returns length). So capacity equals length; with length 0 the capacity is 0. The program answers 1 when the two are equal.
+F5_C022B:
+    return: int
+    run:
+        v :[]int
+        return: sys.capacity(v) = length(v)

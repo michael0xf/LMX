@@ -45,6 +45,7 @@ f5_t104	17
 f5_t508	record
 f5_t508b	record
 f5_c022a	1
+f5_c022b	1
 f5_c032a	67
 f5_c032b	refusal
 f5_c032c	refusal
@@ -61,8 +62,6 @@ f5_c139c	5
 f5_c150a	9
 f5_c150b	refusal
 f5_c214a	refusal
-f5_c259a	refusal
-f5_c259b	refusal
 f5_c370a	refusal
 f5_c370b	6
 f5_c384a	11

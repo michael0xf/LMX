@@ -2,7 +2,8 @@
 # (opus: one small program for each assertion, or one program that answers a number made of several). Designed by workflow
 # wer2192eh (design, then refutation); the refutation fixes are applied (text and expectation); the dropped ones are listed below.
 # Expectations come from the contract sentences and the host lines named in each derivation, never from a kernel run.
-# dropped by the refutation: f5_c249a, f5_c249b, f5_c522b, f5_c538a
+# dropped by the refutation: f5_c249a, f5_c249b, f5_c522b, f5_c538a; dropped on the 27 Dec run (form words "is not interpreted yet"): f5_c259a, f5_c259b
+# added on the 27 Dec run (exact capacity of a dynamic Array with no reserve record, ARRAY_STORAGE.ru.md:233-234): f5_c022b
 COVER_CASES = [('f5_c022a',
   'test_array_declaration_without_initializer_has_an_instance_value',
   'ARRAY_STORAGE.ru.md:227 (dynamic Array: capacity >= length) and html/LMX_semantics.en.md:2169 (capacity '
@@ -18,6 +19,20 @@ COVER_CASES = [('f5_c022a',
   '        v :[]int\n'
   '        return: sys.capacity(v) >= length(v)\n'
   'end: F5_C022A\n'),
+ ('f5_c022b',
+  'test_array_declaration_without_initializer_has_an_instance_value',
+  'Host L28 self.assertEqual(first.value.length, 0) and L30 self.assertEqual(first.value.capacity_value(), '
+  '0), for the declaration without initializer of host line 23. ARRAY_STORAGE.ru.md:227-229 (at equality the '
+  'implementation may get capacity from length, with no separate record); ARRAY_STORAGE.ru.md:233-234 '
+  '(sys.capacity of a dynamic Array without a separate reserve record returns length). So capacity equals '
+  'length; with length 0 the capacity is 0. The program answers 1 when the two are equal.',
+  '1',
+  'F5_C022B:\n'
+  '    return: int\n'
+  '    run:\n'
+  '        v :[]int\n'
+  '        return: sys.capacity(v) = length(v)\n'
+  'end: F5_C022B\n'),
  ('f5_c032a',
   'test_fixed_declaration_allocates_slots_without_invented_zero_fill',
   'Host line 35 self.assertEqual((record.value.length, record.value.shape), (6, (2, 3))). Length: '
@@ -290,35 +305,6 @@ COVER_CASES = [('f5_c022a',
   '        m :[2][3]int [[0 1 2] [3 4 5]]\n'
   '        return: m[2][0]\n'
   'end: F5_C214A\n'),
- ('f5_c259a',
-  'test_author_final_forms_have_equal_shape_and_values',
-  'Refusal (diagnosed missing geometry), not a value. docs/spec/ARRAY_STORAGE.en.md:723-725: for an [][]int '
-  "value 'even a former rectangular initializer does not prove which pair of extents it had. Missing "
-  'necessary information is diagnosed at that consuming operation, while flat reads/writes/traversals remain '
-  "available.' docs/spec/ARRAY_STORAGE.ru.md:524-527: a multidimensional access takes its sizes from TYPE "
-  'and length; rank alone does not give unknown strides; initializer rows are not runtime evidence; flat '
-  'arr[k] stays available. ARRAY_STORAGE.ru.md:715: TYPE stays [][]int with unspecified d',
-  'refusal',
-  'F5_C259A:\n'
-  '    return: int\n'
-  '    run:\n'
-  '        x :[][]int [1 2 3; 1 2 4; 1 2 3]\n'
-  '        return: x[1][2]\n'
-  'end: F5_C259A\n'),
- ('f5_c259b',
-  'test_author_final_forms_have_equal_shape_and_values',
-  "Same diagnosis for the rectangular form. docs/spec/ARRAY_STORAGE.en.md:723-724: 'even a former "
-  "rectangular initializer does not prove which pair of extents it had'. "
-  'docs/spec/ARRAY_STORAGE.ru.md:726-728 says the same in Russian (the [][]int sentence). '
-  'ARRAY_STORAGE.ru.md:715: TYPE stays [][]int with unspecified dimensions for rectangular rows. Host line '
-  '266: assertEqual((first.shape, first.values()), (second.shape, second.values())).',
-  'refusal',
-  'F5_C259B:\n'
-  '    return: int\n'
-  '    run:\n'
-  '        y :[][]int [[1 2 3] [1 2 4] [1 2 3]]\n'
-  '        return: y[1][2]\n'
-  'end: F5_C259B\n'),
  ('f5_c370a',
   'test_one_unknown_extent_is_derived_from_type_and_length',
   "Implicit index failure of the interpreter. docs/spec/ARRAY_STORAGE.ru.md:712: '[][3]int: [1 2 3 4 5 6]' "
@@ -827,13 +813,4 @@ COVER_CASES = [('f5_c022a',
   '        a :[]int [3 5 8]\n'
   '        return: (cast: (int) length(a))\n'
   'end: F5_C538B\n')]
-COVER_INTERP = {'f5_c115a',
- 'f5_c150b',
- 'f5_c214a',
- 'f5_c259a',
- 'f5_c259b',
- 'f5_c370a',
- 'f5_c441e',
- 'f5_c449p',
- 'f5_c449q',
- 'f5_c449r'}
+COVER_INTERP = {'f5_c150b', 'f5_c370a', 'f5_c115a', 'f5_c449p', 'f5_c441e', 'f5_c449q', 'f5_c214a', 'f5_c449r'}

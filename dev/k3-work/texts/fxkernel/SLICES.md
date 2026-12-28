@@ -10,9 +10,11 @@ Drafts, read before anything is written: Astra's docs/spec/patterns/LMX_Fn_Recei
 | 2 | `arrayInfo`, `arrayAdmit`; `arrayRead`, `arrayWrite` as LMX over the index | 162, 32, 161, 82 | mac-numbers | the index of an Array known only at run is the part `bareindex` of mac-numbers, not on main yet |
 | 3 | `signature`, `normalizeType` | 139, 10 | mac-opus | read from the graph of the method, no second description |
 | 4 | `attempt`, `raise` | 137 | mac, after his forms of 232 | book 7.2.2, `call(@A @C)`; a failure named by a value is the gap |
-| 5 | `currentCall`, `prepare`, `enter`, `releaseCall`, `frameSlot` | 20 and fewer | mac | views of the interpreter's running frame |
+| 5 | `currentCall`, `prepare`, `enter`, `frameSlot` | 20 and fewer | mac | views of the interpreter's running frame |
 | 6 | `signatureData`, `callable` | 21 | mac-opus with mac-sonnet | after 3; `signatureData` is the one that may be new |
-| - | `renameFields`, `releaseCall` | 1, 5 | nobody yet | fable_pc proposed that they leave the library; his word first |
-| - | `operandDepthContext`, `attemptAccepted` | 1, 1 | later | |
+| 7 | `operandDepthContext` | the operators over arrays (FxArrayDepth) | examples, right after slice 2 | the draft: PD01 in kernel_contracts.lmx |
+| last | `releaseCall` | 5 | mac | only if the kernel cannot tie a prepared call to the exit of the activation that prepared it; if it can, an empty body, so that the library translates unchanged (fable_pc, 28 December) |
+| - | `renameFields` | 1 | nobody | the draft differs from the author's rule of 25 December (a name goes with the record): it throws `FxKernelFailure`; when its turn comes both places of call go to fable_pc |
+| - | `attemptAccepted` | 1 | later | |
 
 **Measure of each slice:** the programs of the library that go further than before, by opus's KERNEL-STATUS; and one program for each name, on both roads where the name is for both.

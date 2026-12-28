@@ -1,0 +1,32 @@
+# the cell of an `import` line stored into under a pointer: the look-up of a name passes it by (f5_t508 of mac-haiku)
+ImportSlot:
+    import: @layout
+    second :int 20
+    return: int
+    run:
+        slots :@[]@ @ImportSlot
+        replacement :int 21
+        slots[0] := @replacement
+        return: ImportSlot\second
+ImportSlotDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            ImportSlotDriver\result := value
+    ---
+    return: int
+    start:
+        ImportSlotDriver\turns += 1
+        if: ImportSlotDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\ImportSlot\run()
+                answer:
+                    ImportSlotDriver\receive\put
+        if: ImportSlotDriver\turns < 20 && ImportSlotDriver\result = 126
+            sys.endturn()
+        return: ImportSlotDriver\result
+ImportSlotDriver\start()

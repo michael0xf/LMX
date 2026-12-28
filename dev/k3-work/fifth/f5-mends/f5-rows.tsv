@@ -1,0 +1,2 @@
+import_slot_replaced	../programs/import_slot_replaced.lm2	-	20	an import cell replaced under a pointer, interpreted
+address_typed	../programs/address_typed.lm2	-	126	a number into a typed pointer is checked against the TYPE there, interpreted

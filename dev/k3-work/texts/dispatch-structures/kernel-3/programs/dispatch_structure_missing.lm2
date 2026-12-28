@@ -1,0 +1,25 @@
+# an input `:@Model` that nothing gives and that has no value
+Model:
+    x :int 0
+S:
+    x :int 5
+    y :int 1
+Seven:
+    return: int
+    give:
+        return: 7
+Actions:
+    case:
+        first:
+            p :@Model
+            q :@Model
+            return: int
+            read:
+                return: 1
+Args:
+    p :@S @S
+Probe:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Probe

@@ -1,0 +1,26 @@
+# the same input given
+Model:
+    x :int 0
+S:
+    x :int 5
+    y :int 1
+Seven:
+    return: int
+    give:
+        return: 7
+Actions:
+    case:
+        first:
+            p :@Model
+            n :int Seven\give()
+            return: int
+            read:
+                return: p\x * 10 + n
+Args:
+    p :@S @S
+    n :int 3
+Probe:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Probe

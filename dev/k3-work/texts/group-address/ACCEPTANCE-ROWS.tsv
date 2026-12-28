@@ -1,3 +1,5 @@
 group_address_value	../programs/group_address_value.lm2	Probe\run	2	`@(A\G)` of a group of methods is the address of that Structure
 group_address_import	../programs/group_address_import.lm2	Probe\run	9	`import: @(A\G)` in a method, a method of the group by its bare name
 group_address_number	../programs/group_address_number.lm2	Probe\run	69	two methods of one name in such a source, by their numbers
+group_address_method_loop	../programs/group_address_method_loop.lm2	Probe\run	6	the address of a method with `while:` stays the address of a method
+group_address_method_if	../programs/group_address_method_if.lm2	Probe\run	1	the same with `if:`

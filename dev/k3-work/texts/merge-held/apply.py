@@ -91,6 +91,53 @@ s=s[:i]+'''        arena_node_to_int_retained:
                             return: 0
                 return: 1
         ---
+        arena_level_name_to_ref_lmx_above:
+            arena :@KernelArena
+            level :@KernelLmx
+            name :@KernelLmx
+            return: @KernelLmx
+            # the Structure of that name at the nearest level that has the name, the levels above an `independent` among them: the name is written there, whether it may be read or not. 0 where the nearest
+            # is a place of a value
+            named:
+                here :@KernelLmx level
+                while: here != 0
+                    cells :@@ (cast: (@@) here\\storage)
+                    at :size_t 0U
+                    while: at < length(here)
+                        if: Names\\arena_slot\\lookup(arena cells + at) = name && cells[at] != 0
+                            if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && Records\\value\\type_of((cast: (@byte) cells[at])) = Types\\arena_to_ref_lmx\\structure(arena)
+                                return: (cast: (@KernelLmx) cells[at])
+                            return: 0
+                        at := at + 1U
+                    # a block of a modifier holds declarations of the level it stands in
+                    at := 0U
+                    while: at < length(here)
+                        block :@KernelLmx 0
+                        if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && Modifiers\\arena_name_to_int\\modifier(arena Names\\arena_slot\\lookup(arena cells + at)) != 0
+                            block := (cast: (@KernelLmx) cells[at])
+                        if: block != 0
+                            within :@KernelLmx GraphTransfer\\arena_level_name_to_ref_lmx_above\\blocked(arena block name)
+                            if: within != 0
+                                return: within
+                        at := at + 1U
+                    here := here\\parent
+                return: 0
+            # the same in one block of a modifier and in those inside it
+            blocked:
+                cells :@@ (cast: (@@) level\\storage)
+                at :size_t 0U
+                while: at < length(level)
+                    label :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
+                    if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && Records\\value\\type_of((cast: (@byte) cells[at])) = Types\\arena_to_ref_lmx\\structure(arena)
+                        if: label = name
+                            return: (cast: (@KernelLmx) cells[at])
+                        if: Modifiers\\arena_name_to_int\\modifier(arena label) != 0
+                            within :@KernelLmx blocked(arena (cast: (@KernelLmx) cells[at]) name)
+                            if: within != 0
+                                return: within
+                    at := at + 1U
+                return: 0
+        ---
         arena_level_slot_to_ref_lmx:
             arena :@KernelArena
             level :@KernelLmx
@@ -108,7 +155,7 @@ s=s[:i]+'''        arena_node_to_int_retained:
                 if: name = 0
                     return: 0
                 if: Printer\\arena_place\\field(arena word) = Printer\\field\\atom
-                    return: Builder\\arena_level_name_to_ref_lmx\\upward(arena level name)
+                    return: GraphTransfer\\arena_level_name_to_ref_lmx_above\\named(arena level name)
                 if: Printer\\arena_place\\field(arena word) != Printer\\field\\frame || Printer\\arena_name_word\\equals(arena name "\\\\") = 0
                     return: 0
                 steps :@KernelLmx (cast: (@KernelLmx) word@)
@@ -120,7 +167,7 @@ s=s[:i]+'''        arena_node_to_int_retained:
                     if: step = 0 || Printer\\arena_place\\field(arena cells + at) != Printer\\field\\atom
                         return: 0
                     if: at = 0U
-                        last := Builder\\arena_level_name_to_ref_lmx\\upward(arena level step)
+                        last := GraphTransfer\\arena_level_name_to_ref_lmx_above\\named(arena level step)
                     else:
                         last := Interpreter\\structure_name_to_ref_lmx\\field(arena last step)
                     if: last = 0

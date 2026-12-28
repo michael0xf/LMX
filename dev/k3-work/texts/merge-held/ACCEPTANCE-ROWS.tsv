@@ -4,3 +4,6 @@ merge_held_own_link	../programs/merge_held_own_link.lm2	Mh3\run	14	a branch with
 merge_held_one_only	../programs/merge_held_one_only.lm2	Mh4\run	10	what is `immutable` alone is copied
 merge_held_read	../programs/merge_held_read.lm2	Mh5\run	85	the branch is read through the copy; the rest of the copy is its own
 merge_held_twice	../programs/merge_held_twice.lm2	Mh6\run	11	two references to one branch stay one
+merge_held_mutable	../programs/merge_held_mutable.lm2	Probe\run	abort	the branch refers to a Structure that is not immutable: refused, not hidden by copying (LMX_semantics 14.3.3, 9.3.2)
+merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	Probe\run	abort	the same by a path
+merge_held_immutable_target	../programs/merge_held_immutable_target.lm2	Probe\run	2	it refers to another immutable Structure: kept

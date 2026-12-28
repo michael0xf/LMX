@@ -1,0 +1,21 @@
+# the address of a method with `while:` stays the address of a method
+Shape:
+    n :int
+    return: int
+S :: @Shape
+M:
+    n :int
+    return: int
+    sum:
+        s :int 0
+        i :int 0
+        while: i < n
+            i += 1
+            s += i
+        return: s
+Probe:
+    return: int
+    run:
+        f :@S @(M\sum)
+        return: f(3)
+end: Probe

@@ -1,0 +1,8 @@
+dispatch_structure_second	../programs/dispatch_structure_second.lm2	Probe\run	15	`p :@S @S` passes a branch of another Structure and fits the one whose fields S has
+dispatch_structure_order	../programs/dispatch_structure_order.lm2	Probe\run	25	the first branch that S satisfies, before the one of its own TYPE
+dispatch_structure_none	../programs/dispatch_structure_none.lm2	Probe\run	refused:11 dispatch: no branch of the case has this method and takes this material (LMX_semantics :2321) Args in Probe\run	a field of another TYPE, a field that is not there
+dispatch_structure_with_int	../programs/dispatch_structure_with_int.lm2	Probe\run	53	a Structure and an int; a branch with no input for the int is passed
+dispatch_structure_primitive	../programs/dispatch_structure_primitive.lm2	Probe\run	41	an int input takes no address
+dispatch_structure_computed	../programs/dispatch_structure_computed.lm2	Probe\run	57	an input whose own value is computed may be absent
+dispatch_structure_computed_given	../programs/dispatch_structure_computed_given.lm2	Probe\run	53	the same input given
+dispatch_structure_missing	../programs/dispatch_structure_missing.lm2	Probe\run	refused:11 dispatch: no branch of the case has this method and takes this material (LMX_semantics :2321) Args in Probe\run	an input `:@Model` that nothing gives and that has no value

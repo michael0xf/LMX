@@ -49,6 +49,18 @@ EDITS = {
             + ' ' * 24 + 'return: 0\n',
         ),
     ],
+    'unit.lm2': [
+        # U1 (28 December; opus, the field `x y` of a literal is a value, not a method): a name written in backquotes declares its own Frame. The predicate
+        # declares answered 0 for every name that is no identifier, and member then made the Frame a method (a void function with no body in the C).
+        (
+            ' ' * 16 + 'status :int 0\n'
+            + ' ' * 16 + 'return: (cast: (int) (Builder\\arena_head_status_to_ref_lmx\\classify(arena name @status 0 0 0) != 0))\n',
+            ' ' * 16 + 'if: name != 0 && length(name) != 0U && ((cast: (@char) name\\storage))[0] = 96\n'
+            + ' ' * 20 + 'return: 1\n'
+            + ' ' * 16 + 'status :int 0\n'
+            + ' ' * 16 + 'return: (cast: (int) (Builder\\arena_head_status_to_ref_lmx\\classify(arena name @status 0 0 0) != 0))\n',
+        ),
+    ],
     'interpreter.lm2': [
         # I3: a literal in a context: block is no declared place (the context loop takes a next as one)
         (

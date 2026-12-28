@@ -2,7 +2,7 @@ Doc:
     title: """alpha"""
 
 """beta"""
-    tail: 4
+    tail :int 4
 Probe:
     return: int
     run:

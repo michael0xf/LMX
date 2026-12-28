@@ -430,31 +430,94 @@ ed('walk.lm2',
                             return: Walk\\state_rule_to_int\\refuse(state "the name is declared more than once at this level; write (i)name")
                         return: Walk\\state_form_to_int\\note(state "call_method" "A call of a method reached through a path is not written yet.")
                 if: through = 0 && chosen = 0'''),
-# Structures of one level: its own cells and what its imports expose
-('''                if: first = 0 && imports != 0
-                    import_left := index\\import_count
-''','''                # whether the level's index holds a second entry of the name: asked of the chain just walked, so that the count over the cells is made only then
-                if: first != 0
-                    rest :size_t entry
-                    while: rest != 0U && state\\twice = 0
-                        if: index\\keys[rest - 1U] = (cast: (@) name)
-                            state\\twice := 1
-                        rest := index\\next[rest - 1U]
-                # what the imports expose stands on a par with the level's own (LMX_semantics 5.4.1, 7.1)
-                if: index\\import_count != 0U && (first != 0 || imports != 0)
-                    import_left := index\\import_count
+# a Structure and what the imports of its level expose: asked where a name is looked up from within, never of a step of a path
+('''        state_holder_name_to_ref_lmx:
+            state :@WalkState
+            holder :@KernelLmx
+            name :@KernelLmx
+            return: @KernelLmx
+''','''        state_holder_name_own_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            name :@KernelLmx
+            own :@KernelLmx
+            return: int
+            # 1 where an `import:` line of the level holder gives another Structure of the name than own, which the level holds itself: a name looked up from within the level has two bearers
+            # (LMX_semantics 5.4.1, 7.1). A step of a path is no such look: it reads what is written in the Structure (17.3.11)
+            doubled:
+                if: holder = 0 || holder\\parent = 0 || own = 0
+                    return: 0
+                index :@ScopeIndex Walk\\state_container_to_ref_index\\get(state holder 1)
+                if: index = 0 || index\\import_count = 0U
+                    return: 0
+                kept_named :int state\\named
+                given :@KernelLmx Walk\\state_holder_name_to_ref_lmx\\exposed(state holder name)
+                other :int (cast: (int) (state\\named > 1 || (state\\named = 1 && (cast: (@byte) given) != (cast: (@byte) own))))
+                state\\named := kept_named
+                return: other
+            # the same of a Structure found by the climb: the level that holds it, under a modifier or not, and, where that is the group of the method, the method's own list too
+            doubled_found:
+                level :@KernelLmx own\\parent
+                while: level != 0 && level\\parent != 0 && Modifiers\\arena_name_to_int\\modifier(state\\arena Names\\arena_address\\lookup(state\\arena (cast: (@) level))) != 0
+                    level := level\\parent
+                if: Walk\\state_holder_name_own_to_int\\doubled(state level name own) != 0
+                    return: 1
+                if: state\\origin = 0 && state\\method != 0 && level = state\\group && state\\method\\parent = level
+                    return: Walk\\state_holder_name_own_to_int\\doubled(state state\\method name own)
+                return: 0
+        ---
+        state_holder_name_to_ref_lmx:
+            state :@WalkState
+            holder :@KernelLmx
+            name :@KernelLmx
+            return: @KernelLmx
 '''),
-('''                            if: (cast: (@byte) other) = (cast: (@byte) first)
-                                state\\named := exposing
-                # whether the level's index holds a second entry of the name: asked of the chain just walked, so that the count over the cells is made only then
-                if: first != 0
-                    rest :size_t entry
-                    while: rest != 0U && state\\twice = 0
-                        if: index\\keys[rest - 1U] = (cast: (@) name)
-                            state\\twice := 1
-                        rest := index\\next[rest - 1U]
-''','''                            if: (cast: (@byte) other) = (cast: (@byte) first)
-                                state\\named := exposing
+('''                    if: told = 1 && declared != 0
+                        state\\named := 1
+                        return: declared
+''','''                    if: told = 1 && declared != 0
+                        state\\named := 1
+                        if: Walk\\state_holder_name_own_to_int\\doubled_found(state holder name declared) != 0
+                            state\\named := 2
+                            state\\rule := "a name that two Structures of one level hold is ambiguous without an occurrence (B5)"
+                            return: 0
+                        return: declared
+'''),
+('''                        state\\named := 2
+                    if: state\\named = 1
+                        return: found
+''','''                        state\\named := 2
+                    if: state\\named = 1 && found != 0 && Walk\\state_holder_name_own_to_int\\doubled(state holder name found) != 0
+                        state\\named := 2
+                    if: state\\named = 1
+                        return: found
+'''),
+# a call by the bare name is told from the same method as a step of a path: only the bare name is looked up among the imports
+('''                state\\pathtype := 0
+                outcome :int Walk\\state_step_out_to_int\\advance(state slot out)
+                if: outcome = 0
+                    out\\sort := Operations\\sorts\\value
+                    out\\type := state\\pathtype
+                    # `sys.toLmx(@S)`''','''                state\\pathtype := 0
+                state\\called_from_within := 1
+                outcome :int Walk\\state_step_out_to_int\\advance(state slot out)
+                if: outcome = 0
+                    out\\sort := Operations\\sorts\\value
+                    out\\type := state\\pathtype
+                    # `sys.toLmx(@S)`'''),
+('''            advance:
+                arena :@KernelArena state\\arena
+                state\\stepped := 0
+''','''            advance:
+                arena :@KernelArena state\\arena
+                from_within :int state\\called_from_within
+                state\\called_from_within := 0
+                state\\stepped := 0
+'''),
+('''                    if: group = state\\group && state\\method != 0 && state\\method\\parent = group
+                        around :@KernelLmx state\\method
+''','''                    if: from_within != 0 && group = state\\group && state\\method != 0 && state\\method\\parent = group
+                        around :@KernelLmx state\\method
 '''),
 # a call: the imports of the method's own list and its group are one level
 ('''                            if: around = state\\method
@@ -471,9 +534,23 @@ ed('walk.lm2',
                                         state\\named := 2
                                 break
                             around := around\\parent
+'''),
+('''                    if: state\\named = 0
+                        callee := Walk\\state_holder_name_to_ref_lmx\\level(state group name)
+                else:
+''','''                    if: state\\named = 0
+                        callee := Walk\\state_holder_name_to_ref_lmx\\level(state group name)
+                        if: state\\named = 1 && from_within != 0 && group = state\\group && Walk\\state_holder_name_own_to_int\\doubled(state group name callee) != 0
+                            state\\named := 2
+                else:
 '''))
 # THE INTERPRETER asks the walk of the translator what a name means, and only where an `import:` line stands near
 ed('layout.lm2',
+('''            called_bare :int
+''','''            called_bare :int
+            # 1 for the step that a call by the bare name makes: its name is looked up from within, not written as a step of a path
+            called_from_within :int
+'''),
 ('''            running_block :@KernelLmx
 ''','''            running_block :@KernelLmx
             # the block (or the method) of which it was last asked whether an `import:` line stands in it or in a level above it, and the answer
@@ -638,6 +715,8 @@ ed('interpreter.lm2',
                         bearers :int walking\\named
                         if: around = state\\running_method
                             of_group :@KernelLmx Walk\\state_holder_name_to_ref_lmx\\level(walking level name)
+                            if: walking\\named = 1 && Walk\\state_holder_name_own_to_int\\doubled(walking level name of_group) != 0
+                                walking\\named := 2
                             if: walking\\named != 0 && (bearers = 0 || walking\\named > 1 || of_group != given)
                                 bearers := bearers + walking\\named
                         if: bearers > 1

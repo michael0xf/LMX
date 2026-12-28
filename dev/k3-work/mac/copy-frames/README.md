@@ -19,3 +19,5 @@ Cost (make_threads.lm2 of mac-haiku: 100 Threads, CPU time of the calling thread
 
 About 3.5 ms a Thread before, 9 ms after. What is copied grew: the program reads a place of a neighbour Structure and of the program's Structure, and 229 took neither as a
 Structure; now both are copied with their code and what that code names. How much of the added time is the copy and how much the search of names is not measured.
+
+**Over the clean 230 (be5e0b91d), 28 December:** generations equal, the same 44 rows 44 of 44. The 37 `merge` rows are mac-haiku's run.

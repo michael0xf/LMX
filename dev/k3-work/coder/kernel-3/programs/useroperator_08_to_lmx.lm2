@@ -1,0 +1,36 @@
+# case 8: sys.toLmx(@Holder) holds the text 80 Percent\addPercent 5; the program returns 0 when the text holds it, 1 when not
+include: "<stdio.h>"
+include: "<string.h>"
+Holder:
+    Percent:
+        T :lmx
+        T: left right
+        return: T
+        addPercent:
+            return: left + left * right / 100
+    Binary:
+        left :int 1
+        right :int 1
+    sys.operators:
+        item_1:
+            operation :@ @(Percent\addPercent)
+            template :lmx @Binary
+    run:
+        return: 80 Percent\addPercent 5
+Probe:
+    return: int
+    run:
+        text :@KernelLmx sys.toLmx(@Holder)
+        size :int (cast: (int) length(text))
+        held :[8192]char
+        bytes :@char (cast: (@char) text\storage)
+        i :int 0
+        while: i < size && i < 8191
+            held[i] := bytes[i]
+            i := i + 1
+        held[i] := 0
+        said :@char @held[0]
+        found :int (cast: (int) (c.strstr(said, "80 Percent\\addPercent 5") != 0))
+        if: found != 0
+            return: 0
+        return: 1

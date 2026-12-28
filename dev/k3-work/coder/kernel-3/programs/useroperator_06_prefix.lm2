@@ -1,0 +1,18 @@
+# case 6: prefix Neg\neg 5 + 10 gives 5: the prefix operator takes only 5 (-5 + 10)
+Neg:
+    T :lmx
+    T: x
+    return: T
+    neg:
+        return: 0 - x
+Prefix:
+    left :int 0
+    right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Neg\neg)
+        template :lmx @Prefix
+Probe:
+    return: int
+    run:
+        return: Neg\neg 5 + 10

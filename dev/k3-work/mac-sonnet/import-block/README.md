@@ -10,5 +10,7 @@ from its line on.
 **Rows** ACCEPTANCE-ROWS.tsv (6, programs written by mac-haiku).
 
 Checked over 229 with the seven parts: generations equal, interpreter check failed 0, MAIN SAME, 48 prototypes; the six rows and texts' nine of
-import-code right on both roads. Neighbour rows (neighbours.sh): asked of mac-haiku. Strict pointers and the cost of Mix: not measured by me.
+import-code right on both roads. Neighbour rows (neighbours.sh, run by mac-haiku): 69, one not as expected, import_at_db, whose preparation lacked LMX_LIBRARIES. Strict
+pointers clean. Mix, both tools built by one clang -O2, the switches of lmx.build, from their lmx.c: 25 034 768 175 instructions against 24 951 054 508 of the seven parts
+alone, +0.34 %.
 

@@ -1,0 +1,899 @@
+раздел	страница	строка блока / строка	заголовок	тип	имена	первая строка	строки прозы	исходный пример
+многоимённая строка	html/LMX_semantics.en.md	688				int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)		
+многоимённая строка	html/LMX_semantics.en.md	1887				int: first := 0, second := 0		
+многоимённая строка	html/LMX_semantics.en.md	2228				lmx: shortType := type(short), longerType := type(longer)		
+многоимённая строка	html/LMX_semantics.ru.md	688				int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)		
+многоимённая строка	html/LMX_semantics.ru.md	1887				int: first := 0, second := 0		
+многоимённая строка	html/LMX_semantics.ru.md	2228				lmx: shortType := type(short), longerType := type(longer)		
+многоимённая строка	html/language.en.md	20				int: last := 0, total := 0		
+многоимённая строка	html/language.ru.md	20				int: last := 0, total := 0		
+многоимённая строка	html/operators/archive--archives.en.md	1080				int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0		
+многоимённая строка	html/operators/archive--archives.en.md	4099				int: observed := archive.minizip\unzClose(file), matches := observed = expected		
+многоимённая строка	html/operators/archive--archives.ru.md	1084				int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0		
+многоимённая строка	html/operators/archive--archives.ru.md	4070				int: observed := archive.minizip\unzClose(file), matches := observed = expected		
+многоимённая строка	html/operators/archive--compression.en.md	1102				int: sourceBytes := 10, capacity := archive.lz4\compressBound(sourceBytes)		
+многоимённая строка	html/operators/archive--compression.en.md	1715				int: observed := archive.zlib\deflateReset(strm), matches := observed = expected		
+многоимённая строка	html/operators/archive--compression.en.md	2851				int: observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected		
+многоимённая строка	html/operators/archive--compression.en.md	3076				int: observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = expected		
+многоимённая строка	html/operators/archive--compression.ru.md	1066				int: sourceBytes := 10, capacity := archive.lz4\compressBound(sourceBytes)		
+многоимённая строка	html/operators/archive--compression.ru.md	1666				int: observed := archive.zlib\deflateReset(strm), matches := observed = expected		
+многоимённая строка	html/operators/archive--compression.ru.md	2692				int: observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected		
+многоимённая строка	html/operators/archive--compression.ru.md	2848				int: observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = expected		
+многоимённая строка	html/operators/archive--decompression.en.md	2336				int: observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected		
+многоимённая строка	html/operators/archive--decompression.en.md	3684				int: observed := archive.zlib\inflate(strm flush), matches := observed = expected		
+многоимённая строка	html/operators/archive--decompression.ru.md	2206				int: observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected		
+многоимённая строка	html/operators/archive--decompression.ru.md	3389				int: observed := archive.zlib\inflate(strm flush), matches := observed = expected		
+многоимённая строка	html/operators/astro.en.md	261				double: day := 2451545.0, fraction := 0.0		
+многоимённая строка	html/operators/astro.en.md	764				double: observed := astro.erfa\eraAnpm(a), difference := observed - reference		
+многоимённая строка	html/operators/astro.en.md	2909				int: observed := astro.erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected		
+многоимённая строка	html/operators/astro.en.md	3396				double: observed := astro.erfa\eraFad03(t), difference := observed - reference		
+многоимённая строка	html/operators/astro.ru.md	261				double: day := 2451545.0, fraction := 0.0		
+многоимённая строка	html/operators/astro.ru.md	764				double: observed := astro.erfa\eraAnpm(a), difference := observed - reference		
+многоимённая строка	html/operators/astro.ru.md	2909				int: observed := astro.erfa\eraEpv00(date1 date2 pvh pvb), matches := observed = expected		
+многоимённая строка	html/operators/astro.ru.md	3396				double: observed := astro.erfa\eraFad03(t), difference := observed - reference		
+многоимённая строка	html/operators/audio--spatial.en.md	41				float: left := 0.0, right := 1.0		
+многоимённая строка	html/operators/audio--spatial.ru.md	41				float: left := 0.0, right := 1.0		
+многоимённая строка	html/operators/audio-dsp--coding.en.md	187				uint: mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)		
+многоимённая строка	html/operators/audio-dsp--coding.ru.md	186				uint: mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)		
+многоимённая строка	html/operators/audio-dsp--filters-01.en.md	253				float: transition := 0.1, attenuation := 60.0		
+многоимённая строка	html/operators/audio-dsp--filters-01.ru.md	245				float: transition := 0.1, attenuation := 60.0		
+многоимённая строка	html/operators/audio-dsp--modulation.en.md	952				int: observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected		
+многоимённая строка	html/operators/audio-dsp--modulation.en.md	2755				int: matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)		
+многоимённая строка	html/operators/audio-dsp--modulation.ru.md	952				int: observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected		
+многоимённая строка	html/operators/audio-dsp--modulation.ru.md	2752				int: matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)		
+многоимённая строка	html/operators/audio-dsp--numeric.en.md	943				float: observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference		
+многоимённая строка	html/operators/audio-dsp--numeric.ru.md	931				float: observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference		
+многоимённая строка	html/operators/audio-dsp--optimization.en.md	1234				int: observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected		
+многоимённая строка	html/operators/audio-dsp--optimization.ru.md	1226				int: observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected		
+многоимённая строка	html/operators/audio-dsp--transforms.en.md	610				int: observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected		
+многоимённая строка	html/operators/audio-dsp--transforms.ru.md	610				int: observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected		
+многоимённая строка	html/operators/audio-dsp--vector-math.en.md	2043				uint: rows := 2, columns := 3		
+многоимённая строка	html/operators/audio-dsp--vector-math.en.md	3805				uint: rows := 3, columns := 2		
+многоимённая строка	html/operators/audio-dsp--vector-math.en.md	4839				uint: rows := 0, columns := 0		
+многоимённая строка	html/operators/audio-dsp--vector-math.ru.md	2052				uint: rows := 2, columns := 3		
+многоимённая строка	html/operators/audio-dsp--vector-math.ru.md	3841				uint: rows := 3, columns := 2		
+многоимённая строка	html/operators/audio-dsp--vector-math.ru.md	4873				uint: rows := 0, columns := 0		
+многоимённая строка	html/operators/audio-dsp.en.md	2260				int: observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected		
+многоимённая строка	html/operators/audio-dsp.ru.md	2258				int: observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected		
+многоимённая строка	html/operators/audio.en.md	2345				float: decibels := 0.0, gain := audio.miniaudio\ma_volume_db_to_linear(decibels)		
+многоимённая строка	html/operators/audio.ru.md	2299				float: decibels := 0.0, gain := audio.miniaudio\ma_volume_db_to_linear(decibels)		
+многоимённая строка	html/operators/control.en.md	118				float: desired := 3.0, actual := 1.0		
+многоимённая строка	html/operators/control.ru.md	118				float: desired := 3.0, actual := 1.0		
+многоимённая строка	html/operators/crypto--aead.en.md	145				size_t: bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--aead.en.md	278				size_t: bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--aead.ru.md	145				size_t: bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--aead.ru.md	278				size_t: bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--elliptic-curves.en.md	81				int: matches := 0, flag := crypto.libsodium\crypto_core_ristretto255_is_valid_point(p)		
+многоимённая строка	html/operators/crypto--elliptic-curves.en.md	1208				int: observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected		
+многоимённая строка	html/operators/crypto--elliptic-curves.ru.md	81				int: matches := 0, flag := crypto.libsodium\crypto_core_ristretto255_is_valid_point(p)		
+многоимённая строка	html/operators/crypto--elliptic-curves.ru.md	1156				int: observed := crypto.mbedtls\mbedtls_ecp_is_zero(pt), matches := observed = expected		
+многоимённая строка	html/operators/crypto--encoding.en.md	327				int: status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0		
+многоимённая строка	html/operators/crypto--encoding.ru.md	315				int: status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0		
+многоимённая строка	html/operators/crypto--hashing.en.md	513				size_t: bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--hashing.en.md	2176				size_t: bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--hashing.en.md	2961				size_t: bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--hashing.ru.md	513				size_t: bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--hashing.ru.md	2066				size_t: bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--hashing.ru.md	2841				size_t: bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--key-exchange.en.md	895				size_t: bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--key-exchange.ru.md	895				size_t: bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--signatures.en.md	139				int: matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)		
+многоимённая строка	html/operators/crypto--signatures.en.md	739				size_t: bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--signatures.en.md	2513				int: observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected		
+многоимённая строка	html/operators/crypto--signatures.ru.md	139				int: matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)		
+многоимённая строка	html/operators/crypto--signatures.ru.md	739				size_t: bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--signatures.ru.md	2431				int: observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected		
+многоимённая строка	html/operators/crypto--symmetric.en.md	1765				size_t: bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--symmetric.en.md	2235				size_t: bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--symmetric.ru.md	1742				size_t: bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto--symmetric.ru.md	2212				size_t: bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto-certificate.en.md	926				int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)		
+многоимённая строка	html/operators/crypto-certificate.en.md	2426				int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)		
+многоимённая строка	html/operators/crypto-certificate.ru.md	853				int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)		
+многоимённая строка	html/operators/crypto-certificate.ru.md	2278				int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)		
+многоимённая строка	html/operators/crypto.en.md	1852				int: matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)		
+многоимённая строка	html/operators/crypto.en.md	3873				size_t: bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto.en.md	5884				int: status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0		
+многоимённая строка	html/operators/crypto.ru.md	1649				int: matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)		
+многоимённая строка	html/operators/crypto.ru.md	3394				size_t: bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2		
+многоимённая строка	html/operators/crypto.ru.md	5343				int: status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0		
+многоимённая строка	html/operators/db-flash.en.md	818				size_t: minutes := 1440, capacity := db.flash\flashdb\fdb_tsl_max_blob_count(logStore)		
+многоимённая строка	html/operators/db-flash.ru.md	819				size_t: minutes := 1440, capacity := db.flash\flashdb\fdb_tsl_max_blob_count(logStore)		
+многоимённая строка	html/operators/db-redis.en.md	943				int: observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected		
+многоимённая строка	html/operators/db-redis.en.md	2284				int: observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected		
+многоимённая строка	html/operators/db-redis.en.md	3367				double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference		
+многоимённая строка	html/operators/db-redis.en.md	4871				int: observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected		
+многоимённая строка	html/operators/db-redis.en.md	5669				int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected		
+многоимённая строка	html/operators/db-redis.ru.md	940				int: observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected		
+многоимённая строка	html/operators/db-redis.ru.md	2269				int: observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected		
+многоимённая строка	html/operators/db-redis.ru.md	3351				double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference		
+многоимённая строка	html/operators/db-redis.ru.md	4805				int: observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected		
+многоимённая строка	html/operators/db-redis.ru.md	5599				int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected		
+многоимённая строка	html/operators/db-sql--diagnostics.en.md	2680				int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/db-sql--diagnostics.ru.md	2660				int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/db-sql--results.en.md	222				int: measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/db-sql--results.ru.md	222				int: measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/db-sql--transactions.en.md	443				int: measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/db-sql--transactions.ru.md	438				int: measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/db-sql.en.md	2636				int: observed := db.sql\postgresql_libpq\lo_tell(conn fd), matches := observed = expected		
+многоимённая строка	html/operators/db-sql.ru.md	2581				int: observed := db.sql\postgresql_libpq\lo_tell(conn fd), matches := observed = expected		
+многоимённая строка	html/operators/document-binary--values.en.md	124				float: observed := document.binary\sdl\SwapFloat(x), difference := observed - reference		
+многоимённая строка	html/operators/document-binary--values.ru.md	124				float: observed := document.binary\sdl\SwapFloat(x), difference := observed - reference		
+многоимённая строка	html/operators/document-json.en.md	2642				double: unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice		
+многоимённая строка	html/operators/document-json.ru.md	2644				double: unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice		
+многоимённая строка	html/operators/document-netcdf--files.en.md	649				int: status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--files.en.md	815				int: observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected		
+многоимённая строка	html/operators/document-netcdf--files.ru.md	604				int: status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--files.ru.md	770				int: observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected		
+многоимённая строка	html/operators/document-netcdf--parallel.en.md	564				int: status := document.netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--parallel.ru.md	536				int: status := document.netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--read-01.en.md	4239				int: status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--read-01.ru.md	4239				int: status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--read-02.en.md	2434				int: status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--read-02.ru.md	2434				int: status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--types.en.md	997				int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--types.en.md	1176				int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--types.ru.md	997				int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--types.ru.md	1171				int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--write-01.en.md	4458				int: status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--write-01.ru.md	4458				int: status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--write-02.en.md	3822				int: status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0		
+многоимённая строка	html/operators/document-netcdf--write-02.ru.md	3822				int: status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0		
+многоимённая строка	html/operators/document-pdf.en.md	2756				float: observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed - reference		
+многоимённая строка	html/operators/document-pdf.ru.md	2756				float: observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed - reference		
+многоимённая строка	html/operators/document-xml--strings.en.md	531				int: bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2		
+многоимённая строка	html/operators/document-xml--strings.ru.md	523				int: bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2		
+многоимённая строка	html/operators/document-xml--utilities.en.md	310				int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/document-xml--utilities.en.md	989				int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/document-xml--utilities.ru.md	303				int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/document-xml--utilities.ru.md	976				int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/document-xpath.en.md	3259				int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)		
+многоимённая строка	html/operators/document-xpath.ru.md	3220				int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)		
+многоимённая строка	html/operators/geo-collision.en.md	966				float: observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - reference		
+многоимённая строка	html/operators/geo-collision.ru.md	953				float: observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - reference		
+многоимённая строка	html/operators/geo.en.md	82				double: latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)		
+многоимённая строка	html/operators/geo.en.md	1864				int: observed := geo.h3\isValidVertex(vertex), matches := observed = expected		
+многоимённая строка	html/operators/geo.en.md	2979				int: measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/geo.en.md	4745				int: measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/geo.ru.md	82				double: latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)		
+многоимённая строка	html/operators/geo.ru.md	1800				int: observed := geo.h3\isValidVertex(vertex), matches := observed = expected		
+многоимённая строка	html/operators/geo.ru.md	2906				int: measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/geo.ru.md	4672				int: measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image--animation.en.md	1259				int: width := 16, height := 16		
+многоимённая строка	html/operators/image--animation.ru.md	1230				int: width := 16, height := 16		
+многоимённая строка	html/operators/image--decoding.en.md	2975				int: packedBytes := 8, capacity := 3		
+многоимённая строка	html/operators/image--decoding.en.md	2998				int: size := 22, channels := 4		
+многоимённая строка	html/operators/image--decoding.ru.md	2923				int: packedBytes := 8, capacity := 3		
+многоимённая строка	html/operators/image--decoding.ru.md	2946				int: size := 22, channels := 4		
+многоимённая строка	html/operators/image--metadata.en.md	744				int: observed := image.libspng\spng_get_bkgd(ctx bkgd), matches := observed = expected		
+многоимённая строка	html/operators/image--metadata.ru.md	744				int: observed := image.libspng\spng_get_bkgd(ctx bkgd), matches := observed = expected		
+многоимённая строка	html/operators/image--utilities.en.md	1077				int: measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image--utilities.en.md	2192				int: matches := 0, flag := image.stb\stbi_is_hdr(filename)		
+многоимённая строка	html/operators/image--utilities.ru.md	1075				int: measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image--utilities.ru.md	2193				int: matches := 0, flag := image.stb\stbi_is_hdr(filename)		
+многоимённая строка	html/operators/image-capture.en.md	621				int: measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image-capture.ru.md	552				int: measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image-gpu--commands.en.md	2215				int: measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image-gpu--commands.ru.md	2203				int: measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image-gpu--context-01.en.md	6051				float: height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0		
+многоимённая строка	html/operators/image-gpu--context-01.en.md	6271				double: seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0		
+многоимённая строка	html/operators/image-gpu--context-01.ru.md	5797				float: height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0		
+многоимённая строка	html/operators/image-gpu--context-01.ru.md	6017				double: seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0		
+многоимённая строка	html/operators/image-gpu--context-02.en.md	429				float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference		
+многоимённая строка	html/operators/image-gpu--context-02.ru.md	429				float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference		
+многоимённая строка	html/operators/image-gpu--diagnostics.en.md	1080				int: measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image-gpu--diagnostics.ru.md	1048				int: measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/image-gpu--drawing-01.en.md	25				size_t: count := 1000, groupSize := 64		
+многоимённая строка	html/operators/image-gpu--drawing-01.ru.md	25				size_t: count := 1000, groupSize := 64		
+многоимённая строка	html/operators/image-gpu--transforms.en.md	2568				float: radians := 3.14159265, degrees := image.gpu\sokol\sgl_deg(radians)		
+многоимённая строка	html/operators/image-gpu--transforms.ru.md	2568				float: radians := 3.14159265, degrees := image.gpu\sokol\sgl_deg(radians)		
+многоимённая строка	html/operators/image-svg.en.md	143				int: width := 16, height := 8		
+многоимённая строка	html/operators/image-svg.ru.md	143				int: width := 16, height := 8		
+многоимённая строка	html/operators/image-tiff.en.md	199				int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)		
+многоимённая строка	html/operators/image-tiff.en.md	566				int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected		
+многоимённая строка	html/operators/image-tiff.en.md	1049				int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected		
+многоимённая строка	html/operators/image-tiff.ru.md	199				int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)		
+многоимённая строка	html/operators/image-tiff.ru.md	566				int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected		
+многоимённая строка	html/operators/image-tiff.ru.md	1045				int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected		
+многоимённая строка	html/operators/image.en.md	2838				int: column := 1, row := 2		
+многоимённая строка	html/operators/image.en.md	3034				int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected		
+многоимённая строка	html/operators/image.en.md	3634				int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected		
+многоимённая строка	html/operators/image.ru.md	2661				int: column := 1, row := 2		
+многоимённая строка	html/operators/image.ru.md	2853				int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected		
+многоимённая строка	html/operators/image.ru.md	3439				int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected		
+многоимённая строка	html/operators/io-device.en.md	257				int: observed := io.device\sdl\hid_write(dev data length), matches := observed = expected		
+многоимённая строка	html/operators/io-device.ru.md	234				int: observed := io.device\sdl\hid_write(dev data length), matches := observed = expected		
+многоимённая строка	html/operators/io-input.en.md	3816				int: measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/io-input.en.md	4296				int: measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/io-input.en.md	4612				int: measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/io-input.ru.md	3561				int: measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/io-input.ru.md	4020				int: measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/io-input.ru.md	4330				int: measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/math-fit.en.md	512				int: samples := 1, parameterCount := 1		
+многоимённая строка	html/operators/math-fit.ru.md	417				int: samples := 1, parameterCount := 1		
+многоимённая строка	html/operators/math-integrate.en.md	6893				double: x := 1.0, gamma := 0.0 - math.integrate\stroud_rule\lmx_stroud_r8_psi(x)		
+многоимённая строка	html/operators/math-integrate.ru.md	6893				double: x := 1.0, gamma := 0.0 - math.integrate\stroud_rule\lmx_stroud_r8_psi(x)		
+многоимённая строка	html/operators/math-linear--bounds.en.md	737				float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0		
+многоимённая строка	html/operators/math-linear--bounds.ru.md	727				float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0		
+многоимённая строка	html/operators/math-linear--interpolation.en.md	479				float: elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)		
+многоимённая строка	html/operators/math-linear--interpolation.en.md	1339				float: time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)		
+многоимённая строка	html/operators/math-linear--interpolation.en.md	1466				float: t := 0.5, weight := math.linear\cglm\smooth(t)		
+многоимённая строка	html/operators/math-linear--interpolation.ru.md	478				float: elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)		
+многоимённая строка	html/operators/math-linear--interpolation.ru.md	1338				float: time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)		
+многоимённая строка	html/operators/math-linear--interpolation.ru.md	1464				float: t := 0.5, weight := math.linear\cglm\smooth(t)		
+многоимённая строка	html/operators/math-linear--matrices-01.en.md	73				float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--matrices-01.en.md	3308				float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--matrices-01.ru.md	73				float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--matrices-01.ru.md	3304				float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--projection-01.en.md	6075				float: observed := math.linear\cglm\project_z(v m), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--projection-01.ru.md	6025				float: observed := math.linear\cglm\project_z(v m), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--quaternions.en.md	1426				float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--quaternions.en.md	2623				float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578		
+многоимённая строка	html/operators/math-linear--quaternions.ru.md	1426				float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--quaternions.ru.md	2582				float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578		
+многоимённая строка	html/operators/math-linear--vectors-01.en.md	776				float: observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--vectors-01.en.md	2485				int: product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0		
+многоимённая строка	html/operators/math-linear--vectors-01.en.md	3806				int: observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected		
+многоимённая строка	html/operators/math-linear--vectors-01.en.md	6491				float: observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--vectors-01.ru.md	776				float: observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--vectors-01.ru.md	2479				int: product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0		
+многоимённая строка	html/operators/math-linear--vectors-01.ru.md	3800				int: observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected		
+многоимённая строка	html/operators/math-linear--vectors-01.ru.md	6479				float: observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--vectors-02.en.md	153				float: total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0		
+многоимённая строка	html/operators/math-linear--vectors-02.ru.md	153				float: total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0		
+многоимённая строка	html/operators/math-linear--vectors-04.en.md	1563				float: metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0		
+многоимённая строка	html/operators/math-linear--vectors-04.en.md	3374				float: observed := math.linear\linmath\vec4_len(v), difference := observed - reference		
+многоимённая строка	html/operators/math-linear--vectors-04.ru.md	1563				float: metres := math.linear\linmath\vec3_len(shift), speed := metres / 2.0		
+многоимённая строка	html/operators/math-linear--vectors-04.ru.md	3374				float: observed := math.linear\linmath\vec4_len(v), difference := observed - reference		
+многоимённая строка	html/operators/math-ode.en.md	79				int: observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected		
+многоимённая строка	html/operators/math-ode.en.md	131				int: status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2		
+многоимённая строка	html/operators/math-ode.ru.md	79				int: observed := math.ode\liblsoda\lsoda_prepare(ctx opt), matches := observed = expected		
+многоимённая строка	html/operators/math-ode.ru.md	129				int: status := math.ode\liblsoda\lsoda(solver value time nextTime), reached := status = 2		
+многоимённая строка	html/operators/math-transform.en.md	2374				int: samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)		
+многоимённая строка	html/operators/math-transform.ru.md	2292				int: samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)		
+многоимённая строка	html/operators/math.en.md	126				double: observed := math.cephes\struve(v x), difference := observed - reference		
+многоимённая строка	html/operators/math.en.md	173				double: speed := 4.5, direction := -1.0		
+многоимённая строка	html/operators/math.en.md	642				double: elapsed := 53.5, period := 24.0		
+многоимённая строка	html/operators/math.en.md	2300				double: vertical := 1.0, horizontal := 1.0		
+многоимённая строка	html/operators/math.en.md	2468				double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)		
+многоимённая строка	html/operators/math.en.md	3013				double: width := 12.0, height := 5.0		
+многоимённая строка	html/operators/math.en.md	3562				double: factor := 1.5, periods := 2.0		
+многоимённая строка	html/operators/math.en.md	3899				double: first := 1.0, second := 1.0		
+многоимённая строка	html/operators/math.en.md	4939				double: area := 81.0, side := math.sdl\sqrt(area)		
+многоимённая строка	html/operators/math.en.md	4960				double: offset := 0.0, errorFunction := math.cephes\erf(offset)		
+многоимённая строка	html/operators/math.en.md	5003				double: observed := math.cephes\cabs(z), difference := observed - reference		
+многоимённая строка	html/operators/math.en.md	6325				int: observed := math.cephes\mtherr(name code), matches := observed = expected		
+многоимённая строка	html/operators/math.en.md	6368				int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)		
+многоимённая строка	html/operators/math.ru.md	128				double: observed := math.cephes\struve(v x), difference := observed - reference		
+многоимённая строка	html/operators/math.ru.md	174				double: speed := 4.5, direction := -1.0		
+многоимённая строка	html/operators/math.ru.md	638				double: elapsed := 53.5, period := 24.0		
+многоимённая строка	html/operators/math.ru.md	2238				double: vertical := 1.0, horizontal := 1.0		
+многоимённая строка	html/operators/math.ru.md	2391				double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)		
+многоимённая строка	html/operators/math.ru.md	2912				double: width := 12.0, height := 5.0		
+многоимённая строка	html/operators/math.ru.md	3435				double: factor := 1.5, periods := 2.0		
+многоимённая строка	html/operators/math.ru.md	3754				double: first := 1.0, second := 1.0		
+многоимённая строка	html/operators/math.ru.md	4794				double: area := 81.0, side := math.sdl\sqrt(area)		
+многоимённая строка	html/operators/math.ru.md	4815				double: offset := 0.0, errorFunction := math.cephes\erf(offset)		
+многоимённая строка	html/operators/math.ru.md	4858				double: observed := math.cephes\cabs(z), difference := observed - reference		
+многоимённая строка	html/operators/math.ru.md	6180				int: observed := math.cephes\mtherr(name code), matches := observed = expected		
+многоимённая строка	html/operators/math.ru.md	6223				int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)		
+многоимённая строка	html/operators/ml.en.md	6199				double: prediction := 3.0, target := 1.0		
+многоимённая строка	html/operators/ml.en.md	7647				int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/ml.ru.md	6179				double: prediction := 3.0, target := 1.0		
+многоимённая строка	html/operators/ml.ru.md	7625				int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/net--address.en.md	264				int: matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)		
+многоимённая строка	html/operators/net--address.ru.md	255				int: matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)		
+многоимённая строка	html/operators/net--ip.en.md	1831				int: order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0		
+многоимённая строка	html/operators/net--ip.ru.md	1806				int: order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0		
+многоимённая строка	html/operators/net--runtime.en.md	1500				int: observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected		
+многоимённая строка	html/operators/net--runtime.ru.md	1488				int: observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected		
+многоимённая строка	html/operators/net--sockets.en.md	1463				double: observed := net.dyad\dyad_getTime(), difference := observed - reference		
+многоимённая строка	html/operators/net--sockets.ru.md	1450				double: observed := net.dyad\dyad_getTime(), difference := observed - reference		
+многоимённая строка	html/operators/net-discovery.en.md	963				int: matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)		
+многоимённая строка	html/operators/net-discovery.ru.md	959				int: matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)		
+многоимённая строка	html/operators/net-dns.en.md	51				int: dnsClass := 1, recordType := 1		
+многоимённая строка	html/operators/net-dns.en.md	2770				int: observed := net.dns\cares\ares_library_init(flags), matches := observed = expected		
+многоимённая строка	html/operators/net-dns.ru.md	51				int: dnsClass := 1, recordType := 1		
+многоимённая строка	html/operators/net-dns.ru.md	2764				int: observed := net.dns\cares\ares_library_init(flags), matches := observed = expected		
+многоимённая строка	html/operators/net-event--http.en.md	2644				int: matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)		
+многоимённая строка	html/operators/net-event--http.ru.md	2572				int: matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)		
+многоимённая строка	html/operators/net-event.en.md	183				int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0		
+многоимённая строка	html/operators/net-event.en.md	716				int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0		
+многоимённая строка	html/operators/net-event.en.md	1039				int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0		
+многоимённая строка	html/operators/net-event.ru.md	182				int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0		
+многоимённая строка	html/operators/net-event.ru.md	694				int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0		
+многоимённая строка	html/operators/net-event.ru.md	1008				int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0		
+многоимённая строка	html/operators/net-ssh.en.md	437				int: status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0		
+многоимённая строка	html/operators/net-ssh.en.md	843				int: observed := net.ssh\libssh2\session_free(session), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.en.md	2146				int: observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.en.md	2563				int: observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.en.md	2699				int: observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.en.md	4250				int: observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.ru.md	422				int: status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0		
+многоимённая строка	html/operators/net-ssh.ru.md	819				int: observed := net.ssh\libssh2\session_free(session), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.ru.md	2078				int: observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.ru.md	2486				int: observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.ru.md	2621				int: observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected		
+многоимённая строка	html/operators/net-ssh.ru.md	4143				int: observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected		
+многоимённая строка	html/operators/net-tls.en.md	4433				int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)		
+многоимённая строка	html/operators/net-tls.en.md	4934				int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0		
+многоимённая строка	html/operators/net-tls.ru.md	3804				int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)		
+многоимённая строка	html/operators/net-tls.ru.md	4273				int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0		
+многоимённая строка	html/operators/net.en.md	946				int: status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0		
+многоимённая строка	html/operators/net.ru.md	941				int: status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0		
+многоимённая строка	html/operators/number-decimal.en.md	1922				int: observed := number.decimal\mpdecimal\exp_digits(exp), matches := observed = expected		
+многоимённая строка	html/operators/number-decimal.ru.md	1922				int: observed := number.decimal\mpdecimal\exp_digits(exp), matches := observed = expected		
+многоимённая строка	html/operators/number-real.en.md	94				int: observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected		
+многоимённая строка	html/operators/number-real.en.md	1586				int: observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected		
+многоимённая строка	html/operators/number-real.en.md	1903				int: observed := number.real\libbf\is_nan(a), matches := observed = expected		
+многоимённая строка	html/operators/number-real.en.md	2749				int: observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected		
+многоимённая строка	html/operators/number-real.en.md	3816				int: observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected		
+многоимённая строка	html/operators/number-real.en.md	4135				int: observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected		
+многоимённая строка	html/operators/number-real.en.md	4443				int: observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected		
+многоимённая строка	html/operators/number-real.en.md	4733				int: observed := number.real\libbf\resize(r len), matches := observed = expected		
+многоимённая строка	html/operators/number-real.ru.md	94				int: observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected		
+многоимённая строка	html/operators/number-real.ru.md	1554				int: observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected		
+многоимённая строка	html/operators/number-real.ru.md	1871				int: observed := number.real\libbf\is_nan(a), matches := observed = expected		
+многоимённая строка	html/operators/number-real.ru.md	2710				int: observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected		
+многоимённая строка	html/operators/number-real.ru.md	3749				int: observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected		
+многоимённая строка	html/operators/number-real.ru.md	4060				int: observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected		
+многоимённая строка	html/operators/number-real.ru.md	4368				int: observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected		
+многоимённая строка	html/operators/number-real.ru.md	4658				int: observed := number.real\libbf\resize(r len), matches := observed = expected		
+многоимённая строка	html/operators/os-memory.en.md	64				int: measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/os-memory.en.md	3820				int: observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected		
+многоимённая строка	html/operators/os-memory.ru.md	63				int: measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/os-memory.ru.md	3776				int: observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected		
+многоимённая строка	html/operators/os-thread.en.md	9726				int: cores := os.thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1		
+многоимённая строка	html/operators/os-thread.ru.md	9339				int: cores := os.thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1		
+многоимённая строка	html/operators/os.en.md	5832				int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0		
+многоимённая строка	html/operators/os.en.md	6531				int: measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/os.en.md	7756				int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)		
+многоимённая строка	html/operators/os.en.md	8248				int: observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected		
+многоимённая строка	html/operators/os.ru.md	5505				int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0		
+многоимённая строка	html/operators/os.ru.md	6196				int: measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/os.ru.md	7404				int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)		
+многоимённая строка	html/operators/os.ru.md	7889				int: observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected		
+многоимённая строка	html/operators/random.en.md	2556				float: observed := random.sdl\randf(), difference := observed - reference		
+многоимённая строка	html/operators/random.ru.md	2529				float: observed := random.sdl\randf(), difference := observed - reference		
+многоимённая строка	html/operators/seq--buffers.en.md	1292				double: observed := seq.klib\kf_gammap(s z), difference := observed - reference		
+многоимённая строка	html/operators/seq--buffers.ru.md	1273				double: observed := seq.klib\kf_gammap(s z), difference := observed - reference		
+многоимённая строка	html/operators/seq--strings.en.md	2026				int: observed := seq.klib\ks_resize(s size), matches := observed = expected		
+многоимённая строка	html/operators/seq--strings.ru.md	2020				int: observed := seq.klib\ks_resize(s size), matches := observed = expected		
+многоимённая строка	html/operators/seq--utilities.en.md	196				int: matches := 0, flag := seq.klib\bgzf_is_bgzf(fn)		
+многоимённая строка	html/operators/seq--utilities.en.md	362				int: measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/seq--utilities.en.md	982				double: observed := seq.stc\cco_time(), difference := observed - reference		
+многоимённая строка	html/operators/seq--utilities.en.md	1413				double: observed := seq.klib\kf_lgamma(z), difference := observed - reference		
+многоимённая строка	html/operators/seq--utilities.en.md	1970				double: offset := 0.0, tail := seq.klib\kf_erfc(offset)		
+многоимённая строка	html/operators/seq--utilities.ru.md	196				int: matches := 0, flag := seq.klib\bgzf_is_bgzf(fn)		
+многоимённая строка	html/operators/seq--utilities.ru.md	362				int: measured := seq.stc\c_popcount(x), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/seq--utilities.ru.md	970				double: observed := seq.stc\cco_time(), difference := observed - reference		
+многоимённая строка	html/operators/seq--utilities.ru.md	1392				double: observed := seq.klib\kf_lgamma(z), difference := observed - reference		
+многоимённая строка	html/operators/seq--utilities.ru.md	1947				double: offset := 0.0, tail := seq.klib\kf_erfc(offset)		
+многоимённая строка	html/operators/seq.en.md	4480				double: observed := seq.stc\crand32_real(), difference := observed - reference		
+многоимённая строка	html/operators/seq.ru.md	4409				double: observed := seq.stc\crand32_real(), difference := observed - reference		
+многоимённая строка	html/operators/text-font.en.md	1377				int: measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/text-font.ru.md	1341				int: measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/text-unicode.en.md	324				int: order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0		
+многоимённая строка	html/operators/text-unicode.en.md	1497				int: status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0		
+многоимённая строка	html/operators/text-unicode.ru.md	321				int: order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0		
+многоимённая строка	html/operators/text-unicode.ru.md	1442				int: status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0		
+многоимённая строка	html/operators/text.en.md	1347				int: code := 55, result := text.sdl\isalnum(code)		
+многоимённая строка	html/operators/text.en.md	2916				int: observed := text.apr\fnmatch_test(pattern), matches := observed = expected		
+многоимённая строка	html/operators/text.en.md	4923				double: kilos := text.sdl\atof(weight), grams := kilos * 1000.0		
+многоимённая строка	html/operators/text.ru.md	1294				int: code := 55, result := text.sdl\isalnum(code)		
+многоимённая строка	html/operators/text.ru.md	2766				int: observed := text.apr\fnmatch_test(pattern), matches := observed = expected		
+многоимённая строка	html/operators/text.ru.md	4702				double: kilos := text.sdl\atof(weight), grams := kilos * 1000.0		
+многоимённая строка	html/operators/ui--drawing.en.md	2722				int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)		
+многоимённая строка	html/operators/ui--drawing.ru.md	2719				int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)		
+многоимённая строка	html/operators/ui--text.en.md	3091				int: measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/ui--text.ru.md	3091				int: measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/ui--widgets.en.md	542				int: flags := ui.microui\mu_number_ex(ctx amount step format options), redraw := flags = 4		
+многоимённая строка	html/operators/ui--widgets.ru.md	542				int: flags := ui.microui\mu_number_ex(ctx amount step format options), redraw := flags = 4		
+многоимённая строка	html/operators/ui-terminal.en.md	954				int: matches := 0, flag := ui.terminal\libvterm\vterm_color_is_equal(a b)		
+многоимённая строка	html/operators/ui-terminal.ru.md	956				int: matches := 0, flag := ui.terminal\libvterm\vterm_color_is_equal(a b)		
+многоимённая строка	html/operators/ui.en.md	2504				float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference		
+многоимённая строка	html/operators/ui.ru.md	2450				float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference		
+многоимённая строка	html/operators/video.en.md	4627				int: measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/video.en.md	5121				int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected		
+многоимённая строка	html/operators/video.ru.md	4413				int: measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16		
+многоимённая строка	html/operators/video.ru.md	4907				int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected		
+блок a/b/x/k	html/LMX_grammar.en.md	178	164 #### Exact names		x	Names:	x:[142, 175, 315, 322, 438, 444, 448, 568]	
+блок a/b/x/k	html/LMX_grammar.en.md	222	217 #### 1.4.1 Ordinary quotes		a	hello	a:[3, 4, 8, 10, 13, 15, 40, 44]	
+блок a/b/x/k	html/LMX_grammar.en.md	264	247 #### 1.4.2 Multiline quoted text		ab	text: """"a"""""b""""	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 268, 310, 335, 336, 339, 343, 358]	
+блок a/b/x/k	html/LMX_grammar.en.md	280	247 #### 1.4.2 Multiline quoted text		a	text: """line one	a:[3, 4, 8, 10, 13, 15, 40, 44]	
+блок a/b/x/k	html/LMX_grammar.en.md	315	286 #### 1.4.3 Block text		x	x:	x:[142, 175, 179, 180, 322, 438, 444, 448]	
+блок a/b/x/k	html/LMX_grammar.en.md	335	330 ### 2.1 Compact, short and vertical forms		ab	f(a b c)	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 343, 358, 359]	
+блок a/b/x/k	html/LMX_grammar.en.md	381	376 ### 2.3 Fields, segments and missing positions		a	head: arg0, arg1	a:[3, 4, 8, 10, 13, 15, 40, 44]	
+блок a/b/x/k	html/LMX_grammar.en.md	391	376 ### 2.3 Fields, segments and missing positions		ab	f: a b	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	436	427 ### 2.4 One tree, two vertical notations		x	Point:	x:[142, 175, 179, 180, 315, 322, 444, 448]	
+блок a/b/x/k	html/LMX_grammar.en.md	443	427 ### 2.4 One tree, two vertical notations		x	Point:	x:[142, 175, 179, 180, 315, 322, 438, 448]	
+блок a/b/x/k	html/LMX_grammar.en.md	487	482 ### 2.5 Boundaries inside parentheses and square brackets		ab	D: (	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	534	525 #### 2.6.1 Level markers and fences		ab	a	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	565	560 #### 2.6.2 Optional semantic end		x	D:	x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.en.md	582	577 #### 2.6.3 Return in DATA and CODE		x	SquareData:	x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.en.md	708	701 #### 2.8.3 Marks inside strings		x	x: "text{)}text{mix}"	x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.en.md	726	721 ### 3.1 Fields and nested forms		b	b: merge A C	b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	744	739 ### 3.2 Operator forms and spacing		abx	-x	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]; x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.en.md	766	761 ### 3.3 Composite symbols and groups		ab	SumSignature :: (int: a b; return: int)	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	864	845 ### 4.1 A single declaration and its complete type		x	T :lmx type(sample)	x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.en.md	980	966 ### 5.4 Nested groups and segments		ab	Struct: [a b c] [a b d] [a b c d]	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	1007	1002 ### 5.5 Index suffixes		k	arr[k]		
+блок a/b/x/k	html/LMX_grammar.en.md	1041	1036 ### 5.6 The depth modifier		ab	a .(2)+ b	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	1172	1167 ### 6.3 Groups and slices around an operator		ab	(a b c) := (c a b)	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	1241	1236 ### 7.4 Literals and the outer Structure		ab	f("""a	a:[3, 4, 8, 10, 13, 15, 40, 44]; b:[136, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.en.md	1278	1267 ### 8.1 Source forms		a	program             ::= { empty_line | physical_it	a:[3, 4, 8, 10, 13, 15, 40, 44]	
+блок a/b/x/k	html/LMX_grammar.en.md	1688	1681 ### 8.2 Structural result		a	SourceFile	a:[3, 4, 8, 10, 13, 15, 40, 44]	
+блок a/b/x/k	html/LMX_grammar.ru.md	178	164 #### Точные имена		x	Names:	x:[142, 175, 315, 322, 438, 444, 448, 568]	
+блок a/b/x/k	html/LMX_grammar.ru.md	222	217 #### 1.4.1 Обычные кавычки		a	hello	a:[3, 10, 121, 134, 138, 139, 192, 216]	
+блок a/b/x/k	html/LMX_grammar.ru.md	264	247 #### 1.4.2 Многострочный текст в кавычках		ab	text: """"a"""""b""""	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 268, 310, 335, 336, 339, 343, 358]	
+блок a/b/x/k	html/LMX_grammar.ru.md	280	247 #### 1.4.2 Многострочный текст в кавычках		a	text: """line one	a:[3, 10, 121, 134, 138, 139, 192, 216]	
+блок a/b/x/k	html/LMX_grammar.ru.md	315	286 #### 1.4.3 Блочный текст		x	x:	x:[142, 175, 179, 180, 322, 438, 444, 448]	
+блок a/b/x/k	html/LMX_grammar.ru.md	335	330 ### 2.1 Компактная, короткая и вертикальная формы		ab	f(a b c)	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 343, 358, 359]	
+блок a/b/x/k	html/LMX_grammar.ru.md	381	376 ### 2.3 Поля, сегменты и пропущенные позиции		a	head: arg0, arg1	a:[3, 10, 121, 134, 138, 139, 192, 216]	
+блок a/b/x/k	html/LMX_grammar.ru.md	391	376 ### 2.3 Поля, сегменты и пропущенные позиции		ab	f: a b	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	436	427 ### 2.4 Одно дерево и две вертикальные записи		x	Point:	x:[142, 175, 179, 180, 315, 322, 444, 448]	
+блок a/b/x/k	html/LMX_grammar.ru.md	443	427 ### 2.4 Одно дерево и две вертикальные записи		x	Point:	x:[142, 175, 179, 180, 315, 322, 438, 448]	
+блок a/b/x/k	html/LMX_grammar.ru.md	487	482 ### 2.5 Границы внутри круглых и квадратных скобок		ab	D: (	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	534	525 #### 2.6.1 Маркеры уровня и ограды		ab	a	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	565	560 #### 2.6.2 Необязательный семантический end		x	D:	x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.ru.md	582	577 #### 2.6.3 Return в DATA и CODE		x	SquareData:	x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.ru.md	708	701 #### 2.8.3 Метки внутри строк		x	x: "text{)}text{mix}"	x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.ru.md	726	721 ### 3.1 Поля и вложенные формы		b	b: merge A C	b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	744	739 ### 3.2 Операторные формы и пробелы		abx	-x	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]; x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.ru.md	766	761 ### 3.3 Составные знаки и группы		ab	SumSignature :: (int: a b; return: int)	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	864	845 ### 4.1 Одиночное объявление и полный тип		x	T :lmx type(sample)	x:[142, 175, 179, 180, 315, 322, 438, 444]	
+блок a/b/x/k	html/LMX_grammar.ru.md	980	966 ### 5.4 Вложенные группы и сегменты		ab	Struct: [a b c] [a b d] [a b c d]	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	1007	1002 ### 5.5 Индексные суффиксы		k	arr[k]		
+блок a/b/x/k	html/LMX_grammar.ru.md	1041	1036 ### 5.6 Модификатор глубины		ab	a .(2)+ b	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	1172	1167 ### 6.3 Группы и срезы вокруг оператора		ab	(a b c) := (c a b)	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	1241	1236 ### 7.4 Литералы и внешняя структура		ab	f("""a	a:[3, 10, 121, 134, 138, 139, 192, 216]; b:[134, 264, 265, 268, 310, 335, 336, 339]	
+блок a/b/x/k	html/LMX_grammar.ru.md	1278	1267 ### 8.1 Формы исходной записи		a	program             ::= { empty_line | physical_it	a:[3, 10, 121, 134, 138, 139, 192, 216]	
+блок a/b/x/k	html/LMX_grammar.ru.md	1682	1675 ### 8.2 Структурный результат		a	SourceFile	a:[3, 10, 121, 134, 138, 139, 192, 216]	
+блок a/b/x/k	html/LMX_semantics.en.md	176	169 ### 2.5. Floating-point values		x	double:	x:[151, 182, 201, 204, 219, 275, 286, 298]	
+блок a/b/x/k	html/LMX_semantics.en.md	429	405 ### 5.5. Single declarations and type groups		ab	int: a b c := 1	a:[26, 29, 33, 37, 39, 41, 49, 51]; b:[117, 123, 124, 432, 455, 459, 489, 678]	
+блок a/b/x/k	html/LMX_semantics.en.md	451	437 #### Computed declaration types		ab	Arithmetic:	a:[26, 29, 33, 37, 39, 41, 49, 51]; b:[117, 123, 124, 429, 432, 489, 678, 713]	
+блок a/b/x/k	html/LMX_semantics.en.md	481	476 #### 5.5.1. Structures and variables		a	Model:	a:[26, 29, 33, 37, 39, 41, 49, 51]	
+блок a/b/x/k	html/LMX_semantics.en.md	828	823 ##### Example. Whole matrices, rows and elements		ab	FlatDepth:	a:[26, 29, 33, 37, 39, 41, 49, 51]; b:[117, 123, 124, 429, 432, 455, 459, 489]	
+блок a/b/x/k	html/LMX_semantics.en.md	854	849 ##### Example. Integer matrix powers		a	MatrixPowerValues:	a:[26, 29, 33, 37, 39, 41, 49, 51]	
+блок a/b/x/k	html/LMX_semantics.en.md	930	925 #### 7.2.1. Stored fields and the DATA of a call		x	Model:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	966	948 #### 7.2.2. Call forms		x	Counter:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	1034	1024 ### 7.4. Named positional signatures		abx	SumSignature :: (int: a b; return: int)	a:[26, 29, 33, 37, 39, 41, 49, 51]; b:[117, 123, 124, 429, 432, 455, 459, 489]; x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	1046	1024 ### 7.4. Named positional signatures		ab	SumData:	a:[26, 29, 33, 37, 39, 41, 49, 51]; b:[117, 123, 124, 429, 432, 455, 459, 489]	
+блок a/b/x/k	html/LMX_semantics.en.md	1070	1024 ### 7.4. Named positional signatures		ab	SumContext:	a:[26, 29, 33, 37, 39, 41, 49, 51]; b:[117, 123, 124, 429, 432, 455, 459, 489]	
+блок a/b/x/k	html/LMX_semantics.en.md	1443	1438 ##### Example T01. Model and candidate fields		x	CoordinateModel:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	2291	2286 #### `case` branches and implementation selection		x	math:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	2308	2286 #### `case` branches and implementation selection		x	T :lmx type(x)	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	2489	2468 ### 14.2. Updates and group assignment		ab	int:	a:[26, 29, 33, 37, 39, 41, 49, 51]; b:[117, 123, 124, 429, 432, 455, 459, 489]	
+блок a/b/x/k	html/LMX_semantics.en.md	2501	2468 ### 14.2. Updates and group assignment		x	A:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	2539	2534 #### 14.3.1. Shallow copying		x	Original:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	3662	3655 ### 17.2. Common headers and call-owned places		x	Example:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	3679	3655 ### 17.2. Common headers and call-owned places		x	Example:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	3755	3740 #### 17.3.2. Filling an own place		x	Caller:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	3780	3775 #### 17.3.3. Referring to the caller's actual place		x	Context:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	3823	3816 #### 17.3.5. Computed types and execution modes		x	Library:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	3867	3858 #### 17.3.7. Declaration scope		x	Worker:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	3904	3899 #### 17.3.9. Two bodies with a common header		x	seen :int 0	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.en.md	3933	3918 #### 17.3.10. An explicit actual on every call: `required`		a	F:	a:[26, 29, 33, 37, 39, 41, 49, 51]	
+блок a/b/x/k	html/LMX_semantics.ru.md	176	169 ### 2.5. Числа с плавающей точкой		x	double:	x:[151, 182, 201, 204, 219, 275, 286, 298]	
+блок a/b/x/k	html/LMX_semantics.ru.md	429	405 ### 5.5. Одиночное объявление и группа типа		ab	int: a b c := 1	a:[26, 53, 54, 55, 72, 98, 117, 123]; b:[117, 123, 124, 432, 455, 459, 489, 678]	
+блок a/b/x/k	html/LMX_semantics.ru.md	451	437 #### Вычисляемый тип объявления		ab	Arithmetic:	a:[26, 53, 54, 55, 72, 98, 117, 123]; b:[117, 123, 124, 429, 432, 489, 678, 713]	
+блок a/b/x/k	html/LMX_semantics.ru.md	481	476 #### 5.5.1. Structure и переменная		a	Model:	a:[26, 53, 54, 55, 72, 98, 117, 123]	
+блок a/b/x/k	html/LMX_semantics.ru.md	828	823 ##### Пример. Матрица целиком, строки и элементы		ab	FlatDepth:	a:[26, 53, 54, 55, 72, 98, 117, 123]; b:[117, 123, 124, 429, 432, 455, 459, 489]	
+блок a/b/x/k	html/LMX_semantics.ru.md	854	849 ##### Пример. Целая степень матрицы		a	MatrixPowerValues:	a:[26, 53, 54, 55, 72, 98, 117, 123]	
+блок a/b/x/k	html/LMX_semantics.ru.md	930	925 #### 7.2.1. Хранимые поля и DATA вызова		x	Model:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	966	948 #### 7.2.2. Формы вызова		x	Counter:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	1034	1024 ### 7.4. Именованные позиционные сигнатуры		abx	SumSignature :: (int: a b; return: int)	a:[26, 53, 54, 55, 72, 98, 117, 123]; b:[117, 123, 124, 429, 432, 455, 459, 489]; x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	1046	1024 ### 7.4. Именованные позиционные сигнатуры		ab	SumData:	a:[26, 53, 54, 55, 72, 98, 117, 123]; b:[117, 123, 124, 429, 432, 455, 459, 489]	
+блок a/b/x/k	html/LMX_semantics.ru.md	1070	1024 ### 7.4. Именованные позиционные сигнатуры		ab	SumContext:	a:[26, 53, 54, 55, 72, 98, 117, 123]; b:[117, 123, 124, 429, 432, 455, 459, 489]	
+блок a/b/x/k	html/LMX_semantics.ru.md	1443	1438 ##### Пример T01. Поля модели и кандидата		x	CoordinateModel:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	2291	2286 #### Ветви `case` и выбор реализации		x	math:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	2308	2286 #### Ветви `case` и выбор реализации		x	T :lmx type(x)	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	2489	2468 ### 14.2. Изменения и групповое присваивание		ab	int:	a:[26, 53, 54, 55, 72, 98, 117, 123]; b:[117, 123, 124, 429, 432, 455, 459, 489]	
+блок a/b/x/k	html/LMX_semantics.ru.md	2501	2468 ### 14.2. Изменения и групповое присваивание		x	A:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	2539	2534 #### 14.3.1. Поверхностное копирование		x	Original:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	3663	3656 ### 17.2. Общая шапка и собственные места вызова		x	Example:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	3680	3656 ### 17.2. Общая шапка и собственные места вызова		x	Example:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	3756	3741 #### 17.3.2. Заполнение собственного места		x	Caller:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	3781	3776 #### 17.3.3. Обращение к настоящему месту вызывающего		x	Context:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	3824	3817 #### 17.3.5. Вычисляемые типы и способы исполнения		x	Library:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	3868	3859 #### 17.3.7. Область объявления		x	Worker:	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	3905	3900 #### 17.3.9. Два тела с общей шапкой		x	seen :int 0	x:[151, 177, 182, 201, 204, 219, 275, 286]	
+блок a/b/x/k	html/LMX_semantics.ru.md	3934	3919 #### 17.3.10. Явная подача при каждом вызове: `required`		a	F:	a:[26, 53, 54, 55, 72, 98, 117, 123]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	35	32 ### 1.1 Single declarations and variable groups		x	x :int 5	x:[40, 78, 80, 82, 135, 139, 141, 172]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	134	129 ## 2. Writing a Structure		x	Point:	x:[35, 40, 78, 80, 82, 139, 141, 172]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	207	198 ### 2.3 Indentation and return		x	SquareData:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	552	542 ### 4.2 Argument order		x	Model:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	646	641 ### 4.4 Describing and producing a result		x	PairData:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	661	656 ### 4.5 One header and two frames		x	Shared:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	678	656 ### 4.5 One header and two frames		x	Example:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	885	880 #### Example: a separate value in a nested block		x	Worker:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	906	901 ### 5.5 Accessing the caller's context		x	T :lmx	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	1070	1062 ### 6.1 Reading and assigning pointers		x	PointRefs:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	1174	1126 ### 6.2 The complete Array requirement		ab	[][N]int: [1 2 3 4 5 6]	a:[3, 5, 7, 14, 15, 23, 26, 28]; b:[50, 76, 164, 568, 569, 629, 965, 1201]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	1201	1126 ### 6.2 The complete Array requirement		ab	Struct[2] := [a b]	a:[3, 5, 7, 14, 15, 23, 26, 28]; b:[50, 76, 164, 568, 569, 629, 965, 1176]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	1477	1472 ### 6.7 Visibility does not replace a parent		a	D :@ (	a:[3, 5, 7, 14, 15, 23, 26, 28]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	1529	1524 ### 7.1 Copying slots		x	Source:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.en.md	1703	1690 ### 8.1 Starting the program		a	send: exit(exit_code: a; stdout: ""; stderr: "")	a:[3, 5, 7, 14, 15, 23, 26, 28]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	35	32 ### 1.1 Одиночное объявление и группа переменных		x	x :int 5	x:[40, 78, 80, 82, 135, 139, 141, 172]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	134	129 ## 2. Как записана структура		x	Point:	x:[35, 40, 78, 80, 82, 139, 141, 172]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	207	198 ### 2.3 Отступы и return		x	SquareData:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	552	542 ### 4.2 Порядок аргументов		x	Model:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	646	641 ### 4.4 Описание и получение результата		x	PairData:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	661	656 ### 4.5 Одна шапка и два кадра		x	Shared:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	678	656 ### 4.5 Одна шапка и два кадра		x	Example:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	885	880 #### Пример: собственное значение во вложенном блоке		x	Worker:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	906	901 ### 5.5 Доступ к контексту вызывающего		x	T :lmx	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	1070	1062 ### 6.1 Чтение и присваивание указателей		x	PointRefs:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	1174	1126 ### 6.2 Полное требование к массиву		ab	[][N]int: [1 2 3 4 5 6]	a:[23, 30, 31, 50, 64, 76, 99, 127]; b:[50, 76, 164, 568, 569, 629, 965, 1201]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	1201	1126 ### 6.2 Полное требование к массиву		ab	Struct[2] := [a b]	a:[23, 30, 31, 50, 64, 76, 99, 127]; b:[50, 76, 164, 568, 569, 629, 965, 1176]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	1477	1472 ### 6.7 Видимость не заменяет родителя		a	D :@ (	a:[23, 30, 31, 50, 64, 76, 99, 127]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	1529	1524 ### 7.1 Копирование ячеек		x	Source:	x:[35, 40, 78, 80, 82, 135, 139, 141]	
+блок a/b/x/k	html/LMX_semantics_guide.ru.md	1703	1690 ### 8.1 Запуск программы		a	send: exit(exit_code: a; stdout: ""; stderr: "")	a:[23, 30, 31, 50, 64, 76, 99, 127]	
+блок a/b/x/k	html/commander.en.md	87	70 ## Copying a group of files		a	tree > a > tree > Left > Tools > Выделения      /d	a:[3, 9, 12, 27, 29, 31, 35, 44]	
+блок a/b/x/k	html/commander.ru.md	87	70 ## Копирование группы файлов		a	tree > a > tree > Left > Tools > Выделения      /d	a:[9, 35, 58, 69, 82, 94, 127, 180]	
+блок a/b/x/k	html/operators/archive--archives.en.md	2991	2517 ### Archive state and diagnostics		a	#endif	a:[21, 32, 52, 70, 88, 106, 124, 142]	
+блок a/b/x/k	html/operators/archive--archives.ru.md	2973	2507 ### Состояние архива и диагностика		a	#endif	a:[21, 52, 70, 88, 106, 124, 142, 160]	
+блок a/b/x/k	html/operators/archive--decompression.en.md	2005	1682 ### Processing successive chunks		a	* reset the context when a frame is complete. Stil	a:[20, 23, 31, 47, 63, 79, 94, 107]	
+блок a/b/x/k	html/operators/archive--decompression.ru.md	1918	1620 ### Обработка последовательных порций		a	* reset the context when a frame is complete. Stil	a:[20, 47, 63, 79, 94, 115, 142, 160]	
+блок a/b/x/k	html/operators/archive--dictionaries.en.md	352	23 ### Dictionary training and identification		a	/* Check that the dictionary ID matches.	a:[18, 21, 29, 30, 31, 32, 36, 44]	
+блок a/b/x/k	html/operators/archive--dictionaries.en.md	412	23 ### Dictionary training and identification		a	* If a non-zstd dictionary is used, then both will	a:[18, 21, 29, 30, 31, 32, 36, 44]	
+блок a/b/x/k	html/operators/archive--dictionaries.ru.md	341	23 ### Обучение и идентификация словаря		a	/* Check that the dictionary ID matches.	a:[18, 44, 79, 93, 113, 133, 151, 169]	
+блок a/b/x/k	html/operators/archive--dictionaries.ru.md	401	23 ### Обучение и идентификация словаря		a	* If a non-zstd dictionary is used, then both will	a:[18, 44, 79, 93, 113, 133, 151, 169]	
+блок a/b/x/k	html/operators/archive--support.en.md	603	25 ### Memory allocation and contexts		a	* This function writes the dictionary id, and cont	a:[20, 29, 45, 61, 77, 93, 109, 125]	
+блок a/b/x/k	html/operators/archive--support.ru.md	603	25 ### Выделение памяти и контексты		a	* This function writes the dictionary id, and cont	a:[20, 45, 61, 77, 93, 109, 125, 139]	
+блок a/b/x/k	html/operators/astro.en.md	764	656 ## Angles and atmospheric refraction		a	double: observed := astro.erfa\eraAnpm(a), differe	a:[11, 26, 29, 34, 35, 52, 72, 76]	
+блок a/b/x/k	html/operators/astro.ru.md	764	656 ## Углы и атмосферная рефракция		a	double: observed := astro.erfa\eraAnpm(a), differe	a:[26, 52, 72, 76, 118, 136, 154, 172]	
+блок a/b/x/k	html/operators/audio--devices.en.md	3024	23 ### Device		a	ma_context context;	a:[11, 18, 22, 28, 50, 71, 77, 91]	
+блок a/b/x/k	html/operators/audio--devices.en.md	4502	3680 ### Context and device selection		a	ma_backend backends[] = {	a:[11, 18, 22, 28, 50, 71, 77, 91]	
+блок a/b/x/k	html/operators/audio--devices.ru.md	2494	23 ### Устройство		a	ma_context context;	a:[18, 22, 68, 104, 141, 184, 222, 257]	
+блок a/b/x/k	html/operators/audio--devices.ru.md	3812	3086 ### Контекст и выбор устройства		a	ma_backend backends[] = {	a:[18, 22, 68, 104, 141, 184, 222, 257]	
+блок a/b/x/k	html/operators/audio--engine.en.md	1519	1011 ### Processing graph and nodes		a	{	a:[11, 18, 22, 27, 51, 69, 87, 105]	
+блок a/b/x/k	html/operators/audio--engine.ru.md	1519	1011 ### Граф и узлы обработки		a	{	a:[18, 22, 51, 69, 87, 105, 123, 141]	
+блок a/b/x/k	html/operators/audio--utilities.en.md	397	342 ### Synchronization		a	/*	a:[18, 22, 45, 63, 81, 87, 101, 119]	
+блок a/b/x/k	html/operators/audio--utilities.ru.md	397	342 ### Синхронизация		a	/*	a:[18, 22, 45, 63, 81, 101, 119, 133]	
+блок a/b/x/k	html/operators/audio-dsp--vector-math.en.md	32	20 ### Multiplying two matrices		x	MatrixProduct:	x:[26, 781, 809, 1013, 1033, 1053, 1073, 1093]	
+блок a/b/x/k	html/operators/audio-dsp--vector-math.ru.md	34	22 ### Произведение двух матриц		x	MatrixProduct:	x:[28, 782, 809, 1013, 1033, 1053, 1073, 1093]	
+блок a/b/x/k	html/operators/basic.en.md	30	25 ### Swapping two numbers		ab	Swap:	a:[5, 7, 22, 24, 27, 39, 43, 59]; b:[27, 39, 43, 100]	
+блок a/b/x/k	html/operators/basic.en.md	64	59 ### Changing a number through a pointer		x	Write:	x:[5, 61, 73, 75, 221, 251]	
+блок a/b/x/k	html/operators/basic.ru.md	30	25 ### Как поменять два числа местами		ab	Swap:	a:[24, 27, 39, 43, 100, 156, 173, 192]; b:[27, 39, 43, 100]	
+блок a/b/x/k	html/operators/basic.ru.md	64	59 ### Как изменить число через указатель		x	Write:	x:[5, 61, 73, 75, 221, 251]	
+блок a/b/x/k	html/operators/call.en.md	115	100 ## Signatures and calls		ab	SumData:	a:[7, 15, 17, 23, 30, 37, 38, 44]	
+блок a/b/x/k	html/operators/call.ru.md	115	100 ## Сигнатуры и вызов		ab	SumData:	a:[99, 126]	
+блок a/b/x/k	html/operators/code-test.en.md	268	177 ### Test windows and output		x	matches :int 0	x:[184]	
+блок a/b/x/k	html/operators/code-test.ru.md	267	176 ### Тестовое окно и вывод		x	matches :int 0	x:[183]	
+блок a/b/x/k	html/operators/crypto.en.md	204	184 ### Operations on working state		k	goto cleanup;		
+блок a/b/x/k	html/operators/crypto.ru.md	203	183 ### Операции над рабочим состоянием		k	goto cleanup;		
+блок a/b/x/k	html/operators/db-document--connection.en.md	1541	1166 ### Clients and command execution		a		a:[15, 18, 40, 76, 94, 112, 130, 148]	
+блок a/b/x/k	html/operators/db-document--connection.ru.md	1532	1157 ### Клиенты и выполнение команд		a		a:[15, 40, 76, 94, 112, 130, 148, 166]	
+блок a/b/x/k	html/operators/db-redis.en.md	1392	1232 ## Commands and arguments		a	}	a:[25, 73, 91, 109, 127, 141, 151, 159]	
+блок a/b/x/k	html/operators/db-redis.ru.md	1377	1217 ## Команды и аргументы		a	}	a:[25, 73, 91, 109, 127, 141, 159, 199]	
+блок a/b/x/k	html/operators/db-sql--connection.en.md	159	22 ### Opening and closing connections		a	conninfo = argv[1];	a:[17, 20, 33, 46, 56, 58, 75, 83]	
+блок a/b/x/k	html/operators/db-sql--connection.en.md	1746	1393 ### Connection and resource information		a		a:[17, 20, 33, 46, 56, 58, 75, 83]	
+блок a/b/x/k	html/operators/db-sql--connection.ru.md	140	22 ### Открытие и закрытие соединений		a	conninfo = argv[1];	a:[17, 54, 94, 129, 189, 207, 225, 243]	
+блок a/b/x/k	html/operators/db-sql--connection.ru.md	1677	1336 ### Сведения о соединении и ресурсах		a		a:[17, 54, 94, 129, 144, 189, 207, 225]	
+блок a/b/x/k	html/operators/db-sql--results.en.md	1985	1598 ### Query-result objects		a	* as a C string.	a:[17, 27, 31, 47, 53, 69, 88, 92]	
+блок a/b/x/k	html/operators/db-sql--results.ru.md	1975	1598 ### Объект результата запроса		a	* as a C string.	a:[17, 47, 69, 88, 92, 94, 96, 100]	
+блок a/b/x/k	html/operators/document-binary--values.en.md	124	24 ### Numeric values and byte order		x	float: observed := document.binary\sdl\SwapFloat(x	x:[30, 110]	
+блок a/b/x/k	html/operators/document-binary--values.ru.md	124	24 ### Численные значения и порядок байтов		x	float: observed := document.binary\sdl\SwapFloat(x	x:[30, 110]	
+блок a/b/x/k	html/operators/document-binary--write-01.en.md	3892	2924 ### Numbers and booleans		b	matches :int 0	b:[30, 2929]	
+блок a/b/x/k	html/operators/document-binary--write-01.ru.md	3837	2893 ### Числа и логические значения		b	matches :int 0	b:[30, 2898]	
+блок a/b/x/k	html/operators/document-bson.en.md	2818	2731 ### JSON representation and document reading		b	{	b:[1970, 5763, 5764, 5768, 6415, 6416, 6420]	
+блок a/b/x/k	html/operators/document-bson.en.md	5763	5697 ### Documents and contexts		b	b = BCON_NEW("hello", BCON_UTF8("bson!"));	b:[1970, 2819, 2822, 2823, 2827, 6415, 6416, 6420]	
+блок a/b/x/k	html/operators/document-bson.en.md	6414	6259 ### Memory and strings		b		b:[1970, 2819, 2822, 2823, 2827, 5763, 5764, 5768]	
+блок a/b/x/k	html/operators/document-bson.ru.md	2816	2729 ### JSON-представление и чтение документов		b	{	b:[1970, 5759, 5760, 5764, 6407, 6408, 6412]	
+блок a/b/x/k	html/operators/document-bson.ru.md	5759	5693 ### Документы и контексты		b	b = BCON_NEW("hello", BCON_UTF8("bson!"));	b:[1970, 2817, 2820, 2821, 2825, 6407, 6408, 6412]	
+блок a/b/x/k	html/operators/document-bson.ru.md	6406	6255 ### Память и строки		b		b:[1970, 2817, 2820, 2821, 2825, 5759, 5760, 5764]	
+блок a/b/x/k	html/operators/document-config.en.md	339	26 ## Configuration parsing and reading		a		a:[16, 25, 28, 33, 50, 52, 68, 86]	
+блок a/b/x/k	html/operators/document-config.en.md	1304	1199 ## Updating and writing		a	if (!yaml_emitter_emit(&emitter, &event))	a:[16, 25, 28, 33, 50, 52, 68, 86]	
+блок a/b/x/k	html/operators/document-config.ru.md	335	26 ## Разбор и чтение конфигурации		a		a:[25, 50, 68, 86, 117, 144, 171, 198]	
+блок a/b/x/k	html/operators/document-config.ru.md	1300	1195 ## Изменение и запись		a	if (!yaml_emitter_emit(&emitter, &event))	a:[25, 50, 68, 86, 117, 144, 171, 198]	
+блок a/b/x/k	html/operators/document-dom.en.md	506	353 ## Attributes and namespaces		a	ReadDomAttrGetType:	a:[32, 35, 40, 45, 58, 68, 70, 99]	
+блок a/b/x/k	html/operators/document-dom.ru.md	496	349 ## Атрибуты и пространства имён		a	ReadDomAttrGetType:	a:[32, 68, 97, 119, 139, 168, 188, 217]	
+блок a/b/x/k	html/operators/document-hdf5--groups-links.en.md	5866	4443 ### Object information and operations		a		a:[15, 18, 24, 47, 69, 100, 106, 110]	
+блок a/b/x/k	html/operators/document-hdf5--groups-links.ru.md	4677	3506 ### Сведения и операции над объектами		a		a:[15, 66, 97, 157, 208, 263, 295, 326]	
+блок a/b/x/k	html/operators/document-hdf5--properties.en.md	14113	13437 ### Classes, lists and other settings		a	plist_class_id = H5Pget_class (dsetA_plist);	a:[15, 24, 26, 32, 51, 61, 67, 86]	
+блок a/b/x/k	html/operators/document-hdf5--properties.ru.md	11658	11135 ### Классы, списки и остальные параметры		a	plist_class_id = H5Pget_class (dsetA_plist);	a:[15, 61, 96, 141, 177, 212, 251, 288]	
+блок a/b/x/k	html/operators/document-netcdf--attributes.en.md	322	21 ### Reading attribute values		k	#include <stdlib.h>		
+блок a/b/x/k	html/operators/document-netcdf--attributes.en.md	1814	1561 ### Attribute names, types and changes		a	#include <netcdf.h>	a:[16, 19, 25, 26, 73, 89, 95, 105]	
+блок a/b/x/k	html/operators/document-netcdf--attributes.en.md	1889	1561 ### Attribute names, types and changes		x	#include <netcdf.h>		
+блок a/b/x/k	html/operators/document-netcdf--attributes.en.md	1966	1561 ### Attribute names, types and changes		b	#include <netcdf.h>		
+блок a/b/x/k	html/operators/document-netcdf--attributes.ru.md	320	21 ### Чтение значений атрибутов		k	#include <stdlib.h>		
+блок a/b/x/k	html/operators/document-netcdf--attributes.ru.md	1769	1527 ### Имена, типы и изменение атрибутов		a	#include <netcdf.h>	a:[16, 73, 103, 131, 159, 187, 215, 243]	
+блок a/b/x/k	html/operators/document-netcdf--attributes.ru.md	1840	1527 ### Имена, типы и изменение атрибутов		x	#include <netcdf.h>		
+блок a/b/x/k	html/operators/document-netcdf--attributes.ru.md	1915	1527 ### Имена, типы и изменение атрибутов		b	#include <netcdf.h>		
+блок a/b/x/k	html/operators/document-netcdf--variables.en.md	1259	688 ### Layout, fill and filters		x	#include <netcdf.h>		
+блок a/b/x/k	html/operators/document-netcdf--variables.ru.md	1208	676 ### Размещение, заполнение и фильтры		x	#include <netcdf.h>		
+блок a/b/x/k	html/operators/geo-collision.en.md	683	379 ## Shapes and bounds		ab	include: "../bindings/geo.lm2"	a:[11, 26, 34, 38, 49, 50, 51, 55]; b:[948, 966, 1001, 1072, 1074, 1076, 1090, 1113]	
+блок a/b/x/k	html/operators/geo-collision.en.md	966	942 ## Distances, areas and orientation		ab	float: observed := geo.collision\cute_c2\c2Dot(a b	a:[11, 26, 34, 38, 49, 50, 51, 55]; b:[689, 694, 695, 696, 697, 698, 701, 702]	
+блок a/b/x/k	html/operators/geo-collision.en.md	1065	942 ## Distances, areas and orientation		ab	include: "../bindings/standard.lm2"	a:[11, 26, 34, 38, 49, 50, 51, 55]; b:[689, 694, 695, 696, 697, 698, 701, 702]	
+блок a/b/x/k	html/operators/geo-collision.ru.md	670	366 ## Фигуры и границы		ab	include: "../bindings/geo.lm2"	a:[26, 63, 75, 97, 115, 119, 145, 163]; b:[935, 953, 988, 1059, 1061, 1063, 1077, 1100]	
+блок a/b/x/k	html/operators/geo-collision.ru.md	953	929 ## Расстояния, площади и ориентация		ab	float: observed := geo.collision\cute_c2\c2Dot(a b	a:[26, 63, 75, 97, 115, 119, 145, 163]; b:[676, 681, 682, 683, 684, 685, 688, 689]	
+блок a/b/x/k	html/operators/geo-collision.ru.md	1052	929 ## Расстояния, площади и ориентация		ab	include: "../bindings/standard.lm2"	a:[26, 63, 75, 97, 115, 119, 145, 163]; b:[676, 681, 682, 683, 684, 685, 688, 689]	
+блок a/b/x/k	html/operators/geo-tessellation.en.md	284	18 ## Contours and tessellation output		ab	include: "../bindings/standard.lm2"	a:[11, 15, 17, 27, 32, 46, 52, 66]	
+блок a/b/x/k	html/operators/geo-tessellation.ru.md	290	18 ## Контуры и результат тесселяции		ab	include: "../bindings/standard.lm2"	a:[17, 46, 66, 86, 106, 126, 140, 159]	
+блок a/b/x/k	html/operators/geo.en.md	423	36 ## Coordinates and map projections		a	int main(void) {	a:[16, 35, 76, 79, 93, 131, 168, 195]	
+блок a/b/x/k	html/operators/geo.en.md	653	36 ## Coordinates and map projections		a	struct geod_polygon p;	a:[16, 35, 76, 79, 93, 131, 168, 195]	
+блок a/b/x/k	html/operators/geo.en.md	822	36 ## Coordinates and map projections		a	double lat, lon, A, P;	a:[16, 35, 76, 79, 93, 131, 168, 195]	
+блок a/b/x/k	html/operators/geo.en.md	4873	4475 ### Geographic grid cells		k	int k = 2;	k:[1888, 4481, 5147, 5150, 5152]	
+блок a/b/x/k	html/operators/geo.en.md	5145	4475 ### Geographic grid cells		k	H3Index indexed = 0x8a2a1072b59ffffL;	k:[1888, 4481, 4873, 4876, 4878]	
+блок a/b/x/k	html/operators/geo.en.md	5275	4475 ### Geographic grid cells		a	int64_t uncompactedSize;	a:[16, 35, 76, 79, 93, 131, 168, 195]	
+блок a/b/x/k	html/operators/geo.en.md	5313	4475 ### Geographic grid cells		a	}	a:[16, 35, 76, 79, 93, 131, 168, 195]	
+блок a/b/x/k	html/operators/geo.ru.md	396	36 ## Координаты и картографические преобразования		a	int main(void) {	a:[35, 76, 93, 131, 168, 211, 231, 264]	
+блок a/b/x/k	html/operators/geo.ru.md	607	36 ## Координаты и картографические преобразования		a	struct geod_polygon p;	a:[35, 76, 93, 131, 168, 211, 231, 264]	
+блок a/b/x/k	html/operators/geo.ru.md	766	36 ## Координаты и картографические преобразования		a	double lat, lon, A, P;	a:[35, 76, 93, 131, 168, 211, 231, 264]	
+блок a/b/x/k	html/operators/geo.ru.md	4800	4402 ### Ячейки географической сетки		k	int k = 2;	k:[1824, 4408, 5074, 5077, 5079]	
+блок a/b/x/k	html/operators/geo.ru.md	5072	4402 ### Ячейки географической сетки		k	H3Index indexed = 0x8a2a1072b59ffffL;	k:[1824, 4408, 4800, 4803, 4805]	
+блок a/b/x/k	html/operators/geo.ru.md	5202	4402 ### Ячейки географической сетки		a	int64_t uncompactedSize;	a:[35, 76, 93, 131, 168, 211, 231, 264]	
+блок a/b/x/k	html/operators/geo.ru.md	5240	4402 ### Ячейки географической сетки		a	}	a:[35, 76, 93, 131, 168, 211, 231, 264]	
+блок a/b/x/k	html/operators/graph.en.md	117	112 ### What changes after a copy?		x	Original:	x:[36, 127, 131]	
+блок a/b/x/k	html/operators/graph.ru.md	117	112 ### Что меняется после копирования		x	Original:	x:[36, 127, 131]	
+блок a/b/x/k	html/operators/hash.en.md	2675	2123 ### XXH3: 64-bit and 128-bit results		x	#include <string>	x:[2812, 3864, 3879, 3883]	
+блок a/b/x/k	html/operators/hash.en.md	3878	2800 ### Block processing and computational variants		x	ReadXXHMult32to64:	x:[2683, 2684, 2694, 2696, 2812, 3864]	
+блок a/b/x/k	html/operators/hash.ru.md	2600	2082 ### XXH3: результаты 64 и 128 бит		x	#include <string>	x:[2736, 3738, 3753, 3757]	
+блок a/b/x/k	html/operators/hash.ru.md	3752	2724 ### Обработка блоков и вычислительные варианты		x	ReadXXHMult32to64:	x:[2608, 2609, 2619, 2621, 2736, 3738]	
+блок a/b/x/k	html/operators/image--animation.en.md	2337	2312 ### Drawing a rectangular outline		x	if: hasItem	x:[1752, 1846, 2319]	
+блок a/b/x/k	html/operators/image--animation.ru.md	2261	2236 ### Рисование прямоугольной рамки		x	if: hasItem	x:[1710, 1794, 2243]	
+блок a/b/x/k	html/operators/image--colors.en.md	2180	2164 ### Color blending		x	z1 = 1.0f/z1;		
+блок a/b/x/k	html/operators/image--colors.ru.md	2071	2055 ### Смешивание цветов		x	z1 = 1.0f/z1;		
+блок a/b/x/k	html/operators/image--encoding.en.md	1297	843 ### Encoding to memory		a	Encode from raw pixels to disk with a single funct	a:[21, 24, 26, 28, 36, 39, 46, 60]	
+блок a/b/x/k	html/operators/image--encoding.en.md	1584	843 ### Encoding to memory		a	/* When encoding fmt is the source format */	a:[21, 24, 26, 28, 36, 39, 46, 60]	
+блок a/b/x/k	html/operators/image--encoding.ru.md	1278	833 ### Кодирование в память		a	Encode from raw pixels to disk with a single funct	a:[21, 28, 60, 80, 100, 128, 148, 168]	
+блок a/b/x/k	html/operators/image--encoding.ru.md	1552	833 ### Кодирование в память		a	/* When encoding fmt is the source format */	a:[21, 28, 60, 80, 100, 128, 148, 168]	
+блок a/b/x/k	html/operators/image--utilities.en.md	686	400 ### Memory and cleanup		a	/* User owns the buffer after a successful call */	a:[21, 26, 64, 84, 104, 121, 131, 145]	
+блок a/b/x/k	html/operators/image--utilities.en.md	1190	850 ### Contexts and settings		a	int ret = 0;	a:[21, 26, 64, 84, 104, 121, 131, 145]	
+блок a/b/x/k	html/operators/image--utilities.en.md	1410	850 ### Contexts and settings		a		a:[21, 26, 64, 84, 104, 121, 131, 145]	
+блок a/b/x/k	html/operators/image--utilities.en.md	1526	850 ### Contexts and settings		a	ihdr.height = height;	a:[21, 26, 64, 84, 104, 121, 131, 145]	
+блок a/b/x/k	html/operators/image--utilities.en.md	1602	850 ### Contexts and settings		a		a:[21, 26, 64, 84, 104, 121, 131, 145]	
+блок a/b/x/k	html/operators/image--utilities.ru.md	684	398 ### Память и завершение работы		a	/* User owns the buffer after a successful call */	a:[21, 26, 62, 82, 102, 129, 143, 162]	
+блок a/b/x/k	html/operators/image--utilities.ru.md	1188	848 ### Контексты и параметры		a	int ret = 0;	a:[21, 26, 62, 82, 102, 129, 143, 162]	
+блок a/b/x/k	html/operators/image--utilities.ru.md	1408	848 ### Контексты и параметры		a		a:[21, 26, 62, 82, 102, 129, 143, 162]	
+блок a/b/x/k	html/operators/image--utilities.ru.md	1524	848 ### Контексты и параметры		a	ihdr.height = height;	a:[21, 26, 62, 82, 102, 129, 143, 162]	
+блок a/b/x/k	html/operators/image--utilities.ru.md	1600	848 ### Контексты и параметры		a		a:[21, 26, 62, 82, 102, 129, 143, 162]	
+блок a/b/x/k	html/operators/image-code.en.md	271	23 ## Graphical code generation		a	enum qrcodegen_Ecc errCorLvl = qrcodegen_Ecc_LOW; 	a:[14, 22, 25, 40, 62, 75, 91, 93]	
+блок a/b/x/k	html/operators/image-code.en.md	349	23 ## Graphical code generation		x	include: "../bindings/standard.lm2"	x:[580, 637, 646, 647, 695, 696, 1034, 1035]	
+блок a/b/x/k	html/operators/image-code.en.md	642	570 ## Code modules and geometry		x	static void printQr(const uint8_t qrcode[]) {	x:[370, 371, 372, 373, 580, 637, 695, 696]	
+блок a/b/x/k	html/operators/image-code.en.md	687	570 ## Code modules and geometry		x		x:[370, 371, 372, 373, 580, 637, 646, 647]	
+блок a/b/x/k	html/operators/image-code.en.md	1009	769 ## Data and options		x	include: "../bindings/image.lm2"	x:[370, 371, 372, 373, 580, 637, 646, 647]	
+блок a/b/x/k	html/operators/image-code.ru.md	246	23 ## Создание графического кода		a	enum qrcodegen_Ecc errCorLvl = qrcodegen_Ecc_LOW; 	a:[22, 82, 86, 187, 235, 304, 308, 393]	
+блок a/b/x/k	html/operators/image-code.ru.md	314	23 ## Создание графического кода		x	include: "../bindings/standard.lm2"	x:[545, 604, 613, 614, 662, 663, 998, 999]	
+блок a/b/x/k	html/operators/image-code.ru.md	609	535 ## Модули и геометрия кода		x	static void printQr(const uint8_t qrcode[]) {	x:[335, 336, 337, 338, 545, 604, 662, 663]	
+блок a/b/x/k	html/operators/image-code.ru.md	654	535 ## Модули и геометрия кода		x		x:[335, 336, 337, 338, 545, 604, 613, 614]	
+блок a/b/x/k	html/operators/image-code.ru.md	973	735 ## Данные и параметры		x	include: "../bindings/image.lm2"	x:[335, 336, 337, 338, 545, 604, 613, 614]	
+блок a/b/x/k	html/operators/image-gpu--diagnostics.en.md	581	550 ### Receiving and controlling messages		x	matches :int 0	x:[559]	
+блок a/b/x/k	html/operators/image-gpu--diagnostics.ru.md	565	535 ### Получение и управление сообщениями		x	matches :int 0	x:[544]	
+блок a/b/x/k	html/operators/image-gpu--shaders-02.en.md	2386	1528 ### Scalar and vector uniforms		x	if: hasItem	x:[1536]	
+блок a/b/x/k	html/operators/image-gpu--shaders-02.ru.md	2386	1528 ### Скалярные и векторные uniform		x	if: hasItem	x:[1536]	
+блок a/b/x/k	html/operators/image-gpu--transforms.en.md	24	17 ## Coordinates and transformations		x	Viewport:	x:[44, 653, 1678, 1839, 2048]	
+блок a/b/x/k	html/operators/image-gpu--transforms.en.md	1838	1669 ### Projection and coordinate transforms		x	if: hasItem	x:[25, 31, 44, 653, 1678, 2048]	
+блок a/b/x/k	html/operators/image-gpu--transforms.ru.md	24	17 ## Координаты и преобразования		x	Viewport:	x:[44, 653, 1678, 1839, 2048]	
+блок a/b/x/k	html/operators/image-gpu--transforms.ru.md	1838	1669 ### Проекция и преобразование координат		x	if: hasItem	x:[25, 31, 44, 653, 1678, 2048]	
+блок a/b/x/k	html/operators/image-gpu--vertices-01.en.md	2770	2682 ### Vertex attribute values		x	if: hasItem	x:[2689, 2824, 3404, 5111, 5130]	
+блок a/b/x/k	html/operators/image-gpu--vertices-01.en.md	3403	2818 ### Vertex coordinates		x	if: hasItem	x:[2689, 2771, 2824, 5111, 5130]	
+блок a/b/x/k	html/operators/image-gpu--vertices-01.en.md	5129	5105 ### Vertices with colors and texture coordinates		x	if: hasItem	x:[2689, 2771, 2824, 3404, 5111]	
+блок a/b/x/k	html/operators/image-gpu--vertices-01.ru.md	2756	2668 ### Значения атрибутов вершины		x	if: hasItem	x:[2675, 2810, 3390, 5097, 5116]	
+блок a/b/x/k	html/operators/image-gpu--vertices-01.ru.md	3389	2804 ### Координаты вершин		x	if: hasItem	x:[2675, 2757, 2810, 5097, 5116]	
+блок a/b/x/k	html/operators/image-gpu--vertices-01.ru.md	5115	5091 ### Вершины с цветом и текстурными координатами		x	if: hasItem	x:[2675, 2757, 2810, 3390, 5097]	
+блок a/b/x/k	html/operators/image-gpu--vertices-02.en.md	519	496 ### Integer attributes		x	if: hasItem	x:[503, 1166, 1183, 1735, 1802, 3825]	
+блок a/b/x/k	html/operators/image-gpu--vertices-02.en.md	1182	1159 ### 64-bit attributes		x	if: hasItem	x:[503, 520, 1166, 1735, 1802, 3825]	
+блок a/b/x/k	html/operators/image-gpu--vertices-02.en.md	1801	1726 ### Vertex attribute values		x	if: hasItem	x:[503, 520, 1166, 1183, 1735, 3825]	
+блок a/b/x/k	html/operators/image-gpu--vertices-02.ru.md	519	496 ### Целочисленные атрибуты		x	if: hasItem	x:[503, 1166, 1183, 1735, 1802, 3825]	
+блок a/b/x/k	html/operators/image-gpu--vertices-02.ru.md	1182	1159 ### 64-битные атрибуты		x	if: hasItem	x:[503, 520, 1166, 1735, 1802, 3825]	
+блок a/b/x/k	html/operators/image-gpu--vertices-02.ru.md	1801	1726 ### Значения атрибутов вершины		x	if: hasItem	x:[503, 520, 1166, 1183, 1735, 3825]	
+блок a/b/x/k	html/operators/image.en.md	669	251 ### Copying and filling pixels		x	{	x:[258, 1250, 1271, 1311, 1312, 1314, 1316, 1317]	
+блок a/b/x/k	html/operators/image.en.md	1260	1242 ### Canvas regions and sprites		x		x:[258, 678, 1250, 1311, 1312, 1314, 1316, 1317]	
+блок a/b/x/k	html/operators/image.en.md	1299	1242 ### Canvas regions and sprites		x	include: "../bindings/image.lm2"	x:[258, 678, 1250, 1271, 1342, 1367, 1368, 1474]	
+блок a/b/x/k	html/operators/image.en.md	1341	1242 ### Canvas regions and sprites		x	if: hasItem	x:[258, 678, 1250, 1271, 1311, 1312, 1314, 1316]	
+блок a/b/x/k	html/operators/image.en.md	1363	1242 ### Canvas regions and sprites		abx	vc_term_resize_char_canvas(oc.width, oc.height);	a:[50, 53, 63, 74, 78, 111, 113, 117]; b:[259, 1468, 2492, 2493]; x:[258, 678, 1250, 1271, 1311, 1312, 1314, 1316]	
+блок a/b/x/k	html/operators/image.en.md	2489	2469 ### Drawing shapes		bx		b:[259, 1372, 1468]; x:[258, 678, 1250, 1271, 1311, 1312, 1314, 1316]	
+блок a/b/x/k	html/operators/image.en.md	2660	2469 ### Drawing shapes		x	float x2 = WIDTH/8, y2 = HEIGHT/2;	x:[258, 678, 1250, 1271, 1311, 1312, 1314, 1316]	
+блок a/b/x/k	html/operators/image.ru.md	625	243 ### Копирование и заполнение пикселей		x	{	x:[250, 1155, 1176, 1216, 1217, 1219, 1221, 1222]	
+блок a/b/x/k	html/operators/image.ru.md	1165	1147 ### Холст, подобласти и спрайты		x		x:[250, 634, 1155, 1216, 1217, 1219, 1221, 1222]	
+блок a/b/x/k	html/operators/image.ru.md	1204	1147 ### Холст, подобласти и спрайты		x	include: "../bindings/image.lm2"	x:[250, 634, 1155, 1176, 1247, 1272, 1273, 1377]	
+блок a/b/x/k	html/operators/image.ru.md	1246	1147 ### Холст, подобласти и спрайты		x	if: hasItem	x:[250, 634, 1155, 1176, 1216, 1217, 1219, 1221]	
+блок a/b/x/k	html/operators/image.ru.md	1268	1147 ### Холст, подобласти и спрайты		abx	vc_term_resize_char_canvas(oc.width, oc.height);	a:[50, 63, 110, 153, 189, 205, 238, 242]; b:[251, 1371, 2315, 2316]; x:[250, 634, 1155, 1176, 1216, 1217, 1219, 1221]	
+блок a/b/x/k	html/operators/image.ru.md	2312	2292 ### Рисование фигур		bx		b:[251, 1277, 1371]; x:[250, 634, 1155, 1176, 1216, 1217, 1219, 1221]	
+блок a/b/x/k	html/operators/image.ru.md	2483	2292 ### Рисование фигур		x	float x2 = WIDTH/8, y2 = HEIGHT/2;	x:[250, 634, 1155, 1176, 1216, 1217, 1219, 1221]	
+блок a/b/x/k	html/operators/io-input.en.md	9410	9381 ### State and parameter queries		x	SDL_EVENT_MOUSE_MOTION (timestamp=1140256324 windo	x:[189, 1081, 1679, 1776, 1777, 1902, 1903, 1950]	
+блок a/b/x/k	html/operators/io-input.ru.md	8878	8851 ### Чтение состояния и параметров		x	SDL_EVENT_MOUSE_MOTION (timestamp=1140256324 windo	x:[187, 1015, 1547, 1638, 1751, 1793, 2176, 4100]	
+блок a/b/x/k	html/operators/math-fit.en.md	114	24 ## Parameter fitting and system roots		x	int:	x:[28, 142, 145, 147, 149, 289, 300, 302]	
+блок a/b/x/k	html/operators/math-fit.en.md	135	24 ## Parameter fitting and system roots		x	include: "../bindings/standard.lm2"	x:[28, 115, 289, 300, 302, 304, 320, 321]	
+блок a/b/x/k	html/operators/math-fit.ru.md	114	24 ## Подбор параметров и корни систем		x	int:	x:[28, 142, 145, 147, 149, 269, 275, 276]	
+блок a/b/x/k	html/operators/math-fit.ru.md	135	24 ## Подбор параметров и корни систем		x	include: "../bindings/standard.lm2"	x:[28, 115, 269, 275, 276, 277, 287, 289]	
+блок a/b/x/k	html/operators/math-integrate.en.md	430	35 ## Regions with weight functions		x	include: "../bindings/standard.lm2"	x:[42, 1508, 3139, 4352, 4682, 4686, 4689, 4694]	
+блок a/b/x/k	html/operators/math-integrate.en.md	4676	4343 ## Quadrature rules, nodes and weights		x	include: "../bindings/standard.lm2"	x:[42, 446, 448, 453, 1508, 3139, 4352, 4896]	
+блок a/b/x/k	html/operators/math-integrate.en.md	5274	4888 ## Sparse grids		k	int:	k:[4895, 6551]	
+блок a/b/x/k	html/operators/math-integrate.en.md	6893	6546 ## Numeric support operations		x	double: x := 1.0, gamma := 0.0 - math.integrate\st	x:[42, 446, 448, 453, 1508, 3139, 4352, 4682]	
+блок a/b/x/k	html/operators/math-integrate.ru.md	430	35 ## Области с весовыми функциями		x	include: "../bindings/standard.lm2"	x:[42, 1508, 3139, 4352, 4682, 4686, 4689, 4694]	
+блок a/b/x/k	html/operators/math-integrate.ru.md	4676	4343 ## Квадратурные правила, узлы и веса		x	include: "../bindings/standard.lm2"	x:[42, 446, 448, 453, 1508, 3139, 4352, 4896]	
+блок a/b/x/k	html/operators/math-integrate.ru.md	5274	4888 ## Разреженные сетки		k	int:	k:[4895, 6551]	
+блок a/b/x/k	html/operators/math-integrate.ru.md	6893	6546 ## Числовые вспомогательные операции		x	double: x := 1.0, gamma := 0.0 - math.integrate\st	x:[42, 446, 448, 453, 1508, 3139, 4352, 4682]	
+блок a/b/x/k	html/operators/math-linear--bounds.en.md	67	23 ### Q16.16 calculations		a	ReadFa16Norm:	a:[11, 18, 22, 27, 47, 53, 61, 75]	
+блок a/b/x/k	html/operators/math-linear--bounds.ru.md	67	23 ### Вычисления с Q16.16		a	ReadFa16Norm:	a:[18, 22, 27, 47, 61, 90, 110, 114]	
+блок a/b/x/k	html/operators/math-linear--matrices-02.en.md	1093	866 ### Q16.16 calculations		ab	include: "../bindings/standard.lm2"	a:[11, 19, 25, 31, 32, 48, 61, 79]; b:[31, 33, 870, 877, 1125, 1228]	
+блок a/b/x/k	html/operators/math-linear--matrices-02.ru.md	1083	866 ### Вычисления с Q16.16		ab	include: "../bindings/standard.lm2"	a:[19, 25, 31, 48, 79, 97, 115, 133]; b:[31, 33, 870, 877, 1115, 1212]	
+блок a/b/x/k	html/operators/math-linear--vectors-01.en.md	4333	4079 ### Four-component integer vectors		ab	float:	a:[11, 17, 23, 28, 58, 87, 114, 141]; b:[28, 209, 511, 1575, 1698, 1958, 2122, 2168]	
+блок a/b/x/k	html/operators/math-linear--vectors-01.ru.md	4325	4071 ### Целочисленные векторы из четырёх компонентов		ab	float:	a:[17, 23, 28, 58, 87, 114, 141, 163]; b:[28, 209, 511, 1573, 1695, 1952, 2116, 2162]	
+блок a/b/x/k	html/operators/math-linear--vectors-04.en.md	1638	26 ### Three-component vectors		ab	include: "../bindings/standard.lm2"	a:[11, 19, 25, 30, 51, 69, 87, 105]; b:[30, 1829, 3538, 3888]	
+блок a/b/x/k	html/operators/math-linear--vectors-04.en.md	3634	3534 ### Q16.16 calculations		a	ReadV2dNorm:	a:[11, 19, 25, 30, 51, 69, 87, 105]	
+блок a/b/x/k	html/operators/math-linear--vectors-04.ru.md	1638	26 ### Векторы из трёх компонентов		ab	include: "../bindings/standard.lm2"	a:[19, 25, 30, 51, 69, 87, 105, 123]; b:[30, 1829, 3538, 3888]	
+блок a/b/x/k	html/operators/math-linear--vectors-04.ru.md	3634	3534 ### Вычисления с Q16.16		a	ReadV2dNorm:	a:[19, 25, 30, 51, 69, 87, 105, 123]	
+блок a/b/x/k	html/operators/math-linear.en.md	33	21 ### Multiplying two matrices		x	MatrixProduct:	x:[27, 165, 492, 588]	
+блок a/b/x/k	html/operators/math-linear.ru.md	35	23 ### Произведение двух матриц		x	MatrixProduct:	x:[29, 167, 494, 590]	
+блок a/b/x/k	html/operators/math-optimize.en.md	58	18 ## Minimization and optimization		x	include: "../bindings/standard.lm2"	x:[22, 55]	
+блок a/b/x/k	html/operators/math-optimize.ru.md	56	18 ## Минимизация и поиск оптимума		x	include: "../bindings/standard.lm2"	x:[22, 53]	
+блок a/b/x/k	html/operators/math-spline.en.md	1102	960 ### Numeric supporting operations		x	int:	x:[966, 1083, 1086, 1088, 2141, 2168, 2170, 2190]	
+блок a/b/x/k	html/operators/math-spline.en.md	2459	2137 ### Numeric supporting operations		x	ReadTsVecDot:	x:[966, 1083, 1086, 1088, 1103, 2141, 2168, 2170]	
+блок a/b/x/k	html/operators/math-spline.ru.md	1009	881 ### Числовые вспомогательные операции		x	int:	x:[887, 992, 994, 995, 1909, 1936, 1938, 1958]	
+блок a/b/x/k	html/operators/math-spline.ru.md	2227	1905 ### Числовые вспомогательные операции		x	ReadTsVecDot:	x:[887, 992, 994, 995, 1010, 1909, 1936, 1938]	
+блок a/b/x/k	html/operators/math-transform.en.md	173	26 ## Fourier transforms		ab	include: "../bindings/standard.lm2"	a:[11, 25, 28, 34, 37, 63, 65, 91]; b:[396, 400, 407, 415]	
+блок a/b/x/k	html/operators/math-transform.en.md	576	26 ## Fourier transforms		k	include: "../bindings/standard.lm2"	k:[153, 290, 396, 400, 409, 417, 1071, 1072]	
+блок a/b/x/k	html/operators/math-transform.ru.md	169	26 ## Преобразование Fourier		ab	include: "../bindings/standard.lm2"	a:[25, 63, 91, 111, 131, 159, 163, 254]; b:[384, 386, 396]	
+блок a/b/x/k	html/operators/math-transform.ru.md	539	26 ## Преобразование Fourier		k	include: "../bindings/standard.lm2"	k:[149, 280, 384, 386, 392, 396, 1021]	
+блок a/b/x/k	html/operators/math.en.md	126	108 ## Conversion and formatting		x	double: observed := math.cephes\struve(v x), diffe	x:[110, 148, 156, 182, 184, 215, 226, 228]	
+блок a/b/x/k	html/operators/math.en.md	1094	1072 ## Bit operations and shifts		x	matches :int 0	x:[110, 126, 148, 156, 182, 184, 215, 226]	
+блок a/b/x/k	html/operators/math.en.md	5475	5433 ## Polynomial evaluation		x	x :double 4.0	x:[110, 126, 148, 156, 182, 184, 215, 226]	
+блок a/b/x/k	html/operators/math.en.md	6289	6158 ## Procedural noise		x	float:	x:[110, 126, 148, 156, 182, 184, 215, 226]	
+блок a/b/x/k	html/operators/math.ru.md	128	110 ## Преобразование и форматирование		x	double: observed := math.cephes\struve(v x), diffe	x:[112, 150, 157, 183, 185, 214, 225, 227]	
+блок a/b/x/k	html/operators/math.ru.md	1086	1064 ## Битовые операции и сдвиги		x	matches :int 0	x:[112, 128, 150, 157, 183, 185, 214, 225]	
+блок a/b/x/k	html/operators/math.ru.md	5330	5288 ## Вычисление полиномов		x	x :double 4.0	x:[112, 128, 150, 157, 183, 185, 214, 225]	
+блок a/b/x/k	html/operators/math.ru.md	6144	6013 ## Процедурный шум		x	float:	x:[112, 128, 150, 157, 183, 185, 214, 225]	
+блок a/b/x/k	html/operators/ml.en.md	29	24 ### Linear activation through a named signature		a	include: "../components/genann_genann.lmx"	a:[11, 18, 21, 24, 26, 40, 61, 65]	
+блок a/b/x/k	html/operators/ml.en.md	7216	6696 ### Building a computation graph		x	include: "../bindings/standard.lm2"	x:[74, 119, 1840, 2268, 2801, 2821, 2841, 2861]	
+блок a/b/x/k	html/operators/ml.en.md	8031	8011 ### Matrix products		x	address :@ml.kann\kad_node_t ml.kann\kad_matmul(x 	x:[74, 119, 1840, 2268, 2801, 2821, 2841, 2861]	
+блок a/b/x/k	html/operators/ml.en.md	8071	8048 ### Axis reductions		x	address :@ml.kann\kad_node_t ml.kann\kad_max(n x)	x:[74, 119, 1840, 2268, 2801, 2821, 2841, 2861]	
+блок a/b/x/k	html/operators/ml.en.md	8148	8128 ### Normalization		x	address :@ml.kann\kad_node_t ml.kann\kad_softmax(x	x:[74, 119, 1840, 2268, 2801, 2821, 2841, 2861]	
+блок a/b/x/k	html/operators/ml.en.md	8191	8165 ### Element-wise operations		a	float:	a:[11, 18, 21, 24, 26, 33, 37, 40]	
+блок a/b/x/k	html/operators/ml.ru.md	31	26 ### Линейная активация через именованную сигнатуру		a	include: "../components/genann_genann.lmx"	a:[21, 22, 42, 63, 67, 73, 94, 114]	
+блок a/b/x/k	html/operators/ml.ru.md	7194	6676 ### Построение графа вычислений		x	include: "../bindings/standard.lm2"	x:[76, 121, 2263, 2796, 2816, 2836, 2856, 5671]	
+блок a/b/x/k	html/operators/ml.ru.md	8009	7989 ### Матричные произведения		x	address :@ml.kann\kad_node_t ml.kann\kad_matmul(x 	x:[76, 121, 2263, 2796, 2816, 2836, 2856, 5671]	
+блок a/b/x/k	html/operators/ml.ru.md	8049	8026 ### Сведение по осям		x	address :@ml.kann\kad_node_t ml.kann\kad_max(n x)	x:[76, 121, 2263, 2796, 2816, 2836, 2856, 5671]	
+блок a/b/x/k	html/operators/ml.ru.md	8126	8106 ### Нормализация		x	address :@ml.kann\kad_node_t ml.kann\kad_softmax(x	x:[76, 121, 2263, 2796, 2816, 2836, 2856, 5671]	
+блок a/b/x/k	html/operators/ml.ru.md	8169	8143 ### Поэлементные операции		a	float:	a:[21, 22, 35, 39, 42, 63, 67, 73]	
+блок a/b/x/k	html/operators/net--http-transfer.en.md	2288	2130 ### Single transfer: easy		a	result = curl_global_init(CURL_GLOBAL_ALL);	a:[11, 19, 24, 30, 38, 55, 69, 72]	
+блок a/b/x/k	html/operators/net--http-transfer.en.md	2537	2130 ### Single transfer: easy		a	/* get a curl handle */	a:[11, 19, 24, 30, 38, 55, 69, 72]	
+блок a/b/x/k	html/operators/net--http-transfer.en.md	2969	2719 ### URLs and headers		a	curl = curl_easy_init();	a:[11, 19, 24, 30, 38, 55, 69, 72]	
+блок a/b/x/k	html/operators/net--http-transfer.en.md	3292	2719 ### URLs and headers		a	urlp = curl_url();	a:[11, 19, 24, 30, 38, 55, 69, 72]	
+блок a/b/x/k	html/operators/net--http-transfer.en.md	4098	4034 ### State preparation and reset		a	{	a:[11, 19, 24, 30, 38, 55, 69, 72]	
+блок a/b/x/k	html/operators/net--http-transfer.en.md	4338	4317 ### Multiple transfers: multi		a	/* init a multi stack */	a:[11, 19, 24, 30, 38, 55, 69, 72]	
+блок a/b/x/k	html/operators/net--http-transfer.en.md	4629	4317 ### Multiple transfers: multi		a		a:[11, 19, 24, 30, 38, 55, 69, 72]	
+блок a/b/x/k	html/operators/net--http-transfer.ru.md	2274	2127 ### Одна передача: easy		a	result = curl_global_init(CURL_GLOBAL_ALL);	a:[19, 38, 55, 69, 86, 100, 119, 133]	
+блок a/b/x/k	html/operators/net--http-transfer.ru.md	2512	2127 ### Одна передача: easy		a	/* get a curl handle */	a:[19, 38, 55, 69, 86, 100, 119, 133]	
+блок a/b/x/k	html/operators/net--http-transfer.ru.md	2931	2689 ### URL и заголовки		a	curl = curl_easy_init();	a:[19, 38, 55, 69, 86, 100, 119, 133]	
+блок a/b/x/k	html/operators/net--http-transfer.ru.md	3250	2689 ### URL и заголовки		a	urlp = curl_url();	a:[19, 38, 55, 69, 86, 100, 119, 133]	
+блок a/b/x/k	html/operators/net--http-transfer.ru.md	4047	3984 ### Подготовка и сброс состояния		a	{	a:[19, 38, 55, 69, 86, 100, 119, 133]	
+блок a/b/x/k	html/operators/net--http-transfer.ru.md	4272	4251 ### Несколько передач: multi		a	/* init a multi stack */	a:[19, 38, 55, 69, 86, 100, 119, 133]	
+блок a/b/x/k	html/operators/net--http-transfer.ru.md	4544	4251 ### Несколько передач: multi		a		a:[19, 38, 55, 69, 86, 100, 119, 133]	
+блок a/b/x/k	html/operators/net--runtime.en.md	1811	1787 ### Byte order		x	ReadLwipHtonl:	x:[1791]	
+блок a/b/x/k	html/operators/net--runtime.ru.md	1799	1775 ### Порядок байтов		x	ReadLwipHtonl:	x:[1779]	
+блок a/b/x/k	html/operators/net--sockets.en.md	2208	1975 ### Sending and receiving data		a	#include "dyad.h"	a:[11, 21, 26, 30, 31, 32, 33, 39]	
+блок a/b/x/k	html/operators/net--sockets.ru.md	2187	1962 ### Передача и приём данных		a	#include "dyad.h"	a:[21, 60, 80, 100, 120, 140, 167, 187]	
+блок a/b/x/k	html/operators/net-ssh.en.md	1132	905 ### Operations on working state		a	/* At this point we have not yet authenticated.  T	a:[11, 25, 28, 32, 38, 54, 73, 87]	
+блок a/b/x/k	html/operators/net-ssh.en.md	3731	3491 ### Operations on working state		a	/* Request a file via SFTP */	a:[11, 25, 28, 32, 38, 54, 73, 87]	
+блок a/b/x/k	html/operators/net-ssh.ru.md	1104	880 ### Операции над рабочим состоянием		a	/* At this point we have not yet authenticated.  T	a:[25, 67, 81, 100, 116, 143, 190, 219]	
+блок a/b/x/k	html/operators/net-ssh.ru.md	3626	3391 ### Операции над рабочим состоянием		a	/* Request a file via SFTP */	a:[25, 67, 81, 100, 116, 143, 190, 219]	
+блок a/b/x/k	html/operators/number-bigint.en.md	2461	2334 ### Integers		a	ReadDecr:	a:[30, 34, 39, 46, 60, 66, 80, 100]	
+блок a/b/x/k	html/operators/number-bigint.en.md	3364	3311 ### Rational numbers		ab	include: "../bindings/standard.lm2"	a:[30, 34, 39, 46, 60, 66, 80, 100]; b:[332, 675, 1777, 1833, 1887, 1914, 1934, 2153]	
+блок a/b/x/k	html/operators/number-bigint.en.md	4162	3923 ## Powers, roots and special functions		a	ReadMpIntSqrt:	a:[30, 34, 39, 46, 60, 66, 80, 100]	
+блок a/b/x/k	html/operators/number-bigint.en.md	4551	4348 ### Integers		a	matches :int 0	a:[30, 34, 39, 46, 60, 66, 80, 100]	
+блок a/b/x/k	html/operators/number-bigint.en.md	6365	5681 ### Integers		a	measured :size_t number.bigint\libtommath\sbin_siz	a:[30, 34, 39, 46, 60, 66, 80, 100]	
+блок a/b/x/k	html/operators/number-bigint.ru.md	2432	2305 ### Целые числа		a	ReadDecr:	a:[30, 34, 60, 80, 100, 129, 149, 169]	
+блок a/b/x/k	html/operators/number-bigint.ru.md	3334	3281 ### Рациональные числа		ab	include: "../bindings/standard.lm2"	a:[30, 34, 60, 80, 100, 129, 149, 169]; b:[327, 665, 1751, 1858, 1885, 1905, 2124, 2144]	
+блок a/b/x/k	html/operators/number-bigint.ru.md	4129	3893 ## Степени, корни и специальные функции		a	ReadMpIntSqrt:	a:[30, 34, 60, 80, 100, 129, 149, 169]	
+блок a/b/x/k	html/operators/number-bigint.ru.md	4509	4312 ### Целые числа		a	matches :int 0	a:[30, 34, 60, 80, 100, 129, 149, 169]	
+блок a/b/x/k	html/operators/number-bigint.ru.md	6292	5609 ### Целые числа		a	measured :size_t number.bigint\libtommath\sbin_siz	a:[30, 34, 60, 80, 100, 129, 149, 169]	
+блок a/b/x/k	html/operators/number-decimal--arithmetic.en.md	74	23 ### decimal64 format		ab	include: "../bindings/standard.lm2"	a:[18, 22, 32, 46, 64, 68, 112, 130]; b:[297, 1119, 1259, 1437, 1457, 1649]	
+блок a/b/x/k	html/operators/number-decimal--arithmetic.ru.md	74	23 ### Формат decimal64		ab	include: "../bindings/standard.lm2"	a:[18, 22, 46, 64, 68, 112, 130, 148]; b:[297, 1437]	
+блок a/b/x/k	html/operators/number-fixed.en.md	107	29 ## Conversion and formatting		a	ReadFix16FromInt:	a:[28, 33, 51, 69, 87, 101, 114, 122]	
+блок a/b/x/k	html/operators/number-fixed.en.md	296	260 ## Comparison and number classification		x	ReadFix16Max:	x:[262, 341, 613, 616, 787, 804, 807, 1026]	
+блок a/b/x/k	html/operators/number-fixed.en.md	612	335 ## Arithmetic		x	ReadFix16Sq:	x:[262, 297, 301, 341, 787, 804, 807, 1026]	
+блок a/b/x/k	html/operators/number-fixed.en.md	803	785 ## Rounding and precision		x	ReadFix16Ceil:	x:[262, 297, 301, 341, 613, 616, 787, 1026]	
+блок a/b/x/k	html/operators/number-fixed.en.md	1184	1024 ## Powers, roots and special functions		x	include: "../bindings/standard.lm2"	x:[262, 297, 301, 341, 613, 616, 787, 804]	
+блок a/b/x/k	html/operators/number-fixed.ru.md	107	29 ## Преобразование и форматирование		a	ReadFix16FromInt:	a:[28, 33, 51, 69, 87, 101, 122, 142]	
+блок a/b/x/k	html/operators/number-fixed.ru.md	296	260 ## Сравнение и классификация чисел		x	ReadFix16Max:	x:[262, 341, 610, 613, 784, 801, 804, 1023]	
+блок a/b/x/k	html/operators/number-fixed.ru.md	609	335 ## Арифметика		x	ReadFix16Sq:	x:[262, 297, 301, 341, 784, 801, 804, 1023]	
+блок a/b/x/k	html/operators/number-fixed.ru.md	800	782 ## Округление и точность		x	ReadFix16Ceil:	x:[262, 297, 301, 341, 610, 613, 784, 1023]	
+блок a/b/x/k	html/operators/number-fixed.ru.md	1177	1021 ## Степени, корни и специальные функции		x	include: "../bindings/standard.lm2"	x:[262, 297, 301, 341, 610, 613, 784, 801]	
+блок a/b/x/k	html/operators/number-float.en.md	4471	4424 ### binary64 format		ab	include: "../bindings/standard.lm2"	a:[11, 26, 30, 53, 71, 89, 107, 125]	
+блок a/b/x/k	html/operators/number-float.ru.md	4467	4420 ### Формат binary64		ab	include: "../bindings/standard.lm2"	a:[26, 30, 53, 71, 89, 107, 125, 143]	
+блок a/b/x/k	html/operators/number-real.en.md	94	31 ## Numeric constants		a	int: observed := number.real\libtomfloat\mpf_const	a:[30, 37, 56, 74, 88, 91, 97, 112]	
+блок a/b/x/k	html/operators/number-real.en.md	1586	1504 ### Decimal values		a	int: observed := number.real\libbf\bfdec_get_int32	a:[30, 37, 56, 74, 88, 91, 94, 97]	
+блок a/b/x/k	html/operators/number-real.en.md	1903	1750 ## Comparison and number classification		a	int: observed := number.real\libbf\is_nan(a), matc	a:[30, 37, 56, 74, 88, 91, 94, 97]	
+блок a/b/x/k	html/operators/number-real.en.md	2749	2330 ### Binary values		ab	int: observed := number.real\libtomfloat\mpf_abs(a	a:[30, 37, 56, 74, 88, 91, 94, 97]; b:[451, 626, 1754, 1853, 2334, 2503, 2783, 2853]	
+блок a/b/x/k	html/operators/number-real.en.md	3816	3644 ## Rounding and precision		a	int: observed := number.real\libtomfloat\mpf_norma	a:[30, 37, 56, 74, 88, 91, 94, 97]	
+блок a/b/x/k	html/operators/number-real.en.md	4135	3884 ## Trigonometric functions		ab	int: observed := number.real\libtomfloat\mpf_cos(a	a:[30, 37, 56, 74, 88, 91, 94, 97]; b:[451, 626, 1754, 1853, 2334, 2503, 2749, 2783]	
+блок a/b/x/k	html/operators/number-real.en.md	4443	4212 ## Powers, roots and special functions		ab	int: observed := number.real\libtomfloat\mpf_ln(a 	a:[30, 37, 56, 74, 88, 91, 94, 97]; b:[451, 626, 1754, 1853, 2334, 2503, 2749, 2783]	
+блок a/b/x/k	html/operators/number-real.ru.md	94	31 ## Числовые константы		a	int: observed := number.real\libtomfloat\mpf_const	a:[30, 37, 56, 74, 88, 112, 147, 182]	
+блок a/b/x/k	html/operators/number-real.ru.md	1554	1472 ### Десятичные значения		a	int: observed := number.real\libbf\bfdec_get_int32	a:[30, 37, 56, 74, 88, 94, 112, 147]	
+блок a/b/x/k	html/operators/number-real.ru.md	1871	1718 ## Сравнение и классификация чисел		a	int: observed := number.real\libbf\is_nan(a), matc	a:[30, 37, 56, 74, 88, 94, 112, 147]	
+блок a/b/x/k	html/operators/number-real.ru.md	2710	2294 ### Двоичные значения		ab	int: observed := number.real\libtomfloat\mpf_abs(a	a:[30, 37, 56, 74, 88, 94, 112, 147]; b:[1722, 1821, 2298, 2465, 3225, 3421, 3422, 3426]	
+блок a/b/x/k	html/operators/number-real.ru.md	3749	3577 ## Округление и точность		a	int: observed := number.real\libtomfloat\mpf_norma	a:[30, 37, 56, 74, 88, 94, 112, 147]	
+блок a/b/x/k	html/operators/number-real.ru.md	4060	3813 ## Тригонометрические функции		ab	int: observed := number.real\libtomfloat\mpf_cos(a	a:[30, 37, 56, 74, 88, 94, 112, 147]; b:[1722, 1821, 2298, 2465, 2710, 3225, 3421, 3422]	
+блок a/b/x/k	html/operators/number-real.ru.md	4368	4137 ## Степени, корни и специальные функции		ab	int: observed := number.real\libtomfloat\mpf_ln(a 	a:[30, 37, 56, 74, 88, 94, 112, 147]; b:[1722, 1821, 2298, 2465, 2710, 3225, 3421, 3422]	
+блок a/b/x/k	html/operators/os-thread.en.md	5528	5425 ### Atomic reads and updates		a	matches :int 0	a:[11, 31, 34, 38, 43, 75, 81, 109]	
+блок a/b/x/k	html/operators/os-thread.ru.md	5263	5162 ### Атомарное чтение и изменение		a	matches :int 0	a:[31, 73, 106, 122, 159, 188, 217, 246]	
+блок a/b/x/k	html/operators/os.en.md	6006	5986 ### Characters, strings and conversions		a	if: releasePending	a:[11, 37, 66, 75, 76, 86, 96, 113]	
+блок a/b/x/k	html/operators/os.ru.md	5681	5661 ### Символы, строки и преобразования		a	if: releasePending	a:[37, 94, 137, 183, 224, 259, 275, 308]	
+блок a/b/x/k	html/operators/random.en.md	2737	2531 ### Values in a specified range		abx	include: "../bindings/standard.lm2"	a:[11, 21, 26, 29, 31, 33, 55, 60]; b:[4942]	
+блок a/b/x/k	html/operators/random.ru.md	2699	2504 ### Значения в заданном диапазоне		abx	include: "../bindings/standard.lm2"	a:[26, 27, 57, 76, 110, 130, 148, 168]; b:[4888]	
+блок a/b/x/k	html/operators/seq--buffers.en.md	700	495 ### Block types and operations		b	address :@seq.apr_util\apr_bucket seq.apr_util\buc	b:[25, 26, 290, 320, 499, 500]	
+блок a/b/x/k	html/operators/seq--buffers.ru.md	689	484 ### Типы и операции блоков		b	address :@seq.apr_util\apr_bucket seq.apr_util\buc	b:[25, 26, 289, 318, 488, 489]	
+блок a/b/x/k	html/operators/seq--utilities.en.md	362	319 ### Container sizes and memory		x	int: measured := seq.stc\c_popcount(x), atLeast16 	x:[1056]	
+блок a/b/x/k	html/operators/seq--utilities.ru.md	362	319 ### Размеры и память контейнеров		x	int: measured := seq.stc\c_popcount(x), atLeast16 	x:[1044]	
+блок a/b/x/k	html/operators/seq.en.md	3373	3346 ## Sorting and search		ab	typedef struct {	a:[3, 27, 30, 32, 56, 60, 63, 66]; b:[213, 1283, 1300, 1302, 1303, 1449, 2519, 3448]	
+блок a/b/x/k	html/operators/seq.en.md	3438	3346 ## Sorting and search		ab	typedef enum {	a:[3, 27, 30, 32, 56, 60, 63, 66]; b:[213, 1283, 1300, 1302, 1303, 1449, 2519, 3378]	
+блок a/b/x/k	html/operators/seq.en.md	3510	3346 ## Sorting and search		ab	typedef struct {	a:[3, 27, 30, 32, 56, 60, 63, 66]; b:[213, 1283, 1300, 1302, 1303, 1449, 2519, 3378]	
+блок a/b/x/k	html/operators/seq.en.md	3571	3346 ## Sorting and search		ab	typedef enum {	a:[3, 27, 30, 32, 56, 60, 63, 66]; b:[213, 1283, 1300, 1302, 1303, 1449, 2519, 3378]	
+блок a/b/x/k	html/operators/seq.ru.md	3303	3277 ## Сортировка и поиск		ab	typedef struct {	a:[27, 206, 213, 244, 277, 312, 345, 378]; b:[213, 1245, 1261, 1263, 1404, 2461, 3377, 3381]	
+блок a/b/x/k	html/operators/seq.ru.md	3367	3277 ## Сортировка и поиск		ab	typedef enum {	a:[27, 206, 213, 244, 277, 312, 345, 378]; b:[213, 1245, 1261, 1263, 1404, 2461, 3308, 3311]	
+блок a/b/x/k	html/operators/seq.ru.md	3439	3277 ## Сортировка и поиск		ab	typedef struct {	a:[27, 206, 213, 244, 277, 312, 345, 378]; b:[213, 1245, 1261, 1263, 1404, 2461, 3308, 3311]	
+блок a/b/x/k	html/operators/seq.ru.md	3500	3277 ## Сортировка и поиск		ab	typedef enum {	a:[27, 206, 213, 244, 277, 312, 345, 378]; b:[213, 1245, 1261, 1263, 1404, 2461, 3308, 3311]	
+блок a/b/x/k	html/operators/tensor.en.md	934	646 ### Element-wise operations		a	address :@tensor.mint\mt_tensor tensor.mint\mt_exp	a:[11, 16, 30, 35, 54, 63, 77, 86]	
+блок a/b/x/k	html/operators/tensor.en.md	1419	1367 ### Matrix products		ab	address :@tensor.mint\mt_tensor tensor.mint\mt_mat	a:[11, 16, 30, 35, 54, 63, 77, 86]; b:[650, 1371, 1400, 1454, 1455, 1456, 1464, 1516]	
+блок a/b/x/k	html/operators/tensor.en.md	1441	1367 ### Matrix products		ab	include: "../bindings/standard.lm2"	a:[11, 16, 30, 35, 54, 63, 77, 86]; b:[650, 1371, 1400, 1419, 1516, 1517, 1518, 1526]	
+блок a/b/x/k	html/operators/tensor.en.md	1503	1367 ### Matrix products		ab	include: "../bindings/standard.lm2"	a:[11, 16, 30, 35, 54, 63, 77, 86]; b:[650, 1371, 1400, 1419, 1454, 1455, 1456, 1464]	
+блок a/b/x/k	html/operators/tensor.en.md	3187	2703 ## Convolution and pooling		x	address :@tensor.utensil\ut_tensor tensor.utensil\	x:[1565, 1571, 2168, 2709, 3196, 3285, 3291, 3452]	
+блок a/b/x/k	html/operators/tensor.en.md	3475	3447 ## Model construction and execution		x	address :@tensor.utensil\ut_tensor tensor.utensil\	x:[1565, 1571, 2168, 2709, 3187, 3196, 3285, 3291]	
+блок a/b/x/k	html/operators/tensor.ru.md	934	646 ### Поэлементные операции		a	address :@tensor.mint\mt_tensor tensor.mint\mt_exp	a:[30, 54, 77, 100, 123, 146, 169, 186]	
+блок a/b/x/k	html/operators/tensor.ru.md	1419	1367 ### Матричные произведения		ab	address :@tensor.mint\mt_tensor tensor.mint\mt_mat	a:[30, 54, 77, 100, 123, 146, 169, 186]; b:[650, 1371, 1400, 1454, 1455, 1456, 1464, 1516]	
+блок a/b/x/k	html/operators/tensor.ru.md	1441	1367 ### Матричные произведения		ab	include: "../bindings/standard.lm2"	a:[30, 54, 77, 100, 123, 146, 169, 186]; b:[650, 1371, 1400, 1419, 1516, 1517, 1518, 1526]	
+блок a/b/x/k	html/operators/tensor.ru.md	1503	1367 ### Матричные произведения		ab	include: "../bindings/standard.lm2"	a:[30, 54, 77, 100, 123, 146, 169, 186]; b:[650, 1371, 1400, 1419, 1454, 1455, 1456, 1464]	
+блок a/b/x/k	html/operators/tensor.ru.md	3187	2703 ## Свёртки и pooling		x	address :@tensor.utensil\ut_tensor tensor.utensil\	x:[1565, 1571, 2168, 2709, 3196, 3285, 3307, 3459]	
+блок a/b/x/k	html/operators/tensor.ru.md	3482	3454 ## Построение и выполнение модели		x	address :@tensor.utensil\ut_tensor tensor.utensil\	x:[1565, 1571, 2168, 2709, 3187, 3196, 3285, 3307]	
+блок a/b/x/k	html/operators/text-unicode.en.md	1247	495 ## Character properties		ab	include: "../bindings/text.lm2"	a:[27, 30, 34, 51, 69, 96, 114, 120]; b:[1244, 1264, 3626]	
+блок a/b/x/k	html/operators/text-unicode.ru.md	1207	463 ## Свойства символов		ab	include: "../bindings/text.lm2"	a:[27, 51, 69, 96, 114, 140, 164, 186]; b:[1204, 1224, 3451]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	169	21 ### Filled shapes		x		x:[28, 30, 207, 208, 209, 210, 211, 217]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	207	21 ### Filled shapes		x	points[2]  = x + 250; points[3]  = y + 350;	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	247	21 ### Filled shapes		x	if (canvas_begin(ctx, &canvas, NK_WINDOW_BORDER|NK	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	285	21 ### Filled shapes		x	nk_fill_rect(canvas.painter, nk_rect(x + 15, y + 1	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	581	21 ### Filled shapes		ab		a:[18, 23, 29, 32, 33, 50, 68, 86]; b:[27, 28, 729, 898, 1290, 1562, 2462, 2467]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	719	21 ### Filled shapes		ab	/* nuklear - v1.00 - public domain */	a:[18, 23, 29, 32, 33, 50, 68, 86]; b:[27, 28, 590, 898, 1290, 1562, 2462, 2467]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3249	2959 ### Lines and outlines		x	nk_fill_rect(canvas.painter, nk_rect(x + 20, y + 2	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3381	2959 ### Lines and outlines		x	nk_stroke_line(canvas.painter, x + 15, y + 10, x +	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3416	2959 ### Lines and outlines		x	}	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3453	2959 ### Lines and outlines		x	nk_stroke_polyline(canvas.painter, points, 4, 2, n	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3493	2959 ### Lines and outlines		x	points[4]  = x + 325; points[5]  = y + 170;	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3531	2959 ### Lines and outlines		x	points[2]  = x + 250; points[3]  = y + 470;	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3569	2959 ### Lines and outlines		x	float points[8];	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3607	2959 ### Lines and outlines		x	points[6]  = x + 350; points[7]  = y + 200;	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.en.md	3645	2959 ### Lines and outlines		x		x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	169	21 ### Заполненные фигуры		x		x:[28, 30, 207, 208, 209, 210, 211, 217]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	207	21 ### Заполненные фигуры		x	points[2]  = x + 250; points[3]  = y + 350;	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	247	21 ### Заполненные фигуры		x	if (canvas_begin(ctx, &canvas, NK_WINDOW_BORDER|NK	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	285	21 ### Заполненные фигуры		x	nk_fill_rect(canvas.painter, nk_rect(x + 15, y + 1	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	581	21 ### Заполненные фигуры		ab		a:[18, 29, 50, 68, 86, 104, 122, 142]; b:[27, 28, 729, 898, 1287, 1559, 2459, 2464]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	719	21 ### Заполненные фигуры		ab	/* nuklear - v1.00 - public domain */	a:[18, 29, 50, 68, 86, 104, 122, 142]; b:[27, 28, 590, 898, 1287, 1559, 2459, 2464]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3246	2956 ### Линии и обводка		x	nk_fill_rect(canvas.painter, nk_rect(x + 20, y + 2	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3378	2956 ### Линии и обводка		x	nk_stroke_line(canvas.painter, x + 15, y + 10, x +	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3413	2956 ### Линии и обводка		x	}	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3450	2956 ### Линии и обводка		x	nk_stroke_polyline(canvas.painter, points, 4, 2, n	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3490	2956 ### Линии и обводка		x	points[4]  = x + 325; points[5]  = y + 170;	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3528	2956 ### Линии и обводка		x	points[2]  = x + 250; points[3]  = y + 470;	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3566	2956 ### Линии и обводка		x	float points[8];	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3604	2956 ### Линии и обводка		x	points[6]  = x + 350; points[7]  = y + 200;	x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--drawing.ru.md	3642	2956 ### Линии и обводка		x		x:[28, 30, 170, 171, 172, 173, 174, 175]	
+блок a/b/x/k	html/operators/ui--layout.en.md	354	21 ### Rows, columns and containers		a	static double *current = &a;	a:[18, 28, 29, 32, 33, 50, 68, 86]	
+блок a/b/x/k	html/operators/ui--layout.en.md	872	21 ### Rows, columns and containers		x	canvas = nk_window_get_canvas(ctx);	x:[930, 973, 1054, 1056, 1058, 1060, 1618]	
+блок a/b/x/k	html/operators/ui--layout.en.md	968	21 ### Rows, columns and containers		a	}	a:[18, 28, 29, 32, 33, 50, 68, 86]	
+блок a/b/x/k	html/operators/ui--layout.ru.md	354	21 ### Строки, столбцы и контейнеры		a	static double *current = &a;	a:[18, 50, 68, 86, 104, 122, 140, 158]	
+блок a/b/x/k	html/operators/ui--layout.ru.md	871	21 ### Строки, столбцы и контейнеры		x	canvas = nk_window_get_canvas(ctx);	x:[929, 972, 1053, 1055, 1057, 1059, 1616]	
+блок a/b/x/k	html/operators/ui--layout.ru.md	967	21 ### Строки, столбцы и контейнеры		a	}	a:[18, 50, 68, 86, 104, 122, 140, 158]	
+блок a/b/x/k	html/operators/ui--styles.en.md	713	21 ### Colors and conversions		x	static void	x:[1079, 1369, 1422]	
+блок a/b/x/k	html/operators/ui--styles.en.md	1071	21 ### Colors and conversions		x	canvas->window_background = ctx->style.window.fixe	x:[720, 722, 723, 724, 725, 1369, 1422]	
+блок a/b/x/k	html/operators/ui--styles.ru.md	713	21 ### Цвета и преобразования		x	static void	x:[1079, 1369, 1422]	
+блок a/b/x/k	html/operators/ui--styles.ru.md	1071	21 ### Цвета и преобразования		x	canvas->window_background = ctx->style.window.fixe	x:[720, 722, 723, 724, 725, 1369, 1422]	
+блок a/b/x/k	html/operators/ui--text.en.md	1199	1183 ### Buttons and toggles		ab		a:[11, 18, 29, 31, 35, 52, 70, 88]; b:[1266, 1267]	
+блок a/b/x/k	html/operators/ui--text.en.md	1255	1183 ### Buttons and toggles		b	*current = *current*10.0f; set = 0;	b:[1205]	
+блок a/b/x/k	html/operators/ui--text.ru.md	1199	1183 ### Кнопки и переключатели		ab		a:[18, 52, 70, 88, 106, 124, 162, 200]; b:[1266, 1267]	
+блок a/b/x/k	html/operators/ui--text.ru.md	1255	1183 ### Кнопки и переключатели		b	*current = *current*10.0f; set = 0;	b:[1205]	
+блок a/b/x/k	html/operators/ui--widgets.en.md	498	311 ### Buttons and toggles		x	void nk_input_button(struct nk_context *ctx, enum 	x:[320, 914]	
+блок a/b/x/k	html/operators/ui--widgets.ru.md	498	311 ### Кнопки и переключатели		x	void nk_input_button(struct nk_context *ctx, enum 	x:[320, 902]	
+блок a/b/x/k	html/operators/ui-terminal.en.md	954	895 ### State and parameter queries		ab	int: matches := 0, flag := ui.terminal\libvterm\vt	a:[11, 15, 28, 40, 42, 47, 51, 73]; b:[901, 2271]	
+блок a/b/x/k	html/operators/ui-terminal.ru.md	956	897 ### Чтение состояния и параметров		ab	int: matches := 0, flag := ui.terminal\libvterm\vt	a:[28, 73, 101, 129, 160, 191, 222, 247]; b:[903, 2273]	
+блок a/b/x/k	html/operators/ui.en.md	809	290 ### Operations on working state		x	canvas->panel_padding = ctx->style.window.padding;	x:[308, 1752, 1833, 2883, 2938, 3142, 3332, 3421]	
+блок a/b/x/k	html/operators/ui.en.md	1616	1406 ### Operations on working state		ab	/* nuklear - v1.00 - public domain */	a:[44, 73, 86, 96, 99, 115, 121, 123]; b:[302, 904, 1339, 1703, 1704, 1823]	
+блок a/b/x/k	html/operators/ui.en.md	1702	1406 ### Operations on working state		ab	current = &a;	a:[44, 73, 86, 96, 99, 115, 121, 123]; b:[302, 904, 1339, 1626, 1823]	
+блок a/b/x/k	html/operators/ui.en.md	3142	2930 ### Operations on working state		x	void nk_input_motion(struct nk_context *ctx, int x	x:[308, 819, 1752, 1833, 2883, 2938, 3332, 3421]	
+блок a/b/x/k	html/operators/ui.ru.md	773	273 ### Операции над рабочим состоянием		x	canvas->panel_padding = ctx->style.window.padding;	x:[291, 1704, 1785, 2827, 2882, 3085, 3275, 3364]	
+блок a/b/x/k	html/operators/ui.ru.md	1569	1360 ### Операции над рабочим состоянием		ab	/* nuklear - v1.00 - public domain */	a:[44, 73, 109, 157, 192, 233, 251, 269]; b:[285, 868, 1293, 1655, 1656, 1775]	
+блок a/b/x/k	html/operators/ui.ru.md	1654	1360 ### Операции над рабочим состоянием		ab	current = &a;	a:[44, 73, 109, 157, 192, 233, 251, 269]; b:[285, 868, 1293, 1579, 1775]	
+блок a/b/x/k	html/operators/ui.ru.md	3085	2874 ### Операции над рабочим состоянием		x	void nk_input_motion(struct nk_context *ctx, int x	x:[291, 783, 1704, 1785, 2827, 2882, 3275, 3364]	

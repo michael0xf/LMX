@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER, for 229: a step by name through a pointer of no known model goes into a group headed by a TYPE word, `d\int\b` for `int: a := 5, b := 7`. The compiled program stopped,
+# apply.py KERNELFOLDER, for 229, over ../graph-field: a step by name through a pointer of no known model goes into a group headed by a TYPE word, `d\int\b` for `int: a := 5, b := 7`. The compiled program stopped,
 # «has no field of this name: b»; the interpreter finds it. `d\b` without the word stops by the words that name the right path
 import sys
 def ed(f,*prs):
@@ -32,15 +32,33 @@ ed('names.lm2',('''                if: structure = 0 || kept_in@ != (cast: (@) s
                 kept_of@ := Names\\structure_slot_number_to_ref\\record(structure slot kept_at@)
                 return: slot
 '''),('''                slot := Names\\arena_structure_bytes_count\\held(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) structure bytes count)
-                kept_in@ := (cast: (@) structure)
-                kept_at@ := (cast: (size_t) (slot - (cast: (@@) structure\\storage)))
-                kept_of@ := slot@
-                return: slot
+                number :size_t (cast: (size_t) (slot - (cast: (@@) structure\\storage)))
+                # what a field that is a pointer gives is the cell of the pointer and no slot of this Structure: it is found anew each time
+                if: number < length(structure)
+                    kept_in@ := (cast: (@) structure)
+                    kept_at@ := number
+                    kept_of@ := slot@
 ''','''                slot := Names\\arena_structure_bytes_count\\held(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) structure bytes count)
-                kept_in@ := (cast: (@) structure)
-                kept_at@ := Names\\structure_slot_to_size_t\\number(structure slot)
-                kept_of@ := Names\\structure_slot_number_to_ref\\record(structure slot kept_at@)
-                return: slot
+                number :size_t Names\\structure_slot_to_size_t\\number(structure slot)
+                # what a field that is a pointer gives is the cell of the pointer and no slot of this Structure: it is found anew each time
+                if: number != (cast: (size_t) -1) - length(structure)
+                    kept_in@ := (cast: (@) structure)
+                    kept_at@ := number
+                    kept_of@ := Names\\structure_slot_number_to_ref\\record(structure slot number)
+'''),('''                slot := Names\\arena_structure_bytes_count\\aimed(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) structure bytes count)
+                number :size_t (cast: (size_t) (slot - (cast: (@@) structure\\storage)))
+                # what a field that is a pointer gives is the cell of the pointer and no slot of this Structure: it is found anew each time
+                if: number < length(structure)
+                    kept_in@ := (cast: (@) structure)
+                    kept_at@ := number
+                    kept_of@ := slot@
+''','''                slot := Names\\arena_structure_bytes_count\\aimed(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) structure bytes count)
+                number :size_t Names\\structure_slot_to_size_t\\number(structure slot)
+                # what a field that is a pointer gives is the cell of the pointer and no slot of this Structure: it is found anew each time
+                if: number != (cast: (size_t) -1) - length(structure)
+                    kept_in@ := (cast: (@) structure)
+                    kept_at@ := number
+                    kept_of@ := Names\\structure_slot_number_to_ref\\record(structure slot number)
 '''),('''        arena_structure_bytes_count:
             arena :@KernelArena
             structure :@KernelLmx
@@ -55,9 +73,10 @@ ed('names.lm2',('''                if: structure = 0 || kept_in@ != (cast: (@) s
             number:
                 cells :@@ (cast: (@@) structure\\storage)
                 if: (cast: (uintptr_t) slot) < (cast: (uintptr_t) cells) || (cast: (uintptr_t) slot) >= (cast: (uintptr_t) (cells + length(structure)))
+                    of_group :@KernelLmx Types\\arena_to_ref_lmx\\structure(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()))
                     at :size_t 0U
                     while: at < length(structure)
-                        if: cells[at] != 0 && (cast: (@) slot) = (cast: (@) ((cast: (@@) (cast: (@KernelLmx) cells[at])\\storage) + 1U))
+                        if: cells[at] != 0 && Records\\value\\type_of((cast: (@byte) cells[at])) = of_group && (cast: (@) slot) = (cast: (@) ((cast: (@@) (cast: (@KernelLmx) cells[at])\\storage) + 1U))
                             return: (cast: (size_t) -1) - at
                         at := at + 1U
                     return: (cast: (size_t) -1) - length(structure)

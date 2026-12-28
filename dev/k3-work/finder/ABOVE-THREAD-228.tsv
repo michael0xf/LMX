@@ -1,0 +1,112 @@
+file	making_line	making_text	G (the Structure made from)	name declared outside G	kind	read or written (in G)	acceptance expectation (test file)
+html/textbook/Kukushka_Martyshka.lmx	439	screen :@ life\startChild(@Screen, lane := ui)	Screen	LibraryFailures	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	439	screen :@ life\startChild(@Screen, lane := ui)	Screen	NewPen	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	439	screen :@ life\startChild(@Screen, lane := ui)	Screen	Pen	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	439	screen :@ life\startChild(@Screen, lane := ui)	Screen	Segment	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	439	screen :@ life\startChild(@Screen, lane := ui)	Screen	StepInput	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	439	screen :@ life\startChild(@Screen, lane := ui)	Screen	Track	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	439	screen :@ life\startChild(@Screen, lane := ui)	Screen	TrackLookup	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	440	keyboard :@ life\startChild(@Keyboard, lane := ui)	Keyboard	KeyInput	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	440	keyboard :@ life\startChild(@Keyboard, lane := ui)	Keyboard	LibraryFailures	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	441	blue :@ life\startChild(@Painter, lane := worker)	Painter	EscapeRule	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	441	blue :@ life\startChild(@Painter, lane := worker)	Painter	KeyInput	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	441	blue :@ life\startChild(@Painter, lane := worker)	Painter	LibraryFailures	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	441	blue :@ life\startChild(@Painter, lane := worker)	Painter	Route	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	441	blue :@ life\startChild(@Painter, lane := worker)	Painter	StepInput	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	442	orange :@ life\startChild(@Painter, lane := worker)	Painter	EscapeRule	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	442	orange :@ life\startChild(@Painter, lane := worker)	Painter	KeyInput	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	442	orange :@ life\startChild(@Painter, lane := worker)	Painter	LibraryFailures	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	442	orange :@ life\startChild(@Painter, lane := worker)	Painter	Route	Structure	read	-
+html/textbook/Kukushka_Martyshka.lmx	442	orange :@ life\startChild(@Painter, lane := worker)	Painter	StepInput	Structure	read	-
+lmx-dev/kernel-3/tests/copy_path_outside.lm2	2	# place written as a path, and its target `Outside` is NOT in the part the made Thread cop	Shared	Outside	Structure	read	2
+lmx-dev/kernel-3/tests/copy_path_outside.lm2	29	PostCopyOutside\worker := sys.thread(@Shared)	Shared	Outside	Structure	read	2
+lmx-dev/kernel-3/tests/post_interpreted.lm2	111	worker :@KernelLmx sys.thread(@AskerWorker)	AskerWorker	AskedMaker	Structure	read	0
+lmx-dev/kernel-3/tests/post_made_inside.lm2	54	worker :@KernelLmx sys.thread(@MadeWorker)	MadeWorker	MadeSeen	Structure	read	0
+lmx-dev/kernel-3/tests/post_native_made.lm2	48	PostNativeMade\worker := sys.thread(@NativeMade)	NativeMade	Heard	Structure	read	0
+lmx-dev/kernel-3/tests/post_several.lm2	83	first :@KernelLmx sys.thread(@SeveralWorker)	SeveralWorker	SeveralMaker	Structure	read	0
+lmx-dev/kernel-3/tests/post_several.lm2	84	second :@KernelLmx sys.thread(@SeveralWorker)	SeveralWorker	SeveralMaker	Structure	read	0
+docs/com.mtk.map/http/app/README.md	34	left :@ sys.thread(@Station)	Station	none found by the scan	-	-	-
+docs/com.mtk.map/http/app/README.md	35	right :@ sys.thread(@Station)	Station	none found by the scan	-	-	-
+docs/com.mtk.map/http/app/check/actors.lm2	54	left :@ sys.thread(@Station)	Station	none found by the scan	-	-	-
+docs/com.mtk.map/http/app/check/actors.lm2	55	right :@ sys.thread(@Station)	Station	none found by the scan	-	-	-
+docs/spec/LMX_semantics.en.md	3401	A new actor inherits its parent's primitive compatibility and conversion table. This rule 	?	none found by the scan	-	-	-
+docs/spec/LMX_semantics.ru.md	3364	Новый actor наследует таблицу совместимости и конвертации primitives своего родителя. Это 	?	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.en.md	26	\child := lifecycle\startChild(template)	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.en.md	31	lifecycle.startChild(template):MessageAddress explicitly creates a new direct child with a	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.en.md	50	Go excerpt; imports are listed where needed; the package/harness is omitted. lifecycle.sta	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.en.md	65	Erlang functions for a single module; -module/-export and the launching test are omitted. 	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.md	26	\child := lifecycle\startChild(template)	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.md	31	lifecycle.startChild(template):MessageAddress явно создаёт нового прямого ребёнка с копией	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/examples/lmx/089_supervision_tree.lm3	11	\child := lifecycle\startChild(template)	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	657	"""lmx_notes_ru"": ""LMX использует отдельные исполняемые Message с собственной ареной и после"	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	658	"""lmx_notes_en"": ""LMX uses separate executable Messages with their own arenas and serial tu"	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	667	"""code"": ""SupervisorMessage:\n    failed :int, restarts :int 0\n    template :@, lifecycle "	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	668	"""notes_ru"": ""LMX использует отдельные исполняемые Message с собственной ареной и последова"	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	669	"""notes_en"": ""LMX uses separate executable Messages with their own arenas and serial turns."	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	680	"""notes_ru"": ""Фрагмент Go; import перечислен там, где нужен; package/harness вынесен. lifec"	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	681	"""notes_en"": ""Go fragment; imports are included where needed; package/harness is separate. "	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	692	"""notes_ru"": ""Функции Erlang для одного модуля; -module/-export и запускающий тест вынесены"	template	none found by the scan	-	-	-
+docs/spec/patterns/06_async_and_messages/patterns.json	693	"""notes_en"": ""Erlang functions for one module; -module/-export and the test harness are sep"	template	none found by the scan	-	-	-
+html/LMX_semantics.en.md	3061	A child actor inherits its parent's conversion table. Other data and references—parent sta	?	none found by the scan	-	-	-
+html/LMX_semantics.ru.md	3062	Дочерний actor наследует conversion table родителя. Остальные данные и ссылки — состояние 	?	none found by the scan	-	-	-
+html/textbook/Kukushka_Martyshka.lmx	438	journal :@ life\startChild(@Journal, lane := worker)	Journal	none found by the scan	-	-	-
+html/textbook/Kukushka_Martyshka.md	938	| `lifecycle\startChild(template, lane)` | Создаёт ребёнка L3 Thread со своей ареной, штат	template	none found by the scan	-	-	-
+html/textbook/textbook.ru.md	1946	journal :@ life\startChild(@Journal, lane := worker)	Journal	none found by the scan	-	-	-
+html/textbook/textbook.ru.md	1947	screen :@ life\startChild(@Screen, lane := ui)	Screen	none found by the scan	-	-	-
+html/textbook/textbook.ru.md	1948	keyboard :@ life\startChild(@Keyboard, lane := ui)	Keyboard	none found by the scan	-	-	-
+html/textbook/textbook.ru.md	1949	blue :@ life\startChild(@Painter, lane := worker)	Painter	none found by the scan	-	-	-
+html/textbook/textbook.ru.md	1950	orange :@ life\startChild(@Painter, lane := worker)	Painter	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/interpreter_bigint.lm2	58	Counted\worker := sys.thread(@Square)	Square	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/interpreter_decimal.lm2	52	Counted\worker := sys.thread(@Quarter)	Quarter	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/root_worker_array.lm2	24	worker :@ sys.thread(@Taker)	Taker	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/root_worker_independent.lm2	26	worker :@ sys.thread(@Taker)	Taker	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/root_worker_read.lm2	23	worker :@ sys.thread(@Taker)	Taker	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/root_worker_write.lm2	34	worker :@ sys.thread(@Taker)	Taker	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/sqlite_two_threads.lm2	55	asked :@ sys.thread(@Clerk)	Clerk	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/thread_bare.lm2	8	worker :@Thread sys.thread(@Counter)	Counter	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/thread_bare.lm2	12	later := sys.thread(@Counter)	Counter	none found by the scan	-	-	-
+lmx-dev/kernel-3/programs/thread_names.lm2	32	one :@Thread sys.thread(@Counter)	Counter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/copy_path_block.lm2	33	PostCopyBlock\worker := sys.thread(@Shared)	Shared	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/copy_path_inside.lm2	2	# `p :@int @(Shared\cell)` is a pointer place written as a path, and its target `cell` is 	Shared	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/copy_path_inside.lm2	28	PostCopyInside\worker := sys.thread(@Shared)	Shared	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/copy_path_stored.lm2	32	PostCopyStored\worker := sys.thread(@Shared)	Shared	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/l1_receivers.lm2	85	"tls_unit :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena ""tls:\n "	arena	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/l1_receivers.lm2	89	"if: tls_text = 0 || c.strstr(tls_text ""typedef struct LmThreadState {\n    void * lmx_thre"	tls_text	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/made_reach.lm2	14	worker :@KernelLmx sys.thread(@MadeCounter)	MadeCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/model_input.lm2	38	worker :@KernelLmx sys.thread(@ModelTaker)	ModelTaker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_actual_fails.lm2	37	worker :@KernelLmx sys.thread(@FailMaker)	FailMaker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_address_refused.lm2	41	worker :@KernelLmx sys.thread(@AddressTaker)	AddressTaker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_catch.lm2	60	worker :@KernelLmx sys.thread(@CatchWorker)	CatchWorker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_catch.lm2	61	other :@KernelLmx sys.thread(@CatchWorker)	CatchWorker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_catch_values.lm2	37	worker :@KernelLmx sys.thread(@ThrowWorker)	ThrowWorker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_ends_native.lm2	32	PostEndsNative\worker := sys.thread(@EndsMade)	EndsMade	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_ends_turn.lm2	32	PostEndsTurn\worker := sys.thread(@EndsMade)	EndsMade	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_graphs.lm2	37	worker :@KernelLmx sys.thread(@GraphicTaker)	GraphicTaker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_made_inside.lm2	1	# A THREAD MADE BY A THREAD THAT WAS MADE: `sys.thread(@S)` in a method that a letter call	S	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_made_inside.lm2	19	one :@ sys.thread(@Inner)	Inner	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_made_inside.lm2	20	two :@ sys.thread(@Inner)	Inner	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_main.lm2	42	PostMain\worker := sys.thread(@MainCounter)	MainCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_main_fails.lm2	48	PostMainFails\worker := sys.thread(@MainCounter)	MainCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_named.lm2	32	worker :@KernelLmx sys.thread(@NamedCounter)	NamedCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_nine.lm2	47	camera :@KernelLmx sys.thread(@NineCamera)	NineCamera	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_open_wait.lm2	26	worker :@KernelLmx sys.thread(@OpenWorker)	OpenWorker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_refused.lm2	18	worker :@KernelLmx sys.thread(@RefusedCounter)	RefusedCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_result.lm2	36	worker :@KernelLmx sys.thread(@ResultMaker)	ResultMaker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_timeout.lm2	67	first :@KernelLmx sys.thread(@TimeWorker)	TimeWorker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_timeout.lm2	68	second :@KernelLmx sys.thread(@TimeWorker)	TimeWorker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_timeout.lm2	69	third :@KernelLmx sys.thread(@TimeWorker)	TimeWorker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_undelivered.lm2	45	worker :@KernelLmx sys.thread(@LostCounter)	LostCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/post_values.lm2	41	worker :@KernelLmx sys.thread(@ValueTaker)	ValueTaker	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/sljit_call_index.lm2	75	"source :@char ""include: \""<stddef.h>\""\ninclude: \""<stdlib.h>\""\ninclude: \""<stdint.h>\""\n"	arena	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/sys_thread.lm2	1	# `sys.thread(@S)` for a Structure without CODE: a Thread is made with a copy of S as its 	S	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/sys_thread.lm2	8	worker :@KernelLmx sys.thread(@SysThreadCounter)	SysThreadCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/sys_thread_two.lm2	8	first :@KernelLmx sys.thread(@SysThreadTwoCounter)	SysThreadTwoCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/sys_thread_two.lm2	9	second :@KernelLmx sys.thread(@SysThreadTwoCounter)	SysThreadTwoCounter	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/thread_of_read_graph.lm2	26	ReadThread\worker := sys.thread(branch)	branch	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/translate_answer.lm2	14	"source :@char ""Heard:\n    a:\n        seen :int 0\n        note:\n            Heard\\a\\s"	Heard	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/two_threads.lm2	1	# A PROGRAM WITH A SECOND THREAD OF ITS OWN, by the language alone (html/LMX_semantics 15.	html	none found by the scan	-	-	-
+lmx-dev/kernel-3/tests/two_threads.lm2	30	worker :@KernelLmx sys.thread(@TwoCounter)	TwoCounter	none found by the scan	-	-	-
+lmx-dev/libraries/api/actions.lm2	46	if: sys.thread(@EmbeddedCounter) = 0	EmbeddedCounter	none found by the scan	-	-	-
+lmx-dev/libraries/api/actions.lm2	66	if: sys.thread(@EmbeddedCounter) = 0	EmbeddedCounter	none found by the scan	-	-	-
+lmx-dev/libraries/api/tests/nested.lm2	18	worker :@KernelLmx sys.thread(@MadeWorker)	MadeWorker	none found by the scan	-	-	-
+lmx-dev/libraries/mcp/agent/owner.lm2	200	AgentOwner\other := sys.thread(@AgentPeer)	AgentPeer	none found by the scan	-	-	-

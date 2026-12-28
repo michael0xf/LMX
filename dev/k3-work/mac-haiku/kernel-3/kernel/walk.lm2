@@ -11320,9 +11320,9 @@ immutable:
                 # a comment and a blank are no statement: the old Lowerer builds its text from the nodes of the code, and they are none (a Structure that is a comment, formatting never kept)
                 if: field = Printer\field\comment || field = Printer\field\skip
                     return: 0
-                # a literal is no statement either (opus, 27 December): it has no effect, so nothing is written for it. The last literal of the root is its value
-                # (9940, 11128). A literal in a block of the root is refused still: the answer of a block is not written yet (LMX_semantics 3643)
-                if: field = Printer\field\literal && (state\method != state\code_root || state\list = state\method)
+                # a literal is no statement either (opus, 27 December): it has no effect, so nothing is written for it; only a literal of the code of a method or of the root
+                # is written so (the top of a method or of the root: state list = method); a literal that is the value of a named frame is data (opus, 28 December): refused as before, not skipped
+                if: field = Printer\field\literal && state\list = state\method
                     return: 0
                 # a Mix mark is an ordinary node with the sign of Mix, and base code passes it over like a comment (the author; grammar 2.8.1 keeps the marks among the fields)
                 if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark

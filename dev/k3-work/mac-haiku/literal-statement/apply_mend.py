@@ -16,25 +16,10 @@ EDITS = {
             '                # a comment and a blank are no statement: the old Lowerer builds its text from the nodes of the code, and they are none (a Structure that is a comment, formatting never kept)\n'
             '                if: field = Printer\\field\\comment || field = Printer\\field\\skip\n'
             '                    return: 0\n'
-            '                # a literal is no statement either (opus, 27 December): it has no effect, so nothing is written for it. The last literal of the root is its value\n'
-            '                # (9940, 11128). A literal in a block of the root is refused still: the answer of a block is not written yet (LMX_semantics 3643)\n'
-            '                if: field = Printer\\field\\literal && (state\\method != state\\code_root || state\\list = state\\method)\n'
+            '                # a literal is no statement either (opus, 27 December): it has no effect, so nothing is written for it; only a literal of the code of a method or of the root\n'
+            '                # is written so (the top of a method or of the root: state list = method); a literal that is the value of a named frame is data (opus, 28 December): refused as before, not skipped\n'
+            '                if: field = Printer\\field\\literal && state\\list = state\\method\n'
             '                    return: 0\n',
-        ),
-    ],
-    'l1_emit_fn.lm2': [
-        # T2: a literal cell of the unit body is no group: passed over as a comment is, before the group test of the unit (rule unit_group)
-        (
-            '                @KernelLmx: top_value := top_cell@, top_name := L1Graph\\cell_name\\lookup(arena top_cell)\n'
-            '                if: top_name = 0 || top_value = 0 || Records\\value\\type_of((cast: (@byte) top_value)) != Types\\arena_to_ref_lmx\\structure(arena)\n',
-            '                @KernelLmx: top_value := top_cell@, top_name := L1Graph\\cell_name\\lookup(arena top_cell)\n'
-            '                # a literal cell of the root is no group: a statement with no effect (opus, 27 December), passed over as a comment is\n'
-            '                if: Printer\\arena_place\\field(arena top_cell) = Printer\\field\\literal\n'
-            '                    continue\n'
-            '                # a text of the root is held as an Array of characters: a statement with no effect, which the walk passes over (walk.lm2 11175); no group\n'
-            '                if: top_name = 0 && WalkText\\arena_slot_array_to_int\\array(arena top_cell) != 0\n'
-            '                    continue\n'
-            '                if: top_name = 0 || top_value = 0 || Records\\value\\type_of((cast: (@byte) top_value)) != Types\\arena_to_ref_lmx\\structure(arena)\n',
         ),
     ],
     'interpreter.lm2': [

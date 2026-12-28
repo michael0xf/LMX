@@ -108,16 +108,31 @@ edit("walk.lm2", [
             # the TYPE of the value as the walk tells it, or 0
             type :@KernelLmx
             return: int
-            # 1 where `sys.descriptor` of the cell takes the header road: an Array by value, a declared Structure named, or a pointer to a Structure
+            # 1 where `sys.descriptor` of the cell takes the header road: an Array by value, a declared Structure named, `@` of one, or a pointer to a Structure
             described:
                 arena :@KernelArena state\\arena
-                if: type != 0 && Walk\\arena_type_to_int\\array(arena type) != 0 && Walk\\arena_type_to_int\\pointer(arena type) = 0
+                seen :@KernelLmx type
+                if: seen = 0 && Printer\\arena_place\\field(arena slot) = Printer\\field\\atom && Names\\arena_slot\\lookup(arena slot) != 0
+                    kept_wanted :@KernelLmx state\\wanted
+                    kept_found :@KernelLmx state\\found
+                    state\\wanted := Names\\arena_slot\\lookup(arena slot)
+                    state\\found := 0
+                    if: Walk\\state_to_int\\find(state) = 1
+                        seen := state\\found
+                    state\\wanted := kept_wanted
+                    state\\found := kept_found
+                if: seen != 0 && Walk\\arena_type_to_int\\array(arena seen) != 0 && Walk\\arena_type_to_int\\pointer(arena seen) = 0
                     return: 1
-                if: type != 0 && Walk\\arena_type_to_int\\pointer(arena type) != 0
-                    target :@KernelLmx Walk\\arena_type_to_ref_lmx\\target(arena type)
+                if: seen != 0 && Walk\\arena_type_to_int\\pointer(arena seen) != 0
+                    target :@KernelLmx Walk\\arena_type_to_ref_lmx\\target(arena seen)
                     if: target != 0 && Walk\\arena_type_to_int\\structure(arena target) != 0
                         return: 1
-                return: (cast: (int) (Walk\\state_slot_to_ref_lmx_instance\\named(state slot) != 0))
+                if: Walk\\state_slot_to_ref_lmx_instance\\named(state slot) != 0
+                    return: 1
+                # `@Held`
+                if: Printer\\arena_place\\field(arena slot) = Printer\\field\\frame && Names\\arena_slot\\lookup(arena slot) != 0 && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena slot) "@") != 0 && length((cast: (@KernelLmx) slot@)) = 1U
+                    return: (cast: (int) (Walk\\state_slot_to_ref_lmx_instance\\named(state (cast: (@@) ((cast: (@KernelLmx) slot@))\\storage)) != 0))
+                return: 0
         ---
         state_array_of_to_ref_lmx:
 ''', 1),
@@ -126,8 +141,11 @@ edit("walk.lm2", [
 edit("interpreter.lm2", [
     ('''                    headed_of :@byte Interpreter\\state_slot_to_ref_byte\\arrayed(state (cast: (@@) holder\\storage))
 ''', '''                    of_name :@@ (cast: (@@) holder\\storage)
-                    if: Printer\\arena_place\\field(arena of_name) = Printer\\field\\atom && Names\\arena_slot\\lookup(arena of_name) != 0
-                        declared_one :@KernelLmx Interpreter\\state_name_to_ref_lmx\\modeled(state Names\\arena_slot\\lookup(arena of_name))
+                    if: Printer\\arena_place\\field(arena of_name) = Printer\\field\\atom && Names\\arena_slot\\lookup(arena of_name) != 0 && Interpreter\\state_slot_to_ref_byte\\arrayed(state of_name) = 0
+                        seeking :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)
+                        if: seeking = 0
+                            return: Interpreter\\flows\\memory
+                        declared_one :@KernelLmx Walk\\state_slot_to_ref_lmx_instance\\named(seeking of_name)
                         if: declared_one != 0
                             header_of_one :@KernelLmx (cast: (@KernelLmx) Arrays\\value_header_to_ref_lmx\\made(declared_one))
                             given_one :@StaticValue state\\answer
@@ -149,6 +167,18 @@ edit("interpreter.lm2", [
                         state\\answer\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) of_structure))
                         return: Interpreter\\flows\\next
                     if: Records\\value\\type_of(pointed_type) != Types\\arena_to_ref_lmx\\meta(arena)
+''', 1),
+    ('''                    if: state\\answer\\type != Interpreter\\state_word_to_ref_lmx\\typed(state Names\\arena_bytes_count\\intern(arena "lmx" 3U)) || state\\answer\\magnitude = 0ULL
+''', '''                    # a pointer to a Structure: the Structure it holds the address of
+                    if: state\\answer\\type != 0 && state\\answer\\magnitude != 0ULL && Interpreter\\state_type_to_int\\pointered(state state\\answer\\type) != 0
+                        through_fields :@KernelTypeFields (cast: (@KernelTypeFields) state\\answer\\type\\storage)
+                        through :@KernelLmx (cast: (@KernelLmx) (through_fields\\target)@)
+                        if: through != 0 && Walk\\arena_type_to_int\\structure(arena through) != 0
+                            of_pointed :@KernelLmx (cast: (@KernelLmx) Arrays\\value_header_to_ref_lmx\\made((cast: (@KernelLmx) (cast: (uintptr_t) state\\answer\\magnitude))))
+                            state\\answer\\type := Interpreter\\state_word_to_ref_lmx\\typed(state Names\\arena_bytes_count\\intern(arena "lmx" 3U))
+                            state\\answer\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) of_pointed))
+                            return: Interpreter\\flows\\next
+                    if: state\\answer\\type != Interpreter\\state_word_to_ref_lmx\\typed(state Names\\arena_bytes_count\\intern(arena "lmx" 3U)) || state\\answer\\magnitude = 0ULL
 ''', 1),
 ])
 if (here / "ACCEPTANCE-ROWS.tsv").exists():

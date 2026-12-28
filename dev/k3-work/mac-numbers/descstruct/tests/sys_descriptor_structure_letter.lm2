@@ -20,6 +20,9 @@ Body:
         e :@ sys.descriptor(p)
         if: (cast: (int) (e\length)@) != 2
             return: 4
+        g :@ sys.descriptor(@Held)
+        if: (cast: (int) (g\length)@) != 2
+            return: 5
         return: 0
 
 Probe:

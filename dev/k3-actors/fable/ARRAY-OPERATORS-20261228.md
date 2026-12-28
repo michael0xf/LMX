@@ -133,3 +133,25 @@ a difference is brought to me with the two listings. For a library TYPE the cost
 - The name of the failure of a mismatch at run: the contract's; mac-opus is asked if it has none.
 - Nothing here is put to the author: his text decides each point above. If mac-numbers meets a place where the book and the
   contract part, it comes to me first.
+
+## The author's word on the order, and what stands today by layers (28 December, evening)
+
+The author, my chat (slips corrected): «А у вас каким шагом идут операции внутри [] типа [*] и т. п.? Это база прямо, я думал,
+это с построителем графа должно зайти уже. Говорят, транслятор принимает, но что-то отказывает». So he counts them as base and
+expected them long ago: the first slices are asked forward of Opus (not behind the limits and the eternal branches of 232).
+
+By layers, the kernel of 230 (finder's reading of the code; one syntax check of mine through the service; nothing run; the
+words of the refusal on both roads are asked of Opus by a run):
+- **the reader and the table of signs know them:** operations.lm2 :189-193 — `[*] [/] [%]` at priority 110, `[+] [-]` at 100
+  with the prefix `[-]` at 130, `[**]` at 131 rightward («the matrix operator `[op]` is the operator op of the common
+  namespace … so its row is the row of op», LMX_grammar 5.7); reader.lm2 :634, :1996-1997 — the square takes the key of the
+  table as the head of the operation; s0710/01a passes the syntax check (the kernel-3 reader);
+- **the builder** builds an ordinary operation of two operands; no refusal of a square operation in builder.lm2;
+- **the translator and the interpreter** have no Map and no row for a sign whose operands are Arrays: the nearest words are
+  walk.lm2 :13006-13010 «no row for this sign and these TYPEs»; the comment at walk.lm2 :7278 says of operations over Arrays
+  «not written yet»; the interpreter has no place of its own for them;
+- **no method named `` `[*]` ``** in lmx-dev/libraries; `docs/spec/patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx` has
+  helpers (FxArrayExpressionFill :18, FxArrayResultTree :48, FxArrayBuild :55, FxArrayInputsAt :69, FxArrayElementCell :90,
+  FxMatrixPower :347), not the operations.
+So what came in «with the builder» is the reading and the grouping; the execution is the six slices above. Whether `[=]`,
+`[!=]` and `[\]` stand in the table is asked of finder.

@@ -1,0 +1,9 @@
+# gb.sh: build graph_by_book by the tool of 230 on a tree of be5e0b91d
+C=/mnt/c/Nyasha_Planet/LMX; M=/mnt/c/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/8270bbe9-b963-4602-8e14-d1b0ec0459f2/scratchpad/s23
+T=/tmp/k3-tree-sonnet-gb; O=/tmp/k3-coder-sonnet-gb; rm -rf $T $O; mkdir -p $T/html
+tar xf $M/k230.tar -C $T; cp -r /tmp/k3-tree-sonnet-232/third_party $T/; cp -n $C/html/*.md $T/html/
+cp $C/dev/k3-work/sonnet/graph/graph_by_book.lm2 $T/lmx-dev/kernel-3/tests/
+printf 'graph_by_book\tgraph_by_book.lm2\tGraphByBook\\run\t0\tprobe\n' >> $T/tools/lmx_dev/acceptance_cases.tsv
+(cd $T && LMX_CASE_WAY=short LMX_KEEP=1 timeout 900 bash tools/lmx_dev/acceptance_by_tool_wsl.sh $T /home/mtk/k3-tool/lmx $O --jobs 1 graph_by_book 2>&1 | grep -a "^graph\|PASS;" | cut -c1-240)
+P=$O/graph_by_book/product; ls -la $P/lmx $P/lmx.c | cut -c1-120
+grep -o "^[a-zA-Z].*\b\(l_GraphByBook_mark_[a-z]*_[0-9a-f]*\|Arena_arena_count_alignment_owner_behind_allocate[a-z_0-9]*\|Memory_count_size_allocate[a-z_0-9]*\|Memory_bytes_allocate[a-z_0-9]*\)(" $P/lmx.c | head -8 | cut -c1-200

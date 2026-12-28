@@ -1,0 +1,55 @@
+# probe_parent_names (mac-haiku, 28 December 2026): for each Structure that holds a literal child, two names of that Structure: the name of the cell that holds it
+# (Names\arena_slot\lookup) and the name of the Structure itself by its address (Names\arena_address\lookup); the lengths only. It tells a block of a frame (its
+# name is the word of the frame) from the value of a named group (the walk's state list in both cases). Read by the runner; it changes no kernel file.
+ProbeParentNames:
+    of:
+        path :@char
+        return: int
+        probe:
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(path @count)
+            if: text = 0
+                c.puts("cannot read the file")
+                return: 1
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text count @refused)
+            if: graph = 0
+                c.puts("the file does not build")
+                return: 1
+            cells :@@ (cast: (@@) graph\storage)
+            at :size_t 0U
+            while: at < length(graph)
+                kind :int Printer\arena_place\field(arena cells + at)
+                item :@KernelLmx (cast: (@KernelLmx) cells[at])
+                if: kind = Printer\field\frame || kind = Printer\field\group
+                    inner :@@ (cast: (@@) item\storage)
+                    slot :size_t 0U
+                    while: slot < length(item)
+                        child_kind :int Printer\arena_place\field(arena inner + slot)
+                        if: child_kind = Printer\field\frame || child_kind = Printer\field\group
+                            grand :@KernelLmx (cast: (@KernelLmx) inner[slot])
+                            grand_cells :@@ (cast: (@@) grand\storage)
+                            g :size_t 0U
+                            while: g < length(grand)
+                                g_kind :int Printer\arena_place\field(arena grand_cells + g)
+                                if: g_kind = Printer\field\literal
+                                    cell_len :int 0
+                                    cell_name :@KernelLmx Names\arena_slot\lookup(arena inner + slot)
+                                    if: cell_name != 0
+                                        cell_len := (cast: (int) length(cell_name))
+                                    addr_len :int 0
+                                    addr_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) grand))
+                                    if: addr_name != 0
+                                        addr_len := (cast: (int) length(addr_name))
+                                    c.printf("literal in a structure: its holding cell name length %d, the structure's own name length %d\n", cell_len, addr_len)
+                                g := g + 1U
+                        slot := slot + 1U
+                at := at + 1U
+            return: 0
+    run:
+        c.puts("== root_block_literal (a literal in the block of an if: at the root)")
+        r1 :int ProbeParentNames\of\probe("/Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/literal-statement/programs/root_block_literal.lm2")
+        c.puts("== names_space (a literal that is the value of a named group)")
+        r2 :int ProbeParentNames\of\probe("/Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/literal-statement/programs/names_space.lm2")
+        return: r1 + r2

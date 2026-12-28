@@ -1,0 +1,15 @@
+# immutable Holder refers to Target, which is already immutable: accepted, the read through the link gives 7
+Probe:
+    import: @layout
+    ---
+    immutable:
+        Target:
+            n :int 7
+    immutable:
+        Holder:
+            link :@ @Target
+    return: int
+    run:
+        l :@Target Holder\link
+        return: l\n
+end: Probe

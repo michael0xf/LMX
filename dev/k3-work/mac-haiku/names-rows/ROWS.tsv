@@ -1,0 +1,4 @@
+names_space	../programs/names_space.lm2	Probe\run	9	the field `x y` of Names read by its name with a space (opus, 28 December)
+book_g0164_01a	../programs/book_g0164_01a.lm2	-	9	the author book: the field `x y` read by its name with a space
+pair_xy_beside_x_y	../programs/pair_xy_beside_x_y.lm2	Probe\run	34	two fields `x y` and x_y in one Structure, read apart: 3 * 10 + 4 (opus, 28 December)
+do_it_method	../programs/do_it_method.lm2	Probe\run	5	a method named `do it` called by its name (opus, 28 December)

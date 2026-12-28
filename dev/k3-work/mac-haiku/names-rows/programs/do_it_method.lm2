@@ -1,0 +1,10 @@
+# do_it_method (mac-haiku, 28 December 2026; opus, the naming of a method with a space): a group named `do it` with a method run that returns 5; the root
+# calls it by the same name and returns the value: 5
+`do it`:
+    return: int
+    run:
+        return: 5
+Probe:
+    return: int
+    run:
+        return: `do it`\run()

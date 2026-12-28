@@ -1,0 +1,15 @@
+# immutable Branch refers to its own nested Inner: the target is inside the value, accepted, the read gives 3
+Probe:
+    import: @layout
+    ---
+    immutable:
+        Branch:
+            n :int 3
+            Inner:
+                k :int 8
+            link :@ @(Branch\Inner)
+    return: int
+    run:
+        b :@Branch @Branch
+        return: b\n
+end: Probe

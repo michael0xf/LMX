@@ -1,0 +1,9 @@
+# pair_xy_beside_x_y (mac-haiku, 28 December 2026; opus, the naming of a name with a space): in one Structure the field `x y` (9-free value 3) and the field x_y (4)
+# are two different names; the root returns the two read apart: 3 * 10 + 4 = 34
+Pair:
+    `x y`: 3
+    x_y: 4
+Probe:
+    return: int
+    run:
+        return: Pair\`x y` * 10 + Pair\x_y

@@ -1,0 +1,15 @@
+# two same-name declarations of one level: (1) selects the second, counted from zero
+Library:
+    const: k :int 4
+    return: int
+    read:
+        return: 2
+    const: k :int 9
+    read:
+        return: 0
+Root:
+    return: int
+    run:
+        import: @Library
+        return: (1)read() + (1)k
+end: Root

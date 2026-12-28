@@ -1,0 +1,7 @@
+# names_space: a group with one field whose name has a space, the value 9, and Names\`x y` is 9 (opus, 28 December): the field is data, not a method.
+Names:
+    `x y`: 9
+Probe:
+    return: int
+    run:
+        return: Names\`x y`

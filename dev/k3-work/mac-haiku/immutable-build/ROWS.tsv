@@ -1,0 +1,8 @@
+imm_plain_ref	programs/imm_plain_ref.lm2	Probe\run	REFUSED	запись не проверена (link :@ @Mutable); REFUSED должен идти от правила immutable, а не от ошибки разбора
+imm_path_ref	programs/imm_path_ref.lm2	Probe\run	REFUSED	запись не проверена (путь в ссылке @(Outer\Mutable)); отказ тот же, что в imm_plain_ref
+imm_nested_ref	programs/imm_nested_ref.lm2	Probe\run	REFUSED	запись не проверена; ссылка стоит во вложенной Структуре Nested ветви Branch, цель Mutable внешняя и изменяемая; если цель лежит внутри ветви, ответ будет не REFUSED
+imm_other_ref	programs/imm_other_ref.lm2	Probe\run	7	запись не проверена (link :@ @Target); Target объявлена раньше Holder и уже неизменяемая; 7 = n цели через Holder\link
+imm_inside_ref	programs/imm_inside_ref.lm2	Probe\run	3	путь @(Branch\Inner) в собственном объявлении ветви не проверен; цель внутри значения; 3 = n Branch
+imm_method_field	programs/imm_method_field.lm2	Probe\run	9	форма поля под immutable как в field_signed_fixed.lm2 (строки 18-19); вызов h\f(9) возвращает a = 9
+imm_oneline	programs/imm_oneline.lm2	Probe\run	REFUSED	однострочная форма immutable: Holder: ... не проверена; REFUSED может прийти из разбора, проверить текст отказа
+imm_const_ref	programs/imm_const_ref.lm2	Probe\run	5	запись не проверена (link :@ @Mutable под const); const не запрещает ссылку на изменяемое; 5 = n Mutable через Holder\link

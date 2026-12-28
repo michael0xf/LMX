@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        x :int 7
+        `++var`(x)
+        return: x

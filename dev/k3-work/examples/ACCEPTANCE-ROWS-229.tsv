@@ -24,6 +24,20 @@ canonical_update_index_once_letter	../programs/canonical_update_index_once_lette
 canonical_update_field	../programs/canonical_update_field.lm2	Probe\run	78	`` `var++` `` of a field
 canonical_update_field_letter	../programs/canonical_update_field_letter.lm2	-	78	`` `var++` `` of a field (the interpreter, by a letter)
 canonical_assign_element	../programs/canonical_assign_element.lm2	Probe\run	198	`` `:=` `` and `` `+=` `` of elements inside an expression
+canonical_statement_assign	../programs/canonical_statement_assign.lm2	Probe\run	9	`` `:=`(x, 9) `` as a statement
+canonical_statement_assign_letter	../programs/canonical_statement_assign_letter.lm2	-	9	`` `:=`(x, 9) `` as a statement (the interpreter, by a letter)
+canonical_statement_add	../programs/canonical_statement_add.lm2	Probe\run	9	`` `+=`(x, 2) `` as a statement
+canonical_statement_add_letter	../programs/canonical_statement_add_letter.lm2	-	9	`` `+=`(x, 2) `` as a statement (the interpreter, by a letter)
+canonical_statement_inc	../programs/canonical_statement_inc.lm2	Probe\run	8	`` `++var`(x) `` as a statement
+canonical_statement_inc_letter	../programs/canonical_statement_inc_letter.lm2	-	8	`` `++var`(x) `` as a statement (the interpreter, by a letter)
+canonical_statement_post	../programs/canonical_statement_post.lm2	Probe\run	8	`` `var++`(x) `` as a statement
+canonical_statement_post_letter	../programs/canonical_statement_post_letter.lm2	-	8	`` `var++`(x) `` as a statement (the interpreter, by a letter)
+canonical_statement_twice	../programs/canonical_statement_twice.lm2	Probe\run	13	two such statements in one body and one in a block
+canonical_statement_twice_letter	../programs/canonical_statement_twice_letter.lm2	-	13	two such statements in one body and one in a block (the interpreter, by a letter)
+canonical_statement_element	../programs/canonical_statement_element.lm2	Probe\run	63	statements that write elements
+canonical_statement_element_letter	../programs/canonical_statement_element_letter.lm2	-	63	statements that write elements (the interpreter, by a letter)
+canonical_statement_field	../programs/canonical_statement_field.lm2	Probe\run	9	a statement that writes a field
+canonical_statement_field_letter	../programs/canonical_statement_field_letter.lm2	-	9	a statement that writes a field (the interpreter, by a letter)
 # the public name of the library as the first name of a path (section 71)
 library_path_own	../programs/library_path_own.lm2	Probe\run	5	a program with its own `slice`: its own list is taken
 library_path_own_letter	../programs/library_path_own_letter.lm2	-	5	a program with its own `slice`: its own list is taken (the interpreter, by a letter)

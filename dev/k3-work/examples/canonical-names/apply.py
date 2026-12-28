@@ -59,18 +59,31 @@ lay("""        state_slot_to_ref_ref_depthed:
                 row :@ExpressionSign Operations\\list_name_to_ref_sign\\row(state\\ops inner)
                 if: row = 0 || row\\kind = 0
                     return: 0
-                # the program's own declaration of the exact name is the answer (OPERATION_FORMS 8.2)
-                if: Walk\\state_name_to_ref_lmx\\structure(state label) != 0
-                    return: 0
-                kept_wanted :@KernelLmx state\\wanted
-                kept_found :@KernelLmx state\\found
-                state\\wanted := label
-                state\\found := 0
-                declared :int Walk\\state_to_int\\find(state)
-                state\\wanted := kept_wanted
-                state\\found := kept_found
-                if: declared != 0
-                    return: 0
+                # the program's own declaration of the exact name is the answer (OPERATION_FORMS 8.2). The statements of a body are cells named by their heads too,
+                # so a cell of that name is a declaration only as a field, a record, or a block that declares or returns: a statement `` `+=`(x, 2) `` is none
+                holder :@KernelLmx state\\method
+                if: state\\origin != 0
+                    holder := state\\origin
+                returns :@KernelLmx Names\\arena_bytes_count\\intern(arena "return" 6U)
+                while: holder != 0
+                    held_of :@@ (cast: (@@) holder\\storage)
+                    each :size_t 0U
+                    while: each < length(holder)
+                        if: Names\\arena_slot\\lookup(arena held_of + each) = label
+                            kind_of :int Printer\\arena_place\\field(arena held_of + each)
+                            if: kind_of = Printer\\field\\declaration || kind_of = Printer\\field\\record
+                                return: 0
+                            under :@KernelLmx (cast: (@KernelLmx) held_of[each])
+                            if: under != 0 && Records\\value\\type_of((cast: (@byte) under)) = Types\\arena_to_ref_lmx\\structure(arena)
+                                under_cells :@@ (cast: (@@) under\\storage)
+                                below :size_t 0U
+                                while: below < length(under)
+                                    under_kind :int Printer\\arena_place\\field(arena under_cells + below)
+                                    if: under_kind = Printer\\field\\declaration || under_kind = Printer\\field\\record || Names\\arena_slot\\lookup(arena under_cells + below) = returns
+                                        return: 0
+                                    below := below + 1U
+                        each := each + 1U
+                    holder := holder\\parent
                 call :@KernelLmx (cast: (@KernelLmx) slot@)
                 copy :@KernelLmx Graph\\arena_parent_count\\create(arena call\\parent length(call))
                 if: call = 0 || copy = 0 || Names\\arena_address_record\\bind(arena (cast: (@) copy) inner) != 0

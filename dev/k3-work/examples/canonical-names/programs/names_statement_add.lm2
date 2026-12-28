@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        x :int 7
+        `+=`(x, 2)
+        return: x

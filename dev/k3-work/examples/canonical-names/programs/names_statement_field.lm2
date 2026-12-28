@@ -1,0 +1,7 @@
+Box:
+    n :int 7
+Probe:
+    return: int
+    run:
+        `+=`(Box\n, 2)
+        return: Box\n

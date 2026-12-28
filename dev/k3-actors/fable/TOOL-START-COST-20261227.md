@@ -130,3 +130,35 @@ plan item 42, where the launch and the exit are Messages; its form comes to me b
 Nothing here changes a rule, a stored form or a product. A and B1 are work inside the kernel and the scripts. C is
 his own tool and the contract's own sentence, and is not built now. He is told: the order A, B1, then C by numbers;
 and that a ready image, in a file or copied into memory without the constructors, stays refused.
+
+## Road C by numbers (28 December; speed, dev/k3-work/speed/roadc/README.md, b8100058e, kernel 230; my judgement, D)
+
+speed's four counts, none of them kernel code: **586 738** `GraphPut` commands for today's graph (35.6 MB as LMX code; 34
+kinds; `put_count_name` 282 891, `put_name` 117 533, `put_name_text` 96 003); a literal table of them **7.0 to 9.4 MB and
+1.67 MB of words** (34 446 distinct); the compilers on a literal Array of that size (10.1 MB of C): **gcc -O1 13 to 18 s and
+207 MiB, TinyCC 1.2 s and 19 MiB, clang 14.7 s and 334 MiB**, the binary **+9.4 MB**; the walk **estimated, not measured, at
+1.4 to 1.8 G against 5.37 G** of today's start — the test that would time it (`graph_tool_run.lm2`) does not translate by
+230: «a cast TYPE that is not one system TYPE name is not written in this slice». Memory of the start: 194 MiB resident,
+199.5 MB in 3.76 M allocations — the names' rows about 72 MB, the name table reserved at the start 33.6 MB, the Reader's
+lists 31 MB, the records' descriptions 28 MB; «no plain waste».
+
+**Two of my own sentences corrected by these numbers.** Section 3 said the price is «not the reading of characters»: by
+today's split the reading, scanning and the Builder's passes are 3.66 G and 1.21 G of the 5.37 G, and what is common to both
+roads (records, binds, allocations, interning) is the 1.4 to 1.8 G that remains. And my estimate for road A, «5.0 G to about
+0.5 G», did not come: the start is 5.37 G on 230.
+
+**The judgement.**
+1. **The table form is lawful and bearable.** It is the contract's own end state (kernel-implementation :153-161), it is the
+   graph as data and not as code (16 December), it calls the common constructors, and no image is kept. Every compiler takes
+   it; the build of the kernel pays 13 to 18 s with gcc once, a full product 9.4 MB of binary, the seed about 10 MB of C. A
+   compact product pays nothing.
+2. **It is not built on an estimate.** First the measure: the timing test must translate — the cast to a TYPE of the program
+   is a general debt already given out (mac-sonnet) — and then ONE number on the graph of the kernel of that day: the start by
+   the table's walk against the start by reading, instructions and resident memory.
+3. **The bar:** at 2 G or less (two and a half times or better) road C is built for the full mode, as the contract says, in
+   the table form; under that it is not, and the circle of road A goes on. The reading road stays in both cases — it reads a
+   program's own text and is the fallback.
+4. **Memory to be measured with it:** the walk needs no Reader's lists (31 MB) and knows the number of words and of records
+   beforehand, so the name table can be reserved exactly (33.6 MB today, by the text's length).
+5. **Road A does not stop:** what remains after C is A's ground on either road.
+Told to the author: the numbers, the bar, and that a full product grows by 9.4 MB if it is built. Not asked.

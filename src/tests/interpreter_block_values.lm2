@@ -58,7 +58,7 @@ InterpreterBlockValues:
             wrong := wrong + 16
             c.printf("4: strings\n")
         # 5: behind a pointer
-        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        p :@Box @Box\n        p\\b := 9\n        return: p\\read\\it() + p\\b\n" 68U) = 0
+        if: InterpreterBlockValues\text_expected\gives("Box:\n    int: a := 5, b := 7\n    read:\n        return: int\n        it:\n            return: a * 10 + b\n    twice:\n        return: int\n        it:\n            b := 9\n            return: read\\it()\nM:\n    return: int\n    run:\n        p :@Box @Box\n        p\\int\\b := 9\n        return: p\\read\\it() + p\\int\\b\n" 68U) = 0
             wrong := wrong + 32
             c.printf("5: behind a pointer\n")
         # 6: a minus and a character

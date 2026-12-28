@@ -1,0 +1,7 @@
+Shared:
+Probe:
+    return: int
+    run:
+        throws: copy(@Shared)
+        return: 7
+Probe\run()

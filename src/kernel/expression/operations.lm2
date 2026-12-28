@@ -497,16 +497,21 @@ immutable:
                     answer\result := left
                     return: 0
                 answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
-                if: Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0
-                    answer\rule := "no row of the conversion table for these TYPEs: decimal"
+                if: (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\bigint_cell(arena left) != 0 || Types\arena_type_to_int\real_cell(arena left) != 0) || (Types\arena_type_to_int\decimal_cell(arena right) != 0 || Types\arena_type_to_int\bigint_cell(arena right) != 0 || Types\arena_type_to_int\real_cell(arena right) != 0)
                     if: answer\common = 0
                         answer\rule := "there is no common TYPE for these two: decimal and"
-                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                        if: Types\arena_type_to_int\bigint_cell(arena left) != 0 || Types\arena_type_to_int\bigint_cell(arena right) != 0
+                            answer\rule := "there is no common TYPE for these two: bigint and"
+                        if: Types\arena_type_to_int\real_cell(arena left) != 0 || Types\arena_type_to_int\real_cell(arena right) != 0
+                            answer\rule := "there is no common TYPE for these two: real and"
+                        if: (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\bigint_cell(arena left) != 0 || Types\arena_type_to_int\real_cell(arena left) != 0)
                             answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
                         else:
                             answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
                         return: 1
-                    return: 2
+                    answer\rule := "a conditional of a library number is of the common TYPE of the table of pairs"
+                    answer\result := answer\common
+                    return: 0
                 if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
                     answer\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"
                     answer\result := Static\arena_left_right_to_ref_lmx\arithmetic(arena Walk\arena_type_to_ref_lmx\promoted(arena left) Walk\arena_type_to_ref_lmx\promoted(arena right))

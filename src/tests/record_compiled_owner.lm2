@@ -1,0 +1,44 @@
+include: "<stddef.h>"
+
+# an owner that runs as compiled code has its method interpreted: its place is a variable of C, so the interpreter says that it does not reach it, and answers no copy (40). 7: refused by words
+CompiledBox:
+    base :int 40
+    inner:
+        return: int
+        give:
+            return: base
+    outer:
+        return: int
+        asked:
+            base := 1
+            if: CompiledAside\pass\on() != 1
+                return: 2
+            return: CompiledAside\pass\interpreted()
+CompiledAside:
+    import: @layout
+    pass:
+        return: int
+        on:
+            return: CompiledBox\inner\give()
+        interpreted:
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 1
+            rule :@char 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            box :@KernelLmx (cast: (@KernelLmx) @CompiledBox)
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) box\storage))[1])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            answer :int 3
+            if: flow = Interpreter\flows\refused
+                answer := 7
+            if: flow = Interpreter\flows\returned
+                answer := (cast: (int) value\magnitude)
+            Memory\address\free(value)
+            return: answer
+RecordCompiledOwner:
+    return: int
+    run:
+        return: CompiledBox\outer\asked()
+end: RecordCompiledOwner

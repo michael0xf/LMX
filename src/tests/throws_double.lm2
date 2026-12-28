@@ -1,0 +1,7 @@
+Shared:
+Half:
+    return: double
+    run:
+        throws: copy(@Shared)
+        return: 2.5
+Half\run()

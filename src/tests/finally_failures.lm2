@@ -1,0 +1,132 @@
+include: "<stddef.h>"
+
+# finally, slice 2 (opus, 27 December 2026): a failure that leaves a scope runs its actions, inner first: out of the method, to a handler of an
+# outer block, to a handler of the same block (the handler first); a value thrown is taken before the actions; a throw of an action takes the place
+# of the exit and the outer actions still run. 0 = all so
+FinallyFailures:
+    return: int
+    St:
+        trace :int 0
+        n :int 5
+    Calls:
+        return: int
+        boom:
+            throws: Lost
+            throw: Lost()
+        with_value:
+            throws: Bad
+            finally:
+                FinallyFailures\St\n := 9
+            throw: Bad(FinallyFailures\St\n)
+        leaves:
+            throws: Lost
+            finally:
+                FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 1
+            finally:
+                FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 2
+            FinallyFailures\Calls\boom()
+            return: 1
+        replaced:
+            throws: Other
+            finally:
+                FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 3
+            finally:
+                throw: Other()
+            return: 1
+        handled:
+            finally:
+                FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 4
+            FinallyFailures\Calls\boom()
+            return: 1
+            catch:
+                Lost:
+                    return: 2
+    run:
+        int: x := 0, i := 0, seen := 0, got := 0
+        ---
+            FinallyFailures\Calls\leaves()
+            catch:
+                Lost:
+                    seen := 1
+        ---
+        if: seen != 1 || FinallyFailures\St\trace != 21
+            return: 1
+        FinallyFailures\St\trace := 0
+        ---
+            x := FinallyFailures\Calls\replaced()
+            catch:
+                Other:
+                    seen := 11
+        ---
+        if: seen != 11 || x != 0 || FinallyFailures\St\trace != 3
+            return: 2
+        ---
+            FinallyFailures\Calls\with_value()
+            catch:
+                badValue :int
+                Bad:
+                    got := badValue
+        ---
+        if: got != 5 || FinallyFailures\St\n != 9
+            return: 3
+        FinallyFailures\St\trace := 0
+        ---
+            ---
+                finally:
+                    FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 1
+                ---
+                    finally:
+                        FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 2
+                    x := FinallyFailures\Calls\boom()
+                    x := 100
+                ---
+                x := 200
+            ---
+            catch:
+                Lost:
+                    FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 3
+        ---
+        if: x != 0 || FinallyFailures\St\trace != 213
+            return: 4
+        FinallyFailures\St\trace := 0
+        ---
+            finally:
+                FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 1
+            x := FinallyFailures\Calls\boom()
+            catch:
+                Lost:
+                    FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 2
+        ---
+        if: FinallyFailures\St\trace != 21
+            return: 5
+        FinallyFailures\St\trace := 0
+        ---
+            while: i < 3
+                i := i + 1
+                finally:
+                    FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + i
+                if: i = 2
+                    FinallyFailures\Calls\boom()
+            catch:
+                Lost:
+                    FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 7
+        ---
+        if: i != 2 || FinallyFailures\St\trace != 127
+            return: 6
+        FinallyFailures\St\trace := 0
+        ---
+            finally:
+                FinallyFailures\St\trace := FinallyFailures\St\trace * 10 + 5
+            x := 1 && FinallyFailures\Calls\boom() > 0
+            catch:
+                Lost:
+                    seen := 100
+        ---
+        if: seen != 100 || FinallyFailures\St\trace != 5
+            return: 7
+        FinallyFailures\St\trace := 0
+        x := FinallyFailures\Calls\handled()
+        if: x != 2 || FinallyFailures\St\trace != 4
+            return: 8
+        return: 0
+end: FinallyFailures

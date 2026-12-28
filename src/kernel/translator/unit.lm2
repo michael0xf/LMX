@@ -232,8 +232,9 @@ immutable:
                     declarations\used := declarations_before
                     return: Unit\arena_entries_methods_declarations_to_ref_state\walked(arena entries methods declarations tests unchanged key_out root_out main_out outcome letterless)
                 if: outcome@ = 1 && state\aimed_from != 0U
-                    # the walk was stopped among them, by what no method answers for: none of them is written
-                    if: state\aimed_walked = 0
+                    # the walk was stopped among them by what no method answers for, or all was walked and the refusal is of the assembly or of the program itself: none of them is written,
+                    # and the program is judged without them
+                    if: state\aimed_walked = 0 || arena\aimed_again = 0
                         arena\aimed_none := 1
                         arena\aimed_again := 1
                     if: arena\aimed_again != 0
@@ -415,6 +416,8 @@ immutable:
                                         outcome := 2
                                 at := at + 1U
                     # the signatures that the aliases of the modules name (`S :: @Shape`): the typedefs `fnptr: S (…) result` of the declarations
+                    walked_method :@KernelLmx state\method
+                    walked_index :size_t state\index
                     if: outcome = 0
                         aliased_answer :int Walk\state_holder_text_to_int\aliases(state root declarations 0U)
                         if: aliased_answer = 2
@@ -429,6 +432,8 @@ immutable:
                         if: own_aliased = 1
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a signature that an alias names has an input with no TYPE text" root)
+                    state\method := walked_method
+                    state\index := walked_index
                     if: outcome = 0
                         neither :@KernelLmx UnitDeclarations\arena_groups_count_to_ref_lmx\mixed(arena groups group_count)
                         if: neither != 0
@@ -1086,6 +1091,8 @@ immutable:
                 entry_at :size_t 0U
                 piece_at :size_t 0U
                 guard_at :size_t 0U
+                owned_at :size_t 0U
+                direct_at :size_t 0U
                 entry_kind :@char (cast: (@char) Memory\count_size\allocate(group_room 1U))
                 # 1 for a text whose methods are left as prototypes; a group may have two texts, one of these and one of the bodies the unit holds
                 as_prototypes :@char (cast: (@char) Memory\count_size\allocate(group_room 1U))
@@ -1100,10 +1107,10 @@ immutable:
                 while: 1 = 1
                     state\prototype_texts := as_prototypes
                     # all is written: the methods whose address is taken and which read the graph get their entries now, which may put more on the work list
-                    if: done >= state\reach_count && entry_at >= state\entry_count && piece_at >= state\piece_count && guard_at >= state\guarded_count
+                    if: done >= state\reach_count && entry_at >= state\entry_count && piece_at >= state\piece_count && guard_at >= state\guarded_count && owned_at >= state\owned_count && direct_at >= state\direct_count
                         if: state\by_address_count != 0U && Unit\state_sinks_to_int\addressed(state gnodes entry_kind groups gbound) != 0
                             return: 1
-                        if: entry_at >= state\entry_count && guard_at >= state\guarded_count
+                        if: entry_at >= state\entry_count && guard_at >= state\guarded_count && owned_at >= state\owned_count && direct_at >= state\direct_count
                             if: aimed_listed != 0
                                 break
                             # all that the code needs is written: now the methods written in the fields of the program, `f :@ @(Other\go)`: no code need name them, and the field takes their machine code
@@ -1163,13 +1170,42 @@ immutable:
                         entry_kind[groups] := 2
                         groups := groups + 1U
                         continue
-                    if: done >= state\reach_count && entry_at < state\entry_count
-                        entry_method :@KernelLmx (cast: (@KernelLmx) state\entries[entry_at])
-                        entry_at := entry_at + 1U
+                    # the functions around the methods that link places of their own, written as guards are
+                    if: done >= state\reach_count && entry_at >= state\entry_count && guard_at >= state\guarded_count && owned_at < state\owned_count
+                        owned_method :@KernelLmx (cast: (@KernelLmx) state\owned[owned_at])
+                        owned_at := owned_at + 1U
+                        owned_sink :@LowerText LowerOut\to_ref_text\new()
+                        if: owned_sink = 0
+                            return: 1
+                        state\owned_making := 1
+                        owned_outcome :int Walk\state_guard_text_to_int\block(state owned_method owned_sink)
+                        state\owned_making := 0
+                        if: owned_outcome != 0
+                            if: owned_outcome = 2
+                                return: 1
+                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the function around a method that links its places is not written" state\wanted)
+                            return: 1
+                        gnodes[groups] := (cast: (@) owned_method)
+                        gbound[groups] := (cast: (@) 0)
+                        gsinks[groups] := (cast: (@) owned_sink)
+                        entry_kind[groups] := 2
+                        groups := groups + 1U
+                        continue
+                    if: done >= state\reach_count && (entry_at < state\entry_count || direct_at < state\direct_count)
+                        # the entries, and the functions by which a stranger calls a method of an owner: one text, but for the border
+                        entry_method :@KernelLmx 0
+                        if: entry_at < state\entry_count
+                            entry_method := (cast: (@KernelLmx) state\entries[entry_at])
+                            entry_at := entry_at + 1U
+                        else:
+                            entry_method := (cast: (@KernelLmx) state\directs[direct_at])
+                            direct_at := direct_at + 1U
+                            state\direct_making := 1
                         entry_sink :@LowerText LowerOut\to_ref_text\new()
                         if: entry_sink = 0
                             return: 1
                         entry_outcome :int Walk\state_entry_text_to_int\block(state entry_method entry_sink)
+                        state\direct_making := 0
                         if: entry_outcome != 0
                             if: entry_outcome = 2
                                 return: 1
@@ -1256,7 +1292,10 @@ immutable:
                         return: 1
                     Walk\state_module_text_to_int\printed(state top groupkey)
                     LowerOut\text_char_to_int\put(groupkey '|')
-                    LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) group)))
+                    if: group\parent = 0 || (group = state\code_root && Names\arena_address\lookup(arena (cast: (@) group)) = 0)
+                        LowerOut\text_word_to_int\add(groupkey "root")
+                    else:
+                        LowerOut\text_lmx_to_int\add(groupkey Names\arena_address\lookup(arena (cast: (@) group)))
                     LowerOut\text_char_to_int\put(groupkey '|')
                     if: g = groups
                         sink :@LowerText LowerOut\to_ref_text\new()
@@ -2630,9 +2669,21 @@ immutable:
                 while: changed != 0
                     changed := 0
                     edge :size_t 0U
-                    while: edge < state\call_count
-                        size_t: from := state\call_from[edge], to := state\call_to[edge]
+                    while: edge < state\enter_count
+                        size_t: from := state\enter_from[edge] / 2U, to := state\enter_to[edge]
+                        by_head :size_t state\enter_from[edge] % 2U
                         edge := edge + 1U
+                        if: by_head != 0U && to < state\aimed_failed_room && state\aimed_failed[to] != 0 && from <= state\reach_count
+                            # the head of the group asks: every method of the group is left out with it
+                            of_group :@KernelLmx Walk\method_group_to_ref_lmx\of(state (cast: (@KernelLmx) state\reach[from - 1U]))
+                            member :size_t state\aimed_from
+                            while: member <= state\reach_count
+                                if: (member >= state\aimed_failed_room || state\aimed_failed[member] = 0) && Walk\method_group_to_ref_lmx\of(state (cast: (@KernelLmx) state\reach[member - 1U])) = of_group
+                                    if: Unit\state_number_to_int_field\refused(state member) != 0
+                                        return: 1
+                                    changed := 1
+                                member := member + 1U
+                            continue
                         if: from < state\aimed_from || to >= state\aimed_failed_room
                             continue
                         if: state\aimed_failed[to] = 0 || (from < state\aimed_failed_room && state\aimed_failed[from] != 0)
@@ -2650,6 +2701,16 @@ immutable:
                         if: state\aimed_failed[number] != 0 && (cast: (@byte) state\reach[number - 1U]) = (cast: (@byte) record[0])
                             found := number
                         number := number + 1U
+                    # one that is left out already and came back by a road that no record tells is nothing new: the next pass would be this one again
+                    known :int 0
+                    left_link :@@ (cast: (@@) arena\aimed_left)
+                    while: found != 0U && left_link != 0 && known = 0
+                        if: (cast: (@byte) left_link[0]) = (cast: (@byte) record[0])
+                            known := 1
+                        left_link := (cast: (@@) left_link[1])
+                    if: known != 0
+                        state\aimed_failed[found] := 0
+                        found := 0U
                     if: found != 0U
                         kept :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, 2U * sizeof(@), sys.alignof(@)))
                         if: kept = 0
@@ -2946,6 +3007,9 @@ immutable:
                 if: arrayed = 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group && Walk\state_default_to_int\any(state state\group) != 0
                     state\list := state\method
                     prologued := Walk\state_default_text_to_int\prologue(state state\group body_text 4U)
+                # a method of an owner whose places a stranger may ask for links them first
+                if: arrayed = 0 && prologued = 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
+                    prologued := Walk\state_group_text_to_int_linked\own(state state\group body_text)
                 # what is refused before the body stops it: the body's writing forgets the note of the form (every expression starts with none)
                 outcome :int arrayed
                 if: outcome = 0

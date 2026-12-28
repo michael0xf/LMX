@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+Sum:
+    n :int
+    return: int
+    run:
+        return: n * (n + 1) / 2
+Two:
+    return: int
+    run:
+        return: 2
+Two\run()
+if: Sum\run(100) = 5050
+    c.puts("right")

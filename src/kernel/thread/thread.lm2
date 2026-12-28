@@ -479,6 +479,7 @@ immutable:
                 (fields\landing)@ := landing
                 # a turn begins: no guard of an earlier one lives on
                 (fields\catching)@ := 0
+                (fields\owners)@ := 0
                 return: status\ok
         # THE LANDING OF A GUARD (semantics :1818; FAILURE-LEAP). A guard is the small function written around a call that a `catch: interpreter` covers: it links
         # its landing here, calls, and puts the one before back; the failure raised below it leaps to it (raise_to_int)
@@ -497,6 +498,11 @@ immutable:
                 before :@ (fields\catching)@
                 (fields\catching)@ := point
                 return: before
+            # the words the leap carries
+            words:
+                if: fields = 0
+                    return: 0
+                return: (fields\leap_words)@
         catching_to_int:
             fields :@ThreadFields
             before :@
@@ -515,6 +521,68 @@ immutable:
                 (fields\catching)@ := before
                 (fields\raised)@ := 1
                 return: 0
+            # a scope with `finally:` is left: its guard is put back, what is raised stays as it is
+            back:
+                if: fields != 0
+                    (fields\catching)@ := before
+                return: 0
+            aborts:
+                if: fields = 0
+                    return: 0
+                return: (fields\leap_aborts)@
+        # THE RECORD OF AN OWNER'S ACTIVE PLACES (LMX_semantics 17.2, «The active frame of `outer` supplies the place»; plan item 33). The entry of a method that makes a place of an owner links its
+        # record for the time of the call; an entry reached below it, by an address or from a stranger's method, finds the place there. The nearest record is that of the innermost activation
+        owners_to_ref:
+            fields :@ThreadFields
+            return: @
+            top:
+                if: fields = 0
+                    return: 0
+                return: (fields\owners)@
+            # a body started with a graph of its own reads its places there (LMX_semantics 17.2): no record of the activation around it is seen by it; the top as it was is given back by owners_to_int back
+            begun:
+                before :@ top()
+                if: fields != 0
+                    (fields\owners)@ := 0
+                return: before
+        owners_to_int:
+            fields :@ThreadFields
+            before :@
+            return: int
+            # the call is over, or a guard was leapt to: the records linked since are no more
+            back:
+                if: fields != 0
+                    (fields\owners)@ := before
+                return: 0
+        owner_index_made_record_to_ref:
+            fields :@ThreadFields
+            owner :@char
+            index :size_t
+            made :@
+            # an OwnerPlace of the caller. Its TYPE is not named here: the native row of this method is in products that declare no such record
+            record :@
+            return: @
+            # the active place `index` of the owner; where none is active, the one just made, whose record is linked. A chain is of one graph: what starts a body with another begins a new one, so the path tells the owner
+            active:
+                if: fields = 0
+                    return: made
+                at :@OwnerPlace (cast: (@OwnerPlace) (fields\owners)@)
+                while: at != 0
+                    if: at\index = index && c.strcmp(at\owner owner) = 0
+                        return: at\place
+                    at := (cast: (@OwnerPlace) at\before)
+                return: linked()
+            # the place of an activation that begins: a method of the owner itself, whose places are its own, links them at its head, and the entry it was called by unlinks them
+            linked:
+                if: fields = 0
+                    return: made
+                mine :@OwnerPlace (cast: (@OwnerPlace) record)
+                mine\before := (fields\owners)@
+                mine\owner := owner
+                mine\index := index
+                mine\place := made
+                (fields\owners)@ := (cast: (@) record)
+                return: made
         raised_to_int:
             fields :@ThreadFields
             return: int
@@ -533,6 +601,8 @@ immutable:
                 fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
                 if: fields != 0 && (fields\catching)@ != 0
                     point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\catching)@)
+                    (fields\leap_words)@ := (cast: (@) words)
+                    (fields\leap_aborts)@ := aborts
                     c.longjmp(point@, 1)
                 if: aborts != 0
                     Platform\text\abort(words)
@@ -974,6 +1044,7 @@ immutable:
                 (fields\landing)@ := 0
                 # sys.endturn leaps over the guards of the turn: none of their landings lives on
                 (fields\catching)@ := 0
+                (fields\owners)@ := 0
                 return: (fields\body_status)@
             dispatch:
                 fields :@ThreadFields item_to_ref_ThreadFields\fields(item)

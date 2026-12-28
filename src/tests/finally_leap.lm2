@@ -1,0 +1,91 @@
+# a failure of the system that leaps from below through scopes with `finally:`: their actions run, innermost first, and the failure goes on. 0 = all so
+include: "<stddef.h>"
+
+FinallyLeap:
+    St:
+        trace :int 0
+    Calls:
+        return: int
+        poke:
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: target[0]
+        scoped:
+            finally:
+                FinallyLeap\St\trace := FinallyLeap\St\trace * 10 + 1
+            x :int FinallyLeap\Calls\poke()
+            return: x
+        nested:
+            finally:
+                FinallyLeap\St\trace := FinallyLeap\St\trace * 10 + 2
+            x :int FinallyLeap\Calls\scoped()
+            return: x
+        quiet:
+            finally:
+                FinallyLeap\St\trace := FinallyLeap\St\trace * 10 + 3
+            return: 4
+        mine:
+            finally:
+                FinallyLeap\St\trace := FinallyLeap\St\trace * 10 + 4
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: target[0]
+    return: int
+    run:
+        int: x := 0, i := 0
+        ---
+            x := FinallyLeap\Calls\scoped()
+            catch:
+                interpreter:
+                    x := 7
+        ---
+        if: x != 7 || FinallyLeap\St\trace != 1
+            return: 1
+        FinallyLeap\St\trace := 0
+        ---
+            x := FinallyLeap\Calls\nested()
+            catch:
+                interpreter:
+                    x := 8
+        ---
+        if: x != 8 || FinallyLeap\St\trace != 12
+            return: 2
+        FinallyLeap\St\trace := 0
+        ---
+            x := FinallyLeap\Calls\mine()
+            catch:
+                interpreter:
+                    x := 9
+        ---
+        if: x != 9 || FinallyLeap\St\trace != 4
+            return: 3
+        FinallyLeap\St\trace := 0
+        # a scope left the usual way keeps no guard behind it: the leap after it comes to this catch
+        x := FinallyLeap\Calls\quiet()
+        ---
+            x := FinallyLeap\Calls\poke()
+            catch:
+                interpreter:
+                    x := 10
+        ---
+        if: x != 10 || FinallyLeap\St\trace != 3
+            return: 4
+        FinallyLeap\St\trace := 0
+        ---
+            while: i < 2
+                i := i + 1
+                finally:
+                    FinallyLeap\St\trace := FinallyLeap\St\trace * 10 + 5
+                if: i = 1
+                    continue
+                x := FinallyLeap\Calls\poke()
+            catch:
+                interpreter:
+                    FinallyLeap\St\trace := FinallyLeap\St\trace * 10 + 6
+        ---
+        if: FinallyLeap\St\trace != 556
+            return: 5
+        return: 0
+end: FinallyLeap

@@ -116,11 +116,6 @@ immutable:
                     at := at\next
                 return: 0
         ---
-        arena_to_ulong:
-            arena :@KernelArena
-            return: ulong
-            # the moment of the nearest expiry, 0 for none: a Thread that waits for a letter wakes by then
-        ---
         item_to_ref_lmx:
             item :@KernelLmx
             return: @KernelLmx
@@ -254,6 +249,20 @@ immutable:
                 if: to = 0 || ask\path = 0 || ask\inputs = 0
                     ask\failed := 1
                 return: ask
+        ---
+        # the method of an answer that stands in no tree of the Thread (a translated Structure): the ask keeps its address, and the collector takes it for a root while the ask stands
+        ask_node:
+            ask :@ExchangeAsk
+            node :@KernelLmx
+            return: int
+            kept:
+                if: ask = 0 || ask\failed != 0
+                    return: 1
+                if: node = 0
+                    ask\failed := 1
+                    return: 1
+                ask\node := node
+                return: 0
         ---
         ask_text:
             ask :@ExchangeAsk
@@ -764,6 +773,7 @@ immutable:
                             last\next := made
                         last := made
                         made\handler := each\handler
+                        made\node := each\node
                         made\lost := each\lost
                         made\named := each\named
                         made\given := each\given
@@ -928,6 +938,8 @@ immutable:
             method:
                 if: ask\handler != 0
                     return: ask\handler
+                if: ask\node != 0
+                    return: ask\node
                 return: Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) ask\path)
         ---
         arena_method_inputs_value_words_thrown:

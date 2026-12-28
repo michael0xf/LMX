@@ -1,0 +1,35 @@
+# call_translate.lm2 (coder, 27 December 2026): call of a written target under sys.translate (LMX_semantics 7.2.2)
+CallTranslate:
+    import: @layout
+    source_words:
+        source :@char
+        # the words of the refusal that is expected, 0 where none is
+        words :@char
+        return: int
+        # 1 where the translation answers as expected
+        answers:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: words = 0
+                return: (cast: (int) (length(answer\errors) = 0U))
+            if: length(answer\errors) = 0U
+                return: 0
+            errors :@@ (cast: (@@) answer\errors\storage)
+            first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
+            count :size_t Memory\text\measure(words)
+            if: first\rule = 0 || length(first\rule) < count
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare(first\rule\storage words count) = 0))
+    ---
+    return: int
+    run:
+        if: CallTranslate\source_words\answers("Step:\n    x :int 3\n    y :int 4\n    return: int\n    join:\n        return: 10 * x + y\nArguments:\n    x := 6\nP:\n    return: int\n    run:\n        a :int call(args := @Arguments, code := @(Step\\join))\n        b :int call(@(Step\\join))\n        call(@(Step\\join))\n        return: a + b\nP\\run()\n", 0) = 0
+            return: 1
+        return: 0

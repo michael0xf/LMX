@@ -59,7 +59,7 @@ immutable:
                     handlers:
                         at :@ExchangeAsk ask
                         while: at != 0
-                            if: state_value_ref_to_int\push(state (cast: (@) at\handler)) != 0 || state_value_ref_to_int\push(state (cast: (@) at\to)) != 0
+                            if: state_value_ref_to_int\push(state (cast: (@) at\handler)) != 0 || state_value_ref_to_int\push(state (cast: (@) at\to)) != 0 || state_value_ref_to_int\push(state (cast: (@) at\node)) != 0
                                 return: 1
                             at := (cast: (@ExchangeAsk) at\next)
                         return: 0
@@ -391,6 +391,10 @@ immutable:
                     # the rows that no live key holds leave the relation, and their chunks the arena: the tables over them are made again when next used
                     Names\arena_to_int\forget(arena)
                     (roots\type_index)@ := 0
+                    # the list of waiting cells goes too: nothing holds its nodes, and it may name Structures that leave
+                    arena\waiting_cells := 0
+                    arena\waiting_lost := 1
+                    arena\collections := arena\collections + 1U
                     state_head\associations(state roots\names)
                     state_head\associations(state roots\native)
                     state_head\reserves(state roots\reserves)
@@ -607,17 +611,6 @@ immutable:
                         ---
                     chunk := Memory\cell\acquire(@(chunk\next))
                 return: 0
-            ---
-        state_index:
-            state :@KernelLmx
-            index :@@
-            return: int
-            # a name index, a Structure of bucket heads, kept without following them
-            keep:
-                buckets :@KernelLmx (cast: (@KernelLmx) index@)
-                if: buckets = 0
-                    return: 0
-                return: state_item_width\keep(state buckets length(buckets) * sizeof(@))
             ---
         state_address_count:
             state :@KernelLmx

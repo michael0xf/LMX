@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# four elements to a `[][3]int` input are refused while the program runs: the written axis divides the count (LMX_semantics 12.1.2)
+Take:
+    return: int
+    v :[][3]int
+    take:
+        return: (cast: (int) length(v))
+
+ArrayInputCountUnfit:
+    import: @layout
+    return: int
+    run:
+        a :[]int [1 2 3 4]
+        return: Take\take(a)

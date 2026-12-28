@@ -49,6 +49,9 @@ immutable:
                 arena\natives_sealed := 0
                 arena\aimed_methods := 0
                 arena\aimed_addresses := 0
+                arena\waiting_cells := 0
+                arena\waiting_lost := 0
+                arena\collections := 0U
                 arena\aimed_left := 0
                 arena\aimed_again := 0
                 arena\aimed_none := 0

@@ -10,6 +10,6 @@ BlockPointerCall:
     return: int
     run:
         p :@Box @Box
-        p\b := 9
-        return: p\read\it() + p\b
+        p\int\b := 9
+        return: p\read\it() + p\int\b
 end: BlockPointerCall

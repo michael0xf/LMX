@@ -755,25 +755,6 @@ immutable:
                     i := i + 1U
                 return: 0
             ---
-        # whether the word is the system TYPE lmx, read through the closed set of the system TYPEs: the table gives the spelling lmx the structure
-        # TYPE, so the word is lmx where the system TYPE it names is that TYPE. A word that names no system TYPE is no lmx (0), so 0 never matches 0
-        arena_word_lmx_to_int:
-            arena :@KernelArena
-            word :@KernelLmx
-            return: int
-            test:
-                if: arena = 0 || word = 0
-                    return: 0
-                # the closed set puts the structure TYPE on the spelling lmx alone (the aliases are byte, sbyte and ssize_t), so a spelling of another length or of other bytes is no lmx: told
-                # by its length and three bytes, where the search of the namespace costs a lookup of a name for each of its 33 fields
-                letters :@char (cast: (@char) word\storage)
-                if: length(word) != 3U || letters[0] != 'l' || letters[1] != 'm' || letters[2] != 'x'
-                    return: 0
-                system_type :@KernelLmx Types\arena_spelling\system(arena word)
-                if: system_type = 0
-                    return: 0
-                return: (cast: (int) (system_type = Types\arena_to_ref_lmx\lmx_pointer(arena)))
-        ---
         # A text name from any arena using the canonical type namespace.
         arena_spelling:
             arena :@KernelArena

@@ -88,13 +88,18 @@ immutable:
                         Platform\text_code\line("tool: exit", ToolBuild\build\verdict)
                     return: ToolBuild\build\verdict
                 if: arena = 0 || launch = 0
+                    c.printf("tool: the start has no arena or no launch values from its caller\n")
                     return: 2
                 settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
                 arguments :@KernelLmx settings\mainArgs
                 # the list road (opus, 26 December): three launch values, the list file among them; the single start has five
                 if: arguments != 0 && (length(arguments) = 3U || length(arguments) = 4U)
                     return: list_road\run(arena arguments)
+                got_launch :ulong 0UL
+                if: arguments != 0
+                    got_launch := (cast: (ulong) length(arguments))
                 if: arguments = 0 || length(arguments) < 5U
+                    c.printf("tool: the start was given %lu launch values; the single start needs five, the list road takes three or four\n", got_launch)
                     return: 2
                 words :@@ (cast: (@@) arguments\storage)
                 @char:
@@ -192,10 +197,15 @@ immutable:
             arguments :@KernelLmx
             return: int
             run:
+                given_list :ulong 0UL
+                if: arguments != 0
+                    given_list := (cast: (ulong) length(arguments))
                 if: arena = 0 || arguments = 0 || (length(arguments) != 3U && length(arguments) != 4U)
+                    c.printf("tool: the list road takes three or four launch values: the list file, the seconds and, for four, the places; it got %lu\n", given_list)
                     return: 2
                 # the list road needs the POSIX calls of ListPosix: the Windows tool refuses the list here (exit 2)
                 if: ListPosix\supported\run() = 0
+                    c.printf("tool: the list road needs POSIX calls: this Windows tool refuses it\n")
                     return: 2
                 words :@@ (cast: (@@) arguments\storage)
                 list_path :@char word\text((cast: (@KernelLmx) words[1]))
@@ -203,6 +213,7 @@ immutable:
                 if: list_path = 0 || seconds_text = 0
                     Memory\address\free(list_path)
                     Memory\address\free(seconds_text)
+                    c.printf("tool: the list road cannot read its list file name or its seconds from the launch values\n")
                     return: 2
                 limit :size_t 0U
                 digits :size_t Memory\text\measure(seconds_text)
@@ -210,6 +221,7 @@ immutable:
                 while: at_digit < digits
                     if: seconds_text[at_digit] < '0' || seconds_text[at_digit] > '9'
                         Memory\address\free(list_path)
+                        c.printf("tool: the seconds of the list road are not digits: %s\n", seconds_text)
                         Memory\address\free(seconds_text)
                         return: 2
                     limit := limit * 10U + (cast: (size_t) (seconds_text[at_digit] - '0'))
@@ -217,6 +229,8 @@ immutable:
                 Memory\address\free(seconds_text)
                 listed :size_t 0U
                 listing :@char Platform\path_out_count\read(list_path @listed)
+                if: listing = 0
+                    c.printf("tool: the list cannot be read: %s\n", list_path)
                 Memory\address\free(list_path)
                 if: listing = 0
                     return: 4
@@ -224,6 +238,10 @@ immutable:
                 if: length(arguments) = 4U
                     places_text :@char word\text((cast: (@KernelLmx) words[3]))
                     if: places_text = 0 || Memory\text\measure(places_text) != 1U || places_text[0] < '1' || places_text[0] > '9'
+                        if: places_text = 0
+                            c.printf("tool: the places of the list road are not one digit from 1 to 9\n")
+                        if: places_text != 0
+                            c.printf("tool: the places of the list road are not one digit from 1 to 9: %s\n", places_text)
                         Memory\address\free(places_text)
                         return: 2
                     places := (cast: (size_t) (places_text[0] - '0'))
@@ -236,6 +254,7 @@ immutable:
                 slot_start :@size_t (cast: (@size_t) Memory\count_size\allocate(places 8U))
                 if: slot_pid = 0 || slot_name = 0 || slot_start = 0
                     Memory\address\free(listing)
+                    c.printf("tool: no memory for the table of the list's places\n")
                     return: 3
                 at :size_t 0U
                 while: at < listed
@@ -437,6 +456,8 @@ immutable:
                     return: 0
                 died :int list_died\run(status)
                 list_report\run((cast: (@char) slot_name[index]) list_code\run(status) slot_start[index])
+                if: died != 0
+                    c.printf("tool: a child of the list (%s) ended with a status the list cannot read\n", (cast: (@char) slot_name[index]))
                 Memory\address\free((cast: (@char) slot_name[index]))
                 slot_pid[index] := 0U
                 if: died != 0
@@ -1434,22 +1455,6 @@ immutable:
                 settled_out@ := settled_out@ + settled + face_part
                 return: 0
         ---
-        # 1 where one of the diagnostics names a call that found no method
-        arena_errors_missing:
-            errors :@KernelLmx
-            return: int
-            missing:
-                if: errors = 0
-                    return: 0
-                at :size_t 0U
-                while: at < length(errors)
-                    slots :@@ (cast: (@@) errors\storage)
-                    diagnostic :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[at])\storage)
-                    if: diagnostic\missing != 0
-                        return: 1
-                    at := at + 1U
-                return: 0
-        ---
         arena_errors:
             arena :@KernelArena
             errors :@KernelLmx
@@ -1796,6 +1801,7 @@ immutable:
                 # the one text of the sources, and the index of their paths (one by line, in the order of the text)
                 @LowerText: whole := LowerOut\to_ref_text\new(), index := LowerOut\to_ref_text\new(), layout := LowerOut\to_ref_text\new()
                 if: whole = 0 || index = 0 || layout = 0
+                    c.printf("tool: no memory for the sources of the recipe\n")
                     result := 3
                 # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
                 @KernelLmx: components := 0, product := 0, targets := 0, folders := 0, packages := 0
@@ -1808,10 +1814,12 @@ immutable:
                 if: result = 0
                     recipe_text := Platform\path_out_count\read(recipe_path @count)
                     if: recipe_text = 0
+                        c.printf("tool: the recipe cannot be read: %s\n", recipe_path)
                         result := 4
                 if: result = 0
                     recipe := L1Graph\arena_bytes_count_refusal\read(arena recipe_text count @recipe_refusal)
                     if: recipe = 0 && recipe_refusal = 0
+                        c.printf("tool: no memory for the recipe\n")
                         result := 3
                 if: result = 0 && recipe_refusal != 0
                     Platform\path_line_text_detail\report(recipe_path recipe_refusal\line recipe_refusal\message "")
@@ -2034,10 +2042,13 @@ immutable:
                 if: result = 0 && catalogue != 0
                     # the program file is the last text of the graph and no line of the index
                     if: LowerOut\text_word_to_int\add(index program_path) != 0 || LowerOut\text_char_to_int\put(index '\n') != 0
+                        c.printf("tool: no memory for the index of the program\n")
                         result := 3
                     if: result = 0 && Catalogue\index_text_to_int\files(index layout catalogue 1) != 0
+                        c.printf("tool: no memory for the catalogue index of the recipe\n")
                         result := 3
                     if: result = 0 && Platform\folder_name_bytes_count\write(product_folder asked_name catalogue\bytes catalogue\used) != 0
+                        c.printf("tool: the catalogue of the product cannot be written to %s/%.*s\n", product_folder, (cast: (int) length(asked_name)), (cast: (@char) asked_name\storage))
                         result := 12
                 if: catalogue != 0
                     LowerOut\text_to_int\release(catalogue)
@@ -2054,6 +2065,7 @@ immutable:
                         above :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
                         side :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
                         donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(lender_arena), lender_arena\chunk_size)
+                        c.printf("tool: no memory for the Thread that runs the checks of the build\n")
                         result := 3
                         if: above != 0 && side != 0 && donor != 0
                             parent_thread :@KernelLmx Thread\arena_graph_limit\create(above, Graph\arena_parent_count\create(above 0 0U), (cast: (ulong) -1))

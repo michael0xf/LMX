@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# the translator, until slice 2: a failure that leaves a scope with an action
+# a failure caught inside the scope: the handler runs, the value of `return` is taken, then the action: 2
 FinallyRefusedFailure:
     return: int
     fail:

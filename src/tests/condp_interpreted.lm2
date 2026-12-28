@@ -1,0 +1,95 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# condp_interpreted.lm2 (mac-numbers, 27 December): the programs of condp_* from their texts, interpreted; 0, or the number of the one that went wrong
+CondPInterpreted:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    text_refused:
+        text :@char
+        words :@char
+        return: int
+        # 1 where the text is refused with words that hold these
+        refused:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int (cast: (int) (flow != Interpreter\flows\returned && rule != 0 && c.strstr(rule words) != 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 1\n        value :decimal flag ? 1.5 : n\n        x :decimal 1.5\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 1
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 0\n        value :decimal flag ? 1.5 : n\n        x :decimal 3\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 2
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        value :decimal 1.5\n        x :decimal 1.5\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 3
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        value :decimal n\n        x :decimal 3\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 4
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 1\n        value :bigint flag ? 5 : n\n        x :bigint 5\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 5
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 0\n        value :bigint flag ? 5 : n\n        x :bigint 3\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 6
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        value :bigint 5\n        x :bigint 5\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 7
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        value :bigint n\n        x :bigint 3\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 8
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 0\n        value :decimal 0\n        value := flag ? 1.5 : n\n        x :decimal 3\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 9
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 0\n        d :decimal 1.5\n        value :decimal (flag ? d : n) + d\n        x :decimal 4.5\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 10
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        flag :int 0\n        d :decimal 1.5\n        value :decimal (flag ? d : 2.5) + d\n        x :decimal 4\n        return: (cast: (int) (value = x))\n" 1ULL) = 0
+            return: 11
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 1\n        x :int flag ? 5 : n\n        return: x\n" 5ULL) = 0
+            return: 12
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 1\n        x :double flag ? 1.5 : n\n        return: (cast: (int) (x * 2.0))\n" 3ULL) = 0
+            return: 13
+        if: CondPInterpreted\text_expected\gives("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 0\n        x :double flag ? 1.5 : n\n        return: (cast: (int) (x * 2.0))\n" 6ULL) = 0
+            return: 14
+        if: CondPInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 0\n        d :double 3\n        value :decimal flag ? 1.5 : d\n        return: 0\n" "conversion table") = 0
+            return: 15
+        if: CondPInterpreted\text_refused\refused("main:\n    return: int\n    run:\n        n :int 3\n        flag :int 1\n        value :real flag ? 1.5 : n\n        return: 0\n" "conversion table") = 0
+            return: 16
+        if: CondPInterpreted\text_expected\gives("Take:\n    return: decimal\n    v :decimal\n    take:\n        return: v\n\nmain:\n    return: int\n    run:\n        n :int 3\n        flag :int 0\n        x :decimal Take\\take(flag ? 1.5 : n)\n        y :decimal 3\n        return: (cast: (int) (x = y))\n" 1ULL) = 0
+            return: 17
+        if: CondPInterpreted\text_expected\gives("Give:\n    return: decimal\n    flag :int\n    take:\n        n :int 3\n        return: flag ? 1.5 : n\n\nmain:\n    return: int\n    run:\n        x :decimal Give\\take(1)\n        y :decimal 1.5\n        return: (cast: (int) (x = y))\n" 1ULL) = 0
+            return: 18
+        return: 0

@@ -89,23 +89,6 @@ immutable:
                     link := fields\next
                 return: 0
         ---
-        arena_head_children:
-            arena :@KernelArena
-            head :@@
-            children :@KernelLmx
-            return: int
-            # case/const mark immediate children only. No recursive propagation.
-            mark:
-                if: children = 0
-                    return: 1
-                slots :@@ (cast: (@@) children\storage)
-                i :size_t 0U
-                while: i < length(children)
-                    if: Modifiers\arena_head_address\add(arena head slots[i]) != 0
-                        return: 1
-                    i += 1U
-                return: 0
-        ---
         arena_node_to_int:
             arena :@KernelArena
             node :@KernelLmx

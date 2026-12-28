@@ -1,0 +1,71 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# A METHOD WITH NO MACHINE CODE KEEPS ITS NODE (WALK-NOTES-20261222.md, section 69, slice S1): its address is taken, stored, read and compared in the interpreter;
+# words stand where machine code is needed: an actual of C and a signature input of a compiled method; an input `@` takes the value as it goes.
+# Each case is a text of its own; the number of the case that failed, 0 where all are right
+MethodNodeSig :: (a :int; return: int)
+InterpreterMethodNode:
+    import: @layout
+    twice:
+        a :int
+        return: int
+        of:
+            return: a * 2
+    taker:
+        f :@MethodNodeSig
+        return: int
+        take:
+            return: f(2)
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # the taker is compiled, and a method with machine code is given to it
+        if: InterpreterMethodNode\taker\take(@(InterpreterMethodNode\twice\of)) != 4
+            return: 9
+        # taken and compared
+        if: InterpreterMethodNode\text_expected\gives("G:\n    a :int\n    return: int\n    f:\n        return: a\nmain:\n    import: @layout\n    return: int\n    run:\n        method :@ @(G\\f)\n        return: (cast: (int) (method != 0))\n" 1ULL) = 0
+            return: 1
+        # stored in a field of the graph, read, compared with the same method and with another
+        if: InterpreterMethodNode\text_expected\gives("G:\n    a :int\n    return: int\n    f:\n        return: a\nH:\n    return: int\n    g:\n        return: 2\nHolder:\n    m :@ 0\nmain:\n    import: @layout\n    return: int\n    run:\n        Holder\\m := @(G\\f)\n        p :@ Holder\\m\n        return: (cast: (int) (p = @(G\\f) && p != @(H\\g)))\n" 1ULL) = 0
+            return: 2
+        # given to an input `@` of a compiled method: the value goes as it is
+        if: InterpreterMethodNode\text_expected\gives("G:\n    a :int\n    return: int\n    f:\n        return: a\nmain:\n    import: @layout\n    return: int\n    run:\n        return: Memory\\left_right_count\\compare(@(G\\f) @(G\\f) 0U)\n" 0ULL) = 0
+            return: 3
+        # given to a signature input of a compiled method through a bare place: words, no signal
+        if: InterpreterMethodNode\text_expected\gives("G:\n    a :int\n    return: int\n    f:\n        return: a\nmain:\n    import: @layout\n    return: int\n    run:\n        m :@ @(G\\f)\n        return: InterpreterMethodNode\\taker\\take(m)\n" 0ULL "compiled code calls the method of its input straight, and this method has no machine code here (sys.compile with sys.endturn makes it)") = 0
+            return: 4
+        if: InterpreterMethodNode\text_expected\gives("G:\n    a :int\n    return: int\n    f:\n        return: a\nmain:\n    import: @layout\n    return: int\n    run:\n        return: InterpreterMethodNode\\taker\\take(@(G\\f))\n" 0ULL "compiled code calls the method of its input straight, and this method has no machine code here (sys.compile with sys.endturn makes it)") = 0
+            return: 5
+        return: 0
+end: InterpreterMethodNode

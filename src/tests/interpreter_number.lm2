@@ -47,8 +47,8 @@ InterpreterNumber:
             return: 4
         if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        return: (cast: (int) (cast: (bool) @(Memory\\address\\free)))\n" 1ULL) = 0
             return: 5
-        # a method of the text itself has no machine code: refused in words, and no address of a node goes out as a number
-        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        n :uintptr_t (cast: (uintptr_t) @(add\\of))\n        return: (cast: (int) (n != 0))\n" 0ULL "the running program holds no machine code of a method whose address is taken as `@`: of") = 0
+        # a method of the text itself has no machine code: the place keeps its node, a number of it is not 0 (WALK-NOTES section 69)
+        if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        n :uintptr_t (cast: (uintptr_t) @(add\\of))\n        return: (cast: (int) (n != 0))\n" 1ULL) = 0
             return: 6
         if: InterpreterNumber\text_expected\gives("main:\n    import: @layout\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        return: (cast: (int) (cast: (bool) @(add\\of)))\n" 1ULL) = 0
             return: 7

@@ -1,0 +1,26 @@
+# a body entered twice by `redo`: the first entry passes `finally:` and runs its action when `redo` leaves it; the second fails before the statement,
+# so only its handler runs. 12
+FinallyBeforeRedo:
+    St:
+        trace :int 0
+    Calls:
+        return: int
+        boom:
+            throws: Lost
+            throw: Lost()
+    return: int
+    run:
+        int: n := 0, x := 0
+        while: n < 2
+            n := n + 1
+            if: n = 2
+                x := FinallyBeforeRedo\Calls\boom()
+            finally:
+                FinallyBeforeRedo\St\trace := FinallyBeforeRedo\St\trace * 10 + 1
+            if: n = 1
+                redo
+            catch:
+                Lost:
+                    FinallyBeforeRedo\St\trace := FinallyBeforeRedo\St\trace * 10 + 2
+        return: FinallyBeforeRedo\St\trace
+end: FinallyBeforeRedo

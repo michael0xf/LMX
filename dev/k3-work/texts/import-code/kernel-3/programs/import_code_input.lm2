@@ -1,0 +1,13 @@
+# the called method takes an actual
+Library:
+    x :int 5
+    return: int
+    read:
+        return: x + 2
+Probe:
+    return: int
+    run:
+        import: @Library
+        n :int read(1)
+        return: n
+end: Probe

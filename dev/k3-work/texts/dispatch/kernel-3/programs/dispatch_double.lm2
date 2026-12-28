@@ -1,0 +1,21 @@
+# the branch of the second `case` takes a double
+Actions:
+    case:
+        int:
+            x :int
+            return: int
+            read:
+                return: 11 + x
+    case:
+        double:
+            x :double
+            return: int
+            read:
+                return: 13
+Args:
+    x :double 3.0
+Di2:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Di2

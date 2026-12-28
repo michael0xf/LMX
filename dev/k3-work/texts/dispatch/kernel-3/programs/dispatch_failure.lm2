@@ -1,0 +1,23 @@
+# the failure of the chosen method is caught where the call stands
+Actions:
+    case:
+        int:
+            x :int
+            return: int
+            read:
+                throws: small
+                if: x < 5
+                    throw: small()
+                return: x
+Args:
+    x :int 3
+Di11:
+    return: int
+    run:
+        r :int 1
+        r := dispatch(@Actions, "read", @Args)
+        catch:
+            small:
+                r := 8
+        return: r
+end: Di11

@@ -1,0 +1,35 @@
+# the elements go by name; an input with a value of its own may be absent; the call declares n
+Actions:
+    case:
+        first:
+            x :int
+            return: int
+            other:
+                return: 1
+        second:
+            x :int
+            return: int
+            read:
+                return: 20 + x
+        third:
+            x :int
+            y :int
+            return: int
+            read:
+                return: x * 10 + y
+        fourth:
+            x :int
+            z :double
+            w :int 4
+            return: int
+            read:
+                return: 50 + w
+Args:
+    z :double 1.0
+    x :int 3
+Di5:
+    return: int
+    run:
+        n :int dispatch(@Actions, "read", @Args)
+        return: n + 1
+end: Di5

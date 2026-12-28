@@ -1,0 +1,15 @@
+# no branch takes an int
+Actions:
+    case:
+        double:
+            x :double
+            return: int
+            read:
+                return: 13
+Args:
+    x :int 3
+Di6:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Di6

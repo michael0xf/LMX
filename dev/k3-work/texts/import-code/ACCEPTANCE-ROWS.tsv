@@ -1,0 +1,8 @@
+import_code_method	../programs/import_code_method.lm2	Probe\run	7	a method of the source called by its bare name, `import:` in the method
+import_code_group	../programs/import_code_group.lm2	Probe\run	7	the same, `import:` in the group of the method
+import_code_inner	../programs/import_code_inner.lm2	Probe\run	3	a Structure that the import exposes begins a path; the input by its name
+import_code_input	../programs/import_code_input.lm2	Probe\run	3	the called method takes an actual
+import_code_const	../programs/import_code_const.lm2	Probe\run	9	a constant of the source by its bare name
+import_code_once	../programs/import_code_once.lm2	Probe\run	17	book s0377/01a: the default is computed once, the import computes nothing
+import_code_two_users	../programs/import_code_two_users.lm2	Probe\run	9	book s2933/01a: two groups import one source
+import_code_two_sources	../programs/import_code_two_sources.lm2	Probe\run	15	book s2933/02a: two sources in one `import:`

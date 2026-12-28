@@ -1,0 +1,12 @@
+dispatch_int	../programs/dispatch_int.lm2	Di1\run	14	the branch `int:` takes an int; a second `case` stands beside
+dispatch_double	../programs/dispatch_double.lm2	Di2\run	13	the branch of the second `case` takes a double
+dispatch_order	../programs/dispatch_order.lm2	Di3\run	23	the first branch that has the method and takes every element
+dispatch_named	../programs/dispatch_named.lm2	Di4\run	35	the operands by their names; two elements
+dispatch_own_value	../programs/dispatch_own_value.lm2	Di5\run	55	the elements go by name; an input with a value of its own may be absent; the call declares n
+dispatch_no_type	../programs/dispatch_no_type.lm2	Di6\run	refused:11 dispatch: no branch of the case has this method and takes this material (LMX_semantics :2321) Args in Di6\run	no branch takes an int
+dispatch_no_code	../programs/dispatch_no_code.lm2	Di7\run	refused:11 dispatch: no branch of the case has this method and takes this material (LMX_semantics :2321) Args in Di7\run	no branch has the method
+dispatch_no_case	../programs/dispatch_no_case.lm2	Di8\run	refused:11 dispatch: the Structure of the methods has no case (LMX_semantics :2321) Args in Di8\run	the Structure holds no `case`
+dispatch_one_name	../programs/dispatch_one_name.lm2	Di10\run	44	two branches of one name, told by the TYPE of the element
+dispatch_failure	../programs/dispatch_failure.lm2	Di11\run	8	the failure of the chosen method is caught where the call stands
+dispatch_book_int	../programs/dispatch_book_int.lm2	Probe\run	11	book g1081/02a
+dispatch_book_double	../programs/dispatch_book_double.lm2	Probe\run	13	book g1081/02b

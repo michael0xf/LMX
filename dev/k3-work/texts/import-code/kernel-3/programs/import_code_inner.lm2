@@ -1,0 +1,13 @@
+# a Structure that the import exposes begins a path; the input by its name
+Library:
+    Math:
+        x :int 5
+        return: int
+        read:
+            return: x + 2
+Probe:
+    return: int
+    run:
+        import: @Library
+        return: Math\read(x := 1)
+end: Probe

@@ -1,0 +1,33 @@
+# the first branch that has the method and takes every element
+Actions:
+    case:
+        first:
+            x :int
+            return: int
+            other:
+                return: 1
+        second:
+            x :int
+            return: int
+            read:
+                return: 20 + x
+        third:
+            x :int
+            y :int
+            return: int
+            read:
+                return: x * 10 + y
+        fourth:
+            x :int
+            z :double
+            w :int 4
+            return: int
+            read:
+                return: 50 + w
+Args:
+    x :int 3
+Di3:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Di3

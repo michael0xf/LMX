@@ -114,13 +114,13 @@ ed('modifiers.lm2',('''        arena_owner_types_count_found_to_int:
             arena :@KernelArena
 '''))
 ed('walk.lm2',('''                if: name != 0 && Printer\\arena_name_word\\equals(arena name "call") != 0 && Walk\\state_holder_to_int_call\\own_word(state name holder) != 0
-                    written_call''','''                if: name != 0 && Walk\\lmx_text_to_int\\among(name "dispatch") != 0 && Walk\\state_name_to_ref_lmx\\structure(state name) = 0
+                    written_call''','''                if: name != 0 && Walk\\lmx_text_to_int\\among(name "dispatch") != 0 && Walk\\state_holder_to_int_call\\own_word(state name holder) != 0
                     refused_dispatch :int Walk\\state_holder_to_int_dispatch\\refused(state holder)
                     if: refused_dispatch != 0
                         return: refused_dispatch
                 if: name != 0 && Walk\\lmx_text_to_int\\among(name "call dispatch") != 0 && Walk\\state_holder_to_int_call\\own_word(state name holder) != 0
                     written_call'''),('''                if: label != 0 && Printer\\arena_name_word\\equals(arena label "call") != 0 && Walk\\state_holder_to_int_call\\own_word(state label (cast: (@KernelLmx) slot@)) != 0
-''','''                if: label != 0 && Walk\\lmx_text_to_int\\among(label "dispatch") != 0 && Walk\\state_name_to_ref_lmx\\structure(state label) = 0
+''','''                if: label != 0 && Walk\\lmx_text_to_int\\among(label "dispatch") != 0 && Walk\\state_holder_to_int_call\\own_word(state label (cast: (@KernelLmx) slot@)) != 0
                     refused_dispatch :int Walk\\state_holder_to_int_dispatch\\refused(state (cast: (@KernelLmx) slot@))
                     if: refused_dispatch != 0
                         return: refused_dispatch
@@ -183,13 +183,10 @@ ed('walk.lm2',('''                if: name != 0 && Printer\\arena_name_word\\equ
             return: @KernelLmx
             # the name that a written text says, `"read"`: 0 where the cell is no written text, or no name of the arena is spelled so
             named:
-                spelled :@KernelLmx Names\\arena_slot\\lookup(arena slot)
-                if: spelled = 0 || length(spelled) < 3U
+                if: slot@ = 0 || Printer\\arena_place\\field(arena slot) != Printer\\field\\literal || Records\\value\\type_of((cast: (@byte) slot@)) != Types\\arena_to_ref_lmx\\characters(arena)
                     return: 0
-                bytes :@char (cast: (@char) spelled\\storage)
-                if: bytes[0] != '"' || bytes[length(spelled) - 1U] != '"'
-                    return: 0
-                return: Names\\arena_bytes_count\\find(arena bytes + 1 length(spelled) - 2U)
+                said :@KernelLmx (cast: (@KernelLmx) slot@)
+                return: Names\\arena_bytes_count\\find(arena (cast: (@char) said\\storage) length(said))
         ---
         state_holder_found_number_to_int_dispatch:
             state :@WalkState
@@ -267,12 +264,10 @@ ed('walk.lm2',('''                if: name != 0 && Printer\\arena_name_word\\equ
 ''','''                if: Walk\\state_slot_text_to_int_path\\written(state code_cell text) != 0
                     return: 0
                 if: dispatched != 0
-                    # the way from the methods to the one chosen: `\\(1)case\\int\\read`
-                    if: LowerOut\\text_word_to_int\\add(text "\\\\(") != 0 || LowerOut\\text_number_to_int\\write(text occurrence) != 0 || LowerOut\\text_word_to_int\\add(text ")case\\\\") != 0
-                        return: 0
-                    if: LowerOut\\text_name_to_int\\add(text Names\\arena_address\\lookup(arena (cast: (@) dispatched\\parent))) != 0 || LowerOut\\text_char_to_int\\put(text '\\\\') != 0
-                        return: 0
-                    if: LowerOut\\text_name_to_int\\add(text Names\\arena_address\\lookup(arena (cast: (@) dispatched))) != 0
+                    # the call is written as a step of the methods by the word itself, and the step takes the method chosen (state_step_out_to_int): a branch may be headed by a word of a TYPE, or be the second
+                    # of its name
+                    state\\dispatched := dispatched
+                    if: LowerOut\\text_word_to_int\\add(text "\\\\dispatch") != 0
                         return: 0
                 if: LowerOut\\text_char_to_int\\put(text '(') != 0
                     return: 0
@@ -321,4 +316,97 @@ ed('interpreter.lm2',('''                if: callee = 0 && Printer\\arena_name_w
                     return: Interpreter\\state_failure_to_int\\raised(state "dispatch: no branch of the case has this method and takes this material")
                 return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state method given 0)
 '''))
+ed('walk.lm2',('''                if: length(found) = 0U || length(found) > 2U
+                    return: 0
+                cells :@@ (cast: (@@) found\\storage)
+                at :size_t 0U
+                while: at < length(found)
+                    field :int Printer\\arena_place\\field(arena cells + at)
+''','''                # `dispatch` has three, and one of them is a text
+                three :int Walk\\lmx_text_to_int\\among(name "dispatch")
+                if: length(found) = 0U || length(found) > 2U + (cast: (size_t) three)
+                    return: 0
+                cells :@@ (cast: (@@) found\\storage)
+                at :size_t 0U
+                while: at < length(found)
+                    field :int Printer\\arena_place\\field(arena cells + at)
+                    if: three != 0 && field = Printer\\field\\literal
+                        at := at + 1U
+                        continue
+'''))
+ed('layout.lm2',('''            running_method :@KernelLmx
+''','''            running_method :@KernelLmx
+            # the Structure whose elements the next call takes as its actuals, `args` of `call` and `dispatch`: a record of it, `x :int 3`, is the value of x and no declaration handed over
+            material :@KernelLmx
+'''))
+ed('interpreter.lm2',('''                return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state method material_of 0)
+''','''                state\\material := material_of
+                return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state method material_of 0)
+'''),('''                return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state method given 0)
+''','''                state\\material := given
+                return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state method given 0)
+'''),('''                inputs :size_t Interpreter\\state_group_label_to_size_t\\inputs(state callee\\parent 0)
+                present :@byte (cast: (@byte) Memory\\count_size\\allocate(inputs + 1U 1U))
+                if: present = 0
+                    return: Interpreter\\flows\\memory
+                at :size_t 0U
+                while: flow = Interpreter\\flows\\next && at < inputs
+''','''                of_material :int (cast: (int) (state\\material != 0 && state\\material = actuals))
+                state\\material := 0
+                inputs :size_t Interpreter\\state_group_label_to_size_t\\inputs(state callee\\parent 0)
+                present :@byte (cast: (@byte) Memory\\count_size\\allocate(inputs + 1U 1U))
+                if: present = 0
+                    return: Interpreter\\flows\\memory
+                at :size_t 0U
+                while: flow = Interpreter\\flows\\next && at < inputs
+'''),('''                    if: flow = Interpreter\\flows\\next && Interpreter\\state_group_label_marker_to_int\\is_type(state callee\\parent label) != 0
+                        flow := Interpreter\\state_slot_to_int\\computed(state valued)
+''','''                    of_record :int (cast: (int) (of_material != 0 && marked = Printer\\field\\record))
+                    if: of_record != 0
+                        label := Names\\arena_slot\\lookup(arena cells + at)
+                    if: flow = Interpreter\\flows\\next && Interpreter\\state_group_label_marker_to_int\\is_type(state callee\\parent label) != 0
+                        flow := Interpreter\\state_slot_to_int\\computed(state valued)
+'''),('''                            # a written group of values is data, never a piece of code
+                            if: Walk\\state_data_group_to_ref_lmx\\written(walking valued) = 0 && Interpreter''','''                            if: of_record != 0
+                                flow := Interpreter\\state_record_value_to_int\\loaded(state (cast: (@byte) valued@) state\\answer)
+                                Memory\\destination_source_count\\copy(state\\values + from + target, state\\answer, sizeof(StaticValue))
+                                present[target] := 1
+                                next := target + 1U
+                                at := at + 1U
+                                continue
+                            # a written group of values is data, never a piece of code
+                            if: Walk\\state_data_group_to_ref_lmx\\written(walking valued) = 0 && Interpreter'''))
+ed('walk.lm2',('''                while: at < length(holder)
+                    label :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
+                    if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && label != 0 && Printer\\arena_name_word\\equals(arena label ":=") != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        sides :@@ (cast: (@@) pair\\storage)
+                        named :@KernelLmx Names\\arena_slot\\lookup(arena sides)
+                        if: length(pair) != 2U || named = 0
+                            return: 0
+                        if: Printer\\arena_name_word\\equals(arena named "code") != 0
+                            code_cell''','''                # the operands of `dispatch` are read above
+                while: at < length(holder) && dispatched = 0
+                    label :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
+                    if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && label != 0 && Printer\\arena_name_word\\equals(arena label ":=") != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        sides :@@ (cast: (@@) pair\\storage)
+                        named :@KernelLmx Names\\arena_slot\\lookup(arena sides)
+                        if: length(pair) != 2U || named = 0
+                            return: 0
+                        if: Printer\\arena_name_word\\equals(arena named "code") != 0
+                            code_cell'''),('''                group :@KernelLmx out\\container
+                state\\wanted := name
+                callee :@KernelLmx chosen
+''','''                group :@KernelLmx out\\container
+                state\\wanted := name
+                # the step that `dispatch` made of itself: its method is chosen
+                if: chosen = 0 && state\\dispatched != 0 && Printer\\arena_name_word\\equals(arena name "dispatch") != 0
+                    chosen := state\\dispatched
+                    group := chosen\\parent
+                callee :@KernelLmx chosen
+'''))
+q=sys.argv[1]+'/layout.lm2'; s=open(q,encoding='utf-8').read()
+k=[l for l in s.split('\n') if 'stated_serial :size_t' in l]; assert len(k)==1,k
+s=s.replace(k[0]+'\n',k[0]+'\n            # the method that the last `dispatch(methods, code, args)` chose (kernel/walk.lm2 state_holder_to_ref_lmx_call)\n            dispatched :@KernelLmx\n'); open(q,'w',encoding='utf-8').write(s)
 print('dispatch lies')

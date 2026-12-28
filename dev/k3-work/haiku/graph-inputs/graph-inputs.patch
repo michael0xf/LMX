@@ -1,0 +1,32 @@
+--- a/tools/lmx_dev/generations_wsl.sh
++++ b/tools/lmx_dev/generations_wsl.sh
+@@ -151,6 +151,29 @@
+     echo "=== GENERATIONS DIFFER"; cmp "$B/3/lmx.c" "$B/4/lmx.c" | head -2; cmp "$B/3/lmx.lmx" "$B/4/lmx.lmx" | head -2
+     echo "verdict=GENERATIONS DIFFER" >> "$OUT/verdict.txt"; code=1
+ fi
++# THE GRAPH INPUTS (27 December, Opus, by mac-opus): every kernel method that takes the graph has the hidden input `lm0_graph`. 228 has 48 such
++# methods; a share of 26 December made them 959, three rows of letters fell and Mix grew by 16 %. One line of the C tells it before any row runs:
++# the definitions (not the prototypes, which end with `;`) of `KernelLmx * lm0_graph` in generation 3's C, beside the same count in the C of the
++# tool that stands. More than 10 over that count stops the step as the strict step does; LMX_GRAPH_INPUTS=ok lets a meant jump pass.
++graph_inputs() { grep -E '^static .*KernelLmx \* lm0_graph' "$1" | grep -v ';[[:space:]]*$' | wc -l | tr -d ' '; }
++if [ "$code" = 0 ]; then
++    GI_N=$(graph_inputs "$B/3/lmx.c")
++    if [ -n "$FROM" ]; then GI_STAND="${FROM%/*}/lmx.c"; else GI_STAND="$SEED/lmx.c"; fi
++    if [ -f "$GI_STAND" ]; then
++        GI_M=$(graph_inputs "$GI_STAND")
++        echo "kernel methods that take the graph: $GI_N (the tool that stands: $GI_M)" | tee -a "$OUT/verdict.txt"
++        if [ "$GI_N" -gt $((GI_M + 10)) ]; then
++            if [ "${LMX_GRAPH_INPUTS:-}" = ok ]; then
++                echo "GRAPH INPUTS JUMP allowed by LMX_GRAPH_INPUTS=ok" | tee -a "$OUT/verdict.txt"
++            else
++                echo "=== GRAPH INPUTS JUMP: $GI_N methods take the graph, the tool that stands has $GI_M (LMX_GRAPH_INPUTS=ok lets a meant jump pass)"
++                echo "verdict=REFUSED: GRAPH INPUTS JUMP ($GI_N methods take the graph; the tool that stands has $GI_M)" >> "$OUT/verdict.txt"; exit 1
++            fi
++        fi
++    else
++        echo "kernel methods that take the graph: $GI_N (the tool that stands: no lmx.c beside it, no comparison)" | tee -a "$OUT/verdict.txt"
++    fi
++fi
+ if [ "$#" -gt 0 ] && [ "$code" = 0 ]; then
+     [ "$1" = all ] && shift
+     # THE TOOL OF THE TABLE (26 December, Opus): generation 3's C compiled once more by gcc -O1, without -Werror, as tools/lm3/build.sh does for the

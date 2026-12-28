@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# the same by a letter; 77, or the number of the check
+Body:
+    return: int
+    run:
+        a :[]int [7 8 9]
+        d :@LmxDescriptor sys.descriptor(a)
+        # the three addresses are the live fields of the Array's header
+        if: (d\length)@ != 3U
+            return: 1
+        if: (cast: (@int) (d\storage)@)[1] != 8
+            return: 2
+        (d\length)@ := 2U
+        if: length(a) != 2U
+            return: 3
+        (d\length)@ := 3U
+        if: a[2] != 9
+            return: 4
+        # as the books write it, with no Model: the place takes the one of the value
+        e :[]int [4 5]
+        h :@ sys.descriptor(e)
+        if: (cast: (int) (h\length)@) != 2 || (cast: (int) length(h)) != 3
+            return: 5
+        return: 0
+
+Probe:
+    return: int
+    run:
+        r :int Body\run()
+        if: r != 0
+            return: r
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

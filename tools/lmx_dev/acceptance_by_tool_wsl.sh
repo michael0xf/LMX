@@ -39,8 +39,11 @@ JOBS=8
 TABLE=""
 CASES=""
 ENVLAUNCH=0
+# --list (27 December, speed; fable_pc, TOOL-START-COST-20261227.md, B1): every row is prepared, then ONE start of the tool translates them all by its list road
+# (tool.lm2 list_road: it reads its graph once and forks a child a case, --jobs places at once, 9 at most), then each product is compiled and run as before
+LISTROAD=0
 if [ "$#" -lt 3 ]; then
-    echo "usage: sh acceptance_by_tool_wsl.sh <the checkout> <the binary of the tool> <an out folder under /tmp/k3-coder-*> [--jobs N] [--table FILE] [<case> …]" >&2
+    echo "usage: sh acceptance_by_tool_wsl.sh <the checkout> <the binary of the tool> <an out folder under /tmp/k3-coder-*> [--jobs N] [--list] [--table FILE] [<case> …]" >&2
     exit 2
 fi
 shift 3
@@ -49,6 +52,7 @@ while [ "$#" -gt 0 ]; do
         --jobs) JOBS="$2"; shift 2 ;;
         --table) TABLE="$2"; shift 2 ;;
         --env-launch) ENVLAUNCH=1; shift ;;
+        --list) LISTROAD=1; shift ;;
         *) CASES="$CASES $1"; shift ;;
     esac
 done
@@ -123,6 +127,7 @@ export CFLAGS LIBS LMX_CSOURCES HERE
 # by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
 export CFLAGS LIBS
 
+[ "$LISTROAD" = 1 ] && [ "$ENVLAUNCH" = 1 ] && { echo "--list and --env-launch are two ways of one start" >&2; exit 2; }
 # one case: arguments name file entry expected note
 cat > "$OUT/one.sh" <<'SH'
 #!/bin/sh
@@ -142,6 +147,9 @@ prep() {
     return $p_rc
 }
 folder="$OUT/$name"
+# PHASE (--list): `prepare` ends before the translation, `rest` begins after it; empty is the whole case
+PHASE=${PHASE:-}
+[ "$PHASE" = rest ] && [ -f "$folder/result.tsv" ] && exit 0
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
 # LMX_KEEP=0 (the usage above): what a green case does not keep goes when the case ends, however it ends
@@ -159,12 +167,19 @@ drop_green() {
     rm -rf "$folder/sources" "$folder/built" "$folder/second" "$folder/elsewhere"
 }
 trap drop_green EXIT
+[ "$PHASE" = prepare ] && trap - EXIT
 # a case whose own recipe names C files of libraries (`sources:`) takes the row of its product; the others keep the row of the tool
 own_row() {
     grep -q '\.sources=' "$1/lmx.build" 2> /dev/null || return 0
     . "$HERE/target_row.sh"
     lmx_target "$1/lmx.build" "$ATOMIC"
 }
+# a refusal of the PREPARATION (26 December, opus): the table says `PREPARE <words>`, the preparation's own first line; never REFUSED, which is the translator's
+not_prepared() { cat "$folder/prepare.err" >&2; words=$(grep -m1 . "$folder/prepare.err" | cut -c1-200); result "PREPARE ${words:-no words from the preparation}"; }
+if [ "$PHASE" = rest ]; then
+    told=$(cat "$folder/told" 2> /dev/null) || told=125
+    case "$expected" in path:*) by_path=1; expected="${expected#path:}" ;; *) by_path="" ;; esac
+else
 if [ "$expected" = "n/a" ]; then result "N/A the case cannot run under the pinned TinyCC (see the table)"; exit 0; fi
 # path:<expected> - the product is started by its name through PATH from another folder, as a program found on a machine is: its text is beside it, not beside the run
 by_path=""
@@ -175,8 +190,6 @@ esac
 if [ ! -f "$SOURCES/tests/$file" ]; then result "PREPARE no file tests/$file in the checkout"; exit 0; fi
 # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
 # a case that could not be prepared is told as a red: without its line only the sum of the table would show that it is missing
-# a refusal of the PREPARATION (26 December, opus): the table says `PREPARE <words>`, the preparation's own first line; never REFUSED, which is the translator's
-not_prepared() { cat "$folder/prepare.err" >&2; words=$(grep -m1 . "$folder/prepare.err" | cut -c1-200); result "PREPARE ${words:-no words from the preparation}"; }
 prep "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
 # a row whose note says `start: full;` or `start: compact;` gives its recipe that start mode
 case "${5:-}" in
@@ -187,12 +200,17 @@ esac
 case "${5:-}" in
     *"start: full;"*|*"start: compact;"*) grep -q '^    start: ' "$folder/sources/recipe.lm2" || { result "PREPARE the start mode of the row is not in its recipe"; exit 0; } ;;
 esac
+if [ "$PHASE" = prepare ]; then
+    printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/list.line"
+    exit 0
+fi
 if [ "$ENVLAUNCH" = 1 ]; then
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
 else
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/sources/recipe.lm2" "$folder/sources" "$folder/sources/program.lm2" "$folder/product" > "$folder/tool.out" 2> "$folder/tool.err" )
 fi
 told=$?
+fi
 # 14: the translator wrote a unit that its own reader refuses: a fault of the translator, never an expected refusal; FAIL, counted apart
 if [ "$told" = 14 ]; then
     said=$(grep -h -m 1 "translator wrote" "$folder/tool.out" "$folder/tool.err" 2> /dev/null | cut -c1-240)
@@ -334,6 +352,7 @@ row_fault() {
     echo "the file $row_file does not declare the entry $row_entry"
     return 0
 }
+each_row() {
 while IFS= read -r row; do
     row=${row%"$CR"}
     [ -n "$row" ] || continue
@@ -349,9 +368,28 @@ ROW
     expected=$(printf '%s' "$expected" | tr -d '\r')
     entry=$(printf '%s' "$entry" | tr -d '\r')
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -lt 1200 ]; }; do sleep 0.3; done
-    "$OUT/one.sh" "$name" "$file" "$entry" "$expected" "$note" &
+    PHASE=$1 "$OUT/one.sh" "$name" "$file" "$entry" "$expected" "$note" &
 done < "$LIST"
 wait
+}
+if [ "$LISTROAD" = 0 ]; then
+    each_row ""
+else
+    each_row prepare
+    cat "$OUT"/*/list.line > "$OUT/list.tsv" 2> /dev/null
+    places=$JOBS; [ "$places" -le 9 ] || places=9
+    t0=$(date +%s)
+    ( cd "$OUT" && ulimit -v $((1212 * 1024)) && exec "$TOOL" "$OUT/list.tsv" 900 "$places" > "$OUT/list.out" 2> "$OUT/list.err" )
+    echo "=== the list road: exit $? for $(wc -l < "$OUT/list.tsv") cases, $places places, $(($(date +%s) - t0)) s"
+    # each case: its exit from the parent's line, its words from NAME.words beside its product (one file: the words of both streams)
+    while IFS="$TAB" read -r name rest; do
+        code=$(awk -v n="$name" '$1 == "case" && $2 == n && $3 == "exit" { print $4; exit }' "$OUT/list.out")
+        printf '%s\n' "${code:-125}" > "$OUT/$name/told"
+        if [ -f "$OUT/$name/$name.words" ]; then mv "$OUT/$name/$name.words" "$OUT/$name/tool.out"; else : > "$OUT/$name/tool.out"; fi
+        : > "$OUT/$name/tool.err"
+    done < "$OUT/list.tsv"
+    each_row rest
+fi
 { printf '# prepare: %s\n' "$PREP_NOTE"; cat "$OUT"/*/result.tsv 2> /dev/null | sort; } > "$OUT/results.tsv"
 grep -v '^#' "$OUT/results.tsv" | awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }'
 pass=$(awk -F'\t' '$2 == "PASS"' "$OUT/results.tsv" | wc -l)

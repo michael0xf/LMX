@@ -1,0 +1,24 @@
+# merge_ancestor_name.lm2 (fable_pc, 28 December 2026; a probe, not a row yet). A method of a merge result reads and writes a place of an
+# ancestor ABOVE its own Structure by name: is it the merge's copy of that place or the living one of the source?
+# Book 14.3.3 and 14.3.4, guide 7.2: «независимую копию используемого графа, включая нужных лексических владельцев» — the copy: 13.
+# The living ancestor (mac's reading of the copier of released 228): 28.
+#   the copy:   seen = 5 * 2 = 10, `widen` writes the copy, the living Config\scale stays 3, 10 + 3 = 13
+#   the living: seen = 5 * 3 = 15, `widen` makes the living Config\scale 13, 15 + 13 = 28
+Config:
+    scale :int 2
+Shape:
+    w :int 5
+    return: int
+    area:
+        return: w * Config\scale
+    widen:
+        Config\scale := Config\scale + 10
+        return: Config\scale
+Probe:
+    return: int
+    run:
+        made :@Shape (merge(@Shape ()))
+        Config\scale := 3
+        seen :int made\area()
+        made\widen()
+        return: seen + Config\scale

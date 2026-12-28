@@ -324,3 +324,57 @@ do not depend on it.
   actors, settings.
 The released kernel 228 is neither (A) nor (B): a named VALUE beside is carried (`free_carry`), a named STRUCTURE beside is refused
 (rows `post_native_made`, `copy_path_outside`). The leaning (A) is stronger; the word is still the author's — asked, not answered.
+
+## 11. CLOSED by the book and the contract: a made Thread is merge's deep copy of the used graph — (A). The question to the author is withdrawn (28 Dec)
+
+D, mine; read, nothing run. The author asked why merge's rules do not close the question. They do; I had not found the sentence
+that ties creating a Thread to them.
+- Book 15.8.1 (`html/LMX_semantics.ru.md` :3152, en :3151): «Создание выполняемого Message по модели, напротив, использует глубокое
+  построение графа и отдельную арену. Изменяемые настройки копируются; допущенные вечные ветви и общие нативные реализации сохраняют
+  ссылки по тому же исключению, что merge.»
+- Contract `docs/spec/LMX_semantics.en.md` :3429: the same, and «A child actor inherits the primitive conversion table, but not the
+  parent's entire live context»; :3234: «One merge copies the complete used graph with required references and lexical chains to a
+  zero parent, using one map … including necessary copied lexical ancestors».
+- 14.3.3, last sentence: the map does not capture the frames of the calling code. Textbook :2018 (startChild «переносит нужные ему
+  программы и данные»).
+15.5 and 17.1 say that nothing is SHARED and that what the template does not use does not come by itself; I over-read them on
+23–24 December as «its Structure only». Sections 9 and 10 are withdrawn on that; section 8 stands without its doubt.
+
+**The rule for `sys.thread(@S)`.** The new Thread's graph is merge's deep copy of S into its own arena, by one map: a reference cell
+and its used target; needed lexical ancestors, `parent` links through the map. Mine, as the reading of «used graph … lexical chains»:
+a name that the code of S (and of what is copied with it, transitively) finds lexically in an ancestor — a Structure or a place — is
+used, and its target is copied (a Structure whole, by the same rule); what the code does not name is not copied, and a name not
+found in the copy is refused by words. Values are those of the graph when the Thread is made, never the maker's frame. Kept by
+reference: `independent` + `immutable` branches after the check, admitted eternal branches, reusable native implementations.
+Afterwards nothing is shared.
+
+**What moves (sent to Opus and mac):** row 691 `copy_path_outside` → 6, exit 0, the maker's cell unchanged; row 601
+`post_native_made` → `peek` reads the copy's `Heard\bumps`; `free_carry` and mac's `copy-frames` are two halves of the one rule, the
+aim is one pass of the copier by the one map; `copied_reads` judges again; a count of the time and memory of making a Thread, before
+and after. NOT READ: how the kernel's `merge` copies the lexical chain today.
+
+The author did not write «(A)»; he pointed at merge's rules. The decision stands on the sentences above.
+
+## 12. The same for merge within one arena: the book means the copy; merge is not touched before a probe and a count (28 Dec)
+
+Opus's question, by mac's reading of the copier (repeated by neither of us): merge, copy and the Thread's copy go through one context
+and one map, but by NAMES merge takes nothing — an ancestor is copied as a link along `parent`, whole only when it holds a native
+body or somebody refers to it; what the code reads by name comes with the Thread's own scan only. So does a method of a merge
+result, in one arena, read the source's living ancestor or a copy?
+
+D, mine; read, one syntax check, nothing run. **The copy; the Thread does not differ.** Guide 7.2 (en :1558, :1590): «`merge` creates
+an independent copy of the used graph, including the required lexical owners … The source graph remains unchanged», «Mutable
+methods and the parents they need are copied»; book 14.3.3 «Mutable used graph material receives distinct storage»; 14.3.4 (ru
+:2614) after `merge` the copied method uses the copied parent and lexical owner; 14.3.5 merge duplicates «mutable records and their
+required lexical relationships» together. No sentence makes the arena a condition.
+
+Not shown by the book: no example and no row goes above the source's own Structure (guide's Product/Factory; rows merge_model,
+merge_shared, merge_twice, copy_merge_frame). «Used = what the code names in an ancestor» is my reading; told to the author, not
+answered.
+
+Order: Opus's slice stands (the scan into the one pass for the Thread's copy only, merge byte for byte). Before merge is touched:
+the probe `probes/merge_ancestor_name.lm2` (13 = the copy, 28 = the living ancestor; syntax accepted by the kernel-3 reader; to be
+run on released 228 by both roads) and finder's count of merge sources whose methods name something above or beside them. Nothing
+relies on the living one → merge joins the one pass in 230 with a count of time and memory; the author's own program relies on it →
+two texts of his disagree, the minimal example goes to him. The cost is said: every merge copies the helpers its methods name unless
+native or `independent` + `immutable`.

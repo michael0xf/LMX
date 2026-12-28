@@ -203,10 +203,39 @@ def identity(file):
     return (commit.read_text(encoding='utf-8').strip() if commit.exists() else 'no COMMIT beside it') + ' sha256 ' + digest
 
 
+# the fixed start of each cause of refusal; the rest of a refusal names what it is about and is not a cause of its own
+CAUSES = (
+    'the name is not declared',
+    'a failure of the method called is neither caught nor declared',
+    'a step through a bare `@` with no written value of a known model',
+    'return: value in a method whose group describes no result',
+    'The parent of what an input holds is not written yet',
+    'the call gives more actuals than the method has inputs',
+    'an Array is no address: the address of the Array is written',
+    'the library of this method is not among the components of the build',
+    'an operation whose operands only a conversion joins',
+    'the conversion table has no route',
+    'A name whose TYPE is not known here is not written yet',
+    'the address of a method whose input has a computed declared value',
+    'A statement that is a bare word is not written yet',
+    'a field read through a bare pointer, whose Structure is not named at the place, is not written yet',
+    'a path through a pointer to no Structure is not interpreted yet',
+    'a place of this TYPE is not interpreted yet',
+    'a call of what is not one method of the program is not interpreted yet',
+    'a dereference of a null pointer',
+    'a group of several expressions has no one value',
+    'a return: with a value where the group describes no result is not interpreted yet',
+    'a failure that no caller handles left the method that was started',
+)
+
+
 def words_table(rows):
     """The words of refusal by count, one table per road: the compiled road (Tool) and the interpreter (LM3)."""
     from collections import Counter
     def key(words):
+        for cause in CAUSES:
+            if words.startswith(cause):
+                return cause
         return words.split(' [')[0].strip()
     compiled = Counter('timeout' if row[6] == 'timeout' else key(row[7]) for row in rows if row[6] != '0' or row[7] != 'C')
     interp = Counter('timeout' if row[8] == 'timeout' else key(row[9]) for row in rows if row[8] != '0' and row[9] != '')

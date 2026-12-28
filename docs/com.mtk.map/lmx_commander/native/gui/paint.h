@@ -2,8 +2,8 @@
 #define NC_GUI_PAINT_H
 
 /* SDL raster port for NcPaint. The viewer owns its original, immutable
-   frame. The editor owns the current pixels, one undo and a PNG stream.
-   No filenames, file descriptors or language objects cross this boundary. */
+   frame. The editor owns the current pixels, one undo and an encoded copy.
+   Only the suffix selects a codec. No file I/O happens here. */
 typedef struct {
     unsigned *data;
     int w,h,dirty;
@@ -18,18 +18,18 @@ static struct {
     int active,x,y,cx,cy,panX,panY,zoom;
     int stroke,changed,pan,dragX,dragY;
     unsigned ink;
-    SDL_IOStream *png;
+    unsigned char *encoded;
     char info[256];
 } brush;
 
 int nc_paint_active(void) { return brush.active; }
 int nc_paint_dirty(void) { return brush.image.dirty; }
-void nc_paint_dispose_png(void) {
-    if (brush.png) SDL_CloseIO(brush.png);
-    brush.png=NULL;
+void nc_paint_dispose(void) {
+    nc_image_release(brush.encoded);
+    brush.encoded=NULL;
 }
 void nc_paint_end(void) {
-    nc_paint_dispose_png();
+    nc_paint_dispose();
     free(brush.image.data);
     free(brush.undo.data);
     memset(&brush,0,sizeof brush);
@@ -164,21 +164,35 @@ int nc_paint_resize(int w,int h,int image,int keep,int anchor) {
     nc_paint_center();
     return 1;
 }
-int nc_paint_encode(void) {
-    nc_paint_dispose_png();
+void nc_paint_name(char *line,const char *source) {
+    if (!source || strlen(source)>230) source="drawing";
+    strcpy(line,source);
+    char *ext=strrchr(line,'.');
+    if (ext && ext!=line) *ext=0;
+    size_t n=strlen(line);
+    if (photo.shown.pages>1)
+        snprintf(line+n,256-n,"-p%d.png",photo.shown.page+1);
+    else strcpy(line+n,"-paint.png");
+}
+int nc_paint_format(char *line,int step) {
+    int i=nc_format(line), count=(int)SDL_arraysize(nc_formats);
+    char *ext=strrchr(line,'.');
+    if (!ext || ext==line) ext=line+strlen(line);
+    if (ext==line) { strcpy(line,"drawing"); ext=line+7; }
+    const char *next=nc_formats[i<0 ? 0 : (i+count+step)%count];
+    if (ext-line+strlen(next)>=256) return 0;
+    strcpy(ext,next);
+    return 1;
+}
+int nc_paint_encode(const char *line) {
+    nc_paint_dispose();
+    int i=nc_format(line);
+    if (i<0) return 0;
     NcBitmap b=brush.image;
-    SDL_Surface *surface=SDL_CreateSurfaceFrom(b.w,b.h,SDL_PIXELFORMAT_ARGB8888,b.data,b.w*4);
-    if (!surface) return 0;
-    brush.png=SDL_IOFromDynamicMem();
-    int ok=brush.png && SDL_SavePNG_IO(surface,brush.png,false);
-    SDL_DestroySurface(surface);
-    Sint64 n=ok?SDL_GetIOSize(brush.png):0;
-    if (n<=0 || n>NC_IMAGE_BYTES) { nc_paint_dispose_png(); return 0; }
-    return (int)n;
+    if (!strcmp(nc_formats[i],".ico") && (b.w>256 || b.h>256)) return -1;
+    return nc_image_encode(nc_formats[i],b.data,b.w,b.h,&brush.encoded);
 }
-char *nc_paint_png(void) {
-    return SDL_GetPointerProperty(SDL_GetIOProperties(brush.png),SDL_PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER,NULL);
-}
+char *nc_paint_data(void) { return (char *)brush.encoded; }
 void nc_paint_saved(void) {
     brush.image.dirty=0;
     brush.undo.dirty=1;

@@ -13,14 +13,14 @@
 #error Commander requires 32-bit unsigned int and 8-bit bytes
 #endif
 
-/* Charge both decoders for live storage including the output raster.
+/* Charge stb and WebP for live storage including the output raster.
    Each allocation has an aligned length prefix. On success ownership of
    the last block passes to the viewer, independently of the next job. */
 #ifndef NC_IMAGE_WORK
 #define NC_IMAGE_WORK (320u * 1024 * 1024)
 #endif
 typedef union { size_t total; long double alignment; } Block;
-static size_t used;
+static __thread size_t used;
 
 static void *resize_block(void *ptr, size_t bytes) {
     Block *old = ptr ? (Block *)ptr - 1 : NULL;
@@ -69,6 +69,9 @@ static void release_block(void *ptr) {
 #define STBI_ONLY_GIF
 #define STBI_ONLY_BMP
 #define STBI_ONLY_PNG
+#define STBI_ONLY_PSD
+#define STBI_ONLY_TGA
+#define STBI_ONLY_HDR
 #define STBI_NO_STDIO
 #define STBI_NO_LINEAR
 #define STBI_NO_FAILURE_STRINGS
@@ -153,6 +156,10 @@ static unsigned char *first_image(const unsigned char *p, int bytes, int *w, int
     if (top_down) info.y = -info.y;
     if (!within_limits(info.x, info.y)) return NULL;
     switch (info.type) {
+    case STBI_type_tga:
+    case STBI_type_psd:
+    case STBI_type_hdr:
+        break;
     case STBI_type_png:
         if (!complete_png(p, bytes)) return NULL;
         break;
@@ -192,26 +199,94 @@ static unsigned char *first_image(const unsigned char *p, int bytes, int *w, int
     return rgba;
 }
 
-int nc_image_decode(const unsigned char *input, int bytes,
-                    unsigned int **pixels, int *width, int *height) {
+#include "image_raster.h"
+#include "image_tiff.h"
+#include "image_pdf.h"
+
+static int nc_png_encode(const unsigned *pixels, int w, int h, unsigned char **out) {
+    unsigned char *rgba = nc_raster_rgba(pixels, w*h, 0);
+    if (!rgba) return 0;
+    size_t n = 0;
+    unsigned char *data = tdefl_write_image_to_png_file_in_memory(rgba,w,h,4,&n);
+    free(rgba);
+    if (!data || !n || n > NC_IMAGE_BYTES) { free(data); return 0; }
+    *out = data;
+    return (int)n;
+}
+
+#include "image_ico.h"
+#include "image_svg.h"
+
+int nc_image_encode(const char *ext, const unsigned *pixels, int w, int h, unsigned char **out) {
+    if (!out) return 0;
+    *out = NULL;
+    if (!ext || !pixels || !within_limits(w,h)) return 0;
+    if (!strcmp(ext,".png")) return nc_png_encode(pixels,w,h,out);
+    if (!strcmp(ext,".ico")) return nc_ico_encode(pixels,w,h,out);
+    if (!strcmp(ext,".pdf")) return nc_pdf_encode(pixels,w,h,out);
+    if (!strcmp(ext,".svg")) return nc_svg_encode(pixels,w,h,out);
+    if (!strcmp(ext,".tiff") || !strcmp(ext,".tif")) return nc_tiff_encode(pixels,w,h,out);
+    return nc_raster_encode(ext,pixels,w,h,out);
+}
+
+void nc_image_release(unsigned char *out) { free(out); }
+
+static int looks_like_svg(const unsigned char *p, int n) {
+    int i = n >= 3 && !memcmp(p,"\xef\xbb\xbf",3) ? 3 : 0;
+    if (n > 4096) n = 4096;
+    while (i < n && (p[i]==' ' || p[i]=='\t' || p[i]=='\n' || p[i]=='\r')) ++i;
+    if (i == n || p[i] != '<') return 0;
+    for (; i+4 <= n; ++i) if (!memcmp(p+i,"<svg",4)) return 1;
+    return 0;
+}
+
+int nc_image_decode_page(const unsigned char *input, int bytes, int page, int *pages,
+                         unsigned **pixels, int *width, int *height) {
     if (pixels) *pixels = NULL;
     if (width) *width = 0;
     if (height) *height = 0;
-    if (!pixels || !width || !height || !input || bytes < 12 || bytes > NC_IMAGE_BYTES)
-        return 0;
-    int w = 0, h = 0;
-    unsigned char *rgba = first_image(input, bytes, &w, &h);
-    if (!rgba) return 0;
-    unsigned int *out = (unsigned int *)rgba;
-    for (int i = 0; i < w * h; ++i) {
-        const unsigned char *p = rgba + 4 * i;
-        out[i] = p[2] | p[1] << 8 | p[0] << 16 | (unsigned)p[3] << 24;
+    if (pages) *pages = 0;
+    if (!pixels || !width || !height || !pages || !input ||
+        bytes < 5 || bytes > NC_IMAGE_BYTES || page < 0) return 0;
+    int w=0, h=0, count=1, ok=1;
+    unsigned *out=NULL;
+    if (!memcmp(input,"%PDF-",5))
+        ok=nc_pdf_decode(input,bytes,page,&count,&out,&w,&h);
+    else if (!memcmp(input,"II*\0",4) || !memcmp(input,"MM\0*",4) ||
+             !memcmp(input,"II+\0",4) || !memcmp(input,"MM\0+",4))
+        ok=nc_tiff_decode(input,bytes,page,&count,&out,&w,&h);
+    else if (page) return 0;
+    else if (!memcmp(input,"qoif",4) || (input[0]=='P' && input[1]>='1' && input[1]<='7'))
+        ok=nc_raster_decode(input,bytes,&out,&w,&h);
+    else if (looks_like_svg(input,bytes))
+        ok=nc_svg_decode(input,bytes,&out,&w,&h);
+    else {
+        if (bytes < 12) return 0;
+        unsigned char *rgba = !memcmp(input,"\0\0\1\0",4)
+            ? nc_ico_read(input,bytes,&w,&h) : first_image(input,bytes,&w,&h);
+        if (!rgba) return 0;
+        out = (unsigned *)rgba;
+        for (int i=0; i<w*h; ++i) {
+            const unsigned char *p=rgba+4*i;
+            out[i]=p[2] | p[1]<<8 | p[0]<<16 | (unsigned)p[3]<<24;
+        }
     }
-    used -= ((Block *)rgba - 1)->total;
-    *pixels = out;
-    *width = w;
-    *height = h;
+    if (ok!=1 || !out || !within_limits(w,h) || page>=count) {
+        release_block(out);
+        return ok<0 ? ok : 0;
+    }
+    used -= ((Block *)out - 1)->total;
+    *pixels=out;
+    *width=w;
+    *height=h;
+    *pages=count;
     return 1;
+}
+
+int nc_image_decode(const unsigned char *input, int bytes,
+                    unsigned int **pixels, int *width, int *height) {
+    int pages;
+    return nc_image_decode_page(input,bytes,0,&pages,pixels,width,height)==1;
 }
 
 void nc_image_free(unsigned int *pixels) {

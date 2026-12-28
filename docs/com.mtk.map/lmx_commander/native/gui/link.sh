@@ -18,7 +18,7 @@ case $target in
             echo SDL_free
         } > "$dir/SDL3.def"
         printf '%s\n' 'LIBRARY ncfont.dll' EXPORTS nc_font_open nc_font_close nc_font_draw > "$dir/ncfont.def"
-        printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_free > "$dir/nc_image.def"
+        printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_decode_page nc_image_free nc_image_encode nc_image_release > "$dir/nc_image.def"
         set -- "$@" "$dir/nc_image.def" "$dir/SDL3.def" "$dir/ncfont.def" -Wl,-subsystem=gui ;;
     linux)
         set -- "$@" "-L$out" -lSDL3 -lncfont -lnc_image '-Wl,-rpath=$ORIGIN' ;;

@@ -101,7 +101,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 | Linux x86-64 kit | ZIP archive | Unpacked |
 | --- | --- | --- |
 | LMX-Embedded 227-abi1-preview2 | 2.90 MB | 10.04 MB |
-| [LMX Commander 227-r2](verify-downloads.en.md#commander) | 16.95 MB | 52.18 MB |
+| [LMX Commander 227-r3](verify-downloads.en.md#commander) | 17.23 MB | 52.81 MB |
 | Loader library 226-r2 | 2.39 MB | 8.93 MB |
 
 The `liblmx.so` library itself takes up **9.93 MB** in the unpacked LMX-Embedded kit. The remaining files are headers, examples, the Python package, the verification program and licenses.

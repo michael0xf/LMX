@@ -15,7 +15,7 @@
    worker touches its own duplicate of the open input and the new pixels.
    It cannot address the LMX graph. Reap before accepting any result. */
 typedef struct {
-    int fd,bytes,w,h;
+    int fd,bytes,w,h,page,pages;
     unsigned *pixels;
     unsigned char *memory;
 } NcRaster;
@@ -26,17 +26,27 @@ static struct {
     char message[112];
 } photo;
 
-int nc_picture_name(const char *path) {
+/* Canonical extensions first. Aliases open and save with the same codec
+   without duplicating steps in the format selector. */
+static const char *const nc_formats[]={
+    ".png",".jpg",".webp",".gif",".bmp",".tiff",".pdf",".svg",".ico",
+    ".qoi",".tga",".psd",".hdr",".pbm",".pgm",".ppm",".pnm",".pam"
+};
+static int nc_format(const char *path) {
     const char *s=path?strrchr(path,'.'):NULL;
-    if (!s) return 0;
-    static const char *ext[]={".png",".jpeg",".jpg",".gif",".webp",".bmp"};
-    for (int i=0;i<6;++i) if (!SDL_strcasecmp(s,ext[i])) return 1;
-    return 0;
+    if (!s || s==path) return -1;
+    if (!SDL_strcasecmp(s,".jpeg") || !SDL_strcasecmp(s,".jpe")) s=".jpg";
+    if (!SDL_strcasecmp(s,".tif")) s=".tiff";
+    for (int i=0;i<(int)SDL_arraysize(nc_formats);++i)
+        if (!SDL_strcasecmp(s,nc_formats[i])) return i;
+    return -1;
 }
+int nc_picture_name(const char *path) { return nc_format(path)>=0; }
 int nc_picture_ready(void) { return photo.shown.pixels!=NULL; }
 int nc_picture_active(void) { return photo.active; }
 void nc_picture_close(void) {
     if (photo.shown.pixels) nc_image_free(photo.shown.pixels);
+    free(photo.shown.memory);
     photo.shown=(NcRaster){0};
     if (photo.waiting) {
         if (photo.queued.fd>=0) nc_drop_fd(photo.queued.fd);
@@ -61,8 +71,13 @@ static int SDLCALL nc_decode_task(void *ptr) {
         done+=n;
     }
     if (r->fd>=0) nc_drop_fd(r->fd);
-    int ok=done==r->bytes && nc_image_decode(input,done,&r->pixels,&r->w,&r->h);
-    free(input);
+    int pages=0;
+    int ok=done==r->bytes ? nc_image_decode_page(input,done,r->page,&pages,
+                                                 &r->pixels,&r->w,&r->h) : 0;
+    if (ok==1) r->pages=pages;
+    /* Retain only a paged document. A bad page must not prevent going back. */
+    if (r->pages>1) r->memory=input;
+    else free(input);
     return ok;
 }
 static void nc_begin_task(void) {
@@ -82,12 +97,15 @@ static int nc_collect_picture(int quit) {
     int ok=0;
     SDL_WaitThread(photo.worker,&ok);
     photo.worker=NULL;
-    if (photo.obsolete || !ok) {
-        if (photo.running.pixels) nc_image_free(photo.running.pixels);
-        if (!photo.obsolete) strcpy(photo.message,"Invalid or unsupported image");
+    if (photo.obsolete) {
+        nc_image_free(photo.running.pixels);
+        free(photo.running.memory);
     } else {
         photo.shown=photo.running;
-        photo.message[0]=0;
+        if (ok==1) photo.message[0]=0;
+        else if (ok==-1) strcpy(photo.message,"PDF requires libpoppler-glib.so.8");
+        else if (ok==-2) strcpy(photo.message,"SVG requires librsvg-2.so.2");
+        else strcpy(photo.message,"Invalid or unsupported image or page");
     }
     nc_begin_task();
     return photo.active;
@@ -97,7 +115,7 @@ static int nc_collect_picture(int quit) {
 void nc_picture_memory(void *data,int bytes) {
     nc_picture_close();
     photo.active=1;
-    photo.queued=(NcRaster){-1,bytes,0,0,NULL,data};
+    photo.queued=(NcRaster){.fd=-1,.bytes=bytes,.memory=data};
     photo.waiting=1;
     strcpy(photo.message,"Reading image...");
     nc_begin_task();
@@ -116,15 +134,33 @@ void nc_picture_load(int fd,long long size) {
     int copy=fcntl(fd,F_DUPFD_CLOEXEC,0);
 #endif
     if (copy<0) { strcpy(photo.message,"Cannot retain image input"); return; }
-    photo.queued=(NcRaster){copy,(int)size,0,0,NULL,NULL};
+    photo.queued=(NcRaster){.fd=copy,.bytes=(int)size};
     photo.waiting=1;
     strcpy(photo.message,"Reading image...");
     nc_begin_task();
 }
+int nc_picture_page(int step) {
+    const NcRaster *r=&photo.shown;
+    if (photo.worker || photo.waiting) return 1;
+    if (r->pages<=1 || !r->memory) return 0;
+    int page=r->page+step;
+    if (page<0 || page>=r->pages) return 1;
+    photo.queued=(NcRaster){.fd=-1,.bytes=r->bytes,.page=page,.pages=r->pages,.memory=r->memory};
+    nc_image_free(r->pixels);
+    photo.shown=(NcRaster){0};
+    photo.dx=photo.dy=0;
+    photo.waiting=1;
+    snprintf(photo.message,sizeof photo.message,"Page %d/%d ...",page+1,photo.queued.pages);
+    nc_begin_task();
+    return 1;
+}
 char *nc_picture_status(void) {
     if (!photo.shown.pixels) return photo.message;
-    snprintf(photo.message,sizeof photo.message,"%d x %d   %s",photo.shown.w,photo.shown.h,
-        photo.actual?"1:1":"Fit");
+    int n=0;
+    if (photo.shown.pages>1)
+        n=snprintf(photo.message,sizeof photo.message,"Page %d/%d   ",photo.shown.page+1,photo.shown.pages);
+    snprintf(photo.message+n,sizeof photo.message-n,"%d x %d   %s",photo.shown.w,photo.shown.h,
+             photo.actual?"1:1":"Fit");
     return photo.message;
 }
 void nc_picture_move(int key) {

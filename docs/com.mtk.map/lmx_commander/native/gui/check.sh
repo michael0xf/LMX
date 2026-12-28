@@ -12,6 +12,7 @@ mkdir "$out/Left" "$out/Right" "$out/bin"
 printf "%s\n" mix-probe 漢字 > "$out/probe.txt"
 cp "$here"/../../layout.lmx "$here"/../../menus.lmx "$out/Left/"
 cp "$here"/../../example.lmx "$out/Right/"
+sh "$here/image_roundtrip.sh" "$2"
 # Reuse the exact two-pixel decoder fixtures, including one truncated PNG.
 sh "$here/image_check.sh" -- "$1" "$2" --fixtures "$out/Left"
 app=lmx_commander

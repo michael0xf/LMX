@@ -24,12 +24,12 @@
             if: k != 1103 && k != 1104
                 c.nc_picture_move(k)
                 return: 1
-            if: p\backToTerms || c.nm_viewing()
-                return: 1
-            source :@Page side\get(1 - State\side)
             step :int 1
             if: k = 1103
                 step := -1
+            if: c.nc_picture_page(step) || p\backToTerms || c.nm_viewing()
+                return: 1
+            source :@Page side\get(1 - State\side)
             i :int source\focus + step
             count :int NcDirectory\count\size(source\folder)
             while: i >= 0 && i < count

@@ -20,6 +20,15 @@ extern "C" {
 #endif
 NC_IMAGE_API int nc_image_decode(const unsigned char *input, int bytes,
                                  unsigned int **pixels, int *width, int *height);
+/* Pages are zero-based. Return 1 on success, 0 on invalid input or page,
+   -1 for unavailable PDF rendering, -2 for unavailable SVG rendering. */
+NC_IMAGE_API int nc_image_decode_page(const unsigned char *input, int bytes,
+        int page, int *pages, unsigned **pixels, int *width, int *height);
+/* Lowercase suffix including dot. The result is a byte count, 0 on failure.
+   Encoded data and decoded pixels have separate release functions. */
+NC_IMAGE_API int nc_image_encode(const char *suffix, const unsigned *pixels,
+                                  int width, int height, unsigned char **out);
+NC_IMAGE_API void nc_image_release(unsigned char *out);
 NC_IMAGE_API void nc_image_free(unsigned int *pixels);
 #ifdef __cplusplus
 }

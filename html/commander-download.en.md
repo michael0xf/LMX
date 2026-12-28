@@ -43,6 +43,8 @@ Open the destination folder in one panel. Select a file in the other, press **F5
 | Esc | Cancel or leave the viewer |
 | F10 | Exit Commander |
 
+**LMX Paint in window mode.** Open an image with **F4**, press **F2** and choose a format with **Tab** or type the extension. For a multipage PDF or TIFF, first press **F3**, select a page with **PgUp** and **PgDn**, then press **F4**. Saving a PDF turns text into part of the image. On Linux, viewing third-party PDF files requires Poppler GLib. SVG files require librsvg 2.52 or later.
+
 <a id="pair"></a>
 ## Work with someone on another computer
 

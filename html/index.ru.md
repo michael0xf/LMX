@@ -30,11 +30,11 @@
 10. [Чат с агентом](read.html?doc=chat&lang=ru) — как задать вопрос о том, что сейчас на панели.
 11. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
-13. <a id="downloads"></a>**Скачать LMX Commander 227-r2** · [Подписи и контрольные суммы](verify-downloads.ru.md)
-    - Полная графическая версия — [Linux x86-64 · ZIP 16,95 МБ](downloads/227-r2/LMX-Commander-Window-227-r2-linux-x86_64.zip) · после распаковки 52,18 МБ
-    ## Что входит в полную сборку LMX Commander (около 52 МБ)
+13. <a id="downloads"></a>**Скачать LMX Commander 227-r3** · [Подписи и контрольные суммы](verify-downloads.ru.md)
+    - Полная графическая версия — [Linux x86-64 · ZIP 17,23 МБ](downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip) · после распаковки 52,81 МБ
+    ## Что входит в полную сборку LMX Commander (около 53 МБ)
     > Единое автономное приложение для оконного и терминального режимов объединяет работу с файлами, данными, кодом и ИИ-агентами.
-    - **Файлы и редактирование.** Классический двухпанельный файловый менеджер, блокнот с [удалённой массовой правкой](read.html?doc=commander&lang=ru#shared-replace) и встроенный [MP3-плеер](read.html?doc=tools&lang=ru#player).
+    - **Файлы и редактирование.** Классический двухпанельный файловый менеджер, блокнот с [удалённой массовой правкой](read.html?doc=commander&lang=ru#shared-replace), встроенный [MP3-плеер](read.html?doc=tools&lang=ru#player) и [преобразование изображений и страниц PDF в Paint](read.html?doc=paint&lang=ru#pages).
     - **Данные и бэкенд.** Оригинальный [навигатор по базам данных](read.html?doc=db-navigator&lang=ru) и [построитель микросервисов](read.html?doc=microservice&lang=ru#service).
     - **ИИ и живая среда.** Встроенный [ИИ-чат](read.html?doc=chat&lang=ru), [локальный API и MCP-сервер по HTTP](read.html?doc=agents&lang=ru), живой интерпретатор LMX с сериализацией состояния в исходный код.
     - **В разработке.** [LMX Paint](read.html?doc=paint&lang=ru), [терминал SSH](read.html?doc=ssh&lang=ru), [LMX Math](read.html?doc=math&lang=ru) и полноценная [IDE](read.html?doc=ide&lang=ru) (начиная с версии 230).

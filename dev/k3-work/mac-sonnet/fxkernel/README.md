@@ -16,6 +16,15 @@
 
 **Who sees the name.** A program sees `FxKernel` only by `import: fx.*` with `fx` among the packages of its recipe (compiled road). The interpreter still sees it without the import: a leak of the interpreter, which mac-opus mends; the row `fxk_not_imported` asks the compiled road now, the interpreter later. A program that takes the library names `packages: fx` too.
 
-**Rows** (ACCEPTANCE-ROWS.tsv, the 230 tool): nine of eleven answer as written, `fx_array` among them without field-owner-faults. The two with the library (`fx_library_names`, `fx_library_foldl`) are refused; they wait for a call through a face field from a method of the library.
+**Rows** (ACCEPTANCE-ROWS.tsv, the 230 tool). The eight of the bridge stand in `tests/` (there the program file is itself a package and `import: fx.*` brings the names); the four of the library and of the missing import are ordinary programs in `programs/`, as library rows are.
 
-**Behind the bridge.** `foldl` through `lmx_library` says «A call of a method reached through a path is not written yet. arrayInfo» in `lmx_library\FxSeqInfo\get` and the same for `arrayRead` in `FxSeqRead\read` (with the earlier kernel-module form; field-owner-faults does not change it). `tools/kernel_status.py` pastes the library into the program, where a package is not imported: its count moves only when it takes the library by `library:` with `fx`.
+**Behind the bridge** (`foldl` through `lmx_library`, the package form, compiled road): the bridge itself is in no refusal now. Three remain, each in another's hands:
+1. «a call through a field of a method that takes a place of an owner above it fold» — field-owner-faults (mac-opus, in the tree of 231);
+2. «A statement that is a bare word is not written yet» for `FxCallFailure` and `FxKernelFailure` in `FxThrows\call` and `FxThrows\kernel` (src/failures.lmx) — examples;
+3. «copy of an empty group in code out» in `FxTwo\make` (src/generic_runtime.lmx:29, `out :@ (copy(()))`) — mac-opus.
+
+`graph.names(@Digits)[0]` is refused too: «a step after a call through a field that holds a method».
+
+**`import: K.*` in an ordinary program** brings no name, of `fx` or of another package: `import: parts.*` with `Parser\read()` says «A name that is not declared here is not written yet. Parser», the same file as a package of its own answers 2, and `parts.Parser\read()` answers 2. By a letter the interpreter answers 2 to the first program too. The row `parts_import_program` holds it with its expectation; mac-opus has it for 232.
+
+`tools/kernel_status.py` pastes the library into the program, where a package is not imported: its count moves only when it takes the library by `library:` with `packages: fx`.

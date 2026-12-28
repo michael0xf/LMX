@@ -1,11 +1,13 @@
-fxk_signature	../programs/fxk_signature.lm2	Probe\run	7	packages: fx; a name without a body writes its name to stderr and throws FxKernelFailure
-fxk_raise	../programs/fxk_raise.lm2	Probe\run	8	packages: fx; a name without a result
-fxk_frameslot	../programs/fxk_frameslot.lm2	Probe\run	9	packages: fx; three inputs by name
-fxk_accepts	../programs/fxk_accepts.lm2	Probe\run	11	packages: fx; a missing requirement is FxTypeToken, a default input left out
-fxk_fieldnames	../programs/fxk_fieldnames.lm2	Probe\run	2	packages: fx; fieldNames: one entry per field
-fxk_accepts_model	../programs/fxk_accepts_model.lm2	Probe\run	10	packages: fx; acceptsRequirement over a model and over a TYPE
-fx_array	../programs/fx_array.lm2	Probe\run	0	packages: fx; the bridge over Arrays (mac-numbers), needs field-owner-faults
-fx_array_letter	../programs/fx_array_letter.lm2	-	77	packages: fx; the same by a letter
+fxk_signature	fxk_signature.lm2	Probe\run	7	packages: fx; a name without a body writes its name to stderr and throws FxKernelFailure
+fxk_raise	fxk_raise.lm2	Probe\run	8	packages: fx; a name without a result
+fxk_frameslot	fxk_frameslot.lm2	Probe\run	9	packages: fx; three inputs by name
+fxk_accepts	fxk_accepts.lm2	Probe\run	11	packages: fx; a missing requirement is FxTypeToken, a default input left out
+fxk_fieldnames	fxk_fieldnames.lm2	Probe\run	2	packages: fx; fieldNames: one entry per field
+fxk_accepts_model	fxk_accepts_model.lm2	Probe\run	10	packages: fx; acceptsRequirement over a model and over a TYPE
+fx_array	fx_array.lm2	Probe\run	0	packages: fx; the bridge over Arrays (mac-numbers), needs field-owner-faults
+fx_array_letter	fx_array_letter.lm2	-	77	packages: fx; the same by a letter
 fxk_not_imported	../programs/fxk_not_imported.lm2	Probe\run	refused:15 A name that is not declared here is not written yet. FxKernel in Probe\run	packages: fx; a program without the import does not see the bridge (compiled road; the interpreter still does, to be mended)
 fx_library_names	../programs/fx_library_names.lm2	Probe\run	3	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; graph.names through the bridge, needs a call through a face field
 fx_library_foldl	../programs/fx_library_foldl.lm2	Probe\run	1	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; foldl through the bridge, needs a call through a face field
+fx_library_names_count	../programs/fx_library_names_count.lm2	Probe\run	1	packages: fx; library: docs/spec/patterns/LMX_Fn_Receivers/src; graph.names through the bridge, the entries counted
+parts_import_program	../programs/parts_import_program.lm2	Probe\run	2	packages: parts; waits mac-opus: the compiled road says «A name that is not declared here is not written yet. Parser», the interpreter answers 2

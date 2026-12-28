@@ -1,0 +1,14 @@
+Digits: 0x7
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            names :@ graph.names(@Digits)
+            got := (cast: (int) length(names))
+            catch:
+                FxKernelFailure:
+                    got := 99
+                FxTypeToken:
+                    got := 98
+        return: got

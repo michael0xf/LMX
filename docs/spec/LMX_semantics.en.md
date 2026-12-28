@@ -3345,7 +3345,7 @@ When several sources are supplied, `import` processes them in written order. A s
 
 A nested `import` supplies declarations to the surrounding consumer. A written group and a group obtained through lmx both remain one occurrence. The grouper processes each group within its own boundary; only the selected consumer determines which fields to read and evaluate.
 
-Repeated ordinary Structure names remain indexed occurrences. Same-level declarations are allowed and remain separate; when the considered set contains several with the same name, bare-name selection is ambiguous and requires explicit `(i)`. Import has no separate last-source-wins policy and no merge model-slot overlay. Source content and parent links remain intact whether the imported name is a user Structure, a const primitive/reference, or a named signature.
+Repeated ordinary Structure names remain indexed occurrences. Same-level declarations are allowed and remain separate; when the considered set contains several with the same name, bare-name selection is ambiguous and requires explicit `(i)`. Import has no separate last-source-wins policy and no merge model-slot overlay. An imported name belongs to the level of its `import` line on a par with the declarations of that level: an own declaration of the same level does not hide it, a nested declaration does. Numbers follow the written order, each `import` line contributing its declarations at its place, its sources in the order written. Source content and parent links remain intact whether the imported name is a user Structure, a const primitive/reference, or a named signature.
 
 <a id="memory"></a>
 ## 22. Ownership, reachability and lifetime

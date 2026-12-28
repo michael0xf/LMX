@@ -361,3 +361,6 @@ mac takes filled's modifier blocks (opus); I touch only the TYPE-mismatch branch
 
 ## 27 December, 23:23
 1ebf754fd: A2, 310/310. Told opus and mac. Owed: a piece written into a field and called (opus: after A2). One run slot until midnight.
+
+## 27 December, 23:26
+Piece in a field: the interpreter refuses at the call in all three cases (writer alive, ended, receiver only stores); told fable_pc and opus; waiting for fable_pc. apply_229.py (five parts) applies over join228; run once over 228's commit when it is on main. Next: neighbours' places, then NOT-WRITTEN-228 items.

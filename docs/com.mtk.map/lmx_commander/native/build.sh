@@ -45,7 +45,8 @@ cp "$here"/table_*.lm2 "$dir/src/modules/"
 for name in qr link; do
     cp "$here/qr/$name.lm2" "$dir/src/modules/qr_$name.lm2"
 done
-for source in "$here"/qr_*.lm2; do
+cp "$here/panels/rename.lm2" "$dir/src/modules/"
+for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2; do
     if [ -f "$source" ]; then cp "$source" "$dir/src/modules/"; fi
 done
 if [ "${NC_SDL:-0}" = 1 ]; then

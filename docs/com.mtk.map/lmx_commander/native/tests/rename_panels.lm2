@@ -1,0 +1,212 @@
+include: "<stdio.h>"
+include: "<sys/stat.h>"
+include: "<unistd.h>"
+
+# Test only the screen, keyboard and actual files. The driver has no access
+# to the rename plan, journal or table owner's private state.
+RenamePanels:
+    file:
+        path :@char
+        data :@char
+        expect:
+            if: check.terminal\failed() = 0
+                Panels.expect\that(Panels.file\same(path data) "Unexpected file contents" path)
+    path:
+        name :@char
+        missing:
+            if: check.terminal\failed() = 0 && c.access(name c.F_OK) = 0
+                PseudoTerminal.failure\report("Unexpected destination on disk" name)
+    window:
+        return: int
+        open:
+            if: Panels.file\put("Right/peer.txt" "untouched") = 0 || Panels.test\open() = 0
+                return: 0
+            check.window\resize(180 36)
+            check.screen\step("" "peer.txt")
+            return: 1
+    plan:
+        open:
+            check.screen\step("\033y\033[F\033[A\033[A\033[A\033[A\033[A\r" "Переименование")
+        check:
+            check.screen\step("\033[15~" "Проверено")
+        review:
+            check.screen\step("\033OQ" "Применить план")
+        accept:
+            check.screen\step("\r" "Имена изменены")
+            path\missing(".lmx-rename.pending")
+        reverse:
+            plan\review()
+            plan\accept()
+        leave:
+            check.screen\step("\033" "peer.txt")
+            file\expect("Right/peer.txt" "untouched")
+    photos:
+        originals:
+            file\expect("Left/Берег/IMG_20261228_001.jpg" "first")
+            file\expect("Left/Берег/IMG_20261228_002.jpg" "second")
+            file\expect("Left/Порт/IMG_20261228_003.jpg" "third")
+            path\missing("Left/Берег/Море 01.jpg")
+            path\missing("Left/Берег/Море 02.jpg")
+            path\missing("Left/Порт/Море 03.jpg")
+    series:
+        return: int
+        run:
+            if: Panels.folder\prepare("series") = 0 || c.mkdir("Left/Берег" 448) != 0 || c.mkdir("Left/Порт" 448) != 0
+                return: 1
+            if: Panels.file\put("Left/Берег/IMG_20261228_001.jpg" "first") = 0 || Panels.file\put("Left/Берег/IMG_20261228_002.jpg" "second") = 0
+                return: 1
+            if: Panels.file\put("Left/Порт/IMG_20261228_003.jpg" "third") = 0 || window\open() = 0
+                return: 1
+            check.screen\step("\033[B\r" "IMG_20261228_001.jpg")
+            check.screen\step("\033[B\033[2~\033[B\033[2~" "2 selected")
+            check.screen\step("\033[H\r" "Порт")
+            check.screen\step("\033[F\r" "IMG_20261228_003.jpg")
+            check.screen\step("\033[B\033[2~" "3 selected")
+            plan\open()
+            check.screen\step("\033[17~Море \r\r\r\r" "Море 01.jpg")
+            check.line\has(0 "Море 02.jpg")
+            check.line\has(0 "Море 03.jpg")
+            check.screen\step("\033[H\033[B\033OS\033[F!\r" "Море 02.jpg!")
+            check.screen\step("\032" "Море 02.jpg")
+            check.line\lacks(0 "Море 02.jpg!")
+            # The third file lives in another directory, so it may use
+            # exactly the same proposed name as the first one.
+            check.screen\step("\033[FМоре 01.jpg\r" "Море 01.jpg")
+            check.line\lacks(0 "Море 03.jpg")
+            plan\check()
+            check.screen\step("\032" "Море 03.jpg")
+            check.screen\step("\023\023" "Море 03.jpg")
+            plan\check()
+            photos\originals()
+            plan\review()
+            check.line\has(0 "файлов 3 · каталогов 2")
+            check.screen\step("\033" "F2 Применить")
+            photos\originals()
+            plan\review()
+            photos\originals()
+            plan\accept()
+            file\expect("Left/Берег/Море 01.jpg" "first")
+            file\expect("Left/Берег/Море 02.jpg" "second")
+            file\expect("Left/Порт/Море 03.jpg" "third")
+            plan\reverse()
+            photos\originals()
+            plan\leave()
+            check.line\has(0 "*IMG_20261228_003.jpg")
+            return: check.terminal\close()
+    fixture:
+        folder :@char
+        count :int
+        return: int
+        open:
+            if: Panels.folder\prepare(folder) = 0 || Panels.file\put("Left/A.jpg" "alpha") = 0 || Panels.file\put("Left/B.jpg" "bravo") = 0 || Panels.file\put("Left/C.jpg" "charlie") = 0 || window\open() = 0
+                return: 0
+            check.screen\step("\033[B\033[2~\033[B\033[2~" "2 selected")
+            if: count = 3
+                check.screen\step("\033[B\033[2~" "3 selected")
+            plan\open()
+            return: 1
+    files:
+        a :@char
+        b :@char
+        third :@char
+        expect:
+            file\expect("Left/A.jpg" a)
+            file\expect("Left/B.jpg" b)
+            file\expect("Left/C.jpg" third)
+    cycles:
+        count :int
+        return: int
+        run:
+            folder :@char "exchange"
+            if: count = 3
+                folder := "cycle"
+            if: fixture\open(folder count) = 0
+                return: 1
+            if: count = 2
+                check.screen\step("B.jpg\r\033[BA.jpg\r" "A.jpg")
+            else:
+                check.screen\step("B.jpg\r\033[BC.jpg\r\033[BA.jpg\r" "A.jpg")
+            plan\check()
+            check.line\has(0 "Освобождается")
+            check.screen\step("\025\033OR" "Переименование")
+            check.screen\step("\033OR\025" "Переименование")
+            plan\review()
+            files\expect("alpha" "bravo" "charlie")
+            plan\accept()
+            if: count = 2
+                files\expect("bravo" "alpha" "charlie")
+            else:
+                files\expect("charlie" "alpha" "bravo")
+            plan\reverse()
+            files\expect("alpha" "bravo" "charlie")
+            plan\leave()
+            check.line\has(0 "*A.jpg")
+            check.line\has(0 "*B.jpg")
+            return: check.terminal\close()
+    rejected:
+        return: int
+        run:
+            if: fixture\open("invalid" 2) = 0
+                return: 1
+            # The unmarked C belongs to somebody else.
+            check.screen\step("C.jpg\r\033[15~" "Есть ошибки")
+            check.line\has(0 "Конфликт")
+            check.screen\step("\033OS\033[F\177\177\177\177\177\r\033[15~" "Есть ошибки")
+            check.line\has(0 "Недопустимое имя")
+            check.screen\step("bad/name\r\033[15~" "Есть ошибки")
+            check.line\has(0 "Недопустимое имя")
+            check.screen\step("D.jpg\r\033[BD.jpg\r\033[15~" "Есть ошибки")
+            check.line\has(0 "Конфликт")
+            check.screen\step("\033[18~A.jpg\r\033[15~" "Есть ошибки")
+            check.line\has(0 "Строк 1 / 2")
+            check.screen\step("\033OQ" "Есть ошибки")
+            check.line\lacks(0 "Применить план")
+            files\expect("alpha" "bravo" "charlie")
+            path\missing("Left/D.jpg")
+            check.screen\step("\033" "Отказаться от правок плана")
+            check.screen\step("\r" "peer.txt")
+            path\missing(".lmx-rename.pending")
+            return: check.terminal\close()
+        stale:
+            if: fixture\open("stale" 2) = 0
+                return: 1
+            check.screen\step("X.jpg\r\033[BY.jpg\r" "Y.jpg")
+            plan\check()
+            plan\review()
+            if: Panels.file\put("Right/replacement" "external") = 0 || c.rename("Right/replacement" "Left/B.jpg") != 0
+                PseudoTerminal.failure\report("Cannot replace checked file" "Left/B.jpg")
+            check.screen\step("\r" "Источник изменился")
+            files\expect("alpha" "external" "charlie")
+            path\missing("Left/X.jpg")
+            path\missing("Left/Y.jpg")
+            check.screen\step("\033" "Отказаться от правок плана")
+            check.screen\step("\r" "peer.txt")
+            path\missing(".lmx-rename.pending")
+            return: check.terminal\close()
+    single:
+        return: int
+        run:
+            # No marks on the right. Use just the current file. A case
+            # change must not be mistaken for a no-op by the owner.
+            if: Panels.folder\prepare("single") = 0 || Panels.file\put("Left/other.txt" "other") = 0 || window\open() = 0
+                return: 1
+            check.screen\step("\t\033[B" "peer.txt")
+            plan\open()
+            check.screen\step("Peer.txt\r" "Peer.txt")
+            plan\check()
+            plan\review()
+            file\expect("Right/peer.txt" "untouched")
+            plan\accept()
+            file\expect("Right/Peer.txt" "untouched")
+            plan\reverse()
+            check.screen\step("\033" "other.txt")
+            file\expect("Right/peer.txt" "untouched")
+            file\expect("Left/other.txt" "other")
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            if: series\run() || single\run() || cycles\run(2) || cycles\run(3) || rejected\run() || rejected\stale()
+                return: 1
+            c.puts("PASS Rename PTY, numbering, two folders, swaps, cycle, reverse, hidden conflicts and stale source")
+            return: 0

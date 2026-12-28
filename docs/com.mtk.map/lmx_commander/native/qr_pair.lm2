@@ -36,6 +36,8 @@ NcPair:
                 State\chat := 0
             if: State\kind = 8
                 NcQrUi.session\release()
+            if: State\kind = 9
+                NcRenameUi.session\release()
             NcWindow\State\full := State\full
             focus\set(page\main())
             State\kind := 0
@@ -54,6 +56,8 @@ NcPair:
             State\home := p
             State\full := NcWindow\State\full
             NcWindow\State\full := 0
+            if: kind = 9 && NcRenameUi.session\open()
+                return: 1
             if: kind = 8 && NcQrUi.session\open()
                 return: 1
             return: session\close()
@@ -66,6 +70,8 @@ NcPair:
                 return: NcWindow.chat\paint(p)
             if: State\kind = 8
                 return: NcQrUi.surface\paint(p selected)
+            if: State\kind = 9
+                return: NcRenameUi.surface\paint(p selected)
             return: 0
     bar:
         w :int
@@ -74,6 +80,8 @@ NcPair:
         paint:
             if: State\kind = 8
                 return: NcQrUi.bar\paint(w y)
+            if: State\kind = 9
+                return: NcRenameUi.bar\paint(w y)
             return: 0
     event:
         k :int
@@ -91,6 +99,8 @@ NcPair:
                     NcWindow.chat\close(other)
                     State\chat := 0
                     return: 1
+            if: State\kind = 9 && NcRenameUi\State\mode != 0 && State\chat = 0
+                return: NcRenameUi.key\press(k)
             if: k = 1397 && State\chat = 0
                 if: other\chat
                     NcWindow\State\note := "В соседней панели уже открыт чат"
@@ -116,6 +126,8 @@ NcPair:
                     focus\set(other)
                     if: other = State\chat
                         return: 1
+            if: State\kind = 9
+                return: NcRenameUi.key\press(k)
             if: State\kind = 8
                 return: NcQrUi.key\press(k)
             return: 1

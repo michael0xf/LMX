@@ -1,0 +1,58 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# The shell starts a fresh owner in an isolated directory after _exit().
+# Never call close on the interrupted owner or reuse an in-memory plan.
+RenameJournalCheck:
+    import: @NcSheet
+    import: @NcRenameIO
+    start:
+        return: int
+        run:
+            if: c.getenv("REOPEN_LOG") != 0
+                if: NcRenameIO.run\pending() = 0 || NcRenameIO.run\recover() = 0
+                    return: 21
+                n :int 1
+                while: n = 1
+                    n := NcRenameIO.run\tick()
+                message :@char info\detail()
+                if: n = -2 && NcRenameIO.run\pending() && message[0] != 0
+                    return: 22
+                if: n != -1 || NcRenameIO.run\pending()
+                    return: 23
+                NcRenameIO.run\close()
+                return: 0
+            d :@Book books\make()
+            text :@char c.getenv("RENAME_PLAN")
+            if: text = 0 || dialect\begin(d 9 46 34) = 0 || chunk\feed(d text (cast: (int) c.strlen(text))) = 0 || record\finish(d) = 0
+                return: 2
+            if: plan\capture(d) = 0
+                return: 3
+            if: plan\check(d) = 0
+                return: 4
+            if: plan\begin(d) = 0
+                return: 5
+            step :int 0
+            n :int 1
+            while: n = 1
+                if: c.getenv("INTERRUPT_AT") != 0 && step = c.atoi(c.getenv("INTERRUPT_AT"))
+                    c._exit(9)
+                if: c.getenv("CANCEL_AT") != 0 && step = c.atoi(c.getenv("CANCEL_AT"))
+                    NcRenameIO.run\cancel()
+                if: c.getenv("OCCUPY_AT") != 0 && step = c.atoi(c.getenv("OCCUPY_AT"))
+                    f :@c.FILE c.fopen("D" "wx")
+                    if: f = 0
+                        return: 10
+                    c.fputs("foreign" f)
+                    c.fclose(f)
+                n := NcRenameIO.run\tick()
+                step += 1
+            NcRenameIO.run\close()
+            document\release(d)
+            if: n = 2
+                return: 0
+            if: n = -1
+                return: 13
+            return: 14

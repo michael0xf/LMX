@@ -65,6 +65,8 @@ TerminalChecks:
                 return: TablePanels.start\run()
             if: c.strcmp(name "qr_panels") = 0
                 return: QrPanels.start\run()
+            if: c.strcmp(name "rename_panels") = 0
+                return: RenamePanels.start\run()
             if: c.strcmp(name "apps") = 0
                 return: AppsCheck.start\run()
             if: c.strcmp(name "terminal") = 0

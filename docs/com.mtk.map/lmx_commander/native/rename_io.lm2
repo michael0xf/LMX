@@ -1,0 +1,236 @@
+include: "<port_rename.h>"
+include: "<string.h>"
+
+# File identities survive Table edits and both directions of a rename.
+# One actor owns the map. Each tick makes at most one exclusive move.
+NcRenameIO:
+    State:
+        owner :@c.NcRnIO 0
+        count :int 0
+        folders :int 0
+        phase :int 0
+        cursor :int 0
+        trouble :int 0
+        fault :@char 0
+    ---
+    info:
+        return: @char
+        detail:
+            if: State\fault != 0
+                return: State\fault
+            text :@char c.nc_rn_detail(State\owner)
+            if: text = 0
+                return: ""
+            return: text
+    row:
+        id :int
+        return: int
+        status:
+            r :@c.NcRnRow c.nc_rn_at(State\owner id)
+            if: r = 0
+                return: 4
+            return: r\status
+        other:
+            r :@c.NcRnRow c.nc_rn_at(State\owner id)
+            if: r = 0
+                return: -1
+            return: r\other
+    label:
+        id :int
+        return: @char
+        message:
+            n :int row\status(id)
+            if: n = 0
+                return: "Без изменения"
+            if: n = 1
+                return: "Готово"
+            if: n = 2
+                return: "Освобождается"
+            if: n = 3
+                return: "Конфликт"
+            if: n = 4
+                return: "Источник изменился"
+            if: n = 5
+                return: "Недопустимое имя"
+            return: "Пропуск"
+    plan:
+        d :@NcSheet.Book
+        return: int
+        capture:
+            if: State\phase != 0 || d = 0 || d\columns < 4
+                return: 0
+            run\close()
+            s :@c.NcRnIO c.nc_rn_new(d\rows)
+            if: s = 0
+                return: 0
+            State\owner := s
+            i :int 0
+            while: i < d\rows
+                r :@c.NcRnRow c.nc_rn_at(s i)
+                if: c.nc_rn_source(r NcSheet.value\read(d i 0) NcSheet.value\read(d i 1) NcSheet.value\read(d i 2) 1) != 1
+                    run\close()
+                    return: 0
+                i += 1
+            return: 1
+        check:
+            s :@c.NcRnIO State\owner
+            if: State\phase != 0 || d = 0 || s = 0 || d\rows != s\count || d\columns < 4
+                return: 0
+            State\fault := 0
+            State\count := 0
+            State\folders := 0
+            ok :int 1
+            i :int 0
+            while: i < d\rows
+                r :@c.NcRnRow c.nc_rn_at(s i)
+                r\other := -1
+                r\status := 6
+                if: c.strcmp(NcSheet.value\read(d i 3) "1") = 0
+                    src :@char NcSheet.value\read(d i 1)
+                    dst :@char NcSheet.value\read(d i 2)
+                    valid :int c.nc_rn_source(r NcSheet.value\read(d i 0) src dst 0)
+                    if: valid = 1
+                        r\status := c.strcmp(src dst) != 0
+                    else:
+                        r\status := 4 + (valid < 0)
+                        ok := 0
+                i += 1
+            n :int c.nc_rn_sort(s 1)
+            if: n < 0
+                return: 0
+            i := 1
+            while: i < n
+                if: c.nc_rn_same(s i)
+                    left :int c.nc_rn_key(s (i - 1))
+                    right :int c.nc_rn_key(s i)
+                    a :@c.NcRnRow c.nc_rn_at(s left)
+                    b :@c.NcRnRow c.nc_rn_at(s right)
+                    a\status := 3
+                    b\status := 3
+                    a\other := right
+                    b\other := left
+                    ok := 0
+                i += 1
+            n := c.nc_rn_sort(s 0)
+            if: n < 0
+                return: 0
+            i := 0
+            while: i < d\rows
+                item :@c.NcRnRow c.nc_rn_at(s i)
+                if: item\status = 1
+                    at :int c.nc_rn_target(s item n)
+                    if: at = -2
+                        item\status := 3
+                        ok := 0
+                    else:
+                        State\count += 1
+                        if: at >= 0 && at != i
+                            item\status := 2
+                            item\other := at
+                i += 1
+            previous :@c.NcRnRow 0
+            i := 0
+            while: i < n
+                current :@c.NcRnRow c.nc_rn_at(s c.nc_rn_key(s i))
+                if: current\status = 1 || current\status = 2
+                    if: previous = 0 || c.nc_rn_same_dir(previous current) = 0
+                        State\folders += 1
+                    previous := current
+                i += 1
+            return: ok
+        begin:
+            if: plan\check(d) = 0 || State\count = 0
+                return: 0
+            if: c.nc_rn_start(State\owner State\count) = 0
+                c.nc_rn_detach(State\owner)
+                State\fault := "Не удалось подготовить журнал или переименование без замены"
+                return: 0
+            State\phase := 1
+            State\cursor := 0
+            State\trouble := 0
+            return: 1
+    run:
+        return: int
+        pending:
+            return: c.nc_rn_pending()
+        close:
+            c.nc_rn_release(State\owner)
+            State\owner := 0
+            State\phase := 0
+            State\fault := 0
+            return: 1
+        recover:
+            if: State\phase != 0
+                return: 0
+            run\close()
+            s :@c.NcRnIO c.nc_rn_load()
+            if: s = 0
+                State\fault := "Не удалось открыть журнал .lmx-rename.pending"
+                return: 0
+            State\owner := s
+            State\phase := 3
+            State\cursor := 0
+            State\trouble := 0
+            return: 1
+        cancel:
+            s :@c.NcRnIO State\owner
+            if: State\phase = 1 || State\phase = 2
+                State\phase := -2
+                State\cursor := s\count - 1
+            return: 1
+        tick:
+            s :@c.NcRnIO State\owner
+            if: s = 0 || State\phase = 0
+                return: 0
+            if: State\phase = 3
+                # Reconcile the entire journal before changing any entry.
+                if: State\cursor < s\count
+                    item :@c.NcRnRow c.nc_rn_at(s State\cursor)
+                    if: c.nc_rn_locate(item) = 0
+                        c.nc_rn_lost(s item)
+                        c.nc_rn_detach(s)
+                        State\phase := 0
+                        return: -2
+                    State\cursor += 1
+                    return: 1
+                State\phase := -2
+                State\cursor := s\count - 1
+            if: State\phase > 0
+                # First vacate all names, then publish all destinations.
+                while: State\cursor < s\count
+                    r :@c.NcRnRow c.nc_rn_at(s State\cursor)
+                    State\cursor += 1
+                    if: r\status = 1 || r\status = 2
+                        if: c.nc_rn_step(s r State\phase) = 0
+                            run\cancel()
+                        return: 1
+                if: State\phase = 1
+                    State\phase := 2
+                    State\cursor := 0
+                    return: 1
+                State\phase := 0
+                if: c.nc_rn_remove(s) = 0
+                    State\fault := "Конечные имена установлены · журнал сохранён"
+                    return: -2
+                return: 2
+            # Reverse both passes in reverse row order. A new obstruction
+            # never authorises replacement or removal of the journal.
+            while: State\cursor >= 0
+                back :@c.NcRnRow c.nc_rn_at(s State\cursor)
+                State\cursor -= 1
+                if: (back\status = 1 || back\status = 2) && back\stage = 0 - State\phase
+                    if: c.nc_rn_step(s back (back\stage - 1)) = 0
+                        State\trouble := 1
+                    return: 1
+            if: State\phase = -2
+                State\phase := -1
+                State\cursor := s\count - 1
+                return: 1
+            State\phase := 0
+            if: State\trouble
+                c.nc_rn_detach(s)
+                return: -2
+            if: c.nc_rn_remove(s) = 0
+                State\fault := "Прежние имена восстановлены · журнал сохранён"
+                return: -2
+            return: -1

@@ -252,6 +252,10 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "RENAME_GROUP"
+                action: "rename"
+                caption: "Переименование"
+            item:
                 key: "QR"
                 action: "qr"
                 caption: "QR-код"

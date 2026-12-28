@@ -1,0 +1,577 @@
+include: "<port_local.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<wchar.h>"
+include: "<wctype.h>"
+
+# The view owns ordering and marks. Physical row numbers, never cursor
+# positions, identify files throughout the lifetime of a plan. The file
+# owner captures versions for those same numbers after opening the plan.
+NcRenamePlan:
+    State:
+        sheet :@ 0
+        grid :@ 0
+        skipped :@@char 0
+        excluded :int 0
+        capacity :int 0
+        sortKey :int 0
+        needle :@char 0
+    ---
+    data:
+        return: @NcSheet.Book
+        book:
+            return: (cast: (@NcSheet.Book) State\sheet)
+    grid:
+        return: @NcGrid.View
+        view:
+            return: (cast: (@NcGrid.View) State\grid)
+    excluded:
+        index :int
+        return: @char
+        text:
+            if: index < 0 || index >= State\excluded
+                return: ""
+            return: State\skipped[index]
+    skip:
+        path :@char
+        reason :@char
+        return: int
+        add:
+            if: State\excluded >= State\capacity
+                size :int State\capacity * 2 + 8
+                list :@@char (cast: (@@char) c.realloc(State\skipped (cast: (size_t) size) * sizeof(@)))
+                if: list = 0
+                    return: 0
+                State\capacity := size
+                State\skipped := list
+            room :size_t c.strlen(path) + c.strlen(reason) + 12U
+            line :@char (cast: (@char) c.malloc(room))
+            if: line = 0
+                return: 0
+            c.snprintf(line room "%s · %s" reason path)
+            State\skipped[State\excluded] := line
+            State\excluded += 1
+            return: 1
+    # Split in the caller's scratch space. Adjacent paths commonly share
+    # a directory string. Original and proposed names initially share bytes.
+    collect:
+        path :@char
+        dir :@char
+        enabled :int
+        return: int
+        add:
+            if: path = 0 || path[0] != '/' || c.strlen(path) >= 8192U || NcDirectory\check\safe(path) = 0
+                return: skip\add("" "Недоступный путь")
+            leaf :@char c.strrchr(path 47)
+            if: leaf = 0 || leaf[1] = 0
+                return: skip\add(path "Нет имени")
+            n :int (cast: (int) (leaf - path))
+            if: n = 0
+                n := 1
+            c.memcpy(dir path (cast: (size_t) n))
+            dir[n] := 0
+            leaf += 1
+            fd :int c.nm_directory(dir)
+            if: fd < 0
+                return: skip\add(path "Каталог недоступен")
+            st :c.CmdFsStat
+            rc :int c.fstatat(fd leaf @st c.AT_SYMLINK_NOFOLLOW)
+            c.close(fd)
+            if: rc != 0
+                return: skip\add(path "Объект недоступен")
+            if: c.S_ISLNK(st\st_mode)
+                return: skip\add(path "Ссылка")
+            if: c.S_ISDIR(st\st_mode)
+                return: skip\add(path "Каталог")
+            if: c.S_ISREG(st\st_mode) = 0
+                return: skip\add(path "Не обычный файл")
+            d :@NcSheet.Book data\book()
+            first :int d\cells
+            folder :int 0
+            if: first >= 4 && c.strcmp(NcSheet.value\read(d (d\rows - 1) 0) dir) = 0
+                folder := d\slots[first - 4]
+            else:
+                folder := NcChange.append\store(d dir 1 46)
+            original :int NcChange.append\store(d leaf 1 46)
+            if: folder < 0 || original < 0
+                return: 0
+            d\slots[first] := folder
+            d\slots[first + 1] := original
+            d\slots[first + 2] := original
+            d\slots[first + 3] := enabled
+            d\cells += 4
+            d\rows += 1
+            return: 1
+    start:
+        p :@NcWindow.Page
+        return: int
+        open:
+            lifecycle\close()
+            if: State\sheet = 0
+                State\sheet := NcSheet.books\make()
+            if: State\grid = 0
+                State\grid := NcGrid.views\make()
+            d :@NcSheet.Book data\book()
+            v :@NcGrid.View grid\view()
+            if: p = 0 || d = 0 || v = 0 || NcSheet.dialect\begin(d 9 46 34) = 0
+                return: 0
+            side :int (p = NcWindow\State\right)
+            marks :@CmdMarks.Book CmdMarks.panel\get(side)
+            count :int CmdMarks.list\count(side)
+            room :int count
+            if: room = 0
+                room := 1
+            if: NcChange.blank\make(d room 4) = 0
+                return: 0
+            d\cells := 0
+            d\rows := 0
+            one :int NcChange.append\store(d "1" 1 46)
+            if: one < 0
+                return: 0
+            dir :[8192]char
+            if: p\mode != 0 || p\terminalId != 0 || p\chat || p\tables != 0 || p\database != 0
+                if: skip\add("" "Нужны локальные файлы") = 0
+                    return: 0
+            else:
+                if: count > 0
+                    i :int 0
+                    while: i < marks\used
+                        marked :@char marks\rows[i]
+                        if: marked[0] = '+' && collect\add(marked + 1 @dir[0] one) = 0
+                            return: 0
+                        i += 1
+                else:
+                    leaf :@char NcDirectory\row\name(p\folder p\focus)
+                    if: collect\add(NcDirectory\child\join(p\folder leaf) @dir[0] one) = 0
+                        return: 0
+            if: NcGrid.attach\open(v d 0) = 0
+                return: 0
+            v\column := 2
+            return: 1
+    row:
+        id :int
+        return: int
+        enabled:
+            d :@NcSheet.Book data\book()
+            return: c.strcmp(NcSheet.value\read(d id 3) "1") = 0
+        marked:
+            return: NcGrid.bit\marked(grid\view() NcSheet.place\slot(data\book() id 2))
+        mark:
+            v :@NcGrid.View grid\view()
+            at :int v\cursor
+            if: v\visible = 0
+                return: 0
+            if: v\order[at] != id
+                at := 0
+                while: at < v\visible && v\order[at] != id
+                    at += 1
+            return: NcGrid.area\mark(v at at 2 2 (row\marked(id) = 0))
+        toggle:
+            flag :@char "1"
+            if: row\enabled(id)
+                flag := "0"
+            return: NcChange.entry\edit(data\book() id 3 flag)
+    change:
+        id :int
+        text :@char
+        return: int
+        edit:
+            d :@NcSheet.Book data\book()
+            slot :int NcSheet.place\slot(d id 2)
+            if: slot < 0 || text = 0 || c.strlen(text) >= 8192U || NcChange.space\ensure(d 1) = 0
+                return: 0
+            if: c.strcmp(text NcSheet.value\read(d id 2)) = 0
+                return: 1
+            # Preserve initial apostrophes, numbers and empty names as text.
+            # A bad proposal remains visible until the user repairs it.
+            safe :@char c.strdup(text)
+            if: safe = 0
+                return: 0
+            mark :int d\used
+            offset :int NcChange.append\store(d safe 1 46)
+            c.free(safe)
+            if: offset < 0
+                return: 0
+            d\history[d\position + 3] := slot
+            d\history[d\position + 4] := offset
+            NcChange.finish\apply(d 6 0 mark)
+            return: 1
+    order:
+        col :int
+        descending :int
+        return: int
+        sort:
+            if: col < 0 || col > 3
+                return: 0
+            key :int col + 1
+            if: descending
+                key := 0 - key
+            if: NcGrid.order\sort(grid\view() @key 1) = 0
+                return: 0
+            State\sortKey := key
+            return: 1
+    search:
+        text :@char
+        return: int
+        filter:
+            needle :@char 0
+            if: text != 0 && text[0] != 0
+                needle := c.strdup(text)
+                if: needle = 0
+                    return: 0
+            c.free(State\needle)
+            State\needle := needle
+            return: tools\rebuild()
+    tools:
+        return: int
+        rebuild:
+            v :@NcGrid.View grid\view()
+            d :@NcSheet.Book data\book()
+            NcGrid.reset\all(v)
+            if: State\needle != 0
+                id :int v\cursor
+                at :int 0
+                v\cursor := 0
+                v\visible := 0
+                while: at < d\rows
+                    if: c.strstr(NcSheet.value\read(d at 0) State\needle) != 0 || c.strstr(NcSheet.value\read(d at 1) State\needle) != 0 || c.strstr(NcSheet.value\read(d at 2) State\needle) != 0
+                        if: at = id
+                            v\cursor := v\visible
+                        v\order[v\visible] := at
+                        v\visible += 1
+                    at += 1
+            if: State\sortKey != 0
+                return: NcGrid.order\sort(v @(State\sortKey) 1)
+            return: 1
+        undo:
+            return: NcChange.step\apply(data\book() 0)
+        redo:
+            return: NcChange.step\apply(data\book() 1)
+        clear:
+            v :@NcGrid.View grid\view()
+            c.free(v\marks)
+            v\marks := 0
+            v\selected := 0
+            return: 1
+    # Project only participating rows for batch commands. A single paste
+    # without an explicit selection starts at the current visible row.
+    series:
+        prefix :@char
+        start :int
+        step :int
+        width :int
+        keepExtension :int
+        return: int
+        number:
+            v :@NcGrid.View grid\view()
+            rows :@int indexList\get(0)
+            if: rows = 0
+                return: 0
+            saved :@int v\order
+            visible :int v\visible
+            v\order := rows + 1
+            v\visible := rows[0]
+            result :int NcRename.series\number(v prefix start step width keepExtension)
+            v\order := saved
+            v\visible := visible
+            c.free(rows)
+            return: result
+    indexList:
+        paste :int
+        return: @int
+        get:
+            v :@NcGrid.View grid\view()
+            if: v\visible = 0
+                return: 0
+            ids :@int NcSheet.index\larger(0 (v\visible + 1))
+            if: ids = 0
+                return: 0
+            ids[0] := 0
+            i :int 0
+            if: paste && v\selected = 0
+                i := v\cursor
+            while: i < v\visible
+                id :int v\order[i]
+                if: row\enabled(id) && (v\selected = 0 || row\marked(id))
+                    ids[0] += 1
+                    ids[ids[0]] := id
+                i += 1
+            return: ids
+    # op = prefix, suffix, replace all occurrences, upper, lower.
+    build:
+        dest :@char
+        src :@char
+        op :int
+        a :@char
+        b :@char
+        keep :int
+        return: int
+        name:
+            n :int (cast: (int) c.strlen(src))
+            if: keep
+                dot :@char c.strrchr(src 46)
+                if: dot != 0 && dot != src && dot[1] != 0
+                    n := (cast: (int) (dot - src))
+            ext :@char src + n
+            used :int 0
+            if: op = 1
+                used := c.snprintf(dest 8192U "%s%s" a src)
+                return: used >= 0 && used < 8192
+            if: op = 2
+                used := c.snprintf(dest 8192U "%.*s%s%s" n src a ext)
+                return: used >= 0 && used < 8192
+            i :int 0
+            if: op = 3
+                len :int (cast: (int) c.strlen(a))
+                add :int (cast: (int) c.strlen(b))
+                if: len < 1
+                    return: 0
+                while: i < n
+                    if: i + len <= n && c.memcmp(src + i a (cast: (size_t) len)) = 0
+                        if: used + add >= 8192
+                            return: 0
+                        c.memcpy(dest + used b (cast: (size_t) add))
+                        used += add
+                        i += len
+                    else:
+                        if: used >= 8191
+                            return: 0
+                        dest[used] := src[i]
+                        used += 1
+                        i += 1
+            else:
+                input :c.mbstate_t sys.c\zero(c.mbstate_t)
+                output :c.mbstate_t sys.c\zero(c.mbstate_t)
+                letter :c.wchar_t sys.c\zero(c.wchar_t)
+                while: i < n
+                    width :size_t c.mbrtowc(@letter src + i 4U @input)
+                    if: width = 0U || width > 4U || used > 8187
+                        return: 0
+                    i += (cast: (int) width)
+                    if: op = 4
+                        letter := (cast: (c.wchar_t) c.towupper(letter))
+                    else:
+                        letter := (cast: (c.wchar_t) c.towlower(letter))
+                    width := c.wcrtomb(dest + used letter @output)
+                    if: width = 0U || width > 4U
+                        return: 0
+                    used += (cast: (int) width)
+            if: c.strlen(ext) >= (cast: (size_t) (8192 - used))
+                return: 0
+            c.strcpy(dest + used ext)
+            return: 1
+    transform:
+        op :int
+        a :@char
+        b :@char
+        keepExtension :int
+        return: int
+        apply:
+            if: op < 1 || op > 6 || (op <= 3 && a = 0) || (op = 3 && b = 0)
+                return: 0
+            if: op = 6 && (a = 0 || a[0] = 0 || c.strchr(a 9) != 0)
+                return: 0
+            if: (op <= 3 && c.strlen(a) >= 8192U) || (op = 3 && c.strlen(b) >= 8192U)
+                return: 0
+            d :@NcSheet.Book data\book()
+            v :@NcGrid.View grid\view()
+            ids :@int indexList\get((op = 6))
+            if: ids = 0
+                return: 0
+            if: NcChange.space\ensure(d ids[0]) = 0
+                c.free(ids)
+                return: 0
+            # Borrow the reserved history tail only at commit time. Until
+            # then even a late invalid pasted line must preserve redo.
+            pairs :@int NcSheet.index\larger(0 (2 * ids[0]))
+            if: pairs = 0
+                c.free(ids)
+                return: 0
+            before :int d\used
+            buffer :[8192]char
+            dest :@char @buffer[0]
+            line :@char a
+            i :int 0
+            count :int 0
+            ok :int 1
+            while: i < ids[0]
+                id :int ids[i + 1]
+                old :@char NcSheet.value\read(d id 2)
+                if: op = 6
+                    if: line[0] = 0
+                        if: v\selected
+                            ok := 0
+                        break
+                    n :int 0
+                    while: line[n] != 0 && line[n] != 10 && line[n] != 13 && n < 8192
+                        n += 1
+                    if: n >= 8192
+                        ok := 0
+                        break
+                    c.memcpy(dest line (cast: (size_t) n))
+                    dest[n] := 0
+                    line += n
+                    if: line[0] = 13
+                        line += 1
+                    if: line[0] = 10
+                        line += 1
+                else:
+                    if: build\name(dest old op a b keepExtension) = 0
+                        ok := 0
+                        break
+                if: c.strcmp(old dest) != 0
+                    value :int NcChange.append\store(d dest 1 46)
+                    if: value < 0
+                        ok := 0
+                        break
+                    pairs[2 * count] := NcSheet.place\slot(d id 2)
+                    pairs[2 * count + 1] := value
+                    count += 1
+                i += 1
+            if: op = 6 && line[0] != 0
+                ok := 0
+            if: ok && count > 0
+                c.memcpy(d\history + d\position + 3 pairs (cast: (size_t) (count * 2)) * sizeof(int))
+                NcChange.finish\apply(d (4 + count * 2) 0 before)
+            else:
+                d\used := before
+            c.free(pairs)
+            c.free(ids)
+            if: ok = 0
+                return: 0
+            return: i
+    # Map one old absolute path at a time. A->B and B->A must not pass
+    # through CmdMarks.toggle, where the first result would merge with B.
+    moved:
+        path :@char
+        hint :int
+        return: int
+        find:
+            d :@NcSheet.Book data\book()
+            leaf :@char c.strrchr(path 47)
+            if: leaf = 0
+                return: -1
+            n :size_t (cast: (size_t) (leaf - path))
+            if: n = 0U
+                n := 1U
+            if: hint < 0 || hint >= d\rows
+                hint := 0
+            i :int 0
+            while: i < d\rows
+                id :int hint + i
+                if: id >= d\rows
+                    id -= d\rows
+                if: c.strcmp(leaf + 1 NcSheet.value\read(d id 1)) = 0
+                    dir :@char NcSheet.value\read(d id 0)
+                    if: c.strlen(dir) = n && c.memcmp(path dir n) = 0
+                        if: row\enabled(id) && c.strcmp(leaf + 1 NcSheet.value\read(d id 2))
+                            return: id
+                        return: -1
+                i += 1
+            return: -1
+    update:
+        side :int
+        return: int
+        marks:
+            d :@NcSheet.Book data\book()
+            b :@CmdMarks.Book CmdMarks.panel\get(side)
+            if: b = 0
+                return: 1
+            i :int 0
+            hint :int 0
+            while: i < b\used
+                old :@char b\rows[i]
+                id :int moved\find(old + 1 hint)
+                if: id >= 0
+                    target :@char NcSheet.value\read(d id 2)
+                    last :@char c.strrchr(old 47)
+                    n :size_t (cast: (size_t) (last - old)) + 1U
+                    replacement :@char (cast: (@char) c.malloc(n + c.strlen(target) + 1U))
+                    if: replacement = 0
+                        return: 0
+                    c.memcpy(replacement old n)
+                    c.strcpy(replacement + n target)
+                    c.free(old)
+                    b\rows[i] := replacement
+                    hint := id + 1
+                i += 1
+            return: 1
+        panel:
+            p :@NcWindow.Page NcWindow.side\get(side)
+            if: p = 0 || p\folder = 0
+                return: 1
+            name :@char NcDirectory\location\base(p\folder)
+            d :@NcSheet.Book data\book()
+            row :int 0
+            while: row < d\rows && c.strcmp(name NcSheet.value\read(d row 0)) != 0
+                row += 1
+            if: row = d\rows
+                return: 1
+            next :@ NcDirectory\path\open(name)
+            if: next = 0
+                return: 0
+            active :int p\mode = 0 && p\menu = 0
+            index :int p\focus
+            if: active = 0
+                index := p\saved
+            leaf :@char NcDirectory\row\name(p\folder index)
+            id :int moved\find(NcDirectory\child\join(p\folder leaf) -1)
+            if: id >= 0
+                leaf := NcSheet.value\read(d id 2)
+            cursor :int NcDirectory\rowByName\find(next leaf)
+            NcDirectory\handle\close(p\folder)
+            p\folder := next
+            if: active
+                p\focus := cursor
+                p\count := NcDirectory\count\size(next)
+                NcWindow.shift\move(p 9)
+            else:
+                p\saved := cursor
+            return: 1
+    lifecycle:
+        return: int
+        close:
+            if: State\grid != 0
+                NcGrid.view\release(grid\view())
+            if: State\sheet != 0
+                NcSheet.document\release(data\book())
+            i :int 0
+            while: i < State\excluded
+                c.free(State\skipped[i])
+                i += 1
+            c.free(State\skipped)
+            c.free(State\needle)
+            State\needle := 0
+            State\skipped := 0
+            State\excluded := 0
+            State\capacity := 0
+            State\sortKey := 0
+            return: 1
+        refresh:
+            d :@NcSheet.Book data\book()
+            ok :int 1
+            i :int 0
+            while: i < 2
+                if: update\marks(i) = 0
+                    ok := 0
+                if: update\panel(i) = 0
+                    ok := 0
+                i += 1
+            i := 0
+            while: i < d\rows
+                if: row\enabled(i)
+                    at :int d\first[i]
+                    old :int d\slots[at + 1]
+                    d\slots[at + 1] := d\slots[at + 2]
+                    d\slots[at + 2] := old
+                i += 1
+            c.free(d\history)
+            d\history := 0
+            d\limit := 0
+            d\position := 0
+            d\endAt := 0
+            d\revision += 1
+            v :@NcGrid.View grid\view()
+            v\seenAt := 0
+            return: tools\rebuild() && ok

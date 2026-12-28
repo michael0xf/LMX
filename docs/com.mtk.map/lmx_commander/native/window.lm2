@@ -979,6 +979,9 @@ NcWindow:
             p\top := 0
             return: collection\size(p)
         needed:
+            # The rename plan itself shows and validates all marks.
+            if: c.strcmp(pending "RENAME_GROUP") = 0
+                return: 0
             if: c.strcmp(pending "MARKS") = 0
                 return: review\show(p 0)
             n :int CmdMarks\list\count(State\side)
@@ -2520,8 +2523,8 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action = 9
-                return: NcPair.start\open(p 8)
+            if: action >= 9 && action <= 10
+                return: NcPair.start\open(p (action - 1))
             if: action = 8
                 listing\close(p)
                 return: NcTable.panel\start(p -1)
@@ -4003,6 +4006,8 @@ NcWindow:
                 if: NcPair\State\kind != 0
                     if: k != 1010
                         return: NcPair.event\press(k)
+                    if: NcPair\State\kind = 9 && NcRenameUi.session\guard()
+                        return: 1
                     NcPair.session\close()
                 if: k = 1421 && State\reader != 0 && State\reader = side\get(State\side) && NcIde\State\owner = 0 && NcDbEditor\State\memory = 0
                     return: NcPair.start\open(side\get(State\side) 8)
@@ -4355,6 +4360,8 @@ NcWindow:
                     painted :int NcMachine.wait\draw()
                     dirty := 0
                 pause :int 60
+                if: NcPair\State\kind = 9 && NcRenameUi\State\mode = 7
+                    pause := 0
                 if: NcTable.pending\any()
                     pause := 1
                 if: NcSessions\sshCount\live()
@@ -4395,6 +4402,8 @@ NcWindow:
                     if: NcRemoteTerm.tick\pump()
                         dirty := 1
                     State\polling := 0
+                if: NcPair\State\kind = 9 && NcRenameUi.session\tick()
+                    dirty := 1
                 if: left\tables != 0 && NcTable.work\tick(left)
                     dirty := 1
                 if: right\tables != 0 && NcTable.work\tick(right)

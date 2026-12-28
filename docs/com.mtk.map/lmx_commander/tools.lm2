@@ -46,6 +46,8 @@ MixaTools:
                 return: 4
             if: MixaData\word\same(op "archive")
                 return: 5
+            if: MixaData\word\same(op "rename")
+                return: 10
             if: MixaData\word\same(op "qr")
                 return: 9
             if: MixaData\word\same(op "tables")

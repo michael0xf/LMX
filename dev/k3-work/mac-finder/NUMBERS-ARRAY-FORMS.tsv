@@ -1,0 +1,34 @@
+# формы: а — размер перед TYPE не число; б — два и более [..] подряд; в — sys.descriptor. Только чтение; строки из dev/k3-work/astra-web/books/*.lm2, ожидаемые ответы из CHECKS-225-all.tsv
+форма	программа (относительно dev/k3-work/astra-web/books/)	строка	текст строки	ожидаемый ответ 225 (expected_221)	ожидаемый 225 (expected_222)	есть в acceptance_cases.tsv (по имени программы)
+a	s2092/01b.lm2	4	a :[]([2 4]) [1 2 3 4 5 6]	отказ нарушены заданные размеры массива	отказ нарушены заданные размеры массива	нет
+a	s2092/01a.lm2	4	a :[]([2 3]) [1 2 3 4 5 6]	6	6	нет
+a	s2046/04b.lm2	4	a :[](0)int []	отказ число осей должно быть положительным	отказ число осей должно быть положительным	нет
+a	s2046/03b.lm2	5	a :[](sizes)int [1 2 3 4 5 6 7 8 9 10 11 12	30	30	нет
+a	s2046/03a.lm2	5	a :[](sizes)int [1 2 3 4 5 6 7 8 9 10 11 12	33	33	нет
+b	s0785/01b.lm2	5	a :[2][1][1]int [3 5]	отказ не совпадают размеры осей пакета матриц	отказ не совпадают размеры осей пакета матриц	нет
+b	s0785/01a.lm2	5	a :[2][1][1]int [3 5]	12	12	нет
+b	g0991/01b.lm2	6	return: items[col][row]	2	2	нет
+b	g0991/01a.lm2	6	return: items[row][col]	4	4	нет
+b	s2433/04b.lm2	7	return: x[1][1]	отказ правая ось 2 не совпадает с 3 и не равна единице	отказ правая ось 2 не совпадает с 3 и не равна единице	нет
+b	s2433/04a.lm2	7	return: x[1][1]	8	8	нет
+b	s2148/01b.lm2	6	return: a[row][0]	отказ interpreter при выходе линейного индекса за границы массива	отказ interpreter при выходе линейного индекса за границы массива	нет
+b	s2148/01a.lm2	6	return: a[row][0]	19	19	нет
+b	s2023/01b.lm2	5	return: m[1][0]	4	4	нет
+b	s2023/01a.lm2	5	return: m[0][2]	3	3	нет
+b	s2046/02a.lm2	5	return: values[1][1]	5	5	нет
+b	s2046/02b.lm2	5	return: values[1][1]	отказ interpreter при нарушении заданного размера массива	отказ interpreter при нарушении заданного размера массива	нет
+b	s2046/03b.lm2	8	return: a[1][1][1][2]	30	30	нет
+b	s2046/03a.lm2	8	return: a[1][1][1][2]	33	33	нет
+b	s2046/01b.lm2	5	return: values[1][1]	отказ неизвестны размеры осей	отказ неизвестны размеры осей	нет
+c	s2207/02a.lm2	6	d :@ sys.descriptor(saved)	1	1	нет
+c	s2207/02b.lm2	6	d :@ sys.descriptor(a)	0	0	нет
+c	s2207/01b.lm2	5	d :@ sys.descriptor(a)	1	1	нет
+c	s2207/01a.lm2	5	d :@ sys.descriptor(a)	2	2	нет
+c	s2177/06b.lm2	6	info :@ sys.descriptor(type(a))	0	0	нет
+c	s2177/06a.lm2	6	info :@ sys.descriptor(type(a))	1	1	нет
+c	s2113/04b.lm2	5	header :@ sys.descriptor(a)	отказ interpreter при выходе за границы массива	отказ interpreter при выходе за границы массива	нет
+c	s2113/04a.lm2	5	header :@ sys.descriptor(a)	3	3	нет
+c	s2344/02a.lm2	5	d :@ sys.descriptor(a)	3	3	нет
+c	s2344/02b.lm2	5	d :@ sys.descriptor(a)	отказ у дескриптора нет поля capacity	отказ у дескриптора нет поля capacity	нет
+c	s2344/01b.lm2	5	d :@ sys.descriptor(a)	3	3	нет
+c	s2344/01a.lm2	5	d :@ sys.descriptor(a)	2	2	нет

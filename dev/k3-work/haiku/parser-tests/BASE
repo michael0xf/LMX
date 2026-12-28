@@ -1,10 +1,11 @@
-BASE of this share (haiku, 28 December 2026). Main at 8952ad3d0 (the last share of haiku before this one).
+BASE of this share (haiku, 28 December 2026). Main at 8952ad3d0 (the last share of haiku before the mended README).
 - tests/parser/** (15 samples), lmx-dev/kernel-3/tests/parser-set-reference.txt, parser-stream-reference.txt, reader-own-reference.txt,
   hostile_texts.lm2, parser_random.lm2: main's bytes as of the share 3eacc9635; this share does not change them.
 - lmx-dev/kernel-3/kernel/reader.lm2: the gen5 tree's reader (be5e0b91d + apply_fence_kernel4.py + apply_printer_fence.py), with the
   length refusal 23 and the refusal 27 of `#` taken out by hand (see README): six lines differ from gen5's file.
 - Judges: the gen6 tool, generation 3 of the fast check of the gen5 tree with this reader, sha256
-  4979d92374ccbcbbb89c0cb6de570a4ff59a6a7ab1016717d4a3336e9fbd27a3; judge_run4.sh lays this folder over the gen6 tree and takes the
-  tests and the acceptance table of main's judge archive (its HEAD of the day; the pair files of it equal be5e0b91d's).
-- lmx-dev/kernel-3/tests/pair-corpus.txt (second share, not yet on main): main's blob b118f891d (the same at be5e0b91d and at HEAD),
-  converted by convert_pair_corpus.py with apply_fence.py.
+  4979d92374ccbcbbb89c0cb6de570a4ff59a6a7ab1016717d4a3336e9fbd27a3. judge_run4.sh lays this folder over the gen6 tree and takes the tests
+  and the acceptance table of main's judge archive. The gen6 tree is the kernel-3 tree only, NOT a full checkout (README, item 5).
+- lmx-dev/kernel-3/tests/pair-corpus.txt (not yet on main): main's blob b118f891d (the same at be5e0b91d and at HEAD), converted by
+  convert_pair_corpus.py with apply_fence.py.
+- Base of the pair test: a clean git archive of be5e0b91d with the released 230 tool, PASS (README, pair section).

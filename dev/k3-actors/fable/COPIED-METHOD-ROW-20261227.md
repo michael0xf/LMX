@@ -435,3 +435,26 @@ the mark is older than the slot's limit; thread.lm2 :812-836 `poll_children` —
 limit and closes an overdue one. Sent to Opus: the rule line for DECISIONS; the second half of the row of 232 (the parent stops
 serving, the made child closes itself); and a question — `Thread\made_to_ref_lmx\of` passes `(cast: (ulong) -1)` as the limit; if
 that is the limit of these two checks, a made Thread never closes itself by the rule.
+
+## 14. No infinite limit; R0 as any actor; one limit for every Thread (the author, 28 Dec)
+
+The author, my chat, 28 December (slips corrected), to my sentence that a Thread made by a program gets the limit «infinity»:
+«не было такого, это агенты придумали. Заглушка-экзекутор это не актор, r0 ничем не должен отличаться от других акторов».
+
+Facts, read by Opus and by me, nothing run: thread.lm2 :46 passes `(cast: (ulong) -1)`, stub.lm2 :404 passes 3600000U for R0;
+the value goes to `Schedule\arena_owner_limit\create` and is the `slot\limit` that turn.lm2 :144-156 and `poll_children` compare
+the age of the `alive` mark with. So a made Thread never closes itself on its parent's silence and is never found overdue. The
+same `-1`: interpreter.lm2 :11885, :11913; parser_service.lm2 :46; tool.lm2 :2084, :2086.
+
+His sentences that settle «how long» (provenance/semantics-sources/l1.txt): :1101, 15 September — «если у тебя у каждого
+родителя стоит таймаут на ребёнка и у ребёнка на родителя таймаут и в каждой буквально точке (цикл, вход, выход) проверяется
+running, у одной арены строго один поток, то у тебя зависание никогда не будет дольше чем таймаут, это схема железобетонная»;
+:12863 — the timeouts are «a runtime policy value with a default, settable per runtime»; :13344-13354 — the stub is the «parent
+of the root L3 Thread», holds the timeout on the root and leaves the OS process when it expires.
+
+D, mine, the number: one limit for every Thread, a named value of the kernel written once; the default is what R0 has today
+(3600000U) until the author names another; the stub and `Thread\made_to_ref_lmx\of` read it in the slice of 232, the kernel's
+own Threads too if the table stays green. A turn longer than the limit is a hang by the scheme; a long job ends its turns.
+«Settable per runtime» comes with the launch parameters. To be read with the slice: whether the stub holds the timeout on the
+root. Documents: a line and two quotations in DECISIONS; one sentence in html 15.9, both editions (sent to Opus; I read it in
+place after publication).

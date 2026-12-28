@@ -1,0 +1,8 @@
+# f3_r022a; ternary_slices_reference_test.py: test_author_examples
+# contract: /Users/mtk0xf/nyahska_planet/git/LMX/docs/spec/examples/expression_slices/README.md:12 (001: nums[::2] is [0 2 4 6]; element 1 is 2). TERNARY_AND_SLICES.ru.md:65 (a slice in VALUE position is a new outer container), so values[1] is 1. 2*10 + 1 = 21.
+Sl022a:
+    return: int
+    run:
+        values :[7]int [0 1 2 3 4 5 6]
+        part :[]int values[::2]
+        return: part[1] * 10 + values[1]

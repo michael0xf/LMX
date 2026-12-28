@@ -1,0 +1,7 @@
+# f5_r421a; array_storage_reference_test.py: test_same_anonymous_structures_at_rank_one_and_two
+# contract: ARRAY_STORAGE.en.md:681-682: at rank one the initializer's anonymous Structures open into one stream in source order; host lines 431-433 (values 1..8). Length 8 and last element 8 give 8*10 + 8 = 88.
+F5_R421A:
+    return: int
+    run:
+        a :[]int [[1 2 3] [4 5] [6] [7 8]]
+        return: (cast: (int) length(a)) * 10 + a[7]

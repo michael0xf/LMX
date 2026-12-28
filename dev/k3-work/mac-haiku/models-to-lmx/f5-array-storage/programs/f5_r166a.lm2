@@ -1,0 +1,19 @@
+# f5_r166a; array_storage_reference_test.py: test_lmx_link_address_has_same_target_value_but_a_distinct_type
+# contract: ARRAY_STORAGE.ru.md:436-439: 'Значение lmx указывает на эту структуру' (an lmx value points to this structure, not a copy of its header); host test lines 170-171 (pointer_value.target is link.value).
+F5_R166A:
+    import: @layout
+    return: int
+    Box:
+        n :int 3
+    Reader:
+        p :lmx
+        return: int
+        read:
+            return: p\n
+    ---
+    run:
+        link :lmx @Box
+        Box\n := 5
+        seen :int F5_R166A\Reader\read(link)
+        return: seen
+end: F5_R166A

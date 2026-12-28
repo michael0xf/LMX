@@ -1,0 +1,8 @@
+# f5_r289a; array_storage_reference_test.py: test_nested_call_and_literal_semicolons_are_opaque_to_consumer
+# contract: ARRAY_STORAGE.ru.md:633: characters inside a literal stay its content; host lines 300-301 (the literal 'literal;with:semicolon' is one value).
+F5_R289A:
+    return: int
+    run:
+        t :[]char "a;b"
+        return: (cast: (int) length(t))
+end: F5_R289A

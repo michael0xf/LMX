@@ -340,13 +340,14 @@ HOST_ONLY = [
     ('test_overlap_assignment_no_resize_and_preflight (UnreadSingleton, append)', 'an empty target that must not read the RHS (a Python __iter__), and a Python list that grows'),
     ('test_failures_and_exact_extreme_arithmetic (SequenceElement, SequenceSize)', 'a Python float step (1.5) and a Python max_length; not LMX forms in this file'),
     ('test_scalar_negative_never_means_from_end (scalar_index_offset)', 'the Python helper scalar_index_offset; the LMX form is f3_11'),
-    ('test_omitted_stop_is_not_minus_one (empty list)', 'an empty Array literal with step -1 is not written in this file; the non-empty rows are f3_02a and f3_02b'),
 ]
 
 
 CASES.extend(DESIGN_CASES)
 from cover_cases import COVER_CASES
 CASES.extend(COVER_CASES)
+from second_look_cases import SECOND_LOOK_CASES
+CASES.extend(SECOND_LOOK_CASES)
 
 
 # WALK-NOTES 74 (opus, 27 Dec): one result description per group; the shared rule is in one_return.py

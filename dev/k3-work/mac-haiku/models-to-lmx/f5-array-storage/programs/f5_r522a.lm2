@@ -1,0 +1,15 @@
+# f5_r522a; array_storage_reference_test.py: test_copy_moves_stored_addresses_not_slot_addresses_or_records
+# contract: ARRAY_STORAGE.ru.md:455-457: copy moves the addresses held in the source slots into the destination slots, not the records; ARRAY_STORAGE.ru.md:806-807 (stored record addresses move into the destination slots, parent unchanged); host lines 539-540. Expected r@*10 + s@ = 5*10 + 8 = 58.
+F5_R522A:
+    import: @layout
+    x :int 5
+    y :int 8
+    return: int
+    run:
+        src :[]@ [@x @y]
+        dst :[]@ src
+        dst[0] := @y
+        r :@int src[0]
+        s :@int dst[0]
+        return: r@ * 10 + s@
+end: F5_R522A

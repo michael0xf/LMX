@@ -1,0 +1,8 @@
+# f3_r022b; ternary_slices_reference_test.py: test_author_examples
+# contract: examples README.md:12 and :45 (001: nums[::-1] is [6 5 4 3 2 1 0]; element 1 is 5).
+Sl022b:
+    return: int
+    run:
+        values :[7]int [0 1 2 3 4 5 6]
+        part :[]int values[::-1]
+        return: part[1]

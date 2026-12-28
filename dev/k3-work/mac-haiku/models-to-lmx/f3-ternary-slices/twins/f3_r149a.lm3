@@ -1,0 +1,18 @@
+# f3_r149a; ternary_slices_reference_test.py: test_admission_stops_later_bound_effects
+# contract: TERNARY_AND_SLICES.ru.md:201-202: the error of one bound stops the effects of the bounds not yet evaluated, so later() does not run and calls is 0; the handler value is 7 + 0*100 = 7 (the catch shape of f3_t100.lm2).
+Bnd149:
+    calls :int 0
+    return: int
+    fail:
+        throws: NotNow
+        Bnd149\calls := Bnd149\calls + 1
+        throw: NotNow()
+    later:
+        return: 1
+    run:
+        values :[7]int [0 1 2 3 4 5 6]
+        s :[]int values[Bnd149\fail():Bnd149\later()]
+        catch:
+            NotNow:
+                return: 7 + Bnd149\calls * 100
+        return: 0

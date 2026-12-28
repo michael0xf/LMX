@@ -1,0 +1,9 @@
+# f3_r053c; ternary_slices_reference_test.py: test_omitted_stop_is_not_minus_one
+# contract: TERNARY_AND_SLICES.ru.md:56 (default start length-1 = -1, default stop -1 excluded) and :221-222 (clipping interval [-1, N-1] = [-1, -1] for N = 0): no index is selected, so the length is 0.
+Sl053c:
+    return: int
+    run:
+        values :[0]int []
+        part :[]int values[::-1]
+        return: 5 + (cast: (int) length(part))
+end: Sl053c

@@ -98,6 +98,8 @@ CASES.extend(DESIGN_CASES)
 CASES = [c for c in CASES if c[0] not in ('f5_t104', 'f5_t508')]
 CASES.extend(OPUS_CASES)
 CASES.extend(COVER_CASES)
+from second_look_cases import SECOND_LOOK_CASES
+CASES.extend(SECOND_LOOK_CASES)
 
 INTERPRETER_ONLY = {'f5_06', 'f5_t221a', 'f5_t221b', 'f5_t221c', 'f5_t435'} | COVER_INTERP
 

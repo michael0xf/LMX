@@ -1,0 +1,19 @@
+# f3_r111a; ternary_slices_reference_test.py: test_bounds_evaluate_in_order_and_reacquire_length
+# contract: TERNARY_AND_SLICES.ru.md:60 and :196: each present start, stop and step is obtained once, so three calls.
+Bnd111:
+    calls :int 0
+    return: int
+    start:
+        Bnd111\calls := Bnd111\calls + 1
+        return: 0
+    stop:
+        Bnd111\calls := Bnd111\calls + 1
+        return: 3
+    step:
+        Bnd111\calls := Bnd111\calls + 1
+        return: 1
+    run:
+        values :[7]int [0 1 2 3 4 5 6]
+        s :[]int values[Bnd111\start():Bnd111\stop():Bnd111\step()]
+        return: Bnd111\calls
+end: Bnd111

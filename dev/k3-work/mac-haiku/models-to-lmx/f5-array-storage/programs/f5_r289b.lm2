@@ -1,0 +1,12 @@
+# f5_r289b; array_storage_reference_test.py: test_nested_call_and_literal_semicolons_are_opaque_to_consumer
+# contract: ARRAY_STORAGE.ru.md:639: each admitted element is obtained once, in source order; host lines 300-302 (calls == ['f(a;b)']); one get() call gives calls 1, so 1*10 + 1 + 2 = 13.
+F5_R289B:
+    calls :int 0
+    return: int
+    get:
+        F5_R289B\calls := F5_R289B\calls + 1
+        return: 1
+    run:
+        v :[]int [F5_R289B\get() 2]
+        return: F5_R289B\calls * 10 + v[0] + v[1]
+end: F5_R289B

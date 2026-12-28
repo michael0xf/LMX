@@ -1,0 +1,4 @@
+# case	test file	entry	expected exit	note
+# rows for the table (27 December 2026, for mac-sonnet): the two yield programs of this folder; the files are beside this table; the translator refuses each: now (expected, not to be fixed).
+yield_each_gc	yield_each_gc.lm2	-	0	yield: item in each: over the generator own input and a local array; a turn ends between two values and 300 new arrays per turn; the values 3, 5, 7 in order, sum 15, count 3, junk 3600 at the end (0 when right)
+yield_each_book	yield_each_book.lm2	YieldEachBook\run	15	F_yield_loop_book with its root named by the test name: each: over the input, yield: item, catch: Stop ends the loop; 3 + 5 + 7

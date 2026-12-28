@@ -1,0 +1,10 @@
+# f3_r169a; ternary_slices_reference_test.py: test_structural_colon_context
+# contract: examples README.md:20 (009: flag 1 gives [1 3 5]); checksum 1*100 + 3*10 + 5 = 135.
+Bound169a:
+    return: int
+    run:
+        flag :int 1
+        nums :[7]int [0 1 2 3 4 5 6]
+        s :[]int nums[flag ? 1 : 2:6:2]
+        return: s[0] * 100 + s[1] * 10 + s[2]
+end: Bound169a

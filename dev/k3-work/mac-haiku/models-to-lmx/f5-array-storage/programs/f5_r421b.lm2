@@ -1,0 +1,8 @@
+# f5_r421b; array_storage_reference_test.py: test_same_anonymous_structures_at_rank_one_and_two
+# contract: ARRAY_STORAGE.en.md:683: siblings must describe compatible shapes; ARRAY_STORAGE.ru.md:635-637 (rectangularity at the declared rank); host lines 428-430.
+F5_R421B:
+    return: int
+    run:
+        a :[][]int [[1 2 3] [4 5] [6] [7 8]]
+        return: a[0]
+end: F5_R421B

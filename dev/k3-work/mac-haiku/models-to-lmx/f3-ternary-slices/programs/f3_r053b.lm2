@@ -1,0 +1,9 @@
+# f3_r053b; ternary_slices_reference_test.py: test_omitted_stop_is_not_minus_one
+# contract: examples README.md:13 (002: nums[:-1:-1] is []); TERNARY_AND_SLICES.ru.md:58 (an omitted stop with a negative step differs from an explicit -1).
+Sl053b:
+    return: int
+    run:
+        values :[7]int [0 1 2 3 4 5 6]
+        part :[]int values[:-1:-1]
+        return: 5 + (cast: (int) length(part))
+end: Sl053b

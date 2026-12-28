@@ -1,0 +1,18 @@
+# f3_r085a; ternary_slices_reference_test.py: test_only_selected_arm_runs_once
+# contract: examples README.md:6-7 (the condition is evaluated once, then only the selected branch); TERNARY_AND_SLICES.ru.md:189 (the selected value's identity is kept), so the result is 23; calls are the condition and the else arm, 2; 23*10 + 2 = 232.
+Cond085:
+    calls :int 0
+    return: int
+    cond:
+        Cond085\calls := Cond085\calls + 1
+        return: 0
+    yes:
+        Cond085\calls := Cond085\calls + 1
+        return: 17
+    no:
+        Cond085\calls := Cond085\calls + 1
+        return: 23
+    run:
+        chosen :int (Cond085\cond() ? Cond085\yes() : Cond085\no())
+        return: chosen * 10 + Cond085\calls
+end: Cond085

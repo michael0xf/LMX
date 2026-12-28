@@ -1,0 +1,7 @@
+# f5_r267a; array_storage_reference_test.py: test_both_unequal_row_forms_diagnose_before_leaf_effects
+# contract: ARRAY_STORAGE.ru.md:635-637: the declared rank checks the rectangularity of the current regions ('прямоугольность текущих областей'), and a known mismatch is diagnosed before elements are obtained; host lines 268-276.
+F5_R267A:
+    return: int
+    run:
+        a :[][]int [1 2 3; 4 5]
+        return: a[0]

@@ -1,0 +1,15 @@
+# f5_r538a; array_storage_reference_test.py: test_dense_int_and_lmx_array_store_declared_elements_directly
+# contract: ARRAY_STORAGE.ru.md:429-432: []int stores the elements directly and []lmx stores checked pointers to existing Structures; host line 544 (dense storage [3, 5, 8]) and line 550 (links.storage[0] is pointer). d[2] = 8.
+F5_R538A:
+    import: @layout
+    return: int
+    RecA:
+        x :int 7
+    RecB:
+        x :int 8
+    run:
+        d :[]int [3 5 8]
+        l :[2]lmx [@RecA @RecB]
+        if: l[0] != @RecA || l[1] != @RecB
+            return: 1
+        return: d[2]

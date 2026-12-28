@@ -1,0 +1,20 @@
+# f5_r475a; array_storage_reference_test.py: test_explicit_link_value_copy_shares_existing_descriptor_and_parent
+# contract: ARRAY_STORAGE.ru.md:805-806: an explicitly copied lmx value keeps referring to the same descriptor; host lines 482-486 (second.target is structure; named record value 9).
+F5_R475A:
+    import: @layout
+    return: int
+    Box:
+        n :int 7
+    Reader:
+        p :lmx
+        return: int
+        read:
+            return: p\n
+    ---
+    run:
+        first :lmx @Box
+        second :lmx first
+        Box\n := 9
+        seen :int F5_R475A\Reader\read(second)
+        return: seen
+end: F5_R475A

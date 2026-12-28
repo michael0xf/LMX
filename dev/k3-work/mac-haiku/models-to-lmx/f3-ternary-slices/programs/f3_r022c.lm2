@@ -1,0 +1,9 @@
+# f3_r022c; ternary_slices_reference_test.py: test_author_examples
+# contract: examples README.md:12 (001: nums[-3:] is [4 5 6]; element 1 is 5); TERNARY_AND_SLICES.ru.md:51 (an explicit negative bound counts from the end).
+Sl022c:
+    return: int
+    run:
+        values :[7]int [0 1 2 3 4 5 6]
+        part :[]int values[-3:]
+        return: part[1]
+end: Sl022c

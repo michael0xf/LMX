@@ -1,0 +1,12 @@
+NvH:
+    part :@ (
+        v :int 5
+        w :int 7
+    )
+    x :int 3
+Nv2:
+    return: int
+    run:
+        NvH\part\w := 9
+        return: NvH\part\w + NvH\x
+end: Nv2

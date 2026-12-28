@@ -1,0 +1,12 @@
+Rs :@ (
+    part:
+        v :int 5
+        w :int 7
+    x :int 3
+)
+Nu8:
+    return: int
+    run:
+        p :@ @(Rs\part)
+        return: p\w
+end: Nu8

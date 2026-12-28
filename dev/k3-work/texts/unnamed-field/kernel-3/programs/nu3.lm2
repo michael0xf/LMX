@@ -1,0 +1,11 @@
+Rs :@ (
+    part:
+        v :int 5
+        w :int 7
+    x :int 3
+)
+Nu3:
+    return: int
+    run:
+        return: Rs\part\w
+end: Nu3

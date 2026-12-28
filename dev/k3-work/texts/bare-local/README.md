@@ -40,4 +40,4 @@ NOT for 228 until then. `lmx-operator` of `examples` lies over the whole part an
 
 ## Over `speed`'s carried (dacc65a62), 27 December, the evening: for 229
 
-The forms of Mix, thousand million instructions: 25.24 with the parts of 228 and carried, 27.98 with this part on top; it was 174.7 before carried, and the clean 227 takes 68.7. Generations equal, 20 rows of 20, store-name 13 of 13, the run answers 0. So the dear thing was the search of the TYPE of a failure's value, asked again and again. The neighbours are queued.
+The forms of Mix, thousand million instructions: 25.24 with the parts of 228 and carried, 27.98 with this part on top; it was 174.7 before carried, and the clean 227 takes 68.7. Generations equal, 20 rows of 20, store-name 13 of 13, the run answers 0. So the dear thing was the search of the TYPE of a failure's value, asked again and again. The neighbours, 470 rows: 463 right; `bare_none` and `bare_other` as ACCEPTANCE-CHANGED.tsv says; the five others the runner of this folder cannot ask (`kw_bare`, `kw_bare_compound`, `bare_thread_path`, `include_bare`, `graph_copy_bytes`).

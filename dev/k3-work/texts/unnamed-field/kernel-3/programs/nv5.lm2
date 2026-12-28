@@ -1,0 +1,11 @@
+NvH:
+    part :@ (
+        v :int 5
+        w :int 7
+    )
+    x :int 3
+Nv5:
+    return: int
+    run:
+        return: length(NvH\part)
+end: Nv5

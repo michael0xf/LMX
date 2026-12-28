@@ -3497,3 +3497,12 @@ expect rightly.
 indent; column 0; column 0 and the name used). **Consequence told to the author:** a mistyped call in the root becomes a silent
 field, as it already does inside any Structure; no warning proposed (it would fire on every exported member). finder still owes
 the rows with such lines in a root.
+
+**Section 81, the outcome (28 Dec; Opus's run on released 229, direct and by a letter).** (1) as written, four spaces after the
+blank line: refused, exit 15, both roads; (2) `second: 2` from column 0: `length(@Doc)` = 1, passes, both roads; (3) column 0 and
+`second` used in Probe: passes, both roads. So the kernel already holds the rule — an undeclared head with a value is a field of
+the root whether somebody names it or not — and the silent field of a mistyped call exists today; nothing changes there. What is
+owed is grammar 2.6.4 only: «Строка со старым отступом после этой границы читается уже относительно нового корня; закрытая
+структура не продолжается». Given by Opus to coder, with g1180/01b (`tail: 4` indented under a text of the root) beside it. For
+01b the sentence is not yet named: grammar :312 («…он принадлежит корню документа») speaks of text in fences, not of an indented
+line; asked of finder — where a line goes that is indented deeper than a line that is not an open head.

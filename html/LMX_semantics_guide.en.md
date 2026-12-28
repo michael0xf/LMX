@@ -672,7 +672,7 @@ Shared:
 
 A reader who knows classes will recognise the work with instances here: every call gets places of its own, as an instance gets fields of its own. The difference is that LMX has no separate class. The description is itself an object in the graph, a `prototype`, the object that others are made after: the written Structure `Shared` exists and keeps its `x :int 1`. A call makes a temporary frame after it, and the prototype itself changes only through an explicit path into the graph, such as `Shared\x := 5`.
 
-This is why a program needs its graph for as long as it runs, compiled code included: the frame of every call is made after the prototype, and a store through a path into the graph changes the prototype itself, as a static object is changed. To take the graph away is to take away a part of the language.
+This is why a program needs its graph for as long as it runs, compiled code included. A written Structure is an ordinary object: the frame of every call is made after it, and a store through a path into the graph changes the object itself. Most often it holds what other languages would keep as static data, and LMX programs do this everywhere. To take the graph away is to take away a part of the language.
 
 Move `change` into a separate branch with no input `x`.
 

@@ -389,4 +389,30 @@ ed('../tests/arrays.lm2',[('''            row :@KernelLmx (cast: (@KernelLmx) (r
                 at := at + 2U
             return: 0
 ''')])
+ed('../tests/arrays.lm2',[('''        if: reserve = 0 || Records\\value\\type_of((cast: (@byte) reserve)) != Types\\arena_to_ref_lmx\\size(arena) || Arena\\arena_address\\owns_address(arena, (cast: (@byte) reserve)) = 0
+''','''        # a cell of the dense table of the reserves: it lies in the arena, and has no TypeRef of its own
+        if: reserve = 0 || Arena\\arena_address\\owns_address(arena, (cast: (@byte) reserve)) = 0
+''')])
+# tests/memory.lm2 asks that the chunk of a dead key leaves: the table itself must not have been made in that chunk
+ed('../tests/memory.lm2',[('''            dead :@KernelLmx Graph\\arena_parent_count\\create(arena 0 0U)
+            if: dead = 0 || Tables\\arena_key_value\\native(arena dead graph) != 0''','''            if: Tables\\arena_key_value\\native(arena graph graph) != 0 || arena_to_size_t\\fill(arena) != 0U
+                return: 34
+            dead :@KernelLmx Graph\\arena_parent_count\\create(arena 0 0U)
+            if: dead = 0 || Tables\\arena_key_value\\native(arena dead graph) != 0''')])
+# tests/sljit_places.lm2 names the fields of the kernel's layouts one by one
+s=rd('../tests/sljit_places.lm2')
+row='            wrong += asked\\differs(lowered "KernelContext" "%s" (cast: (size_t) ((cast: (@byte) @(one\\%s)) - base)))\n'
+for name in ('row','table'):
+    if s.count(row%(name,name))!=1: sys.exit('sljit_places: %s'%name)
+s=s.replace(row%('row','row'),row%('descriptor','descriptor')).replace(row%('table','table'),'')
+wr('../tests/sljit_places.lm2',s)
+# tests/ownership.lm2 counts the refusals of a joining while the room grows. The previous parent's row of the reserves stands in its table since the child was added, so
+# a move and an adoption write into it and allocate nothing there: with no room at all they complete
+ed('../tests/ownership.lm2',[('''                if: result = 0 || refused < 8U
+''','''                # in the arena of the previous parent (2, 4) nothing is allocated: its row of the reserves is there since the child was added
+                least :size_t 8U
+                if: scenario = 2 || scenario = 4
+                    least := 0U
+                if: result = 0 || refused < least
+''')])
 print('slice 3 lies whole; the dead layouts and fields (KernelAssociationFields, KernelReserveFields, native_index, rows_sealed) are slice 4')

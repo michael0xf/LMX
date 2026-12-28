@@ -1,0 +1,72 @@
+# probe_mix (haiku, 28 Dec 2026; opus's probe: the three programs of rank 16 through gives, printing the words of each refusal, and the kinds of the
+# root cells and of the slots of Record in s3215/01a). Read by the words only: no generations needed.
+ProbeMix:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+        # the kinds of the root cells, and of the slots of each group: which cell the interpreter counts (opus, 28 December)
+    kinds_of:
+        text :@char
+        return: int
+        probe:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            at :size_t 0U
+            while: at < length(graph)
+                kind :int Printer\arena_place\field(arena cells + at)
+                c.printf("root cell %d kind %d\n", (int) at, kind)
+                if: kind = Printer\field\frame
+                    group :@KernelLmx (cast: (@KernelLmx) cells[at])
+                    inner :@@ (cast: (@@) group\storage)
+                    slot :size_t 0U
+                    while: slot < length(group)
+                        slot_kind :int Printer\arena_place\field(arena inner + slot)
+                        c.printf("  slot %d kind %d\n", (int) slot, slot_kind)
+                        slot := slot + 1U
+                at := at + 1U
+            return: 0
+        ---
+    run:
+        c.printf("== s3215/01a\n")
+        r1 :int ProbeMix\text_expected\gives("Record:\n    {color: red} value :int 7 {end: red}\nProbe:\n    return: int\n    run:\n        return: Record\\value\n" 0)
+        c.printf("== s3921/03a\n")
+        r2 :int ProbeMix\text_expected\gives("Meter:\n    calls :int 0\n    return: int\n    f:\n        \\calls += 1\n        return: 5\nD:\n    field :int Meter\\f()\n    return: int\n    read:\n        description :lmx D\\field\n        return: Meter\\calls\nProbe:\n    return: int\n    run:\n        return: D\\read()\n" 0)
+        c.printf("== s3921/04b\n")
+        r3 :int ProbeMix\text_expected\gives("D:\n    field :int Meter\\f()\nMeter:\n    calls :int 0\n    return: int\n    f:\n        \\calls += 10\n        return: 5\nPick:\n    return: @D\n    get:\n        Meter\\calls += 1\n        return: @D\nProbe:\n    return: int\n    run:\n        record :lmx D\\field\n        return: Meter\\calls\n" 0)
+        c.printf("== kinds of s3215/01a\n")
+        r4 :int ProbeMix\kinds_of\probe("Record:\n    {color: red} value :int 7 {end: red}\nProbe:\n    return: int\n    run:\n        return: Record\\value\n")
+        return: 77

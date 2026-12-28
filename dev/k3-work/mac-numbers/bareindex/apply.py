@@ -28,10 +28,11 @@ edit("names.lm2", [
             index :longlong
             spelled :@char
             value :@
+            named :@char
             return: int
             written:
                 if: source = 0
-                    Platform\\text\\abort("a dereference of a null pointer")
+                    Platform\\text\\abort("a dereference of a null pointer\\n")
                 arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
                 from :@KernelLmx Types\\arena_spelled_description\\get(arena spelled)
                 of_source :@KernelLmx Records\\value\\type_of((cast: (@byte) source))
@@ -41,9 +42,13 @@ edit("names.lm2", [
                     if: shape\\family = Types\\arena_to_ref_lmx\\characters(arena) && (shape\\target)@ != 0
                         element := (cast: (@KernelLmx) (shape\\target)@)
                 if: element = 0 || ConversionTable\\arithmetic_class\\of(arena element) < 0
-                    Platform\\text\\abort("a number is not written through a pointer into what is no Array of numbers")
+                    c.fputs("a number is not written through a pointer into what is no Array of numbers: " c.stderr)
+                    c.fputs(named c.stderr)
+                    Platform\\text\\abort("\\n")
                 if: index < 0LL || (cast: (ulonglong) index) >= (cast: (ulonglong) length(source))
-                    Platform\\text\\abort("an index beyond the length of the Array that the pointer holds")
+                    c.fputs("an index beyond the length of the Array that the pointer holds: " c.stderr)
+                    c.fputs(named c.stderr)
+                    Platform\\text\\abort("\\n")
                 at :@ (cast: (@) ((cast: (@byte) source\\storage) + (cast: (size_t) index) * Types\\item\\bytes(element)))
                 if: from = element
                     c.memcpy(at value Types\\item\\bytes(element))
@@ -60,10 +65,11 @@ edit("names.lm2", [
             index :longlong
             spelled :@char
             place :@
+            named :@char
             return: @
             typed:
                 if: source = 0
-                    Platform\\text\\abort("a dereference of a null pointer")
+                    Platform\\text\\abort("a dereference of a null pointer\\n")
                 arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
                 into :@KernelLmx Types\\arena_spelled_description\\get(arena spelled)
                 of_source :@KernelLmx Records\\value\\type_of((cast: (@byte) source))
@@ -75,12 +81,14 @@ edit("names.lm2", [
                         element :@KernelLmx (cast: (@KernelLmx) (shape\\target)@)
                         if: ConversionTable\\arithmetic_class\\of(arena element) >= 0
                             if: index < 0LL || (cast: (ulonglong) index) >= (cast: (ulonglong) length(source))
-                                Platform\\text\\abort("an index beyond the length of the Array that the pointer holds")
+                                c.fputs("an index beyond the length of the Array that the pointer holds: " c.stderr)
+                                c.fputs(named c.stderr)
+                                Platform\\text\\abort("\\n")
                             from := element
                             at := (cast: (@) ((cast: (@byte) source\\storage) + (cast: (size_t) index) * Types\\item\\bytes(element)))
                 if: from = 0
                     # an entry of a Structure, or of an Array of addresses, is an address (plan item 37): no number is read out of it
-                    Platform\\text\\abort("the conversion table has no route from an entry of a Structure to a number: an index of it gives the address of the entry")
+                    Platform\\text\\abort("the conversion table has no route from an entry of a Structure to a number: an index of it gives the address of the entry\\n")
                 if: from = into
                     return: at
                 if: from != 0 && into != 0 && ConversionTable\\admits\\allowed(arena from into) != 0
@@ -149,7 +157,7 @@ edit("walk.lm2", [
                 if: index != 0
                     return: index
                 if: stated_word != 0
-                    if: LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text stated_word) != 0 || LowerOut\\text_word_to_int\\add(text "\\", (cast: (@) @lm_stated") != 0 || LowerOut\\text_number_to_int\\write(text stated_place) != 0 || LowerOut\\text_word_to_int\\add(text "))))") != 0
+                    if: LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text stated_word) != 0 || LowerOut\\text_word_to_int\\add(text "\\", (cast: (@) @lm_stated") != 0 || LowerOut\\text_number_to_int\\write(text stated_place) != 0 || LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text Names\\arena_bytes_count\\intern(arena (cast: (@char) label\\storage) length(label) - 1U)) != 0 || LowerOut\\text_word_to_int\\add(text "\\")))") != 0
                         return: 2
                     return: 0
                 if: LowerOut\\text_word_to_int\\add(text ")))") != 0
@@ -228,7 +236,7 @@ edit("walk.lm2", [
                 index :int Walk\\state_slot_text_to_int\\node(state (cast: (@@) holder\\storage) text)
                 if: index != 0
                     return: index
-                if: LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text word) != 0 || LowerOut\\text_word_to_int\\add(text "\\", (cast: (@) @lm_element") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "))\\n") != 0
+                if: LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text word) != 0 || LowerOut\\text_word_to_int\\add(text "\\", (cast: (@) @lm_element") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text base) != 0 || LowerOut\\text_word_to_int\\add(text "\\")\\n") != 0
                     return: 2
                 state\\wanted := kept_wanted
                 state\\found := kept_found

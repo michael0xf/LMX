@@ -155,3 +155,22 @@ words of the refusal on both roads are asked of Opus by a run):
   FxMatrixPower :347), not the operations.
 So what came in «with the builder» is the reading and the grouping; the execution is the six slices above. Whether `[=]`,
 `[!=]` and `[\]` stand in the table is asked of finder.
+
+**The run (Opus, released 230, through the acceptance, both roads):**
+- s0710/01a `a [*] b`: the translator, exit 15, «This operator sign in an expression is not written yet. [*]» in `Probe\run`; the
+  interpreter (by a letter), «an operation of this sign is not interpreted yet».
+- s0710/02a `a .(0)* b`: the translator, exit 15, «an Array declared from a value that is no written list and no Array name p» —
+  the declaration `p :[2][2]int (…)` is met before the operation; the interpreter, «an operation of this sign is not
+  interpreted yet».
+- s0785/04a: neither road comes as far as `a * b` — `Probe\run` declares ReceiverIndex and the row's driver does not catch it
+  (exit 11); the third form alone meets «An operator applied to a whole Array is not written yet» (s2433/04a of finder's table).
+No number is wrong anywhere: all is refused by words.
+
+**The placing (Opus):** `examples` takes slices 1 and 3 now, beside 231; into 231 if green by the evening of 28 December, else
+they open 232, before the limits and the eternal branches; mac-numbers keeps the later slices.
+
+**Two notes sent for slice 1 (D, mine):** (1) `[=]`, `[!=]`, `[\]` are not in the table of signs (finder's grep of
+operations.lm2 and reader.lm2), yet probes/square_signs.lm2 passes the syntax check — «accepted» shows no error, not one
+operation; the check of the table's part is the printed graph. The book names `[=]` and `[!=]` at 6.4.2 (ru :798). (2) Slice 1
+begins with «an Array as the value of an expression received by a place» (declaration, assignment, actual, `return:`), then
+the loop: s0710/02a stops at the declaration, not at the operation.

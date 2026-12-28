@@ -1,0 +1,22 @@
+# square_signs.lm2 (fable_pc, 28 December 2026; a probe of the reader only): the square operations of semantics 6.4.2 that
+# finder did not find in the table of signs — `[=]`, `[!=]` and the solver `[\]`. Asked: does the reader take each as one
+# operation between two operands.
+Equal:
+    return: int
+    run:
+        [2][2]int:
+            a := [1 2 3 4], b := [1 2 3 4]
+        return: (cast: (int) (a [=] b))
+Differ:
+    return: int
+    run:
+        [2][2]int:
+            a := [1 2 3 4], b := [5 6 7 8]
+        return: (cast: (int) (a [!=] b))
+Solve:
+    return: int
+    run:
+        [2][2]int:
+            a := [1 0 0 1], b := [5 6 7 8]
+        x :[2][2]int (a [\] b)
+        return: x[0]

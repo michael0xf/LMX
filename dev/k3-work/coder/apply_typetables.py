@@ -453,7 +453,11 @@ l = swap(l, r'''            # the head and the index of the conversion table's r
 ''', where="layout cells")
 l = swap(l, "            # the cell of the newest row of the table of common TYPEs, 0 while there is none\n",
          "            # the cell of the dense table of common TYPEs, 0 while there is none\n", where="layout common")
-l = cut(l, "        # An indexed primitive-conversion association; not used for names.\n", "        KernelReserveFields:\n", "", "layout rows")
+# the three row records go, from the comment of the first through the last line of the third (what follows them differs between trees)
+first = l.index("        # An indexed primitive-conversion association; not used for names.\n")
+third = l.index("        KernelCommonFields:\n", first)
+last = "            next :@KernelLmx\n"
+l = l[:first] + l[l.index(last, third) + len(last):]
 l = swap(l, "            kept :@KernelSet\n            sealed :int, again :int\n",
          "            kept :@KernelSet\n            sealed :int, again :int\n            # the table of the scratch that takes the descriptions which stay (kernel/ownership.lm2)\n            rows :@KernelLmx\n",
          where="layout plan")

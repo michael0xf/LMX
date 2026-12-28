@@ -1,0 +1,64 @@
+lmx-dev/kernel-3/tests/typing-reference.txt
+the reader refuses:
+increment_before
+an expression that the rules of the operations refuse 207
+the reader refuses:
+increment_after
+an expression that the rules of the operations refuse 207
+records 239
+records whose expectation stands in the own reference, not compared 17
+refusals that the reference expects, not walked 45
+sources that the reader refuses 2
+sources with no group probe or no method run (or, in the typing reference, of several cells) 5
+expected texts that hold lists, not compared 9
+expressions that hold a form not written yet 48
+compared, equal 113
+compared, different 0
+texts compared, equal 0
+texts compared, different 0
+form not written yet:
+  expressions 2
+form not written yet:
+a group whose head is not one word gives its fields no step: declare pp singly
+  expressions 1
+form not written yet:
+a group whose head is not one word gives its fields no step: declare str singly
+  expressions 1
+form not written yet:
+path_from_address_of_pointer
+  expressions 1
+form not written yet:
+declaration
+  expressions 16
+form not written yet:
+name
+  expressions 3
+form not written yet:
+array
+  expressions 1
+form not written yet:
+call_callable
+  expressions 1
+form not written yet:
+  expressions 3
+form not written yet:
+path_other
+  expressions 5
+form not written yet:
+a counted step that is called
+  expressions 12
+form not written yet:
+call_result
+  expressions 2
+lmx-dev/kernel-3/tests/walk-own-reference.txt
+records 171
+records whose expectation stands in the own reference, not compared 0
+refusals that the reference expects, not walked 0
+sources that the reader refuses 0
+sources with no group probe or no method run (or, in the typing reference, of several cells) 0
+expected texts that hold lists, not compared 0
+expressions that hold a form not written yet 0
+compared, equal 171
+compared, different 0
+texts compared, equal 82
+texts compared, different 0

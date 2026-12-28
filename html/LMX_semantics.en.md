@@ -3062,7 +3062,7 @@ A child actor inherits its parent's conversion table. Other data and references�
 
 The template itself—the Structure an actor is created from—need not be passed piece by piece. It is copied together with everything its code uses: the actor receives its own copies of the Structures that this code names, as they are written in the graph at the moment of creation. The copy follows the [rules of merge](#merge-graph-copy); branches that those rules keep shared are not duplicated ([15.8.1](#message-construction)).
 
-Values from the creator's frame do not enter the copy, and after creation two actors share nothing: a write by one is not visible to the other. What is supplied explicitly is what the template's code does not name: addresses of other actors, values computed by the creator, settings.
+Values from the creator's frame do not enter the copy, and after creation each actor changes only its own: a write by one is not visible to the other. What is supplied explicitly is what the template's code does not name: addresses of other actors, values computed by the creator, settings.
 
 Follow [the launch of two drawing actors (in Russian)](textbook/textbook.ru.md#actors). Both use the same `Painter` code. Each keeps its own next step, so one can draw a square while the other draws a triangle.
 
@@ -3637,7 +3637,7 @@ A parent equal to 0 is an ordinary Structure state. It occurs at every Thread's 
 In interpreted execution and checked L3, an impossible access through null throws through the ordinary mechanism. Native L2 follows its C machine contract, which does not provide an automatic language-level throw for that access. Handler lookup and failure propagation use existing links. A program may clear parent even inside catch, so whether a handler can be reached depends on the actual context at the moment of throw.
 
 <a id="thread-independence"></a>
-Each L3 Thread is independent in lexical context and memory. Supervisory Thread.parent and Thread.children relationships are not parent(R0), a shared lexical frame or a shared program graph. A sender or parent stub does not become the lexical parent through a Message. Sharing a binary shares machine methods, while each Thread retains its own graph and state. A Thread receives its graph when it is created: a copy of its template and of what the template uses ([15.5](#messages)).
+Each L3 Thread is independent in lexical context and memory. Supervisory Thread.parent and Thread.children relationships are not parent(R0), a shared lexical frame or a shared program graph. A sender or parent stub does not become the lexical parent through a Message. Sharing a binary shares machine methods, while each Thread retains its own graph and state. A Thread created from a template receives its graph at creation: a copy of the template and of what the template uses ([15.5](#messages)).
 
 <a id="root-startup-observations"></a>
 This gives the same startup behavior for interpretation and prepared native execution: the root starts at its beginning, ordinary locals work without DATA, received Messages use their reached method's actual DATA, and no Main wrapper or alternate root dispatch is inferred.

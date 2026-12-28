@@ -22,7 +22,7 @@ Russian:
 > в графе к моменту создания. Копирование идёт по [правилам merge](#merge-graph-copy); ветви, которые по этим правилам
 > остаются общими, не дублируются ([15.8.1](#message-construction)).
 >
-> Значения из кадра создателя в копию не попадают, и после создания общего у двух actor нет: запись одного другому не видна.
+> Значения из кадра создателя в копию не попадают, и после создания каждый actor меняет только своё: запись одного другому не видна.
 > Явно передают то, чего код модели не называет, — адреса других actor, значения, вычисленные создателем, настройки.
 
 English:
@@ -32,8 +32,8 @@ English:
 > the graph at the moment of creation. The copy follows the [rules of merge](#merge-graph-copy); branches that those rules
 > keep shared are not duplicated ([15.8.1](#message-construction)).
 >
-> Values from the creator's frame do not enter the copy, and after creation two actors share nothing: a write by one is not
-> visible to the other. What is supplied explicitly is what the template's code does not name: addresses of other actors,
+> Values from the creator's frame do not enter the copy, and after creation each actor changes only its own: a write by one is
+> not visible to the other. What is supplied explicitly is what the template's code does not name: addresses of other actors,
 > values computed by the creator, settings.
 
 ## 2. Semantics, 15.8.1 — an anchor and a link, no new words
@@ -50,10 +50,11 @@ Place: at the end of the paragraph «Каждый L3 Thread независим �
 сохраняет собственные граф и состояние.» (ru :3636) / «Each L3 Thread is independent in lexical context and memory. … while
 each Thread retains its own graph and state.» (en :3635).
 
-Russian: «Свой граф Thread получает при создании: это копия модели и того, что она использует ([15.5](#messages)).»
-
-English: «A Thread receives its graph when it is created: a copy of its template and of what the template uses
+Russian: «Thread, созданный по модели, получает свой граф при создании: это копия модели и того, что она использует
 ([15.5](#messages)).»
+
+English: «A Thread created from a template receives its graph at creation: a copy of the template and of what the template
+uses ([15.5](#messages)).»
 
 ## 4. docs/DECISIONS.md and the contract
 
@@ -91,3 +92,10 @@ English: «A Thread receives its graph when it is created: a copy of its templat
 After it is applied: `tools/check_docs.py`; `service_status` and `get_spec_rule` for the sections of 15.5, 15.8.1 and 17.1
 with the `sectionHash` against the Markdown; then I read the published html against the list above, word by word in both
 editions.
+
+## 7. My check of the published html (93bcf9b28, 28 December)
+
+Applied word for word; the anchor stands directly above the heading of 15.8.1 in both editions; `#merge-graph-copy` and
+`#messages` exist in both; the editions agree sentence for sentence. Two flaws were in my own text and are mended above
+(sent to Opus as replacements): in 15.5 the second paragraph said «общего у двух actor нет» right after «ветви … остаются
+общими»; in 17.1 the sentence spoke of every Thread, and the root Thread of a program is no copy of a template.

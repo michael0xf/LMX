@@ -378,3 +378,22 @@ run on released 228 by both roads) and finder's count of merge sources whose met
 relies on the living one → merge joins the one pass in 230 with a count of time and memory; the author's own program relies on it →
 two texts of his disagree, the minimal example goes to him. The cost is said: every merge copies the helpers its methods name unless
 native or `independent` + `immutable`.
+
+## 13. Eternal branches across arenas: the order of lives holds the owner's memory; the interim copy is lawful (28 Dec)
+
+Opus, from mac: `eternal_roots` is filled by nobody, a child may outlive its maker; what holds the maker's memory when a branch
+`independent` `immutable` is kept by reference across arenas? D, mine; read, nothing run.
+- 15.7 (ru :3121): the owner holds every created occurrence until its whole arena is destroyed; the lifetime is the owner's.
+- 15.7.1: another Message's reference is an outer terminal for its collector, the ownership stays; the Array of references gives
+  access and is not needed for holding; merge and creating a Message neither inherit nor extend it. So an empty `eternal_roots`
+  is no fault.
+- 15.7.2 (ru :3139): the owner of every eternal branch used by a Message or its descendants is that Message or its ancestor in
+  the chain of `Thread.parent`, «иначе прежняя цепочка надзора перестала бы гарантировать жизнь владельца»; `adopt` checks it,
+  `independent:` copies what would fall out.
+- 15.9 (ru :3181): a running child outlives the closing of its parent only by an explicit permitted transfer to another living
+  parent.
+**The rule for the Thread's copy:** by reference — an eternal branch whose owner is the maker or its ancestor by `Thread.parent`,
+a module's sealed ranges and the canonical graph, reusable native implementations; an eternal branch of another owner is copied
+with both qualifiers; the rest is copied. **Owed by the kernel, not the copier:** a maker's arena is not released while its child
+lives (15.9's cascade) and `adopt`'s check. Until both exist with rows, the Thread's copy copies such a branch: equal and
+immutable, no answer differs, only memory. Not a blocker for 231.

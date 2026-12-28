@@ -99,7 +99,7 @@ once("""    framed:
         body :@KernelLmx
         return: int
         emitted:
-            n[12] := SljitDeclared\\declared\\counted(body 0)
+            n[12] := SljitDeclared\\declared\\counted(body)
             if: n[12] < 64U
                 n[12] := 64U
             if: n[12] > 131072U
@@ -147,10 +147,9 @@ SljitDeclared:
     import: @layout
     declared:
         node :@KernelLmx
-        depth :int
         return: size_t
         counted:
-            if: node = 0 || depth >= 64
+            if: node = 0
                 return: 0U
             arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
             cells :@@ (cast: (@@) node\\storage)
@@ -164,7 +163,7 @@ SljitDeclared:
                     total := total + 1U
                 if: slot@ = 0 || (field != Printer\\field\\frame && field != Printer\\field\\group && field != Printer\\field\\square && field != Printer\\field\\declaration)
                     continue
-                total := total + SljitDeclared\\declared\\counted((cast: (@KernelLmx) slot@) (depth + 1))
+                total := total + SljitDeclared\\declared\\counted((cast: (@KernelLmx) slot@))
             return: total
     ---
 end: SljitDeclared

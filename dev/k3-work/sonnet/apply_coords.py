@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-# For 230 (sonnet, item 36): n[8], the frame offset of the coordinates of an index of more than one, is assigned nowhere, so they stood at the frame's
-# start, over the slots of the operands that wait: in `k + g[i][j]` the value of k is lost while the indices are worked out. The coordinates now stand in
-# the slots of the operands from the level of the address, and the indices are worked out above them; n[7], n[8] and their 64 words are gone.
+# DO NOT LAY YET (sonnet, item 36): not proven. n[8], the frame offset of the coordinates of an index of more than one, is assigned nowhere, so in that
+# branch of SljitArrays\indexed\address they would stand at the frame's start, over the slots of waiting operands. `g[i][j]` of a [2][3] array does not
+# reach the branch (probe-places/coord_keep.lm2, checked by making the branch refuse), and no program that does is found yet. The script puts the
+# coordinates into the slots of the operands from the level of the address and removes n[7], n[8].
 # usage: python3 -I apply_coords.py TREE (over 229; also over apply_places.py and apply_levels.py)
 import pathlib
 import sys

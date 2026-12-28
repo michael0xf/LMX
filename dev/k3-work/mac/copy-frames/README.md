@@ -1,4 +1,4 @@
-**Withdrawn, 27 December: do not join.** fable_pc withdrew section 8 of COPIED-METHOD-ROW (section 9): a made Thread has the Structure it was made from and nothing above it (15.4, 15.5, 17.1); a read above the copy is refused by words. `copy_path_outside` (2) and `post_native_made` (0) stand as they are; the rewritten rows in `tests/` go with this.
+**Held, 28 December: neither joined nor deleted.** fable_pc: the question is now the author's (COPIED-METHOD-ROW section 10): the actor has its own copy of what its code names, as this does, or its Structure only. The author's textbook program (`html/textbook/Kukushka_Martyshka.lmx`, `Screen`) cannot run under «nothing above».
 
 # The copy of a made Thread carries the Structures its code names (mac, 27 December; COPIED-METHOD-ROW §8)
 

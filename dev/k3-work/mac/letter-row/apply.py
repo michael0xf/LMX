@@ -68,6 +68,9 @@ GROUP = '''        arena_method_group_inputs_value_words:
                         type := Types\\arena_bytes_description\\get(arena (cast: (@char) word\\storage) length(word))
                         if: type = 0
                             return: -1
+                        # a library's number read back by coder's `read` came wrong from a made Thread (interpreter_decimal, `made`): it goes the old road
+                        if: InterpreterNumbers\\arena_type_to_ref_char\\module(arena type) != 0
+                            return: -1
                     at := at + 1U
                 room :size_t length(group) + 2U
                 places :@@ (cast: (@@) Memory\\count_size\\allocate(room sizeof(@)))

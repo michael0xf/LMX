@@ -80,5 +80,12 @@ edit('links.lm2', [
           '                if: SljitState\\place\\type(local i) != SljitState\\place\\type(spec i)'),
     (342, '                    return: 0', '                    SljitState\\cells_sizes\\closed(local counters)\n                    return: 0'),
     (344, '            return: 1', '            SljitState\\cells_sizes\\closed(local counters)\n            return: 1'),
+    (480, '            spec :[212]@', '            spec :@@ SljitState\\to_cells\\new()'),
+    (481, '            counts :[10]size_t', '            counts :@size_t SljitState\\to_sizes\\new()'),
+    (482, '            if: RuntimeSljit\\shape\\inspect(@spec[0] @counts[0] body\\parent body 0) != 0 || RuntimeDynamic\\matches\\shape(contract @spec[0] counts[0]) = 0',
+          '            if: RuntimeSljit\\shape\\inspect(spec counts body\\parent body 0) != 0 || RuntimeDynamic\\matches\\shape(contract spec counts[0]) = 0'),
+    (483, '                return: 0', '                SljitState\\cells_sizes\\closed(spec counts)\n                return: 0'),
+    (494, '                return: 0', '                SljitState\\cells_sizes\\closed(spec counts)\n                return: 0'),
+    (499, '            return: row + 2', '            SljitState\\cells_sizes\\closed(spec counts)\n            return: row + 2'),
 ])
 print('links.lm2 part: init hook, bind pair, place type, closed before the returns of bind')

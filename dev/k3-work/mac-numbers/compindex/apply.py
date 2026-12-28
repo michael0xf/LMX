@@ -106,7 +106,8 @@ edit("interpreter.lm2", [
                     at := at + 1U
                 if: squares != length(axes_of)
                     return: Interpreter\\flows\\next
-                extents :@KernelLmx Arrays\\rank_to_ref_lmx\\axes(squares)
+                # the interpreter's own arena: it runs with no Thread too (tests/interpreter_check.lm2)
+                extents :@KernelLmx Graph\\arena_parent_count\\create(arena 0 squares)
                 if: extents = 0
                     return: Interpreter\\flows\\memory
                 cells :@@ (cast: (@@) extents\\storage)
@@ -121,7 +122,8 @@ edit("interpreter.lm2", [
                         answer :@StaticValue state\\answer
                         if: answer\\floating != 0 || answer\\negative != 0 && answer\\magnitude != 0ULL
                             return: Interpreter\\state_failure_to_int\\raised(state (cast: (@char) 0))
-                        cells[axis] := (cast: (@) Arrays\\extent_to_ref_byte\\known((cast: (size_t) answer\\magnitude)))
+                        extent_size :size_t (cast: (size_t) answer\\magnitude)
+                        cells[axis] := (cast: (@) Records\\arena_description_source\\write(arena Types\\arena_to_ref_lmx\\size(arena) @extent_size))
                         if: cells[axis] = 0
                             return: Interpreter\\flows\\memory
                         axis := axis + 1U

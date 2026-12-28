@@ -151,4 +151,16 @@ patch("executor.lm2", [
 """, """                if: ParserService\\arena_thread\\start(arena thread) = 0
 """),
 ])
+# its row: two parsers of one context (the test by haiku, 28 December)
+tree = pathlib.Path(sys.argv[1])
+table = tree / "tools/lmx_dev/acceptance_cases.tsv"
+row = pathlib.Path(__file__).resolve().parent / "rows-231/parser_twice.lm2"
+if table.exists():
+    (tree / "lmx-dev/kernel-3/tests/parser_twice.lm2").write_bytes(row.read_bytes())
+    b = table.read_bytes()
+    end = b"\r\n" if b"\r\n" in b else b"\n"
+    if not b.endswith(end):
+        b += end
+    assert not any(line.startswith(b"parser_twice\t") for line in b.split(end)), "parser_twice is in the table"
+    table.write_bytes(b + b"\t".join([b"parser_twice", b"parser_twice.lm2", b"ParserTwiceCheck\\run", b"0", b"two parsers of one context"]) + end)
 print("applied 231 parser")

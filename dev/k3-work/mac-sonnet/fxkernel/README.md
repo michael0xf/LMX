@@ -12,6 +12,16 @@ One `kernel-3/kernel/fxkernel.lm2` with all nineteen names, and `apply.py KERNEL
 
 **`fieldNames`** answers a Structure of one `@[]char` per physical field, ready for a named field, the record of absence of that TYPE for a field without a name.
 
-**Where it is seen.** A program prepared with the kernel's sources among its components (the acceptance, a library case) sees `FxKernel`; a product built with no kernel sources does not.
+**Where it is seen.** A method of the connected library sees `FxKernel` on both roads. A program itself sees it in the interpreter, and on the compiled road only where the kernel's sources stand among its components; this is not the bridge's own rule, it is how a program sees any module of the kernel:
+
+```
+Probe:
+    return: int
+    run:
+        return: (cast: (int) Memory\text\measure("abc"))
+```
+translated by a tool with no kernel sources beside: «the name is not declared Memory»; the interpreter answers 3 (measured on 230). Whose road is right is the lead's to say; nothing of it is changed here.
+
+**Behind the bridge, the first word** (`foldl` through `lmx_library`, compiled road): «A call of a method reached through a path is not written yet. arrayInfo» in `lmx_library\FxSeqInfo\get`, the same for `arrayRead` in `FxSeqRead\read`; the interpreter says «a call of what is not one method of the program is not interpreted yet». `tools/kernel_status.py` pastes the library into the program, where `FxKernel` is not seen on the compiled road: its count moves only when it connects `lmx_library`.
 
 Not in this part: the book pair s0211 (`graph.names(@Numbers)` — the name `Numbers` collides with the kernel's group, mac-opus's fix).

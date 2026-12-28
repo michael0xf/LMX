@@ -3802,3 +3802,52 @@ kernel itself not rebuilt. (b) is a design I owe; no code before it. First: find
 compiled code is added to a ready kernel, and what the kernel has for loading code; fifth's facts above serve again. My
 reading, said back to him: after the utility the kernel has the operators at every start; the operators' methods are compiled
 apart from the kernel and the kernel takes them without being recompiled.
+
+## 90. Astra's 149 parser samples against the reader: five differences (28 Dec; haiku for Opus; D, mine)
+
+Draft: lmx-dev/redesign/astra/parser_stream_samples.pending.json (149 samples, «PENDING_KERNEL3»). haiku ran both readers
+(released 230 and the fence patch): the same answers on these five. I opened the grammar (ru :431, :449-460, :484, :634-645,
+:1000), semantics :547, and checked all five by the service's reader (probes/p_*.lm2).
+- **double_equals, `== x`: the reader refuses («`==` is no operator of LMX») — the READER'S DEBT.** Grammar (en :373): a
+  sequence of operator tokens can be a field; semantics :547: «сам `==` — не операция LMX, и транслятор его отвергает»; the
+  author, 28 December: «парсер и граф у нас всё проглатывать должны, что не запрещено грамматикой». The reader accepts; the same
+  words move to the translator and the interpreter.
+- **off_path, `#a\b: 1`: the reader refuses («unexpected character in field list») — the READER'S DEBT.** Grammar 2.7: a `#`
+  adjoining a Structure disables it; `a\b: 1` is accepted, so the disabled one is too.
+- **tabs (`a:` / TAB `b` / TAB TAB `c` / eight spaces `d`) and group_nested (`f(g(a` / eight spaces `b)` / four spaces `c)`):
+  accepted today; the book refuses** — grammar :431: «Уменьшение отступа возвращает к одному из уже заданных уровней»: both go
+  to an indent shallower than the current one and equal to no set level (tabs and spaces cannot even be compared). A NEW
+  refusal of text read today: counted first (asked of haiku: how the reader reads the two today; how many lines of our
+  sources and fenced examples do the same; how many files mix tabs and spaces). The reader is not touched before the count.
+- **dot_words, `[TK..e, []] a..(2) b.. c`:** the book forbids nothing, the kernel accepts; stays, if the printed graph shows one
+  reading.
+Eleven samples where the draft (the JS parser of 14 December) differs from the book and the kernel agrees with the book: the
+kernel's answer is the golden, the draft's expectation is mended, the samples become rows. Six with no verdict of the book
+(dot_comment, stars, depth_parts, mix_empty, comment_dots, comment_before_mark): asked singly.
+
+## 91. A Mix mark after the value of a declaration is the next cell of the list (28 Dec; fifth, for s3215/01a; D, mine)
+
+`Record:` / `{color: red} value :int 7 {end: red}`, `return: Record\value`: the reader of 230 keeps the trailing mark INSIDE the
+declaration, no record is made, both roads refuse. fifth's mend (dev/k3-work/fifth/mix-decl/apply_marks.py): a mark after the
+value with nothing or another value behind it goes beside the declaration; before a sign of an operation it stays.
+Read: grammar 2.8.1, 2.8.2 (ru :666-700), the program. Nothing run. **Confirmed; no special case.**
+- 2.8.1: «Встроенные и хвостовые метки принадлежат текущей последовательности полей. Ведущая метка помещается перед обычным
+  элементом на его уровне.» A declaration takes one value (5.5; section 84), so after `7` the current sequence is the
+  enclosing list. 2.8.2: an interval is bounded by its marks, not by other boundaries. The author, 26 December: every cell is
+  counted; a walker tells fields by the kind of the cell.
+- fifth's answers taken: the order of cells unchanged depth-first; `sys.toLmx` may print the mark on its own line if the text
+  read back is the same graph (printed twice, equal); the list is one cell longer.
+- Rows: s3215/01a 7 on both roads; `length(Record)` 3; the round trip; `x :int 7 {m} + 1` is 8, the mark in the expression;
+  `x :int 7 {m} 8` — x 7, the mark and 8 the next cells.
+- Conditions: the Mix checks (m8.sh) by the mended tool, after looking at how the Mix library pairs marks (the draft first;
+  finder's MIX-DRAFTS.tsv). Next slice, the same rule from the other side: `x :int {red} 7` — the declaration's value is the
+  first cell that is no mark and no comment, the mark stays where written; until then its refusal says so.
+
+**For plan item 48 (b), the utility — what finder found (dev/k3-work/finder/REGISTER-UTILITY-DRAFTS-20261228.md, 818dbedd5):**
+lmx-dev/libraries/install/compact/SDK.md (129 lines, «Embedded LMX»): «Explicit native modules (ABI 1 compatibility)» —
+«To load a trusted local library into the calling process, pass its absolute path as `lmx_text` to `module.attach` and set the
+boolean option `consent`. A method returned by `lmx_bind` retains the module until `lmx_release`»; lmx_module.h «describes the
+initial fixed integer profile». Implemented: lmx-dev/libraries/api/operations.inc (api_attach :50, LoadLibraryExW :28, dlopen
+:35, the symbol `lmx_module_v1`, entries). The loader of packages: lmx_loader.h (`lmx_loader_check`, `lmx_loader_apply`), kinds
+`lmx`, `c99`, `tool`, `app` (install.lm2 :125), not explained in the documents. Not read yet: how a module's entries are tied
+to nodes of the graph. The design waits for the rest of finder's file and my own reading of lmx_module.h.

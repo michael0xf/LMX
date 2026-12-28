@@ -195,8 +195,9 @@ class StorageContracts(unittest.TestCase):
         pointer.assign_obtained(VoidPointerArray.addresses([replacement]))
         self.assertIs(pointer.value, structure)
         self.assertIs(structure.storage[0], slot)
-        self.assertIs(structure.names['x'], slot)
-        self.assertIs(structure.named_record('x'), replacement)
+        self.assertIs(slot.address, replacement)
+        with self.assertRaises(KeyError):
+            structure.named_record('x')
         other = LmxLink(GraphStructure.named([('y', before)]))
         pointer.assign_obtained(other.address())
         self.assertIs(pointer.value, other.target)
@@ -501,21 +502,24 @@ class StorageContracts(unittest.TestCase):
         with self.assertRaises(TypeError):
             raw.implicit_lmx()
         with self.assertRaises(TypeError):
-            LmxLink(GraphStructure(None, raw.storage, {}))
+            LmxLink(GraphStructure(None, raw.storage))
         with self.assertRaises(TypeError):
             LmxLink(arbitrary_pointer)
 
-    def test_slot_replacement_preserves_name_and_new_record_parent(self):
+    def test_slot_replacement_takes_name_and_parent_of_new_record(self):
         old_parent, new_parent = object(), object()
         before = ArenaValue('int', 20, old_parent)
-        replacement = ArenaValue('int', 21, new_parent)
+        replacement = ArenaValue('int', 21, new_parent, 'other')
         target = GraphStructure.named([('second', before)], old_parent)
-        named_slot = target.names['second']
+        slot = target.storage[0]
         raw = LmxLink(target).as_void_array()
         raw[0] = replacement
-        self.assertIs(target.names['second'], named_slot)
-        self.assertIs(target.named_record('second'), replacement)
-        self.assertEqual(target.named_record('second').value, 21)
+        self.assertIs(target.storage[0], slot)
+        with self.assertRaises(KeyError):
+            target.named_record('second')
+        self.assertIs(target.named_record('other'), replacement)
+        self.assertEqual(target.named_record('other').value, 21)
+        self.assertEqual(before.name, 'second')
         self.assertIs(replacement.parent, new_parent)
         self.assertIs(before.parent, old_parent)
 

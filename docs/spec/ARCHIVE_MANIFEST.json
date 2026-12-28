@@ -43,13 +43,13 @@
     },
     {
       "path": "ARRAY_STORAGE.en.md",
-      "bytes": 57535,
-      "sha256": "6d9049b6ae10c6692ab5e20f6d7d7a35c6d9a01e11c1aaccfb7d6789fd75c739"
+      "bytes": 57660,
+      "sha256": "d3d82c431dc7faba4f293be799b92295e7b511241b2f90d94ac8679a5d0ab969"
     },
     {
       "path": "ARRAY_STORAGE.ru.md",
-      "bytes": 94539,
-      "sha256": "2246a4d842128492a5369cdd46a5e5750326edba4e9a82566877742bcdae5fa6"
+      "bytes": 94690,
+      "sha256": "fcc681c417e3c3a708da6ba60b1e9be578828db3383b446af6e888efcecf66f2"
     },
     {
       "path": "ARROW_EXAMPLES.md",
@@ -188,13 +188,13 @@
     },
     {
       "path": "LMX_semantics_guide.en.md",
-      "bytes": 108092,
-      "sha256": "a269750a5e36a34196c642a51667390139cc1e42da91b271f15aa2813da5b282"
+      "bytes": 108262,
+      "sha256": "cd2a806332a785c52bb8ba9ea4cd144504942302518820e8612c6473a7b333ac"
     },
     {
       "path": "LMX_semantics_guide.ru.md",
-      "bytes": 181633,
-      "sha256": "dc5d431aa6485f7f3712edb4286673479637fcdbda1ecba2802afaa55a490f1a"
+      "bytes": 181913,
+      "sha256": "ef5302490716e3e7a813ac6a614db515871b85ed66f3fd1a9b10a7e64480dea0"
     },
     {
       "path": "MONADIC_OPERATIONS.md",
@@ -253,8 +253,8 @@
     },
     {
       "path": "REVISION_2026-12-01_LMX.md",
-      "bytes": 14784,
-      "sha256": "669f212ccdf336a98b0ea002d2df510c3904adde9419a96b938ba742eb8f4472"
+      "bytes": 14911,
+      "sha256": "0eba868932b902afef30609aad3ab852c6f634d04267b52eee9d96c2e4df8f80"
     },
     {
       "path": "REVISION_2026-12-02_ARRAYS.md",
@@ -298,8 +298,8 @@
     },
     {
       "path": "TYPE_REFERENCES.md",
-      "bytes": 36646,
-      "sha256": "71bba49b6e488c00721c3abf21077a001df36a857389318cb3017d3bafb1195c"
+      "bytes": 36707,
+      "sha256": "53af43fa5d3c5a3ed4179871d673d67ffabb50c5f574c68e3c103b9cf8982db1"
     },
     {
       "path": "comparision/GUIDE_SUPPLEMENTARY.md",
@@ -11448,8 +11448,8 @@
     },
     {
       "path": "tools/array_storage_reference.py",
-      "bytes": 17789,
-      "sha256": "3c53c8f617bc49f63e3dfcec69d6b958e6fb75c152e0b9cfbf573a761b4dfda8"
+      "bytes": 17982,
+      "sha256": "485b95bbae1ea0b9857626d8a7de7c1dd27cb21097b34f22aa1a00e63bb79951"
     },
     {
       "path": "tools/check_type_declaration_sources.py",
@@ -11618,8 +11618,8 @@
     },
     {
       "path": "validation/array_storage_reference_test.py",
-      "bytes": 28748,
-      "sha256": "0262033e73b63e76964a77c21ef1ef500c76e28c25a60c13e96ab9e49b23456c"
+      "bytes": 28877,
+      "sha256": "ed5482552070af3b27627c1374b84b7abfd9370b1bd26b324ac3abc1ce808e6d"
     },
     {
       "path": "validation/assignment_forms_examples_20261126.json",

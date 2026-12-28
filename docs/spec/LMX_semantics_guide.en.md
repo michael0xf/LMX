@@ -1038,7 +1038,9 @@ destination :@ (copy(@Source))
     destinationSlots := destination
 ```
 
-Both `@[]@` variables point to existing slots. Corresponding slots initially hold the same addresses. Writing `destinationSlots[0] := sourceSlots[1]` replaces the address in destination slot `x` and preserves its name. Now `destination\x := 9` changes the record `Source\y`. The value at `Source\x` stays 5.
+Both `@[]@` variables point to existing slots. Corresponding slots initially hold the same addresses. Writing `destinationSlots[0] := sourceSlots[1]` replaces the address in destination slot 0. Code compiled before this store keeps going to that slot until an explicit compilation at `endturn`: there `destination\x := 9` changes the record `Source\y`. The value at `Source\x` stays 5.
+
+The name belongs to the record: a lookup by name in the graph now finds `y` in both slots.
 
 <a id="stream-grouping"></a>
 ### Groups and sources

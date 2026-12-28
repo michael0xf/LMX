@@ -321,6 +321,7 @@ class ArenaValue:
     declared_type: Any
     value: Any
     parent: Any = None
+    name: Any = None
 
 
 @dataclass(eq=False)
@@ -331,32 +332,35 @@ class AddressSlot:
 
 @dataclass(eq=False)
 class GraphStructure:
-    """Existing Structure descriptor with storage-slot-based field names.
+    """Existing Structure descriptor; the names of its fields belong to records.
 
-    Names map to slots, not the ArenaValue objects currently addressed there.
+    A field is found by the name of the record that a slot addresses now. A slot
+    has no name: with another record in it the former name is found no more.
     Physical alignment, serialization and native ABI are outside this model.
     """
     parent: Any
     storage: list[AddressSlot]
-    names: dict[str, AddressSlot]
 
     @classmethod
     def named(cls, fields, parent=None):
-        storage, names = [], {}
+        storage, names = [], set()
         for name, record in fields:
             if name in names:
                 raise ValueError('this prepared-variable fixture requires unique names')
-            slot = AddressSlot(record)
-            storage.append(slot)
-            names[name] = slot
-        return cls(parent, storage, names)
+            names.add(name)
+            record.name = name
+            storage.append(AddressSlot(record))
+        return cls(parent, storage)
 
     @property
     def length(self):
         return len(self.storage)
 
     def named_record(self, name):
-        return self.names[name].address
+        for slot in self.storage:
+            if getattr(slot.address, 'name', None) == name:
+                return slot.address
+        raise KeyError(name)
 
     def assign_storage(self, rhs):
         """Copy a separately selected raw Array value into existing graph slots."""

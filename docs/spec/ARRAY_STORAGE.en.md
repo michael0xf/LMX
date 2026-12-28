@@ -444,8 +444,10 @@ copies admitted pointer elements into its storage; it does not replace its descr
 `entries :lmx myArray` stores the address of `myArray` itself. Its elements
 keep their type. Reading a raw address as a Structure link requires checking the target.
 
-Names identify **storage-slot addresses**, not the record addresses currently
-stored in those slots. These two write contracts therefore remain distinct:
+A name belongs to the **record**, not to the storage slot that holds the record's
+address. When a slot takes the address of another record, the field there bears
+that record's name, and the former name stays with its own record. These two
+write contracts are therefore distinct:
 
 | Target | What changes |
 | --- | --- |

@@ -11,56 +11,22 @@
 
 | слова | вариантов |
 |---|---|
-| the name is not declared FxKernel | 126 |
-| a failure of the method called is neither caught nor declared in the throws of the caller FxArity | 11 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` arrayType | 8 |
-| return: value in a method whose group describes no result return | 7 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` domain | 4 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` backward | 4 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` maxLength | 3 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` units | 3 |
-| The parent of what an input holds is not written yet. code | 2 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` prepared | 2 |
-| the call gives more actuals than the method has inputs occurrence | 2 |
-| an Array is no address: the address of the Array is written, @a text | 2 |
-| the library of this method is not among the components of the build (packages: number): number.bigint < | 2 |
-| an operation whose operands only a conversion joins | 2 |
-| an operation whose operands only a conversion joins < | 2 |
-| the library of this method is not among the components of the build (packages: number): number.bigint = | 2 |
-| the conversion table has no route from the TYPE of the initial value to the declared TYPE inputs | 1 |
-| A name whose TYPE is not known here is not written yet. arg | 1 |
-| A name whose TYPE is not known here is not written yet. input | 1 |
-| the name is not declared RxSlotPatch | 1 |
-| A name whose TYPE is not known here is not written yet. change | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet retryCall | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet around | 1 |
-| an Array is no address: the address of the Array is written, @a values | 1 |
-| the name is not declared emptyPattern | 1 |
-| the name is not declared neverPattern | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet repeated | 1 |
-| the conversion table has no route from the TYPE of the value to the TYPE of the place state\name | 1 |
-| A statement that is a bare word is not written yet. FxArity | 1 |
-| an Array is no address: the address of the Array is written, @a spans | 1 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` present | 1 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` begin | 1 |
-| a field read through a bare pointer, whose Structure is not named at the place, is not written yet job | 1 |
-| an operation whose operands only a conversion joins var@ | 1 |
+| the name is not declared | 129 |
+| a step through a bare `@` with no written value of a known model | 27 |
+| the address of a method whose input has a computed declared value | 12 |
+| a failure of the method called is neither caught nor declared | 11 |
+| return: value in a method whose group describes no result | 7 |
+| an operation whose operands only a conversion joins | 6 |
+| an Array is no address: the address of the Array is written | 5 |
+| the library of this method is not among the components of the build | 5 |
+| A name whose TYPE is not known here is not written yet | 4 |
+| the conversion table has no route | 2 |
+| The parent of what an input holds is not written yet | 2 |
+| the call gives more actuals than the method has inputs | 2 |
+| A statement that is a bare word is not written yet | 1 |
+| a field read through a bare pointer, whose Structure is not named at the place, is not written yet | 1 |
 | A field named as an operand is not written yet in this position. make | 1 |
-| an Array is no address: the address of the Array is written, @a items | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet attempt | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet pairlis | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet asOperand | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet lastIndexOf | 1 |
-| a step through a bare `@` with no written value of a known model: declare the place with its model, `p :@X` elementType | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet format | 1 |
-| the library of this method is not among the components of the build (packages: number): number.bigint result | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet parse | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet sum | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet product | 1 |
-| an operation whose operands only a conversion joins - | 1 |
-| A name whose TYPE is not known here is not written yet. value | 1 |
 | a named block that has no value stands where a value is due FxSeqRead | 1 |
-| the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet retry | 1 |
 
 ### Интерпретатор (LM3)
 
@@ -72,9 +38,9 @@
 | a group of several expressions has no one value | 9 |
 | a return: with a value where the group describes no result is not interpreted yet | 7 |
 | a place of this TYPE is not interpreted yet | 6 |
-| an Array is no address: the address of the Array is written, @a | 6 |
+| an Array is no address: the address of the Array is written | 6 |
 | a failure that no caller handles left the method that was started | 5 |
-| the library of this method is not among the components of the build (packages: number): number.bigint | 4 |
+| the library of this method is not among the components of the build | 4 |
 | an index of what is no Array of a system TYPE or of pointers is not interpreted yet | 3 |
 | the address of what is no place of an activation is not interpreted yet | 3 |
 | an occurrence that the activation does not have is not interpreted yet | 3 |
@@ -82,8 +48,8 @@
 | an Array that a copy or merge gives is not interpreted yet | 3 |
 | lm3: the run is not returned and known | 2 |
 | a parent of what is no pointer to a Structure is not interpreted yet | 2 |
-| a failure of the method called is neither caught nor declared in the throws of the caller | 2 |
-| the conversion table has no route from the TYPE of the initial value to the declared TYPE | 2 |
+| a failure of the method called is neither caught nor declared | 2 |
+| the conversion table has no route | 2 |
 | a pointer to what the interpreter holds no record of | 1 |
 | a comparison of unlike pointers is not interpreted yet | 1 |
 

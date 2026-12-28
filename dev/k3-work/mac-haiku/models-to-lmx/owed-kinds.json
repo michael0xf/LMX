@@ -447,10 +447,6 @@
   "kind": "form",
   "note": "both roads refuse in form words"
  },
- "M5:214": {
-  "kind": "interpreter",
-  "note": "compiled road: book conflict on the index (16.1 vs 9.1.4); opus to rule"
- },
  "M5:221": {
   "kind": "interpreter",
   "note": "interpreter only by design; a and b contract refusal (implicit failure); c form"
@@ -503,10 +499,6 @@
   "kind": "form",
   "note": "form: the named depth argument (`depth := val`, LMX_semantics.en.md:646; the Python test writes depth=1) with the canonical operator call apply('+', ...), which f4_12 shows is refused on both roads; pending by fable_pc. The shape-None assertion is model-only."
  },
- "M5:370": {
-  "kind": "interpreter",
-  "note": "compiled road: book conflict on the index (16.1 vs 9.1.4); opus to rule"
- },
  "M5:384": {
   "kind": "program",
   "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
@@ -526,14 +518,6 @@
  "M5:435": {
   "kind": "form",
   "note": "interpreter refuses in form words; the translator road is not run by design"
- },
- "M5:441": {
-  "kind": "interpreter",
-  "note": "compiled road: book conflict on the index (16.1 vs 9.1.4); opus to rule"
- },
- "M5:449": {
-  "kind": "interpreter",
-  "note": "compiled road: book conflict on the index (16.1 vs 9.1.4); opus to rule"
  },
  "M5:458": {
   "kind": "form",

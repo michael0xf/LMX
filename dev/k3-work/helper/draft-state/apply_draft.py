@@ -1,0 +1,46 @@
+"""apply_draft.py (helper, 28 December 2026; sonnet's list): rewrites the runtime draft's state from the `[212]@` and `[10]size_t` arrays
+to the SljitState cells and sizes of the 230 emitter (dev/k3-work/sonnet/apply_state.py). Part 1: runtime.lm2 (this file).
+Usage: python3 apply_draft.py TREE   where TREE is a COPY of a checkout (the draft is TREE/docs/runtime_server/sljit).
+Every changed line is checked against the text it had when read; a mismatch stops the run before anything is written.
+Not done here yet: the `cells_sizes\\closed(s n)` before each return after the cells are opened (runtime.lm2 build\\compile), and links.lm2."""
+import pathlib
+import sys
+
+tree = pathlib.Path(sys.argv[1]).resolve()
+draft = tree / 'docs/runtime_server/sljit'
+
+
+def edit(name, changes):
+    path = draft / name
+    raw = path.read_bytes().decode('utf-8')
+    crlf = '\r\n' in raw
+    lines = raw.replace('\r\n', '\n').split('\n')
+    for num, old, new in changes:
+        if lines[num - 1].rstrip() != old:
+            sys.exit(name + ':' + str(num) + ' differs from the text read: ' + repr(lines[num - 1].rstrip()))
+    for num, old, new in sorted(changes, key=lambda c: c[0], reverse=True):
+        if new is None:
+            del lines[num - 1]
+        else:
+            lines[num - 1] = new
+    path.write_bytes('\n'.join(lines).replace('\n', '\r\n' if crlf else '\n').encode('utf-8'))
+    print(name, 'changed:', len(changes), 'line(s)')
+
+
+edit('runtime.lm2', [
+    # formal\bind: the name and the type of a formal go to the cells, by place
+    (45, '            s[3U + n[0]] := (cast: (@) name)',
+         '            SljitState\\place_name_type\\set(s n[0] (cast: (@KernelLmx) name) (cast: (@KernelLmx) type))'),
+    (46, '            s[135U + n[0]] := (cast: (@) type)', None),
+    # the two type places read by the check of the arguments
+    (186, '                if: n[0] != 2U || s[135] != integer || s[136] != integer || result != integer',
+          '                if: n[0] != 2U || SljitState\\place\\type(s 0U) != integer || SljitState\\place\\type(s 1U) != integer || result != integer'),
+    (237, '                formal :@KernelLmx (cast: (@KernelLmx) s[135U + i])',
+          '                formal :@KernelLmx (cast: (@KernelLmx) SljitState\\place\\type(s i))'),
+    # build\compile: the local arrays become the emitter's cells and sizes; the calls pass them as they are
+    (271, '            s :[212]@', '            s :@@ SljitState\\to_cells\\new()'),
+    (272, '            n :[10]size_t', '            n :@size_t SljitState\\to_sizes\\new()'),
+    (273, '            if: RuntimeSljit\\shape\\inspect(@s[0] @n[0] group method strict) != 0',
+          '            if: RuntimeSljit\\shape\\inspect(s n group method strict) != 0'),
+])
+print('part 1 done: runtime.lm2 (links.lm2 and the closed calls are not in this file yet)')

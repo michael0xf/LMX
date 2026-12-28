@@ -100,28 +100,31 @@ def check_grid(ui, extra, numeric=False):
     # Check the visible gaps between disks, including both outside edges.
     tops = [row[0].y - r for row in main]
     free = height - len(main)*d
-    unit = free / (11 if numeric else 12)
     gaps = [tops[0] - y] + [b - a - d for a, b in zip(tops, tops[1:])]
     gaps.append(y + height - tops[-1] - d)
-    single = [gaps[0], *gaps[3:-2]]
-    double = gaps[1:3] + gaps[-2:]
-    assert sum(gaps) == free
-    assert all(abs(g - unit) < 1 for g in single), gaps
-    assert len(set(double)) == 1 and abs(double[0] - 2*unit) < 1, gaps
-    if numeric and free == 48:
-        assert gaps == [4, 9, 9, 4, 4, 9, 9]
+    ordinary = gaps[3:-2]
+    group = gaps[1:3] + gaps[-2:]
+    assert sum(gaps) == free and min(gaps) >= 0
+    assert len(set(group)) == 1 and max(ordinary) - min(ordinary) <= 1
+    if numeric:
+        assert abs(gaps[0] - free/11) <= 0.51
+        if height == 330 and d == 47:
+            assert gaps == [4, 11, 11, 0, 0, 11, 11]
+    else:
+        assert all(abs(g - free/12) < 1 for g in [gaps[0], *ordinary]), gaps
+        assert abs(group[0] - free/6) < 1, gaps
     right = rows[3][-1].x
     if numeric:
         block = sorted(rows[2], key=lambda k: (k.y, k.x))
         assert ''.join(k.label for k in block) == '1234567890-='
         assert abs(block[0].x - right - d - 2*gap) <= 1.01
         assert ins.x == block[0].x and delete.x == block[2].x
-        assert ins.y == delete.y and block[0].y - ins.y - d == double[0]
+        assert ins.y == delete.y and block[0].y - ins.y - d == group[0]
         assert all((k.x - block[1].x)**2 + (k.y - ins.y)**2 > r*r for k in caps)
-        first = main[2][0].y - (d + sum(single)/len(single))/2
+        first = main[2][0].y - (d + sum(ordinary)/len(ordinary))/2
         assert abs(block[0].y - first) <= 1.01
         for i, k in enumerate(block):
-            assert k.y == block[0].y + (i//3)*(d + double[0])
+            assert k.y == block[0].y + (i//3)*(d + group[0])
             assert abs(k.x - block[0].x - (i%3)*step) <= 1.01
         right = block[-1].x
     assert abs(x + width - right - r - 1 - gap/2) <= 0.51
@@ -299,6 +302,16 @@ def layouts(ui):
     press(ui, 'F3')
     large = check_grid(ui, 2)
     assert large[0].radius > small[0].radius
+    # Compare the actual spacing from F1 to the first letter row (or
+    # number row) with the average step across ordinary rows.
+    def rhythm(keys, first):
+        def y(row):
+            return next(k.y for k in keys if k.row == row and k.index == 0)
+        return (y(first) - y(1)) * (5 - first) / (y(5) - y(first))
+    compact = rhythm(large, 2)
+    for layout in (wide, small):
+        assert abs(rhythm(layout, 3) - compact) <= 1/layout[0].radius
+
     assert ui.frame().count('⎗') == 1
     press(ui, 'F3')
     assert keycaps(ui) == small and ui.frame().count('⎗') == 2

@@ -39,8 +39,8 @@ typedef struct {
     char label[16];
 } NcFace;
 static struct {
-    int x,y,w,h,r,n,numeric,rows,double_gap_y;
-    double gap_x,gap_y;
+    int x,y,w,h,r,n,numeric,rows,group_gap;
+    double gap_x,gap_y,top_gap;
     NcFace face[82];
 } pad;
 
@@ -81,25 +81,35 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
     int columns=pad.numeric?16:13;
     pad.rows=7-pad.numeric;
     pad.gap_x=(pad.w-columns*diameter)/(double)(columns+pad.numeric);
-    /* Six rows have seven gaps including both edges. Four gaps count
-       twice. The side block reuses the same spacing without consuming
-       any of the main block's height. */
     const int expanded=4;
     int gaps=pad.rows+1, free_y=pad.h-pad.rows*diameter;
-    int unit=free_y/(gaps+expanded);
-    int spare=free_y%(gaps+expanded);
-    /* Give each double gap the same whole pixels. Distribute any
-       remaining pixels across the single gaps only. */
-    pad.double_gap_y=2*unit+spare/expanded;
-    pad.gap_y=unit+(spare%expanded)/(double)(gaps-expanded);
+    if (pad.numeric) {
+        /* Match the compact layout's centre-to-centre rhythm. Its three
+           letter steps span 143 pixels for a 59-pixel group step. */
+        const double ratio=59.0/(143.0/3);
+        int ordinary=pad.rows-expanded;
+        int top=(free_y+(gaps+expanded)/2)/(gaps+expanded);
+        double pitch=(pad.h-top)/(ordinary+expanded*ratio);
+        /* Round all group steps together, reserving a full diameter for
+           every staggered letter row even in a shallow panel. */
+        int group=(int)(ratio*pitch+0.5)-diameter;
+        pad.group_gap=SDL_min(group,(free_y-top)/expanded);
+        pad.gap_y=(free_y-top-expanded*pad.group_gap)/(double)ordinary;
+        pad.top_gap=top;
+    } else {
+        int unit=free_y/(gaps+expanded);
+        int spare=free_y%(gaps+expanded);
+        pad.group_gap=2*unit+spare/expanded;
+        pad.top_gap=pad.gap_y=unit+(spare%expanded)/(double)(gaps-expanded);
+    }
     return 1;
 }
 
 static double nc_row_top(int line) {
-    /* Double gaps before and after F1..F10, before Ctrl and below it. */
+    /* Group gaps before and after F1..F10, before Ctrl and below it. */
     int expanded=(line>=1)+(line>=2)+(line==pad.rows-1);
-    int single=line+1-expanded;
-    return line*(2*pad.r+1)+single*pad.gap_y+expanded*pad.double_gap_y;
+    int single=line-expanded;
+    return pad.top_gap+line*(2*pad.r+1)+single*pad.gap_y+expanded*pad.group_gap;
 }
 
 static double nc_main_slot(int line,int col) {
@@ -133,7 +143,7 @@ void nc_keycap(int row,int col,int role,const char *label) {
     int side=pad.numeric && (row==2 || (row==1 && col>=11));
     double slot,y;
     if (side) {
-        double pitch=d+pad.double_gap_y;
+        double pitch=d+pad.group_gap;
         double first=nc_row_top(2)-(d+pad.gap_y)/2;
         /* Ins and Del straddle an empty slot above the wrapped number row. */
         slot=13+(row==1?2*(col-11):col%3);

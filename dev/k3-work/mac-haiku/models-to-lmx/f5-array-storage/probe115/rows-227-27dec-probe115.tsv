@@ -1,0 +1,2 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+f5_p115a	1	answer	1	answer	1	ok	ok

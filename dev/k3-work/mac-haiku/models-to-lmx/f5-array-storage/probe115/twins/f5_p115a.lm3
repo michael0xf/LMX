@@ -1,0 +1,11 @@
+# f5_p115a (probe, mac-haiku, 27 December 2026; not a coverage row): in f5_c115a the pointer cast gives the numeric address a of the double d.
+# This probe checks only that a is nonzero: the program answers 1 when a != 0. No contract value is claimed by it.
+F5_P115A:
+    import: @layout
+    return: int
+    run:
+        y :int 11
+        d :double 1.5
+        dp :@double @d
+        a :size_t (cast: (size_t) dp)
+        return: a != 0

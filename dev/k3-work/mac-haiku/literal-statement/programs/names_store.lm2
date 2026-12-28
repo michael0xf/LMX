@@ -1,0 +1,8 @@
+# names_store (mac-haiku, 28 December 2026; for 231, opus): the field `x y` of Names is stored (`Names\`x y` := 5) and read back by the same name: 5
+Names:
+    `x y`: 9
+Probe:
+    return: int
+    run:
+        Names\`x y` := 5
+        return: Names\`x y`

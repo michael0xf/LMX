@@ -1,0 +1,5 @@
+names_space	../programs/names_space.lm2	Probe\run	9	the field `x y` read by its name with a space
+book_g0164_01a	../programs/book_g0164_01a.lm2	-	9	the author book 01a: the field `x y`
+pair_xy_beside_x_y	../programs/pair_xy_beside_x_y.lm2	Probe\run	34	two fields `x y` and x_y in one Structure
+do_it_method	../programs/do_it_method.lm2	Probe\run	5	a method named `do it` called by its name
+names_store	../programs/names_store.lm2	Probe\run	5	a store into the field `x y` and its read (for 231)

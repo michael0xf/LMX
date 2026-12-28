@@ -49,6 +49,93 @@ QrCheck:
                 return: 8
             c.printf("QR side=%d payload=%d png=%d\n" side count size)
             return: 0
+    # Produce one scan containing two independent codes. The second is
+    # turned clockwise. The decoder is free to return either one first.
+    image:
+        canvas :@uint
+        src :@char
+        turn :int
+        return: int
+        stamp:
+            bits :[3918]byte
+            side :int NcQr.grid\make(src (cast: (int) c.strlen(src)) 1 @bits[0])
+            if: side != 21
+                return: 0
+            y :int 0
+            while: y < side * 6
+                x :int 0
+                while: x < side * 6
+                    if: c.qrcodegen_getModule(@bits[0] (x / 6) (y / 6))
+                        at :int (y + 32) * 400 + x + 32
+                        if: turn
+                            at := (x + 32) * 400 + 357 - y
+                        canvas[at] := 4278190080U
+                    x += 1
+                y += 1
+            return: 1
+    picture:
+        return: int
+        check:
+            canvas :@uint (cast: (@uint) c.malloc(320000U))
+            if: canvas = 0
+                return: 21
+            c.memset(canvas 255 320000U)
+            scan :@ 0
+            png :@byte 0
+            size :int c.nc_image_encode(".png" canvas 400 200 @png)
+            found :int NcQr.photo\open(png size @scan)
+            c.nc_image_release(png)
+            if: size <= 0 || found != 0
+                c.free(canvas)
+                NcQr.handle\close(@scan)
+                return: 22
+            if: image\stamp(canvas "LEFT" 0) = 0 || image\stamp(canvas "RIGHT" 1) = 0
+                c.free(canvas)
+                return: 23
+            png := 0
+            size := c.nc_image_encode(".png" canvas 400 200 @png)
+            c.free(canvas)
+            found := NcQr.photo\open(png size @scan)
+            c.nc_image_release(png)
+            if: found != 2
+                NcQr.handle\close(@scan)
+                return: 24
+            code :c.NcQrCode sys.c\zero(c.NcQrCode)
+            data :c.NcQrData sys.c\zero(c.NcQrData)
+            mask :int 0
+            i :int 0
+            while: i < found
+                if: NcQr.pick\read(scan i @code @data) = 1
+                    x :int c.nc_qr_corner_x(@code 0)
+                    if: x < 200 && data\payload_len = 4 && c.memcmp(data\payload "LEFT" 4U) = 0
+                        mask := mask | 1
+                    if: x >= 200 && data\payload_len = 5 && c.memcmp(data\payload "RIGHT" 5U) = 0
+                        mask := mask | 2
+                i += 1
+            invalid :int NcQr.pick\read(scan 2 @code @data)
+            NcQr.handle\close(@scan)
+            if: mask != 3 || invalid != -3 || data\payload_len != 0 || scan != 0
+                return: 25
+            c.puts("PASS two codes, rotation, original coordinates, empty picture, invalid index")
+            return: 0
+    link:
+        r :@NcQrLink.Range
+        return: int
+        check:
+            if: NcQrLink.link\bind(r 0 6 1) = 0 || NcQrLink.content\refresh(r "Rua 12" 6 1) = 0
+                return: 31
+            if: NcQrLink.splice\apply(r 5 1 1 2) = 0 || r\bits[0] != 0 || NcQrLink.content\refresh(r "Rua 14" 6 2) = 0
+                return: 32
+            if: NcQrLink.content\refresh(r "Rua 12" 6 1) || r\valid = 0
+                return: 33
+            if: NcQrLink.link\bind(r 2 8 3) = 0 || NcQrLink.splice\apply(r 1 0 2 4) = 0 || r\first != 4 || r\stop != 10
+                return: 34
+            if: NcQrLink.content\pin(r "    Rua 14" 10 4) = 0 || NcQrLink.splice\apply(r 0 10 0 5) || c.memcmp(r\frozen "Rua 14" 6U)
+                return: 35
+            if: NcQrLink.link\bind(r 0 6 5) = 0 || NcQrLink.splice\apply(r 0 6 0 6) = 0 || r\stop || r\frozen != 0 || NcQrLink.content\refresh(r "" 0 6) || r\bits[0]
+                return: 36
+            c.puts("PASS edit, stale result, byte-range shift, pin, delete, rebind")
+            return: 0
     start:
         return: int
         run:
@@ -65,4 +152,12 @@ QrCheck:
             if: rc != 0
                 return: 10 + rc
             c.puts("PASS QR UTF-8, NUL, PNG readback, stale grid, damaged PNG")
-            return: 0
+            rc := picture\check()
+            if: rc != 0
+                return: rc
+            r :@NcQrLink.Range NcQrLink.ranges\make()
+            if: r = 0
+                return: 30
+            rc := link\check(r)
+            NcQrLink.control\close(r)
+            return: rc

@@ -1,0 +1,106 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<qr/port_qr.h>"
+
+# The editor supplies byte offsets in the original UTF-8, a half-open
+# range and a monotone edit revision. Only an explicit pin owns a copy.
+NcQrLink:
+    import: @layout
+    Range:
+        first :int 0
+        stop :int 0
+        version :longlong 0
+        frozen :@char 0
+        bits :@byte 0
+        ecc :int 1
+        valid :int 0
+    ---
+    ranges:
+        return: @Range
+        make:
+            r :@Range (cast: (@Range) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Range)))
+            return: r
+    control:
+        r :@Range
+        close:
+            c.free(r\frozen)
+            c.free(r\bits)
+            r\frozen := 0
+            r\bits := 0
+            r\valid := 0
+    link:
+        r :@Range
+        first :int
+        stop :int
+        version :longlong
+        return: int
+        bind:
+            if: first < 0 || stop < first || version < 0
+                return: 0
+            if: r\bits = 0
+                r\bits := (cast: (@byte) c.calloc(c.qrcodegen_BUFFER_LEN_MAX 1U))
+                if: r\bits = 0
+                    return: 0
+            c.free(r\frozen)
+            r\frozen := 0
+            r\bits[0] := 0
+            r\valid := 0
+            r\first := first
+            r\stop := stop
+            r\version := version
+            return: 1
+    splice:
+        r :@Range
+        at :int
+        removed :int
+        added :int
+        version :longlong
+        return: int
+        apply:
+            if: r\frozen != 0 || version <= r\version || r\bits = 0
+                return: 0
+            if: at < 0 || removed < 0 || added < 0 || at > 2147483647 - removed || at > 2147483647 - added
+                return: 0
+            endAt :int at + removed
+            delta :int added - removed
+            if: delta > 0 && r\stop > 2147483647 - delta
+                return: 0
+            if: endAt <= r\first && at < r\first
+                r\first += delta
+                r\stop += delta
+            else:
+                if: at < r\stop || (r\first = r\stop && at = r\first)
+                    if: at < r\first
+                        r\first := at
+                    if: endAt >= r\stop
+                        r\stop := at + added
+                    else:
+                        r\stop += delta
+            r\version := version
+            r\valid := 0
+            r\bits[0] := 0
+            return: 1
+    content:
+        r :@Range
+        bytes :@char
+        size :int
+        version :longlong
+        return: int
+        refresh:
+            if: r\frozen != 0 || version != r\version || r\bits = 0
+                return: 0
+            r\valid := 0
+            r\bits[0] := 0
+            if: bytes = 0 || r\stop > size
+                return: 0
+            r\valid := NcQr.grid\make((bytes + r\first) (r\stop - r\first) r\ecc r\bits)
+            return: r\valid
+        pin:
+            if: content\refresh(r bytes size version) = 0
+                return: 0
+            n :size_t (cast: (size_t) (r\stop - r\first))
+            r\frozen := (cast: (@char) c.malloc(n))
+            if: r\frozen = 0
+                return: 0
+            c.memcpy(r\frozen bytes + r\first n)
+            return: 1

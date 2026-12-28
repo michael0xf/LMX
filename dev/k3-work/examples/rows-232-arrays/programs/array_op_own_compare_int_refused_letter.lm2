@@ -1,0 +1,30 @@
+# own: a comparison does not go into an int Array, on both roads
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[2]int [1 2]
+        f :[2]int (a = a)
+        return: f[0]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -463,19 +463,24 @@ lay_in("walk.lm2", [
 
 GROUPS_I = r'''        state_holder_depth_to_int:
             state :@InterpreterState
-            slot :@@
+            holder :@KernelLmx
             return: int
-            # `.(n)op` is one Structure headed `.` of the depth group and the operation: the written number n, -1 where slot is no such node
+            # in the graph of a running program the depth of `.(n)op` is the last argument of the sign, `depth := n` (OPERATOR_DEPTH 1 of the folding); the number is no
+            # text there, it is computed as any value. -1 where the holder is of another form
             written:
                 arena :@KernelArena state\arena
-                holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                if: length(holder) != 2U
+                if: length(holder) != 3U
                     return: -1
                 cells :@@ (cast: (@@) holder\storage)
-                if: Printer\arena_place\field(arena cells + 1U) != Printer\field\frame
+                if: Printer\arena_place\field(arena cells + 2U) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + 2U) ":=") = 0
                     return: -1
-                # the depth is an expression (grammar 3): in the graph of a running program the written number is no text any more, so it is computed as any value
-                flow :int Interpreter\state_slot_to_int\computed(state cells)
+                named :@KernelLmx (cast: (@KernelLmx) (cells + 2U)@)
+                if: length(named) != 2U
+                    return: -1
+                pair :@@ (cast: (@@) named\storage)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena pair) "depth") = 0
+                    return: -1
+                flow :int Interpreter\state_slot_to_int\computed(state pair + 1U)
                 if: flow != Interpreter\flows\next
                     return: -1
                 answer :@StaticValue state\answer
@@ -733,11 +738,15 @@ lay_in("interpreter.lm2", [
     ("""                code :int Static\\arena_name_to_int\\operator(arena name)
                 if: code = Static\\operators\\none || length(holder) > 2U
 """, """                code :int Static\\arena_name_to_int\\operator(arena name)
-                if: (code = Static\\operators\\none && Printer\\arena_name_word\\equals(arena name "[*]") = 0) || length(holder) > 2U
+                # `[*]` has no row among the scalar operators; `.(n)op` carries `depth := n` as a third argument: both are of Arrays
+                depth :int -1
+                if: length(holder) = 3U
+                    depth := Interpreter\\state_holder_depth_to_int\\written(state holder)
+                if: (code = Static\\operators\\none && Printer\\arena_name_word\\equals(arena name "[*]") = 0) || length(holder) > 3U || (length(holder) = 3U && depth < 0)
 """),
     ("""                        if: length(holder) = 2U
                             flow := Interpreter\\state_slot_code_to_int\\operand(state cells + 1U code)
-""", """                        if: length(holder) = 2U
+""", """                        if: length(holder) >= 2U
                             if: code = Static\\operators\\logical_and || code = Static\\operators\\logical_or
                                 flow := Interpreter\\state_slot_code_to_int\\operand(state cells + 1U code)
                             else:
@@ -750,26 +759,10 @@ lay_in("interpreter.lm2", [
                 else:
                     flow := Interpreter\\state_array_operand_to_int\\evaluated(state cells code)
 """),
-    ("""                name :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) holder))
-                if: Printer\\arena_name_word\\equals(arena name "\\\\") != 0
-                    return: called_for_value()
-""", """                name :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) holder))
-                # `.(n)op`: the sign under the depth node, over the whole Arrays or those axes
-                depth :int -1
-                if: Printer\\arena_name_word\\equals(arena name ".") != 0
-                    depth := Interpreter\\state_holder_depth_to_int\\written(state slot)
-                    if: depth >= 0
-                        slot := cells + 1U
-                        holder := (cast: (@KernelLmx) slot@)
-                        cells := (cast: (@@) holder\\storage)
-                        name := Names\\arena_address\\lookup(arena (cast: (@) holder))
-                if: Printer\\arena_name_word\\equals(arena name "\\\\") != 0
-                    return: called_for_value()
-"""),
     ("""                            if: length(holder) = 2U
                                 other := state\\values + at + 1U
                             points :int Interpreter\\state_type_to_int\\pointered(state (state\\values + at)\\type)
-""", """                            if: length(holder) = 2U
+""", """                            if: length(holder) >= 2U
                                 other := state\\values + at + 1U
                             arrays :int (cast: (int) (Interpreter\\state_array_value_to_ref_lmx\\element(state state\\values + at) != 0))
                             if: other != 0

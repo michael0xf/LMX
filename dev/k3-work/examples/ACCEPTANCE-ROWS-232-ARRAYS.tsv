@@ -1,0 +1,37 @@
+# Arrays: the signs over whole Arrays of machine TYPEs and `[*]` (examples, 28 December 2026); programs in rows-232-arrays/programs. A row of the translator and its pair by a letter (the interpreter)
+array_op_own_assign_square	../programs/array_op_own_assign_square.lm2	Probe\run	25	a := a * a writes into a
+array_op_own_assign_square_letter	../programs/array_op_own_assign_square_letter.lm2	-	25	a := a * a writes into a (the interpreter, by a letter)
+array_op_own_compare_int_refused	../programs/array_op_own_compare_int_refused.lm2	Probe\run	refused:15 An Array of other elements than bool does not receive a comparison of Arrays.	a comparison does not go into an int Array
+array_op_own_compare_int_refused_letter	../programs/array_op_own_compare_int_refused_letter.lm2	-	126	a comparison does not go into an int Array (the interpreter, by a letter)
+array_op_own_vector_matrix	../programs/array_op_own_vector_matrix.lm2	Probe\run	130	vector [*] matrix
+array_op_own_vector_matrix_letter	../programs/array_op_own_vector_matrix_letter.lm2	-	130	vector [*] matrix (the interpreter, by a letter)
+array_op_s0710_01a	../programs/array_op_s0710_01a.lm2	Probe\run	19	the book: a [*] b
+array_op_s0710_01a_letter	../programs/array_op_s0710_01a_letter.lm2	-	19	the book: a [*] b (the interpreter, by a letter)
+array_op_s0710_02a	../programs/array_op_s0710_02a.lm2	Probe\run	32	the book: a .(0)* b
+array_op_s0710_02a_letter	../programs/array_op_s0710_02a_letter.lm2	-	32	the book: a .(0)* b (the interpreter, by a letter)
+array_op_s1_add	../programs/array_op_s1_add.lm2	Probe\run	36	elementwise +
+array_op_s1_add_letter	../programs/array_op_s1_add_letter.lm2	-	36	elementwise + (the interpreter, by a letter)
+array_op_s1_assign_back	../programs/array_op_s1_assign_back.lm2	Probe\run	70	a := a * b
+array_op_s1_assign_back_letter	../programs/array_op_s1_assign_back_letter.lm2	-	70	a := a * b (the interpreter, by a letter)
+array_op_s1_compare	../programs/array_op_s1_compare.lm2	Probe\run	0	elementwise comparison into bool
+array_op_s1_compare_letter	../programs/array_op_s1_compare_letter.lm2	-	0	elementwise comparison into bool (the interpreter, by a letter)
+array_op_s1_declared_place	../programs/array_op_s1_declared_place.lm2	Probe\run	32	the result declared in its place
+array_op_s1_declared_place_letter	../programs/array_op_s1_declared_place_letter.lm2	-	32	the result declared in its place (the interpreter, by a letter)
+array_op_s1_depth0	../programs/array_op_s1_depth0.lm2	Probe\run	70	.(0) selects all axes
+array_op_s1_depth0_letter	../programs/array_op_s1_depth0_letter.lm2	-	70	.(0) selects all axes (the interpreter, by a letter)
+array_op_s1_depth2	../programs/array_op_s1_depth2.lm2	Probe\run	70	.(2) on rank 2
+array_op_s1_depth2_letter	../programs/array_op_s1_depth2_letter.lm2	-	70	.(2) on rank 2 (the interpreter, by a letter)
+array_op_s1_mul	../programs/array_op_s1_mul.lm2	Probe\run	70	elementwise *
+array_op_s1_mul_letter	../programs/array_op_s1_mul_letter.lm2	-	70	elementwise * (the interpreter, by a letter)
+array_op_s1_scalar	../programs/array_op_s1_scalar.lm2	Probe\run	20	a scalar operand
+array_op_s1_scalar_letter	../programs/array_op_s1_scalar_letter.lm2	-	20	a scalar operand (the interpreter, by a letter)
+array_op_s1_refuse_shape_depth	../programs/array_op_s1_refuse_shape_depth.lm2	Probe\run	refused:11 the sizes of the axes of the traversal do not agree	other shapes under .(0)*
+array_op_s1_refuse_shape_depth_letter	../programs/array_op_s1_refuse_shape_depth_letter.lm2	-	126	other shapes under .(0)* (the interpreter, by a letter)
+array_op_s1_refuse_shape_mul	../programs/array_op_s1_refuse_shape_mul.lm2	Probe\run	refused:11 the sizes of the axes of the traversal do not agree	other shapes
+array_op_s1_refuse_shape_mul_letter	../programs/array_op_s1_refuse_shape_mul_letter.lm2	-	126	other shapes (the interpreter, by a letter)
+array_op_s3_assign_matrix	../programs/array_op_s3_assign_matrix.lm2	Probe\run	134	a := a [*] b
+array_op_s3_assign_matrix_letter	../programs/array_op_s3_assign_matrix_letter.lm2	-	134	a := a [*] b (the interpreter, by a letter)
+array_op_s3_matrix_matrix	../programs/array_op_s3_matrix_matrix.lm2	Probe\run	134	matrix [*] matrix
+array_op_s3_matrix_matrix_letter	../programs/array_op_s3_matrix_matrix_letter.lm2	-	134	matrix [*] matrix (the interpreter, by a letter)
+array_op_s3_matrix_vector	../programs/array_op_s3_matrix_vector.lm2	Probe\run	56	matrix [*] vector
+array_op_s3_matrix_vector_letter	../programs/array_op_s3_matrix_vector_letter.lm2	-	56	matrix [*] vector (the interpreter, by a letter)

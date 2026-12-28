@@ -1,0 +1,31 @@
+# s1_depth2 (mac-haiku, 28 December 2026; slice 1, `.(2)` on a rank-2 Array selects both axes, so the cells are scalars): the sum is 70.
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        p :[2][2]int (a .(2)* b)
+        return: p[0][0] + p[0][1] + p[1][0] + p[1][1]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

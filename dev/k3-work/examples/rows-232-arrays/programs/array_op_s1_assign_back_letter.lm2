@@ -1,0 +1,31 @@
+# s1_assign_back (mac-haiku, 28 December 2026; slice 1, a := a * b: the whole value is taken before the first write): the sum of a is 70.
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        a := a * b
+        return: a[0][0] + a[0][1] + a[1][0] + a[1][1]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,8 @@
+# own: a comparison does not go into an int Array, on both roads
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[2]int [1 2]
+        f :[2]int (a = a)
+        return: f[0]

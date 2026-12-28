@@ -52,3 +52,9 @@ The kernel's graph is still loaded. At each first naming both roads are asked, a
 The layout (fifth's): `lm_member_row {path, kind (1 method, 2 constant, 3 TYPE; bit 8 the hidden arena), row (the number in lm_native_rows), text}`, `lm_member_count`, `lm_member_slots` (an open table of row numbers made at the build; the hash in uint32, so that a 32-bit target looks in the same place).
 
 For K5: the translator is itself the kernel's machine code and must know its helpers (`Platform\no_local_memory` and the like) by their entries, not by a path in a graph. The list of them is needed before K4 (asked of mac-finder).
+
+## The translator's helpers (for K5, needed before K4)
+
+mac-finder, e4903b181: 99 methods, 157 places, all by two methods `Walk\state_text_text_to_ref_lmx\library` and `Walk\state_text_text_text_to_ref_lmx\library`. Decided by fable_pc: the same row, in a table of helpers OF ITS OWN that no program sees; a dotted path never looks there.
+The node goes into `state\callee`, and the common writer of a call asks of it: the group, the name in C, and nine more: `state_entry_to_int` kept, direct, address; `state_callee_to_int` guarded, recorded; `state_callee_to_int_entered` due, wrapped; `state_holder_to_int_faults\declares`; `state_node_root_to_int\kernel_cell`. NOT READ: whether each is answered by a bit of the row or by a walk of the body.
+`sys.toLmx` of a `sys` operator prints its declaration without `arena` (a line of K2's judge).

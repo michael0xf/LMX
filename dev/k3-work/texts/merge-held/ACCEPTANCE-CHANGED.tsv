@@ -1,0 +1,3 @@
+merge_retain_beside	../programs/merge_retain_beside.lm2	MERGE_RETAIN_BESIDE\run	1	the branch is kept; refused at the merge before
+merge_retain_nested	../programs/merge_retain_nested.lm2	MERGE_RETAIN_NESTED\run	1	the branch is kept; refused at the merge before
+merge_retain_one_source	../programs/merge_retain_one_source.lm2	MERGE_RETAIN_ONE_SOURCE\run	1	the branch is kept; refused at the merge before

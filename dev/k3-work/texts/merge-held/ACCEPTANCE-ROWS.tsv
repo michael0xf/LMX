@@ -1,0 +1,6 @@
+merge_held_link	../programs/merge_held_link.lm2	Mh1\run	1	a branch under `independent: immutable:` stays: the copy refers to the original
+merge_held_inside	../programs/merge_held_inside.lm2	Mh2\run	1	a Structure inside the branch
+merge_held_own_link	../programs/merge_held_own_link.lm2	Mh3\run	14	a branch with a reference inside itself
+merge_held_one_only	../programs/merge_held_one_only.lm2	Mh4\run	10	what is `immutable` alone is copied
+merge_held_read	../programs/merge_held_read.lm2	Mh5\run	85	the branch is read through the copy; the rest of the copy is its own
+merge_held_twice	../programs/merge_held_twice.lm2	Mh6\run	11	two references to one branch stay one

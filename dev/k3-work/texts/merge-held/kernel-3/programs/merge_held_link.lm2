@@ -1,0 +1,17 @@
+# a branch under `independent: immutable:` stays: the copy refers to the original
+independent:
+    immutable:
+        Branch:
+            x :int 8
+            in:
+                k :int 4
+Holder:
+    link :@ @Branch
+Extra:
+    z :int 1
+Mh1:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\link = @Branch))
+end: Mh1

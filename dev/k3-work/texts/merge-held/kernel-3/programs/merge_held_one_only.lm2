@@ -1,0 +1,21 @@
+# what is `immutable` alone is copied
+Ext:
+    immutable:
+        Calm:
+            y :int 3
+independent:
+    immutable:
+        Branch:
+            x :int 8
+            r :@ @(Ext\immutable\Calm)
+Holder:
+    link :@ @Branch
+    own :@ @(Ext\immutable\Calm)
+Extra:
+    z :int 1
+Mh4:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\link = @Branch)) * 10 + (cast: (int) (m\own = @(Ext\immutable\Calm)))
+end: Mh4

@@ -1,0 +1,17 @@
+# a Structure inside the branch
+independent:
+    immutable:
+        Branch:
+            x :int 8
+            in:
+                k :int 4
+Holder:
+    link :@ @(Branch\in)
+Extra:
+    z :int 1
+Mh2:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\link = @(Branch\in)))
+end: Mh2

@@ -1,4 +1,4 @@
-# K2: a member of a package by its row (texts, 28 December 2026; a proposal, nothing built)
+# K2: a member of a package by its row (texts, 28 December 2026; the form is accepted by fable_pc, the layout agreed with fifth; nothing built)
 
 Page of the work: dev/k3-actors/fable/NO-KERNEL-GRAPH-20261228.md. Read for this: interpreter.lm2 (`by_row`, `modeled`, the actuals of a call), walk.lm2 `state_sys_to_ref_lmx\method`, `state_dotted_to_int\valued`, native_rows.lm2, layout.lm2 `KernelNativeRow`, coder's KERNEL-CALL-READS. Nothing was run.
 
@@ -39,3 +39,16 @@ The kernel's graph is still loaded. At each first naming both roads are asked, a
 - Whether a place depends on the inner TYPE's name (a result `@KernelLmx` read as a Structure of the graph, not as a bare `@`). The judge will show it.
 - `sys.translate` at run: the translator names the kernel's own methods by path (`state_text_text_to_ref_lmx\library(state "Platform" "no_local_memory")`). These are not a program's names and the table of packages does not hold them; K5 has to answer.
 - Libraries (`math`) whose rows are the program's (`lm_program_rows`): the same form, if their text is not to be loaded either.
+
+## Decided (fable_pc, 28 December, after this page)
+
+1. A row holds the declaration alone: the name, the inputs, the TYPEs, the result; of a constant its value; of a TYPE its description. The text of a kernel method's body is never in the binary; `sys.toLmx` of a member prints the declaration.
+2. The texts are written by the translator at the kernel's build (K1, fifth).
+3. A member is read at its FIRST naming, one at a time. `import: pkg.*` and a bare name found through an import do not read the package: they ask the table by `pkg.name`. The empty Structure of a package is made at the first asking of the package.
+4. Hidden inputs (the arena of the `sys` operators, the graph) are bits; the kernel's inner TYPEs are `@` in the text.
+5. A member is not copied between actors: the receiver reads its own by the path. The actor has no table {path -> descriptor}: the package's Structure is it.
+6. The common parser leaves its drafts in the actor's arena today: the debt of the new builder, not of K2. The judge names the bytes a named member costs today, how many members the Commander names, and what they cost.
+
+The layout (fifth's): `lm_member_row {path, kind (1 method, 2 constant, 3 TYPE; bit 8 the hidden arena), row (the number in lm_native_rows), text}`, `lm_member_count`, `lm_member_slots` (an open table of row numbers made at the build; the hash in uint32, so that a 32-bit target looks in the same place).
+
+For K5: the translator is itself the kernel's machine code and must know its helpers (`Platform\no_local_memory` and the like) by their entries, not by a path in a graph. The list of them is needed before K4 (asked of mac-finder).

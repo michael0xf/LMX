@@ -271,12 +271,15 @@ immutable:
             # the value written at cell goes into the record as `:=` puts it; 0 where it did, else the words that refuse it. Nothing of the run is left changed besides
             put:
                 kept_rule :@char state\rule
+                # the words of a refused route stand above the rule (`refuse`) until cleared: they are this write's alone, not a later failure's of the run
+                kept_library :@char state\library_rule
                 kept_thrown :@KernelLmx state\thrown
                 kept :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
                 if: kept = 0
                     return: "memory is short"
                 Memory\destination_source_count\copy(kept state\answer sizeof(StaticValue))
                 state\rule := 0
+                state\library_rule := 0
                 flow :int Interpreter\flows\next
                 source :@byte (cast: (@byte) cell@)
                 # a letter's actual is a value record, read as a place is; a document's `value: 0.8` is code, computed as the right side of `:=` is
@@ -292,6 +295,7 @@ immutable:
                     if: words = 0
                         words := "the TYPE of the place does not admit the value"
                 state\rule := kept_rule
+                state\library_rule := kept_library
                 state\thrown := kept_thrown
                 Memory\destination_source_count\copy(state\answer kept sizeof(StaticValue))
                 Memory\address\free(kept)

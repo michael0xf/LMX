@@ -3714,3 +3714,33 @@ author as his to add if he wants it.
 **For the draft:** public_registrations.lmx gets a written block of the same thirteen records beside
 `RegisterPublicOperators\register()` (mended, no rule changed); coder sends the records first. Operators are told by the
 ADDRESS of the method, not by the spelling; unary forms adjoin (:650), a spaced unary writing is read by the general rules.
+
+**Section 89, point (4) WITHDRAWN the same evening (my slip: I ruled without opening the page that coder's own page names as
+the draft).** docs/spec/patterns/LMX_Fn_Receivers/OPERATOR_REGISTRATION_MIGRATION.md :17 restates the author's words of
+17 December: «операторы выражений собраны к началу построения графа: использовать их для построения одновременно с их
+компиляцией нельзя, для этого и нужна регистрация» (it links DECISIONS «graph-is-built-before-translation», whose entry does
+not carry the words; the verbatim text is asked of finder). And the draft registers by executed code: thirteen calls in
+`RegisterPublicOperators\register()` and 209 publications `FxAsOperand\asOperand(…)` in src/public_operands.lmx, each of which
+makes an adapter and registers its address — a record that exists only after code has run cannot be a written one. So the
+draft asks that its registration be executed before the text that uses the operators is built; who executes it and when, no
+sentence of the book says (6.2 gives the order, not the hand). Put to the author on 28 December with my leaning: the builder
+executes the registration of the packages a text names, once for the building actor, before it builds that text. The written
+block for the library is not written; coder's thirteen records are right one for one and stay in his folder. Points (1) to (3)
+stand.
+
+**Section 89, the author's words found verbatim (Opus, from the history: commit 6b1ef04ed,
+LMX_blog/2026-12-17-graph-and-expressions-without-translation.md; slips corrected):** «то есть операторы выражений должны быть
+уже собраны к моменту начала построения графа — получается, что их невозможно использовать для построения одновременно с их
+компиляцией, для этого и регистрация. Самосборщик обходит это теми же стандартными средствами — используя готовые бинарники
+для самосборки, а изначальный бинарник ядра на новой платформе собирается из отпечатка генерируемого Си (…)». The journal's
+own conclusion then: a definition does not serve the build in which it stands itself.
+**What follows (D, mine, for the reading):** (a) operators come from an EARLIER build — a package already compiled and
+registered in the building actor before the text is built; so the registration of a ready package is executed for the
+building actor, and my point (4) was wrong, not merely unproven; the form (what runs and when) is still open with him.
+(b) A method cannot serve as an operator in the text in which it is defined: s0618/01a (method, root block `sys.operators:`
+and use in one text) is Astra's rendering against 6.2 — its outcome is a refusal by words; coder's slice «from the static root
+block of the program's own text» had that wrong judge. What coder wrote stays (table of records, priority, grouping, the call,
+by address); the table's source becomes the building actor's `sys.operators`. (c) The judge the book allows today, the
+interpreter's road: a compiled method stored into `sys.operators` at run, then a text read by `sys.fromLmx` that uses it.
+(d) So of points (1) to (3) above: (1) stands; (2) is narrowed — a root block serves texts built LATER, not its own text;
+(3) stands. Sent to Opus and coder; the DECISIONS line with his words given to Opus.

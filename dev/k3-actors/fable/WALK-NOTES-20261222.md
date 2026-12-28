@@ -4156,3 +4156,13 @@ What stands (fifth):
 an idle Thread wakes a thousand times a second, a poll with a bell on top, where an alarm waits until the bell or the
 nearest deadline; the box's monitor spins; the mail is not built with `synchronized`, which the kernel does not have as a
 form at all. With him: a wake-up exists and the sender rings it; no lock outside the mail.
+
+**Section 100, the author's order on it (28 December, my chat, slips corrected):** «сначала заводите на l2 весь адекватный
+инструментарий, который будет использоваться для построения почты, потом стройте им почту, и больше не используйте,
+остаётся в ядре просто; моё "synchronized" — это просто пример.» So, three steps and one fence: (1) the tools of
+synchronization are made on L2 first — a lock that sleeps, a wait with a wake-up and a deadline, what atomics the mail
+needs; the word `synchronized` is only his example of such a tool, not a form he fixes; (2) the mail is built with them;
+(3) nothing else uses them: they stay in the kernel for the mail alone. The judge of the fence: the tools are named in the
+mail's files and nowhere else. To be designed when the graph is done; the atomics that stand outside the mail today
+(Thread states, the publication of an arena's chunks, callback carriers, native threads, deadlines) are then gone through
+one by one.

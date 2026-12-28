@@ -1,12 +1,14 @@
+# a store there
 Rs :@ (
-    part:
+    part :@ (
         v :int 5
         w :int 7
+    )
     x :int 3
 )
-Nu4:
+Nu6:
     return: int
     run:
         Rs\part\w := 9
         return: Rs\part\w + Rs\x
-end: Nu4
+end: Nu6

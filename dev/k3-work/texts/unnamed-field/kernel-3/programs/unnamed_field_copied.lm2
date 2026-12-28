@@ -1,11 +1,14 @@
+# a copy of H shares the Structure, as it shares any target
 NvH:
     part :@ (
         v :int 5
         w :int 7
     )
     x :int 3
-Nv1:
+Uc1:
     return: int
     run:
+        c :@ (copy(@NvH))
+        c\part\w := 9
         return: NvH\part\w
-end: Nv1
+end: Uc1

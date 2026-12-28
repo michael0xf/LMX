@@ -1,0 +1,15 @@
+# another Structure stored into the field
+NvH:
+    part :@ (
+        v :int 5
+        w :int 7
+    )
+    x :int 3
+NvO:
+    w :int 30
+Uc3:
+    return: int
+    run:
+        NvH\part := @NvO
+        return: NvH\part\w
+end: Uc3

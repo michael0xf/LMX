@@ -1,0 +1,12 @@
+# `H\part\w` where `part :@ ( fields )` stands in a named Structure: the C did not compile (227)
+NvH:
+    part :@ (
+        v :int 5
+        w :int 7
+    )
+    x :int 3
+Nv1:
+    return: int
+    run:
+        return: NvH\part\w
+end: Nv1

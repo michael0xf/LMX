@@ -1,13 +1,12 @@
-Rs :@ (
+# its length
+NvH:
     part :@ (
         v :int 5
         w :int 7
     )
     x :int 3
-)
-Nu7:
+Nv5:
     return: int
     run:
-        p :@ Rs\part
-        return: p\w
-end: Nu7
+        return: length(NvH\part)
+end: Nv5

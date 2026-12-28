@@ -1,0 +1,9 @@
+# `p :@ (1 2)`, a group of values, stays as it is written
+NvL:
+    p :@ (1 2)
+    x :int 3
+Uc6:
+    return: int
+    run:
+        return: NvL\x
+end: Uc6

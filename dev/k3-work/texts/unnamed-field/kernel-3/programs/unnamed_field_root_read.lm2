@@ -1,3 +1,4 @@
+# inside `Rs :@ ( … )` of the root
 Rs :@ (
     part :@ (
         v :int 5
@@ -5,9 +6,8 @@ Rs :@ (
     )
     x :int 3
 )
-Nu6:
+Nu5:
     return: int
     run:
-        Rs\part\w := 9
-        return: Rs\part\w + Rs\x
-end: Nu6
+        return: Rs\part\w
+end: Nu5

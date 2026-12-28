@@ -1,0 +1,9 @@
+# `part :@ ()`
+NvE:
+    part :@ ()
+    x :int 3
+Uc4:
+    return: int
+    run:
+        return: length(NvE\part) + NvE\x
+end: Uc4

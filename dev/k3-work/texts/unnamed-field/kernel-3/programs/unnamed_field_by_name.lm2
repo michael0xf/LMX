@@ -1,3 +1,4 @@
+# the same path through an input `d :@`
 NvG:
     d :@
     return: int

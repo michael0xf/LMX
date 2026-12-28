@@ -1,0 +1,15 @@
+unnamed_field_text	unnamed_field_text.lm2	UnnamedFieldText\run	0	printed where it stands by sys.toLmx, read back, printed again alike; the graph that was read has its own
+unnamed_field_read	../programs/unnamed_field_read.lm2	Nv1\run	7	`H\part\w` where `part :@ ( fields )` stands in a named Structure: the C did not compile (227)
+unnamed_field_store	../programs/unnamed_field_store.lm2	Nv2\run	12	a store into it
+unnamed_field_taken	../programs/unnamed_field_taken.lm2	Nv3\run	7	the address the field holds, taken into a local
+unnamed_field_by_name	../programs/unnamed_field_by_name.lm2	Nv4\run	7	the same path through an input `d :@`
+unnamed_field_length	../programs/unnamed_field_length.lm2	Nv5\run	2	its length
+unnamed_field_copied	../programs/unnamed_field_copied.lm2	Uc1\run	9	a copy of H shares the Structure, as it shares any target
+unnamed_field_merged	../programs/unnamed_field_merged.lm2	Uc2\run	7	merge copies the complete used graph, the target with it (LMX_semantics.en.md:2597)
+unnamed_field_replaced	../programs/unnamed_field_replaced.lm2	Uc3\run	30	another Structure stored into the field
+unnamed_field_empty	../programs/unnamed_field_empty.lm2	Uc4\run	3	`part :@ ()`
+unnamed_field_nested	../programs/unnamed_field_nested.lm2	Uc5\run	61	one inside another
+unnamed_field_values	../programs/unnamed_field_values.lm2	Uc6\run	3	`p :@ (1 2)`, a group of values, stays as it is written
+unnamed_field_root_read	../programs/unnamed_field_root_read.lm2	Nu5\run	7	inside `Rs :@ ( … )` of the root
+unnamed_field_root_store	../programs/unnamed_field_root_store.lm2	Nu6\run	12	a store there
+unnamed_field_root_taken	../programs/unnamed_field_root_taken.lm2	Nu7\run	7	the address taken there

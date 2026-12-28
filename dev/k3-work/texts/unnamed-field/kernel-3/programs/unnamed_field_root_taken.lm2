@@ -1,3 +1,4 @@
+# the address taken there
 Rs :@ (
     part :@ (
         v :int 5
@@ -5,8 +6,9 @@ Rs :@ (
     )
     x :int 3
 )
-Nu5:
+Nu7:
     return: int
     run:
-        return: Rs\part\w
-end: Nu5
+        p :@ Rs\part
+        return: p\w
+end: Nu7

@@ -101,3 +101,64 @@ a probe for helper (due 28). If one does not, it is a fault of the kernel to men
 3. The sentences of point 1 into the grammar and DECISIONS; the kernel's list on both roads with its rows.
 4. The reader's fence with the conversion of the sources, in one commit; the generations and the whole table.
 5. The two passes over the examples of html (points 3 and 4), both editions, by one executor with the lines above.
+
+## What is done and placed (Opus, 28 December)
+
+Grammar 1.2 and DECISIONS «greek-letters-in-code-names» are published (e35f99dce); I read both editions in place: the two
+sentences stand after «…разрешены в именах.», word for word. The four writings of a type group give the same on both roads
+(28 of 28, his run on 230). The letters: mac-haiku, both roads, 231. The fence: haiku, 231; by Opus's count no line of 3 to 80
+`#` alone stands anywhere in our sources and no kernel source has a `***` fence, so one step is enough. The examples:
+mac-sonnet, one page first (LMX_semantics_guide), shown to me before the rest.
+
+## One sentence that the new rule makes inexact (to mend with it, both editions)
+
+Grammar 1.2, «Имена в данных» (ru :146): «Ограничение имени применяется конкретно: только к структуре, которая компилируется
+по дереву вызовов, и только если имя действительно мешает её компиляции.» The list restricts a name that does not hinder the
+compilation (`число` runs today). So:
+- ru: «Ограничение имени применяется конкретно: только к структуре, которая компилируется по дереву вызовов, — когда имя мешает
+  её компиляции или содержит вне ASCII символы, не разрешённые в коде (ниже).»
+- en: «A name restriction applies concretely: only to a Structure compiled along the call tree — where the name hinders its
+  compilation or holds characters outside ASCII that code does not admit (below).»
+And at the end of the section (ru :188) «имя ограничено только там, где оно мешает компиляции» → «имя ограничено только в
+программном коде» / the English twin «…a name is restricted only in program code».
+
+## The texts for grammar 2.7, to be published together with kernel 231 (not before: the released reader knows `***`)
+
+Russian, in place of the paragraph at :657:
+
+> Чистая строка из N решёток `#`, где 3 ≤ N ≤ 80, в нулевой колонке открывает сырой файловый комментарий; такая же по длине
+> строка закрывает его. После оград допустимы только пробелы и табуляции. Внутри допустимы любые символы, включая символ с
+> кодом 0; скобки и отступы остаются текстом. Из слова длиной M > N, состоящего из решёток, удаляется один знак: остаётся
+> M − 1, и слово остаётся содержимым. Более короткие серии сохраняются целиком. Ограды не вкладываются; закрывающая ограда
+> обязательна. Строка из одной или двух решёток, из более чем 80, с отступом или с текстом после решёток остаётся обычным
+> комментарием.
+
+English, in place of the paragraph at :657:
+
+> A pure column-zero line of N hash signs `#`, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it.
+> Only trailing spaces or tabs are allowed on those fences. Inside, any characters are allowed, including the character with
+> code 0; brackets and indentation remain text. A word of M hash signs, where M > N, loses one character: M − 1 remain, and
+> the word stays content. Shorter runs are kept in full. Fences do not nest; a closing fence is required. A line of one or two
+> hash signs, of more than 80, an indented one, or one with text after the hash signs remains an ordinary comment.
+
+EBNF, both editions: `raw_block_content("#", N)`; `raw_comment_fence(N) ::= ровно N символов "#" в колонке 0` / `exactly N "#"
+characters at column 0`. Every other mention of the asterisks of this fence in the two editions and in docs/spec is found by
+the executor's own search for «звёздоч» / «asterisk».
+
+DECISIONS, a new entry:
+«### Ограда сырого файлового комментария — строка из решёток, а не из звёздочек
+**Правило.** Чистая строка из N решёток `#`, 3 ≤ N ≤ 80, в нулевой колонке открывает сырой файловый комментарий, такая же по
+длине закрывает. Остальное прежнее: слово из M > N решёток теряет один знак, ограды не вкладываются, закрывающая обязательна.
+Строка из одной или двух решёток, из более чем 80, с отступом или с текстом после решёток — обычный комментарий.
+**Слова автора.** 28 декабря 2026 года: «мелкую правку в парсер: `***` (3..80) меняем на `###` (3..80)».
+**С какого дня.** 28 декабря 2026 года; читатель ядра — с 231.
+**В книге.** Грамматика 2.7 и EBNF.»
+
+The last sentence of the rule («Строка из одной или двух …») is mine: it only says what the words «чистая», «в нулевой
+колонке» and «3 ≤ N ≤ 80» already mean, now that the fence shares its sign with the comment. A row for each of its four cases.
+
+## Confirmed by the author (28 December, my chat, slips corrected)
+
+To my «after the change any other non-ASCII name in executed code becomes a refusal and has to be written in backquotes; `число
+:int 2` in a method's body works today» he answered: «это у нас в правилах, да, мне не нравится разрешать весь хаос utf-8».
+So the consequence is his decision, not only my reading: the row russian_name is a refusal by words from 231.

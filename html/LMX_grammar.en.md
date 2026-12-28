@@ -143,7 +143,7 @@ An ordinary user Structure does not declare variables of its own type. `i :int 5
 
 #### Names in data
 
-An unquoted name may contain any characters except those the grammar uses for structure and expression signs. The parser preserves it whole. For example, `цена`, `$sum` and `file.txt` are each one name. Data fields can use these names independently of the restrictions on names in program code. A name restriction applies concretely: only to a Structure compiled along the call tree, and only where the name actually prevents its compilation. Translation follows calls only; a Structure that is not called keeps any name the grammar allows, and a path step `\` reaches it. The graph builder likewise refuses only what prevents it from grouping expressions and writing finished primitive values.
+An unquoted name may contain any characters except those the grammar uses for structure and expression signs. The parser preserves it whole. For example, `цена`, `$sum` and `file.txt` are each one name. Data fields can use these names independently of the restrictions on names in program code. A name restriction applies concretely: only to a Structure compiled along the call tree — where the name hinders its compilation or holds characters outside ASCII that code does not admit (below). Translation follows calls only; a Structure that is not called keeps any name the grammar allows, and a path step `\` reaches it. The graph builder likewise refuses only what prevents it from grouping expressions and writing finished primitive values.
 
 A space, tab, line break, comma, semicolon, any bracket `( ) [ ] { }`, `#` or any of the three quote characters separates words. A name cannot contain a zero byte. A digit starts a number.
 
@@ -185,7 +185,7 @@ Names:
 
 Names are compared with their case and original Unicode form preserved. A backslash inside the name is an ordinary character. The closing backtick is required.
 
-The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries. A Structure that is not compiled along the call tree may be named by any characters the grammar allows; a name is restricted only where it gets in the way of compilation.
+The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries. A Structure that is not compiled along the call tree may be named by any characters the grammar allows; a name is restricted only in program code.
 
 Name rules determine which fields can be described. The [section on paths](#field-paths-and-updates) explains how to find a field and distinguish several fields with the same name.
 

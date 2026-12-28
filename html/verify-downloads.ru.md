@@ -2,18 +2,18 @@
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [Сайт LMX](https://michael0xf.github.io/LMX/)
 
-Для каждого ZIP есть отдельная подпись Ed25519. Скачайте архив, его подпись и [открытый ключ](downloads/227-r3/LMX-Ed25519.pem) в одну папку. В этой папке выполните команду для вашего архива. Пример для Commander под Linux x86-64 с OpenSSL 3.
+Для каждого ZIP есть отдельная подпись Ed25519. Скачайте архив, его подпись и [открытый ключ](downloads/227-r4/LMX-Ed25519.pem) в одну папку. В этой папке выполните команду для вашего архива. Пример для Commander под Linux x86-64 с OpenSSL 3.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-227-r3-linux-x86_64.zip -sigfile LMX-Commander-Window-227-r3-linux-x86_64.zip.sig
+openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-227-r4-linux-x86_64.zip -sigfile LMX-Commander-Window-227-r4-linux-x86_64.zip.sig
 ```
 
 При успешной проверке OpenSSL выведет `Signature Verified Successfully`. При ошибке не запускайте программу. Размеры на сайте указаны для ZIP, 1 МБ равен 1 000 000 байт.
 
 <a id="commander"></a>
-## LMX Commander 227-r3
+## LMX Commander 227-r4
 
-[Linux x86-64 · ZIP 17,23 МБ](downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip) · после распаковки 52,81 МБ · [.sig](downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip.sig) · [SHA-256](downloads/227-r3/SHA256SUMS) · [Подпись списка](downloads/227-r3/SHA256SUMS.sig)
+[Linux x86-64 · ZIP 17,45 МБ](downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip) · после распаковки 53,65 МБ · [.sig](downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip.sig) · [SHA-256](downloads/227-r4/SHA256SUMS) · [Подпись списка](downloads/227-r4/SHA256SUMS.sig)
 
 Распакуйте архив, перейдите в каталог `LMX-Commander` и выполните `./mix check`. Команда `./mix` открывает окно, `./mix terminal` запускает Commander в терминале. [Руководство по запуску](commander-download.ru.md).
 

@@ -19,7 +19,6 @@
 
 При сборке тестовой программы с драйверами GCC добавление c-ares увеличило размер на 234 504 байта. [Импорты Linux](portability/README.md) проверены на полном комплекте. Внешний сервер БД в этой проверке не участвовал.
 
-
 ## Что загружается при запуске терминальной версии
 
 В комплекте шесть программ. В таблице `Commander` означает `terminal/lmx_commander`. Остальные пять — `mix`, `client/lmx`, `tree/lmx`, `pair/mix-pair` и `check/lmx`. Графы `.lmx` лежат рядом с программами, которым они нужны.
@@ -42,7 +41,7 @@
 |---|---|---|
 | [Окно](../../../lmx_commander/native/gui/SDL.md) | SDL3 из исходников проекта, рядом с программой | В Linux дисплей X11 или Wayland и подходящий видеодрайвер. На Mac оконная система и Metal, в Windows интерфейсы Windows. |
 | [Шрифты](../../../lmx_commander/native/gui/FONTS.md) | Библиотека `ncfont` с общим интерфейсом | При `NC_FONT_TTF` выбранный файл уже в библиотеке. По умолчанию нужны шрифты и набор платформы. В Linux Fontconfig, FreeType и HarfBuzz. В macOS Core Text, Core Graphics и Core Foundation. В Windows DirectWrite. Для сборки порта Windows нужен компилятор C++14. |
-| [Изображения](../../../lmx_commander/native/gui/IMAGE.md) | `nc_image` со встроенными stb, miniz, libwebp, QOI, msf_gif, libtiff и zlib | Для сторонних PDF и SVG в Linux нужны Poppler GLib и librsvg 2.52+ соответственно. Собственные PDF и SVG Paint открывает автономно. |
+| [Изображения](../../../lmx_commander/native/gui/IMAGE.md) | `nc_image` со встроенными stb, miniz, libwebp, QOI, msf_gif, libtiff, zlib, PDFio и yxml | Извлечение одиночного растра из PDF и SVG не требует системных библиотек отрисовки. |
 | [Звук](../../../lmx_commander/native/audio/enabled.lm2) | miniaudio и декодер MP3 | При воспроизведении нужен доступный звуковой выход. В Linux возможны ALSA, PulseAudio или JACK. На Mac CoreAudio и AudioUnit. В Windows WASAPI, DirectSound или WinMM. Достаточно рабочего варианта. |
 
 Динамическую загрузку драйвера видно в коде [miniaudio](../../../../../third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h). В таблице прямых импортов она может отсутствовать. Аналогично отдельно проверяются модули, открываемые библиотеками на ходу.

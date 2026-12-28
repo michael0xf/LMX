@@ -21,9 +21,21 @@ extern "C" {
 NC_IMAGE_API int nc_image_decode(const unsigned char *input, int bytes,
                                  unsigned int **pixels, int *width, int *height);
 /* Pages are zero-based. Return 1 on success, 0 on invalid input or page,
-   -1 for unavailable PDF rendering, -2 for unavailable SVG rendering. */
+   -1 for PDF or -2 for SVG requiring an unavailable page renderer.
+   A skipped PDF page may still supply the page count for navigation. */
 NC_IMAGE_API int nc_image_decode_page(const unsigned char *input, int bytes,
         int page, int *pages, unsigned **pixels, int *width, int *height);
+/* Optional JPEG sidecar for an immutable source raster. Release its data
+   with nc_image_release, independently of the decoded pixels. Never pass it
+   to nc_image_encode_source after changing pixels or dimensions. */
+typedef struct {
+    unsigned char *data;
+    int size;
+} NcImageJpeg;
+NC_IMAGE_API int nc_image_decode_source(const unsigned char *input,int bytes,
+        int page,int *pages,unsigned **pixels,int *width,int *height,NcImageJpeg *jpeg);
+NC_IMAGE_API int nc_image_encode_source(const char *suffix,const unsigned *pixels,
+        int w,int h,const NcImageJpeg *jpeg,unsigned char **out);
 /* Lowercase suffix including dot. The result is a byte count, 0 on failure.
    Encoded data and decoded pixels have separate release functions. */
 NC_IMAGE_API int nc_image_encode(const char *suffix, const unsigned *pixels,

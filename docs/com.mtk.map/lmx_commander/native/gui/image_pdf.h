@@ -3,16 +3,16 @@
 
 #include <stdio.h>
 
-/* A Paint PDF is one opaque RGB image at 144 pixels per inch. The same
-   template lets us recover those exact pixels without a PDF interpreter.
-   Other documents (including later revisions) go to a real page renderer. */
+/* Place one image at 144 pixels per inch. Keep the original RGB/Flate
+   envelope byte-compatible with Paint 227-r3. For an unchanged JPEG only
+   the PDF wrapper is new. Its DCT stream is the original file. */
 #define NC_PDF_TAG "%PDF-1.4\n%\342\343\317\323\n%LMX-RGB "
 typedef struct {
     char head[1024], tail[256];
     int begin, end;
 } NcPdfLayout;
 
-static int nc_pdf_layout(NcPdfLayout *p, int w, int h, int compressed) {
+static int nc_pdf_layout(NcPdfLayout *p, int w, int h, int compressed, int jpeg) {
     /* Each pixel spans half a point. Format the decimal separator literally,
        even when the application uses a locale with a decimal comma. */
     char box[32], draw[72];
@@ -30,15 +30,16 @@ static int nc_pdf_layout(NcPdfLayout *p, int w, int h, int compressed) {
     if (count <= 0 || (size_t)count >= room) return 0; \
     p->begin += count; \
 } while (0)
-    NC_PDF_PART(0, "%s%05d %05d %08d\n", NC_PDF_TAG, w, h, compressed);
+    NC_PDF_PART(0, "%s%05d %05d %08d\n", jpeg ? "%PDF-1.4\n%\342\343\317\323\n%LMX-JPEG " : NC_PDF_TAG, w, h, compressed);
     NC_PDF_PART(1, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
     NC_PDF_PART(2, "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
     NC_PDF_PART(3, "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %s] "
                    "/Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>\nendobj\n", box);
     NC_PDF_PART(4, "4 0 obj\n<< /Length %d >>\nstream\n%sendstream\nendobj\n", n, draw);
     NC_PDF_PART(5, "5 0 obj\n<< /Type /XObject /Subtype /Image /Width %d /Height %d "
-                   "/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode "
-                   "/Length %08d >>\nstream\n", w, h, compressed);
+                   "/ColorSpace /%s /BitsPerComponent 8 /Filter /%s "
+                   "/Length %08d >>\nstream\n", w, h,
+                   jpeg==1 ? "DeviceGray" : "DeviceRGB", jpeg ? "DCTDecode" : "FlateDecode", compressed);
 #undef NC_PDF_PART
     const char close[] = "\nendstream\nendobj\n";
     int xref = p->begin + compressed + (int)sizeof close - 1;
@@ -51,11 +52,49 @@ static int nc_pdf_layout(NcPdfLayout *p, int w, int h, int compressed) {
     return p->end > 0 && (size_t)p->end < sizeof p->tail;
 }
 
+/* stb reports both RGB and CMYK JPEG as three display components.
+   Consult the actual frame header before declaring a PDF colour space. */
+static int nc_pdf_jpeg_components(const NcImageJpeg *jpeg,int w,int h) {
+    const unsigned char *p=jpeg->data;
+    int n=jpeg->size;
+    if (n<12 || p[0]!=255 || p[1]!=216 || p[n-2]!=255 || p[n-1]!=217) return 0;
+    for (int i=2;i<n;) {
+        if (p[i]!=255) return 0;
+        while (i<n && p[i]==255) ++i;
+        if (n-i<3) return 0;
+        int marker=p[i++];
+        if (marker==0xda || marker==0xd9) return 0;
+        int len=p[i]*256+p[i+1];
+        if (len<2 || len>n-i) return 0;
+        if (marker>=0xc0 && marker<=0xc2) {
+            if (len<8 || p[i+2]!=8 || p[i+3]*256+p[i+4]!=h || p[i+5]*256+p[i+6]!=w ||
+                len!=8+3*p[i+7]) return 0;
+            return p[i+7];
+        }
+        i+=len;
+    }
+    return 0;
+}
+
+static int nc_pdf_wrap(const NcImageJpeg *jpeg,int w,int h,int components,unsigned char **out) {
+    NcPdfLayout layout;
+    if (!nc_pdf_layout(&layout,w,h,jpeg->size,components)) return 0;
+    int n=layout.begin+jpeg->size+layout.end;
+    if (n>NC_IMAGE_BYTES) return 0;
+    unsigned char *p=malloc(n);
+    if (!p) return 0;
+    memcpy(p,layout.head,layout.begin);
+    memcpy(p+layout.begin,jpeg->data,jpeg->size);
+    memcpy(p+layout.begin+jpeg->size,layout.tail,layout.end);
+    *out=p;
+    return n;
+}
+
 static int nc_pdf_encode(const unsigned *pixels, int w, int h, unsigned char **out) {
     if (!out) return 0;
     *out = NULL;
     NcPdfLayout p;
-    if (!pixels || !within_limits(w, h) || !nc_pdf_layout(&p, w, h, 0)) return 0;
+    if (!pixels || !within_limits(w, h) || !nc_pdf_layout(&p, w, h, 0, 0)) return 0;
     size_t size = 3u * w * h;
     size_t cap = size + size/16 + 4096;
     if (cap > NC_IMAGE_BYTES) cap = NC_IMAGE_BYTES;
@@ -75,7 +114,7 @@ static int nc_pdf_encode(const unsigned *pixels, int w, int h, unsigned char **o
     size_t written = tdefl_compress_mem_to_mem(file + start, cap - start, rgb, size,
                                                TDEFL_WRITE_ZLIB_HEADER | TDEFL_DEFAULT_MAX_PROBES);
     free(rgb);
-    if (!written || !nc_pdf_layout(&p, w, h, (int)written) ||
+    if (!written || !nc_pdf_layout(&p, w, h, (int)written, 0) ||
         p.begin != start || written + p.begin + p.end > cap) {
         free(file);
         return 0;
@@ -107,12 +146,12 @@ static int nc_pdf_own(const unsigned char *input, int bytes, NcPdfLayout *p,
     *h = nc_pdf_digits(input + tag + 6, 5);
     *length = nc_pdf_digits(input + tag + 12, 8);
     return within_limits(*w, *h) && *length && *length < bytes &&
-           nc_pdf_layout(p, *w, *h, *length) && p->begin + *length + p->end == bytes &&
+           nc_pdf_layout(p, *w, *h, *length, 0) && p->begin + *length + p->end == bytes &&
            !memcmp(input, p->head, p->begin) &&
            !memcmp(input + p->begin + *length, p->tail, p->end);
 }
 
-#if defined(__linux__) && !defined(NC_PDF_NO_RENDERER)
+#if defined(NC_SYSTEM_RENDERERS) && defined(__linux__) && !defined(NC_PDF_NO_RENDERER)
 #include <dlfcn.h>
 /* The distribution includes no Poppler or Cairo binaries. Resolve the
    public C interfaces from the installed Poppler GLib library and its
@@ -194,13 +233,16 @@ finish:
 #endif
 
 static int nc_pdf_decode(const unsigned char *input, int bytes, int page, int *pages,
-                         unsigned **pixels, int *width, int *height) {
+                         unsigned **pixels, int *width, int *height, NcImageJpeg *original) {
     if (!input || bytes < 8 || bytes > NC_IMAGE_BYTES || page < 0 ||
         !pixels || !pages || !width || !height || memcmp(input, "%PDF-", 5)) return 0;
     NcPdfLayout p;
     int w, h, length;
     if (!nc_pdf_own(input, bytes, &p, &w, &h, &length)) {
-#if defined(__linux__) && !defined(NC_PDF_NO_RENDERER)
+        *pages=0;
+        if (nc_pdf_scan(input,bytes,page,pages,pixels,width,height,original)) return 1;
+        if (*pages && page>=*pages) return 0;
+#if defined(NC_SYSTEM_RENDERERS) && defined(__linux__) && !defined(NC_PDF_NO_RENDERER)
         return nc_pdf_render(input, bytes, page, pages, pixels, width, height);
 #else
         return -1;

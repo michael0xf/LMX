@@ -201,6 +201,9 @@ static unsigned char *first_image(const unsigned char *p, int bytes, int *w, int
 
 #include "image_raster.h"
 #include "image_tiff.h"
+#include "image_pdfio.h"
+#include "image_pdf_bitmap.h"
+#include "image_pdf_scan.h"
 #include "image_pdf.h"
 
 static int nc_png_encode(const unsigned *pixels, int w, int h, unsigned char **out) {
@@ -240,8 +243,9 @@ static int looks_like_svg(const unsigned char *p, int n) {
     return 0;
 }
 
-int nc_image_decode_page(const unsigned char *input, int bytes, int page, int *pages,
-                         unsigned **pixels, int *width, int *height) {
+int nc_image_decode_source(const unsigned char *input,int bytes,int page,int *pages,
+                           unsigned **pixels,int *width,int *height,NcImageJpeg *jpeg) {
+    if (jpeg) *jpeg=(NcImageJpeg){0};
     if (pixels) *pixels = NULL;
     if (width) *width = 0;
     if (height) *height = 0;
@@ -251,20 +255,27 @@ int nc_image_decode_page(const unsigned char *input, int bytes, int page, int *p
     int w=0, h=0, count=1, ok=1;
     unsigned *out=NULL;
     if (!memcmp(input,"%PDF-",5))
-        ok=nc_pdf_decode(input,bytes,page,&count,&out,&w,&h);
+        ok=nc_pdf_decode(input,bytes,page,&count,&out,&w,&h,jpeg);
     else if (!memcmp(input,"II*\0",4) || !memcmp(input,"MM\0*",4) ||
              !memcmp(input,"II+\0",4) || !memcmp(input,"MM\0+",4))
         ok=nc_tiff_decode(input,bytes,page,&count,&out,&w,&h);
     else if (page) return 0;
     else if (!memcmp(input,"qoif",4) || (input[0]=='P' && input[1]>='1' && input[1]<='7'))
         ok=nc_raster_decode(input,bytes,&out,&w,&h);
-    else if (looks_like_svg(input,bytes))
-        ok=nc_svg_decode(input,bytes,&out,&w,&h);
+    else if (looks_like_svg(input,bytes)) {
+        ok=nc_svg_decode(input,bytes,&out,&w,&h,jpeg);
+    }
     else {
         if (bytes < 12) return 0;
         unsigned char *rgba = !memcmp(input,"\0\0\1\0",4)
             ? nc_ico_read(input,bytes,&w,&h) : first_image(input,bytes,&w,&h);
         if (!rgba) return 0;
+        if (jpeg && input[0]==0xff && input[1]==0xd8) {
+            jpeg->data=malloc(bytes);
+            if (!jpeg->data) { release_block(rgba); return 0; }
+            memcpy(jpeg->data,input,bytes);
+            jpeg->size=bytes;
+        }
         out = (unsigned *)rgba;
         for (int i=0; i<w*h; ++i) {
             const unsigned char *p=rgba+4*i;
@@ -272,6 +283,8 @@ int nc_image_decode_page(const unsigned char *input, int bytes, int page, int *p
         }
     }
     if (ok!=1 || !out || !within_limits(w,h) || page>=count) {
+        if (ok==-1 && count>1) *pages=count;
+        if (jpeg) { free(jpeg->data); *jpeg=(NcImageJpeg){0}; }
         release_block(out);
         return ok<0 ? ok : 0;
     }
@@ -281,6 +294,33 @@ int nc_image_decode_page(const unsigned char *input, int bytes, int page, int *p
     *height=h;
     *pages=count;
     return 1;
+}
+
+int nc_image_decode_page(const unsigned char *input,int bytes,int page,int *pages,
+                         unsigned **pixels,int *width,int *height) {
+    return nc_image_decode_source(input,bytes,page,pages,pixels,width,height,NULL);
+}
+
+int nc_image_encode_source(const char *ext,const unsigned *pixels,int w,int h,
+                           const NcImageJpeg *jpeg,unsigned char **out) {
+    if (!out) return 0;
+    *out=NULL;
+    if (!pixels || !within_limits(w,h) || !ext) return 0;
+    if (jpeg && jpeg->data && jpeg->size>0 && jpeg->size<=NC_IMAGE_BYTES) {
+        if (!strcmp(ext,".jpg") || !strcmp(ext,".jpeg") || !strcmp(ext,".jpe")) {
+            *out=malloc(jpeg->size);
+            if (!*out) return 0;
+            memcpy(*out,jpeg->data,jpeg->size);
+            return jpeg->size;
+        }
+        if (!strcmp(ext,".svg")) return nc_svg_wrap(jpeg->data,jpeg->size,w,h,"jpeg",out);
+        if (!strcmp(ext,".pdf")) {
+            int components=nc_pdf_jpeg_components(jpeg,w,h);
+            if (components==1 || components==3)
+                return nc_pdf_wrap(jpeg,w,h,components,out);
+        }
+    }
+    return nc_image_encode(ext,pixels,w,h,out);
 }
 
 int nc_image_decode(const unsigned char *input, int bytes,

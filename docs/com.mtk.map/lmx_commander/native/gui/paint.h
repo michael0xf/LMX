@@ -190,7 +190,15 @@ int nc_paint_encode(const char *line) {
     if (i<0) return 0;
     NcBitmap b=brush.image;
     if (!strcmp(nc_formats[i],".ico") && (b.w>256 || b.h>256)) return -1;
-    return nc_image_encode(nc_formats[i],b.data,b.w,b.h,&brush.encoded);
+    /* A successful save clears dirty even after a change. Only an exact
+       match to the immutable input permits copying the JPEG stream. */
+    const NcRaster *src=&photo.shown;
+    const NcImageJpeg *jpeg=NULL;
+    if (src->original.data && src->pixels && b.w==src->w && b.h==src->h &&
+        (!strcmp(nc_formats[i],".pdf") || !strcmp(nc_formats[i],".svg") || !strcmp(nc_formats[i],".jpg")) &&
+        !memcmp(b.data,src->pixels,(size_t)b.w*b.h*sizeof *b.data))
+        jpeg=&src->original;
+    return nc_image_encode_source(nc_formats[i],b.data,b.w,b.h,jpeg,&brush.encoded);
 }
 char *nc_paint_data(void) { return (char *)brush.encoded; }
 void nc_paint_saved(void) {

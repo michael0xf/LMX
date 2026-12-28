@@ -56,23 +56,27 @@ Paint saves a copy in the same directory. If the name is taken, choose another. 
 Paint reads and writes the following formats.
 
 - **PNG, WebP, BMP, TGA, QOI and PAM** support colour images with transparency. Paint writes lossless WebP.
-- **JPEG** uses lossy compression. Transparent areas appear on a white background.
+- **JPEG** loses detail when recompressed. Paint copies an unchanged JPEG as is. When converting to JPEG, transparent areas appear on a white background.
 - **GIF** uses a palette of up to 256 colours. Paint opens the first frame of animated GIF and WebP files and saves a single frame.
 - **ICO** opens at the largest available size. To save an icon, use a canvas of up to 256 × 256 pixels.
 - **PBM** stores black and white, **PGM** stores greyscale, and **PPM** and **PNM** output colour without transparency.
 - **PSD** opens and saves as a single flattened image. **HDR** uses the editor’s precision of eight bits per colour channel.
-- **SVG** is rasterised when opened. Paint embeds a PNG image when saving an SVG.
+- **SVG** can contain a single embedded JPEG, PNG, GIF, WebP or BMP. Paint extracts the image at its original size. When saving an SVG, Paint embeds the original JPEG or a PNG.
 
 <a id="pages"></a>
 ## PDF and TIFF pages
 
-To turn the second page of `plan.pdf` into an image, open the file with **F3**, press **PgDn**, then **F4**. Press **F2** in Paint. The suggested filename `plan-p2.png` includes the page number. To view the previous page, press **Esc** to return to the viewer, then **PgUp**.
+To put a photo in a PDF, open `photo.jpg` with **F4**, press **F2** and enter `photo.pdf`. Open the new PDF and save `copy.jpg` the same way. If you leave the image unchanged, the copy of an RGB or greyscale JPEG matches the original byte for byte, including its metadata.
 
-To convert an image to PDF, use the `.pdf` extension. The page contains a single image on a white background. Text, lines and illustrations become pixels. The text cannot be selected in the resulting PDF. Paint reads and writes PDF at 144 dpi.
+For other images, Paint creates a single-page PDF with lossless compression. Transparent areas appear on a white background.
+
+To extract a scan from the second page of `plan.pdf`, open the file with **F3**, press **PgDn**, then **F4** and **F2**. Paint suggests `plan-p2.png`. If the scan is a JPEG, use the `.jpg` extension to save it without recompression. Press **Esc** to return to the viewer and **PgUp** to go back one page.
+
+Paint extracts a single raster image from the selected page. The pixel dimensions are independent of the page margins and the scale of the image on the page. Use **PgUp** and **PgDn** to skip pages with text, vector graphics or multiple images.
 
 Select a page of a multipage TIFF in the same way. The copy contains just the selected page. Paint writes TIFF with lossless Deflate compression. JPEG-compressed TIFF is unsupported.
 
-On Linux, rendering third-party PDF files uses the system Poppler GLib library (`libpoppler-glib.so.8`). SVG rendering uses librsvg 2.52 or later (`librsvg-2.so.2`). Paint can save and reopen its own PDF and SVG files without these libraries.
+Commander includes everything needed to extract embedded images from PDF and SVG files.
 
 **Esc** takes you back to the viewer or file list. If you have unsaved changes, press **Y** to discard them or **Esc** to return to the drawing.
 

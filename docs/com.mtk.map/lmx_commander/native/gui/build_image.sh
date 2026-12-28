@@ -31,7 +31,7 @@ case ${IMAGE_TARGET:-$host} in
             x86_64*mingw*) ;;
             *) echo 'nc_image.dll needs MinGW-w64 GCC for Windows x64' >&2; exit 2 ;;
         esac ;;
-    Linux) libs="-lm -ldl"; name=libnc_image.so; mode="-shared -fPIC -fvisibility=hidden -Wl,-z,defs -Wl,-soname,libnc_image.so" ;;
+    Linux) name=libnc_image.so; mode="-shared -fPIC -fvisibility=hidden -Wl,-z,defs -Wl,-soname,libnc_image.so" ;;
     *) echo "unsupported target" >&2; exit 2 ;;
 esac
 set -- "$here/image.c" "$vendor/miniz/miniz.c" "$webp/src/dec/"*.c "$webp/src/demux/demux.c"
@@ -53,6 +53,16 @@ for unit in bit_writer_utils huffman_encode_utils quant_levels_utils bit_reader_
     set -- "$@" "$webp/src/utils/$unit.c"
 done
 . "$here/image_tiff.sh"
+. "$here/image_pdfio.sh"
+set -- "$@" "-I$vendor/yxml" "$vendor/yxml/yxml.c"
+# Only a platform distribution shipping these libraries needs this option.
+case ${NC_SYSTEM_RENDERERS:-0} in
+    0) ;;
+    1) test "$name" = libnc_image.so || exit 2
+       set -- "$@" -DNC_SYSTEM_RENDERERS
+       libs="$libs -ldl" ;;
+    *) echo "NC_SYSTEM_RENDERERS must be 0 or 1" >&2; exit 2 ;;
+esac
 # image.c includes src/utils/utils.c with the same heap limits as stb_image.
 "$compiler" -std=c99 -Os -DNDEBUG $mode ${IMAGE_CFLAGS:-} \
     -DHAVE_CONFIG_H -DWEBP_EXTERN=extern -I"$dir" -I"$webp" \
@@ -60,6 +70,7 @@ done
     -DMINIZ_NO_ARCHIVE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$@" $libs -o "$dir/$name"
 mv "$dir/$name" "$out/$name"
+cp "$vendor/yxml/COPYING" "$out/yxml-COPYING.txt"
 cp "$vendor/qoi/LICENSE" "$out/qoi-LICENSE.txt"
 cp "$vendor/msf_gif/LICENSE_NOTICE.txt" "$out/msf_gif-LICENSE.txt"
 cp "$vendor/stb/LICENSE" "$out/stb-LICENSE.txt"

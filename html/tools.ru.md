@@ -8,7 +8,7 @@
 <a id="applications"></a>
 ## Приложения полной сборки
 
-- [LMX Paint](read.html?doc=paint&lang=ru) позволяет [изменить размер изображения](read.html?doc=paint&lang=ru#size), [изменить размер холста](read.html?doc=paint&lang=ru#canvas) и [редактировать отдельные пиксели под лупой](read.html?doc=paint&lang=ru#lens). В соседней панели сразу виден результат в натуральную величину. По **F2** можно [сменить формат](read.html?doc=paint&lang=ru#save), [сохранить страницу PDF как изображение](read.html?doc=paint&lang=ru#pages) или записать рисунок в PDF.
+- [LMX Paint](read.html?doc=paint&lang=ru) позволяет [изменить размер изображения](read.html?doc=paint&lang=ru#size), [изменить размер холста](read.html?doc=paint&lang=ru#canvas) и [редактировать отдельные пиксели под лупой](read.html?doc=paint&lang=ru#lens). В соседней панели сразу виден результат в натуральную величину. По **F2** можно [сменить формат](read.html?doc=paint&lang=ru#save), [извлечь скан из PDF](read.html?doc=paint&lang=ru#pages) или записать рисунок в PDF.
 - [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) открывает рядом две базы. Можно, например, сверить заказ из таблицы MySQL с накладной из коллекции MongoDB.
 - [Терминал SSH](read.html?doc=ssh&lang=ru) позволяет выполнять команды и работать в полноэкранном редакторе на другом компьютере.
 - [LMX Math](read.html?doc=math&lang=ru) строит графики и рисунки. Выберите в меню демонстраций подсолнух и попробуйте изменить угол между соседними семенами.

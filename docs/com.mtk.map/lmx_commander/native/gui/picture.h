@@ -18,6 +18,7 @@ typedef struct {
     int fd,bytes,w,h,page,pages;
     unsigned *pixels;
     unsigned char *memory;
+    NcImageJpeg original;
 } NcRaster;
 static struct {
     SDL_Thread *worker;
@@ -46,6 +47,7 @@ int nc_picture_ready(void) { return photo.shown.pixels!=NULL; }
 int nc_picture_active(void) { return photo.active; }
 void nc_picture_close(void) {
     if (photo.shown.pixels) nc_image_free(photo.shown.pixels);
+    nc_image_release(photo.shown.original.data);
     free(photo.shown.memory);
     photo.shown=(NcRaster){0};
     if (photo.waiting) {
@@ -72,9 +74,9 @@ static int SDLCALL nc_decode_task(void *ptr) {
     }
     if (r->fd>=0) nc_drop_fd(r->fd);
     int pages=0;
-    int ok=done==r->bytes ? nc_image_decode_page(input,done,r->page,&pages,
-                                                 &r->pixels,&r->w,&r->h) : 0;
-    if (ok==1) r->pages=pages;
+    int ok=done==r->bytes ? nc_image_decode_source(input,done,r->page,&pages,
+                                                 &r->pixels,&r->w,&r->h,&r->original) : 0;
+    if (ok==1 || pages>1) r->pages=pages;
     /* Retain only a paged document. A bad page must not prevent going back. */
     if (r->pages>1) r->memory=input;
     else free(input);
@@ -99,12 +101,16 @@ static int nc_collect_picture(int quit) {
     photo.worker=NULL;
     if (photo.obsolete) {
         nc_image_free(photo.running.pixels);
+        nc_image_release(photo.running.original.data);
         free(photo.running.memory);
     } else {
         photo.shown=photo.running;
         if (ok==1) photo.message[0]=0;
-        else if (ok==-1) strcpy(photo.message,"PDF requires libpoppler-glib.so.8");
-        else if (ok==-2) strcpy(photo.message,"SVG requires librsvg-2.so.2");
+        else if (ok==-1 && photo.shown.pages>1)
+            snprintf(photo.message,sizeof photo.message,"Page %d/%d   No single supported raster   PgUp/PgDn",
+                     photo.shown.page+1,photo.shown.pages);
+        else if (ok==-1) strcpy(photo.message,"PDF: no single supported raster on this page");
+        else if (ok==-2) strcpy(photo.message,"SVG: no single supported embedded raster");
         else strcpy(photo.message,"Invalid or unsupported image or page");
     }
     nc_begin_task();
@@ -147,6 +153,7 @@ int nc_picture_page(int step) {
     if (page<0 || page>=r->pages) return 1;
     photo.queued=(NcRaster){.fd=-1,.bytes=r->bytes,.page=page,.pages=r->pages,.memory=r->memory};
     nc_image_free(r->pixels);
+    nc_image_release(r->original.data);
     photo.shown=(NcRaster){0};
     photo.dx=photo.dy=0;
     photo.waiting=1;

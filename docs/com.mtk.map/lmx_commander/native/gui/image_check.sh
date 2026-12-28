@@ -30,7 +30,7 @@ lmx_target "$tool.build" "${ATOMIC:-}"
 set -- -L"$runtime" -lnc_image
 case $(uname -s) in
     MINGW*|MSYS*|CYGWIN*)
-        printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_decode_page nc_image_free nc_image_encode nc_image_release > "$out/nc_image.def"
+        printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_decode_page nc_image_free nc_image_encode nc_image_release nc_image_decode_source nc_image_encode_source > "$out/nc_image.def"
         set -- "$out/nc_image.def" ;;
 esac
 "${CC:-tcc}" $CFLAGS -std=c99 -I"$native" -I"$lib/process" -Ithird_party/lmx_c99_compact/vendor/cjson -o "$out/product/lmx" "$out/product/lmx.c" "$@" $LIBS

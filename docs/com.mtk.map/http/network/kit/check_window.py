@@ -53,7 +53,8 @@ def check(folder, runtime=False, show=False):
             raise OSError(f'{exe} is missing the SDL window entry point')
     for name, symbols in ((font, ('nc_font_open', 'nc_font_draw', 'nc_font_close')),
                           (image, ('nc_image_decode', 'nc_image_decode_page', 'nc_image_free',
-                                   'nc_image_encode', 'nc_image_release'))):
+                                   'nc_image_encode', 'nc_image_release',
+                                   'nc_image_decode_source', 'nc_image_encode_source'))):
         module = c.CDLL(str(folder / name))
         for symbol in symbols:
             getattr(module, symbol)

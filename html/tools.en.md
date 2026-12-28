@@ -8,7 +8,7 @@ Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and pre
 <a id="applications"></a>
 ## Applications in the full edition
 
-- [LMX Paint](read.html?doc=paint&lang=en) lets you [resize an image](read.html?doc=paint&lang=en#size), [resize the canvas](read.html?doc=paint&lang=en#canvas) and [edit individual pixels under a magnifier](read.html?doc=paint&lang=en#lens). The other panel shows each change at actual size. Press **F2** to [convert an image](read.html?doc=paint&lang=en#save), [save a PDF page as an image](read.html?doc=paint&lang=en#pages) or turn a drawing into a PDF.
+- [LMX Paint](read.html?doc=paint&lang=en) lets you [resize an image](read.html?doc=paint&lang=en#size), [resize the canvas](read.html?doc=paint&lang=en#canvas) and [edit individual pixels under a magnifier](read.html?doc=paint&lang=en#lens). The other panel shows each change at actual size. Press **F2** to [convert an image](read.html?doc=paint&lang=en#save), [extract a scan from a PDF](read.html?doc=paint&lang=en#pages) or turn a drawing into a PDF.
 - [Database navigator](read.html?doc=db-navigator&lang=en) opens two databases side by side. Compare an order in a MySQL table with a delivery note in a MongoDB collection.
 - [SSH terminal](read.html?doc=ssh&lang=en) lets you run commands and use a full-screen editor on another computer.
 - [LMX Math](read.html?doc=math&lang=en) draws graphs and pictures. Choose the sunflower from the demonstrations menu and watch the pattern change as you adjust the angle between successive seeds.

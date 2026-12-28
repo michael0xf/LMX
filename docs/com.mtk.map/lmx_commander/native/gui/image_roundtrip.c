@@ -48,6 +48,8 @@ static int matches(unsigned actual, unsigned expected, int mode) {
     return 1;
 }
 
+#include "image_pdf_check.h"
+
 static int roundtrip(const Format *fmt) {
     const char *ext = fmt->ext;
     int mode = fmt->mode;
@@ -135,6 +137,7 @@ static int multipage(void) {
 }
 
 int main(void) {
+    if (!nc_pdf_check()) return 1;
     unsigned samples[257] = {0};
     int failed = 0;
     if (!reject_write(".unknown", samples, 1, 1) || !reject_write(".png", NULL, 1, 1) ||

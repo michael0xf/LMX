@@ -2,18 +2,18 @@
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](https://michael0xf.github.io/LMX/)
 
-Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/227-r3/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
+Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/227-r4/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-227-r3-linux-x86_64.zip -sigfile LMX-Commander-Window-227-r3-linux-x86_64.zip.sig
+openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-227-r4-linux-x86_64.zip -sigfile LMX-Commander-Window-227-r4-linux-x86_64.zip.sig
 ```
 
 Look for `Signature Verified Successfully`. If verification fails, do not run the program. Sizes refer to the ZIP files, using 1 MB = 1,000,000 bytes.
 
 <a id="commander"></a>
-## LMX Commander 227-r3
+## LMX Commander 227-r4
 
-[Linux x86-64 · ZIP 17.23 MB](downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip) · 52.81 MB unpacked · [.sig](downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip.sig) · [SHA-256](downloads/227-r3/SHA256SUMS) · [Checksum file signature](downloads/227-r3/SHA256SUMS.sig)
+[Linux x86-64 · ZIP 17.45 MB](downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip) · 53.65 MB unpacked · [.sig](downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip.sig) · [SHA-256](downloads/227-r4/SHA256SUMS) · [Checksum file signature](downloads/227-r4/SHA256SUMS.sig)
 
 Extract the archive, open the `LMX-Commander` directory and run `./mix check`. Use `./mix` to open a window or `./mix terminal` to start Commander in a terminal. [Getting started](commander-download.en.md).
 

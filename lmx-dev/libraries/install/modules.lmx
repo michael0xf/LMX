@@ -1,8 +1,8 @@
-# ed25519 25dbfc06b131b7638be9f62f7330ff79cdc36a81ccab9eadc1a8182ed3885ca7d1aede05b7c3ce6a20f7c5a1b2a58456c82fd04794c31cec8600a6e198fd3d0c
+# ed25519 4e9494a348f4e54fbc26006c5a6d0066549e688581bdc9d81075f02383e68162f3639a77bb0beee9962112b94a56b7f8f4881767ce1e3a5bc0659ddf29f3ef0d
 catalogue:
     format: 1
-    serial: 11
-    date: "2026-12-27"
+    serial: 12
+    date: "2026-12-28"
     module:
         name: "toy"
         version: "1"
@@ -464,6 +464,21 @@ catalogue:
         primary: "https://michael0xf.github.io/LMX/html/downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip"
         mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/227-r3/LMX-Commander-Window-227-r3-linux-x86_64.zip"
         sha256: "e1995eb64dda54f2d4bc74399cf83b70d4e37d45cb6080d244d9eb8d403a768a"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX-Commander/mix"
+    module:
+        name: "commander-window"
+        version: "227-r4"
+        kind: "app"
+        platform: "linux-x86_64-gnu"
+        needs: "-"
+        bytes: 17452034
+        path: "apps/LMX-Commander-Window-227-r4-linux-x86_64.zip"
+        primary: "https://michael0xf.github.io/LMX/html/downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip"
+        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip"
+        sha256: "2ee8982548a7fa37624fc9aa2d0226427e8e6d0bd9dfdb761b7ff63f31dee3a9"
         license: "MIT + notices"
         lmx: 226
         archive: "zip"

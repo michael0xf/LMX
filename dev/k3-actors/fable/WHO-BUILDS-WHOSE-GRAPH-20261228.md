@@ -167,3 +167,14 @@ author's word of the same evening on the wait's period, «это настрой�
 default of 64 KiB. What a live record can hold is then bounded by that size, and the chunks' unused room (31 MB at the
 start today, speed) by one chunk an arena. Judges: mac-sonnet's three rows on the kernel itself; the start's time and the
 whole table's beside the last; speed's «unused room».
+
+**What the process gives back when an arena ends** (mac-sonnet, macOS, an arena of 100 MB, resident by `ps`): by `free`
+NOTHING at any chunk size — doubling to 16 MiB: 117 MB held, 117 after; chunks of 64 KiB: 105 → 105; of 256 KiB:
+105 → 105. Chunks taken by `mmap` and given back by `munmap`: everything returns, 2.4 to 2.5 MB stay, at any of the three
+sizes. Linux (glibc) and Windows (VirtualAlloc) are being probed by helper.
+**RULED (D), 28 December, night:** the chunks of an arena are taken from the system and given back to it directly — `mmap`
+and `munmap`, `VirtualAlloc` and `VirtualFree` on Windows — not through the C heap. The size of a chunk bounds what a live
+record holds; only this returns memory to the system, and the approved limit says «nothing freed stays with the process».
+The default of 64 KiB stands: it is a whole number of pages everywhere and is the granularity of `VirtualAlloc`. The two
+calls are one small pair in the platform layer, on L2 by the C libraries. Judges: helper's probe on Linux and Windows; the
+start's time beside the last (one call of the system a chunk).

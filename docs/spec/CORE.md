@@ -233,7 +233,7 @@ nor the product: no former runtime or Python bootstrap was linked into generatio
 2 and 3. The bootstrap was removed on 22 December 2026 (the commit of the removal).
 
 The seed is the C snapshot of generation 2 and, beside it, the text of its graph, `lmx.lmx`: the binary compiled
-from the C reads that text at its start; this is how the kernel of today starts, and it goes ([the start](kernel-implementation.en.md#start-modes)). The seed is no separate product, and no special tool makes it: it is the
+from the C reads that text at its start; so the kernel's own binary starts today ([the start](kernel-implementation.en.md#start-modes)). The seed is no separate product, and no special tool makes it: it is the
 same C that the kernel generates from its sources, L2 through L1, carried to another platform. It was restored on a clean tree that had neither `build/` nor the
 bootstrap translator nor a product of the former line, and the self-build of `src/` was repeated from it; then
 the bootstrap translator and the former trees were removed. A clean clone starts from `seed/`.
@@ -823,9 +823,9 @@ by node. There is no static mirror of the graph
 ([one graph, methods in the binary](../../html/LMX_semantics.en.md#graph-and-methods-binary)). One tool of the
 kernel, written in LMX, takes a ready LMX graph and creates LMX code that builds an exact copy of it. That code
 is ordinary LMX: the translator translates it with the rest, and compiled it builds the graph without parsing.
-The tool repeats the graph it is given, whole. The kernel runs as machine code. Its graph lives only
-in Git, never resides in memory and never ships with any build, including the full build. The compact build packages
-only the loader’s graph ([startup and packaging](kernel-implementation.en.md#start-modes)). A graph built by the tool differs in nothing from the graph that `sys.fromLmx` gives
+The tool repeats the graph it is given, whole. The start does not use it: a binary
+reads its graph from the text beside it, and today that text holds the kernel's graph too; the rule that no application needs
+the kernel's graph is postponed ([startup and packaging](kernel-implementation.en.md#start-modes)). A graph built by the tool differs in nothing from the graph that `sys.fromLmx` gives
 ([the author's words, 20 December 2026](../DECISIONS.md#graph-tool-repeats-a-graph-whole)). A translation
 whose output grows with the size of the graph instead of the size of the methods is a defect; the class that this tool creates is the exception, since it repeats a graph. Translating
 the kernel, tens of thousands of lines, takes seconds, as a single-pass compiler does; minutes mean a walk

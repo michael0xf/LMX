@@ -38,7 +38,7 @@ ExtraChecks:
                 return: 1
             check.window\resize(180 38)
             check.screen\step("\033[B" "guide.md")
-            tools\open(10 "Пример и ссылка")
+            tools\open(11 "Пример и ссылка")
             check.line\has(0 "Второй")
             check.screen\step("\033[18~" "Второй")
             check.screen\step("\t\033OR" "Markdown · Просмотр")
@@ -46,12 +46,33 @@ ExtraChecks:
             check.screen\step("\033" "Markdown · Исходник")
             check.screen\step("\033" "guide.md")
             return: check.terminal\close()
+        json:
+            if: Panels.folder\prepare("json") = 0 || Panels.file\put("Left/a.json" "{\n  \"a\": [42, {\"n\": 9007199254740993}],\n  \"s\": \"текст\"\n}\n") = 0 || Panels.file\put("Right/b.json" "[true,]") = 0
+                return: 1
+            if: Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("\033[B" "a.json")
+            tools\open(10 "9007199254740993")
+            check.screen\step("\033[B" "Строка 2 · байт 8")
+            check.screen\step("\033OQ\033OR" "JSON · Дерево")
+            check.line\lacks(0 "9007199254740993")
+            check.screen\step("\033OQ" "9007199254740993")
+            check.screen\step("\033[B\033[B\033[B\r" "JSON · Исходник")
+            check.line\has(0 "9007199254740993")
+            check.screen\step("\033" "b.json")
+            check.screen\step("\t\033[B" "b.json")
+            tools\open(10 "Ошибка разбора JSON")
+            check.screen\step("\033" "a.json")
+            return: check.terminal\close()
     start:
         return: int
         run:
             if: cases\duplicates()
                 return: 1
             if: cases\markdown()
+                return: 1
+            if: cases\json()
                 return: 1
             c.puts("PASS Extra panels PTY")
             return: 0

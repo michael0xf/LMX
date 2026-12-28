@@ -50,6 +50,8 @@ MixaTools:
                 return: 14
             if: MixaData\word\same(op "markdown")
                 return: 15
+            if: MixaData\word\same(op "json_tree")
+                return: 16
             if: MixaData\word\same(op "gps_tracks")
                 return: 13
             if: MixaData\word\same(op "sound_edit")

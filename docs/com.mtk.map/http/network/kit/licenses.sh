@@ -23,7 +23,7 @@ if [ "$target" = linux ] && [ "${LMX_KIT_TARGET:-}" = static ]; then
     cp "$musl_notice" "$dest/musl.txt"
 fi
 cd "$root/third_party/lmx_c99_compact/vendor"
-for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib qoi stb quirc dr_libs xxhash; do
+for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib qoi stb quirc dr_libs xxhash jsmn; do
     cp "$name/LICENSE" "$dest/$name.txt"
 done
 cat kissfft/COPYING kissfft/LICENSES/BSD-3-Clause > "$dest/kissfft.txt"

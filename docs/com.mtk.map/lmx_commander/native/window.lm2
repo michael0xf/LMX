@@ -993,6 +993,8 @@ NcWindow:
                 return: 0
             if: c.strcmp(pending "MARKDOWN") = 0
                 return: 0
+            if: c.strcmp(pending "JSON_TREE") = 0
+                return: 0
             if: c.strcmp(pending "TRACK_GPS") = 0
                 return: 0
             if: c.strcmp(pending "RENAME_GROUP") = 0
@@ -2545,7 +2547,7 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action >= 9 && action <= 15
+            if: action >= 9 && action <= 16
                 return: NcPair.start\open(p (action - 1))
             if: action = 8
                 listing\close(p)
@@ -4394,6 +4396,8 @@ NcWindow:
                     pause := 0
                 if: NcPair\State\kind = 14 && NcMarkdown.session\busy()
                     pause := 0
+                if: NcPair\State\kind = 15 && NcJsonNav.session\busy()
+                    pause := 0
                 if: NcPair\State\kind = 12 && NcGpsUi.session\busy()
                     pause := 0
                 if: NcPair\State\kind = 11 && NcAudioUi.session\busy()
@@ -4445,6 +4449,8 @@ NcWindow:
                 if: NcPair\State\kind = 13 && NcDuplicates.session\tick()
                     dirty := 1
                 if: NcPair\State\kind = 14 && NcMarkdown.session\tick()
+                    dirty := 1
+                if: NcPair\State\kind = 15 && NcJsonNav.session\tick()
                     dirty := 1
                 if: NcPair\State\kind = 12 && NcGpsUi.session\tick()
                     dirty := 1

@@ -256,6 +256,10 @@ document:
                 action: "markdown"
                 caption: "Markdown"
             item:
+                key: "JSON_TREE"
+                action: "json_tree"
+                caption: "Навигатор JSON"
+            item:
                 key: "DUPLICATES"
                 action: "duplicates"
                 caption: "Дубликаты"
@@ -361,6 +365,9 @@ document:
             item:
                 key: "MARKDOWN"
                 caption: "Markdown"
+            item:
+                key: "JSON_TREE"
+                caption: "Навигатор JSON"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

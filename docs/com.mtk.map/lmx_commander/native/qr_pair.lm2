@@ -46,6 +46,8 @@ NcPair:
                 NcDuplicates.session\release()
             if: State\kind = 14
                 NcMarkdown.session\release()
+            if: State\kind = 15
+                NcJsonNav.session\release()
             if: State\kind = 12
                 NcGpsUi.session\release()
             if: State\kind = 9
@@ -81,6 +83,8 @@ NcPair:
                 return: 1
             if: kind = 14 && NcMarkdown.session\open()
                 return: 1
+            if: kind = 15 && NcJsonNav.session\open()
+                return: 1
             if: kind = 12 && NcGpsUi.session\open()
                 return: 1
             if: kind = 9 && NcRenameUi.session\open()
@@ -105,6 +109,8 @@ NcPair:
                 return: NcDuplicates.surface\paint(p selected)
             if: State\kind = 14
                 return: NcMarkdown.surface\paint(p selected)
+            if: State\kind = 15
+                return: NcJsonNav.surface\paint(p selected)
             if: State\kind = 12
                 return: NcGpsUi.surface\paint(p selected)
             if: State\kind = 9
@@ -125,6 +131,8 @@ NcPair:
                 return: NcDuplicates.bar\paint(w y)
             if: State\kind = 14
                 return: NcMarkdown.bar\paint(w y)
+            if: State\kind = 15
+                return: NcJsonNav.bar\paint(w y)
             if: State\kind = 12
                 return: NcGpsUi.bar\paint(w y)
             if: State\kind = 9
@@ -187,6 +195,8 @@ NcPair:
                 return: NcDuplicates.key\press(k)
             if: State\kind = 14
                 return: NcMarkdown.key\press(k)
+            if: State\kind = 15
+                return: NcJsonNav.key\press(k)
             if: State\kind = 12
                 return: NcGpsUi.key\press(k)
             if: State\kind = 9

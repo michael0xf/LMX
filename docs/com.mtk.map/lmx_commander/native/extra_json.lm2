@@ -1,0 +1,248 @@
+include: "<port_source_view.h>"
+include: "<port_json_tree.h>"
+
+# Preorder IDs stay fixed when rows disappear. Offsets refer to the
+# unmodified source bytes, including the quotes of a string value.
+NcJsonNav:
+    State:
+        source :@c.NcSourceView 0
+        tree :@c.NcJt 0
+        order :@int 0
+        folded :@byte 0
+        visible :int 0
+        cursor :int 0
+        top :int 0
+        left :int 0
+        line :int 0
+        column :int 0
+        phase :int 0
+    ---
+    item:
+        id :int
+        return: @c.NcJtNode
+        at:
+            return: c.nc_jt_row(State\tree id)
+    view:
+        id :int
+        return: int
+        rebuild:
+            tree :@c.NcJt State\tree
+            i :int 0
+            n :int 0
+            while: i < tree\count
+                if: i <= id
+                    State\cursor := n
+                State\order[n] := i
+                n += 1
+                r :@c.NcJtNode item\at(i)
+                if: State\folded[i]
+                    i := r\next
+                else:
+                    i += 1
+            State\visible := n
+            return: 1
+        jump:
+            r :@c.NcJtNode item\at(id)
+            v :@c.NcSourceView State\source
+            State\line := c.nc_sv_line(v r\value)
+            State\column := r\value - v\offset[State\line]
+            return: 1
+        locate:
+            tree :@c.NcJt State\tree
+            lo :int 0
+            hi :int tree\count
+            while: lo + 1 < hi
+                mid :int (lo + hi) / 2
+                r :@c.NcJtNode item\at(mid)
+                if: r\start <= id
+                    lo := mid
+                else:
+                    hi := mid
+            at :@c.NcJtNode item\at(lo)
+            while: at\parent >= 0 && id >= at\end
+                lo := at\parent
+                at := item\at(lo)
+            while: at\parent >= 0
+                State\folded[at\parent] := 0
+                at := item\at(at\parent)
+            return: view\rebuild(lo)
+    session:
+        return: int
+        release:
+            c.nc_jt_free(State\tree)
+            c.nc_sv_free(State\source)
+            c.free(State\order)
+            c.free(State\folded)
+            State\tree := 0
+            State\source := 0
+            State\order := 0
+            State\folded := 0
+            State\phase := 0
+            return: 1
+        open:
+            session\release()
+            State\line := 0
+            State\column := 0
+            State\visible := 0
+            State\cursor := 0
+            State\left := 0
+            State\top := 0
+            path :@char NcReadView.target\file()
+            if: path != 0
+                State\source := c.nc_sv_open(path)
+            State\phase := -1
+            if: State\source != 0
+                State\phase := 1
+            return: 1
+        busy:
+            return: State\phase > 0
+        tick:
+            if: State\phase <= 0
+                return: 0
+            v :@c.NcSourceView State\source
+            rc :int c.nc_sv_read(v)
+            if: rc = 0
+                return: 0
+            State\phase := -1
+            if: rc < 0
+                return: 1
+            bad :int 0
+            t :@c.NcJt c.nc_jt_parse(v\data v\size @bad)
+            if: t = 0
+                if: bad < 0 || bad > v\size
+                    return: 1
+                State\phase := -2
+                State\line := c.nc_sv_line(v bad)
+                State\column := bad - v\offset[State\line]
+                return: 1
+            State\tree := t
+            State\order := (cast: (@int) c.calloc((cast: (size_t) t\count) sizeof(int)))
+            State\folded := (cast: (@byte) c.calloc((cast: (size_t) t\count) 1U))
+            if: State\order = 0 || State\folded = 0
+                return: 1
+            State\phase := 0
+            view\rebuild(0)
+            return: view\jump(0)
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 27
+                return: NcReadView.exit\close()
+            if: k = 1005
+                return: session\open()
+            p :@NcWindow.Page NcPair.page\current()
+            main :int p = NcPair.page\main()
+            click :int -1
+            if: k = 1202
+                y :int NcConsole.device\mouseY()
+                if: y = NcConsole.device\height() - 1
+                    code :int NcConsole.device\mouseX() * 4 / NcConsole.device\width()
+                    if: code = 3
+                        return: NcPair.event\press(13)
+                    return: NcPair.event\press(1002 + code + (code = 2))
+                click := y - p\y - 1
+            if: State\phase != 0
+                return: 1
+            h :int p\h - 1
+            v :@c.NcSourceView State\source
+            id :int State\order[State\cursor]
+            r :@c.NcJtNode item\at(id)
+            if: k = 13
+                if: main
+                    view\jump(id)
+                else:
+                    view\locate(v\offset[State\line] + State\column)
+                return: NcPair.event\press(9)
+            if: k = 1002 || k = 32
+                if: r\next > id + 1
+                    State\folded[id] := 1 - State\folded[id]
+                    view\rebuild(id)
+                return: view\jump(id)
+            if: main
+                if: k = 1107
+                    if: r\next > id + 1 && State\folded[id] = 0
+                        return: key\press(1002)
+                    if: r\parent >= 0
+                        view\rebuild(r\parent)
+                if: k = 1108 && r\next > id + 1
+                    if: State\folded[id]
+                        return: key\press(1002)
+                    State\cursor += 1
+                State\cursor := NcCells.motion\row(State\cursor State\visible h k)
+                if: click >= 0 && click + State\top < State\visible
+                    State\cursor := click + State\top
+                return: view\jump(State\order[State\cursor])
+            if: k = 1107 || k = 1108
+                pos :int v\offset[State\line] + State\column
+                if: k = 1107 && State\column > 0
+                    pos -= 1
+                    while: pos > 0 && (v\data[pos] & 192) = 128
+                        pos -= 1
+                if: k = 1108 && pos + 1 < v\offset[State\line + 1]
+                    pos += 1
+                    while: pos < v\size && (v\data[pos] & 192) = 128
+                        pos += 1
+                State\column := pos - v\offset[State\line]
+                return: view\locate(pos)
+            State\line := NcCells.motion\row(State\line v\lines h k)
+            if: click >= 0 && click + State\left < v\lines
+                State\line := click + State\left
+            State\column := 0
+            return: view\locate(v\offset[State\line])
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            main :int p = NcPair.page\main()
+            title :@char "JSON · Дерево"
+            if: main = 0
+                title := "JSON · Исходник"
+            if: NcReadView.panel\begin(p selected title) = 0
+                return: 1
+            if: State\phase = -1
+                NcConsole.line\put(p\y + 1 p\x p\w 4 "Нужен доступный файл UTF-8 до 4 МиБ")
+                return: 1
+            if: State\phase > 0
+                NcConsole.line\put(p\y + 1 p\x p\w 6 "Чтение JSON")
+                return: 1
+            if: main = 0
+                State\left := NcCells.track\follow(State\line State\left (p\h - 1))
+                return: NcReadView.source\draw(State\source p State\left State\line State\column)
+            if: State\phase = -2
+                NcConsole.line\put(p\y + 1 p\x p\w 4 "Ошибка разбора JSON")
+                return: 1
+            State\top := NcCells.track\follow(State\cursor State\top (p\h - 1))
+            i :int State\top
+            while: i < State\visible && i - State\top < p\h - 1
+                id :int State\order[i]
+                r :@c.NcJtNode item\at(id)
+                indent :int 2 * r\depth
+                if: indent > p\w / 2
+                    indent := p\w / 2
+                mark :@char " "
+                if: r\next > id + 1
+                    mark := "-"
+                    if: State\folded[id]
+                        mark := "+"
+                y :int p\y + 1 + i - State\top
+                NcConsole.line\put(y p\x + indent 2 6 mark)
+                NcConsole.line\put(y p\x + indent + 2 p\w - indent - 2 (40 + (i = State\cursor)) c.nc_jt_label(State\tree id))
+                i += 1
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            buf :[128]char
+            c.snprintf(@buf[0] 128U "Строка %d · байт %d   ← → Ветка или позиция    Esc Выход" (State\line + 1) (State\column + 1))
+            NcConsole.line\put(y 0 w 6 @buf[0])
+            bottom :int NcConsole.device\height() - 1
+            NcConsole.line\put(bottom 0 w / 4 46 "F2 Ветка")
+            NcConsole.line\put(bottom w / 4 w / 4 46 "F3 Размер")
+            NcConsole.line\put(bottom w / 2 w / 4 46 "F5 Обновить")
+            NcConsole.line\put(bottom w * 3 / 4 w - w * 3 / 4 46 "Enter Перейти")
+            NcConsole.cursor\finish(-1 0)
+            return: 1

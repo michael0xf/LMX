@@ -23,7 +23,10 @@ NcReadView:
         draw:
             i :int start
             while: i < v\lines && i - start < p\h - 1
-                text :@char c.nc_sv_slice(v i pan)
+                skip :int pan
+                if: NcPair\State\kind = 15 && i != cursor
+                    skip := 0
+                text :@char c.nc_sv_slice(v i skip)
                 y :int p\y + 1 + i - start
                 label :[24]char
                 c.snprintf(@label[0] 24U "%6d " (i + 1))

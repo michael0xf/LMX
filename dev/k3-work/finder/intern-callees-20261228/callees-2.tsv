@@ -1,0 +1,18 @@
+callee	file	line	class	evidence
+Interpreter\state_word_to_ref_lmx\typed	kernel/interpreter.lm2	3041	BOTH	line 3047 `return: Builder\arena_type_count\pointers(state\arena Types\arena_to_ref_lmx\structure(state\arena) 1U 0)` — that method interns pointer types (builder.lm2:2524); also delegates to Walk\state_head_to_ref_lmx\pointed (3057, BOTH in callees.tsv)
+Names\arena_address_record\bind	kernel/names.lm2	33	MAKE	line 46 `if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U address (cast: (@) record)) != 0` — writes the name row into the table; line 42 removes an old row
+Walk\state_rule_to_int\refuse	kernel/interpreter.lm2	50	LOOKUP	line 50 `state\rule := rule` — stores a message text only; no record created
+Walk\state_rule_to_int\refuse	kernel/interpreter_numbers.lm2	32	LOOKUP	line 32 `state\library_rule := rule` — stores text only
+Walk\state_rule_to_int\refuse	kernel/walk.lm2	9195	LOOKUP	line 9196 `state\form := words` — keeps a reference to an existing name; no new record (this body is a form setter, not a refusal)
+Types\arena_spelling\system	kernel/types.lm2	753	LOOKUP	line 755 `return: Types\arena_bytes_description\get(arena (cast: (@char) spelling\storage) length(spelling))` — the getter neither interns into the caller's arena nor finds by address (types.lm2 comment above get)
+Records\value\type_of	kernel/records.lm2	118	LOOKUP	line 120 `prefix :@@ (cast: (@@) (value - sizeof(@)))` — reads the header of the value
+Collection\arena_set_value\add	kernel/collection.lm2	397	MAKE	line 406 `set\slots[at] := value` and line 407 `set\items[set\count] := value` — stores the value into the set
+LowerOut\text_lmx_to_int\add	kernel/lower_text.lm2	150	LOOKUP	line 152 `return: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) length(name))` — writes output text only
+Walk\lmx_text_to_int\among	kernel/walk.lm2	9556	LOOKUP	line 9566 `if: word[0] = bytes[0] && c.strncmp(word bytes count) = 0 && …` — compares only
+Records\arena_description_source\write	kernel/records.lm2	111	MAKE	line 112 `return: arena_description_bytes_alignment_source\write(arena, description, (fields\bytes)@, (fields\alignment)@, source)` — writes a description record into the arena (the writer is not in this file; by its name it writes)
+LowerOut\text_count_to_int\spaces	kernel/lower_text.lm2	113	LOOKUP	line 115 `if: LowerOut\text_char_to_int\put(text ' ') != 0` — writes output spaces; takes no name
+Builder\arena_type_count\pointers	kernel/builder.lm2	2518	MAKE	line 2524 `made := Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\pointer(arena))` — interns a type record
+Builder\arena_word_to_size_t\ats	kernel/builder.lm2	2501	LOOKUP	line 2501 `bytes :@char Builder\arena_word_to_ref_char\text(arena word)` — reads the word's text and counts its @
+Interpreter\state_record_value_to_int\loaded	kernel/interpreter.lm2	3634	LOOKUP	line 3634 `return: Interpreter\state_type_record_value_to_int\loaded(state 0 record value)` — the delegate reads a value of a place (3451–3470) and refuses or reads; it creates no name
+Printer\arena_name\composite	kernel/printer.lm2	1028	LOOKUP	line 1028 `return: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)` — reads the type
+Walk\state_faults_name_to_int\number	kernel/walk.lm2	39281	LOOKUP	line 39283 `if: faults\names[at] = (cast: (@) name)` — linear search of the list

@@ -1,4 +1,4 @@
-# apply.py KERNEL: slice 3 of the tables of the graph, the part that does not wait for slice 2: `native` and `reserves` on the table of pairs (pair_table.lm2 of fifth)
+# apply.py KERNEL: slice 3 of the tables of the graph, the part that does not wait for slice 2: `native` and `reserves` on the table of pairs (row_table.lm2 of fifth)
 # To be laid over dev/k3-work/opus/base231 and fifth's slice 1. Exact text, each place once
 import sys,os,re
 K=sys.argv[1]
@@ -46,7 +46,7 @@ s=s[:i]+'''        arena_key:
                 if: arena = 0 || arena\\root = 0 || key = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
-                found :@@ PairTable\\table_key_to_ref\\find((cast: (@KernelPairTable) (roots\\native)@) key)
+                found :@@ RowTable\\table_width_key_to_ref_ref\\find((cast: (@KernelLmx) (roots\\native)@) 2U key)
                 if: found = 0
                     return: 0
                 return: (cast: (@KernelLmx) found@)
@@ -60,13 +60,13 @@ s=s[:i]+'''        arena_key:
                 if: arena = 0 || arena\\root = 0 || key = 0 || value = 0
                     return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
-                table :@KernelPairTable (cast: (@KernelPairTable) (roots\\native)@)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)
                 if: table = 0
-                    table := PairTable\\arena_size_t_to_ref\\made(arena 16U)
+                    table := RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(arena Types\\arena_to_ref_lmx\\pointer_array(arena) arena\\root 0 2U 16U)
                     if: table = 0
                         return: 1
                     (roots\\native)@ := (cast: (@) table)
-                if: PairTable\\arena_table_key_word_to_int\\put(arena table key (cast: (@) value)) != 0
+                if: RowTable\\arena_table_width_key_word_to_int\\put(arena table 2U key (cast: (@) value)) != 0
                     return: 1
                 # the descriptor that the context of the Thread keeps for its graph is asked again (kernel/thread.lm2 body_row)
                 if: arena\\context != 0
@@ -86,20 +86,24 @@ ed('native_rows.lm2',[('''                bound :@KernelLmx (cast: (@KernelLmx) 
                         if: label != 0 && Printer\\arena_name_word\\equals(arena label "row") != 0 && ((cast: (@size_t) cells[0]))@ = found
                             return: (cast: (@KernelLmx) (fields\\key)@)
                     bound := (cast: (@KernelLmx) (fields\\next)@)
-''','''                table :@KernelPairTable (cast: (@KernelPairTable) (roots\\native)@)
+''','''                table :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)
                 while: table != 0
-                    place :size_t 0U
-                    while: place <= table\\mask
+                    size_t: place := 0U, places := RowTable\\table_width_to_size_t\\capacity(table 2U)
+                    while: place < places
+                        pair :@@ RowTable\\table_width_row_column_to_ref_ref\\cell(table 2U place 0U)
                         held :@KernelLmx 0
-                        if: table\\slots[2U * place] != 0
-                            held := (cast: (@KernelLmx) table\\slots[2U * place + 1U])
+                        if: pair[0] != 0
+                            held := (cast: (@KernelLmx) pair[1])
                         if: held != 0 && length(held) = 1U && held\\storage != 0
                             cells :@@ (cast: (@@) held\\storage)
                             label :@KernelLmx Names\\arena_slot\\lookup(arena cells)
                             if: label != 0 && Printer\\arena_name_word\\equals(arena label "row") != 0 && ((cast: (@size_t) cells[0]))@ = found
-                                return: (cast: (@KernelLmx) table\\slots[2U * place])
+                                return: (cast: (@KernelLmx) pair[0])
                         place := place + 1U
-                    table := (cast: (@KernelPairTable) table\\sealed)
+                    behind :@KernelLmx 0
+                    if: length(table) > 2U
+                        behind := (cast: (@KernelLmx) ((cast: (@@) table\\storage))[2])
+                    table := behind
 ''')])
 
 # thread.lm2, calls.lm2: the context keeps the descriptor of the graph's body, and a new binding clears it (tables.lm2)
@@ -140,19 +144,44 @@ ed('calls.lm2',[('''            @KernelLmx: graph row
 s=rd('arrays.lm2')
 i=s.index('                row :@KernelLmx (cast: (@KernelLmx) (roots\\reserves)@)\n                while: row != 0\n                    fields :@KernelReserveFields (cast: (@KernelReserveFields) row\\storage)\n                    if: (fields\\key)@ = item\n                        return: fields\\capacity\n')
 j=s.index('                return: 0\n',i)
-s=s[:i]+'''                return: (cast: (@size_t) PairTable\\table_key_to_ref\\find((cast: (@KernelPairTable) (roots\\reserves)@) (cast: (@) item)))
+s=s[:i]+'''                return: (cast: (@size_t) RowTable\\table_width_key_to_ref_ref\\find((cast: (@KernelLmx) (roots\\reserves)@) 2U (cast: (@) item)))
 '''+s[j+len('                return: 0\n'):]
 i=s.index('                previous :@@ roots\\reserves\n'); j=s.index('                (roots\\reserves)@ := row\n',i)+len('                (roots\\reserves)@ := row\n')
-s=s[:i]+'''                table :@KernelPairTable (cast: (@KernelPairTable) (roots\\reserves)@)
+s=s[:i]+'''                table :@KernelLmx (cast: (@KernelLmx) (roots\\reserves)@)
                 # no reserve: the pair goes, where there was one
                 if: capacity <= count
-                    return: PairTable\\arena_table_key_to_int\\remove(arena table (cast: (@) item))
+                    return: RowTable\\arena_table_width_key_to_int\\remove(arena table 2U (cast: (@) item))
                 if: table = 0
-                    table := PairTable\\arena_size_t_to_ref\\made(arena 8U)
+                    # both words of a row are numbers: the address of the Array and its capacity; the cells are `size_t`
+                    of_pointers :@KernelTypeFields (cast: (@KernelTypeFields) Types\\arena_to_ref_lmx\\pointer_array(arena)\\storage)
+                    numbers :@KernelLmx Types\\arena_element_axes\\intern(arena Types\\arena_to_ref_lmx\\size(arena) (cast: (@KernelLmx) (of_pointers\\axes)@))
+                    if: numbers = 0
+                        return: 1
+                    table := RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(arena numbers arena\\root 0 2U 8U)
                     if: table = 0
                         return: 1
                     (roots\\reserves)@ := (cast: (@) table)
-                return: PairTable\\arena_table_key_word_to_int\\put(arena table (cast: (@) item) (cast: (@) (cast: (uintptr_t) capacity)))
+                return: RowTable\\arena_table_width_key_word_to_int\\put(arena table 2U (cast: (@) item) (cast: (@) (cast: (uintptr_t) capacity)))
 '''+s[j:].replace('                return: 0\n','',1)
 wr('arrays.lm2',s)
-print('slice 3 lies: tables, native_rows, thread, calls, arrays, layout; stub, collection, ownership and checkpoint follow slice 2')
+# modifiers.lm2: a set of marked addresses (lmx-dev/redesign/astra/01-LMX-rules.ru.md :120) is a table whose row is one address; head holds the table
+s=rd('modifiers.lm2'); i=s.index('                return: Tables\\head_key\\find(head address) != 0\n')
+s=s[:i]+'''                if: head = 0 || address = 0
+                    return: 0
+                return: RowTable\\table_width_key_to_ref_ref\\find((cast: (@KernelLmx) head@) 1U address) != 0
+'''+s[i+len('                return: Tables\\head_key\\find(head address) != 0\n'):]
+i=s.index('                if: Tables\\head_key\\find(head address) != 0\n                    return: 0\n'); j=s.index('            remove:\n',i); k=s.index('        ---\n',j)
+s=s[:i]+'''                table :@KernelLmx (cast: (@KernelLmx) head@)
+                if: table = 0
+                    table := RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(arena Types\\arena_to_ref_lmx\\pointer_array(arena) arena\\root 0 1U 8U)
+                    if: table = 0
+                        return: 1
+                    head@ := (cast: (@) table)
+                return: RowTable\\arena_table_width_key_word_to_int\\put(arena table 1U address 0)
+            remove:
+                if: head = 0 || address = 0
+                    return: 1
+                return: RowTable\\arena_table_width_key_to_int\\remove(arena (cast: (@KernelLmx) head@) 1U address)
+'''+s[k:]
+wr('modifiers.lm2',s)
+print('slice 3 lies: tables, native_rows, thread, calls, arrays, modifiers, layout; stub, collection, ownership and checkpoint follow slice 2')

@@ -824,4 +824,11 @@ mend(os.path.join(tests, "memory.lm2"), [("""            if: Collection\\arena_t
             if: Collection\\arena_thread\\collect(arena 0) != 0 || Arena\\arena_address\\owns_value(arena, (cast: (@byte) continuation)) != 0
                 return: 52
 """)])
+# a compact start makes no door (kernel/stub.lm2 stops by words where one is found set): what stands in the field there is the program's own write, and the collection
+# that runs before that word is said must not read a record behind it (tests/door_road.lm2; whether it survived hung on what lay behind the program's variable)
+mend(k("collection.lm2"), [("""                        if: arena\\door != 0
+                            input :@DoorInput (cast: (@DoorInput) arena\\door)
+""", """                        if: arena\\door != 0 && arena\\kernel_end != 0U
+                            input :@DoorInput (cast: (@DoorInput) arena\\door)
+""")])
 print("ok the names are a table: names, layout, types, stub, checkpoint, child, graph_transfer, collection, ownership, three tests")

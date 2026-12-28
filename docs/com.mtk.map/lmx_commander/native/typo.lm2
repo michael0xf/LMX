@@ -1,0 +1,83 @@
+include: "<string.h>"
+
+# No locale, normalization or trimming. Keep the spelling exactly as typed.
+NcTypo:
+    letters:
+        text :@char
+        out :@int
+        return: int
+        read:
+            if: text = 0
+                return: 0
+            n :int 0
+            pos :int 0
+            alphabet :int 0
+            vowel :int 0
+            ch :[3]char
+            ch[2] := 0
+            while: text[pos] != 0
+                if: n = 32
+                    return: 0
+                ch[0] := text[pos]
+                ch[1] := 0
+                pos += 1
+                # All accepted letters fit in one or two UTF-8 bytes.
+                if: (ch[0] & 128) != 0
+                    if: (ch[0] & 224) != 192 || (text[pos] & 192) != 128
+                        return: 0
+                    ch[1] := text[pos]
+                    pos += 1
+                script :int 1
+                if: c.strstr("абвгдеёжзийклмнопрстуфхцчшщъыьэюя" @ch[0]) != 0
+                    script := 2
+                else:
+                    if: c.strstr("abcdefghijklmnopqrstuvwxyzßàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþÿ" @ch[0]) = 0
+                        return: 0
+                if: alphabet != 0 && alphabet != script
+                    return: 0
+                alphabet := script
+                if: c.strstr("aeiouyàáâãäåæèéêëìíîïòóôõöøùúûüýÿаеёиоуыэюя" @ch[0]) != 0
+                    vowel := 1
+                out[n] := (ch[0] & 255) * 256 + (ch[1] & 255)
+                n += 1
+            # Skip short words and consonant-only initialisms.
+            if: n < 5 || vowel = 0
+                return: 0
+            return: n
+    word:
+        text :@char
+        return: int
+        eligible:
+            buf :[32]int
+            return: letters\read(text @buf[0]) > 0
+    pair:
+        original :@char
+        candidate :@char
+        return: int
+        allowed:
+            a :[32]int
+            b :[32]int
+            n :int letters\read(original @a[0])
+            m :int letters\read(candidate @b[0])
+            if: m = 0 || n < m || n > m + 1
+                return: 0
+            i :int 0
+            while: i < m && a[i] = b[i]
+                i += 1
+            if: i = 0 || i = m
+                return: 0
+            if: n = m
+                # Swap two distinct interior letters.
+                if: i + 2 >= n || a[i] != b[i + 1] || a[i + 1] != b[i]
+                    return: 0
+                i += 2
+            else:
+                # The common prefix consumed the first copy. Accept exactly
+                # two adjacent copies, away from either edge.
+                if: i < 2 || a[i] != a[i - 1] || a[i] = a[i - 2]
+                    return: 0
+            while: i < m
+                if: a[i + (n - m)] != b[i]
+                    return: 0
+                i += 1
+            return: 1

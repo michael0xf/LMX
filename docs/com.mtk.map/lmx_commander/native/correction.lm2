@@ -1,0 +1,260 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<strings.h>"
+
+# Optional spelling pass for prose. Only consecutive keystrokes in a
+# supported field count towards a word. Never scan a file for things to send.
+NcCorrection:
+    import: @layout
+    State:
+        enabled :int 0
+        kind :int 0
+        owner :@ 0
+        generation :size_t 0U
+        line :@char 0
+        cursor :longlong 0
+        next :longlong 0
+        typed :int 0
+        deadline :uint64_t 0U
+        pending :@char 0
+        pos :longlong 0
+        queued :@char 0
+        waiting :longlong 0
+        before :@char 0
+        after :@char 0
+        changed :longlong 0
+    ---
+    control:
+        return: int
+        profile:
+            p :@NcWindow.Page NcWindow\side\get(NcWindow\State\side)
+            if: p\chat
+                return: p\chatId
+            p := NcWindow\side\get(1 - NcWindow\State\side)
+            if: p\chat
+                return: p\chatId
+            return: 0
+        forget:
+            c.free(State\before)
+            c.free(State\after)
+            State\before := 0
+            State\after := 0
+            return: 0
+        cancel:
+            if: State\pending != 0
+                NcTypist\response\cancel()
+                c.free(State\pending)
+                State\pending := 0
+            c.free(State\queued)
+            State\queued := 0
+            State\owner := 0
+            State\typed := 0
+            State\next := 0
+            return: 0
+        reset:
+            control\cancel()
+            return: control\forget()
+        toggle:
+            control\reset()
+            if: State\enabled
+                State\enabled := 0
+                return: 0
+            id :int control\profile()
+            if: NcTypist\profile\ready(id) = 0
+                NcWindow\State\note := "AI off: set LMX_KEYBOARD_URL and LMX_KEYBOARD_MODEL"
+                return: 0
+            State\enabled := 1
+            NcWindow\State\note := 0
+            return: 0
+        # No shell commands, paths, searches, code, remote edits or SQL.
+        # Never use an inactive tab or a hidden chat as the text source.
+        capture:
+            if: NcKeyPanel\State\page = 0 || NcWindow\State\popup || NcWindow\State\phase || NcWindow\State\shown = 0
+                return: 0
+            p :@NcWindow.Page NcWindow\side\get(NcWindow\State\side)
+            kind :int 0
+            line :@char 0
+            cursor :longlong 0
+            owner :@ 0
+            if: NcWindow\State\inputMode = 11
+                kind := 1
+                line := NcWindow\State\line
+                owner := p
+                cursor := (cast: (longlong) c.strlen(line)) - NcWindow\State\suffix
+            if: NcWindow\State\inputMode = 0 && p\chat && p\chatChoice < 0 && p\chatPreview = 0 && p\chatCurrent != 0
+                d :@NcWindow.Conversation (cast: (@NcWindow.Conversation) p\chatCurrent)
+                kind := 2
+                line := d\draft
+                owner := d
+                cursor := (cast: (longlong) c.strlen(line)) - d\suffix
+            if: NcWindow\State\inputMode = 0 && p = NcWindow\State\reader && NcWindow\State\editable && NcWindow\State\results = 0
+                if: NcIde\State\owner != 0 || NcDbEditor\State\memory || CmdText\State\saving || CmdText\State\source = 0 || c.nm_viewing()
+                    return: 0
+                ext :@char c.strrchr(NcWindow\State\filename '.')
+                if: ext = 0 || (c.strcasecmp(ext ".txt") != 0 && c.strcasecmp(ext ".md") != 0 && c.strcasecmp(ext ".text") != 0)
+                    return: 0
+                kind := 3
+                owner := CmdText\State\source
+                cursor := CmdText\State\offset
+            if: kind = 0 || cursor < 0
+                return: 0
+            if: State\owner != 0 && (State\owner != owner || State\kind != kind || (kind = 3 && State\generation != CmdText\State\generation))
+                return: 0
+            State\kind := kind
+            State\owner := owner
+            State\line := line
+            State\generation := CmdText\State\generation
+            State\cursor := cursor
+            return: 1
+    byteAt:
+        pos :longlong
+        return: int
+        read:
+            if: State\kind = 3
+                return: CmdText\octet\get(pos)
+            line :@char State\line
+            return: line[pos] & 255
+        boundary:
+            if: pos < 0
+                return: 1
+            ch :int byteAt\read(pos)
+            return: ch = 32 || ch = 9 || ch = 10 || ch = 13
+    replace:
+        at :longlong
+        old :@char
+        text :@char
+        return: int
+        apply:
+            n :longlong (cast: (longlong) c.strlen(old))
+            size :longlong (cast: (longlong) c.strlen(text))
+            if: at < 0 || at + n >= State\cursor || byteAt\boundary(at - 1) = 0
+                return: 0
+            i :int 0
+            while: i < n
+                if: byteAt\read(at + i) != (old[i] & 255)
+                    return: 0
+                i += 1
+            if: byteAt\read(at + n) != 32
+                return: 0
+            delta :longlong size - n
+            if: State\kind = 3
+                # Split the end first. If insertion runs out of memory, the
+                # original remains intact. Erasing the old piece cannot grow it.
+                if: CmdText\piece\split(at + n) < 0
+                    return: 0
+                col :int CmdText\State\column
+                CmdText\State\offset := at
+                if: CmdText\edit\insert(text) != 0
+                    CmdText\State\offset := State\cursor
+                    return: 0
+                CmdText\change\erase(at + size at + size + n)
+                CmdText\State\offset := State\cursor + delta
+                CmdText\State\column := col + NcConsole\measure\length(text) - NcConsole\measure\length(old)
+            else:
+                line :@char State\line
+                length :longlong (cast: (longlong) c.strlen(line))
+                if: length + delta >= 4096
+                    return: 0
+                c.memmove(line + at + size line + at + n (cast: (size_t) (length - at - n + 1)))
+                c.memcpy(line + at text (cast: (size_t) size))
+            State\cursor += delta
+            if: State\queued != 0
+                State\waiting += delta
+            return: 1
+    queue:
+        text :@char
+        at :longlong
+        return: int
+        start:
+            if: text = 0
+                return: 0
+            if: State\pending != 0
+                # Coalesce unsent words instead of building a typing history.
+                c.free(State\queued)
+                State\queued := text
+                State\waiting := at
+                return: 1
+            if: NcTypist\request\start(control\profile() text) = 0
+                c.free(text)
+                return: 0
+            State\deadline := sys.platform\uint64_t\read() + 6000U
+            State\pending := text
+            State\pos := at
+            return: 1
+    key:
+        k :int
+        return: int
+        before:
+            State\next := 0
+            if: State\enabled = 0 || NcKeyPanel\State\page = 0 || k = 1201
+                return: k
+            if: k = 26 && State\before != 0
+                if: control\capture()
+                    replace\apply(State\changed State\after State\before)
+                return: control\reset()
+            if: k != 2000 || control\capture() = 0
+                control\reset()
+                return: k
+            State\next := State\cursor + (cast: (longlong) c.strlen(NcConsole\text\key()))
+            return: k
+    drive:
+        return: int
+        typed:
+            expected :longlong State\next
+            State\next := 0
+            if: expected = 0
+                return: 0
+            width :int (cast: (int) (expected - State\cursor))
+            if: control\capture() = 0 || State\cursor != expected
+                return: control\reset()
+            if: byteAt\boundary(expected - 1) = 0
+                if: State\typed < 96
+                    State\typed += width
+                return: 0
+            n :int State\typed
+            State\typed := 0
+            at :longlong expected - n - 1
+            if: n < 5 || n > 96 || at < 0 || byteAt\boundary(at - 1) = 0 || byteAt\read(expected - 1) != 32
+                return: 0
+            word :[97]char
+            i :int 0
+            while: i < n
+                ch :int byteAt\read(at + i)
+                if: ch <= 0
+                    return: 0
+                word[i] := (cast: (char) ch)
+                i += 1
+            word[n] := 0
+            if: NcTypo\word\eligible(@word[0])
+                return: queue\start(c.strdup(@word[0]) at)
+            return: 0
+        tick:
+            if: State\pending = 0
+                return: 0
+            if: control\capture() = 0
+                return: control\reset()
+            status :int NcTypist\response\tick()
+            if: status = 0 && sys.platform\uint64_t\read() < State\deadline
+                return: 0
+            changed :int 0
+            if: status = 1
+                answer :@char NcTypist\result\word()
+                if: NcTypo\pair\allowed(State\pending answer)
+                    copy :@char c.strdup(answer)
+                    if: copy != 0 && replace\apply(State\pos State\pending copy)
+                        control\forget()
+                        State\before := State\pending
+                        State\after := copy
+                        State\changed := State\pos
+                        State\pending := 0
+                        changed := 1
+                    else:
+                        c.free(copy)
+            NcTypist\response\cancel()
+            c.free(State\pending)
+            State\pending := 0
+            if: State\queued != 0
+                text :@char State\queued
+                State\queued := 0
+                queue\start(text State\waiting)
+            return: changed

@@ -1,6 +1,21 @@
 #ifndef NC_PORT_SDL_H
 #define NC_PORT_SDL_H
 /* The platform owns the window. L2 supplies the font list in document order. */
+/* Decorate the existing cells, so a dialog that overwrites them also
+   removes the key. The terminal still sees the same ordinary labels. */
+enum { NC_KEY_FACE=128, NC_KEY_L=1, NC_KEY_R=2, NC_KEY_T=4, NC_KEY_B=8,
+       NC_KEY_DX=16, NC_KEY_DY=32 };
+static inline void nc_keycap(int x,int y,int w,int h,int label) {
+    NcFrame *f=&nc_frame;
+    if (f->failed || x<0 || y<0 || w<1 || h<1 || w>f->cols-x || h>f->rows-y) return;
+    int center=(((w-label)&1)?NC_KEY_DX:0)|((h&1)?0:NC_KEY_DY);
+    for (int j=0;j<h;++j) for (int i=0;i<w;++i) {
+        NcCell *c=f->cells+(y+j)*f->cols+x+i;
+        c->attrs=NC_KEY_FACE|center|(i==0?NC_KEY_L:0)|(i+c->width==w?NC_KEY_R:0)|
+                 (j==0?NC_KEY_T:0)|(j==h-1?NC_KEY_B:0);
+    }
+}
+#define NC_KEY_PIXELS 1
 void nc_gui_family(const char *family);
 int nc_gui_open(int height);
 void nc_gui_close(void);

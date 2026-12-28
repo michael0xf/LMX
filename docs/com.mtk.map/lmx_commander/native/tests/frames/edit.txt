@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-/demo/Left                                      Edit *  /demo/Left/order.lmx
+/demo/Left                    [Kbd]             Edit *  /demo/Left/order.lmx  [Kbd]
   1 /..                                             1 # Тест
   2  order.lmx                                      2 order:
                                                     3     id: "A17"
@@ -16,5 +16,5 @@ Left         Files         Commands      Terminals    Tools         Options     
 
 
 
- 2 / 2  LMX Commander  Alt+B Bookmark  Alt+T    2:1  F2 Save  ^G Find  F3 Expand  Esc Close
-1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit
+ 2 / 2  LMX Commander  Alt+B Bookmark  Alt+T    2:1  F2 Save  F9 Run query  ^G Find  F3 Expand
+F9 Run query            F2 Save                 F3 Expand               Esc Close

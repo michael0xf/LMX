@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-/demo/Left                                      /demo/Right
+/demo/Left                    [Kbd]             /demo/Right                   [Kbd]
   1 /..                                           1 /..
   2 /Входящие                                     2  reply.lmx
   3  заказ.lmx

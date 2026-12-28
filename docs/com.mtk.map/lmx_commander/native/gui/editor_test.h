@@ -27,6 +27,29 @@ static void nc_test_shared(void) {
     nc_test_assert(n && n<sizeof command && !ferror(in) && fclose(in)==0,"read SDL event");
     command[n]=0;
     if (!strcmp(command,"frame")) nc_test_editor_frame();
+    else if (!strcmp(command,"portrait")) {
+        nc_test_assert(SDL_SetWindowSize(ui.window,540,860),"portrait resize");
+        SDL_SyncWindow(ui.window);
+        SDL_Event e={0};
+        e.type=SDL_EVENT_WINDOW_RESIZED;
+        nc_test_assert(SDL_PushEvent(&e),"portrait event");
+    }
+    else if (!strcmp(command,"snapshot")) {
+        nc_test_assert(ui.canvas && SDL_SaveBMP(ui.canvas,"sdl.bmp"),"save keyboard frame");
+    }
+    else if (!strncmp(command,"tap ",4)) {
+        int x,y;
+        nc_test_assert(sscanf(command+4,"%d %d",&x,&y)==2 && x>=0 && x<ui.cols &&
+                       y>=0 && y<ui.rows,"tap inside a visible cell");
+        SDL_Event e={0};
+        e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
+        e.button.button=SDL_BUTTON_LEFT;
+        e.button.x=(x+0.5f)*ui.cw*ui.logicalW/ui.px;
+        e.button.y=(y+0.5f)*ui.ch*ui.logicalH/ui.py;
+        nc_test_assert(SDL_PushEvent(&e),"tap key");
+        e.type=SDL_EVENT_MOUSE_BUTTON_UP;
+        nc_test_assert(SDL_PushEvent(&e),"release key");
+    }
     else if (!strcmp(command,"image")) {
         const NcFrame *f=ui.frame;
         SDL_Surface *s=SDL_GetWindowSurface(ui.window);

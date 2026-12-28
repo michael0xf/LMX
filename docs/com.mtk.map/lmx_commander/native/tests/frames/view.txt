@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-/demo/Left                                      View  /demo/Left/order.lmx
+/demo/Left                    [Kbd]             View  /demo/Left/order.lmx    [Kbd]
   1 /..                                             1 order:
   2  order.lmx                                      2     id: "A17"
                                                     3     city: "Киев"

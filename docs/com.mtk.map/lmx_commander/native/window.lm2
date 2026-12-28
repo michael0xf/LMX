@@ -1204,7 +1204,7 @@ NcWindow:
         show:
             # Keep an open database visible when editing an existing file.
             opposite :@Page side\get(1 - State\side)
-            if: opposite\database = 0
+            if: opposite\database = 0 && opposite != NcKeyPanel\State\page
                 State\side := 1 - State\side
             r :@Page side\get(State\side)
             if: r\mode = 11 || r\mode = 12
@@ -1657,7 +1657,8 @@ NcWindow:
                 notebook\show(p)
                 if: p\trailAt >= 0
                     trailStore\restore(p p\trailAt)
-            State\side := 1 - State\side
+            if: NcKeyPanel\State\page = 0
+                State\side := 1 - State\side
             return: 1
     manuscript:
         return: int
@@ -1849,6 +1850,10 @@ NcWindow:
                 hint :@char reviewHint\pending()
                 if: hint != 0
                     NcConsole\line\put(y + 3 0 w 4 hint)
+                if: NcKeyPanel\State\page != 0 && State\agent = 0 && (State\op = 4 || State\op = 9)
+                    NcConsole\line\put(y + 3 0 w 4 "")
+                    NcConsole\line\put(y + 3 0 9 1 "Y Confirm")
+                    NcConsole\line\put(y + 3 11 10 3 "Esc Cancel")
             if: State\machineJob
                 job :@c.NmPlan c.nm_job()
                 if: State\phase = 3
@@ -2454,6 +2459,8 @@ NcWindow:
             NcConsole\line\put(row + 1 0 width 4 hint)
             if: State\note != 0
                 NcConsole\line\put(row + 1 0 width 5 State\note)
+            if: NcKeyPanel\State\page = 0 && State\shown
+                NcConsole\line\put(row + 1 (width - 5) 5 4 "[Kbd]")
             NcConsole\cursor\finish(row (2 + col))
             return: 1
     tool:
@@ -3331,6 +3338,7 @@ NcWindow:
             w :int NcConsole\device\width()
             h :int NcConsole\device\height()
             State\stacked := MixaShell\geometry\stacked(NcConsole\device\pixelsX() NcConsole\device\pixelsY())
+            NcKeyPanel\control\update()
             NcConsole\frame\begin()
             if: w < 24 || h < 10
                 if: State\phase = 1
@@ -3381,8 +3389,12 @@ NcWindow:
                         p\y := 2
                         p\w := w
                         p\h := space
-                    if: State\popup = 0 && (State\full = 0 || i = State\side)
+                    if: State\popup = 0 && p = NcKeyPanel\State\page
+                        NcKeyPanel\panel\paint(p)
+                    if: State\popup = 0 && p != NcKeyPanel\State\page && (State\full = 0 || i = State\side)
                         result :int panel\paint(p (i = State\side))
+                        if: NcKeyPanel\State\page = 0
+                            NcKeyPanel\panel\toggle(p)
                     i += 1
                 if: State\popup
                     q :@Page (cast: (@Page) State\overlay)
@@ -3410,6 +3422,8 @@ NcWindow:
                     NcRemoteTerm.menu\paint(prompt + 1 w h)
                 if: State\inputMode = 10
                     NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
+                if: NcKeyPanel\State\page = 0 && State\shown && State\inputMode != 13
+                    NcConsole\line\put(prompt + 1 (w - 5) 5 4 "[Kbd]")
             if: State\machineJob && State\phase = 2
                 NcConsole\line\put(prompt 0 w 1 c.nb_status())
                 NcConsole\cursor\finish(-1 0)
@@ -3906,6 +3920,11 @@ NcWindow:
         k :int
         return: int
         press:
+            k := NcKeyPanel\route\input(k)
+            if: k != 0
+                k := NcCorrection\key\before(k)
+            if: k = 0
+                return: 1
             State\note := 0
             if: k >= 0 && k != 1201 && NcDbEditor\State\prompt
                 return: editing\press(k)
@@ -4266,6 +4285,7 @@ NcWindow:
                     k := NcConsole\event\read(pause)
                 if: k != 0
                     dirty := event\press(k)
+                    NcCorrection\drive\typed()
                     if: State\note != 0
                         dirty := 1
                 else:
@@ -4296,6 +4316,8 @@ NcWindow:
                     dirty := 1
                 if: NcEmbed\owner\pump(right\sample)
                     dirty := 1
+                if: NcCorrection\drive\tick()
+                    dirty := 1
                 if: NcIde\runner\pump()
                     dirty := 1
                 if: playback\tick()
@@ -4324,6 +4346,7 @@ NcWindow:
                         State\active := 0
                         State\shown := 1
                     dirty := 1
+            NcKeyPanel\control\close()
             while: NcIde\State\owner != 0
                 NcIde\editor\close((cast: (@Page) NcIde\State\owner))
             NcIde\runner\release()

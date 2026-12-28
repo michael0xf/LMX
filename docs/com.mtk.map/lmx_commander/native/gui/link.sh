@@ -18,6 +18,7 @@ case $target in
                     tr -d '(' | grep -E '^SDL_[A-Z][a-z]' | grep -v '^SDL_CreateThread$' | sort -u
                 echo SDL_CreateThreadRuntime
                 echo SDL_IOFromDynamicMem
+                echo SDL_UCS4ToUTF8
                 echo SDL_strcasecmp
                 echo SDL_free
             } > "$dir/SDL3.def"

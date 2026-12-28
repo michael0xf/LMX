@@ -1,0 +1,31 @@
+TypoCheck:
+    tests:
+        return: int
+        run:
+            if: NcTypo\word\eligible("слово") != 1 || NcTypo\word\eligible("coração") != 1 || NcTypo\word\eligible("ёлочка") != 1
+                return: 1
+            if: NcTypo\word\eligible("слов") || NcTypo\word\eligible("") || NcTypo\word\eligible(0)
+                return: 2
+            if: NcTypo\word\eligible("абвгдеёжзийклмнопрстуфхцчшщъыьэю") != 1 || NcTypo\word\eligible("абвгдеёжзийклмнопрстуфхцчшщъыьэюя")
+                return: 3
+            if: NcTypo\word\eligible("Привет") || NcTypo\word\eligible("ASCII") || NcTypo\word\eligible("https") || NcTypo\word\eligible("пpивет")
+                return: 4
+            if: NcTypo\word\eligible("hello2") || NcTypo\word\eligible("hello!") || NcTypo\word\eligible("hello\n") || NcTypo\word\eligible("hello🌍")
+                return: 5
+            if: NcTypo\pair\allowed("првиет" "привет") != 1 || NcTypo\pair\allowed("спасиибо" "спасибо") != 1
+                return: 6
+            if: NcTypo\pair\allowed("coraãço" "coração") != 1 || NcTypo\pair\allowed("teexto" "texto") != 1
+                return: 7
+            if: NcTypo\pair\allowed("привет" "привет") || NcTypo\pair\allowed("привет" "привит") || NcTypo\pair\allowed("привет" "приивет")
+                return: 8
+            if: NcTypo\pair\allowed("привет" "пивет") || NcTypo\pair\allowed("привет" "пвирет") || NcTypo\pair\allowed("спасииибо" "спасиибо")
+                return: 9
+            if: NcTypo\pair\allowed("рпивет" "привет") || NcTypo\pair\allowed("привте" "привет") || NcTypo\pair\allowed("ппривет" "привет") || NcTypo\pair\allowed("приветт" "привет")
+                return: 10
+            if: NcTypo\pair\allowed("првиет" "привет мир") || NcTypo\pair\allowed("првиет" "\"привет\"") || NcTypo\pair\allowed("првиет" "привет\n")
+                return: 11
+            if: NcTypo\pair\allowed("првиет" "пpивет") || NcTypo\pair\allowed(" спсаибо" " спасибо") || NcTypo\pair\allowed("спсаибо" "спасиоб")
+                return: 12
+            if: NcTypo\pair\allowed("teext" "text") || NcTypo\pair\allowed("teexto" "texta") || NcTypo\word\eligible("hello\303")
+                return: 13
+            return: 0

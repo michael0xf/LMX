@@ -1,0 +1,26 @@
+# operator_same_text.lm2 (coder, 28 December 2026; plan 48 (a), s0618/01a): a text that registers an operator in its root `sys.operators:` does not use it: the
+# translation of such a text is refused by words that say why
+include: "<string.h>"
+OperatorSameText:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Percent:\n    base :int\n    rate :int\n    return: int\n    addPercent:\n        return: base + base * rate / 100\nBinary:\n    left :int 1\n    right :int 1\nsys.operators:\n    item_1:\n        operation :@ @(Percent\\addPercent)\n        template :lmx @Binary\nProbe:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\nProbe\\run()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 2
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) = 0U
+            return: 3
+        items :@@ (cast: (@@) answer\errors\storage)
+        row :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) items[0])\storage)
+        words :@char Tool\word\text(row\rule)
+        if: c.strcmp(words "a method defined in this text cannot serve as an operator in it: operators are built before the text that uses them (LMX_semantics 6.2); put it into a package built earlier, or register it at run and read the text by sys.fromLmx") != 0
+            Platform\text\line(words)
+            return: 4
+        return: 0

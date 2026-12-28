@@ -3,14 +3,15 @@
 First:
     v :int 7
 Counting:
-    return: int
-    count:
-        return: (cast: (int) length(sys.operators))
-    add_one:
-        at :size_t length(sys.operators)
-        sys.resize(sys.operators, at + 1U)
-        sys.operators[at] := @Counting
-        return: (cast: (int) length(sys.operators))
+    table:
+        return: int
+        count:
+            return: (cast: (int) length(sys.operators))
+        add_one:
+            at :size_t length(sys.operators)
+            sys.resize(sys.operators, at + 1U)
+            sys.operators[at] := sys.operators[0]
+            return: (cast: (int) length(sys.operators))
 Got:
     one :int 0
     two :int 0
@@ -36,14 +37,14 @@ Probe:
             asked :@ Probe\worker
             post:
                 ask:
-                    asked\count()
+                    asked\table\count()
                 answer:
                     Got\first\put
             ---
             ---
                 post:
                     ask:
-                        asked\add_one()
+                        asked\table\add_one()
                     answer:
                         Got\second\put
             ---

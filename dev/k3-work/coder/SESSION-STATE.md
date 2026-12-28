@@ -464,3 +464,9 @@ Built over be5e0b91d + generic + bigintletter + mac copy-frames: apply_operators
 takes the table at the start of a reading; a registered path between two operands is an operator; walk + interpreter call by the head path). 30/30, generations
 equal: operator_store, operator_read_interp (interpreter road). apply_operatorcopy.py (sys.thread copies the table, fable_pc) written, being run (g615).
 Not done: sys.translate road (with sonnet), unary backquoted forms, aliases (matched by the method's path, not by resolving written names).
+
+## 28 December, 17:10 — STOPPED by opus (author's order: bring the graph to the specification; 231 frozen)
+Operators (48 (a)), on main: store + reading + interpreter green 30/30 at 0f430918e; sys.translate road green by sonnet. Later work unverified: thread copy (the table is
+seen in the child; my probe's write of a named address went interpreted), alias resolution through a method-address field (fix of a cut in apply_operatorread.py
+not built), shadow refusal, sonnet's rows as tests. FxThrows list-by-path: apply_namelist.py does NOT mend (the list is reached another way, not found yet).
+New task: list the tables built as a Structure a row besides names (counts, bytes, contract kernel-implementation section 5, a plain table's size); no code.

@@ -1,5 +1,6 @@
 # operator_read_interp.lm2 (coder, 28 December 2026; plan 48 (a)): an operator that the running program registers in `sys.operators` groups a text that it reads
-# afterwards, and the interpreter calls the method. The registered method stands between its two operands by its path
+# afterwards, and the interpreter calls the method. The registered method stands between its two operands by its path, above the signs of the language, left to
+# right; two registrations of one method are one operator; a record of 0 and 0 sides is none
 include: "<stddef.h>"
 Percent:
     base :int
@@ -12,6 +13,21 @@ Registration:
     template:
         left :int 1
         right :int 1
+# a record of no side is no operator (LMX_Fn_Receivers: 0 and 0)
+Other:
+    x :int
+    y :int
+    return: int
+    plus:
+        return: x + y
+NoSide:
+    operation :@ @(Other\plus)
+    template:
+        left :int 0
+        right :int 0
+# an alias of the registered method: the operator is the method, not its spelling (LMX_semantics 6.2)
+Alias:
+    plus :@ @(Percent\addPercent)
 OperatorReadInterp:
     import: @layout
     text_expected:
@@ -42,12 +58,30 @@ OperatorReadInterp:
             return: right
     return: int
     run:
-        registration :@ @Registration
-        at :size_t length(sys.operators)
-        sys.resize(sys.operators, at + 1U)
-        sys.operators[at] := registration
+        sys.resize(sys.operators, 3U)
+        sys.operators[0] := @Registration
+        sys.operators[1] := @Registration
+        sys.operators[2] := @NoSide
         if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\n", (cast: (ulonglong) 84)) = 0
             return: 1
         if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        n :int 200\n        return: n Percent\\addPercent 10\n", (cast: (ulonglong) 220)) = 0
             return: 2
+        # the operator of a user stands above the signs of the language (LMX_semantics :621)
+        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 1 + 80 Percent\\addPercent 5\n", (cast: (ulonglong) 85)) = 0
+            return: 3
+        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5 * 2\n", (cast: (ulonglong) 168)) = 0
+            return: 4
+        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: (80 Percent\\addPercent 5) + 1\n", (cast: (ulonglong) 85)) = 0
+            return: 5
+        # left to right
+        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 100 Percent\\addPercent 10 Percent\\addPercent 10\n", (cast: (ulonglong) 121)) = 0
+            return: 6
+        # an alias written in the text resolves to the registered method; a method of the same path that the text itself defines does not
+        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 80 Alias\\plus 5\n", (cast: (ulonglong) 84)) = 0
+            return: 8
+        if: OperatorReadInterp\text_expected\gives("Percent:\n    base :int\n    rate :int\n    return: int\n    addPercent:\n        return: base * rate\nP:\n    return: int\n    run:\n        return: 80 Percent\\addPercent 5\n", (cast: (ulonglong) 400)) != 0
+            return: 9
+        # a record of no side is no operator: the text is not grouped, and it is refused
+        if: OperatorReadInterp\text_expected\gives("P:\n    return: int\n    run:\n        return: 80 Other\\plus 5\n", (cast: (ulonglong) 85)) != 0
+            return: 7
         return: 0

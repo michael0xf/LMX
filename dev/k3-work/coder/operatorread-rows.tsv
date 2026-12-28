@@ -1,1 +1,4 @@
 operator_read_interp	operator_read_interp.lm2	OperatorReadInterp\run	0	an operator registered in sys.operators groups a text read afterwards; the interpreter calls it
+operator_same_text	operator_same_text.lm2	OperatorSameText\run	0	s0618/01a: a text does not use the operator it registers, refused by words
+operator_sljit	operator_sljit.lm2	SljitOperator\run	4	packages: sljit; a text with its own method of the registered path is refused (semantics 6.2), the machine-code road (sonnet)
+operator_sljit_outer	operator_sljit_outer.lm2	SljitOperator\run	0	packages: sljit; plan 48: the same with the method of the running program (sonnet)

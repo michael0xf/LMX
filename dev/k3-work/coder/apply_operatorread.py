@@ -27,7 +27,7 @@ edit('layout.lm2', [
     ('''            block_level :size_t
         # one open list of the reader''', '''            block_level :size_t
             # the table of the user operators: the paths the root `sys.operators:` of the text registers, and how many stand
-            users :@@KernelLmx, user_count :size_t
+            users :@@KernelLmx, user_count :size_t, user_used :@@KernelLmx, used_count :size_t
         # one open list of the reader'''),
     ('''            linear :int
         # what the walk gives a node''', '''            linear :int
@@ -246,6 +246,344 @@ text, made = re.subn(r'( +)state\\list := Operations\\arena_signs_count_to_ref_l
 assert made == 2, made
 if not os.environ.get('ONLY') or 'exchange' in os.environ['ONLY'].split(','):
     q.write_bytes(text.replace('\n', '\r\n' if b'\r\n' in raw else '\n').encode('utf-8'))
+# s0618/01a: a text that registers an operator does not use it; where its `return:` writes the path between two parts, the refusal says why
+q = tree / 'lmx-dev/kernel-3/kernel/walk.lm2'
+raw = q.read_bytes()
+walk = raw.decode('utf-8').replace('\r\n', '\n')
+once = """                    if: Walk\\arena_list_to_size_t\\operands(arena body) > 1U
+                        return: Walk\\state_rule_to_int\\refuse(state "return: takes one value; several are written as a group")
+"""
+assert walk.count(once) == 2, walk.count(once)
+walk = walk.replace(once, """                    if: Walk\\arena_list_to_size_t\\operands(arena body) > 1U
+                        if: Walk\\state_list_to_int_own_operator\\used(state body) != 0
+                            return: Walk\\state_rule_to_int\\refuse(state "a method defined in this text cannot serve as an operator in it: operators are built before the text that uses them (LMX_semantics 6.2); put it into a package built earlier, or register it at run and read the text by sys.fromLmx")
+                        return: Walk\\state_rule_to_int\\refuse(state "return: takes one value; several are written as a group")
+""")
+helpers = """        state_list_to_int_own_operator:
+            state :@WalkState
+            list :@KernelLmx
+            return: int
+            # 1 where a part that stands between others in the written list is a path that a root `sys.operators:` of the same text registers: an operator is not
+            # used in the text that defines it (LMX_semantics 6.2)
+            used:
+                arena :@KernelArena state\\arena
+                if: list = 0 || length(list) < 3U
+                    return: 0
+                top :@KernelLmx list
+                while: top\\parent != 0
+                    top := top\\parent
+                parts :@@ (cast: (@@) list\\storage)
+                blocks :@@ (cast: (@@) top\\storage)
+                i :size_t 1U
+                while: i + 1U < length(list)
+                    name :@KernelLmx Names\\arena_slot\\lookup(arena parts + i)
+                    if: name != 0 && Printer\\arena_name_word\\equals(arena name "\\\\") != 0
+                        k :size_t 0U
+                        while: k < length(top)
+                            block :@KernelLmx Names\\arena_slot\\lookup(arena blocks + k)
+                            if: block != 0 && Printer\\arena_name_word\\equals(arena block "sys.operators") != 0
+                                if: Walk\\state_path_to_int_own\\written(state (cast: (@KernelLmx) blocks[k]) (cast: (@KernelLmx) parts[i]) 0U) != 0
+                                    return: 1
+                            k := k + 1U
+                    i := i + 1U
+                return: 0
+        ---
+        state_path_to_int_own:
+            state :@WalkState
+            within :@KernelLmx
+            path :@KernelLmx
+            depth :size_t
+            return: int
+            # 1 where `within` writes, at any level, the path that `path` writes
+            written:
+                arena :@KernelArena state\\arena
+                if: within = 0 || depth > 32U || Records\\value\\type_of((cast: (@byte) within)) != Types\\arena_to_ref_lmx\\structure(arena)
+                    return: 0
+                cells :@@ (cast: (@@) within\\storage)
+                i :size_t 0U
+                while: i < length(within)
+                    child :@KernelLmx (cast: (@KernelLmx) cells[i])
+                    if: child != 0 && Records\\value\\type_of((cast: (@byte) child)) = Types\\arena_to_ref_lmx\\structure(arena)
+                        word :@KernelLmx Names\\arena_slot\\lookup(arena cells + i)
+                        if: word != 0 && Printer\\arena_name_word\\equals(arena word "\\\\") != 0 && Walk\\state_paths_to_int_same\\same(state child path) != 0
+                            return: 1
+                        if: written(state child path depth + 1U) != 0
+                            return: 1
+                    i := i + 1U
+                return: 0
+        ---
+        state_paths_to_int_same:
+            state :@WalkState
+            left :@KernelLmx
+            right :@KernelLmx
+            return: int
+            # 1 where the two paths write the same names step by step
+            same:
+                arena :@KernelArena state\\arena
+                if: left = 0 || right = 0 || length(left) != length(right)
+                    return: 0
+                a :@@ (cast: (@@) left\\storage)
+                b :@@ (cast: (@@) right\\storage)
+                k :size_t 0U
+                while: k < length(left)
+                    if: Names\\arena_slot\\lookup(arena a + k) != Names\\arena_slot\\lookup(arena b + k)
+                        return: 0
+                    k := k + 1U
+                return: 1
+        ---
+        state_step_out_to_int:
+"""
+assert walk.count("        state_step_out_to_int:\n") == 1
+walk = walk.replace("        state_step_out_to_int:\n", helpers)
+q.write_bytes(walk.replace('\n', '\r\n' if b'\r\n' in raw else '\n').encode('utf-8'))
+# a text that defines the first name of a path it uses as an operator would call its own method under a registration of another: refused
+q = tree / 'lmx-dev/kernel-3/kernel/reader.lm2'
+raw = q.read_bytes()
+rd = raw.decode('utf-8').replace('\r\n', '\n')
+def once(old, new):
+    global rd
+    assert rd.count(old) == 1, (rd.count(old), old[:80])
+    rd = rd.replace(old, new)
+once("""                        state\\users := (cast: (@@KernelLmx) Arena\\arena_count_alignment\\allocate(state\\scratch 256U * sizeof(@) sys.alignof(@)))
+                        if: state\\users = 0
+""", """                        state\\users := (cast: (@@KernelLmx) Arena\\arena_count_alignment\\allocate(state\\scratch 256U * sizeof(@) sys.alignof(@)))
+                        state\\user_used := (cast: (@@KernelLmx) Arena\\arena_count_alignment\\allocate(state\\scratch 256U * sizeof(@) sys.alignof(@)))
+                        if: state\\users = 0 || state\\user_used = 0
+""")
+once("""                    path :@KernelLmx Reader\\state_method_to_ref_lmx\\path(state operation)
+""", """                    path :@KernelLmx operation
+""")
+once("""                while: found < state\\user_count && state\\users[found] != name
+                    found += 1U
+""", """                method :@KernelLmx Reader\\state_path_to_ref_lmx\\resolved(state name)
+                if: method = 0
+                    return: -1
+                while: found < state\\user_count && state\\users[found] != method
+                    found += 1U
+""")
+once("""                state\\open\\mark := 1
+                state\\at := past
+                return: 0
+        ---
+        state_list_index_to_int:
+""", """                if: state\\used_count < 256U
+                    state\\user_used[state\\used_count] := name
+                    state\\used_count := state\\used_count + 1U
+                state\\open\\mark := 1
+                state\\at := past
+                return: 0
+        ---
+        state_path_to_ref_lmx:
+            state :@ReadState
+            name :@KernelLmx
+            return: @KernelLmx
+            # THE METHOD that the written path `name` reaches from the running actor's graph, also through a field that holds a method's address (an alias): the
+            # operator is the method, not its spelling (LMX_semantics 6.2). 0 where it reaches none
+            resolved:
+                thread :@KernelLmx Thread\\ref_lmx\\current()
+                if: thread = 0
+                    return: 0
+                level :@KernelLmx Thread\\item_to_ref_lmx\\graph(thread)
+                bytes :@char (cast: (@char) name\\storage)
+                at :size_t 0U
+                node :@KernelLmx 0
+                while: at < length(name)
+                    end :size_t at
+                    while: end < length(name) && bytes[end] != '\\\\'
+                        end += 1U
+                    part :@KernelLmx Names\\arena_bytes_count\\intern(state\\arena bytes + at end - at)
+                    if: part = 0
+                        return: 0
+                    if: at = 0U
+                        while: level != 0 && node = 0
+                            node := Reader\\state_member_to_ref_lmx\\named(state level part)
+                            level := level\\parent
+                    else:
+                        node := Reader\\state_member_to_ref_lmx\\named(state node part)
+                    if: node = 0
+                        return: 0
+                    at := end + 1U
+                return: node
+        ---
+        state_member_to_ref_lmx:
+            state :@ReadState
+            holder :@KernelLmx
+            part :@KernelLmx
+            return: @KernelLmx
+            # the Structure that the member `part` of `holder` is, or holds the address of; 0 where there is none
+            named:
+                if: holder = 0 || Records\\value\\type_of((cast: (@byte) holder)) != Types\\arena_to_ref_lmx\\structure(state\\arena)
+                    return: 0
+                cells :@@ (cast: (@@) holder\\storage)
+                i :size_t 0U
+                while: i < length(holder)
+                    slot :@@ cells + i
+                    i += 1U
+                    value :@byte (cast: (@byte) slot@)
+                    if: value = 0
+                        continue
+                    if: Records\\value\\type_of(value) = Types\\arena_to_ref_lmx\\structure(state\\arena)
+                        if: Names\\arena_address\\lookup(state\\arena (cast: (@) value)) = part || Names\\arena_slot\\lookup(state\\arena slot) = part
+                            return: (cast: (@KernelLmx) value)
+                        continue
+                    if: Names\\arena_slot\\lookup(state\\arena slot) != part || Walk\\arena_type_to_int\\pointer(state\\arena Records\\value\\type_of(value)) = 0
+                        continue
+                    address :@ (cast: (@@) value)@
+                    if: address = 0
+                        return: 0
+                    if: Arena\\arena_address\\held_value(state\\arena address) = 0
+                        return: NativeRows\\arena_address_to_ref_lmx\\coded(state\\arena address)
+                    return: (cast: (@KernelLmx) address)
+                return: 0
+        ---
+        state_list_index_to_int:
+""")
+once("""                        document\\root := Reader\\state_to_ref_lmx\\root(state)
+                else:
+""", """                        document\\root := Reader\\state_to_ref_lmx\\root(state)
+                        if: document\\root != 0 && state\\used_count != 0U && Reader\\state_to_int_shadow\\defined(state document\\root) != 0
+                            document\\root := 0
+                            Reader\\state_code_at_message\\refuse(state 1 0U "a method defined in this text cannot serve as an operator in it: operators are built before the text that uses them (LMX_semantics 6.2); put it into a package built earlier, or register it at run and read the text by sys.fromLmx")
+                else:
+""")
+once("""        state_list_index_to_int:
+""", """        state_to_int_shadow:
+            state :@ReadState
+            root :@KernelLmx
+            return: int
+            # 1 where a path that was taken as an operator begins with a name that the text's own root defines: the call would reach the text's method
+            defined:
+                cells :@@ (cast: (@@) root\\storage)
+                i :size_t 0U
+                while: i < state\\used_count
+                    path :@KernelLmx state\\user_used[i]
+                    bytes :@char (cast: (@char) path\\storage)
+                    size :size_t 0U
+                    while: size < length(path) && bytes[size] != '\\\\'
+                        size += 1U
+                    first :@KernelLmx Names\\arena_bytes_count\\intern(state\\arena bytes size)
+                    k :size_t 0U
+                    while: k < length(root)
+                        child :@KernelLmx (cast: (@KernelLmx) cells[k])
+                        if: child != 0 && Records\\value\\type_of((cast: (@byte) child)) = Types\\arena_to_ref_lmx\\structure(state\\arena) && Names\\arena_address\\lookup(state\\arena (cast: (@) child)) = first
+                            return: 1
+                        k += 1U
+                    i += 1U
+                return: 0
+        ---
+        state_list_index_to_int:
+""")
+q.write_bytes(rd.replace('\n', '\r\n' if b'\r\n' in raw else '\n').encode('utf-8'))
+# an alias: a step of a written path goes through a field that holds a method's address, for the Reader, the translator and the interpreter alike
+def file_once(name, pairs):
+    q = tree / 'lmx-dev/kernel-3/kernel' / name
+    raw = q.read_bytes()
+    body = raw.decode('utf-8').replace('\r\n', '\n')
+    for old, new in pairs:
+        assert body.count(old) == 1, (name, body.count(old), old[:80])
+        body = body.replace(old, new)
+    q.write_bytes(body.replace('\n', '\r\n' if b'\r\n' in raw else '\n').encode('utf-8'))
+
+
+file_once('native_rows.lm2', [
+    ("""        arena_address_to_ref_lmx:
+""", """        arena_holder_part_to_ref_lmx:
+            arena :@KernelArena
+            holder :@KernelLmx
+            part :@KernelLmx
+            return: @KernelLmx
+            # the Structure that the member `part` of `holder` is, or whose method's address a field of that name holds (an alias, `plus :@ @(P\\m)`); 0 where there is
+            # none
+            member:
+                if: holder = 0 || Records\\value\\type_of((cast: (@byte) holder)) != Types\\arena_to_ref_lmx\\structure(arena)
+                    return: 0
+                cells :@@ (cast: (@@) holder\\storage)
+                i :size_t 0U
+                while: i < length(holder)
+                    slot :@@ cells + i
+                    i += 1U
+                    value :@byte (cast: (@byte) slot@)
+                    if: value = 0
+                        continue
+                    if: Records\\value\\type_of(value) = Types\\arena_to_ref_lmx\\structure(arena)
+                        if: Names\\arena_address\\lookup(arena (cast: (@) value)) = part || Names\\arena_slot\\lookup(arena slot) = part
+                            return: (cast: (@KernelLmx) value)
+                        continue
+                    if: Names\\arena_slot\\lookup(arena slot) != part || Walk\\arena_type_to_int\\pointer(arena Records\\value\\type_of(value)) = 0
+                        continue
+                    address :@ (cast: (@@) value)@
+                    if: address = 0
+                        return: 0
+                    if: Arena\\arena_address\\held_value(arena address) = 0
+                        return: NativeRows\\arena_address_to_ref_lmx\\coded(arena address)
+                    return: (cast: (@KernelLmx) address)
+                return: 0
+        ---
+        arena_address_to_ref_lmx:
+"""),
+])
+reader_text = (tree / 'lmx-dev/kernel-3/kernel/reader.lm2').read_bytes().decode('utf-8').replace('\r\n', '\n')
+start = reader_text.index('            named:\n                if: holder = 0 || Records')
+end = reader_text.index('        ---\n        state_to_int_shadow:', start)
+file_once('reader.lm2', [(reader_text[start:end], """            named:
+                return: NativeRows\\arena_holder_part_to_ref_lmx\\member(state\\arena holder part)
+""")])
+walk_text = (tree / 'lmx-dev/kernel-3/kernel/walk.lm2').read_bytes().decode('utf-8').replace('\r\n', '\n')
+start = walk_text.index('            container:\n                arena :@KernelArena state\\arena\n                bytes :@char (cast: (@char) name\\storage)')
+end = walk_text.index('        ---\n        state_list_to_int_own_operator:', start)
+file_once('walk.lm2', [(walk_text[start:end], """            method:
+                arena :@KernelArena state\\arena
+                bytes :@char (cast: (@char) name\\storage)
+                size :size_t length(name)
+                at :size_t 0U
+                found :@KernelLmx 0
+                first :int 1
+                while: at <= size
+                    end :size_t at
+                    while: end < size && bytes[end] != '\\\\'
+                        end += 1U
+                    part :@KernelLmx Names\\arena_bytes_count\\intern(arena bytes + at end - at)
+                    if: part = 0
+                        return: 0
+                    if: first != 0
+                        holder :@KernelLmx state\\group
+                        while: holder != 0 && found = 0
+                            state\\named := 0
+                            found := Walk\\state_holder_name_to_ref_lmx\\level(state holder part)
+                            if: state\\named != 1
+                                found := NativeRows\\arena_holder_part_to_ref_lmx\\member(arena holder part)
+                            holder := holder\\parent
+                        first := 0
+                    else:
+                        base :@KernelLmx found
+                        state\\named := 0
+                        found := Walk\\state_holder_name_to_ref_lmx\\level(state base part)
+                        if: state\\named != 1
+                            found := NativeRows\\arena_holder_part_to_ref_lmx\\member(arena base part)
+                    if: found = 0 || end >= size
+                        return: found
+                    at := end + 1U
+                return: 0
+            # the Structure that holds the method that the path reaches, and the method's name in it
+            container:
+                reached :@KernelLmx method(state name)
+                if: reached = 0
+                    return: 0
+                return: reached\\parent
+            last:
+                reached :@KernelLmx method(state name)
+                if: reached = 0
+                    return: 0
+                return: Names\\arena_address\\lookup(state\\arena (cast: (@) reached))
+""")])
+file_once('interpreter.lm2', [("""                        base := Interpreter\\state_base_name_to_ref_lmx\\stepped(state base part)
+                    if: base = 0 || end >= size
+""", """                        holder :@KernelLmx base
+                        base := Interpreter\\state_base_name_to_ref_lmx\\stepped(state holder part)
+                        if: base = 0
+                            base := NativeRows\\arena_holder_part_to_ref_lmx\\member(arena holder part)
+                    if: base = 0 || end >= size
+""")])
 print('applied operator read, the walk and the interpreter')
 HERE = pathlib.Path(__file__).resolve().parent
 rows = [r for r in (HERE / 'operatorread-rows.tsv').read_text(encoding='utf-8').splitlines() if r]

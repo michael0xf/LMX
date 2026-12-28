@@ -1,0 +1,22 @@
+# A list of failure names taken by path, `throws: copy(@(Lists\some))`, is data: it is read as the list, and the unit does not walk it as a method. 0, or 1
+# (the value is wrong) or 2 (a failure came)
+Lists:
+    some:
+        FxArity
+        FxIndex
+F:
+    return: int
+    value:
+        throws: copy(@(Lists\some))
+        return: 5
+Probe:
+    return: int
+    run:
+        v :int F\value()
+        catch:
+            FxArity:
+                return: 1
+            FxIndex:
+                return: 2
+        return: (cast: (int) (v != 5))
+Probe\run()

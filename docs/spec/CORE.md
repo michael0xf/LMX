@@ -65,10 +65,10 @@ The kernel builds itself, with generations 2 and 3 equal; this alone does not pr
 | 8 | **The sources are L2 and L3.** L1 and C are generated. C declarations are printed by receivers from records written in LMX. | [L2 machine contract](L2_spec_en.md#lowlevel-abi) · [§0.5](#c-declarations) |
 | 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, the parameters of the launch come to it in [the first Message](kernel-implementation.en.md#launch-and-exit), and the pointer to the graph is its local. R0 is an actor like any other; only the stub that starts it is different. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
 
-The author's final check of 18 November 2026 states the same in five conditions. The parse is one. The graph is
-one and clean. An Lmx node is an array of void pointers whose `parent` and `length` follow from the source, with
-the reserve in an arena table. A running program is the clean graph and a binary of native methods, with no native
-field in a node. The pointer to the graph is a local variable of the root method R0. The first-build acceptance must verify these five conditions with implementation evidence ([§0.7](#first-build)).
+The [first build](#first-build) must demonstrate the author's five conditions of 18 November 2026.
+Parse once. Build one clean graph. Each Lmx node is an array of void pointers with source-defined `parent`
+and `length` and its reserve in an arena table. A running program consists of the graph and native methods
+in the binary. Nodes have no native field. The graph pointer is local to the root method R0.
 
 <a id="never-in-kernel"></a>
 ### 0.2 What the new kernel never contains
@@ -823,9 +823,10 @@ by node. There is no static mirror of the graph
 ([one graph, methods in the binary](../../html/LMX_semantics.en.md#graph-and-methods-binary)). One tool of the
 kernel, written in LMX, takes a ready LMX graph and creates LMX code that builds an exact copy of it. That code
 is ordinary LMX: the translator translates it with the rest, and compiled it builds the graph without parsing.
-The tool repeats the graph it is given, whole. The start does not use it: a binary
-reads its graph from the text beside it, and today that text holds the kernel's graph too; the rule that no application needs
-the kernel's graph is postponed ([startup and packaging](kernel-implementation.en.md#start-modes)). A graph built by the tool differs in nothing from the graph that `sys.fromLmx` gives
+The tool repeats the graph it is given, whole. At startup the builder reads the graph text directly.
+Both builds ship with the full kernel graph and keep it in memory. The compact library embeds the text.
+Commander reads it beside the executable. Removing the kernel graph from both distributions has been deferred
+([startup and packaging](kernel-implementation.en.md#start-modes)). A graph built by the tool differs in nothing from the graph that `sys.fromLmx` gives
 ([the author's words, 20 December 2026](../DECISIONS.md#graph-tool-repeats-a-graph-whole)). A translation
 whose output grows with the size of the graph instead of the size of the methods is a defect; the class that this tool creates is the exception, since it repeats a graph. Translating
 the kernel, tens of thousands of lines, takes seconds, as a single-pass compiler does; minutes mean a walk

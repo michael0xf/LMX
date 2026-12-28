@@ -16,7 +16,7 @@ IdeCheck:
                 return: 1
             check.window\resize(180 26)
             PseudoTerminal.timed\wait("" "other.txt" 1 60000U)
-            Panels.frame\step("\033[B\033y\033[F\033[A\033[A\r" "1:1  F2 Save")
+            Panels.frame\step("\033[B\033y\033[F\033[A\033[A\033[A\r" "1:1  F2 Save")
             check.line\has(0 "IDE Edit")
             check.line\has(0 "other.txt")
             # CRLF, a two-byte letter and a closing parenthesis. The Reader
@@ -80,7 +80,7 @@ IdeCheck:
             check.screen\step("y" "ж: 7")
             check.screen\step("\033" "zero.lmx")
             # Division by zero is legal syntax. Only execution can reject it.
-            check.screen\step("\033[F\033[A\033y\033[F\033[A\033[A\r" "Div\\run(0)")
+            check.screen\step("\033[F\033[A\033y\033[F\033[A\033[A\033[A\r" "Div\\run(0)")
             check.screen\step("\033[15~" "Syntax OK")
             PseudoTerminal.timed\wait("\033[20~" "[exit 1]" 1 60000U)
             check.line\has(0 "an operation with no value")
@@ -88,14 +88,14 @@ IdeCheck:
             check.screen\step("\033" "zzz.lmx")
             # A running process belongs to the session. Closing its editor
             # and declining a restart must both leave it running.
-            check.screen\step("\033[F\033y\033[F\033[A\033[A\r" "while: 1 = 1")
+            check.screen\step("\033[F\033y\033[F\033[A\033[A\033[A\r" "while: 1 = 1")
             PseudoTerminal.timed\wait("\033[20~" "loop-ready" 1 60000U)
             check.screen\step("\033[19~" "Stop program?")
             check.screen\step("y" "[exit 137]")
             PseudoTerminal.timed\wait("\033[20~" "loop-ready" 1 60000U)
             check.screen\step("\033OS" "while: 1 = 1")
             check.screen\step("\033" "zero.lmx")
-            check.screen\step("\033[H\033[B\033y\033[F\033[A\033[A\r" "ж: 7")
+            check.screen\step("\033[H\033[B\033y\033[F\033[A\033[A\033[A\r" "ж: 7")
             check.line\has(0 "other file")
             check.screen\step("\033[17~" "loop-ready")
             Panels.frame\step("\022" "while: 1 = 1")

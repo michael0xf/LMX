@@ -136,7 +136,7 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
 | Graph builder | Group expressions, fold known primitive values and associate names with value addresses | The Lmx graph, typed records and name table |
 | Interpreter | Use the binary R0 entry and read the graph under current roles/namespace; execute reached operations | Program-authorized graph changes and ordinary live execution state |
 | Translator | Analyze the same graph and emit L1/C/native; use common admission and expression rules | Generated code and successful explicit call/native installations |
-| Start of a binary | Read the text beside the binary by the parser, once, before the native code runs; today it holds the kernel's graph too ([the start](#start-modes)) | The one graph of its L3 Thread and legitimate arena tables |
+| Start of a binary | The builder reads the graph text before the program's native code runs. In [both distributions](#start-modes) that text includes the entire kernel | The one graph of its L3 Thread and legitimate arena tables |
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
@@ -169,21 +169,24 @@ mail uses the common graph allocation and ownership mechanisms. Constant propert
 ordinary namespace operation; its results do not replace source receivers.
 
 <a id="start-modes"></a>
-**Today both builds, the full and the compact one, hold the kernel’s graph in memory,** and so do the tool and the
-interpreter: the binary reads the entire kernel text at its start, and this text ships with it. A *compact build* is a product:
-the kernel without applications, able to load them. It differs from the full build in its applications, not in the kernel’s graph.
+**Both builds ship with the full kernel graph and keep it in memory.** The compact embedded LMX library with
+its loader and the full LMX Commander both use `start: full`. The library embeds the graph text. Commander reads
+it from `lmx_commander.lmx` beside the executable. At startup the builder reads the entire kernel text and adds
+the program's nodes to the same root. It releases the temporary text buffer after parsing. The kernel nodes remain
+accessible through the shared root. The kernel runs native code.
 
-**The postponed packaging rule.** By [the author’s decision of 28 December 2026](../DECISIONS.md#no-kernel-graph-in-memory),
-no application should need the kernel’s graph. Once the rule is implemented, the loader’s graph will be the only graph
-packaged in a compact build, the kernel’s graph will live only in Git, and a full application will be the compact build plus
-the graphs of the programs it loads. The author postponed the work the same day: first it must be decided how an application
-without the kernel’s text builds another program. Until then the first paragraph holds. “All or nothing” refers to the
-libraries included in the product.
+The compact build can load applications on demand. The full Commander includes them
+([the author's decision of 28 December 2026](../DECISIONS.md#kernel-graph-in-both-builds)). The tool and the
+interpreter also keep the kernel graph. Removing it from both distributions has been deferred.
 
-A *start without the kernel’s text* (`LMX_START=compact`) is not a build but a way to translate a program that does not need
-the kernel’s graph: such a binary skips the kernel text and retains neither the kernel’s graph nor its names. If the
-translator detects a request for that graph in such a program, it rejects the translation and explains why. No start reads a
-partial kernel graph.
+**Deferred packaging proposal.** If the kernel graph were omitted, the compact build would include only the loader’s
+graph. A full application would add program graphs as it loads them. We must first determine how an application
+can build another program without the kernel text. “All or nothing” refers to the libraries included in the product.
+
+A *start without the kernel text* (`start: compact` in a recipe, `LMX_START=compact` in the Commander build script)
+is available to a program that can run without the kernel graph. The standalone LMX-Loader is one such program.
+It skips the kernel text and retains neither the kernel graph nor its names. If the translator detects a request
+for that graph, it rejects the translation and explains why. Neither mode reads a partial kernel graph.
 
 The common P0 closing mechanism recognizes a blank physical line outside escaped content as a
 complete close to the current document root, and the level becomes 0. It closes open vertical and

@@ -1,0 +1,7 @@
+name	file	ask_targets
+door_turns	lmx-dev/kernel-3/tests/door_turns.lm2	endturn,me\DoorTurns\ask\of
+post_interpreter_debug	lmx-dev/kernel-3/programs/post_interpreter_debug.lm2	interpreter
+post_interpreter_debug_letter	lmx-dev/kernel-3/programs/post_interpreter_debug_letter.lm2	interpreter,me\Sender\go\send
+debug_slice	lmx-dev/kernel-3/programs/debug_slice.lm2	interpreter,other\calc\main
+debug_finished	lmx-dev/kernel-3/programs/debug_finished.lm2	interpreter,other\calc\sum
+debug_live	lmx-dev/kernel-3/programs/debug_live.lm2	interpreter,other\work\state

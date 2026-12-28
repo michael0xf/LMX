@@ -1,0 +1,30 @@
+file:line	method	asks for	need	note
+kernel/arena.lm2:42,63,64	arena reset	writes kernel_end=0, kernel_names=0, kernel_spellings=0	none (reset)	no reading of items
+kernel/stub.lm2:102,108	load of the kernel	reads kernel_end = 0 (boundary count)	BOUNDARY	where a kernel is absent
+kernel/stub.lm2:275-307	load of the kernel text	walks cells below kernel_end, splits the kernel's text, reserves and fills kernel_names/kernel_spellings	TEXT + NAME	kernel text is read again at each load
+kernel/stub.lm2:295	load of the kernel	NativeRows bound(kernel 0 length system_end): binds kernel rows by path to methods	NAME + ENTRY	
+kernel/stub.lm2:469-475	main's binding	takes system_end, zeroes it, bound_already = kernel_end, binds native rows of the root	BOUNDARY + NAME + ENTRY	
+kernel/native_rows.lm2:123-166	arena_root_from_to_to_int bound	binds rows of the unit's constant tables whose modules are in cells from..to, to methods by path	NAME + ENTRY	path of the method is the name
+kernel/native_rows.lm2:225	address to ref	method whose machine code stands at address: row and method	ENTRY	reverse lookup by address
+kernel/interpreter.lm2:2604-2624	state_name_to_ref_lmx own	finds the one Structure of a name among the program's own cells, skipping cells below kernel_end	NAME (then the Structure is run: TEXT)	kernel cells are excluded by BOUNDARY
+kernel/interpreter.lm2:5943-5947	root run as code	cells below system_end are the system's, not walked; refuses a root with kernel_end but no system_end	BOUNDARY	
+kernel/interpreter.lm2:12162-12163,12290	outer run	saves system_end, zeroes it for the run, restores it	BOUNDARY (write)	
+kernel/tool.lm2:1597-1602	components/packages read	sets kernel_end after components and system_end after packages	BOUNDARY (write)	
+kernel/tool.lm2:2050	tool text read	iterates item < home\kernel_end over text	TEXT?	not read fully
+kernel/walk.lm2:113-131	system_method	method's cell of root compared with cells below system_end: is it the system's	IDENTITY (cell address) + BOUNDARY	no text read
+kernel/walk.lm2:132-	kernel_method	same as system_method for kernel_end	IDENTITY + BOUNDARY	
+kernel/unit.lm2:573-583	unit text out	writes system_end and kernel_end into the emitted text	BOUNDARY (write)	
+kernel/unit.lm2:1787-1792	translation of a method	leaves the kernel's text out: at = kernel_end, else system_end	BOUNDARY + TEXT (exclusion)	
+kernel/unit.lm2:2544-2545	reads_graph decision	own = code root and system_end boundary; Walk\state_node_member_to_int\reads_graph	BOUNDARY + TEXT?	
+kernel/builder.lm2:1037-1197	builder of the program's graph	system_end bounds; label of cell system_end-1 via Names\arena_slot\lookup (1171)	BOUNDARY + NAME	
+kernel/builder.lm2:1418-1420,2092	builder matches	level in root with system_end and matches	BOUNDARY	
+kernel/interpreter_numbers.lm2:508	numbers	at = system_end	BOUNDARY	
+kernel/graph_tool.lm2:94,694,1326	graph copy for code	reads roots and arena root cells, copies the graph where code runs	TEXT? (whole graph incl. kernel if the root has it)	not traced
+kernel/interpreter_debug.lm2	debugger	no read of kernel items found (grep for kernel/system_end: comment only)	none found	
+kernel/walk.lm2:12623	sys.operators	comment only: a block named by a path is registration data	none found	
+lmx-dev/libraries/number/number.lm2:7	sys.operators comment	comment only	none found	
+lmx-dev/kernel-3/tests/operators_registry_interp.lm2	operator registry test	a registry in the root (data) read by the interpreter	NAME (registry rows)	not kernel items
+lmx-dev/kernel-3/programs/operators_registry_call.lm2, root_unresolved_dot_known.lm2	sys.operators use	grep only	?	not read
+tools/lmx_dev	tools	no kernel_end / system_end / kernel_names use found	none found	grep
+tools/lmx_dev/acceptance_cases.tsv	packages: test	0 rows with a note beginning or containing the exact text packages: test	?	packages live elsewhere (not traced)
+docs/com.mtk.map, docs/runtime_server	docs	first grep head -60 may hide lines; not re-checked	?	

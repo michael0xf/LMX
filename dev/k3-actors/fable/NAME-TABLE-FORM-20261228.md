@@ -35,11 +35,14 @@ start 150.2 MB in 3.45 M allocations. Name rows about 851 000 × 88 bytes ≈ 75
 (2^21 slots × 16 bytes); together 72 % of the graph's memory. Records' payloads about 29 MB, Structures 6.6 MB, literal
 texts 6 MB. The slot holds (address, ROW) and the row holds the same address again as its key.
 
-**How we came there, said plainly.** The draft of 14 December searched «по строкам» as a simple first implementation and
-said the table may be replaced by a hashed one. We put a hash index BESIDE the rows instead of in their place, and read the
-contract's «Service tables and structures … are built on the same Lmx and are part of the graph» as «each row is a
-Structure». On 24 December I approved joining the row's four allocations into one block — I made the wrong form cheaper
-instead of asking why a row exists. That comment in records.lm2 is mine to answer for.
+**How we came there, said plainly** (the commits are Opus's finding, not checked by me). The row was a Structure from the
+first draft of the kernel (855f26379, 6 December, a patch): a linear list of rows. On 8 December a bucket index was put
+beside the rows (9f2fc5ad5), on 15 December the address index (4a52dc806) — each time an index BESIDE the rows and never in
+their place, though the architecture page of 14 December said the search by rows was «выбор простой реализации
+подготовительного прохода» and that the table may be replaced by a hashed one. The contract's «Service tables and
+structures … are built on the same Lmx and are part of the graph» was read as «each row is a Structure». On 24 December I
+approved joining the row's four requests into one block (454d64c65): I made the wrong form cheaper instead of asking why a
+row exists. That comment in records.lm2 is mine to answer for.
 
 ## The form
 
@@ -58,7 +61,7 @@ of those strings' addresses, with no rows either.
 | --- | --- |
 | **The kernel's sealed part** (`arena\rows_sealed`, stub.lm2 :284-300) | The chain of TABLES that exists already: an actor's table asks the kernel's sealed table where it does not hold the key (`kernel_table`). No mark inside one table. |
 | **The collection** (collection.lm2 `associations`: unlink the rows whose key was not reached) | One sweep of the actor's own table: an entry whose address was not reached is cleared, the strings of kept entries are marked; then the table is put again in place (open addressing wants it after removals). The kernel's sealed table is not swept. |
-| **A checkpoint and its return** (checkpoint.lm2 :80-88: the head put back, the rows leave with the freed chunks, the index is forgotten and made again from the rows that remain — a cost of the whole table at every return) | A list of what the trial bound, kept while a checkpoint is open: (address, former name), a zero name for a new address. A return undoes it backwards, at the cost of the trial's own binds and not of the table. The table's storage is not freed under it: where the table grew inside the trial, the list is undone in the grown storage. |
+| **A checkpoint and its return** (checkpoint.lm2 :80-88: the head put back, the rows leave with the freed chunks, the index is forgotten and made again from the rows that remain — a cost of the whole table at every return) | A list of what the trial bound, kept while a checkpoint is open: (address, former name), a zero name for a new address. The checkpoint keeps the table's header as it stood at the point (storage, count, size): a storage grown inside the trial leaves with the freed chunks, the return puts the kept header back and undoes the list in that storage, backwards — at the cost of the trial's own binds and not of the whole table. |
 | **A transfer to another arena** (ownership.lm2 :234-244 walks the rows of `names`, `native`, `reserves`; graph transfer) | The walk goes over the table's entries. For a copy: the name of the source address is looked up, its spelling interned in the destination, the new address bound there. |
 | **The arena's join** | The joined arena's entries are put into the receiver's table; if a join must stay cheap, its table is linked in front and put at the next collection. To be chosen by a count of joins and their sizes. |
 | **The way without a table** (no memory for the index: `Tables\head_key\find` over the rows) | None. The table is the relation; a growth that fails is «memory is short», as any allocation that fails. |
@@ -80,8 +83,11 @@ beside it (a bind no longer allocates; a lookup reads one place less).
 ## Where the table lies
 
 In the arena of its graph (DECISIONS «Связь „адрес → имя“ лежит вместе с графом, в его арене»; the contract: no service data
-outside Lmx data): one header and one dense storage asked from the arena. Today's index is asked from the heap beside the
-arena (address_table.lm2 :14, :60 by finder's list) — the executor says where it stands and moves it if it is outside.
+outside Lmx data): one header and one dense storage asked from the arena. Today's index is there already — names.lm2
+:1176-1214 asks the arena for `KernelNameIndex` and for its slots — so the storage stays where it is. The root's field
+`names` holds the table, where it held the head of the chain; a second field for an index is not needed. Whether the
+header stands as an LMX record with its TYPE before it, the executor says; if it does not, it gets one — the table, never
+its rows.
 
 ## The contract
 

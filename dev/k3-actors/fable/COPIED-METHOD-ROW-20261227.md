@@ -277,3 +277,37 @@ DATA: the same sentence («Other data and references»); not carried; the row's 
 **My fault, twice in one evening on one page:** I ruled on the copier from the copier's lines and one sentence of
 `merge`, without opening my own pages of 23–24 December or looking in the table for the rows of a made Thread. Both
 stood there, one of them marked for me.
+
+## 10. Section 9 does not stand either: the author's textbook program names Structures beside its actors. The question goes to the author (28 Dec, 01:10)
+
+finder's count for section 9 (dev/k3-work/finder: THREAD-MADE-TESTS-228.tsv, ABOVE-THREAD-BARE-228.tsv,
+ABOVE-THREAD-228.tsv; Opus's summary: only the four `root_worker_*` name a value above; «touches no program of
+ours»). Its third table says more than the summary, and I read the program itself:
+`html/textbook/Kukushka_Martyshka.lmx`. `Screen`, `Keyboard`, `Painter`, `Journal` are started by
+`life\startChild(@Screen, lane := ui)` and the like (:437-442). Inside `Screen` (:213-283), whose Thread is made
+from `@Screen`:
+- `track :@Track (merge(@Track, ()))` (:225) — `Track` (:189) stands beside `Screen`, a prototype with values;
+- `NewPen\reset(track)` (:230, :248) and `track :@Track TrackLookup\find(screen owner)` (:244, :278) — methods of
+  Structures beside it;
+- `throws: copy(@LibraryFailures)` (:223, :242); TYPEs `@Track`, `@Pen`, `@Segment`, `@StepInput`.
+`Painter` names `Route`, `StepInput`, `KeyInput`, `EscapeRule` (`partial(@(EscapeRule\handle) …)`, :360), `Keyboard`
+names `KeyInput`. What the first letter carries (`blue\Start\begin(selfAddress := blue screen := screen …)`) is the
+addresses of the other actors and values made while running.
+
+**So «a made Thread has its Structure and nothing above it» would refuse the author's own program**, and section 9
+cannot be the rule as I wrote it. And section 8 («what the code names is carried, as it stood») is what that program
+needs, but it turns the two rows of 24 December and reads 15.5's «parent state … supplied explicitly» as «state made
+while running and references», which is a reading, not a sentence. No rule of the book tells a prototype beside the
+actor (`Track`) from a counter beside it (`Heard\bumps`): both are Structures of the graph with values.
+
+**Two readings, each with sentences of his; I have now ruled both ways in one night. It is his to say.**
+- (A) The actor has its own copy of what its code names in the program (Structures and values), as it stood when
+  the Thread was made; after that nothing of the maker is read or written. 14.3.3's copy; 15.5's list is what is
+  made while running. The textbook runs. Rows 601 and 691 take new answers (4 and 0, with the maker's cell shown
+  untouched); mac's copy-frames is joined; `free_carry` stays and takes Structures.
+- (B) The actor has its Structure only; everything else is given by the creating call or a letter. Rows 601 and 691
+  stand; `free_carry` goes (four rows become refusals); the textbook's program is rewritten so that each actor holds
+  or is given what it uses.
+My leaning is (A), by his program. **Until his word nothing moves:** the released answers stay (601, 691 as they
+are; `free_carry` as it is), copy-frames stays in mac's folder unjoined, `copied_reads` judges nothing. B's steps 1–3
+do not depend on it.

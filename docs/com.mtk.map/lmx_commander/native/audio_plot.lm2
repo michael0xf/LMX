@@ -1,0 +1,326 @@
+include: "<port_frame.h>"
+include: "<math.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Two disposable envelopes are keyed by source revision, viewport and width.
+# A key change cancels unfinished work. Only the owner reads the piece plan.
+NcAudioPlot:
+    import: @layout
+    import: @NcAudioPlan
+    View:
+        path :@char 0
+        source :@ 0
+        left :int 0
+        length :int 0
+        rev :int -1
+        width :int 0
+        start :int 0
+        extent :int 0
+        filled :int 0
+        low :@float 0
+    State:
+        one :@ 0
+        two :@ 0
+        block :@float 0
+        samples :@double 0
+        db :@double 0
+        spec :int -1
+        channel :int -1
+        center :int -1
+        bin :int -1
+        a :int 0
+        b :int 0
+    ---
+    view:
+        i :int
+        return: @View
+        get:
+            if: i = 0
+                return: (cast: (@View) State\one)
+            return: (cast: (@View) State\two)
+    session:
+        return: int
+        open:
+            if: State\one = 0
+                State\one := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View))
+            if: State\two = 0
+                State\two := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View))
+            State\block := (cast: (@float) c.calloc(8192U sizeof(float)))
+            State\samples := (cast: (@double) c.calloc(8192U sizeof(double)))
+            State\db := (cast: (@double) c.calloc(2049U sizeof(double)))
+            State\spec := -1
+            State\center := -1
+            State\channel := -1
+            return: State\one != 0 && State\two != 0 && State\block != 0 && State\db != 0 && State\samples != 0
+        close:
+            i :int 0
+            while: i < 2
+                v :@View view\get(i)
+                if: v != 0
+                    if: v\source != 0
+                        NcAudioFile.src\close(v\source)
+                    c.free(v\path)
+                    c.free(v\low)
+                    v\source := 0
+                    v\path := 0
+                    v\low := 0
+                    v\rev := -1
+                    v\width := 0
+                    v\length := 0
+                    v\left := 0
+                    v\extent := 0
+                i += 1
+            c.free(State\block)
+            c.free(State\samples)
+            c.free(State\db)
+            State\block := 0
+            State\samples := 0
+            State\db := 0
+            return: 1
+        spectrum:
+            i :int State\spec
+            if: i < 0 || State\center = side\cursor(i)
+                return: 0
+            at :int side\cursor(i)
+            State\center := at
+            n :int side\frames(i)
+            ch :int side\channels(i)
+            first :int at - 2048
+            if: first < 0
+                first := 0
+            last :int at + 2048
+            if: last > n
+                last := n
+            State\bin := -2
+            if: first >= last || span\read(i first (last - first) State\block) = 0
+                return: 1
+            j :int 0
+            while: j < (last - first) * ch
+                State\samples[j] := State\block[j]
+                j += 1
+            actual :[2]int
+            State\bin := NcSpectrum.signal\peak(State\samples (last - first) ch State\channel (at - first) side\rate(i) State\db @actual[0])
+            State\a := first + actual[0]
+            State\b := first + actual[1]
+            return: 1
+    interval:
+        x :int
+        n :int
+        w :int
+        return: int
+        scale:
+            if: w <= 0
+                return: 0
+            return: (cast: (int) ((cast: (longlong) x) * n / w))
+    channel:
+        i :int
+        return: int
+        pending:
+            v :@View view\get(i)
+            return: v\low != 0 && v\rev = side\revision(i) && v\filled < v\extent
+        tick:
+            if: channel\pending(i) = 0
+                return: 0
+            v :@View view\get(i)
+            ch :int side\channels(i)
+            left :int 16
+            while: v\filled < v\extent && left
+                frames :int v\extent - v\filled
+                if: frames > 4096
+                    frames := 4096
+                if: span\read(i (v\start + v\filled) frames State\block) = 0
+                    v\filled := v\extent
+                    return: 1
+                j :int 0
+                while: j < frames
+                    col :int interval\scale((j + v\filled) v\width v\extent)
+                    cIndex :int 0
+                    while: cIndex < ch
+                        idx :int (col * ch + cIndex) * 2
+                        value :float State\block[j * ch + cIndex]
+                        if: value < v\low[idx]
+                            v\low[idx] := value
+                        if: value > v\low[idx + 1]
+                            v\low[idx + 1] := value
+                        cIndex += 1
+                    j += 1
+                v\filled += frames
+                left -= 1
+            return: v\filled = v\extent
+    prepare:
+        i :int
+        w :int
+        return: int
+        sync:
+            v :@View view\get(i)
+            n :int side\frames(i)
+            if: n < 1 || w < 1
+                v\extent := 0
+                return: 0
+            length :int v\length
+            if: length < 1 || length > n
+                length := n
+            pos :int side\cursor(i)
+            if: pos < v\left || pos > v\left + length
+                v\left := pos - length / 2
+            if: v\left > n - length
+                v\left := n - length
+            if: v\left < 0
+                v\left := 0
+            rev :int side\revision(i)
+            if: v\rev = rev && v\width = w && v\start = v\left && v\extent = length
+                return: 1
+            data :@float (cast: (@float) c.realloc(v\low (cast: (size_t) w) * 4U * sizeof(float)))
+            if: data = 0
+                return: 0
+            v\low := data
+            v\width := w
+            v\rev := rev
+            v\start := v\left
+            v\extent := length
+            v\filled := 0
+            j :int 0
+            while: j < w * 4
+                data[j] := 2.0f
+                data[j + 1] := 0.0f - 2.0f
+                j += 2
+            return: 1
+    peak:
+        from :int
+        to :int
+        return: int
+        best:
+            top :int from
+            j :int from + 1
+            while: j < to
+                if: State\db[j] > State\db[top]
+                    top := j
+                j += 1
+            return: top
+    surface:
+        p :@NcWindow.Page
+        i :int
+        selected :int
+        return: int
+        spectrum:
+            line :[512]char
+            w :int p\w
+            h :int p\h
+            rate :int side\rate(i)
+            c.snprintf(@line[0] 512U "Спектр · Ханн 4096 · шаг %.4f Гц" (rate / 4096.0))
+            NcConsole.line\put(p\y p\x w selected @line[0])
+            if: State\center != side\cursor(i)
+                return: 1
+            label :@char "среднее"
+            if: State\channel = 0
+                label := "канал 1"
+            if: State\channel = 1
+                label := "канал 2"
+            c.snprintf(@line[0] 512U "%s · [%d, %d)" label State\a State\b)
+            NcConsole.line\put(p\y + 1 p\x w 6 @line[0])
+            b :int State\bin
+            if: b < 0
+                if: b = -1
+                    NcConsole.line\put(p\y + 2 p\x w 4 "Тишина · нет пика")
+                else:
+                    NcConsole.line\put(p\y + 2 p\x w 4 "Ошибка спектра")
+                return: 1
+            c.snprintf(@line[0] 512U "%.2f Гц   %.2f дБFS   бин %d" NcSpectrum.bin\hz(b rate) State\db[b] b)
+            NcConsole.line\put(p\y + h - 1 p\x w 6 @line[0])
+            x :int 0
+            while: x < w
+                cell :int peak\best((x * 2049 / w) ((x + 1) * 2049 / w))
+                level :double State\db[cell]
+                if: level > 0.0
+                    level := 0.0
+                if: level < (0.0 - 96.0)
+                    level := 0.0 - 96.0
+                bars :int (cast: (int) ((level + 96.0) * (h - 3) / 96.0))
+                j :int 0
+                while: j < bars
+                    NcConsole.line\put(p\y + h - 2 - j p\x + x 1 (3 + (b * w / 2049 = x)) "█")
+                    j += 1
+                x += 1
+            return: 1
+        paint:
+            h :int p\h
+            w :int p\w
+            j :int 0
+            while: j < h
+                NcConsole.line\put(p\y + j p\x w 0 "")
+                j += 1
+            if: h < 5 || w < 4
+                return: 1
+            if: State\spec >= 0 && State\spec != i
+                return: surface\spectrum(p State\spec selected)
+            line :[1024]char
+            v :@View view\get(i)
+            title :@char "Пустая дорожка"
+            if: v\path != 0
+                title := c.strrchr(v\path 47) + 1
+            c.snprintf(@line[0] 1024U "Редактор звука · %s" title)
+            NcConsole.line\put(p\y p\x w selected @line[0])
+            rate :int side\rate(i)
+            n :int side\frames(i)
+            ch :int side\channels(i)
+            if: rate = 0 || ch = 0
+                v\extent := 0
+                return: 1
+            c.snprintf(@line[0] 1024U "%d Гц · %d кан. · %d кадров · %.3f с" rate ch n (n * 1.0 / rate))
+            NcConsole.line\put(p\y + 1 p\x w 6 @line[0])
+            first :int side\first(i)
+            last :int side\end(i)
+            cur :int side\cursor(i)
+            c.snprintf(@line[0] 1024U "[%d, %d) · %d кадров · %.3f с" first last (last - first) ((last - first) * 1.0 / rate))
+            NcConsole.line\put(p\y + h - 1 p\x w 6 @line[0])
+            if: prepare\sync(i w) = 0
+                return: 1
+            c.snprintf(@line[0] 1024U "Курсор %d · видно [%d, %d)" cur v\start (v\start + v\extent))
+            NcConsole.line\put(p\y + h - 2 p\x w 0 @line[0])
+            if: v\filled < v\extent
+                NcConsole.line\put(p\y + 2 p\x w 0 "Обзор…")
+                return: 1
+            cursor :int interval\scale((cur - v\start) w v\extent)
+            if: cursor >= w
+                cursor := w - 1
+            j := 0
+            while: j < h - 4
+                cIndex :int j * ch / (h - 4)
+                height :int ((cIndex + 1) * (h - 4) + ch - 1) / ch - (cIndex * (h - 4) + ch - 1) / ch
+                y :int j - (cIndex * (h - 4) + ch - 1) / ch
+                pos :int 0
+                c.nc_frame_line((p\y + j + 2) p\x w 0)
+                while: pos < w
+                    offset :int interval\scale(pos v\extent w)
+                    col :int pos
+                    if: w > v\extent
+                        col := interval\scale(offset w v\extent)
+                    k :int (col * ch + cIndex) * 2
+                    a :double v\low[k]
+                    b :double v\low[k + 1]
+                    if: a < (0.0 - 1.0)
+                        a := 0.0 - 1.0
+                    if: b > 1.0
+                        b := 1.0
+                    if: a > 1.0
+                        a := 1.0
+                    if: b < (0.0 - 1.0)
+                        b := 0.0 - 1.0
+                    role :int 3
+                    if: v\start + offset >= first && v\start + offset < last
+                        role := 41
+                    if: pos = cursor
+                        role := 4
+                    c.nc_frame_ink(role)
+                    if: y >= (cast: (int) ((1.0 - b) * (height - 1) / 2.0)) && y <= (cast: (int) ((1.0 - a) * (height - 1) / 2.0))
+                        c.nc_frame_glyph("█" 3U 1)
+                    else:
+                        if: pos = cursor
+                            c.nc_frame_glyph("│" 3U 1)
+                        else:
+                            c.nc_frame_glyph(" " 1U 1)
+                    pos += 1
+                j += 1
+            return: 1

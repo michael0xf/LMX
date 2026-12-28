@@ -78,14 +78,17 @@ jobs:
             third_party/lmx_c99_compact/vendor/cjson
             third_party/lmx_c99_compact/vendor/curl
             third_party/lmx_c99_compact/vendor/decnumber
+            third_party/lmx_c99_compact/vendor/dr_libs
             third_party/lmx_c99_compact/vendor/dyad
             third_party/lmx_c99_compact/vendor/expat
+            third_party/lmx_c99_compact/vendor/kissfft
             third_party/lmx_c99_compact/vendor/libsodium
             third_party/lmx_c99_compact/vendor/libssh2
             third_party/lmx_c99_compact/vendor/libtiff
             third_party/lmx_c99_compact/vendor/libvterm
             third_party/lmx_c99_compact/vendor/llhttp
             third_party/lmx_c99_compact/vendor/mbedtls
+            third_party/lmx_c99_compact/vendor/miniaudio
             third_party/lmx_c99_compact/vendor/miniz
             third_party/lmx_c99_compact/vendor/pdfio
             third_party/lmx_c99_compact/vendor/qoi
@@ -106,6 +109,11 @@ jobs:
           lmx_target seed/linux/lmx.build ""
           cp seed/linux/lmx.{c,lmx,build} "$out/tool/"
           gcc $CFLAGS -o "$out/tool/lmx" "$out/tool/lmx.c" $LIBS
+          v=third_party/lmx_c99_compact/vendor
+          gcc -std=c99 -D_GNU_SOURCE -DNC_AUDIO -DLMX_TEST_AUDIO -I"$n" -I"$v/dr_libs" -I"$v/miniaudio" \
+            "$n/audio_edit/port_audio_edit.c" "$n/audio_edit/check.c" -lm -ldl -lpthread -o "$out/audio_check"
+          mkdir "$out/waves"
+          "$out/audio_check" "$out/waves"
           CC=gcc sh "$n/tests/rename_journal.sh" "$out/tool/lmx"
           CC=gcc LMX_START=compact LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
-          CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" terminal table_panels qr_panels rename_panels pdf_panels
+          CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" terminal table_panels qr_panels rename_panels pdf_panels audio_panels

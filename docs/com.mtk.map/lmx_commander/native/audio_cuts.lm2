@@ -1,0 +1,90 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# A player bookmark is a path and two milliseconds, never a decoder
+# or a live device cursor. F4 transfers the two bookmarks to two views.
+NcAudioCuts:
+    State:
+        pathA :@char 0
+        pathB :@char 0
+        fromA :int 0
+        toA :int 0
+        fromB :int 0
+        toB :int 0
+        active :@char 0
+        first :int -1
+        use :int 0
+    ---
+    session:
+        return: int
+        reset:
+            c.free(State\pathA)
+            c.free(State\pathB)
+            c.free(State\active)
+            State\pathA := 0
+            State\pathB := 0
+            State\active := 0
+            State\first := -1
+            return: 1
+    playing:
+        return: @char
+        path:
+            handle :@ NcWindow\Playback\handle
+            index :int CommanderTools.rows\current(handle)
+            dir :@char NcWindow\Playback\base
+            if: index < 0 || dir = 0
+                return: 0
+            leaf :@char CommanderTools.entry\file(handle index)
+            size :size_t c.strlen(dir) + c.strlen(leaf) + 2U
+            s :@char (cast: (@char) c.malloc(size))
+            if: s != 0
+                sep :@char "/"
+                if: c.strcmp(dir "/") = 0
+                    sep := ""
+                c.snprintf(s size "%s%s%s" dir sep leaf)
+            return: s
+    event:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        key:
+            if: k = 1004
+                State\use := 1
+                return: NcPair.start\open(p 11)
+            if: k != 2000
+                return: 0
+            text :@char NcConsole.text\key()
+            ch :char text[0]
+            if: ch != '[' && ch != 'a' && ch != 'b' && ch != 'A' && ch != 'B'
+                return: 0
+            s :@CommanderTools.Shelf (cast: (@CommanderTools.Shelf) p\provider)
+            if: s = 0 || s\audio = 0
+                return: 0
+            pos :int CommanderTools.clock\milliseconds(s\audio 0)
+            path :@char playing\path()
+            if: path = 0
+                return: 1
+            if: ch = '['
+                c.free(State\active)
+                State\active := path
+                State\first := pos
+                NcWindow\State\note := "Начало отрывка · A или B запомнит конец"
+                return: 1
+            if: State\active = 0 || c.strcmp(State\active path) != 0 || State\first >= pos
+                c.free(path)
+                NcWindow\State\note := "Отметьте начало клавишей ["
+                return: 1
+            if: ch = 'a' || ch = 'A'
+                c.free(State\pathA)
+                State\pathA := path
+                State\fromA := State\first
+                State\toA := pos
+                NcWindow\State\note := "Отрывок A · F4 Монтаж"
+            else:
+                c.free(State\pathB)
+                State\pathB := path
+                State\fromB := State\first
+                State\toB := pos
+                NcWindow\State\note := "Отрывок B · F4 Монтаж"
+            return: 1

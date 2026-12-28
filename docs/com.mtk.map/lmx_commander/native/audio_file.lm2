@@ -1,0 +1,140 @@
+include: "<audio_edit/port_audio_edit.h>"
+
+# The edit owner holds immutable decoded sources. Converted fragments
+# have no disk path. The device consumes independent interleaved blocks.
+NcAudioFile:
+    # 768 MiB of live F32 samples across both views and the undo history.
+    # A shared fragment counts once, until its last reference is released.
+    Pool:
+        remaining :int 201326592
+    ---
+    account:
+        s :@
+        return: @
+        admit:
+            if: s != 0
+                Pool\remaining -= c.nc_au_frames(s) * c.nc_au_channels(s)
+            return: s
+    path:
+        path :@char
+        return: @
+        source:
+            return: account\admit(c.nc_au_file(path Pool\remaining))
+        capture:
+            return: c.nc_tf_capture(path)
+    src:
+        s :@c.NcAuSource
+        return: int
+        frames:
+            return: c.nc_au_frames(s)
+        rate:
+            return: c.nc_au_rate(s)
+        channels:
+            return: c.nc_au_channels(s)
+        current:
+            if: s = 0
+                return: 0
+            return: s\path = 0 || c.nc_tf_current(@(s\stamp) s\path)
+        retain:
+            if: s = 0 || s\refs >= 2147483647
+                return: 0
+            s\refs += 1
+            return: 1
+        close:
+            if: s != 0 && s\refs = 1
+                Pool\remaining += c.nc_au_frames(s) * c.nc_au_channels(s)
+            c.nc_au_drop(s)
+            return: 1
+    dest:
+        s :@
+        path :@char
+        return: int
+        same:
+            return: c.nc_au_same(s path)
+    span:
+        s :@
+        start :int
+        count :int
+        data :@float
+        return: int
+        read:
+            return: c.nc_au_slice(s start count data)
+    converted:
+        count :int
+        rate :int
+        outRate :int
+        return: int
+        frames:
+            return: c.nc_au_length(count rate outRate)
+    convert:
+        data :@float
+        count :int
+        rate :int
+        channels :int
+        outRate :int
+        outChannels :int
+        return: @
+        make:
+            return: account\admit(c.nc_au_make(data count rate channels outRate outChannels Pool\remaining))
+    output:
+        path :@char
+        stamp :@
+        rate :int
+        channels :int
+        frames :int
+        return: @
+        begin:
+            return: c.nc_au_begin(path stamp rate channels frames)
+    feed:
+        w :@c.NcAuWriter
+        data :@float
+        frames :int
+        gain :double
+        return: int
+        write:
+            if: w = 0 || w\reading || w\failed
+                return: 0
+            return: c.nc_au_feed(w\codec data frames gain)
+    write:
+        w :@c.NcAuWriter
+        return: int
+        abort:
+            c.nc_au_cleanup(w)
+            return: 1
+        # 2 requests another tick, 1 allows publication, 0 is an error.
+        verify:
+            return: c.nc_au_check(w)
+        finish:
+            ok :int write\verify(w)
+            while: ok = 2
+                ok := write\verify(w)
+            if: ok = 1
+                ok := c.nc_tf_commit(@(w\temp) w\path w\prior) = 1
+            c.nc_au_cleanup(w)
+            return: ok
+    play:
+        rate :int
+        channels :int
+        return: @
+        open:
+            return: c.nc_au_device(rate channels)
+    stream:
+        device :@
+        return: int
+        alive:
+            return: c.nc_au_alive(device)
+        room:
+            return: c.nc_au_room(device)
+        pending:
+            return: c.nc_au_pending(device)
+        close:
+            c.nc_au_stop(device)
+            return: 1
+    send:
+        device :@
+        data :@float
+        frames :int
+        gain :double
+        return: int
+        push:
+            return: c.nc_au_push(device data frames gain)

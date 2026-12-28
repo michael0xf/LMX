@@ -1,0 +1,272 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<math.h>"
+include: "<unistd.h>"
+include: "<string.h>"
+
+# Exercise the live editor with a single 750 Hz test tone and a silent
+# destination. Write and inspect little-endian PCM independently of dr_wav.
+AudioPanels:
+    field:
+        f :@c.FILE
+        n :int
+        pair:
+            c.fputc((n & 255) f)
+            c.fputc(((n >> 8) & 255) f)
+        quad:
+            field\pair(f n)
+            field\pair(f (n >> 16))
+    word:
+        f :@c.FILE
+        return: int
+        pair:
+            lo :int c.fgetc(f)
+            hi :int c.fgetc(f)
+            if: lo < 0 || hi < 0
+                return: -1
+            return: lo + hi * 256
+        quad:
+            lo :int word\pair(f)
+            hi :int word\pair(f)
+            if: lo < 0 || hi < 0
+                return: -1
+            return: lo + hi * 65536
+    tone:
+        i :int
+        rate :int
+        return: int
+        sample:
+            v :int (cast: (int) (8192.0 * c.sin(4712.38898038469 * i / rate)))
+            if: v < 0
+                v += 65536
+            return: v
+    source:
+        path :@char
+        rate :int
+        channels :int
+        return: int
+        make:
+            f :@c.FILE c.fopen(path "wb")
+            if: f = 0
+                return: 0
+            size :int rate * channels * 4
+            c.fputs("RIFF" f)
+            field\quad(f (36 + size))
+            c.fputs("WAVEfmt " f)
+            field\quad(f 16)
+            field\pair(f 1)
+            field\pair(f channels)
+            field\quad(f rate)
+            field\quad(f (rate * 2 * channels))
+            field\pair(f (2 * channels))
+            field\pair(f 16)
+            c.fputs("data" f)
+            field\quad(f size)
+            i :int 0
+            while: i < rate * 2
+                if: channels = 1
+                    field\pair(f tone\sample(i rate))
+                else:
+                    field\quad(f 0)
+                i += 1
+            ok :int c.ferror(f) = 0
+            return: c.fclose(f) = 0 && ok
+    file:
+        path :@char
+        rate :int
+        channels :int
+        frames :int
+        return: int
+        check:
+            f :@c.FILE c.fopen(path "rb")
+            if: f = 0
+                return: 0
+            sig :[44]char
+            ok :int c.fread(@sig[0] 1U 44U f) = 44U && c.memcmp(@sig[0] "RIFF" 4U) = 0 && c.memcmp(@sig[8] "WAVEfmt " 8U) = 0 && c.memcmp(@sig[36] "data" 4U) = 0
+            if: ok
+                ok := c.fseek(f 20 c.SEEK_SET) = 0 && word\pair(f) = 1 && word\pair(f) = channels && word\quad(f) = rate
+            if: ok
+                ok := c.fseek(f 34 c.SEEK_SET) = 0 && word\pair(f) = 16 && c.fseek(f 40 c.SEEK_SET) = 0 && word\quad(f) = frames * 2 * channels
+            i :int 0
+            active :int 0
+            while: ok && i < frames
+                v :int word\pair(f)
+                if: channels = 1
+                    at :int i
+                    if: frames = 24000
+                        at += 12000
+                    if: i >= 96000
+                        at := 12000 + (i - 96000) % 24000
+                    ok := v = tone\sample(at rate)
+                else:
+                    ok := v >= 0 && word\pair(f) = v
+                    if: v != 0
+                        if: i < 96000
+                            ok := 0
+                        active += 1
+                i += 1
+            if: channels = 2 && frames > 96000
+                ok := ok && active > 40000
+            ok := ok && c.fgetc(f) = -1 && c.feof(f)
+            return: c.fclose(f) = 0 && ok
+    fixture:
+        name :@char
+        rate :int
+        stereo :int
+        return: int
+        open:
+            if: Panels.folder\prepare(name) = 0 || source\make("Left/tone.wav" rate 1) = 0
+                return: 0
+            if: c.strcmp(name "linked") = 0
+                if: c.link("Left/tone.wav" "Right/peer.wav") != 0
+                    return: 0
+            else:
+                if: source\make("Right/peer.wav" 48000 (stereo + 1)) = 0
+                    return: 0
+            if: Panels.test\open() = 0
+                return: 0
+            check.window\resize(184 38)
+            check.screen\step("" "peer.wav")
+            check.screen\step("\033[B\t\033[B\t" "tone.wav")
+            check.screen\step("\033y\033[F\033[A\033[A\033[A\033[A\033[A\033[A\033[A\r" "Редактор звука")
+            check.line\has(0 "96000 кадров")
+            check.screen\step("\t\033[F\t" "Курсор 96000")
+            return: 1
+        finish:
+            if: check.terminal\failed() = 0
+                Panels.expect\that(file\check("Left/tone.wav" rate 1 (2 * rate)) "Source modified" name)
+                Panels.expect\that(file\check("Right/peer.wav" 48000 (stereo + 1) 96000) "Peer modified" name)
+            return: check.terminal\close()
+    edit:
+        half:
+            check.screen\step("\033OS" "Начало")
+            check.screen\step("12000\r" "Конец")
+            check.screen\step("36000\r" "24000 кадров · 0.500 с")
+        discard:
+            check.screen\step("\033" "без сохранения")
+            check.screen\step("\r" "peer.wav")
+        save:
+            check.screen\step("\033OQ" "Сохранить WAV")
+            check.screen\step("out.wav\r" "WAV сохранён")
+    copy:
+        return: int
+        run:
+            if: fixture\open("copy" 48000 0) = 0
+                return: 1
+            edit\half()
+            check.screen\step("\033[15~" "120000 кадров")
+            check.screen\step("\033[15~" "144000 кадров")
+            check.screen\step("\t" "Курсор 144000")
+            edit\save()
+            Panels.expect\that(file\check("Right/out.wav" 48000 1 144000) "Two appended ranges differ" "out.wav")
+            check.screen\step("\033" "peer.wav")
+            return: fixture\finish("copy" 48000 0)
+    move:
+        return: int
+        run:
+            if: fixture\open("move" 48000 0) = 0
+                return: 1
+            edit\half()
+            check.screen\step("\033[17~" "120000 кадров")
+            check.line\has(0 "72000 кадров")
+            check.screen\step("\t\032" "24000 кадров · 0.500 с")
+            check.line\lacks(0 "72000 кадров")
+            check.line\lacks(0 "120000 кадров")
+            check.screen\step("\031" "72000 кадров")
+            check.line\has(0 "120000 кадров")
+            edit\discard()
+            return: fixture\finish("move" 48000 0)
+    conversion:
+        return: int
+        run:
+            noaudio :@char c.getenv("LMX_NO_AUDIO")
+            if: noaudio != 0 && noaudio[0] = '1'
+                return: 0
+            if: fixture\open("convert" 44100 1) = 0
+                return: 1
+            check.screen\step("\033OS0\r44100\r" "44100 кадров · 1.000 с")
+            check.screen\step("\033[15~" "Преобразовать")
+            check.line\has(0 "48000")
+            check.screen\step("\033" "96000 кадров")
+            check.line\lacks(0 "144000 кадров")
+            check.screen\step("\033[15~\r" "144000 кадров")
+            check.screen\step("\032" "96000 кадров")
+            check.line\lacks(0 "144000 кадров")
+            check.screen\step("\031\t" "Курсор 144000")
+            edit\save()
+            Panels.expect\that(file\check("Right/out.wav" 48000 2 144000) "Resampled stereo channels differ" "out.wav")
+            check.screen\step("\033" "peer.wav")
+            return: fixture\finish("convert" 44100 1)
+    effects:
+        return: int
+        run:
+            if: fixture\open("effects" 48000 0) = 0
+                return: 1
+            edit\half()
+            check.screen\step("\033[18~" "бин 64")
+            check.line\has(0 "750.00 Гц")
+            check.line\has(0 "-12.04 дБFS")
+            check.screen\step("\033" "peer.wav")
+            check.screen\step("\033[19~" "Громкость")
+            check.screen\step("-6\r" "Применить")
+            check.screen\step("\r" "Редактор звука")
+            check.screen\step("\033OS12000\r24000\r" "Курсор 24000")
+            check.screen\step("\033[18~" "бин 64")
+            check.line\has(0 "750.00 Гц")
+            check.line\has(0 "-18.04 дБFS")
+            check.screen\step("\033" "peer.wav")
+            check.screen\step("\032" "24000 кадров · 0.500 с")
+            check.screen\step("\033[3~" "72000 кадров")
+            check.screen\step("\032" "24000 кадров · 0.500 с")
+            check.screen\step("\033[20~\r" "24000 кадров · 0.500 с")
+            check.line\has(0 "1 кан. · 24000 кадров")
+            check.screen\step("\032" "1 кан. · 96000 кадров")
+            check.screen\step("\033[20~\033[B\r" "1 кан. · 96000 кадров")
+            check.screen\step("\033OS12000\r24000\r" "Курсор 24000")
+            check.screen\step("\033[18~" "Тишина · нет пика")
+            check.screen\step("\033" "peer.wav")
+            edit\discard()
+            return: fixture\finish("effects" 48000 0)
+    output:
+        return: int
+        run:
+            if: fixture\open("output" 48000 0) = 0
+                return: 1
+            if: Panels.file\put("Left/keep.wav" "old") = 0
+                return: 1
+            check.screen\step("\033OS0.25s\r0.75s\r" "24000 кадров · 0.500 с")
+            check.screen\step("\033OQtone.wav\r" "исходный файл защищён")
+            check.screen\step("\033[19~20\r" "Применить")
+            check.screen\step("\r" "Редактор звука")
+            check.screen\step("\033OQkeep.wav\r" "Заменить существующий файл")
+            check.screen\step("\r" "Уменьшить уровень")
+            check.screen\step("\033" "Редактор звука")
+            Panels.expect\that(Panels.file\same("Left/keep.wav" "old") "Replaced file on cancellation" "keep.wav")
+            check.screen\step("\032" "24000 кадров · 0.500 с")
+            check.screen\step("\033[20~\033[B\033[B\033[B\033[B\r" "только выделенное")
+            check.screen\step("clip.wav\r" "WAV сохранён")
+            Panels.expect\that(file\check("Left/clip.wav" 48000 1 24000) "Exported selection differs" "clip.wav")
+            check.screen\step("\033" "peer.wav")
+            return: fixture\finish("output" 48000 0)
+    linked:
+        return: int
+        run:
+            if: fixture\open("linked" 48000 0) = 0
+                return: 1
+            edit\half()
+            check.screen\step("\t\033OS18000\r18000\r\t" "Курсор 18000")
+            check.screen\step("\033[17~" "Без изменений")
+            check.line\has(0 "24000 кадров · 0.500 с")
+            check.screen\step("\t\033[F\t\033[17~" "Курсор 12000")
+            Panels.expect\that((check.occurrences\count(0 "1 кан. · 96000 кадров") = 2) "Move changed duration" "linked")
+            check.screen\step("\t\032" "24000 кадров · 0.500 с")
+            check.line\has(0 "Курсор 96000")
+            check.screen\step("\033" "peer.wav")
+            return: fixture\finish("linked" 48000 0)
+    start:
+        return: int
+        run:
+            if: copy\run() || move\run() || conversion\run() || effects\run() || output\run() || linked\run()
+                return: 1
+            c.puts("PASS Audio PTY, splice, move, undo, effects, spectrum and PCM16 export")
+            return: 0

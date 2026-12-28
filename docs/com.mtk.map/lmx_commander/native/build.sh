@@ -45,8 +45,8 @@ cp "$here"/table_*.lm2 "$dir/src/modules/"
 for name in qr link; do
     cp "$here/qr/$name.lm2" "$dir/src/modules/qr_$name.lm2"
 done
-cp "$here/panels/rename.lm2" "$here/panels/pages.lm2" "$dir/src/modules/"
-for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2 "$here"/pdf_*.lm2; do
+cp "$here/panels/rename.lm2" "$here/panels/pages.lm2" "$here/panels/spectrum.lm2" "$dir/src/modules/"
+for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2 "$here"/pdf_*.lm2 "$here"/audio_*.lm2; do
     if [ -f "$source" ]; then cp "$source" "$dir/src/modules/"; fi
 done
 if [ "${NC_SDL:-0}" = 1 ]; then
@@ -54,8 +54,8 @@ if [ "${NC_SDL:-0}" = 1 ]; then
 else
     cp "$here/keyboard_off.lm2" "$dir/src/modules/keyboard.lm2"
 fi
-# Select the playback port before translating. No miniaudio header,
-# device code or dynamic sound driver lookup in the terminal package.
+# Select the playback port before translating. The terminal includes
+# offline audio editing without a device or sound driver lookup.
 sound=disabled
 if [ "${LMX_NO_AUDIO:-0}" != 1 ] && { [ "${NC_SDL:-0}" = 1 ] || [ "${LMX_TEST_AUDIO:-0}" = 1 ]; }; then
     sound=enabled
@@ -80,7 +80,14 @@ case $target in
 esac
 cat "$here/ssh.lm2" >> "$dir/src/modules/sessions.lm2"
 cat "$here/ssh_ui.lm2" >> "$dir/src/modules/window.lm2"
-if [ "${NC_SDL:-0}" = 1 ]; then sh "$here/gui/assemble.sh" "$dir/src/modules"; fi
+if [ "${NC_SDL:-0}" = 1 ]; then
+    sh "$here/gui/assemble.sh" "$dir/src/modules"
+elif [ "${LMX_NO_AUDIO:-0}" = 1 ]; then
+    # Keep the noaudio marker in the graph when repacking the terminal.
+    sed "s/Audio playback requires the window edition/$silent_window_note/" \
+        "$dir/src/modules/window.lm2" > "$dir/src/modules/window.new"
+    mv "$dir/src/modules/window.new" "$dir/src/modules/window.lm2"
+fi
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
 for name in layout menus example; do
     printf 'static unsigned char nc_%s_doc[] = {\n' "$name"
@@ -181,6 +188,21 @@ CC="${CC:-tcc}" sh "$here/tables/build.sh" "$vendor" "$dir/tables" "$target"
 CFLAGS="$CFLAGS -I$dir/ssh/include -I$vendor/sqlite3 -I$vendor/mbedtls/include -I$vendor/curl/include -I$lib/install/https -DLIBSSH2_STATIC"
 CFLAGS="$CFLAGS -I$here/tables -I$vendor/xlsxio/include -DBUILD_XLSXIO_STATIC"
 objects=$(echo "$dir"/ssh/*.o "$dir"/tables/*.o)
+# dr_libs and the processing-only miniaudio configuration are private
+# to this unit. Playback builds share the player's device implementation.
+sound_flags=-DMA_NO_RUNTIME_LINKING
+if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then sound_flags=-DNC_NO_AUDIO; fi
+if [ "$sound" = enabled ]; then sound_flags="-I$vendor/miniaudio -DNC_AUDIO"; fi
+if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then sound_flags="$sound_flags -DLMX_TEST_AUDIO"; fi
+"${CC:-tcc}" $vf $sound_flags -std=c99 -I"$vendor/miniaudio" -I"$vendor/dr_libs" \
+    -c "$here/audio_edit/port_audio_edit.c" -o "$dir/audio_edit.o"
+objects="$objects $dir/audio_edit.o"
+kfft=$vendor/kissfft
+CFLAGS="$CFLAGS $sound_flags -I$kfft -Dkiss_fft_scalar=double"
+for name in kiss_fft kiss_fftr; do
+    "${CC:-tcc}" $vf -std=c99 -Dkiss_fft_scalar=double -c "$kfft/$name.c" -o "$dir/$name.o"
+    objects="$objects $dir/$name.o"
+done
 qr=$vendor/qrcodegen/c
 scan=$vendor/quirc/lib
 CFLAGS="$CFLAGS -I$qr -I$scan"
@@ -221,9 +243,6 @@ elif [ -n "${NC_MIRROR_RUNTIME:-}" ]; then
     CFLAGS="$CFLAGS -DNC_COMPARE -DNC_MIRROR -I$vendor/sdl3/include"
     set -- "$here/tests/sdl_mirror.c" "-L$runtime" -lSDL3 -lncfont -lnc_image "-Wl,-rpath=$runtime"
 fi
-if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_NO_AUDIO"; fi
-if [ "$sound" = enabled ]; then CFLAGS="$CFLAGS -I$vendor/miniaudio -DNC_AUDIO"; fi
-if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then CFLAGS="$CFLAGS -DLMX_TEST_AUDIO"; fi
 ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
     -I"$vendor/decnumber" \
     -I"$vendor/cjson" "$vendor/cjson/cJSON.c" \

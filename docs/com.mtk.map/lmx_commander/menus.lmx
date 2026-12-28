@@ -252,6 +252,10 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "EDIT_AUDIO"
+                action: "sound_edit"
+                caption: "Редактор звука"
+            item:
                 key: "MAKE_PDF"
                 action: "pdf"
                 caption: "Собрать PDF"

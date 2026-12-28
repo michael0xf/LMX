@@ -652,6 +652,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
             return 1201;
         }
         SDL_SetCursor(nc_on_divider(*x,*y)?(ui.stacked?ui.ns:ui.ew):SDL_GetDefaultCursor());
+        if (nc_panel_zoom==11 && nc_table_active && !ui.select && (e.motion.state & SDL_BUTTON_LMASK)) return 1823;
         if (ui.select==1) {
             ui.extent=*y*ui.cols+*x;
             nc_repaint();

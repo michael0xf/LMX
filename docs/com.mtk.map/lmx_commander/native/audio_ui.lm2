@@ -1,0 +1,717 @@
+include: "<port_table_file.h>"
+include: "<port_table_input.h>"
+include: "<math.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+NcAudioUi:
+    import: @NcAudioPlan
+    State:
+        # 1/2 range, 3 transfer, 4/5 gain, 6 menu, 7 path, 8 replace,
+        # 9 peak, 10 attenuate, 11 encode, 12 verify, 13 FFT, 14 discard.
+        mode :int 0
+        line :@char 0
+        note :@char 0
+        suffix :int 0
+        choice :int 0
+        first :int 0
+        moving :int 0
+        before :int 0
+        other :int 0
+        gain :double 0.0
+        device :@ 0
+        loop :int 0
+        playing :int 0
+        playRevision :int 0
+        playRate :int 0
+        playChannels :int 0
+        toEnd :int 0
+        playStart :int 0
+        playEnd :int 0
+        playAt :int 0
+        volume :double 1.0
+        stamp :@ 0
+        path :@char 0
+        writer :@ 0
+        exporting :int 0
+        selected :int 0
+        a :int 0
+        b :int 0
+        pos :int 0
+        peak :double 0.0
+        scale :double 1.0
+    ---
+    say:
+        s :@char
+        return: int
+        show:
+            State\note := s
+            return: 1
+    focus:
+        return: int
+        index:
+            return: NcPair.page\current() != NcPair.page\main()
+    start:
+        p :@NcWindow.Page
+        i :int
+        return: int
+        open:
+            v :@NcAudioPlot.View NcAudioPlot.view\get(i)
+            a :int 0
+            b :int 0
+            if: NcAudioCuts\State\use
+                if: i = 0
+                    if: NcAudioCuts\State\pathA != 0
+                        v\path := c.strdup(NcAudioCuts\State\pathA)
+                        a := NcAudioCuts\State\fromA
+                        b := NcAudioCuts\State\toA
+                    else:
+                        v\path := NcAudioCuts.playing\path()
+                if: i = 1 && NcAudioCuts\State\pathB != 0
+                    v\path := c.strdup(NcAudioCuts\State\pathB)
+                    a := NcAudioCuts\State\fromB
+                    b := NcAudioCuts\State\toB
+            if: v\path = 0 && p\folder != 0 && p\mode = 0 && p\menu = 0 && p\focus >= 0 && p\focus < p\count && NcDirectory.info\folder(p\folder p\focus) = 0
+                leaf :@char NcDirectory.row\name(p\folder p\focus)
+                path :@char NcDirectory.child\join(p\folder leaf)
+                if: path != 0 && NcDirectory.check\safe(path)
+                    v\path := c.strdup(path)
+            original :@NcAudioPlot.View NcAudioPlot.view\get(0)
+            if: i && v\path != 0 && original\source != 0 && c.nc_tf_same(original\path v\path)
+                if: NcAudioFile.src\retain(original\source) = 0
+                    return: 0
+                v\source := original\source
+                if: NcAudioPlan.session\link() = 0
+                    return: 0
+            else:
+                if: v\path != 0
+                    v\source := NcAudioFile.path\source(v\path)
+                    if: v\source = 0
+                        c.free(v\path)
+                        v\path := 0
+                        say\show("Не удалось открыть WAV или MP3 · дорожка пуста")
+                if: load\open(i v\source) = 0
+                    return: 0
+            if: b > a && side\rate(i) > 0
+                a := NcAudioPlot.interval\scale(a side\rate(i) 1000)
+                b := NcAudioPlot.interval\scale(b side\rate(i) 1000)
+                if: range\select(i a b) = 0
+                    return: say\show("Закладка вышла за границы записи")
+            return: 1
+    prompt:
+        m :int
+        return: int
+        open:
+            State\mode := m
+            State\line[0] := 0
+            State\suffix := 0
+            return: 1
+    session:
+        return: int
+        open:
+            State\line := (cast: (@char) c.calloc(4096U 1U))
+            State\mode := 0
+            State\note := 0
+            State\loop := 0
+            if: State\line = 0 || NcAudioPlot.session\open() = 0
+                return: 0
+            c.nc_panel_motion(1)
+            if: start\open(NcPair.page\main() 0) = 0 || start\open(NcPair.page\other() 1) = 0
+                return: 0
+            return: 1
+        release:
+            c.nc_panel_motion(0)
+            session\stop()
+            session\cancel()
+            NcAudioPlan.session\close()
+            NcAudioPlot.session\close()
+            NcAudioCuts\State\use := 0
+            c.free(State\line)
+            State\line := 0
+            return: 1
+        guard:
+            if: State\mode >= 9 && State\mode <= 12
+                return: session\cancel()
+            if: side\dirty(0) || side\dirty(1)
+                session\stop()
+                NcAudioPlot\State\spec := -1
+                return: prompt\open(14)
+            return: 0
+        stop:
+            if: State\device != 0
+                NcAudioFile.stream\close(State\device)
+                State\device := 0
+            return: 1
+        listen:
+            if: State\device != 0
+                return: session\stop()
+            i :int focus\index()
+            a :int side\first(i)
+            b :int side\end(i)
+            if: b = a
+                b := side\frames(i)
+            if: b <= a
+                return: say\show("Перейдите к началу или выделите отрывок")
+            State\device := NcAudioFile.play\open(side\rate(i) side\channels(i))
+            if: State\device = 0
+                return: say\show("Устройство воспроизведения недоступно")
+            handle :@ NcWindow\Playback\handle
+            if: CommanderTools.rows\current(handle) >= 0 && CommanderTools.rows\paused(handle) = 0 && CommanderTools.player\step(handle 2 0) != 0
+                session\stop()
+                return: say\show("Сначала остановите плеер")
+            State\playing := i
+            State\playRevision := side\revision(i)
+            State\playRate := side\rate(i)
+            State\playChannels := side\channels(i)
+            State\toEnd := b = side\frames(i)
+            State\playAt := a
+            State\playStart := a
+            State\playEnd := b
+            State\volume := 1.0
+            if: State\mode = 5
+                State\volume := c.pow(10.0 (State\gain / 20.0))
+            return: 1
+        play:
+            d :@ State\device
+            if: d = 0
+                return: 0
+            if: NcAudioFile.stream\alive(d) = 0
+                session\stop()
+                return: say\show("Устройство воспроизведения недоступно")
+            # Queued samples belong to the device. Switch revisions only
+            # while preparing the next complete block on the panel owner.
+            i :int State\playing
+            if: State\playRevision != side\revision(i)
+                if: side\rate(i) != State\playRate || side\channels(i) != State\playChannels || side\frames(i) <= State\playStart
+                    return: session\stop()
+                if: State\toEnd || State\playEnd > side\frames(i)
+                    State\playEnd := side\frames(i)
+                State\playRevision := side\revision(i)
+            if: State\playAt >= State\playEnd
+                if: State\loop
+                    State\playAt := State\playStart
+                else:
+                    if: NcAudioFile.stream\pending(d) = 0
+                        return: session\stop()
+                    return: 0
+            room :int NcAudioFile.stream\room(d)
+            if: room > 4096
+                room := 4096
+            if: room > State\playEnd - State\playAt
+                room := State\playEnd - State\playAt
+            if: room <= 0
+                return: 0
+            buf :@float NcAudioPlot\State\block
+            if: span\read(State\playing State\playAt room buf) = 0 || NcAudioFile.send\push(d buf room State\volume) = 0
+                session\stop()
+                return: say\show("Воспроизведение остановлено")
+            State\playAt += room
+            return: 0
+        cancel:
+            if: State\writer != 0
+                NcAudioFile.write\abort(State\writer)
+            State\writer := 0
+            c.free(State\stamp)
+            State\stamp := 0
+            c.free(State\path)
+            State\path := 0
+            State\mode := 0
+            return: 1
+        target:
+            p :@NcWindow.Page NcPair.page\current()
+            name :@char State\line
+            if: name[0] = 0
+                name := "edit.wav"
+            path :@char NcDirectory.child\join(p\folder name)
+            if: path = 0 || NcDirectory.check\safe(path) = 0
+                return: say\show("Проверьте путь")
+            State\path := c.strdup(path)
+            if: State\path = 0
+                return: say\show("Недостаточно памяти")
+            State\stamp := NcAudioFile.path\capture(path)
+            if: session\allowed() = 0
+                return: 1
+            if: State\stamp != 0
+                return: prompt\open(8)
+            return: session\scan()
+        allowed:
+            i :int 0
+            while: i < 2
+                v :@NcAudioPlot.View NcAudioPlot.view\get(i)
+                if: v\source != 0 && (c.nc_tf_same(v\path State\path) || NcAudioFile.dest\same(v\source State\path))
+                    session\cancel()
+                    say\show("Выберите новый WAV · исходный файл защищён")
+                    return: 0
+                i += 1
+            return: 1
+        scan:
+            i :int focus\index()
+            State\exporting := i
+            State\a := 0
+            State\b := side\frames(i)
+            if: State\selected
+                State\a := side\first(i)
+                State\b := side\end(i)
+            State\pos := State\a
+            State\peak := 0.0
+            State\scale := 1.0
+            return: prompt\open(9)
+        begin:
+            i :int State\exporting
+            if: session\allowed() = 0
+                return: 1
+            State\writer := NcAudioFile.output\begin(State\path State\stamp side\rate(i) side\channels(i) (State\b - State\a))
+            if: State\writer = 0
+                return: session\fail()
+            State\pos := State\a
+            return: prompt\open(11)
+        fail:
+            session\cancel()
+            return: say\show("Ошибка записи или проверки WAV · правки сохранены в памяти")
+        export:
+            m :int State\mode
+            if: m < 9 || m > 12 || m = 10
+                return: 0
+            i :int State\exporting
+            if: m = 12
+                ok :int NcAudioFile.write\verify(State\writer)
+                if: ok = 2
+                    return: 0
+                if: ok = 0
+                    return: session\fail()
+                if: session\allowed() = 0
+                    return: 1
+                ok := NcAudioFile.write\finish(State\writer)
+                State\writer := 0
+                if: ok = 0
+                    return: session\fail()
+                if: State\selected = 0
+                    side\clean(i)
+                session\cancel()
+                p :@NcWindow.Page NcPair.page\current()
+                if: p\mode = 0 && p\menu = 0
+                    NcWindow.listing\refresh(p)
+                return: say\show("WAV сохранён")
+            frames :int State\b - State\pos
+            if: frames > 4096
+                frames := 4096
+            buf :@float NcAudioPlot\State\block
+            if: span\read(i State\pos frames buf) = 0
+                return: session\fail()
+            if: m = 9
+                j :int 0
+                count :int frames * side\channels(i)
+                while: j < count
+                    v :double c.fabs(buf[j])
+                    if: c.isfinite(v) = 0
+                        return: session\fail()
+                    if: v > State\peak
+                        State\peak := v
+                    j += 1
+            else:
+                if: NcAudioFile.feed\write(State\writer buf frames State\scale) = 0
+                    return: session\fail()
+            State\pos += frames
+            if: State\pos < State\b
+                return: (State\pos - State\a) % 131072 = 0
+            if: m = 11
+                return: prompt\open(12)
+            if: State\peak > 1.0
+                return: prompt\open(10)
+            return: session\begin()
+        busy:
+            m :int State\mode
+            return: State\device != 0 || m = 9 || m = 11 || m = 12 || NcAudioPlot.channel\pending(0) || NcAudioPlot.channel\pending(1)
+        tick:
+            dirty :int session\play()
+            dirty += session\export()
+            dirty += NcAudioPlot.session\spectrum()
+            dirty += NcAudioPlot.channel\tick(0)
+            dirty += NcAudioPlot.channel\tick(1)
+            return: dirty > 0
+    field:
+        i :int
+        return: int
+        accept:
+            m :int State\mode
+            if: m = 7
+                return: session\target()
+            line :@char State\line
+            last :@char 0
+            value :double c.strtod(line @last)
+            if: last = line || c.isfinite(value) = 0
+                return: say\show("Введите число")
+            if: m = 4
+                if: last[0] != 0 || value < -120.0 || value > 60.0
+                    return: say\show("Усиление от −120 до +60 дБ")
+                State\gain := value
+                return: prompt\open(5)
+            if: value < 0.0
+                return: say\show("Проверьте границы")
+            if: c.strcmp(last "s") = 0 || c.strcmp(last "с") = 0
+                value := c.round(value * side\rate(i))
+            else:
+                if: last[0] != 0 || value != c.floor(value)
+                    return: say\show("Кадр или секунды с суффиксом s")
+            if: value > side\frames(i)
+                return: say\show("За пределами записи")
+            pos :int (cast: (int) value)
+            if: m = 1
+                State\first := pos
+                return: prompt\open(2)
+            if: range\select(i State\first pos) = 0
+                return: say\show("Конец раньше начала")
+            State\mode := 0
+            return: 1
+    result:
+        ok :int
+        return: int
+        change:
+            State\mode := 0
+            if: ok = 0
+                return: say\show("Без изменений · проверьте выделение и формат")
+            return: 1
+    label:
+        x :int
+        return: @char
+        item:
+            if: x = 0
+                return: "Оставить выделенное"
+            if: x = 1
+                return: "Тишина"
+            if: x = 2
+                return: "Плавное нарастание"
+            if: x = 3
+                return: "Плавное затухание"
+            if: x = 4
+                return: "Экспортировать выделенное"
+            if: x = 5
+                return: "По кругу · вкл/выкл"
+            if: x = 6
+                return: "Выделить всё"
+            if: x = 7
+                return: "Один кадр на столбец"
+            return: "Вся запись"
+    menu:
+        i :int
+        x :int
+        return: int
+        apply:
+            State\mode := 0
+            if: x = 5
+                State\loop := 1 - State\loop
+                return: 1
+            if: x = 0
+                return: result\change(side\trim(i))
+            if: x = 1
+                return: result\change(side\silence(i))
+            if: x = 2
+                return: result\change(side\fadeIn(i))
+            if: x = 3
+                return: result\change(side\fadeOut(i))
+            if: x = 4
+                if: side\first(i) = side\end(i)
+                    return: say\show("Выделите отрывок")
+                State\selected := 1
+                return: prompt\open(7)
+            if: x = 6
+                return: range\select(i 0 side\frames(i))
+            v :@NcAudioPlot.View NcAudioPlot.view\get(i)
+            v\length := 0
+            if: x = 7
+                v\length := v\width
+            v\left := side\cursor(i) - v\length / 2
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            m :int State\mode
+            i :int focus\index()
+            j :int 1 - i
+            p :@NcWindow.Page NcPair.page\current()
+            State\note := 0
+            ch :char 0
+            if: k = 2000
+                text :@char NcConsole.text\key()
+                ch := text[0]
+            if: m = 13
+                if: k = 27 || k = 1007
+                    NcAudioPlot\State\spec := -1
+                    State\mode := 0
+                    return: 1
+                if: k = 1202
+                    q :@NcWindow.Page NcPair.page\other()
+                    if: i
+                        q := NcPair.page\main()
+                    x :int NcConsole.device\mouseX() - q\x
+                    y :int NcConsole.device\mouseY() - q\y
+                    if: x >= 0 && x < q\w && y >= 2 && y < q\h && NcAudioPlot\State\bin >= 0
+                        NcAudioPlot\State\bin := NcAudioPlot.peak\best((x * 2049 / q\w) ((x + 1) * 2049 / q\w))
+                        return: 1
+                if: k = 1101 || k = 1102
+                    NcAudioPlot\State\channel += 1
+                    if: NcAudioPlot\State\channel >= side\channels(i)
+                        NcAudioPlot\State\channel := -1
+                    NcAudioPlot\State\center := -1
+                    return: 1
+                if: k = 1807 || k = 1808
+                    b :int NcAudioPlot\State\bin
+                    if: b >= 0 && b < 2048 && k = 1808
+                        NcAudioPlot\State\bin += 1
+                    if: b > 0 && k = 1807
+                        NcAudioPlot\State\bin -= 1
+                    return: 1
+                if: (k < 1103 || k > 1108) && k != 1202 && ch != ' '
+                    return: 1
+            if: m != 0 && m != 13
+                if: k = 27
+                    if: m = 5
+                        session\stop()
+                    return: session\cancel()
+                if: m = 1 || m = 2 || m = 4 || m = 7
+                    if: k = 13
+                        return: field\accept(i)
+                    if: k = 4
+                        return: prompt\open(m)
+                    if: k = 1815 && c.nc_table_paste != 0 && c.strlen(c.nc_table_paste) <= 4090U
+                        c.strcpy(State\line c.nc_table_paste)
+                        State\suffix := 0
+                        return: 1
+                    State\suffix := NcCells.input\edit(State\line State\suffix k)
+                    return: 1
+                if: m = 6
+                    State\choice := NcCells.motion\row(State\choice 9 (p\h - 2) k)
+                    if: k = 13
+                        return: menu\apply(i State\choice)
+                    if: k = 1202
+                        pos :int NcConsole.device\mouseY() - p\y - 1 + NcCells.track\follow(State\choice 0 (p\h - 1))
+                        if: pos >= 0 && pos < 9
+                            return: menu\apply(i pos)
+                    return: 1
+                if: m = 5 && ch = ' '
+                    return: session\listen()
+                if: k = 13
+                    if: m = 14
+                        return: NcPair.session\close()
+                    if: m = 3
+                        return: result\change(transfer\apply(i State\moving State\before State\other))
+                    if: m = 5
+                        session\stop()
+                        return: result\change(level\gain(i State\gain))
+                    if: m = 8
+                        return: session\scan()
+                    if: m = 10
+                        State\scale := 1.0 / State\peak
+                        return: session\begin()
+                return: 1
+            if: k = 27
+                if: NcWindow\State\full
+                    NcWindow\State\full := 0
+                    return: 1
+                if: session\guard()
+                    return: 1
+                return: NcPair.session\close()
+            if: ch = ' '
+                return: session\listen()
+            v :@NcAudioPlot.View NcAudioPlot.view\get(i)
+            if: k = 1202 || k = 1823
+                my :int NcConsole.device\mouseY()
+                mx :int NcConsole.device\mouseX()
+                if: m = 0 && k = 1202 && my = NcConsole.device\height() - 1
+                    return: key\press(1002 + mx * 8 / NcConsole.device\width())
+                if: v\extent > 0 && my >= p\y + 2 && my < p\y + p\h - 2 && mx >= p\x && mx < p\x + p\w
+                    at :int v\start + NcAudioPlot.interval\scale((mx - p\x) v\extent p\w)
+                    if: k = 1823 && mx = p\x + p\w - 1
+                        at := v\start + v\extent
+                    move\cursor(i at (k = 1823))
+                return: 1
+            n :int side\frames(i)
+            if: k = 26 || k = 25
+                if: k = 26
+                    return: result\change(NcAudioPlan.session\undo())
+                return: result\change(NcAudioPlan.session\redo())
+            if: n = 0
+                return: say\show("Вставьте отрывок с соседней дорожки")
+            if: k = 1
+                return: menu\apply(i 6)
+            if: k = 1009
+                State\choice := 0
+                return: prompt\open(6)
+            if: k = 1007
+                if: NcPair\State\chat != 0
+                    return: say\show("Закройте чат перед просмотром спектра")
+                NcWindow\State\full := 0
+                NcAudioPlot\State\spec := i
+                NcAudioPlot\State\center := -1
+                NcAudioPlot\State\channel := -1
+                return: prompt\open(13)
+            if: k = 1004
+                return: prompt\open(1)
+            if: k = 1002
+                session\stop()
+                State\selected := 0
+                return: prompt\open(7)
+            if: k = 1005 || k = 1006 || k = 1008 || k = 1110
+                if: side\first(i) = side\end(i)
+                    return: say\show("Выделите отрывок")
+                if: k = 1110
+                    return: result\change(side\remove(i))
+                if: k = 1008
+                    session\stop()
+                    return: prompt\open(4)
+                State\moving := k = 1006
+                State\before := side\revision(i)
+                State\other := side\revision(j)
+                if: side\first(j) != side\end(j) || (side\frames(j) && (side\rate(i) != side\rate(j) || side\channels(i) != side\channels(j)))
+                    return: prompt\open(3)
+                return: result\change(transfer\apply(i State\moving State\before State\other))
+            if: k = 1821 || k = 1822 || ch = '+' || ch = '-' || ch = '0'
+                v\length := v\extent * 2
+                if: k = 1821 || ch = '+'
+                    v\length := (v\extent + 1) / 2
+                if: v\length >= n || ch = '0'
+                    v\length := 0
+                v\left := side\cursor(i) - v\length / 2
+                return: 1
+            shiftKey :int k >= 1801 && k <= 1808
+            if: shiftKey
+                k -= 700
+            pos :int side\cursor(i)
+            delta :int v\extent / 10
+            if: delta < 1
+                delta := 1
+            if: k = 1105
+                pos := 0
+            if: k = 1106
+                pos := n
+            if: k = 1107
+                pos -= 1
+            if: k = 1108
+                pos += 1
+            if: k = 1101 || k = 1203
+                pos -= delta
+            if: k = 1102 || k = 1204
+                pos += delta
+            if: k = 1103
+                pos -= v\extent
+            if: k = 1104
+                pos += v\extent
+            if: k >= 1101 && k <= 1108 || k = 1203 || k = 1204
+                move\cursor(i pos shiftKey)
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            i :int p != NcPair.page\main()
+            NcAudioPlot.surface\paint(p i selected)
+            if: State\mode = 6 && selected
+                NcConsole.line\put(p\y p\x p\w 1 "Монтаж")
+                j :int NcCells.track\follow(State\choice 0 (p\h - 1))
+                first :int j
+                while: j < 9 && j - first < p\h - 1
+                    NcConsole.line\put(p\y + 1 + j - first p\x p\w (40 + (j = State\choice)) label\item(j))
+                    j += 1
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            m :int State\mode
+            i :int focus\index()
+            j :int 1 - i
+            hint :@char "Пробел Слушать   Shift+←/→ Выделить   +/− Масштаб   Del Вырезать   Ctrl+Z/Y   Esc Назад"
+            if: State\loop
+                hint := "По кругу · Пробел Слушать или остановить"
+            if: State\device != 0
+                hint := "Прослушивание · Пробел Стоп"
+            bottom :@char "Enter Принять   Esc Отмена"
+            cy :int -1
+            cx :int 0
+            line :[1024]char
+            if: m = 1 || m = 2 || m = 4 || m = 7
+                hint := State\line
+                cy := y
+                cx := NcConsole.measure\length(hint) - NcConsole.measure\length(hint + c.strlen(hint) - State\suffix)
+                if: m = 1
+                    bottom := "Начало · номер кадра или время, например 0.25s"
+                if: m = 2
+                    bottom := "Конец · первый кадр за выделением или время, например 0.75s"
+                if: m = 4
+                    bottom := "Громкость · усиление в дБ"
+                if: m = 7
+                    bottom := "Сохранить WAV · Enter edit.wav или введите имя"
+                    if: State\selected
+                        bottom := "Сохранить WAV · только выделенное"
+            if: m = 3
+                verb :@char "Заменить"
+                if: side\rate(i) != side\rate(j) || side\channels(i) != side\channels(j)
+                    verb := "Преобразовать"
+                channels :@char "без изменения каналов"
+                if: side\channels(i) > side\channels(j)
+                    channels := "среднее двух каналов"
+                if: side\channels(i) < side\channels(j)
+                    channels := "повтор моно в обоих каналах"
+                rate :int side\rate(j)
+                count :int side\added(i)
+                prior :int side\end(j) - side\first(j)
+                c.snprintf(@line[0] 1024U "%s · %d Гц · %s · %d кадров · %.3f → %.3f с" verb rate channels count (prior * 1.0 / rate) (count * 1.0 / rate))
+                hint := @line[0]
+            if: m = 5
+                c.snprintf(@line[0] 1024U "%.2f дБ · Пробел Прослушать   Enter Применить   Esc Отмена" State\gain)
+                hint := @line[0]
+            if: m = 8
+                hint := State\path
+                bottom := "Заменить существующий файл?   Enter Да   Esc Нет"
+            if: m = 9 || m = 11 || m = 12
+                stage :@char "Проверка пика"
+                if: m = 11
+                    stage := "Запись WAV"
+                if: m = 12
+                    stage := "Проверка WAV"
+                c.snprintf(@line[0] 1024U "%s · %d / %d" stage (State\pos - State\a) (State\b - State\a))
+                hint := @line[0]
+                bottom := "Esc Прервать"
+            if: m = 10
+                c.snprintf(@line[0] 1024U "Пик +%.2f дБFS · Enter Уменьшить уровень при записи   Esc Отмена" (20.0 * c.log10(State\peak)))
+                hint := @line[0]
+            if: m = 13
+                hint := "←/→ Курсор   ↑↓ Канал   Shift+←/→ Частота   Esc К дорожкам"
+                bottom := "Спектр · от 0 до −96 дБFS"
+            if: m = 14
+                hint := "Закрыть без сохранения?   Enter Закрыть   Esc Продолжить"
+            if: State\note != 0
+                hint := State\note
+                cy := -1
+            NcConsole.line\put(y 0 w 4 hint)
+            y := NcConsole.device\height() - 1
+            if: m = 0
+                at :int 0
+                while: at < 8
+                    x :int (at * w + 7) / 8
+                    edge :int ((at + 1) * w + 7) / 8
+                    b :@char "F2 WAV"
+                    if: at = 1
+                        b := "F3 Размер"
+                    if: at = 2
+                        b := "F4 Границы"
+                    if: at = 3
+                        b := "F5 Копия"
+                    if: at = 4
+                        b := "F6 Перенос"
+                    if: at = 5
+                        b := "F7 Спектр"
+                    if: at = 6
+                        b := "F8 Уровень"
+                    if: at = 7
+                        b := "F9 Меню"
+                    NcConsole.line\put(y x edge - x 46 b)
+                    at += 1
+            else:
+                NcConsole.line\put(y 0 w 46 bottom)
+            NcConsole.cursor\finish(cy cx)
+            return: 1

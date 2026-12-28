@@ -7,14 +7,14 @@ Left > Tools                                    /demo/Right
   4  Блокнот
   5  Архивы ZIP
   6  Процессы
-  7  Собрать PDF
-  8  Переименование
-  9  QR-код
- 10  LMX IDE
- 11  Таблицы
- 12  Базы данных
- 13  Чат
+  7  Редактор звука
+  8  Собрать PDF
+  9  Переименование
+ 10  QR-код
+ 11  LMX IDE
+ 12  Таблицы
+ 13  Базы данных
+ 14  Чат
 
-
- 1 / 13  LMX Commander                           1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
+ 1 / 14  LMX Commander                           1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

@@ -23,9 +23,10 @@ if [ "$target" = linux ] && [ "${LMX_KIT_TARGET:-}" = static ]; then
     cp "$musl_notice" "$dest/musl.txt"
 fi
 cd "$root/third_party/lmx_c99_compact/vendor"
-for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib qoi stb quirc; do
+for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib qoi stb quirc dr_libs; do
     cp "$name/LICENSE" "$dest/$name.txt"
 done
+cat kissfft/COPYING kissfft/LICENSES/BSD-3-Clause > "$dest/kissfft.txt"
 cp curl/COPYING "$dest/curl.txt"
 cp libssh2/COPYING "$dest/libssh2.txt"
 cp qrcodegen/LICENSE_NOTICE.txt "$dest/qrcodegen.txt"
@@ -119,12 +120,15 @@ db_licenses() {
 }
 db_licenses
 
-# Optional developer kits can carry an SDL window alongside the terminal.
-if [ -d "$kit/window" ]; then
-    # The header being compiled is newer than the separate miniaudio LICENSE.
-    if ! window_without_audio "$kit/window"; then
+# Use the notice in the actual miniaudio header. The terminal uses its
+# converter independently of the optional window's playback configuration.
+for edition in "$kit/terminal" "$kit/window"; do
+    if [ -d "$edition" ] && ! window_without_audio "$edition"; then
         notice miniaudio/miniaudio.h '^This software is available as a choice' '^SOFTWARE[.]' > "$dest/miniaudio.txt"
+        break
     fi
+done
+if [ -d "$kit/window" ]; then
     cp sdl3/LICENSE.txt "$dest/SDL3.txt"
     cp sdl3/src/hidapi/LICENSE-orig.txt "$dest/HIDAPI.txt"
     cp sdl3/src/video/yuv2rgb/LICENSE "$dest/yuv2rgb.txt"

@@ -36,7 +36,7 @@ AppsCheck:
                 muted :@char c.getenv("LMX_NO_AUDIO")
                 message :@char "Install player: mix install list"
                 if: muted != 0 && muted[0] = '1'
-                    message := "Audio playback requires the window edition"
+                    message := "Audio playback is disabled in this build"
                 check.screen\step("\033[B\033[B\r" message)
                 check.line\has(0 other)
                 check.screen\step("\033" side)

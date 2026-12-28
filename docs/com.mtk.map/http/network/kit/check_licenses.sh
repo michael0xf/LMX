@@ -14,9 +14,12 @@ printf 'Test OpenSSL notice\n' > "$tmp/other-LICENSE.txt"
 printf '\000SQLite\000' > "$tmp/old/terminal/lmx_commander"
 LMX_DB_CLIENTS=1 sh "$here/licenses.sh" "$tmp/old" linux
 cmp "$root/third_party/lmx_c99_compact/vendor/libssh2/COPYING" "$tmp/old/licenses/libssh2.txt"
-for name in qoi stb quirc; do
+for name in qoi stb quirc dr_libs; do
     cmp "$root/third_party/lmx_c99_compact/vendor/$name/LICENSE" "$tmp/old/licenses/$name.txt"
 done
+cat "$root/third_party/lmx_c99_compact/vendor/kissfft/COPYING" \
+    "$root/third_party/lmx_c99_compact/vendor/kissfft/LICENSES/BSD-3-Clause" | cmp - "$tmp/old/licenses/kissfft.txt"
+test -s "$tmp/old/licenses/miniaudio.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/qrcodegen/LICENSE_NOTICE.txt" "$tmp/old/licenses/qrcodegen.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/libtiff/LICENSE.md" "$tmp/old/licenses/libtiff.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/pdfio/LICENSE" "$tmp/old/licenses/pdfio.txt"
@@ -52,6 +55,8 @@ LMX_NO_AUDIO=1 sh "$here/licenses.sh" "$tmp/mac" mac
 test -s "$tmp/mac/licenses/miniaudio.txt"
 mkdir -p "$tmp/quiet/window"
 printf '%s\n' 'Audio playback is disabled in this build' > "$tmp/quiet/window/lmx_commander.lmx"
+mkdir "$tmp/quiet/terminal"
+cp "$tmp/quiet/window/lmx_commander.lmx" "$tmp/quiet/terminal/"
 LMX_NO_AUDIO=0 sh "$here/licenses.sh" "$tmp/quiet" win
 test ! -e "$tmp/quiet/licenses/miniaudio.txt"
 test -s "$tmp/quiet/licenses/SDL3.txt"

@@ -69,6 +69,8 @@ TerminalChecks:
                 return: RenamePanels.start\run()
             if: c.strcmp(name "pdf_panels") = 0
                 return: PdfPanels.start\run()
+            if: c.strcmp(name "audio_panels") = 0
+                return: AudioPanels.start\run()
             if: c.strcmp(name "apps") = 0
                 return: AppsCheck.start\run()
             if: c.strcmp(name "terminal") = 0

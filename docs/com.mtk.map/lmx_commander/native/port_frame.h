@@ -50,6 +50,7 @@ static void nc_frame_begin(int w,int h,int light) {
     for (size_t i=0;i<n;++i) f->cells[i]=(NcCell){0,0,1,40};
     f->failed=0;
 }
+static inline void nc_frame_ink(int role) { nc_frame.role=role; }
 static int nc_frame_line(int y,int x,int width,int role) {
     NcFrame *f=&nc_frame;
     if (f->failed || x<0 || x>=f->cols || y<0 || y>=f->rows || width<=0) return 0;

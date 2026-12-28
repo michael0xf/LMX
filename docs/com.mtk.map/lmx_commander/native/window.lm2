@@ -92,6 +92,7 @@ NcWindow:
     # displays its list. Hiding or moving that panel must not reopen a track.
     Playback:
         handle :@ 0
+        base :@char 0
         panel :@ 0
         top :int 0
     Journal:
@@ -983,8 +984,10 @@ NcWindow:
             p\top := 0
             return: collection\size(p)
         needed:
-            # The rename plan itself shows and validates all marks.
+            # These tools consume the file selection or focus directly.
             if: c.strcmp(pending "MAKE_PDF") = 0
+                return: 0
+            if: c.strcmp(pending "EDIT_AUDIO") = 0
                 return: 0
             if: c.strcmp(pending "RENAME_GROUP") = 0
                 return: 0
@@ -2154,6 +2157,9 @@ NcWindow:
             if: Playback\panel != 0
                 listing\close((cast: (@Page) Playback\panel))
             closed :int listing\close(p)
+            if: current < 0
+                c.free(Playback\base)
+                Playback\base := c.strdup(NcDirectory.location\base(p\folder))
             Playback\handle := handle
             Playback\panel := p
             p\saved := p\focus
@@ -2241,6 +2247,8 @@ NcWindow:
         return: int
         release:
             CommanderTools\rows\close(Playback\handle)
+            c.free(Playback\base)
+            Playback\base := 0
             Playback\handle := 0
             Playback\panel := 0
             Playback\top := 0
@@ -2275,6 +2283,8 @@ NcWindow:
         return: int
         press:
             op :int 0
+            if: NcAudioCuts.event\key(p key)
+                return: 1
             if: key = 13
                 op := 1
                 if: CommanderTools\rows\current(p\provider) = p\focus
@@ -2529,7 +2539,7 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action >= 9 && action <= 11
+            if: action >= 9 && action <= 12
                 return: NcPair.start\open(p (action - 1))
             if: action = 8
                 listing\close(p)
@@ -4014,6 +4024,8 @@ NcWindow:
                         return: NcPair.event\press(k)
                     if: NcPair\State\kind = 9 && NcRenameUi.session\guard()
                         return: 1
+                    if: NcPair\State\kind = 11 && NcAudioUi.session\guard()
+                        return: 1
                     if: NcPair\State\kind = 10 && NcPdfUi.session\guard()
                         return: 1
                     NcPair.session\close()
@@ -4370,6 +4382,8 @@ NcWindow:
                 pause :int 60
                 if: NcPair\State\kind = 9 && NcRenameUi\State\mode = 7
                     pause := 0
+                if: NcPair\State\kind = 11 && NcAudioUi.session\busy()
+                    pause := 2
                 if: NcPair\State\kind = 10 && NcPdfUi.session\busy()
                     pause := 0
                 if: NcTable.pending\any()
@@ -4413,6 +4427,8 @@ NcWindow:
                         dirty := 1
                     State\polling := 0
                 if: NcPair\State\kind = 9 && NcRenameUi.session\tick()
+                    dirty := 1
+                if: NcPair\State\kind = 11 && NcAudioUi.session\tick()
                     dirty := 1
                 if: NcPair\State\kind = 10 && NcPdfUi.session\tick()
                     dirty := 1
@@ -4563,6 +4579,7 @@ NcWindow:
             r :@Page (cast: (@Page) State\right)
             NcEmbed\owner\close(r\sample)
             provider\close(r)
+            NcAudioCuts.session\reset()
             playback\release()
             c.free(r\formula)
             c.free(r\answer)

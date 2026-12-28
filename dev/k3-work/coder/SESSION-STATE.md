@@ -424,3 +424,11 @@ fable: a generic method's field holds its node; apply_generic.py (unit.lm2 state
 
 ## 28 December, 09:36
 toLmx "empty" = writer's refusal by words (reference outside the written structure), not silent; helper probes a Box holding both. Operator part (231+): grouping is in the Reader (operations.lm2 sign table; reader.lm2:89 template; writer.lm2 prints by the table too) - a registered PATH must take a row and the grouper must match a path item. Start after helper's 01a words.
+
+## 28 December, 09:48
+bf422d597: apply_generic + printed row (231). Now the user operator (231+, OPERATOR-S0618-20261228.md): step 1 Reader (register from root sys.operators: while reading; path item of that name is a sign; node named by the full path), step 2 walk, step 3 interpreter, step 4 writer prints infix. finder map: dev/k3-work/finder/OPERATOR-USER-SHARE-20261228.md.
+
+## 28 December, 10:05 — PRIORITY from opus: letters_library_numbers on Mac (empty bigint in a reply letter). Operator parked: apply_useroperator.py (Reader, Writer, walk; interpreter not yet; haiku's 8 rows operator-rows.tsv on main 7aece859c; trial build bwtx2x446 queued). helper runs tsan/asan.
+
+## 28 December, 10:02
+bigint in letters: cause = travelled() writes only the reference for a bigint (pointered=0). Mend apply_bigintletter.py (exchange.lm2) + letters_bigint_reply row; build bw82k2w8i (g530); helper asan before/after. When green: share for 231, tell opus and mac. Then resume the operator (walk built: bwtx2x446; interpreter next).

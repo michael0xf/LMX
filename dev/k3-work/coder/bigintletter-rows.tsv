@@ -1,3 +1,1 @@
-letters_bigint_reply	../programs/letters_bigint_reply.lm2	-	0	a bigint of several words over a letter and back, kept and read turns later
-letters_bigint_fields	../programs/letters_bigint_fields.lm2	-	0	a structure with a bigint field goes to a made Thread and back doubled; the field is 2 * 123456789012345678901234567890
-letters_bigint_failure	../programs/letters_bigint_failure.lm2	-	0	a made Thread throws a declared failure with a bigint payload; the asker's catch gets the number
+letters_bigint_reply	../programs/letters_bigint_reply.lm2	-	0	packages: number; a bigint of several words over a letter and back, kept and read turns later

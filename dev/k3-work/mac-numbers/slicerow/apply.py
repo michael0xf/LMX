@@ -257,6 +257,39 @@ t = once(t, r'''                if: sliced != 0
                 if: sliced != 0 && chained = 0
                     copying :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Arrays" "slice_destination_source_width_flags_bounds_to_int" "copied")
 ''')
+t = once(t, r'''                        if: Printer\arena_place\field(arena declared_cells + declared_at) = Printer\field\square
+                            square := declared_cells + declared_at
+''', r'''                        if: Printer\arena_place\field(arena declared_cells + declared_at) = Printer\field\square
+                            square := declared_cells + declared_at
+                        # the value `a[i][s:e]` is a var[] around the square `a[`, a square of the slices too
+                        if: Walk\state_slot_to_int_chain_value\sliced(state declared_cells + declared_at) != 0
+                            square := declared_cells + declared_at
+''')
+t = once(t, r'''        state_holder_to_int_entry:
+''', r'''        # 1 where the cell is `a[i][s:e]`: a var[] that holds the square `a[` first, with a `:` or `::` in one of the two suffixes
+        state_slot_to_int_chain_value:
+            state :@WalkState
+            slot :@@
+            return: int
+            sliced:
+                arena :@KernelArena state\arena
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0 || Walk\lmx_text_to_int\among(word "var[]") = 0
+                    return: 0
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: holder = 0 || length(holder) < 2U
+                    return: 0
+                cells :@@ (cast: (@@) holder\storage)
+                if: Printer\arena_place\field(arena cells) != Printer\field\square
+                    return: 0
+                first_word :@KernelLmx Names\arena_slot\lookup(arena cells)
+                if: first_word = 0 || length(first_word) < 2U || ((cast: (@char) first_word\storage))[length(first_word) - 1U] != '['
+                    return: 0
+                first_square :@KernelLmx (cast: (@KernelLmx) cells[0])
+                return: (cast: (int) (Walk\state_holder_from_to_int_marks\counted(state first_square 0U) + Walk\state_holder_from_to_int_marks\counted(state holder 1U) > 0))
+        ---
+        state_holder_to_int_entry:
+''')
 save(p, t, ends)
 
 p, t, ends = load("interpreter.lm2")
@@ -442,24 +475,21 @@ t = once(t, r'''                step@ := bound_step
         state_target_value_broadcast_to_int_slice:
 ''')
 # a var[] that holds `a[` first, one suffix a slice and the other one index, is a slice too
-t = once(t, r'''                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+t = once(t, r'''                arena :@KernelArena state\arena
+                if: Interpreter\state_slot_to_int\subscript(state slot) = 0
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: word = 0 || Printer\arena_name_word\equals(arena word "var[]") != 0
                     return: 0
-                holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                cells :@@ (cast: (@@) holder\storage)
-                at :size_t 0U
-                while: at < length(holder)
-                    if: Printer\arena_place\field(arena cells + at) = Printer\field\atom
-''', r'''                word :@KernelLmx Names\arena_slot\lookup(arena slot)
-                if: word = 0
-                    return: 0
-                if: Printer\arena_name_word\equals(arena word "var[]") != 0
+''', r'''                arena :@KernelArena state\arena
+                marked :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: marked != 0 && Printer\arena_name_word\equals(arena marked "var[]") != 0 && Printer\arena_place\field(arena slot) != Printer\field\literal
                     return: Interpreter\state_slot_to_int_slice\chained(state slot)
-                holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                cells :@@ (cast: (@@) holder\storage)
-                at :size_t 0U
-                while: at < length(holder)
-                    if: Printer\arena_place\field(arena cells + at) = Printer\field\atom
+                if: Interpreter\state_slot_to_int\subscript(state slot) = 0
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0 || Printer\arena_name_word\equals(arena word "var[]") != 0
+                    return: 0
 ''')
 t = once(t, r'''            # the value of a slice: a new Array of the selected elements, the elements' own TYPE and an extent left open, into state answer
             value:

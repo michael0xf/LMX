@@ -133,11 +133,11 @@ void nc_keycap(int row,int col,int role,const char *label) {
     int side=pad.numeric && (row==2 || (row==1 && col>=11));
     double slot,y;
     if (side) {
-        double pitch=d+pad.gap_y;
-        double first=nc_row_top(2)-pitch/2;
+        double pitch=d+pad.double_gap_y;
+        double first=nc_row_top(2)-(d+pad.gap_y)/2;
         /* Ins and Del straddle an empty slot above the wrapped number row. */
         slot=13+(row==1?2*(col-11):col%3);
-        y=row==1?first-d-pad.double_gap_y:first+(col/3)*pitch;
+        y=first+(row==1?-1:col/3)*pitch;
     } else {
         int line=row-(pad.numeric && row>2);
         slot=nc_main_slot(line,col);

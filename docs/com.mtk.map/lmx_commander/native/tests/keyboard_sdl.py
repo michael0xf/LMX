@@ -118,9 +118,10 @@ def check_grid(ui, extra, numeric=False):
         assert ins.x == block[0].x and delete.x == block[2].x
         assert ins.y == delete.y and block[0].y - ins.y - d == double[0]
         assert all((k.x - block[1].x)**2 + (k.y - ins.y)**2 > r*r for k in caps)
-        pitch = d + sum(single)/len(single)
+        first = main[2][0].y - (d + sum(single)/len(single))/2
+        assert abs(block[0].y - first) <= 1.01
         for i, k in enumerate(block):
-            assert abs(k.y - main[2][0].y - (i//3 - 0.5)*pitch) <= 1.01
+            assert k.y == block[0].y + (i//3)*(d + double[0])
             assert abs(k.x - block[0].x - (i%3)*step) <= 1.01
         right = block[-1].x
     assert abs(x + width - right - r - 1 - gap/2) <= 0.51

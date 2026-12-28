@@ -1,0 +1,33 @@
+include: "<stddef.h>"
+
+# The probe of COPIED-METHOD-ROW-20261227 (job 1): how the C of a method reaches a place of its own group, one of its module and one of another module.
+# Exit 0 where the three reads give 7, 5 and 9.
+OwnerProbe:
+    import: @layout
+    a :int 5
+    return: int
+    run:
+        if: OwnerProbe\Group\read_own\run() != 7
+            return: 1
+        if: OwnerProbe\Group\read_module\run() != 5
+            return: 2
+        if: OwnerProbe\Group\read_other\run() != 9
+            return: 3
+        return: 0
+    Group:
+        b :int 7
+        read_own:
+            return: int
+            run:
+                return: b
+        read_module:
+            return: int
+            run:
+                return: a
+        read_other:
+            return: int
+            run:
+                return: OwnerOther\c
+
+OwnerOther:
+    c :int 9

@@ -1,24 +1,30 @@
 # sys.translate: the census programs not right, by cause (item 36; sonnet)
 
-Release 227 (7098bae00): 126 of 159 right, wrong 0 (`root_slot` waits for the walk's table of needs, mac-opus, 228). With the shares below over 227: 129 right.
+Release 227 (7098bae00): 126 of 159 right, wrong 0. In 228: wide, ldcompare and `apply_unit_root.py` (opus laid it, 27 December). Census of j228b without my other
+shares: 135 of 159, wrong 0.
 
-## To lay (228), one share a cause
+## To lay (229), over join228, in this order
 
-- `apply_wide.py` then `apply_ldcompare.py`: `ldouble` by value, its six comparisons by one C function, an integer to a `ldouble` input, a declared value: 128 of 159,
-  wrong 0 (`power_check`, `power_real`), rows 33 of 33.
+- `apply_unit_program_graph.py` (walk): a unit takes the kernel's base by `Calls\product_graph\root` — `arena\program_graph` of the running Thread's arena — once, at
+  the head (COPIED-METHOD-ROW section 7).
+- `apply_thread_program_graph.py` (kernel thread.lm2): a Thread made by `Thread\arena_graph_limit\create` in an arena the program opened itself is handed
+  `arena\program_graph`. Without it `l1_*` still fall. NATIVE behaviour changes too (`product_graph\root` in such an arena gives the program's graph): opus decides.
+- `apply_alias.py`, then `apply_method.py`: the address of a unit method, a call through a `fnptr:` input. With the two above: `l1_text`, `l1_emit_expr`, `l1_graph`,
+  `mail_admit_takes`, `interpreter_turns_hold` right, no read past the end (probe in `Records\owner_index_to_ref`).
 
-## Held until the walk refuses
+## For 230
 
-- `apply_alias.py` then `apply_method.py`: the address of a unit method and a call through a `fnptr:` input: `mail_admit_takes` right. But `l1_emit_expr`, `l1_text`,
-  `l1_graph` then fall at the run instead of being refused (they compile kernel methods whose unfilled inputs stand in the kernel's graph). The walk writes that read
-  at `kernel/walk.lm2:33806` (227; the `soft` branch, `owner_index_input_to_ref`): there a unit (`state\protos != 0`) with a method that is not the text's should
-  refuse by words. Then the two are to lay.
+- `apply_entry_owner.py` (walk): a general entry is handed the method's owner in `lexical` (COPIED-METHOD-ROW). Generations equal. Callers: LEXICAL-CALLERS.tsv
+  (finder) — the entry callers hand `parent`. Lay with mac's `by_row` and `carried`; the two test rows are mac's.
+
+## Not to lay
+
+- `apply_unit_method_refusal.py` (superseded), `apply_cast.py`, `apply_present.py`; `apply_address.py` (replaced by apply_method).
 
 ## Not freeing anything yet
 
 - `apply_record.py`: a local declared without a value, and a record of the unit by value: `mail` and `iterate_named` pass further, then meet a `cast` in `Post` and
   `lm_cells`.
-- `apply_address.py`: superseded by `apply_method.py`.
 
 ## By the rule (not owed)
 

@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# A value that waits for the right side keeps its slot while the two coordinates of a [2][3] array are worked out. 0 where every sum is right.
+CoordKeep:
+    import: @layout
+    return: int
+    run:
+        g :[2][3]int
+        g[1][2] := 40
+        i :int 1
+        j :int 2
+        k :int 7
+        v :int (k + 0) + g[i][j]
+        if: v != 47
+            return: 1
+        w :int (k + 0) + ((i + 0) + g[i][j])
+        if: w != 48
+            return: 2
+        return: 0

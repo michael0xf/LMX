@@ -1,0 +1,169 @@
+include: "<stddef.h>"
+
+# 40 levels of an expression, 16 nested calls whose waiting actuals pass 32 slots, 70 breaks of one loop: 0 where each value is right
+LevelsDeep:
+    import: @layout
+    add:
+        a :int
+        b :int
+        c :int
+        return: int
+        three:
+            return: a + 10 * b + c
+    ---
+    return: int
+    run:
+        v :int 1 + (2 + (3 + (4 + (5 + (6 + (7 + (8 + (9 + (10 + (11 + (12 + (13 + (14 + (15 + (16 + (17 + (18 + (19 + (20 + (21 + (22 + (23 + (24 + (25 + (26 + (27 + (28 + (29 + (30 + (31 + (32 + (33 + (34 + (35 + (36 + (37 + (38 + (39 + (40)))))))))))))))))))))))))))))))))))))))
+        if: v != 820
+            return: 1
+        w :int LevelsDeep\add\three(15, 2, LevelsDeep\add\three(14, 2, LevelsDeep\add\three(13, 2, LevelsDeep\add\three(12, 2, LevelsDeep\add\three(11, 2, LevelsDeep\add\three(10, 2, LevelsDeep\add\three(9, 2, LevelsDeep\add\three(8, 2, LevelsDeep\add\three(7, 2, LevelsDeep\add\three(6, 2, LevelsDeep\add\three(5, 2, LevelsDeep\add\three(4, 2, LevelsDeep\add\three(3, 2, LevelsDeep\add\three(2, 2, LevelsDeep\add\three(1, 2, LevelsDeep\add\three(0, 2, 1))))))))))))))))
+        if: w != 441
+            return: 2
+        i :int 0
+        while: i < 1000
+            i := i + 1
+            if: i = 500
+                break
+            if: i = 501
+                break
+            if: i = 502
+                break
+            if: i = 503
+                break
+            if: i = 504
+                break
+            if: i = 505
+                break
+            if: i = 506
+                break
+            if: i = 507
+                break
+            if: i = 508
+                break
+            if: i = 509
+                break
+            if: i = 510
+                break
+            if: i = 511
+                break
+            if: i = 512
+                break
+            if: i = 513
+                break
+            if: i = 514
+                break
+            if: i = 515
+                break
+            if: i = 516
+                break
+            if: i = 517
+                break
+            if: i = 518
+                break
+            if: i = 519
+                break
+            if: i = 520
+                break
+            if: i = 521
+                break
+            if: i = 522
+                break
+            if: i = 523
+                break
+            if: i = 524
+                break
+            if: i = 525
+                break
+            if: i = 526
+                break
+            if: i = 527
+                break
+            if: i = 528
+                break
+            if: i = 529
+                break
+            if: i = 530
+                break
+            if: i = 531
+                break
+            if: i = 532
+                break
+            if: i = 533
+                break
+            if: i = 534
+                break
+            if: i = 535
+                break
+            if: i = 536
+                break
+            if: i = 537
+                break
+            if: i = 538
+                break
+            if: i = 539
+                break
+            if: i = 540
+                break
+            if: i = 541
+                break
+            if: i = 542
+                break
+            if: i = 543
+                break
+            if: i = 544
+                break
+            if: i = 545
+                break
+            if: i = 546
+                break
+            if: i = 547
+                break
+            if: i = 548
+                break
+            if: i = 549
+                break
+            if: i = 550
+                break
+            if: i = 551
+                break
+            if: i = 552
+                break
+            if: i = 553
+                break
+            if: i = 554
+                break
+            if: i = 555
+                break
+            if: i = 556
+                break
+            if: i = 557
+                break
+            if: i = 558
+                break
+            if: i = 559
+                break
+            if: i = 560
+                break
+            if: i = 561
+                break
+            if: i = 562
+                break
+            if: i = 563
+                break
+            if: i = 564
+                break
+            if: i = 565
+                break
+            if: i = 566
+                break
+            if: i = 567
+                break
+            if: i = 568
+                break
+            if: i = 569
+                break
+            if: i = 30
+                break
+        if: i != 30
+            return: 3
+        return: 0

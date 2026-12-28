@@ -7,6 +7,8 @@
 <a id="panel"></a>
 ## Как оставить больше места для текста
 
+Внизу редактора нажмите **F3 Expand**, чтобы развернуть панель, или **F3 Restore**, чтобы вернуть её к прежнему размеру. Клава изменит размер вместе с панелью. **^G Find** открывает поиск по тексту.
+
 На телефоне поверните экран вертикально и разверните редактор на обе панели клавишей **F3**. Теперь вызовите Клаву. Текст и клавиши поделят весь экран поровну.
 
 [![Русская раскладка при развёрнутом редакторе](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
@@ -82,6 +84,6 @@
 
 Чтобы подключить отдельного агента, задайте адрес службы в `LMX_KEYBOARD_URL` и имя модели в `LMX_KEYBOARD_MODEL`. Если обе переменные отсутствуют, Клава берёт настройки чата.
 
-На снимках — графический Commander, [собранный из исходников](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui). В архивы версии **229-r2** Клава не входит.
+Клава входит в [графический Commander для Linux и Windows](verify-downloads.ru.md#commander). [Исходный код](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui).
 
 [LMX Tools](read.html?doc=tools&lang=ru#applications) · [LMX Commander](read.html?doc=commander&lang=ru)

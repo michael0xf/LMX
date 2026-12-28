@@ -1639,13 +1639,13 @@ NcWindow:
                     NcConsole\line\put(p\y + 1 + i p\x p\w 0 "")
                     i += 1
                 return: 1
-            c.snprintf(s 16384U "%d:%d  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
+            c.snprintf(s 16384U "%d:%d  ^G Find  %s  Esc Close" (row + 1) (col + 1) sizeKey\label())
             if: State\diagnostic != 0
                 c.snprintf(s 16384U "Reader %d at %d:%d  ^G Find   Esc Close" State\diagnostic State\problemLine State\problemColumn)
             if: State\editable
-                c.snprintf(s 16384U "%d:%d  F2 Save  F9 Run query  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
+                c.snprintf(s 16384U "%d:%d  F2 Save  F9 Run query  ^G Find  %s  Esc Close" (row + 1) (col + 1) sizeKey\label())
                 if: NcDbEditor\State\memory
-                    c.snprintf(s 16384U "%d:%d  F9 Run query  Tab Database  Esc Close  F3 Expand  ^G Find" (row + 1) (col + 1))
+                    c.snprintf(s 16384U "%d:%d  F9 Run query  Tab Database  Esc Close  %s  ^G Find" (row + 1) (col + 1) sizeKey\label())
                 if: NcDbEditor\State\prompt = 1
                     c.strcpy(s "Run command? Y Confirm  N Cancel")
                 if: NcDbEditor\State\prompt = 2
@@ -3301,17 +3301,32 @@ NcWindow:
                     c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop   Esc Hide")
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 @buf[0])
             return: ok
+    sizeKey:
+        return: @char
+        label:
+            if: State\full
+                return: "F3 Restore"
+            return: "F3 Expand"
+    # The background covers every row, including the inactive half-steps.
+    barFill:
+        width :int
+        bottom :int
+        stacked :int
+        paint:
+            NcConsole\line\put(bottom 0 width 1 "")
+            if: stacked
+                NcConsole\line\put(bottom - 1 0 width 1 "")
     # Half-button stagger on alternate lines of a wrapped action bar.
     barEdge:
         width :int
-        cols :int
+        units :int
         lead :int
         line :int
         col :int
         return: int
         at:
             extra :int lead * (1 - line % 2)
-            return: width * (2 * col + extra) / (2 * cols + lead)
+            return: width * (2 * col + extra) / units
     buttons:
         bar :@KernelLmx
         bottom :int
@@ -3326,14 +3341,17 @@ NcWindow:
                 line := NcConsole\device\height() - 1 - State\stacked
             cols :int MixaTerminal\layout\columns(State\stacked bottom amount)
             lead :int MixaTerminal\layout\leading(State\stacked bottom amount)
+            units :int 2 * cols + lead
+            if: bottom && hitX < 0
+                barFill\paint(NcConsole\device\width() (NcConsole\device\height() - 1) State\stacked)
             i :int 0
             buf :[256]char
             while: i < amount
                 j :int i % cols
                 y :int line + i / cols
                 width :int NcConsole\device\width()
-                x :int barEdge\at(width cols lead (i / cols) j)
-                endX :int barEdge\at(width cols lead (i / cols) (j + 1))
+                x :int barEdge\at(width units lead (i / cols) j)
+                endX :int barEdge\at(width units lead (i / cols) (j + 1))
                 if: hitX >= 0
                     if: y = hitY && hitX >= x && hitX < endX
                         return: i + 1
@@ -3343,6 +3361,12 @@ NcWindow:
                     if: bottom
                         c.snprintf(@buf[0] 256U "%d %s" (i + 1) value)
                         value := @buf[0]
+                        if: i = 2 && State\popup = 0 && State\inputMode = 0 && State\phase = 0 && State\results = 0
+                            focused :@Page side\get(State\side)
+                            if: focused\terminalId != 0 || focused\mode = 13 || focused = State\reader || (focused\chat && focused\chatChoice < 0)
+                                value := sizeKey\label() + 1
+                                if: NcConsole\measure\length(value) > endX - x
+                                    value := sizeKey\label() + 3
                     NcConsole\line\put(y x endX - x 1 value)
                 i += 1
             return: 0
@@ -3971,6 +3995,11 @@ NcWindow:
                 return: 1
             if: State\active > 0 && (k = 13 || k = 27) && NcSessions\job\dismiss(State\active)
                 return: 1
+            if: k = 1202 && State\shown && State\popup = 0 && State\phase = 0 && State\inputMode = 0 && State\results = 0
+                panelOwner :@Page side\get(State\side)
+                if: (panelOwner = State\reader && State\editable = 0 && NcIde\State\owner = 0) || (panelOwner\chat && panelOwner\chatChoice < 0)
+                    if: buttons\draw(State\bottom 1 NcConsole\device\mouseX() NcConsole\device\mouseY()) = 3
+                        k := 1003
             if: k = 1201
                 fit :int NcSessions\fit\resize(NcConsole\device\height() - 1 NcConsole\device\width())
                 return: 1

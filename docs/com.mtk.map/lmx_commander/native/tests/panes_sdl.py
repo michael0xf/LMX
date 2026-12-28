@@ -73,7 +73,8 @@ def geometry(exe):
             assert 'Right.txt' in frame and 'Left.txt' not in frame
             ui.event('portrait')
             ui.wait('Bottom', 5)
-            ui.event('F3')
+            tap(ui, '3 Expand')
+            ui.wait('Restore', 5)
             ui.event('Alt+K')
             box, cols, rows, cw, ch = bounds(ui)
             width, half = cols*cw, (rows - 4)*ch//2

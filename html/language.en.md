@@ -112,8 +112,8 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 The kit also includes headers, examples, the Python package, a verification program and licenses.
 
-- [LMX Commander 229-r2 for Linux x86-64](verify-downloads.en.md#commander) · ZIP 17.64 MB · 54.33 MB unpacked
-- [LMX Commander 229-r2 for Windows x64](verify-downloads.en.md#commander) · ZIP 16.14 MB · 48.90 MB unpacked
+- [LMX Commander 229-r3 for Linux x86-64](verify-downloads.en.md#commander) · ZIP 18.15 MB · 55.78 MB unpacked
+- [LMX Commander 229-r3 for Windows x64](verify-downloads.en.md#commander) · ZIP 16.53 MB · 50.10 MB unpacked
 
 The full Commander package includes graphical and terminal modes, built-in applications and database drivers. Compilers and Python are installed separately. On Linux, the window uses the system FreeType, HarfBuzz and Fontconfig libraries. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
 

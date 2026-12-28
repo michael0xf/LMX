@@ -2,10 +2,10 @@
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [Сайт LMX](https://michael0xf.github.io/LMX/)
 
-Для каждого ZIP есть отдельная подпись Ed25519. Скачайте архив, его подпись и [открытый ключ](downloads/229-r2/LMX-Ed25519.pem) в одну папку. В этой папке выполните команду для вашего архива. Пример для Commander под Linux x86-64 с OpenSSL 3.
+Для каждого ZIP есть отдельная подпись Ed25519. Скачайте архив, его подпись и [открытый ключ](downloads/229-r3/LMX-Ed25519.pem) в одну папку. В этой папке выполните команду для вашего архива. Пример для Commander под Linux x86-64 с OpenSSL 3.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-229-r2-linux-x86_64.zip -sigfile LMX-Commander-Window-229-r2-linux-x86_64.zip.sig
+openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-229-r3-linux-x86_64.zip -sigfile LMX-Commander-Window-229-r3-linux-x86_64.zip.sig
 ```
 
 При успешной проверке OpenSSL выведет `Signature Verified Successfully`. При ошибке не запускайте программу. Размеры на сайте указаны для ZIP, 1 МБ равен 1 000 000 байт.
@@ -13,8 +13,8 @@ openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-W
 <a id="commander"></a>
 ## LMX Commander
 
-- [Linux x86-64 · 229-r2 · ZIP 17,64 МБ](downloads/229-r2/LMX-Commander-Window-229-r2-linux-x86_64.zip) · после распаковки 54,33 МБ · [.sig](downloads/229-r2/LMX-Commander-Window-229-r2-linux-x86_64.zip.sig) · [SHA-256](downloads/229-r2/SHA256SUMS) · [Подпись списка](downloads/229-r2/SHA256SUMS.sig)
-- [Windows x64 · 229-r2 · ZIP 16,14 МБ](downloads/229-r2/LMX-Commander-Window-229-r2-windows-x64.zip) · после распаковки 48,90 МБ · [.sig](downloads/229-r2/LMX-Commander-Window-229-r2-windows-x64.zip.sig) · [SHA-256](downloads/229-r2/SHA256SUMS) · [Подпись списка](downloads/229-r2/SHA256SUMS.sig)
+- [Linux x86-64 · 229-r3 · ZIP 18,15 МБ](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip) · после распаковки 55,78 МБ · [.sig](downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip.sig) · [SHA-256](downloads/229-r3/SHA256SUMS) · [Подпись списка](downloads/229-r3/SHA256SUMS.sig)
+- [Windows x64 · 229-r3 · ZIP 16,53 МБ](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip) · после распаковки 50,10 МБ · [.sig](downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip.sig) · [SHA-256](downloads/229-r3/SHA256SUMS) · [Подпись списка](downloads/229-r3/SHA256SUMS.sig)
 
 Распакуйте архив и перейдите в каталог `LMX-Commander`.
 

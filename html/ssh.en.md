@@ -7,7 +7,7 @@ On a remote computer, change to the directory containing a program, fix a mistak
 <a id="platforms"></a>
 ## What comes with Commander
 
-Built from source, Commander opens the SSH connection and displays the remote screen using the bundled libssh2, mbedTLS and libvterm libraries. You can connect without installing or configuring a separate SSH client.
+Commander opens the SSH connection and displays the remote screen using the bundled libssh2, mbedTLS and libvterm libraries. You can connect without installing or configuring a separate SSH client.
 
 - **Linux** — Commander **does not launch** the system OpenSSH client (`/usr/bin/ssh`) or a local `/bin/sh` to connect.
 - **macOS** — Commander **does not use** the system `/usr/bin/ssh`, Terminal.app or Keychain.
@@ -15,7 +15,7 @@ Built from source, Commander opens the SSH connection and displays the remote sc
 
 On all three platforms, the remote host provides the shell and pseudoterminal. Commander does not contact `ssh-agent` or read `~/.ssh/config` or `~/.ssh/known_hosts`. When you first connect, enter the host address instead of an OpenSSH alias. Commander stores profiles and host key fingerprints in `.lmx-ssh.sqlite3` in your home directory.
 
-The published **229-r2** build still uses system OpenSSH on Linux and macOS. Its Windows edition provides the [local terminal](read.html?doc=commander&lang=en#terminal) only.
+The [Commander 229-r3 downloads for Linux and Windows](verify-downloads.en.md#commander) include built-in SSH in both window and terminal modes.
 
 <a id="connect"></a>
 ## Connecting

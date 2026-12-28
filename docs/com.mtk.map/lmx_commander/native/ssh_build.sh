@@ -58,6 +58,8 @@ else
 fi
 cd "$dest"
 for file in $(awk '/^CSOURCES =/{on=1;next} on && /\.c/{print $1} !/\\$/{on=0}' src/Makefile.inc); do
+    # Commander supplies its own keys. Do not link the unused SSH agent backends.
+    [ "$file" != agent.c ] || continue
     "$cc" -std=c99 -DNDEBUG -DLIBSSH2_MBEDTLS -DLIBSSH2_STATIC \
         -Iinclude -Isrc -I"$vendor/mbedtls/include" -I"$vendor/mbedtls/library" "$@" \
         -c "src/$file" -o "${file%.c}.o"

@@ -100,15 +100,23 @@ NcDbEditor:
             h :int NcConsole\device\height()
             if: w < 24 || h < 10
                 return: 0
-            count :int 4
-            if: State\prompt || (w < 48 && NcWindow\State\stacked = 0)
+            stacked :int NcWindow\State\stacked
+            count :int 4 + NcKeyPanel\control\available()
+            if: State\prompt || (count = 4 && w < 48 && stacked = 0)
                 count := 2
-            cols :int count / (1 + NcWindow\State\stacked)
+            if: hitX < 0
+                NcWindow\barFill\paint(w (h - 1) stacked)
+            # Five actions wrap as two centred above three. Confirmation
+            # keeps the original two actions and their separate hit areas.
+            first :int count / (1 + stacked)
+            units :int 2 * first + stacked * (1 + count % 2)
             i :int 0
             while: i < count
-                x :int NcWindow\barEdge\at(w cols NcWindow\State\stacked (i / cols) (i % cols))
-                endX :int NcWindow\barEdge\at(w cols NcWindow\State\stacked (i / cols) (i % cols + 1))
-                y :int h - 1 - NcWindow\State\stacked + i / cols
+                line :int i >= first
+                col :int i - line * first
+                x :int NcWindow\barEdge\at(w units stacked line col)
+                endX :int NcWindow\barEdge\at(w units stacked line (col + 1))
+                y :int h - 1 - stacked + line
                 key :int 1009
                 label :@char "F9 Run query"
                 if: State\prompt
@@ -130,11 +138,34 @@ NcDbEditor:
                             if: State\memory
                                 key := 9
                                 label := "Tab Database"
-                        if: i = 2
+                        if: i = 2 && count = 5
+                            key := 7
+                            label := "^G Find"
+                        if: i = count - 2 && count >= 4
                             key := 1003
-                            label := "F3 Expand"
-                            if: NcWindow\State\full
-                                label := "F3 Restore"
+                            label := NcWindow\sizeKey\label()
+                    if: count = 5 && NcConsole\measure\length(label) > endX - x
+                        if: key = 1009
+                            label := "F9 Run"
+                        if: key = 1003
+                            label := NcWindow\sizeKey\label() + 3
+                        if: key = 9
+                            label := "Tab DB"
+                        if: key = 27
+                            label := "Esc"
+                        if: NcConsole\measure\length(label) > endX - x
+                            if: key = 1003
+                                label := "F3 +"
+                                if: NcWindow\State\full
+                                    label := "F3 -"
+                            if: key = 1009
+                                label := "F9"
+                            if: key = 1002
+                                label := "F2"
+                            if: key = 7
+                                label := "Find"
+                            if: key = 9
+                                label := "Tab"
                 if: hitX < 0
                     NcConsole\line\put(y x endX - x 1 label)
                 else:

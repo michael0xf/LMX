@@ -112,8 +112,8 @@ LMX совмещает выразительность динамических �
 
 Кроме библиотеки, в комплект входят заголовочные файлы, примеры, пакет для Python, программа проверки и лицензии.
 
-- [LMX Commander 229-r2 для Linux x86-64](verify-downloads.ru.md#commander) · ZIP 17,64 МБ · 54,33 МБ после распаковки
-- [LMX Commander 229-r2 для Windows x64](verify-downloads.ru.md#commander) · ZIP 16,14 МБ · 48,90 МБ после распаковки
+- [LMX Commander 229-r3 для Linux x86-64](verify-downloads.ru.md#commander) · ZIP 18,15 МБ · 55,78 МБ после распаковки
+- [LMX Commander 229-r3 для Windows x64](verify-downloads.ru.md#commander) · ZIP 16,53 МБ · 50,10 МБ после распаковки
 
 В полную сборку Commander входят графический и терминальный режимы, встроенные приложения и драйверы баз данных. Компиляторы и Python устанавливаются отдельно. В Linux для отображения текста в окне используются системные библиотеки FreeType, HarfBuzz и Fontconfig. Для сборки программ [транслятор LMX и компилятор C можно установить вместе](verify-downloads.ru.md#compiler).
 

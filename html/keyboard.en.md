@@ -7,6 +7,8 @@ Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=
 <a id="panel"></a>
 ## Making room for text
 
+Tap **F3 Expand** at the bottom of the editor to fill the window or **F3 Restore** to return to the previous panel size. Klava resizes with the panel. Tap **^G Find** to search the text.
+
 Hold your phone upright and press **F3** to expand the editor across both panels. Open Klava. The document and the keyboard now share the screen equally.
 
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
@@ -82,6 +84,6 @@ The agent checks words of 5–32 lowercase letters in a single alphabet, Latin o
 
 To use a separate agent, set `LMX_KEYBOARD_URL` to the service address and `LMX_KEYBOARD_MODEL` to the model name. If neither variable is set, Klava uses the chat settings.
 
-These screenshots show the graphical edition of Commander [built from source](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui). The **229-r2** downloads do not include Klava.
+Klava comes with [graphical Commander for Linux and Windows](verify-downloads.en.md#commander). [Source code](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui).
 
 [LMX Tools](read.html?doc=tools&lang=en#applications) · [LMX Commander](read.html?doc=commander&lang=en)

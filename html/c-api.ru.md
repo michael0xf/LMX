@@ -641,7 +641,7 @@ seconds: 60
 
 Сама библиотека с графом ядра и загрузчиком занимает **10,36 МБ** (Linux x86-64, `liblmx.so`), **10,30 МБ** (Windows x64, `lmx.dll`) и **11,29 МБ** (macOS · Intel, `liblmx.dylib`). Сколько придётся получить сверх того, зависит от того, что вы собрались делать.
 
-Полная сборка [LMX Commander 229-r2](verify-downloads.ru.md#commander) для Linux x86-64 занимает 17,64 МБ в архиве и 54,33 МБ после распаковки. [LMX Commander 229-r2](verify-downloads.ru.md#commander) для Windows x64 занимает 16,14 МБ в архиве и 48,90 МБ после распаковки. В каталоге LMX есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
+Полная сборка [LMX Commander 229-r3](verify-downloads.ru.md#commander) для Linux x86-64 занимает 18,15 МБ в архиве и 55,78 МБ после распаковки. [LMX Commander 229-r3](verify-downloads.ru.md#commander) для Windows x64 занимает 16,53 МБ в архиве и 50,10 МБ после распаковки. В каталоге LMX есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

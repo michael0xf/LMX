@@ -1,7 +1,7 @@
-# ed25519 3d4b5a3ad6e3792a3be8fdec50f50f097f5acef05cf077acd80f5297a8199f61a4d8d119eb026627634871d2fc55df11d3aea3f8baa4fdaaa3381a39ea748604
+# ed25519 116d11bc9794c136f7a9a57d4601f72b4d50368126142d583fcd933e816a1978336f4aaf292c7c7df3adec14abc4212fa13dc28c65b7e12578acb07a884a1d04
 catalogue:
     format: 1
-    serial: 15
+    serial: 16
     date: "2026-12-28"
     module:
         name: "toy"
@@ -528,3 +528,33 @@ catalogue:
         lmx: 226
         archive: "zip"
         entry: "LMX-Commander/mix"
+    module:
+        name: "commander-window"
+        version: "229-r3"
+        kind: "app"
+        platform: "linux-x86_64-gnu"
+        needs: "-"
+        bytes: 18153431
+        path: "apps/LMX-Commander-Window-229-r3-linux-x86_64.zip"
+        primary: "https://michael0xf.github.io/LMX/html/downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip"
+        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/229-r3/LMX-Commander-Window-229-r3-linux-x86_64.zip"
+        sha256: "6e2c7f48846cc5b05b3c38d134d783a30d2687f12a94cce9db369d3f7937c28b"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX-Commander/mix"
+    module:
+        name: "commander-window"
+        version: "229-r3"
+        kind: "app"
+        platform: "windows-x86_64"
+        needs: "-"
+        bytes: 16529446
+        path: "apps/LMX-Commander-Window-229-r3-windows-x64.zip"
+        primary: "https://michael0xf.github.io/LMX/html/downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip"
+        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/229-r3/LMX-Commander-Window-229-r3-windows-x64.zip"
+        sha256: "8740c3ca804592285eb251f3d333120863bee0003e67ac9294730d944601d9b0"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX-Commander/mix.exe"

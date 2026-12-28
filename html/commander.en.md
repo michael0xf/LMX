@@ -208,7 +208,7 @@ If the owner permits you to [run programs](https://github.com/michael0xf/LMX/blo
 <a id="terminal"></a>
 ## Command line and terminals
 
-**In the graphical Commander built from source**, choose **Left → Терминал** or **Right → Терминал**, or press **Ctrl+O** in the panel you want. The command log opens there. The other panel can keep showing files, an editor or another running program.
+**In graphical Commander**, choose **Left → Терминал** or **Right → Терминал**, or press **Ctrl+O** in the panel you want. The command log opens there. The other panel can keep showing files, an editor or another running program.
 
 Type `pty cat -n` and press **Enter**. Press **Ctrl+Tab** to switch panels and run `pty cat` there. Input goes to the terminal with the cursor. Press **F3** or **Alt+Enter** to expand it across both panels and again to restore it. **Ctrl+U** swaps the panels. **Alt+K** splits just the current panel between the terminal and [Klava](read.html?doc=keyboard&lang=en).
 

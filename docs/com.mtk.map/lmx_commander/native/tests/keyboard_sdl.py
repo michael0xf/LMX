@@ -123,25 +123,29 @@ def check_grid(ui, extra, side_block=False):
     free = height - len(main)*d
     gaps = [tops[0] - y] + [b - a - d for a, b in zip(tops, tops[1:])]
     gaps.append(y + height - tops[-1] - d)
-    ordinary = gaps[3:-2]
-    group = gaps[1:3] + gaps[-2:]
+    # The number row has the same pitch to QWERTY as QWERTY to ASDF.
+    # A second large gap is only needed under the inline function keys.
+    numbers = 2 if side_block else 3
+    ordinary = gaps[numbers:-2]
+    group = gaps[1:numbers] + gaps[-2:]
     assert sum(gaps) == free and min(gaps) >= 0
-    assert len(set(group)) == 1 and max(ordinary) - min(ordinary) <= 1
+    unit = free / (10 if side_block else 12)
+    assert all(abs(g - unit) < 1 for g in [gaps[0], *ordinary]), gaps
+    assert all(abs(g - 2*unit) < 1 for g in group), gaps
     if side_block:
-        assert abs(gaps[0] - free/11) <= 0.51
-        if height == 330 and d == 47:
-            assert gaps == [4, 11, 11, 0, 0, 11, 11]
+        # The centres use cumulative offsets so rounding never drifts.
+        for i, units in enumerate((1, 3, 4, 5, 6, 8)):
+            assert abs(tops[i] - y - i*d - units*unit) <= 0.51, gaps
     else:
-        assert all(abs(g - free/12) < 1 for g in [gaps[0], *ordinary]), gaps
-        assert abs(group[0] - free/6) < 1, gaps
+        assert len(set(group)) == 1, gaps
     right = rows[3][-1].x
     if side_block:
         block = sorted(rows[1], key=lambda k: (k.y, k.x))
         assert block == rows[1]
         assert abs(block[0].x - right - d - 2*gap) <= 1.01
         # Four rows share the old five-row span, including both end centres.
-        pitch = d + group[0]
-        top = main[2][0].y - d - sum(ordinary)/len(ordinary)/2 - pitch
+        pitch = d + 2*unit
+        top = y + r + 1.5*unit
         for i, k in enumerate(block):
             assert abs(k.y - top - (i//3)*4*pitch/3) <= 1.01
             assert abs(k.x - block[0].x - (i%3)*step) <= 1.01
@@ -290,7 +294,7 @@ def compose(ui):
 def check_editor_bar(ui, lines):
     frame = ui.frame()
     body = frame.splitlines()[:-lines]
-    assert frame.count('F9 Run query') == frame.count('F2 Save') == 1, frame
+    assert frame.count('F9 Run query') == frame.count('F2 Save') == frame.count('^G Find') == 1, frame
     assert not any('F9 Run query' in row or 'F2 Save' in row or '^G Find' in row for row in body), frame
     assert any('Edit ' in row and '  1:' in row and '[Kbd]' not in row for row in body), frame
     assert '[Kbd]🔎↓' in frame, frame
@@ -302,7 +306,8 @@ def layouts(ui):
     # Del in the compact header still deletes the character at the cursor.
     press(ui, 'x', '←', 'Del')
     ui.wait('aхвост', 5)
-    press(ui, 'F3')
+    tap(ui, 'F3 Expand')
+    ui.wait('F3 Restore', 5)
     wide = check_grid(ui, 2, side_block=True)
     block = sorted((k for k in wide if k.row == 2), key=lambda k: (k.y, k.x))
     check_editor_bar(ui, 1)
@@ -335,27 +340,35 @@ def layouts(ui):
     press(ui, 'F3')
     large = check_grid(ui, 2)
     assert large[0].radius > small[0].radius
-    # The wide layout moves the function row, not the number row.
-    def rhythm(keys, compact):
-        def y(row):
-            return next(k.y for k in keys if k.row == row and k.index == 0)
-        first, second = (1, 2) if compact else (2, 3)
-        return (y(second) - y(first)) * (5 - second) / (y(5) - y(second))
-    for layout in (wide, small):
-        assert abs(rhythm(layout, False) - rhythm(large, True)) <= 1/layout[0].radius
-
     # The wrapped editor toolbar offsets the upper line by half a button.
     check_editor_bar(ui, 2)
     upper, lower = ui.frame().splitlines()[-2:]
-    assert (upper.index('F9 Run query'), upper.index('F2 Save')) == (9, 27), upper
-    assert (lower.index('F3 Restore'), lower.index('Esc Restore')) == (0, 18), lower
+    assert (upper.index('F9 Run query'), upper.index('F2 Save')) == (7, 22), upper
+    assert (lower.index('^G Find'), lower.index('F3 Restore'), lower.index('Esc Restore')) == (0, 15, 30), lower
     assert ui.frame().count('⎗') == 1
     tap(ui, 'F3 Restore')
+    ui.wait('F3 Expand', 5)
+    tap(ui, '^G Find')
+    ui.wait('Find text', 5)
+    ui.event('Escape')
+    ui.wait('F3 Expand', 5)
     assert keycaps(ui) == small and ui.frame().count('⎗') == 2
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()
     assert bmp[:2] == b'BM'
-    assert int.from_bytes(bmp[18:22], 'little') < int.from_bytes(bmp[22:26], 'little', signed=True)
+    width = int.from_bytes(bmp[18:22], 'little')
+    assert width < int.from_bytes(bmp[22:26], 'little', signed=True)
+    # Both staggered rows must have an uninterrupted cyan background,
+    # including the blank areas beyond the first and last buttons.
+    ui.event('keybounds')
+    cell = int((ui.tmp / 'sdl.bounds').read_text().split()[-1])
+    offset = int.from_bytes(bmp[10:14], 'little')
+    pixel = int.from_bytes(bmp[28:30], 'little') // 8
+    stride = (width * pixel + 3) & ~3
+    for row in (1, 2):
+        start = offset + (row * cell - 1) * stride
+        assert all(bmp[i:i+3] == bytes((170, 170, 0))
+                   for i in range(start, start + width * pixel, pixel)), row
     press(ui, 'ж', '⇧', 'Ж', '␣', 'EL', 'α', 'β', 'PT', 'ç')
     ui.wait('aB яжЖ αβçхвост', 5)
     # Both arrows cross a whole UTF-8 character.

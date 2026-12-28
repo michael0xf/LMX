@@ -142,6 +142,18 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 1. Решение, ответ помощнику и одобрение плана приводят фразу документа, которая решает вопрос. Решающий сам открывает её в документе: пересказ в чужой записке источник не заменяет. Если такой фразы нет, ответ помечают как вывод решающего и показывают автору; по такому выводу не строят.
 2. Новый механизм строят, только если его требует фраза документа или поручение автора. Если такой фразы нет, а из документов следует, что механизм не нужен, его не строят. Ограничение затравки или инструмента не становится правилом ядра.
 
+<a id="look-for-the-draft-first"></a>
+
+## Сначала найти черновик Astra
+
+Слова автора, 28 декабря 2026 года: «Вы там смотрите, там в черновиках-то много — я Астру просил буквально на всё черновики делать, это у неё была чуть ли не основная работа, а вы их теряете».
+
+Прежде чем проектировать или писать форму языка, операцию или часть ядра, исполнитель ищет её черновик. Начинать с [библиотеки операций](docs/spec/patterns/LMX_Fn_Receivers/), затем [`docs/com.mtk.map`](docs/com.mtk.map/), [`docs/runtime_server`](docs/runtime_server/), [`docs/tasks`](docs/tasks/), `docs/spec/examples`, остальные `docs/spec/patterns`, `docs/core_catalog` и `lmx-dev/redesign/astra`. Общую опись ведёт finder: `dev/k3-work/finder/ASTRA-DRAFTS-20261228.md`.
+
+Найденный черновик подключают: ядро получает то, что черновик у него спрашивает, а сам черновик правят там, где он расходится с книгой. Вторую реализацию рядом с черновиком пишут, только если в пункте плана сказано, почему черновик не подходит.
+
+В пункте плана и в письме о готовой части стоит строка «черновик: путь» или «черновика нет, искал там-то».
+
 <a id="speed-up-lmx-only"></a>
 **Only LMX is made faster; a script is rewritten in LMX.** The author, 25 December 2026 (verbatim): «ускоряем только LMX, Python не ускоряем а переписываем на LMX». No Python, shell, PowerShell or JavaScript of the project is optimised. A slow script goes up in the queue of [item 19 of the plan](work_plan.md); what the sites cannot work without stays. On 27 December 2026 he added (verbatim): «вообще, лишних сил на иноязычные скрипты не тратьте — они всё равно все переписываются». So a Python, shell, PowerShell or JavaScript script gets only the small mend without which today's work stops; it is not extended, polished or moved to LMX parameters. New checks and tools are written in LMX.
 

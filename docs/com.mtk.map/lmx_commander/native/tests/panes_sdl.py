@@ -81,7 +81,8 @@ def geometry(exe):
             assert 'Right.txt' not in ui.frame()
             press(ui, '⇄')
             assert bounds(ui)[0] == (0, 2*ch, width, half)
-            press(ui, '⇄', '×')
+            press(ui, '⇄')
+            tap(ui, '[Kbd]')
             assert not keycaps(ui) and 'Right.txt' not in ui.frame()
             ui.event('Alt+Return')
             ui.wait('Right.txt', 5)
@@ -95,7 +96,7 @@ def geometry(exe):
             ui.event('divider 27')
             assert bounds(ui)[0] == (0, 2*ch + 27*ch//2, width, 27*ch//2)
             assert 'Right.txt' in ui.frame()
-            press(ui, '×')
+            tap(ui, '[Kbd]')
             ui.event('Ctrl+O')
             assert 'Right.txt' in ui.wait('Left.txt', 5)
         finally:
@@ -162,7 +163,8 @@ def exercise(exe):
             pair(ui, 'beta', 'alpha')
             left = key(ui, 'US')
             assert left.x < right.x
-            press(ui, '⇄', 'o', 'n', 'e', '↵', '×')
+            press(ui, '⇄', 'o', 'n', 'e', '↵')
+            tap(ui, '[Kbd]')
             pair(ui, 'one', 'alpha')
 
             # A mouse click focuses a PTY without reopening it. Detaching

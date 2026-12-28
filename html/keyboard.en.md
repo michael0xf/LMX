@@ -11,13 +11,13 @@ Hold your phone upright and press **F3** to expand the editor across both panels
 
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
-When there’s room on the right, Klava wraps the entire number row into four rows of three keys, in the original order — `123`, `456`, `789`, `0-=`. All symbols you type with **⇧** and **Á** (AltGr) move with their keys. You’ll find **Ins** above `1` and **Del** above `3`. Narrow the panel and the numbers return to the row above the letters. **Del** moves to the right end of the top row and **Ins** to the end of the function row.
+The numbers always stay above the letters. In a narrow panel, **F1** through **F10**, **Á** (AltGr) and **⇪** (Caps Lock) sit above the numbers. When there’s room on the right, these twelve keys move there, three to a row.
 
 Turn the device sideways. If your hands cover the last line, tap **⇄** to move the keys above the document. Tap it again to move them back.
 
 [![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png) [![Keys above the document after tapping ⇄](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)
 
-Tap **×** or press **Alt+K** to close Klava and give the editor its full area back.
+To close Klava and give the editor its full area back, tap **⌨** in the editor header again or press **Alt+K**.
 
 <a id="terminal"></a>
 ## Typing commands while watching the output

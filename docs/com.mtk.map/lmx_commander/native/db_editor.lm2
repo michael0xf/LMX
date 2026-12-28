@@ -106,8 +106,8 @@ NcDbEditor:
             cols :int count / (1 + NcWindow\State\stacked)
             i :int 0
             while: i < count
-                x :int w * (i % cols) / cols
-                endX :int w * (i % cols + 1) / cols
+                x :int NcWindow\barEdge\at(w cols NcWindow\State\stacked (i / cols) (i % cols))
+                endX :int NcWindow\barEdge\at(w cols NcWindow\State\stacked (i / cols) (i % cols + 1))
                 y :int h - 1 - NcWindow\State\stacked + i / cols
                 key :int 1009
                 label :@char "F9 Run query"

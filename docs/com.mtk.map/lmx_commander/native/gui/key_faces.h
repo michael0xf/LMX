@@ -39,9 +39,9 @@ typedef struct {
     char label[16];
 } NcFace;
 static struct {
-    int x,y,w,h,r,n,numeric,rows,group_gap;
+    int x,y,w,h,r,n,side_block,rows,group_gap;
     double gap_x,gap_y,top_gap;
-    NcFace face[82];
+    NcFace face[81];
 } pad;
 
 /* Split the owner's original rectangle just once. Keep a whole number
@@ -71,19 +71,19 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
     diameter=SDL_min(diameter,513);
     if (diameter<3) return 0;
     if (!(diameter&1)) --diameter;
-    pad.numeric=pad.w*11>=diameter*(16*11+17);
-    if (pad.numeric) {
+    pad.side_block=pad.w*11>=diameter*(16*11+17);
+    if (pad.side_block) {
         diameter=SDL_min(pad.w*11/(16*11+17),pad.h*22/(6*22+21));
         diameter=SDL_min(diameter,513);
         if (!(diameter&1)) --diameter;
     }
     pad.r=diameter/2;
-    int columns=pad.numeric?16:13;
-    pad.rows=7-pad.numeric;
-    pad.gap_x=(pad.w-columns*diameter)/(double)(columns+pad.numeric);
+    int columns=pad.side_block?16:13;
+    pad.rows=7-pad.side_block;
+    pad.gap_x=(pad.w-columns*diameter)/(double)(columns+pad.side_block);
     const int expanded=4;
     int gaps=pad.rows+1, free_y=pad.h-pad.rows*diameter;
-    if (pad.numeric) {
+    if (pad.side_block) {
         /* Match the compact layout's centre-to-centre rhythm. Its three
            letter steps span 143 pixels for a 59-pixel group step. */
         const double ratio=59.0/(143.0/3);
@@ -106,33 +106,29 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
 }
 
 static double nc_row_top(int line) {
-    /* Group gaps before and after F1..F10, before Ctrl and below it. */
+    /* Group gaps around the second visible row and the bottom row. */
     int expanded=(line>=1)+(line>=2)+(line==pad.rows-1);
     int single=line-expanded;
     return pad.top_gap+line*(2*pad.r+1)+single*pad.gap_y+expanded*pad.group_gap;
 }
 
-static double nc_main_slot(int line,int col) {
-    if (line==0) {
-        /* Close, AI, swap, one empty slot, then the visible layouts
-           and modifiers. Keep the original control IDs for input. */
+static double nc_main_slot(int row,int col) {
+    if (row==0) {
+        /* Keep the header together. Leave one slot after the swap control
+           and the former AltGr slot before Backspace. */
         int extra=(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
-        double margin=extra?0.5:1;
-        double start=margin+pad.numeric;
-        if (col==9) return start;
-        if (col==0) return start+1;
-        if (col==8) return start+2;
-        if (col==12) return 12-margin; /* Del, compact only */
-        return start+4+(col-1)-(col>=5?2-extra:0);
+        double start=pad.side_block?0:(extra?0.5:1);
+        if (col<3) return start+col;
+        if (col==9) return start+(extra?11:10);
+        return start+col+1+(col==8)-(col>=7?2-extra:0);
     }
-    if (line==1 && col==11) return 12; /* Ins, compact only */
-    if (line==pad.rows-1) {
+    if (row==1) return col+1; /* F1..F10, AltGr, Caps Lock */
+    if (row==6) {
         /* Keep the arrow pairs together on either side of Space. */
         return 0.5+1.5*col-0.5*((col>=3)+(col>=7));
     }
-    /* Anchor the stagger to the last letter row in either layout. */
-    int inset=(pad.rows-2-line)&1;
-    return col+0.5*inset;
+    /* Numbers and letters retain their stagger in both layouts. */
+    return col+((row&1)?0:0.5);
 }
 
 void nc_keycap(int row,int col,int role,const char *label) {
@@ -141,19 +137,18 @@ void nc_keycap(int row,int col,int role,const char *label) {
     b->row=row; b->col=col; b->role=role;
     /* Preserve logical key IDs. Only the visible layout changes. */
     int d=2*pad.r+1;
-    int side=pad.numeric && (row==2 || (row==1 && col>=11));
+    int side=pad.side_block && row==1;
     double slot,y;
     if (side) {
+        /* The four function rows span the same height as the former
+           five-row number block, from the first centre to the last. */
         double pitch=d+pad.group_gap;
-        /* Lift the whole block another half diameter, keeping its pitch. */
-        double first=nc_row_top(2)-d-pad.gap_y/2;
-        /* Ins and Del straddle an empty slot above the wrapped number row. */
-        slot=13+(row==1?2*(col-11):col%3);
-        y=first+(row==1?-1:col/3)*pitch;
+        double top=nc_row_top(2)-d-pad.gap_y/2-pitch;
+        slot=13+col%3;
+        y=top+(col/3)*(4*pitch/3);
     } else {
-        int line=row-(pad.numeric && row>2);
-        if (row==1 && col==12) line=0; /* Del moves to the header. */
-        slot=nc_main_slot(line,col);
+        int line=row-(pad.side_block && row>1);
+        slot=nc_main_slot(row,col);
         y=nc_row_top(line);
     }
     double x=slot*d+(slot+0.5+side)*pad.gap_x;
@@ -176,7 +171,6 @@ static int nc_key_hit(float x,float y) {
 static NcInk nc_face_ink(int role,int light) {
     if (role==1) return (NcInk){0xc9f8ff,0x125170};
     if (role==4) return (NcInk){0x042039,0x6ce5d2};
-    if (role==5) return (NcInk){0xffedee,0x873951};
     if (role==6) return (NcInk){0xe7eaff,0x364d86};
     return light ? (NcInk){0x122c56,0xc4e0fa} : (NcInk){0xe8f6ff,0x1e467d};
 }

@@ -67,7 +67,7 @@ def laptop(ui):
         after = ui.frame()
         ui.event(event)
         assert ui.frame() == after
-    press(ui, '×')
+    tap(ui, '[Kbd]')
 
 
 def terminal(ui):
@@ -164,7 +164,7 @@ def exercise(exe):
             ui.wait('row 120', 4)
             click(ui, 0, 'prev')
             assert 'Edit *' not in ui.frame()
-            press(ui, '×')
+            tap(ui, '[Kbd]')
             ui.event('Escape')
             ui.wait('Left-00.txt', 4)
             assert document.read_bytes() == original.encode()

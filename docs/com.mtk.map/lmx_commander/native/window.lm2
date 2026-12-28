@@ -2446,7 +2446,7 @@ NcWindow:
             NcConsole\line\put(row + 1 0 width 4 hint)
             if: State\note != 0
                 NcConsole\line\put(row + 1 0 width 5 State\note)
-            if: NcKeyPanel\control\available() && NcKeyPanel\State\page = 0 && State\shown
+            if: NcKeyPanel\control\available() && State\shown
                 NcConsole\line\put(row + 1 (width - 5) 5 c.NC_KEY_BUTTON "[Kbd]")
             NcConsole\cursor\finish(row (2 + col))
             return: 1
@@ -3285,6 +3285,17 @@ NcWindow:
                     c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop   Esc Hide")
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 @buf[0])
             return: ok
+    # Half-button stagger on alternate lines of a wrapped action bar.
+    barEdge:
+        width :int
+        cols :int
+        lead :int
+        line :int
+        col :int
+        return: int
+        at:
+            extra :int lead * (1 - line % 2)
+            return: width * (2 * col + extra) / (2 * cols + lead)
     buttons:
         bar :@KernelLmx
         bottom :int
@@ -3304,11 +3315,9 @@ NcWindow:
             while: i < amount
                 j :int i % cols
                 y :int line + i / cols
-                extra :int 0
-                if: i < cols
-                    extra := lead
-                x :int NcConsole\device\width() * (2 * j + extra) / (2 * cols + lead)
-                endX :int NcConsole\device\width() * (2 * j + 2 + extra) / (2 * cols + lead)
+                width :int NcConsole\device\width()
+                x :int barEdge\at(width cols lead (i / cols) j)
+                endX :int barEdge\at(width cols lead (i / cols) (j + 1))
                 if: hitX >= 0
                     if: y = hitY && hitX >= x && hitX < endX
                         return: i + 1
@@ -3383,7 +3392,7 @@ NcWindow:
                         if: p = NcKeyPanel\State\page
                             NcKeyPanel\panel\paint(p)
                         result :int panel\paint(p (i = State\side))
-                        if: p != NcKeyPanel\State\page && (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\database != 0 || p\mode = 13)
+                        if: p = NcKeyPanel\State\page || (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\database != 0 || p\mode = 13)
                             NcKeyPanel\panel\toggle(p)
                     i += 1
                 if: State\popup
@@ -3414,7 +3423,7 @@ NcWindow:
                     NcRemoteTerm.menu\paint(prompt + 1 w h)
                 if: State\inputMode = 10
                     NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
-                if: NcKeyPanel\control\available() && NcKeyPanel\State\page = 0 && State\shown && State\inputMode != 13
+                if: NcKeyPanel\control\available() && State\shown && State\inputMode != 13
                     NcConsole\line\put(prompt + 1 (w - 5) 5 c.NC_KEY_BUTTON "[Kbd]")
             if: State\machineJob && State\phase = 2
                 NcConsole\line\put(prompt 0 w 1 c.nb_status())

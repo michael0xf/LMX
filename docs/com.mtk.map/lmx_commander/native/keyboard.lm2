@@ -119,22 +119,23 @@ NcKeyPanel:
             NcKeyboard\keys\reset()
             c.nc_keyboard_active(1)
             return: 0
-    header:
+    controls:
+        row :int
         col :int
         hit :int
         return: int
         show:
             label :@char ""
             role :int 6
-            if: col = 0
+            if: row = 0 && col = 1
                 if: hit
                     return: NcCorrection\control\toggle()
                 label := "AI"
                 if: NcCorrection\State\enabled
                     label := "AI+"
                     role := 4
-            if: col >= 1 && col <= 5
-                index :int col - 1
+            if: row = 0 && col >= 3 && col <= 7
+                index :int col - 3
                 if: index = 4
                     label := "#+="
                 else:
@@ -148,7 +149,7 @@ NcKeyPanel:
                     return: NcKeyboard\keys\reset()
                 if: index = NcKeyboard\State\layout
                     role := 4
-            if: col = 6
+            if: row = 1 && col = 10
                 label := "Á"
                 if: NcKeyboard\State\layout = 4
                     label := "…"
@@ -161,7 +162,7 @@ NcKeyPanel:
                     return: 0
                 if: NcKeyboard\State\altgr
                     role := 4
-            if: col = 7
+            if: row = 1 && col = 11
                 label := "⇪"
                 if: hit
                     if: NcKeyboard\State\shift = 2
@@ -171,19 +172,14 @@ NcKeyPanel:
                     return: 0
                 if: NcKeyboard\State\shift = 2
                     role := 4
-            if: col = 8
+            if: row = 0 && col = 2
                 label := "⇄"
                 if: hit
                     State\flipped := 1 - State\flipped
                     return: 0
-            if: col = 9
-                label := "×"
-                role := 5
-                if: hit
-                    return: control\close()
             if: hit
                 return: 0
-            c.nc_keycap(0 col role label)
+            c.nc_keycap(row col role label)
             return: 0
     key:
         row :int
@@ -191,8 +187,8 @@ NcKeyPanel:
         hit :int
         return: int
         show:
-            if: row = 0
-                return: header\show(col hit)
+            if: (row = 0 && col >= 1 && col <= 7) || (row = 1 && col >= 10)
+                return: controls\show(row col hit)
             value :[12]char
             text :@char @value[0]
             text[0] := 0
@@ -204,19 +200,18 @@ NcKeyPanel:
             role :int 1
             ascii :int 0
             index :int -1
-            if: row = 1
+            if: row = 0
                 if: col = 0
                     text := "Esc"
                     code := 27
-                if: col >= 1 && col <= 10
-                    c.snprintf(text 12U "F%d" col)
-                    code := 1000 + col
-                if: col = 11
-                    text := "Ins"
-                    code := 1109
-                if: col = 12
+                if: col = 8
+                    code := c.nc_key_nav(layoutId 4 shift NcKeyboard\State\altgr text)
+                if: col = 9
                     text := "Del"
                     code := 1110
+            if: row = 1
+                c.snprintf(text 12U "F%d" (col + 1))
+                code := 1001 + col
             if: row = 2
                 positions :@char "1234567890-="
                 ascii := positions[col]
@@ -228,7 +223,8 @@ NcKeyPanel:
                     index := col - 1
             if: row = 4
                 if: col = 11
-                    code := c.nc_key_nav(layoutId 4 shift NcKeyboard\State\altgr text)
+                    text := "Ins"
+                    code := 1109
                 else:
                     index := 12 + col
             if: row = 5
@@ -316,6 +312,8 @@ NcKeyPanel:
                 count :int 12 + row % 2
                 if: row = 0
                     count := 10
+                if: row = 1
+                    count := 12
                 if: row = 6
                     count := 9
                 while: col < count
@@ -324,7 +322,7 @@ NcKeyPanel:
                 row += 1
             return: 1
         toggle:
-            if: p\w >= 16 && NcWindow\State\phase = 0
+            if: (p\w >= 16 || (p = State\page && p\w >= 5)) && NcWindow\State\phase = 0
                 NcConsole\line\put(p\y p\x + p\w - 5 5 c.NC_KEY_BUTTON "[Kbd]")
             return: 0
     route:

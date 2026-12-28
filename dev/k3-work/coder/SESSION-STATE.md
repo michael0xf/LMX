@@ -418,3 +418,6 @@ registry: block-as-data fix done (interp 84); compiled s0618/01b still refuses b
 
 ## 28 December, 08:22
 fable: a generic method's field holds its node; apply_generic.py (unit.lm2 state_to_int_fields\listed skips automatic methods) + rows (01b, toLmx print). Point 3 (call through such a field) is its own slice, not taken. registry build running (g500), then g511 (registry+generic).
+
+## 28 December, 09:30
+230 closed by opus at 09:20 with seven of mine. apply_generic published for 231 (bdad54313). sys.toLmx writes nothing for a group with a method address (ordinary too) - helper probing. s0618/01a page: OPERATOR-S0618-20261228.md (231), after finder's notes. Base on 230 when out (~noon).

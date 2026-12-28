@@ -1,4 +1,4 @@
-# Соседи для групповых присваиваний и `return: (… …)`: строки build/mac/acc230-table.tsv как есть, программа содержит `(… …) :=` или `return: (… …)`; не больше 60, одна строка на программу.
+# Соседи для групповых присваиваний и `return: (… …)`: строки build/mac/acc230-table.tsv как есть, программа в lmx-dev/kernel-3/tests/ (или programs/) содержит `(… …) :=` или `return: (… …)`; не больше 60, одна строка на программу.
 walk_random_s2	walk_random_s2.lm2	WalkRandomCheck2\run	0	full seed 2; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
 walk_random_s3	walk_random_s3.lm2	WalkRandomCheck3\run	0	full seed 3; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
 walk_random_c1	walk_random_c1.lm2	WalkRandomCheck11\run	0	compatible seed 1 (the same families without conditional and x++): every result and final place is its builder value

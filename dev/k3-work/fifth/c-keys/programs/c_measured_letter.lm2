@@ -1,0 +1,29 @@
+# the same call in a method that compiled code never calls: the method runs by the interpreter, by its letter
+include: "<string.h>"
+CKeyProbe:
+    return: int
+    run:
+        s :[]char "ab"
+        return: (cast: (int) c.strlen(@s[0]))
+CKeyDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            CKeyDriver\result := value
+    ---
+    return: int
+    start:
+        CKeyDriver\turns += 1
+        if: CKeyDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\CKeyProbe\run()
+                answer:
+                    CKeyDriver\receive\put
+        if: CKeyDriver\turns < 20 && CKeyDriver\result = 126
+            sys.endturn()
+        return: CKeyDriver\result
+CKeyDriver\start()

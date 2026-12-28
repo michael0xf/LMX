@@ -1,0 +1,6 @@
+c_moved_near	../programs/c_moved_near.lm2	CKeyProbe\run	22	s3527/01a: an overlapping c.memmove of the program
+c_moved_near_letter	../programs/c_moved_near_letter.lm2	-	22	the same by a letter
+c_moved_far	../programs/c_moved_far.lm2	CKeyProbe\run	11	s3527/01b: c.memmove behind the source
+c_moved_far_letter	../programs/c_moved_far_letter.lm2	-	11	the same by a letter
+c_measured	../programs/c_measured.lm2	CKeyProbe\run	2	a value taken from c.strlen
+c_measured_letter	../programs/c_measured_letter.lm2	-	2	the same by a letter

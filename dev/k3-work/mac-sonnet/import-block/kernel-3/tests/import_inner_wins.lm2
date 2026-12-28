@@ -1,0 +1,16 @@
+# an inner `import:` shadows an outer one of the same name: 3 wins over 8
+Outer:
+    const: x :int 8
+    return: int
+Inner:
+    const: x :int 3
+    return: int
+Root:
+    return: int
+    run:
+        import: @Outer
+        if: (1 < 2)
+            import: @Inner
+            return: x
+        return: 0
+end: Root

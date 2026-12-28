@@ -1,0 +1,11 @@
+# the last statement of the root an `if:` whose block gives the value: it is kept, then the action runs. 12
+RootFinallyBlock:
+    n :int 0
+    set:
+        RootFinallyBlock\n := 6
+finally: RootFinallyBlock\n := 100
+RootFinallyBlock\set()
+if: RootFinallyBlock\n = 6
+    RootFinallyBlock\n * 2
+else:
+    5

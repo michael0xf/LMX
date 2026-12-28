@@ -4,4 +4,7 @@ yield_each_nested	yield_each_nested.lm2	YieldEachNested\run	42	`yield` in a bran
 yield_each_kinds	yield_each_kinds.lm2	YieldEachKinds\run	118	two `yield` of one method that see other places
 yield_for_local	yield_for_local.lm2	YieldForLocal\run	26	a local of a `for:` body ends with the loop after a `yield`
 yield_array_kept	yield_array_kept.lm2	YieldArrayKept\run	15	a local Array over two `yield`
-yield_reference_refused	../programs/yield_reference_refused.lm2	YieldReferenceRefused\run	refused:15 that is no scalar of a system TYPE is seen is not written yet. letters in YieldReferenceRefused\next	CHANGED: a pointer is still refused, an Array is kept
+yield_pointer_kept	yield_pointer_kept.lm2	YieldPointerKept\run	196	a pointer and an `lmx` place across a `yield`
+yield_bigint_kept	yield_bigint_kept.lm2	-	0	packages: number; a `bigint` across a `yield` over a turn end and new Arrays
+yield_each_bounded	yield_each_bounded.lm2	YieldEachBounded\run	0	two `yield` of one loop that see other places, ten million calls: nothing is made at a resumption
+yield_deep_loops	yield_deep_loops.lm2	YieldDeepLoops\run	12	six loops one inside another around a `yield`: each keeps its flag

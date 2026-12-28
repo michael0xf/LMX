@@ -1,0 +1,12 @@
+# a name imported in the method block is visible in a nested `if:` block
+Library:
+    const: x :int 4
+    return: int
+Root:
+    return: int
+    run:
+        import: @Library
+        if: (1 < 2)
+            return: x
+        return: 0
+end: Root

@@ -1,0 +1,6 @@
+import_call	import_call.lm2	Root\run	5	a method of the source called by its bare name, `import:` in the method block
+import_const	import_const.lm2	Root\run	7	a constant of the source by its bare name, `import:` in the method block
+import_numbered	import_numbered.lm2	Root\run	9	in a block: `(1)read()` and `(1)k` are those of the second source that gives the name
+import_nested	import_nested.lm2	Root\run	4	a name imported in the method block is visible in a nested `if:` block
+import_outside	import_outside.lm2	Root\run	refused:15 A name that is not declared here is not written yet. x	a name imported inside a nested block is not visible after the block
+import_inner_wins	import_inner_wins.lm2	Root\run	3	an inner `import:` shadows an outer one of the same name: 3 wins over 8

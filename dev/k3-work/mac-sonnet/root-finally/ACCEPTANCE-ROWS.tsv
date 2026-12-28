@@ -1,0 +1,5 @@
+root_finally_value	root_finally_value.lm2	-	85	`finally:` in the root of a file: the value is kept before the action
+root_finally_call	root_finally_call.lm2	-	85	`finally:` in the root of a file: the action does not take the place of the value of a call
+root_finally_return	root_finally_return.lm2	-	7	`finally:` in the root of a file: `return:` past it
+root_finally_statements	root_finally_statements.lm2	-	10	`finally:` in the root of a file: the statements behind it run before the action
+root_finally_block	root_finally_block.lm2	-	12	`finally:` in the root of a file: the value of an `if:` block is kept before the action

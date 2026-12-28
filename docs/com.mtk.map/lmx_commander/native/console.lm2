@@ -23,6 +23,7 @@ NcConsole:
         mouseX :int 0
         mouseY :int 0
         pendingEsc :int 0
+        bracket :int 0
         keys :@char 0
     ---
     asset:
@@ -254,6 +255,10 @@ NcConsole:
                 if: k >= 64 && k <= 126 && (n != 2 || k != '[')
                     break
             seq[n] := 0
+            if: c.strcmp(@seq[0] "[200~") = 0 && c.nc_bracket != 0
+                c.nc_bracket(-1)
+                Screen\bracket := 1
+                return: 0
             if: n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '5'
                 if: k = 'H'
                     return: 1112
@@ -302,6 +307,8 @@ NcConsole:
                 number :int (seq[1] - '0') * 10 + seq[2] - '0'
                 if: number >= 11 && number <= 15
                     return: 990 + number
+                if: number = 23 || number = 24
+                    return: 988 + number
                 if: number >= 17 && number <= 21
                     return: 989 + number
             return: 0
@@ -324,6 +331,11 @@ NcConsole:
                 return: -1
             if: k < 0
                 return: 0
+            if: Screen\bracket
+                result :int c.nc_bracket(k)
+                if: result
+                    Screen\bracket := 0
+                return: result
             alt :int 0
             if: k = 27
                 k := NcConsole\poll\next(38)

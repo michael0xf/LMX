@@ -11,6 +11,7 @@ trap 'rm -rf "$tmp"' EXIT
 trap 'exit 1' INT HUP TERM
 mkdir -p "$tmp/src/modules" "$tmp/product" "$tmp/home"
 cp "$here/sessions.lm2" "$here/../ports/vterm.lm2" "$here/tests/sessions_check.lm2" "$tmp/src/modules/"
+cat "$here/ssh.lm2" >> "$tmp/src/modules/sessions.lm2"
 printf '%s\n' 'SessionCheck.start\run()' > "$tmp/program.lm2"
 "$tool" "$here/../../validation/native/recipe.lm2" "$tmp/src" "$tmp/program.lm2" "$tmp/product"
 . "$root/tools/lmx_dev/target_row.sh"
@@ -18,21 +19,17 @@ if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
-${CC:-tcc} $CFLAGS -std=c99 "-DNC_SSH_CLIENT=\"$tmp/fake-ssh\"" -I"$here" -I"$vt/include" -o "$tmp/product/lmx" "$tmp/product/lmx.c" "$vt/src/"*.c $LIBS
-# Never consult a real SSH client, account, network, key or known_hosts file.
-cat > "$tmp/fake-ssh" <<'EOF'
-#!/bin/sh
-set -eu
-[ -t 0 ] && [ -t 1 ] && [ "$#" = 7 ] || exit 99
-[ "$1" = -t ] && [ "$2" = -o ] && [ "$3" = StrictHostKeyChecking=ask ] || exit 98
-[ "$4" = -p ] && [ "$5" = 2222 ] && [ "$6" = -- ] && [ "$7" = 'guest@::1' ] || exit 97
-echo "Client on PTY"
-IFS= read -r line
-[ "$line" = ping ] || exit 96
-echo "Reply in $(stty size)"
-exit 17
-EOF
-chmod +x "$tmp/fake-ssh"
+vendor=$root/third_party/lmx_c99_compact/vendor
+https=$root/lmx-dev/libraries/install/https
+target=linux
+if [ "$(uname -s)" = Darwin ]; then target=mac; fi
+LMX_CHAT=1 sh "$https/build.sh" "$tmp/https"
+sh "$here/ssh_build.sh" "$vendor" "$tmp/ssh" "$target" "$https"
+${CC:-tcc} $CFLAGS -std=c99 -DLIBSSH2_STATIC -I"$here" -I"$vt/include" -I"$https" \
+    -I"$tmp/ssh/include" -I"$vendor/mbedtls/include" -I"$vendor/curl/include" -I"$vendor/sqlite3" \
+    -o "$tmp/product/lmx" "$tmp/product/lmx.c" "$vt/src/"*.c "$vendor/sqlite3/lmx_sqlite3.c" \
+    "$tmp/ssh/"*.o $(cat "$tmp/https/libs") $LIBS
+# All SSH checks run before the first TCP tick with an isolated database.
 cd "$tmp/home"
 printf '%s\n' 'include: fixture' > example.txt
 export HOME=$PWD LC_ALL=${LMX_TEST_UTF8:-C.UTF-8} LESS= LESSHISTFILE=- LESSSECURE=1

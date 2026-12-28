@@ -51,6 +51,8 @@
                 row += 1
         paint:
             id :int p\terminalId
+            if: sshPane\paint(p (p = side\get(State\side)))
+                return
             if: id < 0
                 log()
                 return

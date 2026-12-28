@@ -419,6 +419,10 @@ NcApi:
             # Only describe is available there before kernel debug commands.
             if: NcApi\Wire\worker != 0
                 return: -1
+            if: op = 13
+                return: NcWindow\sshAgent\read()
+            if: op = 14
+                return: NcWindow\sshOffer\stage(NcApi\scalar\text(msg "revision") NcApi\scalar\text(msg "text"))
             if: op = 11
                 return: NcTree\agent\read()
             if: op = 12

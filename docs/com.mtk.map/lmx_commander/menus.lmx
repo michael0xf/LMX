@@ -280,7 +280,7 @@ document:
                 caption: "🎨  LMX Paint"
             item:
                 key: "SSH"
-                caption: "SSH — Новое подключение"
+                caption: "SSH — Подключения"
             item:
                 key: "MATH"
                 caption: "📈  LMX Math"

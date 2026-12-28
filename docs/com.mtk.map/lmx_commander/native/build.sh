@@ -65,6 +65,8 @@ case $target in
     "$host") ;;
     *) echo "unsupported target $target on $host" >&2; exit 2 ;;
 esac
+cat "$here/ssh.lm2" >> "$dir/src/modules/sessions.lm2"
+cat "$here/ssh_ui.lm2" >> "$dir/src/modules/window.lm2"
 if [ "${NC_SDL:-0}" = 1 ]; then sh "$here/gui/assemble.sh" "$dir/src/modules"; fi
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
 for name in layout menus example; do
@@ -161,7 +163,9 @@ fi
 # Keep vendor warnings separate from the generated product's strict flags.
 vf=
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
-objects=
+sh "$here/ssh_build.sh" "$vendor" "$dir/ssh" "$target" "$lib/install/https"
+CFLAGS="$CFLAGS -I$dir/ssh/include -I$vendor/sqlite3 -I$vendor/mbedtls/include -I$vendor/curl/include -I$lib/install/https -DLIBSSH2_STATIC"
+objects=$(echo "$dir"/ssh/*.o)
 i=0
 for source in $LMX_CSOURCES "$lib/db/page.c" "$lib/db/navigator.c" "$lib/db/rows.c" "$lib/db/transfer.c"; do
     # Names such as utils.c need not be unique across packages.

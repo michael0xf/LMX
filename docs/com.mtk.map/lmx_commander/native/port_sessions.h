@@ -2,10 +2,6 @@
 #define LMX_COMMANDER_PORT_SESSIONS_H
 /* L2 216 emits c.Name as Name. POSIX exposes these records as struct tags. */
 #include <signal.h>
-/* Do not search the panel's working directory or the caller's PATH. */
-#ifndef NC_SSH_CLIENT
-#define NC_SSH_CLIENT "/usr/bin/ssh"
-#endif
 #include <sys/ioctl.h>
 #if defined(__APPLE__)
 #include <crt_externs.h>

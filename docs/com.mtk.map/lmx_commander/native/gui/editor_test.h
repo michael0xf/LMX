@@ -46,6 +46,9 @@ static void nc_test_shared(void) {
         e.type=SDL_EVENT_KEYMAP_CHANGED;
         nc_test_assert(SDL_PushEvent(&e),"layout change");
     }
+    else if (!strncmp(command,"setclip ",8)) {
+        nc_test_assert(SDL_SetClipboardText(command+8),"set test clipboard");
+    }
     else if (!strcmp(command,"clipboard")) {
         char *text=SDL_GetClipboardText();
         FILE *out=fopen("sdl.clipboard","wb");
@@ -141,6 +144,7 @@ static void nc_test_shared(void) {
         const char *name=command;
         SDL_Event e={0};
         e.type=SDL_EVENT_KEY_DOWN;
+        if (!strncmp(name,"Shift+",6)) { e.key.mod=SDL_KMOD_LSHIFT; name+=6; }
         if (!strncmp(name,"Ctrl+",5)) { e.key.mod=SDL_KMOD_LCTRL; name+=5; }
         if (!strncmp(name,"Alt+",4)) { e.key.mod=SDL_KMOD_LALT; name+=4; }
         e.key.scancode=SDL_GetScancodeFromName(name);

@@ -354,7 +354,7 @@ static int nc_next_text(char *out) {
             return 13;
         }
         if (!n || (unsigned char)*s<32 || *s==127) { ++ui.offset; continue; }
-        memcpy(out,s,n); out[n]=0; ui.offset+=n;
+        memcpy(out,s,n); memset(ui.input+ui.offset,0,n); out[n]=0; ui.offset+=n;
         return 2000;
     }
     free(ui.input); ui.input=NULL; ui.offset=0;
@@ -376,6 +376,7 @@ int nc_key_miss(int pending,const char *next,int dead,char *out) {
 static int nc_zoom(int height) {
     return nc_typeface(height) && nc_size()?1201:0;
 }
+extern int nc_ssh_clipboard(const char *);
 static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     SDL_Keycode k=event->key;
     SDL_Keymod m=event->mod;
@@ -396,11 +397,12 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     if (ui.select==2) ui.select=0;
     if (((m&SDL_KMOD_SHIFT) && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_V)) {
         char *text=SDL_GetClipboardText();
-        int code=nc_queue(text,out);
+        int code=nc_ssh_clipboard(text);
+        if (!code) code=nc_queue(text,out);
         SDL_free(text);
         return code;
     }
-    if (k>=SDLK_F1 && k<=SDLK_F10) return (alt && k<=SDLK_F2?1501:1001)+(int)(k-SDLK_F1);
+    if (k>=SDLK_F1 && k<=SDLK_F12) return (alt && k<=SDLK_F2?1501:1001)+(int)(k-SDLK_F1);
     if ((alt || ctrl) && event->scancode>=SDL_SCANCODE_A && event->scancode<=SDL_SCANCODE_Z)
         return (alt?1397:1)+(int)(event->scancode-SDL_SCANCODE_A);
     switch (k) {
@@ -485,7 +487,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
                          e.type==SDL_EVENT_MOUSE_BUTTON_DOWN || e.type==SDL_EVENT_MOUSE_BUTTON_UP))
         return nc_paint_mouse(&e,x,y);
     switch (e.type) {
-    case SDL_EVENT_QUIT: case SDL_EVENT_WINDOW_CLOSE_REQUESTED: return 1010;
+    case SDL_EVENT_QUIT: case SDL_EVENT_WINDOW_CLOSE_REQUESTED: return 1521;
     case SDL_EVENT_KEYMAP_CHANGED: case SDL_EVENT_LOCALE_CHANGED:
     case SDL_EVENT_KEYBOARD_ADDED: case SDL_EVENT_KEYBOARD_REMOVED:
     case SDL_EVENT_WINDOW_FOCUS_GAINED:

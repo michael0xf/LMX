@@ -11,6 +11,7 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<vterm.h>"
 include: "<port_sessions.h>"
+include: "<port_ssh.h>"
 
 # One Commander workspace. Id 0 is the pipe job (0.1.2). Interactive
 # programs (0.1.1) get positive ids that survive changes to list indices.
@@ -29,7 +30,7 @@ NcSessions:
         pending :@char 0
         used :int 0
         closing :int 0
-        ssh :int 0
+        ssh :@c.NcSsh 0
         exitCode :int -1
     Book:
         list :@@ 0
@@ -92,7 +93,6 @@ NcSessions:
     # for a PTY, or the child's stdout pipe. Input is the separate stdin
     # pipe in plain mode. Ready carries errors only and closes on exec.
     child:
-        ssh :int
         cwd :@char
         cmd :@char
         selfExe :@char
@@ -124,27 +124,6 @@ NcSessions:
             NcSessions\environment\filter(0 0)
             if: tty && c.setenv("TERM" "xterm-256color" 1) != 0
                 return: -1
-            if: ssh
-                # Only the child edits its copy of the validated address.
-                # Pass a literal host and a separate port. Some versions of
-                # OpenSSH cannot parse bracketed IPv6 in an SSH URI.
-                host :@char cmd + 6
-                bracket :@char c.strchr(host '[')
-                port :@char 0
-                if: bracket != 0
-                    end :@char c.strchr(bracket ']')
-                    if: end[1] = ':'
-                        port := end + 2
-                    end[0] := 0
-                    c.memmove(bracket bracket + 1 (c.strlen(bracket + 1) + 1U))
-                else:
-                    port := c.strchr(host ':')
-                    if: port != 0
-                        port[0] := 0
-                        port += 1
-                if: port != 0
-                    return: c.execl(c.NC_SSH_CLIENT "ssh" "-t" "-o" "StrictHostKeyChecking=ask" "-p" port "--" host (cast: (@char) 0))
-                return: c.execl(c.NC_SSH_CLIENT "ssh" "-t" "-o" "StrictHostKeyChecking=ask" "--" host (cast: (@char) 0))
             if: selfExe != 0
                 if: tty
                     return: c.execl(selfExe selfExe (cast: (@char) 0))
@@ -183,7 +162,7 @@ NcSessions:
                 return: -1
             failed :char 1
             if: pid = 0
-                rc :int NcSessions\child\exec(record\ssh cwd cmd selfExe tty output input ready)
+                rc :int NcSessions\child\exec(cwd cmd selfExe tty output input ready)
                 while: c.write(ready[1] @failed 1U) < 0 && c.errno = c.EINTR
                     continue
                 c._exit(127)
@@ -215,7 +194,7 @@ NcSessions:
         return: int
         connect:
             selfExe :@char 0
-            # 0 shell, 1 script, 2 installed app, 3 system OpenSSH.
+            # 0 shell, 1 script, 2 installed app. SSH never reaches the process port.
             if: direct = 2
                 if: tty = 0 || cmd[0] != '/'
                     return: -1
@@ -454,8 +433,6 @@ NcSessions:
         return: int
         start:
             return: NcSessions\begin\connect(cwd path 1 rows cols 2)
-    # Restrict input to one [user@]host[:port]. Keep omitted options
-    # omitted, so Host aliases can supply User, Port and IdentityFile.
     destination:
         text :@char
         return: int
@@ -527,7 +504,7 @@ NcSessions:
         connect:
             if: cwd = 0 || cmd = 0 || cmd[0] = 0 || c.strlen(cmd) > 4096U
                 return: -1
-            if: direct = 3 && (pty = 0 || c.strncmp(cmd "ssh://" 6U) != 0 || NcSessions\destination\valid(cmd + 6) = 0)
+            if: direct = 3 && (pty = 0 || c.strncmp(cmd "ssh://" 6U) != 0 || c.strchr(cmd + 6 '@') = 0 || NcSessions\destination\valid(cmd + 6) = 0)
                 return: -2
             if: pty = 0
                 if: NcSessions\slots\find(0) != 0
@@ -544,7 +521,7 @@ NcSessions:
             record\width := cols
             record\used := 0
             record\closing := 0
-            record\ssh := (direct = 3)
+            record\ssh := 0
             record\exitCode := -1
             record\id := 0
             record\vt := 0
@@ -552,15 +529,24 @@ NcSessions:
                 record\vt := (cast: (@) MixaVTerm\size\fit(0 rows cols))
                 if: record\vt = 0
                     return: -1
-            record\label := (cast: (@char) c.malloc(c.strlen(cmd) + 40U))
+            record\label := (cast: (@char) c.malloc(c.strlen(cmd) + 1024U))
             record\pending := (cast: (@char) c.malloc(65536U))
             if: record\label != 0 && record\pending != 0
                 c.strcpy(record\label cmd)
-                if: NcSessions\start\connect(record cwd cmd pty direct) = 0
+                started :int -1
+                if: direct = 3
+                    record\ssh := c.nc_ssh_new(cmd + 6 (cast: (@c.VTerm) record\vt))
+                    if: record\ssh != 0
+                        started := 0
+                else:
+                    started := NcSessions\start\connect(record cwd cmd pty direct)
+                if: started = 0
                     if: pty != 0
                         NcSessions\Book\serial += 1
                         record\id := NcSessions\Book\serial
                     NcSessions\Book\count += 1
+                    if: record\ssh != 0
+                        NcSessions\wire\advance(record 1 "Connecting")
                     return: record\id
             NcSessions\channel\release(record)
             return: -1
@@ -568,12 +554,18 @@ NcSessions:
         record :@Job
         release:
             MixaVTerm\release\close((cast: (@c.VTerm) record\vt))
+            if: record\ssh != 0
+                c.nc_ssh_free(record\ssh)
+                record\ssh := 0
+                c.nc_ssh_zero(record\pending 65536U)
             c.free(record\label)
             c.free(record\pending)
             record\label := 0
             record\pending := 0
             record\vt := 0
         flush:
+            if: record\ssh != 0
+                return
             if: record\used > 0
                 wrote :int NcSessions\transfer\write(record\input record\pending record\used)
                 if: wrote < 0
@@ -626,7 +618,7 @@ NcSessions:
         return: int
         send:
             record :@Job NcSessions\slots\find(id)
-            if: record = 0 || bytes = 0 || record\closing != 0
+            if: record = 0 || c.nc_ssh_waiting(record\ssh) || bytes = 0 || record\closing != 0
                 return: -1
             size :size_t c.strlen(bytes)
             if: size > (cast: (size_t) (65536 - record\used))
@@ -645,7 +637,7 @@ NcSessions:
         return: int
         send:
             record :@Job NcSessions\slots\find(id)
-            if: record = 0 || record\vt = 0 || record\closing != 0 || record\used > 65408
+            if: record = 0 || c.nc_ssh_waiting(record\ssh) || record\vt = 0 || record\closing != 0 || record\used > 65408
                 return: -1
             MixaVTerm\keyboard\send((cast: (@c.VTerm) record\vt) key scalar flags)
             NcSessions\channel\replies(record)
@@ -672,6 +664,11 @@ NcSessions:
     job:
         id :int
         return: int
+        remote:
+            record :@Job NcSessions\slots\find(id)
+            if: record = 0
+                return: 0
+            return: record\ssh != 0
         alive:
             return: NcSessions\slots\find(id) != 0
         dismiss:
@@ -686,6 +683,8 @@ NcSessions:
                 record :@Job NcSessions\slots\at(slot)
                 if: record\id = id
                     status :int record\exitCode
+                    if: record\ssh != 0
+                        status := 0
                     if: status < 0
                         status := NcSessions\process\wait(record 1)
                     NcSessions\retire\finish(slot status)
@@ -736,6 +735,11 @@ NcSessions:
             out :@char buffer\get()
             if: out = 0
                 return: ""
+            link :@c.NcSsh record\ssh
+            if: link != 0
+                if: row < link\offset
+                    return: c.nc_ssh_history(record\ssh row)
+                row -= link\offset
             got :size_t MixaVTerm\line\read((cast: (@c.VTerm) record\vt) row record\width out 16383U)
             if: got > 16383U
                 return: ""
@@ -752,7 +756,7 @@ NcSessions:
             while: i < NcSessions\Book\count
                 record :@Job NcSessions\slots\at(i)
                 if: record\vt != 0 && (rows != record\height || cols != record\width)
-                    if: NcSessions\terminal\size(record\output rows cols) != 0
+                    if: record\ssh = 0 && NcSessions\terminal\size(record\output rows cols) != 0
                         return: -1
                     MixaVTerm\size\fit((cast: (@c.VTerm) record\vt) rows cols)
                     record\height := rows
@@ -788,6 +792,11 @@ NcSessions:
                         slot += 1
                     continue
                 NcSessions\channel\flush(record)
+                if: record\ssh != 0
+                    if: NcSessions\wireTick\step(record chunk)
+                        modified := 1
+                    slot += 1
+                    continue
                 # Bound each process to 64 KiB per turn. A busy terminal
                 # cannot prevent other jobs or keyboard events from running.
                 more :int 8
@@ -806,15 +815,6 @@ NcSessions:
                 if: n < 0
                     status :int NcSessions\process\wait(record 0)
                     if: status >= 0
-                        # A connection error may arrive before the first paint.
-                        # Reap now, retain just the final screen until Enter.
-                        if: record\ssh
-                            record\exitCode := status
-                            record\closing := 2
-                            c.snprintf(record\label + c.strlen(record\label) 40U "  [exit %d]  Enter Close" status)
-                            modified := 1
-                            slot += 1
-                            continue
                         NcSessions\retire\finish(slot status)
                         modified := 1
                         continue
@@ -842,3 +842,22 @@ NcSessions:
             NcSessions\Book\partial := 0
             NcSessions\Book\scratch := 0
             return: 0
+    # Only the selected child receives this geometry. Keep hidden PTYs intact.
+    viewport:
+        id :int
+        rows :int
+        cols :int
+        return: int
+        fit:
+            record :@Job NcSessions\slots\find(id)
+            if: record = 0 || record\vt = 0
+                return: 0
+            rows := NcSessions\geometry\clamp(rows 256)
+            cols := NcSessions\geometry\clamp(cols 512)
+            if: rows != record\height || cols != record\width
+                if: record\ssh = 0 && NcSessions\terminal\size(record\output rows cols) != 0
+                    return: 0
+                MixaVTerm\size\fit((cast: (@c.VTerm) record\vt) rows cols)
+                record\height := rows
+                record\width := cols
+            return: 1

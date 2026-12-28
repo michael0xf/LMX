@@ -23,6 +23,8 @@ AppActions:
             McpActions.add\tool("mixRevoke" "NcShared.proposal.stage" "mixRevoke subject" "subject:i" 1)
             McpActions.add\tool("tree" "NcTree.agent.read" "tree" "" 0)
             McpActions.add\tool("proposeInsert" "NcTree.proposal.stage" "proposeInsert text" "text:s" 1)
+            McpActions.add\tool("sshContext" "NcWindow.sshAgent.read" "Read only the fragment explicitly shared in the SSH panel" "" 0)
+            McpActions.add\tool("sshPropose" "NcWindow.sshOffer.stage" "Offer a single line for local review without sending it" "revision:s text:s" 1)
     action:
         name :@char
         args :@c.cJSON

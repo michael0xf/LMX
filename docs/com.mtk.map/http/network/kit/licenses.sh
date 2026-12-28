@@ -27,6 +27,7 @@ for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib; do
     cp "$name/LICENSE" "$dest/$name.txt"
 done
 cp curl/COPYING "$dest/curl.txt"
+cp libssh2/COPYING "$dest/libssh2.txt"
 cp decnumber/ICU-license.html "$dest/"
 cp sqlite3/PUBLIC_DOMAIN_NOTICE.txt "$dest/sqlite3.txt"
 # CC0 is shared with other vendors. Only the license text is needed here.

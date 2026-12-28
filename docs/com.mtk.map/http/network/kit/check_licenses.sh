@@ -13,6 +13,7 @@ printf 'Test OpenSSL notice\n' > "$tmp/other-LICENSE.txt"
 # A repacked binary may have been built with different options.
 printf '\000SQLite\000' > "$tmp/old/terminal/lmx_commander"
 LMX_DB_CLIENTS=1 sh "$here/licenses.sh" "$tmp/old" linux
+cmp "$root/third_party/lmx_c99_compact/vendor/libssh2/COPYING" "$tmp/old/licenses/libssh2.txt"
 test ! -e "$tmp/old/licenses/DB-NOTICES.txt"
 test ! -e "$tmp/old/licenses/musl.txt"
 mkdir "$tmp/static"

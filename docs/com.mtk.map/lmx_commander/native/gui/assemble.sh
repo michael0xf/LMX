@@ -26,7 +26,7 @@ sed -e 's/Шрифт и размер символов задаёт эмулят�
 mv "$src/window.new" "$src/window.lm2"
 # A real PTY/ConPTY owns a libvterm screen. Pipe logs remain plain text.
 cat "$here/screen.lm2" >> "$src/sessions.lm2"
-sed 's/NcConsole\\line\\put(y + 1 0 w 3 NcSessions\\screen\\line(id y))/NcSessions\\display\\paint(id y (y + 1) 0 w)/' "$src/window.lm2" > "$src/window.new"
+sed -e 's/NcConsole\\line\\put(y + 1 + row x w 3 NcSessions\\screen\\line(id row))/NcSessions\\display\\paint(id (row - s\\offset) (y + 1 + row) x w)/' -e 's/NcConsole\\line\\put(y + 1 0 w 3 NcSessions\\screen\\line(id y))/NcSessions\\display\\paint(id y (y + 1) 0 w)/' "$src/window.lm2" > "$src/window.new"
 mv "$src/window.new" "$src/window.lm2"
 cp "$here/navigation.lm2" "$here/nav_chat.lm2" "$here/nav_data.lm2" "$src/"
 cp "$here/paint.lm2" "$src/"

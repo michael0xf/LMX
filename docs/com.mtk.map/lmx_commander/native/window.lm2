@@ -22,6 +22,7 @@ NcWindow:
         chat :int 0
         chatId :int 0
         chatFrom :@ 0
+        chatHidden :int 0
         chatFull :int 0
         chatCaret :int 0
         chatFirst :@ 0
@@ -791,7 +792,7 @@ NcWindow:
                 ch[1] := 0
                 passed :int NcSessions\input\send(id @ch[0])
                 return: 1
-            if: k >= 1001 && k <= 1009
+            if: k >= 1001 && k <= 1012
                 functionKey :int NcSessions\keyboard\send(id (256 + k - 1000) 0 0)
                 return: 1
             if: k >= 1101 && k <= 1110
@@ -900,7 +901,10 @@ NcWindow:
                 return
             key :int NcPins\key\at(i)
             if: key > 0
-                c.snprintf(out 512U "%3d  PTY #%d %s" (i + 1) key NcPins\label\name(key))
+                if: NcSessions\job\remote(key)
+                    c.snprintf(out 512U "%3d  %s" (i + 1) NcPins\label\name(key))
+                else:
+                    c.snprintf(out 512U "%3d  PTY #%d %s" (i + 1) key NcPins\label\name(key))
             else:
                 c.snprintf(out 512U "%3d  ★ %s" (i + 1) NcPins\label\name(key))
     # The collection is another list. The first two ranges refer to the
@@ -2411,28 +2415,6 @@ NcWindow:
             if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
                 return: commandLine\edit(k)
             return: 1
-    sshKey:
-        k :int
-        return: int
-        press:
-            if: k = 13
-                p :@Page side\get(State\side)
-                id :int NcSessions\remote\start(NcDirectory\location\base(p\folder) State\line (NcConsole\device\height() - 1) NcConsole\device\width())
-                if: id < 0
-                    State\note := "Cannot start /usr/bin/ssh. Check OpenSSH and the session limit."
-                    if: id = -2
-                        State\note := "SSH   [user@]host[:port]   Example: alice@server:2222"
-                    return: 1
-                State\active := id
-                State\shown := 0
-            if: k = 27 || k = 13
-                State\inputMode := 0
-                State\suffix := 0
-                c.strcpy(State\line "")
-                return: 1
-            if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
-                return: commandLine\edit(k)
-            return: 1
     noteLine:
         row :int
         width :int
@@ -2455,8 +2437,6 @@ NcWindow:
             NcConsole\line\put(row 0 2 4 "? ")
             NcConsole\line\put(row 2 (width - 2) 3 text + start)
             hint :@char "Блокнот   Enter Save    Esc Cancel"
-            if: State\inputMode = 14
-                hint := "SSH   [user@]host[:port]   Enter Connect   Esc Cancel"
             if: State\inputMode = 12
                 hint := "Find rows   Enter Next   Up Previous   Tab List   Esc Cancel"
                 if: Names\files
@@ -2478,16 +2458,8 @@ NcWindow:
             if: c.strcmp(key "IDE") = 0
                 return: NcIde\editor\open(p)
             if: c.strcmp(key "SSH") = 0
-                if: c.nc_drives
-                    State\note := "The SSH terminal requires Linux or macOS"
-                    return: 1
-                if: c.strlen(State\line) != 0U
-                    State\note := "Clear the command line before connecting"
-                    return: 1
                 listing\close(p)
-                State\suffix := 0
-                State\inputMode := 14
-                return: 1
+                return: sshMenu\open()
             if: c.strcmp(key "CONTINUE") = 0 || c.strcmp(key "CORRECT") = 0
                 if: p\answer = 0 || p\formula = 0
                     return: 0
@@ -2961,6 +2933,8 @@ NcWindow:
             if: source != 0 && source = State\reader
                 chatBinding\resume(p)
             chatPreview\close(p)
+            p\chatHidden := p\terminalId
+            p\terminalId := 0
             p\chatFrom := source
             p\chatFull := State\full
             p\chat := 1
@@ -2975,9 +2949,12 @@ NcWindow:
             p\chat := 0
             # The user may have switched back to the document and closed
             # it while the chat was visible. A directory is never full-screen.
-            State\full := p\chatFull && State\reader != 0 && p\chatFrom = State\reader
+            origin :@Page (cast: (@Page) p\chatFrom)
+            State\full := p\chatFull && ((State\reader != 0 && p\chatFrom = State\reader) || (origin != 0 && origin\terminalId > 0))
             if: p\chatFrom != 0
                 State\side := (p\chatFrom = State\right)
+            p\terminalId := p\chatHidden
+            p\chatHidden := 0
             p\chatFrom := 0
             return: 1
         release:
@@ -3214,6 +3191,8 @@ NcWindow:
         selected :int
         return: int
         paint:
+            if: sshPane\paint(p selected)
+                return: 1
             if: p\database != 0
                 return: NcDatabase.view\paint(p selected)
             if: p\chat
@@ -3348,6 +3327,7 @@ NcWindow:
             w :int NcConsole\device\width()
             h :int NcConsole\device\height()
             State\stacked := MixaShell\geometry\stacked(NcConsole\device\pixelsX() NcConsole\device\pixelsY())
+            sshMenu\bind()
             NcKeyPanel\control\update()
             NcConsole\frame\begin()
             if: w < 24 || h < 10
@@ -3419,7 +3399,9 @@ NcWindow:
             else:
                 if: console\paint()
                     return: 0
-            if: State\inputMode = 11 || State\inputMode = 12 || State\inputMode = 14
+            if: State\inputMode = 14
+                return: sshDialog\draw(w h)
+            if: State\inputMode = 11 || State\inputMode = 12
                 return: noteLine\paint(prompt w)
             NcConsole\line\put(prompt 0 2 3 "> ")
             NcConsole\line\put(prompt 2 w - 2 3 State\line)
@@ -3442,6 +3424,8 @@ NcWindow:
                 return: operation\paint()
             if: State\note != 0
                 NcConsole\line\put(prompt 0 w 4 State\note)
+            if: State\popup = 0 && State\inputMode = 0 && NcSessions\job\remote(State\active) != 0
+                return: sshHint\paint(prompt w)
             focused :@Page side\get(State\side)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\database != 0 && State\results = 0
                 return: NcDatabase.bar\paint(focused w prompt)
@@ -3843,6 +3827,8 @@ NcWindow:
             if: c.strcmp(key "REFRESH") = 0
                 return: listing\refresh(p)
             if: c.strcmp(key "F10") = 0
+                if: sshKey\press(1521)
+                    return: 1
                 State\quit := 1
                 return: 1
             if: menuOpen\show(p key)
@@ -3930,6 +3916,10 @@ NcWindow:
         return: int
         press:
             k := NcKeyPanel\route\input(k)
+            if: sshKey\press(k)
+                return: 1
+            if: k = 1521
+                k := 1010
             if: k != 0
                 k := NcCorrection\key\before(k)
             if: k = 0
@@ -4012,8 +4002,6 @@ NcWindow:
                 return: resultKey\press(k)
             if: State\inputMode = 11
                 return: noteKey\press(k)
-            if: State\inputMode = 14
-                return: sshKey\press(k)
             if: State\inputMode = 3
                 if: k = 9
                     if: c.nm_viewing() || NcDbEditor\State\memory
@@ -4279,6 +4267,8 @@ NcWindow:
                     painted :int NcMachine.wait\draw()
                     dirty := 0
                 pause :int 60
+                if: NcSessions\sshCount\live()
+                    pause := 12
                 if: NcIde\State\sent < NcIde\State\size && NcIde\runner\alive()
                     pause := 1
                 if: State\phase = 2
@@ -4294,7 +4284,8 @@ NcWindow:
                     k := NcConsole\event\read(pause)
                 if: k != 0
                     dirty := event\press(k)
-                    NcCorrection\drive\typed()
+                    if: NcSessions\job\remote(State\active) = 0 && State\inputMode != 14
+                        NcCorrection\drive\typed()
                     if: State\note != 0
                         dirty := 1
                 else:
@@ -4355,6 +4346,7 @@ NcWindow:
                         State\active := 0
                         State\shown := 1
                     dirty := 1
+            c.nc_ssh_discard()
             NcKeyPanel\control\close()
             while: NcIde\State\owner != 0
                 NcIde\editor\close((cast: (@Page) NcIde\State\owner))

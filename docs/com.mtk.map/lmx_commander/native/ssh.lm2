@@ -1,0 +1,179 @@
+    # Shared by all targets. The port owns ABI objects, the job owns the
+    # protocol transitions. No keyboard bytes can queue before shell success.
+    connection:
+        id :int
+        return: @c.NcSsh
+        get:
+            record :@Job NcSessions\slots\find(id)
+            if: record = 0
+                return: 0
+            return: record\ssh
+    wire:
+        record :@Job
+        stage :int
+        message :@char
+        advance:
+            s :@c.NcSsh record\ssh
+            s\stage := stage
+            s\deadline := c.time(0) + 30
+            c.snprintf(s\status 160U "%s" message)
+            c.snprintf(record\label 1024U "SSH #%d  %s  %s  %s" record\id message s\profile\name s\profile\address)
+            if: stage = 9
+                c.snprintf(record\label 1024U "SSH #%d %s %s %s" record\id s\profile\name s\host message)
+            if: stage = 10
+                s\panel := 1
+                record\closing := 2
+                if: record\exitCode < 0
+                    record\exitCode := 255
+                record\used := 0
+                c.nc_ssh_zero(record\pending 65536U)
+                c.nc_ssh_drop(s)
+    trust:
+        id :int
+        save :int
+        accept:
+            record :@Job NcSessions\slots\find(id)
+            if: record = 0 || record\ssh = 0 || c.nc_ssh_phase(record\ssh) != 3
+                return
+            s :@c.NcSsh record\ssh
+            if: save
+                if: c.nc_ssh_store(6 0 0 s) < 0 || c.nc_ssh_store(8 0 0 s) != 1
+                    NcSessions\wire\advance(record 10 "Cannot pin server key")
+                    return
+            NcSessions\wire\advance(record 4 "Login")
+    wireTick:
+        record :@Job
+        chunk :@char
+        return: int
+        step:
+            s :@c.NcSsh record\ssh
+            phase :int s\stage
+            if: phase = 3 || phase = 4 || phase = 10
+                return: 0
+            if: phase != 9 && c.time(0) > s\deadline
+                NcSessions\wire\advance(record 10 "Connection timed out")
+                return: 1
+            rc :int 0
+            if: phase = 1
+                rc := c.nc_ssh_tcp(s)
+                if: rc = 0
+                    return: 0
+                if: rc < 0
+                    NcSessions\wire\advance(record 10 "Cannot reach host")
+                else:
+                    NcSessions\wire\advance(record 2 "Handshake")
+                return: 1
+            if: phase = 2
+                rc := c.libssh2_session_handshake(s\session s\socket)
+                if: rc = c.LIBSSH2_ERROR_EAGAIN
+                    return: 0
+                if: rc != 0
+                    NcSessions\wire\advance(record 10 "SSH handshake failed")
+                    return: 1
+                rc := c.nc_ssh_identify(s)
+                if: rc < 0
+                    NcSessions\wire\advance(record 10 "Cannot verify server key")
+                if: rc = 0
+                    NcSessions\wire\advance(record 3 "Unknown server")
+                if: rc = 1
+                    NcSessions\wire\advance(record 4 "Login")
+                if: rc = 2
+                    NcSessions\wire\advance(record 10 "SERVER KEY CHANGED")
+                return: 1
+            if: phase = 5
+                rc := c.nc_ssh_auth(s)
+                if: rc = c.LIBSSH2_ERROR_EAGAIN
+                    return: 0
+                c.nc_ssh_clear(s)
+                if: rc != 0
+                    if: rc = c.LIBSSH2_ERROR_FILE || rc = c.LIBSSH2_ERROR_KEYFILE_AUTH_FAILED
+                        NcSessions\wire\advance(record 10 "Check PEM key and passphrase")
+                    else:
+                        NcSessions\wire\advance(record 10 "Login rejected")
+                else:
+                    NcSessions\wire\advance(record 6 "Opening channel")
+                return: 1
+            if: phase = 6
+                s\channel := c.libssh2_channel_open_session(s\session)
+                if: s\channel = 0
+                    if: c.libssh2_session_last_errno(s\session) = c.LIBSSH2_ERROR_EAGAIN
+                        return: 0
+                    NcSessions\wire\advance(record 10 "Channel refused")
+                else:
+                    s\rows := record\height
+                    s\cols := record\width
+                    NcSessions\wire\advance(record 7 "Requesting PTY")
+                return: 1
+            if: phase = 7
+                rc := c.libssh2_channel_request_pty_ex(s\channel "xterm-256color" 14U 0 0U s\cols s\rows 0 0)
+                if: rc = c.LIBSSH2_ERROR_EAGAIN
+                    return: 0
+                if: rc != 0
+                    NcSessions\wire\advance(record 10 "PTY refused")
+                else:
+                    NcSessions\wire\advance(record 8 "Starting shell")
+                return: 1
+            if: phase = 8
+                rc := c.libssh2_channel_shell(s\channel)
+                if: rc = c.LIBSSH2_ERROR_EAGAIN
+                    return: 0
+                if: rc != 0
+                    NcSessions\wire\advance(record 10 "Shell refused")
+                else:
+                    NcSessions\wire\advance(record 9 "Online")
+                return: 1
+            # Do not interleave another outbound packet with a partial write.
+            # A later key can extend the FIFO, never the pending prefix.
+            if: s\writing = 0 && (s\resizing || s\rows != record\height || s\cols != record\width)
+                if: s\resizing = 0
+                    s\rows := record\height
+                    s\cols := record\width
+                    s\resizing := 1
+                rc := c.libssh2_channel_request_pty_size_ex(s\channel s\cols s\rows 0 0)
+                if: rc = c.LIBSSH2_ERROR_EAGAIN
+                    return: 0
+                s\resizing := 0
+                if: rc != 0
+                    NcSessions\wire\advance(record 10 "PTY resize failed")
+                    return: 1
+            if: record\used > 0
+                if: s\writing = 0
+                    s\writing := record\used
+                rc := (cast: (int) c.libssh2_channel_write_ex(s\channel 0 record\pending (cast: (size_t) s\writing)))
+                if: rc < 0 && rc != c.LIBSSH2_ERROR_EAGAIN
+                    NcSessions\wire\advance(record 10 "Connection lost")
+                    return: 1
+                if: rc > 0
+                    record\used -= rc
+                    c.memmove(record\pending record\pending + rc (cast: (size_t) record\used))
+                    c.nc_ssh_zero(record\pending + record\used (cast: (size_t) rc))
+                    s\writing := 0
+            more :int 8
+            while: more > 0
+                rc := (cast: (int) c.libssh2_channel_read_ex(s\channel 0 chunk 8192U))
+                if: rc <= 0
+                    if: rc < 0 && rc != c.LIBSSH2_ERROR_EAGAIN
+                        NcSessions\wire\advance(record 10 "Connection lost")
+                        return: 1
+                    if: c.libssh2_channel_eof(s\channel)
+                        record\exitCode := c.libssh2_channel_get_exit_status(s\channel)
+                        label :[64]char
+                        c.snprintf(@label[0] 64U "Shell exited (%d)" record\exitCode)
+                        NcSessions\wire\advance(record 10 @label[0])
+                        return: 1
+                    break
+                MixaVTerm\transfer\received((cast: (@c.VTerm) record\vt) chunk (cast: (size_t) rc))
+                NcSessions\channel\replies(record)
+                more -= 1
+            return: more != 8
+    sshCount:
+        return: int
+        live:
+            i :int 0
+            total :int 0
+            while: i < NcSessions\Book\count
+                job :@Job NcSessions\slots\at(i)
+                if: job\ssh != 0 && job\exitCode < 0
+                    total += 1
+                i += 1
+            return: total

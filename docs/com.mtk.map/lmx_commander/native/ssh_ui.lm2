@@ -1,0 +1,537 @@
+    # Dialog 1 profiles, 2 connection, 3 trusted hosts, 4 remove,
+    # 5 disconnect, 6 exit, 7 paste, 8 panel actions.
+    # 9 edit a context fragment, 10 review a proposal, 11 edit its copy.
+    Ssh:
+        dialog :int 0
+        row :int 0
+        field :int 0
+        back :int 0
+        target :int 0
+        hint :@char 0
+        x :int 0
+        y :int -1
+    sshMenu:
+        return: int
+        open:
+            State\inputMode := 14
+            Ssh\dialog := 1
+            Ssh\row := 0
+            Ssh\hint := 0
+            return: 1
+        close:
+            Ssh\dialog := 0
+            State\inputMode := 0
+            c.nc_ssh_discard()
+            return: 1
+        bind:
+            p :@Page side\get(State\side)
+            peer :@Page side\get(1 - State\side)
+            if: State\shown = 0 && NcSessions\job\remote(State\active) != 0
+                if: peer\terminalId = State\active
+                    peer\terminalId := 0
+                p\terminalId := State\active
+                State\shown := 1
+            if: State\shown && (NcSessions\job\remote(State\active) != 0 || NcSessions\job\remote(p\terminalId) != 0)
+                State\active := p\terminalId
+                if: State\active < 0
+                    State\active := 0
+            s :@c.NcSsh NcSessions\connection\get(State\active)
+            target :int 0
+            if: s != 0
+                target := -1
+                if: State\inputMode = 14 && (Ssh\dialog = 9 || Ssh\dialog = 11)
+                    target := -2
+                if: s\stage = 9 && s\panel = 0 && State\inputMode = 0 && State\popup = 0
+                    target := State\active
+            c.nc_ssh_target(target)
+            return: 1
+        hide:
+            p :@Page side\get(State\side)
+            p\terminalId := 0
+            State\active := 0
+            State\full := 0
+            NcKeyPanel\control\close()
+            return: 1
+        connect:
+            draft :@c.NcProfile c.nc_ssh_profile(0)
+            p :@Page side\get(State\side)
+            id :int NcSessions\remote\start(NcDirectory\location\base(p\folder) draft\address p\h p\w)
+            if: id < 1
+                Ssh\hint := "Check user@host[:port] and session limit"
+                return: 1
+            s :@c.NcSsh NcSessions\connection\get(id)
+            c.nc_ssh_copy(s\profile draft)
+            State\active := id
+            State\shown := 0
+            return: sshMenu\close()
+    sshDialog:
+        w :int
+        h :int
+        return: int
+        draw:
+            p :@Page side\get(State\side)
+            m :int Ssh\dialog
+            x :int p\x
+            y :int p\y
+            width :int p\w
+            rows :int p\h
+            if: m >= 4
+                x := 0
+                y := 2
+                width := w
+                rows := h - 3
+            i :int 0
+            while: i < rows
+                NcConsole\line\put(y + i x width 40 "")
+                i += 1
+            tip :@char "Esc Cancel"
+            draft :@c.NcProfile c.nc_ssh_profile(0)
+            item :@c.NcProfile c.nc_ssh_profile(1)
+            buf :[1024]char
+            if: m = 1 || m = 3
+                trusted :int m = 3
+                count :int c.nc_ssh_store(4 * trusted 0 0 0)
+                NcConsole\line\put(y x width 41 "SSH   Connections")
+                tip := "Enter Connect   F4 Edit   Del Remove   F6 Trusted hosts   Esc"
+                if: trusted
+                    NcConsole\line\put(y x width 41 "SSH   Trusted hosts")
+                    tip := "Del Forget key   Esc Back"
+                if: count < 0
+                    tip := "Cannot open .lmx-ssh.sqlite3   Esc Back"
+                    count := 0
+                i := Ssh\row - rows + 3
+                if: i < 0
+                    i := 0
+                at :int 1
+                while: i <= count && at < rows - 1
+                    if: i = 0
+                        c.strcpy(@buf[0] "+ New connection")
+                        if: trusted
+                            c.strcpy(@buf[0] "Back to connections")
+                    else:
+                        if: c.nc_ssh_store(1 + 4 * trusted (i - 1) item 0) != 1
+                            break
+                        c.snprintf(@buf[0] 1024U "%s  %s" item\name item\address)
+                    NcConsole\line\put(y + at x width (40 + (i = Ssh\row)) @buf[0])
+                    i += 1
+                    at += 1
+            if: m = 2
+                NcConsole\line\put(y x width 41 "SSH   user@host[:port]   Default 22")
+                NcConsole\line\put(y + 1 x 9 40 "Address")
+                NcConsole\line\put(y + 2 x 9 40 "Name")
+                NcConsole\line\put(y + 3 x 9 40 "PEM key")
+                NcConsole\line\put(y + 1 x + 9 width - 9 (40 + (Ssh\field = 0)) c.nc_ssh_tail(draft\address (width - 9)))
+                NcConsole\line\put(y + 2 x + 9 width - 9 (40 + (Ssh\field = 1)) c.nc_ssh_tail(draft\name (width - 9)))
+                NcConsole\line\put(y + 3 x + 9 width - 9 (40 + (Ssh\field = 2)) c.nc_ssh_tail(draft\key (width - 9)))
+                NcConsole\line\put(y + 4 x width 46 "Empty key path = password")
+                tip := "Tab Field   Enter Connect   F2 Save by name   Esc Back"
+            if: m = 4
+                NcConsole\line\put(y x width 5 "Remove this entry?")
+                NcConsole\line\put(y + 1 x width 40 draft\name)
+                NcConsole\line\put(y + 2 x width 40 draft\address)
+                tip := "F8 Remove   Esc Cancel"
+            if: m = 5
+                NcConsole\line\put(y x width 5 "Disconnect?")
+                NcConsole\line\put(y + 1 x width 40 NcSessions\text\name(Ssh\target))
+                tip := "F8 Disconnect   Esc Cancel"
+            if: m = 6
+                NcConsole\line\put(y x width 5 "Quit and close SSH connections?")
+                i := 0
+                j :int 1
+                while: i < NcSessions\tick\count()
+                    id :int NcSessions\index\id(i)
+                    s :@c.NcSsh NcSessions\connection\get(id)
+                    if: s != 0 && s\stage != 10
+                        if: j > Ssh\row && j - Ssh\row < rows
+                            NcConsole\line\put(y + j - Ssh\row x width 40 NcSessions\text\name(id))
+                        j += 1
+                    i += 1
+                tip := "Up/Down Scroll   F10 Quit   Esc Cancel"
+            if: m = 7
+                NcConsole\line\put(y x width 5 "Review paste   Each line break sends Enter")
+                view :@Page (cast: (@Page) State\overlay)
+                view\x := 0
+                view\w := width
+                Ssh\row := chatBody\draw(view (y + 1) (y + rows) c.nc_ssh_review() Ssh\row)
+                tip := "Up/Down Review   F2 Send   Esc Cancel"
+            if: m = 8
+                NcConsole\line\put(y x width 41 NcSessions\text\name(Ssh\target))
+                NcConsole\line\put(y + 1 x width 40 "Enter   Terminal input")
+                NcConsole\line\put(y + 2 x width 40 "F2      Send Ctrl+O")
+                NcConsole\line\put(y + 3 x width 40 "F3      Toggle full screen")
+                NcConsole\line\put(y + 4 x width 40 "F4      Hide session")
+                NcConsole\line\put(y + 5 x width 40 "F8      Disconnect")
+            if: m >= 9
+                remote :@c.NcSsh NcSessions\connection\get(Ssh\target)
+                if: remote = 0 || remote\stage != 9
+                    return: sshMenu\close()
+                label :@char "Selected text for MCP   Remove any secrets before sharing"
+                tip := "F2 Share   F8 Clear shared text   Esc Cancel"
+                if: m = 10
+                    label := "Agent proposal   Review only"
+                    tip := "F2 Keep in buffer   F8 Discard   Esc Back"
+                if: m = 11
+                    label := "Local draft   F5 inserts text without pressing Enter"
+                    tip := "F5 Insert   F8 Discard   Esc Back"
+                NcConsole\line\put(y x width 41 label)
+                viewPage :@Page (cast: (@Page) State\overlay)
+                viewPage\x := 0
+                viewPage\w := width
+                Ssh\row := chatBody\draw(viewPage (y + 1) (y + rows) remote\editing Ssh\row)
+            if: Ssh\hint != 0
+                tip := Ssh\hint
+            NcConsole\line\put(h - 1 0 w 4 tip)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    sshForm:
+        k :int
+        return: int
+        press:
+            m :int Ssh\dialog
+            draft :@c.NcProfile c.nc_ssh_profile(0)
+            Ssh\hint := 0
+            if: m = 1 || m = 3
+                trusted :int m = 3
+                if: k = 1101 && Ssh\row > 0
+                    Ssh\row -= 1
+                if: k = 1102 && Ssh\row < c.nc_ssh_store(4 * trusted 0 0 0)
+                    Ssh\row += 1
+                if: k = 1006 || (trusted && (k = 27 || (k = 13 && Ssh\row = 0)))
+                    Ssh\dialog := 3 - 2 * trusted
+                    Ssh\row := 0
+                    return: 1
+                if: k = 27
+                    return: sshMenu\close()
+                if: k != 13 && k != 1004 && k != 1110
+                    return: 1
+                if: Ssh\row > 0
+                    if: c.nc_ssh_store(1 + 4 * trusted (Ssh\row - 1) draft 0) != 1
+                        return: 1
+                    if: k = 1110
+                        Ssh\back := m
+                        Ssh\dialog := 4
+                        return: 1
+                    if: trusted
+                        return: 1
+                    if: k = 13
+                        return: sshMenu\connect()
+                else:
+                    if: trusted || k = 1110
+                        return: 1
+                    c.nc_ssh_copy(draft 0)
+                Ssh\field := 0
+                Ssh\dialog := 2
+                return: 1
+            if: m = 2
+                if: k = 27
+                    return: sshMenu\open()
+                if: k = 9 || k = 1102
+                    Ssh\field := (Ssh\field + 1) % 3
+                if: k = 1111 || k = 1101
+                    Ssh\field := (Ssh\field + 2) % 3
+                if: k = 13
+                    return: sshMenu\connect()
+                if: k = 1002
+                    if: c.strlen(draft\name) = 0U || NcSessions\destination\valid(draft\address) = 0 || c.strchr(draft\address '@') = 0
+                        Ssh\hint := "Enter user@host[:port] and profile name"
+                        return: 1
+                    if: c.nc_ssh_store(2 0 draft 0) < 0
+                        Ssh\hint := "Cannot save connection"
+                        return: 1
+                    return: sshMenu\open()
+                c.nc_ssh_field(draft Ssh\field k NcConsole\text\key())
+                return: 1
+            if: m = 4
+                if: k = 1008 || k = 27
+                    if: k = 1008 && c.nc_ssh_store(3 + 4 * (Ssh\back = 3) 0 draft 0) < 0
+                        Ssh\hint := "Cannot remove entry"
+                    Ssh\dialog := Ssh\back
+                    Ssh\row := 0
+                return: 1
+            if: k = 27
+                return: sshMenu\close()
+            if: m >= 9
+                remote :@c.NcSsh NcSessions\connection\get(Ssh\target)
+                if: remote = 0 || remote\stage != 9 || Ssh\target != State\active
+                    return: sshMenu\close()
+                if: k = 1101 && Ssh\row > 0
+                    Ssh\row -= 1
+                if: k = 1102
+                    Ssh\row += 1
+                if: m != 10
+                    if: k = 1520 && c.nc_ssh_plain(c.nc_ssh_paste)
+                        c.strcpy(remote\editing c.nc_ssh_paste)
+                    if: k = 1522 || k = 1524
+                        Ssh\hint := "Paste one line without control characters"
+                    if: k = 1520 || k = 1522 || k = 1524
+                        c.nc_ssh_discard()
+                    c.nc_ssh_edit(remote\editing 4096U k NcConsole\text\key())
+                if: k = 1008 || (k = 1002 && m = 9)
+                    if: m = 9
+                        c.nc_ssh_zero(remote\shared 4096U)
+                        if: k = 1002 && c.nc_ssh_plain(remote\editing)
+                            c.strcpy(remote\shared remote\editing)
+                        remote\generation += 1
+                    remote\proposed := 0
+                    c.nc_ssh_zero(remote\offer 4096U)
+                    return: sshMenu\close()
+                if: m = 10 && k = 1002
+                    remote\proposed := 2
+                    return: sshMenu\close()
+                if: m = 11 && k = 1005 && c.nc_ssh_plain(remote\editing)
+                    if: NcSessions\input\send(Ssh\target remote\editing) = 0
+                        remote\panel := 0
+                        remote\offset := 0
+                        remote\proposed := 0
+                        return: sshMenu\close()
+                    Ssh\hint := "Input queue full"
+                return: 1
+            if: m = 5 && k = 1008
+                NcSessions\job\stop(Ssh\target)
+                sshMenu\hide()
+                return: sshMenu\close()
+            if: m = 6 && k = 1010
+                State\quit := 1
+            if: m = 7 && k = 1002
+                if: State\active != Ssh\target || NcSessions\input\send(Ssh\target c.nc_ssh_paste) != 0
+                    State\note := "Paste cancelled"
+                return: sshMenu\close()
+            if: m = 8 && (k = 13 || k = 1002 || k = 1003 || k = 1004 || k = 1008)
+                sshMenu\close()
+                return: sshKey\press(k)
+            if: k = 1101 && Ssh\row > 0
+                Ssh\row -= 1
+            if: k = 1102 && ((m = 6 && Ssh\row + 1 < NcSessions\sshCount\live()) || (m = 7 && Ssh\row < 65535))
+                Ssh\row += 1
+            return: 1
+    sshPane:
+        p :@Page
+        focus :int
+        return: int
+        paint:
+            id :int p\terminalId
+            s :@c.NcSsh NcSessions\connection\get(id)
+            if: s = 0
+                return: 0
+            if: focus
+                Ssh\y := -1
+            x :int p\x
+            y :int p\y
+            w :int p\w
+            h :int p\h
+            if: NcSessions\viewport\fit(id (h - 1) w) = 0
+                return: 1
+            NcConsole\line\put(y x w (1 - focus) NcSessions\text\name(id))
+            if: s\stage = 3 || (s\stage = 10 && c.strlen(s\known) > 0U && c.strcmp(s\known s\fingerprint) != 0)
+                info :[920]char
+                c.snprintf(@info[0] 920U "%s  %s\nReceived\n%s" s\endpoint s\type s\fingerprint)
+                if: s\stage = 10
+                    c.snprintf(@info[0] 920U "%s  %s\nReceived\n%s\nSaved\n%s" s\endpoint s\type s\fingerprint s\known)
+                chatBody\draw(p (y + 1) (y + h) @info[0] 0)
+                return: 1
+            if: s\stage = 4
+                prompt :@char "Password"
+                if: c.strlen(s\profile\key) > 0U
+                    prompt := "Key passphrase (empty if none)"
+                NcConsole\line\put(y + 1 x w 40 s\profile\address)
+                NcConsole\line\put(y + 2 x w 46 prompt)
+                NcConsole\line\put(y + 3 x w 3 s\mask)
+                return: 1
+            if: s\stage >= 9
+                row :int 0
+                while: row < h - 1
+                    if: row < s\offset
+                        NcConsole\line\put(y + 1 + row x w 3 c.nc_ssh_history(s row))
+                    else:
+                        NcConsole\line\put(y + 1 + row x w 3 NcSessions\screen\line(id row))
+                    row += 1
+                if: focus && s\panel = 0 && s\stage = 9 && s\offset = 0
+                    Ssh\x := x + NcSessions\job\x(id)
+                    Ssh\y := y + 1 + NcSessions\job\y(id)
+            else:
+                NcConsole\line\put(y + 1 x w 40 s\profile\address)
+            return: 1
+    sshHint:
+        row :int
+        width :int
+        return: int
+        paint:
+            s :@c.NcSsh NcSessions\connection\get(State\active)
+            hint :@char "SSH   Esc Cancel   Ctrl+O Panel"
+            if: s\stage = 3
+                hint := "Verify fingerprint   F2 Once   F4 Save key   Esc Reject"
+            if: s\stage = 4
+                hint := "Enter Login   Esc Cancel   Ctrl+O Panel"
+            if: s\stage = 9
+                hint := "SSH input   Ctrl+O Panel"
+            if: s\panel
+                hint := "SSH panel   Enter Input   F3 Full   F4 Hide   F7 Context   F8 Disconnect   F9 Menu"
+                if: s\proposed = 1
+                    hint := "SSH panel   F6 Review proposal   Enter Input   F9 Menu"
+                if: s\proposed = 2
+                    hint := "SSH panel   F6 Local draft   Enter Input   F9 Menu"
+            if: s\stage = 10
+                hint := "F5 Reconnect   Enter Close   F3 Full   PgUp/Dn"
+            if: State\note != 0
+                hint := State\note
+            NcConsole\line\put(row 0 width 4 hint)
+            NcConsole\cursor\finish(Ssh\y Ssh\x)
+            return: 1
+    sshKey:
+        k :int
+        return: int
+        press:
+            if: k = 1201 || k = 0
+                return: 0
+            id :int State\active
+            s :@c.NcSsh NcSessions\connection\get(id)
+            if: k = 1521 && State\inputMode = 14
+                return: sshMenu\close()
+            if: k = 1521 || (k = 1010 && State\inputMode = 0 && State\reader = 0 && State\phase = 0 && (s = 0 || s\panel))
+                if: NcSessions\sshCount\live()
+                    State\inputMode := 14
+                    Ssh\dialog := 6
+                    Ssh\hint := 0
+                    Ssh\row := 0
+                    return: 1
+                if: k = 1521
+                    return: 0
+            if: State\inputMode = 14
+                return: sshForm\press(k)
+            if: s = 0 || State\popup || State\inputMode || State\phase || k < 0
+                return: 0
+            State\note := 0
+            p :@Page side\get(State\side)
+            peer :@Page side\get(1 - State\side)
+            if: k = 1202
+                x :int NcConsole\device\mouseX()
+                y :int NcConsole\device\mouseY()
+                if: State\full = 0 && x >= peer\x && x < peer\x + peer\w && y >= peer\y && y < peer\y + peer\h
+                    State\side := 1 - State\side
+                return: 1
+            if: k = 15
+                s\panel := 1
+                return: 1
+            if: s\panel = 0
+                if: s\stage = 9
+                    if: k >= 1397 && k <= 1422
+                        NcSessions\keyboard\send(id 0 ('a' + k - 1397) 2)
+                        return: 1
+                    if: k = 1111 || k = 8
+                        NcSessions\keyboard\send(id (2 + (k = 8)) 0 (k = 1111))
+                        return: 1
+                    if: k = 1522
+                        State\inputMode := 14
+                        Ssh\dialog := 7
+                        Ssh\target := id
+                        Ssh\hint := 0
+                        Ssh\row := 0
+                        return: 1
+                    if: k = 1520 || k = 1524
+                        if: k = 1524 || NcSessions\input\send(id c.nc_ssh_paste) != 0
+                            State\note := "Paste cancelled (size or control character)"
+                        c.nc_ssh_discard()
+                        return: 1
+                    return: child\forward(k)
+                if: k = 27
+                    NcSessions\job\stop(id)
+                    return: sshMenu\hide()
+                if: s\stage = 3 && (k = 1002 || k = 1004)
+                    NcSessions\trust\accept(id (k = 1004))
+                    return: 1
+                if: s\stage = 4
+                    if: k = 13
+                        NcSessions\wire\advance(NcSessions\slots\find(id) 5 "Authenticating")
+                    else:
+                        c.nc_ssh_secret(s k NcConsole\text\key())
+                        c.nc_ssh_zero(NcConsole\text\key() 8U)
+                return: 1
+            if: k = 9 || k = 1511
+                State\full := 0
+                State\side := 1 - State\side
+                return: 1
+            if: k = 21
+                return: panels\swap()
+            if: k = 1397 && peer\database = 0 && peer != State\reader
+                return: chatPanel\show(peer p)
+            if: k = 1003 || k = 1510
+                State\full := 1 - State\full
+                return: 1
+            if: k = 1103 || k = 1104 || k = 1101 || k = 1102 || k = 1203 || k = 1204
+                step :int 1
+                if: k = 1103 || k = 1104
+                    step := p\h - 2
+                if: k = 1104 || k = 1102 || k = 1204
+                    step := 0 - step
+                s\offset += step
+                if: s\offset < 0
+                    s\offset := 0
+                if: s\offset > s\count
+                    s\offset := s\count
+                return: 1
+            if: s\stage = 10 && (k = 13 || k = 27 || k = 1005)
+                c.nc_ssh_copy(c.nc_ssh_profile(0) s\profile)
+                NcSessions\job\stop(id)
+                sshMenu\hide()
+                if: k = 1005
+                    return: sshMenu\connect()
+                return: 1
+            if: k = 27 || k = 1004 || k = 1416
+                sshMenu\hide()
+                if: k = 1416
+                    return: terminals\show(p)
+                return: 1
+            if: s\stage = 10
+                return: 1
+            if: k = 13 || k = 1002
+                s\panel := 0
+                s\offset := 0
+                if: k = 1002 && s\stage = 9
+                    NcSessions\keyboard\send(id 0 'o' 4)
+            if: s\stage = 9 && (k = 1007 || (k = 1006 && s\proposed))
+                State\inputMode := 14
+                Ssh\target := id
+                Ssh\hint := 0
+                Ssh\row := 0
+                Ssh\dialog := 9
+                c.strcpy(s\editing s\shared)
+                if: k = 1006
+                    Ssh\dialog += s\proposed
+                    c.strcpy(s\editing s\offer)
+                return: 1
+            if: k = 1008 || k = 1009
+                State\inputMode := 14
+                Ssh\dialog := 5 + 3 * (k = 1009)
+                Ssh\target := id
+                Ssh\hint := 0
+            return: 1
+    # The API never reads the screen, keyboard, paste queue or history.
+    sshAgent:
+        return: int
+        read:
+            s :@c.NcSsh NcSessions\connection\get(State\active)
+            if: s = 0 || s\stage != 9 || s\panel = 0 || State\inputMode || State\popup
+                return: -2
+            c.snprintf(s\revision 48U "%d-%d" State\active s\generation)
+            NcApi\output\status("ok")
+            NcApi\field\text("revision" s\revision)
+            NcApi\field\text("text" s\shared)
+            return: 0
+    sshOffer:
+        revision :@char
+        text :@char
+        return: int
+        stage:
+            if: revision = 0 || c.nc_ssh_plain(text) = 0
+                return: -1
+            s :@c.NcSsh NcSessions\connection\get(State\active)
+            if: s = 0 || s\stage != 9 || s\panel = 0 || State\inputMode || State\popup || s\proposed
+                return: -2
+            expected :[48]char
+            c.snprintf(@expected[0] 48U "%d-%d" State\active s\generation)
+            if: c.strcmp(revision @expected[0]) != 0
+                return: -2
+            c.strcpy(s\offer text)
+            s\proposed := 1
+            NcApi\Wire\redraw := 1
+            return: 1

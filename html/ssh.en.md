@@ -7,15 +7,15 @@ On a remote computer, change to the directory containing a program, fix a mistak
 <a id="connect"></a>
 ## Connecting
 
-On **Linux and macOS**, Commander runs the system OpenSSH client at `/usr/bin/ssh`. On **Windows**, the SSH connection command is unavailable. You can still use the [local terminal](read.html?doc=commander&lang=en#terminal) on Windows.
+In [LMX Commander](commander.en.md#tools), press **Alt+Y**, open **Applications → SSH**, and select **New connection**. Enter `anna@server:2222` to connect to `server` as `anna` on port 2222. The default port is 22. Enclose IPv6 addresses in square brackets, as in `anna@[2001:db8::7]`.
 
-In [LMX Commander](commander.en.md#tools), press **Alt+Y** and choose **Applications → SSH — New connection**. SSH (Secure Shell) gives you access to a command shell on another computer.
+Press **Enter** to connect once. To save a profile, press **Tab**, enter a name and press **F2**. From the list, **Enter** starts a new session and **F4** edits the profile. Existing sessions keep their settings.
 
-Enter an address and press **Enter**. For example, `anna@server:2222` connects to the host `server` as `anna` on port `2222`. Enclose an IPv6 address in square brackets, as in `anna@[2001:db8::7]`. You can omit the username and port. The usual SSH port is 22.
+Leave **PEM key** empty for password login. For key authentication, enter the full path to a PEM private key (RSA or ECDSA). Keep the public key beside it with `.pub` appended to the filename. This mbedTLS backend does not support Ed25519. Commander asks for a password or passphrase after verifying the server and keeps it out of the profile.
 
-If your [OpenSSH configuration](https://man.openbsd.org/ssh_config) in `~/.ssh/config` has a `Host work` entry with the machine name in `HostName`, enter just `work`. OpenSSH reads these settings itself. The optional `IdentityFile` setting specifies a key file. A port entered in Commander takes precedence over the configured port.
+On first connection, verify the address, key type and full SHA256 fingerprint with the host administrator. **Esc** cancels, **F2** trusts the host once and **F4** saves the key for this host and port. A changed key stops login and displays both fingerprints. Investigate the change before removing an entry. Press **F6** in the connections list to manage trusted hosts. **Del** followed by **F8** removes an entry.
 
-On your first connection, compare the server key fingerprint with the one supplied by the administrator. If they match, confirm that you want to save the key. If the key changes, the connection stops. Find out why before replacing the saved key. Enter your password or key passphrase when OpenSSH prompts you.
+The current source embeds libssh2 on Linux, Windows and macOS. Commander stores profiles and fingerprints in `.lmx-ssh.sqlite3` in your home directory and does not read `~/.ssh/config`. The published **229-r2** build still uses system OpenSSH on Linux and macOS. Its Windows edition provides the [local terminal](read.html?doc=commander&lang=en#terminal) only.
 
 <a id="shell"></a>
 ## One shell for the whole session
@@ -38,22 +38,28 @@ Run `pwd` and repeat `echo "$$  $ORDER"`. You are still in `/tmp`, in the same s
 <a id="keys"></a>
 ## Which program gets the key?
 
-The remote program receives **Tab**, **Esc** and **F3**. For example, **F3** might start a search in an editor. **Ctrl+O** returns control to Commander.
+The remote program receives **Tab**, **Esc**, **F3**, **Ctrl+C**, **Ctrl+Z** and **Alt+A**. Press **Ctrl+O** to give Commander control. The hint changes from **SSH input** to **SSH panel**.
 
-In the graphical edition, press **Alt+Enter** to move the terminal into one pane or expand it to fill the window again. Press **Ctrl+Tab** to switch to the other pane. When the terminal changes size, the remote program receives its new dimensions in rows and columns.
+Now **Tab** switches sides, **F3** toggles full screen, and **PgUp** and **PgDn** scroll through up to 1024 lines per session. **Enter** resumes remote input. To send Ctrl+O itself, open the **F9** menu and press **F2**.
+
+In the graphical edition, select text with the mouse and press **Ctrl+Insert** to copy. Paste with **Shift+Insert**. If the text contains line breaks, review the preview, then press **F2** to send or **Esc** to cancel.
 
 <a id="sessions"></a>
 ## Returning to a running program
 
-Press **Ctrl+O** to hide the terminal and return to the previous directory listing. To resume work, press [**Alt+T**](commander.en.md#bookmarks), select the session by name and number and press **Enter**. Choosing **SSH — New connection** again opens a second session.
+In panel mode press **F4** to hide the terminal. The previous directory returns while the program continues running. Press [**Alt+T**](commander.en.md#bookmarks) and select the numbered SSH session to see its latest output.
 
-To disconnect, type `exit` in the remote shell. When you sign out or the connection drops, the last screen and exit code remain visible until you press **Enter** or **Esc**. Reconnecting starts a new session. Before repeating the last command, check whether it took effect.
+To work on two machines at once, press **Ctrl+O**, then **Tab**, and open SSH in the other pane. Even two sessions using the same profile have independent working directories, variables and histories.
+
+Type `exit` at the shell prompt or press **F8** twice in panel mode to disconnect. After shell exit or connection loss the final screen remains available until **Enter**. Press **F5** to reconnect. The new session starts with an empty input queue.
 
 To browse a shared directory on another computer, use the [Places menu](commander.en.md#remote).
 
 <a id="agent"></a>
 ## Understanding a message
 
-If a build fails, note the filename, line number and first error message. Press **Ctrl+O**, then **Alt+A**, and include those details in your question to the [agent](chat.en.md). Leave out passwords and other secrets.
+Copy the relevant error message, press **Ctrl+O**, then **Alt+A** and paste it into a question for the [agent](chat.en.md). Remove secrets before sending. **Esc** restores the previous panes. **Enter** returns to remote input.
 
-Review the suggested command. Press **Alt+T** to return to the right session and enter the command in the terminal.
+For an MCP agent, prepare one line with **F7** in panel mode. Review it and press **F2** to share. Clear it with **F7**, then **F8**. The terminal screen and scrollback stay private.
+
+**F6** opens a proposed command. **F2** keeps it in a separate buffer. Reopen it with **F6**, edit it and press **F5** to insert the text into the terminal. Check the shell prompt before pressing **Enter** yourself.

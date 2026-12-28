@@ -1,0 +1,17 @@
+# the number runs over the sources of one `import:` in the order written
+A:
+    return: int
+    read:
+        return: 6
+    read:
+        return: 9
+B:
+    return: int
+    read:
+        return: 4
+Probe:
+    import: @A @B
+    return: int
+    run:
+        return: (2)read() * 10 + (1)read()
+end: Probe

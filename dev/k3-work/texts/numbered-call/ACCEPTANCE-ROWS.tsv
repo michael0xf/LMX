@@ -1,0 +1,6 @@
+numbered_call_own	../programs/numbered_call_own.lm2	Probe\run	9	`(1)read()`: the second of two methods of the own group
+numbered_call_declared	../programs/numbered_call_declared.lm2	Probe\run	6	the first of them, its value declares a local
+numbered_call_nested	../programs/numbered_call_nested.lm2	Probe\run	33	an actual that is itself such a call
+numbered_call_none	../programs/numbered_call_none.lm2	Probe\run	refused:11 the occurrence selects no method of that name read in Probe\run	a number that the level does not have
+numbered_call_imports	../programs/numbered_call_imports.lm2	Probe\run	49	the number runs over the sources of one `import:` in the order written
+numbered_call_book	../programs/numbered_call_book.lm2	Probe\run	9	book s0377/02a

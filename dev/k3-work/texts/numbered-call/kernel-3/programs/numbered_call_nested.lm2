@@ -1,0 +1,11 @@
+# an actual that is itself such a call
+Probe:
+    x :int 1
+    return: int
+    f:
+        return: x + 10
+    f:
+        return: x + 20
+    run:
+        return: (1)f((0)f(2) + 1)
+end: Probe

@@ -1,0 +1,15 @@
+# book s0377/02a
+A:
+    return: int
+    read:
+        return: 6
+B:
+    return: int
+    read:
+        return: 9
+Probe:
+    return: int
+    run:
+        import: @A @B
+        return: (1)read()
+end: Probe

@@ -1,0 +1,11 @@
+# the first of them, its value declares a local
+Probe:
+    return: int
+    read:
+        return: 6
+    read:
+        return: 9
+    run:
+        n :int (0)read()
+        return: n
+end: Probe

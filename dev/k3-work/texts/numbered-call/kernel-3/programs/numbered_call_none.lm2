@@ -1,0 +1,10 @@
+# a number that the level does not have
+Probe:
+    return: int
+    read:
+        return: 6
+    read:
+        return: 9
+    run:
+        return: (2)read()
+end: Probe

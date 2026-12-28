@@ -3059,3 +3059,86 @@ the page, the six examples, both editions of the guide, the Python model and its
   above; the model gives `interpreter` at the check at run and the label `IndexDiagnostic` to the known negative index;
   the strict slice keeps `ReceiverIndex`. mac-opus's checks: verify_documentation PASS, check_docs OK, 13 of 13 tests of
   the model. The site's search index is not rebuilt.
+
+## 73. A cell of a Structure replaced through `@[]@`: mac-haiku's f5_t508 (27 Dec; Opus; D, mine; read, nothing run)
+
+`slots :@[]@ @f5_t508`, `slots[0] := @replacement`, `return: f5_t508\second`; expected 21 by the program, 20 compiled,
+a signal interpreted (released 227, mac-haiku's runs). **The question was closed by the author on 25 December
+(PATH-STEPS-20261225.md §7) and the kernel has its rows; the program's expectation is the wrong part.**
+- **Admitted with no `cast:`.** ARRAY_STORAGE :439: «Таблица конвертаций допускает `lmx` в `[]@` по обычному
+  принимающему договору»; it is a route of the actor's table. The rows `view_slots` (98) and `interpreter_slot_view`
+  (774) write exactly `slots :@[]@ @S`.
+- **Compiled code owes nothing inside the window.** Semantics 15.15.3: «Editing the graph leaves native entries in
+  place … Before that boundary the time at which an executable edit takes effect is unspecified»; the author:
+  «изменения которые касаются компилируемого кода уходят в него только при явной компиляции на endturn». The row
+  `field_slot_replaced` (2203) says it: «nothing is promised of the read after it», and accepts the old value and the
+  new. So 20 is not wrong, and no row may demand 21 of compiled code. After `sys.compile` and `endturn` the path that
+  names no field is refused (`view_slots_translated`, 775).
+- **The interpreter reads the graph as it stands and answers by words.** A name goes with the record (the author, 25
+  December, «вариант Б»): after the store the cell holds the record `replacement` under ITS name, and the Structure
+  has no field of the old name. The row `interpreter_field_slot` (2204): «the field is found no more and it says so;
+  the new name is read». A signal is a defect whatever the cell holds: «Every other form is refused by its name,
+  never passed over».
+- **Two things in which f5_t508 differs from that row, the first places to look for the signal** (by reading the
+  program, not run): its first line is `import: @layout`, and the graph lies as written, so cell 0 is that line and
+  not `second` (`length` of the Structure shows it); and what is stored is the address of a place of the running
+  activation.
+- **Where 21 came from: a stale sentence and a stale model.** ARRAY_STORAGE :445, both editions: «Names identify
+  storage-slot addresses, not the record addresses currently stored in those slots»; and
+  `array_storage_reference_test.py` :508-520, which asserts `named_record('second') is replacement`. That is the
+  model the author closed as superseded («his words of 1 December on the slot's name»); the row below it in the same
+  table already says the present one: «replacing that pointer selects another record and its name; there is no
+  separate graph-slot name». The sentence and the two assertions are mended to it (the keeper of docs/spec); the rule,
+  the expected and the observed are recorded with the mend. f5_t508 is rewritten after the kernel's two rows.
+
+## 74. Two `return:` lines at one level of DATA: mac-haiku's f5_t104 (27 Dec; Opus; D, mine; read, nothing run)
+
+`return: @int`, `take:`, then `return: int`, `run:` in one group. The kernel of 227 takes one description for both.
+**Opus's reading (b) stands: the DATA describes its result twice, a call cannot choose, and it is refused by words.**
+- The result description is a field of the PARENT's DATA, one for all its children: semantics :893 «its actual
+  parent supplies DATA. This single relationship determines the input declarations and the result description»;
+  :914; :1301 «Both next and demo take their result description from numbers». No sentence makes it the nearest line
+  above a member.
+- Grammar :1154: «Repeated declarations are allowed: from the point where a same-level duplicate appears, access
+  requires an occurrence number». The graph with two `return:` is lawful, and `S\(1)return` reads the second as data.
+  A call reads «the» result description and writes no occurrence number; so no member of that DATA has a determined
+  result. An ambiguity is refused, not resolved by the kernel's choice.
+- So: the translator refuses the methods of such a group, the interpreter a call of one when it is reached, in the
+  same words, naming the group and the two lines. No special case for two lines of the same TYPE.
+- Each signature has its group: f5_t104 puts `take` under `return: @int` and `run` under `return: int`.
+- **Before the refusal is written, a count** (finder; mine was rough): groups with two result descriptions at one
+  level. My script found two in the kernel's tree, both ours and both with the same TYPE twice —
+  `tests/package_file_root.lm2` :4 and :10, `programs/root_own_local.lm2` :5 and :30 — and none in
+  `docs/spec/examples`, the library of receivers or Mix. They lose the line that describes nothing.
+- **A pointer returned where the result is `int`: words.** The interpreter says them already («the conversion table
+  has no route from the TYPE of the value to the TYPE of the result»); the translator says the same instead of a cut
+  or of C that does not compile (section 37: no sentence wants a route from an address to `int`; a translator never
+  prints C that does not compile).
+
+**Section 74 after finder's count (dev/k3-work/finder/TWO-RETURNS.tsv, 94643bf83; the same evening). (b) stands; the
+reason is firmer, and it is the Commander's text that is mended.** My rough count above is replaced by his: about 50
+groups write the SAME TYPE twice (40 of mac-haiku's, 8 in docs/com.mtk.map, 2 in kernel-3); four write DIFFERENT
+ones: f5_t104 with its twin, and two of the Commander's L3 text, `lmx_commander/actions.lmx` :115 (`MixaFiles`) and
+`terminals.lmx` :3 (`MixaSessions`). I had not scanned that folder.
+- **What those two show** (read: actions.lmx :115-150, terminals.lmx :1-40). A Structure of state fields, then
+  sections parted by a fence `---` at the level of the fields; each section writes its own inputs and its own result
+  and one method: `return: int`, `hasRoots:`; fence; `command :@`, `return: @`, `collection:`; fence; `command :@`,
+  `edit:` with no `return:`. So the writer means a SECTION: `edit` has no result though `return: @` stands above it,
+  and `command` is declared in two sections. The text came with the patches of 24 and 25 December (ef30c0ac1,
+  3b5717a34, Astra); no script of `tools` builds it.
+- **A section cannot be known from the graph.** DECISIONS, «Оформление не хранится» (7 December): «Отступы, заборы
+  `---` и пробелы — способы записи»; grammar 2.6.1: a fence with no children one level deeper «separates or closes a
+  section» and opens no Structure; the row `atoms_in_graph` lists the fence among what the graph does not hold. After
+  `sys.toLmx` and `sys.fromLmx` the fences are gone and the Structure is the same. So no rule can give a fence a
+  meaning for DATA, and Opus's (a) cannot be «the description of the section».
+- **(a) read by position** — the nearest `return:` above a member — is in the graph, but it is not what that text
+  means either: `edit` and `save` would take the result of the section before them, and every member the inputs of
+  all sections above it. And it is against :914 and grammar :1154.
+- **So:** one Structure, one DATA; a second result description at its level is a repeated field, and a call of a
+  member is refused by words. The author's rule «`return` stays at its written position: result description in
+  DATA» says where the line lies, not that it describes what follows it.
+- **The mends.** Ours: the 40 programs and the two kernel files lose the repeated line, or take a group for each
+  signature where the inputs differ. The Commander's L3 text: each signature a group of its own, which changes the
+  paths its methods are called by; it is a draft of a patch («His patches are drafts: we mend them ourselves»), and
+  the writer of it mends it. The author is told, since it is the style of the whole text and he may want it to mean
+  something: that would be a new rule of the language, and it could not rest on the fence.

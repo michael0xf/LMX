@@ -1,0 +1,8 @@
+file	line	key	kept	occurrences_or_word	note
+interpreter.lm2	2660-2662	state\running_block and callee (addresses, hash of their >>4)	state\asked_calls[at+2] (nonzero flag: callee asked)	one occurrence per (block, callee) pair	key is the address of the callee Structure; a word shared by many slots would share the flag
+interpreter.lm2	2687-2691	same key as 2660	state\asked_calls[at+2] := ...	one occurrence	write side of the memo
+interpreter.lm2	2707-2710	state\bound_cells[at+at] = cell (cell address, >>3 hash)	state\bound_cells[at+at+1] (const flag)	one occurrence per cell address	BY CELL ADDRESS: each cell of a word has its own address; the const flag is per cell, which is the slot rule opus wants
+interpreter.lm2	2694-2700	state_cell_to_int_const / bound (cell)	const binding of a bare name	one occurrence per cell	same as above
+records.lm2	463-490	field address (field :@) compared with the parent cells (cast: (@) named) = sought	position index of a field in its parent	one occurrence per field address	key is the field record address; sys.indexof counts occurrences through addresses
+walk.lm2 / interpreter.lm2	(grep)	key = Names\arena_address\lookup(arena (cast: (@) X)) (name by address)	name (word) returned	occurrence is the field record of the word	by the address of the field record, not the slot: a word with several slots gives ONE name record; the name is then used as key of one occurrence
+refusal line	(grep: line_at, position_line, record_line, line_table, lines[)	files: interpreter.lm2, l1_emit_header.lm2, l1_headers.lm2, layout.lm2, unit.lm2, unit_declarations.lm2, walk.lm2	not resolved: the refusal line is not taken from a table keyed by record address in these grep hits	checked by name only; the reader document line source not traced

@@ -2460,7 +2460,7 @@ NcWindow:
             if: State\note != 0
                 NcConsole\line\put(row + 1 0 width 5 State\note)
             if: NcKeyPanel\control\available() && NcKeyPanel\State\page = 0 && State\shown
-                NcConsole\line\put(row + 1 (width - 5) 5 4 "[Kbd]")
+                NcConsole\line\put(row + 1 (width - 5) 5 c.NC_KEY_BUTTON "[Kbd]")
             NcConsole\cursor\finish(row (2 + col))
             return: 1
     tool:
@@ -3423,7 +3423,7 @@ NcWindow:
                 if: State\inputMode = 10
                     NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
                 if: NcKeyPanel\control\available() && NcKeyPanel\State\page = 0 && State\shown && State\inputMode != 13
-                    NcConsole\line\put(prompt + 1 (w - 5) 5 4 "[Kbd]")
+                    NcConsole\line\put(prompt + 1 (w - 5) 5 c.NC_KEY_BUTTON "[Kbd]")
             if: State\machineJob && State\phase = 2
                 NcConsole\line\put(prompt 0 w 1 c.nb_status())
                 NcConsole\cursor\finish(-1 0)

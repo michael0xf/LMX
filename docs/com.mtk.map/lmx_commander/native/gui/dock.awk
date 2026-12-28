@@ -6,7 +6,7 @@ section=="State:" && $1=="active" {
     state++
 }
 section=="console:" && $0=="                while: y < h" {
-    print "                NcConsole\\line\\put(0 (w - 5) 5 4 \"[Kbd]\")"
+    print "                NcConsole\\line\\put(0 (w - 5) 5 c.NC_KEY_BUTTON \"[Kbd]\")"
 }
 section=="console:" && $0=="            if: id > 0" {
     print

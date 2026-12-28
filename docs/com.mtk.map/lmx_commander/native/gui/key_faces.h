@@ -1,5 +1,37 @@
 #ifndef NC_KEY_FACES_H
 #define NC_KEY_FACES_H
+/* Draw an actual keyboard even on devices whose fonts lack U+2328.
+   A dialog overwriting any cell of the button also removes its hit area. */
+static int nc_launcher_at(const NcFrame *f,int col,int row) {
+    if (!f || f->failed || col<0 || col>=f->cols || row<0 || row>=f->rows) return 0;
+    const NcCell *line=f->cells+row*f->cols;
+    if (line[col].role!=NC_KEY_BUTTON) return 0;
+    int left=col;
+    while (left && !line[left].start && col-left<NC_KEY_BUTTON_WIDTH) --left;
+    if (!line[left].start || col-left>=NC_KEY_BUTTON_WIDTH || left+NC_KEY_BUTTON_WIDTH>f->cols) return 0;
+    for (int j=0;j<NC_KEY_BUTTON_WIDTH;j++)
+        if (line[left+j].role!=NC_KEY_BUTTON || (j && line[left+j].start)) return 0;
+    return 1;
+}
+static void nc_draw_launcher(int x,int y) {
+    int w=NC_KEY_BUTTON_WIDTH*ui.cw,h=ui.ch;
+    unsigned ink=0xff09224d,face=0xffffdb74;
+    nc_fill(x,y,w,h,ink);
+    int cut=SDL_max(1,h/6);
+    for (int j=0;j<h;j++) {
+        int inset=SDL_max(0,cut-SDL_min(j,h-1-j));
+        nc_fill(x+inset,y+j,w-2*inset,1,face);
+    }
+    int pitch=SDL_max(1,SDL_min((w-4)/7,h/4));
+    int size=SDL_max(1,pitch*2/3);
+    int l=x+(w-6*pitch-size)/2, t=y+(h-2*pitch-size)/2;
+    for (int row=0;row<2;row++)
+        for (int k=0;k<7-row;k++)
+            nc_fill(l+k*pitch+row*(pitch/2),t+row*pitch,size,size,ink);
+    nc_fill(l,t+2*pitch,size,size,ink);
+    nc_fill(l+pitch,t+2*pitch,4*pitch+size,size,ink);
+    nc_fill(l+6*pitch,t+2*pitch,size,size,ink);
+}
 /* Compositing and input share pixel geometry. The character grid only
    supplies the bounding box of the pane. */
 typedef struct {

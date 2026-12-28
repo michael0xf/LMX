@@ -95,6 +95,10 @@ static void nc_frame_caret(int y,int x,int role) {
 }
 /* Palette indices 0..15 above the RGB range keep the terminal's own
    colours. Source roles match html/viewer.css. */
+/* A visible launcher owns its entire five-cell touch target. The frame
+   keeps the text label even when the SDL port draws the icon. */
+#define NC_KEY_BUTTON 49
+#define NC_KEY_BUTTON_WIDTH 5
 #define NC_INDEX 0x1000000u
 typedef struct { unsigned fg,bg; } NcInk;
 static NcInk nc_ink(int role,int light) {

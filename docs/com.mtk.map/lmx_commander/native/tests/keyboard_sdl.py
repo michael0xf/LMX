@@ -95,6 +95,23 @@ def check_circles(ui):
     ui.wait('aхвост', 5)
 
 
+def launcher(ui):
+    # Each button opens the chosen pane. The left and right ends of the
+    # rendered control work, not just the cell under the icon.
+    for side, visible, covered in ((0, 'other.txt', 'demo.txt'), (1, 'demo.txt', 'other.txt')):
+        frame = ui.wait('[Kbd]', 5)
+        buttons = [(x, y) for y, line in enumerate(frame.splitlines())
+                   for x in range(len(line)) if line.startswith('[Kbd]', x)]
+        assert len(buttons) == 2, frame
+        x, y = buttons[side]
+        ui.event(f'tap {x + side * 4} {y}')
+        key(ui, 'US')
+        frame = ui.frame()
+        assert visible in frame and covered not in frame, frame
+        press(ui, '×')
+        ui.wait(covered, 5)
+
+
 def panels(ui):
     # An unfinished command keeps focus. Both swaps must move the hit boxes.
     ui.event('text prefix-')
@@ -307,6 +324,7 @@ def exercise(exe, chat, keyboard=None):
             # the two extra slots, and non-English layouts take priority.
             ui.event('layouts' if keyboard else 'layouts gb ru us gr')
             if keyboard:
+                launcher(ui)
                 panels(ui)
             ui.event('Down')
             ui.event('F4')

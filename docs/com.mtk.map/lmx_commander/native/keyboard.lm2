@@ -368,7 +368,7 @@ NcKeyPanel:
             return: 1
         toggle:
             if: p\w >= 16 && NcWindow\State\phase = 0
-                NcConsole\line\put(p\y p\x + p\w - 5 5 4 "[Kbd]")
+                NcConsole\line\put(p\y p\x + p\w - 5 5 c.NC_KEY_BUTTON "[Kbd]")
             return: 0
     route:
         k :int
@@ -377,7 +377,7 @@ NcKeyPanel:
             if: NcWindow\State\popup != 0
                 return: k
             if: NcWindow\State\shown = 0
-                if: NcWindow\State\active <= 0 || (k != 1407 && (k != 1202 || NcConsole\Screen\mouseY != 0 || NcConsole\Screen\mouseX < NcConsole\device\width() - 5))
+                if: NcWindow\State\active <= 0 || (k != 1407 && k != 1526)
                     return: k
                 NcWindow\State\dockId := NcWindow\State\active
                 NcWindow\State\dockSide := NcWindow\State\side
@@ -391,10 +391,23 @@ NcKeyPanel:
                 return: NcKeyboard\keys\reset()
             if: k = 1407 && NcWindow\State\phase = 0
                 return: pane\open(NcWindow\State\side)
-            if: k != 1202
+            if: k != 1202 && k != 1526
                 return: k
             x :int NcConsole\Screen\mouseX
             y :int NcConsole\Screen\mouseY
+            if: k = 1526
+                # The SDL port only emits this event for a visible button.
+                if: State\page != 0 || NcWindow\State\phase != 0
+                    return: 0
+                if: NcWindow\State\inputMode || NcWindow\State\full
+                    return: pane\open(NcWindow\State\side)
+                i :int 0
+                while: i < 2
+                    q :@NcWindow.Page NcWindow\side\get(i)
+                    if: x >= q\x && x < q\x + q\w && y = q\y
+                        return: pane\open(i)
+                    i += 1
+                return: 0
             if: State\page != 0
                 if: NcWindow\State\phase != 0
                     # Only the two visible buttons of a local editor review.
@@ -412,15 +425,4 @@ NcKeyPanel:
                         return: control\close()
                     return: 0
                 return: k
-            if: NcWindow\State\phase != 0
-                return: k
-            if: NcWindow\State\inputMode != 0 && NcWindow\State\inputMode != 13 && y = 2 && x >= NcConsole\device\width() - 5
-                return: pane\open(NcWindow\State\side)
-            i :int 0
-            while: i < 2
-                q :@NcWindow.Page NcWindow\side\get(i)
-                if: NcWindow\State\full = 0 || i = NcWindow\State\side
-                    if: (NcWindow\State\inputMode = 0 || q\y != 2) && q\w >= 16 && y = q\y && x >= q\x + q\w - 5 && x < q\x + q\w
-                        return: pane\open(i)
-                i += 1
             return: k

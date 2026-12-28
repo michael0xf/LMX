@@ -258,6 +258,11 @@ void nc_present(const NcFrame *f) {
         const NcCell *p=f->cells+i;
         if (!p->width) continue;
         int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
+        if (p->role==NC_KEY_BUTTON && nc_launcher_at(f,i%f->cols,i/f->cols)) {
+            nc_draw_launcher(x,y);
+            i+=NC_KEY_BUTTON_WIDTH-1;
+            continue;
+        }
         NcInk ink=nc_cell_ink(p,f->light);
         if (ui.select && i>=lo && i<=hi && (!ui.terminalSelection || p->role==NC_VT)) ink=(NcInk){0,0xa0dfff};
         nc_fill(x,y,w,ui.ch,nc_pixel(ink.bg));
@@ -462,6 +467,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
             int hit=nc_key_hit(e.button.x,e.button.y);
             if (hit<0) break;
             if (hit>0) { ui.select=0; return hit; }
+            if (nc_launcher_at(ui.frame,*x,*y)) { ui.select=0; return 1526; }
             if (nc_on_divider(*x,*y)) { ui.drag=1; break; }
             if (SDL_GetModState()&SDL_KMOD_SHIFT) {
                 const NcFrame *f=ui.frame;

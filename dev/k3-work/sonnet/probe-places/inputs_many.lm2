@@ -1,0 +1,148 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# methods of more than 32 inputs, for the emitter of machine code: 40 inputs summed; the address of the last one taken, so the inputs stand in the frame;
+# a result held by its address after 35 inputs. 0 where all are right, else the number of the wrong one.
+InputsMany:
+    import: @layout
+    return: int
+    run:
+        if: InputsMany\wide\total(0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39) != 780
+            return: 1
+        if: InputsMany\pointed\last(0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39) != 39
+            return: 2
+        d :decimal InputsMany\held\pick(0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35)
+        if: d != 35
+            return: 3
+        return: 0
+    wide:
+        a0 :int
+        a1 :int
+        a2 :int
+        a3 :int
+        a4 :int
+        a5 :int
+        a6 :int
+        a7 :int
+        a8 :int
+        a9 :int
+        a10 :int
+        a11 :int
+        a12 :int
+        a13 :int
+        a14 :int
+        a15 :int
+        a16 :int
+        a17 :int
+        a18 :int
+        a19 :int
+        a20 :int
+        a21 :int
+        a22 :int
+        a23 :int
+        a24 :int
+        a25 :int
+        a26 :int
+        a27 :int
+        a28 :int
+        a29 :int
+        a30 :int
+        a31 :int
+        a32 :int
+        a33 :int
+        a34 :int
+        a35 :int
+        a36 :int
+        a37 :int
+        a38 :int
+        a39 :int
+        return: int
+        total:
+            return: a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 + a9 + a10 + a11 + a12 + a13 + a14 + a15 + a16 + a17 + a18 + a19 + a20 + a21 + a22 + a23 + a24 + a25 + a26 + a27 + a28 + a29 + a30 + a31 + a32 + a33 + a34 + a35 + a36 + a37 + a38 + a39
+    pointed:
+        b0 :int
+        b1 :int
+        b2 :int
+        b3 :int
+        b4 :int
+        b5 :int
+        b6 :int
+        b7 :int
+        b8 :int
+        b9 :int
+        b10 :int
+        b11 :int
+        b12 :int
+        b13 :int
+        b14 :int
+        b15 :int
+        b16 :int
+        b17 :int
+        b18 :int
+        b19 :int
+        b20 :int
+        b21 :int
+        b22 :int
+        b23 :int
+        b24 :int
+        b25 :int
+        b26 :int
+        b27 :int
+        b28 :int
+        b29 :int
+        b30 :int
+        b31 :int
+        b32 :int
+        b33 :int
+        b34 :int
+        b35 :int
+        b36 :int
+        b37 :int
+        b38 :int
+        b39 :int
+        return: int
+        last:
+            p :@int @b39
+            return: p@
+    held:
+        c0 :int
+        c1 :int
+        c2 :int
+        c3 :int
+        c4 :int
+        c5 :int
+        c6 :int
+        c7 :int
+        c8 :int
+        c9 :int
+        c10 :int
+        c11 :int
+        c12 :int
+        c13 :int
+        c14 :int
+        c15 :int
+        c16 :int
+        c17 :int
+        c18 :int
+        c19 :int
+        c20 :int
+        c21 :int
+        c22 :int
+        c23 :int
+        c24 :int
+        c25 :int
+        c26 :int
+        c27 :int
+        c28 :int
+        c29 :int
+        c30 :int
+        c31 :int
+        c32 :int
+        c33 :int
+        c34 :int
+        e :decimal
+        return: decimal
+        pick:
+            return: e

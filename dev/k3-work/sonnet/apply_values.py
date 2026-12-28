@@ -87,6 +87,10 @@ once("""            if: base + need > 128U
 """)
 text, moved = re.subn(r"768 \+ 8 \* \(cast: \(long\) \(base", "(cast: (long) n[20]) + 8 * (cast: (long) (base", text)
 assert moved >= 10, moved
+# an argument of a formatted call stands in the same words (its place is base + given)
+once("""c.SLJIT_MEM1(c.SLJIT_SP), 768 + 8 * (cast: (long) place), c.SLJIT_R0, 0)
+""", """c.SLJIT_MEM1(c.SLJIT_SP), (cast: (long) n[20]) + 8 * (cast: (long) place), c.SLJIT_R0, 0)
+""")
 
 # the frame: the places past the old numbers stand at its end
 once("""            if: room + 256 + extra + further + operands > c.SLJIT_MAX_LOCAL_SIZE

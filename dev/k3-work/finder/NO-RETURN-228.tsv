@@ -1,0 +1,235 @@
+part	folder	file	line	group	method	uses_of_the_call (A) or the last-statement reason (B)
+A: group declares a result, no return: value in the body	dev/k3-work/astra-web	dev/k3-work/astra-web/books/g0577/04b.lm2	3	Part	read	return: call 1
+A: group declares a result, no return: value in the body	dev/k3-work/astra-web	dev/k3-work/astra-web/books/s0983/02b.lm2	3	D	const	no call in this file
+A: group declares a result, no return: value in the body	dev/k3-work/astra-web	dev/k3-work/astra-web/books/s1746/01a.lm2	3	Unselected	fail	return: call 1
+A: group declares a result, no return: value in the body	dev/k3-work/astra-web	dev/k3-work/astra-web/books/s1746/01b.lm2	3	Unselected	fail	return: call 1
+A: group declares a result, no return: value in the body	dev/k3-work/astra-web	dev/k3-work/astra-web/books/s1746/02a.lm2	4	Count	fail	inside expression 1
+A: group declares a result, no return: value in the body	dev/k3-work/astra-web	dev/k3-work/astra-web/books/s1746/02b.lm2	4	Count	fail	inside expression 1
+A: group declares a result, no return: value in the body	docs/spec	docs/spec/patterns/05_cloud_and_resilience/examples/lmx/039_retry.lm3	4	RetryMessage	Wait	no call in this file
+A: group declares a result, no return: value in the body	docs/spec	docs/spec/patterns/09_functional_computation/examples/lmx/084_execute_around.lm3	19	Acquire	open	no call in this file
+A: group declares a result, no return: value in the body	docs/spec	docs/spec/patterns/09_functional_computation/examples/lmx/084_execute_around.lm3	26	Action	use	no call in this file
+A: group declares a result, no return: value in the body	docs/spec	docs/spec/patterns/09_functional_computation/examples/lmx/procedural/084_execute_around.lm3	29	Acquire	open	no call in this file
+A: group declares a result, no return: value in the body	docs/spec	docs/spec/patterns/09_functional_computation/examples/lmx/procedural/084_execute_around.lm3	36	Action	use	no call in this file
+A: group declares a result, no return: value in the body	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	6383	Next	next	no call in this file
+A: group declares a result, no return: value in the body	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/src/regex/operations.lmx	115	Next	next	no call in this file
+A: group declares a result, no return: value in the body	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_bracket.lm3	80	FxReentryControlProducer	fail	inside expression 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/e096.lm2	6	Unselected	fail	return: call 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/g009.lm2	7	G009	run	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/g014.lm2	7	G014	run	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/g015.lm2	7	G015	run	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/g016.lm2	7	G016	run	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/g062.lm2	7	G062	run	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/g063.lm2	7	G063	run	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/p_e081_alone.lm2	6	D	const	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/g0236_01a.lm2	4	Probe	run	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/g0236_01a_interpreted.lm2	4	Probe	run	inside expression 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s1228_01a.lm2	6	Bad	boom	inside expression 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s1228_01a_interpreted.lm2	6	Bad	boom	inside expression 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s1847_01a.lm2	6	G	fail	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s1847_01a_interpreted.lm2	6	G	fail	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/yield_resumed.lm2	25	YieldOther	next	inside expression 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/yield_resumed_interpreted.lm2	23	YieldOther	next	inside expression 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/yield_stop.lm2	7	Squares	next	inside expression 2
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/yield_stop_interpreted.lm2	5	Squares	next	inside expression 2
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/control/family_types_control.lm2	5	TypesFamilyVL	holder	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/control/int_control.lm2	5	IntFamily	holder	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/end_without_value.lm2	9	Ends	falls	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/end_without_value.lm2	22	Held	falls	inside expression 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/family/family_types.lm2	5	TypesFamilyVL	holder	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/family/int_family.lm2	5	IntFamily	holder	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/finally_order.lm2	7	FinallyOrder	St	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/finally_refused_failure.lm2	6	FinallyRefusedFailure	fail	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/lifted_calls.lm2	7	LiftedCalls	Held	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/lifted_lazy.lm2	7	LiftedLazy	Held	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/lifted_order_and_or.lm2	6	LiftedOrderAndOr	St	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/lifted_order_branch.lm2	6	LiftedOrderBranch	St	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/lifted_order_retry.lm2	6	LiftedOrderRetry	St	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/method_ref_const.lm2	4	D	const	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/pointer_deref_field.lm2	5	PointerDerefField	Rec	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/returned_value.lm2	9	ReturnedValueCheck	count	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/satisfies_test_throws.lm2	7	SatisfiesTestThrows	Sample	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/signed_numbers.lm2	9	SignedNumbersCheck	Limits	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/single/int_pow_L.lm2	5	Cell	holder	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_chain.lm2	5	ChainStep0	go	return: call 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_propagate.lm2	5	Unselected	fail	return: call 2
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_unsure_lifted.lm2	4	UnsureSource	fail	inside expression 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_before_exit.lm2	9	BeforeExit	fail	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_depth.lm2	10	Below	below	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_depth.lm2	16	Middle	middle	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_rethrow.lm2	11	RethrowSource	step	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_rethrow.lm2	20	RethrowRelay	forward	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_rethrow_nested.lm2	9	NestedRethrowSource	step	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_rethrow_nested.lm2	19	NestedRethrowRelay	forward	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_shared.lm2	9	SharedThrowers	first	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_value_two.lm2	12	TwoValuesSource	fail	statement 1
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/walk_v3_p1_decl_paren.lm2	8	WalkV3P1DeclParen	V3Rec	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/walk_v3_p1_decl_paren_negative_control.lm2	6	WalkV3P1DeclParenControl	V3Rec	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/walk_v3_p1_explicit.lm2	7	WalkV3P1Explicit	V3Rec	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/walk_v3_p1_explicit_negative_control.lm2	9	WalkV3P1ExplicitControl	V3Rec	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/walk_v3_refused_p2_pointer.lm2	7	WalkV3RefusedP2Pointer	V3Rec	no call in this file
+A: group declares a result, no return: value in the body	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/zeroed_object.lm2	12	ZeroedObjectCheck	Limits	no call in this file
+B: return: value in the body, last statement not ok	dev/k3-work/astra-web	dev/k3-work/astra-web/books/g0621/01a.lm2	3	Probe	run	FAULT: last statement: missing(4)
+B: return: value in the body, last statement not ok	dev/k3-work/astra-web	dev/k3-work/astra-web/books/g0621/01b.lm2	3	Probe	run	FAULT: last statement: missing(4]
+B: return: value in the body, last statement not ok	dev/k3-work/astra-web	dev/k3-work/astra-web/books/s3814/03a.lm2	5	Digits	lower	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	dev/k3-work/astra-web	dev/k3-work/astra-web/books/s3814/03b.lm2	5	Digits	lower	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/http/shared/check_cursor.lm2	6	MapProbe	run	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	4	MixForms	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	75	MixVectorReject	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	88	MixSwapReject	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	98	MixVectorCases	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	170	MixOrdered	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	210	MixByteReject	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	220	MixByteCases	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	268	MixFieldCases	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/mix_forms.lm2	307	MixDirectCases	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/storage_forms.lm2	6	MixMissingIdentity	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/storage_forms.lm2	16	MixStorageForms	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/com.mtk.map	docs/com.mtk.map/validation/native/tag_forms.lm2	48	MixTagForms	check	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/03_domain_and_persistence/examples/lmx/016_repository.lm3	5	Repository	Match	NESTED: nested method or structure: accepts:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/lmx/096_money_value_equality_implementation_generalized.lm3	4	FxEqualFields	equalFields	NESTED: text, not a statement: ) < 0
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/09_functional_computation/examples/lmx/084_execute_around.lm3	38	Example	run	NESTED: catch block: nested method or structure: FxCallFailure:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/09_functional_computation/examples/lmx/procedural/084_execute_around.lm3	48	Example	run	NESTED: catch block: nested method or structure: ResourceFailure:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4006	FxRetryValueEngine	run	NESTED: text, not a statement: )
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	4078	FxEqualFields	equalFields	NESTED: text, not a statement: ) < 0
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5063	RxArrayPrepare	make	NESTED: text, not a statement: )
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	5366	RxSatisfy	satisfy	NESTED: text, not a statement: )
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10934	FxSeqProbeSpliceBadInsert	run	NESTED: catch block: nested method or structure: SequenceElement:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10952	FxSeqProbeSpliceBadBounds	run	NESTED: catch block: nested method or structure: ReceiverIndex:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10968	FxSeqProbeBadMask	run	NESTED: catch block: nested method or structure: SequenceElement:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	10989	FxSeqProbeBadInsert	run	NESTED: catch block: nested method or structure: SequenceElement:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	11001	FxSeqProbeZeroStep	run	NESTED: catch block: nested method or structure: SequenceStep:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	11055	FxSeqProbeNoSources	run	NESTED: catch block: nested method or structure: FxArity:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	318	FxSeqProbeSpliceBadInsert	run	NESTED: catch block: nested method or structure: SequenceElement:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	336	FxSeqProbeSpliceBadBounds	run	NESTED: catch block: nested method or structure: ReceiverIndex:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	352	FxSeqProbeBadMask	run	NESTED: catch block: nested method or structure: SequenceElement:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	373	FxSeqProbeBadInsert	run	NESTED: catch block: nested method or structure: SequenceElement:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	385	FxSeqProbeZeroStep	run	NESTED: catch block: nested method or structure: SequenceStep:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/examples/sequence_examples.lmx	439	FxSeqProbeNoSources	run	NESTED: catch block: nested method or structure: FxArity:
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx	33	FxEqualFields	equalFields	NESTED: text, not a statement: ) < 0
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx	131	FxRetryValueEngine	run	NESTED: text, not a statement: )
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/src/regex/primitives.lmx	171	RxSatisfy	satisfy	NESTED: text, not a statement: )
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/src/regex/source.lmx	71	RxArrayPrepare	make	NESTED: text, not a statement: )
+B: return: value in the body, last statement not ok	docs/spec	docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_bracket.lm3	150	FxReentryBracketCases	controlDemand	NESTED: catch block: nested method or structure: FxTypeToken:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/kernel/l1_cname.lm2	14	L1CName	buffer_start	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/kernel/l1_emit_decl.lm2	31	L1EmitDecl	rule	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	49	L1EmitExpr	rule	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/kernel/l1_emit_fn.lm2	38	L1EmitFn	rule	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	41	L1EmitStmt	rule	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/kernel/l1_path.lm2	18	L1Path	holding	NESTED: nested method or structure: name:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/kernel/l1_receivers.lm2	20	L1Receivers	rule	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/array_pointer.lm2	9	ArrayPointer	Take	NESTED: nested method or structure: of:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/book/e118.lm2	7	Example	inner1	NESTED: nested method or structure: change:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/mcp_message.lm2	23	McpMessage	Message	NESTED: nested method or structure: dispatch:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/root_need_data.lm2	15	RootNeedData	sum	NESTED: nested method or structure: it:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/root_own_local.lm2	6	RootOwnLocal	own	NESTED: nested method or structure: looped:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/g0273_01a.lm2	4	Probe	run	"FAULT: last statement: c :[]char """"""line one"
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/g0273_01a_interpreted.lm2	4	Probe	run	"FAULT: last statement: c :[]char """"""line one"
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s1348_01a.lm2	6	M	get	FAULT: last statement: Tally\n += 10
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s1348_01a_interpreted.lm2	6	M	get	FAULT: last statement: Tally\n += 10
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s3672_01a.lm2	5	Example	inner1	NESTED: nested method or structure: change:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s3672_01a_interpreted.lm2	5	Example	inner1	NESTED: nested method or structure: change:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s3672_01b.lm2	5	Example	inner1	NESTED: nested method or structure: change:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/rules/s3672_01b_interpreted.lm2	5	Example	inner1	NESTED: nested method or structure: change:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/same_name_step.lm2	3	S	func	NESTED: nested method or structure: go:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/thread_names.lm2	17	ThreadNames	Taker	NESTED: nested method or structure: take:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/throw_caught.lm2	16	Probe	run	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/throw_read.lm2	17	Probe	run	NESTED: catch block: nested method or structure: MapFailure:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/programs/writer_view_graph_text.lm2	95	RxArrayPrepare	make	NESTED: text, not a statement: )
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/admit_more_after.lm2	13	Probe	fill	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/admit_nested_order.lm2	9	Probe	set	NESTED: nested method or structure: go:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/admit_nested_type.lm2	9	Probe	set	NESTED: nested method or structure: go:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/admit_other_order.lm2	12	Probe	set	NESTED: nested method or structure: go:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/admit_other_type.lm2	12	Probe	set	NESTED: nested method or structure: go:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/admit_same_layout.lm2	12	Probe	fill	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/bigint_method_local.lm2	6	BigintMethodLocal	Probe	NESTED: nested method or structure: calc:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/catalogue_calls.lm2	13	CatalogueCalls	launched	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/catalogue_rows.lm2	7	CatalogueRows	launched	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/choose_operation.lm2	6	ChooseOperation	kinds	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/choose_uint_or_ulong.lm2	6	ChooseUintOrUlong	kinds	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/control/double_control.lm2	5	DoubleFamily	holder	NESTED: nested method or structure: tag:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/control/pointer_control.lm2	5	PointerFamily	holder	NESTED: nested method or structure: tag:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_add.lm2	12	NumbersDecimalAdd	add	NESTED: nested method or structure: make:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_field.lm2	72	DecimalField	same	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_field_minus.lm2	16	DecimalField	same	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_fold_quantum.lm2	22	FoldQuantum	same	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_input.lm2	12	NumbersDecimalInput	value	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_local.lm2	13	NumbersDecimalLocal	check	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_places.lm2	9	DecimalPlaces	is	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_point_numerals.lm2	7	DecimalPoint	take	NESTED: nested method or structure: same:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_result.lm2	12	NumbersDecimalResult	made	NESTED: nested method or structure: make:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_sum.lm2	12	NumbersDecimalSum	check	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_type_array.lm2	11	DecimalTypeArray	is	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/decimal_type_keep.lm2	10	DecimalTypeKeep	twin	NESTED: nested method or structure: keep:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/family/double_family.lm2	5	DoubleFamily	holder	NESTED: nested method or structure: tag:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/family/pointer_family.lm2	5	PointerFamily	holder	NESTED: nested method or structure: tag:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/finally_refused_called_loop.lm2	6	FinallyRefusedCalledLoop	Calls	NESTED: nested method or structure: middle:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/finally_refused_stop_far.lm2	6	FinallyRefusedStopFar	Calls	NESTED: nested method or structure: leave:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/float_midpoint.lm2	11	FloatMidpointCheck	same	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/float_printer.lm2	66	FloatPrinterCheck	one	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/held_bytes.lm2	8	HeldBytesCheck	one	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/hex_reader.lm2	14	HexReaderCheck	os	NESTED: nested method or structure: default:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_above.lm2	4	ImportOrderLib	inner	NESTED: nested method or structure: which:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_above.lm2	10	ImportAtAbove	user	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_below.lm2	4	ImportOrderLib	inner	NESTED: nested method or structure: which:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_below.lm2	10	ImportAtBelow	user	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_beside.lm2	4	ImportOrderLib	inner	NESTED: nested method or structure: which:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_beside.lm2	10	ImportAtBeside	user	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_child_above.lm2	8	ImportAtChildAbove	ImportChildLib	NESTED: nested method or structure: which:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_child_below.lm2	9	ImportAtChildBelow	ImportChildLib	NESTED: nested method or structure: which:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_deep.lm2	4	ImportAtDeepK	G	NESTED: nested method or structure: H:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_deep.lm2	6	G	H	NESTED: nested method or structure: m:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_nearer.lm2	8	ImportAtNearer	ImportNearerLib	NESTED: nested method or structure: which:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_outer.lm2	4	ImportOuterLib	Part	NESTED: nested method or structure: OuterShape:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_outer.lm2	13	ImportAtOuter	user	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_outer_body.lm2	4	ImportOuterLib	Part	NESTED: nested method or structure: OuterShape:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_outer_type.lm2	4	ImportOuterLib	Part	NESTED: nested method or structure: OuterShape:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_outer_type.lm2	15	ImportAtOuterType	user	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/import_at_root.lm2	8	ImportAtRoot	user	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/l2_block_author_sqrt.lm2	19	SqrtExampleClient	run	NESTED: catch block: nested method or structure: NumericDomain:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/l2_block_declares.lm2	4	L2BlockBox	get	NESTED: nested method or structure: L2:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/l2_block_else_after.lm2	4	L2BlockBox	get	FAULT: else without if
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/l2_block_only_return.lm2	4	L2BlockBox	get	NESTED: nested method or structure: L2:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/l2_block_return_under_if.lm2	4	L2BlockBox	get	NESTED: nested method or structure: L2:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/l2_block_throws.lm2	4	L2BlockBox	get	NESTED: nested method or structure: L2:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/model_candidate_handed.lm2	10	Probe	asked	NESTED: nested method or structure: get:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/name_identity.lm2	10	NameIdentityCheck	arena_plain	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/not_ready.lm2	19	NotReadyInputs	line	NESTED: nested method or structure: write:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/package_dot_shadow.lm2	21	PackageDotShadow	input	NESTED: nested method or structure: ask:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/package_file_root.lm2	5	PackageFileRoot	both	NESTED: nested method or structure: sum:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/point_numerals.lm2	9	PointNumerals	take	NESTED: nested method or structure: same:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/prototype_result.lm2	19	PrototypeResult	os	NESTED: nested method or structure: default:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/real_places.lm2	8	RealPlaces	take	NESTED: nested method or structure: same:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/refused_choose_operation.lm2	6	RefusedChooseOperation	kinds	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/refused_no_common_type.lm2	8	RefusedNoCommonType	take	NESTED: nested method or structure: go:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/repeated_owner_bare.lm2	8	Model	low	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/repeated_owner_deep.lm2	8	Model	mid	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/repeated_owner_given.lm2	8	Model	low	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/repeated_owner_read.lm2	8	Model	low	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/repeated_owner_write.lm2	8	Model	low	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/required_caught.lm2	5	G	g	NESTED: catch block: nested method or structure: interpreter:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/returned_local.lm2	9	ReturnedLocalCheck	alias	NESTED: nested method or structure: make:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/root_place_formal.lm2	12	RootPlaceFormal	T	NESTED: nested method or structure: g:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/single/double_dpow_L.lm2	5	Cell	holder	NESTED: nested method or structure: tag:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/sizeof_array.lm2	7	SizeofArray	open	NESTED: nested method or structure: run:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/sizeof_told.lm2	8	SizeofTold	twice	NESTED: nested method or structure: same:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/sljit_carried.lm2	8	SljitCarried	carried	NESTED: nested method or structure: is:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/sljit_int.lm2	256	SljitInt	walked_n	NESTED: nested method or structure: asked:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/splice_check.lm2	9	SpliceCheck	check	NESTED: nested method or structure: files:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/stack_left.lm2	8	StackLeftCheck	deeper	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/stored_no_operand.lm2	10	StoredMissing	known	NESTED: nested method or structure: give:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/syntax_check.lm2	14	SyntaxCheck	launched	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/target_branches.lm2	8	TargetBranches	os	NESTED: nested method or structure: default:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/test_uncalled.lm2	15	CheckStored	known	NESTED: nested method or structure: give:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/thread_stack.lm2	7	ThreadStackCheck	deeper	NESTED: text, not a statement: ---
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_depth.lm2	11	ThrowsDepth	Pair	NESTED: nested method or structure: below:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_depth_control.lm2	8	ThrowsDepth	Pair	NESTED: nested method or structure: below:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_in_argument.lm2	13	ThrowsInArgument	Source	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_in_argument_control.lm2	11	ThrowsInArgumentControl	Source	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_in_condition.lm2	13	ThrowsInCondition	Source	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_in_condition_control.lm2	11	ThrowsInConditionControl	Source	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_in_sum.lm2	12	ThrowsInSum	Source	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_in_sum_control.lm2	10	ThrowsInSumControl	Source	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_in_two.lm2	13	ThrowsInTwo	Source	NESTED: nested method or structure: second:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_in_two_control.lm2	11	ThrowsInTwoControl	Source	NESTED: nested method or structure: second:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/throws_while_lifted.lm2	9	ThrowsWhileLifted	Source	NESTED: nested method or structure: read:
+B: return: value in the body, last statement not ok	lmx-dev/kernel-3	lmx-dev/kernel-3/tests/watchdog.lm2	12	WatchdogCheck	past	NESTED: text, not a statement: ---

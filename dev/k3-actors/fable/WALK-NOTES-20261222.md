@@ -3378,3 +3378,17 @@ target, with its own inputs, `return` and `throws`»):
    not reach a place filled from a call, this is its next row. A program may also write the TYPE of the place.
 None of the three is a reason for another form. Until 1 and 2 are mended he keeps what works; the whole package
 turns to the field form at once after.
+
+**Section 56 asked again (Opus, by haiku, 28 Dec): the ruling of 25 December stands, and one case is added.**
+`Doc: value :int 08` that nobody reads does not stop the build (grammar :210 names `08` itself: «remains intact in
+the graph. Compilation reports an error when a number is required»; rows 1134, 2297, 2298, 2401). His reading (A),
+by :64, is not the book's: :64 says which errors CAN stop a build, and the builder does record this field, as
+written. An undeclared `x: 08` is the same with less to say: «A free number takes its spelling as its field name».
+«The same applies to values outside the range of every numeric type»; a number that fits some TYPE and not its
+place is the ordinary admission and is not touched.
+**Added: an input left out by a call, whose written value is no number, where the method never reads it** (haiku's
+mend, held by Opus). It is refused at that call, on both roads, and that is no new strictness: the written value of
+an input left out is the call's data, the activation's own place of `int` is made from it, and there a number is
+required (:1854, «A statically known incompatibility in a call's data is diagnosed when that call is compiled»;
+17.3, «An own place belongs to this call»). The compiled call must hand the parameter a value in any case. Not
+refused: a call that gives the input; a Structure that nothing calls. Read, nothing run.

@@ -5,7 +5,8 @@
 # the value of the last statement the root executed. With nothing thrown that is the statement before the catch: (E1-E3: a catch is no value, the cell
 # before it is the body's last value, and a --- group whose last cell is catch: hands its flag to its body, as an if: does). With a throw caught by a handler
 # that the root runs, the handler's last statement is that value (E4, E5: the container's flag goes into each handler body at its entry).
-# Only walk.lm2 changes; no state is added (ret_word, ret_block and block_flag already exist). Every anchor must occur exactly once in the file; otherwise
+# walk.lm2 changes, and one field is added to WalkState in layout.lm2 (ret_value_at: the place where a return's value starts, written by expression, read by
+# the rooted statement, which passes it to the question asked: the held form of 10.3.2, no text is read back). Every anchor must occur exactly once in the file; otherwise
 # nothing is written and the script exits 2. A second run exits 2 (the marker is there). Method roads are unchanged: the marks are gated by `here` and by
 # the root's flag (here = 0 in a method's body).
 import pathlib
@@ -62,6 +63,48 @@ EDITS = [
                             outcome := Walk\state_slot_indent_text_to_int\cells(state bodies + i indent + 4U text)
 """,
     ),
+    (
+        "a return's value is held from where it starts (the writer of the return word says where)",
+        r"""                    if: LowerOut\text_word_to_int\add(text "return: ") != 0
+                        return: 2
+                state\form := 0
+""",
+        r"""                    if: LowerOut\text_word_to_int\add(text "return: ") != 0
+                        return: 2
+                    # where the value of this return starts: the writer of the return word says it, and a call that fails is held from there (10.3.2)
+                    state\ret_value_at := text\used
+                state\form := 0
+""",
+    ),
+    (
+        "the rooted statement resets the place and asks with it",
+        r"""                    rooted_value :int Walk\state_slot_indent_text_to_int\expression(state slot indent text)
+""",
+        r"""                    state\ret_value_at := 0
+                    rooted_value :int Walk\state_slot_indent_text_to_int\expression(state slot indent text)
+                    rooted_value_at :size_t state\ret_value_at
+""",
+    ),
+    (
+        "the rooted statement passes its value's place to the question",
+        r"""return: Walk\state_from_value_type_indent_text_to_int\asked(state rooted_from 0U 0 indent text)
+""",
+        r"""return: Walk\state_from_value_type_indent_text_to_int\asked(state rooted_from rooted_value_at 0 indent text)
+""",
+    ),
+]
+
+# the field of WalkState that carries the place from expression to the rooted statement (layout.lm2, after call_at)
+LAYOUT_EDITS = [
+    (
+        "the place of a return's value in WalkState",
+        r"""            call_at :size_t
+""",
+        r"""            call_at :size_t
+            # where the value of a return that expression wrote starts (0 where none): set by expression, read by the rooted statement (helper, 28 December; opus, 230)
+            ret_value_at :size_t
+""",
+    ),
 ]
 
 
@@ -69,8 +112,10 @@ def main():
     if len(sys.argv) != 2:
         sys.stderr.write("usage: apply_catch_230.py KERNEL_DIR\n")
         return 2
-    path = pathlib.Path(sys.argv[1]) / "walk.lm2"
-    text = path.read_text(encoding="utf-8")
+    walk_path = pathlib.Path(sys.argv[1]) / "walk.lm2"
+    layout_path = pathlib.Path(sys.argv[1]) / "layout.lm2"
+    text = walk_path.read_text(encoding="utf-8")
+    layout = layout_path.read_text(encoding="utf-8")
     if MARK in text:
         sys.stderr.write("already applied: the marker of the catch rule is in walk.lm2; nothing written\n")
         return 2
@@ -80,8 +125,15 @@ def main():
             sys.stderr.write(f"walk.lm2: anchor {label!r} found {found} times, expected 1; nothing written\n")
             return 2
         text = text.replace(old, new, 1)
-    path.write_text(text, encoding="utf-8", newline="\n")
-    print("applied: walk.lm2 (4 edits: the cut of count and catch as an if-like cell; the flag of a catch group; the handler flag at entry and before the handler's cells)")
+    for label, old, new in LAYOUT_EDITS:
+        found = layout.count(old)
+        if found != 1:
+            sys.stderr.write(f"layout.lm2: anchor {label!r} found {found} times, expected 1; nothing written\n")
+            return 2
+        layout = layout.replace(old, new, 1)
+    walk_path.write_text(text, encoding="utf-8", newline="\n")
+    layout_path.write_text(layout, encoding="utf-8", newline="\n")
+    print(f"applied: walk.lm2 ({len(EDITS)} edits) and layout.lm2 ({len(LAYOUT_EDITS)} edit: the field ret_value_at of WalkState)")
     return 0
 
 

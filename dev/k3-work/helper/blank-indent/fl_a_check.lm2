@@ -1,0 +1,20 @@
+# fl_a_check.lm2 (helper, 28 December 2026; opus's row (4): the language's own reader, sys.fromLmx alone): the text of g0596/01a as it stands (four spaces after
+# the blank line) read by sys.fromLmx. The program returns 2 where the root has two fields and the second of them has no name; 3 where the root has another
+# count; 4 where the second has a name. Grammar 2.6.4 (LMX_grammar.en.md, blank-line-boundary); DECISIONS old-indent-after-a-blank-line.
+include: "<stddef.h>"
+FLACheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :[]char "Doc:\n    first: 1\n\n    second: 2\n"
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        if: length(graph) != 2U
+            return: 3
+        cells :@@ (cast: (@@) graph\storage)
+        second_name :@KernelLmx L1Graph\cell_name\lookup(arena cells + 1U)
+        if: second_name != 0
+            return: 4
+        return: 2

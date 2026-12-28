@@ -48,6 +48,26 @@ Measured on the translator-change tool 230c (interpreter patch and apply_catch_2
 
 So apply_catch_230.py is NOT green: it fixes the normal path (5, 4) and breaks thrown_return3; the handler value (6) is not yet delivered.
 
+Root cause of both failing rows (one place, read 06:09 in the product C of the kept runs of the six rows, tool 230c):
+
+    lm_c = 0U;
+    return l_..._attempt(0, &lm_c);           <- the flagged statement written as a return
+    if (lm_c == 1U) { goto lm_l1_label_lm_catch_1; }   <- the failure check after the return: dead code
+    ...
+    lm_l1_label_lm_catch_1: ; if (1) { return 3; }      <- the handler, right, but never reached
+
+The failing call returns its function's value (0) before the check, so the handler never runs. The handler's own flag is right (return 3; return
+l_six(0)). The place: walk.lm2 `asked` (around lines 39119-39300). The held form (`lm_held`, the comment at 39155: "where the value is returned, it is
+held first") is written only when `guarded != 0`, and `fault_guarded` is set in `fault:` (about line 39087) only for a call covered by a catch
+EXPRESSION. A call before a statement-level `catch:` (a `---` block) is not guarded, so its flagged `return` stays in front of the check. The regression
+of thrown_return3 comes from E2/E3 (they flag the call); before them the plain call and its check came first.
+
+The fix that the two rows need: in `asked`, hold the value also for a flagged `return` under a statement-level catch (`int lm_v1 = f(&lm_c);`, the
+check, then `return lm_v1;`). Not written yet; it is a fifth edit of apply_catch_230.py and waits for the decision (230 or 231).
+
+Note on prepare_case.sh: the `---` alternative `^---` is already on main (tools/lmx_dev/prepare_case.sh, line 50). The test trees used for these
+runs (k3-helper-230, 230c) hold the older line 45 (a column-0 call only), which is why catch_root_noleading was refused at preparation.
+
 The 230 interpreter rows (root_rows_interp2.lm2): all eleven right (exit 0); `callee_no_leak` is right by its refusal words.
 
 ## Loops and finally: at the end of the root (read, 28 December; nothing run)
@@ -66,8 +86,26 @@ Notes:
   value; lifting it needs `finally` in gives_none or an explicit rule for a trailing registration.
 - `each:` over an empty source gives 0 on the interpreter road (the body never runs).
 
+## The fifth edit, by the writer's flag (28 December)
+
+The fifth edit was first written as a text test in `asked` (the text starts with `return `). That never matched: the rooted statement begins with its indentation, so the test failed for every program and the two catch_root rows stayed wrong. Removed.
+
+The writer of the root's return says where the value starts, and the question takes that place:
+
+- `expression` (walk.lm2, where it writes `return: `): right after the word, `state\ret_value_at := text\used`; the same place where it already sets `state\ret_done`.
+- `statement_once`, the rooted branch: `state\ret_value_at := 0` before `expression`, `rooted_value_at :size_t state\ret_value_at` after it, and `asked` gets `rooted_value_at` where it got `0U`.
+- `asked` itself is unchanged: a call that declares failures and has a place for its value takes the held form that already exists (lm_v, the check, `return lm_v`); a call without faults returns at once (`callee = 0`, walk.lm2 around line 39166).
+- layout.lm2: one field, `ret_value_at :size_t`, in WalkState after `call_at`.
+
+Results on 96304a03b, the root patch first and this catch patch second (tree 96C, generation 1 = generation 3 of j229b):
+
+- GENERATIONS EQUAL.
+- catch_root: six of six (noleading, none, none_value, thrown_assign, thrown_return3 = 3, thrown_six = 6).
+- Neighbours catch_* and finally_*: 29 of 29.
+- The twenty rows of the 230 check (12 catch_*, 8 finally_*): 20 of 20. The program's own definitions (lm_program__ and R0) are identical to the four-edit translator in all twenty. The whole files differ only in the text-fingerprint header line and in the tool's own embedded kernel text (the field ret_value_at and its assignment), not in the program's code.
+
 ## Status
 
-Not shared yet. The interpreter share waits for the 216 neighbours (root_*, block_*, catch_* of the table) to be green; they are queued behind the
-229 table (the machine is at its limit). The walk patch is checked on anchors only (join229 walk.lm2 sha1 ac2d3f07...); its generation build and
-its rows wait in the same queue.
+Rule rows (grammar 2.6.4, dev/k3-work/helper/blank-indent/rows.tsv, opus's request): seven of eight green on 229 with the tool /home/mtk/k3-tool/lmx and no kernel change. The eighth, the letter twin (g0596_01a_letter, expected 126), is red on 229: the translator refuses the whole program at translation (exit 15, the same words as row 1) before the letter road runs, so 126 is not reached. Open for opus.
+
+The catch part (the fifth edit by the flag) is green on 96C, as above. It goes into the common share together with the rule rows.

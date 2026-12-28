@@ -36,3 +36,4 @@ Share base (opus, 28 December): commit 96304a03b (kernel of 229, 3020 of 3020 by
     walk.lm2        sha1 b17c2098ea06906021af3297dbc71d02f4e7b836 (speed's root Array mend; the catch patch's anchors are all found)
   apply_root_230.py: applied, rc 0 (both files). apply_catch_230.py: applied after it, rc 0.
   The translator-change tool 230c was built over the 01:42 walk, not over 96304a03b: its catch results are in README-230.md.
+96C (28 December): base 96304a03b, then apply_root_230.py, then apply_catch_230.py (the fifth edit by the flag: walk.lm2 and layout.lm2). GENERATIONS EQUAL (tool generation 3 of j229b as generation one). catch_root 6/6; neighbours 29/29; twenty rows 20/20 with the programs' own code unchanged.

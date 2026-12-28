@@ -106,3 +106,55 @@ down by reads.
 
 What a C function takes beside its inputs is the translator's own matter (the author, 19 December: «семантику L1 вы
 выбираете сами»). The rule of the owner is of 24 December; this page finishes it at the entry.
+
+## 6. What the copier carries (finder's table, then four places of the copier read by me)
+
+finder: dev/k3-work/finder/COPIER-CARRIES-228.tsv (81b7d2499), 33 facts with file and line. Its lines are right; three
+of its summaries are not what the lines say, and Opus's letter and my first draft of this section took them as given.
+Read by me after that: `graph_transfer.lm2` :330-346, :455-480, :518-590, :612-642, `arena_address\find`,
+`free_carry` (:1012-1050), `copy_free` (:1122-1142). I ran nothing.
+
+**My open point is answered (F31–F33):** `up` of an owner 0 answers 0; the walk then writes words at translation; a
+read through an owner 0 stops by words. No read at address 0.
+
+**The copier already carries what a method's code names above it, for a made Thread.** `copy_free` is the copy and
+then `free_carry` (:1012: «before the links are filled: the cells of the ancestors that answer to those names are
+copied by the same map, the nearest one for each name»): the names the copied Structure's code reads and does not
+declare are listed; for each, the ancestors are climbed, stopping at `independent` (9.3.3), and the nearest cell of
+that name is copied whole by the one map. A linked ancestor then holds it «at its place and under its name» (:563),
+with its length unchanged (`copied\length := length(old)`). `Thread\of` is its caller (F28). So in a made Thread:
+- the climb from the owner and the indices of the machine code are right in the copy: same levels, same places;
+- a place of the module that the method names is there; the ancestor's other cells are absent, as the book says
+  («Required copied ancestors do not become extra visible result fields»).
+That is 14.3.3's «the complete used graph, including required references and lexical chains to a zero parent»,
+done. F28's summary («refused when the free carry finds something») misreads a failure code: `carried` answers
+non-zero where memory is short or the names are more than 4096.
+
+**The three summaries, by the lines:**
+
+| Fact | What the lines say | Verdict |
+| --- | --- | --- |
+| F13, F14 (:626-640) | a target the map holds takes its copy; what Retention holds is kept; a target in the SOURCE arena that is neither copied nor eternal REFUSES the copy; a target in an arena of an ancestor Thread or in the canonical arena is kept by its address (refused with `external` or `materialize`); an address no arena holds is a number | the book's: «failed qualification is refused rather than disguised by a copy». No cell of a copy is left pointing into the source's mutable material. F14's «an eternal one of the source» has the test inverted |
+| F18 (:496-503) | the «body» is the row of `Tables\arena_key_body`, a native body bound at run time; its address is carried. A method's CODE is cells of its Structure and is copied with them (F01) | the book's: «A reusable native implementation is a terminal machine implementation» |
+| F12 with :554-561 | an ancestor met only by `parent` is a link and holds what the map holds. For a Structure with a run-time native body the chain above is copied WHOLE, «what the code of a body reads of its lexical chain is not seen from here» | the book's; the whole chain is the copier's caution where it cannot see the reads |
+
+F03 (a raw address is a number), F15 (a Thread, a Message: an actor's reference), F17 (what Retention holds):
+the book's. Not judged here, they do not touch B: F02 (a computed TYPE kept by its address), F09, F10, F11, F22.
+
+**What is open.**
+1. **One rule, one copier.** Only `copy_free` carries the free names; `copy` does not, and it serves a child
+   (F23), a posted value and the exchange (F24–F26), the parser service (F27), reparent (F29), `Arrays\made`. By
+   14.3.3 a Structure with code that goes by any of them has its used graph too. So the carry belongs to the copy of
+   any Structure that has code, not to one caller. Before it moves: a count of which of those callers ever carry a
+   Structure with code (finder, by the tests and programs).
+2. **A name the scan does not see** leaves an absent cell: a name that comes through `import:` or `include:` (F11:
+   the copier follows none; the walk does), and a path made while running. The read of an absent cell must say
+   words on both roads; the read's check of a skipped position is there (my page of 24 December, §1), to be shown
+   by a row.
+3. **The scan and the walk must find the same cell.** The copier takes «the nearest one for each name»; the walk
+   has its own climb (walk.lm2 :1254). A row: a method in a made Thread reads a place of its group, of its module
+   and of the root, by the interpreter and by its row, with the same values.
+
+**For B this changes section 4, point 2, to «shown for `Thread\of`»**, and the order of the jobs stays: the probe of
+the C, the entry handed the owner, `by_row` and `carried`. Job 4 becomes the count of point 1 and the two rows of
+points 2 and 3. Nothing of the copier must be mended before mac and sonnet write.

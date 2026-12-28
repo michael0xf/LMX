@@ -1,0 +1,74 @@
+# THE SAME THREE ANSWERS AS letters_library_numbers, WITH A PLAIN `Array` IN PLACE OF EACH NUMBER (mac for coder, 28 December): no library and no copy hook of a library.
+# 0, or 1 where one of the three did not come back right
+Numbers:
+    one:
+        n :int
+        return: []int
+        made:
+            g :[]int [0 0]
+            g[0] := n * 2
+            g[1] := n
+            return: g
+    two:
+        n :int
+        return: []int
+        made:
+            g :[]int [0 0]
+            g[0] := n * 2
+            g[1] := n
+            return: g
+    three:
+        n :int
+        return: []int
+        made:
+            g :[]int [0 0]
+            g[0] := n * 2
+            g[1] := n
+            return: g
+Got:
+    good :int 0
+    one:
+        a :[]int
+        put:
+            if: length(a) = 2U && a[0] = 2
+                Got\good := Got\good + 1
+    two:
+        a :[]int
+        put:
+            if: length(a) = 2U && a[0] = 14
+                Got\good := Got\good + 10
+    three:
+        a :[]int
+        put:
+            if: length(a) = 2U && a[0] = 6
+                Got\good := Got\good + 100
+Counted:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            Counted\worker := sys.thread(@Numbers)
+            other :@ Counted\worker
+            post:
+                ask:
+                    other\one\made(1)
+                answer:
+                    Got\one\put
+            post:
+                ask:
+                    other\two\made(7)
+                answer:
+                    Got\two\put
+            post:
+                ask:
+                    other\three\made(3)
+                answer:
+                    Got\three\put
+        if: Counted\n < 400 && Got\good != 111
+            sys.endturn()
+        sys.platform\text_code\line("good", Got\good)
+        return: (cast: (int) (Got\good != 111))
+Counted\go()

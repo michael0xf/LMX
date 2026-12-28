@@ -2,17 +2,23 @@
 May:
     n :int
     return: int
-    throws: Bad
     fail:
+        throws: Bad
         if: n < 0
             throw: Bad()
         return: n
+# revised 28 December 2026 after mac-sonnet: the root of a program cannot declare a failure, so run catches Bad after the ---
 Probe:
     return: int
     run:
-        throws: Bad
-        int:
-            a := 3
-            x := May\fail(2)
-            b := 4
-        return: x
+        int: got := 0
+        ---
+            int:
+                a := 3
+                x := May\fail(2)
+                b := 4
+            got := x
+            catch:
+                Bad:
+                    got := 100
+        return: got

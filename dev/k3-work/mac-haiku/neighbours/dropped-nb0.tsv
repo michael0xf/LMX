@@ -1,0 +1,15 @@
+import_own_group_own_bare	../programs/import_own_group_own_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	own in the DATA of the group, `import:` in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_group_own_1	../programs/import_own_group_own_1.lm2	Probe\run	6	own in the DATA of the group, `import:` in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_0	../programs/import_own_method_own_0.lm2	Probe\run	6	`import:` and then an own one, both in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_called_bare	../programs/import_own_called_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name read in Probe\run	a method of the group and one of an `import:` in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_called_1	../programs/import_own_called_1.lm2	Probe\run	8	a method of the group and one of an `import:` in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_0	../programs/import_own_group_both_0.lm2	Probe\run	6	`import:` and then an own one, both in the DATA of the group: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_inner_own	../programs/import_own_inner_own.lm2	Probe\run	2	an own name of a nested block hides the imported one of the method (LMX_semantics 5.4.1, 7.1)
+import_own_outer	../programs/import_own_outer.lm2	Outer\Probe\run	6	the imported name of the method hides the own one of an outer group (LMX_semantics 5.4.1, 7.1)
+copy_path_read_refused	../programs/copy_path_read_refused.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	a path from outside into a Structure written as a copy (LMX_semantics 14.3, 17.3.11)
+copy_frame_other	../programs/copy_frame_other.lm2	Probe\run	8	the other field of the copy in the frame
+copy_own_method	../programs/copy_own_method.lm2	Probe\run	13	the own method of a Structure written as a copy reads the fields of the source
+immutable_build_path	../programs/immutable_build_path.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	the same by a path
+immutable_build_one_line	../programs/immutable_build_one_line.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	`immutable: Holder: link :@ @Mutable` on one line
+immutable_build_method	../programs/immutable_build_method.lm2	Probe\run	9	the address of a method, called through the field
+immutable_interp	immutable_interp.lm2	ImmutableInterp\run	0	the same rule asked of the interpreter: four texts refused by its words, five accepted

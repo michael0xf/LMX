@@ -1,0 +1,8 @@
+# boundary_nested.lm2 (mac-haiku, 28 December 2026; the boundary of the rule, as mac-opus asked): a nested group with a Russian name,
+# declared bare and read by a path with the name bare (the name in a path is data, as D\цена in rule_g0146_01a). Expected 5.
+Probe:
+    return: int
+    Вложенная:
+        a :int 5
+    run:
+        return: Probe\Вложенная\a

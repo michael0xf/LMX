@@ -1,29 +1,45 @@
-# letters-part: the letter check of 231 over the clean 230 (mac-haiku, 28 December 2026)
+# letters-part: проверка букв 231 поверх чистого 230 (mac-haiku, 28 декабря 2026)
 
-## What the part changes
-Files lmx-dev/kernel-3/kernel at be5e0b91d, as exact-text insertions (apply.py):
-- names.lm2: group to_ref_char with method bare_letter, the one place of the words of the refusal; group bytes_count_to_int (bare, letters): the check by the bytes of a name.
-- l1_emit_decl.lm2: the rule bare_letter takes its words from Names\to_ref_char\bare_letter(); the check of a local name, an input or a data field before it is printed, above the comment of if: name = 0.
-- interpreter.lm2: the check in state_slot_name_record_to_int\declare; the check of the called method in state_group_method_to_int\started by the field name_checked; the reset of the field in state_group_method_to_ref_InterpreterHead\found; both refusals take their words from Names\to_ref_char\bare_letter().
-- layout.lm2: the field name_checked :int in InterpreterHead (apart from letters in WalkState).
-- unit.lm2: the check of the method name right after node := state\reach[number_now - 1U]; the refusal goes to the list state\refused (the rule, code 11), return: 1.
+## Что меняет часть
+Оверлеи в `dev/k3-work/mac-haiku/bare-letters/kernel-3/kernel` (основа — `be5e0b91d`), вставками по точному тексту (`apply.py`):
+- `names.lm2`: группа `to_ref_char` с методом `bare_letter` — единственное место слов отказа; группа `bytes_count_to_int` (`bare`, `letters`) — проверка по байтам имени.
+- `l1_emit_decl.lm2`: правило `bare_letter` берёт слова из `Names\to_ref_char\bare_letter()`; проверка имени локального значения, входа или поля данных перед печатью.
+- `interpreter.lm2`: проверка в `state_slot_name_record_to_int\declare`; проверка вызываемого метода в `state_group_method_to_int\started` по полю `name_checked`; оба отказа — теми же словами.
+- `layout.lm2`: поле `name_checked :int` в `InterpreterHead`.
+- `unit.lm2`: метод `foreign_letter` в группе `state_node_to_int` проверяет имя метода и поля его группы, у которых вид `record` (поле с готовым значением) или `declaration` (объявление без значения). Поля вложенных групп и методы (виды `group`, `method`) не проверяются. Вызывается дважды: в досягаемом цикле и в ветке точек входа.
+- `translator.lm2` не меняется.
 
-## Apply
-    python3 apply.py <folder kernel of lmx-dev/kernel-3 at be5e0b91d>
-Checked: on git archive be5e0b91d lmx-dev/kernel-3/kernel the first run gives files equal byte for byte to the overlays in dev/k3-work/mac-haiku/bare-letters/kernel-3/kernel; the second run changes nothing. The generation with these overlays: build/mac-haiku/letters-gen-overlay2, GENERATIONS EQUAL.
+## Применить
+    python3 apply.py <папка kernel lmx-dev/kernel-3 при be5e0b91d>
 
-## The words of the refusal
-"a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes"
-- translator: refusal at code 11 (state\refused); the diagnostic names the name: "at the name число", "in Probe\Α" (tool.lm2:1493; corrected by opus). The list states the words of the rule; the method name follows from the diagnostic.
-- interpreter: state_rule_to_int\refuse with this text; the answer 126 "a call of a post was not made: ..." carries the same words (checked on L02_letter and L08_letter).
+`apply.py` собирается из оверлеев генератором `make_apply.py`. Проверено на `git archive be5e0b91d`: первый запуск даёт файлы, побайтно равные оверлеям; второй ничего не меняет.
 
-## Results (generation overlay2, both roads)
-Compiled road, 16 rows: PASS 9 (L01, L03, L05, L06, L07, L09, L10, L11, L12); refused 7: L02, L04, alpha_local, alpha_method, omicron_local by the words of the rule; L08 refused by the general words of the translator "the native rows and thunks of the unit are not written" (not the words of the rule; expected REFUSED); L13 refused "the name is not declared Arena".
-Pairs, 2 rows: P1 cena_bare_call refused by the words of the rule; P2 cena_backquoted_call PASS.
-Interpreter road, 11 rows: PASS 6 (L01, L06, L07, L10, L11, L13); refused 5: L02_letter and L08_letter (126 with our words), alpha_local_letter, alpha_method_letter, omicron_local_letter (the translator's refusal by the words of the rule).
+## Слова отказа
+«a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes» — код 11 у переводчика и код 126 с теми же словами у интерпретатора.
 
-Open:
-- L13 (sys_names_roundtrip): on the compiled road the program in programs/ is refused "the name is not declared Arena" (the import: @layout does not resolve there). The same program placed in tests/ PASSES on the compiled road (result 0, checked on the clean 230 and by the same placement in the generation). The interpreter road passes it in programs/. So the cause is the placement of the program, not the kernel; the row of L13 should point to tests/.
-- The name of a method is not printed by the interpreter's refusal; the words of the rule do not carry the name (recorded; does not hold the release).
+## Поколение 7 (`build/mac-haiku/letters-gen-overlay7`, GENERATIONS EQUAL)
+- Длинный путь, 16 строк: 16 of 16 PASS, в том числе L08_field_letter — отказ нашими словами.
+- Пары, 2 строки: 2 of 2 PASS.
+- Интерпретатор, 11 строк: 11 of 11 PASS.
+- Кириллица из таблицы 230 (`sys_name_cyrillic`, `rule_g0146_01a`, `rule_g0146_01a_interpreted`): 3 of 3 PASS.
+- Граничные строки, обе дороги: 3 of 3 PASS на каждой:
+  - `boundary_nested` (вложенная группа с русским именем, объявлена и прочитана путём `Probe\Вложенная\a` без кавычек, ожидание 5): PASS на длинном пути и в интерпретаторе;
+  - `boundary_nested_v2` (русская вложенная группа объявлена в группе с методом, но путём не читается; метод читает ASCII-поле `b`, ожидание 6): PASS на обеих дорогах;
+  - `boundary_input` (вход метода в обратных кавычках, ожидание 6): PASS на обеих дорогах.
+- Контроли вложенной группы: ASCII-имя — PASS (с `import: @layout` и без него); имя в обратных кавычках и в объявлении, и в пути — PASS (с import и без него); объявлено без кавычек, прочитано в кавычках — отказ переводчика (exit 15, «the path is not written yet») и интерпретатора (126).
 
-Changes against the first run: ACCEPTANCE-CHANGED.tsv (18 rows, the rows whose answer changed and the new ones).
+## Соседи (поколение 6; между 6 и 7 различие только в условии проверки полей)
+- `nb0`: 164 of 164 PASS.
+- `nb1`: 165 of 165 PASS.
+- Всего 329 строк. Правило отбора: строка есть в `tools/lmx_dev/acceptance_cases.tsv`, ожидание и файл оттуда; 29 строк префиксов 231-частей исключены (в таблице 230 их нет). Четыре строки, где в соседях стояли ожидания 231 (`copy_path_other`, `copy_path_store`, `copy_path_shared`, `merge_path_last`), идут по таблице 230.
+
+## Вопрос к fable_pc
+Одно ли это имя: объявлено `Вложенная:` без кавычек, прочитано в `` `Вложенная` ``? Переводчик отвечает exit 15 («the path is not written yet»), интерпретатор — 126.
+
+## Файлы
+- Прогоны поколения 7: `build/mac-haiku/ov7-*` (семь таблиц седьмого раунда), `build/mac-haiku/ov7c-boundary-*` (граничные строки), логи в `build/mac-haiku/`.
+- `programs/`, `tests/` — программы строк; `*_letter.lm2` — двойники для интерпретатора (с хвостом BookDriver).
+- `ACCEPTANCE-ROWS.tsv` (длинный путь), `ACCEPTANCE-PAIR-ROWS.tsv`, `ACCEPTANCE-LETTER-ROWS.tsv` (интерпретатор), `ACCEPTANCE-BOUNDARY-*.tsv`, `ACCEPTANCE-CYRILLIC-*.tsv`.
+- `ACCEPTANCE-CHANGED.tsv` — строки, чей ответ менялся относительно первого прогона (поколение 2).
+- `../letters-run/run-letters7.sh`, `run-boundary7.sh`, `chain7.sh` — прогоны; `../neighbours/` — соседи, `prepare_nb.py`, `dropped-*.tsv`, пустой `exclude.txt`.
+- `make_apply.py` — генератор `apply.py`.

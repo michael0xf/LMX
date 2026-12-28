@@ -1,0 +1,3 @@
+nested_bq	../programs/nested_bq.lm2	Probe\run	5	the nested group in backquotes everywhere, no import (compiled road)
+nested_bq_import	../tests/nested_bq_import.lm2	Probe\run	5	the same with import: @layout (compiled road)
+boundary_nested_v2	../programs/boundary_nested_v2.lm2	Probe\run	6	the boundary: a bare Russian nested group declared in a group with a method, not read; the method reads the ASCII field b (compiled road)

@@ -1201,6 +1201,8 @@ immutable:
                             entry_method := (cast: (@KernelLmx) state\directs[direct_at])
                             state\direct_making := (cast: (int) (cast: (uintptr_t) state\directs[direct_at + 1U]))
                             direct_at := direct_at + 2U
+                        if: Unit\state_node_to_int\foreign_letter(state entry_method) != 0
+                            return: 1
                         entry_sink :@LowerText LowerOut\to_ref_text\new()
                         if: entry_sink = 0
                             return: 1
@@ -1225,23 +1227,8 @@ immutable:
                     done := done + 1U
                     number_now := done
                     node :@KernelLmx (cast: (@KernelLmx) state\reach[number_now - 1U])
-                    # a method whose name is a bare name of executed code with a letter outside grammar 1.2 is refused here, by the words of the rule
-                    method_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
-                    if: method_name != 0 && Printer\arena_name\composite(arena method_name) = 0 && Names\bytes_count_to_int\bare((cast: (@char) method_name\storage) length(method_name)) = 0
-                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) Names\to_ref_char\bare_letter() node)
+                    if: Unit\state_node_to_int\foreign_letter(state node) != 0
                         return: 1
-                    # the DATA of the group are the inputs of its methods, so names of executed code: a bare name of executed code in it is refused here by the words of the rule
-                    owner_group :@KernelLmx node\parent
-                    if: owner_group != 0
-                        group_cells :@@ (cast: (@@) owner_group\storage)
-                        group_at :size_t 0U
-                        while: group_at < length(owner_group)
-                            if: Printer\arena_place\field(arena group_cells + group_at) = Printer\field\declaration
-                                field_name :@KernelLmx Names\arena_slot\lookup(arena group_cells + group_at)
-                                if: field_name != 0 && Printer\arena_name\composite(arena field_name) = 0 && Names\bytes_count_to_int\bare((cast: (@char) field_name\storage) length(field_name)) = 0
-                                    Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) Names\to_ref_char\bare_letter() node)
-                                    return: 1
-                            group_at := group_at + 1U
                     # a method under `os:` is walked with the names of its own branch, and the methods of the same path under the other
                     # branches are written too: one C text for every platform, one C name of several bodies
                     state\target := 0
@@ -1619,6 +1606,24 @@ immutable:
                     outcome := (cast: (int) (NativeRows\bytes_count_to_int\known(named\bytes named\used) = 0))
                 LowerOut\text_to_int\release(named)
                 return: outcome
+            # 1 where the name of the method node, or of an input of its group, is a bare name with a letter outside grammar 1.2: the refusal is noted (docs/DECISIONS.md#greek-letters-in-code-names)
+            foreign_letter:
+                arena :@KernelArena state\arena
+                own :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
+                wrong :int (cast: (int) (own != 0 && Printer\arena_name\composite(arena own) = 0 && Names\bytes_count_to_int\bare((cast: (@char) own\storage) length(own)) = 0))
+                group :@KernelLmx node\parent
+                at :size_t 0U
+                while: wrong = 0 && group != 0 && at < length(group)
+                    cell :@@ (cast: (@@) group\storage) + at
+                    kind :int Printer\arena_place\field(arena cell)
+                    if: kind = Printer\field\declaration || kind = Printer\field\record
+                        named :@KernelLmx Names\arena_slot\lookup(arena cell)
+                        if: named != 0 && Printer\arena_name\composite(arena named) = 0 && Names\bytes_count_to_int\bare((cast: (@char) named\storage) length(named)) = 0
+                            wrong := 1
+                    at := at + 1U
+                if: wrong != 0
+                    Unit\arena_refused_word_node_to_int\note(arena @(state\refused) Names\to_ref_char\bare_letter() node)
+                return: wrong
         ---
         text_bytes_count_to_int:
             text :@LowerText

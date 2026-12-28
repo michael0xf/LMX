@@ -1,0 +1,8 @@
+# boundary_nested_v2.lm2 (mac-haiku, 28 December 2026; the boundary of the rule for mac-opus, without a path through the Russian name, which the translator does not write yet): a nested group with a bare Russian name is declared in a group that has a method; the method reads the ASCII field b of Probe: expected 6.
+Probe:
+    return: int
+    Вложенная:
+        a :int 5
+    b :int 6
+    run:
+        return: Probe\b

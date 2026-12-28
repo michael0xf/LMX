@@ -1,0 +1,14 @@
+import_own_group_own_0	../programs/import_own_group_own_0.lm2	Probe\run	1	own in the DATA of the group, `import:` in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_bare	../programs/import_own_method_own_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	`import:` and then an own one, both in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_1	../programs/import_own_method_own_1.lm2	Probe\run	2	`import:` and then an own one, both in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_called_0	../programs/import_own_called_0.lm2	Probe\run	3	a method of the group and one of an `import:` in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_bare	../programs/import_own_group_both_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	`import:` and then an own one, both in the DATA of the group: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_1	../programs/import_own_group_both_1.lm2	Probe\run	1	`import:` and then an own one, both in the DATA of the group: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_inner_import	../programs/import_own_inner_import.lm2	Probe\run	6	the imported name of a nested block hides the own one of the method (LMX_semantics 5.4.1, 7.1)
+import_own_same_twice	../programs/import_own_same_twice.lm2	Probe\run	6	one source named by two lines gives one name (LMX_semantics 5.4.1, 7.1)
+copy_frame_shared	../programs/copy_frame_shared.lm2	Probe\run	7	a write into the source is seen through its copy in the frame
+copy_frame_store	../programs/copy_frame_store.lm2	Probe\run	33	a store through the copy in the frame goes into the shared record
+immutable_build_plain	../programs/immutable_build_plain.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	a reference to an ordinary Structure
+immutable_build_nested	../programs/immutable_build_nested.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	in a Structure inside the branch
+immutable_build_inside	../programs/immutable_build_inside.lm2	Probe\run	3	a reference into the branch
+immutable_build_const	../programs/immutable_build_const.lm2	Probe\run	5	`const:` is not named by the rule

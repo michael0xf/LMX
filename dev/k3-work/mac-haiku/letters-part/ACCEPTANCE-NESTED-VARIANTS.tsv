@@ -1,0 +1,3 @@
+nested_ascii	../programs/boundary_nested_ascii.lm2	Probe\run	5	control: an ASCII nested group, no import (compiled road)
+nested_ascii_import	../tests/boundary_nested_ascii_import.lm2	Probe\run	5	control: an ASCII nested group with import: @layout (compiled road)
+nested_import	../tests/boundary_nested_import.lm2	Probe\run	5	the boundary with import: @layout, the Russian nested name in backquotes (compiled road)

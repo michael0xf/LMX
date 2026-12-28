@@ -1,0 +1,165 @@
+occurrences	occurrences.lm2	Occurrences\run	0	a repeated field is selected by its occurrence
+nested_same_name	nested_same_name.lm2	NestedSameName\run	0	a path call of an outer group's method of the caller's own name
+catch_nested_blocks	catch_nested_blocks.lm2	CatchNestedBlocks\run	0	throws, throw and catch without values
+group_occurrence	group_occurrence.lm2	GroupOccurrence\run	0	S\(i)field: the i-th field of that name, i of the run
+throws_value_rethrow_nested	throws_value_rethrow_nested.lm2	NestedThrowsValueRethrow\run	0	the form of throws_value_rethrow with NestedRethrowRelay beside run in its Structure: a pair of its own
+unset_shadowed	unset_shadowed.lm2	UnsetShadowed\run	0	an inner place of the same name is its own
+running_nested	../programs/running_nested.lm2	RunningNested\run	0	the same with a loop in the loop
+nested_whole	nested_whole.lm2	NestedWhole\run	0	nested Structures assigned whole by a path
+const_table_refused	const_table_refused.lm2	ConstTableRefusedCheck\run	15	file-scope const table with a string cell: refused 15 by name; the rule text is a placeholder until the form names it; syntax check only
+nested_count	nested_count.lm2	NestedCount\run	refused:11 the two Structures have different numbers of fields in NestedCount\run	different numbers of fields
+keep_bare	keep_bare.lm2	KeepBare\run	1	a local of a turn begins anew in the next one
+keep_outer	keep_outer.lm2	KeepOuter\run	1	a bare write to a place of the module is the turn's own: the next turn reads the graph again (17.3.4)
+own_thread	../programs/own_thread.lm2	OwnThread\run	0	a program with a Thread of its own and a method whose path is a kernel method's
+dot_import	dot_import.lm2	DotImport\run	0	import: K.* of a kernel package
+post_interpreted	post_interpreted.lm2	PostInterpreted\turn	0	a post: in a method that a letter called: a Thread that was made asks its maker
+bare_path	../programs/bare_path.lm2	BarePath\run	refused:11 the name is not declared Exchange in BarePath\run	the same in a path
+layout_import	../programs/layout_import.lm2	LayoutImport\run	0	import: @layout and the dot
+post_bare_number	post_bare_number.lm2	PostBareNumber\turn	0	a number as written in a letter: 0.1 at a double input, integers by the first TYPE that holds them
+level_wide	level_wide.lm2	LevelWide\run	0	Fifth: a method of the interpreter with 262 blocks nested one in another, each with one local, read in the innermost block (sum 34453); refused at 250 by the interpreter on main's tree (checked 24 December: the case fails there with the words of that refusal, and passes on Fifth's tree), with the places' levels kept in a byte
+copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	2	(b) a pointer place to a target outside the copied part: refused by words, the copy never answers (exit 2)
+copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structure written `copy(@A)` reads A's own records, of one written `merge(@A @B)` its activation's copies, the last source of a name winning; a store inside the activation shows through copy and not through merge, a new call reads anew (the author: only the frame; fable_pc, 24 December)
+context_callback_same_name	context_callback_same_name.lm2	ContextCallbackSameName\run	7	an address of a method whose holder shares the name of a link of a chain
+translate_own_initial	translate_own_initial.lm2	TranslateOwnInitial\run	0	a line of the top level declared by a call: sys.translate gives its answer or a refusal by words, and never falls
+to_lmx_nested_refused	to_lmx_nested_refused.lm2	ToLmxNested\run	0	a pointer whose target stands outside the Structure that is printed is refused by words that name the cell and the target
+block_p_e081_noconst	../programs/book/p_e081_noconst.lm2	P_E081_NOCONST\run	0	the author's block, example 81 (LMX_semantics.en.md:1002)
+own_name_hides	own_name_hides.lm2	OwnNameHides\run	0	an input that bears the name of a group is the input: the group is not called by it
+own_input_shared	own_input_shared.lm2	OwnInputShared\run	0	the called method stands under the group of the input: the input is its place, and the write is seen
+repeated_local	repeated_local.lm2	REPEATED_LOCAL\run	19	examples: the two occurrences read and written by number
+repeated_local_inner	repeated_local_inner.lm2	REPEATED_LOCAL_INNER\run	28	examples: an inner block reads and writes the outer occurrences
+repeated_local_bare_write	repeated_local_bare_write.lm2	REPEATED_LOCAL_BARE_WRITE\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_WRITE\run	examples: a bare write of a name declared twice
+interpreter_repeated_names	interpreter_repeated_names.lm2	InterpreterRepeatedNames\run	0	examples: the same six texts asked of the interpreter
+repeated_input_position	repeated_input_position.lm2	REPEATED_INPUT_POSITION\run	34	examples: two inputs of one name, both given by position
+repeated_input_write	repeated_input_write.lm2	REPEATED_INPUT_WRITE\run	13	examples: two inputs of one name, (1)x written in the body
+repeated_input_bare_named	repeated_input_bare_named.lm2	REPEATED_INPUT_BARE_NAMED\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_INPUT_BARE_NAMED\run	examples: two inputs of one name, a bare x := 5 is ambiguous (7.2.1)
+repeated_default_both	repeated_default_both.lm2	REPEATED_DEFAULT_BOTH\run	58	examples: an input of a repeated name left out, both left out: each its own place
+repeated_default_one	repeated_default_one.lm2	REPEATED_DEFAULT_ONE\run	72	examples: an input of a repeated name left out, one given by number, the other left out
+interpreter_repeated_default	interpreter_repeated_default.lm2	InterpreterRepeatedDefault\run	0	examples: the same texts asked of the interpreter
+repeated_owner_given	repeated_owner_given.lm2	REPEATED_OWNER_GIVEN\run	34	examples: a repeated place of the owner, the values the call gave, read below
+repeated_owner_deep	repeated_owner_deep.lm2	REPEATED_OWNER_DEEP\run	85	examples: a repeated place of the owner, two levels below
+interpreter_repeated_owner	interpreter_repeated_owner.lm2	InterpreterRepeatedOwner\run	0	examples: the same texts asked of the interpreter
+import_at_deep	import_at_deep.lm2	ImportAtDeep\run	0	import: @K\G, an address two steps deep
+import_at_root	import_at_root.lm2	ImportAtRoot\run	0	the source at the root where no nearer one is
+import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 the source of this import is nowhere	an import written below has not acted: its names do not supply a source above it
+interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	the lines of `import` on one level, by the interpreter: above has acted, below and beside have not
+import_at_outer_type	import_at_outer_type.lm2	ImportAtOuterType\run	0	a TYPE through such an import hides the root's Structure of the name
+import_at_child_below	import_at_child_below.lm2	ImportAtChildBelow\run	0	a group of the module's own below the import line is not its source
+interpreter_import_child	interpreter_import_child.lm2	InterpreterImportChild\run	0	both, by the interpreter
+ac_nested_written	ac04_nested_written.lm2	Probe\run	5	a legal list of two rows of three: translates, the program returns 5
+const_binding	const_binding.lm2	ConstBinding\run	0	what const allows, and a method inside const: written like any other
+refused_const_outside	refused_const_outside.lm2	ConstOutside\run	refused:11 the binding is const: nothing writes it by name (LMX_semantics :1648) value	a bare write in a method outside the `const:` block
+record_under_import	record_under_import.lm2	RecordUnderImport\run	0	a field whose TYPE names a Structure of the root keeps its record under an import that does not bring the name
+merge_model	merge_model.lm2	Probe\run	56	`merge(@Model ())`: a copy, the model unchanged
+copy_length	copy_length.lm2	Probe\run	2	copy of two fields
+merge_shared	merge_shared.lm2	Probe\run	251	sharing kept inside the copy (507); green with and without apply221
+bare_none	bare_none.lm2	Probe\run	abort	a step through a place that holds 0: a null pointer by words, at run; refused at translation before
+copy_length_bare	copy_length_bare.lm2	Probe\run	2	length of a copy held by `:@`
+bare_at_store	bare_at_store.lm2	BareStore\run	0	the place `:@ @X` stays a void pointer: an address of another TYPE is stored into it and read back
+member_bare_typed	member_bare_typed.lm2	Probe\run	5	the same through a member `:@ @X`
+root_bare_data	root_bare_data.lm2	RootBareData\run	0	a bare `@` record in the root of a file is admitted
+field_later_own_name	field_later_own_name.lm2	FieldLaterOwnName\run	7	the field bears the name of its method, which stands later
+view_own_store	view_own_store.lm2	ViewOwnStore\run	65	a write of the method into a field of its Structure is seen in the call only, as for a direct call from outside
+view_own_nested	view_own_nested.lm2	ViewOwnNested\run	16	calls behind a pointer among the actuals of one another
+view_own_copy	view_own_copy.lm2	ViewOwnCopy\run	75	the prototype and a copy of it through one method: the fields are those of the Structure the pointer holds, and neither is written by the call
+admit_nested_order	admit_nested_order.lm2	Probe\run	refused:15 a pointer place takes a target	another order is refused where the Model is nested
+interpreter_admit_nested_order	interpreter_admit_nested_order.lm2	InterpreterAdmitNestedOrder\run	1	another order is refused where the Model is nested, interpreted
+root_bare_printed	root_bare_printed.lm2	RootBarePrinted\run	0	the root records hold their targets, are printed and read back the same
+array_scope_store	array_scope_store.lm2	ArrayScopeStore\run	7	`(\xs)[1] := 7` in a method changes the graph
+bare_path_value	bare_path_value.lm2	BarePathValue\run	refused:11 a named block that has no value stands where a value is due; for the address of a Structure write @(path)	a path to a Structure of data is no value
+const_read_pointer	../programs/const_read_pointer.lm2	ConstReadPointer\run	0	a constant pointer of the root: compared, first value of a local
+restart_nested	../programs/restart_nested.lm2	RestartNested\run	0	retry takes the nearest retryable block and redo the nearest loop: a loop does not take retry, a block does not take the transfers of a loop
+interpreted_priority	../programs/interpreted_priority.lm2	BookDriver\start	1	sys.priority in a posted method: the arena of the Thread is given
+merge_three	../programs/merge_three.lm2	MERGE_THREE\run	3	examples: merge of several sources in code (semantics 14.3)
+merge_last	../programs/merge_last.lm2	MERGE_LAST\run	31	examples: merge of several sources in code (semantics 14.3)
+merge_one_map	../programs/merge_one_map.lm2	MERGE_ONE_MAP\run	51	examples: merge of several sources in code (semantics 14.3)
+merge_other_type	../programs/merge_other_type.lm2	MERGE_OTHER_TYPE\run	abort	examples: merge of several sources in code (semantics 14.3)
+array_copy_no_memory	array_copy_no_memory.lm2	ArrayCopyNoMemory\run	abort	the copy of an Array that finds no place in the arena ends by words
+copy_computed	../programs/copy_computed.lm2	Probe\run	8	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_conditional_other	../programs/copy_conditional_other.lm2	Probe\run	4	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_mid	../programs/copy_mid.lm2	Probe\run	227	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_outside	../programs/copy_outside.lm2	Probe\run	2	a bound of a bracket slice outside the Array is clipped to its edge (TERNARY_AND_SLICES :52, WALK-NOTES 66); an abort before 229
+copy_reverse	../programs/copy_reverse.lm2	Probe\run	82	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+copy_zero_step	../programs/copy_zero_step.lm2	Probe\run	abort	examples: a slice given as the value of an Array is a new Array (semantics :752-758)
+method_ref_const	method_ref_const.lm2	MethodRefConst\run	refused:11 return: value in a method whose group describes no result	s0983/02b: under const there is no result description
+length_bare	../programs/length_bare.lm2	LengthBare\run	0	length of the record behind a bare pointer input, a Structure of the graph and one built while running
+same_name_occurrence	../programs/same_name_occurrence.lm2	Probe\run	9	an occurrence prefix chooses one of two same names: 9
+same_name_step	../programs/same_name_step.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	a step through a path to a name declared twice: refused by words
+same_name_single	../programs/same_name_single.lm2	Probe\run	4	one name, a bare call inside its group: 4
+root_shadow	../programs/root_shadow.lm2	Probe\run	9	a group method shadows the root method of the same name: 9
+storage_nested	../programs/storage_nested.lm2	StorageNested\run	90	nested loops over an Array of two axes and a vector: 1*1 + 2*2 + 3*3 + 4*1 + 5*2 + 6*3 = 46, and the stores 44
+bare_value_declared	../programs/bare_value_declared.lm2	BareValueDeclared\run	7	a value found by name goes to a declared place of its own TYPE
+bare_value_returned	../programs/bare_value_returned.lm2	BareValueReturned\run	7	the same as the result
+bare_value_converted	../programs/bare_value_converted.lm2	BareValueConverted\run	63	by the table: int to double, short and longlong to a narrower integer by the low bits: 14 + 44 + 5
+bare_value_missing	../programs/bare_value_missing.lm2	BareValueMissing\run	abort	no field of the name fails at the access, by its words
+bare_value_fraction	../programs/bare_value_fraction.lm2	BareValueFraction\run	abort	a double field has no route to an int place: it needs an explicit rule (2.6); stands with the change of mac-numbers in ConversionTable admits
+bare_beside_floating	../programs/bare_beside_floating.lm2	BareBesideFloating\run	15	a double field beside 2.4, 2.5 and 3, an unsigned byte beside 199
+bare_beside_narrower	../programs/bare_beside_narrower.lm2	BareBesideNarrower\run	abort	a longlong field beside an int place would lose: the words name the field and both TYPEs
+bare_beside_zero	../programs/bare_beside_zero.lm2	BareBesideZero\run	1	a Structure found by name is an address and not 0
+bare_beside_unsigned	../programs/bare_beside_unsigned.lm2	BareBesideUnsigned\run	213	an unsigned byte fits an int beside it: 200 + 5; an unsigned int fits a longlong: 7 + 1
+running_counted_nested	../programs/running_counted_nested.lm2	RunningCountedNested\run	0	-
+merge_retain_nested	../programs/merge_retain_nested.lm2	MERGE_RETAIN_NESTED\run	1	the branch is kept; refused at the merge before
+merge_copy_independent	../programs/merge_copy_independent.lm2	MERGE_COPY_INDEPENDENT\run	0	examples: one qualifier alone is no retention: the branch is copied
+merge_copy_one_independent	../programs/merge_copy_one_independent.lm2	MERGE_COPY_ONE_INDEPENDENT\run	0	examples: one source, one qualifier: copied
+root_owner_shadow	../programs/root_owner_shadow.lm2	Probe\run	0	a local of the same name is not the root place
+imported_signature	imported_signature.lm2	Probe\run	0	the name of a signature of an imported source is a TYPE (:2970)
+satisfies_test_throws_interpreted	satisfies_test_throws_interpreted.lm2	SatisfiesTestThrowsInterpreted\run	0	the interpreter: the ordinary catch takes the throw, no success
+aim_copy_graph	../programs/aim_copy_graph.lm2	Probe\run	8	the same after a write into the graph: 8
+copy_path_shared	../programs/copy_path_shared.lm2	Probe\run	7	s2499/02a: a copy shares the records of its source, a write into the source is seen by the path of the copy
+merge_path_last	../programs/merge_path_last.lm2	Probe\run	refused:15 a path into a Structure written as a `merge`	s2542/01a, due 9: the result of a merge is composed once a frame and shared by its uses, which is not written yet; a read of the source would change after a store
+entry_path_bare	../programs/entry_path_bare.lm2	EntryPathBare\run	9	the same through a bare pointer, the index computed: 8 + 1
+entry_lmx_bare_number	../programs/entry_lmx_bare_number.lm2	ElBareNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number into an entry through `:@`
+entry_lmx_bare_address	../programs/entry_lmx_bare_address.lm2	ElBareAddress\run	9	the address of a Structure into an entry through `:@`: it stands there
+independent_own	../programs/independent_own.lm2	OwnProbe\run	15	own fields, own Structures and `\x` inside an independent block
+independent_type	../programs/independent_type.lm2	IndType\run	refused:11 the name stands outside of an independent block: give it as an input, or by context	a TYPE of the outer surroundings is refused
+independent_bare_call	../programs/independent_bare_call.lm2	IndBare\run	refused:15 the name stands outside of an independent block: give it as an input, or by context	a bare call of an outer name
+independent_package	../programs/independent_package.lm2	IndPack\run	3	an import of a package inside the block works
+import_bare_word	../programs/import_bare_word.lm2	ImportBare\run	refused:15 an import takes an address	a word without @ after import: the two writings are named
+bare_array_argument	../programs/bare_array_argument.lm2	Probe\run	3	bare-array: an actual
+type_field_bare	../programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	guard (type-field): the field by its bare name
+bare_array_extent	../programs/bare_array_extent.lm2	Probe\run	abort	bare-array: another length stops by words at run (needs the hash of 12:00)
+left_known_entry	../programs/left_known_entry.lm2	Lkn1\run	7	two methods named only by fields: one is refused, the other takes its address in the group that owns a place; under a limit of time
+left_known_address	../programs/left_known_address.lm2	Lkn3\run	7	the other takes the address of the refused one; under a limit of time
+call_interp	call_interp.lm2	CallInterp\run	0	call(@C) and call(@A @C), named and positional, by the interpreter
+record_own_reads	../programs/record_own_reads.lm2	RecordOwnReads\run	57	the method of the owner itself writes the place, a stranger calls back, and the method reads what was written. Due 57
+need_shadow_both	../programs/need_shadow_both.lm2	Nk1\run	0	a local of the caller and an input of the callee both bear the name of a place of the root; the address of the caller is taken
+need_shadow_caller	../programs/need_shadow_caller.lm2	Nk3\run	0	only the local of the caller does
+need_shadow_called	../programs/need_shadow_called.lm2	Nk5\run	15	a plain call, and the place of the root read beside it
+root_shadow_input	../programs/root_shadow_input.lm2	Probe\run	0	a method of the root takes the working place of the root's name, not the caller's own of that name
+root_shadow_interp	root_shadow_interp.lm2	RootShadowInterp\run	0	both by the interpreter
+independent_bare_interp	independent_bare_interp.lm2	IndependentBareInterp\run	0	a bare call out of an independent block is refused, interpreter road
+thrown_text_place	thrown_text_place.lm2	ThrownTextPlace\run	116	the same read through the pointer
+two_returns_nested	two_returns_nested.lm2	Probe\run	7	the return: of an inner group is that group's
+bare_record_result	../programs/bare_record_result.lm2	Probe\run	0	call(code) of a bare pointer, a result and no inputs
+bare_record_no_row	../programs/bare_record_no_row.lm2	Probe\run	11	call(code) of a record with no machine code: words, no jump
+bare_record_required	../programs/bare_record_required.lm2	Probe\run	11	by a record: a required input left out is refused by words
+bare_record_interp	bare_record_interp.lm2	BareRecordInterp\run	0	the same calls by the interpreter
+bare_local_call_compare	../programs/bare_local_call_compare.lm2	Lo1\run	4	a local that a call filled, `outcome\ok != 0`
+bare_local_zero_then_call	../programs/bare_local_zero_then_call.lm2	Lo3\run	4	`outcome :@ 0`, assigned after
+bare_local_link_returned	../programs/bare_local_link_returned.lm2	Lo5\run	1	the same returned
+bare_local_link_kept	../programs/bare_local_link_kept.lm2	Bk5\run	5	the pointer taken into a local, then a step through it
+bare_local_link_compared	../programs/bare_local_link_compared.lm2	Bk7\run	2	the pointer against 0
+bare_local_null	../programs/bare_local_null.lm2	Ns3\run	abort	a null pointer: stops by words
+bare_local_other_model_link	../programs/bare_local_other_model_link.lm2	Probe\run	35	the same through a field that is a pointer
+bare_local_input_other	../programs/bare_local_input_other.lm2	Un2\run	5	an input with a written default, given another Structure
+bare_local_address_out	../programs/bare_local_address_out.lm2	Un4\run	5	the address of the place goes out and is written there
+bare_local_by_another	../programs/bare_local_by_another.lm2	Un6\run	5	the value comes from another bare place
+unnamed_field_nested	../programs/unnamed_field_nested.lm2	Uc5\run	61	one inside another
+merge_held_inside	../programs/merge_held_inside.lm2	Mh2\run	1	a Structure inside the branch
+merge_held_one_only	../programs/merge_held_one_only.lm2	Mh4\run	10	what is `immutable` alone is copied
+merge_held_twice	../programs/merge_held_twice.lm2	Mh6\run	11	two references to one branch stay one
+merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	Probe\run	abort	the same by a path
+dispatch_own_value	../programs/dispatch_own_value.lm2	Di5\run	55	the elements go by name; an input with a value of its own may be absent; the call declares n
+import_code_group	../programs/import_code_group.lm2	Probe\run	7	the same, `import:` in the group of the method
+import_code_input	../programs/import_code_input.lm2	Probe\run	3	the called method takes an actual
+import_code_once	../programs/import_code_once.lm2	Probe\run	17	book s0377/01a: the default is computed once, the import computes nothing
+import_code_two_sources	../programs/import_code_two_sources.lm2	Probe\run	15	book s2933/02a: two sources in one `import:`
+numbered_call_own	../programs/numbered_call_own.lm2	Probe\run	9	`(1)read()`: the second of two methods of the own group
+numbered_call_nested	../programs/numbered_call_nested.lm2	Probe\run	33	an actual that is itself such a call
+numbered_call_imports	../programs/numbered_call_imports.lm2	Probe\run	49	the number runs over the sources of one `import:` in the order written
+group_address_import	../programs/group_address_import.lm2	Probe\run	9	`import: @(A\G)` in a method, a method of the group by its bare name
+numbered_const_two_lines	../programs/numbered_const_two_lines.lm2	Probe\run	3	two `import:` lines of the group
+numbered_const_bare	../programs/numbered_const_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	the bare name of two sources
+yield_each_nested	yield_each_nested.lm2	YieldEachNested\run	42	`yield` in a branch inside `each:`
+import_const	import_const.lm2	Root\run	7	a constant of the source by its bare name, `import:` in the method block
+import_nested	import_nested.lm2	Root\run	4	a name imported in the method block is visible in a nested `if:` block
+import_inner_wins	import_inner_wins.lm2	Root\run	3	an inner `import:` shadows an outer one of the same name: 3 wins over 8

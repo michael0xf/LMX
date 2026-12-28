@@ -1,0 +1,22 @@
+catalogue of the calls of Names\arena_bytes_count\intern in refs/opus/graph3p (haiku, 28 December 2026)
+rows: 236 (call sites: 234; comment lines: 2)
+
+class by file (find = only compared, looked up, or its text written out; intern = a row, node, cell or field is made or kept; unclear = not decided, reason in the catalogue):
+file	find	intern	unclear	comment	total
+kernel/builder.lm2	0	0	1	0	1
+kernel/interpreter.lm2	14	44	1	0	59
+kernel/unit.lm2	4	3	5	0	12
+kernel/walk.lm2	52	78	32	2	164
+all	70	125	39	2	236
+
+unclear, by reason:
+   18 returned: the caller decides (not followed)
+   11 aliased by a cast into a local, or an unrecognised use
+    7 bound, no use in the next 14 lines
+    2 no bound name and no enclosing call
+    1 passed to a method not classified
+
+find/intern rows whose class comes through a delegate (evidence 'via'): 26
+
+callees classified: 62; by class: find 37, intern 25, unclear 0
+finder's classes for these callees: LOOKUP -> find, MAKE and BOTH -> intern, UNKNOWN -> unclear (none left).

@@ -1,0 +1,27 @@
+theme	file_hits	first_hits (file:line name)
+sort	13 files, 199 lines	archive.lm2:6307 comment ; archive.lm2:6308 comment ; archive.lm2:6309 comment
+hash	20 files, 1827 lines	archive.lm2:1136 XXH32_hash_t ; archive.lm2:1166 XXH64_hash_t ; archive.lm2:1527 input_length_seed_to_XXH32_hash_t
+heap	13 files, 262 lines	archive.lm2:6311 HeapSort ; archive.lm2:8327 mz_zip_extract_archive_file_to_heap_v2 ; archive.lm2:8395 mz_zip_extract_archive_file_to_heap
+regex	5 files, 182 lines	document.lm2:9609 pCtx_szLabel_uTagRequirement_pRegex_to_void ; document.lm2:9618 comment ; document.lm2:9620 QCBORDecode_GetRegexInMapSZ
+utf8	16 files, 841 lines	audio.lm2:39795 comment ; audio.lm2:39812 comment ; audio.lm2:39842 comment
+date	26 files, 1790 lines	archive.lm2:1486 comment ; archive.lm2:1611 comment ; archive.lm2:1618 comment
+matrix	13 files, 2722 lines	astro.lm2:381 comment ; astro.lm2:382 comment ; astro.lm2:384 comment
+lu	1 files, 8 lines	audio.lm2:18891 matrix_ludecomp_crout ; audio.lm2:18902 matrix_ludecomp_doolittle ; audio.lm2:20039 matrixf_ludecomp_crout
+qr	2 files, 9 lines	audio.lm2:18794 matrix_gramschmidt ; audio.lm2:18873 matrix_qrdecomp_gramschmidt ; audio.lm2:19911 matrixf_gramschmidt
+svd	0 files, 0 lines	нет (искал: \bsvd)
+eigen	1 files, 10 lines	seq.lm2:2988 comment ; seq.lm2:2989 comment ; seq.lm2:2990 comment
+det	3 files, 29 lines	audio.lm2:18715 comment ; audio.lm2:18717 matrix_det ; audio.lm2:19832 comment
+inverse	3 files, 20 lines	audio.lm2:18746 matrix_inv ; audio.lm2:19863 matrixf_inv ; audio.lm2:20440 matrixc_inv
+solve	4 files, 37 lines	audio.lm2:18443 comment ; audio.lm2:18655 comment ; audio.lm2:18665 comment
+fft	2 files, 213 lines	audio.lm2:6834 fftfilt_cccf_arguments ; audio.lm2:6839 comment ; audio.lm2:6842 fftfilt_cccf_copy
+random	19 files, 1828 lines	archive.lm2:1855 comment ; archive.lm2:7375 comment ; archive.lm2:7376 comment
+diff	1 files, 2 lines	archive.lm2:14379 comment ; archive.lm2:14382 comment
+compress	15 files, 2790 lines	archive.lm2:81 comment ; archive.lm2:83 comment ; archive.lm2:99 comment
+zip	1 files, 297 lines	archive.lm2:298 comment ; archive.lm2:301 comment ; archive.lm2:314 comment
+crypto	7 files, 2503 lines	archive.lm2:6194 comment ; archive.lm2:6196 comment ; archive.lm2:6197 comment
+sha	4 files, 173 lines	archive.lm2:3551 CSha256 ; archive.lm2:4794 comment ; archive.lm2:5682 mixed_ref_CSha256_ref_Byte
+base64	5 files, 94 lines	crypto.lm2:2316 comment ; crypto.lm2:2320 comment ; crypto.lm2:2322 bin2base64
+json	7 files, 805 lines	audio.lm2:55879 comment ; audio.lm2:55895 comment ; audio.lm2:55911 comment
+bigint	4 files, 75 lines	code.lm2:1676 sljit_emit_op2cmpz ; crypto.lm2:20596 comment ; document.lm2:9681 QCBORDecode_GetBignumInMapSZ
+decimal	14 files, 2094 lines	astro.lm2:3036 comment ; audio.lm2:31343 comment ; audio.lm2:31349 comment
+uuid	3 files, 48 lines	document.lm2:9637 pCtx_szLabel_uTagRequirement_pUUID_to_void ; document.lm2:9646 comment ; document.lm2:9648 QCBORDecode_GetBinaryUUIDInMapSZ

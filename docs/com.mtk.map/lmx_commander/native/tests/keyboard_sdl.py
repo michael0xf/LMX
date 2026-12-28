@@ -88,22 +88,22 @@ def check_grid(ui, extra, side_block=False):
     assert abs(rows[3][0].x - r - x - gap/2) <= 0.51
     center = rows[3][6].x
     assert rows[6][4].x == center
-    margin = 0 if side_block else (0.5 if extra else 1)
-    assert abs(header[0].x - rows[3][0].x - margin*step) <= 1.01
+    assert header[0].x == rows[3][0].x  # Esc and Tab
     assert rows[4][-1].x == rows[2][-1].x
     if not side_block:
-        assert rows[1][-1].x == rows[3][-1].x
+        assert [k.x for k in rows[1]] == [k.x for k in rows[2]]
     for row in main:
         assert all(k.y == row[0].y for k in row)
         halves = [round(2*(k.x - center)/step) for k in row]
         assert all(abs(k.x - center - h*step/2) <= 1.01 for k, h in zip(row, halves))
         steps = [b - a for a, b in zip(halves, halves[1:])]
         if row is header:
-            assert steps == [2, 2, 4] + [2]*(2+extra) + [4, 2 if extra == 2 else 4], halves
+            first = 2 if side_block else (3 if extra else 4)
+            assert steps == [first, 2, 4] + [2]*(2+extra) + [4, 2 if extra == 2 else 4], halves
         else:
             assert all(delta in (2, 3) for delta in steps), halves
-    # Each ordinary row sits halfway between the keys in the next one.
-    for upper, lower in zip(main[1:-2], main[2:-1]):
+    # Stagger the number and letter rows.
+    for upper, lower in zip(rows[2:5], rows[3:6]):
         assert abs(abs(upper[0].x - lower[0].x) - step/2) <= 1.01
 
     # Check the visible gaps between disks, including both outside edges.

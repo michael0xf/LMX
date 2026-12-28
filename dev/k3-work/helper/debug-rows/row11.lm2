@@ -1,0 +1,79 @@
+# row11.lm2 (helper, 28 December 2026; DEBUG-STAND-AND-STEP section 6, row 11: an ordinary letter posted to the child while it stands is served after the
+# standing turn). The frame is fifth's debug_slice.lm2 (dev/k3-work/fifth/debug/programs/). The parent starts the child, pauses it, and posts calc\main()
+# at once. The answer must not be in while the child stands (its outcome is standing) and must be in after `continue`, with 75 (0.75 times 100).
+# Exit 0 = so; 1 = the answer came while standing, or the child was not standing; 2 = the value or the steps are wrong.
+include: "<stdio.h>"
+include: "<string.h>"
+Worker:
+    zero :int 0
+    calc:
+        return: int
+        main:
+            rate :double 0.75
+            return: (cast: (int) (rate * 100.0)) + Worker\zero
+Seen:
+    import: @layout
+    step :int 0
+    early :int 0
+    standing :int 0
+    value :int 0
+    done :int 0
+    reply:
+        @KernelLmx: got
+        show:
+            Seen\step := Seen\step + 1
+            text :@KernelLmx sys.toLmx(got)
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
+            c.printf("%d: %s\n", Seen\step, said)
+            if: Seen\step = 1
+                Seen\early := Seen\done
+                Seen\standing := (cast: (int) (c.strstr(said, "outcome: standing") != 0))
+            if: Seen\step = 1 && Seen\done = 0
+                other :@ Client\worker
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "continue")
+                    answer:
+                        Seen\reply\show
+    result:
+        number :int
+        take:
+            Seen\value := number
+            Seen\done := 1
+Client:
+    turns :int 0
+    worker :@ 0
+    sent :int 0
+    return: int
+    go:
+        Client\turns := Client\turns + 1
+        if: Client\turns = 1
+            Client\worker := sys.thread(@Worker)
+            other :@ Client\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "pause")
+                answer:
+                    Seen\reply\show
+            post:
+                ask:
+                    other\calc\main()
+                answer:
+                    Seen\result\take
+        if: (Seen\done = 0 || Seen\step < 2) && Client\turns < 400
+            sys.endturn()
+        c.printf("early %d, standing %d, value %d, steps %d\n", Seen\early, Seen\standing, Seen\value, Seen\step)
+        if: Seen\standing = 0 || Seen\early != 0
+            return: 1
+        if: Seen\value != 75 || Seen\step < 2
+            return: 2
+        return: 0
+Client\go()

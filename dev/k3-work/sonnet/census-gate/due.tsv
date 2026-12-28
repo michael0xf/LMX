@@ -1,0 +1,2 @@
+t_interpreter_parent	cast	compiled code never calls the interpreter (contract :101)
+t_interpreter_stopped	cast	compiled code never calls the interpreter (contract :101)

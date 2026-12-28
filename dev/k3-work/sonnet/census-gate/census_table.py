@@ -66,6 +66,27 @@ for f in sorted(glob.glob(os.path.join(out, '*', 'result.tsv'))):
         form = result[:90]
     rows[name] = (klass, form.replace('\t', ' ').replace('\n', ' '))
 
+# due (sonnet, item 36; opus): due.tsv beside this script lists the cases that are refused on purpose, one per line: name TAB form TAB rule.
+# A refusal of the same form is right here, written as 'due: FORM'; a refusal of another form, or a WRONG, or another class, stays as it is and is
+# said as 'due differs: NAME'; a case that is right is said as 'due no longer refused: NAME'. last.tsv is not touched by this.
+due_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'due.tsv')
+due = {}
+for line in read(due_path).splitlines():
+    cols = line.split('\t')
+    if len(cols) >= 2 and cols[0] and not cols[0].startswith('#'):
+        due[cols[0]] = cols[1]
+due_notes = []
+for name in sorted(due):
+    if name not in rows:
+        continue
+    klass, form = rows[name]
+    if klass == 'right':
+        due_notes.append('due no longer refused: %s' % name)
+    elif klass in ('refused by sys.translate', 'refused by the emitter') and form == due[name]:
+        rows[name] = ('right', 'due: ' + form)
+    else:
+        due_notes.append('due differs: %s' % name)
+
 with io.open(table, 'w', encoding='utf-8', newline='\n') as handle:
     for name in sorted(rows):
         klass, form = rows[name]
@@ -76,6 +97,8 @@ for klass, _ in rows.values():
     counts[klass] = counts.get(klass, 0) + 1
 print('census of %d cases: %s' % (len(rows), ', '.join('%d %s' % (v, k) for k, v in sorted(counts.items(), key=lambda kv: -kv[1]))))
 print('table: %s' % table)
+for note in due_notes:
+    print(note)
 
 bad = 0
 if counts.get('WRONG', 0):

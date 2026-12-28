@@ -136,7 +136,7 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
 | Graph builder | Group expressions, fold known primitive values and associate names with value addresses | The Lmx graph, typed records and name table |
 | Interpreter | Use the binary R0 entry and read the graph under current roles/namespace; execute reached operations | Program-authorized graph changes and ordinary live execution state |
 | Translator | Analyze the same graph and emit L1/C/native; use common admission and expression rules | Generated code and successful explicit call/native installations |
-| Start of the kernel's binary | Read the text of the kernel's graph beside the binary by the parser, once, before its native code runs | The one graph of its L3 Thread and legitimate arena tables |
+| Start of a binary | The kernel works by its machine code, and no graph of its source text is in memory ([the start](#start-modes)); the parser reads the text of the program's graph once, before the program's native code runs | The one graph of its L3 Thread and legitimate arena tables |
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
@@ -155,11 +155,10 @@ An explicit graph read or write in L2 becomes a memory access by address. Native
 One tool of the kernel, written in LMX, takes a ready LMX graph, which can therefore be the one `sys.fromLmx` reads
 from the sources, and creates LMX code that builds an exact copy of it. The translator translates that code with the
 rest of the kernel, through L1 to C, as it translates any LMX; compiled, it calls the common constructors and builds
-the graph without parsing LMX. The tool repeats the graph it is given, whole and in general form, and it has one use: the
-start of a binary. It is kept for the start of the kernel's own binary in its full mode (below), which is to build its whole graph by this code
-once the class of that size translates. Until then the kernel starts as every program does: the text of its graph, which
-the tool of the build writes beside the C under the product's name with the ending `.lmx`, is read by the parser once,
-before its native code runs. This does not depend on the interpreter: work with the graph is a base of the language, and
+the graph without parsing LMX. The tool repeats the graph it is given, whole and in general form. The start
+of the kernel does not need it: no graph of the kernel is in memory ([below](#start-modes)). A program starts from the text of its
+graph, which the tool of the build writes beside the C under the product's name with the ending `.lmx`; the parser reads
+it once, before the program's native code runs. This does not depend on the interpreter: work with the graph is a base of the language, and
 a compiled program has it with no interpreter present. A program has one graph in memory, whole: no part of it, and no second one. A graph built by
 the tool's code differs in nothing from the graph that `sys.fromLmx` gives. It is the only graph of its L3 Thread: `sys.toLmx` writes it at any moment,
 and `sys.fromLmx` can replace it. The full self-build reads the kernel's sources through `sys.fromLmx`. An ordinary
@@ -169,13 +168,16 @@ mail uses the common graph allocation and ownership mechanisms. Constant propert
 ordinary namespace operation; its results do not replace source receivers.
 
 <a id="start-modes"></a>
-A binary starts in one of two modes, and there is none between them. In the full mode it reads the whole text of the
-kernel and holds the kernel's whole graph: so start the tool, the interpreter, and a product that needs the kernel as a graph. In
-the compact mode it reads no text of the kernel and holds none of its graph and names: so starts a program that runs by its
-own text, the ultra-compact build that a developer makes locally. Both published builds, the full LMX Commander and the
-embeddable LMX, are built in the full mode. No mode reads the kernel's graph in part, whether the part is chosen beforehand or read
-when it is first named. The mode is a fact of the build. Where a product in the compact mode asks for the kernel's graph and the
-translator can see it, the translation is refused with words that say so.
+**No application holds the kernel's graph in memory.** The kernel works by its machine code, and the graph of its own source
+text is needed by no application, the full one included. The graphs in memory are those of the loaded programs: a full
+application is the compact build and the graphs of all the programs loaded. "All or nothing" is said of the libraries that
+a product is built with, not of the kernel's graph ([the author's decision, 28 December 2026](../DECISIONS.md#no-kernel-graph-in-memory)).
+
+The kernel of today does not yet meet this; that is a state that goes, and it is no rule. Today there are two modes of
+start, and the build sets the mode. In the full mode the binary reads the whole text of the kernel and holds its whole graph: so are built
+the tool, the interpreter and both published builds, LMX Commander and the embeddable LMX. In the compact mode it reads no
+text of the kernel and holds none of its graph and names; where a product in this mode asks for the kernel's graph and the
+translator can see it, the translation is refused with words that say so. No mode reads the kernel's graph in part.
 
 The common P0 closing mechanism recognizes a blank physical line outside escaped content as a
 complete close to the current document root, and the level becomes 0. It closes open vertical and

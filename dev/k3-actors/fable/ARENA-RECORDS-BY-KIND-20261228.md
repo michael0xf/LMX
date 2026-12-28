@@ -73,7 +73,7 @@ allocations, of which 60 stay in the graph; five name rows where one is asked.
 | 1 | A value record: TypeRef, then the value | values and texts about 8 MB in 572 thousand allocations | semantics :298, :320, :111 | **Stays.** The «three allocations a cell» are answered: lines 14, 16 and 17 |
 | 2 | A Structure: TypeRef, the header of three fields, a storage of slots | Structures 6.6 MB | :2391, :2417 | **Stays.** Nothing beside the three fields |
 | 3 | An Array: the same header, dense storage | in 1 and 2 | :2391; guide :40 | **Stays.** No second descriptor, no capacity in the header |
-| 4 | Canonical strings: one for a spelling | literal texts about 6 MB | :284 | **Stays** — if it is one for a spelling. **Count awaited:** distinct spellings against string records |
+| 4 | Canonical strings: one for a spelling; each an ordinary `[]char` (TypeRef, header, storage) | 13 092 strings, about 0.5 MB | :284, :286; 3.4 — «Ключом здесь служат длина и байты значения `[]char`» | **Stays,** and stays a `[]char`: a name is handed to a program as one. One for a spelling **in a context** (:286, «При переносе графа написания имён интернируются в принимающем контексте»): the kernel's sealed part serves every actor, an actor's own word lies once in its arena. The contract's «на процесс» is mended to say so (mac-opus). The author, 28 December: «это таблица address → address name. Имена переиспользуются, не размножать одинаковые!» |
 | 5 | A row of the names relation: a Structure of 88 bytes with two boxed pointers, chained by `next` | 851 000 to 865 000 rows, 75 MB | none | **Goes.** An entry of the table: two addresses (NAME-TABLE-FORM-20261228.md; fifth) |
 | 6 | The address index of names: `KernelNameIndex` and its slots, raw bytes of the arena | 33.6 MB (2^21 places of 16 bytes) | grammar :136 names a TABLE | **Becomes the table itself:** an ordinary Structure with a dense Array of rows. And see «the sealed table» below: 33.6 MB for 13.8 MB of pairs |
 | 7 | More names than the graph asks: a row for the spelling's index, a row for the reader's temporary atom, a row for a literal by its spelling, a row `:int` for the declaration's Structure, a second row when the builder names the record again (sonnet, with the makers: names.lm2 :146, :1052; reader.lm2 :326, :395, :3484, :3498; builder.lm2 :2161) | five rows for `x :int 5` where one is asked | a name belongs to a value's address (:298); one string for a spelling (:284) | **All but one go:** one entry for an address (a new bind replaces the name); the index by text is a table of the canonical strings with no rows; the reader's names leave with its drafts (line 14) |
@@ -89,6 +89,35 @@ allocations, of which 60 stay in the graph; five name rows where one is asked.
 | 17 | The reader's second graph: the reader makes Structures of its own (reader.lm2 :298, :361, :392, :625), the builder makes the graph, the first stays in the arena; two literals of 12 bytes for one number (numbers.lm2 :66, types.lm2 :1307, literal.lm2 :664) | part of the Structures' 24.6 MB: not split yet | none | **Goes** with line 14: the same form |
 | 18 | **A group of a TYPE is not dense.** `int: a := 1, b := 2` lies as a Structure `int` of two Structures `:=`: 224 bytes kept where the book's form is 80 | count awaited (sonnet: groups by case, and who reads them) | semantics 3.5, :300 — «сохраняется именованным полем `int` с плотным `[2]int`. Значения расположены подряд, имена элементов получаются из той же таблицы»; grammar :134; the author, 23 December: «лежит в памяти как массив int фиксированной длины, его элементы именованы в address->name» | **A fault of form,** ruled already on 26 December (WALK-NOTES section 69). After the names, the drafts and the fillers, since it changes what translator, interpreter, writer and `sys.translate` read. Not ruled yet: a member whose value is a computation, and a group in CODE — the book beside it: «У `x :int f()` сохраняется целое вычисление» |
 | 19 | Whatever else the accounts show | — | — | Comes onto this page with its line |
+
+## The drafts: what the copy measured, and the road (28 December, evening)
+
+**CORRECTED BY THE AUTHOR the same evening — the wording, not the order:** no «scratch arena given back whole». The
+builder builds another's graph; its working data are ordinary LMX data of its own arena, and the ordinary collection
+removes them at the end of its turn. The form is on WHO-BUILDS-WHOSE-GRAPH-20261228.md; read «the scratch arena of the
+reading» below as «the builder's own arena», and «the copy» as «the builder's outgoing Message».
+
+coder's measure (dev/k3-work/coder/COPY-MEASURE-20261228.md, 8403df535), nothing changed in the kernel: the loaded graph
+copied by GraphTransfer into a fresh arena is 123 MB of 152 — **28.7 MB (19 %) is garbage of every kind:** 12.2 MB the rows
+of 138 377 dead names, 16.5 MB unreachable records (the 7.9 MB of fillers among them). What the graph reaches without its
+names is 24.0 MB in 1 161 150 records: 379 698 headers, 378 628 storages, 384 416 values, 17 794 texts (Opus's reading of
+the page). **The floor under today's record forms:** 24 MB and the pairs of 738 thousand live names at seven eighths,
+13.5 MB — about 37.5 MB.
+
+The price as measured does not pass: the copy took 21.5 s of CPU against 3.8 s for the whole start, and the peak was about
+185 MB. 18 microseconds a record is a fault of the copier itself (merge, `sys.thread` and every letter go through it);
+speed profiles it.
+
+**Ruled (D):** the form stands — the arena of a graph holds the graph and nothing of how it was read. Of the two roads:
+- «the builder writes each finished record into the target» is **withdrawn**: the builder rewrites in place (builder.lm2,
+  its head: «other structures keep their original slots»; it comes back over a root partly built, `arena_root_from`), so
+  that road is the builder written anew with a second map of addresses inside it — against one copier, one map;
+- **(b) with the copier mended:** names and tables; fillers out; the copier mended; the copy measured again, bytes and
+  time, and what the copier does not carry ruled (type_rows, reserves, modifiers, pending cells, TYPE descriptions made in
+  the scratch arena); then each text read and built in the scratch arena of its reading and the reachable graph put into
+  the target.
+For the kernel's own graph the end is road C (plan item 49): the built graph put from a table of commands made from the
+CLEAN graph — no reader, no builder, no drafts, no copy; its cost was an estimate and is measured when the graph is clean.
 
 ## The sealed table of the kernel is made at its exact size (proposed, D)
 

@@ -311,3 +311,16 @@ actor (`Track`) from a counter beside it (`Heard\bumps`): both are Structures of
 My leaning is (A), by his program. **Until his word nothing moves:** the released answers stay (601, 691 as they
 are; `free_carry` as it is), copy-frames stays in mac's folder unjoined, `copied_reads` judges nothing. B's steps 1–3
 do not depend on it.
+
+**Section 10, two sentences I had not weighed (28 Dec, found while explaining the question to the author; read, nothing run).**
+- `html/textbook/textbook.ru.md` :2018, the table «Что предоставляет мастерская / О чём мы условились»: «`lifecycle\startChild` — Создаёт
+  отдельного актора по указанному образцу, переносит нужные ему программы и данные, возвращает адрес для писем.» (in the textbook since
+  a449e5a9c, 20 Dec). A sentence, not only an example, and it is (A).
+- Book 14.3.3, first sentence: «Merge копирует весь используемый граф, включая необходимые ссылки и лексические цепочки до нулевого
+  parent»; last sentence: «Карта копирования не захватывает кадры вызывающего кода». Together they give (A) its boundary: the used
+  graph as it stands, by one map; never the maker's frame (row `root_worker_read` expects 5, the graph's value, not 9). The second rule
+  of 14.3.3 (`independent` + `immutable` keeps the physical reference) is how a large library is not copied per actor.
+- 15.5 («состояние родителя … передаются явно») then reads: what the actor's code does not name — frames' values, addresses of other
+  actors, settings.
+The released kernel 228 is neither (A) nor (B): a named VALUE beside is carried (`free_carry`), a named STRUCTURE beside is refused
+(rows `post_native_made`, `copy_path_outside`). The leaning (A) is stronger; the word is still the author's — asked, not answered.

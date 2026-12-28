@@ -1,0 +1,7 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        out :@ ([]int: [])
+        return: (cast: (int) length(out)) + 5

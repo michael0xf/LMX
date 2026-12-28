@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+Make:
+    arrayType :lmx
+    return: int
+    make:
+        out :@ (arrayType: [])
+        return: (cast: (int) length(out))
+
+Probe:
+    return: int
+    run:
+        a :[]int [1 2]
+        return: Make\make(type(a)) + 5

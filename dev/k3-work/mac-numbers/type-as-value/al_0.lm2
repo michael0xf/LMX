@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+Make:
+    arrayType :lmx
+    return: int
+    make:
+        n :int 0
+        return: n
+
+Probe:
+    return: int
+    run:
+        return: Make\make([]int) + 5

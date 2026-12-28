@@ -1,0 +1,5 @@
+numbered_const_one_line	../programs/numbered_const_one_line.lm2	Probe\run	96	`(1)k` and `(0)k`: two sources of one `import:` in the method
+numbered_const_two_lines	../programs/numbered_const_two_lines.lm2	Probe\run	3	two `import:` lines of the group
+numbered_const_none	../programs/numbered_const_none.lm2	Probe\run	refused:11 the occurrence selects no field of that name k in Probe\run	a number that no source gives
+numbered_const_bare	../programs/numbered_const_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	the bare name of two sources
+numbered_const_own_first	../programs/numbered_const_own_first.lm2	Probe\run	21	the places of the method are nearer than what is imported

@@ -6,3 +6,4 @@ import_code_const	../programs/import_code_const.lm2	Probe\run	9	a constant of th
 import_code_once	../programs/import_code_once.lm2	Probe\run	17	book s0377/01a: the default is computed once, the import computes nothing
 import_code_two_users	../programs/import_code_two_users.lm2	Probe\run	9	book s2933/01a: two groups import one source
 import_code_two_sources	../programs/import_code_two_sources.lm2	Probe\run	15	book s2933/02a: two sources in one `import:`
+import_code_given	../programs/import_code_given.lm2	Probe\run	2	book s0377/01b: a given input computes no default

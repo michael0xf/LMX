@@ -10,7 +10,7 @@ What changed:
 
 Measured with merge-held and dispatch in one build (k232): generations 2 and 3 equal, 48 graph prototypes, strict pointers clean; Mix 27.63 G instructions against 27.70 G for the stack of 229 alone, so the search costs nothing that is seen.
 
+`(1)read()` and `(1)k` are the parts numbered-call and numbered-const.
+
 Owed, refused by words as before:
-- `(1)read()`, the occurrence of a name that two sources give (book s0377/02a, due 9);
 - an `import:` in a block inside a method.
-Not asked: s0377/01b.

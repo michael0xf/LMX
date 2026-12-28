@@ -1,0 +1,13 @@
+# two `import:` lines of the group
+A:
+    const: k :int 6
+B:
+    const: k :int 9
+Probe:
+    import: @A
+    import: @B
+    return: int
+    run:
+        n :int (1)k
+        return: n - (0)k
+end: Probe

@@ -1,0 +1,11 @@
+# a number that no source gives
+A:
+    const: k :int 6
+B:
+    const: k :int 9
+Probe:
+    return: int
+    run:
+        import: @A @B
+        return: (2)k
+end: Probe

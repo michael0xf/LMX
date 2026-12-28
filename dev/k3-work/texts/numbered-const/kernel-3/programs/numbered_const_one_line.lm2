@@ -1,0 +1,11 @@
+# `(1)k` and `(0)k`: two sources of one `import:` in the method
+A:
+    const: k :int 6
+B:
+    const: k :int 9
+Probe:
+    return: int
+    run:
+        import: @A @B
+        return: (1)k * 10 + (0)k
+end: Probe

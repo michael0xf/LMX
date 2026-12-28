@@ -1,5 +1,5 @@
 # apply.py KERNELFOLDER, for 230: `merge` keeps the original of a branch qualified both `independent` and `immutable` (LMX_semantics.en.md:2606). Such a branch is one constructed value that nothing changes: the copy
-# refers to it where it stands. What it holds was checked when it was built (9.3.2), and no name from outside is reached inside `independent` (9.3.3), so nothing is asked again
+# refers to it where it stands. Before that it is asked whether what it refers to is immutable too (9.3.2): «a failed qualification is rejected, not hidden by copying»
 import sys
 def ed(f,*prs):
     q=sys.argv[1]+'/'+f; s=open(q,encoding='utf-8').read()
@@ -46,6 +46,88 @@ s=s[:i]+'''        arena_node_to_int_retained:
                     above := holder
                 return: 0
         ---
+        arena_node_branch_to_int_retained:
+            arena :@KernelArena
+            node :@KernelLmx
+            branch :@KernelLmx
+            return: int
+            # THE PREFLIGHT of a branch that stays (LMX_semantics 9.3.2): 1 where every reference stored in the tree of node leads into the branch, to what is immutable already or to a method. The CODE of
+            # a method is a leaf of the tree. A reference to a primitive is let through: its record names no Structure
+            sound:
+                cells :@@ (cast: (@@) node\\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    slot :@@ cells + at
+                    cell :@byte (cast: (@byte) cells[at])
+                    at := at + 1U
+                    if: cell = 0
+                        continue
+                    type :@KernelLmx Records\\value\\type_of(cell)
+                    aim :@KernelLmx 0
+                    if: Printer\\arena_place\\field(arena slot) = Printer\\field\\declaration
+                        # a declaration whose value is not made yet: what `@Name` or `@(A\\B)` in it means from here
+                        declared :@KernelLmx (cast: (@KernelLmx) cell)
+                        if: type = Types\\arena_to_ref_lmx\\structure(arena) && length(declared) >= 3U
+                            aim := GraphTransfer\\arena_level_slot_to_ref_lmx\\aimed(arena node (cast: (@@) declared\\storage) + 2U)
+                    else:
+                        if: type = Types\\arena_to_ref_lmx\\structure(arena)
+                            child :@KernelLmx (cast: (@KernelLmx) cell)
+                            if: child\\parent = node
+                                if: UnitDeclarations\\arena_slot_to_int\\is_method(arena slot) = 0 || Builder\\arena_level_to_int\\holds_method(arena child) != 0
+                                    if: GraphTransfer\\arena_node_branch_to_int_retained\\sound(arena child branch) = 0
+                                        return: 0
+                            else:
+                                aim := child
+                        else:
+                            if: type != 0 && Types\\item\\bytes(type) != 0U && (cast: (@KernelTypeFields) type\\storage)\\family = Types\\arena_to_ref_lmx\\pointer(arena)
+                                target :@byte (cast: (@byte) (cast: (@@) cell)@)
+                                if: target != 0 && Arena\\arena_address\\held_value(arena target) != 0 && Records\\value\\type_of(target) = Types\\arena_to_ref_lmx\\structure(arena)
+                                    aim := (cast: (@KernelLmx) target)
+                    if: aim != 0 && Modifiers\\arena_node_to_int\\frozen(arena aim) = 0
+                        within :@KernelLmx aim
+                        while: within != 0 && within != branch
+                            within := within\\parent
+                        if: within = 0 && (UnitDeclarations\\arena_slot_to_int\\is_method(arena (cast: (@@) @aim)) = 0 || Builder\\arena_level_to_int\\holds_method(arena aim) != 0)
+                            return: 0
+                return: 1
+        ---
+        arena_level_slot_to_ref_lmx:
+            arena :@KernelArena
+            level :@KernelLmx
+            slot :@@
+            return: @KernelLmx
+            # the Structure that `@Name` or `@(A\\B)` in the cell at slot names from level; 0 for another form
+            aimed:
+                sign :@KernelLmx Names\\arena_slot\\lookup(arena slot)
+                if: Printer\\arena_place\\field(arena slot) != Printer\\field\\frame || sign = 0 || Printer\\arena_name_word\\equals(arena sign "@") = 0 || length((cast: (@KernelLmx) slot@)) != 1U
+                    return: 0
+                word :@@ (cast: (@@) ((cast: (@KernelLmx) slot@))\\storage)
+                while: Printer\\arena_place\\field(arena word) = Printer\\field\\group && length((cast: (@KernelLmx) word@)) = 1U
+                    word := (cast: (@@) ((cast: (@KernelLmx) word@))\\storage)
+                name :@KernelLmx Names\\arena_slot\\lookup(arena word)
+                if: name = 0
+                    return: 0
+                if: Printer\\arena_place\\field(arena word) = Printer\\field\\atom
+                    return: Builder\\arena_level_name_to_ref_lmx\\upward(arena level name)
+                if: Printer\\arena_place\\field(arena word) != Printer\\field\\frame || Printer\\arena_name_word\\equals(arena name "\\\\") = 0
+                    return: 0
+                steps :@KernelLmx (cast: (@KernelLmx) word@)
+                cells :@@ (cast: (@@) steps\\storage)
+                last :@KernelLmx 0
+                at :size_t 0U
+                while: at < length(steps)
+                    step :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
+                    if: step = 0 || Printer\\arena_place\\field(arena cells + at) != Printer\\field\\atom
+                        return: 0
+                    if: at = 0U
+                        last := Builder\\arena_level_name_to_ref_lmx\\upward(arena level step)
+                    else:
+                        last := Interpreter\\structure_name_to_ref_lmx\\field(arena last step)
+                    if: last = 0
+                        return: 0
+                    at := at + 1U
+                return: last
+        ---
 '''+s[j:]
 def r(a,c,n=1):
     global s
@@ -57,6 +139,12 @@ r('''                fields\\materialize := RuntimeRecords\\arena_value_to_ref_i
 r('''                # a value that is itself a description made outside the prepared set (a `:T` cell of the graph) is found or made in the destination, never copied byte for byte
 ''','''                # a merge leaves a branch under both `independent` and `immutable` where it stands (LMX_semantics :2606)
                 if: (fields\\keeps)@ != 0 && description = Types\\arena_to_ref_lmx\\structure(source_arena) && GraphTransfer\\arena_node_to_int_retained\\qualified(source_arena (cast: (@KernelLmx) source)) != 0
+                    branch :@KernelLmx (cast: (@KernelLmx) source)
+                    while: branch\\parent != 0 && GraphTransfer\\arena_node_to_int_retained\\qualified(source_arena branch\\parent) != 0
+                        branch := branch\\parent
+                    if: GraphTransfer\\arena_node_branch_to_int_retained\\sound(source_arena branch branch) = 0
+                        (fields\\error)@ := 5
+                        return: 0
                     if: context_source_value_description_bytes\\append(session source source description sizeof(KernelLmx)) != 0
                         (fields\\error)@ := 1
                         return: 0
@@ -72,9 +160,16 @@ r('''                    if: result != 0 && GraphTransfer\\context_retained\\cop
                         why@ := 5
                         result := 0
                     ---
-''','')
+''','''                    if: (held_fields\\error)@ = 5
+                        why@ := 5
+                        result := 0
+                    ---
+''')
 open(q,'w',encoding='utf-8').write(s)
-ed('arrays.lm2',('''                    if: why = 5
-                        Platform\\text\\abort("lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet\\n")
-''',''))
+ed('arrays.lm2',('was to be copied: retaining it is not written yet','refers to what is not immutable (LMX_semantics 9.3.2)'))
+ed('interpreter.lm2',('''                    if: why = 4
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a merge of a name''','''                    if: why = 5
+                        return: Interpreter\\state_rule_to_int\\refuse(state "merge: a branch qualified `independent` and `immutable` refers to what is not immutable (LMX_semantics 9.3.2)")
+                    if: why = 4
+                        return: Interpreter\\state_rule_to_int\\refuse(state "a merge of a name'''))
 print('merge-held lies')

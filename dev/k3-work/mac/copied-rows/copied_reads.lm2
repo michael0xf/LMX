@@ -1,22 +1,36 @@
 include: "<stddef.h>"
 
-# A LETTER'S CALL IN A MADE THREAD READS what its method stands among (COPIED-METHOD-ROW-20261227.md, sections 4 and 6): a place of its own group, of
-# another Structure of the module and of the program's own Structure, by the interpreter today and by its row when the copy has one: the same values
+# A LETTER'S CALL IN A MADE THREAD (COPIED-METHOD-ROW-20261227.md, section 9; 15.4, 15.5, 17.1): the Thread has the Structure it was made from and
+# nothing above it. A read of its own group is answered (30); a read of another Structure of the module or of the program's Structure is refused by
+# words and not answered, by the interpreter today and by the row when the copy has one. Exit 0 = the first answered, the other two not
 CopiedShared:
     k :int 7
 CopiedWorker:
     Box:
         here :int 30
-    ask:
+    mine:
         return: int
         state:
-            return: CopiedWorker\Box\here + CopiedShared\k * 100 + CopiedReads\s * 1000
+            return: CopiedWorker\Box\here
+    module:
+        return: int
+        state:
+            return: CopiedShared\k
+    program:
+        return: int
+        state:
+            return: CopiedReads\s
 CopiedSeen:
-    said :int 0
-    take:
+    mine :int 0
+    above :int 0
+    own:
         value :int
         state:
-            CopiedSeen\said := value
+            CopiedSeen\mine := value
+    far:
+        value :int
+        state:
+            CopiedSeen\above := CopiedSeen\above + 1
 CopiedReads:
     import: @layout
     s :int 2
@@ -30,18 +44,27 @@ CopiedReads:
             return: 9
         if: CopiedReads\turns = 1
             CopiedReads\worker := sys.thread(@CopiedWorker)
+            asked :@ CopiedReads\worker
+            post:
+                ask:
+                    asked\mine\state()
+                answer:
+                    CopiedSeen\own\state
+            post:
+                ask:
+                    asked\module\state()
+                answer:
+                    CopiedSeen\far\state
+            post:
+                ask:
+                    asked\program\state()
+                answer:
+                    CopiedSeen\far\state
         if: arena\waits != 0
             sys.endturn()
-        if: CopiedSeen\said != 0
-            if: CopiedSeen\said = 2730
-                return: 0
+        if: CopiedSeen\mine != 30
             return: 1
-        asked :@ CopiedReads\worker
-        post:
-            ask:
-                asked\ask\state()
-            answer:
-                CopiedSeen\take\state
-        sys.endturn()
+        if: CopiedSeen\above != 0
+            return: 2
         return: 0
 end: CopiedReads

@@ -1,3 +1,1 @@
-copied_reads	copied_reads.lm2	CopiedReads\turn	0	a letter reads a place of its group, its module and the program in a made Thread: 2730
-copied_root_name	copied_root_name.lm2	CopiedReads\turn	0	a place of the root read by its bare name from a made Thread: 9
-copied_deep	copied_deep.lm2	CopiedReads\turn	0	a carried Structure reads another: 12
+copied_reads	copied_reads.lm2	CopiedReads\turn	0	a made Thread reads its own group (30); a read above the copy is refused by words and not answered

@@ -30,7 +30,7 @@ WorkbookCheck:
                 return: 0
             if: part\put(z "xl/worksheets/a.xml" "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData/></worksheet>") = 0
                 return: 0
-            return: part\put(z "xl/worksheets/b.xml" "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"inlineStr\"><is><t>00123</t></is></c><c r=\"C1\"><f>1+1</f></c><c r=\"D1\"><f>6*7</f><v>42</v></c></row><row r=\"2\"><c r=\"A2\" t=\"inlineStr\"><is><t>123</t></is></c><c r=\"B2\"/><c r=\"C2\"><v>0</v></c></row></sheetData></worksheet>")
+            return: part\put(z "xl/worksheets/b.xml" "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"inlineStr\"><is><t>00123</t></is></c><c r=\"C1\"><f>1+1</f></c><c r=\"D1\"><f>6*7</f><v>42</v></c></row><row r=\"2\"><c r=\"A2\" t=\"inlineStr\"><is><t>123</t></is></c><c r=\"B2\"/><c r=\"C2\"><v>0</v></c></row><row r=\"5\"><c r=\"C5\" t=\"inlineStr\"><is><t>789</t></is></c></row></sheetData></worksheet>")
     read:
         d :@Book
         path :@char
@@ -46,13 +46,14 @@ WorkbookCheck:
                 sheet :@ c.xlsxioread_sheet_open(reader name c.XLSXIOREAD_SKIP_NONE)
                 if: sheet != 0
                     result := 0
+                    flags :int 0
                     while: result = 0
-                        result := NcWorkbook.batch\next(d sheet 1)
+                        result := NcWorkbook.batch\next(d sheet @flags 1)
                     c.xlsxioread_sheet_close(sheet)
             c.free(name)
             c.xlsxioread_close(reader)
             c.printf("xlsx result=%d rows=%d cols=%d warnings=%d\n" result d\rows d\columns d\warnings)
-            return: result = 1 && d\columns = 4 && d\rows = 2
+            return: result = 1 && d\columns = 4 && d\rows = 5
     snapshot:
         buffer :@char
         return: int
@@ -90,6 +91,8 @@ WorkbookCheck:
                 return: 74
             if: d\bytes[place\offset(d 1 0)] != 1 || place\offset(d 1 1) || d\bytes[place\offset(d 1 2)] != 2
                 return: 75
+            if: place\offset(d 2 0) || place\offset(d 3 0) || place\offset(d 4 1) || d\bytes[place\offset(d 4 2)] != 1 || c.strcmp(value\read(d 4 2) "789")
+                return: 87
             if: NcChange.entry\edit(d 1 3 "12.50")
                 return: 84
             if: NcChange.entry\edit(d 1 2 "12.50") = 0
@@ -111,6 +114,8 @@ WorkbookCheck:
                 return: 79
             if: d\bytes[place\offset(d 1 0)] != 1 || place\offset(d 1 1) || d\bytes[place\offset(d 1 2)] != 2 || c.strcmp(value\read(d 1 2) "12.5")
                 return: 80
+            if: place\offset(d 4 1) || d\bytes[place\offset(d 4 2)] != 1 || c.strcmp(value\read(d 4 2) "789")
+                return: 88
             if: snapshot\take(@after[0]) != n || c.memcmp(@before[0] @after[0] (cast: (size_t) n)) != 0
                 return: 82
             if: c.remove("input.xlsx") || c.remove("values.xlsx") || c.chdir("..") || c.rmdir(@path[0])

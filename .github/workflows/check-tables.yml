@@ -54,7 +54,7 @@ jobs:
           z="$v/zlib"
           x="$v/expat"
           d="$v/decnumber"
-          gcc $CFLAGS -std=c99 -DDECNUMDIGITS=34 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE64_SOURCE=1 \
+          gcc $CFLAGS -fsanitize=address -fno-omit-frame-pointer -std=c99 -DDECNUMDIGITS=34 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE64_SOURCE=1 \
             -DXML_STATIC -DBUILD_XLSXIO_STATIC -DBUILD_XLSXIO -DUSE_MINIZIP \
             -I"$d" -I"$n" -I"$v/xlsxio/include" -I"$v/xlsxio/lib" -I"$z" -I"$z/contrib" \
             -I"$x" -I"$x/lib" -I"$a" "$out/lmx.c" "$n/port_xlsx.c" \
@@ -63,4 +63,4 @@ jobs:
             "$z"/contrib/minizip/{zip,unzip,ioapi}.c \
             "$z"/{adler32,crc32,inffast,inflate,inftrees,zutil,deflate,trees}.c -o "$out/lmx" $LIBS
           cd "$out"
-          ./lmx
+          ASAN_OPTIONS=detect_leaks=0 ./lmx

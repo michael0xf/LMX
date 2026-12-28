@@ -1,4 +1,4 @@
-# the address of a method of an automatic TYPE in a field of a group of the root is written and printed back by sys.toLmx as its path
+# NOT IN THE ROWS (28 December): sys.toLmx writes nothing for a group that holds the address of a method, ordinary or of an automatic TYPE; kept for that find
 include: "<stddef.h>"
 Percent:
     T :lmx

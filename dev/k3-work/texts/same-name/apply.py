@@ -572,14 +572,28 @@ ed('names.lm2',
 '''),
 )
 ed('interpreter.lm2',
+('''                callee :@KernelLmx 0
+                # `(cast: (T) x)` and `sizeof(T)` are no calls
+''','''                callee :@KernelLmx 0
+                first_doubled :int 0
+                # `(cast: (T) x)` and `sizeof(T)` are no calls
+'''),
+('''                if: callee = 0 || callee\\parent = 0
+                    return: Interpreter\\state_rule_to_int\\refuse(state "a call of what is not one method of the program is not interpreted yet")
+                return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state callee actuals labels)
+''','''                if: (callee = 0 || callee\\parent = 0) && first_doubled != 0
+                    return: Interpreter\\state_rule_to_int\\refuse(state "the name is declared more than once at this level; write (i)name")
+                if: callee = 0 || callee\\parent = 0
+                    return: Interpreter\\state_rule_to_int\\refuse(state "a call of what is not one method of the program is not interpreted yet")
+                return: Interpreter\\state_callee_actuals_labels_to_int\\handed(state callee actuals labels)
+'''),
 ('''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\begun(state start)
                     i :size_t 1U
 ''','''                    if: state\\names != 0
                         state\\names\\named := 0
                     base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\begun(state start)
-                    # two bearers of the first name, one of them given by an `import:` line of the level
-                    if: base = 0 && state\\names != 0 && state\\names\\named > 1
-                        return: Interpreter\\state_rule_to_int\\refuse(state "the name is declared more than once at this level; write (i)name")
+                    # two bearers of the first name: only the words of a refusal; the call may still be found another way below (a post to a copy of the graph)
+                    first_doubled := (cast: (int) (base = 0 && state\\names != 0 && state\\names\\named > 1))
                     i :size_t 1U
 '''),
 ('''        # `(i)name` of an activation: the i-th place of the name, counted from 0 in the order of declaration, among those of the innermost level that has the name (the

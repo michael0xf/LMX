@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# The probe of a segfault (27 December): the address of a value place of a named Structure, written in brackets, the program's own. 0 where the address reads the value.
+AddrOwnRound:
+    import: @layout
+    return: int
+    run:
+        p :@int @(AddrOwnRound\c)
+        if: p@ != 7
+            return: 1
+        return: 0
+    c :int 7

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# The probe of a segfault (27 December): the address of a value place of a named Structure, written without brackets, the kernel's. 0 where the address reads the value.
+AddrKernelBare:
+    import: @layout
+    return: int
+    run:
+        p :@int @Thread\status\lent
+        if: p@ != -1000000
+            return: 1
+        return: 0

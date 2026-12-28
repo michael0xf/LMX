@@ -140,3 +140,14 @@ read. A fifth cell would make the second form two containers parted by the kind 
   making of the records in place of one Array. If the pair of `yield` and resumption grows by more than about a
   tenth, his fifth cell is taken instead: references in a Structure, scalars in words.
 - Meanwhile `for:` and `until:` with scalars go on as they are.
+
+**The count came (mac-sonnet, dev/k3-work/mac-sonnet/yield-loop/COUNT-20261227.md, d2145cd8b; his run, not mine).**
+On the Mac, kernel 227 with the 228 stack, `finally`, payload and `yield` in `for:`/`until:`, the tool of
+generation 3, Apple clang 17.0.0 on an M1; a `while:` with one `yield` over four `int` places, 10 000 000 calls,
+instructions retired, three runs. The pair of one `yield` and its resumption: by words 228 instructions at -O2 and
+707 at -O0; through records 241 (+5 %) and 717 (+1.4 %). The records form is NOT written yet: it is the generated C
+of the words form edited so that each place is reached through one more load; with two loads a place it would be
+about 9 % at -O2. Under a tenth in both readings, so **the Structure form stands**, and he writes `each:` with it
+after the join for 229. Owed with that slice: the same count on the real Structure, with the making of the records
+in it. Beside the question: the pair costs 228 instructions where a plain call costs 8.6; that is a place for
+speed's circle, not for this form.

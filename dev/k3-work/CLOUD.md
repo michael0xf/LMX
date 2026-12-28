@@ -11,7 +11,7 @@
 3. Переводчик собирается из `seed/linux`: `sh tools/build_from_seed.sh`. Нужен только компилятор C. Подходят и `gcc -O1`, и TinyCC: переводчик, собранный `gcc -O1`, работает быстрее.
 4. Как Astra-1 собирала ядро и прогоняла таблицу в облаке без WSL, описано в `dev/k3-work/astra-1/machines/`. Проверка правки ядра: `tools/lmx_dev/fast_check_wsl.sh` и её части `generations_wsl.sh`, `acceptance_by_tool_wsl.sh`. Сначала поколения (переводчик переводит сам себя, второе и третье поколения равны), затем строки таблицы `tools/lmx_dev/acceptance_cases.tsv`.
    Скрипты `*_wsl.sh` ждут TinyCC в `/home/mtk/.local/opt/lmx-tcc-jammy/root` (как его распаковать без установки, сказано в шапке `tools/build_from_seed.sh`), а готовый переводчик в `/home/mtk/k3-tool` (файлы `lmx`, `lmx.c`, `lmx.lmx`, `lmx.build`). Проще всего завести в облаке такие же папки.
-5. Текущее ядро: 227, коммит `7098bae00`.
+5. Текущее ядро: 228, коммит `6a9eb0ed1`.
 
 ## Правила
 

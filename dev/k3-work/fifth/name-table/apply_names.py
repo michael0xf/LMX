@@ -831,4 +831,10 @@ mend(k("collection.lm2"), [("""                        if: arena\\door != 0
 """, """                        if: arena\\door != 0 && arena\\kernel_end != 0U
                             input :@DoorInput (cast: (@DoorInput) arena\\door)
 """)])
+# `sizeof` of a written number: its record is no TYPE word (its bytes are a value), and the readers of a word by its bytes must not get it
+mend(k("interpreter.lm2"), [("""                    if: Printer\\arena_place\\field(arena cells) != Printer\\field\\atom
+                        arrayed_type := Interpreter\\state_word_to_ref_lmx\\typed(state (cast: (@KernelLmx) cells[0]))
+""", """                    if: Printer\\arena_place\\field(arena cells) != Printer\\field\\atom && Printer\\arena_place\\field(arena cells) != Printer\\field\\literal
+                        arrayed_type := Interpreter\\state_word_to_ref_lmx\\typed(state (cast: (@KernelLmx) cells[0]))
+""")])
 print("ok the names are a table: names, layout, types, stub, checkpoint, child, graph_transfer, collection, ownership, three tests")

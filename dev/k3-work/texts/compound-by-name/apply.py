@@ -129,6 +129,20 @@ ed('names.lm2',('''            # `inside` holds the Structure the field was foun
                 return: 0
             # `inside` holds the Structure the field was found in, `kept_free` the one that was asked last whether it stands under `immutable`
             stored:
+'''),('''                    else:
+                        if: spelled[0] != '@'
+                            named :@char spelled
+                            if: spelled[0] = '0'
+''','''                    else:
+                        # `#double`: a floating literal, which goes into a field of any floating TYPE. A long double has more digits than the double it is written with
+                        if: spelled[0] = '#'
+                            single :int (cast: (int) (Types\\item\\bytes(into) <= sizeof(double)))
+                            if: ConversionTable\\arithmetic_class\\of(arena into) = 2 && (single != 0 || sizeof(ldouble) = sizeof(double))
+                                Names\\arena_from_value_into_place\\converted(arena Literal\\arena_spelled\\system(arena "double") value into slot_of@)
+                                return: 0
+                        if: spelled[0] != '@' && spelled[0] != '#'
+                            named :@char spelled
+                            if: spelled[0] = '0'
 '''))
 ed('walk.lm2',('''                        if: Walk\\lmx_text_to_int\\among(word ":=") = 0 || length(body) != 2U
                             return: Walk\\state_form_to_int\\note(state "a store by this sign into a field found by name: `:=` is written alone" 0)
@@ -181,6 +195,20 @@ ed('walk.lm2',('''                        if: Walk\\lmx_text_to_int\\among(word 
                 state\\wanted := kept_wanted
                 if: typed != 0
                     return: typed
+                literal :int 0
+                if: alone = 0 && given = 0 && Walk\\state_slot_to_int\\spelled(state value) != 0
+                    digits :@KernelLmx Names\\arena_slot\\lookup(arena value)
+                    written_as :@char (cast: (@char) digits\\storage)
+                    each :size_t 0U
+                    while: each < length(digits)
+                        if: written_as[each] = '.'
+                            literal := 1
+                        if: written_as[each] = '"' || written_as[each] = '\\'' || written_as[each] = 'x' || written_as[each] = 'X'
+                            literal := 0
+                            each := length(digits) - 1U
+                        each := each + 1U
+                    if: literal != 0
+                        given := Literal\\arena_spelled\\system(arena "double")
                 zero :int 0
                 if: compound = 0
                     zero := Walk\\state_slot_to_int\\written_zero(state value)
@@ -214,6 +242,8 @@ ed('walk.lm2',('''                        if: Walk\\lmx_text_to_int\\among(word 
                                 mark := '#'
                         if: LowerOut\\text_char_to_int\\put(text mark) != 0
                             return: 2
+                    if: compound = 0 && literal != 0 && LowerOut\\text_char_to_int\\put(text '#') != 0
+                        return: 2
                     if: pointer != 0 && LowerOut\\text_char_to_int\\put(text '@') != 0
                         return: 2
                     if: spelling != 0 && LowerOut\\text_lmx_to_int\\add(text spelling) != 0

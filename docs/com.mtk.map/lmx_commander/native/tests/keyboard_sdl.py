@@ -77,10 +77,12 @@ def check_grid(ui, extra, numeric=False):
     assert all(k.radius == r and x+r <= k.x < x+width-r and
                y+r <= k.y < y+height-r for k in caps)
     main = [row for i, row in enumerate(rows) if not numeric or i != 2]
-    if numeric:
-        assert main[0][0].x == main[2][0].x  # AI and Tab share the left edge.
-        ins, delete = main[1][-2:]
-        main[1] = main[1][:-2]
+    ins, delete = main[1][-2:]
+    main[1] = main[1][:-2]
+    header = sorted(main[0], key=lambda k: k.x)
+    assert [k.label for k in header[:3]] == ['×', 'AI', '⇄']
+    assert header[3:] == rows[0][1:-2]
+    main[0] = header
     columns = 16 if numeric else 13
     gap = (width - columns*d) / (17 if numeric else 13)
     step = d + gap
@@ -88,11 +90,22 @@ def check_grid(ui, extra, numeric=False):
     assert abs(rows[3][0].x - r - x - gap/2) <= 0.51
     center = rows[3][6].x
     assert rows[6][4].x == center
+    margin = 0.5 if extra else 1
+    assert abs(header[0].x - rows[3][0].x - (margin + numeric)*step) <= 1.01
+    if not numeric:
+        assert ins.x == rows[3][-1].x and ins.y == main[1][0].y
+        assert delete.y == header[0].y
+        assert abs(delete.x - center - (6-margin)*step) <= 1.01
+        assert delete.x - header[-1].x >= d
     for row in main:
         assert all(k.y == row[0].y for k in row)
         halves = [round(2*(k.x - center)/step) for k in row]
         assert all(abs(k.x - center - h*step/2) <= 1.01 for k, h in zip(row, halves))
-        assert all(b - a in (2, 3) for a, b in zip(halves, halves[1:])), halves
+        steps = [b - a for a, b in zip(halves, halves[1:])]
+        if row is header:
+            assert steps == [2, 2, 4] + [2]*(len(header)-4), halves
+        else:
+            assert all(delta in (2, 3) for delta in steps), halves
     # Each ordinary row sits halfway between the keys in the next one.
     for upper, lower in zip(main[1:-2], main[2:-1]):
         assert abs(abs(upper[0].x - lower[0].x) - step/2) <= 1.01
@@ -121,7 +134,7 @@ def check_grid(ui, extra, numeric=False):
         assert ins.x == block[0].x and delete.x == block[2].x
         assert ins.y == delete.y and block[0].y - ins.y - d == group[0]
         assert all((k.x - block[1].x)**2 + (k.y - ins.y)**2 > r*r for k in caps)
-        first = main[2][0].y - (d + sum(ordinary)/len(ordinary))/2
+        first = main[2][0].y - d - sum(ordinary)/len(ordinary)/2
         assert abs(block[0].y - first) <= 1.01
         for i, k in enumerate(block):
             assert k.y == block[0].y + (i//3)*(d + group[0])
@@ -268,6 +281,9 @@ def compose(ui):
 def layouts(ui):
     press(ui, 'US')
     check_circles(ui)
+    # Del in the compact header still deletes the character at the cursor.
+    press(ui, 'x', '←', 'Del')
+    ui.wait('aхвост', 5)
     press(ui, 'F3')
     wide = check_grid(ui, 2, numeric=True)
     block = sorted((k for k in wide if k.row == 2), key=lambda k: (k.y, k.x))

@@ -114,17 +114,18 @@ static double nc_row_top(int line) {
 
 static double nc_main_slot(int line,int col) {
     if (line==0) {
-        /* Keep the language selectors together and reserve the last
-           two slots for swapping and closing the pane. */
-        int languages=2+(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
-        double margin=languages==2?1:0.5;
-        double start=pad.numeric?0:margin;
-        if (col==0) return start;
-        if (col<5) return start+0.5+col;
-        if (col>=8) return start+12-2*margin-1.5*(9-col);
-        double step=languages==4?1:1.5;
-        return start+languages+2+(col-5)*step;
+        /* Close, AI, swap, one empty slot, then the visible layouts
+           and modifiers. Keep the original control IDs for input. */
+        int extra=(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
+        double margin=extra?0.5:1;
+        double start=margin+pad.numeric;
+        if (col==9) return start;
+        if (col==0) return start+1;
+        if (col==8) return start+2;
+        if (col==12) return 12-margin; /* Del, compact only */
+        return start+4+(col-1)-(col>=5?2-extra:0);
     }
+    if (line==1 && col==11) return 12; /* Ins, compact only */
     if (line==pad.rows-1) {
         /* Keep the arrow pairs together on either side of Space. */
         return 0.5+1.5*col-0.5*((col>=3)+(col>=7));
@@ -144,12 +145,14 @@ void nc_keycap(int row,int col,int role,const char *label) {
     double slot,y;
     if (side) {
         double pitch=d+pad.group_gap;
-        double first=nc_row_top(2)-(d+pad.gap_y)/2;
+        /* Lift the whole block another half diameter, keeping its pitch. */
+        double first=nc_row_top(2)-d-pad.gap_y/2;
         /* Ins and Del straddle an empty slot above the wrapped number row. */
         slot=13+(row==1?2*(col-11):col%3);
         y=first+(row==1?-1:col/3)*pitch;
     } else {
         int line=row-(pad.numeric && row>2);
+        if (row==1 && col==12) line=0; /* Del moves to the header. */
         slot=nc_main_slot(line,col);
         y=nc_row_top(line);
     }

@@ -187,4 +187,16 @@ mend("checkpoint.lm2", [("""                Memory\\address\\free(journal\\entri
                 Memory\\address\\free(journal\\entries)
                 Memory\\address\\free(journal)
 """)])
+# the case that grows a table inside a point, returned to and kept, beside the tree's tests and in its table (where the tree has them)
+here = os.path.dirname(os.path.abspath(sys.argv[0]))
+tests = os.path.join(os.path.dirname(os.path.abspath(kernel)), "tests")
+case = os.path.join(here, "tests", "names_checkpoint.lm2")
+if os.path.isdir(tests) and os.path.exists(case):
+    io.open(os.path.join(tests, "names_checkpoint.lm2"), "wb").write(io.open(case, "rb").read())
+    table = os.path.join(kernel, "..", "..", "..", "tools", "lmx_dev", "acceptance_cases.tsv")
+    if os.path.exists(table):
+        row = "names_checkpoint\tnames_checkpoint.lm2\tNamesCheckpoint\\run\t0\n"
+        text = io.open(table, encoding="utf-8", newline="").read()
+        if "\nnames_checkpoint\t" not in text:
+            io.open(table, "w", encoding="utf-8", newline="").write(text + ("" if text.endswith("\n") else "\n") + row)
 print("ok a grown table gives its old storage back: layout, arena, row_table, names, checkpoint")

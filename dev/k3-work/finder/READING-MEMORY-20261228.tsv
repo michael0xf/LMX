@@ -55,7 +55,7 @@ operations.lm2	136	immutable\Operations\arena_to_ref_sign\table	C-heap	-	6 (в �
 operations.lm2	144	immutable\Operations\arena_to_ref_sign\table	C-heap	-	6 (в файле)	signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(count@ sizeof(ExpressionSign)))
 operations.lm2	153	immutable\Operations\arena_to_ref_sign\table	arena	-	6 (в файле)	made :@byte Arena\arena_count_alignment\allocate(arena sizeof(@) + count@ * sizeof(ExpressionSign) sys.alignof(@))
 operations.lm2	577	immutable\Operations\list_to_int\room	C-heap	-	6 (в файле)	grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
-source_document.lm2	14	immutable\Document\arena_source_count\open	scratch-arena	-	0 (в файле)	scratch :@KernelArena Arena\chunk_size\create(4096U)
+source_document.lm2	14	immutable\Document\arena_source_count\open	arena-create	-	0 (в файле)	scratch :@KernelArena Arena\chunk_size\create(4096U)
 source_document.lm2	18	immutable\Document\arena_source_count\open	scratch-arena	-	0 (в файле)	document := (cast: (@P0Document) Arena\arena_count_alignment\allocate(scratch sizeof(P0Document) sys.alignof(P0Document)))
 source_document.lm2	19	immutable\Document\arena_source_count\open	scratch-arena	-	0 (в файле)	message :@char (cast: (@char) Arena\arena_count_alignment\allocate(scratch 256U 1U))
 source_document.lm2	70	immutable\Document\document_bytes_alignment\zeroed	scratch-arena	-	0 (в файле)	made :@byte Arena\arena_count_alignment\allocate(document\scratch bytes alignment)

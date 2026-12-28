@@ -101,6 +101,41 @@ NcScript:
                 else:
                     c.printf("%llu\n" result\magnitude)
             return: status
+    # A debug run needs a live owner of the local channel while the target
+    # is busy. Only the owner calls NcApi. A whole file is one worker graph.
+    # 229 does not return the worker's final result to its owner, so ordinary
+    # F9 goes through program\execute until a debugger can report completion.
+    worker:
+        bytes :@char
+        count :size_t
+        return: @
+        start:
+            if: bytes = 0 || NcApi\Wire\worker != 0 || NcApi\Wire\data != 0
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena bytes count))
+            if: text = 0
+                return: 0
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0 || NcApi\tick\open() != 1
+                return: 0
+            child :@ sys.thread(graph)
+            if: child = 0
+                NcApi\tick\close()
+                return: 0
+            NcApi\Wire\worker := child
+            return: child
+    control:
+        return: int
+        pump:
+            if: NcApi\Wire\worker = 0
+                return: 0
+            return: NcApi\tick\pump()
+        close:
+            if: NcApi\Wire\worker = 0
+                return: 0
+            NcApi\Wire\worker := 0
+            return: NcApi\tick\close()
     entry:
         return: int
         enabled:

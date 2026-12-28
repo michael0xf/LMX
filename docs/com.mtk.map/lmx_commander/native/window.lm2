@@ -1560,7 +1560,7 @@ NcWindow:
         paint:
             if: State\results
                 return: results\paint(p)
-            if: p = NcIde\State\owner && NcIde\State\view != 0
+            if: p = NcIde\State\owner && NcIde\State\view != 0 && NcIde\State\view != 5
                 return: NcIde\paint\draw(p selected)
             buf :[16384]char
             s :@char @buf[0]
@@ -1692,6 +1692,7 @@ NcWindow:
             if: NcIde\State\owner != 0
                 tab :@NcIde.Tab NcIde\tabs\current()
                 c.strcpy(tab\name State\filename)
+                NcIde\revision\compare()
             NcFind\view\remember(State\reader State\filename)
             State\note := "Saved"
             return: operation\refresh()

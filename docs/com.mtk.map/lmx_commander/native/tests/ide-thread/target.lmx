@@ -1,0 +1,13 @@
+State:
+    total :int 0
+Worker:
+    calc:
+        return: int
+        main:
+            rate :double 0.8
+            c.puts("target started")
+            State\total := (cast: (int) (rate * 100.0))
+            return: State\total
+        read:
+            return: State\total
+Worker\calc\main()

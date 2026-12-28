@@ -20,7 +20,9 @@ NcIde:
         files :@ 0
         spare :@ 0
         empty :@ 0
+        # 0 editor, 1 messages, 2 output, 3 files, 4 new, 5 snapshot, 6 debugger
         view :int 0
+        different :int 0
         choice :int 0
         first :int 0
         count :int 0
@@ -166,7 +168,70 @@ NcIde:
             NcWindow\State\detached := 0
             c.strcpy(NcWindow\State\filename tab\name)
             NcWindow\coloring\load()
+            revision\compare()
             return: 1
+    # Compare the actual pieces. Dirty alone is insufficient: a saved edit
+    # can differ from the run, and a reverted edit can be byte-identical.
+    revision:
+        return: int
+        compare:
+            State\different := 0
+            if: State\source = 0
+                return: 0
+            if: c.strcmp(NcWindow\State\filename State\path) != 0
+                State\different := 2
+                return: 2
+            State\different := 1
+            length :longlong CmdText\progress\size()
+            if: length != (cast: (longlong) State\size)
+                return: 1
+            pos :longlong 0
+            while: pos < length
+                part :@char CmdText\span\get(pos)
+                n :int CmdText\State\available
+                if: part = 0 || n <= 0 || n > length - pos || c.memcmp(part State\source + pos (cast: (size_t) n)) != 0
+                    return: 1
+                pos += n
+            State\different := 0
+            return: 0
+        open:
+            tab :@Tab tabs\current()
+            if: tab = 0 || State\source = 0
+                NcWindow\State\note := "No program run yet"
+                return: 1
+            row :int 0
+            col :int 0
+            if: State\different != 2
+                row := CmdText\view\line()
+                col := CmdText\view\column()
+            slot\swap(tab)
+            if: CmdText\memory\open("") != 0
+                slot\swap(tab)
+                NcWindow\State\note := "Cannot open snapshot"
+                return: 1
+            # One borrowed piece spans the whole run, even past the 64 KiB
+            # file window. No write, save or new run can reach this binding.
+            CmdText\State\editable := 0
+            CmdText\State\lengthOfText := (cast: (longlong) State\size)
+            CmdText\buffers\rebase()
+            table :@longlong CmdText\State\pieces
+            table[2] := 1
+            CmdText\State\edits := State\source
+            CmdText\State\used := CmdText\State\lengthOfText
+            if: CmdText\line\start(row) >= 0
+                CmdText\caret\place(row col CmdText\State\lengthOfText)
+            State\view := 5
+            NcWindow\State\detached := 0
+            NcWindow\coloring\load()
+            return: 1
+        leave:
+            if: State\view = 5
+                CmdText\State\edits := 0
+                CmdText\view\close()
+                tab :@Tab tabs\current()
+                slot\swap(tab)
+                return: pane\show(tab)
+            return: 0
     editor:
         p :@NcWindow.Page
         return: int
@@ -193,6 +258,7 @@ NcIde:
                     return: document\open(NcDirectory\child\join(p\folder name))
             return: 1
         close:
+            revision\leave()
             tab :@Tab tabs\current()
             NcWindow\coloring\clear()
             if: tab != 0
@@ -339,6 +405,7 @@ NcIde:
             c.free(State\source)
             c.free(State\path)
             State\source := text
+            State\different := 0
             State\path := path
             State\size := n
             State\sent := 0U
@@ -445,11 +512,31 @@ NcIde:
                 hint := "Enter Create   Esc Cancel"
                 c.snprintf(buf 8704U "Name: %s" NcWindow\State\line)
                 NcConsole\line\put(p\y + 1 p\x p\w 4 buf)
+            if: State\view = 5
+                title := "IDE Snapshot"
+                hint := "Read only   F4 Edit"
+            if: State\view = 6
+                title := "IDE Debug"
+                hint := "F4 Edit"
+                NcConsole\line\put(p\y + 1 p\x p\w 4 "Requires LMX 230+ with debugger")
+                if: p\h > 4
+                    NcConsole\line\put(p\y + 2 p\x p\w 2 "Pause   Step   Continue  (disabled)")
+                if: p\h > 5
+                    NcConsole\line\put(p\y + 3 p\x p\w 6 "Calls")
+                    NcConsole\line\put(p\y + 4 + (p\h - 6) / 2 p\x p\w 6 "Variables")
             if: State\view = 0
                 title := "IDE Edit"
                 if: CmdText\view\dirty()
                     title := "IDE Edit *"
-                c.snprintf(buf 8704U "%d:%d  F2 Save  F3 Expand  ^T Next  Tab Panel" (CmdText\view\line() + 1) (CmdText\view\column() + 1))
+                if: State\different = 1
+                    title := "IDE Edit - modified since run"
+                    if: CmdText\view\dirty()
+                        title := "IDE Edit * modified since run"
+                if: State\different = 2
+                    title := "IDE Edit - other file"
+                    if: CmdText\view\dirty()
+                        title := "IDE Edit * other file"
+                c.snprintf(buf 8704U "%d:%d  F2 Save  ^R Snapshot  ^D Debug  ^T Next  Tab Panel" (CmdText\view\line() + 1) (CmdText\view\column() + 1))
                 hint := buf
             else:
                 if: selected
@@ -462,7 +549,7 @@ NcIde:
             name :@char ""
             if: tab != 0
                 name := tab\name
-            if: State\view = 2 && State\path != 0
+            if: (State\view = 2 || State\view = 5 || State\view = 6) && State\path != 0
                 name := State\path
             tail :@char c.strrchr(name '/')
             if: tail != 0
@@ -552,8 +639,42 @@ NcIde:
                 NcWindow\State\full := 0
                 NcWindow\State\side := 1 - NcWindow\State\side
                 return: 1
+            if: State\view = 5
+                if: k = 1004 || k = 27 || k = 18
+                    return: revision\leave()
+                if: (k >= 1101 && k <= 1108) || k = 1203 || k = 1204 || k = 1003
+                    return: NcWindow\editing\press(k)
+                if: k != 1001 && k != 1006 && k != 1007 && k != 1008 && k != 4
+                    NcWindow\State\note := "Read only. F4 returns to the editor"
+                    return: 1
+                revision\leave()
             if: k = 1001
                 return: files\list(p)
+            if: k = 1006
+                State\view := 2
+                return: 1
+            if: k = 1008
+                if: runner\alive()
+                    State\prompt := 2
+                else:
+                    NcWindow\State\note := "No program running"
+                return: 1
+            if: k = 18 && tab != 0
+                return: revision\open()
+            if: k = 4 && tab != 0
+                State\view := 6
+                return: 1
+            if: State\view = 2
+                if: k = 1101 || k = 1203
+                    State\scroll += 1
+                    return: 1
+                if: k = 1102 || k = 1204
+                    State\scroll -= 1
+                    return: 1
+                if: tab = 0
+                    if: k = 27 || k = 1004
+                        return: files\list(p)
+                    return: 1
             if: State\view = 3 && k != 27 && k != 1004 && k != 1010
                 if: k = 1105
                     State\choice := 0
@@ -585,17 +706,8 @@ NcIde:
                 return: 1
             if: k = 1005 || k = 1009
                 return: check\source((k = 1009))
-            if: k = 1006
-                State\view := 2
-                return: 1
             if: k = 1007
                 State\view := 1
-                return: 1
-            if: k = 1008
-                if: runner\alive()
-                    State\prompt := 2
-                else:
-                    NcWindow\State\note := "No program running"
                 return: 1
             if: k = 1010 && (tab\next != 0 || CmdText\view\dirty() || runner\alive())
                 NcWindow\State\note := "Close files with Esc before quitting. F8 stops the program"
@@ -603,15 +715,11 @@ NcIde:
             if: State\view != 0 && k != 1002 && k != 1003 && k != 1010
                 if: State\view = 1 && k = 13
                     return: message\jump(tab)
-                if: State\view = 2
-                    if: k = 1101 || k = 1203
-                        State\scroll += 1
-                    if: k = 1102 || k = 1204
-                        State\scroll -= 1
                 return: 1
             old :longlong CmdText\progress\size()
             ok :int NcWindow\editing\press(k)
             if: State\owner != 0 && tabs\current() = tab && old != CmdText\progress\size()
                 slot\reset(tab)
+                revision\compare()
                 NcWindow\coloring\load()
             return: ok

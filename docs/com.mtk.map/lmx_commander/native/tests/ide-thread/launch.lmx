@@ -1,0 +1,52 @@
+# 229. The process runs this owner through Commander --run. The other
+# Thread receives the WHOLE graph read from target.lmx, including its R0.
+# A successful R0 leaves a live mailbox. Its numeric result is discarded,
+# so this test asks a method of the file for the value R0 wrote.
+FileProbe:
+    import: @layout
+    received :int 0
+    value :int 0
+    reply:
+        n :int
+        take:
+            FileProbe\value := n
+            FileProbe\received := 1
+    test:
+        return: int
+        run:
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            count :size_t 0U
+            source :@char Platform\path_out_count\read("target.lmx" @count)
+            if: source = 0
+                return: 3
+            worker :@ NcScript\worker\start(source count)
+            Memory\address\free(source)
+            if: worker = 0
+                return: 5
+            # Serve one real "describe" on the private endpoint.
+            until :uint64_t sys.platform\uint64_t\read() + 10000U
+            while: sys.platform\uint64_t\read() < until
+                NcScript\control\pump()
+                if: NcApi\Wire\status != 0 && NcApi\Wire\lengthOfReply = 0
+                    break
+                Platform\ms\milliseconds(1U)
+            NcScript\control\close()
+            if: NcApi\Wire\status = 0
+                return: 7
+            post:
+                ask:
+                    worker\Worker\calc\read()
+                answer:
+                    FileProbe\reply\take
+            # Drive the owner's mailbox like McpTurn.call\send. In --run,
+            # sys.endturn() would finish the script before it saw the answer.
+            Exchange\item_end\turned(me 1)
+            until := sys.platform\uint64_t\read() + 5000U
+            while: FileProbe\received = 0 && arena\waits != 0 && sys.platform\uint64_t\read() < until
+                if: Exchange\item_end\turned(me 0) = 0
+                    Platform\ms\milliseconds(1U)
+            if: FileProbe\received = 0
+                return: 8
+            return: FileProbe\value
+FileProbe\test\run()

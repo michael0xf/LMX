@@ -260,6 +260,7 @@ NcEndpoint:
 NcApi:
     import: @layout
     Wire:
+        worker :@ 0
         data :@char 0
         reply :@char 0
         status :@char 0
@@ -414,6 +415,10 @@ NcApi:
             if: op = 0
                 NcApi\description\show()
                 return: 0
+            # There are no file panes or proposals in the IDE child.
+            # Only describe is available there before kernel debug commands.
+            if: NcApi\Wire\worker != 0
+                return: -1
             if: op = 11
                 return: NcTree\agent\read()
             if: op = 12

@@ -583,12 +583,10 @@ immutable:
                 text :@char state\text
                 sign :char text[first]
                 count :size_t Scan\text_end_index_start_to_size_t\quote_run(text state\end first)
-                if: count > 80U
-                    if: sign = '='
-                        return: Reader\state_code_at_message\refuse(state 23 first "block string fence length exceeds 80 characters")
-                    return: Reader\state_code_at_message\refuse(state 23 first "raw comment fence length exceeds 80 characters")
+                if: count > 80U && sign = '='
+                    return: Reader\state_code_at_message\refuse(state 23 first "block string fence length exceeds 80 characters")
                 line_end :size_t Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end first)
-                # a raw `#` line reaches here only as a pure fence (raw_fence_at asks the same predicate of the same line), so the refusal 27 has no path; the block string keeps its refusal 29
+                # a raw `#` line reaches here only as a pure fence of 3 to 80 signs (raw_fence_at asks the same predicate of the same line; LMX_grammar 2.7: a line of more than 80 is no fence), so the length refusal 23 and the refusal 27 have no path for `#`; the block string keeps its refusals 23 and 29
                 if: Reader\state_start_end_count_to_int\fence_line(state first line_end count sign) = 0 && sign = '='
                     return: Reader\state_code_at_message\refuse(state 29 first "block string fence line must contain only the equals fence and whitespace")
                 closer :size_t Reader\state_first_to_size_t\closing_fence(state first)

@@ -8,7 +8,7 @@ ARCH=/mnt/c/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780
 GEN5=/tmp/k3-haiku-fence-gen5/tree
 TOOL=/tmp/k3-haiku-fence-gen5/out/b/3/lmx
 SHARE=/mnt/c/Nyasha_Planet/LMX/dev/k3-work/haiku/parser-tests
-NAMES="parser_stream parser_set printer parser_random reader_check writer_marks atoms_in_graph hostile_texts"
+NAMES="parser_stream parser_set printer parser_random reader_check writer_marks atoms_in_graph hostile_texts pair"
 T=/tmp/k3-haiku-judge3/tree
 test -x "$TOOL" || { echo "no gen5 tool $TOOL"; exit 2; }
 test -f "$ARCH" || { echo "no archive $ARCH"; exit 2; }

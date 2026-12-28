@@ -1,10 +1,10 @@
-BASE of this share (haiku, 28 December 2026). Main at ea5551381.
-- tests/parser/** (15 samples): main's bytes at 5ffe194c3 (the last change of these files on main), converted by convert_parser_samples.py.
-- lmx-dev/kernel-3/tests/parser-set-reference.txt, parser-stream-reference.txt, reader-own-reference.txt: main's bytes at 7c4fa9e4a
-  (their last change on main), edited by apply_parser_refs.py.
-- lmx-dev/kernel-3/tests/hostile_texts.lm2: main's bytes at a705e6c4e; parser_random.lm2: main's bytes at b78c095c4; both edited by
-  apply_parser_refs.py.
+BASE of this share (haiku, 28 December 2026). Main at 8952ad3d0 (the last share of haiku before this one).
+- tests/parser/** (15 samples), lmx-dev/kernel-3/tests/parser-set-reference.txt, parser-stream-reference.txt, reader-own-reference.txt,
+  hostile_texts.lm2, parser_random.lm2: main's bytes as of the share 3eacc9635; this share does not change them.
 - lmx-dev/kernel-3/kernel/reader.lm2: the gen5 tree's reader (be5e0b91d + apply_fence_kernel4.py + apply_printer_fence.py), with the
-  refusal 27 of fenced_line taken out by apply_parser_refs.py: seven lines differ from gen5's file.
-- Judges: gen5 tool sha256 d5934da9f6b6c47b49f83da15392fbeb725a880cb7844a5c56eda9e5a80226b4; tree = gen5 with this folder over it, the tests
-  and the acceptance table of main at ea5551381 (judge_run3.sh).
+  length refusal 23 and the refusal 27 of `#` taken out by hand (see README): six lines differ from gen5's file.
+- Judges: the gen6 tool, generation 3 of the fast check of the gen5 tree with this reader, sha256
+  4979d92374ccbcbbb89c0cb6de570a4ff59a6a7ab1016717d4a3336e9fbd27a3; judge_run4.sh lays this folder over the gen6 tree and takes the
+  tests and the acceptance table of main's judge archive (its HEAD of the day; the pair files of it equal be5e0b91d's).
+- lmx-dev/kernel-3/tests/pair-corpus.txt (second share, not yet on main): main's blob b118f891d (the same at be5e0b91d and at HEAD),
+  converted by convert_pair_corpus.py with apply_fence.py.

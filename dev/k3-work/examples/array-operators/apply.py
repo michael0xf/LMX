@@ -50,13 +50,15 @@ GROUPS = r'''        state_array_axis_to_size_t:
             # 1 where the value at slot is an operation over whole Arrays: an elementwise sign or `[*]` with an Array operand, or such an operation itself
             met:
                 arena :@KernelArena state\arena
+                if: Walk\state_mapped_depth_to_int\written(state slot) >= 0
+                    return: Walk\state_mapped_to_int\met(state Walk\state_mapped_body_to_ref_ref\bare(state slot))
                 if: Printer\arena_place\field(arena slot) != Printer\field\frame
                     return: 0
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: word = 0 || holder = 0 || Walk\lmx_text_to_int\among(word "+ - * / % = != < <= > >= [*]") = 0
                     return: 0
-                if: length(holder) != 2U && Walk\state_mapped_depth_to_int\written(state slot) < 0
+                if: length(holder) != 2U
                     return: 0
                 cells :@@ (cast: (@@) holder\storage)
                 if: Walk\state_array_of_to_ref_lmx\of(state cells) != 0 || Walk\state_array_of_to_ref_lmx\of(state cells + 1U) != 0
@@ -69,28 +71,39 @@ GROUPS = r'''        state_array_axis_to_size_t:
             state :@WalkState
             slot :@@
             return: int
-            # the depth written `.(n)` after the two operands, the named actual `depth := n`; -1 where the holder is of another form
+            # `.(n)op` is one Structure headed `.` of the depth group and the operation (LMX_grammar 3): the written number n, -1 where slot is no such node
             written:
                 arena :@KernelArena state\arena
+                # the node headed `.` is no frame of a call: its cell has a field of its own
+                if: Printer\arena_place\field(arena slot) = Printer\field\atom || Printer\arena_place\field(arena slot) = Printer\field\literal || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ".") = 0
+                    return: -1
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                if: length(holder) != 3U
+                if: length(holder) != 2U
                     return: -1
                 cells :@@ (cast: (@@) holder\storage)
-                if: Printer\arena_place\field(arena cells + 2U) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + 2U) ":=") = 0
+                if: Printer\arena_place\field(arena cells + 1U) != Printer\field\frame
                     return: -1
-                named :@KernelLmx (cast: (@KernelLmx) (cells + 2U)@)
-                if: length(named) != 2U
-                    return: -1
-                pair :@@ (cast: (@@) named\storage)
-                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena pair) "depth") = 0
-                    return: -1
-                number :@KernelLmx Names\arena_slot\lookup(arena pair + 1U)
+                said :@@ cells
+                while: Printer\arena_place\field(arena said) = Printer\field\group && length((cast: (@KernelLmx) said@)) = 1U
+                    said := (cast: (@@) ((cast: (@KernelLmx) said@))\storage)
+                number :@KernelLmx Names\arena_slot\lookup(arena said)
                 if: number = 0 || length(number) != 1U
                     return: -1
                 digit :char ((cast: (@char) number\storage))[0]
                 if: digit < '0' || digit > '9'
                     return: -1
                 return: (cast: (int) (digit - '0'))
+        ---
+        state_mapped_body_to_ref_ref:
+            state :@WalkState
+            slot :@@
+            return: @@
+            # the operation under a depth node, slot itself where it is no depth node
+            bare:
+                if: Walk\state_mapped_depth_to_int\written(state slot) < 0
+                    return: slot
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                return: (cast: (@@) holder\storage) + 1U
         ---
         state_mapped_operand_to_ref_lmx:
             state :@WalkState
@@ -99,6 +112,7 @@ GROUPS = r'''        state_array_axis_to_size_t:
             # the element TYPE of the first Array operand of the operation at slot
             element:
                 arena :@KernelArena state\arena
+                slot := Walk\state_mapped_body_to_ref_ref\bare(state slot)
                 own :@KernelLmx Walk\state_array_of_to_ref_lmx\of(state slot)
                 if: own != 0
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) own\storage)
@@ -122,6 +136,7 @@ GROUPS = r'''        state_array_axis_to_size_t:
             # one element of an elementwise value at the flat index: the element of each Array operand, a scalar operand as it is written, the sign between them
             written:
                 arena :@KernelArena state\arena
+                slot := Walk\state_mapped_body_to_ref_ref\bare(state slot)
                 if: Walk\state_array_of_to_ref_lmx\of(state slot) != 0
                     if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0 || LowerOut\text_lmx_to_int\add(text word) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
                         return: 2
@@ -156,6 +171,11 @@ GROUPS = r'''        state_array_axis_to_size_t:
             # every Array operand of an elementwise value has the written shape and the element TYPE of the receiving Array; refused by words where one does not
             checked:
                 arena :@KernelArena state\arena
+                said_depth :int Walk\state_mapped_depth_to_int\written(state slot)
+                if: said_depth > 0 && (cast: (size_t) said_depth) != Walk\state_array_axis_to_size_t\rank(state shape 0U)
+                    state\form := 0
+                    return: Walk\state_form_to_int\note(state "array_form" "A depth that leaves cells of the Arrays whole is not written yet.")
+                slot := Walk\state_mapped_body_to_ref_ref\bare(state slot)
                 own :@KernelLmx Walk\state_array_of_to_ref_lmx\of(state slot)
                 if: own != 0
                     rank :size_t Walk\state_array_axis_to_size_t\rank(state shape 0U)
@@ -203,9 +223,15 @@ GROUPS = r'''        state_array_axis_to_size_t:
                 word :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena element)
                 if: word = 0 || Walk\state_array_axis_to_size_t\rank(state kind 0U) = 0U
                     return: Walk\state_form_to_int\note(state "array_form" "An operation over Arrays of this element TYPE or shape is not written yet.")
-                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "[*]") != 0 && length((cast: (@KernelLmx) slot@)) != 2U
-                    state\form := 0
-                    return: Walk\state_form_to_int\note(state "array_form" "`[*]` with a depth is not written yet.")
+                said_depth :int Walk\state_mapped_depth_to_int\written(state slot)
+                if: said_depth >= 0
+                    slot := Walk\state_mapped_body_to_ref_ref\bare(state slot)
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "[*]") != 0
+                        state\form := 0
+                        return: Walk\state_form_to_int\note(state "array_form" "`[*]` with a depth is not written yet.")
+                    if: said_depth != 0 && (cast: (size_t) said_depth) != Walk\state_array_axis_to_size_t\rank(state kind 0U)
+                        state\form := 0
+                        return: Walk\state_form_to_int\note(state "array_form" "A depth that leaves cells of the Arrays whole is not written yet.")
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "[*]") != 0
                     return: Walk\state_mapped_product_text_to_int\written(state slot name kind text indent dest)
                 # a comparison gives a flag for the elements of the operands' own TYPE
@@ -219,11 +245,6 @@ GROUPS = r'''        state_array_axis_to_size_t:
                     if: word = 0
                         state\form := 0
                         return: Walk\state_form_to_int\note(state "array_form" "An operation over Arrays of this element TYPE or shape is not written yet.")
-                if: length((cast: (@KernelLmx) slot@)) = 3U
-                    said_depth :int Walk\state_mapped_depth_to_int\written(state slot)
-                    if: said_depth != 0 && (cast: (size_t) said_depth) != Walk\state_array_axis_to_size_t\rank(state kind 0U)
-                        state\form := 0
-                        return: Walk\state_form_to_int\note(state "array_form" "A depth that leaves cells of the Arrays whole is not written yet.")
                 checked :int Walk\state_mapped_checked_to_int\checked(state slot kind operand_element)
                 if: checked != 0
                     return: checked
@@ -269,17 +290,16 @@ GROUPS += r'''        state_mapped_assign_to_int:
             return: int
             # `a := <operation over Arrays>` for a local Array of written shape: elementwise in place (each element of a depends on the same element alone), `[*]` through
             # a temporary; -1 where the value is no such operation
+            # slot is the statement's cells: the place, then the value
             assigned:
                 arena :@KernelArena state\arena
-                holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                cells :@@ (cast: (@@) holder\storage)
-                if: Walk\state_mapped_to_int\met(state cells + 1U) = 0
+                if: Walk\state_mapped_to_int\met(state slot + 1U) = 0
                     return: -1
-                kind :@KernelLmx Walk\state_array_of_to_ref_lmx\of(state cells)
-                if: kind = 0 || Printer\arena_place\field(arena cells) != Printer\field\atom
+                kind :@KernelLmx Walk\state_array_of_to_ref_lmx\of(state slot)
+                if: kind = 0 || Printer\arena_place\field(arena slot) != Printer\field\atom
                     state\form := 0
                     return: Walk\state_form_to_int\note(state "array_form" "An operation over Arrays assigned to what is no local Array is not written yet.")
-                return: Walk\state_mapped_text_to_int\written(state cells + 1U 0 kind text indent cells)
+                return: Walk\state_mapped_text_to_int\written(state slot + 1U 0 kind text indent slot)
         ---
         state_text_number_text_to_int:
             text :@LowerText
@@ -443,29 +463,38 @@ lay_in("walk.lm2", [
 
 GROUPS_I = r'''        state_holder_depth_to_int:
             state :@InterpreterState
-            holder :@KernelLmx
+            slot :@@
             return: int
-            # the depth written `.(n)` after the two operands, the named actual `depth := n`; -1 where the holder is of another form
+            # `.(n)op` is one Structure headed `.` of the depth group and the operation: the written number n, -1 where slot is no such node
             written:
                 arena :@KernelArena state\arena
-                if: length(holder) != 3U
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(holder) != 2U
                     return: -1
                 cells :@@ (cast: (@@) holder\storage)
-                if: Printer\arena_place\field(arena cells + 2U) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + 2U) ":=") = 0
+                if: Printer\arena_place\field(arena cells + 1U) != Printer\field\frame
                     return: -1
-                named :@KernelLmx (cast: (@KernelLmx) (cells + 2U)@)
-                if: length(named) != 2U
+                # the depth is an expression (grammar 3): in the graph of a running program the written number is no text any more, so it is computed as any value
+                flow :int Interpreter\state_slot_to_int\computed(state cells)
+                if: flow != Interpreter\flows\next
                     return: -1
-                pair :@@ (cast: (@@) named\storage)
-                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena pair) "depth") = 0
+                answer :@StaticValue state\answer
+                if: answer\floating != 0 || answer\negative != 0 || answer\magnitude > 9ULL
                     return: -1
-                number :@KernelLmx Names\arena_slot\lookup(arena pair + 1U)
-                if: number = 0 || length(number) != 1U
-                    return: -1
-                digit :char ((cast: (@char) number\storage))[0]
-                if: digit < '0' || digit > '9'
-                    return: -1
-                return: (cast: (int) (digit - '0'))
+                return: (cast: (int) answer\magnitude)
+        ---
+        state_array_operand_to_int:
+            state :@InterpreterState
+            slot :@@
+            code :int
+            return: int
+            # an operand of a sign over Arrays: the name of an Array gives the Array itself, not the address a sign over scalars would take
+            evaluated:
+                object :@byte Interpreter\state_slot_to_ref_byte\arrayed(state slot)
+                if: object != 0
+                    Interpreter\state_value_object_to_int\handed(state state\answer object)
+                    return: Interpreter\flows\next
+                return: Interpreter\state_slot_code_to_int\operand(state slot code)
         ---
         state_array_value_to_ref_lmx:
             state :@InterpreterState
@@ -704,21 +733,43 @@ lay_in("interpreter.lm2", [
     ("""                code :int Static\\arena_name_to_int\\operator(arena name)
                 if: code = Static\\operators\\none || length(holder) > 2U
 """, """                code :int Static\\arena_name_to_int\\operator(arena name)
-                # `[*]` has no row among the scalar operators, and `.(n)` is a third element of the holder: both are of Arrays
-                depth :int -1
-                if: length(holder) = 3U
-                    depth := Interpreter\\state_holder_depth_to_int\\written(state holder)
-                if: (code = Static\\operators\\none && Printer\\arena_name_word\\equals(arena name "[*]") = 0) || length(holder) > 3U || (length(holder) = 3U && depth < 0)
+                if: (code = Static\\operators\\none && Printer\\arena_name_word\\equals(arena name "[*]") = 0) || length(holder) > 2U
 """),
     ("""                        if: length(holder) = 2U
                             flow := Interpreter\\state_slot_code_to_int\\operand(state cells + 1U code)
-""", """                        if: length(holder) >= 2U
-                            flow := Interpreter\\state_slot_code_to_int\\operand(state cells + 1U code)
+""", """                        if: length(holder) = 2U
+                            if: code = Static\\operators\\logical_and || code = Static\\operators\\logical_or
+                                flow := Interpreter\\state_slot_code_to_int\\operand(state cells + 1U code)
+                            else:
+                                flow := Interpreter\\state_array_operand_to_int\\evaluated(state cells + 1U code)
+"""),
+    ("""                flow :int Interpreter\\state_slot_code_to_int\\operand(state cells code)
+""", """                flow :int Interpreter\\flows\\next
+                if: code = Static\\operators\\logical_and || code = Static\\operators\\logical_or
+                    flow := Interpreter\\state_slot_code_to_int\\operand(state cells code)
+                else:
+                    flow := Interpreter\\state_array_operand_to_int\\evaluated(state cells code)
+"""),
+    ("""                name :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) holder))
+                if: Printer\\arena_name_word\\equals(arena name "\\\\") != 0
+                    return: called_for_value()
+""", """                name :@KernelLmx Names\\arena_address\\lookup(arena (cast: (@) holder))
+                # `.(n)op`: the sign under the depth node, over the whole Arrays or those axes
+                depth :int -1
+                if: Printer\\arena_name_word\\equals(arena name ".") != 0
+                    depth := Interpreter\\state_holder_depth_to_int\\written(state slot)
+                    if: depth >= 0
+                        slot := cells + 1U
+                        holder := (cast: (@KernelLmx) slot@)
+                        cells := (cast: (@@) holder\\storage)
+                        name := Names\\arena_address\\lookup(arena (cast: (@) holder))
+                if: Printer\\arena_name_word\\equals(arena name "\\\\") != 0
+                    return: called_for_value()
 """),
     ("""                            if: length(holder) = 2U
                                 other := state\\values + at + 1U
                             points :int Interpreter\\state_type_to_int\\pointered(state (state\\values + at)\\type)
-""", """                            if: length(holder) >= 2U
+""", """                            if: length(holder) = 2U
                                 other := state\\values + at + 1U
                             arrays :int (cast: (int) (Interpreter\\state_array_value_to_ref_lmx\\element(state state\\values + at) != 0))
                             if: other != 0

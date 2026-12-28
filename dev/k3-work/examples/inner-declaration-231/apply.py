@@ -371,4 +371,16 @@ lay_in("interpreter.lm2", [
                     held :@byte (cast: (@byte) slot@)
                     answer :@StaticValue state\\answer
 """),
+    ("""                        value_at :@@ (cast: (@@) holder\\storage) + 2U
+                        if: Builder\\list_place_to_int\\cell(state\\list value_at) = Builder\\cells\\block && length((cast: (@KernelLmx) value_at@)) > 1U && Printer\\arena_name_word\\equals(arena head "@") != 0
+""", """                        value_at :@@ (cast: (@@) holder\\storage) + 2U
+                        # under a bare `:@` or `:lmx` the value is a Structure: a declaration there is its field, none of the method's (as the released kernel, no value of
+                        # such a Structure of one field is interpreted)
+                        written_value :@@ value_at
+                        while: Printer\\arena_place\\field(arena written_value) = Printer\\field\\group && length((cast: (@KernelLmx) written_value@)) = 1U
+                            written_value := (cast: (@@) ((cast: (@KernelLmx) written_value@))\\storage)
+                        if: Builder\\list_place_to_int\\cell(state\\list written_value) = Builder\\cells\\declaration && (Printer\\arena_name_word\\equals(arena head "@") != 0 || Printer\\arena_name_word\\equals(arena head "lmx") != 0)
+                            return: Interpreter\\state_rule_to_int\\refuse(state "an expression of this form is not interpreted yet")
+                        if: Builder\\list_place_to_int\\cell(state\\list value_at) = Builder\\cells\\block && length((cast: (@KernelLmx) value_at@)) > 1U && Printer\\arena_name_word\\equals(arena head "@") != 0
+"""),
 ])

@@ -1,0 +1,65 @@
+name: LMX QR
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/com.mtk.map/lmx_commander/native/qr/**'
+      - '.github/workflows/check-qr.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            seed/linux
+            tools/lmx_dev
+            third_party/lmx_c99_compact/vendor/libwebp
+            third_party/lmx_c99_compact/vendor/msf_gif
+            third_party/lmx_c99_compact/vendor/qoi
+            third_party/lmx_c99_compact/vendor/stb
+            third_party/lmx_c99_compact/vendor/miniz
+            third_party/lmx_c99_compact/vendor/yxml
+            third_party/lmx_c99_compact/vendor/libtiff
+            third_party/lmx_c99_compact/vendor/zlib
+            third_party/lmx_c99_compact/vendor/pdfio
+            third_party/lmx_c99_compact/vendor/quirc
+            third_party/lmx_c99_compact/vendor/qrcodegen
+            docs/com.mtk.map/lmx_commander/native/gui
+            docs/com.mtk.map/lmx_commander/native/qr
+      - name: Compile the repository seed and translate the L2 checks
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/qr"
+          mkdir -p "$out"/{tool,src/modules,product}
+          source tools/lmx_dev/target_row.sh
+          lmx_target seed/linux/lmx.build ""
+          cp seed/linux/lmx.{c,lmx} "$out/tool/"
+          gcc $CFLAGS -o "$out/tool/lmx" "$out/tool/lmx.c" $LIBS
+          cp docs/com.mtk.map/lmx_commander/native/qr/*.lm2 "$out/src/modules/"
+          printf '%s\n' 'recipe:' '    start: compact' '    packages: modules' '    product: "lmx.c"' '    checks:' >"$out/src/recipe.lm2"
+          echo 'QrCheck.start\run()' >"$out/src/program.lm2"
+          "$out/tool/lmx" "$out/src/recipe.lm2" "$out/src" "$out/src/program.lm2" "$out/product"
+      - name: Run the translated checks
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/qr/product"
+          source tools/lmx_dev/target_row.sh
+          lmx_target seed/linux/lmx.build ""
+          n=docs/com.mtk.map/lmx_commander/native
+          v=third_party/lmx_c99_compact/vendor
+          q="$v/quirc/lib"
+          sh "$n/gui/build_image.sh" "$out"
+          gcc $CFLAGS -std=c99 -I"$n" -I"$q" -I"$v/qrcodegen/c" "$out/lmx.c" \
+            "$q"/{quirc,identify,decode,version_db}.c "$v/qrcodegen/c/qrcodegen.c" \
+            -o "$out/lmx" -L"$out" -lnc_image -Wl,-rpath,"$out" $LIBS
+          "$out/lmx"

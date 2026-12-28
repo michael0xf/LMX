@@ -1,0 +1,68 @@
+include: "<qr/port_qr.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+QrCheck:
+    sample:
+        src :@char
+        count :int
+        return: int
+        roundtrip:
+            bits :[3918]byte
+            side :int NcQr.grid\make(src count 1 @bits[0])
+            if: side < 21 || side > 177
+                return: 1
+            png :@byte 0
+            size :int NcQr.raster\png(@bits[0] 6 @png)
+            if: size <= 0
+                return: 2
+            f :@c.FILE c.tmpfile()
+            if: f = 0
+                c.nc_image_release(png)
+                return: 3
+            n :size_t (cast: (size_t) size)
+            written :size_t c.fwrite(png 1U n f)
+            c.nc_image_release(png)
+            c.rewind(f)
+            bytes :@byte (cast: (@byte) c.malloc(n))
+            ok :int written = n && bytes != 0 && c.fread(bytes 1U n f) = n
+            if: c.fclose(f) != 0 || ok = 0
+                c.free(bytes)
+                return: 4
+            code :c.NcQrCode sys.c\zero(c.NcQrCode)
+            data :c.NcQrData sys.c\zero(c.NcQrData)
+            scan :@ 0
+            if: NcQr.photo\open(bytes 12 @scan) != -1
+                c.free(bytes)
+                NcQr.handle\close(@scan)
+                return: 5
+            found :int NcQr.photo\open(bytes size @scan)
+            c.free(bytes)
+            read :int NcQr.pick\read(scan 0 @code @data)
+            NcQr.handle\close(@scan)
+            if: found != 1 || read != 1 || data\payload_len != count || c.memcmp(src data\payload (cast: (size_t) count)) != 0
+                return: 6
+            if: NcQr.grid\make(src 0 1 @bits[0]) || bits[0] != 0 || NcQr.raster\png(@bits[0] 6 @png)
+                return: 7
+            if: NcQr.grid\make(src 7090 1 @bits[0]) || bits[0] != 0
+                return: 8
+            c.printf("QR side=%d payload=%d png=%d\n" side count size)
+            return: 0
+    start:
+        return: int
+        run:
+            text :@char "Rua das Flores, 14\nВход со двора 🌿"
+            rc :int sample\roundtrip(text (cast: (int) c.strlen(text)))
+            if: rc != 0
+                return: rc
+            buf :[4]char
+            buf[0] := 65
+            buf[1] := 0
+            buf[2] := 66
+            buf[3] := 32
+            rc := sample\roundtrip(@buf[0] 4)
+            if: rc != 0
+                return: 10 + rc
+            c.puts("PASS QR UTF-8, NUL, PNG readback, stale grid, damaged PNG")
+            return: 0

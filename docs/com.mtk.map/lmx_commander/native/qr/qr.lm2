@@ -1,0 +1,142 @@
+include: "<qr/port_qr.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# docs/tasks/LMX_QR.ru.md. All data are counted bytes. No string
+# terminator, newline, trimming or URL handling is part of the payload.
+NcQr:
+    grid:
+        src :@char
+        count :int
+        ecc :int
+        bits :@byte
+        return: int
+        # Caller provides qrcodegen_BUFFER_LEN_MAX bytes (3918 for v40).
+        # A zero side invalidates export even when the last edit failed.
+        make:
+            if: bits = 0
+                return: 0
+            bits[0] := 0
+            if: src = 0 || count < 1 || count > 7089 || ecc < 0 || ecc > 3
+                return: 0
+            tmp :[3918]byte
+            n :size_t (cast: (size_t) count)
+            if: c.memchr(src 0 n) != 0
+                if: count > 2953
+                    return: 0
+                c.memcpy(@tmp[0] src n)
+                if: c.qrcodegen_encodeBinary(@tmp[0] n bits ecc 1 40 c.qrcodegen_Mask_AUTO 0) = 0
+                    bits[0] := 0
+                    return: 0
+            else:
+                text :[7090]char
+                c.memcpy(@text[0] src n)
+                text[count] := 0
+                if: c.qrcodegen_encodeText(@text[0] @tmp[0] bits ecc 1 40 c.qrcodegen_Mask_AUTO 0) = 0
+                    bits[0] := 0
+                    return: 0
+            return: c.qrcodegen_getSize(bits)
+    raster:
+        bits :@byte
+        scale :int
+        dest :@@byte
+        return: int
+        # New output slot. Caller releases success with nc_image_release.
+        png:
+            if: dest = 0
+                return: 0
+            dest[0] := 0
+            if: bits = 0 || bits[0] < 21 || bits[0] > 177 || scale < 1
+                return: 0
+            side :int c.qrcodegen_getSize(bits)
+            if: scale > 65535 / (side + 8)
+                return: 0
+            size :int (side + 8) * scale
+            if: size > c.NC_IMAGE_RASTER / (4 * size)
+                return: 0
+            bytes :size_t (cast: (size_t) (4 * size * size))
+            px :@uint (cast: (@uint) c.malloc(bytes))
+            if: px = 0
+                return: 0
+            c.memset(px 255 bytes)
+            y :int 0
+            while: y < side
+                line :@uint px + ((y + 4) * scale * size)
+                x :int 0
+                while: x < side
+                    if: c.qrcodegen_getModule(bits x y)
+                        i :int 0
+                        while: i < scale
+                            line[(x + 4) * scale + i] := 4278190080U
+                            i += 1
+                    x += 1
+                j :int 1
+                while: j < scale
+                    c.memcpy(line + (j * size) line (cast: (size_t) (4 * size)))
+                    j += 1
+                y += 1
+            result :int c.nc_image_encode(".png" px size size dest)
+            c.free(px)
+            return: result
+    # Retain the decoder while navigating the list. Coordinates stay at
+    # photo resolution. Screen zoom and swapping panels need no new scan.
+    photo:
+        src :@byte
+        count :int
+        scan :@@
+        return: int
+        open:
+            if: scan = 0 || src = 0 || count <= 0 || scan[0] != 0
+                return: -1
+            w :int 0
+            h :int 0
+            px :@uint 0
+            if: c.nc_image_decode(src count @px @w @h) != 1
+                return: -1
+            q :@ c.quirc_new()
+            if: q = 0
+                c.nc_image_free(px)
+                return: -2
+            if: c.quirc_resize(q w h) != 0
+                c.quirc_destroy(q)
+                c.nc_image_free(px)
+                return: -2
+            gray :@byte c.quirc_begin(q 0 0)
+            i :int 0
+            while: i < w * h
+                p :uint px[i]
+                a :uint p >> 24
+                v :uint (77U * ((p >> 16) & 255U) + 150U * ((p >> 8) & 255U) + 29U * (p & 255U)) >> 8
+                gray[i] := (cast: (byte) (255U - (((255U - v) * a + 127U) / 255U)))
+                i += 1
+            c.nc_image_free(px)
+            c.quirc_end(q)
+            found :int c.quirc_count(q)
+            if: found = 0
+                c.quirc_destroy(q)
+            else:
+                scan[0] := q
+            return: found
+    pick:
+        q :@
+        index :int
+        code :@c.NcQrCode
+        data :@c.NcQrData
+        return: int
+        read:
+            data\payload_len := 0
+            if: q = 0 || index < 0 || index >= c.quirc_count(q)
+                return: -3
+            c.quirc_extract(q index code)
+            if: c.quirc_decode(code data) != c.QUIRC_SUCCESS
+                c.quirc_flip(code)
+                if: c.quirc_decode(code data) != c.QUIRC_SUCCESS
+                    data\payload_len := 0
+                    return: -4
+            return: 1
+    handle:
+        scan :@@
+        close:
+            if: scan != 0 && scan[0] != 0
+                c.quirc_destroy(scan[0])
+                scan[0] := 0

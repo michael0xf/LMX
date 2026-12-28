@@ -1,0 +1,137 @@
+name	entry	expected (CHECKS-225 col 4; word = 0)	result	note (ranks, road)	result line (result.tsv)	verdict
+book229_g0577_04b	Probe\run	0	FAIL	DIRECT ranks 4,39	FAIL exit 77, expected 0	FAIL: FAIL exit 77 (expected 0)
+book229_g0577_04b_letter	-	0	FAIL	LETTER ranks 4,39	FAIL exit 126, expected 0	HARNESS (exit 126: the letter product does not run)
+book229_g0596_01a	Probe\run	1	REFUSED	DIRECT ranks 12,13	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second	REFUSED, expected value 1: OPEN
+book229_g0596_01a_letter	-	1	REFUSED	LETTER ranks 12,13	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. second	REFUSED
+book229_g0728_03a	Probe\run	11	REFUSED	DIRECT ranks 35,57	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. var[]	REFUSED, expected value 11: OPEN
+book229_g0728_03a_letter	-	11	FAIL	LETTER ranks 35,57	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_g0728_03b	Probe\run	11	REFUSED	DIRECT ranks 35	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. var[]	REFUSED, expected value 11: OPEN
+book229_g0728_03b_letter	-	11	FAIL	LETTER ranks 35	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_g0771_01a	Probe\run	5	PASS	DIRECT ranks 59	PASS	PASS
+book229_g0771_01a_letter	-	5	PASS	LETTER ranks 59	PASS	PASS
+book229_g0771_01b	Probe\run	5	FAIL	DIRECT ranks 59	FAIL exit 4, expected 5	FAIL: FAIL exit 4 (expected 5)
+book229_g0771_01b_letter	-	5	FAIL	LETTER ranks 59	FAIL exit 4, expected 5	FAIL
+book229_g0941_01a	Probe\run	2	REFUSED	DIRECT ranks 58	REFUSED the tool's exit 15: An Array of Structures is not written in this declaration form. p	REFUSED, expected value 2: OPEN
+book229_g0941_01a_letter	-	2	PASS	LETTER ranks 58	PASS	PASS
+book229_g1004_01a	Probe\run	5	FAIL	DIRECT ranks 59	FAIL exit 8, expected 5	FAIL: FAIL exit 8 (expected 5)
+book229_g1004_01a_letter	-	5	FAIL	LETTER ranks 59	FAIL exit 8, expected 5	FAIL
+book229_g1004_01b	Probe\run	5	FAIL	DIRECT ranks 59	FAIL exit 4, expected 5	FAIL: FAIL exit 4 (expected 5)
+book229_g1004_01b_letter	-	5	FAIL	LETTER ranks 59	FAIL exit 4, expected 5	FAIL
+book229_g1081_02a	Probe\run	11	REFUSED	DIRECT ranks 54	REFUSED the tool's exit 15: This word of the language is not written yet. dispatch	REFUSED, expected value 11: OPEN
+book229_g1081_02a_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_g1081_02b	Probe\run	11	REFUSED	DIRECT ranks 54	REFUSED the tool's exit 15: This word of the language is not written yet. dispatch	REFUSED, expected value 11: OPEN
+book229_g1081_02b_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_s0211_01a	Probe\run	3	REFUSED	DIRECT ranks 53	REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Numbers	REFUSED, expected value 3: OPEN
+book229_s0211_01a_letter	-	3	FAIL	LETTER ranks 53	FAIL exit 126, expected 3	HARNESS (exit 126: the letter product does not run)
+book229_s0377_01a	Probe\run	11	REFUSED	DIRECT ranks 54	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. import	REFUSED, expected value 11: OPEN
+book229_s0377_01a_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_s0377_01b	Probe\run	11	REFUSED	DIRECT ranks 54	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. import	REFUSED, expected value 11: OPEN
+book229_s0377_01b_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_s0377_02a	Probe\run	11	REFUSED	DIRECT ranks 54	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. import	REFUSED, expected value 11: OPEN
+book229_s0377_02a_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_s0599_01a	Probe\run	6	REFUSED	DIRECT ranks 34	REFUSED the tool's exit 15: A declaration written as a value in this position is not written yet. v	REFUSED, expected value 6: OPEN
+book229_s0599_01a_letter	-	6	FAIL	LETTER ranks 34	FAIL exit 126, expected 6	HARNESS (exit 126: the letter product does not run)
+book229_s0599_01b	Probe\run	6	REFUSED	DIRECT ranks 34	REFUSED the tool's exit 15: A declaration written as a value in this position is not written yet. v	REFUSED, expected value 6: OPEN
+book229_s0599_01b_letter	-	6	FAIL	LETTER ranks 34	FAIL exit 126, expected 6	HARNESS (exit 126: the letter product does not run)
+book229_s0618_01a	Probe\run	1	REFUSED	DIRECT ranks 12	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1	REFUSED, expected value 1: OPEN
+book229_s0618_01a_letter	-	1	REFUSED	LETTER ranks 12	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1	REFUSED
+book229_s0618_01b	Probe\run	1	REFUSED	DIRECT ranks 12	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1	REFUSED, expected value 1: OPEN
+book229_s0618_01b_letter	-	1	REFUSED	LETTER ranks 12	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet. item_1	REFUSED
+book229_s0618_02a	Probe\run	6	REFUSED	DIRECT ranks 37,41	REFUSED the tool's exit 15: Steps taken from the result of a call (a field behind a returned value) are not written yet. get	REFUSED, expected value 6: OPEN
+book229_s0618_02a_letter	-	6	FAIL	LETTER ranks 37,41	FAIL exit 126, expected 6	HARNESS (exit 126: the letter product does not run)
+book229_s0618_04a	Probe\run	7	REFUSED	DIRECT ranks 19,20	REFUSED the tool's exit 9: /tmp/k3-coder-finder229/book229_s0618_04a/sources/test/book229_s0618_04a.lm2:20: missing separator	REFUSED, expected value 7: OPEN
+book229_s0618_04a_letter	-	7	REFUSED	LETTER ranks 19,20	REFUSED the tool's exit 9: /tmp/k3-coder-finder229/book229_s0618_04a_letter/sources/program.lm2:20: missing separator	REFUSED
+book229_s0618_05a	Probe\run	7	REFUSED	DIRECT ranks 19	REFUSED the tool's exit 9: /tmp/k3-coder-finder229/book229_s0618_05a/sources/test/book229_s0618_05a.lm2:20: missing separator	REFUSED, expected value 7: OPEN
+book229_s0618_05a_letter	-	7	REFUSED	LETTER ranks 19	REFUSED the tool's exit 9: /tmp/k3-coder-finder229/book229_s0618_05a_letter/sources/program.lm2:20: missing separator	REFUSED
+book229_s0618_05b	Probe\run	7	REFUSED	DIRECT ranks 19	REFUSED the tool's exit 9: /tmp/k3-coder-finder229/book229_s0618_05b/sources/test/book229_s0618_05b.lm2:20: missing separator	REFUSED, expected value 7: OPEN
+book229_s0618_05b_letter	-	7	REFUSED	LETTER ranks 19	REFUSED the tool's exit 9: /tmp/k3-coder-finder229/book229_s0618_05b_letter/sources/program.lm2:20: missing separator	REFUSED
+book229_s0710_01a	Probe\run	19	REFUSED	DIRECT ranks 38,48	REFUSED the tool's exit 15: This operator sign in an expression is not written yet. [*]	REFUSED, expected value 19: OPEN
+book229_s0710_01a_letter	-	19	FAIL	LETTER ranks 38,48	FAIL exit 126, expected 19	HARNESS (exit 126: the letter product does not run)
+book229_s0710_02a	Probe\run	32	REFUSED	DIRECT ranks 47,67	REFUSED the tool's exit 15: an Array declared from a value that is no written list and no Array name p	REFUSED, expected value 32: OPEN
+book229_s0710_02a_letter	-	32	FAIL	LETTER ranks 47,67	FAIL exit 126, expected 32	HARNESS (exit 126: the letter product does not run)
+book229_s0785_01a	Probe\run	12	REFUSED	DIRECT ranks 55	REFUSED the tool's exit 11: a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex	REFUSED, expected value 12: OPEN
+book229_s0785_01a_letter	-	12	FAIL	LETTER ranks 55	FAIL exit 126, expected 12	HARNESS (exit 126: the letter product does not run)
+book229_s0896_01a	Probe\run	3	PASS	DIRECT ranks 65	PASS	PASS
+book229_s0896_01a_letter	-	3	PASS	LETTER ranks 65	PASS	PASS
+book229_s0947_01a	Probe\run	11	FAIL	DIRECT ranks 54	FAIL exit 64, expected 11	FAIL: FAIL exit 64 (expected 11)
+book229_s0947_01a_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 64, expected 11	FAIL
+book229_s0947_01b	Probe\run	11	FAIL	DIRECT ranks 54	FAIL exit 36, expected 11	FAIL: FAIL exit 36 (expected 11)
+book229_s0947_01b_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 36, expected 11	FAIL
+book229_s0983_02a	Probe\run	7	PASS	DIRECT ranks 52	PASS	PASS
+book229_s0983_02a_letter	-	7	PASS	LETTER ranks 52	PASS	PASS
+book229_s1140_01b	Probe\run	42	REFUSED	DIRECT ranks 40,43	REFUSED the tool's exit 15: a local that points to a Structure of the source fn	REFUSED, expected value 42: OPEN
+book229_s1140_01b_letter	-	42	FAIL	LETTER ranks 40,43	FAIL exit 126, expected 42	HARNESS (exit 126: the letter product does not run)
+book229_s1430_05a	Probe\run	7	REFUSED	DIRECT ranks 49	REFUSED the tool's exit 15: an operation whose operands only a conversion joins \	REFUSED, expected value 7: OPEN
+book229_s1430_05a_letter	-	7	PASS	LETTER ranks 49	PASS	PASS
+book229_s1548_03a	Probe\run	0	REFUSED	DIRECT ranks 22	REFUSED the tool's exit 15: A statement that is a bare word is not written yet. op	REFUSED, expected 0: a value 0 or words (the table cannot tell; see NOT-WRITTEN-228-VERDICTS)
+book229_s1548_03a_letter	-	0	PASS	LETTER ranks 22	PASS	PASS
+book229_s1646_01b	Probe\run	0	REFUSED	DIRECT ranks 45	REFUSED the tool's exit 11: a step of a path takes a physical field: the field stands under a modifier, which the path has to name Inner	REFUSED, expected 0: a value 0 or words (the table cannot tell; see NOT-WRITTEN-228-VERDICTS)
+book229_s1646_01b_letter	-	0	FAIL	LETTER ranks 45	FAIL exit 3, expected 0	FAIL
+book229_s1652_01a	Probe\run	0	REFUSED	DIRECT ranks 32,64	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. read	REFUSED, expected 0: a value 0 or words (the table cannot tell; see NOT-WRITTEN-228-VERDICTS)
+book229_s1652_01a_letter	-	0	FAIL	LETTER ranks 32,64	FAIL exit 126, expected 0	HARNESS (exit 126: the letter product does not run)
+book229_s1652_01b	Probe\run	0	REFUSED	DIRECT ranks 32	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. read	REFUSED, expected 0: a value 0 or words (the table cannot tell; see NOT-WRITTEN-228-VERDICTS)
+book229_s1652_01b_letter	-	0	FAIL	LETTER ranks 32	FAIL exit 126, expected 0	HARNESS (exit 126: the letter product does not run)
+book229_s1913_03a	Probe\run	17	REFUSED	DIRECT ranks 62	REFUSED the tool's exit 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x	REFUSED, expected value 17: OPEN
+book229_s1913_03a_letter	-	17	FAIL	LETTER ranks 62	FAIL exit 126, expected 17	HARNESS (exit 126: the letter product does not run)
+book229_s1913_03b	Probe\run	17	REFUSED	DIRECT ranks 62	REFUSED the tool's exit 15: A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. x	REFUSED, expected value 17: OPEN
+book229_s1913_03b_letter	-	17	FAIL	LETTER ranks 62	FAIL exit 126, expected 17	HARNESS (exit 126: the letter product does not run)
+book229_s2046_03a	Probe\run	33	REFUSED	DIRECT ranks 17	REFUSED the tool's exit 15: An Array of Structures is not written in this declaration form. a	REFUSED, expected value 33: OPEN
+book229_s2046_03a_letter	-	33	FAIL	LETTER ranks 17	FAIL exit 126, expected 33	HARNESS (exit 126: the letter product does not run)
+book229_s2046_03b	Probe\run	33	REFUSED	DIRECT ranks 17	REFUSED the tool's exit 15: An Array of Structures is not written in this declaration form. a	REFUSED, expected value 33: OPEN
+book229_s2046_03b_letter	-	33	FAIL	LETTER ranks 17	FAIL exit 126, expected 33	HARNESS (exit 126: the letter product does not run)
+book229_s2092_01a	Probe\run	33	REFUSED	DIRECT ranks 17	REFUSED the tool's exit 15: An Array of Structures is not written in this declaration form. a	REFUSED, expected value 33: OPEN
+book229_s2092_01a_letter	-	33	FAIL	LETTER ranks 17	FAIL exit 126, expected 33	HARNESS (exit 126: the letter product does not run)
+book229_s2113_04a	Probe\run	3	REFUSED	DIRECT ranks 6,56	REFUSED the tool's exit 15: the sys operations are not written in this slice a	REFUSED, expected value 3: OPEN
+book229_s2113_04a_letter	-	3	FAIL	LETTER ranks 6,56	FAIL exit 126, expected 3	HARNESS (exit 126: the letter product does not run)
+book229_s2177_03a	Probe\run	1	REFUSED	DIRECT ranks 60,61	REFUSED the tool's exit 15: A name that is not declared here is not written yet. nil	REFUSED, expected value 1: OPEN
+book229_s2177_03a_letter	-	1	FAIL	LETTER ranks 60,61	FAIL exit 126, expected 1	HARNESS (exit 126: the letter product does not run)
+book229_s2177_03b	Probe\run	1	REFUSED	DIRECT ranks 60	REFUSED the tool's exit 15: A name that is not declared here is not written yet. nil	REFUSED, expected value 1: OPEN
+book229_s2177_03b_letter	-	1	FAIL	LETTER ranks 60	FAIL exit 126, expected 1	HARNESS (exit 126: the letter product does not run)
+book229_s2177_04a	Probe\run	11	REFUSED	DIRECT ranks 54,63	REFUSED the tool's exit 15: an Array declared from a value that is no written list and no Array name refs	REFUSED, expected value 11: OPEN
+book229_s2177_04a_letter	-	11	FAIL	LETTER ranks 54,63	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_s2177_04b	Probe\run	11	REFUSED	DIRECT ranks 54	REFUSED the tool's exit 15: an Array declared from a value that is no written list and no Array name refs	REFUSED, expected value 11: OPEN
+book229_s2177_04b_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_s2207_01a	Probe\run	3	REFUSED	DIRECT ranks 6	REFUSED the tool's exit 15: the sys operations are not written in this slice a	REFUSED, expected value 3: OPEN
+book229_s2207_01a_letter	-	3	FAIL	LETTER ranks 6	FAIL exit 126, expected 3	HARNESS (exit 126: the letter product does not run)
+book229_s2207_01b	Probe\run	3	REFUSED	DIRECT ranks 6	REFUSED the tool's exit 15: the sys operations are not written in this slice a	REFUSED, expected value 3: OPEN
+book229_s2207_01b_letter	-	3	FAIL	LETTER ranks 6	FAIL exit 126, expected 3	HARNESS (exit 126: the letter product does not run)
+book229_s2207_02b	Probe\run	3	REFUSED	DIRECT ranks 6	REFUSED the tool's exit 15: the sys operations are not written in this slice a	REFUSED, expected value 3: OPEN
+book229_s2207_02b_letter	-	3	FAIL	LETTER ranks 6	FAIL exit 126, expected 3	HARNESS (exit 126: the letter product does not run)
+book229_s2344_01a	Probe\run	3	REFUSED	DIRECT ranks 6	REFUSED the tool's exit 15: the sys operations are not written in this slice a	REFUSED, expected value 3: OPEN
+book229_s2344_01a_letter	-	3	FAIL	LETTER ranks 6	FAIL exit 126, expected 3	HARNESS (exit 126: the letter product does not run)
+book229_s2344_01b	Probe\run	3	REFUSED	DIRECT ranks 6	REFUSED the tool's exit 15: the sys operations are not written in this slice a	REFUSED, expected value 3: OPEN
+book229_s2344_01b_letter	-	3	FAIL	LETTER ranks 6	FAIL exit 126, expected 3	HARNESS (exit 126: the letter product does not run)
+book229_s2344_02a	Probe\run	3	REFUSED	DIRECT ranks 6	REFUSED the tool's exit 15: the sys operations are not written in this slice a	REFUSED, expected value 3: OPEN
+book229_s2344_02a_letter	-	3	FAIL	LETTER ranks 6	FAIL exit 126, expected 3	HARNESS (exit 126: the letter product does not run)
+book229_s2370_03b	Probe\run	0	FAIL	DIRECT ranks 50	FAIL exit 16, expected 0	FAIL: FAIL exit 16 (expected 0)
+book229_s2370_03b_letter	-	0	FAIL	LETTER ranks 50	FAIL exit 126, expected 0	HARNESS (exit 126: the letter product does not run)
+book229_s2433_04a	Probe\run	8	REFUSED	DIRECT ranks 44,66	REFUSED the tool's exit 15: An operator applied to a whole Array is not written yet. y	REFUSED, expected value 8: OPEN
+book229_s2433_04a_letter	-	8	FAIL	LETTER ranks 44,66	FAIL exit 126, expected 8	HARNESS (exit 126: the letter product does not run)
+book229_s2499_03a	Probe\run	9	PASS	DIRECT ranks 46	PASS	PASS
+book229_s2499_03a_letter	-	9	PASS	LETTER ranks 46	PASS	PASS
+book229_s2542_01a	Probe\run	9	REFUSED	DIRECT ranks 30,31	REFUSED the tool's exit 15: a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` y	REFUSED, expected value 9: OPEN
+book229_s2542_01a_letter	-	9	FAIL	LETTER ranks 30,31	FAIL exit 126, expected 9	HARNESS (exit 126: the letter product does not run)
+book229_s2542_01b	Probe\run	9	REFUSED	DIRECT ranks 30,31	REFUSED the tool's exit 15: a path into a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)` x	REFUSED, expected value 9: OPEN
+book229_s2542_01b_letter	-	9	FAIL	LETTER ranks 30,31	FAIL exit 126, expected 9	HARNESS (exit 126: the letter product does not run)
+book229_s2560_01a	Probe\run	1	FAIL	DIRECT ranks 36	FAIL exit 134, expected 1	FAIL: FAIL exit 134 (expected 1)
+book229_s2560_01a_letter	-	1	FAIL	LETTER ranks 36	FAIL exit 126, expected 1	HARNESS (exit 126: the letter product does not run)
+book229_s2560_01c	Probe\run	1	FAIL	DIRECT ranks 36	FAIL exit 134, expected 1	FAIL: FAIL exit 134 (expected 1)
+book229_s2560_01c_letter	-	1	FAIL	LETTER ranks 36	FAIL exit 126, expected 1	HARNESS (exit 126: the letter product does not run)
+book229_s2933_01a	Probe\run	11	REFUSED	DIRECT ranks 54	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. import	REFUSED, expected value 11: OPEN
+book229_s2933_01a_letter	-	11	FAIL	LETTER ranks 54	FAIL exit 126, expected 11	HARNESS (exit 126: the letter product does not run)
+book229_s2933_02a	Probe\run	1	FAIL	DIRECT ranks 60	FAIL exit 15, expected 1	FAIL: FAIL exit 15 (expected 1)
+book229_s2933_02a_letter	-	1	FAIL	LETTER ranks 60	FAIL exit 126, expected 1	HARNESS (exit 126: the letter product does not run)
+book229_s3215_01a	Probe\run	7	REFUSED	DIRECT ranks 51	REFUSED the tool's exit 15: the field is a declaration that is not one record value	REFUSED, expected value 7: OPEN
+book229_s3215_01a_letter	-	7	FAIL	LETTER ranks 51	FAIL exit 126, expected 7	HARNESS (exit 126: the letter product does not run)
+book229_s3527_01a	Probe\run	22	PASS	DIRECT ranks 29	PASS	PASS
+book229_s3527_01a_letter	-	22	FAIL	LETTER ranks 29	FAIL exit 126, expected 22	HARNESS (exit 126: the letter product does not run)
+book229_s3527_01b	Probe\run	22	FAIL	DIRECT ranks 29	FAIL exit 11, expected 22	FAIL: FAIL exit 11 (expected 22)
+book229_s3527_01b_letter	-	22	FAIL	LETTER ranks 29	FAIL exit 126, expected 22	HARNESS (exit 126: the letter product does not run)
+book229_s3611_03b	Probe\run	0	FAIL	DIRECT ranks 2,11	FAIL exit 16, expected 0	FAIL: FAIL exit 16 (expected 0)
+book229_s3611_03b_letter	-	0	FAIL	LETTER ranks 2,11	FAIL exit 126, expected 0	HARNESS (exit 126: the letter product does not run)
+book229_s3611_04a	Probe\run	1	PASS	DIRECT ranks 33	PASS	PASS
+book229_s3611_04a_letter	-	1	PASS	LETTER ranks 33	PASS	PASS
+book229_s3611_04b	Probe\run	1	FAIL	DIRECT ranks 33	FAIL exit 8, expected 1	FAIL: FAIL exit 8 (expected 1)
+book229_s3611_04b_letter	-	1	FAIL	LETTER ranks 33	FAIL exit 8, expected 1	FAIL
+book229_s3921_04a	Probe\run	1	REFUSED	DIRECT ranks 42	REFUSED the tool's exit 15: warning: a number that is no literal comes to a pointer place and is taken as an address (LMX_semantics 11.3); the interpreter and L3 check it	REFUSED, expected value 1: OPEN
+book229_s3921_04a_letter	-	1	FAIL	LETTER ranks 42	FAIL exit 126, expected 1	HARNESS (exit 126: the letter product does not run)

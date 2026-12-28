@@ -18,18 +18,18 @@ The parameters appear to the left of the plot. Select one with **↑** or **↓*
 | Menu item | Experiment |
 | --- | --- |
 | **Parabola** | Pass two different parabolas through the same point. When does `y = 0` have just one root? |
-| **Harmonograph** | Two damped sine waves move a pen horizontally and vertically. Set `decay = 0` and change the frequency `b` from 2.01 to 2. Which value of `b` makes the pen close the curve sooner? |
-| **Lorenz** | Reduce `rho` from 28 to 12. Each calculation starts at (1, 1, 1). Watch how the trajectory changes in the `xz` plane. |
+| **Harmonograph** | Two damped sine waves move a pen horizontally and vertically. Set `γ = 0` and change the frequency `ω` from 2.01 to 2. Which value of `ω` makes the pen close the curve sooner? |
+| **Lorenz** | Keep `σ = 10` and reduce `ρ` from 28 to 12. Each calculation starts at (1, 1, 1). Watch how the trajectory changes in the `xz` plane. |
 | **Vogel’s sunflower** | Arrange 1,200 seeds on eight rays by changing just the angle of rotation. |
-| **Clifford** | Each point determines the position of the next. Turn the wheel one notch over `a`. How far did the bright folds move when the parameter changed by 0.01? |
+| **Clifford** | Each point determines the position of the next. Keep `β = 1.6` and turn the wheel one notch over `α`. How far did the bright folds move when the parameter changed by 0.01? |
 | **Bifurcations** | Set the limits to `left = 3.82` and `right = 3.86`. Three distinct branches emerge among the scattered points. Find where each branch splits in two. |
 
 <a id="sunflower"></a>
 ## Where did the spirals go?
 
-Choose **Vogel’s sunflower**. Each new seed lies a little further from the centre than the previous one. The turn between seeds, `angle`, is 137.50776°, an approximation to the golden angle.
+Choose **Vogel’s sunflower**. Each new seed lies a little further from the centre than the previous one. The turn between seeds, `α`, is 137.50776°, an approximation to the golden angle.
 
-Select `angle`, press **Enter**, type `135` and press **Enter** again. Eight rays appear. Eight turns of 135° add up to 1,080°, exactly three revolutions. The ninth seed lies on the same ray as the first.
+Select `α`, press **Enter**, type `135` and press **Enter** again. Eight rays appear. Eight turns of 135° add up to 1,080°, exactly three revolutions. The ninth seed lies on the same ray as the first.
 
 Now press **→** to add one tenth of a degree to the angle. After eight steps the difference is already 0.8°. Further from the centre the bend in each ray is more pronounced. Choose **F2 Start over** to return the seeds to their original positions.
 
@@ -43,7 +43,7 @@ How can we make the parabola pass through (2, 0)? Increase `h` by one more unit.
 <a id="program"></a>
 ## The program behind the picture
 
-The formula appears below each plot. Look for `sunflower` in the [LMX Math source code](../docs/com.mtk.map/lmx_commander/native/gui/math.lm2). The distance of a seed from the centre is proportional to the [square root](operators/math.en.md#purpose-transcendental) of its number `n`. The angle is `n × angle`. [Cosine and sine](operators/math.en.md#purpose-trigonometry) turn [the angle and distance into coordinates](reading/elementary-functions.en.md#reading-content). At the end of each pass through the loop the program draws a dot. At the same point in `harmonograph`, it draws a line from the previous point to the new one.
+The formula appears below each plot. Look for `sunflower` in the [LMX Math source code](../docs/com.mtk.map/lmx_commander/native/gui/math.lm2). The distance of a seed from the centre is proportional to the [square root](operators/math.en.md#purpose-transcendental) of its number `n`. The angle of the seed is `φ = n × α`. [Cosine and sine](operators/math.en.md#purpose-trigonometry) turn [the angle and distance into coordinates](reading/elementary-functions.en.md#reading-content). At the end of each pass through the loop the program draws a dot. At the same point in `harmonograph`, it draws a line from the previous point to the new one.
 
 <a id="experiments"></a>
 ## What else to plot in your own program

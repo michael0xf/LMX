@@ -81,37 +81,37 @@ NcMath:
             if: i = 0
                 return: "h"
             if: i = 1
-                return: "b"
+                return: "ω"
             if: i = 2
-                return: "rho"
+                return: "ρ"
             if: i = 3
-                return: "angle"
+                return: "α"
             if: i = 4
-                return: "a"
+                return: "α"
             return: "left"
         second:
             if: i = 0
                 return: "k"
             if: i = 1
-                return: "decay"
+                return: "γ"
             if: i = 2
-                return: "sigma"
+                return: "σ"
             if: i = 3
                 return: "seeds"
             if: i = 4
-                return: "b"
+                return: "β"
             return: "right"
         formula:
             if: i = 0
                 return: "y = (x - h)² + k"
             if: i = 1
-                return: "x = exp(-decay t) sin(3t)    y = exp(-decay t) sin(bt)"
+                return: "x = exp(-γt) sin(3t)    y = exp(-γt) sin(ωt)"
             if: i = 2
-                return: "dx = sigma(y - x)   dy = x(rho - z) - y   dz = xy - 8z/3"
+                return: "dx = σ(y - x)   dy = x(ρ - z) - y   dz = xy - 8z/3"
             if: i = 3
-                return: "r = √n    φ = n × angle"
+                return: "r = √n    φ = n × α"
             if: i = 4
-                return: "x' = sin(ay) + cos(ax)    y' = sin(bx) + 0.7 cos(by)"
+                return: "x' = sin(αy) + cos(αx)    y' = sin(βx) + 0.7 cos(βy)"
             return: "x' = r × x × (1 - x)    left ≤ r ≤ right"
     plot:
         a :double
@@ -150,35 +150,39 @@ NcMath:
                 j += 1
             c.nc_math_dot(0.4 (((2.0 - a) * (2.0 - a) + b - 3.0) / 6.0) 6 color)
         harmonograph:
+            ω :double a
+            γ :double b
             x :double 0.0
             y :double 0.0
             i :int 1
             while: i <= 20000
                 t :double (cast: (double) i) * 0.01
-                length :double 0.94 * c.exp(0.0 - b * t)
+                length :double 0.94 * c.exp(0.0 - γ * t)
                 nx :double length * c.sin(3.0 * t)
-                ny :double length * c.sin(a * t)
+                ny :double length * c.sin(ω * t)
                 c.nc_math_line(x y nx ny 0x68E5CE)
                 x := nx
                 y := ny
                 i += 1
         lorenz:
+            ρ :double a
+            σ :double b
             # Heun's method. Restart each run from the same point.
             x :double 1.0
             y :double 1.0
             z :double 1.0
             i :int 0
             while: i < 16000
-                dx :double b * (y - x)
-                dy :double x * (a - z) - y
+                dx :double σ * (y - x)
+                dy :double x * (ρ - z) - y
                 dz :double x * y - 8.0 * z / 3.0
                 nx :double x + dx * 0.005
                 ny :double y + dy * 0.005
                 nz :double z + dz * 0.005
                 px :double x
                 pz :double z
-                x := x + (dx + b * (ny - nx)) * 0.0025
-                y := y + (dy + nx * (a - nz) - ny) * 0.0025
+                x := x + (dx + σ * (ny - nx)) * 0.0025
+                y := y + (dy + nx * (ρ - nz) - ny) * 0.0025
                 z := z + (dz + nx * ny - 8.0 * nz / 3.0) * 0.0025
                 color :int 0x56D3F5
                 if: y > x
@@ -186,28 +190,30 @@ NcMath:
                 c.nc_math_line((px / 23.0) ((pz - 25.0) / 26.0) (x / 23.0) ((z - 25.0) / 26.0) color)
                 i += 1
         sunflower:
-            step :double a * 0.017453292519943295
+            α :double a * 0.017453292519943295
             i :int 1
             count :int (cast: (int) b)
             size :int (cast: (int) (340.0 / c.sqrt(b)))
             while: i <= count
                 n :double (cast: (double) i)
                 radius :double 0.95 * c.sqrt(n / b)
-                angle :double n * step
+                φ :double n * α
                 ink :int 0xFFC852
                 if: radius < 0.62
                     ink := 0xF49942
                 if: radius < 0.3
                     ink := 0xD7693C
-                c.nc_math_dot((radius * c.cos(angle)) (radius * c.sin(angle)) size ink)
+                c.nc_math_dot((radius * c.cos(φ)) (radius * c.sin(φ)) size ink)
                 i += 1
         clifford:
+            α :double a
+            β :double b
             x :double 0.0
             y :double 0.0
             i :int 0
             while: i < 180000
-                nx :double c.sin(a * y) + c.cos(a * x)
-                y := c.sin(b * x) + 0.7 * c.cos(b * y)
+                nx :double c.sin(α * y) + c.cos(α * x)
+                y := c.sin(β * x) + 0.7 * c.cos(β * y)
                 x := nx
                 if: i >= 100
                     c.nc_math_dot((0.47 * x) (0.47 * y) 0 0x182437)

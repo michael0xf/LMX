@@ -59,12 +59,12 @@ static void nc_test_math(void) {
         nc_test_key(SDLK_RETURN,0);
         break;
     case 12:
-        nc_test_assert(nc_test_has("angle = 135.1") && nc_test_math_plot()!=preview[3],
+        nc_test_assert(nc_test_has("α = 135.1") && nc_test_math_plot()!=preview[3],
                        "Math sunflower numeric input");
         nc_test_key(SDLK_F2,0);
         break;
     case 13:
-        nc_test_assert(nc_test_has("angle = 137.50776") && nc_test_math_plot()==preview[3],
+        nc_test_assert(nc_test_has("α = 137.50776") && nc_test_math_plot()==preview[3],
                        "Math restore sunflower");
         nc_test_key(SDLK_ESCAPE,0);
         nc_test_key(SDLK_ESCAPE,0);

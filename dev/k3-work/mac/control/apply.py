@@ -41,3 +41,13 @@ edit('exchange.lm2', '''                asked :@KernelLmx Exchange\\arena_root_p
                 asked :@KernelLmx Exchange\\arena_root_path\\method(arena Thread\\item_to_ref_lmx\\graph(Thread\\ref_lmx\\current()) path)
                 if: Exchange\\arena_method_handles_to_int\\covered(arena asked handles) = 0
 ''')
+
+# a letter's call by its row runs machine code, which has no points of a stand: a Thread that is to stand (a kept `pause`, or a control letter in its box) takes the
+# interpreter's road (fifth's `wanted`)
+edit('exchange.lm2', '''                if: (row\\takes & 6U) != 0U || Thread\\item_to_int\\running(Thread\\ref_lmx\\current()) = 0
+                    return: -1
+''', '''                if: (row\\takes & 6U) != 0U || Thread\\item_to_int\\running(Thread\\ref_lmx\\current()) = 0
+                    return: -1
+                if: InterpreterDebug\\thread_to_int\\wanted(Thread\\ref_lmx\\current()) != 0
+                    return: -1
+''')

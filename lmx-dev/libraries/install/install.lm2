@@ -720,7 +720,7 @@ loader:
         req :@Request
         return: int
         apply:
-            if: crypto.sodium\start\init() < 0 || session\doWork(req) = 0
+            if: crypto.sodium\start\init() < 0 || loader\session\doWork(req) = 0
                 return: 2
             return: 0
     embedded:

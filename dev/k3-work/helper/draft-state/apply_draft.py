@@ -103,5 +103,8 @@ edit('links.lm2', [
     (602, '                    return: 16', '                    SljitState\\cells_sizes\\closed(spec counts)\n                    return: 16'),
     (606, '                return: 15', '                SljitState\\cells_sizes\\closed(spec counts)\n                return: 15'),
     (615, '            return: status', '            SljitState\\cells_sizes\\closed(spec counts)\n            return: status'),
+    (356, '                if: spec[135U + i] != contract[5U + i]', '                if: SljitState\\place\\type(spec i) != contract[5U + i]'),
+    (398, '                row[5U + i] := spec[135U + i]', '                row[5U + i] := SljitState\\place\\type(spec i)'),
+    (555, '                ref := (cast: (@KernelLmx) s[135U + (cast: (size_t) index)])', '                ref := (cast: (@KernelLmx) SljitState\\place\\type(s (cast: (size_t) index)))'),
 ])
 print('links.lm2 part: init hook, bind pair, place type, closed before the returns of bind')

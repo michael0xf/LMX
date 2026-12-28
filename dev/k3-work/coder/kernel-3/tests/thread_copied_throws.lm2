@@ -1,0 +1,87 @@
+# A made Thread holds the list of failures that its method names, `throws: copy(@CopiedList)`, with the list at the root: a post with a `catch` takes the failure as it does where the
+# method writes the name directly (coder, 28 December). Three posts, a number each: the copied list, the direct name, and a method of a graph read while running, which
+# has no machine code and is served by the interpreter. 0, or 1 where a failure did not reach its catch
+CopiedList:
+    Bad
+Copying:
+    give:
+        n :int
+        return: int
+        take:
+            throws: copy(@CopiedList)
+            if: n > 0
+                throw: Bad(n)
+            return: n
+Direct:
+    give:
+        n :int
+        return: int
+        take:
+            throws: Bad
+            if: n > 0
+                throw: Bad(n)
+            return: n
+CopiedThrows:
+    import: @layout
+    turns :int 0
+    got :int 0
+    worker_copy :@ 0
+    worker_direct :@ 0
+    worker_read :@ 0
+    seen:
+        value :int
+        note:
+            CopiedThrows\got := CopiedThrows\got + 1000
+    return: int
+    turn:
+        CopiedThrows\turns := CopiedThrows\turns + 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: CopiedThrows\turns = 1
+            CopiedThrows\worker_copy := sys.thread(@Copying)
+            CopiedThrows\worker_direct := sys.thread(@Direct)
+            source :@char "CopiedList:\n    Bad\nReadWorker:\n    give:\n        n :int\n        return: int\n        take:\n            throws: copy(@CopiedList)\n            if: n > 0\n                throw: Bad(n)\n            return: n\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0 || length(graph) < 2U
+                return: 2
+            cells :@@ (cast: (@@) graph\storage)
+            branch :@KernelLmx (cast: (@KernelLmx) cells[1])
+            CopiedThrows\worker_read := sys.thread(branch)
+            copying :@ CopiedThrows\worker_copy
+            direct :@ CopiedThrows\worker_direct
+            reading :@ CopiedThrows\worker_read
+            if: copying = 0 || direct = 0 || reading = 0
+                return: 3
+            post:
+                ask:
+                    copying\give\take(1)
+                answer:
+                    CopiedThrows\seen\note
+                catch:
+                    code :int
+                    Bad:
+                        CopiedThrows\got := CopiedThrows\got + code
+            post:
+                ask:
+                    direct\give\take(10)
+                answer:
+                    CopiedThrows\seen\note
+                catch:
+                    code :int
+                    Bad:
+                        CopiedThrows\got := CopiedThrows\got + code
+            post:
+                ask:
+                    reading\give\take(100)
+                answer:
+                    CopiedThrows\seen\note
+                catch:
+                    code :int
+                    Bad:
+                        CopiedThrows\got := CopiedThrows\got + code
+        if: CopiedThrows\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: CopiedThrows\got != 111
+            return: 1
+        return: 0
+end: CopiedThrows

@@ -452,3 +452,6 @@ Author, 28 December (via fable_pc): «Смысл регистрации — оп
 
 ## 28 December, 12:38
 231 left from me: failure with a bigint payload. Cause: handler local head "name :bigint 0" -> L1 writes "" (also on clean 230). Mend in apply_bigintletter.py (held_array -> @KernelLmx), rows failure_payload_c_probe + letters_bigint_failure; build g550 running. Operators -> 232 (store, fromLmx builder reads it, both executors; write sonnet for the emitter after 1+2); toLmx of a stored method address must print the path (fifth's find, opus).
+
+## 28 December, 13:23
+231 from me is done and told to opus: apply_generic + apply_bigintletter (main 8e5e1a6ca). Open finding (not mended): throws: copy(@list of the root) in a made Thread's method -> post refused "no catch" (direct name passes). Operators = 232 (store, fromLmx build reads it, both executors) - opus places; do not start before.

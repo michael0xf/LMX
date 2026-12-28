@@ -1,0 +1,46 @@
+# A made Thread holds the failure list that its method names, `throws: copy(@F)` with the list at the root: a post with a `catch` takes the failure (coder, 28 December;
+# red without the copy of what the code names: «a failure the post has no catch for»). 0, or 1 where the failure did not reach its catch
+F:
+    Bad
+Worker:
+    give:
+        n :int
+        return: int
+        take:
+            throws: copy(@F)
+            if: n > 0
+                throw: Bad(n)
+            return: n
+Got:
+    seen :int 0
+    number :int 0
+    ok:
+        v :int
+        put:
+            Got\seen := Got\seen + 1
+Counted:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            Counted\worker := sys.thread(@Worker)
+            other :@ Counted\worker
+            post:
+                ask:
+                    other\give\take(5)
+                answer:
+                    Got\ok\put
+                catch:
+                    code :int
+                    Bad:
+                        Got\number := code
+                        Got\seen := Got\seen + 10
+        if: Counted\n < 400 && Got\seen = 0
+            sys.endturn()
+        if: Counted\n < 420
+            sys.endturn()
+        sys.platform\text_code\line("seen", Got\seen)
+        return: (cast: (int) (Got\seen != 10 || Got\number != 5))
+Counted\go()

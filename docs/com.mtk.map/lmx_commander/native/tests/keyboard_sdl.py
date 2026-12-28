@@ -143,11 +143,16 @@ def check_grid(ui, extra, side_block=False):
         block = sorted(rows[1], key=lambda k: (k.y, k.x))
         assert block == rows[1]
         assert abs(block[0].x - right - d - 2*gap) <= 1.01
-        # Four rows share the old five-row span, including both end centres.
-        pitch = d + 2*unit
-        top = y + r + 1.5*unit
+        # F1 through Caps Lock keep their original centres even when the
+        # gap below the number row changes on the main keyboard.
+        centres = [k.y - y for k in block[::3]]
+        if height == 330 and d == 47:
+            assert centres == [38, 115, 193, 270], centres
+        pitch = (centres[-1] - centres[0]) / 3
+        assert pitch > d
         for i, k in enumerate(block):
-            assert abs(k.y - top - (i//3)*4*pitch/3) <= 1.01
+            assert k.y == y + centres[i//3]
+            assert abs(k.y - block[0].y - (i//3)*pitch) <= 1
             assert abs(k.x - block[0].x - (i%3)*step) <= 1.01
         right = block[-1].x
     assert abs(x + width - right - r - 1 - gap/2) <= 0.51

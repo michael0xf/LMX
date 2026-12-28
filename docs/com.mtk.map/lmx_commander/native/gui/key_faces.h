@@ -41,6 +41,7 @@ typedef struct {
 static struct {
     int x,y,w,h,r,n,side_block,rows;
     double gap_x,gap_y,group_gap;
+    double function_top,function_step;
     NcFace face[81];
 } pad;
 
@@ -88,6 +89,18 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
     if (pad.side_block) {
         pad.gap_y=free_y/(double)(gaps+expanded);
         pad.group_gap=2*pad.gap_y;
+
+        /* Keep F1 through Caps Lock on the original five-row span.
+           Its four large steps and two letter steps are independent
+           of the spacing between the number and letter rows now. */
+        const double ratio=59.0/(143.0/3);
+        int margin=(free_y+5)/11;
+        double step=(pad.h-margin)/(2+4*ratio);
+        int gap=(int)(ratio*step+0.5)-diameter;
+        gap=SDL_min(gap,(free_y-margin)/4);
+        double half_gap=(free_y-margin-4*gap)/4.0;
+        pad.function_top=margin+gap-half_gap;
+        pad.function_step=4.0*(diameter+gap)/3;
     } else {
         /* Retain the compact layout's equal whole-pixel group gaps. */
         int unit=free_y/(gaps+expanded);
@@ -133,12 +146,8 @@ void nc_keycap(int row,int col,int role,const char *label) {
     int side=pad.side_block && row==1;
     double slot,y;
     if (side) {
-        /* The four function rows span the same height as the former
-           five-row number block, from the first centre to the last. */
-        double pitch=d+pad.group_gap;
-        double top=nc_row_top(2)-d-pad.gap_y/2-pitch;
         slot=13+col%3;
-        y=top+(col/3)*(4*pitch/3);
+        y=pad.function_top+(col/3)*pad.function_step;
     } else {
         int line=row-(pad.side_block && row>1);
         slot=nc_main_slot(row,col);

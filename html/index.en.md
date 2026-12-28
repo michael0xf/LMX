@@ -30,10 +30,6 @@ For example, in a folder of drawings it helps to see the price of each part alon
 10. [Agent chat](read.html?doc=chat&lang=en) — ask about the document, selection or recording in the current pane.
 11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
-13. <a id="downloads"></a>**Download LMX 226-r2** · [Signatures and checksums](verify-downloads.en.md)
-    - Commander, window and terminal — [Linux x86-64 · ZIP 17.10 MB](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) · 52.28 MB unpacked
-    - Commander, terminal — [Linux x86-64 · ZIP 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) · 32.06 MB unpacked
-    - Commander, terminal — [Linux ARM64 · ZIP 10.48 MB](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip) · 32.88 MB unpacked
-    - Terminal MP3 player — [Linux x86-64 · ZIP 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) · 1.99 MB unpacked
-    - [Release 226 archive for Windows x64 and Linux](verify-downloads-226.en.md) · SQLite-only Commander
+13. <a id="downloads"></a>**Download LMX Commander 227** · [Signatures and checksums](verify-downloads.en.md)
+    - Full graphical edition — [Linux x86-64 · ZIP 16.89 MB](downloads/227/LMX-Commander-Window-227-linux-x86_64.zip) · 51.99 MB unpacked
 14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

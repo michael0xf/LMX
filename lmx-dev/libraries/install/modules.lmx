@@ -1,7 +1,7 @@
-# ed25519 5425fe31c23a72dfb67c58ee642cb43e7dc80c08d96c5aad8964bd0d4b0128d4905fd98f0ca52b2fabff1a1e765d22ce1565dfa57e0d53fdc0cb1063b2928909
+# ed25519 eade0e292c78935d51da0137137cda6756243acd33787a660bc4eb82819d2ef6fc8ea96dfe5933c3a37b62c17290b312779739b76d19c0e268985fd7553ee50d
 catalogue:
     format: 1
-    serial: 6
+    serial: 9
     date: "2026-12-27"
     module:
         name: "toy"
@@ -394,66 +394,6 @@ catalogue:
         archive: "zip"
         entry: "tccbox/tcc_dist/tcc.exe"
     module:
-        name: "commander"
-        version: "226-r2"
-        kind: "app"
-        platform: "linux-arm64-gnu"
-        needs: "-"
-        bytes: 10479849
-        path: "apps/LMX-Commander-226-r2-linux-arm64-gnu.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip"
-        sha256: "6aa46cd88853d6e0735cfe91bdd8a5c8b480d4767d514ceb0b6ec085e05c102f"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX-Commander/mix"
-    module:
-        name: "commander"
-        version: "226-r2"
-        kind: "app"
-        platform: "linux-x86_64-gnu"
-        needs: "-"
-        bytes: 10299772
-        path: "apps/LMX-Commander-226-r2-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip"
-        sha256: "b5d331358044aba08062ddedc9d287aff6f8315337431c1772f671c8fca442ab"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX-Commander/mix"
-    module:
-        name: "commander-window"
-        version: "226-r2"
-        kind: "app"
-        platform: "linux-x86_64-gnu"
-        needs: "-"
-        bytes: 17101409
-        path: "apps/LMX-Commander-Window-226-r2-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip"
-        sha256: "2e93ea0715ac4a48e41abf40207a7f96ef5074ba6f71e2d92e14a3983e1d5f08"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "LMX-Commander/mix"
-    module:
-        name: "player"
-        version: "226-r2"
-        kind: "app"
-        platform: "linux-x86_64-gnu"
-        needs: "-"
-        bytes: 837533
-        path: "apps/LMX-Player-226-r2-linux-x86_64.zip"
-        primary: "https://michael0xf.github.io/LMX/html/downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip"
-        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip"
-        sha256: "300c26952b9bfe1c1c86214d0928b0e9a3c4133ffe82ceb692ac14c41ef5af17"
-        license: "MIT + notices"
-        lmx: 226
-        archive: "zip"
-        entry: "lmx_player"
-    module:
         name: "embedded"
         version: "226-r2"
         kind: "app"
@@ -483,3 +423,18 @@ catalogue:
         lmx: 226
         archive: "zip"
         entry: "LMX-Tool/lmx"
+    module:
+        name: "commander-window"
+        version: "227"
+        kind: "app"
+        platform: "linux-x86_64-gnu"
+        needs: "-"
+        bytes: 16890475
+        path: "apps/LMX-Commander-Window-227-linux-x86_64.zip"
+        primary: "https://michael0xf.github.io/LMX/html/downloads/227/LMX-Commander-Window-227-linux-x86_64.zip"
+        mirror: "https://raw.githubusercontent.com/michael0xf/LMX/main/html/downloads/227/LMX-Commander-Window-227-linux-x86_64.zip"
+        sha256: "01b6e6ffe34ad64b61a9a53f93ee6aeabbe3f04f8411dad5401cfb74e10f4d8a"
+        license: "MIT + notices"
+        lmx: 226
+        archive: "zip"
+        entry: "LMX-Commander/mix"

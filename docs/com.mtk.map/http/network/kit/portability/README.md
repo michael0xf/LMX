@@ -40,6 +40,8 @@ sh docs/com.mtk.map/http/network/kit/portability/check.sh "$TOOL" linux "$LINUX"
 
 В сборке GCC 14 вызов `tolower` из cJSON даёт `__ctype_tolower_loc` в Commander, дереве, клиенте и программе проверки. Объект `cryptlib.c.o` из libcrypto использует `vfprintf` только в Commander. Для совместимости с glibc 2.35 сборка libpq включает реализацию `strlcpy` и `strlcat` из исходников PostgreSQL. В glibc эти две функции появились в 2.38.
 
+В `tree/lmx` [патч Dyad](../../../app/dyad-actors.patch) ограничивает длину сообщения об ошибке размером буфера. В объекте `dyad.c.o` этому вызову соответствует `vsnprintf` вместо `vsprintf`.
+
 В [правилах Linux](linux.json) дополнительные имена клиентов разрешены только для `terminal/lmx_commander`. Для проверки источника сопоставьте `readelf -Wld --dyn-syms` исполняемого файла с `nm -Au` архивов из списка `$LMX_DB_BUILD/libs`.
 
 | Источник | Что добавляется при компоновке |

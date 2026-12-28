@@ -99,19 +99,18 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 | Linux x86-64 kit | ZIP archive | Unpacked |
 | --- | --- | --- |
 | LMX-Embedded 227-abi1-preview2 | 2.90 MB | 10.04 MB |
-| Terminal Commander 226-r2 | 10.30 MB | 32.06 MB |
-| Window and terminal Commander 226-r2 | 17.10 MB | 52.28 MB |
+| [LMX Commander 227](verify-downloads.en.md#commander) | 16.89 MB | 51.99 MB |
 | Loader library 226-r2 | 2.39 MB | 8.93 MB |
 
 The `liblmx.so` library itself takes up **9.93 MB** in the unpacked LMX-Embedded kit. The remaining files are headers, examples, the Python package, the verification program and licenses.
 
-The kernel and terminal Commander run without installing additional libraries. The window edition uses the system font libraries FreeType, HarfBuzz and Fontconfig. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
+The full Commander package includes graphical and terminal modes, built-in applications and database drivers. Compilers and Python are installed separately. The window uses the system FreeType, HarfBuzz and Fontconfig libraries. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
 
 Use `nographics` to build a terminal-only version of LMX. It can run on a server without a graphical desktop.
 
 ## Download the compact LMX kernel
 
-Use the [embedded library API](c-api.en.md) to send messages to LMX actors, receive replies and work directly with documents and tables.
+LMX-Embedded includes the LMX kernel, the module installer and [libcurl](operators/net.en.md). Use the [embedded library API](c-api.en.md) to send messages to LMX actors, receive replies and work directly with documents and tables.
 
 [LMX-Embedded 227-abi1-preview2 with ABI 1 · Linux x86-64 · ZIP](downloads/227-abi1-preview2/LMX-Embedded-227-abi1-preview2-linux-x86_64.zip) · [Signature and checksum](verify-downloads.en.md#abi1)
 

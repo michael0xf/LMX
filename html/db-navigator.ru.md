@@ -4,6 +4,8 @@
 
 [Подключения](#connections) · [Выполнить запрос](#query) · [Строки и ячейки](#records) · [Заказ и отгрузка](#order) · [Отбор](#filter) · [Агент](#agent)
 
+[Скачать LMX Commander 227 с навигатором](verify-downloads.ru.md#commander) · Linux x86-64
+
 <a id="connections"></a>
 ## Список подключений
 

@@ -545,7 +545,7 @@ Pass context `c`, the name `operation` and two values from that context, `input`
 <a id="loader"></a>
 ## Built-in loader
 
-The distribution includes the LMX kernel, a loader with built-in [libcurl](operators/net.en.md) and tools to verify and unpack files.
+The embedded library includes the LMX kernel, the module installer and [libcurl](operators/net.en.md). The installer verifies and unpacks downloaded files.
 
 <a id="loader-api"></a>
 ### The two loader functions
@@ -637,7 +637,7 @@ For the first time the agent and I consult the same [book](#catalog). We read th
 
 Once unpacked, `liblmx.so` takes up **9.93 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
 
-For comparison, the [window and terminal editions of Commander](verify-downloads.en.md) for Linux x86-64 come in a single 17.10 MB ZIP archive. Together they take up 52.28 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+The full [LMX Commander 227](verify-downloads.en.md#commander) package for Linux x86-64 takes up 16.89 MB as a ZIP and 51.99 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

@@ -2,13 +2,22 @@
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](https://michael0xf.github.io/LMX/)
 
-Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/226-r2/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
+Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/227/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-226-r2-linux-x86_64.zip -sigfile LMX-Commander-226-r2-linux-x86_64.zip.sig
+openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-227-linux-x86_64.zip -sigfile LMX-Commander-Window-227-linux-x86_64.zip.sig
 ```
 
 Look for `Signature Verified Successfully`. If verification fails, do not run the program. Sizes refer to the ZIP files, using 1 MB = 1,000,000 bytes.
+
+<a id="commander"></a>
+## LMX Commander 227
+
+[Linux x86-64 · ZIP 16.89 MB](downloads/227/LMX-Commander-Window-227-linux-x86_64.zip) · 51.99 MB unpacked · [.sig](downloads/227/LMX-Commander-Window-227-linux-x86_64.zip.sig) · [SHA-256](downloads/227/SHA256SUMS) · [Checksum file signature](downloads/227/SHA256SUMS.sig)
+
+Extract the archive, open the `LMX-Commander` directory and run `./mix check`. Use `./mix` to open a window or `./mix terminal` to start Commander in a terminal. [Getting started](commander-download.en.md).
+
+The built-in [MP3 player](tools.en.md#player) runs in graphical mode. The [database navigator](db-navigator.en.md) supports SQLite, MySQL, PostgreSQL and MongoDB. Compilers and Python are installed separately.
 
 <a id="abi1"></a>
 ## Embedded library 227-abi1-preview2
@@ -17,21 +26,13 @@ Look for `Signature Verified Successfully`. If verification fails, do not run th
 
 [SHA-256](downloads/227-abi1-preview2/SHA256SUMS) · [Checksum file signature](downloads/227-abi1-preview2/SHA256SUMS.sig)
 
-## LMX 226-r2
+## Module loader from release 226-r2
 
 [SHA-256 checksums](downloads/226-r2/SHA256SUMS) · [Checksum file signature](downloads/226-r2/SHA256SUMS.sig)
 
 | Program | ZIP archive | Unpacked | Signature |
 |---|---|---|---|
-| Commander, window and terminal | [Linux x86-64 · 17.10 MB](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip) | 52.28 MB | [.sig](downloads/226-r2/LMX-Commander-Window-226-r2-linux-x86_64.zip.sig) |
-| Commander, terminal | [Linux x86-64 · 10.30 MB](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip) | 32.06 MB | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-x86_64.zip.sig) |
-| Commander, terminal | [Linux ARM64 · 10.48 MB](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip) | 32.88 MB | [.sig](downloads/226-r2/LMX-Commander-226-r2-linux-arm64-gnu.zip.sig) |
-| Terminal MP3 player | [Linux x86-64 · 0.84 MB](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip) | 1.99 MB | [.sig](downloads/226-r2/LMX-Player-226-r2-linux-x86_64.zip.sig) |
 | Embeddable kernel | [Linux x86-64 · 2.39 MB](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip) | 8.93 MB | [.sig](downloads/226-r2/LMX-Embedded-226-r2-linux-x86_64.zip.sig) |
-
-Both Commander editions were built with GCC. They include SQLite and clients for MySQL, PostgreSQL and MongoDB. Configure your own server and account details.
-
-The player works on its own in a terminal. To install it for terminal Commander, run `./mix install list --online --yes` and then `./mix install add player 226-r2 --online --yes`. The window edition plays MP3 files directly.
 
 Use `mix about` in Commander or `lmx about` in the translator for the full MIT license and author contact details.
 

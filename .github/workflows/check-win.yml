@@ -17,8 +17,8 @@ jobs:
       matrix:
         include:
           - product: Commander
-            version: "229"
-            archive: LMX-Commander-Window-229-windows-x64.zip
+            version: "229-r1"
+            archive: LMX-Commander-Window-229-r1-windows-x64.zip
           - product: Embedded
             version: 229-abi1-preview1
             archive: LMX-Embedded-229-abi1-preview1-windows-x64.zip

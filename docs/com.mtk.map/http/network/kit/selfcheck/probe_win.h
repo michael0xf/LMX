@@ -112,9 +112,11 @@ static int sc_spawn(int slot,int tty,const char *rel,const char *home,
     p=sc_setting(p,L"TERM=",NULL,"xterm-256color");
     p=sc_setting(p,L"TMP=",sc_tmp,NULL);
     *p=0;
-    /* The nested owner started by mix inherits the console. The client
-       speaks JSON directly on two redirected byte streams. */
-    return nc_win_create(slot,exe,line,sc_tmp,!!key,tty || !!verb,32,110)==slot;
+    /* A child of mix inherits the console. A Windows GUI does not attach
+       to ConPTY, so read its install --help output via the standard pipes.
+       Keep the JSON client on its own redirected byte streams. */
+    int console = tty || (verb && strcmp(rel, "window/lmx_commander") != 0);
+    return nc_win_create(slot,exe,line,sc_tmp,!!key,console,32,110)==slot;
 }
 /* ConPTY encodes a console transcript as VT. Its initial cursor or title
    escape may span reads. Discard only controls, never any JSON client data. */

@@ -1,0 +1,29 @@
+# EMITTER-LIMITS-20261228 (finder, for sonnet, via opus). Read-only: lmx-dev/kernel-3/tests/sljit_emit.lm2 (5713 lines). Code not changed.
+# Order: the first rows are the ones where overflow can be silent or write past a place (checked by reading the lines named). Method = nearest `name:` header above with smaller indent.
+# Columns: line | method | number / limit | what it limits | what happens past it (words / silent 15 or 16 / silent wrong value / memory) | check
+line	method	number	what it limits	past the limit	check
+1296-1298	form (frame offset)	index, 768 + 8*index and 1792 + 8*index	frame offsets of operands by depth (768 region; 1792 region when s[203] != 0)	index < n[1] only in the outer `if`; the 768 offset is used for index >= n[1] with no bound on index here; 768+8*128 = 1792 = the other region: overlap at index 128	silent wrong offset (no refusal in this branch)	bound of index: caller (not read); overlap at 128 is arithmetic
+2306-2308	emitted	132 (marked < 132U) writing s[212U + marked]	clears s[212..343]	s[343] is the last cleared; s has 476 entries (line 2402), fine	none (fits)	ok
+2376-2377	emitted	n[1] (count of inputs) with s[135U + passed_in]	input places s[135..]	count is capped at 32 by line 2264 (see next row), so s[135..166] is written, below s[203]: no overlap	none (fits)	ok
+2264	read	count@ >= 32U or (n[4]=1U and count@ >= 4U)	inputs of a method (types[32], names[32])	return: 0 (silent: the caller gets 0, which is not a refusal by words)	silent 0	check the caller: is 0 read as written or as refused? (not read)
+2450-2455	offset (decimal values)	n[10] >= 32U	16-byte value places after the 2048 bytes	return: 0L - 1L (silent to the caller)	silent -1, caller must check	2577 (cells) refuses by words (declared path)
+2574-2580	declared	size > 512U; n[10] + cells > 32U	declared size and value places	words (SljitRefusal)	refused by words	ok
+2452/2454	offset	2048 + 16*n[10]	value area start	bounded by n[10] < 32 above	ok	ok
+117/131	load / store	1792 + 8*place	place slot in the frame	no bound on place in these two lines (place from caller)	unknown	bound of place: caller
+2721-2730	written	132 (i < 132U, count < 132U)	clears s[344..475] and counts records	s[475] is the last of 476; count < 132 caps the loop, not the table	silent cap of count at 132 (the loop just stops)	check the caller's use of count
+4453	emit	through < 132 and s[344U + through]	indirect places	guard present: 0 when through >= 132 (silent: falls to -1)	silent	ok
+1931	form	n[3] >= 64U	pending breaks	15 (silent)	silent 15	ok (refusal kind silent)
+1635	declared	n[0] >= n[1] + 64U	locals in scope (64 per scope)	words: "more than 64 locals in scope"	refused by words	ok
+475, 639, 1136, 1814, 2951, 3189, 3265, 3369, 3391, 3900s	form / data / emit	depth >= 31 or 32 (and 64 at 2606, 5695)	expression depth	words at 475 and 1136; silent 15 at 3369, 3391, 1814, 3117 (chain > 33); no guard at 639, 2951, 3189, 3265 (in their window)	mixed: words at 475/1136; silent at 3369/3391; no visible guard at 639, 2951, 3189, 3265	read each window before the write
+2821-2822	emit	count >= 4 or depth + count + 1 >= 32	actuals of a call through a pointer	words: "more than four actuals"	refused by words	ok
+2761-2773	written	types :[32]@, names :[32]@, count > 4U	types and names of actuals	words at 2765 (count > 4), words for calls	refused by words	ok (4 actuals max)
+4462-4469, 4507	emit	types/names [32]; depth + inputs >= 32; inputs >= 31	actuals and depth	words at 4469 and 4507	refused by words	ok
+3895-3901	address	indices :[64]@@; rank >= 63U	indices of an array address	15 (silent) at 3901	silent 15	ok (rank < 63 implied)
+3933	address	start + rank > 64U	array rank window	15 (silent)	silent 15	ok
+3500, 3527	array / read	axes > 63; head length > 65	Array axes	no visible guard in window (3500 silent: "length(axes) > 63U" in the if)	unknown in window	read the if-body
+3117	address	chain length > 33	chain of places	15 (silent)	silent 15	ok
+4581, 5239	compiled / emit	base + need > 128U	machine frame bytes	words (refused)	refused by words	ok
+5252	emit	allocate(64 sizeof int) classes	classes of actuals	null check: return 16 (silent code 16)	silent 16	ok for memory; 64 is a fixed capacity of the planning call (not read further)
+2357, 2351	emitted	room := 1792; extra := 512	frame room	15 (silent) at 2356; words at 2351	mixed	read
+2402-2403, 4683-4691	compile / made	allocate(476 s entries), n (12 entries), names/groups/bodies (64), jumps/targets (256)	tables	table growth where room is missing (4251, 4272, 4277: doubling; not a ceiling)	growth, not refusal	check growth limit
+5603	read	types :[32]@	types of a read	not read	unknown	read 5603-5620

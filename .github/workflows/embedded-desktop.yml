@@ -61,31 +61,15 @@ jobs:
           # matching files, including lmx.build for the SDK target settings.
           tool="$RUNNER_TEMP/tool"
           mkdir "$tool"
+          # Accepted 229 seed from 2f05ec90 (kernel 96304a03b).
+          echo "69fe60c8b2aa15b895e861de5eed56417deb1d93d29efd5bde6d78ab3e45690c  seed/linux/lmx.c" | shasum -a 256 -c -
+          echo "0d009b4b8d83c44a519d1284194a94661dab2bcd118b1a9e3f28ccb060c941b5  seed/linux/lmx.lmx" | shasum -a 256 -c -
           cp seed/linux/lmx.{c,lmx,build} "$tool/"
           sh tools/lmx_dev/about.sh "$tool/lmx_about.h"
           . tools/lmx_dev/target_row.sh
           lmx_target "$tool/lmx.build" ""
           "$cc" $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
           "$tool/lmx" about | cmp LICENSE -
-          # A release can precede the next update of seed/linux.
-          # Rebuild the Tool from the release's kernel and verify its output.
-          hash=156bb30ec69d5fdac86d69ce04f1b38e219128ec3e32cb53eb1810432b395e4f
-          if [ "$(shasum -a 256 "$tool/lmx.c" | awk '{print $1}')" != "$hash" ]; then
-            src="$RUNNER_TEMP/source"
-            mkdir "$src"
-            cp -R lmx-dev/kernel-3/{kernel,recipe.lm2,tool-program.lm2} "$src/"
-            for generation in first second; do
-              next="$RUNNER_TEMP/$generation"
-              mkdir "$next"
-              "$tool/lmx" "$src/recipe.lm2" "$src" "$src/tool-program.lm2" "$next"
-              cp "$tool/lmx_about.h" "$next/"
-              tool="$next"
-              lmx_target "$tool/lmx.build" ""
-              "$cc" $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
-              "$tool/lmx" about | cmp LICENSE -
-            done
-            echo "$hash  $tool/lmx.c" | shasum -a 256 -c -
-          fi
           echo "TOOL=$tool/lmx" >>"$GITHUB_ENV"
           echo "CC=$cc" >>"$GITHUB_ENV"
           echo "HOSTCC=$cc" >>"$GITHUB_ENV"

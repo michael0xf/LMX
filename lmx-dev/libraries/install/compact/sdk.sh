@@ -26,7 +26,12 @@ case "$target" in
         dll=liblmx.dylib
         sed 's/^/_/' "$sdk/exports.txt" >"$out/exports.mac"
         set -- -dynamiclib "-Wl,-install_name,@loader_path/$dll" \
-            "-Wl,-exported_symbols_list,$out/exports.mac" ;;
+            "-Wl,-exported_symbols_list,$out/exports.mac"
+        # GCC Darwin adds four weak runtime helpers to the public interface
+        # even with an explicit export list. Keep those helpers internal.
+        if "$cc" -nodefaultexport -E -x c - </dev/null >/dev/null 2>&1; then
+            set -- "$@" -nodefaultexport
+        fi ;;
     win)
         dll=lmx.dll
         { printf '%s\n' 'LIBRARY lmx.dll' EXPORTS; cat "$sdk/exports.txt"; } >"$sdk/lmx.def"

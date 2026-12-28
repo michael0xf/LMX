@@ -18,3 +18,18 @@ Binds: 876 219 at the start; a small translation adds 18 050; no checkpoint mark
 **Spellings held twice** (the owned byte records of the live arenas, `run-j231b-spellings.txt`): 34 799 records, 26 007 distinct in their arena, **8 792 held again** (104 kB of 1.6 MB of payload; with a header and an owner entry each about 0.6 MB). The most repeated: `\n`, 256 times. Across the arenas of Threads: not counted yet.
 **The reading's scratch**: 4 094 arenas given back, 40.4 MB, of which one is 37.4 MB (the largest text); peak asked 187 MB for 154 live: giving back per text saves nothing.
 **The guard**: `run.sh TOOLFOLDER [small|unit TREE]` prints the table of kinds.
+
+## The kernel translating itself, at the greatest live moment (28 December, `peaks.sh`; outputs `peak-j231b.txt`, `peak-jg1.txt`)
+
+| | j231b | jg1 (names in the table, fillers gone) |
+| --- | --- | --- |
+| live at peak | 551 MB in 12.2 M asks | 388 MB in 7.0 M |
+| process resident, greatest | 667 MB | 497 MB |
+| name rows | 212 | 0 |
+| name tables | 35 (+ one 67 MB widening, in "other") | **168: of it about 84 MB are old copies left by doubling** (`RowTable table_width grow` 134 MB in 12 asks, `kind_parent_next` 34 MB in 8) |
+| Structures | 73-77 | 78 |
+| text records (literals, the printed C) | 52 | 53 |
+| Reader's lists alive at the peak | 42 | 45 |
+| absent fillers | 23 | 0 |
+
+Next largest after the names in jg1: the name tables' dead copies (84 MB), Structures, printed text records.

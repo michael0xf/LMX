@@ -1,0 +1,76 @@
+hooked: binds 1, marks 1, reverts 1, thread collects 1
+owned byte records: 1048576, distinct in their arena 25793, held again 1022783 (49227221 bytes of 50758294)
+the most repeated: 8131 times, 4 bytes: '\n'
+released arenas: 16174, 49.2 MB in all, the greatest one 37.4 MB; peak of asked bytes at one time 187.4 MB (counts taken at 0.0 MB); notes lost 0
+counts: binds 876219, marks 0, reverts 0, binds after a mark not reverted 0, thread collects 0
+exit 2, 257920 KiB resident
+makers of byte records: all, of them held again
+ 315606  305689  Literal_arena_bytes_count_text < Reader_state_list_text_count_to_int_comm
+ 252758  244073  Names_arena_bytes_count_intern < Reader_state_at_stop_to_int_piece
+ 242993  240247  Literal_arena_bytes_count_text < Literal_arena_text_count_ordinary
+ 104526  104526  Literal_arena_bytes_count_text < Literal_arena_bytes_count_literal
+  99237   95978  Names_arena_bytes_count_intern < Reader_state_at_stop_to_int_quoted
+  14141   13665  Names_arena_bytes_count_intern < Reader_state_at_stop_past_spelled_to_int
+   9226    8899  Names_arena_bytes_count_intern < Reader_state_at_past_to_ref_byte_value
+   6268    6164  Admission_arena_element_count_terminated < Admission_arena_type_literal_negate_poin
+   1015     966  Names_arena_bytes_count_intern < Reader_state_at_stop_to_int_declaration
+    957     873  Names_arena_bytes_count_intern < Builder_arena_slot_to_ref_lmx_marked
+    545     528  Names_arena_bytes_count_intern < Fold_arena_value_to_ref_lmx_spelled
+    388     371  Names_arena_bytes_count_intern < Builder_arena_name_to_ref_lmx_head
+live: 3510814 allocations, requested 152.6 MB, padding 0.6 MB, owner entries 34799 = 0.8 MB; chunks 289: capacity 3931.8 MB, used 3873.3, free 31.2 MB
+== kinds
+name rows                               876218    77.4 MB
+name tables                                 17    34.1 MB
+absent fillers                          990408     7.9 MB
+Structures (header, storage)           1019008    24.7 MB
+root rows of the Builder                 25442     0.8 MB
+kernel tables                            16988     0.4 MB
+values, texts, type records, rest       582733     8.7 MB
+all live                               3510814   154.0 MB
+released arenas: 51028, 318.8 MB in all, the greatest one 153.1 MB; peak of asked bytes at one time 546.0 MB (counts taken at 529.0 MB); notes lost 0
+counts: binds 2563987, marks 0, reverts 0, binds after a mark not reverted 0, thread collects 0
+unit translation exit 0, 667160 KiB resident
+live: 12156220 allocations, requested 524.0 MB, padding 4.9 MB, owner entries 929604 = 22.3 MB; chunks 0: capacity 0.0 MB, used 0.0, free 0.0 MB
+askers	count	bytes	padding	owned
+Records_arena_association_row < Names_arena_address_record_bind < Reader_state_at_past_to_ref_byte_atom	896940	78930720	0	0
+Names_arena_index_size_to_int_widened < Names_arena_names_reserve_address_table < Tool_arena_components_folder_path_whole_	1	67108864	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create	1641083	52514656	636316	0
+Records_arena_association_row < Names_arena_address_record_bind < Operations_list_name_count_to_ref_lmx_ma	598376	52657088	0	0
+Records_arena_association_row < Names_arena_address_record_bind < Reader_state_list_to_int_close	434058	38197104	0	0
+Names_arena_slots_to_ref_name_index_crea < Names_arena_names_reserve_address_table < Stub_program_to_ref_lmx_read	2	33554464	0	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text	897109	28707488	1551128	0
+Records_arena_description_fresh < Graph_arena_parent_count_create	2912864	23302912	0	0
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_at_stop_past_spelled_to_int	116600	21454400	29662	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text < Printer_arena_record_part_to_ref_lmx_tex	688129	3546169	688129	688129
+Records_arena_association_row < Names_arena_address_record_bind < Reader_state_at_past_to_ref_byte_value	215279	18944552	669908	0
+Records_arena_association_row < Names_arena_address_record_bind < Builder_arena_structure_index_status_to_	145920	12840960	0	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text < Writer_arena_list_write	149856	7900162	149856	149856
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Reader_state_list_to_ref_lmx_made	655829	9907944	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Operations_list_name_count_to_ref_lmx_ma	598376	9514448	0	0
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_level_first_to_int_reach	43717	8043928	5712	0
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_at_stop_to_int_open	42728	7861952	682	0
+Records_arena_description_parent_count_c < Translator_arena_parent_bytes_count_text < Translator_arena_phase_errors_declaratio	1	7427289	1	1
+Records_arena_description_fresh < Reader_state_at_past_to_ref_byte_atom	896940	7175520	15982	0
+Records_arena_association_row < Names_arena_address_record_bind < Names_arena_bytes_count_intern	32144	2828672	110577	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text < Reader_state_list_text_count_to_int_comm	20100	2401031	20100	20100
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_at_stop_to_int_computed	14785	2720440	1252	0
+Literal_arena_family_type_source_record < Numbers_arena_text_count_to_ref_byte_aut	167765	2013180	671060	0
+Records_arena_association_row < Names_arena_address_record_bind < Builder_arena_structure_slot_literal	28511	2508968	109600	0
+Records_arena_association_row < Names_arena_address_record_bind < Names_arena_slot_record_rename	26607	2341416	15362	0
+Types_arena_type_negative_magnitude_to_r < Types_arena_type_negative_magnitude_to_r	182411	2223734	38693	0
+Reader_state_kind_head_level_to_ref_list < Reader_state_kind_head_level_to_ref_list < Reader_state_at_stop_to_int_declaration	11028	2029152	1134	0
+Records_arena_association_row < Names_arena_address_record_bind < Reader_state_list_text_count_to_int_comm	20136	1771968	70689	0
+Builder_arena_root_from_graph < Builder_arena_root_graph < L1Graph_arena_bytes_count_refusal_read	50884	1628288	8	0
+Names_arena_name_index_widen_spellings < Names_arena_row_to_int_spelling < Names_arena_address_record_bind	11	1540096	0	0
+--
+== kinds
+name rows                              2401330   212.3 MB
+name tables                                 27    35.2 MB
+absent fillers                         2912864    23.3 MB
+Structures (header, storage)           3208590    76.5 MB
+root rows of the Builder                 51679     1.7 MB
+kernel tables                            16988     0.4 MB
+values, texts, type records, rest      3564742   202.0 MB
+all live                              12156220   551.3 MB
+limit 3: graph 154.0 MB live for 6.8 MB of its source text (lmx.lmx): 22.6 bytes a byte, limit 4
+the tool's own file 7.5 MB (built with -g)

@@ -9,3 +9,7 @@ Read: `post.lm2` (the inbox is a ring of slots under the box's monitor), `thread
 - **`Control\letter\wait(thread)`**: the box's bell, `Platform\bell`, as the root's turns wait; woken also when `running` becomes 0.
 
 To note for B: `replied` still makes an `InterpreterState` to carry a value (`arena_state_value_to_ref_byte\travelled`), so even a native reply reaches the interpreter.
+
+## Agreed with fifth (28 December)
+
+`Control\letter\take(thread) : @KernelLmx` and `Control\letter\wait(thread)` (group `letter`, input thread); `Control\letter_answer\reply(thread letter answer)` (a group of its own). `ThreadFields\control :@int` is fifth's (message.lm2): I add at delivery and take away in `take`; fifth only loads it. `take` returns a Structure whose cells are the call's fields as written, each named: `action`, and for a write `stand`, `call`, `place`, `seen`, `value` (each a field of one cell). fifth reads nothing of the path. Open: the client's `post:` for the call (DEBUG §5 writes `interpreter:` with `target/mode/action`): what letter and to whom — asked of fable_pc.

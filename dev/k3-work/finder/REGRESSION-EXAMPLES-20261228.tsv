@@ -1,0 +1,78 @@
+number	heading	line	expected_line	acceptance_mentions	acceptance_lines
+T01	### T01 — A model's physical field order need not match the candidate's	686	return: int	0	
+T02	### T02 — Same positional signature, different behavior	725	UnaryNumber :: (input :int; return: int)	0	
+T03	### T03 — An explicit model checks used fields at every accessed nesting level	772	нет	0	
+T04	### T04 — A consumer can use a small interface without inventing a larger model	812	return: int	0	
+T05	### T05 — Zero, an omitted input and an explicit nil are distinguishable	844	return: int	0	
+T06	### T06 — Representation compatibility is not actual-value range validation	884	| Value received through the selected conversion | Expected |	0	
+T07	### T07 — Type parameters belong to the current call	911	return: T	0	
+OP01	### OP01 — A registered binary form calls an ordinary method	934	return: int	0	
+OP02	### OP02 — One right argument may itself be a group	966	return: int	0	
+OP03	### OP03 — Consumer demand reads one value or explicitly evaluates source twice	1018	return: int	0	
+OP04	### OP04 — A raw operand chooses which source occurrence to execute	1071	return: int	0	
+OP05	### OP05 — Forwarding a raw occurrence preserves its original context	1109	return: int	0	
+OP06	### OP06 — An operand returning a reference still returns a reference	1149	return: @	0	
+OP07	### OP07 — Ordinary callable references do not execute their targets	1180	return: int	0	
+OP08	### OP08 — Embedded assignment changes the receiving activation's place	1213	return: int	0	
+OP09	### OP09 — A standalone named actual still obeys the positional cursor	1245	| Call | Expected |	0	
+OP10	### OP10 — Demand evaluation performs the producing operation once	1263	return: int	0	
+OP11	### OP11 — Short circuit skips a whole effectful application	1292	return: int	0	
+OP12	### OP12 — A while condition repeats evaluation, not a cached first result	1322	return: int	0	
+OP13	### OP13 — Adjacent precedence levels must be distinguished	1351	| Expression | Expected | Boundary tested |	0	
+OP14	### OP14 — sys.name consumes spelling, not the value of the identifier	1382	| Expression / setup | Expected string contents | Required absence of effects |	0	
+OP15	### OP15 — sys.priority consults the registered operation without invoking it	1415	Expected **1**. The query `` sys.priority(sys.name(`+`)) `` supplies the distinct three-byte key `60 2B 60`. It resolves	0	
+OP16	### OP16 — Registration and positional signature identity	1441	| Mutation | Expected behavior |	0	
+OP17	### OP17 — The clean graph remains the written graph	1481	нет	0	
+OP18	### OP18 — Native/interpreted equivalence includes types and effects	1503	return: int	0	
+V01	### V01. Full-string validation: the earlier RegEx question	1526	return: int	0	
+V02	### V02. A mock is an ordinary dependency of the actual candidate	1567	return: int	0	
+V03	### V03. Expected recoverable failure is an explicit checker branch	1610	return: int	0	
+V04	### V04. Integration self-test: command, feedback, reset, feedback	1638	return: int	0	
+V05	### V05. `test` association and the current execution phases	1698	The ordinary receiver `test: op checkIncrement` associates the receiving place with an ordinary checker. The checker rec	0	
+P01	### P01 — Iterator: zero is an element	1726	return: int	0	
+P02	### P02 — Strategy: explicit selection versus a ready default	1763	return: int	0	
+P03	### P03 — Factory Method: retained products outlive prototype changes	1787	return: int	0	
+P04	### P04 — Adapter: equal types do not erase positional meaning	1818	return: int	0	
+P05	### P05 — Observer: duplicate subscriptions remain two calls	1839	return: int	0	
+P06	### P06 — Decorator: copied inputs along a wrapper chain	1875	return: int	0	
+P07	### P07 — Command through an intermediary	1894	return: int	0	
+P08	### P08 — Template Method: replace one step, preserve the sequence	1916	return: int	0	
+P09	### P09 — Visitor: caller action and lexical fallback	1941	return: int	0	
+P10	### P10 — State: the current behavior belongs to explicit state	1989	return: int	0	
+P11	### P11 — Chain of Responsibility: prove the skipped call	2012	return: int	0	
+P12	### P12 — Composite: changing the original leaf does not change the tree	2048	return: int	0	
+P13	### P13 — Proxy: refusal must skip delegation	2079	return: int	0	
+P14	### P14 — Facade: explicit zero remains a supplied input	2103	return: int	0	
+P15	### P15 — Builder: finished results keep their dimensions	2122	return: int	0	
+P16	### P16 — Prototype: original and replica diverge in both directions	2154	return: int	0	
+P17	### P17 — Memento: restore in reverse order	2175	return: int	0	
+P18	### P18 — Bridge: independently vary both selected behaviors	2208	output :lmx	0	
+P19	### P19 — Singleton: both references observe direct writes	2237	return: @	0	
+P20	### P20 — Abstract Factory: family selection and independent products	2258	return: int	0	
+P21	### P21 — Flyweight: shared intrinsic data, distinct use positions	2305	return: @	0	
+P22	### P22 — Mediator: copied wiring and two independent rooms	2333	return: int	0	
+P23	### P23 — Interpreter with one expression in several activation contexts	2371	return: T	0	
+G01	### G01 — A computed input survives writes to the local variable	2415	return: int	0	
+G02	### G02 — Explicit initialization adjacent to use	2449	return: int	0	
+G03	### G03 — Copy preserves the stored target addresses	2469	return: int	0	
+G04	### G04 — A copied cycle still addresses its original target	2495	return: int	0	
+G05	### G05 — Composition replaces a model field and appends new material	2520	return: int	0	
+G06	### G06 — Pointer sharing and qualification are separate rules	2550	**Expected:** both references to `E` retain its original address. Mutable	0	
+G07	### G07 — A Structure and an Array of references expose the same slots	2563	**Expected:** same descriptor identity, same length `3`, same three physical slot positions, and the newly stored refere	0	
+G08	### G08 — Multidimensional indexing checks the final linear index	2573	| Access | Linear index | Expected |	0	
+G09	### G09 — An L3 element reference survives backing relocation	2590	**Expected:** the Array descriptor is unchanged and the current backing's element `1` becomes `27`. The L3 reference res	0	
+G10	### G10 — Serialization saves the current graph and its relationships	2600	**Expected:** the explicit changed value is restored; the unchanged initializer remains a declaration/expression; the tw	0	
+G11	### G11 — Taking an address does not turn a source expression into its value	2610	**Expected:** under the [numeric-address rule](../LMX_semantics.en.md#method-reference-assignment) the explicit `@` oper	0	
+G12	### G12 — A factory returns a method of an explicitly prepared copy	2618	return: int	0	
+G13	### G13 — Literal graph, zero-payload uninit, and the refused graph write	2657	return: int	0	
+N01	### N01 — One binding result in all four executor combinations	2740	return: int	0	
+N02	### N02 — Executable graph edits require explicit compilation and a turn boundary	2757	return: int	0	
+N03	### N03 — Recompiling a target alone does not rewrite an old direct caller	2780	**Expected:** distinct result storage slots retaining the same stored method and data addresses. Their targets and actua	0	
+N04	### N04 — Copying a graph containing methods is not a compilation or registration request	2788	**Expected:** distinct result storage slots retaining the same stored method and data addresses. Their targets and actua	0	
+N05	### N05 — Missing native entry and failed compilation	2798	### N06 — Cleanup, return, and endturn have distinct effects	0	
+N06	### N06 — Cleanup, return, and endturn have distinct effects	2804	- On an ordinary return from the inner call, expect B then A; C runs only when its own scope exits.	0	
+M01	### M01 — A complete update is one owner operation	2823	**Expected:** `total = 13` in both orders, each operation executed once, no simultaneous active turns in that owner. Dis	0	
+M02	### M02 — Fan-out multiplies deliveries, not source executions	2833	Prepare two independent asks, each with three answer destinations. Each source call increments its own execution counter	0	
+M03	### M03 — Stored arguments and the dispatch clock	2841	**Expected:** argument side effect exactly once; `undelivered`/`unanswered` receive the stored formed arguments, not a r	0	
+M04	### M04 — Copy, reference passing, and storage transfer stay distinguishable	2849	Retain a result reference across an ordinary function return and confirm it stays reachable without an implicit return-t	0	
+Q01	## Q01. Current admission and test phases	2864	V05 instruments these distinct events rather than assigning one global count to every possible use of a candidate. A bui	0	

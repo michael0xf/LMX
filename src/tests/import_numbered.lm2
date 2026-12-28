@@ -1,0 +1,19 @@
+# by number in a block: `(1)read()` and `(1)k` are those of the second source of the `import:` that gives the name. 0 + 9
+A:
+    const: k :int 4
+    return: int
+    read:
+        return: 2
+B:
+    const: k :int 9
+    return: int
+    read:
+        return: 0
+Root:
+    return: int
+    run:
+        if: (1 < 2)
+            import: @A @B
+            return: (1)read() + (1)k
+        return: 0
+end: Root

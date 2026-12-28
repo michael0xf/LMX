@@ -1,0 +1,12 @@
+# a method of the source called by its bare name, `import:` in the method block
+Library:
+    x :int 5
+    return: int
+    read:
+        return: x
+Root:
+    return: int
+    run:
+        import: @Library
+        return: read()
+end: Root

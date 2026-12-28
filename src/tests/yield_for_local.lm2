@@ -1,0 +1,17 @@
+# a local of the body of `for:` ends with the loop also where the activation was suspended in it: 10, 11, then 5: 26
+YieldForLocal:
+    Gen:
+        return: int
+        next:
+            for: (i :int 0) (i < 2) i++
+                x :int 10
+                yield: x + i
+            x :int 5
+            return: x
+    return: int
+    run:
+        a :int YieldForLocal\Gen\next()
+        b :int YieldForLocal\Gen\next()
+        c :int YieldForLocal\Gen\next()
+        return: a + b + c
+end: YieldForLocal

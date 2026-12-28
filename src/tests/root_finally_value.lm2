@@ -1,0 +1,8 @@
+# `finally:` in the root of a file: the last value is computed and kept, then the action runs, and the action does not take its place. 85
+RootFinallyValue:
+    seen :int 80
+    set:
+        RootFinallyValue\seen := 85
+finally: RootFinallyValue\seen := 6
+RootFinallyValue\set()
+RootFinallyValue\seen

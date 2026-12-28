@@ -1,0 +1,22 @@
+# yield_each_book: F_yield_loop_book from the owed-227 programs (book LMX_semantics 10.1, lines 1717 and 1721), its root named by the test name.
+# The generator's each: runs over its input and yield: item gives each value; the root's catch: Stop ends the loop. Expected 15 (3 + 5 + 7).
+Stream:
+    numbers :[]int [3 5 7]
+    return: int
+    next:
+        throws: Stop
+        each: (item :int) numbers
+            yield: item
+        throw: Stop()
+YieldEachBook:
+    return: int
+    run:
+        total :int 0
+        while: 1
+            total += Stream\next()
+            catch:
+                Stop:
+                    break
+            ---
+        return: total
+end: YieldEachBook

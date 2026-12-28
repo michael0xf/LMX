@@ -810,7 +810,7 @@ immutable:
                     if: why = 4
                         Platform\text\abort("lmx: merge: a name that two fields of the model or of one source bear is not written yet\n")
                     if: why = 5
-                        Platform\text\abort("lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet\n")
+                        Platform\text\abort("lmx: merge: a branch qualified `independent` and `immutable` refers to what is not immutable (LMX_semantics 9.3.2)\n")
                     Platform\text\abort("lmx: merge: the copy could not be made\n")
                 return: made
         ---
@@ -897,6 +897,102 @@ immutable:
                     if: done < taken
                         from := from + step
                 return: 0
+        ---
+        # the store into a slice (TERNARY_AND_SLICES section 4): the source stands whole before the first write, so overlapping selections read what was there; a source of one
+        # element fills where spread is 1 (a scalar, or `.:`), and `:=` of an Array takes exactly the selected count
+        slice_destination_flags_bounds_from_count_to_int:
+            destination :@KernelLmx
+            flags :int
+            start :longlong
+            stop :longlong
+            step :longlong
+            from :@byte
+            given :size_t
+            width :size_t
+            spread :int
+            return: int
+            stored:
+                taken :size_t Arrays\slice_source_flags_bounds_to_size_t\count(destination flags start stop step)
+                at :longlong (cast: (longlong) Arrays\slice_source_flags_bounds_to_size_t\first(destination flags start stop step))
+                if: given != taken && (spread = 0 || given != 1U)
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: a slice and its source do not have the same count of elements\n", 1)
+                held :@byte (cast: (@byte) Memory\count_size\allocate(given * width + 1U 1U))
+                if: held = 0
+                    Platform\no_local_memory\end()
+                Memory\destination_source_count\copy(held from given * width)
+                into :@byte (cast: (@byte) destination\storage)
+                done :size_t 0U
+                while: done < taken
+                    one :size_t done
+                    if: given = 1U
+                        one := 0U
+                    Memory\destination_source_count\copy(into + (cast: (size_t) at) * width, held + one * width, width)
+                    done := done + 1U
+                    if: done < taken
+                        at := at + step
+                Memory\address\free(held)
+                return: 0
+        ---
+        # `sys.descriptor(S)` of an Array value: a new Structure whose three cells hold the addresses of S's own header fields, named as they are
+        value_header_to_ref_lmx:
+            value :@KernelLmx
+            return: @LmxDescriptor
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || value = 0
+                    Platform\text\abort("lmx: sys.descriptor of nothing\n")
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 3U)
+                if: made = 0
+                    Platform\no_local_memory\end()
+                cells :@@ (cast: (@@) made\storage)
+                above :@KernelLmx Builder\arena_type_count\pointers(arena Types\arena_to_ref_lmx\lmx_pointer(arena) 1U 0)
+                counted :@KernelLmx Builder\arena_type_count\pointers(arena Types\arena_to_ref_lmx\size(arena) 1U 0)
+                stored :@KernelLmx Builder\arena_type_count\pointers(arena Types\arena_to_ref_lmx\pointer(arena) 1U 0)
+                if: above = 0 || counted = 0 || stored = 0
+                    Platform\no_local_memory\end()
+                parent_at :@ (cast: (@) @(value\parent))
+                length_at :@ (cast: (@) @(value\length))
+                storage_at :@ (cast: (@) @(value\storage))
+                cells[0] := Records\arena_description_source\write(arena above @parent_at)
+                cells[1] := Records\arena_description_source\write(arena counted @length_at)
+                cells[2] := Records\arena_description_source\write(arena stored @storage_at)
+                if: cells[0] = 0 || cells[1] = 0 || cells[2] = 0
+                    Platform\no_local_memory\end()
+                if: Names\arena_slot_bytes_count\bind(arena @cells[0] "parent" 6U) != 0 || Names\arena_slot_bytes_count\bind(arena @cells[1] "length" 6U) != 0 || Names\arena_slot_bytes_count\bind(arena @cells[2] "storage" 7U) != 0
+                    Platform\no_local_memory\end()
+                return: (cast: (@LmxDescriptor) made)
+        ---
+        # an Array of a computed shape that takes a written list: the count of its elements is that of the list
+        source_count_to_int_computed:
+            source :@KernelLmx
+            count :size_t
+            return: int
+            checked:
+                if: source = 0 || length(source) != count
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: an Array of a computed shape takes exactly the count of its extents\n", 1)
+                return: 0
+        ---
+        # one size of the Array `sizes` for the axis of a `[](sizes)T`: its count must still be the count of the axes, and a size is a nonnegative integer
+        sizes_source_axis_count_to_size_t:
+            source :@KernelLmx
+            axis :size_t
+            count :size_t
+            return: size_t
+            read:
+                if: source = 0 || length(source) != count
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: [](sizes) takes the count of axes that the written list of sizes has\n", 1)
+                    return: 0U
+                kind :@KernelTypeFields (cast: (@KernelTypeFields) ((cast: (@KernelLmx) Records\value\type_of((cast: (@byte) source))))\storage)
+                width :size_t Types\item\bytes((cast: (@KernelLmx) (kind\target)@))
+                size :longlong -1LL
+                if: width = sizeof(int)
+                    size := ((cast: (@int) source\storage))[axis]
+                if: width = sizeof(longlong)
+                    size := ((cast: (@longlong) source\storage))[axis]
+                if: size < 0LL
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: [](sizes) takes sizes that are nonnegative integers\n", 1)
+                    return: 0U
+                return: (cast: (size_t) size)
         ---
         duplicate_fields_owner_to_ref_lmx:
             source :@KernelLmx
@@ -1374,3 +1470,9 @@ ArrayDenseStride:
             stride := stride * extent
             i += 1U
         return: stride
+
+# the Model of what `sys.descriptor` gives for an Array value: the addresses of the header's fields
+LmxDescriptor:
+    parent :@@lmx 0
+    length :@size_t 0
+    storage :@@ 0

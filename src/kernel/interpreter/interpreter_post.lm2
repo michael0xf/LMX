@@ -340,7 +340,8 @@ immutable:
                     else:
                         if: first = 0 || first\parent != root
                             return: Interpreter\state_rule_to_int\refuse(state "an answer of a post: by a path that does not begin at the root is not interpreted yet")
-                if: count < from + 2U
+                control :int (cast: (int) (answer = 0 && count = from + 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + (count - 1U)) "sys.interpreter") != 0))
+                if: count < from + 2U && control = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a post: to a method that stands in no group is not interpreted yet")
                 actuals :@KernelLmx 0
                 if: Printer\arena_place\field(arena steps + (count - 1U)) = Printer\field\frame
@@ -362,7 +363,11 @@ immutable:
                     ask := Exchange\post_to_names_actuals\formed((cast: (@) (cast: (uintptr_t) state\answer\magnitude)) count - from given)
                 if: ask = 0
                     return: Interpreter\flows\memory
-                done :int InterpreterPost\state_ask_to_int\filled(state ask steps + from count - from actuals)
+                done :int Interpreter\flows\next
+                if: control != 0
+                    done := InterpreterPost\state_actuals_to_int_control\controlled(state actuals)
+                if: done = Interpreter\flows\next
+                    done := InterpreterPost\state_ask_to_int\filled(state ask steps + from count - from actuals)
                 if: done != Interpreter\flows\next
                     Exchange\ask\released(ask)
                     return: done
@@ -378,6 +383,54 @@ immutable:
                     asking\formed_last := ask
                 if: failed != 0
                     return: Interpreter\flows\memory
+                return: Interpreter\flows\next
+        ---
+        # the debugger's operation: its actuals named, `action` given, a text where a text is declared, a whole number where one is (`Walk arena_name_to_int_control`)
+        state_actuals_to_int_control:
+            state :@InterpreterState
+            actuals :@KernelLmx
+            return: int
+            controlled:
+                arena :@KernelArena state\arena
+                action_given :int 0
+                cells :@@ 0
+                given :size_t 0U
+                if: actuals != 0
+                    cells := (cast: (@@) actuals\storage)
+                    given := length(actuals)
+                at :size_t 0U
+                while: at < given
+                    valued :@@ cells + at
+                    label :@KernelLmx 0
+                    if: Printer\arena_place\field(arena valued) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena valued) ":=") != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) valued@)
+                        if: length(pair) = 2U
+                            label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+                            valued := (cast: (@@) pair\storage) + 1U
+                    asked :int Walk\arena_name_to_int_control\input(arena label)
+                    if: asked = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "sys.interpreter takes its inputs by name: mode, action, and for a write stand, call, place, seen, value")
+                    if: asked != 3
+                        text_written :int 0
+                        written :@KernelLmx (cast: (@KernelLmx) valued@)
+                        if: Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
+                            if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\name(arena) && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) written))) != 0
+                                text_written := 1
+                        if: text_written = 0
+                            flow :int Interpreter\state_slot_to_int\computed(state valued)
+                            if: flow != Interpreter\flows\next
+                                return: flow
+                            if: Interpreter\state_type_to_ref_lmx\element(state state\answer\type) != 0
+                                text_written := 1
+                        if: asked = 1 && text_written = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "sys.interpreter: mode, action and place take a text")
+                        if: asked = 2 && (text_written != 0 || state\answer\floating != 0 || Interpreter\state_type_to_int\pointered(state state\answer\type) != 0)
+                            return: Interpreter\state_rule_to_int\refuse(state "sys.interpreter: stand and call take a whole number")
+                    if: Printer\arena_name_word\equals(arena label "action") != 0
+                        action_given := 1
+                    at := at + 1U
+                if: action_given = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "sys.interpreter: action is not given")
                 return: Interpreter\flows\next
         ---
         state_ask_to_int:

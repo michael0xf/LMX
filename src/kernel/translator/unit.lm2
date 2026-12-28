@@ -2838,7 +2838,7 @@ immutable:
                 if: Printer\arena_place\field(arena above) != Printer\field\frame
                     return: 0
                 head :@KernelLmx Names\arena_slot\lookup(arena above)
-                if: head = 0 || Operations\list_name_to_ref_sign\row(state\ops head) != 0
+                if: head = 0 || Operations\list_name_to_ref_sign\row(state\ops head) != 0 || Builder\arena_cell_to_int\branch(arena block) != 0
                     return: 0
                 if: levels != 0U
                     return: 1

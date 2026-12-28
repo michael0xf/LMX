@@ -1,0 +1,10 @@
+# an explicit `return:` in the root past a `finally:`: the value is computed before the action writes. 7
+RootFinallyReturn:
+    n :int 0
+    set:
+        RootFinallyReturn\n := 4
+finally: RootFinallyReturn\n := 100
+RootFinallyReturn\set()
+if: RootFinallyReturn\n = 4
+    return: RootFinallyReturn\n + 3
+9

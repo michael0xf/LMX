@@ -91,7 +91,7 @@ immutable:
                     taken[1] := (cast: (@) made)
                     taken[3] := (cast: (@) lexical)
                     return: made
-                hung :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, 4U)
+                hung :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, 5U)
                 if: hung = 0
                     return: 0
                 hung_cells :@@ (cast: (@@) hung\storage)
@@ -99,7 +99,37 @@ immutable:
                 hung_cells[1] := (cast: (@) made)
                 hung_cells[2] := arena\suspended
                 hung_cells[3] := (cast: (@) lexical)
+                hung_cells[4] := 0
                 arena\suspended := (cast: (@) hung)
+                return: made
+        ---
+        occurrence_size_to_ref_lmx:
+            occurrence :@KernelLmx
+            count :size_t
+            return: @KernelLmx
+            # the Structure of the references of the suspended activation of the occurrence, what the collector must see (its Arrays and pointers; LMX_semantics 10.4;
+            # fable_pc, 28 December): `count` cells on its link, made once and taken again by the later activations. The compiled method empties a cell as it takes the value
+            # back. 0 where there is no link or memory is short
+            places:
+                link :@KernelLmx Turn\occurrence_to_ref_lmx\linked(occurrence)
+                if: link = 0
+                    return: 0
+                cells :@@ (cast: (@@) link\storage)
+                kept :@KernelLmx (cast: (@KernelLmx) cells[4])
+                if: kept != 0 && length(kept) >= count
+                    return: kept
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    return: 0
+                made :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, count)
+                if: made = 0
+                    return: 0
+                held :@@ (cast: (@@) made\storage)
+                at :size_t 0U
+                while: at < count
+                    held[at] := 0
+                    at := at + 1U
+                cells[4] := (cast: (@) made)
                 return: made
         ---
         item_now_body_status:

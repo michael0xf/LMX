@@ -1,0 +1,22 @@
+# six `for:` one inside another around a `yield`: each keeps its flag, so the loops end as they do without a suspension. 0 + 1 + 2, then the return 9: 12
+YieldDeepLoops:
+    Gen:
+        return: int
+        next:
+            for: (a1 :int 0) (a1 < 1) a1++
+                for: (a2 :int 0) (a2 < 1) a2++
+                    for: (a3 :int 0) (a3 < 1) a3++
+                        for: (a4 :int 0) (a4 < 1) a4++
+                            for: (a5 :int 0) (a5 < 1) a5++
+                                for: (x :int 0) (x < 3) x++
+                                    yield: x
+            return: 9
+    return: int
+    run:
+        total :int 0
+        k :int 0
+        while: k < 4
+            total += YieldDeepLoops\Gen\next()
+            k += 1
+        return: total
+end: YieldDeepLoops

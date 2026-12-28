@@ -1,0 +1,65 @@
+include: "<stddef.h>"
+
+# slice_store.lm2 (mac-numbers, 28 December): the store into a slice and the step of zero, both roads
+Body:
+    return: int
+    run:
+        nums :[]int [0 1 2 3 4 5 6]
+        one :[]int [9]
+        two :[]int [8 9]
+        # `.:` with one element, and with a scalar, fills; `:=` with a scalar fills the selected places
+        nums[1:3] .: one
+        if: nums[1] != 9 || nums[2] != 9 || nums[3] != 3
+            return: 1
+        nums[1:3] .: 8
+        if: nums[1] != 8 || nums[2] != 8 || nums[0] != 0
+            return: 2
+        nums[4:] := 3
+        if: nums[3] != 3 || nums[4] != 3 || nums[6] != 3
+            return: 3
+        # an Array of the same count, by a step
+        nums[1:5:2] := two
+        if: nums[1] != 8 || nums[2] != 8 || nums[3] != 9
+            return: 4
+        # the source overlaps the target: what was there is read
+        all :[]int [0 1 2 3 4 5 6]
+        all[::-1] := all
+        if: all[0] != 6 || all[3] != 3 || all[6] != 0
+            return: 5
+        # a slice read is a new Array: its store leaves the source
+        s :[]int all[1:3]
+        s[0] := 90
+        if: all[1] != 5
+            return: 6
+        return: 0
+
+Step:
+    return: int
+    read:
+        nums :[]int [0 1 2 3 4 5 6]
+        z :int 0
+        s :[]int nums[::z]
+        return: 1
+        catch:
+            SequenceStep:
+                return: 7
+    stored:
+        nums :[]int [0 1 2 3 4 5 6]
+        z :int 0
+        nums[::z] := 1
+        return: 1
+        catch:
+            SequenceStep:
+                return: 7
+
+Probe:
+    return: int
+    run:
+        r :int Body\run()
+        if: r != 0
+            return: r
+        if: Step\read() != 7
+            return: 7
+        if: Step\stored() != 7
+            return: 8
+        return: 0

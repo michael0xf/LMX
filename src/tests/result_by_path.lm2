@@ -1,0 +1,7 @@
+include: "<stddef.h>"
+
+# a package with a method held in a field whose result TYPE is named by a path (mac-numbers): it builds, and the program runs
+Probe:
+    return: int
+    run:
+        return: 5

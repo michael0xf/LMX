@@ -136,6 +136,224 @@ immutable:
             compound :int 4
             several :int 5
         ---
+        arena_type_to_ref_lmx_pointed:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: @KernelLmx
+            # the Structure S of a TYPE `@S`, 0 for any other
+            structure:
+                if: type = 0 || Walk\arena_type_to_int\pointer(arena type) = 0
+                    return: 0
+                # a bare `@` names nothing
+                aimed :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                if: aimed\target = 0
+                    return: 0
+                described :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena type)
+                if: described = 0 || Walk\arena_type_to_int\structure(arena described) = 0
+                    return: 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) described\storage)
+                return: (cast: (@KernelLmx) (fields\target)@)
+        ---
+        arena_level_slot_to_ref_lmx_declared:
+            arena :@KernelArena
+            level :@KernelLmx
+            slot :@@
+            return: @KernelLmx
+            # the TYPE that the declaration in the cell of level states. A declaration that is no record yet (an input `p :@Model`, a value to be computed) keeps its TYPE as a word: 0 where the word is no TYPE of
+            # the system
+            type:
+                cell :@byte (cast: (@byte) slot@)
+                if: Printer\arena_place\field(arena slot) != Printer\field\declaration || Records\value\type_of(cell) != Types\arena_to_ref_lmx\structure(arena)
+                    return: Records\cell_to_ref_lmx\declared_type(cell)
+                body :@KernelLmx (cast: (@KernelLmx) cell)
+                if: length(body) < 2U
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) body\storage) + 1U)
+                if: word = 0 || Printer\arena_name\composite(arena word) != 0
+                    return: 0
+                return: Types\arena_spelling\system(arena word)
+            # the Structure S where that TYPE is `@S`, 0 for any other
+            shape:
+                cell :@byte (cast: (@byte) slot@)
+                if: Printer\arena_place\field(arena slot) != Printer\field\declaration || Records\value\type_of(cell) != Types\arena_to_ref_lmx\structure(arena)
+                    return: Modifiers\arena_type_to_ref_lmx_pointed\structure(arena Records\cell_to_ref_lmx\declared_type(cell))
+                body :@KernelLmx (cast: (@KernelLmx) cell)
+                if: length(body) < 2U
+                    return: 0
+                typed :@@ (cast: (@@) body\storage) + 1U
+                word :@KernelLmx Names\arena_slot\lookup(arena typed)
+                if: word = 0 || Printer\arena_name\composite(arena word) != 0
+                    return: 0
+                if: Printer\arena_place\field(arena typed) = Printer\field\frame
+                    inner :@KernelLmx (cast: (@KernelLmx) typed@)
+                    if: Printer\arena_name_word\equals(arena word "@") = 0 || length(inner) != 1U || Printer\arena_place\field(arena (cast: (@@) inner\storage)) != Printer\field\atom
+                        return: 0
+                    return: Builder\arena_level_name_to_ref_lmx\upward(arena level Names\arena_slot\lookup(arena (cast: (@@) inner\storage)))
+                bytes :@char (cast: (@char) word\storage)
+                if: length(word) < 2U || bytes[0U] != '@' || bytes[1U] = '@' || bytes[1U] = '('
+                    return: 0
+                return: Builder\arena_level_name_to_ref_lmx\upward(arena level Names\arena_bytes_count\intern(arena bytes + 1U length(word) - 1U))
+        ---
+        arena_model_candidate_to_int:
+            arena :@KernelArena
+            @KernelLmx: model candidate
+            return: int
+            # what `satisfies(@candidate @model)` asks: 1 where the candidate has every field of the model once, of the same TYPE; 0 where not; 2 where the model has a field that is no single
+            # declaration (a method, a block, a nested Structure), or the candidate may hold the name in such a one
+            covered:
+                @@: ours := (cast: (@@) model\storage), theirs := (cast: (@@) candidate\storage)
+                at :size_t 0U
+                while: at < length(model)
+                    slot :@@ ours + at
+                    at := at + 1U
+                    kind :int Printer\arena_place\field(arena slot)
+                    if: kind = Printer\field\comment || kind = Printer\field\skip || kind = Printer\field\mark || kind = Printer\field\string_mark
+                        continue
+                    name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    if: kind = Printer\field\frame && name != 0 && Printer\arena_name_word\equals(arena name "return") != 0
+                        continue
+                    if: name = 0 || (kind != Printer\field\declaration && kind != Printer\field\record)
+                        return: 2
+                    size_t: hits := 0U, blocks := 0U, each := 0U
+                    @KernelLmx: held := 0, aimed := 0
+                    while: each < length(candidate)
+                        place :int Printer\arena_place\field(arena theirs + each)
+                        if: place = Printer\field\frame
+                            blocks := blocks + 1U
+                        if: (place = Printer\field\declaration || place = Printer\field\record) && Names\arena_slot\lookup(arena theirs + each) = name
+                            hits := hits + 1U
+                            held := Modifiers\arena_level_slot_to_ref_lmx_declared\type(arena candidate theirs + each)
+                            aimed := Modifiers\arena_level_slot_to_ref_lmx_declared\shape(arena candidate theirs + each)
+                        each := each + 1U
+                    if: hits = 0U && blocks != 0U
+                        return: 2
+                    wanted :@KernelLmx Modifiers\arena_level_slot_to_ref_lmx_declared\type(arena model slot)
+                    model_aim :@KernelLmx Modifiers\arena_level_slot_to_ref_lmx_declared\shape(arena model slot)
+                    if: hits != 1U || model_aim != aimed
+                        return: 0
+                    if: model_aim = 0 && wanted = 0
+                        return: 2
+                    if: model_aim = 0 && held != wanted
+                        return: 0
+                return: 1
+        ---
+        arena_branch_material_to_int:
+            arena :@KernelArena
+            @KernelLmx: branch material
+            return: int
+            # 1 where the branch takes the material as its actuals: every element finds an input, by its name, or by its place where it has none, whose TYPE is the element's («base-type agreement for
+            # primitives», no conversion); every input with no value of its own is given. 0 where not; 2 where an element is no primitive, for which no comparison is written yet
+            takes:
+                @@: cells := (cast: (@@) branch\storage), given := (cast: (@@) material\storage)
+                size_t: at := 0U, plain := 0U
+                while: at < length(material)
+                    slot :@@ given + at
+                    at := at + 1U
+                    kind :int Printer\arena_place\field(arena slot)
+                    if: kind = Printer\field\comment || kind = Printer\field\skip || kind = Printer\field\mark || kind = Printer\field\string_mark
+                        continue
+                    name :@KernelLmx 0
+                    if: kind = Printer\field\declaration || kind = Printer\field\record
+                        name := Names\arena_slot\lookup(arena slot)
+                    else:
+                        return: 2
+                    type :@KernelLmx Modifiers\arena_level_slot_to_ref_lmx_declared\type(arena material slot)
+                    # the Structure that an address among the material aims at, told by its TYPE; an address of nothing told, an Array and a text have no comparison written
+                    shape :@KernelLmx Modifiers\arena_level_slot_to_ref_lmx_declared\shape(arena material slot)
+                    if: shape = 0 && (type = 0 || Types\item_to_ref_lmx\numeric(type) = 0)
+                        return: 2
+                    fits :int 0
+                    size_t: input := 0U, number := 0U
+                    while: input < length(branch) && fits = 0
+                        place :int Printer\arena_place\field(arena cells + input)
+                        if: place = Printer\field\declaration || place = Printer\field\record
+                            if: name != 0 && Names\arena_slot\lookup(arena cells + input) = name || name = 0 && number = plain
+                                wanted :@KernelLmx Modifiers\arena_level_slot_to_ref_lmx_declared\type(arena branch cells + input)
+                                if: shape != 0
+                                    model :@KernelLmx Modifiers\arena_level_slot_to_ref_lmx_declared\shape(arena branch cells + input)
+                                    if: model = 0
+                                        return: 0
+                                    if: model != shape
+                                        covered :int Modifiers\arena_model_candidate_to_int\covered(arena model shape)
+                                        if: covered != 1
+                                            return: covered
+                                if: shape = 0 && (wanted = 0 || Admission\arena_left_right_to_int\same(arena wanted type) = 0)
+                                    return: 0
+                                fits := 1
+                            number := number + 1U
+                        input := input + 1U
+                    if: fits = 0
+                        return: 0
+                    if: name = 0
+                        plain := plain + 1U
+                # the inputs that nothing gives have values of their own
+                input :size_t 0U
+                number :size_t 0U
+                while: input < length(branch)
+                    place :int Printer\arena_place\field(arena cells + input)
+                    if: place = Printer\field\declaration || place = Printer\field\record
+                        has_value :int 0
+                        if: place = Printer\field\declaration && Records\value\type_of((cast: (@byte) cells[input])) = Types\arena_to_ref_lmx\structure(arena)
+                            has_value := (cast: (int) (length((cast: (@KernelLmx) cells[input])) > 2U))
+                        else:
+                            has_value := (cast: (int) (Printer\arena_value_to_int\written(arena (cast: (@byte) cells[input])) != 0))
+                        if: number >= plain && has_value = 0
+                            named :@KernelLmx Names\arena_slot\lookup(arena cells + input)
+                            supplied :int 0
+                            each :size_t 0U
+                            while: each < length(material)
+                                if: Names\arena_slot\lookup(arena given + each) = named
+                                    supplied := 1
+                                each := each + 1U
+                            if: supplied = 0
+                                return: 0
+                        number := number + 1U
+                    input := input + 1U
+                return: 1
+        ---
+        arena_owner_code_material_found_number_to_int:
+            arena :@KernelArena
+            @KernelLmx: owner code material
+            found :@@KernelLmx
+            number :@size_t
+            return: int
+            # THE BRANCH OF `dispatch`: the Structures `case` that stand directly in the owner in order, and their direct children in order; the first with a method named code that takes the material. In
+            # found the method, in number the occurrence of its `case`, from 0. One of `branches`; `several` where the material has what no comparison is written for
+            variant:
+                found@ := 0
+                number@ := 0U
+                cells :@@ (cast: (@@) owner\storage)
+                size_t: cases := 0U, at := 0U
+                while: at < length(owner)
+                    slot :@@ cells + at
+                    at := at + 1U
+                    label :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    if: label = 0 || Printer\arena_name_word\equals(arena label "case") = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+                        continue
+                    holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    inner :@@ (cast: (@@) holder\storage)
+                    child :size_t 0U
+                    while: child < length(holder)
+                        if: Printer\arena_place\field(arena inner + child) = Printer\field\frame
+                            branch :@KernelLmx (cast: (@KernelLmx) (inner + child)@)
+                            parts :@@ (cast: (@@) branch\storage)
+                            part :size_t 0U
+                            while: part < length(branch)
+                                if: Names\arena_slot\lookup(arena parts + part) = code && Printer\arena_place\field(arena parts + part) = Printer\field\frame
+                                    fits :int Modifiers\arena_branch_material_to_int\takes(arena branch material)
+                                    if: fits = 2
+                                        return: Modifiers\branches\several
+                                    if: fits = 1
+                                        found@ := (cast: (@KernelLmx) (parts + part)@)
+                                        number@ := cases
+                                        return: Modifiers\branches\chosen
+                                part := part + 1U
+                        child := child + 1U
+                    cases := cases + 1U
+                if: cases = 0U
+                    return: Modifiers\branches\no_case
+                return: Modifiers\branches\no_branch
+        ---
         arena_owner_types_count_found_to_int:
             arena :@KernelArena
             owner :@KernelLmx

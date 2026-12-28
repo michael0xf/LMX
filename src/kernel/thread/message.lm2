@@ -127,6 +127,11 @@ immutable:
                     thread\result := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                     thread\manager := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                     thread\requests := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                    thread\control := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+                    thread\activations := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                    thread\stands := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                    thread\asked := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                    thread\marked := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
                     # the Thread that was current when this one was entered, given back by leave: a slot like the others, made here
                     thread\entered_from := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                     thread\landing := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)

@@ -1,0 +1,9 @@
+# the last statement a call: its value is the value of the root, what the action writes is not. 85
+RootFinallyCall:
+    seen :int 0
+    check:
+        return: int
+        run:
+            return: 85
+finally: RootFinallyCall\seen := 6
+RootFinallyCall\check\run()

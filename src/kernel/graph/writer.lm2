@@ -1171,7 +1171,10 @@ immutable:
                     of_sign :@KernelLmx Names\arena_address\lookup(state\page\arena (cast: (@) form\node))
                     if: of_sign != 0 && length(of_sign) = 2U && Printer\arena_name_word\equals(state\page\arena of_sign ":=") != 0
                         return: 1
-                if: role = Writer\role\operation || role = Writer\role\assigned
+                # a typed assignment's one cell is its record, written on the line of its TYPE
+                if: role = Writer\role\assigned
+                    return: 1
+                if: role = Writer\role\operation
                     return: 0
                 return: form\written = length(form\node)
             # whether the cell the form is writing now is its last

@@ -481,6 +481,8 @@ immutable:
         TransferFields:
             source :@@, destination :@@, scratch :@@, pairs :@@, eternal_roots :@@, eternal_records :@@
             error :@int, external :@int, materialize :@int
+            # 1 in a merge: a branch under both `independent` and `immutable` stays where it is (kernel/graph_transfer.lm2 arena_node_to_int_retained)
+            keeps :@int
             # the map by address of one copy (AddressTableFields, kernel/address_table.lm2) and the row of each address met, at its number
             map :@@, places :@@
         TransferPairFields:
@@ -507,6 +509,10 @@ immutable:
             result :@@, manager :@@
             # the requests this Thread has sent to the parser service, which number their replies
             requests :@size_t
+            # the control letters waiting in the box (kernel/control.lm2 counts them), the activations of the interpreter numbered so far and the stands
+            control :@int, activations :@size_t, stands :@size_t
+            # the control call whose reply waits for a stand, and a stop at the next point wanted (a `pause` of a Thread that runs nothing leaves both)
+            asked :@@, marked :@int
             # the Thread that was current when this Thread was entered: leave gives it back, so no arena is released under a current Thread
             entered_from :@@
             # the landing point of the turn that runs (a jmp_buf of the method that entered it), which sys.endturn leaps to; 0 between turns
@@ -928,8 +934,9 @@ immutable:
             joining :@InterpreterFrame
             declare_into :@InterpreterFrame
             supplied :@StaticValue
-            # the cell of the root's own statement that runs now (helper, 27 December; the mark that the statement form asks before it copies a call's answer as
-            # the root's exit value); 0 when no root statement runs; set by the statements loop only
+            # the cell of the statement of the root's frame that runs now (LMX_semantics 17.1; docs/DECISIONS.md#root-exit-value): the statements loop sets it for every
+            # statement run in that frame, in whatever block it stands, and the statement form copies a call's or an expression's answer into the result when the cell
+            # is this one; 0 when no root statement runs; set by the statements loop only
             root_statement :@@
             # a `throw:` written in a piece that the receiver does not take: the frame the piece is written in, past whose handlers the failure leaves
             skip_to :@InterpreterFrame
@@ -971,6 +978,8 @@ immutable:
             bound_cells :@@
             # for throws: the method whose statements run, and the calls already asked about, triples of block, callee and answer
             running_method :@KernelLmx
+            # the Structure whose elements the next call takes as its actuals, `args` of `call` and `dispatch`: a record of it, `x :int 3`, is the value of x and no declaration handed over
+            material :@KernelLmx
             asked_calls :@@
             # the collections of the arena when the table was last cleared
             asked_at :size_t
@@ -998,6 +1007,9 @@ immutable:
             block :@KernelLmx
             # which inputs an explicit actual of this call supplied, by the number of the place (LMX_semantics 17.3.10)
             supplied :ulonglong
+            # for the debugger: the method of the activation, the list and the number of the statement that runs, and the number of the activation
+            method :@KernelLmx
+            at_list :@KernelLmx, at :size_t, number :size_t
             group :@KernelLmx
             places :@KernelLmx
             used :size_t
@@ -1679,7 +1691,7 @@ immutable:
             fault_holder :@KernelLmx, fault_answer :int
             # THE FLAGS OF THE LOOPS OPEN WHERE THE STATEMENT STANDS, `lm_f<N>` of a `for:` and `lm_u<N>` of an `until:` (2 * N, plus 1 for `lm_u`), with their methods: a `yield`
             # keeps them as it keeps the places
-            loop_marks :@size_t, loop_mark_methods :@@, loop_mark_count :size_t
+            loop_marks :@size_t, loop_mark_methods :@@, loop_mark_count :size_t, loop_mark_room :size_t
             # whether the value whose TYPE was asked last of a `throw:` is a written text
             carried_text :int
             # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and the methods through which the search for the TYPE of a value has gone
@@ -1689,6 +1701,12 @@ immutable:
             read_names :@@, read_answers :@char, read_count :size_t, read_room :size_t
             # the words that were looked for in the whole graph, and the answers: 1 found, plus 2 where a TYPE was asked for (kernel/walk.lm2 declared_anywhere)
             sought_words :@@, sought_answers :@char, sought_count :size_t, sought_room :size_t
+            # the names the graph declares, gathered by one walk (kernel/walk.lm2 gathered, elsewhere): triples of an open table of 65536, the root it was
+            # gathered from, the names in it, and 1 in full where the table cannot answer
+            declared_rows :@@, declared_top :@KernelLmx, declared_count :size_t, declared_full :int
+            level_rows :@@, level_top :@KernelLmx, level_count :size_t, level_full :int
+            # the collections of the arena when each was gathered: a collected graph is gathered again (the binds are not asked: they move at almost every question, and the walk is the cost)
+            declared_at_binds :size_t, level_at_binds :size_t
             values_groups :@@, values_targets :@@, values_kept :@FailureValues, values_count :size_t, values_room :size_t
             # the named blocks whose expressions are being typed or written, the innermost first
             # 1 where the path that is walked next is asked for its value: one that ends at a named block has the block's
@@ -1776,6 +1794,8 @@ immutable:
             # the paths by name whose value goes to a place of a stated TYPE (LMX_semantics 9.1.4): their Structures, those TYPEs, and the number of the locals that take a converted value
             stated_holders :@@, stated_types :@@
             stated_count :size_t, stated_room :size_t, stated_serial :size_t, stated_steps :size_t
+            # the method that the last `dispatch(methods, code, args)` chose (kernel/walk.lm2 state_holder_to_ref_lmx_call)
+            dispatched :@KernelLmx
             # the number of the local that holds a value for a field found by name among the places of a group (kernel/walk.lm2 state_slot_indent_text_to_int_named)
             put_serial :size_t
             stated_beside :int
@@ -1795,9 +1815,11 @@ immutable:
             still_count :size_t, still_room :size_t, still_from :size_t, still_serial :size_t
             # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a
             # return of the root has been written
-            ret_word :int, ret_done :int, ret_block :int
+            ret_word :int, ret_done :int, ret_block :int, root_rv :size_t
             # the position, in the steps of a path, of the call that is not its last step (`characters(arena)\storage`): 0 where the call is the last one; read and reset by Walk called
             call_at :size_t
+            # where the value of a return that expression wrote starts (0 where none): set by expression, read by the rooted statement (helper, 28 December; opus, 230)
+            ret_value_at :size_t
             # the name that was wanted when the first form not written was met (state form): the shadow tells it, state wanted is later overwritten
             form_name :@KernelLmx
             # of a refused call of a name, the level the name was asked at: the words are chosen where the refusal is printed (Walk state_group_name_to_ref_char)

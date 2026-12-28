@@ -95,6 +95,7 @@ immutable:
                         ToolBuild\build\holder := 0U
                         if: Settle\item_arena_deadline\one_level(holder made_in Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(made_in holder) != 0
                             Platform\text\line("tool: the Thread of the checks of the build is still at work: its memory is not given back")
+                            c.exit(ToolBuild\build\verdict)
                         else:
                             Ownership\arena\release(made_in)
                     if: ToolBuild\build\verdict != 0

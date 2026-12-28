@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# a slice [*] a slice: the scalar product, 1*5 + 2*6
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        a :[]int [1 2 3 4]
+        b :[]int [5 6 7 8]
+        p :int (a[0:2] [*] b[0:2])
+        return: p

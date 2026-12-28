@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+
+# two slices compared into bool
+Probe:
+    return: int
+    run:
+        throws: copy(@`=`\throws)
+        a :[]int [1 2 3 4]
+        b :[]int [1 9 3 4]
+        q :[2]bool (a[0:2] = b[0:2])
+        if: q[0] && !q[1]
+            return: 1
+        return: 0
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

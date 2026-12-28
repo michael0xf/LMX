@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# a slice and an Array under `+`: 11 + 22
+Probe:
+    return: int
+    run:
+        throws: copy(@`+`\throws)
+        a :[]int [1 2 3 4]
+        b :[2]int [10 20]
+        p :[2]int (a[0:2] + b)
+        return: p[0] + p[1]

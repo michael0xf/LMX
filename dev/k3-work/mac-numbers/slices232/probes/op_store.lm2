@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# an operation over Arrays stored into a slice
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[2]int [1 2]
+        b :[2]int [3 4]
+        c :[4]int [0 0 0 0]
+        c[0:2] := (a * b)
+        return: c[0] + c[1]

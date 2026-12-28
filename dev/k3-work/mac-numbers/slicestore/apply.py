@@ -2,7 +2,7 @@
 # `a[s:e] := [7 8]`, `a[s:e] .: [9]`, `a[s:e] := b[s:e]`: a written list or another slice as the source of a store into a slice (opus, 28 December; TERNARY_AND_SLICES section 4).
 # The source is made a new Array first, so a source that overlaps the places is read as it was. The translator refused both; the interpreter wrote a list as garbage, with no word
 # (release 230 too: `a[0:2] := [7 8]` left 200 200).
-#   python3 -B apply.py TREE   (walk.lm2, interpreter.lm2; over release 230 with slicefixed, sliceflat and slicerow laid)
+#   python3 -B apply.py TREE   (walk.lm2, interpreter.lm2; over 231, whose slicelist refuses the list by the interpreter, with slicefixed, sliceflat and slicerow laid)
 import pathlib, shutil, sys
 
 here = pathlib.Path(__file__).resolve().parent
@@ -85,16 +85,16 @@ edit("walk.lm2", [
                 storing :@KernelLmx'''),
 ])
 edit("interpreter.lm2", [
-    (r'''                base :@byte (cast: (@byte) record\storage)
-                given :@byte Interpreter\state_slot_to_ref_byte\arrayed(state value)
-''', r'''                base :@byte (cast: (@byte) record\storage)
-                # a written list: each element is had and converted to the element TYPE before the first write
-                list_word :@KernelLmx 0
+    (r'''                # a written list as the source (`:=` and `.:`) is not written here yet: it is refused in the translator's words, never written as the address of the list
                 if: Printer\arena_place\field(arena value) = Printer\field\square
-                    list_word := Names\arena_slot\lookup(arena value)
-                if: Printer\arena_place\field(arena value) = Printer\field\square && (list_word = 0 || length(list_word) < 2U)
-                    return: Interpreter\state_value_record_element_from_count_step_to_int_listed\stored(state value broadcast record element from count step)
-                given :@byte Interpreter\state_slot_to_ref_byte\arrayed(state value)
+                    list_word :@KernelLmx Names\arena_slot\lookup(arena value)
+                    if: list_word = 0 || length(list_word) < 2U
+                        return: Interpreter\state_rule_to_int\refuse(state "A written list as the source of a store into a slice is not written yet.")
+''', r'''                # a written list: each element is had and converted to the element TYPE before the first write
+                if: Printer\arena_place\field(arena value) = Printer\field\square
+                    list_word :@KernelLmx Names\arena_slot\lookup(arena value)
+                    if: list_word = 0 || length(list_word) < 2U
+                        return: Interpreter\state_value_record_element_from_count_step_to_int_listed\stored(state value broadcast record element from count step)
 '''),
     (r'''        state_destination_source_to_int:
 ''', r'''        # a written list as the source of a store into a slice: every element is had and converted to the element TYPE before the first write

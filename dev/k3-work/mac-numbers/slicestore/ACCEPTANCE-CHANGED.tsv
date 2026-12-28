@@ -1,0 +1,2 @@
+slice_list_store_letter	slice_list_store_letter.lm2	-	7	a written list into a slice by a letter (slicestore writes it; the row of slicelist turns)
+slice_list_fill_letter	slice_list_fill_letter.lm2	-	9	the same by `.:`

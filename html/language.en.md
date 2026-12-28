@@ -107,6 +107,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 | --- | --- | --- | --- |
 | Linux x86-64 | 3.01 MB | 10.47 MB | `liblmx.so` · 10.36 MB |
 | Windows x64 | 3.05 MB | 10.44 MB | `lmx.dll` · 10.30 MB |
+| macOS · Intel | 3.24 MB | 11.40 MB | `liblmx.dylib` · 11.29 MB |
 
 The kit also includes headers, examples, the Python package, a verification program and licenses.
 
@@ -121,7 +122,7 @@ Use `nographics` to build a terminal-only version of LMX. It can run on a server
 
 LMX-Embedded includes the LMX kernel, the module installer and [libcurl](operators/net.en.md). Use the [embedded library API](c-api.en.md) to send messages to LMX actors, receive replies and work directly with documents and tables.
 
-[Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · [Signatures and checksums](verify-downloads.en.md#abi1)
+[Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · [macOS · Intel · ZIP 3.24 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · [Signatures and checksums](verify-downloads.en.md#abi1)
 
 ### Loader from release 226-r2
 

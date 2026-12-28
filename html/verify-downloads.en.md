@@ -32,6 +32,7 @@ Extract the ZIP and open the `LMX-Commander` directory.
 
 - [Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · 10.47 MB unpacked · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip.sig)
 - [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · 10.44 MB unpacked · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip.sig)
+- [macOS · Intel · ZIP 3.24 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · 11.40 MB unpacked · [.sig](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip.sig)
 
 [Public key](downloads/229-abi1-preview1/LMX-Ed25519.pem) · [SHA-256](downloads/229-abi1-preview1/SHA256SUMS) · [Checksum file signature](downloads/229-abi1-preview1/SHA256SUMS.sig)
 

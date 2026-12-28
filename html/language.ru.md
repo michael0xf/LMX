@@ -107,6 +107,7 @@ LMX совмещает выразительность динамических �
 | --- | --- | --- | --- |
 | Linux x86-64 | 3,01 МБ | 10,47 МБ | `liblmx.so` · 10,36 МБ |
 | Windows x64 | 3,05 МБ | 10,44 МБ | `lmx.dll` · 10,30 МБ |
+| macOS · Intel | 3,24 МБ | 11,40 МБ | `liblmx.dylib` · 11,29 МБ |
 
 Кроме библиотеки, в комплект входят заголовочные файлы, примеры, пакет для Python, программа проверки и лицензии.
 
@@ -121,7 +122,7 @@ LMX совмещает выразительность динамических �
 
 В состав LMX-Embedded входят ядро LMX, установщик модулей и [libcurl](operators/net.ru.md). Через [API встраиваемой библиотеки](c-api.ru.md) можно отправлять сообщения акторам LMX, получать ответы и напрямую работать с документами и таблицами.
 
-[Linux x86-64 · ZIP 3,01 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · [Windows x64 · ZIP 3,05 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · [Подписи и контрольные суммы](verify-downloads.ru.md#abi1)
+[Linux x86-64 · ZIP 3,01 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · [Windows x64 · ZIP 3,05 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · [macOS · Intel · ZIP 3,24 МБ](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · [Подписи и контрольные суммы](verify-downloads.ru.md#abi1)
 
 ### Загрузчик из выпуска 226-r2
 

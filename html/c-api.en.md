@@ -19,6 +19,7 @@ The LMX program determines which actions are available. In the [adapter example]
 
 - [Linux x86-64 · ZIP 3.01 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-linux-x86_64.zip) · 10.47 MB unpacked
 - [Windows x64 · ZIP 3.05 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-windows-x64.zip) · 10.44 MB unpacked
+- [macOS · Intel · ZIP 3.24 MB](downloads/229-abi1-preview1/LMX-Embedded-229-abi1-preview1-macos-x86_64.zip) · 11.40 MB unpacked
 
 The [C example](c-api/example.c) and [Python example](c-api/example.py) use the same library with the functions declared in [lmx.h](c-api/lmx.h). The application binary interface (ABI) specifies how a program calls these functions and receives the results. This guide covers version 1. Use [`lmx_abi`](#lmx_abi) to check the version.
 
@@ -638,7 +639,7 @@ I’m scratching my head. I need to read a report, find the departments that sen
 
 For the first time the agent and I consult the same [book](#catalog). We read the report at the beginning of the chapter. We’ve even found Reception. All we’re missing is the barcode.
 
-The library itself, including the kernel graph and loader, takes up **10.36 MB** (Linux x86-64, `liblmx.so`) and **10.30 MB** (Windows x64, `lmx.dll`). What else you need to download depends on the job.
+The library itself, including the kernel graph and loader, takes up **10.36 MB** (Linux x86-64, `liblmx.so`), **10.30 MB** (Windows x64, `lmx.dll`) and **11.29 MB** (macOS · Intel, `liblmx.dylib`). What else you need to download depends on the job.
 
 The full release of [LMX Commander 229-r2](verify-downloads.en.md#commander) for Linux x86-64 takes up 17.64 MB zipped and 54.33 MB unpacked. [LMX Commander 229-r2](verify-downloads.en.md#commander) for Windows x64 takes up 16.14 MB zipped and 48.90 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 

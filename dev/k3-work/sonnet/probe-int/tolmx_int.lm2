@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# Which graph with a field named by a TYPE word has no spelling (g1138; opus, 28 December): each text is read into a graph and written back.
+ToLmxInt:
+    import: @layout
+    return: int
+    one:
+        arena :@KernelArena
+        source :@char
+        number :int
+        return: int
+        run:
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                c.printf("== %d: not read\n" number)
+                return: 0
+            back :@KernelLmx sys.toLmx(arena graph)
+            if: back = 0
+                c.printf("== %d: no spelling\n" number)
+                return: 0
+            c.printf("== %d: written\n%.*s\n" number (cast: (int) length(back)) (cast: (@char) back\storage))
+            return: 0
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        ToLmxInt\one\run(arena "Tree:\n    int:\n        value :int 8\n" 1)
+        ToLmxInt\one\run(arena "Tree:\n    case:\n        int:\n            value :int 8\n" 2)
+        ToLmxInt\one\run(arena "Tree:\n    int:\n        a := 1\n" 3)
+        ToLmxInt\one\run(arena "Tree:\n    int: a := 1, b := 2\n" 4)
+        ToLmxInt\one\run(arena "Tree:\n    inta:\n        value :int 8\n" 5)
+        ToLmxInt\one\run(arena "Tree:\n    int:\n        value: 8\n" 6)
+        ToLmxInt\one\run(arena "Tree:\n    case:\n        int:\n            return: int\n            white:\n                return: 255\n" 7)
+        ToLmxInt\one\run(arena "int:\n    value :int 8\n" 8)
+        return: 0

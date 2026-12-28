@@ -110,3 +110,7 @@ registration at run (half a) needs none. The first two slices (no compilation) d
 published list modules.lmx holds `gcc` (3 entries), `clang` (5), `tcc` (5), `python` (12), `lmx-tool`, `embedded`,
 `commander-window`, `toy`; README.md :40-58 gives `./mix install add gcc 15.2.0-1 --online --yes` and says that `lmx-tool`
 names its compiler by `needs: "gcc@15.2.0-1"`. Whether each entry installs and runs on each platform today I have not run.
+
+**Confirmed by the author (28 December, my chat):** «Да, транслятор не нужен там, где нет компилятора — всё верно». So the
+translator to C goes with a compiler (the installer's list says the same: `lmx-tool` names its compiler by `needs`); where
+neither is installed, registration is half (a) only, and the utility's compiled slice has nothing to run on.

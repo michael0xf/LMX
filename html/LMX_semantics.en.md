@@ -380,7 +380,7 @@ A method expecting one object receives it whole. A method expecting declarations
 
 For example, `::` reads a signature this way. A nested model or result description occupies a single field. Each declaration keeps its parent, and initial values are computed only when needed. Modifiers read their declarations in the same way.
 
-For instance, `import(@A @B)` reads constant declarations at the root of `A` and then of `B`, including those under modifiers. This includes Structures and named signatures. Ordinary variables stay with their source. When a name repeats, select the occurrence explicitly. This also holds for the importer's own declaration on the same level: its own `k` beside an imported `k` does not shadow it, and a bare `k` is ambiguous.
+For instance, `import(@A @B)` reads constant declarations at the root of `A` and then of `B`, including those under modifiers. This includes Structures and named signatures. Ordinary variables stay with their source. When a name repeats, select the occurrence explicitly. This also holds for the importer's own declaration on the same level: its own `k` beside an imported `k` does not shadow it, and a bare `k` is ambiguous. The first name of a path is looked up as a bare name is; the later steps of a path read the written Structure and do not see names from its `import`.
 
 The declarations retain their contents, targets and parents. A nested `import` passes the fields to the enclosing operation. A computed source is evaluated once when needed. A reference to an ambiguous name requires an occurrence prefix.
 

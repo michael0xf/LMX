@@ -3851,3 +3851,33 @@ initial fixed integer profile». Implemented: lmx-dev/libraries/api/operations.i
 :35, the symbol `lmx_module_v1`, entries). The loader of packages: lmx_loader.h (`lmx_loader_check`, `lmx_loader_apply`), kinds
 `lmx`, `c99`, `tool`, `app` (install.lm2 :125), not explained in the documents. Not read yet: how a module's entries are tied
 to nodes of the graph. The design waits for the rest of finder's file and my own reading of lmx_module.h.
+
+**Section 90, after haiku's census (28 December; dev/k3-work/haiku/parser-samples/, f9785c7e1; the census script
+dev/k3-work/haiku/samples/indent_census.py):** 56 lines of our sources and 5 of the fenced examples go to an indent equal to no
+open level; no file mixes tabs and spaces in indentation (26 lines with tabs, all in tab-only files).
+- **My statement «the reader accepts a decrease to an unset level» was too wide.** The plain case is refused already:
+  g0427/01b (`item :int 6` at six spaces after levels at 4 and 8) — Astra expects «отказ: отступ не возвращается ни к одному из
+  установленных уровней» and the kernel answers «Tool 9 … unindent…» (CHECKS-225-all.tsv). So grammar :431 is in the reader;
+  what remains are two contexts: inside a continuing bracket form (group_nested) and tabs against spaces (tabs).
+- **The census has false positives:** g0621/01a:6 returns to the level of `#Draft:` — a disabled Structure opens a level
+  (2.7), it is no comment; html/LMX_grammar.*.md:74 are Mix marks at column 0, which «относятся к следующему обычному элементу»
+  and close no level (2.8.1). Asked: the script mended, the rest split «inside an open bracket / not», the full list.
+- **Tabs: ruled.** An indent that cannot be compared with the open levels because one is written by tabs and the other by
+  spaces is refused by words; it refuses nothing we have. Into the reader after the fences.
+- **The bracket case: after the list.**
+- **The six samples with no verdict of the draft — the book decides all:** dot_comment, comment_dots, stars, mix_empty,
+  comment_before_mark are accepted (grammar :431, en :373; 2.8), the kernel's answer is the golden; depth_parts is rightly
+  refused — grammar 5.6: «`.(exp)op` — одна структура с головой `.` и двумя полями: выражением глубины и операцией»; the
+  reader's words «a depth dot with its group and no operation after it» (my check through the service).
+
+**Section 85, the list before any library is edited (28 December; mac-opus's run of the Commander by the mended tool):** one
+refusal — lmx-dev/libraries/install/install.lm2 :723, `session\doWork(req)`: `session` is the first name of a path, and the
+level `loader` has its own group (:692) and the group brought by `import: @crypto.sodium` (crypto.lm2 :27). Agreed: the full
+path `loader\session\doWork(req)`, the C compared before and after, Astra-2 told through Opus (the file is hers). Mix: none.
+**The rule narrowed by mac-opus, rightly:** the import takes part only where a name is looked up from inside — a bare name, a
+bare call, the first name of a path; a step of a path reads the written Structure (17.3.11; the author, 24 December: «import
+— это только кадр»). His first version asked the import for a step too, so the sentence is said in the book and the contract,
+after «…и голое `k` неоднозначно.» (semantics :383): ru «Первое имя пути ищется так же, как голое имя; следующие шаги пути
+читают записанную Structure и имён из её `import` не видят.» / en «The first name of a path is looked up as a bare name is; the
+later steps of a path read the written Structure and do not see names from its `import`.» Rows: `A\k` with an own and an
+imported `k` gives the own one; `k\m()` as the first name of a path with both is refused as ambiguous.

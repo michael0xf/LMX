@@ -1,0 +1,3 @@
+field_automatic	field_automatic.lm2	Probe\run	0	a field of a method with an automatic TYPE input: two TYPEs, a pointer, the bare name
+field_automatic_letter	field_automatic_letter.lm2	-	77	the same by a letter
+field_automatic_store	field_automatic_store.lm2	Probe\run	refused:11 a field that holds a method with an automatic TYPE input is not stored into	a store into such a field would not be heard

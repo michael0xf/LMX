@@ -4,17 +4,28 @@ include: "<stddef.h>"
 # alone (opus, 27 December). A matrix is an Array of two axes. What is no matrix, an element that is no finite number where a method factorizes, and an empty matrix for cond
 # are the implicit failure `interpreter` (their throws lists are empty: THROWS-LISTS-OF-OPERATIONS-20261226.md). The groups `over` and `over_slogdet` take the ADDRESS of the
 # matrix: the working methods, NOT the public record. The public one, `math.linear\norm(A)`, takes `A :[][]double` and waits for an Array input that keeps the shape of its actual.
+# THE PUBLIC RECORD, as the books write it: `math.linear\norm(A)`, `math.linear\cond(A)`, `math.linear\slogdet(A)`. The form is the author's (html/operators/math.en.md,
+# `sqrt :@ @(sqrtContext\sqrt)`; fable_pc, 28 December): `linear` has no data of its own, each method stands in a group of its own TYPE of result, and the public name is a field
+# that holds the method's address. The matrix arrives with its whole TYPE (the automatic TYPE input, :642), so its extents are known; the elements are copied into it (:1598)
 linear:
-    # THE PUBLIC RECORD, as the books write it: `math.linear\norm(A)`, `math.linear\cond(A)`. The matrix arrives with its whole TYPE (the automatic TYPE input, :642; fable_pc,
-    # 27 December), so its extents are known; the elements are copied into the input (:1598). `slogdet` gives a Structure, and a group writes one result, so its public record
-    # waits for a verb with a result of its own (mac-numbers asked opus)
-    T :lmx
-    A :T
-    return: double
-    norm:
-        return: linear_at\values\norm(@A)
-    cond:
-        return: linear_at\values\cond(@A)
+    of_matrix:
+        T :lmx
+        A :T
+        return: double
+        norm:
+            return: linear_at\values\norm(@A)
+        cond:
+            return: linear_at\values\cond(@A)
+    determinant:
+        T :lmx
+        A :T
+        return: @linear_at\SlogdetParts
+        slogdet:
+            return: linear_at\parts\slogdet(@A)
+    ---
+    norm :@ @(of_matrix\norm)
+    cond :@ @(of_matrix\cond)
+    slogdet :@ @(determinant\slogdet)
 
 # the working methods over the ADDRESS of a matrix: inner, not the public record (`slogdet` is reached here only, for now)
 linear_at:

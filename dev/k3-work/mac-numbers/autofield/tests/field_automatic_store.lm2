@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+g:
+    of:
+        T :lmx
+        A :T
+        return: double
+        first:
+            return: A[0]
+    other:
+        x :double
+        return: double
+        twice:
+            return: x * 2.0
+    ---
+    first :@ @(of\first)
+    twice :@ @(other\twice)
+
+Probe:
+    return: int
+    run:
+        g\first := g\twice
+        return: 0

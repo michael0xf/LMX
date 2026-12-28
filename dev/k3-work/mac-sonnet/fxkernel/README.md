@@ -8,4 +8,4 @@ The shape, found by mac-numbers and measured on 230: a call of two names `FxKern
 
 A name without a body throws `FxKernelFailure`, which the contract gives for "unresolved"; it answers no made-up value.
 
-**State.** The interpreter answers the four rows (ACCEPTANCE-ROWS.tsv). The compiled road is being asked the way the acceptance prepares a program (the kernel's sources among the components). Bodies of `fieldNames` and `acceptsRequirement` come next, on this hash.
+**State.** The four rows (ACCEPTANCE-ROWS.tsv) answer 7, 8, 9, 11 in the interpreter and, prepared as the acceptance prepares a program (the kernel's sources among the components), on the compiled road. A product built with no kernel sources does not see the name `FxKernel` («A name that is not declared here is not written yet»). Bodies of `fieldNames` and `acceptsRequirement` come next, on this hash.

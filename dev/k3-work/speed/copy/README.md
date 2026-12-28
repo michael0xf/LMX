@@ -1,12 +1,7 @@
-# copy (speed, 25 December): the search for a `copy` / `merge` source reads no cell of a level that writes none
+# A join of two arenas walked the whole receiver (230; for 231)
 
-Over join204 (`on-join204.patch`: walk.lm2, layout.lm2; the files here are join204's with it).
+`apply.py KERNEL_FOLDER` (over be5e0b91d, `ownership.lm2` only). `Names\arena_row_to_int\joined` was given the head of the donor's chain after `append_chains` had tied the receiver's chain to the donor's tail, so it put
+every name row of the receiver into the tables again: 865 000 rows a join. The walk stops at the head the receiver had.
 
-`state_copy_source_to_int gives` read every cell of every outer level, and compared every label's text with `copy` and
-`merge`, for every name looked up. It now asks the level's index of names first (`absent`, as for an import) with the two
-words interned once in the walk's state (copy_word, merge_word): neither there, no cell is read.
-
-Proof, input /tmp/k3-tree-opus-in204 (generation 1: the tool of 204): calls 4513 M -> 2940 M (203: 3020 M),
-value_type_of 602 M -> 326 M; lmx.lmx the same, lmx.c differs in the hash line only; generations equal; 92 cases of
-copy, context, names, levels, import pass, and copy_merge_frame, interpreter_copy, context_chain,
-refused_context_chain(_line), include_file (rows from opus/next's table).
+`make_threads` (mac-haiku: 100 Threads made; `run.sh`, `mend.sh`), callgrind, Linux: 26.37 → 6.80 G instructions; the product exits 0.
+Generations equal, 4 of 4; all 357 rows of the table whose program makes a Thread or passes a letter or a Message: PASS (`rows.sh`). The whole table is not run with it.

@@ -397,3 +397,41 @@ a module's sealed ranges and the canonical graph, reusable native implementation
 with both qualifiers; the rest is copied. **Owed by the kernel, not the copier:** a maker's arena is not released while its child
 lives (15.9's cascade) and `adopt`'s check. Until both exist with rows, the Thread's copy copies such a branch: equal and
 immutable, no answer differs, only memory. Not a blocker for 231.
+
+**Section 12, the count and the run (28 Dec, later).** Opus ran the probe on released 228 and the checked 229: neither 13 nor 28 —
+both roads refuse by words (translated: exit 15 at the local `made`, perhaps the form of the local; interpreted: the copy's parent is
+a zero parent, `Config` is not found). finder's count, by reading: 107 pairs (a merge source, a name outside it) in the kernel's
+rows, patterns, com.mtk.map, the books and the textbook — 44 a pointer in DATA, 26 read, 37 a helper called by name; none relies
+on the living original (limits: names, not flows; aliases not followed; programs inside the strings of interpreter_*.lm2 not
+counted). So merge joins the one pass in 231, after mac's slice for the Thread, with the count of cost; the 37 helpers are where
+it may grow. Rows merge_copy_independent (one qualifier: copied, 0) and merge_retain_beside / _nested / _one_source (both: kept, 1)
+are as 14.3.3 (ru :2606); a row for «неудачная квалификация отклоняется, а не скрывается копированием» I did not see.
+
+**The documents (the author's order of 28 Dec):** html 15.5, 15.8.1, 17.1 in both editions (93bcf9b28 and the two replacements
+after my reading), docs/DECISIONS.md (Opus), docs/spec §24 with its source (mac-opus, b4faff4e0). Read by me in place.
+
+**Section 13, corrected the same day.** «Owed by the kernel: the cascade and `adopt`'s check» was written from Opus's letter and is
+too much. Read in the released tree: `Thread\made_to_ref_lmx\of` (thread.lm2 :26-60) adds the made Thread to its maker's children
+and calls the copier with 0 for the eternal roots; a parent's close stops its children, grandchildren first (thread.lm2 :679-740);
+orphan.lm2 and reparent.lm2 hold an adoption with the owners' preflight (reparent.lm2 :270 cites 15.7.2), rows orphan_carry and
+orphan_print_after_adopt; no form of a program reaches `adopt`. What may be missing is one case (thread.lm2 :809, an overdue child's
+lane still running native code, or a made Thread's lane when R0 returns): asked of Opus. The author asked for the kernel number:
+after 231 by Opus's plan, 232 at the earliest, not promised.
+
+**Section 13, closed for the plan (28 Dec).** mac withdrew «a child may outlive its maker»: reasoning, not reading; read by him on
+6a9eb0ed1, not run — the made Thread is its maker's child (thread.lm2 :50), an arena is released only after its lane ended and
+`closing_children` answers deferred or overdue while children remain (settle.lm2), `Stub\finish` releases nothing while a Thread
+runs (stub.lm2 ~212, Opus read :191-221 the same), Orphan adopt is called from tests only. Opus: 231 the Thread's copy (copies
+such a branch), 232 the reference. The slice of 232: the row at the program's level (the maker ends while its made child runs,
+ASan on WSL), the copier keeps the reference where the owner is an ancestor by `Thread.parent`, and the one unread point — what
+`Reparent\child_proposed\preflight` says of a reference into the former parent's arena — with a row beside orphan_carry.
+
+**Section 13, the rule we all forgot (the author, my chat, 28 Dec, slips corrected):** «У нас было правило, что ребёнок
+самоуничтожается, если родитель перестал флаг свой сбрасывать». Book 15.9 (ru :3176); docs/DECISIONS.md :962 (a title only);
+his words of 15 September in provenance/semantics-sources/l1.txt :1095 («ребёнок и родитель взаимно опрашиваются (в приоритете
+ребёнок опрашивает — он и должен оставлять след, что живой)»). In the released tree, read and not run: turn.lm2 :144-156 — at
+the end of its turn a Thread with a parent writes a stamp into its `alive` mark when the mark is 0, and sets `running := 0` when
+the mark is older than the slot's limit; thread.lm2 :812-836 `poll_children` — the parent resets the mark of a child within the
+limit and closes an overdue one. Sent to Opus: the rule line for DECISIONS; the second half of the row of 232 (the parent stops
+serving, the made child closes itself); and a question — `Thread\made_to_ref_lmx\of` passes `(cast: (ulong) -1)` as the limit; if
+that is the limit of these two checks, a made Thread never closes itself by the rule.

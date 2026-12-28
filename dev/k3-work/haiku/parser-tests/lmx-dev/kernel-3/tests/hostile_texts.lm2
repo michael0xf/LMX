@@ -1,0 +1,129 @@
+include: "<string.h>"
+
+# Broken texts and the codes of their refusals (cloud-opus-3, 26 December 2026): each text is read in an arena of its own from an allocation of exactly its size, and the Reader answers
+# with the code that stands beside it, a place in the text and words. A text that is read has the code 0. Exit 0; else the number of the first text that answers otherwise.
+HostileTexts:
+    import: @layout
+    ---
+    text:
+        source :@char
+        size :size_t
+        code :int
+        return: int
+        # 1 where the text answers with the code
+        answers:
+            exact :@char (cast: (@char) Memory\bytes\allocate(size + 1U))
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: exact = 0 || arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 0
+            Memory\destination_source_count\copy(exact source size)
+            exact[size] := 'Z'
+            answer :int 0
+            document :@P0Document Reader\arena_source_count\read(arena exact size)
+            if: document != 0
+                answer := (cast: (int) (document\code = code))
+                if: code != 0 && (document\line = 0U || document\column = 0U || document\message = 0 || document\message[0] = 0)
+                    answer := 0
+                Document\document\close(document)
+            Arena\arena\release(arena)
+            Memory\address\free(exact)
+            return: answer
+    ---
+    word:
+        source :@char
+        code :int
+        return: int
+        answers:
+            return: HostileTexts\text\answers(source c.strlen(source) code)
+    ---
+    return: int
+    run:
+        if: HostileTexts\word\answers("`a" 4) = 0
+            return: 1
+        if: HostileTexts\word\answers("\"\"\"a" 4) = 0
+            return: 2
+        if: HostileTexts\word\answers("(a" 5) = 0
+            return: 3
+        if: HostileTexts\word\answers("[a" 5) = 0
+            return: 4
+        if: HostileTexts\word\answers("(a\n\nb)" 5) = 0
+            return: 5
+        if: HostileTexts\word\answers("#(a" 5) = 0
+            return: 6
+        if: HostileTexts\word\answers(".(" 5) = 0
+            return: 7
+        if: HostileTexts\word\answers("a :[int" 5) = 0
+            return: 8
+        if: HostileTexts\word\answers("a [* b" 5) = 0
+            return: 9
+        if: HostileTexts\word\answers("....a" 13) = 0
+            return: 10
+        if: HostileTexts\word\answers("a:\n    b\n  c" 17) = 0
+            return: 11
+        if: HostileTexts\word\answers("a[1]b" 18) = 0
+            return: 12
+        if: HostileTexts\word\answers("f()g" 18) = 0
+            return: 13
+        if: HostileTexts\word\answers("\"a\"b" 18) = 0
+            return: 14
+        if: HostileTexts\word\answers("(1)2" 18) = 0
+            return: 15
+        if: HostileTexts\word\answers("\"a" 19) = 0
+            return: 16
+        if: HostileTexts\word\answers("'a" 19) = 0
+            return: 17
+        if: HostileTexts\word\answers("===\na" 20) = 0
+            return: 18
+        if: HostileTexts\word\answers("###\na" 24) = 0
+            return: 19
+        if: HostileTexts\word\answers("---- a" 26) = 0
+            return: 20
+        if: HostileTexts\word\answers("### a" 6) = 0
+            return: 21
+        if: HostileTexts\word\answers("=== a" 29) = 0
+            return: 22
+        if: HostileTexts\word\answers("{a" 31) = 0
+            return: 23
+        if: HostileTexts\word\answers("{{a}" 31) = 0
+            return: 24
+        if: HostileTexts\word\answers("{a: \"}\"" 31) = 0
+            return: 25
+        if: HostileTexts\word\answers("a)" 33) = 0
+            return: 26
+        if: HostileTexts\word\answers("(a]" 33) = 0
+            return: 27
+        if: HostileTexts\word\answers("{a}}" 33) = 0
+            return: 28
+        if: HostileTexts\word\answers("x :[1 -]int" 34) = 0
+            return: 29
+        if: HostileTexts\word\answers(".(2)" 34) = 0
+            return: 30
+        if: HostileTexts\word\answers("(a ? b)" 201) = 0
+            return: 31
+        if: HostileTexts\word\answers("linear: a ? b" 201) = 0
+            return: 32
+        if: HostileTexts\word\answers("a -- b" 207) = 0
+            return: 33
+        if: HostileTexts\word\answers("a ?? b" 207) = 0
+            return: 34
+        if: HostileTexts\word\answers("[*]a[+]" 207) = 0
+            return: 35
+        if: HostileTexts\word\answers("[*](" 207) = 0
+            return: 36
+        if: HostileTexts\word\answers("" 0) = 0
+            return: 37
+        if: HostileTexts\word\answers(", ," 0) = 0
+            return: 38
+        if: HostileTexts\word\answers("a(,)" 0) = 0
+            return: 39
+        if: HostileTexts\word\answers("\\" 0) = 0
+            return: 40
+        if: HostileTexts\word\answers("@" 0) = 0
+            return: 41
+        if: HostileTexts\text\answers("\0" 1U 30) = 0
+            return: 42
+        if: HostileTexts\text\answers("a\0b" 3U 30) = 0
+            return: 43
+        if: HostileTexts\text\answers("\"a\0b\"" 5U 30) = 0
+            return: 44
+        return: 0

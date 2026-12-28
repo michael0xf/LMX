@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+Box:
+    Plain:
+        return: int
+        addPercent:
+            return: 7
+    holder:
+        op :@ @(Plain\addPercent)
+Probe:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@Box)
+        c.printf("box with Plain: length %d [%.*s]\n" (cast: (int) length(text)) (cast: (int) length(text)) @text[0])
+        return: 0

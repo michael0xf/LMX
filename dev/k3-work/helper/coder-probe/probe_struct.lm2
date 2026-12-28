@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+holder2:
+    n :int 3
+holder:
+    p :@ @holder2
+Probe:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@holder)
+        c.printf("structure address: length %d [%.*s]\n" (cast: (int) length(text)) (cast: (int) length(text)) @text[0])
+        return: 0

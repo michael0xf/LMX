@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+Box:
+    Percent:
+        T :lmx
+        T: left right
+        return: T
+        addPercent:
+            return: left + left * right / 100
+    holder:
+        op :@ @(Percent\addPercent)
+Probe:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@Box)
+        c.printf("box with Percent: length %d [%.*s]\n" (cast: (int) length(text)) (cast: (int) length(text)) @text[0])
+        return: 0

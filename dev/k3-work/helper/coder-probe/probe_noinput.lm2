@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+Plain:
+    return: int
+    addPercent:
+        return: 7
+holder:
+    op :@ @(Plain\addPercent)
+Probe:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@holder)
+        c.printf("method without inputs: length %d [%.*s]\n" (cast: (int) length(text)) (cast: (int) length(text)) @text[0])
+        return: 0

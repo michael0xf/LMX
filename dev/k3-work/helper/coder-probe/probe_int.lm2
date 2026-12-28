@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+holder:
+    n :int 5
+Probe:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@holder)
+        c.printf("int: length %d [%.*s]\n" (cast: (int) length(text)) (cast: (int) length(text)) @text[0])
+        return: 0

@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+Plain:
+    return: int
+    addTwo:
+        v :int
+        run:
+            return: v + 2
+holder:
+    op :@ @(Plain\addTwo)
+Probe:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@holder)
+        c.printf("method with inputs: length %d [%.*s]\n" (cast: (int) length(text)) (cast: (int) length(text)) @text[0])
+        return: 0

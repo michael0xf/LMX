@@ -4,6 +4,36 @@ include: "<stdio.h>"
 include: "<vterm.h>"
 
 SessionCheck:
+    # A row in Commander starts with an ASCII number. Exercise all one-
+    # and two-cut reads of mixed text, including CSI and 2/3/4-byte UTF-8.
+    chunks:
+        vt :@c.VTerm
+        return: int
+        verify:
+            input :@char "\x1b[2J\x1b[2;1H\x1b[1m8  О программе / About\x1b[0m\x1b[3;1HA字𐍈"
+            bytes :size_t c.strlen(input)
+            row :[256]char
+            first :size_t 1U
+            while: first < bytes
+                last :size_t first + 1U
+                while: last <= bytes
+                    if: MixaVTerm\transfer\received(vt input first) != first
+                        return: 14
+                    if: MixaVTerm\transfer\received(vt (input + first) (last - first)) != last - first
+                        return: 14
+                    if: last < bytes && MixaVTerm\transfer\received(vt (input + last) (bytes - last)) != bytes - last
+                        return: 14
+                    n :size_t MixaVTerm\line\read(vt 1 28 @row[0] 255U)
+                    row[n] := 0
+                    if: c.strcmp(@row[0] "8  О программе / About") != 0
+                        return: 15
+                    n := MixaVTerm\line\read(vt 2 28 @row[0] 255U)
+                    row[n] := 0
+                    if: c.strcmp(@row[0] "A字𐍈") != 0
+                        return: 16
+                    last += 1U
+                first += 1U
+            return: 0
     terminal:
         return: int
         screen:
@@ -30,6 +60,10 @@ SessionCheck:
             line[n] := 0
             if: c.strcmp(@line[0] "\x1b[3;6R") != 0
                 return: 12
+            code :int SessionCheck\chunks\verify(vt)
+            if: code != 0
+                MixaVTerm\release\close(vt)
+                return: code
             MixaVTerm\transfer\received(vt "\x1b[?1049l" 8U)
             n := MixaVTerm\line\read(vt 0 28 @line[0] 255U)
             line[n] := 0

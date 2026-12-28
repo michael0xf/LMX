@@ -8,7 +8,7 @@ TerminalSample:
                 return: 1
             if: Panels.file\put("Left/заказ.lmx" "order:\n    id: \"A17\"\n") = 0 || Panels.file\put("Right/reply.lmx" "") = 0 || Panels.test\open() = 0
                 return: 1
-            check.screen\step("" "заказ.lmx")
+            Panels.frame\step("" "заказ.lmx")
             PseudoTerminal.picture\save("files.txt")
             check.line\has(0 "reply.lmx")
             ScreenRows.content\both(0 "1 Help" "10 Quit")
@@ -16,11 +16,11 @@ TerminalSample:
             check.screen\step("\r" "заказ.lmx")
             check.screen\step("\033[20~" "Меню")
             check.screen\step("\033" "заказ.lmx")
-            check.screen\step("\033[<0;57;1M" "Калькулятор")
+            Panels.frame\step("\033[<0;57;1M" "Калькулятор")
             PseudoTerminal.picture\save("tools.txt")
             check.screen\step("\033" "заказ.lmx")
             check.window\resize(56 30)
-            check.screen\step("" "Bottom")
+            Panels.frame\step("" "Bottom")
             PseudoTerminal.picture\save("portrait.txt")
             check.line\has(0 "Top")
             ScreenRows.content\both(0 "5 Copy" "10 Quit")

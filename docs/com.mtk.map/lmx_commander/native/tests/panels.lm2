@@ -78,6 +78,17 @@ Panels:
             return: check.file\write(path data c.strlen(data))
         same:
             return: check.file\same(path data c.strlen(data))
+    # A PTY read can stop after the title, before the menu rows or the
+    # other panel. On screens with the full button bar, wait for its last
+    # label too. An unconditional second step would wait for a new redraw.
+    frame:
+        keys :@char
+        title :@char
+        step:
+            check.screen\step(keys title)
+            if: check.terminal\failed() = 0 && check.occurrences\count(0 "10 Quit") = 0
+                check.screen\step("" "10 Quit")
+                check.line\has(0 title)
     expect:
         ok :int
         reason :@char

@@ -30,7 +30,27 @@ MixaVTerm:
         size :size_t
         return: size_t
         received:
-            used :size_t c.vterm_input_write(vt buffer size)
+            # libvterm keeps separate decoder state for runs starting with
+            # ASCII and runs starting with a high byte. If a read ends inside
+            # a scalar, feed that suffix on its own so that it uses the same
+            # decoder as the continuation at the start of the next read.
+            prefix :size_t size
+            if: size > 1U && (buffer[size - 1U] & 128) != 0
+                start :size_t size - 1U
+                while: start > 0U && size - start < 4U && (buffer[start] & 192) = 128
+                    start -= 1U
+                lead :int buffer[start] & 255
+                if: start > 0U && lead >= 194 && lead <= 244
+                    need :size_t 2U
+                    if: lead >= 224
+                        need += 1U
+                    if: lead >= 240
+                        need += 1U
+                    if: size - start < need
+                        prefix := start
+            used :size_t c.vterm_input_write(vt buffer prefix)
+            if: used = prefix && prefix < size
+                used += c.vterm_input_write(vt (buffer + prefix) (size - prefix))
             c.vterm_screen_flush_damage(c.vterm_obtain_screen(vt))
             return: used
         outgoing:

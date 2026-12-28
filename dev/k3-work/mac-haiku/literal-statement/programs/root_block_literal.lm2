@@ -1,0 +1,9 @@
+# root_block_literal (mac-haiku, 28 December 2026; kernel 229 has the blocks of the root, opus: a literal inside one is written as no statement): the literal 7 in
+# the block of the root writes nothing, and the root's last statement, the call, gives the exit value 5
+Five:
+    return: int
+    run:
+        return: 5
+if: 1 = 1
+    7
+Five\run()

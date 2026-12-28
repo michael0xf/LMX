@@ -1,0 +1,52 @@
+# probe_unit_top (mac-haiku, 28 December 2026): for each text, the top cells of the graph that the translator reads back (translator.lm2:155-157, the reader
+# Translator\arena_bytes_count_name_out_out_to_int\read), and the three tests of the unit writer (l1_emit_fn.lm2:433): the name is 0, the value is 0, or the type is
+# no Structure. It prints every top cell and marks the one the unit writer refuses. Read by the runner: it changes no kernel file.
+ProbeUnitTop:
+    of:
+        path :@char
+        return: int
+        probe:
+            count :size_t 0U
+            text :@char Platform\path_out_count\read(path @count)
+            if: text = 0
+                c.puts("cannot read the file")
+                return: 1
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            graph :@KernelLmx 0
+            rule :@char 0
+            status :int Translator\arena_bytes_count_name_out_out_to_int\read(arena text count "methods" @graph @rule)
+            status_int :int (cast: (int) status)
+            c.printf("read status %d\n", status_int)
+            if: graph = 0
+                c.puts("no graph")
+                return: 1
+            tops :size_t L1Graph\slots\count(graph)
+            tops_int :int (cast: (int) tops)
+            c.printf("top cells %d\n", tops_int)
+            t :size_t 0U
+            while: t < tops
+                cell :@@ L1Graph\slot_at\address(graph t)
+                @KernelLmx: top_value := cell@, top_name := L1Graph\cell_name\lookup(arena cell)
+                named_flag :int (cast: (int) (top_name != 0))
+                name_length :int 0
+                if: top_name != 0
+                    name_length := (cast: (int) length(top_name))
+                value_flag :int (cast: (int) (top_value != 0))
+                structure_flag :int 0
+                if: top_value != 0
+                    structure_flag := (cast: (int) (Records\value\type_of((cast: (@byte) top_value)) = Types\arena_to_ref_lmx\structure(arena)))
+                kind :int Printer\arena_place\field(arena cell)
+                t_int :int (cast: (int) t)
+                c.printf("top %d kind %d named %d name length %d value %d structure %d\n", t_int, kind, named_flag, name_length, value_flag, structure_flag)
+                if: top_name = 0 || top_value = 0 || structure_flag = 0
+                    c.puts("  the unit writer refuses this top cell (l1_emit_fn.lm2:433)")
+                t := t + 1U
+            return: 0
+    run:
+        c.puts("== methods: the text the walk wrote, read back by the translator")
+        r1 :int ProbeUnitTop\of\probe("/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/diag/methods-root-text-last.txt")
+        c.puts("== natives: the native text, read back by the translator")
+        r2 :int ProbeUnitTop\of\probe("/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/diag/natives-root-text-last.txt")
+        c.puts("== methods without the whitespace-only line inside R0")
+        r3 :int ProbeUnitTop\of\probe("/Users/mtk0xf/nyahska_planet/git/LMX/build/mac-haiku/diag/methods-no-blank.txt")
+        return: r1 + r2 + r3

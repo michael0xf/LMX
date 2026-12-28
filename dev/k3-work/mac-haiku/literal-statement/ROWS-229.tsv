@@ -1,0 +1,10 @@
+literal_mid_method	../programs/literal_mid_method.lm2	LiteralMidMethod\run	77	a literal statement in the middle of a method is evaluated and dropped (opus, 27 December)
+text_mid_method	../programs/text_mid_method.lm2	TextMidMethod\run	77	a text statement in the middle of a method has no effect
+root_seven_last	../programs/root_seven_last.lm2	-	7	the literal 7 last in the root is the exit value
+root_text_last	../programs/root_text_last.lm2	-	0	a text last in the root has no route to int: exit 0
+root_seven_then_call	../programs/root_seven_then_call.lm2	-	5	7 followed by a call that gives 5: the call is the exit
+book_g0164_01a	../programs/book_g0164_01a.lm2	Probe\run	9	the author book program 01a (acceptance, not run_store: the name Names is in the kernel)
+book_g1180_01b	../programs/book_g1180_01b.lm2	Probe\run	1	the author book program 01b
+names_space	../programs/names_space.lm2	Probe\run	9	a field whose name has a space, value 9: the field is data, not a method (opus, 28 December)
+names_plain	../programs/names_plain.lm2	Probe\run	4	a field x with the value 4, Names\x without a space (opus, 28 December)
+root_block_literal	../programs/root_block_literal.lm2	-	5	a literal inside a block of the root is no statement; the call last gives the exit 5 (229 has the blocks of the root; opus, 28 December)

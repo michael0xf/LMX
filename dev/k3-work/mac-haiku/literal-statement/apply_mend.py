@@ -1,14 +1,14 @@
-# apply_mend.py (mac-haiku, 28 December 2026): the literal-statement mend over main (BASE), written as an overlay of three kernel files.
-# Reads the clean base copy build/mac-haiku/root-base (the BASE commit, exported by git archive) and writes the changed files under
+# apply_mend.py (mac-haiku, 28 December 2026): the literal-statement mend over main, base 96304a03b (kernel 229), written as an overlay of kernel files.
+# Reads the clean base copy build/mac-haiku/root-229 (git archive of 96304a03b) and writes the changed files under
 # dev/k3-work/mac-haiku/kernel-3/kernel/. Every anchor must occur exactly once, or the script stops without writing that file.
 import pathlib, sys
 
-BASE = pathlib.Path('build/mac-haiku/root-base/lmx-dev/kernel-3/kernel')
+BASE = pathlib.Path('build/mac-haiku/root-229/lmx-dev/kernel-3/kernel')
 OUT = pathlib.Path('dev/k3-work/mac-haiku/kernel-3/kernel')
 
 EDITS = {
     'walk.lm2': [
-        # T1: a literal statement writes nothing in a method and in a top-level statement of the root (a nested root literal stays refused)
+        # T1: a literal statement writes nothing at the top of a method or of the root (a literal that is the value of a named frame stays refused)
         (
             '                # a comment and a blank are no statement: the old Lowerer builds its text from the nodes of the code, and they are none (a Structure that is a comment, formatting never kept)\n'
             '                if: field = Printer\\field\\comment || field = Printer\\field\\skip\n'
@@ -20,6 +20,33 @@ EDITS = {
             '                # is written so (the top of a method or of the root: state list = method); a literal that is the value of a named frame is data (opus, 28 December): refused as before, not skipped\n'
             '                if: field = Printer\\field\\literal && state\\list = state\\method\n'
             '                    return: 0\n',
+        ),
+        # W2 (opus, 28 December; probes/probe_unit_top.lm2 shows the cause): the root's last literal or bare word with no route into int had its line's indent
+        # written before the expression writer asked the route; the writer wrote nothing, so a whitespace-only line stayed in the code of the root, and the reader
+        # made of it a group of the unit with no name, which unit_group refuses. The indent is taken back when nothing else was written.
+        (
+            ' ' * 20 + 'rooted_from :size_t text\\used\n'
+            + ' ' * 20 + 'LowerOut\\text_count_to_int\\spaces(text indent)\n'
+            + ' ' * 20 + 'state\\fault_value := slot\n',
+            ' ' * 20 + 'rooted_from :size_t text\\used\n'
+            + ' ' * 20 + 'LowerOut\\text_count_to_int\\spaces(text indent)\n'
+            + ' ' * 20 + 'indented_from :size_t text\\used\n'
+            + ' ' * 20 + 'state\\fault_value := slot\n',
+        ),
+        (
+            ' ' * 20 + 'rooted_value :int Walk\\state_slot_indent_text_to_int\\expression(state slot indent text)\n'
+            + ' ' * 20 + 'state\\statement_node := 0\n'
+            + ' ' * 20 + 'if: rooted_value != 0\n'
+            + ' ' * 24 + 'return: rooted_value\n',
+            ' ' * 20 + 'rooted_value :int Walk\\state_slot_indent_text_to_int\\expression(state slot indent text)\n'
+            + ' ' * 20 + 'state\\statement_node := 0\n'
+            + ' ' * 20 + 'if: rooted_value != 0\n'
+            + ' ' * 24 + 'return: rooted_value\n'
+            + ' ' * 20 + '# a literal or a bare word of the root with no route into int writes nothing (the expression writer says so, 9881): the indent above is\n'
+            + ' ' * 20 + '# taken back, so that no whitespace-only line stays in the code of the root (the reader makes it a group of the unit; opus, 28 December)\n'
+            + ' ' * 20 + 'if: rooted_value = 0 && text\\used = indented_from && (field = Printer\\field\\literal || field = Printer\\field\\atom)\n'
+            + ' ' * 24 + 'text\\used := rooted_from\n'
+            + ' ' * 24 + 'return: 0\n',
         ),
     ],
     'interpreter.lm2': [

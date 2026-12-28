@@ -451,6 +451,15 @@ while IFS= read -r prow; do
 done < "$LIST"
 echo "=== prepare ($PREP): $n_p rows with packages $(awk "BEGIN { printf \"%.1f\", $tot_p / 1000 }") s; $n_o other rows $(awk "BEGIN { printf \"%.1f\", $tot_o / 1000 }") s"
 echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $prepared refused by the preparation; $known known red; $na not applicable; the translator's own fault: $own"
+# The products of the table by their start (28 December, for speed; opus's count "whole N of M"): a product whose C holds the kernel_end line of a
+# whole start is whole, the others are compact. drop_green keeps that line under LMX_KEEP=0, and the whole C is kept under LMX_KEEP=1, so both modes
+# count the same products. One product per case: the first build (under LMX_KEEP=0 drop_green removes the second build of a `two:` row)
+prod_whole=0; prod_compact=0
+for prod_c in "$OUT"/*/product/lmx.c; do
+    [ -f "$prod_c" ] || continue
+    if grep -a -q '(arena->kernel_end) = [1-9][0-9]*U' "$prod_c"; then prod_whole=$((prod_whole + 1)); else prod_compact=$((prod_compact + 1)); fi
+done
+echo "=== products of the table: $prod_whole start whole, $prod_compact start compact ($((prod_whole + prod_compact)) products)"
 # the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
 numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')
 echo "refusals told by the number alone: $numonly"

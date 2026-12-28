@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+# probe (2) of coder, 28 December 2026: sys.indexof of the second a of f(a a), the unique form, in the call that sys.fromLmx reads from the text; the call
+# is the first cell of the graph, its third cell the second a (helper; measurement only). 100 if the text is refused; the index is returned.
+ProbeIdxUniqueSecond:
+    import: @layout
+    return: int
+    run:
+        text :[]char "f(a a)\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            return: 100
+        cells :@@ (cast: (@@) graph\storage)
+        call :@KernelLmx (cast: (@KernelLmx) cells[0])
+        parts :@@ (cast: (@@) call\storage)
+        second :@ parts[2]
+        return: (cast: (int) sys.indexof(second call))
+    ---
+end: ProbeIdxUniqueSecond

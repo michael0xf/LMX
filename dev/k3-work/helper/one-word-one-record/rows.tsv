@@ -1,0 +1,8 @@
+probe_numbers_root	probe_numbers_root.lm2	ProbeNumbersRoot\run	0	coder probe 1: the text at the root, Numbers\7 := 9 (product road)
+probe_paren_decl	probe_paren_decl.lm2	ProbeParenDecl\run	0	coder probe 1b: x :int (1)7 (product road; the value is the exit code)
+probe_read_numbers	probe_read_numbers.lm2	ProbeReadNumbers\run	0	coder probe 1 on the reading road: sys.fromLmx of the two lines (1 = refused)
+probe_read_paren	probe_read_paren.lm2	ProbeReadParen\run	0	coder probe 1b on the reading road: sys.fromLmx of x :int (1)7 (1 = refused)
+probe_idx_unique_second	probe_idx_unique_second.lm2	ProbeIdxUniqueSecond\run	0	coder probe 2: sys.indexof of the second a, unique form (100 = text refused)
+probe_idx_occ_second	probe_idx_occ_second.lm2	ProbeIdxOccSecond\run	0	coder probe 2: sys.indexof of the second a, occurrence 1 (100 = text refused)
+probe_idx_unique_first	probe_idx_unique_first.lm2	ProbeIdxUniqueFirst\run	0	coder probe 2 for comparison: sys.indexof of the first a, unique form (100 = text refused)
+probe_idx_occ_first	probe_idx_occ_first.lm2	ProbeIdxOccFirst\run	0	coder probe 2 for comparison: sys.indexof of the first a, occurrence 0 (100 = text refused)

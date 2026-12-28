@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+# probe (1) of coder, 28 December 2026: the text written at the root of the program, then Numbers\7 := 9 (helper; measurement only, nothing is fixed)
+Numbers: 7 7
+Numbers\7 := 9
+ProbeNumbersRoot:
+    import: @layout
+    return: int
+    run:
+        return: 0
+    ---
+end: ProbeNumbersRoot

@@ -1,0 +1,37 @@
+rows: 8; tabs per line: 4 
+== the released kernel 230 with the probes; the tool /home/mtk/k3-tool/lmx
+=== prepare: program c13d0854a0110f15 (prepare program c13d0854a0110f15 kept (key 052b2882c83af682, built by the given tool); table 0 s)
+=== the acceptance by the tool: /home/mtk/k3-tool/lmx (94cad3737360d726…); the sources: /tmp/k3-helper-probe230/tree/lmx-dev/kernel-3 (104 files of the kernel); 8 cases; 1 at once
+probe_idx_occ_first        | FAIL exit 1, expected 0
+probe_idx_occ_second       | FAIL exit 16, expected 0
+probe_idx_unique_first     | FAIL exit 1, expected 0
+probe_idx_unique_second    | FAIL exit 16, expected 0
+probe_numbers_root         | REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Numbers
+probe_paren_decl           | REFUSED the tool's exit 9: /tmp/k3-coder-helper-probe230/probe_paren_decl/sources/test/probe_paren_decl.lm2:7: missing separator
+probe_read_numbers         | PASS
+probe_read_paren           | FAIL exit 1, expected 0
+--- what the tool refused, every first line once with its count:
+      1 the tool's exit 9: /tmp/k3-coder-helper-probe230/probe_paren_decl/sources/test/probe_paren_decl.lm2:7: missing separator
+      1 the tool's exit 11: the name is declared more than once at this level; write (i)name Numbers
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 8 other rows 4.4 s
+=== 1 of 8 PASS; 5 ran with another exit; 0 not built by TinyCC; 2 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 0 start whole, 6 start compact (6 products)
+refusals told by the number alone: 0
+acceptance exit 1
+== results
+# prepare: program c13d0854a0110f15 (prepare program c13d0854a0110f15 kept (key 052b2882c83af682, built by the given tool); table 0 s)
+probe_idx_occ_first	FAIL exit 1, expected 0
+probe_idx_occ_second	FAIL exit 16, expected 0
+probe_idx_unique_first	FAIL exit 1, expected 0
+probe_idx_unique_second	FAIL exit 16, expected 0
+probe_numbers_root	REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)name Numbers
+probe_paren_decl	REFUSED the tool's exit 9: /tmp/k3-coder-helper-probe230/probe_paren_decl/sources/test/probe_paren_decl.lm2:7: missing separator
+probe_read_numbers	PASS
+probe_read_paren	FAIL exit 1, expected 0
+== done
+queued in room: 0
+18:31:59
+
+[exited with code 0]

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+# probe (1) of coder, second part, 28 December 2026: x :int (1)7 in a run body; the value is returned, so a FAIL with an exit code shows it (helper; measurement only)
+ProbeParenDecl:
+    import: @layout
+    return: int
+    run:
+        x :int (1)7
+        return: x
+    ---
+end: ProbeParenDecl

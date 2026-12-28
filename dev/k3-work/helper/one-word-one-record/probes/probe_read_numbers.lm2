@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+# probe (1) of coder on the reading road, 28 December 2026: the two lines read by sys.fromLmx; 1 where the text is refused (sys.fromLmx answers 0), 0 where it
+# is read (helper; measurement only)
+ProbeReadNumbers:
+    import: @layout
+    return: int
+    run:
+        text :[]char "Numbers: 7 7\nNumbers\\7 := 9\n"
+        graph :@KernelLmx sys.fromLmx(text)
+        if: graph = 0
+            return: 1
+        return: 0
+    ---
+end: ProbeReadNumbers

@@ -750,7 +750,16 @@ Within a bounded form, a newline itself neither closes the brackets nor performs
 
 A blank physical line outside protected text contains only spaces and tabs, or no characters. It completes every open short and vertical form in the current block. Subsequent items join the document root.
 
-Structures already built remain intact. A blank line adds no field or action; several blank lines have the same effect as one. The next line's indentation is checked from the root and cannot reopen a completed form. The [P0 detail](#automaton) gives the formal description of this boundary.
+Structures already built remain intact. A blank line adds no field or action; several blank lines have the same effect as one. The next line's indentation is checked from the root and cannot reopen a completed form. The indentation is not dropped: a line indented by one level opens an anonymous Structure in the root, as a deeper line after a scalar does. The [P0 detail](#automaton) gives the formal description of this boundary.
+
+```lmx
+Doc:
+    first: 1
+
+    second: 2
+```
+
+Here `second: 2` does not belong to `Doc`. The root has two fields: `Doc` and an anonymous Structure that holds `second: 2`.
 
 Blankness is determined from the source line before comments are removed. A line containing `#`, level dots or other text is not blank. Inside a multiline literal, exact name, block text or raw comment, blank lines remain content.
 

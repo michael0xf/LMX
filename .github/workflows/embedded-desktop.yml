@@ -16,7 +16,7 @@ jobs:
       run:
         shell: bash
     env:
-      LMX_VERSION: 228-abi1-preview1
+      LMX_VERSION: 229-abi1-preview1
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
       MACOSX_DEPLOYMENT_TARGET: "11.0"
@@ -56,6 +56,26 @@ jobs:
           lmx_target "$tool/lmx.build" ""
           "$cc" $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
           "$tool/lmx" about | cmp LICENSE -
+          # A release can precede the next update of seed/linux.
+          # Rebuild the Tool from the release's kernel and verify its output.
+          hash=156bb30ec69d5fdac86d69ce04f1b38e219128ec3e32cb53eb1810432b395e4f
+          if ! echo "$hash  $tool/lmx.c" | shasum -a 256 -c -; then
+            src="$RUNNER_TEMP/source"
+            mkdir "$src"
+            cp -R lmx-dev/kernel-3/{kernel,recipe.lm2,tool-program.lm2} "$src/"
+            for generation in first second; do
+              next="$RUNNER_TEMP/$generation"
+              mkdir "$next"
+              "$tool/lmx" "$src/recipe.lm2" "$src" "$src/tool-program.lm2" "$next"
+              cp "$tool/lmx_about.h" "$next/"
+              tool="$next"
+              lmx_target "$tool/lmx.build" ""
+              "$cc" $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
+              "$tool/lmx" about | cmp LICENSE -
+            done
+            echo "$hash  $tool/lmx.c" | shasum -a 256 -c -
+          fi
+          echo "TOOL=$tool/lmx" >>"$GITHUB_ENV"
           echo "CC=$cc" >>"$GITHUB_ENV"
           echo "HOSTCC=$cc" >>"$GITHUB_ENV"
 
@@ -70,7 +90,7 @@ jobs:
           exec "$HOSTCC" -Os "$@"
           CC
           chmod +x "$RUNNER_TEMP/sdk-gcc"
-          CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$RUNNER_TEMP/tool/lmx" "$dist"
+          CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$TOOL" "$dist"
           cd "$dist"
           archive="LMX-Embedded-$LMX_VERSION-macos-arm64.zip"
           shasum -a 256 -c SHA256SUMS

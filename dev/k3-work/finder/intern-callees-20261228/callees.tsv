@@ -1,0 +1,54 @@
+callee	file	line	class	evidence
+Operations\list_name_to_ref_sign\row	kernel/operations.lm2	725	LOOKUP	via Operations\list_name_to_ref_lmx\sign (key :@KernelLmx Names\arena_address\lookup(list\arena (cast: (@) name)))
+Printer\arena_place\field	kernel/printer.lm2	910	LOOKUP	via Graph\cell_asked\fill (@KernelLmx: name := Names\arena_slot\lookup(arena place), type := Records\value\type_of(value))
+LowerOut\text_lmx_to_int\add	kernel/lower_text.lm2	149	UNKNOWN	no lookup or make in the body and no delegate found
+Walk\state_name_to_ref_lmx\structure	kernel/walk.lm2	27775	LOOKUP	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) holder))
+Walk\lmx_text_to_int\among	kernel/walk.lm2	9555	UNKNOWN	no lookup or make in the body and no delegate found
+Records\arena_description_source\write	kernel/records.lm2	110	UNKNOWN	no lookup or make in the body and no delegate found
+LowerOut\text_count_to_int\spaces	kernel/lower_text.lm2	112	UNKNOWN	no lookup or make in the body and no delegate found
+Interpreter\state_name_to_ref_ref\visible	kernel/interpreter.lm2	415	LOOKUP	if: (of\joined & ((cast: (ulonglong) 1) << of_at)) != 0ULL && of\level[of_at] != 0 && Names\arena_slot\lookup(state\arena of_slots + of_at) = name
+Walk\state_name_to_ref_lmx\c_word	kernel/walk.lm2	27714	MAKE	header_word :@KernelLmx Names\arena_bytes_count\intern(arena held_word\bytes held_word\used)
+Walk\arena_state_named_to_ref_ref\kept	kernel/walk.lm2	28728	LOOKUP	via Walk\arena_named_to_ref_ref\found (label :@KernelLmx Names\arena_slot\lookup(arena slot))
+Walk\state_holder_name_to_ref_lmx\level	kernel/walk.lm2	26483	LOOKUP	via Walk\state_container_to_ref_index\get (via Walk\state_index_to_int\fill (importing :@KernelLmx Names\arena_slot\lookup(state\arena (cast: (@@) container\storage) + number)))
+Walk\state_holder_name_cell_to_ref_lmx\aimed	kernel/walk.lm2	17665	LOOKUP	if: Printer\arena_place\field(arena its_cell) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena its_cell) ":
+Builder\arena_type_count\pointers	kernel/builder.lm2	2517	UNKNOWN	no lookup or make in the body and no delegate found
+Types\arena_bytes_description\get	kernel/types.lm2	709	LOOKUP	found := Names\name_table_text\find(spellings spelled count)
+Walk\arena_group_name_to_int\cut	kernel/walk.lm2	2014	BOTH	name := Names\arena_bytes_count\intern(arena path_chars step_at)
+Interpreter\state_slot_name_to_ref_ref\held	kernel/interpreter.lm2	2387	LOOKUP	if: frame\declarers[at] = (cast: (@) slot) && Names\arena_slot\lookup(state\arena old + at) = name
+Interpreter\state_type_to_ref_lmx_record\registered	kernel/interpreter.lm2	1113	LOOKUP	above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) owner\parent))
+Walk\state_name_to_ref_lmx\signature	kernel/walk.lm2	27870	MAKE	shape_name :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) alias_word\storage) + alias_ats length(alias_word) - alias_ats)
+Walk\state_name_to_ref_lmx\aliased	kernel/walk.lm2	28007	BOTH	colons :@KernelLmx Names\arena_bytes_count\intern(arena "::" 2U)
+Walk\state_name_list_to_ref_lmx\handler	kernel/walk.lm2	39759	BOTH	word :@KernelLmx Names\arena_bytes_count\intern(arena "catch" 5U)
+Builder\arena_word_to_size_t\ats	kernel/builder.lm2	2500	UNKNOWN	no lookup or make in the body and no delegate found
+Walk\state_name_to_ref_lmx\typedef	kernel/walk.lm2	27950	BOTH	made :@KernelLmx Names\arena_bytes_count\intern(arena typedef_text\bytes typedef_text\used)
+Walk\state_language_to_int\record	kernel/walk.lm2	30887	MAKE	via Walk\state_head_to_ref_lmx\structure (tail := Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + ats length(head) - ats))
+Names\arena_slot\lookup	kernel/names.lm2	398	LOOKUP	via Names\arena_address_spelled\itself (if: Names\name_table_text\find((cast: (@KernelLmx) (roots\spellings_index)@) (cast: (@char) record\storage) length(record)) = record)
+Walk\state_indent_size_name_to_int\no_memory	kernel/walk.lm2	28217	BOTH	via Walk\state_text_text_to_ref_lmx\library (slot_here :@@ Walk\arena_state_named_to_ref_ref\kept(arena state top Names\arena_bytes_count\intern(arena module_word Memory\text\measure(module_word))
+Walk\state_form_to_int\note	kernel/walk.lm2	9179	BOTH	via Walk\arena_group_name_to_int\cut (name := Names\arena_bytes_count\intern(arena path_chars step_at))
+Interpreter\state_owner_name_offset_type_to_int\field	kernel/interpreter.lm2	1801	MAKE	via Interpreter\state_to_ref_WalkState\asked (state\names\target := Names\arena_bytes_count\intern(state\arena platform Memory\text\measure(platform)))
+Interpreter\state_name_to_int\selected	kernel/interpreter.lm2	688	LOOKUP	if: level = standing && Names\arena_slot\lookup(state\arena slots + earlier) = name
+Interpreter\state_name_to_ref_ref\declared_in_graph	kernel/interpreter.lm2	487	LOOKUP	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) here))
+Interpreter\state_name_to_ref_ref\written_above	kernel/interpreter.lm2	507	LOOKUP	cut_name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) here))
+Interpreter\state_type_to_int_entry\aimed	kernel/interpreter.lm2	3919	LOOKUP	via Interpreter\state_type_to_ref_lmx_record\standing (via Interpreter\state_type_to_ref_lmx_record\registered (above :@KernelLmx Names\arena_address\lookup(arena (cast: (@) owner\parent))))
+Interpreter\state_record_value_to_int\loaded	kernel/interpreter.lm2	3633	UNKNOWN	no lookup or make in the body and no delegate found
+Interpreter\state_type_record_value_to_int\loaded	kernel/interpreter.lm2	3451	LOOKUP	via Static\arena_record_result_to_int\literal (via Static\arena_record_to_int\open (name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))))
+Interpreter\arena_code_name_to_int\declared	kernel/interpreter.lm2	12395	LOOKUP	if: (kind = Printer\field\declaration || kind = Printer\field\record) && Names\arena_slot\lookup(arena cells + at) = name
+Unit\arena_holder_name_to_ref_lmx\cell_of	kernel/unit.lm2	1582	LOOKUP	if: Names\arena_slot\lookup(arena slots + i) = name && Printer\arena_place\field(arena slots + i) = Printer\field\frame
+Unit\state_sinks_wanted_out_to_int\gathered	kernel/unit.lm2	1721	BOTH	via Unit\arena_lmx_to_ref_lmx\target (return: Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name)))
+Printer\arena_name\composite	kernel/printer.lm2	1027	UNKNOWN	no lookup or make in the body and no delegate found
+Builder\arena_scope_cells_to_int\scanned	kernel/builder.lm2	996	LOOKUP	label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+Walk\state_head_to_ref_lmx\pointed	kernel/walk.lm2	30836	BOTH	via Walk\state_head_to_ref_lmx\path_word (word := Names\arena_bytes_count\intern(arena made\bytes made\used))
+Walk\state_faults_name_to_int\number	kernel/walk.lm2	39280	UNKNOWN	no lookup or make in the body and no delegate found
+Walk\state_word_to_int\undeclared	kernel/walk.lm2	9359	BOTH	return: Walk\state_word_to_int\undeclared(state Names\arena_bytes_count\intern(arena bytes + at length(word) - at))
+Walk\state_path_steps_index_name_text_to_int\stepped	kernel/walk.lm2	17281	LOOKUP	via Walk\state_path_steps_name_to_ref_ref_array\placed (if: pointer != 0 && Walk\state_to_int\find(state) = 1 && (Walk\state_to_int\system_method(state) = 0 || Walk\state_type_to_int\bare(state state\found))
+Walk\state_holder_text_to_int\signature	kernel/walk.lm2	14685	BOTH	via Walk\state_holder_text_to_int\own (result_name := Names\arena_bytes_count\intern(arena "KernelLmx" 9U))
+Walk\state_name_left_right_to_ref_lmx\infix	kernel/walk.lm2	9967	LOOKUP	via Operations\list_name_to_ref_sign\row (via Operations\list_name_to_ref_lmx\sign (key :@KernelLmx Names\arena_address\lookup(list\arena (cast: (@) name))))
+Walk\state_scope_to_int\scoped	kernel/walk.lm2	28283	LOOKUP	if: name = 0 || Walk\state_into_to_int\find(state @met) != 1 || state\found = 0
+Walk\state_name_to_int_piece\add	kernel/walk.lm2	25875	BOTH	via Walk\state_form_to_int\note (via Walk\arena_group_name_to_int\cut (name := Names\arena_bytes_count\intern(arena path_chars step_at)))
+Walk\state_container_name_to_int\absent	kernel/walk.lm2	10908	LOOKUP	via Walk\state_container_to_ref_index\get (via Walk\state_index_to_int\fill (importing :@KernelLmx Names\arena_slot\lookup(state\arena (cast: (@@) container\storage) + number)))
+Builder\arena_laid_name_to_ref_lmx\made	kernel/builder.lm2	1149	MAKE	word :@KernelLmx Names\arena_bytes_count\intern(arena built\bytes built\used)
+Walk\state_name_to_ref_lmx\inline	kernel/walk.lm2	27887	BOTH	colons :@KernelLmx Names\arena_bytes_count\intern(arena "::" 2U)
+Walk\state_head_to_ref_lmx\structure	kernel/walk.lm2	30712	MAKE	tail := Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + ats length(head) - ats)
+Builder\arena_package_to_ref_lmx\reached	kernel/builder.lm2	1181	LOOKUP	label :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+Walk\state_type_name_to_ref_lmx\member	kernel/walk.lm2	23636	LOOKUP	if: name != 0 && Printer\arena_place\field(arena group_cells + group_at) = Printer\field\frame && Names\arena_slot\lookup(arena group_cells + group_at
+Walk\state_slot_name_to_int_read\only	kernel/walk.lm2	41565	BOTH	word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + 1U length(word) - 2U)

@@ -222,7 +222,6 @@ try{
   assert.equal(new URL(await currentLink(page).getAttribute('href')).hash,detailArrival);
   assert.match(await page.evaluate(()=>window.captureReaderPosition()),/^#page-1(?:-line-1)?$/);
   await sourceLink.scrollIntoViewIfNeeded();
-  const sourceTitle=await linkTitle(sourceLink);
   const sourceArrival=new URL(await sourceLink.getAttribute('href'),page.url()).hash;
   const detailDeparture=await page.evaluate(()=>window.captureReaderPosition());
   assert.notEqual(detailDeparture,detailArrival);
@@ -232,7 +231,7 @@ try{
   const detailReturn=await ancestors(page).nth(1).getAttribute('href');
   assert.equal(await linkTitle(ancestors(page).nth(1)),detailTitle);
   assert.equal(new URL(detailReturn).hash,detailDeparture);
-  assert.equal(await linkTitle(currentLink(page)),sourceTitle);
+  assert.equal(await linkTitle(currentLink(page)),'load.c');
   assert.equal(new URL(await currentLink(page).getAttribute('href')).hash,sourceArrival);
   assert.equal(await page.locator('.navigation-ancestors > a').last().getAttribute('class'),'navigation-current-link');
   const git=page.locator('.github-source-link');

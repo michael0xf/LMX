@@ -19,7 +19,7 @@ const CAPTIONS = new Map(Object.entries({
   'db-navigator.en':'Database navigator', 'db-navigator.ru':'Навигатор по базам данных',
   'ssh.en':'SSH terminal', 'ssh.ru':'Терминал SSH',
   'ide.en':'LMX IDE', 'ide.ru':'LMX IDE',
-  'math.en':'LMX Math', 'math.ru':'LMX Math',
+  'lmx-math.en':'LMX Math', 'lmx-math.ru':'LMX Math',
   'chat.en':'Agent chat', 'chat.ru':'Чат с агентом',
   'commander.en':'LMX Commander', 'commander.ru':'LMX Commander',
   'agents.en':'API for agents', 'agents.ru':'API для агентов',
@@ -236,6 +236,16 @@ function defaultCaption(reference) {
   if (/^types\/README\.(?:en|ru)\.md$/.test(parts[0]))
     return CAPTIONS.get('argument-types.' + parts[1]);
   return undefined;
+}
+
+// Use the destination's registered title even when the link is part of a
+// sentence. The old @math aliases belong to the operator reference.
+export function registeredCaption(reference, label) {
+  if (CAPTION_ALIASES.has(label)) return label;
+  const alias = REFERENCE_ALIASES.get(reference);
+  if (!alias) return undefined;
+  if (alias.startsWith('math.')) return CAPTIONS.get('lmx-' + alias);
+  return defaultCaption(alias);
 }
 
 function tuple(value, size) {

@@ -201,7 +201,7 @@ test('The current link keeps its clicked label and arrival; deeper departure pre
   const c=move(loaded,C+'#line-40','Different heading','#page-24-line-209',{destinationTitle:'C implementation'});
   const entries=readNavigationTrail(c,options);
   assert.equal(entries.at(-1).title,'Numbers and formulas');assert.equal(entries.at(-1).position,'page-24-line-209');
-  assert.equal(currentPageLink(c,options).title,'C implementation');
+  assert.equal(currentPageLink(c,options).title,'file.c');
   assert.equal(new URL(currentPageLink(c,options).href).hash,'#line-40');
   assert(entries.every(entry=>!entry.ref.includes('arrival=')&&!entry.ref.includes('trail=')));
   const returned=move(c,ancestorLinks(c,options).at(-1).href,'C implementation','#line-200',{destinationTitle:'Numbers and formulas'});
@@ -210,7 +210,7 @@ test('The current link keeps its clicked label and arrival; deeper departure pre
   assert.equal(new URL(currentPageLink(returned,options).href).hash,'#page-24-line-209');
 });
 
-test('Direct entries persist the loaded title and original anchor across reload; source/self/edition routes keep it',()=>{
+test('Direct source entries persist the file name and original anchor across reload; source/self/edition routes keep it',()=>{
   const original=C+'&ref='+ 'a'.repeat(40)+'&find=needle#page-9-line-100';
   const loaded=initializeCurrentArrival(original,{...options,title:'native.c',initialHash:'#line-8'});
   assert.equal(new URL(loaded).hash,'#page-9-line-100');
@@ -218,11 +218,11 @@ test('Direct entries persist the loaded title and original anchor across reload;
   const reload=initializeCurrentArrival(loaded,{...options,title:'Other title',initialHash:'#page-9-line-100'});
   assert.equal(loaded,reload);
   const self=currentPageLink(reload,options);
-  assert.equal(self.title,'native.c');assert.equal(new URL(self.href).hash,'#line-8');
+  assert.equal(self.title,'file.c');assert.equal(new URL(self.href).hash,'#line-8');
   assert.equal(new URL(self.href).searchParams.get('ref'),'a'.repeat(40));
   assert.equal(new URL(self.href).searchParams.get('find'),'needle');
   const english=move(loaded,loaded.replace('lang=ru','lang=en'),'Ignored','#line-99',{destinationTitle:'EN'});
-  assert.equal(currentPageLink(english,options).title,'native.c');
+  assert.equal(currentPageLink(english,options).title,'file.c');
   assert.equal(new URL(currentPageLink(english,options).href).hash,'#line-8');
   const intro=initializeCurrentArrival('https://example.test/LMX/html/introduction.html?lang=ru',
     {...options,title:'Введение',initialHash:'#page-2-line-10'});
@@ -299,12 +299,37 @@ test('The shared reading route compacts labels and keeps the exact LMX arrival a
     + '&arrival=v2:=crypto%5Cmonocypher%5Ccrypto_aead_lock;l26156#page-972-line-26156';
   const compact = initializeCurrentArrival(shared,{...options,title:'Ignored loaded title'});
   assert.match(compact,/trail=v2:intro\.ru;p3l40;@introduction\.ru\|reading\/index\.ru;p3l45\|reading\/encryption\.ru;p4l96/);
-  assert(compact.includes('arrival=v2:=crypto\\monocypher\\crypto_aead_lock;l26156'));
+  assert(compact.includes('arrival=v2:=crypto.lm2;l26156'));
   assert(!/%(?:D0|D1|5C)/i.test(new URL(compact).href));
   assert.equal(new URL(compact).hash,'#page-972-line-26156');
   assert.deepEqual(readNavigationTrail(compact,options),readNavigationTrail(shared,options));
   assert.deepEqual(ancestorLinks(compact,options),ancestorLinks(shared,options));
-  assert.equal(currentPageLink(compact,options).title,'crypto\\monocypher\\crypto_aead_lock');
+  assert.equal(currentPageLink(compact,options).title,'crypto.lm2');
   assert.equal(new URL(currentPageLink(compact,options).href).hash,'#line-26156');
   assert.equal(initializeCurrentArrival(compact,{...options,title:'Another title'}),compact);
+});
+
+test('In-sentence links and old arrivals use the registered section caption in both editions',()=>{
+  for (const [lang, doc, label, caption] of [
+    ['ru','language','язык программирования','Язык LMX'],
+    ['en','language','programming language','The LMX language'],
+    ['ru','tools','встроенные приложения','LMX Tools'],
+    ['ru','math','модели подсолнуха','LMX Math'],
+  ]) {
+    const home = new URL('index.html?lang='+lang,htmlDir);
+    const dest = new URL('read.html?doc='+doc+'&lang='+lang,htmlDir);
+    const link = move(home,dest,'Документы проекта LMX','#page-1-line-1',{destinationTitle:label});
+    const old = new URL(link);
+    old.searchParams.set('arrival','v2:='+label+';');
+    const restored = initializeCurrentArrival(old,options);
+    assert.equal(restored,link);
+    assert.match(new URL(link).searchParams.get('arrival'),/^v2:@/);
+    assert.equal(currentPageLink(link,options).title,caption);
+    assert.equal(new URL(projectDocumentsLink(link,options)).hash,'#page-1-line-1');
+    const file = move(link,'read.html?doc=docs/gui/math.lm2&lang='+lang+'#line-42',caption,'#line-8',{destinationTitle:'LMX Math'});
+    assert.equal(currentPageLink(file,options).title,'math.lm2');
+    assert.equal(new URL(currentPageLink(file,options).href).hash,'#line-42');
+    assert.equal(ancestorLinks(file,options).at(-1).title,caption);
+    assert.doesNotMatch(new URL(file).href,/%D[01]/i);
+  }
 });

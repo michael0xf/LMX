@@ -130,6 +130,12 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 /* Keep source-file line breaks available to both the screen and copy-paste. */
 .doc-page .line-content { white-space: pre-line; overflow-wrap: anywhere; }
 .doc-page pre .line-content { white-space: pre-wrap; tab-size: 4; }
+/* Scroll the whole listing together. Plain text and print keep wrapping. */
+@media screen {
+  .doc-page pre[data-source-code] { max-width: 100%; overflow-x: auto; }
+  .doc-page pre[data-source-code] .line-content { white-space: pre; overflow-wrap: normal; }
+  .doc-page pre[data-source-code] .source-chunk { min-width: max-content; }
+}
 /* Keep every source line in the DOM for anchors, search and exact copying;
    defer the expensive layout of offscreen chunks in large C amalgamations. */
 .doc-page pre .source-chunk {

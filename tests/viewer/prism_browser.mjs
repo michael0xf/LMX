@@ -176,6 +176,23 @@ try {
   await loaded(page, "html/prism-test.md");
   const blocks = page.locator(".doc-page pre");
   assert.equal(await blocks.count(), 6);
+  await page.setViewportSize({width: 375, height: 760});
+  const layout = await blocks.evaluateAll(nodes => nodes.map(pre => ({
+    wrap: getComputedStyle(pre.querySelector(".line-content")).whiteSpace,
+    overflow: pre.scrollWidth > pre.clientWidth
+  })));
+  assert.deepEqual(layout.map(item => item.wrap), ["pre", "pre", "pre", "pre", "pre", "pre-wrap"]);
+  assert.ok(layout[0].overflow && !layout[5].overflow);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+  await page.locator("[data-find-input]").fill("window.pwned");
+  await page.locator("[data-find-input]").press("Enter");
+  await page.waitForFunction(() => getSelection()?.toString() === "window.pwned");
+  assert.ok(await blocks.first().evaluate(pre => {
+    const hit = getSelection().getRangeAt(0).getBoundingClientRect(), box = pre.getBoundingClientRect();
+    return pre.scrollLeft > 0 && hit.left >= box.left - 1 && hit.right <= box.right + 1;
+  }));
+  await page.setViewportSize({width: 1280, height: 1080});
+  checks.push("Only code scrolls horizontally on narrow screens and find reveals offscreen columns");
   assert.equal(await blocks.nth(0).textContent(), source.replaceAll("\r\n", "\n"));
   assert.equal(await blocks.nth(1).textContent(), lmx);
   assert.equal(await blocks.nth(1).getAttribute("class"), "lmx-highlight");
@@ -268,6 +285,7 @@ try {
     await page.goto(origin + "/LMX/html/read.html?lang=en");
     await page.locator('input[type="file"]').setInputFiles({ name, mimeType: "text/plain", buffer: Buffer.from(source) });
     await page.locator("pre.c-highlight .c-token-number").first().waitFor();
+    assert.equal(await page.locator(".navigation-current-link").textContent(), name);
     await exactText(page, source);
   }
   checks.push("Local file picker detects .C/.H and preserves source text");

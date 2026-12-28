@@ -2,7 +2,7 @@
 /** Explicit ancestor links carried by each URL. No browser-history or storage inference. */
 import {parseRepositorySource} from './source-links.mjs';
 import {COMPACT_CONTEXT_PREFIX, encodeTrailTuples, decodeTrailTuples,
-  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs?v=64';
+  encodeArrivalTuple, decodeArrivalTuple, registeredCaption} from './navigation-context-codec.mjs?v=66';
 
 export const NAVIGATION_TRAIL_PARAM = 'trail';
 export const CURRENT_ARRIVAL_PARAM = 'arrival';
@@ -140,6 +140,7 @@ export function canonicalViewerReference(value, {htmlDir, language, patternDocum
   if (reference.revision) clean.searchParams.set('ref', reference.revision);
   const path = reference.revision ? reference.path : bilingualIdentity(reference.path, patternDocuments);
   return {ref:clean.pathname.slice(config.site.pathname.length) + clean.search,
+    fileName:/\.md$/i.test(reference.path) ? null : reference.path.split('/').pop(),
     identity:'document:' + path + (reference.revision ? '@' + reference.revision : ''), fixedRoot:false};
 }
 
@@ -223,9 +224,17 @@ function putArrival(url, arrival) {
   return url;
 }
 
-function destinationArrival(destination, options) {
+// A source file owns its panel title. Keep custom captions on documents
+// without a registered name, and never change the saved arrival position.
+function panelTitle(target, label) {
+  return title(target.fileName || registeredCaption(target.ref, label) || label, target.ref);
+}
+
+function destinationArrival(destination, target, options) {
   const label = String(options.destinationTitle || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
-  return label ? {title:title(label), position:position(destination.hash)} : readArrival(destination);
+  const arrival = label ? {title:label, position:position(destination.hash)} : readArrival(destination);
+  if (arrival) arrival.title = panelTitle(target, arrival.title);
+  return arrival;
 }
 
 function encode(entries) {
@@ -290,7 +299,7 @@ export function withNavigationTrail(href, options = {}) {
     for (const [key, value] of destination.searchParams)
       if (!['doc', 'lang', 'ref', NAVIGATION_TRAIL_PARAM, CURRENT_ARRIVAL_PARAM, 'operators-return'].includes(key)) landing.searchParams.append(key, value);
     landing.hash = destination.hash;
-    const arrival = from?.identity === target.identity ? readArrival(current) : destinationArrival(destination, options);
+    const arrival = from?.identity === target.identity ? readArrival(current) : destinationArrival(destination, target, options);
     return navigationHref(putArrival(landing, arrival));
   }
   if (!current) return original;
@@ -300,7 +309,7 @@ export function withNavigationTrail(href, options = {}) {
   if (ancestor >= 0) trail = trail.slice(0, ancestor);
   else if (from && from.identity !== target.identity && options.addressableCurrent !== false)
     trail.push({...from, position:position(options.positionHash ?? current.hash), title:currentArrival?.title || title(options.title, from.ref)});
-  const arrival = from?.identity === target.identity ? currentArrival : destinationArrival(destination, options);
+  const arrival = from?.identity === target.identity ? currentArrival : destinationArrival(destination, target, options);
   return navigationHref(putArrival(putTrail(destination, trail), arrival));
 }
 
@@ -323,8 +332,11 @@ export function initializeCurrentArrival(currentUrl, options = {}) {
   if (!from || options.addressableCurrent === false) return String(currentUrl);
   const arrival = readArrival(current) || {title:title(options.title, from.ref),
     position:position(options.initialHash ?? current.hash)};
-  // Old shared links remain readable and become compact after the document loads.
-  return navigationHref(putArrival(putTrail(current, readNavigationTrail(current, options)), arrival));
+  // Compact old shared links too, including the captions of earlier pages.
+  arrival.title = panelTitle(from, arrival.title);
+  const trail = readNavigationTrail(current, options);
+  for (const entry of trail) entry.title = panelTitle(entry, entry.title);
+  return navigationHref(putArrival(putTrail(current, trail), arrival));
 }
 
 /** The final document link stays at its original arrival, even after scrolling. */

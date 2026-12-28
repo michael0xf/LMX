@@ -76,7 +76,7 @@
 
   const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v65</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v66</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -132,14 +132,16 @@
       const documents = navigationTrail.ancestorLinks(location.href, options);
       const current = navigationTrail.currentPageLink(location.href, options);
       if (current) documents.push(current);
+      else if (!options.addressableCurrent && section.dataset.rawSource === "true" && section.dataset.navigationTitle)
+        documents.push({current:true, title:section.dataset.navigationTitle});
       for (const entry of documents) {
         const separator = document.createElement("span");
         separator.className = "separator";
         separator.textContent = "·";
-        const link = document.createElement("a");
+        const link = document.createElement(entry.href ? "a" : "span");
         link.className = entry.current ? "navigation-current-link" : "navigation-ancestor-link";
         if (entry.current) link.setAttribute("aria-current", "page");
-        link.href = entry.href;
+        if (entry.href) link.href = entry.href;
         link.textContent = entry.title;
         link.title = entry.title;
         ancestors.append(separator, link);
@@ -172,7 +174,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=64", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=66", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -809,6 +811,7 @@
         el.classList.toggle("prism-highlight", prismSyntax && !cSyntax);
         el.classList.toggle("terminal-source", terminal);
         if (language) el.dataset.language = language;
+        el.toggleAttribute("data-source-code", !plain);
         // Keep the actual separators, including blank lines and a final LF.
         // Grid rows alone do not supply reliable plain-text clipboard breaks.
         const lines = text.matchAll(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$/g);
@@ -973,8 +976,8 @@
     updateSearchMetadata(pattern, operator);
     let sourceTitle = sourceName.split("/").pop();
     try { sourceTitle = decodeURIComponent(sourceTitle); } catch {}
-    section.dataset.navigationTitle = known ? title
-      : (markdown && section.querySelector("h1")?.textContent.trim()) || sourceTitle;
+    section.dataset.navigationTitle = !markdown ? sourceTitle : known ? title
+      : section.querySelector("h1")?.textContent.trim() || sourceTitle;
     renderNavigationAncestors(true);
     await numberRows();
     const date = new Date(modified || NaN);

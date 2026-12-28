@@ -270,6 +270,13 @@ function startNavigation(root) {
 
   const centerTarget = (target, behavior = "auto") => {
     const rect = target.getBoundingClientRect();
+    // A find hit can be beyond the visible columns of an unwrapped listing.
+    const listing = target.startContainer?.parentElement?.closest("pre[data-source-code]");
+    if (listing && listing.scrollWidth > listing.clientWidth) {
+      const left = listing.getBoundingClientRect().left;
+      if (rect.left < left || rect.right > left + listing.clientWidth)
+        listing.scrollLeft += rect.left - left - Math.max(0, (listing.clientWidth - rect.width) / 2);
+    }
     const toolbarHeight = toolbarOffset();
     const usableHeight = Math.max(1, viewportHeight() - toolbarHeight);
     const targetViewportCenter = toolbarHeight + usableHeight / 2;

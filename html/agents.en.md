@@ -1,6 +1,8 @@
 # API for agents
 
 <a id="agents"></a>
+An agent can work with Commander through its [local API](commander.en.md#agents) or [MCP server over HTTP](#mcp). In [chat](chat.en.md), ask it to compare the two panels and suggest files to copy. You confirm the operation.
+
 An application programming interface (API) lets an agent inspect a running application and carry out a user’s request. The owner decides which operations to offer. For example, the [LMX Commander keyboard reference](commander-service.en.md) lets an agent check the current selection, find another article and move the cursor to it.
 
 ## Giving the agent a task

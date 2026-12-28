@@ -640,7 +640,7 @@ For the first time the agent and I consult the same [book](#catalog). We read th
 
 The library itself, including the kernel graph and loader, takes up **10.36 MB** (Linux x86-64, `liblmx.so`) and **10.30 MB** (Windows x64, `lmx.dll`). What else you need to download depends on the job.
 
-The full release of [LMX Commander 227-r4](verify-downloads.en.md#commander) for Linux x86-64 takes up 17.45 MB zipped and 53.65 MB unpacked. [LMX Commander 229-r1](verify-downloads.en.md#commander) for Windows x64 takes up 16.14 MB zipped and 48.90 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+The full release of [LMX Commander 229-r2](verify-downloads.en.md#commander) for Linux x86-64 takes up 17.64 MB zipped and 54.33 MB unpacked. [LMX Commander 229-r2](verify-downloads.en.md#commander) for Windows x64 takes up 16.14 MB zipped and 48.90 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

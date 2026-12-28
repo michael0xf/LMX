@@ -1,5 +1,7 @@
 # Agent chat
 
+**Built-in AI chat, a [local API](read.html?doc=commander&lang=en#agents) and an [MCP server over HTTP](read.html?doc=agents&lang=en#mcp).** Ask an agent to compare the two panes, locate a file and propose a copy. You confirm the operation.
+
 Press **Alt+A** in a directory or editor in [LMX Commander](commander.en.md#tools). A line for your question appears in the other panel. The filename in the heading helps identify the conversation. You can check what the agent will receive before you send the question.
 
 [Opening chat](#open) · [Settings](#profile) · [Questions and answers](#question) · [Proposals](#proposals) · [An example with the player](#player)

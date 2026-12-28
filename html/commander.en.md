@@ -1,6 +1,10 @@
 # LMX Commander
 
-LMX Commander is a two-panel file manager with a command line. To copy a file, open the source directory in one panel and the destination directory in the other. Move the cursor to the filename in the source directory and press **F5**. Both paths are already available to Commander. Check the destination and confirm the copy.
+LMX Commander is a standalone application with windowed and terminal modes. The same **F5** key copies a directory tree to [another computer](read.html?doc=commander&lang=en#remote) or a single cell from MySQL to MongoDB.
+
+**A two-pane file manager** with a [distinctive way to select groups of files](#selection). Select files from different directories as a group. For example, select an entire project, exclude the build directory, then add back just the latest build log.
+
+The command line is at the bottom of the window. To copy a file, open the source directory in one panel and the destination directory in the other. Move the cursor to the filename in the source directory and press **F5**. Both paths are already available to Commander. Check the destination and confirm the copy.
 
 The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 
@@ -129,7 +133,7 @@ Press **F3** to open the [order file](https://github.com/michael0xf/LMX/blob/mai
 
 The jazz concert has been moved from six to seven. You change the time on the notice while a colleague corrects the hall number. Your colleague saves first. Save your own copy now and the audience will arrive on time, in the wrong hall.
 
-In Commander you can share a single notice. Open it in two windows. Each of you has a cursor, a private draft and an Undo command of your own. A Mix service keeps the shared text and its history. It uses [World Wide Mix (WWM)](operators/basic.en.md#wwm-api) to exchange changes.
+In Commander you can share a single notice. Open it in two windows. Everyone working on a shared Mix document has a separate cursor and draft. **Ctrl+Z** undoes your edits while preserving your colleagues’ changes. A Mix service keeps the shared text and its history. It uses [World Wide Mix (WWM)](operators/basic.en.md#wwm-api) to exchange changes.
 
 ### Opening a shared document
 

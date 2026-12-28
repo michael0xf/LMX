@@ -2,10 +2,10 @@
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](https://michael0xf.github.io/LMX/)
 
-Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/227-r4/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
+Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/229-r2/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-227-r4-linux-x86_64.zip -sigfile LMX-Commander-Window-227-r4-linux-x86_64.zip.sig
+openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-229-r2-linux-x86_64.zip -sigfile LMX-Commander-Window-229-r2-linux-x86_64.zip.sig
 ```
 
 Look for `Signature Verified Successfully`. If verification fails, do not run the program. Sizes refer to the ZIP files, using 1 MB = 1,000,000 bytes.
@@ -13,8 +13,8 @@ Look for `Signature Verified Successfully`. If verification fails, do not run th
 <a id="commander"></a>
 ## LMX Commander
 
-- [Linux x86-64 · 227-r4 · ZIP 17.45 MB](downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip) · 53.65 MB unpacked · [.sig](downloads/227-r4/LMX-Commander-Window-227-r4-linux-x86_64.zip.sig) · [SHA-256](downloads/227-r4/SHA256SUMS) · [Checksum file signature](downloads/227-r4/SHA256SUMS.sig)
-- [Windows x64 · 229-r1 · ZIP 16.14 MB](downloads/229-r1/LMX-Commander-Window-229-r1-windows-x64.zip) · 48.90 MB unpacked · [.sig](downloads/229-r1/LMX-Commander-Window-229-r1-windows-x64.zip.sig) · [SHA-256](downloads/229-r1/SHA256SUMS) · [Checksum file signature](downloads/229-r1/SHA256SUMS.sig)
+- [Linux x86-64 · 229-r2 · ZIP 17.64 MB](downloads/229-r2/LMX-Commander-Window-229-r2-linux-x86_64.zip) · 54.33 MB unpacked · [.sig](downloads/229-r2/LMX-Commander-Window-229-r2-linux-x86_64.zip.sig) · [SHA-256](downloads/229-r2/SHA256SUMS) · [Checksum file signature](downloads/229-r2/SHA256SUMS.sig)
+- [Windows x64 · 229-r2 · ZIP 16.14 MB](downloads/229-r2/LMX-Commander-Window-229-r2-windows-x64.zip) · 48.90 MB unpacked · [.sig](downloads/229-r2/LMX-Commander-Window-229-r2-windows-x64.zip.sig) · [SHA-256](downloads/229-r2/SHA256SUMS) · [Checksum file signature](downloads/229-r2/SHA256SUMS.sig)
 
 Extract the ZIP and open the `LMX-Commander` directory.
 
@@ -25,9 +25,7 @@ Extract the ZIP and open the `LMX-Commander` directory.
 
 [Getting started](commander-download.en.md).
 
-[LMX Paint](paint.en.md) and [LMX Math](math.en.md) run in windowed mode. The [SSH terminal](ssh.en.md) uses the system OpenSSH client. Press **Alt+N** for [shared editing](commander.en.md#wwm). The `mix service` command starts the [microservice builder](microservice.en.md#service).
-
-The built-in [MP3 player](tools.en.md#player) runs in graphical mode. The [database navigator](db-navigator.en.md) supports SQLite, MySQL, PostgreSQL and MongoDB. Compilers and Python are installed separately.
+[Applications in the full edition](read.html?doc=tools&lang=en#applications)
 
 <a id="abi1"></a>
 ## Embedded library 229-abi1-preview1

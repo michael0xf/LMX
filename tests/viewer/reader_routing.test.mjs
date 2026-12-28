@@ -99,9 +99,29 @@ test("both editions render a stable project list and the language page links bac
     assert.equal(sections.match(/<li>/g).length, 14);
     assert.ok(sections.includes('<li><span id="md-downloads">'));
     const download = index.split('id="md-downloads"')[1].split("</ol>")[0];
-    assert.ok(download.indexOf("<h2") > download.indexOf("LMX-Commander-Window-"));
-    assert.ok(download.includes("doc=microservice&amp;lang=" + lang + "#service"));
-    assert.ok(download.includes("doc=commander&amp;lang=" + lang + "#shared-replace"));
+    // After the builds only links to the corresponding application pages
+    // belong here. Their descriptions live on those pages.
+    const release = download.split("</ul>")[0];
+    const builds = [...release.matchAll(/<li>[^<]*<a href="downloads\/[^"]*LMX-Commander-Window-[^"]+\.zip"[^>]*>.*?<\/li>/g)];
+    assert.ok(builds.some(([li]) => li.includes("-linux-x86_64.zip")));
+    assert.ok(builds.some(([li]) => li.includes("-windows-x64.zip")));
+    const shortcuts = release.slice(builds.at(-1).index + builds.at(-1)[0].length);
+    assert.match(shortcuts, /<li><a /);
+    assert.equal(shortcuts.replace(/<a href="[^"]+">[^<]+<\/a>|<\/?li>|[\s·]/g, ""), "");
+    const programs = new Set();
+    for (const [, href] of shortcuts.matchAll(/href="([^"]+)"/g)) {
+      const target = new URL(href.replaceAll("&amp;", "&"), htmlDir);
+      assert.equal(target.searchParams.get("lang"), lang);
+      const doc = route(target);
+      const page = render(doc, lang);
+      if (target.hash) assert.ok(page.includes('id="md-' + target.hash.slice(1) + '"'), href);
+      programs.add(doc + target.hash);
+    }
+    for (const target of ["commander", "db-navigator", "microservice", "tools#notes", "commander#wwm",
+      "chat", "agents", "agents#mcp", "language#interpreter", "paint", "ssh", "math", "tools#player",
+      "tools#calculator", "tools#archives", "tools#processes", "tools#applications"]) {
+      assert.ok(programs.has(target), target);
+    }
     const contents = links(sections);
     assert.equal(contents.length, 13);
     assert.deepEqual(contents.slice(0, 4).map(route), ["language", "commander", "agents", "microservice"]);

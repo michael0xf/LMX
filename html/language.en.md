@@ -10,7 +10,10 @@
 8. [Project repository](https://github.com/michael0xf/LMX)
 9. [LMX project documents](index.html?lang=en#project-documents)
 
-**Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime. A program modifies itself while running using the language's own facilities — including loading new code fragments on the fly — and can automatically save (serialize) its current state back into source files.
+**Lingvamyxa (LMX)** is a self-hosted (written in itself), homoiconic actor language for Live Programming, with a persistent runtime.
+
+<a id="interpreter"></a>
+The **live LMX interpreter** in [Commander](commander.en.md) runs programs without an external compiler. A running program can modify its own code, load new fragments and automatically save its current state directly in its source text.
 
 ```lmx
 observer:
@@ -107,8 +110,8 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 The kit also includes headers, examples, the Python package, a verification program and licenses.
 
-- [LMX Commander 227-r4 for Linux x86-64](verify-downloads.en.md#commander) · ZIP 17.45 MB · 53.65 MB unpacked
-- [LMX Commander 229-r1 for Windows x64](verify-downloads.en.md#commander) · ZIP 16.14 MB · 48.90 MB unpacked
+- [LMX Commander 229-r2 for Linux x86-64](verify-downloads.en.md#commander) · ZIP 17.64 MB · 54.33 MB unpacked
+- [LMX Commander 229-r2 for Windows x64](verify-downloads.en.md#commander) · ZIP 16.14 MB · 48.90 MB unpacked
 
 The full Commander package includes graphical and terminal modes, built-in applications and database drivers. Compilers and Python are installed separately. On Linux, the window uses the system FreeType, HarfBuzz and Fontconfig libraries. To build programs, [install the LMX translator and C compiler together](verify-downloads.en.md#compiler).
 

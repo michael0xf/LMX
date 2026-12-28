@@ -1,6 +1,6 @@
 # LMX Math
 
-Change a parameter in LMX Math and the plot updates immediately. Reduce the angle between successive sunflower seeds from 137.50776° to 135°. Straight rays take the place of the spirals. Can you predict how many rays will appear?
+Change a parameter in **LMX Math** and the plot updates immediately. Set the angle between successive seeds in the [sunflower model](#sunflower) to 135° and watch the spirals turn into eight rays. [Ideas for your own programs](#experiments) range from plotting a signal’s spectrum to tracing a satellite’s orbit.
 
 [Demonstrations](#demos) · [Sunflower](#sunflower) · [Parabola](#parabola) · [Program](#program) · [What else to plot](#experiments) · [Asking about a plot](#agent)
 

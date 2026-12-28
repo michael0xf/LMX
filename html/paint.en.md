@@ -1,6 +1,6 @@
 # LMX Paint
 
-Use LMX Paint to resize an image, extend or crop its canvas, and edit individual pixels under a magnifier. The left panel shows the image at actual size. The right panel shows a magnified detail. You can draw in either panel.
+In windowed mode, **LMX Paint** lets you resize the [image](#size) and [canvas](#canvas) independently. Edit pixels [under a magnifier](#lens) on the right and see the result at actual size on the left. You can draw in either panel. Press **F2** to [convert between image formats](#save) or [put a JPEG into a PDF and extract it again](#pages) without recompression.
 
 [Image size](#size) · [Canvas size](#canvas) · [Editing under the magnifier](#lens) · [Colour and opacity](#colour) · [Converting images](#save) · [PDF and TIFF pages](#pages) · [Asking the agent](#agent)
 

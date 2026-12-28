@@ -9,14 +9,56 @@ NcScript:
     import: @layout
     source:
         path :@char
-        arena :@KernelArena
         return: int
-        execute:
+        read:
+            # --run -N reads the IDE snapshot from the pipe. Only digits
+            # after the dash select this mode. - and -1.lmx remain filenames.
+            if: path[0] = '-' && path[1] != 0 && c.strspn(path + 1 "0123456789") = c.strlen(path + 1)
+                return: source\snapshot(path)
             count :size_t 0U
             bytes :@char Platform\path_out_count\read(path @count)
             if: bytes = 0
                 c.fprintf(c.stderr "%s: cannot read script\n" path)
                 return: 2
+            return: program\execute(path bytes count)
+        snapshot:
+            count :size_t 0U
+            i :size_t 1U
+            while: path[i] != 0
+                digit :size_t (cast: (size_t) (path[i] - '0'))
+                if: count > ((cast: (size_t) -1) - 1U - digit) / 10U
+                    c.fputs("IDE: invalid source length\n" c.stderr)
+                    return: 2
+                count := count * 10U + digit
+                i += 1U
+            # Raw input is ReadFile on Windows. An early EOF, extra bytes or
+            # a read error must never start even a syntactically valid prefix.
+            bytes :@char (cast: (@char) Memory\bytes\allocate(count + 1U))
+            if: bytes = 0
+                c.fputs("IDE: no memory for the source text\n" c.stderr)
+                return: 2
+            used :size_t 0U
+            while: used <= count
+                want :size_t count + 1U - used
+                if: want > 65536U
+                    want := 65536U
+                got :longlong Platform\bytes_count_to_longlong\input(bytes + used want)
+                if: got = 0LL && used = count
+                    return: program\execute("IDE" bytes count)
+                if: got <= 0LL
+                    break
+                used += (cast: (size_t) got)
+            Memory\address\free(bytes)
+            c.fputs("IDE: cannot read the exact source snapshot\n" c.stderr)
+            return: 2
+    # Takes ownership of the bytes for either source.
+    program:
+        path :@char
+        bytes :@char
+        count :size_t
+        return: int
+        execute:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             refusal :@P0Document 0
             root :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
             first :size_t length(root)
@@ -96,7 +138,7 @@ NcScript:
                 return: 2
             c.memcpy(path arg\storage length(arg))
             path[length(arg)] := 0
-            status :int source\execute(path Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()))
+            status :int source\read(path)
             Memory\address\free(path)
             return: status & 255
 

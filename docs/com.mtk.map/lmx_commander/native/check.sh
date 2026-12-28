@@ -28,7 +28,7 @@ if [ "${LMX_NO_AUDIO:-0}" != 1 ]; then
     LMX_TEST_AUDIO=1 sh "$here/build.sh" "$tool" "$work/silent"
     silent=$work/silent/lmx_commander
 fi
-script_case=scripts
+script_case='scripts ide'
 if [ "${LMX_START:-full}" = compact ]; then script_case=; fi
 CHECK_SILENT="$silent" CHECK_FRAMES="${1:-}" \
     sh "$here/tests/pty.sh" "$tool" "$work/normal/lmx_commander" \

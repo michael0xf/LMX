@@ -213,6 +213,19 @@ static int nc_win_script(const char *cwd, const char *path) {
     int slot, result = -1;
     for (slot = 1; slot <= 17 && nc_processes[slot].process; ++slot) {}
     if (slot > 17 || !n || n >= 4096 || !path || strchr(path, '"')) return -1;
+    if (path[0] == '-' && path[1] && strspn(path + 1, "0123456789") == strlen(path + 1)) {
+        WCHAR arg[32], command[4160];
+        if (!MultiByteToWideChar(CP_UTF8, 0, path, -1, arg, 32)) return -1;
+        folder = nc_win_path(cwd);
+        if (!folder) return -1;
+        wcscpy(command, L"\"");
+        wcscat(command, exe);
+        wcscat(command, L"\" --run ");
+        wcscat(command, arg);
+        result = nc_win_create(slot, exe, command, folder + 4, 0, 0, 0, 0);
+        free(folder);
+        return result;
+    }
     file = nc_win_path(path);
     folder = nc_win_path(cwd);
     if (file && folder) {

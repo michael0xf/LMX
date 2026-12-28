@@ -563,6 +563,35 @@ CmdText:
                 return: CmdText\outcome\fail(rc)
             CmdText\State\saving := 0
             return: CmdText\buffers\rebase()
+    # Snapshot the complete piece table, including edits which have not
+    # been saved to disk. Never run just the prefix of a binary document.
+    snapshot:
+        memoryOnly :int
+        return: @char
+        read:
+            length :longlong CmdText\progress\size()
+            size :size_t (cast: (size_t) length)
+            if: length < 0 || (cast: (longlong) size) != length || size + 1U = 0U
+                return: 0
+            if: memoryOnly = 0 && CmdText\io\verify() < 0
+                return: 0
+            data :@char (cast: (@char) c.malloc(size + 1U))
+            if: data = 0
+                return: 0
+            pos :longlong 0
+            while: pos < length
+                part :@char CmdText\span\get(pos)
+                n :int CmdText\State\available
+                if: part = 0 || n <= 0 || n > length - pos
+                    c.free(data)
+                    return: 0
+                c.memcpy(data + pos part (cast: (size_t) n))
+                pos += n
+            data[pos] := 0
+            if: c.memchr(data 0 size) != 0 || (memoryOnly = 0 && CmdText\io\verify() < 0)
+                c.free(data)
+                return: 0
+            return: data
     position:
         pos :longlong
         return: longlong

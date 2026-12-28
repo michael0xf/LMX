@@ -1,0 +1,76 @@
+# A real Commander child consumes the unsaved bytes on F9. No external
+# compiler is present in the test directory, and F5 must not run any code.
+IdeCheck:
+    start:
+        return: int
+        run:
+            name :@char "Left/a.lmx"
+            draft :@char "Left/new.lmx"
+            bad :@char "hello:\r\n    ж: )\r\n"
+            fixed :@char "hello:\r\n    ж: 7\r\n"
+            if: Panels.test\prepare() = 0 || Panels.file\put(name bad) = 0 || Panels.file\put("Right/other.txt" "free") = 0
+                return: 1
+            if: Panels.file\put("Left/zero.lmx" "Div:\n    n :int\n    return: int\n    run:\n        return: 5 / n\nDiv\\run(0)\n") = 0
+                return: 1
+            if: Panels.file\put("Left/zzz.lmx" "c.puts(\"loop-ready\")\nwhile: 1 = 1\n    continue\n") = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 26)
+            PseudoTerminal.timed\wait("" "other.txt" 1 60000U)
+            Panels.frame\step("\033[B\033y\033[F\033[A\033[A\r" "1:1  F2 Save")
+            check.line\has(0 "IDE Edit")
+            check.line\has(0 "other.txt")
+            # CRLF, a two-byte letter and a closing parenthesis. The Reader
+            # reports byte 9 while the editor should show character 8.
+            check.screen\step("\033[15~" "unmatched closing parenthesis")
+            check.line\has(0 "Error 2:9")
+            check.screen\step("\r" "2:8  F2 Save")
+            check.screen\step("\033[3~7" "ж: 7")
+            check.screen\step("\033[15~" "Syntax OK")
+            Panels.expect\that(Panels.file\same(name bad) "Checking saved the draft" name)
+            check.screen\step("\033OS" "2:9  F2 Save")
+            check.screen\step("\033OQ" "SAVE")
+            check.screen\step("y" "Saved")
+            Panels.expect\that(Panels.file\same(name fixed) "Wrong byte was replaced or CRLF changed" name)
+            # Leave the first tab open. The new file is empty on disk.
+            check.screen\step("\033OP\033[H\rnew.lmx\r" "1:1  F2 Save")
+            check.screen\step("c.puts(\"draft-only\")\rc.exit(17)" "c.exit(17)")
+            check.screen\step("\024" "2:9  F2 Save")
+            check.line\has(0 "ж: 7")
+            check.screen\step("\024" "c.exit(17)")
+            check.screen\step("\033[15~" "Syntax OK")
+            check.screen\step("\033[17~" "No program run yet")
+            check.screen\step("\033OS" "IDE Edit *")
+            # F9 must recheck a draft that changed after a successful F5.
+            check.screen\step(")\033[20~" "unmatched closing parenthesis")
+            check.screen\step("\033OS\177" "2:11  F2 Save")
+            PseudoTerminal.timed\wait("\033[20~" "[exit 17]" 1 60000U)
+            check.line\has(0 "IDE Output")
+            check.line\has(0 "draft-only")
+            check.line\has(0 "other.txt")
+            Panels.expect\that(Panels.file\same(draft "") "F9 wrote an unsaved document" draft)
+            check.screen\step("\033OS" "c.exit(17)")
+            check.screen\step("\033" "DISCARD CHANGES")
+            check.screen\step("y" "ж: 7")
+            check.screen\step("\033" "zero.lmx")
+            # Division by zero is legal syntax. Only execution can reject it.
+            check.screen\step("\033[F\033[A\033y\033[F\033[A\033[A\r" "Div\\run(0)")
+            check.screen\step("\033[15~" "Syntax OK")
+            PseudoTerminal.timed\wait("\033[20~" "[exit 1]" 1 60000U)
+            check.line\has(0 "an operation with no value")
+            check.screen\step("\033OS" "Div\\run(0)")
+            check.screen\step("\033" "zzz.lmx")
+            # A running process belongs to the session. Closing its editor
+            # and declining a restart must both leave it running.
+            check.screen\step("\033[F\033y\033[F\033[A\033[A\r" "while: 1 = 1")
+            PseudoTerminal.timed\wait("\033[20~" "loop-ready" 1 60000U)
+            check.screen\step("\033OS" "while: 1 = 1")
+            check.screen\step("\033" "zero.lmx")
+            check.screen\step("\033[H\033[B\033y\033[F\033[A\033[A\r" "ж: 7")
+            check.screen\step("\033[17~" "loop-ready")
+            check.screen\step("\033[20~" "Stop and restart?")
+            check.screen\step("n" "loop-ready")
+            check.screen\step("\033[19~" "Stop program?")
+            check.screen\step("y" "[exit 137]")
+            check.screen\step("\033OS" "ж: 7")
+            check.screen\step("\033" "zero.lmx")
+            return: check.terminal\close()

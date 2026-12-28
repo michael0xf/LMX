@@ -1254,7 +1254,7 @@ NcWindow:
         load:
             coloring\clear()
             suffix :@char c.strrchr(State\filename '.')
-            if: suffix = 0 || State\editable
+            if: suffix = 0 || (State\editable && NcIde\State\owner = 0)
                 return: 0
             if: c.strcasecmp(suffix ".lm2") != 0 && c.strcasecmp(suffix ".lm3") != 0 && c.strcasecmp(suffix ".lmx") != 0
                 return: 0
@@ -1560,6 +1560,8 @@ NcWindow:
         paint:
             if: State\results
                 return: results\paint(p)
+            if: p = NcIde\State\owner && NcIde\State\view != 0
+                return: NcIde\paint\draw(p selected)
             buf :[16384]char
             s :@char @buf[0]
             row :int CmdText\view\line()
@@ -1609,6 +1611,8 @@ NcWindow:
                 NcConsole\line\put(p\y + 1 + i p\x 6 2 @digits[0])
                 sourceLine\paint((p\y + 1 + i) (p\x + 6) (p\w - 6) n s start style)
                 i += 1
+            if: p = NcIde\State\owner
+                return: NcIde\paint\draw(p selected)
             c.snprintf(s 16384U "%d:%d  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
             if: State\diagnostic != 0
                 c.snprintf(s 16384U "Reader %d at %d:%d  ^G Find   Esc Close" State\diagnostic State\problemLine State\problemColumn)
@@ -1625,6 +1629,8 @@ NcWindow:
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 s)
             return: 1
         close:
+            if: p = NcIde\State\owner
+                return: NcIde\editor\close(p)
             NcDbEditor.control\release()
             history\remember(p)
             coloring\clear()
@@ -1683,6 +1689,9 @@ NcWindow:
                 State\machineJob := 1
                 State\phase := 2
                 return: 1
+            if: NcIde\State\owner != 0
+                tab :@NcIde.Tab NcIde\tabs\current()
+                c.strcpy(tab\name State\filename)
             NcFind\view\remember(State\reader State\filename)
             State\note := "Saved"
             return: operation\refresh()
@@ -2451,6 +2460,8 @@ NcWindow:
         key :@char
         return: int
         choose:
+            if: c.strcmp(key "IDE") = 0
+                return: NcIde\editor\open(p)
             if: c.strcmp(key "SSH") = 0
                 if: c.nc_drives
                     State\note := "The SSH terminal requires Linux or macOS"
@@ -3345,7 +3356,10 @@ NcWindow:
                 prompt := 1
                 topCode :int buttons\draw(State\top 0 -1 0)
                 if: State\editable && State\reader = side\get(State\side) && State\popup = 0 && State\inputMode = 0 && State\results = 0 && State\phase = 0
-                    NcDbEditor.toolbar\draw(-1 0)
+                    if: NcIde\State\owner != 0
+                        NcIde\bar\draw(-1 0)
+                    else:
+                        NcDbEditor.toolbar\draw(-1 0)
                 else:
                     buttons\draw(State\bottom 1 -1 0)
                 space :int h - 3 - State\stacked
@@ -4001,6 +4015,8 @@ NcWindow:
                         return: locate\next(1)
                     if: typed = 4
                         origin :@Page side\get(1 - State\side)
+                        if: NcIde\State\owner != 0
+                            origin := current
                         to :@char NcDirectory\child\join(origin\folder State\line)
                         if: c.strlen(to) = 0U || NcDirectory\check\safe(to) = 0
                             State\note := "Invalid destination"
@@ -4036,7 +4052,13 @@ NcWindow:
             if: k = 1398 && State\shown && State\inputMode = 0 && c.nm_viewing() = 0
                 return: terminals\save(side\get(State\side))
             if: State\reader != 0 && State\inputMode = 0
-                return: editing\press(k)
+                if: NcIde\State\owner = 0
+                    return: editing\press(k)
+                if: current = State\reader
+                    return: NcIde\key\press(current k)
+                if: k = 1010
+                    State\side := 1 - State\side
+                    return: 1
             if: k = 15
                 State\shown := 1 - State\shown
                 if: State\shown
@@ -4228,6 +4250,8 @@ NcWindow:
                     painted :int NcMachine.wait\draw()
                     dirty := 0
                 pause :int 60
+                if: NcIde\State\sent < NcIde\State\size && NcIde\runner\alive()
+                    pause := 1
                 if: State\phase = 2
                     pause := 0
                 # A partial pipe read or write should not buy another
@@ -4271,6 +4295,8 @@ NcWindow:
                     dirty := 1
                 if: NcEmbed\owner\pump(right\sample)
                     dirty := 1
+                if: NcIde\runner\pump()
+                    dirty := 1
                 if: playback\tick()
                     dirty := 1
                 if: (State\popup = 3 || State\popup = 4) && NcShared\exchange\pump()
@@ -4297,6 +4323,9 @@ NcWindow:
                         State\active := 0
                         State\shown := 1
                     dirty := 1
+            while: NcIde\State\owner != 0
+                NcIde\editor\close((cast: (@Page) NcIde\State\owner))
+            NcIde\runner\release()
             if: State\reader != 0
                 coloring\clear()
                 closed :int CmdText\view\close()

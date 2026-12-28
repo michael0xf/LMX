@@ -1,0 +1,617 @@
+include: "<port_operations.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The application borrows the normal editor in its own pane. File descriptors
+# and unsaved pieces stay with the tab. Only the keyboard owner swaps them.
+NcIde:
+    import: @layout
+    Tab:
+        next :@ 0
+        buffer :@ 0
+        name :@char 0
+        top :int 0
+        line :size_t 0U
+        column :size_t 0U
+        message :@char 0
+    State:
+        owner :@ 0
+        files :@ 0
+        spare :@ 0
+        empty :@ 0
+        view :int 0
+        choice :int 0
+        first :int 0
+        count :int 0
+        items :@int 0
+        prompt :int 0
+        console :@ 0
+        source :@char 0
+        path :@char 0
+        sent :size_t 0U
+        size :size_t 0U
+        scroll :int 0
+    ---
+    tabs:
+        return: @Tab
+        current:
+            return: (cast: (@Tab) State\files)
+        take:
+            tab :@Tab (cast: (@Tab) State\spare)
+            if: tab != 0
+                State\spare := tab\next
+                tab\next := 0
+                return: tab
+            if: State\empty = 0
+                State\empty := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(CmdText\State)))
+            if: State\empty = 0
+                return: 0
+            tab := (cast: (@Tab) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Tab)))
+            if: tab = 0
+                return: 0
+            tab\buffer := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) State\empty))
+            if: tab\buffer = 0
+                return: 0
+            return: tab
+    slot:
+        tab :@Tab
+        release:
+            c.free(tab\name)
+            c.free(tab\message)
+            tab\name := 0
+            tab\message := 0
+            tab\top := 0
+            tab\next := State\spare
+            State\spare := tab
+        reset:
+            tab\line := 0U
+            tab\column := 0U
+            c.strcpy(tab\message "F5 Check syntax without running")
+        swap:
+            if: tab = 0
+                return
+            p :@NcWindow.Page (cast: (@NcWindow.Page) State\owner)
+            (tab\top p\top) := (p\top tab\top)
+            b :@CmdText.State (cast: (@CmdText.State) tab\buffer)
+            # The generation identifies a live editor binding, never a path.
+            CmdText\State\generation += 1U
+            (CmdText\State\source b\source) := (b\source CmdText\State\source)
+            (CmdText\State\alternate b\alternate) := (b\alternate CmdText\State\alternate)
+            (CmdText\State\pending b\pending) := (b\pending CmdText\State\pending)
+            (CmdText\State\input b\input) := (b\input CmdText\State\input)
+            (CmdText\State\editable b\editable) := (b\editable CmdText\State\editable)
+            (CmdText\State\dirty b\dirty) := (b\dirty CmdText\State\dirty)
+            (CmdText\State\failed b\failed) := (b\failed CmdText\State\failed)
+            (CmdText\State\saving b\saving) := (b\saving CmdText\State\saving)
+            (CmdText\State\copied b\copied) := (b\copied CmdText\State\copied)
+            (CmdText\State\lengthOfText b\lengthOfText) := (b\lengthOfText CmdText\State\lengthOfText)
+            (CmdText\State\window b\window) := (b\window CmdText\State\window)
+            (CmdText\State\begin b\begin) := (b\begin CmdText\State\begin)
+            (CmdText\State\loaded b\loaded) := (b\loaded CmdText\State\loaded)
+            (CmdText\State\available b\available) := (b\available CmdText\State\available)
+            (CmdText\State\edits b\edits) := (b\edits CmdText\State\edits)
+            (CmdText\State\used b\used) := (b\used CmdText\State\used)
+            (CmdText\State\space b\space) := (b\space CmdText\State\space)
+            (CmdText\State\pieces b\pieces) := (b\pieces CmdText\State\pieces)
+            (CmdText\State\count b\count) := (b\count CmdText\State\count)
+            (CmdText\State\room b\room) := (b\room CmdText\State\room)
+            (CmdText\State\starts b\starts) := (b\starts CmdText\State\starts)
+            (CmdText\State\rows b\rows) := (b\rows CmdText\State\rows)
+            (CmdText\State\capacity b\capacity) := (b\capacity CmdText\State\capacity)
+            (CmdText\State\scanned b\scanned) := (b\scanned CmdText\State\scanned)
+            (CmdText\State\offset b\offset) := (b\offset CmdText\State\offset)
+            (CmdText\State\last b\last) := (b\last CmdText\State\last)
+            (CmdText\State\caseless b\caseless) := (b\caseless CmdText\State\caseless)
+            (CmdText\State\other b\other) := (b\other CmdText\State\other)
+            (CmdText\State\row b\row) := (b\row CmdText\State\row)
+            (CmdText\State\column b\column) := (b\column CmdText\State\column)
+    document:
+        name :@char
+        return: int
+        open:
+            active :@Tab tabs\current()
+            prev :@Tab 0
+            tab :@Tab active
+            while: tab != 0
+                if: c.strcmp(name tab\name) = 0
+                    if: tab != active
+                        slot\swap(active)
+                        prev\next := tab\next
+                        tab\next := active
+                        slot\swap(tab)
+                    return: pane\show(tab)
+                prev := tab
+                tab := tab\next
+            if: NcDirectory\check\safe(name) = 0 || c.strlen(name) >= 8192U
+                NcWindow\State\note := "Invalid source file"
+                return: 1
+            tab := tabs\take()
+            if: tab = 0
+                return: 1
+            tab\name := (cast: (@char) c.malloc(8192U))
+            tab\message := (cast: (@char) c.malloc(512U))
+            if: tab\name = 0 || tab\message = 0
+                slot\release(tab)
+                return: 1
+            c.strcpy(tab\name name)
+            slot\reset(tab)
+            slot\swap(active)
+            if: CmdText\file\open(name 1) != 0
+                slot\swap(active)
+                slot\release(tab)
+                NcWindow\State\note := "Cannot open source file"
+                return: 1
+            tab\next := active
+            return: pane\show(tab)
+        create:
+            path :@CmdFiles.Path CmdFiles\frames\make()
+            if: path = 0
+                return: 0
+            fd :int -1
+            if: CmdFiles\resolve\pin(path 1 name) = 0
+                fd := c.openat(path\dst path\target (c.O_WRONLY | c.O_CREAT | c.O_EXCL | c.O_CLOEXEC) 0600)
+            CmdFiles\frame\close(path)
+            if: fd < 0
+                return: 0
+            c.close(fd)
+            return: 1
+    pane:
+        tab :@Tab
+        return: int
+        show:
+            State\files := tab
+            State\view := 0
+            NcWindow\State\editable := 1
+            NcWindow\State\detached := 0
+            c.strcpy(NcWindow\State\filename tab\name)
+            NcWindow\coloring\load()
+            return: 1
+    editor:
+        p :@NcWindow.Page
+        return: int
+        open:
+            if: NcScript.entry\enabled() = 0
+                NcWindow\State\note := "LMX IDE requires the interpreter"
+                return: 1
+            if: NcWindow\State\reader != 0 || c.strlen(NcWindow\State\line) != 0U
+                NcWindow\State\note := "Close the open document and clear the command line"
+                return: 1
+            NcWindow\listing\close(p)
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\top := 0
+            p\mode := 3
+            State\owner := p
+            NcWindow\State\reader := p
+            NcWindow\State\editable := 1
+            State\view := 3
+            files\list(p)
+            if: p\focus >= 0 && NcDirectory\info\folder(p\folder p\focus) = 0
+                name :@char NcDirectory\row\name(p\folder p\focus)
+                if: NcWindow\script\matches(p name)
+                    return: document\open(NcDirectory\child\join(p\folder name))
+            return: 1
+        close:
+            tab :@Tab tabs\current()
+            NcWindow\coloring\clear()
+            if: tab != 0
+                CmdText\view\close()
+                State\files := tab\next
+                slot\release(tab)
+                tab := tabs\current()
+                if: tab != 0
+                    slot\swap(tab)
+                    return: pane\show(tab)
+            c.free(State\items)
+            State\items := 0
+            State\owner := 0
+            State\view := 0
+            State\prompt := 0
+            NcWindow\State\reader := 0
+            NcWindow\State\editable := 0
+            NcWindow\State\full := 0
+            NcWindow\listing\close(p)
+            return: NcWindow\listing\refresh(p)
+    files:
+        p :@NcWindow.Page
+        return: int
+        list:
+            n :int NcDirectory\count\size(p\folder)
+            c.free(State\items)
+            table :@int (cast: (@int) c.calloc((cast: (size_t) n) + 1U sizeof(int)))
+            State\items := table
+            State\count := 1
+            State\choice := 0
+            State\first := 0
+            State\view := 3
+            if: table = 0
+                return: 1
+            i :int 0
+            while: i < n
+                if: NcWindow\script\matches(p NcDirectory\row\name(p\folder i)) && NcDirectory\info\folder(p\folder i) = 0
+                    table[State\count] := i
+                    State\count += 1
+                i += 1
+            return: 1
+        choose:
+            if: State\choice = 0
+                State\view := 4
+                c.strcpy(NcWindow\State\line "")
+                NcWindow\State\suffix := 0
+                return: 1
+            table :@int State\items
+            name :@char NcDirectory\row\name(p\folder table[State\choice])
+            return: document\open(NcDirectory\child\join(p\folder name))
+        create:
+            name :@char NcWindow\State\line
+            if: NcWindow\script\matches(p name) = 0 || c.strpbrk(name "/\\") != 0 || c.strlen(name) > 255U
+                NcWindow\State\note := "Enter a local name ending in .lmx"
+                return: 1
+            path :@char NcDirectory\child\join(p\folder name)
+            if: document\create(path) = 0
+                NcWindow\State\note := "Cannot create file. Choose a new name"
+                return: 1
+            name[0] := 0
+            opened :int document\open(path)
+            fresh :@ NcDirectory\path\open(NcDirectory\location\base(p\folder))
+            if: fresh != 0
+                NcDirectory\handle\close(p\folder)
+                p\folder := fresh
+            return: 1
+    # The IDE uses the same independent pipe book as a nested Commander.
+    # Its transcript, process handle and input cannot reach job 0 of a shell.
+    runner:
+        return: int
+        alive:
+            v :@NcEmbed.Local (cast: (@NcEmbed.Local) State\console)
+            return: v != 0 && v\count > 0
+        stop:
+            if: runner\alive() = 0
+                return: 0
+            v :@NcEmbed.Local (cast: (@NcEmbed.Local) State\console)
+            NcEmbed\scope\swap(v)
+            NcSessions\job\stop(0)
+            NcEmbed\scope\swap(v)
+            return: 1
+        pump:
+            if: runner\alive() = 0
+                return: 0
+            v :@NcEmbed.Local (cast: (@NcEmbed.Local) State\console)
+            NcEmbed\scope\swap(v)
+            job :@NcSessions.Job NcSessions\slots\find(0)
+            if: job != 0 && job\input >= 0
+                left :size_t State\size - State\sent
+                if: left > 65536U
+                    left := 65536U
+                wrote :int 0
+                if: left > 0U
+                    wrote := NcSessions\transfer\write(job\input State\source + State\sent (cast: (int) left))
+                if: wrote > 0
+                    State\sent += (cast: (size_t) wrote)
+                if: wrote < 0 || State\sent = State\size
+                    NcSessions\pipe\eof(job)
+                    State\sent := State\size
+            changed :int NcSessions\tick\pump()
+            NcEmbed\scope\swap(v)
+            return: changed && State\owner != 0
+        release:
+            NcEmbed\owner\close(State\console)
+            State\console := 0
+            c.free(State\source)
+            c.free(State\path)
+            State\source := 0
+            State\path := 0
+            State\sent := 0U
+            State\size := 0U
+            return: 1
+    launch:
+        text :@char
+        return: int
+        start:
+            v :@NcEmbed.Local (cast: (@NcEmbed.Local) State\console)
+            if: v = 0
+                v := (cast: (@NcEmbed.Local) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(NcEmbed\Local))))
+            path :@char c.strdup(NcWindow\State\filename)
+            if: v = 0 || path = 0
+                c.free(path)
+                return: 0
+            leaf :@char c.strrchr(path '/')
+            if: leaf = 0
+                c.free(path)
+                return: 0
+            cwd :@char path
+            leaf[0] := 0
+            if: leaf = path
+                cwd := "/"
+            n :size_t c.strlen(text)
+            token :[32]char
+            c.snprintf(@token[0] 32U "-%llu" (cast: (ulonglong) n))
+            NcEmbed\scope\swap(v)
+            NcSessions\tick\close()
+            status :int NcSessions\script\start(cwd @token[0])
+            NcEmbed\scope\swap(v)
+            leaf[0] := '/'
+            State\console := v
+            if: status < 0
+                c.free(path)
+                return: 0
+            c.free(State\source)
+            c.free(State\path)
+            State\source := text
+            State\path := path
+            State\size := n
+            State\sent := 0U
+            State\scroll := 0
+            State\view := 2
+            return: 1
+    check:
+        run :int
+        return: int
+        source:
+            tab :@Tab tabs\current()
+            if: tab = 0
+                return: 1
+            State\view := 1
+            slot\reset(tab)
+            text :@char CmdText\snapshot\read(0)
+            if: text = 0
+                c.strcpy(tab\message "Cannot read buffer. Check file changes or binary data")
+                return: 1
+            reason :[256]char
+            code :int MixaSyntax\syntax\check(text c.strlen(text) @(tab\line) @(tab\column) @reason[0] 256U)
+            if: code != 0
+                c.snprintf(tab\message 512U "Error %llu:%llu  %s" (cast: (ulonglong) tab\line) (cast: (ulonglong) tab\column) @reason[0])
+            else:
+                c.strcpy(tab\message "Syntax OK. Names and types are checked at run time")
+                if: run
+                    if: runner\alive()
+                        State\prompt := 1
+                    else:
+                        if: launch\start(text)
+                            return: 1
+                        c.strcpy(tab\message "Cannot start the LMX interpreter")
+            c.free(text)
+            return: 1
+    # A Reader column is a one-based byte position. The edit caret counts
+    # Unicode scalars, using the original bytes including any CRLF pairs.
+    message:
+        tab :@Tab
+        return: int
+        jump:
+            State\view := 0
+            if: tab\line > 0U && tab\line <= 2147483647U && tab\column > 0U
+                row :int (cast: (int) tab\line) - 1
+                offset :longlong CmdText\line\start(row)
+                if: offset >= 0
+                    NcWindow\State\detached := 0
+                    CmdText\caret\place(row 2147483647 (offset + (cast: (longlong) tab\column) - 1))
+            return: 1
+    paint:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        draw:
+            tab :@Tab tabs\current()
+            label :[8704]char
+            buf :@char @label[0]
+            title :@char "IDE Files"
+            hint :@char "Enter Open   Esc Back"
+            if: State\view = 1
+                title := "IDE Messages"
+                hint := "Enter Go to error   F4 Edit"
+                NcConsole\line\put(p\y + 1 p\x p\w 4 tab\message)
+            if: State\view = 2
+                title := "IDE Output"
+                hint := "F4 Edit   Up/Down Scroll"
+                if: runner\alive()
+                    title := "IDE Output - running"
+                    hint := "F4 Edit   F8 Stop"
+                v :@NcEmbed.Local (cast: (@NcEmbed.Local) State\console)
+                if: v = 0
+                    NcConsole\line\put(p\y + 1 p\x p\w 0 "No program run yet")
+                else:
+                    NcEmbed\scope\swap(v)
+                    height :int p\h - 2
+                    end :int NcSessions\tick\lines()
+                    if: State\scroll > end - height
+                        State\scroll := end - height
+                    if: State\scroll < 0
+                        State\scroll := 0
+                    i :int end - height - State\scroll
+                    if: i < 0
+                        i := 0
+                    row :int 1
+                    while: row <= height && i < end
+                        NcConsole\line\put(p\y + row p\x p\w 0 NcSessions\text\log(i))
+                        i += 1
+                        row += 1
+                    NcEmbed\scope\swap(v)
+            if: State\view = 3
+                if: State\choice < State\first
+                    State\first := State\choice
+                if: State\choice >= State\first + p\h - 2
+                    State\first := State\choice - p\h + 3
+                i :int State\first
+                while: i < State\count && i < State\first + p\h - 2
+                    rowName :@char "New file..."
+                    if: i > 0
+                        table :@int State\items
+                        rowName := NcDirectory\row\name(p\folder table[i])
+                    NcConsole\line\put(p\y + 1 + i - State\first p\x p\w (i = State\choice) rowName)
+                    i += 1
+            if: State\view = 4
+                title := "IDE New file"
+                hint := "Enter Create   Esc Cancel"
+                c.snprintf(buf 8704U "Name: %s" NcWindow\State\line)
+                NcConsole\line\put(p\y + 1 p\x p\w 4 buf)
+            if: State\view = 0
+                title := "IDE Edit"
+                if: CmdText\view\dirty()
+                    title := "IDE Edit *"
+                c.snprintf(buf 8704U "%d:%d  F2 Save  F3 Expand  ^T Next  Tab Panel" (CmdText\view\line() + 1) (CmdText\view\column() + 1))
+                hint := buf
+            else:
+                if: selected
+                    NcWindow\State\caretY := -1
+            if: State\prompt = 1
+                hint := "Stop and restart? Y/N"
+            if: State\prompt = 2
+                hint := "Stop program? Y/N"
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 hint)
+            name :@char ""
+            if: tab != 0
+                name := tab\name
+            if: State\view = 2 && State\path != 0
+                name := State\path
+            tail :@char c.strrchr(name '/')
+            if: tail != 0
+                name := tail + 1
+            c.snprintf(buf 8704U "%s  %s" title name)
+            NcConsole\line\put(p\y p\x p\w selected buf)
+            return: 1
+    bar:
+        x :int
+        y :int
+        return: int
+        draw:
+            width :int NcConsole\device\width()
+            row :int NcConsole\device\height() - 1
+            i :int 0
+            while: i < 10
+                label :@char "1 Files"
+                if: i = 1
+                    label := "2 Save"
+                if: i = 2
+                    label := "3 Size"
+                if: i = 3
+                    label := "4 Edit"
+                if: i = 4
+                    label := "5 Check"
+                if: i = 5
+                    label := "6 Output"
+                if: i = 6
+                    label := "7 Errors"
+                if: i = 7
+                    label := "8 Stop"
+                if: i = 8
+                    label := "9 Run"
+                if: i = 9
+                    label := "10 Quit"
+                left :int width * i / 10
+                right :int width * (i + 1) / 10
+                if: x < 0
+                    NcConsole\line\put(row left right - left 1 label)
+                if: y = row && x >= left && x < right
+                    return: 1001 + i
+                i += 1
+            return: 0
+    key:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        press:
+            tab :@Tab tabs\current()
+            if: State\prompt
+                request :int State\prompt
+                if: k = 27
+                    State\prompt := 0
+                if: k = 2000
+                    answer :@char NcConsole\text\key()
+                    if: answer[0] = 'n' || answer[0] = 'N'
+                        State\prompt := 0
+                        State\view := 2
+                    if: answer[0] = 'y' || answer[0] = 'Y'
+                        State\prompt := 0
+                        runner\stop()
+                        State\view := 2
+                        if: request = 1
+                            return: check\source(1)
+                return: 1
+            if: State\view = 4
+                if: k = 27
+                    c.strcpy(NcWindow\State\line "")
+                    State\view := 3
+                    return: 1
+                if: k = 13
+                    return: files\create(p)
+                return: NcWindow\commandLine\edit(k)
+            if: k = 1202
+                x :int NcConsole\Screen\mouseX
+                y :int NcConsole\Screen\mouseY
+                k := bar\draw(x y)
+                if: k = 0
+                    if: State\view = 3 && x >= p\x && x < p\x + p\w && y > p\y && y < p\y + p\h - 1
+                        at :int State\first + y - p\y - 1
+                        if: at < State\count
+                            if: at = State\choice
+                                return: files\choose(p)
+                            State\choice := at
+                    return: 1
+            if: k = 9
+                NcWindow\State\full := 0
+                NcWindow\State\side := 1 - NcWindow\State\side
+                return: 1
+            if: k = 1001
+                return: files\list(p)
+            if: State\view = 3 && k != 27 && k != 1004 && k != 1010
+                if: k = 1105
+                    State\choice := 0
+                if: k = 1106
+                    State\choice := State\count - 1
+                if: k = 1101 && State\choice > 0
+                    State\choice -= 1
+                if: k = 1102 && State\choice + 1 < State\count
+                    State\choice += 1
+                if: k = 13
+                    return: files\choose(p)
+                return: 1
+            if: tab = 0
+                return: editor\close(p)
+            if: k = 1004 || (k = 27 && State\view != 0)
+                State\view := 0
+                return: 1
+            if: k = 20
+                next :@Tab tab\next
+                if: next != 0
+                    last :@Tab next
+                    while: last\next != 0
+                        last := last\next
+                    last\next := tab
+                    tab\next := 0
+                    slot\swap(tab)
+                    slot\swap(next)
+                    return: pane\show(next)
+                return: 1
+            if: k = 1005 || k = 1009
+                return: check\source((k = 1009))
+            if: k = 1006
+                State\view := 2
+                return: 1
+            if: k = 1007
+                State\view := 1
+                return: 1
+            if: k = 1008
+                if: runner\alive()
+                    State\prompt := 2
+                else:
+                    NcWindow\State\note := "No program running"
+                return: 1
+            if: k = 1010 && (tab\next != 0 || CmdText\view\dirty() || runner\alive())
+                NcWindow\State\note := "Close files with Esc before quitting. F8 stops the program"
+                return: 1
+            if: State\view != 0 && k != 1002 && k != 1003 && k != 1010
+                if: State\view = 1 && k = 13
+                    return: message\jump(tab)
+                if: State\view = 2
+                    if: k = 1101 || k = 1203
+                        State\scroll += 1
+                    if: k = 1102 || k = 1204
+                        State\scroll -= 1
+                return: 1
+            old :longlong CmdText\progress\size()
+            ok :int NcWindow\editing\press(k)
+            if: State\owner != 0 && tabs\current() = tab && old != CmdText\progress\size()
+                slot\reset(tab)
+                NcWindow\coloring\load()
+            return: ok

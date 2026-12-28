@@ -33,7 +33,7 @@ case "$start" in
     compact) cp "$here/script_compact.lm2" "$dir/src/modules/script.lm2" ;;
     *) echo 'LMX_START must be full or compact' >&2; exit 2 ;;
 esac
-for name in window database db_editor agent directory console embedded sessions switcher marks tools_ui operations api actions_ui text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
+for name in window ide database db_editor agent directory console embedded sessions switcher marks tools_ui operations api actions_ui text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 # Select the playback port before translating. No miniaudio header,

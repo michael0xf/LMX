@@ -249,6 +249,9 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "IDE"
+                caption: "LMX IDE"
+            item:
                 key: "DATABASES"
                 action: "databases"
                 caption: "Базы данных"
@@ -290,6 +293,9 @@ document:
             item:
                 key: "F1"
                 caption: "❓  Справка"
+            item:
+                key: "IDE"
+                caption: "LMX IDE"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

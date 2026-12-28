@@ -7,9 +7,11 @@
 Автор спросил, ставит ли установщик компиляторы на самом деле. helper проверил опубликованный Commander 229-r2 на Windows, я повторил.
 
 1. **Нет корневых сертификатов.** `mix install list --online --yes` на чистой Windows отвечает «Could not verify the HTTPS certificate. Set CURL_CA_BUNDLE to a trusted PEM file». С `CURL_CA_BUNDLE`, взятым из Git, всё работает. `transport.lm2`, `roots\find()`, ищет четыре пути Linux и macOS, а на Windows искать нечего. Обычный пользователь этого не исправит. Нужно брать доверенные корни из хранилища Windows (`ROOT`, crypt32: `CertOpenSystemStoreW`, `CertEnumCertificatesInStore`) и отдавать их libcurl блоком PEM: `CURLOPT_CAINFO_BLOB` у тебя уже есть в `port_curl.h:95`. Проверку сертификата не отключать и свой набор корней в программу не класть: он устареет.
-2. **tcc для Windows не ставится.** Архив проходит проверку, потом «Missing entry tccbox/tcc_dist/tcc.exe. No files installed.» В колесе `win_amd64` файл лежит в `tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/tcc.exe`; в `modules.lmx:395` записан другой путь. На других платформах путь прежний, но проверь каждое колесо, а не только это. Список подписан: новую подпись даёт автор.
+2. **tcc не ставится ни на Windows, ни на Linux.** Архив проходит проверку, потом «Missing entry tccbox/tcc_dist/tcc.exe. No files installed.» В колесе `win_amd64` файл лежит в `tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/tcc.exe`; в `modules.lmx:395` записан другой путь. На Linux x86-64 то же: записано `tccbox/tcc_dist/bin/tcc`, а в колесе путь начинается с `tccbox-2025.10.27.data/purelib/`. Проверь все пять записей tcc, и для macOS тоже. Список подписан: новую подпись даёт автор.
 
 Проверено и работает на Windows из папки (`--from`): python 3.14.11 ставится за 21 секунду и считает; gcc 15.2.0-1 за 51 секунду, собирает программу, она запускается; архив с одним испорченным байтом отвергается; удаление чистое.
+
+На Linux работает и из сети: список получен, python и gcc ставятся, gcc собирает программу, она запускается.
 
 Просьба к выпуску: проверка «список и один маленький модуль из сети на Windows без переменных окружения» должна стоять в условиях выпуска. У меня есть Windows, я её запущу, когда будет сборка.
 

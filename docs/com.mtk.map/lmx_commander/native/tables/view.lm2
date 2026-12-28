@@ -199,3 +199,194 @@ NcGrid:
                     return: 0
                 number\print(average d\decimal @total @ctx)
             return: 1
+    # Signed 1-based keys: -2,1 means column B descending, then A
+    # ascending. Compare decimals as decimals and codes as text.
+    compare:
+        d :@Book
+        a :int
+        b :int
+        keys :@int
+        count :int
+        return: int
+        rows:
+            i :int 0
+            while: i < count
+                key :int keys[i]
+                col :int c.abs(key) - 1
+                x :int place\offset(d a col)
+                y :int place\offset(d b col)
+                delta :int d\bytes[x] - d\bytes[y]
+                if: delta = 0 && x != y
+                    if: d\bytes[x] = 2
+                        ctx :c.decContext sys.c\zero(c.decContext)
+                        lhs :c.decNumber sys.c\zero(c.decNumber)
+                        rhs :c.decNumber sys.c\zero(c.decNumber)
+                        diff :c.decNumber sys.c\zero(c.decNumber)
+                        c.decContextDefault(@ctx c.DEC_INIT_DECIMAL128)
+                        number\read(d\bytes + x + 1 d\decimal @lhs @ctx)
+                        number\read(d\bytes + y + 1 d\decimal @rhs @ctx)
+                        c.decNumberCompare(@diff @lhs @rhs @ctx)
+                        delta := c.decNumberToInt32(@diff @ctx)
+                    else:
+                        delta := c.strcmp(d\bytes + x + 1 d\bytes + y + 1)
+                if: delta != 0
+                    if: (key > 0 && delta < 0) || (key < 0 && delta > 0)
+                        return: -1
+                    return: 1
+                i += 1
+            return: 0
+    order:
+        v :@View
+        keys :@int
+        count :int
+        return: int
+        sort:
+            d :@Book source\get(v)
+            if: keys = 0 || count <= 0
+                return: 0
+            k :int 0
+            while: k < count
+                if: keys[k] = 0 || keys[k] > d\columns || keys[k] < 0 - d\columns
+                    return: 0
+                k += 1
+            if: v\visible < v\header + 2
+                return: 1
+            tmp :@int index\larger(0 v\visible)
+            if: tmp = 0
+                return: 0
+            id :int v\order[v\cursor]
+            width :int 1
+            while: width < v\visible - v\header
+                start :int v\header
+                while: start < v\visible
+                    mid :int start + width
+                    stop :int mid + width
+                    if: stop > v\visible
+                        stop := v\visible
+                    if: mid > stop
+                        mid := stop
+                    i :int start
+                    j :int mid
+                    dest :int start
+                    while: dest < stop
+                        if: j = stop || (i < mid && compare\rows(d v\order[i] v\order[j] keys count) <= 0)
+                            tmp[dest] := v\order[i]
+                            i += 1
+                        else:
+                            tmp[dest] := v\order[j]
+                            j += 1
+                        dest += 1
+                    start := stop
+                c.memcpy(v\order + v\header tmp + v\header (cast: (size_t) (v\visible - v\header)) * sizeof(int))
+                width *= 2
+            c.free(tmp)
+            v\cursor := 0
+            while: v\cursor < v\visible && v\order[v\cursor] != id
+                v\cursor += 1
+            return: 1
+    search:
+        v :@View
+        col :int
+        text :@char
+        markedOnly :int
+        return: int
+        # Search once from the cell after the caret, wrapping at the end.
+        find:
+            d :@Book source\get(v)
+            if: text = 0 || v\visible = 0 || col < -1 || col >= d\columns
+                return: 0
+            step :int 0
+            while: step <= v\visible
+                r :int (v\cursor + step) % v\visible
+                id :int v\order[r]
+                x :int 0
+                if: step = 0
+                    x := v\column + 1
+                stop :int d\first[id + 1] - d\first[id]
+                if: step = v\visible && stop > v\column + 1
+                    stop := v\column + 1
+                while: x < stop
+                    if: (col < 0 || col = x) && (markedOnly = 0 || bit\marked(v (d\first[id] + x)))
+                        if: c.strstr(value\read(d id x) text) != 0
+                            v\cursor := r
+                            v\column := x
+                            return: 1
+                    x += 1
+                step += 1
+            return: 0
+    filter:
+        v :@View
+        col :int
+        contains :@char
+        blank :int
+        lower :@char
+        upper :@char
+        return: int
+        # Intersect predicates. Missing fields are blank. Reset rebuilds
+        # the physical order and preserves the identity of the current row.
+        narrow:
+            d :@Book source\get(v)
+            if: col < 0 || col >= d\columns || v\visible = 0
+                return: 0
+            ctx :c.decContext sys.c\zero(c.decContext)
+            lo :c.decNumber sys.c\zero(c.decNumber)
+            hi :c.decNumber sys.c\zero(c.decNumber)
+            x :c.decNumber sys.c\zero(c.decNumber)
+            cmp :c.decNumber sys.c\zero(c.decNumber)
+            c.decContextDefault(@ctx c.DEC_INIT_DECIMAL128)
+            if: lower != 0
+                if: field\kind(lower d\decimal) != 2
+                    return: 0
+                number\read(lower d\decimal @lo @ctx)
+            if: upper != 0
+                if: field\kind(upper d\decimal) != 2
+                    return: 0
+                number\read(upper d\decimal @hi @ctx)
+            target :int v\order[v\cursor]
+            n :int v\header
+            at :int 0
+            r :int n
+            while: r < v\visible
+                row :int v\order[r]
+                off :int place\offset(d row col)
+                data :@char d\bytes + off + 1
+                keep :int 1
+                if: (blank = 1 && off != 0) || (blank = 0 && off = 0) || (contains != 0 && c.strstr(data contains) = 0)
+                    keep := 0
+                if: keep && (lower != 0 || upper != 0)
+                    if: d\bytes[off] != 2
+                        keep := 0
+                    else:
+                        number\read(data d\decimal @x @ctx)
+                        if: lower != 0
+                            c.decNumberCompare(@cmp @x @lo @ctx)
+                            if: c.decNumberToInt32(@cmp @ctx) < 0
+                                keep := 0
+                        if: upper != 0
+                            c.decNumberCompare(@cmp @x @hi @ctx)
+                            if: c.decNumberToInt32(@cmp @ctx) > 0
+                                keep := 0
+                if: keep
+                    if: row = target
+                        at := n
+                    v\order[n] := row
+                    n += 1
+                r += 1
+            v\visible := n
+            v\cursor := at
+            v\top := 0
+            return: 1
+    reset:
+        v :@View
+        all:
+            d :@Book source\get(v)
+            id :int 0
+            if: v\visible > 0
+                id := v\order[v\cursor]
+            v\visible := d\rows
+            v\cursor := id
+            v\top := 0
+            r :int 0
+            while: r < d\rows
+                v\order[r] := r
+                r += 1

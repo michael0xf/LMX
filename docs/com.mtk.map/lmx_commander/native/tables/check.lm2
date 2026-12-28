@@ -36,7 +36,32 @@ SheetCheck:
                 return: 50
             if: history\change(b a 1) != 1 || c.strcmp(value\read(b 0 0) "A") || place\offset(a 0 0)
                 return: 51
-            c.printf("PASS sparse copy, overlapping move, paired undo, conflict, redo\n")
+            c.puts("PASS sparse copy, overlapping move, paired undo, conflict, redo")
+            return: 0
+    viewsTest:
+        d :@Book
+        v :@View
+        w :@View
+        return: int
+        run:
+            if: attach\open(w d 1) = 0 || search\find(w 0 "00123" 0) = 0
+                return: 61
+            key :int -1
+            if: order\sort(w @key 1) = 0 || w\cursor != 2 || w\order[1] != 2 || v\order[1] != 1 || v\cursor != 0
+                return: 62
+            if: entry\edit(d w\order[w\cursor] 2 "4") = 0 || c.strcmp(value\read(source\get(v) v\order[1] 2) "4")
+                return: 63
+            if: history\change(source\get(v) 0 0) != 1 || c.strcmp(value\read(d w\order[w\cursor] 2) "2")
+                return: 64
+            key := 4
+            if: order\sort(w @key 1) = 0 || w\order[1] != 2 || w\order[2] != 1
+                return: 65
+            if: filter\narrow(w 3 0 -1 "10" "13") = 0 || w\visible != 2 || w\order[1] != 1 || v\visible != 3
+                return: 66
+            reset\all(w)
+            if: w\visible != 3 || w\cursor != 1 || w\order[1] != 1
+                return: 67
+            c.puts("PASS two views, decimal sort, search, filter, shared undo")
             return: 0
     price:
         d :@Book
@@ -86,6 +111,12 @@ SheetCheck:
             if: v = 0
                 return: 30
             status :int price\check(d v)
+            if: status = 0
+                w :@View views\make()
+                if: w = 0
+                    return: 60
+                status := viewsTest\run(d v w)
+                view\release(w)
             view\release(v)
             if: status != 0
                 return: status

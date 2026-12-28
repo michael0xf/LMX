@@ -12,9 +12,9 @@
 
 | программа | строка вызова | вызов как написан | аргументы-Array без `@` | объявление входа (файл:строка) | вход |
 |---|---|---|---|---|---|
-| s2772/01a.lm2 | 7 | `b :[]int replaceRange(a 1 2 v)` | `a`, `v` | src/sequences_mutation.lmx:10-11 (`target :@`, `values :@`), метод `replaceRange` строка 12 | `@` (target и values) |
+| s2772/01a.lm2 | 7 | `b :[]int replaceRange(a 1 2 v)` | `a`, `v` | src/sequences_mutation.lmx:8 (`target :@`) и :10 (`values :@`), метод `replaceRange` строка 12 | `@` (target и values) |
 | s2772/01b.lm2 | 7 | `b :[]int replaceRange(a 1 2 v)` | `a`, `v` | то же | `@` |
-| s2772/02a.lm2 | 7 | `b :[]int splice(a 1 2 v)` | `a`, `v` | src/sequences_mutation.lmx:71-72 (`target :@`, `values :@`), метод `splice` строка 75 | `@` |
+| s2772/02a.lm2 | 7 | `b :[]int splice(a 1 2 v)` | `a`, `v` | src/sequences_mutation.lmx:71 (`target :@`) и :73 (`values :@`), метод `splice` строка 75 | `@` |
 | s2772/02b.lm2 | 7 | `b :[]int splice(a 1 2 v)` | `a`, `v` | то же | `@` |
 | s2772/03a.lm2 | 7 | `b :[]int splice(a 1 1 v)` | `a`, `v` | то же | `@` |
 | s2772/03b.lm2 | 7 | `b :[]int splice(a 1 2 v)` | `a`, `v` | то же | `@` |

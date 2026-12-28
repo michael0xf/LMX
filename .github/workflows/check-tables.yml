@@ -1,0 +1,49 @@
+name: LMX Tables
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/com.mtk.map/lmx_commander/native/tables/**'
+      - '.github/workflows/check-tables.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tables:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            seed/linux
+            tools/lmx_dev
+            third_party/lmx_c99_compact/vendor/decnumber
+            docs/com.mtk.map/lmx_commander/native/tables
+      - name: Compile the repository seed and translate the L2 checks
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/tables"
+          mkdir -p "$out"/{tool,src/modules,product}
+          source tools/lmx_dev/target_row.sh
+          lmx_target seed/linux/lmx.build ""
+          cp seed/linux/lmx.{c,lmx} "$out/tool/"
+          gcc $CFLAGS -o "$out/tool/lmx" "$out/tool/lmx.c" $LIBS
+          cp docs/com.mtk.map/lmx_commander/native/tables/*.lm2 "$out/src/modules/"
+          printf '%s\n' 'recipe:' '    start: compact' '    packages: modules' '    product: "lmx.c"' '    checks:' >"$out/src/recipe.lm2"
+          echo 'SheetCheck.start\run()' >"$out/src/program.lm2"
+          "$out/tool/lmx" "$out/src/recipe.lm2" "$out/src" "$out/src/program.lm2" "$out/product"
+      - name: Run the translated checks
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/tables/product"
+          source tools/lmx_dev/target_row.sh
+          lmx_target seed/linux/lmx.build ""
+          dec=third_party/lmx_c99_compact/vendor/decnumber
+          gcc $CFLAGS -std=c99 -DDECNUMDIGITS=34 -I"$dec" "$out/lmx.c" "$dec/decNumber.c" "$dec/decContext.c" -o "$out/lmx" $LIBS
+          "$out/lmx"

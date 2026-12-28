@@ -1,0 +1,87 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+SheetCheck:
+    import: @NcSheet
+    parse:
+        d :@Book
+        src :@char
+        return: int
+        oneByte:
+            if: dialect\begin(d 59 44 34) = 0
+                return: 0
+            while: src[0] != 0
+                if: chunk\feed(d src 1) = 0
+                    return: 0
+                src += 1
+            return: record\finish(d)
+    suite:
+        d :@Book
+        return: int
+        run:
+            csv :@char "код;название;qty;price\r\n00123;\"Чай; зелёный\";2;12,50\r\n00124;\"Чашка \"\"Море\"\"\";3;7,00"
+            if: parse\oneByte(d csv) = 0 || d\rows != 3 || d\columns != 4
+                return: 11
+            if: c.strcmp(value\read(d 1 0) "00123") || c.strcmp(value\read(d 2 1) "Чашка \"Море\"")
+                return: 12
+            if: d\bytes[place\offset(d 1 0)] != 1 || d\bytes[place\offset(d 2 3)] != 2
+                return: 13
+            f :@c.FILE c.tmpfile()
+            if: f = 0 || output\write(d f) = 0
+                return: 14
+            c.rewind(f)
+            buf :[1024]char
+            n :size_t c.fread(@buf[0] 1U 1024U f)
+            if: c.fclose(f) != 0 || n != c.strlen(csv) || c.memcmp(@buf[0] csv n) != 0
+                return: 15
+            document\release(d)
+            if: dialect\begin(d 9 46 34) = 0 || chunk\feed(d @buf[0] 0) = 0
+                return: 16
+            buf[0] := 239
+            buf[1] := 187
+            buf[2] := 191
+            if: chunk\feed(d @buf[0] 1) = 0 || chunk\feed(d @buf[1] 2) = 0
+                return: 17
+            more :@char "\"a\r\nb\"\t\"\"\t\n=1+2\n1234567890123456789\t1-2"
+            if: chunk\feed(d more (cast: (int) c.strlen(more))) = 0 || record\finish(d) = 0
+                return: 18
+            if: d\bom != 1 || d\rows != 3 || d\line != 4 || d\cells != 6 || d\columns != 3
+                return: 19
+            if: c.strcmp(value\read(d 0 0) "a\r\nb") || place\offset(d 0 1) = 0 || place\offset(d 0 2) != 0
+                return: 20
+            if: place\slot(d 1 1) != -1 || d\bytes[place\offset(d 1 0)] != 1 || d\bytes[place\offset(d 2 0)] != 1 || d\bytes[place\offset(d 2 1)] != 1
+                return: 21
+            document\release(d)
+            if: parse\oneByte(d "a;b\n\"c\nd\"x") || d\ready || d\rows != 1 || d\line != 3 || d\failure != 1
+                return: 22
+            document\release(d)
+            if: parse\oneByte(d "a;\"") || d\failure != 1
+                return: 23
+            document\release(d)
+            buf[0] := 237
+            buf[1] := 160
+            buf[2] := 128
+            if: dialect\begin(d 44 46 34) = 0 || chunk\feed(d @buf[0] 3) || record\finish(d)
+                return: 24
+            document\release(d)
+            if: dialect\begin(d 59 44 34) = 0
+                return: 25
+            i :int 0
+            while: i < 20000
+                if: chunk\feed(d "00123;12,50;\n" 13) = 0 || d\ready
+                    return: 26
+                i += 1
+            if: record\finish(d) = 0 || d\rows != 20000 || d\cells != 60000 || c.strcmp(value\read(d 19999 1) "12,50")
+                return: 27
+            c.printf("rows=%d cells=%d offsets=%d bytes=%d\n" d\rows d\cells (4 * (d\cells + d\rows + 1)) d\used)
+            return: 0
+    start:
+        return: int
+        run:
+            d :@Book (cast: (@Book) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Book)))
+            if: d = 0
+                return: 1
+            result :int suite\run(d)
+            document\release(d)
+            c.printf("LMX Tables check %d\n" result)
+            return: result

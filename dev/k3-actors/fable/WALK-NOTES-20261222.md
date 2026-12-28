@@ -3506,3 +3506,21 @@ owed is grammar 2.6.4 only: «Строка со старым отступом п
 структура не продолжается». Given by Opus to coder, with g1180/01b (`tail: 4` indented under a text of the root) beside it. For
 01b the sentence is not yet named: grammar :312 («…он принадлежит корню документа») speaks of text in fences, not of an indented
 line; asked of finder — where a line goes that is indented deeper than a line that is not an open head.
+
+**Section 81, corrected the same hour: the stale indent is NOT settled; the reader is not changed; asked of the author.**
+My sentence to Opus («after the blank line the level is 0, so `    second: 2` is a field of the root») was written before I read
+the grammar's table of levels (ru :449-455, :459, :529-540, found by finder): «K → K + 1 | Открыть поле-структуру внутри текущего
+родителя»; «Более глубокая строка после скаляра открывает безымянное поле-структуру». Two readings of 2.6.4's «Строка со старым
+отступом после этой границы читается уже относительно нового корня»:
+(i) the stale indent is dropped, the line is a direct field of the root;
+(ii) the level is 0 and the line stands at level 1: it opens an unnamed structure in the root with `second: 2` inside. That
+structure is a block with no name, run by the root as CODE (semantics :389; row root_loops), and in a CODE block `second: 2` needs
+a callable (:519) — refused by words, which is what released 229 does on both roads. The same for g1180/01b by :459.
+(ii) is the general rule with no special case and the safer one (a line meant for `Doc` is refused aloud); under it the kernel is
+right as it is and Astra's two programs are mended on her side (a lawful line, such as `    second :int 2`). Nothing in the
+grammar says that the indent of the first line after a boundary is dropped. Sent to Opus: hold coder's change; one fact wanted —
+the tree the released reader builds for the line. Put to the author as (i) or (ii).
+
+What stands from the section: at the root's DIRECT level an undeclared head with a value is a field (grammar 3.7; released 229
+does it). finder's list of rows (59 files with an untyped `name: value` in column 0) has none that expects a refusal of such a
+head at the root's direct level; the refused ones are of named blocks misused (a ring, several values, a side missing).

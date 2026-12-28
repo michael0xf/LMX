@@ -21,3 +21,15 @@ for i, (k, v) in enumerate(sorted(tot.items(), key=lambda kv: -(kv[1][1] + kv[1]
     else:
         for j in range(4): rest[j] += v[j]
 print("rest of the askers\t%d\t%d\t%d\t%d" % tuple(rest))
+
+# the table of kinds, the guard: count, MB, and what the book asks for one
+kinds = [("name rows", r"arena_association_row"), ("name tables", r"Names_arena_slots_to_ref_name_index|Names_arena_name_index_widen"), ("absent fillers", r"description_fresh < Graph_arena_parent_count_create"),
+         ("Structures (header, storage)", r"parent_count_c[a-z_]* < Graph_arena_parent_count_create"), ("root rows of the Builder", r"Builder_arena_root_from_graph"), ("kernel tables", r"Tables_arena|NativeRows_arena")]
+got = {k: [0, 0] for k, _ in kinds}; got["values, texts, type records, rest"] = [0, 0]
+for k, v in tot.items():
+    for name_, rx in kinds:
+        if re.search(rx, k): break
+    else: name_ = "values, texts, type records, rest"
+    got[name_][0] += v[0]; got[name_][1] += v[1] + v[2] + v[3] * 24
+print("== kinds"); [print("%-36s %9d %7.1f MB" % (k, v[0], v[1] / 1e6)) for k, v in got.items()]
+print("%-36s %9d %7.1f MB" % ("all live", sum(v[0] for v in got.values()), sum(v[1] for v in got.values()) / 1e6))

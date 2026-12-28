@@ -1,0 +1,18 @@
+hooked: binds 1, marks 1, reverts 1, thread collects 1
+owned byte records: 34799, distinct in their arena 26007, held again 8792 (103815 bytes of 1642308)
+the most repeated: 256 times, 4 bytes: '\n'
+released arenas: 4094, 40.4 MB in all, the greatest one 37.4 MB; peak of asked bytes at one time 187.4 MB
+counts: binds 876219, marks 0, reverts 0, binds after a mark not reverted 0, thread collects 0
+exit 2, 206920 KiB resident
+live: 3510814 allocations, requested 152.6 MB, padding 0.6 MB, owner entries 34799 = 0.8 MB; chunks 40: capacity 185.2 MB, used 153.2, free 31.2 MB
+== kinds
+name rows                               876218    77.4 MB
+name tables                                 17    34.1 MB
+absent fillers                          990408     7.9 MB
+Structures (header, storage)           1019008    24.7 MB
+root rows of the Builder                 25442     0.8 MB
+kernel tables                            16988     0.4 MB
+values, texts, type records, rest       582733     8.7 MB
+all live                               3510814   154.0 MB
+
+[exited with code 0]

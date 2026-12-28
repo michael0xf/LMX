@@ -14,3 +14,7 @@ Live: **152.6 MB asked in 3 510 814 allocations**; padding 0.6 MB; owner entries
 
 Of the names (coder, `BUILDER-RECORDS-20261228.md`): 714 220 are of records that cells hold, 13 092 of the strings themselves, 137 802 of dead drafts of declarations (~12 MB of rows).
 Binds: 876 219 at the start; a small translation adds 18 050; no checkpoint mark, revert or collect in either.
+
+**Spellings held twice** (the owned byte records of the live arenas, `run-j231b-spellings.txt`): 34 799 records, 26 007 distinct in their arena, **8 792 held again** (104 kB of 1.6 MB of payload; with a header and an owner entry each about 0.6 MB). The most repeated: `\n`, 256 times. Across the arenas of Threads: not counted yet.
+**The reading's scratch**: 4 094 arenas given back, 40.4 MB, of which one is 37.4 MB (the largest text); peak asked 187 MB for 154 live: giving back per text saves nothing.
+**The guard**: `run.sh TOOLFOLDER [small|unit TREE]` prints the table of kinds.

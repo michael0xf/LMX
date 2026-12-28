@@ -30,4 +30,8 @@ mend("layout.lm2", [("""            waiting_cells :@
             count :size_t, room :size_t, depth :size_t
         KernelNameIndex:
 """)])
+mend("arena.lm2", [("""                arena\\kernel_spellings := 0
+""", """                arena\\kernel_spellings := 0
+                arena\\journal := 0
+""")])
 print("ok the module of the tables and the journal of a checkpoint")

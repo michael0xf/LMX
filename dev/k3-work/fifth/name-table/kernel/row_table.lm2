@@ -6,7 +6,8 @@ include: "<stddef.h>"
 # link. The dense TYPE is `@` where every cell of a row is an address, `size_t` otherwise, and it is the caller's to give. Width 1 to 4, the first cell the key.
 # TWO USES: found by hashing the first cell (put, find, remove, settle; a free row has the key 0; open addressing, linear probing, never more than three rows of four
 # taken; the capacity a power of two), or appended in order (append, prepend). While a checkpoint is open (arena journal) every write into a row is recorded with what
-# stood, so that a return undoes the trial's own writes and not the whole table
+# stood, so that a return undoes the trial's own writes and not the whole table. A table that actors of other threads read (the canonical arena's) is made with room for all
+# it will hold: a growth replaces its Array, and the old one is the collector's
 immutable:
     RowTable:
         import: @layout
@@ -281,7 +282,31 @@ immutable:
                 counted@ := number + 1U
                 return: (cast: (long) number)
         ---
-        # a join of appended tables: the donor's rows stand before those of the table (a new Array). 0, or 1
+        # room in an appended table for extra rows beyond those it holds, so that a later write phase of a join allocates nothing. 0, or 1
+        arena_table_width_extra_to_int:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            extra :size_t
+            return: int
+            reserve:
+                needed :size_t RowTable\table_to_size_t\counted(table) + extra
+                capacity :size_t RowTable\table_width_to_size_t\capacity(table width)
+                if: needed <= capacity
+                    return: 0
+                while: capacity < needed
+                    capacity := capacity * 2U
+                held :@@ (cast: (@@) table\storage)
+                old :@KernelLmx (cast: (@KernelLmx) held[0])
+                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table capacity * width 0)
+                if: grown = 0
+                    return: 1
+                Memory\destination_value_count\fill(grown\storage 0 capacity * width * sizeof(@))
+                Memory\destination_source_count\copy(grown\storage old\storage length(old) * sizeof(@))
+                held[0] := (cast: (@) grown)
+                return: 0
+        ---
+        # a join of appended tables: the donor's rows stand before those of the table; with the room made (reserve) nothing is allocated. 0, or 1
         arena_table_width_donor_to_int:
             arena :@KernelArena
             table :@KernelLmx
@@ -289,21 +314,33 @@ immutable:
             donor :@KernelLmx
             return: int
             prepend:
-                held :@@ (cast: (@@) table\storage)
-                old :@KernelLmx (cast: (@KernelLmx) held[0])
-                counted :@size_t (cast: (@size_t) held[1])
                 before :size_t RowTable\table_to_size_t\counted(donor)
-                capacity :size_t 16U
-                while: capacity < before + counted@
-                    capacity := capacity * 2U
-                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table capacity * width 0)
-                if: grown = 0
+                if: before = 0U
+                    return: 0
+                if: RowTable\arena_table_width_extra_to_int\reserve(arena table width before) != 0
                     return: 1
-                Memory\destination_value_count\fill(grown\storage 0 capacity * width * sizeof(@))
-                if: before != 0U
-                    Memory\destination_source_count\copy(grown\storage RowTable\table_width_row_column_to_ref_ref\cell(donor width 0U 0U) before * width * sizeof(@))
-                Memory\destination_source_count\copy((cast: (@@) grown\storage) + before * width old\storage counted@ * width * sizeof(@))
-                held[0] := (cast: (@) grown)
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                number :size_t counted@
+                column :size_t 0U
+                # the rows of the table move back from the last one, then the donor's stand before them
+                while: number > 0U
+                    number := number - 1U
+                    column := 0U
+                    while: column < width
+                        cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width number + before column)
+                        word :@ (RowTable\table_width_row_column_to_ref_ref\cell(table width number column))@
+                        if: RowTable\arena_table_cell_word_to_int\written(arena table cell word) != 0
+                            return: 1
+                        column := column + 1U
+                while: number < before
+                    column := 0U
+                    while: column < width
+                        cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width number column)
+                        word :@ (RowTable\table_width_row_column_to_ref_ref\cell(donor width number column))@
+                        if: RowTable\arena_table_cell_word_to_int\written(arena table cell word) != 0
+                            return: 1
+                        column := column + 1U
+                    number := number + 1U
                 counted@ := counted@ + before
                 return: 0
         ---

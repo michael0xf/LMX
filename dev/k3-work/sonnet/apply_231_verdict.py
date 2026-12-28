@@ -63,6 +63,13 @@ new_block = """                if: ToolBuild\\build\\stage = 1
 text = text[:start] + new_block + text[finish:]
 
 for old, new in [
+    # the words of no memory were said at every build that runs checks, not only where memory is missing
+    ("""                        c.printf("tool: no memory for the Thread that runs the checks of the build\\n")
+                        result := 3
+""", """                        if: above = 0 || side = 0 || donor = 0
+                            c.printf("tool: no memory for the Thread that runs the checks of the build\\n")
+                        result := 3
+"""),
     ("""        stage :int 0
         verdict :int 0
 """, """        stage :int 0

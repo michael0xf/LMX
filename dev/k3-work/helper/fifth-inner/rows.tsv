@@ -1,0 +1,3 @@
+fifth_control	../programs/fifth_control.lm2	MarkProbe\run	2	control: the same call without a mark; the answer is 2
+fifth_mark_before_call	../programs/fifth_mark_before_call.lm2	MarkProbe\run	0	x :int {m} f(a); the first run gives the words of today (REFUSED), the row is set to refused:N words after it
+fifth_mark_in_argument	../programs/fifth_mark_in_argument.lm2	MarkProbe\run	0	x :int f({m} a); the first run gives the words of today (REFUSED), the row is set to refused:N words after it

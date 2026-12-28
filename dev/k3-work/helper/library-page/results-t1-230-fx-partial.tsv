@@ -1,0 +1,17 @@
+kst_000	REFUSED the tool's exit 15: This word of the language is not written yet. types
+kst_001	REFUSED the tool's exit 15: This word of the language is not written yet. names
+kst_002	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. signature
+kst_003	REFUSED the tool's exit 11: `->` takes its inputs on the left and in one group on the right, the last TYPE the result (LMX_semantics :1778) 1
+kst_004	REFUSED the tool's exit 15: The program has no method of this name. lambda
+kst_005	REFUSED the tool's exit 15: This word of the language is not written yet. apply
+kst_006	REFUSED the tool's exit 15: This word of the language is not written yet. partial
+kst_007	REFUSED the tool's exit 15: The program has no method of this name. uncurry
+kst_008	REFUSED the tool's exit 15: The program has no method of this name. flip
+kst_009	REFUSED the tool's exit 15: The program has no method of this name. compose
+kst_010	REFUSED the tool's exit 15: The program has no method of this name. identity
+kst_011	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. map
+kst_012	REFUSED the tool's exit 15: The program has no method of this name. filter
+kst_013	REFUSED the tool's exit 15: The program has no method of this name. fold
+kst_014	REFUSED the tool's exit 15: The program has no method of this name. zip
+kst_015	REFUSED the tool's exit 15: The program has no method of this name. zipWith
+kst_016	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. scan

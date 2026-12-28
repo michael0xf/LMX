@@ -1,0 +1,12 @@
+# the control of the two marked rows: the same call of a program's method without a mark; the answer is 2 (helper, 28 December 2026, for fifth)
+f:
+    value :int
+    return: int
+    run:
+        return: value + 1
+MarkProbe:
+    return: int
+    run:
+        a :int 1
+        x :int f(a)
+        return: x

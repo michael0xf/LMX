@@ -184,4 +184,209 @@ s=s[:i]+'''                table :@KernelLmx (cast: (@KernelLmx) head@)
                 return: RowTable\\arena_table_width_key_to_int\\remove(arena (cast: (@KernelLmx) head@) 1U address)
 '''+s[k:]
 wr('modifiers.lm2',s)
-print('slice 3 lies: tables, native_rows, thread, calls, arrays, modifiers, layout; stub, collection, ownership and checkpoint follow slice 2')
+
+def cut(f,a,b,new,keep=True):
+    # the text from the first a up to b (b itself stays) is replaced by new
+    s=rd(f)
+    if s.count(a)!=1: sys.exit('%s: %d places of %r'%(f,s.count(a),a[:90]))
+    i=s.index(a); j=s.index(b,i+len(a)); wr(f,s[:i]+new+s[j:])
+
+# THE TAIL, over fifth's apply_names.py: the kernel's sealed table of `native`, the collection, the transfer, the join, the checkpoint
+# stub.lm2: the kernel's table is made inside the run with room for every row of native code; the program's stands before it
+ed('stub.lm2',[('''                    older_native :@ (roots\\native)@
+''','''                    older_native :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)
+                    kernel_rows :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                    (roots\\native)@ := (cast: (@) RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(arena Types\\arena_to_ref_lmx\\pointer_array(arena) arena\\root 0 2U kernel_rows))
+                    Tables\\arena_donor_to_int\\joined(arena older_native)
+'''),
+('''                    Retention\\arena_to_int\\close(arena)
+                    if: (roots\\native)@ != older_native
+                        arena\\natives_sealed := (roots\\native)@
+                        arena\\natives_older := older_native
+                        (roots\\native_index)@ := 0
+''','''                    sealed_native :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)
+                    Retention\\arena_to_int\\close(arena)
+                    if: sealed_native != 0
+                        arena\\natives_sealed := (cast: (@) sealed_native)
+                        (roots\\native)@ := (cast: (@) RowTable\\arena_kind_parent_next_width_room_to_ref_lmx\\made(arena Types\\arena_to_ref_lmx\\pointer_array(arena) arena\\root sealed_native 2U 16U))
+                        if: (roots\\native)@ = 0
+                            kernel := 0
+''')])
+# tables.lm2: a donor's pairs are bound in the table of the arena
+s=rd('tables.lm2'); i=s.index('        head_key:\n')
+s=s[:i]+'''        arena_donor_to_int:
+            arena :@KernelArena
+            donor :@KernelLmx
+            return: int
+            # the native descriptors of a donor arena, bound in the arena's own table; the donor's table is left to the collection. 0, or 1 where memory is short
+            joined:
+                if: donor = 0
+                    return: 0
+                size_t: at := 0U, places := RowTable\\table_width_to_size_t\\capacity(donor 2U)
+                while: at < places
+                    pair :@@ RowTable\\table_width_row_column_to_ref_ref\\cell(donor 2U at 0U)
+                    if: pair[0] != 0 && Tables\\arena_key_value\\native(arena pair[0] (cast: (@KernelLmx) pair[1])) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+'''+s[i:]
+wr('tables.lm2',s)
+# arrays.lm2: the row of a reserve, for the put of a living Array and for the join
+s=rd('arrays.lm2'); i=s.index('                if: table = 0\n                    # both words of a row are numbers'); e='(cast: (@) (cast: (uintptr_t) capacity)))\n'; j=s.index(e,i)+len(e)
+row=s[i:j]
+s=s[:i]+'                return: Arrays\\arena_address_capacity_to_int\\reserved(arena (cast: (@) item) capacity)\n'+s[j:]
+k=s.index('        arena_item_capacity_count:\n')
+row=row.replace('(cast: (@) item)','address')
+s=s[:k]+'''        arena_address_capacity_to_int:
+            arena :@KernelArena
+            address :@
+            capacity :size_t
+            return: int
+            # the row {address of the Array, its capacity} in the table of the root. 0, or 1 where memory is short
+            reserved:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\\reserves)@)
+'''+row+'''        ---
+        arena_donor_to_int:
+            arena :@KernelArena
+            donor :@KernelLmx
+            return: int
+            # the reserves of a donor arena, entered in the arena's own table
+            joined:
+                if: donor = 0
+                    return: 0
+                size_t: at := 0U, places := RowTable\\table_width_to_size_t\\capacity(donor 2U)
+                while: at < places
+                    pair :@@ RowTable\\table_width_row_column_to_ref_ref\\cell(donor 2U at 0U)
+                    if: pair[0] != 0 && Arrays\\arena_address_capacity_to_int\\reserved(arena pair[0] (cast: (size_t) (cast: (uintptr_t) pair[1]))) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+'''+s[k:]
+wr('arrays.lm2',s)
+
+# collection.lm2: the chains go; a key of `reserves` is asked whether it lives, a key of `native` whether it is reached
+cut('collection.lm2','                state_head_to_int:\n                    state :@KernelLmx\n','                state_head:\n                    state :@KernelLmx\n','')
+cut('collection.lm2','                    associations:\n                        item :@KernelLmx','                drain:\n','                    ---\n')
+ed('collection.lm2',[
+('state_head_to_int\\associations(state roots\\native) != 0 || state_head_to_int\\reserves(state roots\\reserves) != 0','state_table_to_int\\named(state (cast: (@KernelLmx) (roots\\native)@) 2U) != 0 || state_table_to_int\\marked(state (cast: (@KernelLmx) (roots\\reserves)@) 2U) != 0'),
+('''                    state_head\\associations(state roots\\native)
+                    state_head\\reserves(state roots\\reserves)
+''','''                    if: state_table_to_int\\swept(state (cast: (@KernelLmx) (roots\\native)@) 2U) != 0 || state_table_to_int\\swept(state (cast: (@KernelLmx) (roots\\reserves)@) 2U) != 0
+                        return: 1
+'''),
+('''                size_t: at := 0U, places := length(rows) / width, left := 0U
+                while: at < places
+                    if: slots[at * width] != 0 && state_address\\reached(state slots[at * width]) = 0
+''','''                size_t: at := 0U, places := length(rows) / width, left := 0U
+                # rows of numbers are the reserves: an Array is asked whether it lives
+                of :@CollectionFields (cast: (@CollectionFields) state\\storage)
+                numbers :int (cast: (int) (Records\\value\\type_of((cast: (@byte) rows)) != Types\\arena_to_ref_lmx\\pointer_array((cast: (@KernelArena) (of\\arena)@))))
+                while: at < places
+                    stays :int 1
+                    if: slots[at * width] != 0 && numbers = 0
+                        stays := state_address\\reached(state slots[at * width])
+                    if: slots[at * width] != 0 && numbers != 0
+                        stays := state_address\\live(state slots[at * width])
+                    if: stays = 0
+''')])
+
+# ownership.lm2: the keys of the two tables in the plan of a transfer, and the join
+cut('ownership.lm2','                row :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)\n                while: row != 0\n','                return: 0\n        ---\n','''                turn :int 0
+                while: turn < 2
+                    held :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)
+                    if: turn = 1
+                        held := (cast: (@KernelLmx) (roots\\reserves)@)
+                    size_t: held_at := 0U, held_all := 0U
+                    if: held != 0
+                        held_all := RowTable\\table_width_to_size_t\\capacity(held 2U)
+                    while: held_at < held_all
+                        held_pair :@@ RowTable\\table_width_row_column_to_ref_ref\\cell(held 2U held_at 0U)
+                        if: held_pair[0] != 0 && Ownership\\destination_source_scratch_plan_slot_to_int\\word(destination source scratch plan held_pair) != 0
+                            return: 1
+                        held_at := held_at + 1U
+                    turn := turn + 1
+''')
+s=rd('ownership.lm2'); i=s.index('            destination_source:\n                @@: destination source\n'); j=s.index('            preflight:\n',i); wr('ownership.lm2',s[:i]+s[j:])
+ed('ownership.lm2',[('''                # the joined native rows are not in the index: it is made again at the next lookup
+                (into\\native_index)@ := 0
+''',''),
+('''                destination_source\\append_chains(into\\native from\\native)
+                destination_source\\append_reserves(into\\reserves from\\reserves)
+''','''                if: Tables\\arena_donor_to_int\\joined(destination (cast: (@KernelLmx) (from\\native)@)) != 0 || Arrays\\arena_donor_to_int\\joined(destination (cast: (@KernelLmx) (from\\reserves)@)) != 0
+                    return: status\\invalid
+                (from\\native)@ := 0
+                (from\\reserves)@ := 0
+''')])
+
+# checkpoint.lm2: the headers of the two tables as they stood at the point, put back before the journal is undone
+ed('layout.lm2',[('''            names_count :@size_t, spellings_count :@size_t, journal_mark :@size_t
+''','''            names_count :@size_t, spellings_count :@size_t, journal_mark :@size_t
+            # the same of the tables `native` and `reserves`
+            native_rows :@@, reserves_rows :@@
+            native_count :@size_t, reserves_count :@size_t
+''')])
+ed('checkpoint.lm2',[('''                journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\\journal)
+                if: journal != 0
+                    mark_at := journal\\count
+''','''                bodies :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)
+                kept :@KernelLmx (cast: (@KernelLmx) (roots\\reserves)@)
+                @: bodies_rows := 0, kept_rows := 0
+                size_t: bodies_count := 0U, kept_count := 0U
+                if: bodies != 0
+                    bodies_cells :@@ (cast: (@@) bodies\\storage)
+                    bodies_rows := bodies_cells[0]
+                    bodies_count := RowTable\\table_to_size_t\\counted(bodies)
+                if: kept != 0
+                    kept_cells :@@ (cast: (@@) kept\\storage)
+                    kept_rows := kept_cells[0]
+                    kept_count := RowTable\\table_to_size_t\\counted(kept)
+                saved\\native_rows := RuntimeRecords\\arena_value_to_ref_ref\\make(scratch bodies_rows)
+                saved\\native_count := RuntimeRecords\\arena_value_to_ref_size_t\\make(scratch bodies_count)
+                saved\\reserves_rows := RuntimeRecords\\arena_value_to_ref_ref\\make(scratch kept_rows)
+                saved\\reserves_count := RuntimeRecords\\arena_value_to_ref_size_t\\make(scratch kept_count)
+                journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\\journal)
+                if: journal != 0
+                    mark_at := journal\\count
+'''),
+('''                RowTable\\arena_size_t_to_int\\undone(arena (saved\\journal_mark)@)
+''','''                bodies :@KernelLmx (cast: (@KernelLmx) (saved\\native)@)
+                if: bodies != 0
+                    bodies_cells :@@ (cast: (@@) bodies\\storage)
+                    bodies_cells[0] := (saved\\native_rows)@
+                    bodies_counted :@size_t (cast: (@size_t) bodies_cells[1])
+                    bodies_counted@ := (saved\\native_count)@
+                reserved :@KernelLmx (cast: (@KernelLmx) (saved\\reserves)@)
+                if: reserved != 0
+                    reserved_cells :@@ (cast: (@@) reserved\\storage)
+                    reserved_cells[0] := (saved\\reserves_rows)@
+                    reserved_counted :@size_t (cast: (@size_t) reserved_cells[1])
+                    reserved_counted@ := (saved\\reserves_count)@
+                # the descriptor that the context of the Thread keeps for its graph may be of the trial: it is asked again
+                if: arena\\context != 0
+                    arena\\context\\graph := 0
+                RowTable\\arena_size_t_to_int\\undone(arena (saved\\journal_mark)@)
+''')])
+
+# tests/arrays.lm2 reads the reserve of an Array past the kernel's look-up
+ed('../tests/arrays.lm2',[('''            row :@KernelLmx (cast: (@KernelLmx) (roots\\reserves)@)
+            while: row != 0
+                fields :@KernelReserveFields (cast: (@KernelReserveFields) row\\storage)
+                if: (fields\\key)@ = item
+                    return: fields\\capacity
+                row := (cast: (@KernelLmx) (fields\\next)@)
+            return: 0
+''','''            table :@KernelLmx (cast: (@KernelLmx) (roots\\reserves)@)
+            if: table = 0
+                return: 0
+            rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\\storage))[0])
+            cells :@@ (cast: (@@) rows\\storage)
+            at :size_t 0U
+            while: at < length(rows)
+                if: cells[at] = (cast: (@) item)
+                    return: (cast: (@size_t) (cells + at + 1U))
+                at := at + 2U
+            return: 0
+''')])
+print('slice 3 lies whole; the dead layouts and fields (KernelAssociationFields, KernelReserveFields, native_index, rows_sealed) are slice 4')

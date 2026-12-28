@@ -30,6 +30,7 @@ sed 's/NcConsole\\line\\put(y + 1 0 w 3 NcSessions\\screen\\line(id y))/NcSessio
 mv "$src/window.new" "$src/window.lm2"
 cp "$here/navigation.lm2" "$here/nav_chat.lm2" "$here/nav_data.lm2" "$src/"
 cp "$here/paint.lm2" "$src/"
+# TODO: Copy math.lm2 directly once the bootstrap Tool emits both [*] and [*: ()].
 awk -f "$here/math_seed.awk" "$here/math.lm2" > "$src/math.lm2"
 awk -f "$here/picture.awk" "$src/window.lm2" > "$src/window.new"
 cat "$here/picture.lm2" >> "$src/window.new"

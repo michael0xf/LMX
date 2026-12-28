@@ -1,4 +1,6 @@
-# The bootstrap Tool parses square operators but cannot emit them yet.
+# TODO: Delete this workaround and its call in assemble.sh when the bootstrap
+# Tool compiles Q := R [*] P and H := u [*: ()] v directly. Rebuild with
+# NC_SDL_CHECK=1 and run LMX_SDL_MATH=1 to check the spiral and Chladni figures.
 # Expand only the two fixed-shape products in Math. Keep math.lm2 as the
 # source for both the native build and the examples in the reader.
 $2 ~ /^:\[[0-9]+\](\[[0-9]+\])?double$/ {

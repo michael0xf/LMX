@@ -11,6 +11,7 @@ NcKeyboard:
         page :int 0
         manual :int 0
         altgr :int 0
+        fnMode :int 0
         shift :int 0
         chord :int 0
         dead :int 0
@@ -22,6 +23,7 @@ NcKeyboard:
             State\chord := 0
             State\dead := 0
             State\altgr := 0
+            State\fnMode := 0
             return: 0
     send:
         code :int
@@ -34,6 +36,9 @@ NcKeyboard:
             if: code = 3001
                 State\shift := (State\shift + 1) % 3
                 return: 0
+            if: code = 3004
+                State\fnMode := 1 - State\fnMode
+                return: 0
             if: code = 3002 || code = 3003
                 if: State\chord = code
                     State\chord := 0
@@ -43,6 +48,7 @@ NcKeyboard:
             pending :int State\dead
             State\dead := 0
             State\altgr := 0
+            State\fnMode := 0
             shifted :int State\shift = 1
             if: shifted
                 State\shift := 0
@@ -253,19 +259,24 @@ NcKeyPanel:
                 if: col = 1
                     text := "Alt"
                     code := 3003
-                if: col = 2
-                    text := "Hom"
-                    code := 1105
-                if: col = 3
-                    text := "End"
-                    code := 1106
-                if: col = 4 || col = 5
+                if: col = 4
                     text := "␣"
                     if: hit
                         text := " "
-                if: col >= 6 && col <= 9
-                    code := c.nc_key_nav(layoutId (col - 6) shift NcKeyboard\State\altgr text)
-                if: col = 10
+                if: col = 5
+                    text := "Fn"
+                    code := 3004
+                    if: NcKeyboard\State\fnMode
+                        role := 4
+                # Only the four arrows share the laptop navigation layer
+                # with AltGr. Fn never changes printable characters.
+                if: col = 2 || col = 3 || col = 6 || col = 7
+                    arrow :int col - 2
+                    if: col >= 6
+                        arrow -= 2
+                    layer :int NcKeyboard\State\fnMode || NcKeyboard\State\altgr
+                    code := c.nc_key_nav(layoutId arrow shift layer text)
+                if: col = 8
                     text := "↵"
                     code := 13
                     role := 4
@@ -318,7 +329,7 @@ NcKeyPanel:
                 if: row = 0
                     count := 10
                 if: row = 6
-                    count := 11
+                    count := 9
                 while: col < count
                     key\show(row col 0)
                     col += 1

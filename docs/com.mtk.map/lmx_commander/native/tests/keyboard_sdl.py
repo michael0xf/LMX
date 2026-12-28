@@ -60,44 +60,54 @@ def tap(ui, label):
             return
 
 
-def check_circles(ui):
-    a, s = key(ui, 'a'), key(ui, 's')
+def check_grid(ui, extra):
     caps = keycaps(ui)
-    assert len(caps) == 84
-    for row, count in enumerate((10, 13, 12, 13, 12, 13, 11)):
-        assert sorted(k.index for k in caps if k.row == row) == list(range(count)), (row, caps)
-    assert [k.label for k in caps if k.row == 1] == [
+    assert len(caps) == 80 + extra
+    rows = [[k for k in caps if k.row == i] for i in range(7)]
+    assert [k.index for k in rows[0]] == [0, 1, 2, *range(3, 3 + extra), 5, 6, 7, 8, 9]
+    for row, count in enumerate((13, 12, 13, 12, 13, 9), 1):
+        assert [k.index for k in rows[row]] == list(range(count)), (row, caps)
+    assert [k.label for k in rows[1]] == [
         'Esc', *(f'F{i}' for i in range(1, 11)), 'Ins', 'Del']
-    assert [k.label for k in caps if k.row == 6][-5:] == ['←', '→', '↑', '↓', '↵']
-    assert not any(k.label in ('Fn', 'P↑', 'P↓', 'AltGr') for k in caps)
+    assert [k.label for k in rows[6]] == ['Ctrl', 'Alt', '←', '→', '␣', 'Fn', '↑', '↓', '↵']
+    # Full and half steps share one origin. A half pixel rounds down.
+    center = rows[1][6].x
+    step = rows[1][1].x - rows[1][0].x
+    assert rows[6][4].x == center
+    assert rows[6][4].x - rows[6][3].x == (3*step + 1)//2
+    assert rows[6][5].x - rows[6][4].x == 3*step//2
+    for row in rows:
+        halves = [round(2*(cap.x - center)/step) for cap in row]
+        assert all(k.x == center + h*step//2 for k, h in zip(row, halves))
+        assert all(b - a in (2, 3) for a, b in zip(halves, halves[1:])), halves
+    return caps
+
+
+def check_circles(ui):
+    for ids, extra in [('us gr', 0), ('us ru', 1), ('ru pt gb fr', 2)]:
+        ui.event('layouts ' + ids)
+        caps = check_grid(ui, extra)
+    a, s = key(ui, 'a'), key(ui, 's')
     assert a.radius > 3 and all(cap.radius == a.radius for cap in caps)
     assert s.y == a.y and s.x > a.x
     centers = [next(k.y for k in caps if k.row == row) for row in range(7)]
     gaps = [b - a for a, b in zip(centers, centers[1:])]
     assert gaps[2] == gaps[3] == gaps[4]
     assert min(gaps[0], gaps[1], gaps[5]) > gaps[3], gaps
-    row = [k for k in caps if k.row == 6]
-    assert [k.label for k in row[:4]] == ['Ctrl', 'Alt', 'Hom', 'End']
     assert key(ui, 'Á').row == 0
-    assert key(ui, 'US').x - key(ui, 'AI').x > s.x - a.x
-    assert row[1].x - row[0].x > s.x - a.x
-    left, right = [k for k in row if k.label == '␣']
-    assert right.x - left.x == 2 * a.radius + 1
-    assert min(left.x - row[3].x, row[6].x - right.x) > right.x - left.x
+    space = key(ui, '␣')
     gap = ((a.x + s.x) // 2, a.y)
     corner = (a.x + a.radius - 1, a.y + a.radius - 1)
-    for x, y in (gap, corner):
+    left = (space.x - space.radius - 1, space.y)
+    right = (space.x + space.radius + 1, space.y)
+    for x, y in (gap, corner, left, right):
         assert all((x - k.x) ** 2 + (y - k.y) ** 2 > k.radius ** 2 for k in caps), (x, y)
         ui.event(f'pixel {x} {y}')
         frame = ui.frame()
         assert '1:1  F2 Save' in frame and 'Edit *' not in frame, frame
-    for space in (left, right):
-        ui.event(f'pixel {space.x} {space.y}')
-    # Both sides of the join type exactly one space each, without a dead pixel.
-    for x in (left.x + a.radius, right.x - a.radius):
-        ui.event(f'pixel {x} {left.y}')
-    ui.wait('1:5  F2 Save', 5)
-    press(ui, '⌫', '⌫', '⌫', '⌫')
+    ui.event(f'pixel {space.x} {space.y}')
+    ui.wait('1:2  F2 Save', 5)
+    press(ui, '⌫')
     ui.wait('1:1  F2 Save', 5)
     ui.event(f'pixel {a.x} {a.y}')
     ui.wait('aхвост', 5)
@@ -213,6 +223,7 @@ def layouts(ui):
     ui.wait('aB яхвост', 5)
     ui.event('portrait')
     ui.wait('Bottom', 5)
+    check_grid(ui, 2)
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()
     assert bmp[:2] == b'BM'

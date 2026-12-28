@@ -40,7 +40,7 @@ typedef struct {
 } NcFace;
 static struct {
     int x,y,w,h,dx,dy,r,n;
-    NcFace face[84];
+    NcFace face[82];
 } pad;
 
 void nc_keyboard_begin(int x,int y,int w,int h) {
@@ -57,27 +57,24 @@ void nc_keyboard_begin(int x,int y,int w,int h) {
     if (pad.r>256) pad.r=256;
 }
 void nc_keycap(int row,int col,int role,const char *label) {
-    if (pad.n>=84 || pad.r<1 || !label || !*label) return;
-    int n=12+(row&1);
+    if (pad.n>=(int)SDL_arraysize(pad.face) || pad.r<1 || !label || !*label) return;
+    /* Offsets from the pane centre in half steps. Adjacent keys are
+       always two or three units apart. The extra language slots, when
+       absent, keep their column IDs but have no face or hit area. */
+    static const signed char top[3][10]={
+        {-10,-7,-5, 0, 0,-2,1,4,7,10},
+        {-11,-8,-6,-4, 0,-1,2,5,8,11},
+        {-11,-8,-6,-4,-2, 1,3,5,8,11}
+    };
+    static const signed char bottom[]={-11,-8,-5,-3,0,3,6,8,11};
+    int offset=2*col-11-(row&1);
+    if (row==0) {
+        int extra=(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
+        offset=top[extra][col];
+    } else if (row==6) offset=bottom[col];
     NcFace *b=&pad.face[pad.n++];
     b->row=row; b->col=col; b->role=role;
-    b->x=pad.x+(pad.w+(2*col+1-n)*pad.dx)/2;
-    /* Keep the outer controls on the same staggered edges. Distribute
-       spare room even when only one or no optional layout is installed. */
-    if (!row || row==6) {
-        int last=row?10:9;
-        if (!row) {
-            for (int i=2;i<=3;i++) if (!*nc_key_title(i)) {
-                --last;
-                if (b->col>i+1) --col;
-            }
-        }
-        b->x=pad.x+(pad.w+(2*col-last)*pad.dx*11/last)/2;
-        if (row==6 && (col==4 || col==5)) {
-            int join=pad.x+(pad.w-pad.dx*11/10)/2;
-            b->x=join+(col==4?-pad.r-1:pad.r);
-        }
-    }
+    b->x=pad.x+(pad.w+offset*pad.dx)/2;
     /* Keep the letter block intact. Share the two outer margins
        between the gaps above and below F1...F10 and above Ctrl. */
     int spare=pad.h-6*pad.dy-(2*pad.r+1);

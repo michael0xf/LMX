@@ -30,37 +30,40 @@ def click(ui, side, name, upper=False):
 
 
 def laptop(ui):
-    # Check the labelled disks, including the two additional Hom/End
-    # positions. Test with no system override for the navigation layer.
+    # No system override. Fn changes only the four arrow positions,
+    # independently of the alphabet and without consuming Ctrl.
     def arrows():
-        return [k.label for k in keycaps(ui) if k.row == 6][6:10]
+        return [k.label for k in keycaps(ui) if k.row == 6 and k.index in (2, 3, 6, 7)]
 
     ui.event('layouts')
     tap(ui, '[Kbd]')
     press(ui, 'US')
     ui.event('Ctrl+Home')
-    press(ui, 'Á')
+    plain = keycaps(ui)
+    press(ui, 'Fn')
     assert arrows() == ['Hom', 'End', 'PgU', 'PgD']
-    press(ui, 'PgD')
+    assert keycaps(ui)[:-9] == plain[:-9]
+    press(ui, 'Fn')
+    assert keycaps(ui) == plain
+    press(ui, 'Fn', 'PgD')
     assert arrows() == ['←', '→', '↑', '↓']
     paged = ui.frame()
-    press(ui, 'Á', 'PgU')
+    press(ui, '#+=', 'Fn', 'PgU', 'US')
     first = ui.frame()
     assert first != paged
     ui.event('PageDown')
     assert ui.frame() == paged
     ui.event('PageUp')
     assert ui.frame() == first
-    for button, event in ((6, 'Home'), (7, 'End')):
+    for button, event in (('Hom', 'Home'), ('End', 'End')):
         ui.event('Right')
         before = ui.frame()
-        press(ui, 'Á')
-        ui.event(f'tapkey 6 {button}')
+        press(ui, 'Fn', button)
         after = ui.frame()
         ui.event(event)
         assert before != after and ui.frame() == after
     for button, event in (('End', 'Ctrl+End'), ('Hom', 'Ctrl+Home')):
-        press(ui, 'Ctrl', button)
+        press(ui, 'Ctrl', 'Fn', button)
         after = ui.frame()
         ui.event(event)
         assert ui.frame() == after
@@ -154,7 +157,7 @@ def exercise(exe):
             ui.wait('Bottom', 5)
             click(ui, 1, 'find')
             tap(ui, '[Kbd]')
-            press(ui, 'US', 'Hom', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del',
+            press(ui, 'US', 'Fn', 'Hom', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del', 'Del',
                   '1', '2', '0', '↵')
             ui.wait('row 120', 4)
             click(ui, 0, 'prev')

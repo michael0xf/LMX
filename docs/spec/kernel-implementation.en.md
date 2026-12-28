@@ -174,11 +174,15 @@ It is never held in memory and never ships with any build, including the full bu
 A full application adds program graphs to the compact build as those programs are loaded. “All or nothing” refers
 to the libraries included in the product ([the author’s decision of 28 December 2026](../DECISIONS.md#no-kernel-graph-in-memory)).
 
-**Migration status on 28 December 2026.** The earlier implementation has two startup modes. In full mode the
-binary reads the entire kernel text and retains its graph. The tool, interpreter, LMX Commander and embeddable LMX
-were built this way. This behaviour conflicts with the packaging rule. In compact mode the binary skips the kernel
-text and retains neither the kernel’s graph nor its names. If the translator detects a request for that graph in
-compact mode, it rejects the translation and explains why. Neither startup mode reads a partial kernel graph.
+**Migration status on 28 December 2026.** The implementation departs from the packaging rule: today both builds, the full
+and the compact one, hold the kernel’s graph in memory, and so do the tool and the interpreter. The binary reads the entire
+kernel text at its start. A start without the kernel’s graph is [postponed by the author](../DECISIONS.md#no-kernel-graph-in-memory);
+the rule stays.
+
+Two similar names mean different things. A *compact build* is a product: the kernel without applications, able to load them.
+A *start without the kernel’s text* (`LMX_START=compact`) is a way to translate a program that does not need the kernel’s
+graph: such a binary skips the kernel text and retains neither the kernel’s graph nor its names. If the translator detects
+a request for that graph in such a program, it rejects the translation and explains why. No start reads a partial kernel graph.
 
 The common P0 closing mechanism recognizes a blank physical line outside escaped content as a
 complete close to the current document root, and the level becomes 0. It closes open vertical and

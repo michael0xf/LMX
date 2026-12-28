@@ -1,0 +1,38 @@
+item 230 (helper, 28 December 2026): the root's exit value in the interpreter; base and test tree
+
+Base of the patch apply_root_230.py (what the script was checked against):
+  worktree:   C:/Nyasha_Planet/worktrees/join229 (read only for helper)
+  HEAD:       2455b75dc7325dfc112846b9db65231d403ab19f (detached)
+  uncommitted kernel files of join229 at the copy (13): arrays, builder, calls, conversion_table, exchange,
+              interpreter, layout, message, names, thread, unit, walk, writer (opus's edits; the patch takes them as they are)
+  interpreter.lm2 sha1 (before the patch): 0abd3433f8737a106826a1ecca40b6b7c3e8e9ce  (12168 lines, LF)
+  layout.lm2      sha1 (before the patch): b5b569637a3004b23b97c79217b288f6df09265e
+
+The patch changes two files, nothing else:
+  kernel/interpreter.lm2  4 edits: (A) return: value in the root (answered:, before the refusal of a value with no group result);
+                          mark (every statement of the root frame marks itself; else passed over marks nothing);
+                          clear (after a statement of the root frame: declaration, while:, return:, if: not taken, for:/each: by name, assignments);
+                          until (the root's until: clears after the loop)
+  kernel/layout.lm2       the comment of root_statement only (no field added; the rule needs none)
+
+Check of the anchors: apply_root_230.py KERNEL_DIR finds each anchor exactly once or writes nothing and exits 2; a second run exits 2.
+Tree used for the tests: /tmp/k3-helper-230 (WSL), a copy of the join229 working tree without .git, build, build2 and dev.
+  The copy was taken at about 01:42 (28 December). The generation check of it: GENERATIONS EQUAL (C 54c02052..., text 066cef18...).
+  The tests (the path-a rows, interpreter_check, the table cases) ran on that copy.
+
+Later state of join229 (checked 03:17, 28 December):
+  interpreter.lm2 sha1 0abd3433... and layout.lm2 sha1 b5b56963... are UNCHANGED since the copy: the patch applies to the current join229 as it did.
+  Changed after the copy (opus's edits, not mine): calls, exchange, splice, tool, walk (walk sha1 ac2d3f07...).
+  So the tests of the interpreter part ran on the 01:42 kernel of those five files; the interpreter patch does not touch them.
+
+Second patch, translator (not in the interpreter share): apply_catch_230.py KERNEL_DIR changes kernel/walk.lm2 only (4 edits: the cut of count before a
+trailing catch:, catch as an if-like cell, the flag of a --- group whose last cell is catch:, the handler flag at entry of caught and before the
+handler's cells). It applies to the current join229 walk.lm2 (anchors checked 03:17); tests of it are on a separate copy (/tmp/k3-helper-230c).
+
+Share base (opus, 28 December): commit 96304a03b (kernel of 229, 3020 of 3020 by opus).
+  Dry run, 05:57 (scratch copy, nothing written to the repo): git show 96304a03b:lmx-dev/kernel-3/kernel/{interpreter,layout,walk}.lm2
+    interpreter.lm2 sha1 ee5b082c567c3093030550ff390d1803636fe40f (differs from the 01:42 copy 0abd3433; the root patch's anchors are all found)
+    layout.lm2      sha1 b5b569637a3004b23b97c79217b288f6df09265e (same as the copy)
+    walk.lm2        sha1 b17c2098ea06906021af3297dbc71d02f4e7b836 (speed's root Array mend; the catch patch's anchors are all found)
+  apply_root_230.py: applied, rc 0 (both files). apply_catch_230.py: applied after it, rc 0.
+  The translator-change tool 230c was built over the 01:42 walk, not over 96304a03b: its catch results are in README-230.md.

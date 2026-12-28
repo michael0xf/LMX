@@ -3593,3 +3593,46 @@ nothing run by me. **The consequence stands (Opus's way (a)).**
 So `x :int 1 2` gives `x` = 1 and a value 2 that nobody takes; `a :[3]int [1 2 3] 4` gives the three elements and a 4. Rows:
 list_extra → 1; `x :int 1 2` → 1; the pair at the end of a root, where the file's value is the trailing number. One sentence for
 semantics 5.5, both editions (sent to Opus). **Told to the author as a consequence he may turn.**
+
+## 85. A name from `import:` against an own name of the same level: ambiguous, `(i)` (28 Dec; mac-opus, for 230)
+
+mac-opus's run (both roads alike): source `A` gives `const: k :int 6` and a method `read` (8). 1) the group has `k :int 1`, the
+method has `import: @A`, `return: k` → 1; 2) the group has its own `read` (3), the method imports, `read()` → 8; 3) the method
+has the import and `k :int 2` → 2; 4) the group has the import and `k :int 1` → 1. Cases 1 and 2 disagree, so the kernel is
+mended whatever the answer. His readings: (a) all ambiguous; (b) an own declaration is stronger; (c) the method's line is nearer
+than its group.
+
+D, mine; the places found by finder, opened by me in `html/LMX_semantics.ru.md`; nothing run. **(a), by the author's own text.**
+- One level: 7.1 (:904) «При DATA `x :int 3` достигнутое CODE `x :int touch()` создаёт второе место того же уровня кадра; затем
+  `(0)x` и `(1)x` выбирают разные места, а голое x неоднозначно». So the method's list and its group's DATA are one level; (c) falls.
+- Import: :383 «`import(@A @B)` сначала берёт константные объявления из корня `A`, затем из корня `B` … Если имя повторяется,
+  укажите нужное вхождение»; :385 «Обращение к неоднозначному имени требует номера вхождения»; :902 «В применимом наборе с
+  несколькими объявлениями одного имени нужны `(i)имя` в кадре, пути, цели вызова и именованном аргументе. Вложенное объявление
+  может затенять внешнее»; :501. Only a NESTED declaration shadows; «an own name is stronger» is written nowhere, so (b) would add
+  a rule. The contract's :3311 (ru) says the same and is not the only source.
+- All four cases: the bare name is refused by words at translation and `(i)` chooses. The numbers go by the order of the level's
+  set — DATA as written, then CODE as reached, an `import:` contributing where it stands, sources in their order (mine, from «по
+  порядку» and «сначала … затем»).
+**Before the kernel changes:** a count of the places where an importer has an own name equal to an imported one on the same
+level with a bare use — kernel modules (`import: @layout`), rows, the libraries, the books' programs. A few → mend both roads
+and the places; many in the author's libraries → to him with the numbers.
+
+**Section 85, mac-finder's search (dev/k3-work/mac-finder/IMPORT-INSIDE-METHODS.md, 20a6f796b; his reading).** In `html/` no
+`import:` stands inside a method: all eight lines are at the level of a group (LMX_semantics.en.md :2986, :3011;
+commander-service.en.md :36-37). In docs/spec/patterns: LMX_examples_and_analogies.ru.md :1038, `ImportProbe\run` begins with
+`import: @Provider` as a statement of the body; in LMX_regression_examples.to_fable.en.md :948-1163 and :1810 `import:` is the
+first child of a method's group, a field and not a statement. More sentences on a repeated name: LMX_semantics.en.md :3018,
+LMX_grammar.en.md :1098 (`(number)name`, `S\(1)func()`). The ruling stands: both positions are one level of the frame with the
+group's DATA (7.1), and a repeated name takes its occurrence number, a method's name too.
+
+**Section 85, the count and the go-ahead (28 Dec).** mac-finder's table (dev/k3-work/mac-finder/IMPORT-SAME-NAME-20261228.tsv,
+09ff6c355), the doubtful places opened by mac-opus: the rule touches only the Commander —
+docs/com.mtk.map/lmx_commander/native/database.lm2 (`NcDatabase`: `panel` 7 bare uses, `entry` 9) and machine.lm2 (`NcMachine`:
+`panel` 4, `action` 1, `consent` 1), both beside `import: @NcWindow`: two modules, five names, 22 uses such as
+`panel\reload(…)`; the own one is taken today and is the one meant. Kernel modules, rows, libraries, patterns, html, the
+textbook, Astra's books: none. Not checked: 54 imports whose source is not found by text.
+Said yes to mac-opus: both roads for 231; in the two modules the full path (`NcMachine\panel\reload(…)`), which goes by the
+graph, and the graph holds only the own `panel` (a composition lives in the frame only, the author, 24 December). Conditions:
+the build of Mix and of the Commander by the new tool before 231 is released, any new «ambiguous name» as a list to me; a line
+for Astra-2. One sentence for semantics :383, both editions, sent to Opus: an own declaration of the same level does not shadow
+an imported one. Told to the author.

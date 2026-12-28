@@ -194,3 +194,9 @@ D, mine; read his letter, nothing run. Accepted on the count. The width «as wid
 withdrawn. **Open before the join:** the «+32 where it has a loop» is a fixed number — the writer counts the unnamed places of
 the loops (it has the body before the first `yield`), or the 33rd is refused by words at translation with a row and the count is
 named as owed; no silent overflow. The link looked up twice a side is a candidate for speed's circle, not a condition.
+
+**B's share is on main (mac-sonnet, c23cde82b, `yield-each/`; 28 December; his numbers, over released 229).** The fixed 32 is
+gone: the flags are counted from the method's text and the stack grows. -O2 per pair, words → B: 229 → 228, 197 → 197,
+232 → 233; with an Array 432 and 353. Accepted, nothing open on my side: ±1 instruction is taken as equal. Standing in his note
+as owed: the link looked up twice a side (speed's circle); and a ceiling that is L1's own, not this slice's — a `yield` deeper
+than about 16 levels is refused by words (the walk of at most 64 list levels) — for Opus's inventory of fixed ceilings.

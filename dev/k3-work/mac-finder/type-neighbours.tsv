@@ -1,0 +1,61 @@
+# Соседи для пункта 50: строки build/mac/acc230-table.tsv как есть; программа содержит `type(`, номер вхождения `(N)name`, или написанный тип `[]…` внутри скобок (регулярное выражение, комментарии срезаны); одна строка на программу; не больше 60.
+p0_square_terminal	p0_square_terminal.lm2	P0SquareTerminalCheck\run	0	
+parser_service	parser_service.lm2	ParserServiceCheck\run	0	
+walk_check	walk_check.lm2	WalkCheck\run	0	
+types_arenas	types_arenas.lm2	TypesArenas\run	0	
+occurrences	occurrences.lm2	Occurrences\run	0	a repeated field is selected by its occurrence
+counted_calls	counted_calls.lm2	CountedCalls\run	0	the occurrence chooses the method
+struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	same-named fields by their occurrence
+walk_v3_hand9	walk_v3_hand9.lm2	WalkV3Hand9\run	0	nine methods by hand (version 3), compiled and run: every value holds; W10 is walk_v3_refused_p2_pointer.lm2
+walk_v3_hand9_negative_control	walk_v3_hand9_negative_control.lm2	WalkV3Hand9Control\run	1	control: W4 expects one more than its value; must fail with 1
+walk_v3_refused_p2_pointer	walk_v3_refused_p2_pointer.lm2	WalkV3RefusedP2Pointer\run	0	family P2 through a pointer, p\(1)n: written since S\(i)field: the second n takes 13, the first stays 4
+walk_v3_s1	walk_v3_s1.lm2	WalkV3Check1\run	0	walk_random version 3, generator seed 1: ten methods, every value holds
+walk_v3_s1_negative_control	walk_v3_s1_negative_control.lm2	WalkV3Check1Control\run	1	control: M1 expects one more than its value; must fail with 1
+walk_v3_s2	walk_v3_s2.lm2	WalkV3Check2\run	0	walk_random version 3, generator seed 2: ten methods, every value holds
+walk_v3_s2_negative_control	walk_v3_s2_negative_control.lm2	WalkV3Check2Control\run	1	control: M1 expects one more than its value; must fail with 1
+walk_v3_s3	walk_v3_s3.lm2	WalkV3Check3\run	0	walk_random version 3, generator seed 3: ten methods, every value holds
+walk_v3_s3_negative_control	walk_v3_s3_negative_control.lm2	WalkV3Check3Control\run	1	control: M1 expects one more than its value; must fail with 1
+walk_random_gen3	walk_random_gen3.lm2	WalkV3Gen\run1	0	the generator of the version 3 programs (run1 prints seed 1; the output is the committed test)
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule
+join_index	join_index.lm2	JoinIndexCheck\run	0	a join adds its rows to the made indexes of names and TYPE rows, which are not made again
+control_calls_family	family/control_calls_family.lm2	ControlCalls\run	0	the matrix of control and calls: branches, loops, recursion, arguments, declared values (haiku)
+control_calls_control	control/control_calls_control.lm2	ControlCalls\run	1	its control: one expected value changed
+choose_type	choose_type.lm2	ChooseType\run	0	a computed step (choose(type(x))) takes the first case branch of the TYPE; a path names case
+type_of_name	type_of_name.lm2	TypeOfName\run	0	type(name) as the TYPE head of an input, of a pointer and of a result
+group_occurrence	group_occurrence.lm2	GroupOccurrence\run	0	S\(i)field: the i-th field of that name, i of the run
+group_occurrence_written	group_occurrence_written.lm2	GroupOccurrenceWritten\run	0	a write through S\(1)field
+choose_uint_or_ulong	choose_uint_or_ulong.lm2	ChooseUintOrUlong\run	0	a uint takes its own branch and not that of a ulong before it
+choose_operation	choose_operation.lm2	ChooseOperation\run	0	the operations whose TYPE is one everywhere, and a cast
+refused_choose_operation	refused_choose_operation.lm2	RefusedChooseOperation\run	refused:11 the TYPE of the operation is one on one platform of the product and another on another in RefusedChooseOperation\run	a choice by the TYPE of uint + long in a product for every platform
+book_e105	../programs/book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method
+type_of_array	type_of_array.lm2	TypeOfArray\run	0	type(x) of an Array as a value: one description for two []int, another for []char (e103)
+power_check	../../libraries/number/tests/power_check.lm2	NumbersPowerCheck\run	0	packages: number; ** of a machine TYPE with an integer power
+operator_branches	../../libraries/number/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: number; the case branches of + and < by the TYPE, chosen by choose
+choose_kept_type	choose_kept_type.lm2	ChooseKeptType\run	0	choose(T) with T :lmx type(y): the branch of y's TYPE, chosen at translation (e107)
+book_example_103	book_example_103.lm2	E103\run	0	a name that is a word of a TYPE of C: e103: example 103 (LMX_semantics.en.md:2064)
+decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: number; decimal as a case: branch chosen by the TYPE and as the element of an Array: signs and comparisons of elements, a list, a loop, a []decimal input, a copy
+type_of_primitive	type_of_primitive.lm2	TypeOfPrimitive\run	0	type(x) of a primitive place with a value and with none: the one description of its declared TYPE (:339, :2054)
+type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: number; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position
+type_written	type_written.lm2	TypeWritten\run	0	a TYPE written as a value is the shared description that type(x) reads (:2054)
+path_written_head	path_written_head.lm2	PathWrittenHead\run	0	a graph path follows the written head: (n)int counts single declarations and groups under int, the name after it is read and written there (LMX_semantics, «A graph path follows the written head»)
+interpreter_forms	interpreter_forms.lm2	InterpreterForms\run	0	examples: forms the interpreter gained (automatic TYPE block, pointer to a written group, \d\v, a composed Array head), asked of the interpreter itself
+interpreter_told	interpreter_told.lm2	InterpreterTold\run	0	the TYPE of an expression told without evaluating it, in the interpreter: the branch of a conditional not chosen, choose(type(EXPRESSION))
+interpreter_method	interpreter_method.lm2	InterpreterMethod\run	0	in the interpreter `(n)m(…)` calls the occurrence of that number and refuses one that is not there; `@X\a` as a value is the address
+interpreter_slot_view	interpreter_slot_view.lm2	InterpreterSlotView\run	0	slots :@[]@ @S in the interpreter: the addresses that the slots of a Structure hold are read and replaced
+interpreter_path	interpreter_path.lm2	InterpreterPath\run	0	in the interpreter a path goes through a pointer member of a Structure, is begun by an element of an Array of pointers, and the head path `(n)int` picks the n-th declaration or group of the TYPE
+interpreter_element_type	interpreter_element_type.lm2	InterpreterElementType\run	0	a step of a path chosen by the TYPE of an element of an Array or of what a pointer points to
+interpreter_suffix_type	interpreter_suffix_type.lm2	InterpreterSuffixType\run	0	a number written with a suffix that stands alone has the TYPE of its suffix
+interpreter_control_words	interpreter_control_words.lm2	InterpreterControlWords\run	0	for:, required:, until: after a named block, choose(T), a TYPE as a value, type(x) of a place with no value
+interpreter_wide_operands	interpreter_wide_operands.lm2	InterpreterWideOperands\run	0	a wchar_t operand is promoted to int, in the interpreter
+block_e071	../programs/book/e071.lm2	E071\run	0	the author's block, example 71 (LMX_semantics.en.md:475)
+block_e079_path	../programs/book/e079_path.lm2	E079_PATH\run	0	the author's block, example 79 (LMX_semantics.en.md:941)
+block_e103	../programs/book/e103.lm2	E103\run	0	the author's block, example 105 (LMX_semantics.en.md:2216)
+block_e105	../programs/book/e105.lm2	E105\run	0	the author's block, example 58 (LMX_grammar.en.md:1100); example 107 (LMX_semantics.en.md:2257)
+block_e107	../programs/book/e107.lm2	E107\run	0	the author's block, example 108 (LMX_semantics.en.md:2278); example 109 (LMX_semantics.en.md:2295)
+block_e109	../programs/book/e109.lm2	E109\run	0	the author's block, example 111 (LMX_semantics.en.md:2316)
+block_p_e079_path	../programs/book/p_e079_path.lm2	P_E079_PATH\run	0	the author's block, example 79 (LMX_semantics.en.md:941)
+block_p_e103_names	../programs/book/p_e103_names.lm2	P_E103_NAMES\run	0	the author's block, example 105 (LMX_semantics.en.md:2216), the block's `short` (a word of C99) named `brief`
+interpreter_named_blocks	interpreter_named_blocks.lm2	InterpreterNamedBlocks\run	0	the same in the interpreter, with places, calls and paths
+interpreter_ambiguous_input	interpreter_ambiguous_input.lm2	InterpreterAmbiguousInput\run	0	examples: the interpreter refuses a name that two inputs bear (it gave 8 silently)
+repeated_local	repeated_local.lm2	REPEATED_LOCAL\run	19	examples: the two occurrences read and written by number
+repeated_local_three	repeated_local_three.lm2	REPEATED_LOCAL_THREE\run	39	examples: three locals of two TYPEs, one in a block that declares

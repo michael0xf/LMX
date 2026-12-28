@@ -186,6 +186,8 @@ SheetCheck:
             if: d = 0
                 return: 1
             result :int suite\run(d)
+            if: result = 0
+                result := ChangeCheck.large\sort(d)
             document\release(d)
             if: result = 0
                 b :@Book books\make()
@@ -199,7 +201,12 @@ SheetCheck:
                 document\release(d)
                 document\release(b)
             if: result = 0
+                result := ChangeCheck.suite\run()
+            if: result = 0
                 result := WorkbookCheck.suite\run(d)
+                document\release(d)
+            if: result = 0
+                result := FileCheck.suite\run(d)
                 document\release(d)
             c.printf("LMX Tables check %d\n" result)
             return: result

@@ -1,0 +1,101 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+include: "<string.h>"
+include: "<port_file_check.h>"
+include: "<minizip/zip.h>"
+
+FileCheck:
+    import: @NcSheet
+    import: @NcGrid
+    import: @NcTableFile
+    content:
+        path :@char
+        text :@char
+        return: int
+        same:
+            file :@c.FILE NcTableFile.input\csv(path)
+            if: file = 0
+                return: 0
+            buf :[256]char
+            got :size_t c.fread(@buf[0] 1U 256U file)
+            ok :int c.feof(file) && c.ferror(file) = 0 && got = c.strlen(text) && c.memcmp(@buf[0] text got) = 0
+            return: c.fclose(file) = 0 && ok
+    suite:
+        d :@Book
+        return: int
+        run:
+            folder :[4096]char
+            if: c.getcwd(@folder[0] 4050U) = 0
+                return: 100
+            c.strcat(@folder[0] "/file-check-XXXXXX")
+            if: c.mkdtemp(@folder[0]) = 0
+                return: 101
+            path :[4096]char
+            book :[4096]char
+            copy :[4096]char
+            c.snprintf(@path[0] 4096U "%s/test.csv" @folder[0])
+            c.snprintf(@book[0] 4096U "%s/Лист.xlsx" @folder[0])
+            c.snprintf(@copy[0] 4096U "%s/view.tsv" @folder[0])
+            text :@char "id;price\n00123;12,50\n00124;0,10\n"
+            if: SheetCheck.parse\oneByte(d text) = 0
+                return: 102
+            if: save\write(d 0 @path[0] 0 0 0 0 0 0) != 1 || content\same(@path[0] text) = 0
+                return: 103
+            stamp :@ version\capture(@path[0])
+            if: stamp = 0 || match\current(stamp @path[0]) = 0
+                return: 104
+            v :@View views\make()
+            key :int -1
+            if: attach\open(v d 1) = 0 || order\sort(v @key 1) = 0
+                return: 105
+            if: save\write(d v @copy[0] 0 0 0 9 2 0) != 1 || content\same(@copy[0] "id\tprice\r\n00124\t0,10\r\n00123\t12,50\r\n") = 0
+                return: 106
+            if: save\write(d 0 @copy[0] 0 0 0 9 2 1) != -2 || paths\same(@path[0] @copy[0])
+                return: 107
+            if: c.nc_tf_limit(1) = 0
+                return: 122
+            full :int save\write(d v @book[0] "Цены" 0 1 0 0 1)
+            if: c.nc_tf_limit(0) = 0 || full != 0 || c.access(@book[0] c.F_OK) = 0
+                return: 123
+            if: save\write(d v @book[0] "Цены" 0 1 0 0 0) != -1 || save\write(d v @book[0] "Цены" 0 1 0 0 1) != 2
+                return: 108
+            reader :@ NcTableFile.input\xlsx(@book[0])
+            if: reader = 0
+                return: 109
+            c.xlsxioread_close(reader)
+            if: save\write(d 0 @path[0] "Цены" stamp 1 0 0 1) != -3 || content\same(@path[0] text) = 0
+                return: 110
+            if: NcChange.entry\edit(d 2 1 "4,50") = 0 || c.nc_tf_limit(1) = 0
+                return: 111
+            denied :int save\write(d 0 @path[0] 0 stamp 0 0 0 0)
+            if: c.nc_tf_limit(0) = 0 || denied != 0 || content\same(@path[0] text) = 0 || c.strcmp(value\read(d 2 1) "4,50")
+                return: 112
+            if: save\write(d 0 @path[0] 0 stamp 0 0 0 0) != 1 || match\current(stamp @path[0]) = 0
+                return: 113
+            if: content\same(@path[0] "id;price\n00123;12,50\n00124;4,50\n") = 0 || c.rename(@copy[0] @path[0]) != 0
+                return: 114
+            if: match\current(stamp @path[0]) || save\write(d 0 @path[0] 0 stamp 0 0 0 1) != -2
+                return: 115
+            if: content\same(@path[0] "id\tprice\r\n00124\t0,10\r\n00123\t12,50\r\n") = 0 || c.strcmp(value\read(d 2 1) "4,50")
+                return: 116
+            c.free(stamp)
+            view\release(v)
+            if: c.remove(@path[0]) || c.remove(@book[0])
+                return: 117
+            document\release(d)
+            archive :@ c.zipOpen(@book[0] 0)
+            if: archive = 0 || WorkbookCheck.fixture\build(archive) = 0 || c.zipClose(archive 0) != 0 || WorkbookCheck.read\load(d @book[0] 1) = 0
+                return: 118
+            stamp := version\capture(@book[0])
+            c.snprintf(@copy[0] 4096U "%s/Prices.xlsx" @folder[0])
+            if: save\write(d 0 @copy[0] "Prices" 0 1 0 0 0) != -1 || save\write(d 0 @copy[0] "Prices" 0 1 0 0 1) != 2 || match\current(stamp @book[0]) = 0
+                return: 119
+            c.free(stamp)
+            document\release(d)
+            if: WorkbookCheck.read\load(d @copy[0] 0) = 0 || place\offset(d 0 2) != 0 || c.strcmp(value\read(d 4 2) "789")
+                return: 120
+            if: c.remove(@copy[0]) || c.remove(@book[0]) || c.rmdir(@folder[0])
+                return: 121
+            c.puts("PASS original order, sorted TSV, XLSX precision, CSV/XLSX file limits, atomic replacement, stale version")
+            return: 0

@@ -27,7 +27,7 @@ NcDbEditor:
         active:
             return: p != 0 && p\database != 0 && p\database = State\connection
         available:
-            return: p\mode = 0 && p\menu = 0 && p\chat = 0 && p\database = 0
+            return: p\mode = 0 && p\menu = 0 && p\chat = 0 && p\tables = 0 && p\database = 0
     show:
         p :@NcWindow.Page
         return: int

@@ -33,7 +33,7 @@ if [ "${LMX_START:-full}" = compact ]; then script_case=; fi
 CHECK_SILENT="$silent" CHECK_FRAMES="${1:-}" \
     sh "$here/tests/pty.sh" "$tool" "$work/normal/lmx_commander" \
     screens collection actions recovery viewer trail roots nested notes records archive names long_prompt \
-    terminal terminals terminal_edges typo source_pty api editor find theme apps db_panels chat chat_stream chat_protocol chat_history chat_binding chat_preview $script_case
+    terminal terminals terminal_edges typo source_pty api editor find theme apps db_panels table_panels chat chat_stream chat_protocol chat_history chat_binding chat_preview $script_case
 if [ -n "$script_case" ]; then
     sh "$here/tests/ide-input.sh" "$work/normal/lmx_commander"
     sh "$here/tests/ide-thread/check.sh" "$work/normal/lmx_commander"

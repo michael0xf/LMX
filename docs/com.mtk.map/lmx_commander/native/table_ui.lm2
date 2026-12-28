@@ -1,0 +1,2415 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<port_xlsx.h>"
+include: "<port_table_input.h>"
+
+# docs/tasks/LMX_Tables.ru.md. The Page owns only a view. A document
+# survives the closing of either view, including its original file stamp.
+NcTable:
+    import: @layout
+    import: @NcSheet
+    import: @NcGrid
+    File:
+        book :@ 0
+        path :@char 0
+        title :@char 0
+        stamp :@ 0
+        users :int 0
+        format :int 0
+        saved :int 0
+        types :@char 0
+        capacity :int 0
+    Desk:
+        first :@ 0
+        second :@ 0
+        pasted :@ 0
+        block :@ 0
+        copied :@char 0
+    Panel:
+        doc :@ 0
+        grid :@ 0
+        # Opening, preview and incremental reader state
+        # 0 grid, 1 sources, 2 CSV preview, 3 workbook, 4 reading,
+        # 5 second view, 6 read error, 7 commands, 8 full value,
+        # 9 edit, 10 search, 11 filter, 12 save as, 13 XLSX review,
+        # 14/23 type loss, 15 disk conflict, 16 close, 17 scope,
+        # 18 write preview, 19 fill, 21 column map, 22 import warnings.
+        mode :int 0
+        edit :int 0
+        pick :int 0
+        separator :int 0
+        quote :int 0
+        decimal :int 0
+        header :int 0
+        input :@ 0
+        reader :@ 0
+        sheet :@ 0
+        flags :int 0
+        # View parameters and selection
+        widths :@int 0
+        size :int 0
+        frozen :int 0
+        anchor :int -1
+        startCol :int 0
+        add :int 0
+        base :@char 0
+        count :int 0
+        rows :int 0
+        keys :@int 0
+        sorted :int 0
+        filters :@@char 0
+        columns :@int 0
+        rules :int 0
+        missing :int -1
+        marked :int 0
+        columnOnly :int 0
+        places :int -1
+        line :@char 0
+        info :@char 0
+        stats :@char 0
+        suffix :int 0
+        caretX :int 0
+        caretY :int -1
+        expanded :int 0
+        detail :int 0
+        room :int 0
+        edits :@int 0
+        entries :int 0
+        undo :@char 0
+        undoRoom :int 0
+        length :int 0
+        pos :int 0
+        # Transaction previews pin both revisions.
+        op :int 0
+        scope :int 0
+        token :int 0
+        other :@ 0
+        version :int 0
+        map :@int 0
+        target :@char 0
+        export :int 0
+        sep :int 0
+        newline :int 0
+        closeAfter :int 0
+        reload :int 0
+        address :int 0
+        editCol :int 0
+        revision :int 0
+        moveKey :int 0
+        paste :@char 0
+        raw :int 0
+        linkAt :int 0
+    ---
+    links:
+        s :@Panel
+        return: @File
+        file:
+            if: s = 0
+                return: 0
+            return: (cast: (@File) s\doc)
+    bound:
+        s :@Panel
+        return: @Book
+        data:
+            f :@File links\file(s)
+            if: f = 0
+                return: 0
+            return: (cast: (@Book) f\book)
+    grid:
+        s :@Panel
+        return: @View
+        get:
+            if: s = 0
+                return: 0
+            return: (cast: (@View) s\grid)
+    page:
+        p :@NcWindow.Page
+        return: @Panel
+        get:
+            return: (cast: (@Panel) p\tables)
+        other:
+            if: p = NcWindow\State\left
+                return: page\get(NcWindow.side\get(1))
+            return: page\get(NcWindow.side\get(0))
+    name:
+        path :@char
+        return: int
+        format:
+            dot :@char c.strrchr(path 46)
+            if: dot = 0
+                return: 0
+            if: c.strcasecmp(dot ".csv") = 0
+                return: 1
+            if: c.strcasecmp(dot ".tsv") = 0
+                return: 2
+            if: c.strcasecmp(dot ".xlsx") = 0
+                return: 3
+            return: 0
+    file:
+        p :@NcWindow.Page
+        return: int
+        kind:
+            if: p\focus < 0 || p\focus >= p\count || NcDirectory\info\folder(p\folder p\focus)
+                return: 0
+            return: name\format(NcDirectory\row\name(p\folder p\focus))
+    label:
+        f :@File
+        return: @char
+        leaf:
+            if: f = 0 || f\path = 0
+                return: "Новый лист"
+            slash :@char c.strrchr(f\path 47)
+            if: slash != 0
+                return: slash + 1
+            return: f\path
+        tab:
+            if: f != 0 && f\title != 0
+                return: f\title
+            return: "Sheet1"
+    book:
+        f :@File
+        return: int
+        dirty:
+            if: f = 0
+                return: 0
+            d :@Book (cast: (@Book) f\book)
+            return: d\ready && NcChange.state\id(d) != f\saved
+    storage:
+        return: @File
+        make:
+            f :@File (cast: (@File) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @File)))
+            if: f != 0
+                f\book := books\make()
+            return: f
+        take:
+            if: Desk\first = 0
+                Desk\first := storage\make()
+            f :@File (cast: (@File) Desk\first)
+            if: f != 0 && f\users
+                if: Desk\second = 0
+                    Desk\second := storage\make()
+                f := (cast: (@File) Desk\second)
+            if: f = 0 || f\users || f\book = 0
+                return: 0
+            f\users := 1
+            f\saved := 0
+            f\format := 0
+            return: f
+    rules:
+        s :@Panel
+        clear:
+            while: s\rules
+                s\rules -= 1
+                c.free(s\filters[s\rules])
+        anchor:
+            s\anchor := -1
+            c.free(s\base)
+            s\base := 0
+        reset:
+            rules\anchor(s)
+            s\rows := 0
+            s\add := 0
+            v :@View grid\get(s)
+            v\selected := 0
+            c.free(v\marks)
+            v\marks := 0
+        handles:
+            if: s\input != 0
+                c.fclose(s\input)
+            if: s\sheet != 0
+                c.xlsxioread_sheet_close(s\sheet)
+            if: s\reader != 0
+                c.xlsxioread_close(s\reader)
+            s\input := 0
+            s\sheet := 0
+            s\reader := 0
+    life:
+        p :@NcWindow.Page
+        close:
+            s :@Panel page\get(p)
+            if: s = 0
+                return
+            p\tables := 0
+            rules\handles(s)
+            rules\clear(s)
+            rules\anchor(s)
+            if: s\grid != 0
+                view\release(s\grid)
+            c.free(s\widths)
+            c.free(s\paste)
+            s\paste := 0
+            c.free(s\keys)
+            c.free(s\filters)
+            c.free(s\columns)
+            c.free(s\line)
+            c.free(s\info)
+            c.free(s\stats)
+            c.free(s\target)
+            c.free(s\undo)
+            c.free(s\edits)
+            s\edits := 0
+            s\entries := 0
+            s\undoRoom := 0
+            c.free(s\map)
+            s\widths := 0
+            s\keys := 0
+            s\filters := 0
+            s\columns := 0
+            s\line := 0
+            s\info := 0
+            s\stats := 0
+            s\target := 0
+            s\undo := 0
+            s\map := 0
+            f :@File links\file(s)
+            s\doc := 0
+            if: f != 0
+                f\users -= 1
+                if: f\users = 0
+                    document\release(f\book)
+                    c.free(f\path)
+                    c.free(f\title)
+                    c.free(f\types)
+                    c.free(f\stamp)
+                    f\path := 0
+                    f\title := 0
+                    f\types := 0
+                    f\capacity := 0
+                    f\stamp := 0
+    session:
+        p :@NcWindow.Page
+        return: @Panel
+        begin:
+            if: p\tables != 0 || p\mode != 0 || p\menu != 0 || p\database != 0 || p\chat || p\terminalId != 0 || p = NcWindow\State\reader
+                NcWindow\State\note := "Для таблицы нужна свободная панель файлов"
+                return: 0
+            s :@Panel (cast: (@Panel) p\tableCache)
+            if: s = 0
+                s := (cast: (@Panel) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Panel)))
+                p\tableCache := s
+            if: s = 0
+                return: 0
+            p\tables := s
+            if: s\grid = 0
+                s\grid := views\make()
+            s\room := 4096
+            s\line := (cast: (@char) c.calloc(4096U 1U))
+            s\info := (cast: (@char) c.calloc(1024U 1U))
+            s\stats := (cast: (@char) c.calloc(512U 1U))
+            if: s\grid = 0 || s\line = 0 || s\info = 0 || s\stats = 0
+                life\close(p)
+                return: 0
+            s\mode := 1
+            s\pick := 0
+            s\edit := 1
+            s\header := 0
+            s\closeAfter := 0
+            s\reload := 0
+            s\raw := 0
+            s\linkAt := 0
+            s\size := 0
+            s\sorted := 0
+            s\frozen := 0
+            s\anchor := -1
+            s\missing := -1
+            s\places := -1
+            s\rows := 0
+            s\marked := 0
+            s\columnOnly := 0
+            s\add := 0
+            s\expanded := 0
+            s\caretY := -1
+            return: s
+    msg:
+        s :@Panel
+        text :@char
+        return: int
+        show:
+            c.snprintf(s\info 1024U "%s" text)
+            return: 1
+        fail:
+            s\mode := 6
+            rules\handles(s)
+            return: msg\show(s text)
+    selection:
+        s :@Panel
+        update:
+            v :@View grid\get(s)
+            sumSpace :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            sum :@char (cast: (@char) @sumSpace)
+            avgSpace :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            avg :@char (cast: (@char) @avgSpace)
+            loSpace :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            lo :@char (cast: (@char) @loSpace)
+            hiSpace :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            hi :@char (cast: (@char) @hiSpace)
+            s\stats[0] := 0
+            if: totals\calculate(v @sum[0] @avg[0] @lo[0] @hi[0]) = 0
+                c.strcpy(s\stats "Сумма вне точности decNumber")
+            else:
+                if: v\selected
+                    c.snprintf(s\stats 512U "Σ %s  μ %s  min %s  max %s  Выбрано %d  Заполнено %d  Чисел %d  Скрыто %d" @sum[0] @avg[0] @lo[0] @hi[0] v\selected v\filled v\numbers v\hidden)
+    width:
+        s :@Panel
+        col :int
+        sample :int
+        return: int
+        measure:
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            r :int 0
+            w :int 5
+            while: r < v\visible && r < sample
+                n :int NcConsole\glyphs\cells(value\read(d v\order[r] col) 256 0)
+                if: n + 2 > w
+                    w := n + 2
+                r += 1
+            return: w
+    layoutData:
+        s :@Panel
+        return: int
+        allocate:
+            d :@Book bound\data(s)
+            if: d\columns <= s\size
+                return: 1
+            next :@int index\larger(s\widths d\columns)
+            if: next = 0
+                return: 0
+            s\widths := next
+            while: s\size < d\columns
+                s\widths[s\size] := width\measure(s s\size 16)
+                s\size += 1
+            return: 1
+        attach:
+            d :@Book bound\data(s)
+            if: d\rows = 0
+                s\header := 0
+            if: NcGrid.attach\open(s\grid d s\header) = 0 || layoutData\allocate(s) = 0
+                return: msg\fail(s "Недостаточно памяти")
+            s\mode := 0
+            if: d\warnings
+                s\mode := 22
+            selection\update(s)
+            return: 1
+    opposite:
+        p :@NcWindow.Page
+        sourcePanel :@Panel
+        edit :int
+        return: int
+        link:
+            original :@View grid\get(sourcePanel)
+            if: original = 0 || original\owner = 0 || sourcePanel\mode = 6
+                return: 0
+            s :@Panel page\get(p)
+            if: s = 0
+                s := session\begin(p)
+            if: s = 0 || s\doc != 0
+                return: 0
+            s\doc := sourcePanel\doc
+            f :@File links\file(s)
+            f\users += 1
+            s\edit := edit
+            s\header := original\header
+            s\info[0] := 0
+            return: layoutData\attach(s)
+    options:
+        s :@Panel
+        return: int
+        sample:
+            d :@Book bound\data(s)
+            document\release(d)
+            if: dialect\begin(d s\separator s\decimal s\quote) = 0
+                return: msg\fail(s "Недопустимый разделитель")
+            dataSpace :c.NcTableBuffer sys.c\zero(c.NcTableBuffer)
+            data :@char (cast: (@char) @dataSpace)
+            c.rewind(s\input)
+            n :int (cast: (int) c.fread(@data[0] 1U 4096U s\input))
+            if: c.ferror(s\input)
+                return: msg\fail(s "Ошибка чтения")
+            c.rewind(s\input)
+            if: chunk\feed(d @data[0] n) && n < 4096
+                record\finish(d)
+            return: 1
+        guess:
+            s\separator := 44
+            s\decimal := 46
+            s\quote := 34
+            s\header := 1
+            f :@File links\file(s)
+            if: f\format = 2
+                s\separator := 9
+            else:
+                semis :int 0
+                commas :int 0
+                quoted :int 0
+                i :int 0
+                while: i < 4096
+                    ch :int c.fgetc(s\input)
+                    if: ch < 0 || ch = 10 || ch = 13
+                        break
+                    if: ch = 34
+                        quoted := 1 - quoted
+                    if: quoted = 0
+                        if: ch = 59
+                            semis += 1
+                        if: ch = 44
+                            commas += 1
+                    i += 1
+                if: semis > commas
+                    s\separator := 59
+                    s\decimal := 44
+            s\pick := 0
+            s\mode := 2
+            return: options\sample(s)
+        load:
+            d :@Book bound\data(s)
+            document\release(d)
+            if: dialect\begin(d s\separator s\decimal s\quote) = 0
+                return: msg\fail(s "Невозможно начать чтение")
+            if: s\reader != 0
+                s\flags := 0
+                f :@File links\file(s)
+                s\sheet := c.xlsxioread_sheet_open(s\reader f\title c.XLSXIOREAD_SKIP_NONE)
+                if: s\sheet = 0
+                    return: msg\fail(s "Ошибка открытия листа")
+            s\mode := 4
+            return: 1
+    panel:
+        p :@NcWindow.Page
+        edit :int
+        return: int
+        start:
+            s :@Panel session\begin(p)
+            if: s = 0 || edit < 0
+                return: 1
+            s\edit := edit
+            return: panel\load(p edit)
+        load:
+            s :@Panel page\get(p)
+            kind :int file\kind(p)
+            if: kind = 0
+                return: msg\show(s "Выберите CSV, TSV или XLSX")
+            path :@char NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder p\focus))
+            if: path = 0 || NcDirectory\check\safe(path) = 0
+                return: msg\fail(s "Недопустимый путь")
+            peer :@Panel page\other(p)
+            otherFile :@File links\file(peer)
+            if: s\raw = 0 && otherFile != 0 && otherFile\path != 0 && NcTableFile.paths\same(path otherFile\path)
+                otherGrid :@View grid\get(peer)
+                if: otherGrid\owner = 0
+                    return: msg\show(s "Дождитесь чтения в соседней панели")
+                s\mode := 5
+                s\pick := 0
+                return: 1
+            f :@File storage\take()
+            if: f = 0
+                return: msg\fail(s "Нет памяти для документа")
+            s\doc := f
+            f\format := kind
+            f\path := c.strdup(path)
+            f\stamp := NcTableFile.version\capture(path)
+            if: f\stamp = 0 || f\path = 0
+                return: msg\fail(s "Не удалось открыть файл")
+            if: kind = 3
+                s\reader := NcTableFile.input\xlsx(path)
+                f\title := NcWorkbook.tab\name(s\reader 0)
+                if: f\title = 0
+                    return: msg\fail(s "В книге не найден лист")
+                s\mode := 3
+                s\pick := 0
+                s\separator := 44
+                s\decimal := 46
+                s\quote := 34
+                return: 1
+            s\input := NcTableFile.input\csv(path)
+            if: s\input = 0
+                return: msg\fail(s "Ошибка чтения файла")
+            return: options\guess(s)
+    pending:
+        return: int
+        any:
+            a :@Panel page\get(NcWindow.side\get(0))
+            b :@Panel page\get(NcWindow.side\get(1))
+            return: (a != 0 && a\mode = 4) || (b != 0 && b\mode = 4)
+    work:
+        p :@NcWindow.Page
+        return: int
+        tick:
+            s :@Panel page\get(p)
+            if: s\mode != 4
+                return: 0
+            d :@Book bound\data(s)
+            done :int 0
+            if: s\sheet != 0
+                done := NcWorkbook.batch\next(d s\sheet @(s\flags) 128)
+            else:
+                bufSpace :c.NcTableBuffer sys.c\zero(c.NcTableBuffer)
+                buf :@char (cast: (@char) @bufSpace)
+                size :int (cast: (int) c.fread(@buf[0] 1U 8192U s\input))
+                if: c.ferror(s\input) || chunk\feed(d @buf[0] size) = 0
+                    done := -1
+                else:
+                    if: c.feof(s\input)
+                        done := record\finish(d)
+                        if: c.fclose(s\input) != 0 || done = 0
+                            done := -1
+                        s\input := 0
+            if: done = 0
+                return: 1
+            rules\handles(s)
+            if: done < 0 || d\ready = 0
+                c.snprintf(s\info 1024U "Ошибка чтения, запись %d, строка %d" (d\rows + 1) d\line)
+                s\mode := 6
+                return: 1
+            f :@File links\file(s)
+            if: NcTableFile.match\current(f\stamp f\path) = 0
+                return: msg\fail(s "Файл изменён во время чтения")
+            result :int layoutData\attach(s)
+            # The original remains usable until the replacement is complete.
+            if: s\reload && s\mode = 0
+                old :@Panel page\other(p)
+                prior :@Book bound\data(old)
+                if: old = 0 || old\doc != s\other || old\mode != 0 || prior\revision != s\version
+                    return: msg\show(s "Есть новые правки · версия с диска открыта отдельно")
+                otherPage :@NcWindow.Page NcWindow.side\get((p = NcWindow\State\left))
+                s\edit := old\edit
+                s\reload := 0
+                life\close(otherPage)
+                # Exchange the two reusable view slots, never their folders.
+                (p\tableCache otherPage\tableCache) := (otherPage\tableCache p\tableCache)
+                p\tables := 0
+                otherPage\tables := s
+                return: msg\show(s "Перечитано с диска")
+            return: result
+    clip:
+        focus:
+            p :@NcWindow.Page NcWindow.side\get(NcWindow\State\side)
+            NcConsole\Screen\table := p\tables != 0 && p\chat = 0 && NcWindow\State\active = 0 && NcWindow\State\shown && NcWindow\State\popup = 0 && NcWindow\State\phase = 0 && NcWindow\State\inputMode = 0
+            c.nc_table_focus(NcConsole\Screen\table)
+        clear:
+            if: Desk\block != 0
+                view\release(Desk\block)
+            if: Desk\pasted != 0
+                document\release(Desk\pasted)
+        release:
+            clip\clear()
+            c.free(Desk\copied)
+            Desk\copied := 0
+            c.nc_table_drop()
+            c.nc_table_focus(0)
+    clipboard:
+        text :@char
+        return: int
+        parse:
+            clip\clear()
+            if: Desk\pasted = 0
+                Desk\pasted := books\make()
+            if: Desk\block = 0
+                Desk\block := views\make()
+            d :@Book (cast: (@Book) Desk\pasted)
+            v :@View (cast: (@View) Desk\block)
+            if: d = 0 || v = 0 || text = 0 || c.strlen(text) >= 1073741824U || dialect\begin(d 9 46 34) = 0
+                return: 0
+            if: chunk\feed(d text (cast: (int) c.strlen(text))) = 0 || record\finish(d) = 0 || attach\open(v d 0) = 0
+                return: 0
+            i :int 0
+            while: i < d\rows
+                end :int d\first[i + 1] - d\first[i] - 1
+                if: end >= 0 && area\mark(v i i 0 end 1) = 0
+                    return: 0
+                i += 1
+            return: v\selected > 0
+    current:
+        v :@View
+        return: int
+        id:
+            if: v = 0 || v\visible = 0
+                return: -1
+            return: v\order[v\cursor]
+    predicate:
+        v :@View
+        col :int
+        text :@char
+        return: int
+        apply:
+            if: c.strcmp(text "=") = 0
+                return: filter\narrow(v col 0 1 0 0)
+            if: c.strcmp(text "!") = 0
+                return: filter\narrow(v col 0 0 0 0)
+            split :@char c.strstr(text "..")
+            if: split = 0
+                return: filter\narrow(v col text -1 0 0)
+            split[0] := 0
+            lo :@char text
+            hi :@char split + 2
+            if: text[0] = 0
+                lo := 0
+            if: hi[0] = 0
+                hi := 0
+            ok :int filter\narrow(v col 0 -1 lo hi)
+            split[0] := 46
+            return: ok
+    display:
+        s :@Panel
+        return: int
+        rebuild:
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            id :int current\id(v)
+            if: s\missing >= 0 && s\missing < d\rows
+                id := s\missing
+            rules\anchor(s)
+            top :int v\top
+            reset\all(v)
+            i :int 0
+            while: i < s\rules && v\visible
+                if: predicate\apply(v s\columns[i] s\filters[i]) = 0
+                    rules\clear(s)
+                    reset\all(v)
+                    msg\show(s "Отбор сброшен")
+                    break
+                i += 1
+            if: s\sorted && order\sort(v s\keys s\sorted) = 0
+                s\sorted := 0
+                msg\show(s "Сортировка сброшена")
+            s\missing := -1
+            if: id >= 0
+                i := 0
+                while: i < v\visible && v\order[i] != id
+                    i += 1
+                if: i < v\visible
+                    v\cursor := i
+                else:
+                    s\missing := id
+                    c.snprintf(s\info 1024U "Строка %d скрыта отбором · Ctrl+L снять" (id + 1))
+            v\top := top
+            selection\update(s)
+            return: 1
+        narrow:
+            v :@View grid\get(s)
+            if: s\line[0] = 0
+                rules\clear(s)
+                s\mode := 0
+                return: display\rebuild(s)
+            if: s\rules > 65535 || v\visible = 0
+                return: msg\show(s "Снимите отбор по Ctrl+L")
+            cols :@int index\larger(s\columns (s\rules + 1))
+            if: cols = 0
+                return: 0
+            s\columns := cols
+            all :@@char (cast: (@@char) c.realloc(s\filters (cast: (size_t) (s\rules + 1)) * sizeof(@)))
+            if: all = 0
+                return: 0
+            s\filters := all
+            test :@char c.strdup(s\line)
+            if: test = 0
+                return: 0
+            before :int current\id(v)
+            if: predicate\apply(v v\column test) = 0
+                c.free(test)
+                return: msg\show(s "Проверьте числовые границы")
+            s\missing := before
+            s\filters[s\rules] := test
+            s\columns[s\rules] := v\column
+            s\rules += 1
+            s\mode := 0
+            return: display\rebuild(s)
+        sort:
+            v :@View grid\get(s)
+            col :int v\column + 1
+            i :int 0
+            while: i < s\sorted
+                if: c.abs(s\keys[i]) = col
+                    s\keys[i] := 0 - s\keys[i]
+                    return: display\rebuild(s)
+                i += 1
+            next :@int index\larger(s\keys i + 1)
+            if: next = 0
+                return: 0
+            s\keys := next
+            s\keys[i] := col
+            s\sorted += 1
+            return: display\rebuild(s)
+        refresh:
+            if: s = 0
+                return: 1
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            if: d = 0 || v\owner = 0 || v\seenAt = d\position
+                return: 1
+            if: NcChange.refresh\fit(v) = 0 || layoutData\allocate(s) = 0
+                return: msg\fail(s "Недостаточно памяти для вида")
+            return: display\rebuild(s)
+    both:
+        s :@Panel
+        peer :@Panel
+        return: int
+        refresh:
+            display\refresh(s)
+            display\refresh(peer)
+            return: 1
+    historyKey:
+        s :@Panel
+        peer :@Panel
+        redo :int
+        return: int
+        change:
+            d :@Book bound\data(s)
+            other :@Book bound\data(peer)
+            if: s\edit = 0
+                return: msg\show(s "Только просмотр")
+            rc :int NcChange.history\change(d other redo)
+            if: rc = -1
+                return: msg\show(s "Конфликт парной отмены · проверьте второй документ")
+            if: rc = 0
+                return: msg\show(s "Нет следующей правки")
+            return: both\refresh(s peer)
+    # All paths reach the same file owner. The original XLSX is never a
+    # replacement candidate, even when typed explicitly as a Save As path.
+    saving:
+        p :@NcWindow.Page
+        return: int
+        path:
+            s :@Panel page\get(p)
+            s\mode := 12
+            s\line[0] := 0
+            s\suffix := 0
+            s\sep := 0
+            s\newline := 0
+            return: 1
+        begin:
+            s :@Panel page\get(p)
+            f :@File links\file(s)
+            if: f = 0 || s\edit = 0 || f\format = 3 || f\path = 0 || f\stamp = 0
+                return: saving\path(p)
+            s\mode := 0
+            s\sep := 0
+            s\newline := 0
+            return: write\save(p 1 0)
+        choose:
+            s :@Panel page\get(p)
+            path :@char s\line
+            kind :int name\format(path)
+            if: kind = 0
+                return: msg\show(s "Нужно расширение .csv, .tsv или .xlsx")
+            if: path[0] != 47
+                path := NcDirectory\child\join(p\folder s\line)
+            if: path = 0 || NcDirectory\check\safe(path) = 0
+                return: msg\show(s "Недопустимое имя")
+            c.free(s\target)
+            s\target := c.strdup(path)
+            if: s\target = 0
+                return: msg\show(s "Недостаточно памяти")
+            if: kind = 3
+                s\mode := 13
+                return: 1
+            if: kind = 2
+                s\sep := 9
+            if: kind = 1 && s\sep = 0
+                d :@Book bound\data(s)
+                s\sep := d\separator
+                if: s\sep = 9
+                    s\sep := 44
+            return: write\save(p 0 0)
+    write:
+        p :@NcWindow.Page
+        replace :int
+        allow :int
+        return: int
+        save:
+            s :@Panel page\get(p)
+            f :@File links\file(s)
+            d :@Book bound\data(s)
+            path :@char s\target
+            stamp :@ 0
+            if: replace
+                path := f\path
+                stamp := f\stamp
+            v :@View 0
+            if: s\export
+                v := grid\get(s)
+            kind :int name\format(path)
+            result :int NcTableFile.save\write(d v path label\tab(f) stamp (kind = 3) s\sep s\newline allow)
+            if: result = -1
+                s\mode := 14
+                if: replace
+                    s\mode := 23
+                return: 1
+            if: result = -2
+                s\pick := 0
+                s\mode := 15
+                return: msg\show(s "Файл изменён или уже существует")
+            s\mode := 0
+            closeAfter :int s\closeAfter
+            s\closeAfter := 0
+            if: result < 1
+                return: msg\show(s "Запись не удалась · правки сохранены в памяти")
+            if: result = 2 || s\export || s\edit = 0
+                return: msg\show(s "Копия проверена · рабочий лист не изменён")
+            if: replace = 0
+                c.free(f\path)
+                f\path := s\target
+                s\target := 0
+                f\format := kind
+                c.free(f\stamp)
+                f\stamp := NcTableFile.version\capture(f\path)
+                if: kind != 3
+                    d\separator := s\sep
+                    if: s\newline
+                        d\newline := s\newline
+            f\saved := NcChange.state\id(d)
+            if: closeAfter
+                return: closed\finish(p closeAfter)
+            return: msg\show(s "Сохранено и проверено")
+    closed:
+        p :@NcWindow.Page
+        after :int
+        return: int
+        finish:
+            if: after = 2
+                peer :@Panel page\other(p)
+                s :@Panel page\get(p)
+                if: peer != 0 && s\doc = peer\doc
+                    life\close(NcWindow.side\get((p = NcWindow\State\left)))
+            life\close(p)
+            if: after = 2
+                NcWindow\State\quit := 1
+            return: 1
+    exit:
+        k :int
+        return: int
+        guard:
+            # A closed terminal cannot answer a question. For an interactive
+            # quit resolve drafts before offering to close either shared view.
+            if: k < 0
+                return: 0
+            candidate :int -1
+            i :int 0
+            while: i < 2
+                at :int (NcWindow\State\side + i) % 2
+                s :@Panel page\get(NcWindow.side\get(at))
+                if: s != 0
+                    if: s\mode = 9 || s\mode = 19
+                        candidate := at
+                        break
+                    if: candidate < 0 && book\dirty(links\file(s))
+                        candidate := at
+                i += 1
+            if: candidate < 0
+                return: 0
+            if: NcWindow\State\reader != 0 || NcWindow\State\phase || NcWindow\State\inputMode || NcWindow\State\popup || NcWindow\State\results
+                NcWindow\State\note := "Есть правки в Таблицах · Esc для возврата"
+                return: 1
+            p :@NcWindow.Page NcWindow.side\get(candidate)
+            if: p\chat
+                NcWindow.chat\close(p)
+            NcWindow\State\side := candidate
+            NcWindow\State\shown := 1
+            sheet :@Panel page\get(p)
+            if: sheet\mode = 9 || sheet\mode = 19
+                return: msg\show(sheet "Завершите ввод · Enter или Esc")
+            if: sheet\mode != 16
+                sheet\pick := 0
+                sheet\mode := 16
+            sheet\closeAfter := 2
+            return: 1
+    letters:
+        text :@char
+        col :int
+        format:
+            n :int 0
+            while: col >= 0
+                text[n] := (cast: (char) (65 + col % 26))
+                n += 1
+                col := col / 26 - 1
+            text[n] := 0
+            i :int 0
+            while: i < n / 2
+                ch :char text[i]
+                text[i] := text[n - i - 1]
+                text[n - i - 1] := ch
+                i += 1
+    # op 1 edit, 2 clear, 3 fill, 4 paste clipboard, 5/6 copy or move,
+    # 7/8 delete row or column. Never keep a raw pointer to a borrowed cell.
+    proposal:
+        s :@Panel
+        peer :@Panel
+        return: int
+        preview:
+            d :@Book bound\data(s)
+            b :@Book bound\data(peer)
+            s\token := d\revision
+            s\other := 0
+            s\scope := 0
+            c.free(s\map)
+            s\map := 0
+            if: s\op = 5 || s\op = 6
+                if: peer = 0 || peer\mode != 0 || b = 0 || peer\edit = 0
+                    return: msg\show(s "Напротив нужен редактируемый лист")
+                s\other := peer\doc
+                s\version := b\revision
+            return: plan\run(s peer 0)
+        summary:
+            aSpace :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            bSpace :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            a :@char (cast: (@char) @aSpace)
+            b :@char (cast: (@char) @bSpace)
+            letters\format(a NcChange\Preview\firstCol)
+            letters\format(b NcChange\Preview\lastCol)
+            title :@char "Запись"
+            if: s\op = 2
+                title := "Очистить"
+            if: s\op = 5
+                title := "Копировать"
+            if: s\op = 6
+                title := "Перенести"
+            if: s\op = 7
+                title := "Удалить строку ↑"
+            if: s\op = 8
+                title := "Удалить столбец ←"
+            grow :@char ""
+            if: NcChange\Preview\expand
+                grow := " · расширение"
+            c.snprintf(s\info 1024U "%s %s%d…%s%d · ячеек %d · замен %d%s" title a (NcChange\Preview\firstRow + 1) b (NcChange\Preview\lastRow + 1) NcChange\Preview\count NcChange\Preview\replaced grow)
+            s\mode := 18
+            return: 1
+    plan:
+        s :@Panel
+        peer :@Panel
+        accept :int
+        return: int
+        run:
+            d :@Book bound\data(s)
+            v :@View grid\get(s)
+            b :@Book bound\data(peer)
+            dst :@View grid\get(peer)
+            op :int s\op
+            if: d\revision != s\token || (s\other != 0 && (b = 0 || peer\doc != s\other || b\revision != s\version || peer\mode != 0 || peer\edit = 0))
+                s\mode := 0
+                return: msg\show(s "Лист изменился · повторите команду")
+            if: s\edit = 0 && op != 5
+                return: msg\show(s "Только просмотр")
+            rc :int 0
+            if: op = 1
+                text :@char s\line
+                f :@File links\file(s)
+                typed :@char 0
+                if: text[0] = 0
+                    text := 0
+                else:
+                    if: s\editCol < f\capacity && f\types[s\editCol] && text[0] != 39
+                        typed := (cast: (@char) c.malloc(c.strlen(text) + 2U))
+                        if: typed = 0
+                            return: msg\show(s "Недостаточно памяти")
+                        typed[0] := 39
+                        c.strcpy(typed + 1 text)
+                        text := typed
+                rc := NcChange.cell\put(d s\address s\editCol text accept)
+                c.free(typed)
+            if: op = 2 || op = 3
+                data :@char 0
+                if: op = 3
+                    data := s\line
+                rc := NcChange.bulk\set(v data s\scope accept)
+            if: op = 4
+                if: clipboard\parse(s\paste)
+                    rc := NcChange.action\paste(Desk\block v 0 s\scope 0 accept)
+                clip\clear()
+            if: op = 5 || op = 6
+                if: s\map != 0
+                    rc := NcChange.mapped\paste(v dst (op = 6) s\scope s\map accept)
+                else:
+                    rc := NcChange.action\paste(v dst (op = 6) s\scope s\rows accept)
+            if: op = 7 || op = 8
+                rc := NcChange.shift\remove(v (op = 8) accept)
+            if: rc = -2
+                s\mode := 17
+                s\pick := 0
+                return: 1
+            autoMap :int (rc = 1 && accept = 0 && (op = 5 || op = 6) && s\rows && v\selected && v\header && dst\header && NcChange\Preview\copiedHeader = 0)
+            if: (rc = -4 || autoMap) && s\map = 0 && b != 0
+                s\map := index\larger(0 d\columns)
+                if: s\map != 0
+                    i :int 0
+                    while: i < d\columns
+                        s\map[i] := NcChange.headers\column(d b i)
+                        if: s\map[i] < 0
+                            s\map[i] := i
+                        i += 1
+                    s\mode := 21
+                    s\pick := 0
+                    return: 1
+            if: rc != 1
+                s\mode := 0
+                if: rc = -3
+                    return: msg\show(s "Укажите одну начальную ячейку")
+                if: rc = -4
+                    return: msg\show(s "Неоднозначные заголовки · проверьте соответствие")
+                return: msg\show(s "Операция не выполнена · проверьте область")
+            if: accept = 0
+                if: op = 1 && NcChange\Preview\expand = 0
+                    return: plan\run(s peer 1)
+                return: proposal\summary(s peer)
+            s\mode := 0
+            s\info[0] := 0
+            if: (op = 5 || op = 6) && NcChange\Preview\copiedHeader
+                dst\header := 1
+            if: op = 8
+                s\sorted := 0
+                rules\clear(s)
+                if: b = d
+                    peer\sorted := 0
+                    rules\clear(peer)
+            if: op = 1
+                # Re-evaluate the edited row before moving the caret. Undo can
+                # then find its original identity even when it disappeared.
+                s\missing := -1
+                if: v\seenAt != d\position
+                    s\missing := s\address
+                    both\refresh(s peer)
+                if: s\missing < 0
+                    if: s\moveKey = 1813
+                        v\cursor := NcCells.motion\row(v\cursor v\visible 1 1101)
+                    if: s\moveKey = 13
+                        v\cursor := NcCells.motion\row(v\cursor v\visible 1 1102)
+                if: s\moveKey = 9
+                    NcWindow\State\side := 1 - NcWindow\State\side
+            if: op = 4
+                c.free(s\paste)
+                s\paste := 0
+            return: both\refresh(s peer)
+    # Edits record only the byte range removed or inserted, with a
+    # reversible offset. The document does not see typing until acceptance.
+    buffer:
+        s :@Panel
+        needed :int
+        return: int
+        grow:
+            if: needed < 1 || needed > 1073741824
+                return: 0
+            if: needed > s\room
+                size :int s\room
+                while: size < needed
+                    size *= 2
+                next :@char (cast: (@char) c.realloc(s\line (cast: (size_t) size)))
+                if: next = 0
+                    return: 0
+                s\line := next
+                s\room := size
+            return: 1
+    splice:
+        s :@Panel
+        at :int
+        remove :int
+        text :@char
+        add :int
+        perform:
+            n :int (cast: (int) c.strlen(s\line))
+            s\suffix := n - at - remove
+            c.memmove(s\line + at + add s\line + at + remove (cast: (size_t) (s\suffix + 1)))
+            if: add
+                c.memcpy(s\line + at text (cast: (size_t) add))
+    insertion:
+        s :@Panel
+        at :int
+        remove :int
+        text :@char
+        return: int
+        apply:
+            n :int (cast: (int) c.strlen(s\line))
+            if: text = 0 || c.strlen(text) > 1073741822U
+                return: msg\show(s "Ввод не помещается в документ")
+            add :int (cast: (int) c.strlen(text))
+            if: remove = 0 && add = 0
+                return: 1
+            if: add >= 1073741824 - n || buffer\grow(s (n + add + 1)) = 0
+                return: msg\show(s "Недостаточно памяти для значения")
+            if: s\pos >= s\entries
+                cap :int s\entries * 2 + 32
+                if: cap > 67108864
+                    return: msg\show(s "Завершите текущую правку")
+                log :@int index\larger(s\edits cap)
+                if: log = 0
+                    return: msg\show(s "Недостаточно памяти для истории")
+                s\edits := log
+                s\entries := cap
+            offset :int 0
+            if: s\pos
+                last :@int s\edits + s\pos - 4
+                offset := last[3] + last[1] + last[2]
+            if: offset > 1073741824 - add - remove
+                return: msg\show(s "Завершите текущую правку")
+            if: offset + add + remove > s\undoRoom
+                size :int 256
+                while: size < offset + add + remove
+                    size *= 2
+                next :@char (cast: (@char) c.realloc(s\undo (cast: (size_t) size)))
+                if: next = 0
+                    return: msg\show(s "Недостаточно памяти для истории")
+                s\undo := next
+                s\undoRoom := size
+            op :@int s\edits + s\pos
+            op[0] := at
+            op[1] := remove
+            op[2] := add
+            op[3] := offset
+            c.memcpy(s\undo + offset s\line + at (cast: (size_t) remove))
+            c.memcpy(s\undo + offset + remove text (cast: (size_t) add))
+            s\pos += 4
+            s\length := s\pos
+            splice\perform(s at remove text add)
+            return: 1
+    edit:
+        s :@Panel
+        return: int
+        back:
+            if: s\pos
+                s\pos -= 4
+                op :@int s\edits + s\pos
+                splice\perform(s op[0] op[2] s\undo + op[3] op[1])
+            return: 1
+        forward:
+            if: s\pos < s\length
+                op :@int s\edits + s\pos
+                splice\perform(s op[0] op[1] s\undo + op[3] + op[1] op[2])
+                s\pos += 4
+            return: 1
+        start:
+            s\suffix := 0
+            s\length := 0
+            s\pos := 0
+            s\expanded := 0
+            s\line[0] := 0
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            s\address := current\id(v)
+            if: s\address < 0 && d\rows = 0
+                s\address := 0
+            s\editCol := v\column
+            s\revision := d\revision
+            return: 1
+        existing:
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            off :int place\offset(d current\id(v) v\column)
+            text :@char d\bytes + off + 1
+            if: buffer\grow(s ((cast: (int) c.strlen(text)) + 2)) = 0
+                s\mode := 8
+                return: msg\show(s "Недостаточно памяти для правки")
+            if: d\bytes[off] = 1 && (text[0] = 39 || text[0] = 0 || field\kind(text d\decimal) = 2)
+                s\line[0] := 39
+                c.strcpy(s\line + 1 text)
+            else:
+                c.strcpy(s\line text)
+            s\expanded := c.strchr(text 10) != 0
+            return: 1
+    typing:
+        s :@Panel
+        peer :@Panel
+        k :int
+        return: int
+        press:
+            if: k = 27
+                s\mode := 0
+                s\closeAfter := 0
+                return: 1
+            if: k = 1004 && s\mode = 9
+                s\expanded := 1 - s\expanded
+                return: 1
+            if: k = 26
+                return: edit\back(s)
+            if: k = 25
+                return: edit\forward(s)
+            n :int (cast: (int) c.strlen(s\line))
+            at :int n - s\suffix
+            if: k = 10 || k = 1814 || k = 1510 || k = 1815
+                text :@char "\n"
+                if: k = 1815
+                    text := c.nc_table_paste
+                s\expanded := 1
+                return: insertion\apply(s at 0 text)
+            if: k = 2000
+                return: insertion\apply(s at 0 NcConsole\text\key())
+            if: k = 8 || k = 1110
+                if: k = 8
+                    before :int n - NcCells.input\edit(s\line s\suffix 1107)
+                    return: insertion\apply(s before (at - before) "")
+                after :int n - NcCells.input\edit(s\line s\suffix 1108)
+                return: insertion\apply(s at (after - at) "")
+            if: k = 13 || k = 9 || k = 1813
+                d :@Book bound\data(s)
+                if: d\revision != s\revision
+                    return: msg\show(s "Лист изменён · Esc отменяет ввод")
+                if: s\mode = 19
+                    s\op := 3
+                else:
+                    s\op := 1
+                    s\moveKey := k
+                return: proposal\preview(s peer)
+            s\suffix := NcCells.input\edit(s\line s\suffix k)
+            return: 1
+    mark:
+        s :@Panel
+        return: int
+        single:
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            rules\anchor(s)
+            s\rows := 0
+            slot :int place\slot(d current\id(v) v\column)
+            if: slot >= 0
+                area\mark(v v\cursor v\cursor v\column v\column (1 - bit\marked(v slot)))
+            selection\update(s)
+            return: 1
+        row:
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            id :int current\id(v)
+            if: id < 0
+                return: 1
+            rules\anchor(s)
+            n :int d\first[id + 1] - d\first[id]
+            if: n < 1
+                return: 1
+            if: v\selected = 0
+                s\rows := 1
+            area\mark(v v\cursor v\cursor 0 (n - 1) (1 - bit\marked(v d\first[id])))
+            v\cursor := NcCells.motion\row(v\cursor v\visible 1 1102)
+            selection\update(s)
+            return: 1
+        begin:
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            if: s\anchor >= 0
+                return: 1
+            s\anchor := v\cursor
+            s\startCol := v\column
+            s\count := 0
+            s\rows := 0
+            if: s\add && v\selected
+                s\base := (cast: (@char) c.malloc((cast: (size_t) ((d\cells + 7) / 8))))
+                if: s\base = 0
+                    s\anchor := -1
+                    return: 0
+                c.memcpy(s\base v\marks (cast: (size_t) ((d\cells + 7) / 8)))
+                s\count := v\selected
+            return: 1
+        end:
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            if: s\anchor < 0
+                return: 0
+            if: v\marks != 0
+                if: s\base != 0
+                    c.memcpy(v\marks s\base (cast: (size_t) ((d\cells + 7) / 8)))
+                else:
+                    c.memset(v\marks 0 (cast: (size_t) ((d\cells + 7) / 8)))
+            v\selected := s\count
+            start :int s\anchor
+            stop :int v\cursor
+            left :int s\startCol
+            right :int v\column
+            if: start > stop
+                (start stop) := (stop start)
+            if: left > right
+                (left right) := (right left)
+            while: start <= stop && start < v\visible
+                id :int v\order[start]
+                last :int d\first[id + 1] - d\first[id] - 1
+                if: last > right
+                    last := right
+                if: last >= left
+                    area\mark(v start start left last 1)
+                start += 1
+            selection\update(s)
+            return: 1
+    choice:
+        s :@Panel
+        i :int
+        return: @char
+        text:
+            if: s\mode = 1
+                if: i = 0
+                    return: "Пустой лист"
+                if: i = 1
+                    return: "Файл под курсором"
+                if: i = 2
+                    return: "Открытый лист напротив"
+                return: "Как текст"
+            if: s\mode = 5
+                if: i = 0
+                    return: "Второй вид открытого листа"
+                return: "Как текст"
+            if: s\mode = 16
+                if: i = 0
+                    return: "Сохранить"
+                if: i = 1
+                    return: "Закрыть без сохранения"
+                return: "Продолжить работу"
+            if: s\mode = 17
+                if: i = 0
+                    return: "Только видимые отметки"
+                return: "Все, включая скрытые"
+            if: s\mode = 15
+                if: i = 0
+                    return: "Сохранить копию"
+                if: i = 1
+                    return: "Сравнить с файлом напротив"
+                if: i = 2
+                    return: "Перечитать исходный файл, отказавшись от правок"
+                return: "Вернуться к правкам"
+            if: i = 0
+                return: "Этот лист напротив"
+            if: i = 1
+                return: "Сохранить как…"
+            if: i = 2
+                return: "Экспортировать вид…"
+            if: i = 3
+                return: "По содержимому"
+            if: i = 4
+                return: "Закрепить / снять заголовок"
+            if: i = 5
+                return: "Закрепить столбцы до курсора / снять"
+            if: i = 6
+                return: "Добавить к выделению · Shift + стрелки"
+            if: i = 7
+                return: "Поиск  Ctrl+F"
+            if: i = 8
+                return: "Отбор по столбцу  F7"
+            if: i = 9
+                return: "Снять отбор  Ctrl+L"
+            if: i = 10
+                return: "Сортировать / обратить  Ctrl+S"
+            if: i = 11
+                return: "Исходный порядок"
+            if: i = 12
+                return: "Заполнить выделение…"
+            if: i = 13
+                return: "Столбец · Текст / Авто"
+            if: i = 14
+                return: "Знаков после запятой · Авто / 0 / 2 / 4"
+            if: i = 15
+                return: "Копировать сумму"
+            if: i = 16
+                return: "Удалить строку со сдвигом"
+            if: i = 17
+                return: "Удалить столбец со сдвигом"
+            if: i = 18
+                return: "Очистить выделение  Ctrl+D"
+            if: i = 19
+                return: "Копировать напротив  F5"
+            if: i = 20
+                return: "Перенести напротив  F6"
+            if: i = 21
+                return: "Вписать в следующую строку"
+            if: i = 22
+                return: "Вписать в следующий столбец"
+            if: i = 23
+                return: "Как текст"
+            if: i = 24
+                return: "Править значение  F4"
+            if: i = 25
+                return: "Отменить  Ctrl+Z"
+            return: "Повторить  Ctrl+Y"
+    choices:
+        s :@Panel
+        return: int
+        count:
+            if: s\mode = 7
+                return: 27
+            if: s\mode = 1
+                return: 4
+            if: s\mode = 15
+                return: 4
+            if: s\mode = 16
+                return: 3
+            return: 2
+    commands:
+        p :@NcWindow.Page
+        other :@NcWindow.Page
+        i :int
+        return: int
+        text:
+            s :@Panel page\get(p)
+            f :@File links\file(s)
+            if: book\dirty(f) || (f != 0 && (f\format = 3 || f\path = 0 || c.strcmp(label\leaf(f) NcDirectory\row\name(p\folder p\focus)) != 0))
+                return: msg\show(s "Для исходного текста откройте сохранённый CSV или TSV")
+            if: file\kind(p) < 1 || file\kind(p) > 2 || NcWindow\State\reader != 0
+                return: msg\show(s "Нужен исходный файл CSV или TSV")
+            editMode :int s\edit
+            if: f != 0 && f\users > 1
+                editMode := 0
+            life\close(p)
+            return: NcWindow.document\open(p editMode)
+        select:
+            s :@Panel page\get(p)
+            peer :@Panel page\get(other)
+            f :@File links\file(s)
+            if: s\mode = 1 || s\mode = 5
+                if: s\mode = 5 && i = 1 && file\kind(p) = 3
+                    s\raw := 1
+                    return: panel\load(p s\edit)
+                if: (s\mode = 1 && i = 3) || (s\mode = 5 && i = 1)
+                    return: commands\text(p other i)
+                if: i = 2 || s\mode = 5
+                    if: opposite\link(p peer s\edit)
+                        return: 1
+                    return: msg\show(s "Нет открытой таблицы напротив")
+                if: i = 1
+                    return: panel\load(p 1)
+                s\doc := storage\take()
+                d :@Book bound\data(s)
+                if: d = 0 || dialect\begin(d 59 44 34) = 0 || NcChange.blank\make(d 32 16) = 0
+                    return: msg\fail(s "Не удалось создать лист")
+                return: layoutData\attach(s)
+            if: s\mode = 17
+                s\scope := i + 1
+                return: plan\run(s peer 0)
+            if: s\mode = 16
+                s\mode := 0
+                if: i = 1
+                    return: closed\finish(p s\closeAfter)
+                if: i = 0
+                    if: s\closeAfter != 2
+                        s\closeAfter := 1
+                    s\export := 0
+                    return: saving\begin(p)
+                s\closeAfter := 0
+                return: 1
+            if: s\mode = 15
+                s\mode := 0
+                s\closeAfter := 0
+                if: i = 0
+                    return: saving\path(p)
+                if: i = 1 || i = 2
+                    return: compareDisk\open(p other (i = 2))
+                return: 1
+            s\mode := 0
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            if: i = 0
+                if: opposite\link(other s s\edit) = 0
+                    return: msg\show(s "Освободите соседнюю панель")
+                NcWindow\State\full := 0
+                return: 1
+            if: i = 1 || i = 2
+                s\export := i = 2
+                return: saving\path(p)
+            if: i = 3 && v\column < s\size
+                s\widths[v\column] := width\measure(s v\column v\visible)
+            if: i = 4 && d\rows
+                v\header := 1 - v\header
+                return: display\rebuild(s)
+            if: i = 5
+                if: s\frozen
+                    s\frozen := 0
+                else:
+                    s\frozen := v\column + 1
+            if: i = 6
+                rules\anchor(s)
+                s\add := 1
+                return: msg\show(s "Добавить область · Shift + стрелки")
+            if: i = 7
+                return: keys\press(p other 6)
+            if: i = 8
+                return: keys\press(p other 1007)
+            if: i = 9
+                return: keys\press(p other 12)
+            if: i = 10
+                return: display\sort(s)
+            if: i = 11
+                s\sorted := 0
+                return: display\rebuild(s)
+            if: i = 12 && s\edit
+                edit\start(s)
+                s\mode := 19
+                return: 1
+            if: i = 13 && v\column < d\columns && s\edit
+                if: f\capacity < d\columns
+                    types :@char (cast: (@char) c.realloc(f\types (cast: (size_t) d\columns)))
+                    if: types = 0
+                        return: 0
+                    c.memset(types + f\capacity 0 (cast: (size_t) (d\columns - f\capacity)))
+                    f\types := types
+                    f\capacity := d\columns
+                f\types[v\column] := 1 - f\types[v\column]
+                if: f\types[v\column]
+                    return: msg\show(s "Новый ввод в столбец · Текст")
+                return: msg\show(s "Новый ввод в столбец · Авто")
+            if: i = 14
+                if: s\places >= 4
+                    s\places := -1
+                else:
+                    if: s\places < 0
+                        s\places := 0
+                    else:
+                        s\places += 2
+            if: i = 15 && v\numbers && s\stats[0] != 0
+                text :@char c.strchr(s\stats 32)
+                if: text != 0
+                    tail :@char c.strchr(text + 1 32)
+                    if: tail != 0
+                        tail[0] := 0
+                        copy\publish(text + 1)
+                        tail[0] := 32
+                        return: msg\show(s "Сумма скопирована")
+            if: (i = 16 || i = 17) && s\edit
+                s\op := i - 9
+                return: proposal\preview(s peer)
+            if: i = 18
+                return: keys\press(p other 4)
+            if: i = 19 || i = 20
+                return: keys\press(p other i + 986)
+            if: (i = 21 || i = 22) && s\edit
+                edit\start(s)
+                if: i = 21
+                    s\address := d\rows
+                else:
+                    s\editCol := d\columns
+                s\mode := 9
+                return: 1
+            if: i = 23
+                return: commands\text(p other i)
+            if: i = 24
+                return: keys\press(p other 1004)
+            if: i = 25 || i = 26
+                return: historyKey\change(s peer (i = 26))
+            return: 1
+    compareDisk:
+        p :@NcWindow.Page
+        other :@NcWindow.Page
+        reload :int
+        return: int
+        open:
+            s :@Panel page\get(p)
+            f :@File links\file(s)
+            d :@Book bound\data(s)
+            if: f\path = 0 || f\format = 3 || other\tables != 0
+                return: msg\show(s "Для сравнения CSV нужна свободная панель")
+            t :@Panel session\begin(other)
+            if: t = 0
+                return: 1
+            g :@File storage\take()
+            t\doc := g
+            if: g = 0
+                return: msg\fail(t "Нет места")
+            g\format := f\format
+            g\path := c.strdup(f\path)
+            g\stamp := NcTableFile.version\capture(f\path)
+            t\input := NcTableFile.input\csv(f\path)
+            t\edit := 0
+            t\reload := reload
+            t\other := f
+            t\version := d\revision
+            t\separator := d\separator
+            t\decimal := d\decimal
+            t\quote := d\quote
+            t\header := s\header
+            NcWindow\State\full := 0
+            if: g\stamp = 0 || g\path = 0 || t\input = 0
+                return: msg\fail(t "Ошибка чтения версии на диске")
+            return: options\load(t)
+    copy:
+        text :@char
+        publish:
+            data :@char c.strdup(text)
+            if: data != 0
+                c.free(Desk\copied)
+                Desk\copied := data
+                c.nc_table_publish(data)
+    prompts:
+        p :@NcWindow.Page
+        other :@NcWindow.Page
+        k :int
+        return: int
+        handle:
+            s :@Panel page\get(p)
+            v :@View grid\get(s)
+            f :@File links\file(s)
+            peer :@Panel page\get(other)
+            mode :int s\mode
+            if: mode = 9 || mode = 19
+                return: typing\press(s peer k)
+            if: k = 27
+                if: mode <= 6
+                    life\close(p)
+                else:
+                    s\mode := 0
+                    s\closeAfter := 0
+                return: 1
+            if: mode = 1 || mode = 5 || mode = 7 || mode = 16 || mode = 15 || mode = 17
+                s\pick := NcCells.motion\row(s\pick choices\count(s) (p\h - 3) k)
+                if: k = 13
+                    return: commands\select(p other s\pick)
+                if: k = 1002 && mode = 16
+                    return: commands\select(p other 0)
+                if: k = 1110 && mode = 16
+                    return: commands\select(p other 1)
+                return: 1
+            if: mode = 2 || mode = 3
+                if: k = 13
+                    if: mode = 3 && s\raw
+                        existing :@File links\file(peer)
+                        if: existing != 0 && existing\title != 0 && c.strcmp(f\title existing\title) = 0
+                            return: msg\show(s "Этот лист уже открыт · выберите другой")
+                    return: options\load(s)
+                if: mode = 3
+                    next :int s\pick
+                    if: k = 1101 || k = 1107
+                        next -= 1
+                    if: k = 1102 || k = 1108
+                        next += 1
+                    if: k = 1004
+                        s\header := 1 - s\header
+                    if: next >= 0 && next != s\pick
+                        title :@char NcWorkbook.tab\name(s\reader next)
+                        if: title != 0
+                            c.free(f\title)
+                            f\title := title
+                            s\pick := next
+                    return: 1
+                if: k = 1004
+                    return: commands\text(p other 0)
+                s\pick := NcCells.motion\row(s\pick 4 3 k)
+                if: k = 1107 || k = 1108 || k = 2000
+                    if: s\pick = 0
+                        if: s\separator = 59
+                            s\separator := 44
+                        else:
+                            if: s\separator = 44
+                                s\separator := 9
+                            else:
+                                s\separator := 59
+                    if: s\pick = 1
+                        s\quote := 73 - s\quote
+                    if: s\pick = 2
+                        s\header := 1 - s\header
+                    if: s\pick = 3
+                        s\decimal := 90 - s\decimal
+                    return: options\sample(s)
+                return: 1
+            if: mode = 8
+                if: k = 1109
+                    s\mode := 0
+                    return: mark\single(s)
+                if: k = 13
+                    s\mode := 0
+                if: k = 1004
+                    s\mode := 0
+                    return: keys\press(p other k)
+                s\detail := NcCells.motion\row(s\detail 1000000 (p\h - 3) k)
+                return: 1
+            if: mode = 10 || mode = 11 || mode = 12
+                if: mode = 11 && k = 12
+                    s\mode := 0
+                    rules\clear(s)
+                    return: display\rebuild(s)
+                if: mode = 10 && k = 1002
+                    s\columnOnly := 1 - s\columnOnly
+                if: mode = 10 && k = 1004
+                    s\marked := 1 - s\marked
+                if: mode = 12 && k = 1002
+                    if: s\sep = 44
+                        s\sep := 59
+                    else:
+                        s\sep := 44
+                if: mode = 12 && k = 1004
+                    if: s\newline = 10
+                        s\newline := 2
+                    else:
+                        s\newline := 10
+                if: k = 13
+                    if: mode = 11
+                        return: display\narrow(s)
+                    if: mode = 12
+                        return: saving\choose(p)
+                    col :int -1
+                    if: s\columnOnly
+                        col := v\column
+                    if: search\find(v col s\line s\marked) = 0
+                        return: msg\show(s "Совпадений нет")
+                    s\mode := 0
+                    s\missing := -1
+                    return: 1
+                if: k = 1815 && c.nc_table_paste != 0 && c.strlen(c.nc_table_paste) < 4095U
+                    c.strcpy(s\line c.nc_table_paste)
+                    s\suffix := 0
+                    return: 1
+                s\suffix := NcCells.input\edit(s\line s\suffix k)
+                return: 1
+            if: mode = 21
+                d :@Book bound\data(s)
+                b :@Book bound\data(peer)
+                if: b = 0 || peer\doc != s\other || d\revision != s\token || b\revision != s\version
+                    s\mode := 0
+                    return: msg\show(s "Вид изменён")
+                s\pick := NcCells.motion\row(s\pick d\columns 4 k)
+                if: k = 1107 && s\map[s\pick] > 0
+                    s\map[s\pick] -= 1
+                if: k = 1108 && (s\map[s\pick] + 1 < b\columns || s\map[s\pick] + 1 < d\columns)
+                    s\map[s\pick] += 1
+                if: k = 13
+                    return: plan\run(s peer 0)
+            if: k = 13
+                if: mode = 13 || mode = 14 || mode = 23
+                    return: write\save(p (mode = 23) (mode != 13))
+                if: mode = 18
+                    return: plan\run(s peer 1)
+                if: mode = 22
+                    s\mode := 0
+            return: 1
+    keys:
+        p :@NcWindow.Page
+        other :@NcWindow.Page
+        k :int
+        return: int
+        press:
+            s :@Panel page\get(p)
+            v :@View grid\get(s)
+            f :@File links\file(s)
+            peer :@Panel page\get(other)
+            if: k = 21
+                return: NcWindow.panels\swap()
+            if: k = 9 && s\mode != 9 && s\mode != 19 && s\mode != 18 && s\mode != 21 && s\mode != 17
+                NcWindow\State\side := 1 - NcWindow\State\side
+                return: 1
+            if: k = 1003
+                NcWindow\State\full := 1 - NcWindow\State\full
+                return: 1
+            if: k = 1202 || k = 1817 || k = 1818
+                x :int NcConsole\device\mouseX()
+                y :int NcConsole\device\mouseY()
+                if: s\mode = 0 && x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
+                    s\linkAt := k
+                    return: mouse\select(p x y)
+                if: s\mode = 0 || s\mode = 4
+                    if: y = NcConsole\device\height() - 1
+                        if: v\selected || s\mode = 4
+                            return: 1
+                        slot :int x * 9 / NcConsole\device\width()
+                        if: slot = 8
+                            return: keys\press(p other 27)
+                        return: keys\press(p other (1002 + slot))
+                    if: y < p\y
+                        return: 1
+                    return: NcWindow.mouse\click(x y)
+                if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
+                    return: mouse\select(p x y)
+                return: 1
+            if: s\mode != 6 && s\mode != 18
+                s\info[0] := 0
+            if: s\mode != 0
+                return: prompts\handle(p other k)
+            d :@Book bound\data(s)
+            if: k = 27
+                if: NcWindow\State\full
+                    NcWindow\State\full := 0
+                    return: 1
+                if: f\users = 1 && book\dirty(f)
+                    s\closeAfter := 1
+                    s\mode := 16
+                    s\pick := 0
+                    return: 1
+                life\close(p)
+                return: 1
+            if: k = 1397 && other\database = 0 && other\terminalId = 0 && other\mode = 0 && NcWindow\State\reader = 0
+                return: NcWindow.chatPanel\show(other p)
+            if: k = 1009 || k = 1421
+                s\mode := 7
+                s\pick := 0
+                return: 1
+            if: k = 1002
+                s\export := 0
+                s\closeAfter := 0
+                return: saving\begin(p)
+            if: k = 26 || k = 25
+                return: historyKey\change(s peer (k = 25))
+            if: k = 6 || k = 1007
+                edit\start(s)
+                s\mode := 10
+                if: k = 1007
+                    s\mode := 11
+                return: 1
+            if: k = 12
+                rules\clear(s)
+                return: display\rebuild(s)
+            if: k = 19
+                return: display\sort(s)
+            if: k = 4
+                rules\reset(s)
+                selection\update(s)
+                return: 1
+            if: k = 1005 || k = 1006 || k = 1110 || k = 1008
+                s\op := 2
+                if: k = 1005 || k = 1006
+                    s\op := k - 1000
+                return: proposal\preview(s peer)
+            if: k = 3 && v\visible
+                copy\publish(value\read(d current\id(v) v\column))
+                return: msg\show(s "Значение скопировано")
+            if: k = 1816
+                return: msg\show(s "Буфер не прочитан")
+            if: k = 22 || k = 1815
+                text :@char Desk\copied
+                if: k = 1815
+                    text := c.nc_table_paste
+                if: text = 0 || text[0] = 0
+                    return: msg\show(s "Пустой буфер")
+                c.free(s\paste)
+                s\paste := c.strdup(text)
+                s\op := 4
+                return: proposal\preview(s peer)
+            if: k = 1109
+                return: mark\row(s)
+            if: k = 13 && v\visible
+                s\mode := 8
+                s\detail := 0
+                return: 1
+            if: k = 2000 || k = 1004
+                if: s\edit = 0
+                    return: msg\show(s "Только просмотр")
+                if: v\visible = 0 && d\rows
+                    return: msg\show(s "Снимите отбор · Ctrl+L")
+                edit\start(s)
+                s\mode := 9
+                if: k = 1004
+                    return: edit\existing(s)
+                return: typing\press(s peer k)
+            shift :int k >= 1801 && k <= 1808
+            if: shift
+                if: mark\begin(s) = 0
+                    return: msg\show(s "Недостаточно памяти")
+                k -= 700
+            else:
+                rules\anchor(s)
+            s\missing := -1
+            v\cursor := NcCells.motion\row(v\cursor v\visible (p\h - 5) k)
+            if: k = 1107 && v\column > 0
+                v\column -= 1
+            if: k = 1108 && v\column + 1 < d\columns
+                v\column += 1
+            if: shift
+                return: mark\end(s)
+            return: 1
+    button:
+        i :int
+        return: @char
+        name:
+            if: i = 0
+                return: "F2 Сохранить"
+            if: i = 1
+                return: "F3 Экран"
+            if: i = 2
+                return: "F4 Правка"
+            if: i = 3
+                return: "F5 Копия"
+            if: i = 4
+                return: "F6 Перенос"
+            if: i = 5
+                return: "F7 Отбор"
+            if: i = 6
+                return: "F8 Очистить"
+            if: i = 7
+                return: "F9 Таблицы"
+            return: "Esc Назад"
+    bar:
+        p :@NcWindow.Page
+        w :int
+        y :int
+        return: int
+        paint:
+            s :@Panel page\get(p)
+            hint :@char "Ctrl+F Найти   Ctrl+S Сортировать   Shift+стрелки Выделить   Ins Строка   Ctrl+D Снять   Tab Панель"
+            if: s\mode != 0
+                hint := "↑↓ Выбор   Enter Принять   Esc Назад"
+            if: s\mode = 2
+                hint := "↑↓ Параметр   ←→ Изменить   Enter Открыть   F4 Как текст   Esc Отмена"
+            if: s\mode = 3
+                hint := "↑↓ Выбрать лист   F4 Заголовок   Enter Открыть   Esc Отмена"
+            if: s\mode = 4
+                hint := "Tab Перейти в другую панель   Esc Прервать чтение"
+            if: s\mode = 8
+                hint := "Ins Отметить ячейку   ↑↓ Прокрутка   F4 Править   Esc Назад"
+            if: s\mode = 9 || s\mode = 19
+                hint := "Enter Принять   Ctrl+Enter / Ctrl+J Новая строка   F4 Развернуть ввод   Esc Отменить"
+            if: s\mode = 11
+                hint := "Отбор · текст, = пусто, ! непусто, 1..5 интервал   Enter Применить   Ctrl+L Снять"
+            if: s\mode = 13 || s\mode = 14 || s\mode = 18 || s\mode = 23
+                hint := "Enter Подтвердить   Esc Отменить"
+            if: s\mode = 21
+                hint := "↑↓ Исходный столбец   ←→ Назначение   Enter Далее   Esc Отмена"
+            if: s\info[0] != 0
+                hint := s\info
+            if: NcWindow\State\note != 0
+                hint := NcWindow\State\note
+            NcConsole\line\put(y 0 w 4 hint)
+            bottom :int NcConsole\device\height() - 1
+            if: s\mode = 0
+                i :int 0
+                while: i < 9
+                    x :int (i * w + 8) / 9
+                    endX :int ((i + 1) * w + 8) / 9
+                    NcConsole\line\put(bottom x (endX - x) 46 button\name(i))
+                    i += 1
+                if: s\stats[0] != 0
+                    NcConsole\line\put(bottom 0 w 46 s\stats)
+            else:
+                NcConsole\line\put(bottom 0 w 46 "Таблицы   Tab Панель   Ctrl+U Поменять местами   Esc Назад")
+            NcConsole\cursor\finish(s\caretY s\caretX)
+            return: 1
+    modal:
+        p :@NcWindow.Page
+        s :@Panel
+        return: int
+        draw:
+            mode :int s\mode
+            f :@File links\file(s)
+            d :@Book bound\data(s)
+            space :c.NcTableLine sys.c\zero(c.NcTableLine)
+            text :@char (cast: (@char) @space)
+            y :int p\y + 1
+            stop :int p\y + p\h
+            if: mode = 1 || mode = 5 || mode = 7 || mode = 16 || mode = 15 || mode = 17
+                if: mode = 16
+                    NcConsole\line\put(y p\x p\w 5 "Есть несохранённые изменения")
+                    y += 1
+                if: mode = 17
+                    NcConsole\line\put(y p\x p\w 5 "Часть выделения скрыта")
+                    y += 1
+                start :int NcCells.track\follow(s\pick 0 (stop - y))
+                while: y < stop && start < choices\count(s)
+                    color :int 40
+                    if: start = s\pick
+                        color := 41
+                    title :@char choice\text(s start)
+                    if: mode = 1 && start = 1 && file\kind(p)
+                        c.snprintf(text 1024U "Открыть %s" NcDirectory\row\name(p\folder p\focus))
+                        title := text
+                    if: mode = 5 && start = 1 && file\kind(p) = 3
+                        title := "Другой лист этой книги"
+                    if: mode = 1 && start = 2
+                        peer :@Panel page\other(p)
+                        if: peer != 0 && peer\doc != 0
+                            c.snprintf(text 1024U "Ещё один вид · %s" label\leaf(links\file(peer)))
+                            title := text
+                    NcConsole\line\put(y p\x p\w color title)
+                    start += 1
+                    y += 1
+                return: 1
+            if: mode = 2
+                sep :@char ";"
+                if: s\separator = 44
+                    sep := ","
+                if: s\separator = 9
+                    sep := "Tab"
+                head :@char "нет"
+                if: s\header
+                    head := "да"
+                bom :@char ""
+                if: d\bom
+                    bom := " BOM"
+                i :int 0
+                while: i < 4 && y < stop
+                    if: i = 0
+                        c.snprintf(text 1024U "Разделитель  %s     UTF-8%s" sep bom)
+                    if: i = 1
+                        c.snprintf(text 1024U "Кавычки      %c" s\quote)
+                    if: i = 2
+                        c.snprintf(text 1024U "Заголовок    %s" head)
+                    if: i = 3
+                        c.snprintf(text 1024U "Десятичный   %c" s\decimal)
+                    color :int 40
+                    if: s\pick = i
+                        color := 41
+                    NcConsole\line\put(y p\x p\w color text)
+                    y += 1
+                    i += 1
+                if: d\failure && y < stop
+                    c.snprintf(text 1024U "Ошибка · запись %d, строка %d" (d\rows + 1) d\line)
+                    NcConsole\line\put(y p\x p\w 5 text)
+                    y += 1
+                r :int 0
+                while: y < stop && r < d\rows
+                    x :int 0
+                    col :int 0
+                    while: x < p\w && col < d\first[r + 1] - d\first[r]
+                        val :@char value\read(d r col)
+                        n :int NcConsole\glyphs\cells(val p\w 0) + 2
+                        if: n > p\w - x
+                            n := p\w - x
+                        NcConsole\line\put(y (p\x + x) n 46 val)
+                        x += n
+                        col += 1
+                    y += 1
+                    r += 1
+                return: 1
+            if: mode = 3
+                c.snprintf(text 1024U "Лист %d · %s" (s\pick + 1) f\title)
+                NcConsole\line\put(y p\x p\w 41 text)
+                c.snprintf(text 1024U "Заголовок · %d" s\header)
+                if: y + 1 < stop
+                    NcConsole\line\put(y + 1 p\x p\w 46 text)
+                return: 1
+            if: mode = 4
+                c.snprintf(text 1024U "Чтение · %d строк   Esc Отмена" d\rows)
+            if: mode = 6
+                c.snprintf(text 1024U "%s" s\info)
+            if: mode = 13
+                c.snprintf(text 1024U "Один лист «%s», только значения.\nБез стилей, макросов, формул, объединений и диаграмм.\n%s" label\tab(f) s\target)
+            if: mode = 14 || mode = 23
+                c.strcpy(text "При экспорте теряются типы или формулы.\nНеточные числа XLSX станут текстом.\nПродолжить с сохранением правок в памяти?")
+            if: mode = 22
+                if: (d\warnings & 1) != 0
+                    c.strcat(text "Маски не применены. Показаны исходные числа.\n")
+                if: (d\warnings & 2) != 0
+                    c.strcat(text "Формулы не вычисляются. Показан кэш.\n")
+                if: (d\warnings & 4) != 0
+                    c.strcat(text "? — результат неизвестен, нет кэша.\n")
+                if: (d\warnings & 8) != 0
+                    c.strcat(text "Часть чисел прочитана как текст.\n")
+                c.strcat(text "Enter Перейти к листу")
+            if: mode = 21
+                other :@Panel page\other(p)
+                b :@Book bound\data(other)
+                if: b = 0 || other\doc != s\other || d\revision != s\token || b\revision != s\version
+                    return: 1
+                i :int NcCells.track\follow(s\pick 0 (stop - y))
+                while: y < stop && i < d\columns
+                    to :int s\map[i]
+                    c.snprintf(text 1024U "%d %s → %d %s" (i + 1) value\read(d 0 i) (to + 1) value\read(b 0 to))
+                    color :int 40
+                    if: i = s\pick
+                        color := 41
+                    NcConsole\line\put(y p\x p\w color text)
+                    y += 1
+                    i += 1
+                return: 1
+            return: paragraph\draw(p text y 0)
+    paragraph:
+        p :@NcWindow.Page
+        text :@char
+        y :int
+        skip :int
+        return: int
+        draw:
+            while: text != 0 && text[0] != 0 && y < p\y + p\h
+                next :@char c.strchr(text 10)
+                if: next != 0
+                    next[0] := 0
+                while: 1
+                    if: skip
+                        skip -= 1
+                    else:
+                        NcConsole\line\put(y p\x p\w 40 text)
+                        y += 1
+                    tail :@char text
+                    NcConsole\span\cells(@tail text p\w 0)
+                    if: text = tail || tail[0] = 0 || y >= p\y + p\h
+                        break
+                    text := tail
+                if: next = 0
+                    break
+                next[0] := 10
+                text := next + 1
+            return: 1
+    inputRow:
+        p :@NcWindow.Page
+        s :@Panel
+        height :int
+        draw:
+            line :@char s\line
+            n :int (cast: (int) c.strlen(line))
+            at :int n - s\suffix
+            if: at < 0 || at > n
+                at := n
+            saved :char line[at]
+            line[at] := 0
+            begin :@char line
+            count :int 0
+            i :int 0
+            while: i < at
+                if: line[i] = 10
+                    count += 1
+                    begin := line + i + 1
+                i += 1
+            start :@char begin
+            length :int NcConsole\measure\length(begin)
+            if: length >= p\w
+                NcConsole\span\cells(@start begin (length - p\w + 1) 0)
+            s\caretX := p\x + NcConsole\measure\length(start)
+            line[at] := saved
+            skip :int count - height + 1
+            if: skip < 0
+                skip := 0
+            i := 0
+            row :@char line
+            while: row != 0 && i < height
+                next :@char c.strchr(row 10)
+                if: next != 0
+                    next[0] := 0
+                if: skip > 0
+                    skip -= 1
+                else:
+                    if: begin = row
+                        s\caretY := p\y + i + 1
+                        row := start
+                    NcConsole\line\put(p\y + i + 1 p\x p\w 3 row)
+                    i += 1
+                if: next = 0
+                    break
+                next[0] := 10
+                row := next + 1
+    numberText:
+        s :@Panel
+        v :@View
+        off :int
+        out :@char
+        return: @char
+        show:
+            d :@Book source\get(v)
+            if: d\bytes[off] = 3
+                return: "?"
+            if: d\bytes[off] = 4 && d\bytes[off + 1] = 0
+                return: "#ERR"
+            text :@char d\bytes + off + 1
+            if: d\bytes[off] != 2 || s\places < 0
+                return: text
+            ctx :c.decContext sys.c\zero(c.decContext)
+            val :c.decNumber sys.c\zero(c.decNumber)
+            scale :c.decNumber sys.c\zero(c.decNumber)
+            c.decContextDefault(@ctx c.DEC_INIT_DECIMAL128)
+            number\read(text v @val @ctx)
+            c.decNumberFromInt32(@scale (0 - s\places))
+            c.decNumberRescale(@val @val @scale @ctx)
+            if: c.decContextTestStatus(@ctx c.DEC_Errors)
+                return: text
+            number\print(out v @val @ctx)
+            return: out
+    # Drawing and hit testing share the very same clipped rectangles.
+    cells:
+        p :@NcWindow.Page
+        s :@Panel
+        head :int
+        selected :int
+        mx :int
+        my :int
+        return: int
+        draw:
+            v :@View grid\get(s)
+            d :@Book bound\data(s)
+            edge :int p\x + p\w
+            endY :int p\y + p\h - 1
+            height :int endY - head - 1
+            if: height < 1 || p\w < 9
+                return: 1
+            rowHead :int 4
+            if: d\rows >= 1000
+                rowHead := 7
+            if: rowHead > p\w / 2
+                rowHead := 3
+            pin :int v\header
+            if: height < 2
+                pin := 0
+            if: v\cursor >= pin
+                v\top := NcCells.track\follow(v\cursor v\top (height - pin))
+            if: v\top < pin || v\cursor < pin
+                v\top := pin
+            fixed :int 0
+            n :int 0
+            while: fixed < s\frozen && fixed < d\columns && n + s\widths[fixed] <= (p\w - rowHead) / 2
+                n += s\widths[fixed]
+                fixed += 1
+            if: v\left < fixed || v\left > v\column
+                v\left := fixed
+                if: v\column >= fixed
+                    v\left := v\column
+            avail :int p\w - rowHead - n
+            if: v\column >= fixed && v\column < d\columns
+                left :int v\column
+                used :int s\widths[v\column]
+                while: left > v\left && used + s\widths[left - 1] <= avail
+                    left -= 1
+                    used += s\widths[left]
+                v\left := left
+            x :int p\x + rowHead
+            col :int 0
+            scratch :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            buf :@char (cast: (@char) @scratch)
+            amount :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            digits :@char (cast: (@char) @amount)
+            if: mx < 0
+                NcConsole\line\put(head p\x p\w 46 "")
+            while: col < d\columns && x < edge
+                if: col = fixed
+                    col := v\left
+                if: col >= d\columns
+                    break
+                w :int s\widths[col]
+                if: x + w > edge
+                    w := edge - x
+                if: mx >= x && mx < x + w && my = head
+                    if: s\linkAt = 1818 && mx >= x + w - 2
+                        s\widths[col] := width\measure(s col v\visible)
+                    v\column := col
+                    return: 1
+                if: mx < 0
+                    letters\format(buf col)
+                    i :int 0
+                    while: i < s\sorted
+                        if: s\keys[i] = col + 1
+                            c.strcat(buf "↑")
+                        if: s\keys[i] = 0 - col - 1
+                            c.strcat(buf "↓")
+                        i += 1
+                    color :int 46
+                    if: selected && col = v\column
+                        color := 5
+                    NcConsole\line\put(head x (w - 1) color buf)
+                y :int head + 1
+                while: y < endY
+                    row :int v\top + y - head - 1 - pin
+                    if: pin && y = head + 1
+                        row := 0
+                    if: row >= v\visible
+                        break
+                    id :int v\order[row]
+                    if: my = y && mx >= x && mx < x + w
+                        v\cursor := row
+                        v\column := col
+                        rules\anchor(s)
+                        if: s\linkAt = 1817
+                            return: mark\single(s)
+                        return: 1
+                    if: mx < 0
+                        color :int 40
+                        if: row < v\header || (selected && v\cursor = row)
+                            color := 46
+                        if: x = p\x + rowHead
+                            c.snprintf(buf 64U "%d" (id + 1))
+                            NcConsole\line\put(y p\x rowHead color buf)
+                        if: selected && row = v\cursor && col = v\column
+                            color := 41
+                        off :int place\offset(d id col)
+                        marked :int bit\marked(v place\slot(d id col))
+                        NcCells.cell\draw(y x (w - 1) color marked numberText\show(s v off digits))
+                    y += 1
+                x += w
+                col += 1
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            s :@Panel page\get(p)
+            f :@File links\file(s)
+            d :@Book bound\data(s)
+            v :@View grid\get(s)
+            s\caretY := -1
+            if: p\h < 1 || p\w < 1
+                return: 1
+            space :c.NcTableLine sys.c\zero(c.NcTableLine)
+            text :@char (cast: (@char) @space)
+            color :int 46
+            if: selected
+                color := 4
+            mode :int s\mode
+            if: mode = 1 || mode = 5 || mode = 7 || mode = 15 || mode = 16 || mode = 17
+                s\pick := NcCells.motion\row(s\pick choices\count(s) 1 0)
+            if: mode = 7 || (mode >= 1 && mode <= 6) || (mode >= 13 && mode <= 17) || mode = 21 || mode = 22 || mode = 23
+                c.snprintf(text 1024U "Таблицы · %s" label\leaf(f))
+                NcConsole\line\put(p\y p\x p\w color text)
+                if: p\h < 2
+                    return: 1
+                return: modal\draw(p s)
+            codeSpace :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            code :@char (cast: (@char) @codeSpace)
+            letters\format(code v\column)
+            id :int current\id(v)
+            mark :@char ""
+            if: book\dirty(f)
+                mark := "*"
+            tag :@char ""
+            if: s\edit = 0
+                tag := " · просмотр"
+            c.snprintf(text 1024U "%s%d  %s%s · %s%s" code (id + 1) mark label\leaf(f) label\tab(f) tag)
+            if: id < 0
+                c.snprintf(text 1024U "Пусто · %s%s" mark label\leaf(f))
+            if: mode = 10
+                c.snprintf(text 1024U "Найти · F2 Столбец %d · F4 Выделение %d" s\columnOnly s\marked)
+            if: mode = 11
+                c.snprintf(text 1024U "Отбор · %s" code)
+            if: mode = 12
+                sep :@char "авто"
+                if: s\sep = 44
+                    sep := ","
+                if: s\sep = 59
+                    sep := ";"
+                ending :@char "авто"
+                if: s\newline = 10
+                    ending := "LF"
+                if: s\newline = 2
+                    ending := "CRLF"
+                title :@char "Сохранить как"
+                if: s\export
+                    title := "Экспорт вида"
+                c.snprintf(text 1024U "%s · F2 Разделитель %s · F4 Строки %s" title sep ending)
+            if: mode = 19
+                c.strcpy(text "Заполнить выделение")
+            NcConsole\line\put(p\y p\x p\w color text)
+            if: p\h < 2
+                return: 1
+            off :int place\offset(d id v\column)
+            val :@char d\bytes + off + 1
+            if: d\bytes[off] = 3
+                val := "? · значение неизвестно"
+            if: mode = 8
+                return: paragraph\draw(p val (p\y + 1) s\detail)
+            h :int 1
+            if: (mode >= 9 && mode <= 12) || mode = 19
+                if: s\expanded && p\h >= 8
+                    h := p\h - 5
+                    if: h > 6
+                        h := 6
+                inputRow\draw(p s h)
+            else:
+                NcConsole\line\put(p\y + 1 p\x p\w 40 val)
+            if: p\h >= 4
+                cells\draw(p s (p\y + h + 1) selected -1 -1)
+                c.snprintf(text 1024U "%d / %d строк · %d столбцов   F9 Таблицы" v\visible d\rows d\columns)
+                if: v\selected
+                    c.snprintf(text 1024U "Выбрано %d · скрыто %d · заполнено %d · чисел %d" v\selected v\hidden v\filled v\numbers)
+                if: mode = 18
+                    c.strcpy(text "Enter Применить   Esc Отмена")
+                NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 text)
+            return: 1
+    mouse:
+        p :@NcWindow.Page
+        x :int
+        y :int
+        return: int
+        select:
+            s :@Panel page\get(p)
+            if: s\mode = 0
+                result :int cells\draw(p s (p\y + 2) 1 x y)
+                s\linkAt := 0
+                if: y = p\y + p\h - 1
+                    s\mode := 7
+                    s\pick := 0
+                return: result
+            row :int y - p\y - 1
+            if: s\mode = 2 && row >= 0 && row < 4
+                s\pick := row
+                return: prompts\handle(p 0 1108)
+            if: s\mode = 1 || s\mode = 5 || s\mode = 7 || s\mode = 16 || s\mode = 15 || s\mode = 17
+                top :int 1
+                if: s\mode = 16 || s\mode = 17
+                    top := 2
+                    row -= 1
+                i :int row + NcCells.track\follow(s\pick 0 (p\h - top))
+                if: row >= 0 && i >= 0 && i < choices\count(s)
+                    if: s\pick = i
+                        return: commands\select(p NcWindow.side\get(1 - NcWindow\State\side) i)
+                    s\pick := i
+            return: 1

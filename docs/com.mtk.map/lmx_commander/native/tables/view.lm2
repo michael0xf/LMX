@@ -23,6 +23,12 @@ NcGrid:
         filled :int 0
         numbers :int 0
         hidden :int 0
+        # Last command seen by this view, for adjusting a slot bitset
+        # and the physical order after a structural edit.
+        seenAt :int 0
+        # One comma-conversion buffer per view. A local L2 array creates
+        # an arena object on every comparison during a numeric sort.
+        digits :@char 0
     ---
     views:
         return: @View
@@ -34,6 +40,8 @@ NcGrid:
         release:
             c.free(v\order)
             c.free(v\marks)
+            c.free(v\digits)
+            v\digits := 0
             v\order := 0
             v\marks := 0
             v\owner := 0
@@ -56,9 +64,15 @@ NcGrid:
                 v\order := index\larger(0 d\rows)
                 if: v\order = 0
                     return: 0
+            if: d\decimal = 44
+                v\digits := (cast: (@char) c.malloc(64U))
+                if: v\digits = 0
+                    view\release(v)
+                    return: 0
             v\visible := d\rows
             v\header := header
             v\owner := d
+            v\seenAt := d\position
             v\cursor := 0
             v\column := 0
             v\top := 0
@@ -116,25 +130,28 @@ NcGrid:
             return: 1
     number:
         p :@char
-        decimal :int
+        v :@View
         target :@c.decNumber
         ctx :@c.decContext
         read:
-            buf :[64]char
+            buf :@char v\digits
+            if: buf = 0 || c.strchr(p 44) = 0
+                c.decNumberFromString(target p ctx)
+                return
             i :int 0
             while: p[i] != 0 && i < 63
                 buf[i] := p[i]
-                if: p[i] = decimal
+                if: p[i] = 44
                     buf[i] := 46
                 i += 1
             buf[i] := 0
             c.decNumberFromString(target @buf[0] ctx)
         print:
             c.decNumberToString(target p)
-            if: decimal != 46
+            if: v\digits != 0
                 point :@char c.strchr(p 46)
                 if: point != 0
-                    point[0] := decimal
+                    point[0] := 44
     # Each result buffer has room for a decimal128 plus exponent (64 bytes).
     totals:
         v :@View
@@ -177,7 +194,7 @@ NcGrid:
                     if: off != 0
                         v\filled += 1
                     if: d\bytes[off] = 2
-                        number\read(d\bytes + off + 1 d\decimal @x @ctx)
+                        number\read(d\bytes + off + 1 v @x @ctx)
                         if: v\numbers = 0
                             c.decNumberCopy(@small @x)
                             c.decNumberCopy(@large @x)
@@ -190,25 +207,26 @@ NcGrid:
             if: v\numbers > 0
                 if: c.decContextTestStatus(@ctx (c.DEC_Errors | c.DEC_Inexact))
                     return: 0
-                number\print(sum d\decimal @total @ctx)
-                number\print(minimum d\decimal @small @ctx)
-                number\print(maximum d\decimal @large @ctx)
+                number\print(sum v @total @ctx)
+                number\print(minimum v @small @ctx)
+                number\print(maximum v @large @ctx)
                 c.decNumberFromInt32(@x v\numbers)
                 c.decNumberDivide(@total @total @x @ctx)
                 if: c.decContextTestStatus(@ctx c.DEC_Errors)
                     return: 0
-                number\print(average d\decimal @total @ctx)
+                number\print(average v @total @ctx)
             return: 1
     # Signed 1-based keys: -2,1 means column B descending, then A
     # ascending. Compare decimals as decimals and codes as text.
     compare:
-        d :@Book
+        v :@View
         a :int
         b :int
         keys :@int
         count :int
         return: int
         rows:
+            d :@Book source\get(v)
             i :int 0
             while: i < count
                 key :int keys[i]
@@ -223,8 +241,8 @@ NcGrid:
                         rhs :c.decNumber sys.c\zero(c.decNumber)
                         diff :c.decNumber sys.c\zero(c.decNumber)
                         c.decContextDefault(@ctx c.DEC_INIT_DECIMAL128)
-                        number\read(d\bytes + x + 1 d\decimal @lhs @ctx)
-                        number\read(d\bytes + y + 1 d\decimal @rhs @ctx)
+                        number\read(d\bytes + x + 1 v @lhs @ctx)
+                        number\read(d\bytes + y + 1 v @rhs @ctx)
                         c.decNumberCompare(@diff @lhs @rhs @ctx)
                         delta := c.decNumberToInt32(@diff @ctx)
                     else:
@@ -269,7 +287,7 @@ NcGrid:
                     j :int mid
                     dest :int start
                     while: dest < stop
-                        if: j = stop || (i < mid && compare\rows(d v\order[i] v\order[j] keys count) <= 0)
+                        if: j = stop || (i < mid && compare\rows(v v\order[i] v\order[j] keys count) <= 0)
                             tmp[dest] := v\order[i]
                             i += 1
                         else:
@@ -337,11 +355,11 @@ NcGrid:
             if: lower != 0
                 if: field\kind(lower d\decimal) != 2
                     return: 0
-                number\read(lower d\decimal @lo @ctx)
+                number\read(lower v @lo @ctx)
             if: upper != 0
                 if: field\kind(upper d\decimal) != 2
                     return: 0
-                number\read(upper d\decimal @hi @ctx)
+                number\read(upper v @hi @ctx)
             target :int v\order[v\cursor]
             n :int v\header
             at :int 0
@@ -357,7 +375,7 @@ NcGrid:
                     if: d\bytes[off] != 2
                         keep := 0
                     else:
-                        number\read(data d\decimal @x @ctx)
+                        number\read(data v @x @ctx)
                         if: lower != 0
                             c.decNumberCompare(@cmp @x @lo @ctx)
                             if: c.decNumberToInt32(@cmp @ctx) < 0

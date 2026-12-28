@@ -452,7 +452,7 @@
                 return: 1
             if: k = 21
                 return: panels\swap()
-            if: k = 1397 && peer\database = 0 && peer != State\reader
+            if: k = 1397 && peer\database = 0 && peer\tables = 0 && peer != State\reader
                 return: chatPanel\show(peer p)
             if: k = 1003 || k = 1510
                 State\full := 1 - State\full

@@ -3,6 +3,10 @@
 #include <xlsxio_read.h>
 #include <xlsxio_write.h>
 
+/* A stack buffer for decNumber and snprintf. It is never retained in the
+ * graph or stored per cell. */
+typedef struct { char text[64]; } NcSheetDigits;
+
 /* The value iterator returns the same "" for a gap and a formula without
  * a cached value. Supply the attributes of its current cell alongside it. */
 enum {

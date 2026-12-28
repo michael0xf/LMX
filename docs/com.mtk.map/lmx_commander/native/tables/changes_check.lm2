@@ -1,0 +1,233 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+ChangeCheck:
+    import: @NcSheet
+    import: @NcGrid
+    import: @NcChange
+    sample:
+        d :@Book
+        v :@View
+        text :@char
+        header :int
+        return: int
+        read:
+            view\release(v)
+            document\release(d)
+            return: SheetCheck.parse\oneByte(d text) && attach\open(v d header)
+    journalTest:
+        a :@Book
+        b :@Book
+        x :@View
+        y :@View
+        return: int
+        check:
+            if: sample\read(a x "A;B\nC;D" 0) = 0 || sample\read(b y "X;Y\nZ\nW;Q;P" 0) = 0
+                return: 161
+            y\cursor := 1
+            y\column := 0
+            if: area\mark(x 0 1 0 1 1) = 0 || action\paste(x y 1 0 0 0) != 1
+                return: 162
+            if: Preview\count != 4 || Preview\expand != 1 || Preview\replaced != 3 || Preview\firstRow != 1 || Preview\lastRow != 2 || Preview\lastCol != 1
+                return: 163
+            if: b\cells != 6 || a\position || b\position || action\paste(x y 1 0 0 1) != 1 || refresh\fit(y) = 0 || refresh\fit(x) = 0
+                return: 164
+            saved :int state\id(b)
+            if: b\cells != 7 || place\offset(a 1 0) || c.strcmp(value\read(b 1 1) "B") || c.strcmp(value\read(b 2 2) "P")
+                return: 165
+            if: history\change(a b 0) != 1 || refresh\fit(y) = 0 || b\cells != 6 || place\slot(b 1 1) >= 0 || c.strcmp(value\read(b 2 0) "W") || c.strcmp(value\read(a 1 1) "D")
+                return: 166
+            if: history\change(b a 1) != 1 || refresh\fit(y) = 0 || state\id(b) != saved || c.strcmp(value\read(b 1 1) "B")
+                return: 167
+            if: area\mark(y 2 2 2 2 1) = 0 || cell\put(b 0 4 "M" 1) != 1 || refresh\fit(y) = 0 || bit\marked(y place\slot(b 2 2)) = 0
+                return: 168
+            before :int state\id(b)
+            if: history\change(b a 0) != 1 || refresh\fit(y) = 0 || state\id(b) != saved || bit\marked(y place\slot(b 2 2)) = 0
+                return: 169
+            if: cell\put(b 0 4 "N" 1) != 1 || refresh\fit(y) = 0 || state\id(b) = before || history\change(a b 0) != -1
+                return: 170
+            c.puts("PASS preview, paired sparse expansion, mark remap, saved state across redo branches")
+            return: 0
+    bulkTest:
+        d :@Book
+        v :@View
+        return: int
+        check:
+            if: sample\read(d v "A;X\nB;Y\nA;Z" 0) = 0 || area\mark(v 0 2 1 1 1) = 0 || filter\narrow(v 0 "A" -1 0 0) = 0
+                return: 171
+            if: bulk\set(v 0 0 0) != -2 || bulk\set(v 0 1 0) != 1 || Preview\count != 2 || Preview\replaced != 2 || d\position
+                return: 172
+            if: bulk\set(v 0 1 1) != 1 || place\offset(d 0 1) || place\offset(d 2 1) || c.strcmp(value\read(d 1 1) "Y")
+                return: 173
+            if: history\change(d 0 0) != 1 || d\position || c.strcmp(value\read(d 0 1) "X") || c.strcmp(value\read(d 2 1) "Z")
+                return: 174
+            if: bulk\set(v "'23" 2 1) != 1 || d\slots[1] != d\slots[3] || d\slots[1] != d\slots[5] || d\bytes[d\slots[1]] != 1
+                return: 175
+            if: history\change(d 0 0) != 1 || d\position || c.strcmp(value\read(d 1 1) "Y")
+                return: 176
+            c.puts("PASS visible versus all, delete and replace as one command, pooled forced text")
+            return: 0
+    headerTest:
+        a :@Book
+        b :@Book
+        x :@View
+        y :@View
+        return: int
+        check:
+            if: sample\read(a x "sku;qty\n001;2\n002;3" 1) = 0 || sample\read(b y "qty;sku\n4;003" 1) = 0
+                return: 181
+            if: area\mark(x 1 2 0 1 1) = 0 || action\paste(x y 0 0 1 0) != 1 || Preview\firstRow != 2 || Preview\lastRow != 3 || Preview\expand != 1
+                return: 182
+            if: action\paste(x y 0 0 1 1) != 1 || refresh\fit(y) = 0 || y\visible != 4 || c.strcmp(value\read(b 2 0) "2") || c.strcmp(value\read(b 3 1) "002")
+                return: 183
+            if: history\change(b 0 0) != 1 || refresh\fit(y) = 0 || b\rows != 2 || b\cells != 4 || c.strcmp(value\read(b 1 1) "003")
+                return: 184
+            if: entry\edit(b 0 0 "sku") = 0 || action\paste(x y 0 0 1 0) != -4
+                return: 185
+            map :[2]int
+            map[0] := 1
+            map[1] := 1
+            if: mapped\paste(x y 0 0 @map[0] 1) != -4
+                return: 186
+            map[1] := 0
+            if: mapped\paste(x y 0 0 @map[0] 1) != 1 || c.strcmp(value\read(b 2 1) "001")
+                return: 187
+            view\release(y)
+            document\release(b)
+            if: dialect\begin(b 59 44 34) = 0 || blank\make(b 1 1) = 0 || attach\open(y b 0) = 0
+                return: 188
+            if: action\paste(x y 0 0 1 1) != 1 || refresh\fit(y) = 0 || Preview\copiedHeader = 0 || b\rows != 3 || b\cells != 6 || c.strcmp(value\read(b 0 0) "sku") || c.strcmp(value\read(b 2 1) "3")
+                return: 189
+            if: history\change(b 0 0) != 1 || refresh\fit(y) = 0 || b\rows != 1 || b\columns != 1 || b\cells != 1 || b\slots[0]
+                return: 190
+            c.puts("PASS append by heading, duplicate conflict, explicit mapping, fresh sheet, undo")
+            return: 0
+    shiftTest:
+        d :@Book
+        v :@View
+        return: int
+        check:
+            if: sample\read(d v "A;B\nC\nD;E;F" 0) = 0 || shift\remove(v 1 0) != 1 || Preview\count != 3 || d\cells != 6
+                return: 191
+            if: area\mark(v 2 2 2 2 1) = 0 || area\mark(v 1 1 0 0 1) = 0
+                return: 198
+            if: shift\remove(v 1 1) != 1 || refresh\fit(v) = 0 || d\cells != 4 || place\offset(d 1 0) || c.strcmp(value\read(d 0 0) "B") || c.strcmp(value\read(d 2 1) "F")
+                return: 192
+            if: v\selected != 1 || bit\marked(v place\slot(d 2 1)) = 0
+                return: 199
+            if: history\change(d 0 0) != 1 || refresh\fit(v) = 0 || d\cells != 6 || c.strcmp(value\read(d 0 0) "A") || c.strcmp(value\read(d 1 0) "C") || c.strcmp(value\read(d 2 2) "F")
+                return: 193
+            v\cursor := 1
+            if: shift\remove(v 0 1) != 1 || refresh\fit(v) = 0 || d\rows != 2 || d\cells != 5 || c.strcmp(value\read(d 1 0) "D")
+                return: 194
+            if: v\selected != 1 || bit\marked(v place\slot(d 1 2)) = 0
+                return: 200
+            if: history\change(d 0 0) != 1 || refresh\fit(v) = 0 || d\rows != 3 || d\cells != 6 || c.strcmp(value\read(d 1 0) "C") || c.strcmp(value\read(d 2 2) "F")
+                return: 195
+            if: cell\put(d 5 2 "K" 1) != 1 || refresh\fit(v) = 0 || d\cells != 11 || d\rows != 6 || c.strcmp(value\read(d 5 2) "K")
+                return: 196
+            if: history\change(d 0 0) != 1 || refresh\fit(v) = 0 || d\cells != 6 || d\rows != 3
+                return: 197
+            c.puts("PASS row and column shifts, trailing gaps and exact shape restoration")
+            return: 0
+    transferTest:
+        a :@Book
+        b :@Book
+        x :@View
+        y :@View
+        return: int
+        check:
+            if: sample\read(a x "a;A\nb;B\nc;C" 0) = 0 || sample\read(b y "x\ny\nz" 0) = 0
+                return: 221
+            if: area\mark(x 0 2 1 1 1) = 0 || filter\narrow(x 0 "b" -1 0 0) = 0
+                return: 222
+            if: action\paste(x y 0 0 0 1) != -2 || b\position != 0 || action\paste(x y 0 1 0 1) != 1
+                return: 223
+            if: c.strcmp(value\read(b 0 0) "B") || c.strcmp(value\read(b 1 0) "y") || action\paste(x y 0 2 0 1) != 1
+                return: 224
+            if: c.strcmp(value\read(b 0 0) "A") || c.strcmp(value\read(b 1 0) "B") || c.strcmp(value\read(b 2 0) "C")
+                return: 225
+            view\release(y)
+            if: sample\read(a x "A;B\nC;D" 0) = 0 || attach\open(y a 0) = 0 || area\mark(x 0 1 0 1 1) = 0
+                return: 226
+            y\column := 1
+            if: action\paste(x y 1 0 0 1) != 1 || refresh\fit(x) = 0 || refresh\fit(y) = 0 || a\cells != 6
+                return: 227
+            if: place\offset(a 0 0) || place\offset(a 1 0) || c.strcmp(value\read(a 0 2) "B") || c.strcmp(value\read(a 1 1) "C") || c.strcmp(value\read(a 1 2) "D")
+                return: 228
+            if: history\change(a 0 0) != 1 || refresh\fit(x) = 0 || refresh\fit(y) = 0 || a\cells != 4 || c.strcmp(value\read(a 0 0) "A") || c.strcmp(value\read(a 1 1) "D")
+                return: 229
+            view\release(y)
+            c.puts("PASS hidden source scope, overlapping horizontal move with growth")
+            return: 0
+    branches:
+        a :@Book
+        b :@Book
+        x :@View
+        y :@View
+        return: int
+        check:
+            if: sample\read(a x "before" 0) = 0 || sample\read(b y "A;B\nC;D" 0) = 0 || area\mark(y 0 1 0 1 1) = 0
+                return: 201
+            if: entry\edit(a 0 0 "saved") = 0 || refresh\fit(x) = 0
+                return: 202
+            saved :int state\id(a)
+            at :int a\used
+            i :int 0
+            while: i < 500
+                if: entry\edit(a 0 0 "abandoned") = 0 || refresh\fit(x) = 0 || history\change(a 0 0) != 1 || refresh\fit(x) = 0
+                    return: 203
+                if: action\paste(y x 0 0 0 1) != 1 || refresh\fit(x) = 0 || a\used != at + 12 || c.strcmp(value\read(a 1 1) "D")
+                    return: 204
+                if: history\change(a 0 0) != 1 || refresh\fit(x) = 0 || state\id(a) != saved || c.strcmp(value\read(a 0 0) "saved")
+                    return: 205
+                i += 1
+            if: history\change(a 0 0) != 1 || c.strcmp(value\read(a 0 0) "before")
+                return: 206
+            c.printf("PASS %d discarded branches, pool mark=%d retained bytes=%d\n" (i * 2) at a\used)
+            return: 0
+    large:
+        d :@Book
+        return: int
+        # Reuse the streaming fixture from SheetCheck. All prices are ties.
+        sort:
+            v :@View views\make()
+            if: v = 0 || attach\open(v d 0) = 0 || d\rows != 20000
+                return: 211
+            sum :[64]char
+            avg :[64]char
+            lo :[64]char
+            hi :[64]char
+            key :int -2
+            if: area\mark(v 0 19999 1 1 1) = 0 || order\sort(v @key 1) = 0 || totals\calculate(v @sum[0] @avg[0] @lo[0] @hi[0]) = 0
+                return: 212
+            if: v\numbers != 20000 || v\order[19999] != 19999 || c.strcmp(@sum[0] "250000,00") || c.strcmp(@avg[0] "12,50")
+                return: 213
+            c.printf("PASS stable decimal sort, selected=%d sum=%s avg=%s\n" v\selected @sum[0] @avg[0])
+            view\release(v)
+            return: 0
+    suite:
+        return: int
+        run:
+            a :@Book books\make()
+            b :@Book books\make()
+            x :@View views\make()
+            y :@View views\make()
+            if: a = 0 || b = 0 || x = 0 || y = 0
+                return: 160
+            result :int journalTest\check(a b x y)
+            if: result = 0
+                result := bulkTest\check(a x)
+            if: result = 0
+                result := headerTest\check(a b x y)
+            if: result = 0
+                result := shiftTest\check(a x)
+            if: result = 0
+                result := transferTest\check(a b x y)
+            if: result = 0
+                result := branches\check(a b x y)
+            view\release(x)
+            view\release(y)
+            document\release(a)
+            document\release(b)
+            return: result

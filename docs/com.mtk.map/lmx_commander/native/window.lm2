@@ -8,6 +8,8 @@ NcWindow:
     Page:
         folder :@ 0
         sample :@ 0
+        tables :@ 0
+        tableCache :@ 0
         database :@ 0
         dbRow :int 0
         dbColumn :int 0
@@ -1037,7 +1039,7 @@ NcWindow:
             other :@Page side\get(1 - State\side)
             if: here
                 other := p
-            if: (other\database != 0 || other\terminalId != 0 || other\mode = 13) && (op = 5 || op = 6)
+            if: (other\tables != 0 || other\database != 0 || other\terminalId != 0 || other\mode = 13) && (op = 5 || op = 6)
                 State\note := "Select a file panel as the destination"
                 return: 1
             if: other\mode >= 11 && (op = 5 || op = 6)
@@ -1170,7 +1172,7 @@ NcWindow:
             target :@char ""
             if: op = 5 || op = 6
                 peer :@Page side\get(1 - State\side)
-                if: peer\database != 0 || peer\terminalId != 0 || peer\mode = 13
+                if: peer\tables != 0 || peer\database != 0 || peer\terminalId != 0 || peer\mode = 13
                     State\note := "Select a file panel as the destination"
                     return: 1
                 target := NcDirectory\child\join(peer\folder leaf)
@@ -1212,7 +1214,7 @@ NcWindow:
             # Keep a neighbouring database or terminal visible. A keyboard
             # follows its owner when opening a file in place.
             opposite :@Page side\get(1 - State\side)
-            if: opposite\database = 0 && opposite\terminalId = 0 && opposite\mode != 13 && NcKeyPanel\State\page = 0
+            if: opposite\tables = 0 && opposite\database = 0 && opposite\terminalId = 0 && opposite\mode != 13 && NcKeyPanel\State\page = 0
                 State\side := 1 - State\side
             r :@Page side\get(State\side)
             # The keyboard and peer session may close before Save As or Esc.
@@ -2515,6 +2517,9 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
+            if: action = 8
+                listing\close(p)
+                return: NcTable.panel\start(p -1)
             if: action = 7
                 listing\close(p)
                 return: NcDatabase.panel\open(p)
@@ -2966,7 +2971,7 @@ NcWindow:
             # The user may have switched back to the document and closed
             # it while the chat was visible. A directory is never full-screen.
             origin :@Page (cast: (@Page) p\chatFrom)
-            State\full := p\chatFull && ((State\reader != 0 && p\chatFrom = State\reader) || (origin != 0 && origin\terminalId > 0))
+            State\full := p\chatFull && ((State\reader != 0 && p\chatFrom = State\reader) || (origin != 0 && (origin\terminalId > 0 || origin\tables != 0)))
             if: p\chatFrom != 0
                 State\side := (p\chatFrom = State\right)
             p\terminalId := p\chatHidden
@@ -3209,6 +3214,8 @@ NcWindow:
         paint:
             if: sshPane\paint(p selected)
                 return: 1
+            if: p\tables != 0 && p\chat = 0
+                return: NcTable.surface\paint(p selected)
             if: p\database != 0
                 return: NcDatabase.view\paint(p selected)
             if: p\chat
@@ -3377,6 +3384,7 @@ NcWindow:
             h :int NcConsole\device\height()
             State\stacked := MixaShell\geometry\stacked(NcConsole\device\pixelsX() NcConsole\device\pixelsY())
             sshMenu\bind()
+            NcTable.clip\focus()
             NcKeyPanel\control\update()
             NcConsole\frame\begin()
             if: w < 24 || h < 10
@@ -3432,7 +3440,7 @@ NcWindow:
                         if: p = NcKeyPanel\State\page
                             NcKeyPanel\panel\paint(p)
                         result :int panel\paint(p (i = State\side))
-                        if: p = NcKeyPanel\State\page || (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\database != 0 || p\mode = 13)
+                        if: p = NcKeyPanel\State\page || (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\tables != 0 || p\database != 0 || p\mode = 13)
                             NcKeyPanel\panel\toggle(p)
                     i += 1
                 if: State\popup
@@ -3476,6 +3484,8 @@ NcWindow:
             if: State\popup = 0 && State\inputMode = 0 && NcSessions\job\remote(State\active) != 0
                 return: sshHint\paint(prompt w)
             focused :@Page side\get(State\side)
+            if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\tables != 0 && focused\chat = 0 && State\results = 0
+                return: NcTable.bar\paint(focused w prompt)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\database != 0 && State\results = 0
                 return: NcDatabase.bar\paint(focused w prompt)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\chat
@@ -3858,7 +3868,10 @@ NcWindow:
             if: c.strcmp(key "PTYLESS") = 0
                 return: pager\open(p)
             if: c.strcmp(key "F3") = 0 || c.strcmp(key "F4") = 0
-                return: document\open(p (c.strcmp(key "F4") = 0))
+                edit :int c.strcmp(key "F4") = 0
+                if: p\mode = 0 && p\menu = 0 && State\line[0] = 0 && NcTable.file\kind(p)
+                    return: NcTable.panel\start(p edit)
+                return: document\open(p edit)
             if: c.strcmp(key "F5") = 0
                 return: files\prepare(p 5)
             if: c.strcmp(key "F6") = 0
@@ -3938,6 +3951,8 @@ NcWindow:
                 p :@Page side\get(i)
                 if: (State\full = 0 || i = State\side) && x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
                     State\side := i
+                    if: p\tables != 0 && p\chat = 0
+                        return: NcTable.mouse\select(p x y)
                     if: p\database != 0
                         return: NcDatabase.mouse\select(p x y)
                     if: p = State\reader || p\chat || p\mode = 13
@@ -4018,12 +4033,14 @@ NcWindow:
             current :@Page side\get(State\side)
             if: State\shown && State\inputMode = 0 && State\popup = 0 && State\results = 0
                 peer :@Page side\get(1 - State\side)
+                if: current\tables != 0 && current\chat = 0
+                    return: NcTable.keys\press(current peer k)
                 if: current\database != 0
                     return: NcDatabase.keys\press(current peer k)
-                if: peer\database != 0 && k = 1397
-                    State\note := "Close the database panel first"
+                if: (peer\database != 0 || peer\tables != 0) && current\chat = 0 && k = 1397
+                    State\note := "Close the opposite panel first"
                     return: 1
-                if: peer\database != 0 && current\mode != 13 && current\mode != 3
+                if: (peer\database != 0 || peer\tables != 0) && current\mode != 13 && current\mode != 3
                     if: k = 9
                         State\full := 0
                         State\side := 1 - State\side
@@ -4255,7 +4272,7 @@ NcWindow:
                 return: 0
             host :@Page side\get(State\side)
             other :@Page side\get(1 - State\side)
-            if: host\terminalId != 0 || other\terminalId != 0 || host\database != 0 || other\database != 0 || host\chat || other\chat || host\mode >= 11 || other\mode >= 11
+            if: host\terminalId != 0 || other\terminalId != 0 || host\tables != 0 || other\tables != 0 || host\database != 0 || other\database != 0 || host\chat || other\chat || host\mode >= 11 || other\mode >= 11
                 return: -2
             if: host\mode = 6 && NcEmbed\owner\active(host\sample)
                 return: -2
@@ -4321,6 +4338,8 @@ NcWindow:
                     painted :int NcMachine.wait\draw()
                     dirty := 0
                 pause :int 60
+                if: NcTable.pending\any()
+                    pause := 1
                 if: NcSessions\sshCount\live()
                     pause := 12
                 if: NcIde\State\sent < NcIde\State\size && NcIde\runner\alive()
@@ -4338,6 +4357,11 @@ NcWindow:
                     k := NcConsole\event\read(pause)
                 if: k != 0
                     dirty := event\press(k)
+                    # Keyboard, mouse, reader and confirmation dialogs may
+                    # all request exit. Check both sheets at one boundary.
+                    if: State\quit && NcTable.exit\guard(k)
+                        State\quit := 0
+                        dirty := 1
                     if: NcSessions\job\remote(State\active) = 0 && State\inputMode != 14
                         NcCorrection\drive\typed()
                     if: State\note != 0
@@ -4354,6 +4378,10 @@ NcWindow:
                     if: NcRemoteTerm.tick\pump()
                         dirty := 1
                     State\polling := 0
+                if: left\tables != 0 && NcTable.work\tick(left)
+                    dirty := 1
+                if: right\tables != 0 && NcTable.work\tick(right)
+                    dirty := 1
                 if: left\database != 0 && NcDatabase.panel\tick(left)
                     dirty := 1
                 if: right\database != 0 && NcDatabase.panel\tick(right)
@@ -4487,6 +4515,8 @@ NcWindow:
             c.free(l\answer)
             c.free(l\lastRead)
             NcDbEditor.control\release()
+            NcTable.life\close(l)
+            NcTable.clip\release()
             NcDatabase.panel\close(l)
             chat\release(l)
             trailPage\release(l)
@@ -4498,6 +4528,7 @@ NcWindow:
             c.free(r\formula)
             c.free(r\answer)
             c.free(r\lastRead)
+            NcTable.life\close(r)
             NcDatabase.panel\close(r)
             NcDatabase.profiles\release()
             chat\release(r)

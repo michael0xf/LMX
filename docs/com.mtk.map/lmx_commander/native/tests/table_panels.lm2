@@ -1,0 +1,300 @@
+include: "<miniz.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# docs/tasks/LMX_Tables.ru.md. Drive Commander over its PTY. The test has
+# no access to a sheet's storage. Read the displayed rows and the saved bytes.
+TablePanels:
+    sample:
+        return: @char
+        price:
+            return: "код;название;qty;price\n00123;\"Чай; зелёный\";2;12,50\n00124;\"Чашка \"\"Море\"\"\";3;7,00\n"
+        changed:
+            return: "код;название;qty;price\n00123;\"Чай; зелёный\";4;12,50\n00124;\"Чашка \"\"Море\"\"\";3;7,00\n"
+        order:
+            return: "код\tqty\n00125\t8\n"
+    fixture:
+        name :@char
+        left :@char
+        right :@char
+        return: int
+        open:
+            if: Panels.folder\prepare(name) = 0 || Panels.file\put("Left/price.csv" left) = 0 || Panels.file\put("Right/order.tsv" right) = 0
+                return: 0
+            if: Panels.test\open() = 0
+                return: 0
+            check.window\resize(164 35)
+            check.screen\step("" "price.csv")
+            check.line\has(0 "order.tsv")
+            return: 1
+    disk:
+        path :@char
+        expected :@char
+        expect:
+            if: check.terminal\failed() = 0
+                Panels.expect\that(Panels.file\same(path expected) "Unexpected bytes on disk" path)
+    # Both panels share each screen line. Compare complete rows, ignoring
+    # only padding. Include the physical row number to catch renumbering.
+    rows:
+        qty :int
+        swapped :int
+        compare:
+            tea :[128]char
+            c.snprintf(@tea[0] 128U "2 00123 Чай; зелёный %d 12,50" qty)
+            cup :@char "3 00124 Чашка \"Море\" 3 7,00"
+            a :[256]char
+            b :[256]char
+            c.snprintf(@a[0] 256U "%s %s" @tea[0] cup)
+            c.snprintf(@b[0] 256U "%s %s" cup @tea[0])
+            ScreenRows.line\words((7 + swapped) @a[0])
+            ScreenRows.line\words((8 - swapped) @b[0])
+    views:
+        return: int
+        run:
+            if: fixture\open("views" sample\price() sample\order()) = 0
+                return: 1
+            check.screen\step("\033[B\033OS" "UTF-8")
+            check.screen\step("\r" "A1")
+            ScreenRows.line\words(7 "2 00123 Чай; зелёный 2 12,50")
+            ScreenRows.line\words(8 "3 00124 Чашка \"Море\" 3 7,00")
+            check.screen\step("\00600123\r" "A2")
+            check.screen\step("\033[C\033[C\033[C" "D2")
+            check.screen\step("\033[1;2B" "Σ 19,50")
+            check.line\has(0 "μ 9,75")
+            check.screen\step("\004" "3 / 3")
+            check.line\lacks(0 "Σ 19,50")
+            check.screen\step("\033[20~\r" "A1")
+            ScreenRows.line\words(7 "2 00123 Чай; зелёный 2 12,50 2 00123 Чай; зелёный 2 12,50")
+            check.screen\step("\t\023\023" "A↓")
+            rows\compare(2 0)
+            check.screen\step("\00600123\r\033[C\033[C" "C2")
+            check.screen\step("4\r" "12,50")
+            rows\compare(4 0)
+            disk\expect("Left/price.csv" sample\price())
+            check.screen\step("\025" "A↓")
+            rows\compare(4 1)
+            check.screen\step("\033OR" "A↓")
+            ScreenRows.line\words(7 "3 00124 Чашка \"Море\" 3 7,00")
+            ScreenRows.line\words(8 "2 00123 Чай; зелёный 4 12,50")
+            check.screen\step("\033OR" "A↓")
+            rows\compare(4 1)
+            check.screen\step("\025" "A↓")
+            rows\compare(4 0)
+            check.screen\step("\t\032" "12,50")
+            rows\compare(2 0)
+            check.screen\step("\033OQ" "Сохранено и проверено")
+            disk\expect("Left/price.csv" sample\price())
+            check.screen\step("\033" "/demo/Left")
+            ScreenRows.line\words(8 "2 00123 Чай; зелёный 2 12,50")
+            check.screen\step("\t\033" "order.tsv")
+            check.line\lacks(0 "00123")
+            check.screen\step("\t\033OS" "UTF-8")
+            check.screen\step("\r" "A1")
+            check.screen\step("\00600123\r\033[C\033[C" "C2")
+            check.screen\step("4\r" "C3")
+            check.screen\step("\033OQ" "Сохранено и проверено")
+            disk\expect("Left/price.csv" sample\changed())
+            check.screen\step("\033" "/demo/Left")
+            check.screen\step("\033OR" "UTF-8")
+            check.screen\step("\r" "A1")
+            ScreenRows.line\words(7 "2 00123 Чай; зелёный 4 12,50")
+            check.screen\step("\033" "/demo/Left")
+            disk\expect("Right/order.tsv" sample\order())
+            return: check.terminal\close()
+    files:
+        return: int
+        blank:
+            if: fixture\open("blank" sample\price() sample\order()) = 0
+                return: 1
+            check.screen\step("\033y\033[F\033[A\033[A\r" "Пустой лист")
+            check.screen\step("\r" "A1")
+            check.screen\step("demo\r" "A2")
+            check.screen\step("\033OQdemo.tsv\r" "Сохранено и проверено")
+            f :@c.FILE c.fopen("Left/demo.tsv" "rb")
+            if: f = 0
+                PseudoTerminal.failure\report("Missing TSV" "Left/demo.tsv")
+            else:
+                line :[128]char
+                first :int c.fgets(@line[0] 128 f) != 0 && c.strncmp(@line[0] "demo\t" 5U) = 0
+                Panels.expect\that((c.fclose(f) = 0 && first) "Expected demo in first field" "Left/demo.tsv")
+            check.screen\step("\033" "price.csv")
+            disk\expect("Left/price.csv" sample\price())
+            return: check.terminal\close()
+        conflict:
+            if: fixture\open("conflict" sample\price() sample\order()) = 0
+                return: 1
+            check.screen\step("\033[B\033OS\r" "A1")
+            check.screen\step("\033[B\033[C\033[C\033[18~2..2\r" "2 / 3")
+            check.screen\step("8\r" "скрыта отбором")
+            check.screen\step("\032" "2 / 3")
+            check.line\has(3 "C2")
+            check.screen\step("\014" "3 / 3")
+            check.screen\step("4\r" "C3")
+            if: Panels.file\put("Left/other" "EXTERNAL\n") = 0 || c.rename("Left/other" "Left/price.csv") != 0
+                PseudoTerminal.failure\report("Cannot replace" "Left/price.csv")
+            check.screen\step("\033OQ" "уже существует")
+            check.screen\step("\rcopy.csv\r" "Сохранено и проверено")
+            disk\expect("Left/price.csv" "EXTERNAL\n")
+            disk\expect("Left/copy.csv" sample\changed())
+            check.screen\step("6\r" "C3")
+            newer :@char "code;name\nother;file\n"
+            Panels.expect\that(Panels.file\put("Left/copy.csv" newer) "Cannot modify" "Left/copy.csv")
+            check.screen\step("\033OQ" "уже существует")
+            check.screen\step("\033[B\033[B\r" "Перечитано с диска")
+            check.line\has(0 "other")
+            disk\expect("Left/copy.csv" newer)
+            disk\expect("Right/order.tsv" sample\order())
+            return: check.terminal\close()
+        paste:
+            if: fixture\open("paste" sample\price() sample\order()) = 0
+                return: 1
+            text :@char "код;название;qty;price\n00123;\"Чай; зелёный\";\"q\nr\";12,50\n00124;\"Чашка \"\"Море\"\"\";3;7,00\n"
+            check.screen\step("\033[B\033OS\r" "A1")
+            check.screen\step("\033[B\033[C\033[Cxy\032" "Принять")
+            check.screen\step("\033" "C2")
+            check.screen\step("q\nr\r" "C3")
+            check.screen\step("\033OQ" "Сохранено и проверено")
+            disk\expect("Left/price.csv" text)
+            check.screen\step("\033[A\033[200~hi\t42\nkey\t12\033[201~" "ячеек 4")
+            check.screen\step("\r" "hi")
+            ScreenRows.content\both(7 "hi" "42")
+            ScreenRows.content\both(8 "key" "12")
+            check.screen\step("\032\033OQ" "Сохранено и проверено")
+            disk\expect("Left/price.csv" text)
+            # F10 from the other pane's text viewer must keep our draft.
+            check.screen\step("7\033[21~" "Завершите ввод")
+            check.screen\step("\r" "C3")
+            check.screen\step("\t\033[B\033y\033[F\033[A\033[A\r" "Как текст")
+            check.screen\step("\033[F\r" "00125")
+            check.screen\step("\033[21~" "несохранённые изменения")
+            check.screen\step("\033" "C3")
+            check.screen\step("\033" "несохранённые изменения")
+            check.screen\step("\033[B\r" "/demo/Left")
+            disk\expect("Left/price.csv" text)
+            return: check.terminal\close()
+    exchange:
+        return: int
+        blocks:
+            before :@char "A\nB\nC\nD\n"
+            if: fixture\open("blocks" before "a\nb\nc\nd\n") = 0
+                return: 1
+            # Switch off the header in each preview.
+            check.screen\step("\033[B\033OS\033[B\033[B\033[C\r" "A1")
+            check.screen\step("\t\033[B\033OS\033[B\033[B\033[C\r" "order.tsv · Sheet1")
+            check.screen\step("\t\r\033[2~\033[B\033[B\r\033[2~" "Выбрано 2")
+            check.screen\step("\033[15~" "Копировать")
+            check.line\has(0 "замен 2")
+            check.screen\step("\r\t\033OQ" "Сохранено и проверено")
+            disk\expect("Right/order.tsv" "A\nb\nC\nd\n")
+            check.screen\step("\033" "/demo/Right")
+            check.screen\step("\t\004\033[20~\r" "A3")
+            check.screen\step("\t\033[B\t" "A2")
+            check.screen\step("\033[A\033[A\033[1;2B\033[1;2B\033[17~" "Перенести A2…A4")
+            check.screen\step("\r\033OQ" "Сохранено и проверено")
+            disk\expect("Left/price.csv" "\nA\nB\nC\n")
+            check.screen\step("\032\033OQ" "Сохранено и проверено")
+            disk\expect("Left/price.csv" before)
+            return: check.terminal\close()
+        headers:
+            if: fixture\open("headers" "code;qty\n001;4\n" "qty\tcode\n1\t002\n") = 0
+                return: 1
+            check.screen\step("\033[B\033OS\r" "A1")
+            check.screen\step("\t\033[B\033OS\r" "order.tsv · Sheet1")
+            check.screen\step("\t\033[B\033[2~\033[15~" "code → 2 code")
+            check.screen\step("\r" "Копировать")
+            check.screen\step("\r\t\033OQ" "Сохранено и проверено")
+            disk\expect("Right/order.tsv" "qty\tcode\n1\t002\n4\t001\n")
+            return: check.terminal\close()
+    large:
+        return: int
+        run:
+            # A complete neighbour can accept input while the other reader
+            # advances. Neither F2 nor Esc may publish a partial price list.
+            data :@char (cast: (@char) c.malloc(400016U))
+            if: data = 0
+                return: 1
+            c.strcpy(data "a;b;c\n")
+            n :int 6
+            i :int 0
+            while: i < 20000
+                n += c.snprintf(data + n 20U "%d;abc;2,00\n" i)
+                i += 1
+            if: fixture\open("large" data sample\order()) = 0
+                c.free(data)
+                return: 1
+            check.screen\step("\033[B\033OS" "UTF-8")
+            check.screen\step("\r\t\033[B" "20001 / 20001")
+            check.screen\step("\033OS" "UTF-8")
+            check.screen\step("\r" "order.tsv · Sheet1")
+            check.screen\step("\t\033" "/demo/Left")
+            check.screen\step("\033OS" "UTF-8")
+            check.screen\step("\r\033OQ\033" "/demo/Left")
+            check.line\has(0 "order.tsv · Sheet1")
+            check.line\lacks(0 "Чтение")
+            disk\expect("Left/price.csv" data)
+            c.free(data)
+            return: check.terminal\close()
+    # The PTY driver already uses miniz for the archive panel. Prepare and
+    # inspect the workbook with that independent ZIP reader, outside XLSX I/O.
+    workbook:
+        return: int
+        make:
+            z :c.mz_zip_archive sys.c\zero(c.mz_zip_archive)
+            if: CheckZip.target\begin(@z "Left/source.xlsx") = 0
+                return: 0
+            if: CheckZip.item\add(@z "[Content_Types].xml" "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/a.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/worksheets/b.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/></Types>" 6) = 0
+                return: 0
+            if: CheckZip.item\add(@z "_rels/.rels" "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"r1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>" 6) = 0
+                return: 0
+            if: CheckZip.item\add(@z "xl/workbook.xml" "<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets><sheet name=\"Cover\" sheetId=\"1\" r:id=\"r3\"/><sheet name=\"Prices\" sheetId=\"2\" r:id=\"r17\"/></sheets></workbook>" 6) = 0
+                return: 0
+            if: CheckZip.item\add(@z "xl/_rels/workbook.xml.rels" "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"r3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/a.xml\"/><Relationship Id=\"r17\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/b.xml\"/></Relationships>" 6) = 0
+                return: 0
+            if: CheckZip.item\add(@z "xl/worksheets/a.xml" "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData/></worksheet>" 6) = 0
+                return: 0
+            if: CheckZip.item\add(@z "xl/worksheets/b.xml" "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"inlineStr\"><is><t>00123</t></is></c><c r=\"C1\"><f>1+1</f></c></row><row r=\"5\"><c r=\"C5\" t=\"inlineStr\"><is><t>789</t></is></c></row></sheetData></worksheet>" 6) = 0
+                return: 0
+            return: CheckZip.finish\write(@z)
+        copy:
+            z :c.mz_zip_archive sys.c\zero(c.mz_zip_archive)
+            if: c.mz_zip_reader_init_file(@z "Left/copy.xlsx" 0U) = 0
+                return: 0
+            xml :[16385]char
+            c.memset(@xml[0] 0 16385U)
+            ok :int c.mz_zip_reader_extract_file_to_mem(@z "xl/worksheets/sheet1.xml" @xml[0] 16384U 0U)
+            return: c.mz_zip_reader_end(@z) && ok && c.strstr(@xml[0] "r=\"C5\"") != 0 && c.strstr(@xml[0] "789") != 0 && c.strstr(@xml[0] "00123") != 0
+        run:
+            if: Panels.folder\prepare("workbook") = 0 || workbook\make() = 0
+                return: 1
+            source :@char "Left/source.xlsx"
+            old :[16384]char
+            f :@c.FILE c.fopen(source "rb")
+            if: f = 0
+                return: 1
+            n :size_t c.fread(@old[0] 1U 16384U f)
+            if: c.fclose(f) != 0 || n = 0U || n = 16384U || Panels.test\open() = 0
+                return: 1
+            check.window\resize(164 35)
+            check.screen\step("" "source.xlsx")
+            check.screen\step("\033[B\033OS" "Cover")
+            check.screen\step("\033[B" "Prices")
+            check.screen\step("\r" "нет кэша")
+            check.screen\step("\r" "A1")
+            ScreenRows.content\both(6 "00123" "?")
+            check.line\has(10 "789")
+            check.screen\step("\033OQcopy.xlsx\r" "только значения")
+            check.screen\step("\r" "теряются типы")
+            check.screen\step("\r" "Копия проверена")
+            Panels.expect\that(check.file\same(source @old[0] n) "Original XLSX changed" source)
+            Panels.expect\that(workbook\copy() "Missing address or value" "Left/copy.xlsx")
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            if: views\run() || files\blank() || files\conflict() || files\paste()
+                return: 1
+            if: exchange\blocks() || exchange\headers() || workbook\run() || large\run()
+                return: 1
+            c.puts("PASS Tables PTY, two views, edit, conflict, paste, copy, move, XLSX, cancellation")
+            return: 0

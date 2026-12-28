@@ -34,6 +34,11 @@ else
         sed -n '/^    view:$/,$p' shared.lm2
     } > "$modules/shared.lm2"
     set -- agent api archive console directory operations shared text tools_ui tree shared_file shared_search images live recovery documents revisions window machine machine_term machine_batch
+    for source in "$modules"/table_*.lm2; do
+        [ -f "$source" ] || continue
+        unit=${source##*/}
+        set -- "$@" "${unit%.lm2}"
+    done
 fi
 
 # A Unicode scalar fits in wchar_t on POSIX. The Windows CRT uses 16 bits.

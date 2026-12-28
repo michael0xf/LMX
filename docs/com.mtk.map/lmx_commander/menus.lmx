@@ -255,6 +255,10 @@ document:
                 key: "IDE"
                 caption: "LMX IDE"
             item:
+                key: "TABLES"
+                action: "tables"
+                caption: "Таблицы"
+            item:
                 key: "DATABASES"
                 action: "databases"
                 caption: "Базы данных"

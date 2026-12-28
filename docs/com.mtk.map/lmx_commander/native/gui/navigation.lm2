@@ -109,6 +109,8 @@ NcNav:
                 return: 0
             if: NcWindow\State\inputMode = 12 && p != NcWindow\Names\owner
                 return: 0
+            if: p\tables != 0 && p\chat = 0
+                return: 0
             if: p\database != 0
                 if: p\dbMode = 4
                     return: 7

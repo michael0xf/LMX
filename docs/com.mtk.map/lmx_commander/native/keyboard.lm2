@@ -56,7 +56,7 @@ NcKeyboard:
             State\chord := 0
             if: pending && (code = 8 || code = 27)
                 return: 0
-            if: chord || (shifted && (code = 9 || code = 1109))
+            if: chord || (shifted && (code = 9 || code = 1109 || code = 13 || (code >= 1101 && code <= 1108)))
                 return: c.nc_key_shortcut(code ascii shifted chord out)
             if: code != 2000
                 return: code

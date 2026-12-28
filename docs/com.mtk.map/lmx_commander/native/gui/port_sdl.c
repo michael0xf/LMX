@@ -377,6 +377,9 @@ int nc_key_miss(int pending,const char *next,int dead,char *out) {
 static int nc_zoom(int height) {
     return nc_typeface(height) && nc_size()?1201:0;
 }
+extern int nc_table_active;
+extern int nc_table_clipboard(const char *);
+void nc_table_publish(const char *text) { SDL_SetClipboardText(text); }
 extern int nc_ssh_clipboard(const char *);
 static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     SDL_Keycode k=event->key;
@@ -389,6 +392,14 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
         if (k==SDLK_DELETE && event->scancode==SDL_SCANCODE_BACKSPACE) return 1110;
         return nc_motion(k);
     }
+    if (nc_table_active) {
+        if (k==SDLK_RETURN || k==SDLK_KP_ENTER) {
+            if (ctrl) return 1814;
+            if (m&SDL_KMOD_SHIFT) return 1813;
+        }
+        int nav=nc_motion(k);
+        if ((m&SDL_KMOD_SHIFT) && nav>=1101 && nav<=1108) return nav+700;
+    }
     if (alt && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return 1510;
     if (ctrl && k==SDLK_TAB) return 1511;
     if (ctrl && (k==SDLK_EQUALS || k==SDLK_PLUS || k==SDLK_KP_PLUS)) return nc_zoom(ui.height+1);
@@ -396,9 +407,10 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
     if (ctrl && k==SDLK_0) return nc_zoom(ui.initial);
     if ((ctrl && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_C)) { nc_copy(); return 0; }
     if (ui.select==2) ui.select=0;
-    if (((m&SDL_KMOD_SHIFT) && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_V)) {
+    if ((nc_table_active && ctrl && k==SDLK_V) || ((m&SDL_KMOD_SHIFT) && k==SDLK_INSERT) || ((m&SDL_KMOD_GUI) && k==SDLK_V)) {
         char *text=SDL_GetClipboardText();
-        int code=nc_ssh_clipboard(text);
+        int code=nc_table_clipboard(text);
+        if (!code) code=nc_ssh_clipboard(text);
         if (!code) code=nc_queue(text,out);
         SDL_free(text);
         return code;
@@ -423,6 +435,7 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
 int nc_key_shortcut(int code,int ascii,int shift,int chord,char *out) {
     SDL_KeyboardEvent key={0};
     key.mod=(shift?SDL_KMOD_LSHIFT:0)|(chord==3002?SDL_KMOD_LCTRL:chord==3003?SDL_KMOD_LALT:0);
+    if (nc_table_active && shift && code>=1101 && code<=1108) return code+700;
     switch (code) {
     case 9: key.key=SDLK_TAB; break;
     case 13: key.key=SDLK_RETURN; break;
@@ -563,7 +576,12 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
                 ui.select=1; ui.anchor=ui.extent=*y*ui.cols+*x;
                 ui.terminalSelection=f->cells[ui.anchor].role==NC_VT;
                 nc_repaint();
-            } else { ui.select=0; return 1202; }
+            } else {
+                ui.select=0;
+                if (nc_table_active && (SDL_GetModState()&SDL_KMOD_CTRL)) return 1817;
+                if (nc_table_active && e.button.clicks==2) return 1818;
+                return 1202;
+            }
         }
         break;
     case SDL_EVENT_MOUSE_MOTION:

@@ -160,10 +160,7 @@ NcDatabase:
             if: p\dbRow < 0
                 p\dbRow := 0
             c.lmnav_position(db p\dbRow)
-            if: p\dbRow < p\dbTop
-                p\dbTop := p\dbRow
-            if: p\dbRow >= p\dbTop + h
-                p\dbTop := p\dbRow - h + 1
+            p\dbTop := NcCells.track\follow(p\dbRow p\dbTop h)
             if: p\dbMode = 4
                 color := 46
                 if: selected
@@ -213,16 +210,11 @@ NcDatabase:
                             color := 41
                     if: col = p\dbLeft && c.lmnav_mark(db row 0)
                         NcConsole\line\put(y p\x 2 5 "*")
-                    if: c.lmnav_mark_cell(db row col 0)
-                        NcConsole\line\put(y x 1 5 "*")
-                        if: selected = 0 || row != p\dbRow || col != p\dbColumn
-                            color := 5
-                        NcConsole\line\put(y (x + 1) (size - 2) color c.lmnav_text(db row col))
-                    else:
-                        if: c.lmnav_level(db) = 0 && row >= 4
-                            NcConsole\line\put(y x size - 1 color Book\names[row - 4])
-                        else:
-                            NcConsole\line\put(y x size - 1 color c.lmnav_text(db row col))
+                    marked :int c.lmnav_mark_cell(db row col 0)
+                    text :@char c.lmnav_text(db row col)
+                    if: marked = 0 && c.lmnav_level(db) = 0 && row >= 4
+                        text := Book\names[row - 4]
+                    NcCells.cell\draw(y x (size - 1) color marked text)
                     row += 1
                 col += 1
             if: rows = 0
@@ -410,7 +402,7 @@ NcDatabase:
             if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
                 if: k = 8 || k = 2000 || k = 1110
                     p\dbNull := 0
-                p\dbSuffix := NcWindow.inputLine\edit(str p\dbSuffix k)
+                p\dbSuffix := NcCells.input\edit(str p\dbSuffix k)
             return: 1
     keys:
         p :@Page
@@ -555,26 +547,11 @@ NcDatabase:
                         NcDatabase\entry\begin(p 2)
                         p\dbNull := prepared = 2
                     return: 1
-            if: k = 1105
-                p\dbRow := 0
-            if: k = 1106 && rows
-                p\dbRow := rows - 1
-            if: k = 1101 || k = 1203 || k = 1103
-                if: p\dbRow = 0 && level > 0
-                    c.lmnav_page(db -1)
-                else:
-                    p\dbRow -= 1
-                    if: k = 1103
-                        p\dbRow -= p\h - 4
-            if: k = 1102 || k = 1204 || k = 1104
-                if: p\dbRow + 1 >= rows && level > 0
-                    c.lmnav_page(db 1)
-                else:
-                    p\dbRow += 1
-                    if: k = 1104
-                        p\dbRow += p\h - 4
-            if: p\dbRow >= rows
-                p\dbRow := rows - 1
-            if: p\dbRow < 0
-                p\dbRow := 0
+            if: (k = 1101 || k = 1203 || k = 1103) && p\dbRow = 0 && level > 0
+                c.lmnav_page(db -1)
+                return: 1
+            if: (k = 1102 || k = 1204 || k = 1104) && p\dbRow + 1 >= rows && level > 0
+                c.lmnav_page(db 1)
+                return: 1
+            p\dbRow := NcCells.motion\row(p\dbRow rows (p\h - 3) k)
             return: 1

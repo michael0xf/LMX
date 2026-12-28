@@ -109,7 +109,7 @@
             terminal :int local || p\mode = 13
             if: terminal = 0 && peer\terminalId = 0 && peer\mode != 13
                 return: 0
-            if: k = 1511 || (k = 9 && terminal = 0 && State\reader = 0 && p\database = 0 && p\chat = 0)
+            if: k = 1511 || (k = 9 && terminal = 0 && State\reader = 0 && p\database = 0 && p\tables = 0 && p\chat = 0)
                 State\full := 0
                 State\side := 1 - State\side
                 return: 1

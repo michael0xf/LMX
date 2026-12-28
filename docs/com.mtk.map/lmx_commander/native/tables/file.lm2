@@ -1,0 +1,313 @@
+include: "<port_table_file.h>"
+include: "<port_xlsx.h>"
+include: "<port_xlsx_stream.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# docs/tasks/LMX_Tables.ru.md, Files and precision. The file owner gets
+# either the whole book or a view's row map. Never clear the dirty flag here.
+NcTableFile:
+    import: @NcSheet
+    import: @NcGrid
+    Cache:
+        sample :@ 0
+    ---
+    version:
+        path :@char
+        return: @
+        capture:
+            return: c.nc_tf_capture(path)
+    match:
+        stamp :@
+        path :@char
+        return: int
+        current:
+            return: c.nc_tf_current(stamp path)
+    paths:
+        a :@char
+        b :@char
+        return: int
+        same:
+            return: c.nc_tf_same(a b)
+    input:
+        path :@char
+        return: @
+        csv:
+            return: c.nc_tf_stream(c.nc_tf_source(path) "rb")
+        xlsx:
+            fd :int c.nc_tf_source(path)
+            if: fd < 0
+                return: 0
+            return: c.xlsxioread_open_filehandle(fd)
+    # Report conversions before creating anything. An explicitly typed
+    # numeric-looking string loses its type on CSV re-import.
+    check:
+        d :@Book
+        ids :@int
+        count :int
+        xlsx :int
+        return: int
+        losses:
+            loss :int (d\warnings != 0)
+            number :double 0.0
+            n :int 0
+            while: n < count
+                row :int n
+                if: ids != 0
+                    row := ids[n]
+                if: row < 0 || row >= d\rows
+                    return: -3
+                width :int d\first[row + 1] - d\first[row]
+                if: xlsx && width > 16384
+                    return: -3
+                if: xlsx = 0 && width = 0
+                    loss := 1
+                i :int d\first[row]
+                while: i < d\first[row + 1]
+                    off :int d\slots[i]
+                    tag :int d\bytes[off]
+                    text :@char d\bytes + off + 1
+                    if: tag >= 3
+                        loss := 1
+                    if: xlsx && tag = 2 && c.strchr(text d\decimal) != 0
+                        if: NcWorkbook.floating\exact(text d\decimal @number) = 0
+                            loss := 1
+                    if: xlsx = 0 && tag = 1 && field\kind(text d\decimal) = 2
+                        loss := 1
+                    i += 1
+                n += 1
+            return: loss
+    # Re-read and compare all fields, including trailing blanks and types.
+    # Retain one parsed record at a time. The input cursor (CRLF, BOM, XML
+    # attributes) survives a reset of the sample's three packed arrays.
+    compare:
+        d :@Book
+        ids :@int
+        count :int
+        n :int
+        sample :@Book
+        xlsx :int
+        return: int
+        row:
+            if: n >= count || sample\rows != 1
+                return: 0
+            r :int n
+            if: ids != 0
+                r := ids[n]
+            size :int d\first[r + 1] - d\first[r]
+            missing :int size = 0 && xlsx = 0
+            if: size + missing != sample\cells || (missing && sample\slots[0] != 0)
+                return: 0
+            expectedSpace :c.NcSheetDigits sys.c\zero(c.NcSheetDigits)
+            expected :@char (cast: (@char) @expectedSpace)
+            number :double 0.0
+            i :int 0
+            while: i < size
+                off :int d\slots[d\first[r] + i]
+                tag :int d\bytes[off]
+                text :@char d\bytes + off + 1
+                if: tag = 3
+                    tag := 0
+                    text := ""
+                if: tag = 4
+                    tag := 1
+                if: xlsx
+                    if: tag = 2
+                        if: c.strchr(text d\decimal) = 0
+                            c.snprintf(@expected[0] 64U "%lld" c.strtoll(text 0 10))
+                            text := @expected[0]
+                        else:
+                            if: NcWorkbook.floating\exact(text d\decimal @number)
+                                c.snprintf(@expected[0] 64U "%.32G" number)
+                                text := @expected[0]
+                            else:
+                                tag := 1
+                else:
+                    if: tag != 0
+                        tag := field\kind(text d\decimal)
+                at :int sample\slots[i]
+                if: tag != sample\bytes[at] || c.strcmp(text sample\bytes + at + 1)
+                    return: 0
+                i += 1
+            sample\rows := 0
+            sample\cells := 0
+            sample\used := 3
+            sample\mark := 2
+            return: 1
+    verify:
+        d :@Book
+        ids :@int
+        count :int
+        sample :@Book
+        file :@c.FILE
+        return: int
+        csv:
+            window :c.NcTableReadBuffer sys.c\zero(c.NcTableReadBuffer)
+            buf :@char (cast: (@char) @window)
+            n :int 0
+            while: 1
+                length :int (cast: (int) c.fread(@buf[0] 1U 8192U file))
+                if: length = 0
+                    break
+                i :int 0
+                while: i < length
+                    if: NcSheet.input\accept(sample (buf[i] & 255))
+                        return: 0
+                    if: sample\rows
+                        if: compare\row(d ids count n sample 0) = 0
+                            return: 0
+                        n += 1
+                    i += 1
+            if: c.ferror(file) || c.feof(file) = 0 || record\finish(sample) = 0 || sample\bom != d\bom
+                return: 0
+            if: sample\rows
+                if: compare\row(d ids count n sample 0) = 0
+                    return: 0
+                n += 1
+            return: n = count
+    verifyXlsx:
+        d :@Book
+        ids :@int
+        count :int
+        sample :@Book
+        reader :@
+        title :@char
+        return: int
+        xlsx:
+            name :@char NcWorkbook.tab\name(reader 0)
+            if: name = 0
+                return: 0
+            ok :int (c.strcmp(name title) = 0)
+            c.free(name)
+            if: ok = 0
+                return: 0
+            sheet :@ c.xlsxioread_sheet_open(reader title c.XLSXIOREAD_SKIP_NONE)
+            if: sheet = 0
+                return: 0
+            flags :int 0
+            n :int 0
+            result :int 0
+            while: result = 0
+                result := NcWorkbook.batch\next(sample sheet @flags 1)
+                if: result = 0
+                    if: compare\row(d ids count n sample 1) = 0
+                        break
+                    n += 1
+            c.xlsxioread_sheet_close(sheet)
+            return: result = 1 && n = count
+    scratch:
+        d :@Book
+        ids :@int
+        count :int
+        sample :@Book
+        temp :@c.NcSheetTemp
+        stamp :@
+        newline :int
+        return: int
+        csv:
+            file :@c.FILE c.nc_tf_create(temp stamp)
+            if: file = 0
+                return: 0
+            ok :int delimited\write(d file ids count sample\separator newline)
+            if: c.fclose(file) || ok = 0
+                return: 0
+            file := c.nc_tf_stream(c.nc_tf_reopen(temp) "rb")
+            if: file = 0
+                return: 0
+            ok := verify\csv(d ids count sample file)
+            return: c.fclose(file) = 0 && ok
+    scratchXlsx:
+        d :@Book
+        ids :@int
+        count :int
+        sample :@Book
+        temp :@c.NcSheetTemp
+        title :@char
+        return: int
+        xlsx:
+            file :@c.FILE c.nc_tf_create(temp 0)
+            if: file = 0
+                return: 0
+            writer :@ c.nc_xlsx_writer(file title)
+            ok :int 0
+            if: writer != 0
+                ok := NcWorkbook.ordered\write(d writer ids count)
+                if: c.xlsxiowrite_close(writer) != 0
+                    ok := 0
+            if: c.fclose(file) != 0 || ok = 0
+                return: 0
+            fd :int c.nc_tf_reopen(temp)
+            if: fd < 0
+                return: 0
+            reader :@ c.xlsxioread_open_filehandle(fd)
+            if: reader = 0
+                return: 0
+            ok := verifyXlsx\xlsx(d ids count sample reader title)
+            c.xlsxioread_close(reader)
+            return: ok
+    # stamp = 0 requests exclusive creation. Only a whole CSV/TSV may
+    # replace its own unchanged version. The port refreshes that stamp.
+    # 1 exact, 2 lossy copy, 0 I/O, -1 ask, -2 conflict, -3 bad request.
+    save:
+        d :@Book
+        v :@View
+        path :@char
+        title :@char
+        stamp :@
+        xlsx :int
+        separator :int
+        newline :int
+        allowLoss :int
+        return: int
+        write:
+            if: d = 0 || d\ready = 0 || d\failure || path = 0 || path[0] = 0
+                return: -3
+            if: stamp != 0 && (xlsx || v != 0)
+                return: -3
+            ids :@int 0
+            count :int d\rows
+            if: v != 0
+                if: source\get(v) != d || v\visible > d\rows || v\visible < 0 || (v\visible && v\order = 0)
+                    return: -3
+                ids := v\order
+                count := v\visible
+            if: xlsx && count > 1048576
+                return: -3
+            if: newline = 0
+                newline := d\newline
+            if: separator = 0
+                separator := d\separator
+            if: title = 0 || title[0] = 0
+                title := "Sheet1"
+            if: newline != 0 && newline != 2 && newline != 10 && newline != 13
+                return: -3
+            loss :int check\losses(d ids count xlsx)
+            if: loss < 0
+                return: -3
+            if: loss && allowLoss = 0
+                return: -1
+            if: Cache\sample = 0
+                Cache\sample := books\make()
+            sample :@Book (cast: (@Book) Cache\sample)
+            if: sample = 0
+                return: 0
+            decimal :int d\decimal
+            if: xlsx
+                decimal := 46
+            if: dialect\begin(sample separator decimal d\quote) = 0
+                return: 0
+            temp :c.NcSheetTemp sys.c\zero(c.NcSheetTemp)
+            result :int c.nc_tf_begin(@temp path stamp)
+            if: result = 1
+                if: xlsx
+                    result := scratchXlsx\xlsx(d ids count sample @temp title)
+                else:
+                    result := scratch\csv(d ids count sample @temp stamp newline)
+                if: result = 1
+                    result := c.nc_tf_commit(@temp path stamp)
+            c.nc_tf_release(@temp)
+            document\release(sample)
+            if: result = 1 && loss
+                return: 2
+            return: result

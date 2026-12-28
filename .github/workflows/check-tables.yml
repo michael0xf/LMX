@@ -4,6 +4,15 @@ on:
     branches: [main]
     paths:
       - 'docs/com.mtk.map/lmx_commander/native/tables/**'
+      - 'docs/com.mtk.map/lmx_commander/native/table_*.lm2'
+      - 'docs/com.mtk.map/lmx_commander/native/port_local.h'
+      - 'docs/com.mtk.map/lmx_commander/native/build.sh'
+      - 'docs/com.mtk.map/lmx_commander/native/window.lm2'
+      - 'docs/com.mtk.map/lmx_commander/native/tests/table_panels.lm2'
+      - 'docs/com.mtk.map/lmx_commander/native/tests/pty.sh'
+      - 'docs/com.mtk.map/lmx_commander/native/tests/checks.lm2'
+      - 'docs/com.mtk.map/lmx_commander/menus.lmx'
+      - 'docs/com.mtk.map/lmx_commander/tools.lm2'
       - '.github/workflows/check-tables.yml'
   workflow_dispatch:
 
@@ -26,6 +35,7 @@ jobs:
             third_party/lmx_c99_compact/vendor/zlib
             third_party/lmx_c99_compact/vendor/xlsxio
             third_party/lmx_c99_compact/extensions/xlsxio/adapters
+            docs/com.mtk.map/lmx_commander/ports
             docs/com.mtk.map/lmx_commander/native/tables
       - name: Compile the repository seed and translate the L2 checks
         shell: bash
@@ -50,17 +60,60 @@ jobs:
           lmx_target seed/linux/lmx.build ""
           n=docs/com.mtk.map/lmx_commander/native/tables
           v=third_party/lmx_c99_compact/vendor
-          a=third_party/lmx_c99_compact/extensions/xlsxio/adapters
           z="$v/zlib"
-          x="$v/expat"
           d="$v/decnumber"
-          gcc $CFLAGS -fsanitize=address -fno-omit-frame-pointer -std=c99 -DDECNUMDIGITS=34 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE64_SOURCE=1 \
-            -DXML_STATIC -DBUILD_XLSXIO_STATIC -DBUILD_XLSXIO -DUSE_MINIZIP \
-            -I"$d" -I"$n" -I"$v/xlsxio/include" -I"$v/xlsxio/lib" -I"$z" -I"$z/contrib" \
-            -I"$x" -I"$x/lib" -I"$a" "$out/lmx.c" "$n/port_xlsx.c" \
-            "$a"/{sharedstrings_posix,write}.c "$d"/{decNumber,decContext}.c \
-            "$x"/lib/{xmlparse,xmlrole,xmltok,xcs,random_arc4random,random_arc4random_buf,random_getentropy,random_getrandom}.c \
-            "$z"/contrib/minizip/{zip,unzip,ioapi}.c \
-            "$z"/{adler32,crc32,inffast,inflate,inftrees,zutil,deflate,trees}.c -o "$out/lmx" $LIBS
+          asan=(-fsanitize=address -fno-omit-frame-pointer)
+          CC=gcc sh "$n/build.sh" "$v" "$out/xlsx" linux "${asan[@]}"
+          # The standalone check uses the same zlib sources that the
+          # Commander link obtains from its installer archive.
+          gcc $CFLAGS "${asan[@]}" -std=c99 -DDECNUMDIGITS=34 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE64_SOURCE=1 \
+            -DBUILD_XLSXIO_STATIC -I"$d" -I"$n" -I"$v/xlsxio/include" -I"$z" -I"$z/contrib" \
+            "$out/lmx.c" "$out/xlsx"/*.o "$d"/{decNumber,decContext}.c \
+            "$z"/{adler32,crc32,inffast,inflate,inftrees,zutil}.c -o "$out/lmx" $LIBS
           cd "$out"
           ASAN_OPTIONS=detect_leaks=0 ./lmx
+
+  commander:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            seed/linux
+            tools/lmx_dev
+            lmx-dev/libraries
+            docs/com.mtk.map/lmx_commander
+            docs/com.mtk.map/validation/native
+            docs/com.mtk.map/http/app
+            docs/com.mtk.map/http/network/kit
+            third_party/lmx_c99_compact/extensions/systems
+            third_party/lmx_c99_compact/extensions/xlsxio/adapters
+            third_party/lmx_c99_compact/vendor/cjson
+            third_party/lmx_c99_compact/vendor/curl
+            third_party/lmx_c99_compact/vendor/decnumber
+            third_party/lmx_c99_compact/vendor/dyad
+            third_party/lmx_c99_compact/vendor/expat
+            third_party/lmx_c99_compact/vendor/libsodium
+            third_party/lmx_c99_compact/vendor/libssh2
+            third_party/lmx_c99_compact/vendor/libvterm
+            third_party/lmx_c99_compact/vendor/llhttp
+            third_party/lmx_c99_compact/vendor/mbedtls
+            third_party/lmx_c99_compact/vendor/miniz
+            third_party/lmx_c99_compact/vendor/sqlite3
+            third_party/lmx_c99_compact/vendor/xlsxio
+            third_party/lmx_c99_compact/vendor/zlib
+      - name: Build Commander and exercise both Tables panels
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/commander"
+          n=docs/com.mtk.map/lmx_commander/native
+          mkdir -p "$out/tool"
+          source tools/lmx_dev/target_row.sh
+          lmx_target seed/linux/lmx.build ""
+          cp seed/linux/lmx.{c,lmx,build} "$out/tool/"
+          gcc $CFLAGS -o "$out/tool/lmx" "$out/tool/lmx.c" $LIBS
+          CC=gcc LMX_START=compact LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
+          CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" table_panels

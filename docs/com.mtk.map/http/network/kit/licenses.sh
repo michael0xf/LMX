@@ -28,6 +28,9 @@ for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib; do
 done
 cp curl/COPYING "$dest/curl.txt"
 cp libssh2/COPYING "$dest/libssh2.txt"
+cp xlsxio/LICENSE.txt "$dest/xlsxio.txt"
+cp expat/COPYING "$dest/expat.txt"
+cp zlib/contrib/minizip/LICENSE.Info-Zip "$dest/Info-Zip.txt"
 cp decnumber/ICU-license.html "$dest/"
 cp sqlite3/PUBLIC_DOMAIN_NOTICE.txt "$dest/sqlite3.txt"
 # CC0 is shared with other vendors. Only the license text is needed here.
@@ -57,6 +60,8 @@ s=libsodium/src/libsodium
     notice curl/lib/md5.c 'written by Alexander Peslyak' 'ABSOLUTELY NO WARRANTY'
     notice libvterm/src/unicode.c 'Markus Kuhn --' 'Latest version:'
     notice miniz/miniz_zip.c 'Copyright.*Martin Raiber' 'Copyright.*Martin Raiber'
+    notice zlib/contrib/minizip/zip.c 'Copyright.*Gilles Vollant' 'Copyright.*Mathias Svensson'
+    notice zlib/contrib/minizip/unzip.c 'Copyright.*Gilles Vollant' 'Copyright.*Mathias Svensson'
     notice decnumber/decNumber.c 'Copyright.*IBM' 'ICU License'
     notice decnumber/decNumber.h 'Copyright.*IBM' 'ICU License'
 } > "$dest/NOTICES.txt"

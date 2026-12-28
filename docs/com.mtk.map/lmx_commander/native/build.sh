@@ -36,6 +36,11 @@ esac
 for name in window ide database db_editor agent directory console embedded sessions switcher marks tools_ui operations api actions_ui text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
+# The standalone Tables checks have their own program and sample files.
+for name in sheet view changes workbook file; do
+    cp "$here/tables/$name.lm2" "$dir/src/modules/tables_$name.lm2"
+done
+cp "$here"/table_*.lm2 "$dir/src/modules/"
 if [ "${NC_SDL:-0}" = 1 ]; then
     for name in keyboard correction typo; do cp "$here/$name.lm2" "$dir/src/modules/"; done
 else
@@ -164,8 +169,10 @@ fi
 vf=
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
 sh "$here/ssh_build.sh" "$vendor" "$dir/ssh" "$target" "$lib/install/https"
+CC="${CC:-tcc}" sh "$here/tables/build.sh" "$vendor" "$dir/tables" "$target"
 CFLAGS="$CFLAGS -I$dir/ssh/include -I$vendor/sqlite3 -I$vendor/mbedtls/include -I$vendor/curl/include -I$lib/install/https -DLIBSSH2_STATIC"
-objects=$(echo "$dir"/ssh/*.o)
+CFLAGS="$CFLAGS -I$here/tables -I$vendor/xlsxio/include -DBUILD_XLSXIO_STATIC"
+objects=$(echo "$dir"/ssh/*.o "$dir"/tables/*.o)
 i=0
 for source in $LMX_CSOURCES "$lib/db/page.c" "$lib/db/navigator.c" "$lib/db/rows.c" "$lib/db/transfer.c"; do
     # Names such as utils.c need not be unique across packages.

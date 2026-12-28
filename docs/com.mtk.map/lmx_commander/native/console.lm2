@@ -24,6 +24,7 @@ NcConsole:
         mouseY :int 0
         pendingEsc :int 0
         bracket :int 0
+        table :int 0
         keys :@char 0
     ---
     asset:
@@ -237,6 +238,8 @@ NcConsole:
             Screen\mouseY := y - 1
             if: (b & 64) != 0
                 return: 1203 + (b & 1)
+            if: (b & 16) != 0 && Screen\table
+                return: 1817
             return: 1202
     escape:
         prefix :int
@@ -255,10 +258,19 @@ NcConsole:
                 if: k >= 64 && k <= 126 && (n != 2 || k != '[')
                     break
             seq[n] := 0
+            if: Screen\table && c.strcmp(@seq[0] "[13;2u") = 0
+                return: 1813
+            if: Screen\table && c.strcmp(@seq[0] "[13;5u") = 0
+                return: 1814
             if: c.strcmp(@seq[0] "[200~") = 0 && c.nc_bracket != 0
                 c.nc_bracket(-1)
                 Screen\bracket := 1
                 return: 0
+            if: Screen\table && n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '2'
+                if: k = 'A' || k = 'B'
+                    return: 1801 + k - 'A'
+                if: k = 'C' || k = 'D'
+                    return: 1808 - (k - 'C')
             if: n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '5'
                 if: k = 'H'
                     return: 1112

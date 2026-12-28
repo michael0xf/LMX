@@ -1,0 +1,62 @@
+# Common window into an ordered row set. The caller owns row identities,
+# marks, column widths, paging across DB result sets and every data write.
+NcCells:
+    track:
+        cursor :int
+        top :int
+        height :int
+        return: int
+        follow:
+            if: cursor < top || height < 1
+                return: cursor
+            if: cursor >= top + height
+                return: cursor - height + 1
+            return: top
+    motion:
+        at :int
+        count :int
+        height :int
+        key :int
+        return: int
+        row:
+            if: key = 1105
+                at := 0
+            if: key = 1106
+                at := count - 1
+            if: key = 1101 || key = 1203
+                at -= 1
+            if: key = 1102 || key = 1204
+                at += 1
+            if: key = 1103
+                at -= height
+            if: key = 1104
+                at += height
+            if: at >= count
+                at := count - 1
+            if: at < 0
+                at := 0
+            return: at
+    cell:
+        y :int
+        x :int
+        width :int
+        color :int
+        marked :int
+        text :@char
+        draw:
+            if: marked
+                NcConsole\line\put(y x 1 5 "*")
+                if: color != 41
+                    color := 5
+                x += 1
+                width -= 1
+            if: width > 0
+                NcConsole\line\put(y x width color text)
+    # Both editors use a byte suffix and advance by whole UTF-8 scalars.
+    input:
+        text :@char
+        suffix :int
+        key :int
+        return: int
+        edit:
+            return: NcWindow.inputLine\edit(text suffix key)

@@ -1,0 +1,79 @@
+# kind_cells.lm2 (helper, 28 December 2026; opus's question on item 230: the surplus 4 of `a :[3]int [1 2 3] 4`). Four texts, each a method body of
+# Probe: A = the 4 on the declaration's line; B = the 4 on the next line; C = `x :int 1 2`; D = `x :int 1` and 2 on the next line. For each text the graph of
+# sys.fromLmx is walked; every cell prints its depth, its kind (Printer\arena_place\field: atom 0, literal 1, skip 2, comment 3, record 4, group 5, square 6,
+# mark 7, string_mark 8, disabled_group 9, disabled_square 10, disabled_mark 11, depth 12, frame 13, declaration 14, composite 15), its name and its kids.
+include: "<stdio.h>"
+include: "<stddef.h>"
+include: "<string.h>"
+KindDump:
+    import: @layout
+    show:
+        arena :@KernelArena
+        cell :@@
+        depth :int
+        return: int
+        walk:
+            name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            value :@KernelLmx cell@
+            kids :int 0
+            if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                kids := (cast: (int) length(value))
+            kind :int (cast: (int) Printer\arena_place\field(arena cell))
+            if: name != 0
+                c.printf("depth %d kind %d name=[%.*s] kids %d\n" depth kind (cast: (int) length(name)) (cast: (@char) name\storage) kids)
+            else:
+                c.printf("depth %d kind %d name=0 kids %d\n" depth kind kids)
+            if: kids != 0
+                i :size_t 0U
+                while: i < length(value)
+                    KindDump\show\walk(arena (cast: (@@) value\storage) + i depth + 1)
+                    i := i + 1U
+            return: 0
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text_a :[]char "Probe:\n    run:\n        a :[3]int [1 2 3] 4\n"
+        graph_a :@KernelLmx sys.fromLmx(arena text_a)
+        c.printf("CASE A: the 4 on the declaration's line\n")
+        if: graph_a = 0
+            c.printf("A: the reader refused\n")
+        else:
+            cells_a :@@ (cast: (@@) graph_a\storage)
+            i_a :size_t 0U
+            while: i_a < length(graph_a)
+                KindDump\show\walk(arena cells_a + i_a 0)
+                i_a := i_a + 1U
+        text_b :[]char "Probe:\n    run:\n        a :[3]int [1 2 3]\n        4\n"
+        graph_b :@KernelLmx sys.fromLmx(arena text_b)
+        c.printf("CASE B: the 4 on the next line\n")
+        if: graph_b = 0
+            c.printf("B: the reader refused\n")
+        else:
+            cells_b :@@ (cast: (@@) graph_b\storage)
+            i_b :size_t 0U
+            while: i_b < length(graph_b)
+                KindDump\show\walk(arena cells_b + i_b 0)
+                i_b := i_b + 1U
+        text_c :[]char "Probe:\n    run:\n        x :int 1 2\n"
+        graph_c :@KernelLmx sys.fromLmx(arena text_c)
+        c.printf("CASE C: x :int 1 2 on one line\n")
+        if: graph_c = 0
+            c.printf("C: the reader refused\n")
+        else:
+            cells_c :@@ (cast: (@@) graph_c\storage)
+            i_c :size_t 0U
+            while: i_c < length(graph_c)
+                KindDump\show\walk(arena cells_c + i_c 0)
+                i_c := i_c + 1U
+        text_d :[]char "Probe:\n    run:\n        x :int 1\n        2\n"
+        graph_d :@KernelLmx sys.fromLmx(arena text_d)
+        c.printf("CASE D: x :int 1, then 2 on the next line\n")
+        if: graph_d = 0
+            c.printf("D: the reader refused\n")
+        else:
+            cells_d :@@ (cast: (@@) graph_d\storage)
+            i_d :size_t 0U
+            while: i_d < length(graph_d)
+                KindDump\show\walk(arena cells_d + i_d 0)
+                i_d := i_d + 1U
+        return: 0

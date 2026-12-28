@@ -435,10 +435,6 @@
   "kind": "defect",
   "note": "the translator C does not build for f5_c139b (a numeric address into a bare @; ARRAY_STORAGE.ru.md:476)"
  },
- "M5:150": {
-  "kind": "interpreter",
-  "note": "f5_c150b is refused by the interpreter only; the compiled road is not run for it"
- },
  "M5:166": {
   "kind": "form",
   "note": "translator form note (walk.lm2:32103); interpreter gives 5"
@@ -453,7 +449,7 @@
  },
  "M5:214": {
   "kind": "interpreter",
-  "note": "f5_c214a is refused by the implicit failure of the interpreter only"
+  "note": "compiled road: book conflict on the index (16.1 vs 9.1.4); opus to rule"
  },
  "M5:221": {
   "kind": "interpreter",
@@ -509,7 +505,7 @@
  },
  "M5:370": {
   "kind": "interpreter",
-  "note": "f5_c370a is refused by the implicit failure of the interpreter only"
+  "note": "compiled road: book conflict on the index (16.1 vs 9.1.4); opus to rule"
  },
  "M5:384": {
   "kind": "program",
@@ -533,11 +529,11 @@
  },
  "M5:441": {
   "kind": "interpreter",
-  "note": "f5_c441e is refused by the implicit failure of the interpreter only"
+  "note": "compiled road: book conflict on the index (16.1 vs 9.1.4); opus to rule"
  },
  "M5:449": {
   "kind": "interpreter",
-  "note": "f5_c449p to r are refused by the implicit failure of the interpreter only"
+  "note": "compiled road: book conflict on the index (16.1 vs 9.1.4); opus to rule"
  },
  "M5:458": {
   "kind": "form",

@@ -1,0 +1,24 @@
+# pointers to Arrays as inputs of a method: the same addresses are equal, two Arrays of equal elements are not. Expected: 59
+Check:
+    a :@[]int
+    b :@[]int
+    return: int
+    it:
+        n :int 0
+        if: a != 0 && 0 != a
+            n += 1
+        if: b = 0
+            n += 2
+        if: a = b
+            n += 4
+        if: a != b
+            n += 8
+        return: n
+Probe:
+    return: int
+    run:
+        x :[]int [1 2 3]
+        y :[]int [1 2 3]
+        same :int Check\it(@x @x)
+        other :int Check\it(@x @y)
+        return: same * 10 + other

@@ -1,0 +1,18 @@
+# the rows of array-mend-231 (examples, 28 December 2026): each row replaces the row of the same name, the others are new
+broadcast_times	../programs/broadcast_times.lm2	BROADCAST_TIMES\run	32	examples: `a .(0)* b` elementwise, 32 by the book
+broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:15 `[*]` with a depth is not written yet	examples: `a .(0)[*] b` is refused by words
+array_group_compared	../programs/array_group_compared.lm2	ArrayGroupCompared\run	refused:11 a comparison of Arrays gives an Array of bool, which an Array of other elements does not receive	`c :[3]int (a = b)`: a rule, the elements of a comparison are bool (LMX_semantics :2001)
+group_value	../programs/group_value.lm2	GROUP_VALUE\run	32	examples: an Array declared from a value in parentheses: 32 by the book
+array_op_own_compare_int_refused	../programs/array_op_own_compare_int_refused.lm2	Probe\run	refused:11 a comparison of Arrays gives an Array of bool, which an Array of other elements does not receive	a comparison does not go into an int Array
+array_pointer_compare_local	../programs/array_pointer_compare_local.lm2	Probe\run	63	local pointers to Arrays: `=` and `!=` compare addresses, with 0 and with @a on either side
+array_pointer_compare_local_letter	../programs/array_pointer_compare_local_letter.lm2	-	63	local pointers to Arrays: `=` and `!=` compare addresses, with 0 and with @a on either side (the interpreter, by a letter)
+array_pointer_compare_input	../programs/array_pointer_compare_input.lm2	Probe\run	59	pointers to Arrays as inputs of a method compare addresses
+array_pointer_compare_input_letter	../programs/array_pointer_compare_input_letter.lm2	-	59	pointers to Arrays as inputs of a method compare addresses (the interpreter, by a letter)
+array_pointer_compare_field	../programs/array_pointer_compare_field.lm2	Probe\run	63	pointers to Arrays as fields of a Structure compare addresses
+array_pointer_compare_field_letter	../programs/array_pointer_compare_field_letter.lm2	-	63	pointers to Arrays as fields of a Structure compare addresses (the interpreter, by a letter)
+array_pointer_compare_address	../programs/array_pointer_compare_address.lm2	Probe\run	63	the address of an Array field, `@(Box\xs)`, compares as an address
+array_pointer_compare_address_letter	../programs/array_pointer_compare_address_letter.lm2	-	63	the address of an Array field, `@(Box\xs)`, compares as an address (the interpreter, by a letter)
+array_pointer_compare_result	../programs/array_pointer_compare_result.lm2	Probe\run	63	a method result of TYPE `@[]int` compares as an address
+array_pointer_compare_result_letter	../programs/array_pointer_compare_result_letter.lm2	-	63	a method result of TYPE `@[]int` compares as an address (the interpreter, by a letter)
+array_pointer_compare_arrays_stay	../programs/array_pointer_compare_arrays_stay.lm2	Probe\run	115	the names of Arrays stay Arrays under a sign; an input `@[]int` indexed and measured
+array_pointer_compare_arrays_stay_letter	../programs/array_pointer_compare_arrays_stay_letter.lm2	-	115	the names of Arrays stay Arrays under a sign; an input `@[]int` indexed and measured (the interpreter, by a letter)

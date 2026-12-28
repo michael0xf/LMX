@@ -1,3 +1,13 @@
+# examples: handoff (28 December 2026, evening: two mends of the frozen 231, asked by opus and mac-opus)
+
+- `array-mend-231/` is one part over `opus/base231`: (1) a name of `@[]T` is no Array under a sign in the interpreter, so `=`/`!=` compare addresses
+  (interpreter_array_forms case 10); (2) a comparison into an Array that is not bool is a rule's refusal (code 11). `ROWS.tsv`: each row replaces the row of
+  the same name, the others are new; programs in `programs/`.
+- Proof: generations 2 and 3 equal, 48 prototypes; 303 rows of the table (Array, pointer, interpreter_array, nil and null rows with the part's): 300 PASS;
+  the other three were two probes of mine, not the part: one declared its Arrays by a list without a written size (mended: 115 on both roads by the two-road
+  check, not by the table's runner again), one used `u@` of a pointer to an Array, which the translator does not write yet (removed).
+- Not written by the translator, unchanged by this part: elementwise signs over `a :[]int [1 2 3]` (no written size); `u@` of `u :@[]T` as an Array operand.
+
 # examples: handoff (28 December 2026: stopped by the author's order, the graph is brought to the specification first; 231 is frozen)
 
 - Delivered and proven: `eb5b200ec` (inner-declaration-231, type-path, actual-assign-interp), `33f1c0acf` (array-operators: signs over whole Arrays of machine

@@ -1,0 +1,12 @@
+# a written fraction among the values
+GnH:
+    a :int 3
+    b :double 4.0
+Gn4:
+    return: int
+    run:
+        d :@ 0
+        d := @GnH
+        (d\a d\b) := (7 0.5)
+        return: GnH\a * 10 + (cast: (int) (GnH\b * 2.0))
+end: Gn4

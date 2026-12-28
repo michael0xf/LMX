@@ -1,0 +1,12 @@
+# every value is held before the first store
+GnH:
+    a :int 3
+    b :int 4
+Gn3:
+    return: int
+    run:
+        d :@ 0
+        d := @GnH
+        (d\a d\b) := (GnH\b GnH\a)
+        return: GnH\a * 10 + GnH\b
+end: Gn3

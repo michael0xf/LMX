@@ -1,0 +1,6 @@
+group_store_name_two	../programs/group_store_name_two.lm2	Gn1\run	12	`(d\a d\b) := (1 2)`, a and b found by name, one of them a double
+group_store_name_mixed	../programs/group_store_name_mixed.lm2	Gn2\run	45	a local and a field found by name in one group
+group_store_name_swap	../programs/group_store_name_swap.lm2	Gn3\run	43	every value is held before the first store
+group_store_name_fraction	../programs/group_store_name_fraction.lm2	Gn4\run	71	a written fraction among the values
+group_store_name_no_field	../programs/group_store_name_no_field.lm2	Gn5\run	abort	no field of the name: words
+group_store_name_cycle	../programs/group_store_name_cycle.lm2	Gn6\run	29	in a cycle

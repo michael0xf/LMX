@@ -50,18 +50,33 @@ sentences chosen by words, noisy; I read its kinds 4, 5 and 11 whole; the Englis
 
 ## The kinds
 
-Figures: the tool's start, live after `load_graph` — 150.2 MB in 3 453 990 allocations (speed, the tree of 231); rows by
-coder on the tool of 230. The graph of the kernel itself has about 587 thousand cells (Opus).
+Figures: the tool's start, all live arena memory — **152.6 MB asked in 3 510 814 allocations** (speed's full account,
+dev/k3-work/speed/account/README.md, the tree of 231; resident 207 MB with the Reader's 47 MB given back to the heap; the
+chunks' unused room 31 MB). Rows by coder on the tool of 230. The graph has 781 thousand cells by coder's count.
+
+| Kind (speed) | Allocations | MB | Over |
+| --- | ---: | ---: | --- |
+| name rows of 88 bytes | 876 160 | 77.1 | all of it |
+| name tables of pairs (2^21 places) | ~17 | 34.1 | ~20 |
+| Structures: header and storage | 1 018 767 | 24.6 | not split yet |
+| fillers: an `absent` record of 8 bytes for every new field | 990 408 | 7.9 | ~8 |
+| values, literal texts and their type records | ~572 000 | ~8 | not split yet |
+| the builder's root rows; the kernel's tables; the rest | ~35 000 | ~1.3 | — |
+
+Of the 876 thousand names (coder): 714 220 name records that cells hold, 13 092 the strings themselves, 137 802 dead drafts
+of declarations. **From the book upwards** (sonnet, dev/k3-work/sonnet/GRAPH-BY-THE-BOOK-20261228.md, five small texts by
+`sys.fromLmx`, every allocation caught by gdb): `x :int 5` needs about 100 bytes by the book and the kernel makes 661 in 19
+allocations, of which 60 stay in the graph; five name rows where one is asked.
 
 | # | What lies there | Today | The sentence | Verdict; what stands in its place |
 | --- | --- | --- | --- | --- |
-| 1 | A value record: TypeRef, then the value | part of «values and descriptions», 29 MB in 1.9 M allocations | semantics :298, :320 | **Stays.** One allocation a value. But 1.9 M allocations for 587 thousand cells is three a cell where the form gives about one (Opus: 0.59 M and 9.4 MB): **count awaited** — which records are the other two (coder names the makers, sonnet counts from the book upwards) |
+| 1 | A value record: TypeRef, then the value | values and texts about 8 MB in 572 thousand allocations | semantics :298, :320, :111 | **Stays.** The «three allocations a cell» are answered: lines 14, 16 and 17 |
 | 2 | A Structure: TypeRef, the header of three fields, a storage of slots | Structures 6.6 MB | :2391, :2417 | **Stays.** Nothing beside the three fields |
 | 3 | An Array: the same header, dense storage | in 1 and 2 | :2391; guide :40 | **Stays.** No second descriptor, no capacity in the header |
 | 4 | Canonical strings: one for a spelling | literal texts about 6 MB | :284 | **Stays** — if it is one for a spelling. **Count awaited:** distinct spellings against string records |
 | 5 | A row of the names relation: a Structure of 88 bytes with two boxed pointers, chained by `next` | 851 000 to 865 000 rows, 75 MB | none | **Goes.** An entry of the table: two addresses (NAME-TABLE-FORM-20261228.md; fifth) |
 | 6 | The address index of names: `KernelNameIndex` and its slots, raw bytes of the arena | 33.6 MB (2^21 places of 16 bytes) | grammar :136 names a TABLE | **Becomes the table itself:** an ordinary Structure with a dense Array of rows. And see «the sealed table» below: 33.6 MB for 13.8 MB of pairs |
-| 7 | More names than cells (851 thousand names, 587 thousand cells) | — | a name belongs to a value's address (:298) | **Count awaited** (speed): which addresses carry a name and are no cell; a name bound twice for one address would be garbage |
+| 7 | More names than the graph asks: a row for the spelling's index, a row for the reader's temporary atom, a row for a literal by its spelling, a row `:int` for the declaration's Structure, a second row when the builder names the record again (sonnet, with the makers: names.lm2 :146, :1052; reader.lm2 :326, :395, :3484, :3498; builder.lm2 :2161) | five rows for `x :int 5` where one is asked | a name belongs to a value's address (:298); one string for a spelling (:284) | **All but one go:** one entry for an address (a new bind replaces the name); the index by text is a table of the canonical strings with no rows; the reader's names leave with its drafts (line 14) |
 | 8 | Rows of `native`: a row of 88 bytes beside each descriptor | 3 342 × 144 bytes | :4047 names a table and a descriptor | **The row goes,** the descriptor stays (mac-opus) |
 | 9 | Rows of TYPE, of conversions, of common TYPEs | 111, 4 and 7 rows, 64 to 220 bytes each | the conversion table of an actor (guide :1712) | **Become dense rows** of one module (coder) |
 | 10 | Sets of modifiers | 0 rows; not connected | semantics :1653 — «арена хранит только отмеченные адреса — true»; the rules of 14 December :120 | **A table with a row of one cell** (mac-opus, 86bbf67a9, not built yet). The connection is a debt for the plan: the mark is read by the word over the node today in builder, calls, graph_transfer, interpreter, l1_emit_decl, l1_emit_fn (mac-finder, dev/k3-work/mac-finder/MODIFIER-LISTS-CALLERS.md) |
@@ -69,7 +84,11 @@ coder on the tool of 230. The graph of the kernel itself has about 587 thousand 
 | 12 | The reader's lists of open levels | 31 MB asked at the start (my measure of 27 December); Opus: 46 MB more held at the reading | none: no part of the graph | **Lawful only as memory of the reading that is given back when the text is read.** Count awaited: what of it is still held after `load_graph` |
 | 13 | The arena's own bookkeeping: chunks, the index of ownership | count awaited | none; it is the allocator's, not a record | To be counted and named; anything of it that is asked for each record goes |
 | 14 | Drafts of the reading left in the arena of the graph: for `x :int 5` the reader's Frame `:int [5]`, the record of the literal `5` and the record of the word `x`, beside the value `{int 5}` that the builder makes | 137 802 named records of 865 114 are held by no cell (coder, dev/k3-work/coder/BUILDER-RECORDS-20261228.md); the unnamed ones are not counted yet | none; :215 and :298 say the value record stands there and «промежуточного поля `int` нет» | **Go.** The form: the arena of a graph holds the graph and nothing of how it was read; reading and building go in the scratch arena of the reading, the one copier puts the reachable graph into the arena of its owner (coder's road (b)). First a measure with no change of the kernel: the loaded graph copied by GraphTransfer into a fresh arena — the difference is the garbage of every kind |
-| 15 | Whatever speed's account shows beside these | — | — | Comes onto this page with its line |
+| 15 | A comment: a kept cell whose head is `#` | a record named `#` | :318, :2380 — a comment is kept and counted as a field; grammar :130 — «Голова хранится отдельно от полей тела» | **Stays as every head is kept:** one entry of the table. No name of its own beside the head |
+| 16 | Fillers: `Graph\arena_parent_count\create` (graph.lm2 :23) gives every field of a new Structure its own `absent` record of 8 bytes, overwritten at once | 990 408 records, 7.9 MB | none | **Go.** A field holds 0 until it is set; no shared «empty» record either (two names would meet on one address; records.lm2 :676, contract :210). A place WRITTEN without a value keeps its own record of a TypeRef alone (:133), made where it is left. sonnet, four points agreed |
+| 17 | The reader's second graph: the reader makes Structures of its own (reader.lm2 :298, :361, :392, :625), the builder makes the graph, the first stays in the arena; two literals of 12 bytes for one number (numbers.lm2 :66, types.lm2 :1307, literal.lm2 :664) | part of the Structures' 24.6 MB: not split yet | none | **Goes** with line 14: the same form |
+| 18 | **A group of a TYPE is not dense.** `int: a := 1, b := 2` lies as a Structure `int` of two Structures `:=`: 224 bytes kept where the book's form is 80 | count awaited (sonnet: groups by case, and who reads them) | semantics 3.5, :300 — «сохраняется именованным полем `int` с плотным `[2]int`. Значения расположены подряд, имена элементов получаются из той же таблицы»; grammar :134; the author, 23 December: «лежит в памяти как массив int фиксированной длины, его элементы именованы в address->name» | **A fault of form,** ruled already on 26 December (WALK-NOTES section 69). After the names, the drafts and the fillers, since it changes what translator, interpreter, writer and `sys.translate` read. Not ruled yet: a member whose value is a computation, and a group in CODE — the book beside it: «У `x :int f()` сохраняется целое вычисление» |
+| 19 | Whatever else the accounts show | — | — | Comes onto this page with its line |
 
 ## The sealed table of the kernel is made at its exact size (proposed, D)
 
@@ -79,6 +98,16 @@ graph is sealed, the kernel's table is put once into a storage of the count it h
 15.6 MB), found by the same hashing. An actor's own table, which changes, keeps its room. Judge: speed's measure of the
 start and of the time of a lookup before and after; if the time of a lookup suffers, the load is lowered, not the form
 changed.
+
+## The order of the work
+
+1. Names: the table of two addresses (fifth), then the other tables on the same module (mac-opus, coder).
+2. Fillers (sonnet): nothing visible changes.
+3. Drafts of the reading and the reader's second graph: first the measure by a copy into a fresh arena (coder, speed).
+4. The sealed table at its exact size.
+5. The dense group — a page of its own when sonnet's counts are in.
+Each with the same judges: the stored text and the C of a product byte for byte, equal generations, the whole table, and
+speed's account before and after on one page.
 
 ## The floor to compare with (Opus's rough count; mine agrees by another road)
 

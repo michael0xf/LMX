@@ -4069,3 +4069,43 @@ grammar :1098, :1104; the draft (no `FxKernel:` declared in the library). Nothin
 - Rows: a program with its OWN group `Memory` — its own answer on both roads; the bare kernel name refused on both; the
   library with the `import:` line.
 - Not ruled, left as it is: an explicit path from the root of the actor's graph (a leading `\`).
+
+## 97. The installer checked (28 Dec; helper's table dev/k3-work/helper/installer/INSTALLER-TABLE-20261228.md; Opus; the author's word)
+
+The author's «У нас установщик написан (надеюсь)» turned into facts (helper, Opus; not run by me): Linux online works (the
+list; python 21.5 s; gcc 51.7 s, compiles and runs); on Windows the folder road (`--from`) installs python and gcc, which
+compile and run; Windows online does not work — the published Commander 229-r2 finds no roots («Could not verify the HTTPS
+certificate»; with CURL_CA_BUNDLE given by hand it works), and our own TinyCC build of mix.exe fails earlier, at the
+connection. A changed byte is refused («wrong size or SHA-256»), a second install too. **Ruled (D):** verification is never
+switched off; the loader takes the roots from the Windows store (Opus: crypt32 ROOT as CURLOPT_CAINFO_BLOB, which
+port_curl.h :95 has), a bundle beside the binary only as the reserve. To Astra-2 by Opus (TO-ASTRA-2.md, 8e9021143).
+`tcc`: its entry named a path the wheel does not have («Missing entry»), and the wheel's tcc, taken by hand, builds nothing on
+Ubuntu even with explicit `-B -I -L` (crt1.o, crti.o). **The author (Opus's chat, 28 December):** «Суть в том, что tcc нам
+нужен только тут. Для того чтобы не жрал память» — so tcc LEAVES the installer's list (not mended); gcc and clang stay. The
+list is signed: the new signature is his.
+
+## 98. A step of an interpreted loop prepared once and kept in the frame (28 Dec; speed, dev/k3-work/speed/turn231/FOR-FABLE.md; D, mine)
+
+speed: an interpreted turn of `s := s + k; k := k + 1; while k < N` is 42 476 instructions; answers kept per cell would save
+about 19 k at most (an estimate); staleness would want a count of changes held by the Structure, which does not exist.
+**Not now, and not in that form:** the frame is a lawful place (the precedent of 26 December), but the count would have to be
+raised by every store, machine code's too — a provision for the interpreter in native code, against the author's words of
+18 December; the check without it (five words, 64 instructions an ask) eats the gain. The fast road for a text read at run
+is `sys.translate` by SLJIT: count its refusals on the programs that run. No form needed for one thing: the six asks compare
+words — compare the address of the interned name instead («адреса имён», 26 December); `system TYPE name` costs 1.1 k an ask.
+
+**Section 98, my last point WITHDRAWN on speed's facts (28 December):** I had guessed from the names of the rows that the six
+asks compare letters. They do not: the system TYPE search compares addresses already (types' descriptions; its cost is a walk
+of 36 steps of the offset description, a one-entry cache gave 0.4 %); the head words are told from names at the first letter
+since fifth's mend of 231; comparing by address was dropped there because a name's spelling is not proven to be one node on
+every road that binds it. What stays, as a property and not a task: «every bound name's spelling is the arena's one node» —
+an invariant that would turn a class of asks into one comparison; a candidate for the plan, with counts first.
+
+**Section 97 CORRECTED (28 December, evening): TinyCC STAYS in the installer and must work.** The author, in Opus's chat
+(slips corrected): «TinyCC восстанавливайте в установщике и доведите чтобы работал. Весь мусор из памяти убрать и пока этого
+не сделаете пожалуйста не продолжайте разработку!» The afternoon reading («tcc leaves the list») was Opus's and wrong; I
+passed it on to the author as decided. What holds: after `install add tcc` a user builds and runs hello.c with no flags on
+Windows and on Ubuntu (helper finds the way, Astra-2 lays it, the author signs the list). And the second half of his words:
+no development until the graph in memory holds only what the specification says — my word goes to the graph alone:
+dev/k3-actors/fable/NAME-TABLE-FORM-20261228.md, then the other tables and what else lies in the arena beside
+`{type value}`, a Structure's header and a row of a table.

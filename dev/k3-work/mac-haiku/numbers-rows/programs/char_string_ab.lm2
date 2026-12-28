@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# char_string_ab: a char Array with the computed axis n = 2 and the string "ab"
+Probe:
+    return: int
+    run:
+        n :int 2
+        a :[n]char "ab"
+        return: length(a)

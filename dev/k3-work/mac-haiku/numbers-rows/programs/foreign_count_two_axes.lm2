@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# foreign_count_two_axes: five elements for [n][m]int with n = 2, m = 3 (six are needed): refusal
+Probe:
+    return: int
+    run:
+        n :int 2
+        m :int 3
+        a :[n][m]int [1 2 3 4 5]
+        return: a[1][1]

@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# size_from_method_input: the size n is an input of the method Sized\run; the call passes 3
+Sized:
+    n :int
+    return: int
+    run:
+        a :[n]int [1 2 3]
+        return: length(a)
+
+Probe:
+    return: int
+    run:
+        return: Sized\run(3)

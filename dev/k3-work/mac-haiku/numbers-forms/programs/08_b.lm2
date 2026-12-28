@@ -1,0 +1,32 @@
+include: "<stddef.h>"
+# book: g0991/01b.lm2, line 6 (form b)
+
+Probe:
+    return: int
+    run:
+        items :[2][3]int [1 2 3 4 5 6]
+        int: row := 1, col := 0
+        return: items[col][row]
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

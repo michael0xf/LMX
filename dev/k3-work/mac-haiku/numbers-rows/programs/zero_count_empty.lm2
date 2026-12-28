@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# zero_count_empty: the computed axis n = 0 with the empty list []
+Probe:
+    return: int
+    run:
+        n :int 0
+        a :[n]int []
+        return: length(a)

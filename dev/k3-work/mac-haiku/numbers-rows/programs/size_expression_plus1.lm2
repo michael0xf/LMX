@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# size_expression_plus1: the size is the expression n + 1 (here 3), the list has 3 elements
+Probe:
+    return: int
+    run:
+        n :int 2
+        a :[n + 1]int [1 2 3]
+        return: length(a)

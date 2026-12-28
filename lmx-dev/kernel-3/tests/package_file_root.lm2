@@ -7,7 +7,6 @@ PackageFileRoot:
         return: int
         sum:
             return: parts.limit + parts.const\size + parts
-    return: int
     run:
         if: parts.limit != 5
             return: 1

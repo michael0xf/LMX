@@ -1,0 +1,14 @@
+Calc:
+    return: int
+    seven:
+        return: 7
+Via:
+    code :@
+    return: int
+    go:
+        return: call(code)
+Probe:
+    return: int
+    run:
+        p :@ @(Calc\seven)
+        return: Via\go(p) - 7

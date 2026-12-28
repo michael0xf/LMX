@@ -1,0 +1,9 @@
+Unselected:
+    return: int
+    fail:
+        throws: Lost
+        throw: Lost(1)
+Probe:
+    return: int
+    run:
+        return: `?:`(0, Unselected\fail(), 42)

@@ -1,0 +1,12 @@
+# depth_statement (examples, 228)
+Note:
+    x :int 0
+    depth :int 0
+    seen :int 0
+    put:
+        Note\seen := x * 10 + depth
+Probe:
+    return: int
+    run:
+        .(3) Note\put(5)
+        return: Note\seen

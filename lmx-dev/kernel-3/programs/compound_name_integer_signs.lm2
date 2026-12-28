@@ -1,0 +1,18 @@
+# /= %= <<= >>= |= ^= &=
+CnH:
+    n :int 100
+    m :int -7
+Cn5:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\n /= 7
+        d\m %= 4
+        d\n <<= 2
+        d\n >>= 1
+        d\n |= 1
+        d\n ^= 3
+        d\n &= 127
+        return: CnH\n + CnH\m
+end: Cn5

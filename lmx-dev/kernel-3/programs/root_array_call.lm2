@@ -1,0 +1,7 @@
+# an Array declared at the root and a method called after it: minutes to translate before 229 (the kernel lay under the root in the table of needed places)
+Probe:
+    return: int
+    run:
+        return: 7
+numbers :[]int [3 5 7]
+Probe\run()

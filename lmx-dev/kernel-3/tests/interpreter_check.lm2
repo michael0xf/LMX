@@ -276,6 +276,10 @@ InterpreterCheck:
         # case 5b: the same two declarations of x, and an @name of x (p :@int @x): refused by rule B5 at the @name.
         # Expected from the rule: refused with the words of B5 (flow refused).
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        x :int 1\n        x :int 2\n        p :@int @x\n        return: 0\n" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)")
+        # finally at a stop (1): two scopes of one method: the inner action, then the outer, whose `return:` takes the place of the stop
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        n :int 0\n        finally:\n            return: n * 10 + 1\n        ---\n            finally:\n                n := n + 1\n            sys.endturn()\n            n := 9\n        ---\n        return: 0\n" 11 0)
+        # finally at a stop (2): the turn is ended in a callee that has a scope of its own: its action, then the caller's
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    n :int 0\n    return: int\n    leave:\n        finally:\n            main\\n := main\\n * 10 + 1\n        sys.endturn()\n        return: 0\n    run:\n        finally:\n            return: main\\n * 10 + 2\n        main\\leave()\n        return: 0\n" 12 0)
         # array 1: b :[3]int, b[0] := 6, b[1] := 4, returns b[0] * 10 + b[1] = 64.
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[3]int\n        b[0] := 6\n        b[1] := 4\n        return: b[0] * 10 + b[1]\n" 64 0)
         # array 2: u :[]int [6 4], u[0] * 10 + u[1] = 64.

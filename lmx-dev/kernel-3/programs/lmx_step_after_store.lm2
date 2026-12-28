@@ -1,0 +1,11 @@
+# lmx_step_after_store (examples, 228)
+Box:
+    a :int 5
+Other:
+    a :int 9
+Probe:
+    return: int
+    run:
+        x :lmx @Box
+        x := @Other
+        return: x\a

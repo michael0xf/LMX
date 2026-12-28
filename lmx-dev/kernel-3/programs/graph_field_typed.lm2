@@ -1,0 +1,24 @@
+# a TYPE written at the field: the direct step
+GfPair:
+    left :@ @GfFirst
+    right :@ @GfOne
+    typed :@GfFirst @GfFirst
+GfFirst:
+    pad :int 1
+    value :int 3
+GfOther:
+    value :int 5
+    pad :int 2
+GfOne:
+    inner :@ @GfFirst
+GfPut:
+    return: int
+    other:
+        GfPair\left := @GfOther
+        return: 0
+Gf6:
+    return: int
+    run:
+        x :int GfPair\typed\value
+        return: x
+end: Gf6

@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+Three:
+    return: int
+    m :[][3]double
+    take:
+        return: (cast: (int) length(m))
+
+Open:
+    return: int
+    m :[][]double
+    take:
+        return: (cast: (int) (length(m) * 10U + (cast: (size_t) m[4])))
+
+Probe:
+    return: int
+    run:
+        a :[2][3]double [1.0 2.0 3.0 4.0 5.0 6.0]
+        six :[][]double [1.0 2.0 3.0 4.0 5.0 6.0]
+        if: Three\take(a) != 6 || Three\take(six) != 6
+            return: 1
+        return: Open\take(a)

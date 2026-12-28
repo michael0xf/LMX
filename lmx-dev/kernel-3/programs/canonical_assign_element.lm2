@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        items :[2]int [3 11]
+        y :int (`:=`(items[0], 5) + `+=`(items[1], 2))
+        return: y * 10 + items[0] + items[1]

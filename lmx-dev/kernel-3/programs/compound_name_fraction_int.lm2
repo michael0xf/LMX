@@ -1,0 +1,11 @@
+# `:=` with a written fraction into an int: words
+CnH:
+    n :int 5
+Cn12:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\n := 2.5
+        return: CnH\n
+end: Cn12

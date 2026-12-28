@@ -1,0 +1,17 @@
+# the right side changes the field: the old value is read after it, as `CnH\n +=` does
+CnH:
+    n :int 5
+    m :int 2
+CnBump:
+    return: int
+    by:
+        CnH\n := 7
+        return: 1
+Cn13:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\n += CnBump\by()
+        return: CnH\n * 10 + CnH\m
+end: Cn13

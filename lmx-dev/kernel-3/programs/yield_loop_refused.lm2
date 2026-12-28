@@ -1,9 +1,10 @@
-# the first slice of `yield` refuses, by its words, a `yield` in the body of `for:`: the counter of the loop is a local of a block that the slice does not keep
+# the slice of `yield` refuses, by its words, a `yield` in the body of `each:`: the loop holds the Array it goes over, a reference a suspended record does not keep yet
 YieldLoopRefused:
+    numbers :[]int [3 5 7]
     return: int
     next:
-        for: (i :int 0) (i < 3) i++
-            yield: i
+        each: (item :int) numbers
+            yield: item
         return: 9
     run:
         return: YieldLoopRefused\next()

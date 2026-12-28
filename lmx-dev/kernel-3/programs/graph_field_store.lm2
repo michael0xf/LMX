@@ -1,0 +1,24 @@
+# a store beyond a bare field
+GfPair:
+    left :@ @GfFirst
+    right :@ @GfOne
+    typed :@GfFirst @GfFirst
+GfFirst:
+    pad :int 1
+    value :int 3
+GfOther:
+    value :int 5
+    pad :int 2
+GfOne:
+    inner :@ @GfFirst
+GfPut:
+    return: int
+    other:
+        GfPair\left := @GfOther
+        return: 0
+Gf3:
+    return: int
+    run:
+        GfPair\left\value := 9
+        return: GfFirst\value
+end: Gf3

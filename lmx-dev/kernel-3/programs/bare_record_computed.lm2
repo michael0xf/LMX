@@ -1,0 +1,17 @@
+# a computed input of the target: the address of such a method is refused at translation (the mask is the second slice)
+Step:
+    a :int 3
+    b :int a * 2
+    return: int
+    join:
+        return: 10 * a + b
+Via:
+    code :@
+    return: int
+    go:
+        return: call(code)
+Probe:
+    return: int
+    run:
+        p :@ @(Step\join)
+        return: Via\go(p) - 36

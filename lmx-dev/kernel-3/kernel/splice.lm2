@@ -445,12 +445,12 @@ immutable:
             return: size_t
             # the place behind the line that begins at start: behind its line break, or count
             line:
-                at :size_t start
-                while: at < count && text[at] != '\n'
-                    at := at + 1U
-                if: at < count
-                    at := at + 1U
-                return: at
+                if: start >= count
+                    return: start
+                met :@char c.memchr(text + start '\n' count - start)
+                if: met = 0
+                    return: count
+                return: (cast: (size_t) (met - text)) + 1U
             # 1 where the line at start is a mark
             marked:
                 return: (cast: (int) (start + 4U <= count && Memory\left_right_count\compare(text + start "/*@ " 4U) = 0))

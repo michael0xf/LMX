@@ -1,0 +1,16 @@
+# a method that reads a place of an owner that nothing writes: it reads the graph itself, the record call answers 7
+k :int 7
+Calc:
+    return: int
+    seven:
+        return: k
+Via:
+    code :@
+    return: int
+    go:
+        return: call(code)
+Probe:
+    return: int
+    run:
+        p :@ @(Calc\seven)
+        return: Via\go(p) - 7

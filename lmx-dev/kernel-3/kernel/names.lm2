@@ -325,8 +325,17 @@ immutable:
             return: @@
             # the slot by the kept find, or 0
             again:
-                if: structure = 0 || kept_in@ != (cast: (@) structure) || kept_at@ >= length(structure)
+                if: structure = 0 || kept_in@ != (cast: (@) structure)
                     return: 0
+                if: kept_at@ >= length(structure)
+                    # an assignment of a group, by its number from the largest one down: the value is its second cell
+                    behind :size_t (cast: (size_t) -1) - kept_at@
+                    if: behind >= length(structure) || kept_of@ = 0
+                        return: 0
+                    pair :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) structure\storage) + behind)@)
+                    if: (cast: (@) pair) != kept_of@ || length(pair) != 2U
+                        return: 0
+                    return: (cast: (@@) pair\storage) + 1U
                 slot :@@ (cast: (@@) structure\storage) + kept_at@
                 if: slot@ != kept_of@
                     return: 0
@@ -337,8 +346,8 @@ immutable:
                     return: slot
                 slot := Names\arena_structure_bytes_count\step(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) structure bytes count)
                 kept_in@ := (cast: (@) structure)
-                kept_at@ := (cast: (size_t) (slot - (cast: (@@) structure\storage)))
-                kept_of@ := slot@
+                kept_at@ := Names\structure_slot_to_size_t\number(structure slot)
+                kept_of@ := Names\structure_slot_number_to_ref\record(structure slot kept_at@)
                 return: slot
             # as `held` below: a record that was a Structure when it was kept is one
             held:
@@ -346,10 +355,79 @@ immutable:
                 if: slot != 0
                     return: slot
                 slot := Names\arena_structure_bytes_count\held(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) structure bytes count)
-                kept_in@ := (cast: (@) structure)
-                kept_at@ := (cast: (size_t) (slot - (cast: (@@) structure\storage)))
-                kept_of@ := slot@
+                number :size_t Names\structure_slot_to_size_t\number(structure slot)
+                # what a field that is a pointer gives is the cell of the pointer and no slot of this Structure: it is found anew each time
+                if: number != (cast: (size_t) -1) - length(structure)
+                    kept_in@ := (cast: (@) structure)
+                    kept_at@ := number
+                    kept_of@ := Names\structure_slot_number_to_ref\record(structure slot number)
                 return: slot
+            # as `aimed` below
+            aimed:
+                slot :@@ again()
+                if: slot != 0
+                    return: slot
+                slot := Names\arena_structure_bytes_count\aimed(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) structure bytes count)
+                number :size_t Names\structure_slot_to_size_t\number(structure slot)
+                # what a field that is a pointer gives is the cell of the pointer and no slot of this Structure: it is found anew each time
+                if: number != (cast: (size_t) -1) - length(structure)
+                    kept_in@ := (cast: (@) structure)
+                    kept_at@ := number
+                    kept_of@ := Names\structure_slot_number_to_ref\record(structure slot number)
+                return: slot
+        ---
+        structure_slot_to_size_t:
+            structure :@KernelLmx
+            slot :@@
+            return: size_t
+            # the number of the slot among the cells of the Structure. Where it is the value of an assignment of a group, `int: a := 5`: the largest number less the number of the assignment
+            number:
+                cells :@@ (cast: (@@) structure\storage)
+                if: (cast: (uintptr_t) slot) < (cast: (uintptr_t) cells) || (cast: (uintptr_t) slot) >= (cast: (uintptr_t) (cells + length(structure)))
+                    of_group :@KernelLmx Types\arena_to_ref_lmx\structure(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()))
+                    at :size_t 0U
+                    while: at < length(structure)
+                        if: cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = of_group && (cast: (@) slot) = (cast: (@) ((cast: (@@) (cast: (@KernelLmx) cells[at])\storage) + 1U))
+                            return: (cast: (size_t) -1) - at
+                        at := at + 1U
+                    return: (cast: (size_t) -1) - length(structure)
+                return: (cast: (size_t) (slot - cells))
+        ---
+        structure_slot_number_to_ref:
+            structure :@KernelLmx
+            slot :@@
+            number :size_t
+            return: @
+            # the record by which a kept find is known again: what the slot holds, or the assignment of the group whose value the slot is
+            record:
+                behind :size_t (cast: (size_t) -1) - number
+                if: number >= length(structure) && behind < length(structure)
+                    return: ((cast: (@@) structure\storage) + behind)@
+                return: slot@
+        ---
+        arena_structure_name_to_ref_ref:
+            arena :@KernelArena
+            structure :@KernelLmx
+            name :@KernelLmx
+            return: @@
+            # in a group headed by a TYPE word, `int: a := 5, b := 7`: the slot of the value that is written for the name; 0 where the Structure is no such group or gives the name no value
+            grouped:
+                label :@KernelLmx Names\arena_address\lookup(arena (cast: (@) structure))
+                # the system TYPEs stand in the arena above all: they are told by the bytes of the word
+                if: label = 0 || Types\arena_bytes_description\get(arena (cast: (@char) label\storage) length(label)) = 0
+                    return: 0
+                sign :@KernelLmx Names\arena_bytes_count\find(arena ":=" 2U)
+                cells :@@ (cast: (@@) structure\storage)
+                at :size_t 0U
+                while: at < length(structure)
+                    if: sign != 0 && cells[at] != 0 && Names\arena_address\lookup(arena cells[at]) = sign
+                        pair :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        if: length(pair) = 2U
+                            sides :@@ (cast: (@@) pair\storage)
+                            if: Names\arena_slot\lookup(arena sides) = name
+                                return: sides + 1U
+                    at := at + 1U
+                return: 0
         ---
         arena_structure_bytes_count:
             arena :@KernelArena
@@ -367,6 +445,23 @@ immutable:
                 slot :@@ 0
                 if: name != 0
                     slot := Names\arena_structure_name_index\field(arena structure name 0U)
+                    if: slot = 0
+                        slot := Names\arena_structure_name_to_ref_ref\grouped(arena structure name)
+                        if: slot != 0
+                            return: slot
+                        # the name stands in a group of this Structure: the path to it goes through the word of the group
+                        members :@@ (cast: (@@) structure\storage)
+                        each :size_t 0U
+                        while: each < length(structure)
+                            if: members[each] != 0 && Records\value\type_of((cast: (@byte) members[each])) = Types\arena_to_ref_lmx\structure(arena)
+                                if: Names\arena_structure_name_to_ref_ref\grouped(arena (cast: (@KernelLmx) members[each]) name) != 0
+                                    word :@KernelLmx Names\arena_address\lookup(arena members[each])
+                                    c.fputs("a field of a declaring group is reached through the group's TYPE word: write " c.stderr)
+                                    c.fwrite((cast: (@char) word\storage) 1U length(word) c.stderr)
+                                    c.fputs("\\" c.stderr)
+                                    c.fwrite(bytes 1U count c.stderr)
+                                    Platform\text\abort("\n")
+                            each := each + 1U
                 if: slot = 0
                     c.fputs("the record that the pointer aims at has no field of this name: " c.stderr)
                     c.fwrite(bytes 1U count c.stderr)
@@ -380,10 +475,35 @@ immutable:
             # that is no Structure holds a value, and a value read through such a step is not written yet
             held:
                 slot_of :@@ step()
+                if: slot_of@ != 0
+                    typed :@KernelLmx Records\value\type_of((cast: (@byte) slot_of@))
+                    # a field that is a pointer: the step goes on through what it holds now, a Structure
+                    if: typed = Types\arena_to_ref_lmx\pointer(arena) || typed != Types\arena_to_ref_lmx\structure(arena) && typed != 0 && (cast: (@KernelTypeFields) typed\storage)\family = Types\arena_to_ref_lmx\pointer(arena)
+                        through :@@ (cast: (@@) slot_of@)
+                        if: through@ = 0
+                            Platform\text\abort("a dereference of a null pointer")
+                        if: Records\value\type_of((cast: (@byte) through@)) != Types\arena_to_ref_lmx\structure(arena)
+                            c.fputs("a path through a pointer to no Structure: " c.stderr)
+                            c.fwrite(bytes 1U count c.stderr)
+                            Platform\text\abort("\n")
+                        return: through
                 if: slot_of@ = 0 || Records\value\type_of((cast: (@byte) slot_of@)) != Types\arena_to_ref_lmx\structure(arena)
                     c.fputs("a value read through a step by name is not written yet: " c.stderr)
                     c.fwrite(bytes 1U count c.stderr)
                     Platform\text\abort("\n")
+                return: slot_of
+            # the last step, where the position takes an address: the address of a field that is a Structure, and of a field that is a pointer what it holds, 0 too
+            aimed:
+                slot_of :@@ step()
+                if: slot_of@ != 0
+                    typed :@KernelLmx Records\value\type_of((cast: (@byte) slot_of@))
+                    if: typed = Types\arena_to_ref_lmx\structure(arena)
+                        return: slot_of
+                    if: typed = Types\arena_to_ref_lmx\pointer(arena) || typed != 0 && (cast: (@KernelTypeFields) typed\storage)\family = Types\arena_to_ref_lmx\pointer(arena)
+                        return: (cast: (@@) slot_of@)
+                c.fputs("a value read through a step by name is not written yet: " c.stderr)
+                c.fwrite(bytes 1U count c.stderr)
+                Platform\text\abort("\n")
                 return: slot_of
         ---
         # A VALUE STORED INTO A FIELD FOUND BY NAME: `spelled` is the TYPE of the value at `value`, `0` a written zero. The field takes it by the route of the table of the arena that runs, from
@@ -398,6 +518,140 @@ immutable:
             inside :@@
             kept_free :@@
             return: int
+            # A COMPOUND ASSIGNMENT to a field found by name: `spelled` is the sign, then `#` where the right side is a literal and a space where it is not, then the TYPE of the right side. The
+            # operation is made in the TYPE of the usual conversions, a shift in that of the promoted left side; a literal beside a floating field takes the field's TYPE
+            compounded:
+                sign :int (cast: (int) spelled[0])
+                named :@char spelled + 2
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                into :@KernelLmx 0
+                if: slot_of@ != 0
+                    into := Records\value\type_of((cast: (@byte) slot_of@))
+                from :@KernelLmx 0
+                # `=`: the right side is a record found by name, which knows its TYPE
+                if: named[0] = '='
+                    from := Records\value\type_of((cast: (@byte) value))
+                else:
+                    from := Types\arena_spelled_description\get(arena named)
+                made :@KernelLmx 0
+                floats :int 0
+                if: into != 0 && from != 0 && ConversionTable\arithmetic_class\of(arena into) >= 0 && ConversionTable\arithmetic_class\of(arena from) >= 0
+                    if: ConversionTable\arithmetic_class\of(arena into) = 2 && spelled[1] = '#'
+                        made := into
+                    else:
+                        if: sign = '<' || sign = '>'
+                            made := Static\arena_type_to_ref_lmx\promoted(arena into)
+                        else:
+                            made := Static\arena_left_right_to_ref_lmx\arithmetic(arena into from)
+                    if: made != 0
+                        floats := (cast: (int) (ConversionTable\arithmetic_class\of(arena made) = 2 || ConversionTable\arithmetic_class\of(arena from) = 2))
+                    if: floats != 0 && sign != '+' && sign != '-' && sign != '*' && sign != '/'
+                        made := 0
+                if: made = 0
+                    c.fputs("no arithmetic operation of this sign on the field found by name: " c.stderr)
+                    c.fwrite(bytes 1U count c.stderr)
+                    Platform\text\abort("\n")
+                # the widest of each class carries the operands: every value of `made` is one of it
+                carrier :@KernelLmx Literal\arena_spelled\system(arena "ulonglong")
+                result :ldouble (cast: (ldouble) 0)
+                if: floats != 0
+                    carrier := Literal\arena_spelled\system(arena "ldouble")
+                    ldouble: held := (cast: (ldouble) 0), x := (cast: (ldouble) 0), y := (cast: (ldouble) 0)
+                    Names\arena_from_value_into_place\converted(arena into slot_of@ made (cast: (@) @held))
+                    Names\arena_from_value_into_place\converted(arena made (cast: (@) @held) carrier (cast: (@) @x))
+                    Names\arena_from_value_into_place\converted(arena from value made (cast: (@) @held))
+                    Names\arena_from_value_into_place\converted(arena made (cast: (@) @held) carrier (cast: (@) @y))
+                    answer :ldouble x + y
+                    if: Types\item\bytes(made) <= sizeof(double)
+                        double: p := (cast: (double) x), q := (cast: (double) y)
+                        r :double p + q
+                        if: sign = '-'
+                            r := p - q
+                        if: sign = '*'
+                            r := p * q
+                        if: sign = '/'
+                            r := p / q
+                        answer := (cast: (ldouble) r)
+                    else:
+                        if: sign = '-'
+                            answer := x - y
+                        if: sign = '*'
+                            answer := x * y
+                        if: sign = '/'
+                            answer := x / y
+                    Names\arena_from_value_into_place\converted(arena carrier (cast: (@) @answer) made (cast: (@) @result))
+                else:
+                    ulonglong: kept := 0ULL, left := 0ULL, right := 0ULL, whole := 0ULL
+                    signed_one :int (cast: (int) (ConversionTable\arithmetic_sign\of(arena made) = 1))
+                    Names\arena_from_value_into_place\converted(arena into slot_of@ made (cast: (@) @kept))
+                    Names\arena_from_value_into_place\converted(arena made (cast: (@) @kept) carrier (cast: (@) @left))
+                    if: sign = '<' || sign = '>'
+                        Names\arena_from_value_into_place\converted(arena from value carrier (cast: (@) @right))
+                        if: right >= (cast: (ulonglong) (8U * Types\item\bytes(made)))
+                            Platform\text\abort("a shift by no number of bits that the TYPE has\n")
+                    else:
+                        Names\arena_from_value_into_place\converted(arena from value made (cast: (@) @kept))
+                        Names\arena_from_value_into_place\converted(arena made (cast: (@) @kept) carrier (cast: (@) @right))
+                    if: sign = '+'
+                        whole := left + right
+                    if: sign = '-'
+                        whole := left - right
+                    if: sign = '*'
+                        whole := left * right
+                    if: sign = '&'
+                        whole := left & right
+                    if: sign = '|'
+                        whole := left | right
+                    if: sign = '^'
+                        whole := left ^ right
+                    if: sign = '<'
+                        whole := left << right
+                    if: sign = '>'
+                        whole := left >> right
+                        if: signed_one != 0
+                            whole := (cast: (ulonglong) ((cast: (longlong) left) >> right))
+                    if: sign = '/' || sign = '%'
+                        if: right = 0ULL
+                            Platform\text\abort("an integer division by zero\n")
+                        if: signed_one = 0
+                            whole := left / right
+                            if: sign = '%'
+                                whole := left % right
+                        else:
+                            if: (cast: (longlong) right) = (cast: (longlong) -1)
+                                whole := 0ULL - left
+                                if: sign = '%'
+                                    whole := 0ULL
+                            else:
+                                whole := (cast: (ulonglong) ((cast: (longlong) left) / (cast: (longlong) right)))
+                                if: sign = '%'
+                                    whole := (cast: (ulonglong) ((cast: (longlong) left) % (cast: (longlong) right)))
+                    Names\arena_from_value_into_place\converted(arena carrier (cast: (@) @whole) made (cast: (@) @result))
+                if: made = into && inside@ != 0 && kept_free@ = inside@
+                    Memory\destination_source_count\copy((cast: (@byte) slot_of@) (cast: (@byte) (cast: (@) @result)) Types\item\bytes(into))
+                    return: 0
+                word :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena made)
+                if: word = 0
+                    Platform\text\abort("a TYPE of an operation without a name\n")
+                spelling :@char (cast: (@char) Memory\count_size\allocate(length(word) + 1U 1U))
+                if: spelling = 0
+                    Platform\text\abort("memory is short\n")
+                Memory\destination_source_count\copy((cast: (@byte) spelling) (cast: (@byte) word\storage) length(word))
+                spelling[length(word)] := '\0'
+                none :@ 0
+                Names\slot_bytes_count_spelled_value_kept_to_int\stored(slot_of bytes count spelling (cast: (@) @result) @none inside kept_free)
+                Memory\address\free(spelling)
+                return: 0
+            # a value found by name is held before the first store of a group: slot_of@ is its record, and takes a copy of it
+            copied:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                type :@KernelLmx Records\value\type_of((cast: (@byte) slot_of@))
+                if: type != 0 && Types\arena_type_to_int\scalar(arena type) != 0
+                    twin :@byte Records\arena_description_source\write(arena type slot_of@)
+                    if: twin = 0
+                        Platform\text\abort("memory is short\n")
+                    slot_of@ := (cast: (@) twin)
+                return: 0
             # `inside` holds the Structure the field was found in, `kept_free` the one that was asked last whether it stands under `immutable`
             stored:
                 if: inside@ = 0 || kept_free@ != inside@
@@ -413,7 +667,21 @@ immutable:
                     Memory\destination_source_count\copy((cast: (@byte) slot_of@) (cast: (@byte) value) Types\item\bytes(into))
                     return: 0
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-                if: into != 0
+                record_type :@KernelLmx 0
+                # `=`: the value is a record found by name, which knows its TYPE
+                if: spelled[0] = '='
+                    record_type := Records\value\type_of((cast: (@byte) value))
+                if: record_type != 0 && into != 0
+                    same :int (cast: (int) (record_type = into && Types\arena_type_to_int\scalar(arena into) != 0))
+                    if: same = 0 && into = Types\arena_to_ref_lmx\pointer(arena)
+                        same := (cast: (int) ((cast: (@KernelTypeFields) record_type\storage)\family = Types\arena_to_ref_lmx\pointer(arena)))
+                    if: same != 0
+                        Memory\destination_source_count\copy((cast: (@byte) slot_of@) (cast: (@byte) value) Types\item\bytes(into))
+                        return: 0
+                    if: ConversionTable\arithmetic_class\of(arena record_type) >= 0 && ConversionTable\arithmetic_class\of(arena into) >= 0 && ConversionTable\admits\allowed(arena record_type into) != 0
+                        Names\arena_from_value_into_place\converted(arena record_type value into slot_of@)
+                        return: 0
+                if: into != 0 && spelled[0] != '='
                     fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
                     if: fields\family = Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\bigint_cell(arena into) = 0
                         # a place of an address: 0, an address where it is bare, else an address of its own TYPE
@@ -429,7 +697,13 @@ immutable:
                                 ((cast: (@@) slot_of@))@ := ((cast: (@@) value))@
                                 return: 0
                     else:
-                        if: spelled[0] != '@'
+                        # `#double`: a floating literal, which goes into a field of any floating TYPE. A long double has more digits than the double it is written with
+                        if: spelled[0] = '#'
+                            single :int (cast: (int) (Types\item\bytes(into) <= sizeof(double)))
+                            if: ConversionTable\arithmetic_class\of(arena into) = 2 && (single != 0 || sizeof(ldouble) = sizeof(double))
+                                Names\arena_from_value_into_place\converted(arena Literal\arena_spelled\system(arena "double") value into slot_of@)
+                                return: 0
+                        if: spelled[0] != '@' && spelled[0] != '#'
                             named :@char spelled
                             if: spelled[0] = '0'
                                 named := "int"
@@ -444,7 +718,18 @@ immutable:
                 c.fputs("the conversion table has no route from the TYPE of the value to the TYPE of the field: " c.stderr)
                 c.fwrite(bytes 1U count c.stderr)
                 c.fputs(", from " c.stderr)
-                c.fputs(spelled c.stderr)
+                if: spelled[0] = '#'
+                    c.fputs("a written number with a fraction" c.stderr)
+                if: spelled[0] = '='
+                    told :@KernelLmx 0
+                    if: record_type != 0
+                        told := Types\arena_type_to_ref_lmx\system_name(arena record_type)
+                    if: told != 0
+                        c.fwrite((cast: (@char) told\storage) 1U length(told) c.stderr)
+                    else:
+                        c.fputs("a TYPE of the program" c.stderr)
+                if: spelled[0] != '#' && spelled[0] != '='
+                    c.fputs(spelled c.stderr)
                 c.fputs(" to " c.stderr)
                 into_name :@KernelLmx 0
                 if: into != 0

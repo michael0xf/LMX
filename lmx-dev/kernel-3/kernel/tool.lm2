@@ -47,6 +47,9 @@ ToolBuild:
     build:
         stage :int 0
         verdict :int 0
+        # the parent Thread made aside for the checks, and its arena: the addresses, as numbers
+        holder :size_t 0U
+        above :size_t 0U
 
 immutable:
     Tool:
@@ -84,6 +87,16 @@ immutable:
             run:
                 # the turn after the one that was lent to the checks: the graph says where the build stands, and the verdict is its end
                 if: ToolBuild\build\stage = 1
+                    # THE CHECKS' THREAD IS STOPPED AND SETTLED BEFORE THE VERDICT IS RETURNED: it gives the turn back and then does one turn more, which reads the
+                    # kernel's graph in the arena that the program's end releases, and no other Thread waits for it
+                    if: ToolBuild\build\holder != 0U
+                        holder :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) ToolBuild\build\holder))
+                        made_in :@KernelArena (cast: (@KernelArena) (cast: (uintptr_t) ToolBuild\build\above))
+                        ToolBuild\build\holder := 0U
+                        if: Settle\item_arena_deadline\one_level(holder made_in Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(made_in holder) != 0
+                            Platform\text\line("tool: the Thread of the checks of the build is still at work: its memory is not given back")
+                        else:
+                            Ownership\arena\release(made_in)
                     if: ToolBuild\build\verdict != 0
                         Platform\text_code\line("tool: exit", ToolBuild\build\verdict)
                     return: ToolBuild\build\verdict
@@ -2086,6 +2099,8 @@ immutable:
                                     # the checks stay in the arena of this Thread while their letter waits: that arena is not collected at endturn, for the root of the tool has no post box
                                     # (kernel/stub.lm2 takes Turn finish, and so the collection, only with one); a box given to it needs them retained (ExecutionRoots arena_value retain)
                                     if: Schedule\item_now\wait(schedule Clock\ulong\now()) = 0 && RunningLane\arena_schedule\start(side schedule) = 0 && Schedule\item_runner_letter_donor\lend(Thread\item_to_ref_lmx\schedule(lender) service letter donor) = 0
+                                        ToolBuild\build\holder := (cast: (size_t) (cast: (uintptr_t) parent_thread))
+                                        ToolBuild\build\above := (cast: (size_t) (cast: (uintptr_t) above))
                                         ToolBuild\build\stage := 1
                                         sys.endturn()
                         Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made")

@@ -1,0 +1,30 @@
+# f3_04b; ternary_slices_reference_test.py: test_only_selected_arm_runs_once
+# contract: 004 with a caller that catches after its call (LMX_semantics.en:1813): 42 on both roads
+Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+
+ConditionalReceiver:
+    return: int
+    run:
+        throws: copy(@(Unselected\fail\throws))
+        return: `?:`(0, Unselected\fail(), 42)
+
+Caller:
+    return: int
+    go:
+        value :int
+        value := ConditionalReceiver\run()
+        catch:
+            NotChosen:
+                return: 7
+        return: value
+    run:
+        return: Caller\go()
+end: Caller
+Probe:
+    return: int
+    run:
+        return: Caller\run()

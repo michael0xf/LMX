@@ -1,0 +1,13 @@
+# a local and a field found by name in one group
+GnH:
+    a :int 3
+    b :int 4
+Gn2:
+    return: int
+    run:
+        d :@ 0
+        d := @GnH
+        x :int 5
+        (x d\a) := (GnH\b x)
+        return: x * 10 + GnH\a
+end: Gn2

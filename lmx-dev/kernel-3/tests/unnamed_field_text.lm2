@@ -1,0 +1,68 @@
+include: "<stddef.h>"
+
+# A field with an unnamed Structure, `part :@ ( fields )`, printed by sys.toLmx where it stands and read back by sys.fromLmx; two copies of it printed in one Structure are two after the reading.
+# 0 where all is so, the number of the check otherwise
+UnnamedFieldBox:
+    part :@ (
+        v :int 5
+        w :int 7
+    )
+    x :int 3
+UnnamedFieldPair:
+    a :@ (
+        n :int 1
+        inner :@ (
+            m :int 2
+        )
+    )
+    b :@ ()
+UnnamedFieldText:
+    import: @layout
+    text_needle:
+        text :@KernelLmx
+        needle :@char
+        return: int
+        has:
+            count :size_t Memory\text\measure(needle)
+            bytes :@char (cast: (@char) text\storage)
+            at :size_t 0U
+            while: at + count <= length(text)
+                if: Memory\left_right_count\compare(bytes + at needle count) = 0
+                    return: 1
+                at += 1U
+            return: 0
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :@KernelLmx sys.toLmx(arena @UnnamedFieldBox)
+        if: text = 0
+            return: 1
+        if: UnnamedFieldText\text_needle\has(text "part :@ (") = 0 || UnnamedFieldText\text_needle\has(text "w :int 7") = 0
+            return: 2
+        read :@KernelLmx sys.fromLmx(arena text)
+        if: read = 0
+            return: 3
+        again :@KernelLmx sys.toLmx(arena read)
+        if: again = 0
+            return: 4
+        if: length(again) != length(text) || Memory\left_right_count\compare((cast: (@char) again\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 5
+        pair :@KernelLmx sys.toLmx(arena @UnnamedFieldPair)
+        if: pair = 0
+            return: 6
+        if: UnnamedFieldText\text_needle\has(pair "inner :@ (") = 0 || UnnamedFieldText\text_needle\has(pair "b :@ ()") = 0
+            return: 7
+        pair_read :@KernelLmx sys.fromLmx(arena pair)
+        if: pair_read = 0
+            return: 8
+        # what the field of one graph holds is changed: the other one keeps its own
+        UnnamedFieldBox\part\w := 70
+        changed :@KernelLmx sys.toLmx(arena @UnnamedFieldBox)
+        kept :@KernelLmx sys.toLmx(arena read)
+        if: changed = 0 || UnnamedFieldText\text_needle\has(changed "w :int 70") = 0
+            return: 9
+        if: kept = 0 || UnnamedFieldText\text_needle\has(kept "w :int 70") != 0
+            return: 10
+        return: 0
+end: UnnamedFieldText

@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        z :[0][0]double []
+        x :double math.linear\cond(z)
+        return: (cast: (int) x)

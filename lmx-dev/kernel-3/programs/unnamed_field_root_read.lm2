@@ -1,0 +1,13 @@
+# inside `Rs :@ ( … )` of the root
+Rs :@ (
+    part :@ (
+        v :int 5
+        w :int 7
+    )
+    x :int 3
+)
+Nu5:
+    return: int
+    run:
+        return: Rs\part\w
+end: Nu5

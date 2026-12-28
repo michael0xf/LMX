@@ -19,6 +19,9 @@
 # <kernel-3>/../libraries). Its modules (*.lm2, not its tests/) are copied beside the components, and the recipe says `packages:` for those that have
 # modules. Its C is declared in the same folder, by NAME.sources and NAME.defines (packages.sh): the rows of every package go to <the folder of sources>.packages,
 # and the acceptance compiles them. A second name is a second folder. A kernel folder's case with packages has no closure: its rows only.
+# LIBRARY (27 December, the examples' request through opus): LMX_CASE_LIBRARY names a folder, absolute or from the directory the tool runs in; its
+# whole tree, its subfolders too (regex/), is copied to <the folder of sources>/lmx_library. It is not a package: the recipe does not name it.
+# The table's note `library: FOLDER;` (acceptance_by_tool_wsl.sh) sets it, FOLDER from the checkout root.
 # With an entry the program file is one root line, `<entry>()`. Without one the file is the program itself, and it needs root code
 # of its own (a line at column 0 that is a call). Exit: 0 prepared; 20 nothing to translate (no entry, no root code); 2 cannot.
 set -u
@@ -42,7 +45,10 @@ program_path() {
     sh "$here/prepare_program.sh" "${LMX_PREPARE_TOOL:-}"
 }
 [ -f "$FILE" ] && [ -d "$KERNEL3/kernel" ] || { echo "no such file or no kernel folder" >&2; exit 2; }
-if [ -z "$ENTRY" ] && ! grep -q '^[A-Za-z_][A-Za-z0-9_.\\]*(' "$FILE"; then
+# root code of the file (helper, 28 December): a call in the first column, a fence `---` that opens a block, or a statement with something after its colon or
+# a declaration (`if: 1`, `return: 3`, `x :int 0`); `include:`, `import:`, `packages:` and the closing `end:` are no statements of the root
+ROOT_RE='^(---|[A-Za-z_][A-Za-z0-9_.\\]*\(|[A-Za-z_][A-Za-z0-9_]*:[[:blank:]]+[^[:blank:]]|[A-Za-z_][A-Za-z0-9_]*[[:blank:]]+:)'
+if [ -z "$ENTRY" ] && ! grep -Ev '^(include|import|packages|end):' "$FILE" | grep -Eq "$ROOT_RE"; then
     echo "no entry and no root code: there is nothing to translate (give entry, the method the root calls)" >&2
     exit 20
 fi
@@ -72,6 +78,12 @@ $package
 "
     npkg=$((npkg + 1))
 done
+# the library of the case (LMX_CASE_LIBRARY): its whole tree, copied beside the components; it is no package and the recipe does not name it
+library_dir=${LMX_CASE_LIBRARY:-}
+if [ -n "$library_dir" ]; then
+    [ -d "$library_dir" ] || { echo "the case names the library $library_dir and there is no such folder" >&2; exit 2; }
+    mkdir -p "$SOURCES/lmx_library" && cp -R "$library_dir"/. "$SOURCES/lmx_library/" || exit 2
+fi
 name=$(basename "$FILE")
 program=
 needed=

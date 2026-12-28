@@ -1,0 +1,18 @@
+# the same path through an input `d :@`
+NvG:
+    d :@
+    return: int
+    go:
+        n :int d\part\w
+        return: n
+NvH:
+    part :@ (
+        v :int 5
+        w :int 7
+    )
+    x :int 3
+Nv4:
+    return: int
+    run:
+        return: NvG\go(@NvH)
+end: Nv4

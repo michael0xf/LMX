@@ -1,0 +1,11 @@
+# depth_operand (examples, 228)
+Scale:
+    x :int 0
+    depth :int 0
+    return: int
+    by:
+        return: x * 10 + depth
+Probe:
+    return: int
+    run:
+        return: 1 + .(2) Scale\by(3)

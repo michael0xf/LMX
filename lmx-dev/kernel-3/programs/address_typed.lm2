@@ -1,0 +1,34 @@
+# a number that is the address of a double, put into `:@int`: refused, the check of the TYPE at the address (f5_c115a)
+AddressTyped:
+    import: @layout
+    return: int
+    run:
+        y :int 11
+        d :double 1.5
+        dp :@double @d
+        p :@int @y
+        a :size_t (cast: (size_t) dp)
+        p := a
+        return: p@
+AddressTypedDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            AddressTypedDriver\result := value
+    ---
+    return: int
+    start:
+        AddressTypedDriver\turns += 1
+        if: AddressTypedDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\AddressTyped\run()
+                answer:
+                    AddressTypedDriver\receive\put
+        if: AddressTypedDriver\turns < 20 && AddressTypedDriver\result = 126
+            sys.endturn()
+        return: AddressTypedDriver\result
+AddressTypedDriver\start()

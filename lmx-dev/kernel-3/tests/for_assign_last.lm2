@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        return: 7
+Probe\run()
+i :int 0
+for: (i := 0) (i < 2) i++
+    Probe\run()

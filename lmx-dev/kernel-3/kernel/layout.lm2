@@ -516,6 +516,8 @@ immutable:
             catching :@@, raised :@int
             # the words of the implicit failure that leaps now and whether it aborts: a scope with `finally:` it passes raises it again after its action
             leap_words :@@, leap_aborts :@int
+            # 1 where the leap that runs is a stop (LMX_semantics 14); and, while the actions after a stop run, the guard that was innermost, 0 where none runs
+            leap_stop :@int, held_guard :@@
             # the innermost record of an active place of an owner (OwnerPlace, in the C frame of the entry that made the place), 0 where none is linked
             owners :@@
             # the launch record of the first build (ExecutorSettingsFields: the arguments and the environment), which the stub sets
@@ -985,6 +987,8 @@ immutable:
             thrown :@KernelLmx
             # the words of the rule that raised the implicit failure `interpreter`, 0 where none did: a failure that no catch takes ends with them (LMX_semantics :1852)
             failure_rule :@char
+            # more than 0 while the actions after a stop run: the walk does not ask again whether its Thread runs
+            holding :int
             # the values it carries, in their order
             payload :@StaticValue, payload_count :size_t
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
@@ -1259,6 +1263,8 @@ immutable:
         FailureValues:
             names :@@, types :@@, numbers :@size_t
             count :size_t, room :size_t
+            # 1 where every `throw:` met for the value writes it as a text
+            texts :@int
         # the places filled at the head of a method, once an activation: a row is a name, the number of its occurrence (two places of one name are two rows), the cell or
         # written slot it is filled from (0 where the cell of the root is found by the name), and its kind: 0 the value of the place, 1 the address of the source's record
         HeadPlaces:
@@ -1671,6 +1677,11 @@ immutable:
             # it has the formal lm_f, and its answer
             fault_value :@@, fault_callee :@KernelLmx
             fault_holder :@KernelLmx, fault_answer :int
+            # THE FLAGS OF THE LOOPS OPEN WHERE THE STATEMENT STANDS, `lm_f<N>` of a `for:` and `lm_u<N>` of an `until:` (2 * N, plus 1 for `lm_u`), with their methods: a `yield`
+            # keeps them as it keeps the places
+            loop_marks :@size_t, loop_mark_methods :@@, loop_mark_count :size_t
+            # whether the value whose TYPE was asked last of a `throw:` is a written text
+            carried_text :int
             # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and the methods through which the search for the TYPE of a value has gone
             fault_serial :size_t, fault_visits :@FailureVisit
             # the values of the failures of a group, once gathered: the group, the target it was walked for, and its values (kernel/walk.lm2 state_group_values_to_int)
@@ -1699,17 +1710,26 @@ immutable:
             # written; and 1 where an owner with a doubtful call was met, so that a guard gives the records back too
             owned :@@, owned_count :size_t, owned_room :size_t
             owned_callee :@KernelLmx, owned_making :int, owner_found :int
-            # the methods of an owner that a stranger calls directly, each with a function that makes the places of the owner (<group>_lm_called); 1 while such a function is written, 2 while its name is
+            # the methods of an owner that a stranger calls directly, each with a function that makes the places of the owner (<group>_lm_called); 1 while such a function is written, 2 while its name is;
+            # 3 while the function that also lands a failure is written (<group>_lm_landed, for a call straight under a `catch: interpreter:`), 4 while its name is. The table holds pairs: method, 1 or 3
             directs :@@, direct_count :size_t, direct_room :size_t, direct_making :int
             # the methods whose address the program takes, read once (Walk state_node_to_int_referred)
             referred :@@, referred_count :size_t, referred_room :size_t, referred_built :int
             guarded :@@, guarded_count :size_t, guarded_room :size_t
             held_slots :@@, held_serials :@size_t
             held_count :size_t, held_room :size_t, held_serial :size_t
+            # the operands of `lmx` that stand for the block they point at: the slot written, and the cell translated in its place
+            unfold_from :@@, unfold_to :@@
+            unfold_count :size_t, unfold_room :size_t
+            # the calls made for `.(d)F(…)`: the cell written, and the cell of the call with `depth := (d)`
+            depth_from :@@, depth_to :@@
+            depth_count :size_t, depth_room :size_t
             # the group of the call whose actuals are being typed: `v := e` below one gives its input `v`, so the caller need not have the name
             absorbing :@KernelLmx
             # the cell of a written number that a `decimal` place takes: it is written as a C string of its own spelling (Walk state_into_value_text_to_int opening)
             quoted :@@
+            # the name of the Array that an index of three axes or more walks, while its offset is written (Walk state_axes_to_int linear)
+            index_base :@KernelLmx
             # a conditional at a place of a library TYPE (`bigint`, `decimal`, `real`) while it is written, so that each branch is written into the place (Walk
             # state_into_value_text_to_int opening, chosen)
             branch_into :@KernelLmx
@@ -1748,15 +1768,24 @@ immutable:
             fin_texts :@@
             fin_plain :@@
             fin_returns :size_t
+            # the line that gives the hold up, while the action of a scope is pasted on the way of a stop; 0 otherwise
+            fin_release :@LowerText
             done_list :@KernelLmx
             done_after :size_t
             # the loop whose Arrays have the addresses of their elements in locals (lm_base1 ...), those Arrays by their names, and the numbers of the locals: one loop at a time, the outermost
             # the paths by name whose value goes to a place of a stated TYPE (LMX_semantics 9.1.4): their Structures, those TYPEs, and the number of the locals that take a converted value
             stated_holders :@@, stated_types :@@
             stated_count :size_t, stated_room :size_t, stated_serial :size_t, stated_steps :size_t
+            # the number of the local that holds a value for a field found by name among the places of a group (kernel/walk.lm2 state_slot_indent_text_to_int_named)
+            put_serial :size_t
             stated_beside :int
             # 1 while the text of `p[i]` is written as the head of a path: the Structure that the entry is
             entry_through :int
+            # how deep the question stands, what a value written to a bare place is (state_cell_model_to_int_told): `o := q`, `q := o` ends
+            told_depth :int
+            # 1 while a path of words is walked: a bare field on the way keeps its TYPE `@` and is not taken for its written value; 1 where the path begins with `\`
+            bare_stop :int
+            bare_lexical :int
             # the answers of Walk arena_state_named_to_ref_ref kept, 128 triples `body, name, slot`
             named_kept :@@
             still_slot :@@, still_names :@@
@@ -1766,7 +1795,7 @@ immutable:
             still_count :size_t, still_room :size_t, still_from :size_t, still_serial :size_t
             # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a
             # return of the root has been written
-            ret_word :int, ret_done :int
+            ret_word :int, ret_done :int, ret_block :int
             # the position, in the steps of a path, of the call that is not its last step (`characters(arena)\storage`): 0 where the call is the last one; read and reset by Walk called
             call_at :size_t
             # the name that was wanted when the first form not written was met (state form): the shadow tells it, state wanted is later overwritten

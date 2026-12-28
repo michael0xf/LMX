@@ -1,4 +1,4 @@
-# a bound outside the Array ends the program by words
+# a bound outside the Array is clipped to its edge: `values[0:5]` of four elements is the whole Array (TERNARY_AND_SLICES :52)
 Probe:
     return: int
     run:

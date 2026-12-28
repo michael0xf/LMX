@@ -1,0 +1,17 @@
+RecA:
+    pad :int 1
+    n :int 3
+RecB:
+    n :int 5
+    pad :int 1
+UnIn:
+    o :@ @RecA
+    return: int
+    take:
+        r :int o\n
+        return: r
+Un2:
+    return: int
+    run:
+        return: UnIn\take(@RecB)
+end: Un2

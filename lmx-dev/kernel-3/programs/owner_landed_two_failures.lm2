@@ -1,0 +1,51 @@
+# a failure that the method declares and the one of the system, each by its own branch
+FrBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        broken:
+            throws: Odd
+            if: by = 5
+                throw: Odd()
+            base := base + 100
+            y :int FrAside\pass\on(by)
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: y + target[0]
+FrAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: FrBox\inner\raise(x)
+OwnerLandedTwoFailures:
+    return: int
+    run:
+        x :int 0
+        y :int 0
+        ---
+            x := FrBox\outer\broken(1)
+            catch:
+                Odd:
+                    x := 3
+                interpreter:
+                    x := 7
+        ---
+        ---
+            y := FrBox\outer\broken(5)
+            catch:
+                Odd:
+                    y := 3
+                interpreter:
+                    y := 7
+        ---
+        return: x * 10 + y
+end: OwnerLandedTwoFailures

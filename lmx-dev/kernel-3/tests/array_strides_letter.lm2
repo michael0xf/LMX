@@ -1,0 +1,67 @@
+# array_strides_letter.lm2 (mac-numbers, 27 December): an index through a pointer whose TYPE writes no inner extent takes the target's, in a method that the interpreter runs; 77, or the number of the check
+include: "<stddef.h>"
+
+Flat:
+    return: int
+    m :@[][]int
+    take:
+        m[1][2] := m[1][2] + 1
+        return: m[1][2]
+
+Deep:
+    return: int
+    m :@[][][]int
+    i :int
+    take:
+        m[1][i][2] := m[1][i][2] + 1
+        return: m[1][i][2]
+
+Probe:
+    return: int
+    run:
+        a :[2][3]int [[1 2 3] [4 5 6]]
+        r :int Flat\take(@a)
+        if: r != 7 || a[1][2] != 7
+            return: 1
+        c :[2][2][3]int [[[1 2 3] [4 5 6]] [[7 8 9] [10 11 12]]]
+        r := Deep\take(@c, 1)
+        if: r != 13 || c[1][1][2] != 13
+            return: 2
+        u :[2][]int [1 2 3 4 5 6]
+        r := Flat\take(@u)
+        if: r != 7
+            return: 3
+        p :@[][]int @a
+        i :int 1
+        j :int 0
+        if: p[1][2] != 7 || p[i][j] != 4
+            return: 4
+        w :[3][2]int [[1 2] [3 4] [5 6]]
+        p := @w
+        if: p[i][j] != 3 || p[2][1] != 6
+            return: 5
+        # 77, not 0: a letter whose method fails ends the Thread and the program ends 0
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,31 @@
+# lmx_operand_neg_letter (examples, 228)
+# lmx-operator-228; lmx_neg; section 67 (WALK-NOTES-20261222): -x with x :lmx @Lo228S
+Lo228S: 2 + 3
+Probe:
+    return: int
+    run:
+        x :lmx @Lo228S
+        sum :int -x
+        return: sum
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

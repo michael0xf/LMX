@@ -1,0 +1,13 @@
+# one inside another
+NvN:
+    a :@ (
+        b :@ (
+            v :int 6
+        )
+        n :int 1
+    )
+Uc5:
+    return: int
+    run:
+        return: NvN\a\b\v * 10 + NvN\a\n
+end: Uc5

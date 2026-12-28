@@ -1,0 +1,11 @@
+# a handler of a `catch:` called by its path, its result described by `return:` among the handlers: the method it is in reads the local of the run. 3
+HandlerCalled:
+    return: int
+    run:
+        n :int 3
+        catch:
+            return: int
+            Read:
+                return: n
+        return: HandlerCalled\run\catch\Read()
+end: HandlerCalled

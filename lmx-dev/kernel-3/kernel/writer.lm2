@@ -267,6 +267,8 @@ immutable:
                         GraphWalk\walk\skip(state\walk)
                         Writer\state\mention(state)
                         continue
+                    if: step = GraphWalk\step\leaf && Writer\state_to_int_unnamed\entered(state) != 0
+                        continue
                     if: step = GraphWalk\step\begin
                         Writer\state\begin(state)
                     else:
@@ -274,6 +276,35 @@ immutable:
                             Writer\state\leaf(state)
                         else:
                             Writer\state\end(state)
+            # the walk goes from the record of a pointer into the unnamed Structure it holds: the name and the TYPE stand before the brackets of the group
+            unnamed:
+                arena :@KernelArena state\page\arena
+                walk :@GraphWalkState state\walk
+                entry :@@ walk\slot
+                Writer\state\before(state)
+                if: state\page\failed != 0
+                    return
+                outer :@WriterForm state\forms + (state\count - 1U)
+                outer\written := outer\written + 1U
+                Writer\state_name\spelled(state Names\arena_slot\lookup(arena entry))
+                Printer\state_word\write(state\page " :@ ")
+                holder :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                if: holder = 0
+                    state\page\failed := Writer\failure\memory
+                    return
+                cells :@@ (cast: (@@) holder\storage)
+                cells[0] := (cast: (@@) entry@)@
+                inner :@KernelLmx (cast: (@KernelLmx) cells[0])
+                walk\slot := cells
+                walk\place := inner
+                walk\name := 0
+                walk\kind := Printer\field\group
+                walk\value := (cast: (@byte) inner)
+                walk\type := Records\value\type_of(walk\value)
+                if: GraphWalk\walk_count_structure\push(walk 16U inner) = 0
+                    state\page\failed := Writer\failure\memory
+                    return
+                Writer\state_form\push(state)
             # the walk leaves the Structure of a depth modifier and goes into its operation, which begins with the depth
             lift:
                 arena :@KernelArena state\page\arena
@@ -617,6 +648,36 @@ immutable:
                 if: at < last && Printer\arena_place\field(state\page\arena cells + (at + 1U)) != Printer\field\comment
                     form\comma := 1
         ---
+        ---
+        state_to_int_unnamed:
+            state :@WriterState
+            return: int
+            # 1 where the cell of this step is a record of a bare pointer to a Structure that has no name and lies in no cell of its parent, as `part :@ ( fields )` gives; the walk is in it then
+            entered:
+                arena :@KernelArena state\page\arena
+                slot :@@ state\walk\slot
+                if: slot = 0 || slot@ = 0 || Printer\arena_place\field(arena slot) != Printer\field\record || Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\pointer(arena)
+                    return: 0
+                target :@ (cast: (@@) slot@)@
+                if: target = 0 || Arena\arena_address\held_record(arena target) = 0 || Records\value\type_of((cast: (@byte) target)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                aim :@KernelLmx (cast: (@KernelLmx) target)
+                if: aim\parent = 0 || Names\arena_address\lookup(arena target) != 0
+                    return: 0
+                beside :@@ (cast: (@@) aim\parent\storage)
+                at :size_t 0U
+                while: at < length(aim\parent)
+                    if: beside[at] = target
+                        return: 0
+                    at := at + 1U
+                # a pointer from inside to the Structure being written has no writing
+                on :size_t 0U
+                while: on < state\walk\count
+                    if: state\walk\open[on] = target
+                        return: 0
+                    on := on + 1U
+                Writer\state\unnamed(state)
+                return: 1
         ---
         state_slot:
             state :@WriterState

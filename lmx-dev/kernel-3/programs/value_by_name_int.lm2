@@ -1,0 +1,18 @@
+# `d\a := e\m`, both found by name
+VnH:
+    a :int 3
+    b :int 4
+VnO:
+    p :double 2.5
+    m :int 9
+    c :char 'A'
+Vn1:
+    return: int
+    run:
+        d :@ 0
+        d := @VnH
+        e :@ 0
+        e := @VnO
+        d\a := e\m
+        return: VnH\a * 10 + VnH\b
+end: Vn1

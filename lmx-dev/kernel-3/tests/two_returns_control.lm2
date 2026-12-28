@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    take:
+        return: 2
+    run:
+        return: 7

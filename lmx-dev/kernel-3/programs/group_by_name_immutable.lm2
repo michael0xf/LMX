@@ -1,0 +1,16 @@
+# the group stands under `immutable`
+GpV:
+    immutable:
+        int: a := 5, b := 7
+GpF:
+    d :@
+    return: int
+    go:
+        d\immutable\int\b := 1
+        return: 0
+Gp9:
+    return: int
+    run:
+        GpF\go(@GpV)
+        return: 3
+end: Gp9

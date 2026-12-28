@@ -222,6 +222,236 @@ immutable:
                     return: 1
                 return: 0
         ---
+        # WHAT A BARE PLACE HOLDS -> THE RECORD of the method: a record of the arena is itself, else the method of the row whose entry it is; 0 where neither.
+        # Leaves when bare places hold the Structure's address (229, S2)
+        arena_held_to_ref_lmx:
+            arena :@KernelArena
+            held :@
+            return: @KernelLmx
+            record:
+                if: held != 0 && Arena\arena_address\held_record(arena (cast: (@byte) held)) != 0
+                    return: (cast: (@KernelLmx) held)
+                return: NativeRows\arena_address_to_ref_lmx\coded(arena held)
+        ---
+        # THE PIECE A CALLER SUPPLIES FOR A PLACE THAT HOLDS AN ADDRESS: its context is that address, and calling it calls the target by its record; what the target gives is dropped
+        code_word_piece_to_int:
+            context :@
+            failure :@size_t
+            return: int
+            piece:
+                dropped :@ Memory\count_size\allocate(64U 1U)
+                if: dropped = 0
+                    return: Calls\code_word_result_to_int\refused("a call by a record: memory is short")
+                Calls\code_word_result_to_int\called(context 0 dropped)
+                Memory\address\free(dropped)
+                return: 0
+        ---
+        # A CALL BY THE RECORD OF A METHOD, made by compiled code: the row is found at run time, the inputs that are ready values of the DATA of the target's parent are passed, the
+        # result is taken in the TYPE the caller wants. What this slice does not do is refused in words, exit 11; the interpreter is never asked
+        code_word_result_to_int:
+            code :@
+            const: wanted :@char
+            result :@
+            return: int
+            called:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                method :@KernelLmx Calls\arena_held_to_ref_lmx\record(arena code)
+                if: method = 0 || method\parent = 0
+                    return: Calls\code_word_result_to_int\refused("a call by a record: no record of a method stands in the place")
+                held :@KernelLmx Tables\arena_key\native(arena method)
+                if: held = 0 || length(held) != 1U
+                    return: Calls\code_word_result_to_int\refused("a call by a record: the record has no machine code")
+                number :size_t ((cast: (@size_t) (cast: (@@) held\storage)[0]))@
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
+                thunks :@@ (cast: (@@) c.lm_native_thunks)
+                thunk_count :size_t ((cast: (@size_t) c.lm_native_thunk_count))@
+                if: number >= kernel_count
+                    number := number - kernel_count
+                    rows := (cast: (@KernelNativeRow) c.lm_program_rows)
+                    thunks := (cast: (@@) c.lm_program_thunks)
+                    thunk_count := ((cast: (@size_t) c.lm_program_thunk_count))@
+                row :@KernelNativeRow rows + number
+                if: (row\takes & 6U) != 0U
+                    return: Calls\code_word_result_to_int\refused("a call by a record: the method takes places of an owner above or declares failures: not written yet")
+                group :@KernelLmx method\parent
+                cells :@@ (cast: (@@) group\storage)
+                formals :@@ (cast: (@@) Memory\count_size\allocate(length(group) + 1U sizeof(@)))
+                actuals :@@ (cast: (@@) Memory\count_size\allocate(length(group) + 1U sizeof(@)))
+                codes :@@ (cast: (@@) Memory\count_size\allocate(length(group) + 1U sizeof(@)))
+                failed :@ Memory\count_size\allocate(64U 1U)
+                if: formals = 0 || actuals = 0 || codes = 0 || failed = 0
+                    return: Calls\code_word_result_to_int\refused("a call by a record: memory is short")
+                count :size_t 0U
+                described :int 0
+                at :size_t 0U
+                while: at < length(group)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: kind = Printer\field\record
+                        if: word != 0
+                            formals[count] := cells[at]
+                            count := count + 1U
+                    else:
+                        if: kind = Printer\field\declaration
+                            return: Calls\code_word_result_to_int\refused("a call by a record: an input whose value is computed is not filled here yet")
+                        if: kind = Printer\field\frame && word != 0
+                            if: Printer\arena_name_word\equals(arena word "return") != 0
+                                said :@KernelLmx (cast: (@KernelLmx) cells[at])
+                                if: wanted != 0 && (length(said) != 1U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) said\storage)) wanted) = 0)
+                                    return: Calls\code_word_result_to_int\refused("the conversion table has no route from the TYPE of the result to the TYPE of the place at a call by a record")
+                                described := 1
+                            if: Printer\arena_name_word\equals(arena word "context") != 0 || Printer\arena_name_word\equals(arena word "required") != 0 || Printer\arena_name_word\equals(arena word "const") != 0
+                                return: Calls\code_word_result_to_int\refused("a call by a record: a modifier block of the DATA is not filled here yet")
+                    at := at + 1U
+                if: described = 0 && wanted != 0
+                    return: Calls\code_word_result_to_int\refused("a call that gives no value is used as a value")
+                if: Calls\arena_formals_count_actuals_codes_to_int\placed(arena formals count actuals codes) != 0
+                    return: Calls\code_word_result_to_int\refused("a call by a record: an input of a signature holds what has no machine code")
+                if: Calls\row_thunks_count_actuals_result_failure_graph\call(row thunks thunk_count actuals result failed (cast: (@) group)) != 0
+                    return: Calls\code_word_result_to_int\refused("a call by a record did not run")
+                Memory\address\free(formals)
+                Memory\address\free(actuals)
+                Memory\address\free(codes)
+                Memory\address\free(failed)
+                return: 0
+            refused:
+                c.fprintf(c.stderr "%s\n" code)
+                c.exit(11)
+                return: 1
+        ---
+        # 1 where a given actual of the TYPE given goes to an input of the TYPE wanted as it stands: the same TYPE, or both pointers to Structures of data, which a signature is not
+        arena_wanted_given_to_int_taken:
+            arena :@KernelArena
+            wanted :@KernelLmx
+            given :@KernelLmx
+            return: int
+            as_it_stands:
+                if: wanted = given
+                    return: 1
+                if: wanted = 0 || given = 0 || Calls\arena_type_to_int_signature\aimed(arena wanted) != 0
+                    return: 0
+                into :@KernelTypeFields (cast: (@KernelTypeFields) wanted\storage)
+                from :@KernelTypeFields (cast: (@KernelTypeFields) given\storage)
+                if: into\family != Types\arena_to_ref_lmx\pointer(arena) || from\family != into\family
+                    return: 0
+                aimed_into :@KernelLmx (cast: (@KernelLmx) (into\target)@)
+                aimed_from :@KernelLmx (cast: (@KernelLmx) (from\target)@)
+                if: aimed_into = 0 || aimed_from = 0
+                    return: 0
+                of_into :@KernelTypeFields (cast: (@KernelTypeFields) aimed_into\storage)
+                of_from :@KernelTypeFields (cast: (@KernelTypeFields) aimed_from\storage)
+                return: (cast: (int) (of_into\family = Types\arena_to_ref_lmx\structure(arena) && of_from\family = of_into\family))
+        ---
+        # WHAT A CALL BY A RECORD PASSES: places (length(group) + 1 cells) gets the records of the inputs in the order of the DATA of group, the given ones over the DATA's own. A cell of actuals that
+        # bears a name goes to the input of that name, one without a name to the next place
+        arena_group_actuals_places_words_to_int:
+            arena :@KernelArena
+            group :@KernelLmx
+            actuals :@KernelLmx
+            places :@@
+            words :@@char
+            return: int
+            filled:
+                words@ := 0
+                if: group = 0 || places = 0
+                    words@ := "a call by a record: the method has no DATA to fill"
+                    return: 1
+                cells :@@ (cast: (@@) group\storage)
+                names :@@ (cast: (@@) Memory\count_size\allocate(length(group) + 1U sizeof(@)))
+                given :@byte (cast: (@byte) Memory\count_size\allocate(length(group) + 1U 1U))
+                if: names = 0 || given = 0
+                    Memory\address\free(names)
+                    Memory\address\free(given)
+                    return: 2
+                refused :@char 0
+                count :size_t 0U
+                at :size_t 0U
+                while: refused = 0 && at < length(group)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: kind = Printer\field\record && word != 0
+                        places[count] := cells[at]
+                        names[count] := (cast: (@) word)
+                        count := count + 1U
+                    else:
+                        if: kind = Printer\field\declaration
+                            refused := "a call by a record: an input whose value is computed is not filled here yet"
+                        if: kind = Printer\field\frame && word != 0
+                            if: Printer\arena_name_word\equals(arena word "required") != 0 || Printer\arena_name_word\equals(arena word "const") != 0
+                                held :@KernelLmx (cast: (@KernelLmx) cells[at])
+                                inside :@@ (cast: (@@) held\storage)
+                                k :size_t 0U
+                                while: k < length(held) && count < length(group)
+                                    if: Printer\arena_place\field(arena inside + k) = Printer\field\record && Names\arena_slot\lookup(arena inside + k) != 0
+                                        places[count] := inside[k]
+                                        names[count] := (cast: (@) Names\arena_slot\lookup(arena inside + k))
+                                        count := count + 1U
+                                    k := k + 1U
+                            if: Printer\arena_name_word\equals(arena word "context") != 0 || Printer\arena_name_word\equals(arena word "dynamic") != 0
+                                refused := "a call by a record: a modifier block of the DATA is not filled here yet"
+                    at := at + 1U
+                position :size_t 0U
+                each :size_t 0U
+                while: refused = 0 && actuals != 0 && each < length(actuals)
+                    one :@@ (cast: (@@) actuals\storage) + each
+                    of_kind :int Printer\arena_place\field(arena one)
+                    each := each + 1U
+                    if: of_kind = Printer\field\comment || of_kind = Printer\field\skip
+                        continue
+                    record :@byte (cast: (@byte) one@)
+                    if: record = 0
+                        refused := "a call by a record: an actual holds no value"
+                        break
+                    label :@KernelLmx Names\arena_slot\lookup(arena one)
+                    into :size_t position
+                    if: label != 0
+                        into := 0U
+                        while: into < count && names[into] != (cast: (@) label)
+                            into := into + 1U
+                    else:
+                        position := position + 1U
+                    if: into >= count
+                        refused := "a call by a record: an actual is given to no input of the method"
+                        break
+                    if: given[into] != 0
+                        refused := "a call by a record: an input is given twice"
+                        break
+                    wanted :@KernelLmx Records\value\type_of((cast: (@byte) places[into]))
+                    if: wanted != 0 && ((cast: (@KernelTypeFields) wanted\storage))\family = Types\arena_to_ref_lmx\absent_size(arena)
+                        wanted := (cast: (@KernelLmx) (((cast: (@KernelTypeFields) wanted\storage))\target)@)
+                    if: Calls\arena_wanted_given_to_int_taken\as_it_stands(arena wanted Records\value\type_of(record)) = 0
+                        value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                        if: value = 0
+                            Memory\address\free(names)
+                            Memory\address\free(given)
+                            return: 2
+                        no_route :int 0
+                        made :@byte 0
+                        primitive :int (cast: (int) (InterpreterNumbers\arena_type_to_ref_char\module(arena wanted) = 0 && InterpreterNumbers\arena_type_to_ref_char\module(arena Records\value\type_of(record)) = 0))
+                        if: primitive != 0 && ConversionTable\arena_type_value_to_int\pointer(arena Records\value\type_of(record) value) = 0 && Calls\arena_type_answered_value_to_int\read(arena Records\value\type_of(record) record value) = 0
+                            made := ConversionTable\arena_type_value_to_ref_byte\converted(arena wanted value @no_route)
+                        Memory\address\free(value)
+                        if: made = 0
+                            refused := "the conversion table has no route from the TYPE of the actual to the TYPE of the input at a call by a record"
+                            break
+                        record := made
+                    places[into] := (cast: (@) record)
+                    given[into] := (cast: (byte) 1)
+                left :size_t 0U
+                while: refused = 0 && left < count
+                    if: given[left] = 0
+                        of_data :@KernelLmx Records\value\type_of((cast: (@byte) places[left]))
+                        if: of_data != 0 && ((cast: (@KernelTypeFields) of_data\storage))\family = Types\arena_to_ref_lmx\absent_size(arena)
+                            refused := "a call by a record: the call leaves out an input that has no value"
+                    left := left + 1U
+                Memory\address\free(names)
+                Memory\address\free(given)
+                if: refused != 0
+                    words@ := refused
+                    return: 1
+                return: 0
+        ---
         arena_graph_body:
             arena :@KernelArena
             graph :@KernelLmx

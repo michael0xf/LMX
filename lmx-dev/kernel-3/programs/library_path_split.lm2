@@ -1,0 +1,42 @@
+# the list of split, on a method that is called; every failure of it is caught
+Parts:
+    return: int
+    run:
+        throws: copy(@(split\throws))
+        return: 7
+Probe:
+    return: int
+    run:
+        v :int 0
+        if: v = 0
+            v := Parts\run()
+            catch:
+                FxArity:
+                    v := 100
+                FxCallFailure:
+                    v := 100
+                FxIndex:
+                    v := 100
+                FxKernelFailure:
+                    v := 100
+                FxPredicate:
+                    v := 100
+                FxRecordArity:
+                    v := 100
+                FxShape:
+                    v := 100
+                FxTypeToken:
+                    v := 100
+                ReceiverIndex:
+                    v := 100
+                SequenceElement:
+                    v := 100
+                SequenceSize:
+                    v := 100
+                PatternArgument:
+                    v := 100
+                PatternEncoding:
+                    v := 100
+                PatternPosition:
+                    v := 100
+        return: v

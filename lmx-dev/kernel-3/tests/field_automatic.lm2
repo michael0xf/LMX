@@ -1,0 +1,52 @@
+include: "<stddef.h>"
+
+# field_automatic.lm2 (mac-numbers, 28 December): a field that holds a method with an automatic TYPE input is called as that method
+g:
+    of:
+        T :lmx
+        A :T
+        return: double
+        first:
+            return: A[0]
+        second:
+            return: A[1]
+    other:
+        x :double
+        return: double
+        twice:
+            return: x * 2.0
+    held:
+        return: double
+        run:
+            a :[2]double [42.0 1.0]
+            return: first(a)
+    ---
+    first :@ @(of\first)
+    second :@ @(of\second)
+    twice :@ @(other\twice)
+
+Body:
+    return: int
+    run:
+        a :[2]double [40.0 1.0]
+        b :[3]int [2 4 6]
+        # two TYPEs through one field: two functions of one method
+        if: g\first(a) != 40.0 || g\first(b) != 2.0
+            return: 1
+        # another field of the same group, and the element it names
+        if: g\second(a) != 1.0 || g\second(b) != 4.0
+            return: 2
+        # through a pointer, and by the bare name inside the group
+        p :@g @g
+        if: p\first(b) != 2.0 || g\held\run() != 42.0
+            return: 3
+        # a field of a method with no automatic input is read at the call and takes a store, as before
+        g\twice := g\twice
+        if: g\twice(21.0) != 42.0
+            return: 4
+        return: 0
+
+Probe:
+    return: int
+    run:
+        return: Body\run()

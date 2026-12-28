@@ -1,0 +1,14 @@
+# through a field that is a pointer
+CnH:
+    in :@ @CnP
+CnP:
+    k :int 5
+Cn17:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\in\k += 4
+        d\in\k *= 2
+        return: CnP\k
+end: Cn17

@@ -1,0 +1,12 @@
+NsMake:
+    which :int
+    return: @
+    attempt:
+        return: 0
+Ns3:
+    return: int
+    run:
+        o :@ NsMake\attempt(1)
+        r :int o\ok
+        return: r
+end: Ns3

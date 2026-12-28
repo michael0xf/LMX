@@ -1,0 +1,16 @@
+RecA:
+    pad :int 1
+    n :int 3
+RecB:
+    n :int 5
+    pad :int 1
+Un1:
+    return: int
+    run:
+        o :@ @RecA
+        first :int o\n
+        o := 0
+        o := @RecA
+        second :int o\n
+        return: first * 10 + second
+end: Un1

@@ -1,0 +1,12 @@
+Data:
+    n :int 3
+Via:
+    code :@
+    return: int
+    go:
+        return: call(code)
+Probe:
+    return: int
+    run:
+        p :@ @Data
+        return: Via\go(p)

@@ -1,0 +1,43 @@
+# a program with its own slice: its own list is taken
+slice:
+    return: int
+    run:
+        throws: Own
+        throw: Own()
+Outer:
+    return: int
+    run:
+        throws: copy(@(slice\run\throws))
+        return: slice\run()
+Probe:
+    return: int
+    run:
+        v :int 0
+        if: v = 0
+            v := Outer\run()
+            catch:
+                Own:
+                    v := 5
+        return: v
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

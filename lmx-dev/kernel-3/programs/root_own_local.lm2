@@ -27,7 +27,6 @@ RootOwnLocal:
         return: int
         field:
             return: k + n
-    return: int
     run:
         first :@One @(RootOwnLocal\own\local)
         second :@One @(RootOwnLocal\own\looped)

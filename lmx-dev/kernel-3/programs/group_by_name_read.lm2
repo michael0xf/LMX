@@ -1,0 +1,14 @@
+# a field of `int: a := 5, b := 7` read by name through an input `d :@`
+GpS:
+    int: a := 5, b := 7
+GpF:
+    d :@
+    return: int
+    go:
+        n :int d\int\b
+        return: n
+Gp1:
+    return: int
+    run:
+        return: GpF\go(@GpS)
+end: Gp1

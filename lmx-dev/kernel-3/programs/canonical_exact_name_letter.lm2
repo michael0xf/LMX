@@ -1,0 +1,31 @@
+# f2_07; operation_call_reference.py via the host test: test_exact_names_are_opaque
+# contract: OPERATION_FORMS.md:274 (an exact name goes through ordinary lookup; `++counter` does not change counter)
+Probe:
+    return: int
+    run:
+        counter :int 7
+        `++counter` :int 5
+        return: `++counter` * 10 + counter
+end: Probe
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

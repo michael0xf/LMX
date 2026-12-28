@@ -1,0 +1,16 @@
+# merge copies the complete used graph, the target with it (LMX_semantics.en.md:2597)
+NvH:
+    part :@ (
+        v :int 5
+        w :int 7
+    )
+    x :int 3
+NvO:
+    y :int 8
+Uc2:
+    return: int
+    run:
+        c :@ (merge(@NvH @NvO))
+        c\part\w := 9
+        return: NvH\part\w
+end: Uc2

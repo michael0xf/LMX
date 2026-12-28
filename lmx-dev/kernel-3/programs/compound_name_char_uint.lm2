@@ -1,0 +1,15 @@
+# a char and an uint: the operation in the TYPE of C, the field takes its low bits
+CnH:
+    c :char 'A'
+    u :uint 1U
+Cn4:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\c += 1
+        d\u -= 2
+        if: CnH\u != 4294967295U
+            return: 1
+        return: CnH\c
+end: Cn4

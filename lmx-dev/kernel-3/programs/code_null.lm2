@@ -1,0 +1,7 @@
+# p() of a null bare @: words
+Probe:
+    return: int
+    run:
+        p :@
+        p := 0
+        return: p()

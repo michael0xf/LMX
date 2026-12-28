@@ -1,0 +1,17 @@
+# a required: input left out by call(code): refused by words
+Step:
+    required:
+        x :int 3
+    return: int
+    join:
+        return: x
+Via:
+    code :@
+    return: int
+    go:
+        return: call(code)
+Probe:
+    return: int
+    run:
+        p :@ @(Step\join)
+        return: Via\go(p) - 3

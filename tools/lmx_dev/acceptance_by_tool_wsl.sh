@@ -138,6 +138,12 @@ name="$1"; file="$2"; entry="$3"; expected="$4"
 LMX_CASE_PACKAGES=
 case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;; esac
 export LMX_CASE_PACKAGES
+# a row whose note begins `library: FOLDER;` (27 December, the examples' request through opus) names a folder of the checkout: prepare_case.sh copies
+# its whole tree beside the case (LMX_CASE_LIBRARY); the folder is from the checkout root
+LMX_CASE_LIBRARY=
+case "${5:-}" in "library: "*";"*) LMX_CASE_LIBRARY=${5#library: }; LMX_CASE_LIBRARY=${LMX_CASE_LIBRARY%%;*} ;; esac
+case "$LMX_CASE_LIBRARY" in ""|/*) ;; *) LMX_CASE_LIBRARY="$CHECKOUT/$LMX_CASE_LIBRARY" ;; esac
+export LMX_CASE_LIBRARY
 # the preparation of a case: prepare_case.sh with LMX_PREPARE set to the table's program (26 December: the one way)
 prep() {
     # the wall time of each preparation goes to prepare.ms beside the case (26 December: the summary sums it by package and other rows)

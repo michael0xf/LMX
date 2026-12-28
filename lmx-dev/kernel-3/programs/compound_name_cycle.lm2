@@ -1,0 +1,16 @@
+# in a cycle
+CnH:
+    n :int 5
+    k :int 1
+Cn7:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        i :int 0
+        while: i < 4
+            d\n += i
+            d\k *= 2
+            i := i + 1
+        return: CnH\n + CnH\k
+end: Cn7

@@ -1,0 +1,128 @@
+# array_queries.lm2 (mac-numbers, 27 December): the five queries of an Array (fable_pc, D); 0, or the number of the check that went wrong
+include: "<stddef.h>"
+
+Open:
+    return: int
+    x :[][3]int
+    take:
+        throws: ArrayQueryError
+        c :@ArrayAxisConstraint ArrayAxis\get(@x, 0U)
+        # an axis that the description does not write stays unspecified (:2093); the length tells the extent
+        if: c\known != 0 || ArrayExtent\get(@x, 0U) != 2U || ArrayExtent\get(@x, 1U) != 3U || ArrayDenseStride\get(@x, 0U) != 3U
+            return: 1
+        return: 0
+
+Two:
+    return: size_t
+    x :[][]int
+    take:
+        throws: ArrayQueryError
+        return: ArrayExtent\get(@x, 0U)
+
+Good:
+    return: int
+    take:
+        throws: ArrayQueryError
+        a :[2][3]int [[1 2 3] [4 5 6]]
+        one :[]int [7 8 9]
+        none :[]int []
+        if: ArrayRank\get(@a) != 2U
+            return: 2
+        if: ArrayRank\get(@one) != 1U
+            return: 3
+        if: ArrayExtent\get(@a, 0U) != 2U || ArrayExtent\get(@a, 1U) != 3U
+            return: 4
+        if: ArrayDenseStride\get(@a, 0U) != 3U || ArrayDenseStride\get(@a, 1U) != 1U
+            return: 5
+        c :@ArrayAxisConstraint ArrayAxis\get(@a, 1U)
+        if: c\known != 1 || c\extent != 3U
+            return: 6
+        # each query gives a record of its own
+        c\extent := 9U
+        e :@ArrayAxisConstraint ArrayAxis\get(@a, 1U)
+        if: e\extent != 3U || c\extent != 9U
+            return: 7
+        d :lmx ArrayActualType\get(@a)
+        if: d = 0
+            return: 8
+        if: ArrayExtent\get(@none, 0U) != 0U || ArrayExtent\get(@one, 0U) != 3U
+            return: 9
+        return: Open\take(a)
+
+NoArray:
+    return: int
+    take:
+        throws: ArrayQueryError
+        return: (cast: (int) ArrayRank\get(0))
+
+NoAxis:
+    return: int
+    take:
+        throws: ArrayQueryError
+        a :[2][3]int [[1 2 3] [4 5 6]]
+        return: (cast: (int) ArrayDenseStride\get(@a, 2U))
+
+Ambiguous:
+    return: int
+    take:
+        throws: ArrayQueryError
+        a :[2][3]int [[1 2 3] [4 5 6]]
+        return: (cast: (int) Two\take(a))
+
+GoodRun:
+    return: int
+    run:
+        r :int 0
+        r := Good\take()
+        catch:
+            reason :@char
+            ArrayQueryError:
+                r := -1
+        return: r
+
+AmbiguousRun:
+    return: int
+    run:
+        r :int 0
+        r := Ambiguous\take()
+        catch:
+            reason :@char
+            ArrayQueryError:
+                r := -1
+        return: r
+
+NoArrayRun:
+    return: int
+    run:
+        r :int 0
+        r := NoArray\take()
+        catch:
+            reason :@char
+            ArrayQueryError:
+                r := -1
+        return: r
+
+NoAxisRun:
+    return: int
+    run:
+        r :int 0
+        r := NoAxis\take()
+        catch:
+            reason :@char
+            ArrayQueryError:
+                r := -1
+        return: r
+
+Probe:
+    return: int
+    run:
+        r :int GoodRun\run()
+        if: r != 0
+            return: r
+        if: AmbiguousRun\run() != -1
+            return: 10
+        if: NoArrayRun\run() != -1
+            return: 11
+        if: NoAxisRun\run() != -1
+            return: 12
+        return: 0

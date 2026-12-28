@@ -1,0 +1,21 @@
+# a program with its own slice: its own list is taken
+slice:
+    return: int
+    run:
+        throws: Own
+        throw: Own()
+Outer:
+    return: int
+    run:
+        throws: copy(@(slice\run\throws))
+        return: slice\run()
+Probe:
+    return: int
+    run:
+        v :int 0
+        if: v = 0
+            v := Outer\run()
+            catch:
+                Own:
+                    v := 5
+        return: v

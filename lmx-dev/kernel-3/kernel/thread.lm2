@@ -212,6 +212,12 @@ immutable:
                 fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
                 if: fields = 0
                     return: 0
+                # the kernel is one for the process: the arena of every made Thread holds its address, as thread.lm2's other maker hands it
+                maker :@KernelLmx Thread\ref_lmx\current()
+                if: maker != 0 && arena\program_graph = 0
+                    making :@KernelArena item_to_ref_KernelArena\arena(maker)
+                    if: making != 0
+                        arena\program_graph := making\program_graph
                 @KernelLmx:
                     mail := Post\arena\create(arena)
                     slot := Schedule\arena_owner_limit\create(arena item limit)
@@ -498,6 +504,22 @@ immutable:
                 before :@ (fields\catching)@
                 (fields\catching)@ := point
                 return: before
+            # a scope with `finally:` is where a stop leaps to as well: the landing of the turn as it was
+            landed_at:
+                if: fields = 0
+                    return: 0
+                before :@ (fields\landing)@
+                (fields\landing)@ := point
+                return: before
+            # while the actions after a stop run the stop is not asked again; the guard that is innermost now is kept, so that a failure that leaves them ends that
+            held:
+                if: fields = 0
+                    return: 0
+                before :@ (fields\held_guard)@
+                (fields\held_guard)@ := (fields\catching)@
+                if: (fields\held_guard)@ = 0
+                    (fields\held_guard)@ := (cast: (@) fields)
+                return: before
             # the words the leap carries
             words:
                 if: fields = 0
@@ -530,6 +552,18 @@ immutable:
                 if: fields = 0
                     return: 0
                 return: (fields\leap_aborts)@
+            back_landing:
+                if: fields != 0
+                    (fields\landing)@ := before
+                return: 0
+            released:
+                if: fields != 0
+                    (fields\held_guard)@ := before
+                return: 0
+            stopped:
+                if: fields = 0
+                    return: 0
+                return: (fields\leap_stop)@
         # THE RECORD OF AN OWNER'S ACTIVE PLACES (LMX_semantics 17.2, «The active frame of `outer` supplies the place»; plan item 33). The entry of a method that makes a place of an owner links its
         # record for the time of the call; an entry reached below it, by an address or from a stranger's method, finds the place there. The nearest record is that of the innermost activation
         owners_to_ref:
@@ -601,6 +635,9 @@ immutable:
                 fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
                 if: fields != 0 && (fields\catching)@ != 0
                     point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\catching)@)
+                    if: (fields\held_guard)@ = (fields\catching)@
+                        (fields\held_guard)@ := 0
+                    (fields\leap_stop)@ := 0
                     (fields\leap_words)@ := (cast: (@) words)
                     (fields\leap_aborts)@ := aborts
                     c.longjmp(point@, 1)
@@ -619,6 +656,7 @@ immutable:
                     Platform\text\abort("lmx: sys.endturn where no turn runs\n")
                     return: status\invalid
                 point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\landing)@)
+                (fields\leap_stop)@ := 1
                 c.longjmp(point@, 1)
                 return: status\ok
         work_to_int:
@@ -627,7 +665,7 @@ immutable:
             # sys.endturn. Between the operations of the program every record of the system is whole: so the check stands in the loops of the program and never in the system's own
             again:
                 fields :@ThreadFields item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
-                if: fields = 0 || (fields\landing)@ = 0 || Memory\flag\load(fields\running) != 0
+                if: fields = 0 || (fields\landing)@ = 0 || (fields\held_guard)@ != 0 || Memory\flag\load(fields\running) != 0
                     return: poll\work
                 Thread\turn_to_int\end()
                 return: 0
@@ -1042,6 +1080,8 @@ immutable:
                 if: c.setjmp((cast: (@) @point)) = 0
                     (fields\body_status)@ := item_entry\dispatch(item entry)
                 (fields\landing)@ := 0
+                (fields\leap_stop)@ := 0
+                (fields\held_guard)@ := 0
                 # sys.endturn leaps over the guards of the turn: none of their landings lives on
                 (fields\catching)@ := 0
                 (fields\owners)@ := 0

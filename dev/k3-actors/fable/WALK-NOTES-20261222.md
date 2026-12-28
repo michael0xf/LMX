@@ -3361,3 +3361,20 @@ field call; `parts\sign` read from a bare `@` place that took the call's result 
 unknown Structure, approved 26 December, if it is not built yet).
 **`const:` or bare:** both are the book's; the rows of today are of bare fields, the library's are under `const:`.
 Bare first; `const:` when a row of a const field called by a path passes.
+
+**Section 79, the form tried (mac-numbers, 28 Dec, by letter; his run on the Mac over release 228; the minimal
+programs are with Opus, not read by me).** The field form works where the stored method has a plain formal:
+`math.linear\slogdet(@e)` gives the right answer with the result's model at the package's root. The three things I
+had named each met a refusal or a break. What each owes, by CALL-THROUGH-A-FIELD §1 («What is called is the STORED
+target, with its own inputs, `return` and `throws`»):
+1. A result TYPE written by a path in the stored method's group breaks the program: a defect. The stored target's
+   own `return` governs, as at a direct call of it.
+2. An automatic TYPE input behind a field (`T :lmx`, `A :T`) is refused (`lm_field_shape_0`): owed. The translator
+   writes a field call by the method WRITTEN in the field's declaration, so it fills `T` with the actual's TYPE as
+   at a direct call of that method; the interpreter does so from the stored target's group at the reached call. A
+   method stored later is assumed to have the written one's shape, as for every other input.
+3. A bare `@` place that took the call's result, then `parts\sign`: the declaration does not make the Structure
+   known (section 57, withdrawn), so it is the step by name (plan 37; the author, 26 December). If that slice does
+   not reach a place filled from a call, this is its next row. A program may also write the TYPE of the place.
+None of the three is a reason for another form. Until 1 and 2 are mended he keeps what works; the whole package
+turns to the field form at once after.

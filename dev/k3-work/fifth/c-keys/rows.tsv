@@ -4,3 +4,6 @@ c_moved_far	../programs/c_moved_far.lm2	CKeyProbe\run	11	s3527/01b: c.memmove be
 c_moved_far_letter	../programs/c_moved_far_letter.lm2	-	11	the same by a letter
 c_measured	../programs/c_measured.lm2	CKeyProbe\run	2	a value taken from c.strlen
 c_measured_letter	../programs/c_measured_letter.lm2	-	2	the same by a letter
+c_roots	../programs/c_roots.lm2	CKeyProbe\run	49	c.sqrt and c.sqrtf under <math.h>
+c_roots_letter	../programs/c_roots_letter.lm2	-	49	the same by a letter
+c_roots_unheaded_letter	../programs/c_roots_unheaded_letter.lm2	-	126	without <math.h> no row: refused by words, the product built

@@ -1,0 +1,18 @@
+# sqrt and sqrtf of the program, compiled
+include: "<math.h>"
+math:
+    case:
+        double:
+            x :double
+            return: double
+            sqrt:
+                return: c.sqrt(x)
+        float:
+            x :float
+            return: float
+            sqrt:
+                return: c.sqrtf(x)
+CKeyProbe:
+    return: int
+    run:
+        return: (cast: (int) (math\case\double\sqrt(16.0) * 10.0 + math\case\float\sqrt(81.0)))

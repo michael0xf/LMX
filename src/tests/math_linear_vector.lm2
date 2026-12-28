@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        a :[3]double [1.0 2.0 3.0]
+        x :double math.linear\norm(a)
+        return: (cast: (int) x)

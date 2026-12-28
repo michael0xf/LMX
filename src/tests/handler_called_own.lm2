@@ -1,0 +1,12 @@
+# the same, and the handler has its own `n`, which is read: 7
+HandlerCalledOwn:
+    return: int
+    run:
+        n :int 3
+        catch:
+            return: int
+            Read:
+                n :int 7
+                return: n
+        return: HandlerCalledOwn\run\catch\Read()
+end: HandlerCalledOwn

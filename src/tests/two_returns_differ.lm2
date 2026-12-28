@@ -1,0 +1,7 @@
+Probe:
+    return: @int
+    take:
+        return: 2
+    return: int
+    run:
+        return: 1

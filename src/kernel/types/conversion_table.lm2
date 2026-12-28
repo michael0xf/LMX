@@ -70,6 +70,167 @@ immutable:
                 older_fields\value := record
                 return: 0
         ---
+        # THE PRIMITIVE CONVERSIONS, one place that everybody asks, the interpreter and compiled code at run time. What a conversion gives is C's; whether it may be made is the actor's table
+        value_to_int:
+            value :@StaticValue
+            return: int
+            # 1 where the value is not zero
+            truth:
+                if: value\floating = 2
+                    return: (cast: (int) (value\floated != (cast: (ldouble) 0)))
+                return: (cast: (int) (value\magnitude != 0ULL))
+            # the value made a `bool`
+            logical:
+                said :int ConversionTable\value_to_int\truth(value)
+                value\floating := 0
+                value\exponent := 0
+                value\negative := 0
+                value\magnitude := (cast: (ulonglong) said)
+                value\type := 0
+                return: 0
+            # an exact decimal that is a whole number made one, 1; 0 where it is not, and the value stays as it was
+            whole:
+                if: value\floating != 1
+                    return: 0
+                while: value\exponent < 0 && value\magnitude != 0ULL && value\magnitude % 10ULL = 0ULL
+                    value\magnitude := value\magnitude / 10ULL
+                    value\exponent := value\exponent + 1
+                if: value\exponent < 0 && value\magnitude != 0ULL
+                    return: 0
+                left :int value\exponent
+                while: left > 0
+                    if: value\magnitude > (cast: (ulonglong) -1) / 10ULL
+                        return: 0
+                    value\magnitude := value\magnitude * 10ULL
+                    left := left - 1
+                value\exponent := 0
+                value\floating := 0
+                return: 1
+        ---
+        arena_value_type_to_int:
+            arena :@KernelArena
+            value :@StaticValue
+            type :@KernelLmx
+            return: int
+            # the value as one of the floating TYPE type: from the exact decimal by the C library's correct rounding, from a floating value by C's conversion, from an integer; 0, or 1 where memory is short
+            converted:
+                single :int (cast: (int) (type = Literal\arena_spelled\system(arena "float")))
+                double_of :int (cast: (int) (type = Literal\arena_spelled\system(arena "double")))
+                if: value\floating = 1
+                    numeral :@char (cast: (@char) Memory\count_size\allocate(64U 1U))
+                    if: numeral = 0
+                        return: 1
+                    sign :@char ""
+                    if: value\negative != 0
+                        sign := "-"
+                    c.sprintf(numeral "%s%llue%d" sign value\magnitude value\exponent)
+                    if: single != 0
+                        value\floated := (cast: (ldouble) Memory\text_end_to_float\parse(numeral c.NULL))
+                    else:
+                        if: double_of != 0
+                            value\floated := (cast: (ldouble) Memory\text_end_to_double\parse(numeral c.NULL))
+                        else:
+                            value\floated := Memory\text_end_to_ldouble\parse(numeral c.NULL)
+                        ---
+                    Memory\address\free(numeral)
+                else:
+                    if: value\floating = 0
+                        value\floated := (cast: (ldouble) value\magnitude)
+                        if: value\negative != 0
+                            value\floated := (cast: (ldouble) 0) - value\floated
+                        ---
+                    if: single != 0
+                        value\floated := (cast: (ldouble) (cast: (float) value\floated))
+                    if: double_of != 0
+                        value\floated := (cast: (ldouble) (cast: (double) value\floated))
+                    ---
+                value\floating := 2
+                value\slot := 0
+                value\type := type
+                value\negative := 0
+                value\magnitude := 0ULL
+                value\exponent := 0
+                return: 0
+            # a floating value made an integer by truncation toward zero (C99 6.3.1.4)
+            truncated:
+                if: value\floating = 1
+                    ConversionTable\arena_value_type_to_int\converted(arena value Literal\arena_spelled\system(arena "ldouble"))
+                whole_part :longlong (cast: (longlong) value\floated)
+                value\floating := 0
+                value\type := 0
+                value\exponent := 0
+                value\negative := (cast: (int) (whole_part < 0))
+                if: whole_part < 0
+                    value\magnitude := (cast: (ulonglong) (0 - whole_part))
+                else:
+                    value\magnitude := (cast: (ulonglong) whole_part)
+                return: 0
+        ---
+        arena_type_value_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            value :@StaticValue
+            return: int
+            # 1 where the actor's table has no route for a value that is no whole number into the integer TYPE type (a whole number is made one before this is asked)
+            routeless:
+                if: value\floating = 3
+                    return: 1
+                class :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+                integer_place :int (cast: (int) (class != 0 && (class = Types\arena_to_ref_lmx\signed_class(arena) || class = Types\arena_to_ref_lmx\unsigned_class(arena))))
+                from :@KernelLmx value\type
+                if: integer_place != 0 && value\floating = 1
+                    from := 0
+                else:
+                    if: from = 0 || ConversionTable\admits\allowed(arena from type) != 0
+                        return: 0
+                return: 1
+            pointer:
+                if: type = 0
+                    return: 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\bigint_cell(arena type) = 0))
+        ---
+        arena_type_value_to_ref_byte:
+            arena :@KernelArena
+            type :@KernelLmx
+            value :@StaticValue
+            refused :@int
+            return: @byte
+            # the record, in arena, of value converted into the scalar TYPE type of C; 0 where no conversion gives one, and *refused 1 where it is the table that has no route
+            converted:
+                refused@ := 0
+                if: type = 0 || value\floating = 3
+                    return: 0
+                of_pointer :int ConversionTable\arena_type_value_to_int\pointer(arena value\type value)
+                floating_place :int (cast: (int) (ConversionTable\arena_type_value_to_int\pointer(arena type value) = 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)))
+                if: Static\arena_type_to_int\scalar(arena type) = 0 || (of_pointer != 0 && floating_place != 0)
+                    return: 0
+                if: floating_place != 0
+                    if: ConversionTable\arena_value_type_to_int\converted(arena value type) != 0
+                        return: 0
+                    if: type = Literal\arena_spelled\system(arena "float")
+                        single :float (cast: (float) value\floated)
+                        return: Records\arena_description_source\write(arena type (cast: (@byte) @single))
+                    if: type = Literal\arena_spelled\system(arena "double")
+                        twice :double (cast: (double) value\floated)
+                        return: Records\arena_description_source\write(arena type (cast: (@byte) @twice))
+                    wide :ldouble value\floated
+                    return: Records\arena_description_source\write(arena type (cast: (@byte) @wide))
+                if: value\floating != 0 && ConversionTable\value_to_int\whole(value) = 0
+                    if: ConversionTable\arena_type_value_to_int\routeless(arena type value) != 0
+                        refused@ := 1
+                        return: 0
+                    if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\logical_class(arena)
+                        ConversionTable\value_to_int\logical(value)
+                    else:
+                        ConversionTable\arena_value_type_to_int\truncated(arena value type)
+                    ---
+                # any value made a `bool` is 1 where it is not 0 (C99 6.3.1.2), never the low byte of it
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\logical_class(arena) && value\magnitude != 0ULL
+                    value\magnitude := 1ULL
+                    value\negative := 0
+                return: Types\arena_type_negative_magnitude_to_ref_byte\kept(arena type value\negative value\magnitude)
+        ---
         arena_number_to_int:
             arena :@KernelArena
             @char: number

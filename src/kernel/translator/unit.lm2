@@ -1199,12 +1199,16 @@ immutable:
                             entry_at := entry_at + 1U
                         else:
                             entry_method := (cast: (@KernelLmx) state\directs[direct_at])
-                            direct_at := direct_at + 1U
-                            state\direct_making := 1
+                            state\direct_making := (cast: (int) (cast: (uintptr_t) state\directs[direct_at + 1U]))
+                            direct_at := direct_at + 2U
                         entry_sink :@LowerText LowerOut\to_ref_text\new()
                         if: entry_sink = 0
                             return: 1
-                        entry_outcome :int Walk\state_entry_text_to_int\block(state entry_method entry_sink)
+                        entry_outcome :int 0
+                        if: state\direct_making = 3
+                            entry_outcome := Walk\state_guard_text_to_int\block(state entry_method entry_sink)
+                        else:
+                            entry_outcome := Walk\state_entry_text_to_int\block(state entry_method entry_sink)
                         state\direct_making := 0
                         if: entry_outcome != 0
                             if: entry_outcome = 2

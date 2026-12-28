@@ -4,6 +4,105 @@ include: "<stdio.h>"
 immutable:
     Arrays:
         import: @layout
+        index_source_axis_to_size_t:
+            source :@KernelLmx
+            axis :size_t
+            return: size_t
+            # the extent of an axis of the Array that an index through a pointer designates, from its own TYPE, or the one its length fixes (LMX_semantics :2189; fable_pc,
+            # 27 December: a pointer's strides are the target's, read as it runs); where neither tells it, the failure interpreter
+            stride:
+                if: source = 0
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: a dereference of a null pointer\n", 1)
+                    return: 0U
+                size_t: rank := 0U, extent := 0U
+                if: Arrays\query_source_axis_to_int\held((cast: (@) source) axis @rank @extent) != 0
+                    Thread\raise_to_int\failed("lmx: the failure interpreter: an index needs an extent that neither the TYPE of the Array nor its length tells\n", 1)
+                    return: 0U
+                return: extent
+        ---
+        query_source_to_ref_lmx:
+            source :@
+            return: @KernelLmx
+            # the Array TYPE that the value at source carries; 0 where source is no Array value
+            described:
+                if: source = 0
+                    return: 0
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                type :@KernelLmx Records\value\type_of((cast: (@byte) source))
+                if: type = 0 || arena = 0
+                    return: 0
+                if: ((cast: (@KernelTypeFields) type\storage))\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                return: type
+        ---
+        query_source_axis_to_int:
+            source :@
+            axis :size_t
+            @size_t: rank extent
+            return: int
+            # rank: the number of the axes. extent: the size the description writes for the axis, 0 where it writes none.
+            # 0 written; 1 unwritten; 2 no axis of that number; 3 source is no Array
+            written:
+                rank@ := 0U
+                extent@ := 0U
+                type :@KernelLmx Arrays\query_source_to_ref_lmx\described(source)
+                if: type = 0
+                    return: 3
+                shape :@KernelLmx (cast: (@KernelLmx) (((cast: (@KernelTypeFields) type\storage))\axes)@)
+                rank@ := length(shape)
+                if: axis >= length(shape)
+                    return: 2
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                cell :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape axis))
+                if: cell = 0 || Records\value\type_of(cell) != Types\arena_to_ref_lmx\size(arena)
+                    return: 1
+                extent@ := (cast: (@size_t) cell)@
+                return: 0
+            # the extent that the value HAS at the axis: the written one, or, with that axis alone unwritten, the length by the product of the others (:2093)
+            # 0 told; 2 no axis of that number; 3 source is no Array; 4 the description and the length do not fix it
+            held:
+                size_t: axes := 0U, size := 0U, other := 0U, unused := 0U, known := 1U
+                code :int Arrays\query_source_axis_to_int\written(source axis @axes @size)
+                rank@ := axes
+                if: code != 1
+                    extent@ := size
+                    return: code
+                i :size_t 0U
+                while: i < axes
+                    if: i != axis
+                        if: Arrays\query_source_axis_to_int\written(source i @unused @other) != 0
+                            return: 4
+                        known := known * other
+                    i += 1U
+                if: known = 0U || length((cast: (@KernelLmx) source)) % known != 0U
+                    return: 4
+                extent@ := length((cast: (@KernelLmx) source)) / known
+                return: 0
+        ---
+        query_known_extent_to_ref_lmx:
+            known :int
+            extent :size_t
+            return: @KernelLmx
+            # the answer of `ArrayAxis\get`: a new Structure of two records, of `int` and of `size_t`, made as it runs, so that a product needs no graph of the program for it
+            # (`merge` would need one, and `start: compact` refuses that); 0 without memory
+            made:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    return: 0
+                pair :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+                if: pair = 0
+                    return: 0
+                cells :@@ (cast: (@@) pair\storage)
+                number :int known
+                size :size_t extent
+                cells[0] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) @number)
+                cells[1] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @size)
+                if: cells[0] = 0 || cells[1] = 0
+                    return: 0
+                # the cells are named as the model's, so that a method the interpreter runs finds `known` and `extent` by name; a translated one takes them by place
+                if: Names\arena_slot_bytes_count\bind(arena @cells[0] "known" 5U) != 0 || Names\arena_slot_bytes_count\bind(arena @cells[1] "extent" 6U) != 0
+                    return: 0
+                return: pair
         arena_description_product_unknown:
             arena :@KernelArena
             description :@KernelLmx
@@ -728,6 +827,12 @@ immutable:
                 have :longlong (cast: (longlong) length(source))
                 if: step = 0LL
                     Platform\text\abort("lmx: a slice step of zero\n")
+                # a bound below zero counts from the end and is then clipped to the interval of the step's direction, [0, N] or [-1, N - 1] (TERNARY_AND_SLICES section 8)
+                least :longlong 0LL
+                most :longlong have
+                if: step < 0LL
+                    least := 0LL - 1LL
+                    most := have - 1LL
                 from :longlong 0LL
                 if: step < 0LL
                     from := have - 1LL
@@ -735,8 +840,10 @@ immutable:
                     from := start
                     if: from < 0LL
                         from := from + have
-                    if: from < 0LL || from > have || (step < 0LL && from = have)
-                        Platform\text\abort("lmx: a slice bound is outside the Array\n")
+                    if: from < least
+                        from := least
+                    if: from > most
+                        from := most
                 return: (cast: (size_t) from)
             ---
             count:
@@ -746,16 +853,26 @@ immutable:
                 if: step < 0LL
                     to := -1LL
                 if: flags >= 2
+                    least :longlong 0LL
+                    most :longlong have
+                    if: step < 0LL
+                        least := 0LL - 1LL
+                        most := have - 1LL
                     to := stop
                     if: to < 0LL
                         to := to + have
-                    if: to < 0LL || to > have
-                        Platform\text\abort("lmx: a slice bound is outside the Array\n")
+                    if: to < least
+                        to := least
+                    if: to > most
+                        to := most
                 selected :longlong 0LL
                 if: step > 0LL && to > from
-                    selected := (to - from + step - 1LL) / step
+                    selected := 1LL + (to - from - 1LL) / step
                 if: step < 0LL && from > to
-                    selected := (from - to - step - 1LL) / (0LL - step)
+                    if: step < 0LL - 9223372036854775807LL
+                        selected := 1LL
+                    else:
+                        selected := 1LL + (from - to - 1LL) / (0LL - step)
                 return: (cast: (size_t) selected)
         ---
         slice_destination_source_width_flags_bounds_to_int:
@@ -775,8 +892,10 @@ immutable:
                 done :size_t 0U
                 while: done < taken
                     Memory\destination_source_count\copy(into + done * width, of + (cast: (size_t) from) * width, width)
-                    from := from + step
                     done := done + 1U
+                    # no index past the last is made: with a huge step it would leave the range of the number
+                    if: done < taken
+                        from := from + step
                 return: 0
         ---
         duplicate_fields_owner_to_ref_lmx:
@@ -1130,6 +1249,23 @@ immutable:
                     return: 0
                 return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)
         ---
+        array_to_ref_char:
+            item :@KernelLmx
+            return: @char
+            # the characters of an Array of char with a zero behind them, in the Arena of the current Thread; 0 where memory is short
+            terminated:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0 || item = 0
+                    return: 0
+                length :size_t item\length
+                made :@char (cast: (@char) Arena\arena_count_alignment_owner_behind\allocate(arena length + 1U 1U item 0U))
+                if: made = 0
+                    return: 0
+                if: length != 0U
+                    Memory\destination_source_count\copy((cast: (@byte) made) (cast: (@byte) item\storage) length)
+                made[length] := '\0'
+                return: made
+        ---
         offset_levels_axes_count_to_ref_lmx:
             size_t: offset levels
             axes :@KernelLmx
@@ -1156,3 +1292,85 @@ immutable:
                 if: description = 0
                     return: 0
                 return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)
+
+# THE FIVE QUERIES OF AN ARRAY (LMX_semantics :2253; ARRAY_STORAGE «Array common descriptors»; fable_pc, 27 December, D): `ArrayActualType\get`, `ArrayRank\get`, `ArrayAxis\get`,
+# `ArrayExtent\get`, `ArrayDenseStride\get`, reading the record of the TYPE by the kernel's model `KernelTypeFields`: no port, and no field name is public. The source is the address
+# of a live Array value (`@a`, or a pointer to one). A source that is no Array, an axis it does not have and an extent that the description and the length do not fix are each the
+# declared failure `ArrayQueryError`, never a zero. The two helpers decide; the queries raise.
+ArrayAxisConstraint:
+    known :int 0
+    extent :size_t 0U
+
+ArrayQueryError:
+    reason :@char
+
+ArrayActualType:
+    source :@
+    return: lmx
+    get:
+        throws: ArrayQueryError
+        held :lmx Arrays\query_source_to_ref_lmx\described(source)
+        if: held = 0
+            why :@char "the source is no Array"
+            throw: ArrayQueryError(why)
+        return: held
+
+ArrayRank:
+    source :@
+    return: size_t
+    get:
+        throws: ArrayQueryError
+        size_t: rank := 0U, size := 0U
+        if: Arrays\query_source_axis_to_int\written(source 0U @rank @size) = 3
+            why :@char "the source is no Array"
+            throw: ArrayQueryError(why)
+        return: rank
+
+ArrayAxis:
+    source :@
+    axis :size_t
+    return: @ArrayAxisConstraint
+    get:
+        throws: ArrayQueryError
+        size_t: rank := 0U, extent := 0U
+        code :int Arrays\query_source_axis_to_int\written(source axis @rank @extent)
+        if: code > 1
+            refused :@char "the source is no Array, or has no axis of that number"
+            throw: ArrayQueryError(refused)
+        # a new record of its own for every query: the caller may write into it
+        made :@ Arrays\query_known_extent_to_ref_lmx\made((cast: (int) (code = 0)) extent)
+        why :@char "no memory for the answer"
+        if: made = 0
+            throw: ArrayQueryError(why)
+        return: (cast: (@ArrayAxisConstraint) made)
+
+ArrayExtent:
+    source :@
+    axis :size_t
+    return: size_t
+    get:
+        throws: ArrayQueryError
+        size_t: rank := 0U, extent := 0U
+        code :int Arrays\query_source_axis_to_int\held(source axis @rank @extent)
+        if: code != 0
+            why :@char "the source is no Array, has no axis of that number, or neither its description nor its length fixes that extent"
+            throw: ArrayQueryError(why)
+        return: extent
+
+ArrayDenseStride:
+    source :@
+    axis :size_t
+    return: size_t
+    get:
+        throws: ArrayQueryError
+        size_t: rank := 0U, extent := 0U, stride := 1U, limit := (cast: (size_t) -1), i := axis + 1U
+        why :@char "the source is no Array, or has no axis of that number"
+        if: Arrays\query_source_axis_to_int\written(source axis @rank @extent) > 1
+            throw: ArrayQueryError(why)
+        why := "an extent after the axis is not fixed, or the stride does not fit size_t"
+        while: i < rank
+            if: Arrays\query_source_axis_to_int\held(source i @rank @extent) != 0 || (extent != 0U && stride > limit / extent)
+                throw: ArrayQueryError(why)
+            stride := stride * extent
+            i += 1U
+        return: stride

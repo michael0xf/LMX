@@ -1,0 +1,78 @@
+include: "<stddef.h>"
+
+# array_automatic_letter.lm2: the same by a letter; 77, or the number of the check
+g:
+    T :lmx
+    A :T
+    return: int
+    place:
+        throws: ArrayQueryError
+        b :[2][3]double
+        # row 1: the element by both coordinates, the TYPE inside equals the outer one, a store leaves the caller's Array; the shape by the queries
+        if: A[1][2] != 6.0 || type(A) != type(b) || length(A) != 6U
+            return: 1
+        if: ArrayRank\get(@A) != 2U || ArrayExtent\get(@A, 0U) != 2U || ArrayExtent\get(@A, 1U) != 3U
+            return: 2
+        A[1][2] := 50.0
+        if: A[1][2] != 50.0 || A[5] != 50.0
+            return: 3
+        return: 0
+    other:
+        # row 2: the same method takes a [3][2]
+        if: A[2][1] != 6.0 || length(A) != 6U
+            return: 4
+        return: 0
+    corner:
+        # one method, two TYPEs: each has its own strides, A[1][1] is 5 of [2][3] and 4 of [3][2]
+        return: (cast: (int) A[1][1])
+
+Body:
+    return: int
+    run:
+        a :[2][3]double [[1.0 2.0 3.0] [4.0 5.0 6.0]]
+        w :[3][2]double [[1.0 2.0] [3.0 4.0] [5.0 6.0]]
+        r :int 0
+        r := g\place(a)
+        catch:
+            reason :@char
+            ArrayQueryError:
+                r := 90
+        if: r != 0
+            return: r
+        if: a[1][2] != 6.0
+            return: 5
+        a[1][2] := 6.0
+        if: g\corner(a) != 5 || g\corner(w) != 4
+            return: 6
+        return: g\other(w)
+
+Probe:
+    return: int
+    run:
+        r :int Body\run()
+        if: r != 0
+            return: r
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,19 @@
+# the same, read through the pointer on both roads: the code of 't', 116
+ThrownTextPlace:
+    Calls:
+        return: int
+        fail:
+            throws: E
+            throw: E("text")
+    return: int
+    run:
+        x :int 0
+        ---
+            x := ThrownTextPlace\Calls\fail()
+            catch:
+                said :@char
+                E:
+                    x := (cast: (int) said@)
+        ---
+        return: x
+end: ThrownTextPlace

@@ -1,0 +1,19 @@
+# a text written at the `throw:` into a place `:@char`: the pointer is to its characters, which a zero follows. 4
+ThrownText:
+    Calls:
+        return: int
+        fail:
+            throws: E
+            throw: E("text")
+    return: int
+    run:
+        x :int 0
+        ---
+            x := ThrownText\Calls\fail()
+            catch:
+                said :@char
+                E:
+                    x := c.strlen(said)
+        ---
+        return: x
+end: ThrownText

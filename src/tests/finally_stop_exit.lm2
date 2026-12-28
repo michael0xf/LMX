@@ -1,0 +1,31 @@
+# an action that returns after a stop takes its place; the Thread is still asked to stop, so the next loop stops it again, and that scope's action gives
+# the exit: 5. A hold left behind would loop for ever
+FinallyStopExitAsk:
+    import: @layout
+    return: int
+    ask:
+        fields :@ThreadFields Thread.item_to_ref_ThreadFields\fields(Thread.ref_lmx\current())
+        sys.memory\flag_value\store(fields\running 0)
+        return: 0
+FinallyStopExit:
+    import: @layout
+    Calls:
+        return: int
+        inner:
+            i :int 0
+            finally:
+                return: 3
+            FinallyStopExitAsk\ask()
+            while: 1 = 1
+                i += 1
+            return: 4
+    return: int
+    run:
+        int: x := 0, i := 0
+        finally:
+            c.exit(x + 2)
+        x := FinallyStopExit\Calls\inner()
+        while: 1 = 1
+            i += 1
+        return: 7
+end: FinallyStopExit

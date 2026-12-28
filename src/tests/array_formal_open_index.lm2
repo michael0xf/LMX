@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+Open:
+    return: int
+    m :[][]double
+    take:
+        return: (cast: (int) m[1][2])
+
+Probe:
+    return: int
+    run:
+        a :[2][3]double [1.0 2.0 3.0 4.0 5.0 6.0]
+        return: Open\take(a)

@@ -1,0 +1,31 @@
+include: "<stddef.h>"
+
+# COPIED-METHOD-ROW section 7: the kernel is one for the process and its address is in every arena. A Thread made by Thread\arena_graph_limit\create in an
+# arena the program opened itself reads cells of the kernel (values of its places, not a call of a method) as the root does. 0 where every read is right.
+MadeThreadCell:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        Thread\item\make_current(thread)
+        # a Structure of the kernel and its cells, read in the kernel's graph (a constant of a place would be put into the code and nothing read)
+        poll :@KernelLmx @(Thread\poll)
+        places :size_t 0U
+        if: poll != 0
+            places := length(poll)
+        Thread\item\make_current(0)
+        if: poll = 0
+            return: 5
+        if: places < 2U
+            return: 6
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 7
+        return: 0

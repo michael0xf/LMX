@@ -1,4 +1,4 @@
-# `@M` handed to an input that keeps a body and is called: an address is no body; the translator says so and does not fall (it did, 24 December)
+# `@M` handed to an input whose `code()` value is taken: an address is called by its target (opus, 27 December: what is supplied decides); 7
 Done:
     return: int
     take:

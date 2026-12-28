@@ -1,0 +1,20 @@
+# two `yield` in one body of `for:`: 3, then 100, then 1500 after the loop: 31600, 112 in the exit
+YieldTwo:
+    Counter:
+        return: int
+        next:
+            total :int 0
+            for: (i :int 0) (i < 6) i++
+                total += i
+                if: i = 2
+                    yield: total
+                if: i = 4
+                    yield: total * 10
+            return: total * 100
+    return: int
+    run:
+        a :int YieldTwo\Counter\next()
+        b :int YieldTwo\Counter\next()
+        c :int YieldTwo\Counter\next()
+        return: a * 10000 + b + c
+end: YieldTwo

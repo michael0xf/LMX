@@ -1,0 +1,20 @@
+# an Array named at the `throw:` is no address for a pointer, as at a call: refused
+ThrownVariable:
+    Calls:
+        return: int
+        fail:
+            throws: E
+            why :[]char "said"
+            throw: E(why)
+    return: int
+    run:
+        x :int 0
+        ---
+            x := ThrownVariable\Calls\fail()
+            catch:
+                said :@char
+                E:
+                    x := c.strlen(said)
+        ---
+        return: x
+end: ThrownVariable

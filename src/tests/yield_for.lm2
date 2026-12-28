@@ -1,0 +1,16 @@
+# `yield` in the body of `for:`: the initial statement once, the flag of the step kept, three calls give 0, 1, 2. 3
+YieldFor:
+    Counter:
+        return: int
+        next:
+            for: (i :int 0) (i < 3) i++
+                yield: i
+            return: 9
+    return: int
+    run:
+        total :int 0
+        total += YieldFor\Counter\next()
+        total += YieldFor\Counter\next()
+        total += YieldFor\Counter\next()
+        return: total
+end: YieldFor

@@ -4109,3 +4109,25 @@ Windows and on Ubuntu (helper finds the way, Astra-2 lays it, the author signs t
 no development until the graph in memory holds only what the specification says — my word goes to the graph alone:
 dev/k3-actors/fable/NAME-TABLE-FORM-20261228.md, then the other tables and what else lies in the arena beside
 `{type value}`, a Structure's header and a row of a table.
+
+## 99. A bare path step from code into data with a non-ASCII name (28 Dec; mac-haiku through mac-opus; NOT ruled, parked)
+
+Settled by the book: bare `x` and `` `x` `` are different names — semantics :784 «Кавычки входят в точное имя: его байты —
+`60 5B 5D 60`», :733; the contract §4 says the same. So a name written in backquotes in code is declared in backquotes.
+Open: `Probe\Вложенная\a` written in code. Grammar 1.2 as published on 28 December has two sentences that pull apart:
+«структура, которую не вызывают, сохраняет любое допустимое грамматикой имя, и до неё доходит шаг пути `\`» and «В
+программном коде имя без кавычек может содержать вне ASCII только греческие буквы…». I lean to the second for every word
+written in code (the author: «идентификатор (без обратных кавычек)», «не нравится разрешать весь хаос utf-8»), which leaves
+such a field reachable by its place or by a string key and wants one clause in 1.2 — but no ruling before a count of such
+steps in his books, libraries and the acceptance (mac-finder) and mac-haiku's three rows. 231 is frozen; nothing changes now.
+
+**Section 99 RULED the same evening, against my lean: the FIRST reading stands.** The book's own row decides —
+rule_g0146_01a, grammar :146: «`цена`, `$sum` и `file.txt` — по одному имени. Поля данных могут носить эти названия
+независимо от ограничений на имена в программном коде», and its program reads `D\цена`, `D\$sum`, `D\file.txt` bare.
+mac-haiku's rows on his letters part (193492e81), both roads: a bare declaration with a bare path passes
+(`Probe\Вложенная\a`, 5); a bare declaration with a backquoted path is refused (another name); both in backquotes pass.
+So: the list of Greek letters restricts the names that code DECLARES (a method, an input, a local place); a step of a path
+names a field of data as the field is named; the backquotes are part of a name. No change of the kernel. One clarifying
+sentence for grammar 1.2, both editions, sent to Opus: «Ограничение относится к именам, которые объявляет сам код: метода,
+входа, локального места. Имя поля данных в пути пишется так, как поле названо: `D\цена`. Кавычки входят в имя: `` `цена` `` и
+`цена` — разные имена.»

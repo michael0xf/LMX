@@ -13,11 +13,17 @@ mail, thread.lm2. **Nothing run.**
 
 ## The form in four lines
 
-1. The builder — reader, parser, builder — is an LMX program: a Thread with its own arena.
+1. The builder — reader, parser, builder — is an LMX program with its own arena, made for a job.
 2. The result of the parse and everything it works with are its own ordinary LMX records.
 3. It creates another's graph: every finished record is made once, in the arena of the graph's owner; no draft is ever
    there, nothing is replaced there in place.
-4. Its own data go with it, or by the ordinary collection at the end of its turn.
+4. Its own data go with it when the job ends (or, for a builder that lives on, by the ordinary collection at the end
+   of its turn).
+
+**S1 is not the form the author asked for; it is the way to it.** In S1 the present builder still settles the tree in
+place — in the builder's own arena — and each finished record is made twice, once there and once by the Emit. The form is
+reached at S3z, when nothing settles in place and every finished record is made once, in the owner's arena. Nobody stops
+at S1.
 
 ## Opus's five points
 
@@ -55,22 +61,41 @@ records twice (S3a). Not promised: measured. Road C (plan item 49) is the end fo
 | Slice | What | Judge, beside the present ones (equal generations, stored text and C byte for byte, the whole table) |
 | --- | --- | --- |
 | S0, in work | Names as a table; the other tables; the fillers out | speed's account before and after |
-| **S1** | The builder's Thread and arena. The one method that reads a text keeps its name and its callers; inside it the request goes to the builder: the reader and the present builder work in the builder's arena, the Emit creates the finished graph in the owner's arena with its names. At the start the stub makes the builder's Thread first; the kernel's items are created in the sealed chain already finished | points 3 and 5; the 28.7 MB of the start's garbage gone from the sealed chain |
+| **S1** | The builder's own arena. The one method that reads a text keeps its name and its callers; inside it a builder is made for the job: the reader and the present builder work in the builder's arena, the Emit creates the finished graph in the owner's arena with its names, the builder ends and its arena with it. At the start the same call under the stub: the kernel's items are created in the sealed chain already finished | points 3 and 5; the 28.7 MB of the start's garbage gone from the sealed chain |
 | **S2** | The dense group in the Emit, with its readers (translator, interpreter, writer, `sys.translate`) | rows of groups by case; the stored text prints the group as written |
 | **S3a…** | The present builder's steps into the Emit, one a slice, the dearest first: a declaration with a finished value and its typed literal made once, straight from the tree; folding of known expressions; composite names and TYPE heads; declarations that wait for a Model | point 5 beside the last; in the builder's arena the settled copies are gone |
 | S3z | `Builder\arena_root\graph` (in place) deleted; the Emit is the builder | nothing calls it; «THE LIMIT» is gone from the head of builder.lm2 |
 | S4 | The reader's and the builder's memory that is no LMX record becomes ordinary records and local Arrays of the builder's Thread | finder's list (dev/k3-work/finder/READING-MEMORY-20261228.md) is empty; ASan |
 | S5 | Texts read at run through the same request: `sys.fromLmx` of a program, the tool's reading of a user's program, the debugger, the catalogue, the translator's two inner texts | point 3 in each caller's arena |
 
+## The request inside a running turn: a builder is made for the job and goes with it (ruled after fifth's facts)
+
+fifth (exchange.lm2 :2-5, :670-685, :1360-1398; turn.lm2 :157-172): `ask` only composes a letter; letters leave at the END
+of the sender's turn; the receiver takes the call in its next turn; the answer is a letter too, taken by the sender in a
+later turn of its own. So «ask the builder and go on in the same turn» does not exist by the mail. And the book gives the
+graph by a call: semantics 15.3.4, «`sys.fromLmx(text)` строит чистый граф из текста LMX».
+
+**Ruled (D):** the reading is a call, and the call makes a builder for the job — its own arena with its own root — runs the
+reader, the builder and the Emit with it, has the finished graph created in the caller's arena, and ends the builder; its
+arena goes with it. This is the first of the two lifetimes in the author's own sentence: «служебная информация в его графе,
+уходит вместе с ним или уборщиком мусора». The second — a builder that lives on and has turns of its own, emptied by the
+ordinary collection at the end of each — is lawful too and is not needed for S1. No mail, no turn nested in a turn.
+- The builder's working collections (its stack of steps, the lists of open levels) are records of ITS arena held from its
+  root — «нормальные данные Lmx с ссылками» — not local Arrays of a frame: a frame's local Array takes the arena of the
+  Thread that runs it, which inside the caller's turn is the caller's.
+- So nothing of the builder is taken from the caller's arena, not even for a moment: the judge of point 3 holds in the
+  middle of the call as at its end.
+- The same call serves the start under the stub; no Thread has to be made before the others for it.
+
 ## Facts wanted before S1 is written (each from the one who knows the code)
 
-- **How the request reaches the builder inside a running turn** (the tool, `sys.fromLmx`, the debugger need the graph in
-  the same turn): what the kernel's `ask` does today — fifth. The form is fixed either way: the request and the reply are
-  Messages, the builder's code runs as the builder's Thread (its local Arrays take ITS arena), its turn ends before the
-  caller goes on. Not fixed: whether that is a letter with a reply or a turn of the builder nested in the caller's.
-- **The order at the start:** the canonical arena is owned by the first Thread (coder). Which Thread is first when the
-  builder's is made before any graph, and what the builder's Thread needs of the base (contract CORE.md #base-bring-up) —
-  mac-opus.
+- **ANSWERED (fifth): what owns an arena in which no Thread runs, and by what means it is made and ended.** Its own
+  root holds the owner's record (roots\owner, one for an arena: message.lm2 :100, :149). `sys.thread` makes its child so:
+  the maker's turn opens the arena (`Message\canonical_chunk_size\open`), fills it by direct writing, makes the owner's
+  record (child.lm2 :11-31); a failed turn discards it and the arena is freed (:168-188). **For the builder the same
+  means:** its arena opened by the same call, ended at the end of the job by `Ownership\arena\release`; no list of
+  prepared children, since it does not outlive the call. The finished graph is created in the caller's arena under a
+  checkpoint, so that a refused text leaves the caller's arena as it was — a judge of S1.
 - **What the builder reads of the graph it has already given away** (Models, TYPEs, names of earlier texts of one job) and
   how many declarations wait for a Model across texts — sonnet, coder. In S1 one job is one request (the stub gives the
   kernel's items as one text already, stub.lm2 :292), so nothing waits across turns.

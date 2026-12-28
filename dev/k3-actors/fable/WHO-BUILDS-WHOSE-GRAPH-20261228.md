@@ -132,3 +132,20 @@ The collection runs only at the end of a turn; the stack of a running method is 
 freed and there is no free list; the walk does not go through a sealed record; a name does not hold a value. So the
 form above asks nothing new of it: an arena whose turn has ended with nothing reachable gives back every chunk. Its cost
 and a probe of `sys.fromLmx` follow on his page.
+
+## The collection measured (mac-sonnet, COLLECTOR-20261228.md, 40d1c378f; kernel 230)
+
+1. **Nothing alive:** the collection of 10 thousand, 100 thousand and 1 million records costs 11, 12 and 24 microseconds;
+   one chunk of 8 KB stays (the arena's root) of 7, 11 and 16; the dead is not walked. So an arena that a builder leaves
+   with nothing reachable is given back for nothing.
+2. **One live record in each chunk:** EVERYTHING is held — 1.04, 16.8 and 100.7 MB for 7, 11 and 16 records. This is what
+   a program pays today for keeping a graph that was read into its own arena beside the drafts.
+3. A text of 1 MB read by `sys.fromLmx` takes 57 MB of the arena; released and collected, 8 KB stay.
+4. The collection of 230 is quadratic in what is alive (100 thousand records with nine tenths alive: 20 s for 38 ms),
+   from the hash of the set of the walk; Opus has the mend in work.
+
+**What row 2 says beyond the builder (D, proposed to Opus, not ruled):** the chunks of an arena grow by doubling, so one
+live record can hold half of all the arena ever asked for — for ANY actor, not only one that reads a text. The book's
+«стабильный адрес не даёт недостижимому объекту неограниченной жизни» wants a bound on what a live record can hold: chunks
+of one modest size (a large request takes a chunk of its own) bound it by that size with no new mechanism; room reused
+inside a chunk is a larger step and only if a measure asks for it.

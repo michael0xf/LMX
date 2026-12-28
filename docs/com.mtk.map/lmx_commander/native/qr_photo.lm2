@@ -1,0 +1,307 @@
+include: "<qr/port_qr_view.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# The panel pair owns one photograph, one decoder and only the payload of
+# the currently selected code. Source coordinates survive swaps and zoom.
+NcQrPhoto:
+    State:
+        width :int 0
+        height :int 0
+        pixels :@uint 0
+        scan :@ 0
+        code :@c.NcQrCode 0
+        data :@c.NcQrData 0
+        count :int 0
+        index :int -1
+        kind :int 0
+        size :int 0
+        text :@char 0
+        points :@int 0
+        frames :@int 0
+        paint :@uint 0
+        room :int 0
+        x :int 0
+        y :int 0
+        w :int 0
+        h :int 0
+    ---
+    photo:
+        return: int
+        close:
+            c.nc_qr_layer(0 0 0 0 0)
+            c.free(State\paint)
+            State\paint := 0
+            State\room := 0
+            State\w := 0
+            State\h := 0
+            NcQr.handle\close(@(State\scan))
+            c.nc_image_free(State\pixels)
+            State\pixels := 0
+            State\width := 0
+            State\height := 0
+            c.free(State\points)
+            State\points := 0
+            State\frames := 0
+            c.free(State\code)
+            State\code := 0
+            c.free(State\data)
+            State\data := 0
+            State\count := 0
+            State\index := -1
+            State\kind := 0
+            State\size := 0
+            State\text := 0
+            return: 1
+    # NUL and control bytes are binary. Do not guess a character set for
+    # invalid UTF-8, Kanji segments or an unsupported ECI assignment.
+    payload:
+        d :@c.NcQrData
+        return: int
+        typeOf:
+            n :int d\payload_len
+            raw :@byte (cast: (@byte) d\payload)
+            if: n = 0 || c.memchr(raw 0 (cast: (size_t) n)) != 0
+                return: 2
+            if: d\data_type = c.QUIRC_DATA_TYPE_KANJI || (d\eci != 0U && d\eci != c.QUIRC_ECI_UTF_8)
+                return: 3
+            i :int 0
+            while: i < n
+                b :int raw[i]
+                i += 1
+                if: b < 128
+                    if: (b < 32 && b != 9 && b != 10 && b != 13) || b = 127
+                        return: 2
+                else:
+                    if: b < 194 || b > 244
+                        return: 3
+                    more :int 1 + (b >= 224) + (b >= 240)
+                    if: i + more > n
+                        return: 3
+                    tail :int raw[i]
+                    if: (b = 224 && tail < 160) || (b = 237 && tail > 159) || (b = 240 && tail < 144) || (b = 244 && tail > 143)
+                        return: 3
+                    while: more > 0
+                        if: raw[i] < 128 || raw[i] > 191
+                            return: 3
+                        i += 1
+                        more -= 1
+            return: 1
+    item:
+        i :int
+        return: int
+        select:
+            if: i < 0 || i >= State\count
+                return: 0
+            State\index := i
+            State\text := ""
+            State\size := 0
+            State\kind := -4
+            d :@c.NcQrData State\data
+            if: NcQr.pick\read(State\scan i State\code d) = 1 && d\payload_len >= 0 && d\payload_len < c.QUIRC_MAX_PAYLOAD
+                State\size := d\payload_len
+                State\text := (cast: (@char) d\payload)
+                State\text[State\size] := 0
+                State\kind := payload\typeOf(d)
+            return: State\kind
+    file:
+        src :@byte
+        count :int
+        return: int
+        open:
+            photo\close()
+            if: src = 0 || count <= 0 || c.nc_image_decode(src count @(State\pixels) @(State\width) @(State\height)) != 1
+                return: -1
+            n :int NcQr.pixels\scan(State\pixels State\width State\height @(State\scan))
+            if: n = 0
+                return: 0
+            if: n < 0
+                photo\close()
+                return: n
+            # Eight original coordinates, eight display coordinates and
+            # the position of each number in the text grid.
+            State\points := (cast: (@int) c.calloc((cast: (size_t) n) (18U * sizeof(int))))
+            State\code := (cast: (@c.NcQrCode) c.malloc(sizeof(c.NcQrCode)))
+            State\data := (cast: (@c.NcQrData) c.malloc(sizeof(c.NcQrData)))
+            if: State\points = 0 || State\code = 0 || State\data = 0
+                photo\close()
+                return: -2
+            State\frames := State\points + n * 8
+            State\count := n
+            i :int 0
+            while: i < n
+                c.quirc_extract(State\scan i State\code)
+                j :int 0
+                while: j < 4
+                    State\points[i * 8 + 2 * j] := c.nc_qr_corner_x(State\code j)
+                    State\points[i * 8 + 2 * j + 1] := c.nc_qr_corner_y(State\code j)
+                    j += 1
+                i += 1
+            item\select(0)
+            return: n
+    clip:
+        src :@byte
+        n :int
+        return: int
+        copy:
+            return: c.nc_qr_clip(src n)
+    cell:
+        x :int
+        y :int
+        return: int
+        hit:
+            if: x < State\x || y < State\y || x >= State\x + State\w || y >= State\y + State\h
+                return: -1
+            px :int (x - State\x) * c.nc_qr_cw() + c.nc_qr_cw() / 2
+            py :int (y - State\y) * c.nc_qr_ch() + c.nc_qr_ch() / 2
+            i :int 0
+            while: i < State\count
+                f :@int State\frames + i * 10
+                if: f[9] = y && x >= f[8] && x < f[8] + 1 + (i >= 9) + (i >= 99)
+                    return: i
+                if: c.nc_qr_inside(f px py)
+                    return: i
+                i += 1
+            return: -1
+    # A clipped detail view follows the selected code. A zoom of 100
+    # means fit, without changing any source or output dimension.
+    offset:
+        available :int
+        extent :int
+        original :int
+        axis :int
+        return: int
+        fit:
+            if: available >= extent || State\index < 0
+                return: (available - extent) / 2
+            a :@int State\points + State\index * 8 + axis
+            center :int (a[0] + a[2] + a[4] + a[6]) / 4
+            at :int available / 2 - c.nc_qr_project(center extent original)
+            if: at > 0
+                return: 0
+            if: at < available - extent
+                return: available - extent
+            return: at
+    outline:
+        pw :int
+        ph :int
+        ox :int
+        oy :int
+        dw :int
+        dh :int
+        draw:
+            i :int 0
+            while: i < State\count
+                corners :@int State\points + i * 8
+                f :@int State\frames + i * 10
+                j :int 0
+                while: j < 8
+                    f[j] := ox + c.nc_qr_project(corners[j] dw State\width)
+                    f[j + 1] := oy + c.nc_qr_project(corners[j + 1] dh State\height)
+                    j += 2
+                j := 0
+                color :uint 4278255615U
+                if: State\index = i
+                    color := 4294945280U
+                while: j < 8
+                    b :int (j + 2) % 8
+                    c.nc_qr_stroke(State\paint pw ph f[j] f[j + 1] f[b] f[b + 1] (c.nc_qr_ch() / 18) color)
+                    j += 2
+                i += 1
+    labels:
+        draw:
+            i :int 0
+            text :[16]char
+            while: i < State\count
+                f :@int State\frames + i * 10
+                width :int c.snprintf(@text[0] 16U "%d" (i + 1))
+                cx :int (f[0] + f[2] + f[4] + f[6]) / 4
+                cy :int (f[1] + f[3] + f[5] + f[7]) / 4
+                f[9] := -1
+                if: cx >= 0 && cy >= 0 && cx < State\w * c.nc_qr_cw() && cy < State\h * c.nc_qr_ch() && width <= State\w
+                    f[8] := State\x + cx / c.nc_qr_cw()
+                    if: f[8] + width > State\x + State\w
+                        f[8] := State\x + State\w - width
+                    f[9] := State\y + cy / c.nc_qr_ch()
+                    role :int 1
+                    if: i = State\index
+                        role := 5
+                    digits :int c.nc_frame_line(f[9] f[8] width role)
+                    j :int 0
+                    while: j < digits
+                        c.nc_frame_glyph(@text[j] 1U 1)
+                        j += 1
+                i += 1
+    grid:
+        x :int
+        y :int
+        w :int
+        h :int
+        zoom :int
+        bits :@byte
+        return: int
+        draw:
+            c.nc_qr_layer(0 0 0 0 0)
+            State\w := 0
+            if: w < 1 || h < 1 || c.nc_qr_cw() < 1 || c.nc_qr_ch() < 1
+                return: 0
+            sw :int State\width
+            sh :int State\height
+            if: bits != 0
+                if: bits[0] < 21 || bits[0] > 177
+                    return: 0
+                sw := c.qrcodegen_getSize(bits) + 8
+                sh := sw
+            if: sw < 1 || sh < 1 || (bits = 0 && State\pixels = 0)
+                return: 0
+            pw :int w * c.nc_qr_cw()
+            ph :int h * c.nc_qr_ch()
+            if: pw < 1 || ph < 1 || pw > (c.NC_IMAGE_RASTER / 4) / ph
+                return: 0
+            if: State\room < pw * ph
+                buffer :@uint (cast: (@uint) c.realloc(State\paint (cast: (size_t) (pw * ph * 4))))
+                if: buffer = 0
+                    return: 0
+                State\paint := buffer
+                State\room := pw * ph
+            State\x := x
+            State\y := y
+            State\w := w
+            State\h := h
+            if: zoom < 1 || zoom > 1600
+                zoom := 100
+            dw :int pw
+            dh :int c.nc_qr_project(sh dw sw)
+            if: dh > ph
+                dh := ph
+                dw := c.nc_qr_project(sw dh sh)
+            dw := c.nc_qr_project(dw zoom 100)
+            dh := c.nc_qr_project(dh zoom 100)
+            if: dw < 1
+                dw := 1
+            if: dh < 1
+                dh := 1
+            if: bits != 0 && dw >= sw
+                dw := dw / sw * sw
+                dh := dw
+            ox :int (pw - dw) / 2
+            oy :int (ph - dh) / 2
+            if: bits = 0
+                ox := offset\fit(pw dw sw 0)
+                oy := offset\fit(ph dh sh 1)
+            c.nc_qr_raster(State\paint pw ph ox oy dw dh State\pixels sw sh bits)
+            if: bits = 0
+                outline\draw(pw ph ox oy dw dh)
+            c.nc_qr_layer(State\paint x y w h)
+            if: bits = 0
+                labels\draw()
+            return: 1
+    view:
+        x :int
+        y :int
+        w :int
+        h :int
+        zoom :int
+        return: int
+        draw:
+            return: grid\draw(x y w h zoom 0)

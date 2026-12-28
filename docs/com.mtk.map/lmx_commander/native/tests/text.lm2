@@ -132,4 +132,18 @@ TextCheck:
                 return: 35
             if: CmdText\row\read(0 @trimmed[0] 6) != 1
                 return: 36
+            CmdText\view\close()
+            # A new text draft has no source inode. A conflicting destination
+            # must never be truncated. Keep editing when the first save fails.
+            if: CmdText\memory\open("") != 0 || CmdText\edit\insert("Rua 14\nВход 🌿") != 0
+                return: 38
+            c.snprintf(@path[0] 4096U "%s/unicode" @root[0])
+            if: CmdText\view\save() != -1 || CmdText\destination\choose(@path[0]) != 2 || CmdText\view\dirty() = 0
+                return: 39
+            c.snprintf(@path[0] 4096U "%s/draft" @root[0])
+            if: CmdText\destination\choose(@path[0]) != 1 || TextCheck\tests\drain() != 0 || CmdText\view\dirty()
+                return: 40
+            CmdText\view\close()
+            if: TextCheck\fixture\open("draft" 1) != 0 || TextCheck\expect\line(0 "Rua 14") = 0 || TextCheck\expect\line(1 "Вход 🌿") = 0
+                return: 41
             return: CmdText\view\close()

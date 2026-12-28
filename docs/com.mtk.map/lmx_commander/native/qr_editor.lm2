@@ -1,0 +1,335 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<qr/port_qr.h>"
+
+# One CmdText piece table is active in this workspace. Its generation
+# identifies the source even if a new file has the same path. The link
+# consumes only splice offsets and at most one QR payload, never the file.
+NcQrEditor:
+    State:
+        link :@ 0
+        payload :@char 0
+        owner :size_t 0U
+        blank :size_t 0U
+        encoded :int -1
+        anchor :longlong -1
+        anchorRow :int 0
+        selected :size_t 0U
+    Undo:
+        owner :size_t 0U
+        version :longlong 0
+        offset :longlong 0
+        row :int 0
+        column :int 0
+        count :int 0
+        dirty :int 0
+        anchor :longlong -1
+        anchorRow :int 0
+    ---
+    focus:
+        update:
+            NcConsole\Screen\textKeys := NcWindow\State\reader != 0 && NcWindow\State\reader = NcWindow.side\get(NcWindow\State\side) && NcWindow\State\popup = 0 && NcWindow\State\phase = 0 && NcWindow\State\inputMode = 0 && NcWindow\State\active = 0
+    draft:
+        return: int
+        active:
+            return: CmdText\State\window != 0 && CmdText\State\source = 0 && State\blank != 0U && State\blank = CmdText\State\generation
+        open:
+            if: CmdText\memory\open("") != 0
+                return: 0
+            State\blank := CmdText\State\generation
+            return: 1
+    mark:
+        return: int
+        active:
+            return: State\anchor >= 0 && State\selected = CmdText\State\generation && State\anchor != CmdText\State\offset
+        set:
+            State\anchor := CmdText\State\offset
+            State\anchorRow := CmdText\State\row
+            State\selected := CmdText\State\generation
+            return: 1
+    bounds:
+        return: longlong
+        first:
+            if: mark\active() && State\anchor < CmdText\State\offset
+                return: State\anchor
+            return: CmdText\State\offset
+        stop:
+            if: mark\active() && State\anchor > CmdText\State\offset
+                return: State\anchor
+            return: CmdText\State\offset
+    selection:
+        y :int
+        x :int
+        w :int
+        row :int
+        text :@char
+        start :int
+        paint:
+            if: mark\active() = 0 || w <= 0
+                return
+            base :longlong CmdText\line\start(row)
+            if: base < 0
+                return
+            end :int (cast: (int) c.strlen(text))
+            left :longlong bounds\first() - base
+            right :longlong bounds\stop() - base
+            if: right <= start || left >= end
+                return
+            if: left < start
+                left := start
+            if: right > end
+                right := end
+            saved :char text[left]
+            text[left] := 0
+            n :int NcConsole\measure\length(text + start)
+            text[left] := saved
+            if: n >= w
+                return
+            saved := text[right]
+            text[right] := 0
+            width :int NcConsole\measure\length(text + left)
+            if: width > w - n
+                width := w - n
+            NcConsole\line\put(y x + n width 41 text + left)
+            text[right] := saved
+    source:
+        kind :int
+        return: int
+        bind:
+            if: CmdText\State\window = 0 || kind < 0 || kind > 3
+                return: 0
+            r :@NcQrLink.Range binding\range()
+            if: r = 0
+                return: 0
+            CmdText\observe\stop()
+            State\owner := 0U
+            State\encoded := -1
+            r\valid := 0
+            c.free(r\frozen)
+            r\frozen := 0
+            if: r\bits != 0
+                r\bits[0] := 0
+            if: kind = 0
+                kind := 2
+                if: mark\active()
+                    kind := 1
+            first :longlong 0
+            stop :longlong CmdText\progress\size()
+            if: kind = 1
+                first := bounds\first()
+                stop := bounds\stop()
+            if: kind = 2
+                first := CmdText\line\start(CmdText\State\row)
+                stop := CmdText\line\stop(CmdText\State\row)
+            r\first := 0
+            r\stop := 0
+            if: first < 0 || stop < first || stop > 2147483647
+                return: 0
+            if: NcQrLink.link\bind(r (cast: (int) first) (cast: (int) stop) CmdText\Changes\version) = 0
+                return: 0
+            State\owner := CmdText\State\generation
+            CmdText\Changes\observer := State\owner
+            return: kind
+    rangeCopy:
+        r :@NcQrLink.Range
+        return: int
+        read:
+            n :int r\stop - r\first
+            if: n < 1 || n > 7089 || r\stop > CmdText\progress\size()
+                return: 0
+            if: State\payload = 0
+                State\payload := (cast: (@char) c.malloc(7090U))
+                if: State\payload = 0
+                    return: 0
+            pos :int 0
+            while: pos < n
+                span :@char CmdText\span\get(r\first + pos)
+                if: span = 0
+                    return: 0
+                amount :int CmdText\State\available
+                if: amount > n - pos
+                    amount := n - pos
+                c.memcpy(State\payload + pos span (cast: (size_t) amount))
+                pos += amount
+            line :@char State\payload
+            line[n] := 0
+            return: 1
+    binding:
+        return: @NcQrLink.Range
+        range:
+            if: State\link = 0
+                State\link := NcQrLink.ranges\make()
+            return: (cast: (@NcQrLink.Range) State\link)
+    payload:
+        return: @char
+        bytes:
+            if: link\refresh() = 0
+                return: 0
+            r :@NcQrLink.Range binding\range()
+            if: r\frozen != 0
+                return: r\frozen
+            return: State\payload
+    link:
+        return: int
+        close:
+            CmdText\observe\stop()
+            if: State\link != 0
+                NcQrLink.control\close((cast: (@NcQrLink.Range) State\link))
+            c.free(State\payload)
+            State\payload := 0
+            State\owner := 0U
+            State\encoded := -1
+            return: 1
+        refresh:
+            r :@NcQrLink.Range binding\range()
+            if: r = 0 || r\bits = 0
+                return: 0
+            if: r\frozen != 0
+                if: State\encoded != r\ecc
+                    State\encoded := r\ecc
+                    r\valid := NcQr.grid\make(r\frozen (r\stop - r\first) r\ecc r\bits)
+                return: r\valid
+            if: State\owner = 0U || State\owner != CmdText\State\generation || State\owner != CmdText\Changes\observer
+                r\valid := 0
+                r\bits[0] := 0
+                return: 0
+            if: State\encoded = r\ecc && r\version = CmdText\Changes\version
+                return: r\valid
+            edits :@int CmdText\Changes\list
+            i :int 0
+            while: i < CmdText\Changes\used
+                if: NcQrLink.splice\apply(r edits[i] edits[i + 1] edits[i + 2] (r\version + 1)) = 0
+                    CmdText\observe\stop()
+                    r\valid := 0
+                    r\bits[0] := 0
+                    return: 0
+                i += 3
+            CmdText\Changes\used := 0
+            r\version := CmdText\Changes\version
+            State\encoded := r\ecc
+            r\valid := 0
+            r\bits[0] := 0
+            if: rangeCopy\read(r)
+                r\valid := NcQr.grid\make(State\payload (r\stop - r\first) r\ecc r\bits)
+            return: r\valid
+        pin:
+            if: link\refresh() = 0
+                return: 0
+            r :@NcQrLink.Range binding\range()
+            if: r\frozen = 0
+                CmdText\observe\stop()
+                r\frozen := State\payload
+                State\payload := 0
+            return: 1
+    transfer:
+        text :@char
+        size :int
+        return: int
+        paste:
+            if: size < 1 || size > 65536 || text = 0 || c.memchr(text 0 (cast: (size_t) size)) != 0
+                return: 0
+            copy :@char (cast: (@char) c.malloc((cast: (size_t) size) + 1U))
+            if: copy = 0
+                return: 0
+            c.memcpy(copy text (cast: (size_t) size))
+            copy[size] := 0
+            row :int CmdText\State\row
+            col :int CmdText\State\column
+            pos :longlong CmdText\State\offset
+            dirty :int CmdText\view\dirty()
+            ok :int CmdText\edit\insert(copy) = 0
+            c.free(copy)
+            if: ok = 0
+                return: 0
+            Undo\owner := CmdText\State\generation
+            Undo\version := CmdText\Changes\version
+            Undo\offset := pos
+            Undo\row := row
+            Undo\column := col
+            Undo\count := size
+            Undo\dirty := dirty
+            Undo\anchor := -1
+            if: State\selected = CmdText\State\generation
+                Undo\anchor := State\anchor
+                Undo\anchorRow := State\anchorRow
+            State\anchor := -1
+            NcWindow\State\detached := 0
+            return: 1
+    insertion:
+        return: int
+        undo:
+            if: Undo\count = 0 || Undo\owner != CmdText\State\generation || Undo\version != CmdText\Changes\version || CmdText\State\editable = 0 || CmdText\State\saving = 1
+                return: 0
+            if: CmdText\piece\split(Undo\offset) < 0 || CmdText\piece\split(Undo\offset + Undo\count) < 0
+                return: 0
+            CmdText\State\row := Undo\row
+            CmdText\State\column := Undo\column
+            CmdText\State\offset := Undo\offset
+            CmdText\change\erase(Undo\offset (Undo\offset + Undo\count))
+            CmdText\State\dirty := Undo\dirty
+            State\selected := Undo\owner
+            State\anchor := Undo\anchor
+            State\anchorRow := Undo\anchorRow
+            Undo\count := 0
+            NcWindow\State\detached := 0
+            return: 1
+    keys:
+        k :int
+        return: int
+        press:
+            if: CmdText\State\window = 0 || (CmdText\State\source = 0 && draft\active() = 0)
+                return: 0
+            if: k = 1002 && draft\active()
+                NcWindow\State\inputMode := 4
+                return: 1
+            if: k = 26
+                return: insertion\undo()
+            if: k = 1
+                State\anchor := CmdText\progress\size()
+                State\selected := CmdText\State\generation
+                CmdText\caret\place(0 0 0)
+                NcWindow\State\detached := 0
+                return: 1
+            if: k >= 1801 && k <= 1808
+                if: mark\active() = 0
+                    mark\set()
+                NcWindow\State\detached := 0
+                code :int k - 1800
+                if: code <= 2
+                    code += 2
+                else:
+                    if: code <= 4
+                        code += 7
+                    else:
+                        if: code >= 7
+                            code -= 6
+                CmdText\control\key(code)
+                return: 1
+            if: mark\active() && k = 27
+                State\anchor := -1
+                return: 1
+            if: mark\active() && CmdText\State\editable && (k = 8 || k = 1110 || k = 13 || k = 2000)
+                return: keys\replace(k)
+            if: (k >= 1101 && k <= 1108) || k = 14 || k = 16 || k = 7
+                State\anchor := -1
+            return: 0
+        replace:
+            left :longlong bounds\first()
+            right :longlong bounds\stop()
+            if: CmdText\State\saving = 1 || CmdText\piece\split(right) < 0 || CmdText\piece\split(left) < 0
+                return: 1
+            if: left = State\anchor
+                CmdText\caret\place(State\anchorRow 2147483647 left)
+            rc :int 0
+            if: k = 13
+                rc := CmdText\control\key(9)
+            if: k = 2000
+                rc := CmdText\edit\insert(NcConsole\text\key())
+            if: rc < 0
+                NcWindow\State\note := "Cannot insert"
+                return: 1
+            end :longlong CmdText\State\offset
+            CmdText\change\erase(end (end + right - left))
+            State\anchor := -1
+            NcWindow\State\detached := 0
+            return: 1

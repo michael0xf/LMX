@@ -1,0 +1,172 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# Drive the public menus and read the resulting files. The PTY driver has
+# no access to CmdText, the QR encoder or the application's image buffers.
+QrPanels:
+    sample:
+        return: @char
+        original:
+            return: "Rua das Flores, 12\nВход со двора 🌿"
+        changed:
+            return: "Rua das Flores, 14\nВход со двора 🌿"
+        command:
+            return: "\033y\033[F\033[A\033[A\033[A\033[A\r"
+    file:
+        path :@char
+        expected :@char
+        expect:
+            if: check.terminal\failed() = 0
+                Panels.expect\that(Panels.file\same(path expected) "QR unexpected file contents" path)
+    fixture:
+        return: int
+        open:
+            if: Panels.test\open() = 0
+                return: 0
+            check.window\resize(164 42)
+            check.screen\step("" "address.txt")
+            check.line\has(0 "peer.txt")
+            return: 1
+    text:
+        return: int
+        run:
+            path :@char "Left/address.txt"
+            image :@char "Left/symbol.png"
+            if: Panels.folder\prepare("qrtext") = 0 || Panels.file\put(path sample\original()) = 0 || Panels.file\put(image "keep") = 0 || Panels.file\put("Right/peer.txt" "other") = 0 || fixture\open() = 0
+                return: 1
+            check.screen\step("\033[B" "address.txt")
+            check.screen\step(sample\command() "Rua das Flores, 12")
+            check.line\has(0 "Вход со двора")
+            check.screen\step("\033[F\1774" "Rua das Flores, 14")
+            check.screen\step("\t\033OQ" "Сохранить PNG")
+            check.screen\step("symbol.png\r" "Заменить")
+            file\expect(image "keep")
+            check.screen\step("\r" "PNG сохранён")
+            check.screen\step("\033OS" "байты совпадают")
+            check.screen\step("\033[18~" "Снимок закреплён")
+            check.screen\step("\t\001\033[3~\t\033OS" "байты совпадают")
+            check.line\lacks(0 "Rua das Flores")
+            check.screen\step("\025\033OR" "PNG")
+            check.screen\step("\033OR\025\033[18~" "Пустой источник")
+            check.screen\step("\033OQ" "Нет данных для записи")
+            check.screen\step("\033[17~symbol.png\r" "Rua das Flores, 14")
+            check.line\has(0 "Вход со двора")
+            check.screen\step("\033OQrestored.txt\r" "записаны без перекодирования")
+            file\expect("Left/restored.txt" sample\changed())
+            file\expect(path sample\original())
+            check.screen\step("\033[15~" "Вставлен текст QR")
+            check.line\has(0 "Rua das Flores, 14")
+            check.line\has(0 "peer.txt")
+            check.screen\step("\032" "Edit *")
+            check.line\lacks(0 "Rua das Flores")
+            check.screen\step("\033" "DISCARD CHANGES")
+            check.screen\step("y" "peer.txt")
+            file\expect(path sample\original())
+            file\expect("Right/peer.txt" "other")
+            return: check.terminal\close()
+        selection:
+            if: Panels.folder\prepare("qrselection") = 0 || Panels.file\put("Left/address.txt" sample\original()) = 0 || Panels.file\put("Right/peer.txt" "other") = 0 || fixture\open() = 0
+                return: 1
+            check.screen\step("\033[B\033OS" "Edit  ")
+            check.screen\step("\001" "Rua das Flores")
+            check.screen\step("\033y" "Выделение")
+            check.screen\step("\r" "Выделение [0, 48)")
+            check.screen\step("\033OQwhole.png\r" "PNG сохранён")
+            Panels.expect\that((c.access("Left/whole.png" 0) = 0) "Missing PNG beside source" "Left/whole.png")
+            check.screen\step("\033OS" "байты совпадают")
+            check.screen\step("\033" "Edit  ")
+            file\expect("Left/address.txt" sample\original())
+            return: check.terminal\close()
+    # Version 1, level M. Each fixed test vector holds 21 rows with the
+    # leftmost module in bit 0. TRIP42 is upright. The other code contains
+    # 41 00 42 20 and is already rotated clockwise. Scale both to 6 pixels
+    # per module, with a 4-module border, in an uncompressed PPM.
+    picture:
+        path :@char
+        return: int
+        make:
+            a :@char "1fca7f 105641 17495d 17435d 17555d 104b41 1fd57f 000500 07cc7d 06783c 08d7c7 187b28 049772 0e9100 092e7f 1d8141 012b5d 02fd5d 06d35d 10fc41 04937f"
+            b :@char "1fda7f 104241 175f5d 174a5d 175d5d 104541 1fd57f 000d00 094995 179275 0ffb75 098f0f 175252 000f0f 1fc5b5 104f0f 175252 1748aa 174505 1058fb 1fc555"
+            f :@c.FILE c.fopen(path "wb")
+            if: f = 0
+                return: 0
+            c.fputs("P6\n348 174\n255\n" f)
+            line :[1044]char
+            y :int 0
+            while: y < 29
+                c.memset(@line[0] 255 1044U)
+                if: y >= 4 && y < 25
+                    row :int (y - 4) * 7
+                    left :int (cast: (int) c.strtol(a + row 0 16))
+                    right :int (cast: (int) c.strtol(b + row 0 16))
+                    x :int 0
+                    while: x < 21
+                        if: (left >> x) & 1
+                            c.memset(@line[(4 + x) * 18] 0 18U)
+                        if: (right >> x) & 1
+                            c.memset(@line[(33 + x) * 18] 0 18U)
+                        x += 1
+                j :int 0
+                while: j < 6
+                    if: c.fwrite(@line[0] 1U 1044U f) != 1044U
+                        c.fclose(f)
+                        return: 0
+                    j += 1
+                y += 1
+            return: c.fclose(f) = 0
+    photo:
+        return: int
+        run:
+            if: Panels.folder\prepare("qrphoto") = 0 || picture\make("Right/codes.ppm") = 0 || Panels.file\put("Left/bad.png" "bad") = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(164 42)
+            check.screen\step("" "codes.ppm")
+            check.screen\step("\t\033[B" "codes.ppm")
+            check.screen\step(sample\command() "TRIP42")
+            check.screen\step("\033[B" "41 00 42 20")
+            check.screen\step("\025+\033OR" "41 00 42 20")
+            check.line\has(0 "125%")
+            check.screen\step("\033OR\025\033OQcopy.bin\r" "записаны без перекодирования")
+            data :[4]char
+            data[0] := 65
+            data[1] := 0
+            data[2] := 66
+            data[3] := 32
+            if: check.terminal\failed() = 0
+                Panels.expect\that(check.file\same("Right/copy.bin" @data[0] 4U) "QR lost binary bytes" "copy.bin")
+            check.screen\step("\033[15~" "Вставить можно только текст")
+            check.screen\step("\033[A" "TRIP42")
+            check.screen\step("\033" "bad.png")
+            check.screen\step("\t\033[B" "bad.png")
+            check.screen\step(sample\command() "Не удалось декодировать")
+            check.screen\step("\033" "codes.ppm")
+            file\expect("Left/bad.png" "bad")
+            return: check.terminal\close()
+    invalid:
+        return: int
+        run:
+            longText :[7100]char
+            c.memset(@longText[0] 65 7099U)
+            longText[7099] := 0
+            if: Panels.folder\prepare("qrlimits") = 0 || Panels.file\put("Left/large.txt" @longText[0]) = 0 || Panels.file\put("Right/empty.ppm" "P3\n2 2\n255\n255 255 255 255 255 255 255 255 255 255 255 255\n") = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(164 42)
+            check.screen\step("" "large.txt")
+            check.screen\step("\033[B" "large.txt")
+            check.screen\step(sample\command() "Слишком много данных")
+            check.screen\step("\t\033OQ" "Нет данных для записи")
+            check.screen\step("\033" "empty.ppm")
+            check.screen\step("\t\033[B" "empty.ppm")
+            check.screen\step(sample\command() "На фотографии нет QR-кода")
+            check.screen\step("\033" "large.txt")
+            file\expect("Left/large.txt" @longText[0])
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            if: text\run() || text\selection() || photo\run() || invalid\run()
+                return: 1
+            c.puts("PASS QR PTY, edit, confirm, verify, pin, insert, undo, two codes, binary and damaged input")
+            return: 0

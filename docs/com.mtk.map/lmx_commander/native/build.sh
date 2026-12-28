@@ -41,6 +41,13 @@ for name in sheet view changes workbook file; do
     cp "$here/tables/$name.lm2" "$dir/src/modules/tables_$name.lm2"
 done
 cp "$here"/table_*.lm2 "$dir/src/modules/"
+# Share the byte-counted QR engine and range binding with the standalone test.
+for name in qr link; do
+    cp "$here/qr/$name.lm2" "$dir/src/modules/qr_$name.lm2"
+done
+for source in "$here"/qr_*.lm2; do
+    if [ -f "$source" ]; then cp "$source" "$dir/src/modules/"; fi
+done
 if [ "${NC_SDL:-0}" = 1 ]; then
     for name in keyboard correction typo; do cp "$here/$name.lm2" "$dir/src/modules/"; done
 else
@@ -173,6 +180,22 @@ CC="${CC:-tcc}" sh "$here/tables/build.sh" "$vendor" "$dir/tables" "$target"
 CFLAGS="$CFLAGS -I$dir/ssh/include -I$vendor/sqlite3 -I$vendor/mbedtls/include -I$vendor/curl/include -I$lib/install/https -DLIBSSH2_STATIC"
 CFLAGS="$CFLAGS -I$here/tables -I$vendor/xlsxio/include -DBUILD_XLSXIO_STATIC"
 objects=$(echo "$dir"/ssh/*.o "$dir"/tables/*.o)
+qr=$vendor/qrcodegen/c
+scan=$vendor/quirc/lib
+CFLAGS="$CFLAGS -I$qr -I$scan"
+LMX_CSOURCES="$LMX_CSOURCES $qr/qrcodegen.c $scan/quirc.c $scan/identify.c $scan/decode.c $scan/version_db.c"
+# The SDL window and mirror already link nc_image. The terminal needs
+# just its memory-only raster reader and PNG writer, with no GUI runtime.
+if [ "${NC_SDL:-0}" != 1 ] && [ -z "${NC_MIRROR_RUNTIME:-}" ]; then
+    for unit in "$here/gui/image.c" "$vendor/miniz/miniz_tdef.c"; do
+        obj=$dir/${unit##*/}.o
+        ${CC:-tcc} $vf -std=c99 -DNDEBUG -DNC_IMAGE_TERMINAL \
+            -I"$vendor/stb" -I"$vendor/qoi" -I"$vendor/miniz" \
+            -DMINIZ_NO_ARCHIVE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
+            -c "$unit" -o "$obj"
+        objects="$objects $obj"
+    done
+fi
 i=0
 for source in $LMX_CSOURCES "$lib/db/page.c" "$lib/db/navigator.c" "$lib/db/rows.c" "$lib/db/transfer.c"; do
     # Names such as utils.c need not be unique across packages.

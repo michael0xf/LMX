@@ -1214,7 +1214,7 @@ NcWindow:
             # Keep a neighbouring database or terminal visible. A keyboard
             # follows its owner when opening a file in place.
             opposite :@Page side\get(1 - State\side)
-            if: opposite\tables = 0 && opposite\database = 0 && opposite\terminalId = 0 && opposite\mode != 13 && NcKeyPanel\State\page = 0
+            if: NcPair\State\kind = 0 && opposite\tables = 0 && opposite\database = 0 && opposite\terminalId = 0 && opposite\mode != 13 && NcKeyPanel\State\page = 0
                 State\side := 1 - State\side
             r :@Page side\get(State\side)
             # The keyboard and peer session may close before Save As or Esc.
@@ -1632,6 +1632,7 @@ NcWindow:
                     State\caretY := p\y + 1 + i
                 NcConsole\line\put(p\y + 1 + i p\x 6 2 @digits[0])
                 sourceLine\paint((p\y + 1 + i) (p\x + 6) (p\w - 6) n s start style)
+                NcQrEditor.selection\paint((p\y + 1 + i) (p\x + 6) (p\w - 6) n s start)
                 i += 1
             if: p = NcIde\State\owner
                 return: NcIde\paint\draw(p selected)
@@ -1741,6 +1742,8 @@ NcWindow:
                 k := NcDbEditor.toolbar\draw(x y)
                 if: k = 0
                     return: 1
+            if: NcQrEditor.keys\press(k)
+                return: 1
             if: NcDbEditor.command\press(k)
                 return: 1
             if: k = 27 && State\full
@@ -2517,6 +2520,8 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
+            if: action = 9
+                return: NcPair.start\open(p 8)
             if: action = 8
                 listing\close(p)
                 return: NcTable.panel\start(p -1)
@@ -3212,6 +3217,8 @@ NcWindow:
         selected :int
         return: int
         paint:
+            if: NcPair\State\kind != 0
+                return: NcPair.view\paint(p selected)
             if: sshPane\paint(p selected)
                 return: 1
             if: p\tables != 0 && p\chat = 0
@@ -3385,6 +3392,7 @@ NcWindow:
             State\stacked := MixaShell\geometry\stacked(NcConsole\device\pixelsX() NcConsole\device\pixelsY())
             sshMenu\bind()
             NcTable.clip\focus()
+            NcQrEditor.focus\update()
             NcKeyPanel\control\update()
             NcConsole\frame\begin()
             if: w < 24 || h < 10
@@ -3484,6 +3492,8 @@ NcWindow:
             if: State\popup = 0 && State\inputMode = 0 && NcSessions\job\remote(State\active) != 0
                 return: sshHint\paint(prompt w)
             focused :@Page side\get(State\side)
+            if: NcPair\State\kind != 0 && focused != NcPair\State\chat && State\popup = 0 && State\inputMode = 0 && State\results = 0
+                return: NcPair.bar\paint(w prompt)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\tables != 0 && focused\chat = 0 && State\results = 0
                 return: NcTable.bar\paint(focused w prompt)
             if: State\shown && State\popup = 0 && State\inputMode = 0 && focused\database != 0 && State\results = 0
@@ -3989,6 +3999,13 @@ NcWindow:
             if: k = 0
                 return: 1
             State\note := 0
+            if: k > 0 && k != 1201 && State\shown && State\phase = 0 && State\inputMode = 0 && State\popup = 0 && State\results = 0
+                if: NcPair\State\kind != 0
+                    if: k != 1010
+                        return: NcPair.event\press(k)
+                    NcPair.session\close()
+                if: k = 1421 && State\reader != 0 && State\reader = side\get(State\side) && NcIde\State\owner = 0 && NcDbEditor\State\memory = 0
+                    return: NcPair.start\open(side\get(State\side) 8)
             if: k >= 0 && k != 1201 && NcDbEditor\State\prompt
                 return: editing\press(k)
             if: State\popup = 4 && NcTreeDraft\State\base != 0 && k >= 0
@@ -4429,6 +4446,7 @@ NcWindow:
                         State\shown := 1
                     dirty := 1
             c.nc_ssh_discard()
+            NcPair.session\close()
             NcKeyPanel\control\close()
             while: NcIde\State\owner != 0
                 NcIde\editor\close((cast: (@Page) NcIde\State\owner))

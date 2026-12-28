@@ -93,13 +93,23 @@ NcQr:
             px :@uint 0
             if: c.nc_image_decode(src count @px @w @h) != 1
                 return: -1
+            found :int pixels\scan(px w h scan)
+            c.nc_image_free(px)
+            return: found
+    # A photo panel keeps its original ARGB raster and the same geometry.
+    # PNG verification needs only the recognizer and releases its pixels.
+    pixels:
+        px :@uint
+        w :int
+        h :int
+        dest :@@
+        return: int
+        scan:
             q :@ c.quirc_new()
             if: q = 0
-                c.nc_image_free(px)
                 return: -2
             if: c.quirc_resize(q w h) != 0
                 c.quirc_destroy(q)
-                c.nc_image_free(px)
                 return: -2
             gray :@byte c.quirc_begin(q 0 0)
             i :int 0
@@ -109,13 +119,12 @@ NcQr:
                 v :uint (77U * ((p >> 16) & 255U) + 150U * ((p >> 8) & 255U) + 29U * (p & 255U)) >> 8
                 gray[i] := (cast: (byte) (255U - (((255U - v) * a + 127U) / 255U)))
                 i += 1
-            c.nc_image_free(px)
             c.quirc_end(q)
             found :int c.quirc_count(q)
             if: found = 0
                 c.quirc_destroy(q)
             else:
-                scan[0] := q
+                dest[0] := q
             return: found
     pick:
         q :@

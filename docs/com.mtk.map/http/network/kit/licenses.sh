@@ -23,11 +23,12 @@ if [ "$target" = linux ] && [ "${LMX_KIT_TARGET:-}" = static ]; then
     cp "$musl_notice" "$dest/musl.txt"
 fi
 cd "$root/third_party/lmx_c99_compact/vendor"
-for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib; do
+for name in libsodium llhttp dyad cjson miniz libvterm mbedtls zlib qoi stb quirc; do
     cp "$name/LICENSE" "$dest/$name.txt"
 done
 cp curl/COPYING "$dest/curl.txt"
 cp libssh2/COPYING "$dest/libssh2.txt"
+cp qrcodegen/LICENSE_NOTICE.txt "$dest/qrcodegen.txt"
 cp xlsxio/LICENSE.txt "$dest/xlsxio.txt"
 cp expat/COPYING "$dest/expat.txt"
 cp zlib/contrib/minizip/LICENSE.Info-Zip "$dest/Info-Zip.txt"
@@ -124,11 +125,9 @@ if [ -d "$kit/window" ]; then
     cp sdl3/LICENSE.txt "$dest/SDL3.txt"
     cp sdl3/src/hidapi/LICENSE-orig.txt "$dest/HIDAPI.txt"
     cp sdl3/src/video/yuv2rgb/LICENSE "$dest/yuv2rgb.txt"
-    cp stb/LICENSE "$dest/stb.txt"
     cp yxml/COPYING "$dest/yxml.txt"
     cp pdfio/LICENSE "$dest/pdfio.txt"
     cp pdfio/NOTICE "$dest/pdfio-NOTICE.txt"
-    cp qoi/LICENSE "$dest/qoi.txt"
     cp msf_gif/LICENSE_NOTICE.txt "$dest/msf_gif.txt"
     cp libtiff/LICENSE.md "$dest/libtiff.txt"
     cp libwebp/COPYING "$dest/libwebp.txt"

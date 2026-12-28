@@ -69,7 +69,9 @@ NcQrLink:
                 r\first += delta
                 r\stop += delta
             else:
-                if: at < r\stop || (r\first = r\stop && at = r\first)
+                # Typing at the tracked end (including an empty draft or
+                # replacing the last byte) extends the linked text.
+                if: at < r\stop || (at = r\stop && removed = 0)
                     if: at < r\first
                         r\first := at
                     if: endAt >= r\stop

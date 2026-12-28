@@ -1,0 +1,615 @@
+include: "<qr/port_qr.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+
+# The same pair has two uses: editor and generated symbol, or photograph
+# and decoded data. Only a deliberate F5 can modify a text document.
+NcQrUi:
+    State:
+        photo :int 0
+        scope :int 0
+        zoom :int 100
+        scale :int 8
+        note :@char 0
+        menu :int 0
+        pick :int 0
+        scroll :int 0
+        expanded :int 0
+        input :@char 0
+        suffix :int 0
+        saved :@char 0
+        target :@char 0
+        mark :@ 0
+        owned :int 0
+    ---
+    say:
+        text :@char
+        return: int
+        show:
+            State\note := text
+            return: 1
+    scan:
+        path :@char
+        return: int
+        open:
+            pixels :@byte 0
+            n :int NcPairFile.input\read(path @pixels c.NC_IMAGE_BYTES)
+            if: n <= 0
+                c.free(pixels)
+                return: say\show("Не удалось прочитать изображение")
+            NcQrPhoto.photo\close()
+            codes :int NcQrPhoto.file\open(pixels n)
+            c.free(pixels)
+            State\photo := 1
+            State\zoom := 100
+            State\scroll := 0
+            State\expanded := (codes = 1)
+            if: codes < 0
+                return: say\show("Не удалось декодировать изображение")
+            if: codes = 0
+                return: say\show("На фотографии нет QR-кода")
+            NcPair.focus\set(NcPair.page\other())
+            return: 1
+    type:
+        name :@char
+        return: int
+        picture:
+            ext :@char c.strrchr(name 46)
+            if: ext = 0
+                return: 0
+            return: c.strcasecmp(ext ".png") = 0 || c.strcasecmp(ext ".jpg") = 0 || c.strcasecmp(ext ".jpeg") = 0 || c.strcasecmp(ext ".bmp") = 0 || c.strcasecmp(ext ".gif") = 0 || c.strcasecmp(ext ".webp") = 0 || c.strcasecmp(ext ".tif") = 0 || c.strcasecmp(ext ".tiff") = 0 || c.strcasecmp(ext ".qoi") = 0 || c.strcasecmp(ext ".tga") = 0 || c.strcasecmp(ext ".ppm") = 0 || c.strcasecmp(ext ".ico") = 0
+    session:
+        return: int
+        open:
+            p :@NcWindow.Page NcPair.page\main()
+            State\input := (cast: (@char) c.calloc(4096U 1U))
+            if: State\input = 0
+                return: 0
+            State\menu := 0
+            State\photo := 0
+            State\zoom := 100
+            State\scale := 8
+            State\owned := 0
+            State\note := 0
+            if: NcWindow\State\reader = 0
+                if: p\focus >= 0 && NcDirectory\info\folder(p\folder p\focus) = 0
+                    name :@char NcDirectory\row\name(p\folder p\focus)
+                    path :@char NcDirectory\child\join(p\folder name)
+                    if: type\picture(name)
+                        State\photo := 1
+                        return: scan\open(path)
+                    if: NcDirectory\check\safe(path) = 0 || CmdText.file\open(path 1) != 0
+                        NcWindow\State\note := "Не удалось открыть текст"
+                        return: 0
+                    NcWindow.opened\show(path 1)
+                    State\owned := 1
+                else:
+                    if: NcQrEditor.draft\open() = 0
+                        return: 0
+                    NcWindow.opened\show("qr.txt" 1)
+                    State\owned := 1
+            State\scope := NcQrEditor.source\bind(0)
+            if: State\owned
+                State\scope := NcQrEditor.source\bind(3)
+            else:
+                NcPair.focus\set(NcPair.page\other())
+                State\menu := 1
+                State\pick := State\scope - 1
+                if: State\pick < 0
+                    State\pick := 0
+            return: 1
+        release:
+            NcQrEditor.link\close()
+            NcQrPhoto.photo\close()
+            c.free(State\input)
+            c.free(State\saved)
+            c.free(State\target)
+            c.free(State\mark)
+            State\input := 0
+            State\saved := 0
+            State\target := 0
+            State\mark := 0
+            return: 1
+        leave:
+            p :@NcWindow.Page NcPair.page\main()
+            owned :int State\owned
+            NcPair.session\close()
+            if: owned && NcWindow\State\reader = p && CmdText\view\dirty() = 0
+                return: NcWindow.reader\close(p)
+            return: 1
+        transfer:
+            if: NcQrPhoto\State\kind != 1
+                return: say\show("Вставить можно только текст UTF-8")
+            if: NcWindow\State\reader = 0
+                if: NcQrEditor.draft\open() = 0
+                    return: say\show("Не удалось создать черновик")
+                NcPair.focus\set(NcPair.page\main())
+                NcWindow.opened\show("qr.txt" 1)
+            if: NcWindow\State\editable = 0
+                return: say\show("Документ открыт для чтения")
+            if: NcQrEditor.transfer\paste(NcQrPhoto\State\text NcQrPhoto\State\size) = 0
+                return: say\show("Вставка не выполнена")
+            NcPair.session\close()
+            NcWindow\State\note := "Вставлен текст QR · Ctrl+Z отменить"
+            return: 1
+        verify:
+            if: State\saved = 0 || NcQrEditor.link\refresh() = 0
+                return: say\show("Сначала сохраните PNG")
+            bytes :@byte 0
+            n :int NcPairFile.input\read(State\saved @bytes c.NC_IMAGE_BYTES)
+            q :@ 0
+            count :int NcQr.photo\open(bytes n @q)
+            c.free(bytes)
+            code :c.NcQrCode sys.c\zero(c.NcQrCode)
+            result :c.NcQrData sys.c\zero(c.NcQrData)
+            ok :int NcQr.pick\read(q 0 @code @result)
+            NcQr.handle\close(@q)
+            if: count != 1 || ok != 1
+                return: say\show("QR не прочитан · текст сохранён в редакторе")
+            r :@NcQrLink.Range NcQrEditor.binding\range()
+            if: result\payload_len != r\stop - r\first || c.memcmp(NcQrEditor.payload\bytes() result\payload (cast: (size_t) result\payload_len)) != 0
+                return: say\show("Сохранённый QR отличается от источника")
+            return: say\show("Проверено · байты совпадают")
+    export:
+        copy :int
+        return: int
+        run:
+            State\menu := 0
+            data :@byte 0
+            n :int 0
+            if: State\photo
+                if: NcQrPhoto\State\kind <= 0 || NcQrPhoto\State\text = 0
+                    return: say\show("Нет данных для записи")
+                data := (cast: (@byte) NcQrPhoto\State\text)
+                n := NcQrPhoto\State\size
+            else:
+                if: NcQrEditor.link\refresh() = 0
+                    return: say\show("Код недоступен")
+                r :@NcQrLink.Range NcQrEditor.binding\range()
+                n := NcQr.raster\png(r\bits State\scale @data)
+                if: n <= 0
+                    return: say\show("Не удалось создать PNG")
+            if: copy && State\photo = 0
+                copied :int NcQrPhoto.clip\copy(data n)
+                c.nc_image_release(data)
+                if: copied
+                    return: say\show("PNG в буфере обмена")
+                return: say\show("Для буфера рисунков откройте оконный Commander")
+            rc :int NcPairFile.output\write(State\target data n State\mark)
+            if: State\photo = 0
+                c.nc_image_release(data)
+            if: rc = -2
+                return: say\show("Файл изменён извне · выберите имя заново")
+            if: rc != 1
+                return: say\show("Ошибка записи · проверьте путь")
+            if: State\photo
+                return: say\show("Данные записаны без перекодирования")
+            c.free(State\saved)
+            State\saved := State\target
+            State\target := 0
+            return: say\show("PNG сохранён · F4 Проверить")
+    prompt:
+        op :int
+        return: int
+        begin:
+            if: op = 2 && ((State\photo = 0 && NcQrEditor.link\refresh() = 0) || (State\photo && NcQrPhoto\State\kind <= 0))
+                return: say\show("Нет данных для записи")
+            State\menu := op
+            State\input[0] := 0
+            State\suffix := 0
+            return: 1
+    path:
+        return: int
+        accept:
+            name :@char State\input
+            if: name[0] = 0
+                return: say\show("Введите имя")
+            p :@NcWindow.Page NcPair.page\main()
+            local :[4096]char
+            if: name[0] != '/'
+                file :@char NcWindow\State\filename
+                if: NcWindow\State\reader = p && file != 0 && file[0] = '/' && c.nm_viewing() = 0
+                    leaf :@char c.strrchr(file 47)
+                    prefix :int (cast: (int) (leaf - file)) + 1
+                    if: prefix > 4095 || c.strlen(name) >= 4096U - (cast: (size_t) prefix)
+                        return: say\show("Слишком длинный путь")
+                    c.memcpy(@local[0] file (cast: (size_t) prefix))
+                    c.strcpy(@local[prefix] name)
+                    name := @local[0]
+                else:
+                    name := NcDirectory\child\join(p\folder name)
+            if: name = 0 || NcDirectory\check\safe(name) = 0
+                return: say\show("Проверьте путь")
+            if: State\menu = 3
+                State\menu := 0
+                return: scan\open(name)
+            ext :@char c.strrchr(name 46)
+            if: State\photo = 0 && (ext = 0 || c.strcasecmp(ext ".png"))
+                return: say\show("Нужно расширение .png")
+            if: NcWindow\State\reader != 0 && NcTableFile.paths\same(name NcWindow\State\filename)
+                return: say\show("Выберите имя, отличное от исходного текста")
+            c.free(State\target)
+            c.free(State\mark)
+            State\target := c.strdup(name)
+            State\mark := NcTableFile.version\capture(name)
+            if: State\target = 0
+                return: say\show("Недостаточно памяти")
+            if: State\mark != 0
+                State\menu := 4
+                return: 1
+            return: export\run(0)
+    commands:
+        i :int
+        return: @char
+        label:
+            if: i = 0
+                return: "Выделение"
+            if: i = 1
+                return: "Текущая строка"
+            if: i = 2
+                return: "Весь текст"
+            if: i = 3
+                return: "Закрепить снимок"
+            if: i = 4
+                return: "Связать заново"
+            if: i = 5
+                return: "Копировать PNG"
+            if: i = 6
+                return: "Проверить"
+            if: i = 7
+                return: "Коррекция ошибок"
+            if: i = 8
+                return: "Пикселей на модуль"
+            return: "Открыть фотографию"
+    action:
+        i :int
+        return: int
+        run:
+            State\menu := 0
+            if: i <= 2 || i = 4
+                State\scope := NcQrEditor.source\bind((i + 1) % 4)
+                if: i = 4
+                    return: say\show("Связано с выделением")
+                return: 1
+            if: i = 3
+                if: NcQrEditor.link\pin()
+                    return: say\show("Снимок закреплён")
+                return: say\show("Нет кода для снимка")
+            if: i = 5
+                return: export\run(1)
+            if: i = 6
+                return: session\verify()
+            if: i = 7
+                r :@NcQrLink.Range NcQrEditor.binding\range()
+                if: r\frozen != 0
+                    return: say\show("Снимок закреплён · сначала свяжите заново")
+                r\ecc := (r\ecc + 1) % 4
+                r\valid := 0
+                return: 1
+            if: i = 8
+                State\scale := State\scale + 2
+                if: State\scale > 16
+                    State\scale := 2
+                return: 1
+            return: prompt\begin(3)
+    key:
+        k :int
+        return: int
+        press:
+            p :@NcWindow.Page NcPair.page\current()
+            main :int p = NcPair.page\main()
+            State\note := 0
+            if: State\menu
+                if: k = 27
+                    State\menu := 0
+                    return: 1
+                if: State\menu = 1
+                    State\pick := NcCells.motion\row(State\pick 10 (p\h - 3) k)
+                    if: k = 1202
+                        idx :int NcConsole\device\mouseY() - p\y - 1 + NcCells.track\follow(State\pick 0 (p\h - 1))
+                        if: idx >= 0 && idx < 10
+                            return: action\run(idx)
+                    if: k = 13
+                        return: action\run(State\pick)
+                    return: 1
+                if: State\menu = 4
+                    if: k = 13
+                        return: export\run(0)
+                    return: 1
+                if: k = 13
+                    return: path\accept()
+                State\suffix := NcWindow.inputLine\edit(State\input State\suffix k)
+                return: 1
+            if: k = 27
+                if: NcWindow\State\full
+                    NcWindow\State\full := 0
+                    return: 1
+                if: State\photo && State\expanded && NcQrPhoto\State\count > 1
+                    State\expanded := 0
+                    return: 1
+                return: session\leave()
+            if: k = 1202 && (main = 0 || State\photo) && NcConsole\device\mouseY() = NcConsole\device\height() - 1
+                return: buttons\draw(NcConsole\device\width() NcConsole\device\mouseX())
+            if: State\photo = 0 && (k = 1009 || k = 1421)
+                NcPair.focus\set(NcPair.page\other())
+                State\menu := 1
+                State\pick := 0
+                return: 1
+            if: State\photo = 0 && main && k != 1006
+                if: k = 1202
+                    return: 1
+                return: NcWindow.editing\press(k)
+            if: k = 1002
+                return: prompt\begin(2)
+            if: k = 1006
+                return: prompt\begin(3)
+            if: k = 2000
+                text :@char NcConsole\text\key()
+                if: text[0] = '+' || text[0] = '='
+                    if: State\zoom < 400
+                        State\zoom += 25
+                if: text[0] = '-' && State\zoom > 25
+                    State\zoom -= 25
+                if: text[0] = '0'
+                    State\zoom := 100
+                return: 1
+            if: State\photo = 0
+                if: k = 1004
+                    return: session\verify()
+                if: k = 1005 || k = 3
+                    return: export\run(1)
+                if: k = 1007
+                    r :@NcQrLink.Range NcQrEditor.binding\range()
+                    if: r\frozen != 0
+                        return: action\run(4)
+                    return: action\run(3)
+                if: k = 1008
+                    return: action\run(7)
+                return: 1
+            if: k = 1005
+                return: session\transfer()
+            if: NcQrPhoto\State\count < 1
+                return: 1
+            if: k = 13
+                State\expanded := 1
+                NcPair.focus\set(NcPair.page\other())
+                return: 1
+            if: k = 1103 || k = 1104
+                if: k = 1103 && State\scroll > 0
+                    State\scroll -= 1
+                if: k = 1104 && State\scroll < NcQrPhoto\State\size
+                    State\scroll += 1
+                return: 1
+            choice :int NcQrPhoto\State\index
+            if: k = 1101 || k = 1107 || k = 1203
+                choice -= 1
+            if: k = 1102 || k = 1108 || k = 1204
+                choice += 1
+            if: k = 1202
+                if: main
+                    choice := NcQrPhoto.cell\hit(NcConsole\device\mouseX() NcConsole\device\mouseY())
+                else:
+                    if: State\expanded = 0
+                        choice := NcConsole\device\mouseY() - p\y - 1
+                        if: NcQrPhoto\State\index >= p\h / 2
+                            choice += NcQrPhoto\State\index - p\h / 2 + 1
+            if: choice >= 0 && choice < NcQrPhoto\State\count
+                NcQrPhoto.item\select(choice)
+                State\scroll := 0
+            return: 1
+    # Explicitly render data. Payload bytes never reach the command line.
+    result:
+        p :@NcWindow.Page
+        return: int
+        paint:
+            kind :int NcQrPhoto\State\kind
+            n :int NcQrPhoto\State\size
+            count :int NcQrPhoto\State\count
+            at :int NcQrPhoto\State\index
+            if: count <= 0
+                return: 1
+            line :[16384]char
+            y :int 1
+            if: State\expanded = 0 && count > 1
+                first :int 0
+                if: at >= p\h / 2
+                    first := at - p\h / 2 + 1
+                idx :int first
+                while: idx < count && y <= p\h / 2
+                    c.snprintf(@line[0] 16384U "QR %d" (idx + 1))
+                    NcConsole\line\put(p\y + y p\x p\w (40 + (idx = at)) @line[0])
+                    idx += 1
+                    y += 1
+            label :@char "Код повреждён"
+            if: kind = 1
+                label := "UTF-8"
+            if: kind = 2
+                label := "Двоичные данные"
+            if: kind = 3
+                label := "Неизвестная кодировка"
+            c.snprintf(@line[0] 16384U "%s · %d байт" label n)
+            NcConsole\line\put(p\y + y p\x p\w 6 @line[0])
+            y += 1
+            if: kind <= 0
+                return: 1
+            text :@char NcQrPhoto\State\text
+            pos :int 0
+            row :int 0
+            while: pos < n && y < p\h
+                used :int 0
+                if: kind = 1
+                    begin :int pos
+                    cells :int 0
+                    while: pos < n && text[pos] != 10 && cells < p\w - 1
+                        pos += 1
+                        while: pos < n && (text[pos] & 192) = 128
+                            pos += 1
+                        cells += 1
+                    used := pos - begin
+                    if: used > 16380
+                        break
+                    c.memcpy(@line[0] text + begin (cast: (size_t) used))
+                    if: pos < n && text[pos] = 10
+                        pos += 1
+                    i :int 0
+                    while: i < used
+                        if: (line[i] & 255) < 32 || line[i] = 127
+                            line[i] := 32
+                        i += 1
+                else:
+                    while: pos < n && used + 3 <= p\w && used < 16376
+                        used += c.snprintf(@line[used] 4U "%02X " (text[pos] & 255))
+                        pos += 1
+                if: row >= State\scroll
+                    line[used] := 0
+                    NcConsole\line\put(p\y + y p\x p\w 0 @line[0])
+                    y += 1
+                row += 1
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            main :int p = NcPair.page\main()
+            if: State\photo = 0 && main
+                return: NcWindow.reader\paint(p selected)
+            i :int 0
+            while: i < p\h
+                NcConsole\line\put(p\y + i p\x p\w 0 "")
+                i += 1
+            if: p\h < 3 || p\w < 5
+                return: 1
+            line :[512]char
+            if: State\photo
+                total :int NcQrPhoto\State\count
+                if: total <= 0
+                    NcConsole\line\put(p\y p\x p\w selected "QR · Фотография")
+                    if: NcQrPhoto\State\width <= 0
+                        NcConsole\line\put(p\y + 1 p\x p\w 4 "Не удалось декодировать изображение")
+                        return: 1
+                    if: main = 0
+                        NcConsole\line\put(p\y + 1 p\x p\w 4 "На фотографии нет QR-кода")
+                        return: 1
+                else:
+                    c.snprintf(@line[0] 512U "QR %d / %d   %d%%" (NcQrPhoto\State\index + 1) total State\zoom)
+                    NcConsole\line\put(p\y p\x p\w selected @line[0])
+                if: main
+                    NcQrPhoto.view\draw(p\x (p\y + 1) p\w (p\h - 1) State\zoom)
+                    return: 1
+                return: result\paint(p)
+            r :@NcQrLink.Range NcQrEditor.binding\range()
+            side :int NcQrEditor.link\refresh()
+            title :@char commands\label(State\scope - 1)
+            if: r\frozen != 0
+                title := "Снимок"
+            c.snprintf(@line[0] 512U "QR · %s [%d, %d) · %d байт" title r\first r\stop (r\stop - r\first))
+            NcConsole\line\put(p\y p\x p\w selected @line[0])
+            if: State\menu = 1
+                first :int NcCells.track\follow(State\pick 0 (p\h - 1))
+                i := first
+                while: i < 10 && i - first < p\h - 1
+                    NcConsole\line\put(p\y + 1 + i - first p\x p\w (40 + (i = State\pick)) commands\label(i))
+                    i += 1
+                return: 1
+            if: side <= 0
+                title := "Слишком много данных · сократите выделение"
+                if: r\first = r\stop
+                    title := "Пустой источник · экспорт выключен"
+                NcConsole\line\put(p\y + 1 p\x p\w 4 title)
+                return: 1
+            ecc :@char "LMQH"
+            size :int (side + 8) * State\scale
+            c.snprintf(@line[0] 512U "%c  %d×%d   PNG %d×%d   %d px   %d%%" ecc[r\ecc] side side size size State\scale State\zoom)
+            NcConsole\line\put(p\y + 1 p\x p\w 6 @line[0])
+            NcQrPhoto.grid\draw(p\x (p\y + 2) p\w (p\h - 2) State\zoom r\bits)
+            return: 1
+    buttons:
+        w :int
+        hit :int
+        return: int
+        draw:
+            count :int 8
+            if: State\photo
+                count := 5
+            i :int 0
+            while: i < count
+                x :int i * w / count
+                edge :int (i + 1) * w / count
+                code :int 1002 + i
+                label :@char "F2 PNG"
+                if: State\photo
+                    label := "F2 Записать"
+                if: i = 1
+                    label := "F3 Размер"
+                if: i = 2
+                    label := "F4 Проверить"
+                    if: State\photo
+                        label := "Enter Текст"
+                        code := 13
+                if: i = 3
+                    label := "F5 Копировать"
+                    if: State\photo
+                        label := "F5 Вставить"
+                if: i = 4
+                    label := "F6 Фото"
+                if: i = 5
+                    label := "F7 Снимок"
+                    r :@NcQrLink.Range NcQrEditor.binding\range()
+                    if: r != 0 && r\frozen != 0
+                        label := "F7 Связать"
+                if: i = 6
+                    label := "F8 Коррекция"
+                if: i = 7
+                    label := "F9 Меню"
+                if: hit >= x && hit < edge
+                    return: key\press(code)
+                if: hit < 0
+                    NcConsole\line\put((NcConsole\device\height() - 1) x (edge - x) 46 label)
+                i += 1
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            hint :@char "Tab Панель   Ctrl+U Поменять   F3 Развернуть   +/− Масштаб   Esc Назад"
+            bottom :@char 0
+            cy :int -1
+            cx :int 0
+            if: State\photo
+                hint := "↑↓ Код   PgUp/PgDn Текст   +/− Масштаб   Tab Панель   Ctrl+U Поменять   Esc Назад"
+            else:
+                if: NcPair.page\current() = NcPair.page\main()
+                    cy := NcWindow\State\caretY
+                    cx := NcWindow\State\caretX
+                    bottom := "F2 Сохранить текст   Tab К рисунку   F6 Фото   F9 Диапазон   Esc Закрыть QR"
+            if: State\menu = 1
+                hint := "QR-код · Выберите источник или действие"
+                bottom := "↑↓ Выбрать   Enter Применить   Esc Назад"
+            if: State\menu = 4
+                hint := State\target
+                bottom := "Заменить этот файл?   Enter Заменить   Esc Отмена"
+            if: State\note != 0
+                hint := State\note
+            if: NcWindow\State\note != 0
+                hint := NcWindow\State\note
+            if: State\menu = 2 || State\menu = 3
+                hint := State\input
+                cy := y
+                cx := NcConsole\measure\length(State\input) - NcConsole\measure\length(State\input + c.strlen(State\input) - State\suffix)
+                bottom := "Сохранить PNG · имя.png   Enter Записать   Esc Отмена"
+                if: State\photo
+                    bottom := "Сохранить данные · имя файла   Enter Записать   Esc Отмена"
+                if: State\menu = 3
+                    bottom := "Открыть фотографию · имя файла   Enter Открыть   Esc Отмена"
+                if: State\note != 0
+                    bottom := State\note
+            NcConsole\line\put(y 0 w 4 hint)
+            if: bottom = 0
+                buttons\draw(w -1)
+            else:
+                NcConsole\line\put((NcConsole\device\height() - 1) 0 w 46 bottom)
+            NcConsole\cursor\finish(cy cx)
+            return: 1

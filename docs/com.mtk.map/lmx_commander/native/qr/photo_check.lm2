@@ -1,0 +1,71 @@
+include: "<qr/port_qr_view.h>"
+
+# Exercise the same projection, hit test and selection that the two panels
+# use. A terminal cell has two vertical samples. Its coordinates include
+# the page origin and exclude the title bar.
+QrPhotoCheck:
+    picture:
+        return: int
+        test:
+            canvas :@uint (cast: (@uint) c.malloc(320000U))
+            if: canvas = 0
+                return: 41
+            c.memset(canvas 255 320000U)
+            if: QrCheck.image\stamp(canvas "north" 0) = 0 || QrCheck.image\stamp(canvas "south" 1) = 0
+                c.free(canvas)
+                return: 42
+            png :@byte 0
+            n :int c.nc_image_encode(".png" canvas 400 200 @png)
+            c.free(canvas)
+            count :int NcQrPhoto.file\open(png n)
+            c.nc_image_release(png)
+            if: count != 2 || NcQrPhoto.view\draw(2 2 80 24 100) = 0
+                return: 43
+            p :int NcQrPhoto.cell\hit(22 14)
+            q :int NcQrPhoto.cell\hit(61 14)
+            if: p < 0 || q < 0 || p = q || NcQrPhoto.cell\hit(42 14) != -1
+                return: 44
+            if: NcQrPhoto.item\select(p) != 1 || c.strcmp(NcQrPhoto\State\text "north")
+                return: 45
+            if: NcQrPhoto.item\select(q) != 1 || c.strcmp(NcQrPhoto\State\text "south")
+                return: 46
+            if: NcQrPhoto.view\draw(0 1 72 25 200) = 0 || NcQrPhoto.cell\hit(36 13) != q
+                return: 47
+            NcQrPhoto.photo\close()
+            bits :[3918]byte
+            bytes :[3]char
+            bytes[0] := 65
+            bytes[1] := 0
+            bytes[2] := 66
+            if: NcQr.grid\make(@bytes[0] 3 0 @bits[0]) = 0
+                return: 48
+            if: NcQrPhoto.grid\draw(0 1 72 25 100 @bits[0]) = 0
+                return: 49
+            n := NcQr.raster\png(@bits[0] 7 @png)
+            count := NcQrPhoto.file\open(png n)
+            c.nc_image_release(png)
+            if: count != 1 || NcQrPhoto\State\kind != 2 || NcQrPhoto\State\size != 3 || c.memcmp(NcQrPhoto\State\text @bytes[0] 3U)
+                return: 50
+            d :@c.NcQrData NcQrPhoto\State\data
+            raw :@byte (cast: (@byte) d\payload)
+            raw[1] := 255
+            if: NcQrPhoto.payload\typeOf(d) != 3
+                return: 51
+            raw[1] := 32
+            d\eci := c.QUIRC_ECI_SHIFT_JIS
+            if: NcQrPhoto.payload\typeOf(d) != 3
+                return: 52
+            return: 0
+    start:
+        return: int
+        run:
+            status :int QrCheck.start\run()
+            if: status != 0
+                return: status
+            c.nc_frame_begin(86 28 0)
+            status := picture\test()
+            NcQrPhoto.photo\close()
+            c.nc_frame_close()
+            if: status = 0
+                c.puts("PASS photo frames, hit test, selection after zoom, binary and unknown encoding")
+            return: status

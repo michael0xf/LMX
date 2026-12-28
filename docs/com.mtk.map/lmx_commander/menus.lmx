@@ -252,6 +252,10 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "QR"
+                action: "qr"
+                caption: "QR-код"
+            item:
                 key: "IDE"
                 caption: "LMX IDE"
             item:

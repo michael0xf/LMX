@@ -25,6 +25,7 @@ NcConsole:
         pendingEsc :int 0
         bracket :int 0
         table :int 0
+        textKeys :int 0
         keys :@char 0
     ---
     asset:
@@ -266,7 +267,9 @@ NcConsole:
                 c.nc_bracket(-1)
                 Screen\bracket := 1
                 return: 0
-            if: Screen\table && n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '2'
+            if: (Screen\table || Screen\textKeys) && n = 5 && seq[1] = '1' && seq[2] = ';' && seq[3] = '2'
+                if: k = 'H' || k = 'F'
+                    return: 1805 + (k = 'F')
                 if: k = 'A' || k = 'B'
                     return: 1801 + k - 'A'
                 if: k = 'C' || k = 'D'

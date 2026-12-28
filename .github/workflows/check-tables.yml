@@ -104,7 +104,11 @@ jobs:
             third_party/lmx_c99_compact/vendor/llhttp
             third_party/lmx_c99_compact/vendor/mbedtls
             third_party/lmx_c99_compact/vendor/miniz
+            third_party/lmx_c99_compact/vendor/qoi
+            third_party/lmx_c99_compact/vendor/qrcodegen
+            third_party/lmx_c99_compact/vendor/quirc
             third_party/lmx_c99_compact/vendor/sqlite3
+            third_party/lmx_c99_compact/vendor/stb
             third_party/lmx_c99_compact/vendor/xlsxio
             third_party/lmx_c99_compact/vendor/zlib
       - name: Build Commander and exercise both Tables panels

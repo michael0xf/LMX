@@ -14,6 +14,10 @@ printf 'Test OpenSSL notice\n' > "$tmp/other-LICENSE.txt"
 printf '\000SQLite\000' > "$tmp/old/terminal/lmx_commander"
 LMX_DB_CLIENTS=1 sh "$here/licenses.sh" "$tmp/old" linux
 cmp "$root/third_party/lmx_c99_compact/vendor/libssh2/COPYING" "$tmp/old/licenses/libssh2.txt"
+for name in qoi stb quirc; do
+    cmp "$root/third_party/lmx_c99_compact/vendor/$name/LICENSE" "$tmp/old/licenses/$name.txt"
+done
+cmp "$root/third_party/lmx_c99_compact/vendor/qrcodegen/LICENSE_NOTICE.txt" "$tmp/old/licenses/qrcodegen.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/xlsxio/LICENSE.txt" "$tmp/old/licenses/xlsxio.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/expat/COPYING" "$tmp/old/licenses/expat.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/LICENSE.Info-Zip" "$tmp/old/licenses/Info-Zip.txt"

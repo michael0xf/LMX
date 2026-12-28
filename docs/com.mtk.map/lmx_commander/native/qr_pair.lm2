@@ -1,0 +1,179 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<port_table_file.h>"
+
+# A tool temporarily draws over a pair of pages. Retain the page identities,
+# not copies of a directory, session, selection, editor or navigation history.
+NcPair:
+    State:
+        kind :int 0
+        home :@ 0
+        full :int 0
+        chat :@ 0
+    ---
+    page:
+        return: @NcWindow.Page
+        main:
+            return: (cast: (@NcWindow.Page) State\home)
+        other:
+            return: NcWindow.side\get((State\home = NcWindow\State\left))
+        current:
+            return: NcWindow.side\get(NcWindow\State\side)
+    focus:
+        p :@NcWindow.Page
+        return: int
+        set:
+            NcWindow\State\side := (p = NcWindow\State\right)
+            return: 1
+    session:
+        return: int
+        close:
+            if: State\kind = 0
+                return: 1
+            if: State\chat != 0
+                NcWindow.chat\close((cast: (@NcWindow.Page) State\chat))
+                State\chat := 0
+            if: State\kind = 8
+                NcQrUi.session\release()
+            NcWindow\State\full := State\full
+            focus\set(page\main())
+            State\kind := 0
+            State\home := 0
+            return: 1
+    start:
+        p :@NcWindow.Page
+        kind :int
+        return: int
+        open:
+            if: State\kind != 0
+                return: 1
+            if: p\menu != 0
+                NcWindow.listing\close(p)
+            State\kind := kind
+            State\home := p
+            State\full := NcWindow\State\full
+            NcWindow\State\full := 0
+            if: kind = 8 && NcQrUi.session\open()
+                return: 1
+            return: session\close()
+    view:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            if: p = State\chat
+                return: NcWindow.chat\paint(p)
+            if: State\kind = 8
+                return: NcQrUi.surface\paint(p selected)
+            return: 0
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            if: State\kind = 8
+                return: NcQrUi.bar\paint(w y)
+            return: 0
+    event:
+        k :int
+        return: int
+        press:
+            p :@NcWindow.Page page\current()
+            other :@NcWindow.Page NcWindow.side\get(1 - NcWindow\State\side)
+            if: State\chat != 0
+                if: p = State\chat && k != 9 && k != 21
+                    NcWindow.chatKey\press(p k)
+                    if: p\chat = 0
+                        State\chat := 0
+                    return: 1
+                if: k = 1397
+                    NcWindow.chat\close(other)
+                    State\chat := 0
+                    return: 1
+            if: k = 1397 && State\chat = 0
+                if: other\chat
+                    NcWindow\State\note := "В соседней панели уже открыт чат"
+                    return: 1
+                NcWindow.chatPanel\show(other p)
+                if: other\chat
+                    State\chat := other
+                return: 1
+            if: State\kind = 8 && NcQrUi\State\menu != 0
+                return: NcQrUi.key\press(k)
+            if: k = 21
+                return: NcWindow.panels\swap()
+            if: k = 9
+                NcWindow\State\full := 0
+                return: focus\set(other)
+            if: k = 1003
+                NcWindow\State\full := 1 - NcWindow\State\full
+                return: 1
+            if: k = 1202
+                x :int NcConsole\device\mouseX()
+                y :int NcConsole\device\mouseY()
+                if: NcWindow\State\full = 0 && x >= other\x && x < other\x + other\w && y >= other\y && y < other\y + other\h
+                    focus\set(other)
+                    if: other = State\chat
+                        return: 1
+            if: State\kind = 8
+                return: NcQrUi.key\press(k)
+            return: 1
+
+# Use the same checked local publication as Tables. A missing stamp
+# permits creation only. No destination is opened for truncation.
+NcPairFile:
+    output:
+        path :@char
+        data :@byte
+        n :int
+        stamp :@
+        return: int
+        write:
+            if: path = 0 || data = 0 || n < 0
+                return: 0
+            temp :c.NcSheetTemp sys.c\zero(c.NcSheetTemp)
+            rc :int c.nc_tf_begin(@temp path stamp)
+            if: rc = 1
+                f :@c.FILE c.nc_tf_create(@temp stamp)
+                rc := 0
+                if: f != 0
+                    size :size_t (cast: (size_t) n)
+                    wrote :size_t c.fwrite(data 1U size f)
+                    if: c.fclose(f) = 0 && wrote = size
+                        fd :int c.nc_tf_reopen(@temp)
+                        if: fd >= 0
+                            c.close(fd)
+                            rc := c.nc_tf_commit(@temp path stamp)
+            c.nc_tf_release(@temp)
+            return: rc
+    # Negative return for an invalid input, a changed file or a size limit.
+    input:
+        path :@char
+        bytes :@@byte
+        limit :int
+        return: int
+        read:
+            bytes[0] := 0
+            mark :@ NcTableFile.version\capture(path)
+            if: mark = 0
+                return: -1
+            f :@c.FILE (cast: (@c.FILE) NcTableFile.input\csv(path))
+            n :int -1
+            if: f != 0
+                if: c.fseek(f 0 c.SEEK_END) = 0
+                    size :longlong c.ftell(f)
+                    if: size >= 0 && size <= limit && c.fseek(f 0 c.SEEK_SET) = 0
+                        need :size_t (cast: (size_t) size)
+                        bytes[0] := (cast: (@byte) c.malloc(need + 1U))
+                        if: bytes[0] != 0 && c.fread(bytes[0] 1U need f) = need && NcTableFile.match\current(mark path)
+                            n := (cast: (int) size)
+                            data :@byte bytes[0]
+                            data[n] := 0
+                if: c.fclose(f)
+                    n := -1
+            c.free(mark)
+            if: n < 0
+                c.free(bytes[0])
+                bytes[0] := 0
+            return: n

@@ -263,6 +263,52 @@ static int nc_same_terminal(const NcFrame *f,int anchor,int i) {
     if (ui.stacked) return (anchor/f->cols<ui.divider+2)==(i/f->cols<ui.divider+2);
     return (anchor%f->cols<ui.divider)==(i%f->cols<ui.divider);
 }
+/* The QR panel owns this rectangle until the next publish or close. Only
+   the cells still belonging to it may be blitted, never over a popup. */
+static struct {
+    const unsigned *pixels;
+    int x,y,w,h,cw,ch;
+} qrLayer;
+int nc_qr_cw(void) { return ui.cw; }
+int nc_qr_ch(void) { return ui.ch; }
+void nc_qr_pixels(const unsigned *p,int x,int y,int w,int h) {
+    qrLayer.pixels=p;
+    qrLayer.x=x; qrLayer.y=y; qrLayer.w=w; qrLayer.h=h;
+    qrLayer.cw=ui.cw; qrLayer.ch=ui.ch;
+}
+static void nc_qr_span(int x,int y,int cells) {
+    int col=x-qrLayer.x, row=y-qrLayer.y;
+    if (!qrLayer.pixels || ui.cw!=qrLayer.cw || ui.ch!=qrLayer.ch ||
+        col<0 || row<0 || row>=qrLayer.h || col+cells>qrLayer.w ||
+        (x+cells)*ui.cw>ui.px || (y+1)*ui.ch>ui.py) return;
+    int stride=qrLayer.w*ui.cw;
+    const unsigned *source=qrLayer.pixels+row*ui.ch*stride+col*ui.cw;
+    unsigned *dest=(unsigned *)ui.canvas->pixels+y*ui.ch*(ui.canvas->pitch/4)+x*ui.cw;
+    for (int j=0;j<ui.ch;j++)
+        memcpy(dest+j*(ui.canvas->pitch/4),source+j*stride,(size_t)cells*ui.cw*4);
+}
+
+/* Clipboard requests can arrive after QR has closed or the source changed.
+   Publish an independent snapshot, released by SDL on ownership change. */
+typedef struct { size_t bytes; unsigned char png[]; } NcQrClip;
+static const void *SDLCALL nc_qr_ask(void *owner,const char *mime,size_t *size) {
+    const NcQrClip *clip=owner;
+    if (!mime || strcmp(mime,"image/png")) { *size=0; return NULL; }
+    *size=clip->bytes;
+    return clip->png;
+}
+static void SDLCALL nc_qr_drop(void *owner) { free(owner); }
+int nc_qr_clip(const unsigned char *png,int n) {
+    static const char *const mime[]={"image/png"};
+    if (!ui.window || !png || n<=0) return 0;
+    NcQrClip *clip=malloc(sizeof(*clip)+(size_t)n);
+    if (!clip) return 0;
+    clip->bytes=(size_t)n;
+    memcpy(clip->png,png,clip->bytes);
+    /* SDL installs the cleanup before calling its platform backend. */
+    return SDL_SetClipboardData(nc_qr_ask,nc_qr_drop,clip,mime,1);
+}
+
 void nc_present(const NcFrame *f) {
     ui.frame=f;
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
@@ -272,6 +318,13 @@ void nc_present(const NcFrame *f) {
         const NcCell *p=f->cells+i;
         if (!p->width) continue;
         int x=(i%f->cols)*ui.cw,y=(i/f->cols)*ui.ch,w=p->width*ui.cw;
+        if (p->role==91) {
+            int span=1;
+            while (i%f->cols+span<f->cols && p[span].role==91) ++span;
+            nc_qr_span(i%f->cols,i/f->cols,span);
+            i+=span-1;
+            continue;
+        }
         if (p->role==NC_KEY_BUTTON && nc_launcher_at(f,i%f->cols,i/f->cols)) {
             int extra=nc_nav_extra(f,i);
             nc_draw_launcher(x,y-extra,ui.ch+extra);
@@ -397,8 +450,10 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
             if (ctrl) return 1814;
             if (m&SDL_KMOD_SHIFT) return 1813;
         }
+    }
+    if ((nc_table_active || ui.editor==1) && (m&SDL_KMOD_SHIFT)) {
         int nav=nc_motion(k);
-        if ((m&SDL_KMOD_SHIFT) && nav>=1101 && nav<=1108) return nav+700;
+        if (nav>=1101 && nav<=1108) return nav+700;
     }
     if (alt && (k==SDLK_RETURN || k==SDLK_KP_ENTER)) return 1510;
     if (ctrl && k==SDLK_TAB) return 1511;
@@ -435,7 +490,7 @@ static int nc_key_event(const SDL_KeyboardEvent *event,char *out) {
 int nc_key_shortcut(int code,int ascii,int shift,int chord,char *out) {
     SDL_KeyboardEvent key={0};
     key.mod=(shift?SDL_KMOD_LSHIFT:0)|(chord==3002?SDL_KMOD_LCTRL:chord==3003?SDL_KMOD_LALT:0);
-    if (nc_table_active && shift && code>=1101 && code<=1108) return code+700;
+    if ((nc_table_active || ui.editor==1) && shift && code>=1101 && code<=1108) return code+700;
     switch (code) {
     case 9: key.key=SDLK_TAB; break;
     case 13: key.key=SDLK_RETURN; break;

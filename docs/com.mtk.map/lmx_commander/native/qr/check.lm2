@@ -134,7 +134,13 @@ QrCheck:
                 return: 35
             if: NcQrLink.link\bind(r 0 6 5) = 0 || NcQrLink.splice\apply(r 0 6 0 6) = 0 || r\stop || r\frozen != 0 || NcQrLink.content\refresh(r "" 0 6) || r\bits[0]
                 return: 36
-            c.puts("PASS edit, stale result, byte-range shift, pin, delete, rebind")
+            # A draft grows at the right boundary. Replacing just the last
+            # character must not detach the newly typed byte.
+            if: NcQrLink.splice\apply(r 0 0 6 7) = 0 || NcQrLink.splice\apply(r 5 1 0 8) = 0 || NcQrLink.splice\apply(r 5 0 1 9) = 0 || r\stop != 6
+                return: 37
+            if: NcQrLink.splice\apply(r 6 0 4 10) = 0 || r\stop != 10 || NcQrLink.content\refresh(r "Rua 14\nxyz" 10 10) = 0
+                return: 38
+            c.puts("PASS edit, stale result, byte-range shift, pin, delete, rebind, append")
             return: 0
     start:
         return: int

@@ -39,7 +39,50 @@ CmdText:
         other :int -1
         row :int 0
         column :int 0
+    # The active document may have one linked range. Deliver successful
+    # splices, never the document or its contents. Transaction boundaries
+    # can span more than one edit (for example a spelling correction).
+    Changes:
+        version :longlong 0
+        observer :size_t 0U
+        list :@int 0
+        used :int 0
+        space :int 0
     ---
+    observe:
+        stop:
+            Changes\observer := 0U
+            c.free(Changes\list)
+            Changes\list := 0
+            Changes\space := 0
+            Changes\used := 0
+    splice:
+        at :longlong
+        removed :longlong
+        added :longlong
+        send:
+            Changes\version += 1
+            if: Changes\observer = 0U || Changes\observer != State\generation
+                return
+            if: at > 2147483647 || removed > 2147483647 || added > 2147483647
+                observe\stop()
+                return
+            if: Changes\used >= Changes\space
+                if: Changes\space >= 1048576
+                    observe\stop()
+                    return
+                cap :int Changes\space * 2 + 6
+                larger :@int (cast: (@int) c.realloc(Changes\list (cast: (size_t) cap) * sizeof(int)))
+                if: larger = 0
+                    observe\stop()
+                    return
+                Changes\list := larger
+                Changes\space := cap
+            edits :@int Changes\list + Changes\used
+            edits[0] := (cast: (int) at)
+            edits[1] := (cast: (int) removed)
+            edits[2] := (cast: (int) added)
+            Changes\used += 3
     progress:
         return: longlong
         bytes:
@@ -139,6 +182,12 @@ CmdText:
             return: 0
         verify:
             p :@CmdFiles.Path files\home()
+            if: p = 0
+                if: State\window = 0
+                    return: -c.EINVAL
+                if: State\alternate != 0
+                    return: CmdFiles\path\vacant(files\target())
+                return: 0
             if: State\alternate = 0
                 return: CmdFiles\entry\same(p 1)
             now :c.CmdFsStat
@@ -172,7 +221,14 @@ CmdText:
                 return: 0 - c.errno
             if: CmdFiles\identity\same(f\entry @written) = 0
                 return: -c.ESTALE
-            rc :int CmdFiles\io\finish(files\home() f)
+            original :@CmdFiles.Path files\home()
+            if: original = 0
+                # A new draft publishes a new private file. There is no
+                # original mode to inherit and no existing name to replace.
+                original := p
+                info :@c.CmdFsStat (cast: (@c.CmdFsStat) p\entry)
+                info\st_mode := 0600
+            rc :int CmdFiles\io\finish(original f)
             if: rc < 0
                 return: rc
             rc := io\verify()
@@ -194,10 +250,12 @@ CmdText:
             f\input := -1
             io\abandon()
             if: State\alternate != 0
-                CmdFiles\frame\close(files\home())
+                if: State\source != 0
+                    CmdFiles\frame\close(files\home())
                 State\source := p
                 State\alternate := 0
-            c.close(State\input)
+            if: State\input >= 0
+                c.close(State\input)
             State\input := fd
             # Rename changes ctime. Re-read the version from the descriptor.
             if: c.fstat(fd p\entry) != 0
@@ -432,6 +490,8 @@ CmdText:
                 return: -1
             return: CmdText\memory\reset(text)
         reset:
+            CmdText\observe\stop()
+            CmdText\State\generation += 1U
             c.strcpy(CmdText\State\window text)
             CmdText\State\lengthOfText := (cast: (longlong) c.strlen(text))
             CmdText\State\editable := 1
@@ -453,7 +513,7 @@ CmdText:
         editable :int
         return: int
         open:
-            if: CmdText\State\source != 0 || path = 0
+            if: CmdText\State\window != 0 || path = 0
                 return: -1
             CmdText\State\window := (cast: (@char) c.malloc(65536U))
             rc :int CmdText\named\open(path)
@@ -482,7 +542,7 @@ CmdText:
         path :@char
         return: int
         choose:
-            if: CmdText\State\source = 0 || CmdText\State\editable = 0 || CmdText\State\saving = 1
+            if: CmdText\State\window = 0 || (CmdText\State\source = 0 && path = 0) || CmdText\State\editable = 0 || CmdText\State\saving = 1
                 return: -1
             rc :int CmdText\named\choose(path)
             if: rc < 0
@@ -506,6 +566,7 @@ CmdText:
         error:
             return: CmdText\State\failed
         close:
+            CmdText\observe\stop()
             CmdText\io\close()
             c.free(CmdText\State\edits)
             c.free(CmdText\State\pieces)
@@ -562,6 +623,7 @@ CmdText:
             if: rc < 0
                 return: CmdText\outcome\fail(rc)
             CmdText\State\saving := 0
+            CmdText\Changes\version += 1
             return: CmdText\buffers\rebase()
     # Snapshot the complete piece table, including edits which have not
     # been saved to disk. Never run just the prefix of a binary document.
@@ -669,6 +731,7 @@ CmdText:
                 table[left] -= amount
                 left += 3
             CmdText\State\lengthOfText -= amount
+            CmdText\splice\send(pos amount 0)
             return: CmdText\buffers\invalidate()
     edit:
         text :@char
@@ -709,6 +772,7 @@ CmdText:
             c.memcpy((CmdText\State\edits + CmdText\State\used) text width)
             CmdText\State\lengthOfText += n
             CmdText\State\used += n
+            CmdText\splice\send(pos 0 n)
             CmdText\buffers\invalidate()
             i :int 0
             while: i < n
@@ -917,7 +981,7 @@ CmdText:
             CmdText\State\other := -1
             return: rc
         find:
-            if: CmdText\State\source = 0 || needle = 0 || needle[0] = 0
+            if: CmdText\State\window = 0 || needle = 0 || needle[0] = 0
                 return: -1
             n :int (cast: (int) c.strlen(needle))
             anchor :longlong CmdText\State\offset

@@ -4,6 +4,7 @@
    Block header. A completed encoder buffer belongs to the caller via free. */
 #include <math.h>
 #include <stdio.h>
+#ifndef NC_IMAGE_TERMINAL
 #include <src/webp/encode.h>
 #define STBI_WRITE_NO_STDIO
 #define STB_IMAGE_WRITE_IMPLEMENTATION
@@ -14,6 +15,7 @@
 #define MSF_GIF_FREE(ctx,p,n) release_block(p)
 #define MSF_GIF_REALLOC(ctx,p,old,n) resize_block((p),(n))
 #include <msf_gif.h>
+#endif
 #define QOI_NO_STDIO
 #define QOI_IMPLEMENTATION
 #define QOI_MALLOC(n) new_block(n)
@@ -189,6 +191,7 @@ static int nc_raster_decode(const unsigned char *p,int n,unsigned **out,int *w,i
     return 0;
 }
 
+#ifndef NC_IMAGE_TERMINAL
 /* All streaming writers use the same bounded buffer. A short write or
    failed allocation invalidates the whole file, including earlier chunks. */
 typedef struct { unsigned char *data; int bytes,capacity,failed; } NcRasterBytes;
@@ -216,6 +219,7 @@ static int nc_raster_finish(NcRasterBytes *s,int ok,unsigned char **out) {
     *out=s->data;
     return s->bytes;
 }
+#endif
 static unsigned nc_raster_white(unsigned c,unsigned a) {
     return (c*a+255*(255-a)+127)/255;
 }
@@ -237,6 +241,7 @@ static unsigned char *nc_raster_rgba(const unsigned *pixels,int count,int flatte
     return rgba;
 }
 
+#ifndef NC_IMAGE_TERMINAL
 /* Write one flattened composite, without Photoshop layers. The fourth
    plane is opacity; RGB is matted against white as in the PSD reader. */
 static int nc_psd_write(const unsigned *pixels,int w,int h,unsigned char **out) {
@@ -405,4 +410,5 @@ static int nc_raster_encode(const char *ext,const unsigned *pixels,int w,int h,u
     }
     return nc_raster_finish(&sink,ok,out);
 }
+#endif
 #endif

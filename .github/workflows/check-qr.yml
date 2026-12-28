@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths:
       - 'docs/com.mtk.map/lmx_commander/native/qr/**'
+      - 'docs/com.mtk.map/lmx_commander/native/qr_*.lm2'
+      - 'docs/com.mtk.map/lmx_commander/native/gui/image*.c'
+      - 'docs/com.mtk.map/lmx_commander/native/gui/image*.h'
+      - 'docs/com.mtk.map/lmx_commander/native/build.sh'
+      - 'docs/com.mtk.map/lmx_commander/native/tests/qr_panels.lm2'
       - '.github/workflows/check-qr.yml'
   workflow_dispatch:
 
@@ -44,9 +49,10 @@ jobs:
           lmx_target seed/linux/lmx.build ""
           cp seed/linux/lmx.{c,lmx} "$out/tool/"
           gcc $CFLAGS -o "$out/tool/lmx" "$out/tool/lmx.c" $LIBS
-          cp docs/com.mtk.map/lmx_commander/native/qr/*.lm2 "$out/src/modules/"
+          cp docs/com.mtk.map/lmx_commander/native/qr/{qr,link,check,photo_check}.lm2 "$out/src/modules/"
+          cp docs/com.mtk.map/lmx_commander/native/qr_photo.lm2 "$out/src/modules/"
           printf '%s\n' 'recipe:' '    start: compact' '    packages: modules' '    product: "lmx.c"' '    checks:' >"$out/src/recipe.lm2"
-          echo 'QrCheck.start\run()' >"$out/src/program.lm2"
+          echo 'QrPhotoCheck.start\run()' >"$out/src/program.lm2"
           "$out/tool/lmx" "$out/src/recipe.lm2" "$out/src" "$out/src/program.lm2" "$out/product"
       - name: Run the translated checks
         shell: bash
@@ -63,3 +69,52 @@ jobs:
             "$q"/{quirc,identify,decode,version_db}.c "$v/qrcodegen/c/qrcodegen.c" \
             -o "$out/lmx" -L"$out" -lnc_image -Wl,-rpath,"$out" $LIBS
           "$out/lmx"
+
+  commander:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            seed/linux
+            tools/lmx_dev
+            lmx-dev/libraries
+            docs/com.mtk.map/lmx_commander
+            docs/com.mtk.map/validation/native
+            docs/com.mtk.map/http/app
+            docs/com.mtk.map/http/network/kit
+            third_party/lmx_c99_compact/extensions/systems
+            third_party/lmx_c99_compact/extensions/xlsxio/adapters
+            third_party/lmx_c99_compact/vendor/cjson
+            third_party/lmx_c99_compact/vendor/curl
+            third_party/lmx_c99_compact/vendor/decnumber
+            third_party/lmx_c99_compact/vendor/dyad
+            third_party/lmx_c99_compact/vendor/expat
+            third_party/lmx_c99_compact/vendor/libsodium
+            third_party/lmx_c99_compact/vendor/libssh2
+            third_party/lmx_c99_compact/vendor/libvterm
+            third_party/lmx_c99_compact/vendor/llhttp
+            third_party/lmx_c99_compact/vendor/mbedtls
+            third_party/lmx_c99_compact/vendor/miniz
+            third_party/lmx_c99_compact/vendor/qoi
+            third_party/lmx_c99_compact/vendor/qrcodegen
+            third_party/lmx_c99_compact/vendor/quirc
+            third_party/lmx_c99_compact/vendor/sqlite3
+            third_party/lmx_c99_compact/vendor/stb
+            third_party/lmx_c99_compact/vendor/xlsxio
+            third_party/lmx_c99_compact/vendor/zlib
+      - name: Build Commander and exercise the QR panels
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/commander"
+          n=docs/com.mtk.map/lmx_commander/native
+          mkdir -p "$out/tool"
+          source tools/lmx_dev/target_row.sh
+          lmx_target seed/linux/lmx.build ""
+          cp seed/linux/lmx.{c,lmx,build} "$out/tool/"
+          gcc $CFLAGS -o "$out/tool/lmx" "$out/tool/lmx.c" $LIBS
+          CC=gcc LMX_START=compact LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
+          CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" qr_panels

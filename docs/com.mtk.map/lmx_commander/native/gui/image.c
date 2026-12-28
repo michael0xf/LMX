@@ -1,13 +1,18 @@
-/* Memory-only image port for graphical Commander. */
+/* The terminal embeds the same checked raster reader and PNG writer as
+   the window. Only the window builds a shared library with page codecs. */
+#ifndef NC_IMAGE_TERMINAL
 #define NC_IMAGE_BUILD
+#endif
 #include "image.h"
 #include <limits.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 #include <miniz.h>
+#ifndef NC_IMAGE_TERMINAL
 #include <src/webp/decode.h>
 #include <src/webp/demux.h>
+#endif
 
 #if UINT_MAX != 0xffffffffU || CHAR_BIT != 8
 #error Commander requires 32-bit unsigned int and 8-bit bytes
@@ -20,7 +25,12 @@
 #define NC_IMAGE_WORK (320u * 1024 * 1024)
 #endif
 typedef union { size_t total; long double alignment; } Block;
+#if defined(__TINYC__) && defined(NC_IMAGE_TERMINAL)
+/* TinyCC has no TLS. Only the terminal UI owner calls this codec. */
+static size_t used;
+#else
 static __thread size_t used;
+#endif
 
 static void *resize_block(void *ptr, size_t bytes) {
     Block *old = ptr ? (Block *)ptr - 1 : NULL;
@@ -37,12 +47,14 @@ static void *resize_block(void *ptr, size_t bytes) {
 
 static void *new_block(size_t bytes) { return resize_block(NULL, bytes); }
 
+#ifndef NC_IMAGE_TERMINAL
 static void *zero_block(size_t n, size_t size) {
     if (!size || n > NC_IMAGE_WORK / size) return NULL;
     void *data = new_block(n * size);
     if (data) memset(data, 0, n * size);
     return data;
 }
+#endif
 
 static void release_block(void *ptr) {
     if (ptr) {
@@ -52,6 +64,7 @@ static void release_block(void *ptr) {
     }
 }
 
+#ifndef NC_IMAGE_TERMINAL
 /* Compile libwebp's allocation module once, here, with the same budget
    as stb. Its checked WebPSafeMalloc/Calloc/Free remain in effect. */
 #define malloc new_block
@@ -61,6 +74,7 @@ static void release_block(void *ptr) {
 #undef free
 #undef calloc
 #undef malloc
+#endif
 
 #define STBI_MALLOC new_block
 #define STBI_REALLOC resize_block
@@ -118,6 +132,7 @@ static size_t bmp_stride(const unsigned char *p, size_t size, int w, int h) {
     return (size_t)h <= (size - offset) / stride ? stride : 0;
 }
 
+#ifndef NC_IMAGE_TERMINAL
 static unsigned char *first_webp(const unsigned char *data, size_t size,
                                  int *width, int *height) {
     if (le32(data + 4) != size - 8 ||
@@ -147,9 +162,13 @@ static unsigned char *first_webp(const unsigned char *data, size_t size,
     return rgba;
 }
 
+#endif
+
 static unsigned char *first_image(const unsigned char *p, int bytes, int *w, int *h) {
+#ifndef NC_IMAGE_TERMINAL
     if (!memcmp(p, "RIFF", 4) && !memcmp(p + 8, "WEBP", 4))
         return first_webp(p, (size_t)bytes, w, h);
+#endif
     stbi_info_res info = stbi_info2_from_memory(p, bytes);
     const int top_down = info.type == STBI_type_bmp && info.y < 0 && info.y != INT_MIN;
     unsigned char *normalized = NULL;
@@ -200,11 +219,13 @@ static unsigned char *first_image(const unsigned char *p, int bytes, int *w, int
 }
 
 #include "image_raster.h"
+#ifndef NC_IMAGE_TERMINAL
 #include "image_tiff.h"
 #include "image_pdfio.h"
 #include "image_pdf_bitmap.h"
 #include "image_pdf_scan.h"
 #include "image_pdf.h"
+#endif
 
 static int nc_png_encode(const unsigned *pixels, int w, int h, unsigned char **out) {
     unsigned char *rgba = nc_raster_rgba(pixels, w*h, 0);
@@ -218,7 +239,9 @@ static int nc_png_encode(const unsigned *pixels, int w, int h, unsigned char **o
 }
 
 #include "image_ico.h"
+#ifndef NC_IMAGE_TERMINAL
 #include "image_svg.h"
+#endif
 
 int nc_image_encode(const char *ext, const unsigned *pixels, int w, int h, unsigned char **out) {
     if (!out) return 0;
@@ -226,14 +249,19 @@ int nc_image_encode(const char *ext, const unsigned *pixels, int w, int h, unsig
     if (!ext || !pixels || !within_limits(w,h)) return 0;
     if (!strcmp(ext,".png")) return nc_png_encode(pixels,w,h,out);
     if (!strcmp(ext,".ico")) return nc_ico_encode(pixels,w,h,out);
+#ifdef NC_IMAGE_TERMINAL
+    return 0;
+#else
     if (!strcmp(ext,".pdf")) return nc_pdf_encode(pixels,w,h,out);
     if (!strcmp(ext,".svg")) return nc_svg_encode(pixels,w,h,out);
     if (!strcmp(ext,".tiff") || !strcmp(ext,".tif")) return nc_tiff_encode(pixels,w,h,out);
     return nc_raster_encode(ext,pixels,w,h,out);
+#endif
 }
 
 void nc_image_release(unsigned char *out) { free(out); }
 
+#ifndef NC_IMAGE_TERMINAL
 static int looks_like_svg(const unsigned char *p, int n) {
     int i = n >= 3 && !memcmp(p,"\xef\xbb\xbf",3) ? 3 : 0;
     if (n > 4096) n = 4096;
@@ -242,6 +270,7 @@ static int looks_like_svg(const unsigned char *p, int n) {
     for (; i+4 <= n; ++i) if (!memcmp(p+i,"<svg",4)) return 1;
     return 0;
 }
+#endif
 
 int nc_image_decode_source(const unsigned char *input,int bytes,int page,int *pages,
                            unsigned **pixels,int *width,int *height,NcImageJpeg *jpeg) {
@@ -254,17 +283,22 @@ int nc_image_decode_source(const unsigned char *input,int bytes,int page,int *pa
         bytes < 5 || bytes > NC_IMAGE_BYTES || page < 0) return 0;
     int w=0, h=0, count=1, ok=1;
     unsigned *out=NULL;
+#ifndef NC_IMAGE_TERMINAL
     if (!memcmp(input,"%PDF-",5))
         ok=nc_pdf_decode(input,bytes,page,&count,&out,&w,&h,jpeg);
     else if (!memcmp(input,"II*\0",4) || !memcmp(input,"MM\0*",4) ||
              !memcmp(input,"II+\0",4) || !memcmp(input,"MM\0+",4))
         ok=nc_tiff_decode(input,bytes,page,&count,&out,&w,&h);
-    else if (page) return 0;
+    else
+#endif
+    if (page) return 0;
     else if (!memcmp(input,"qoif",4) || (input[0]=='P' && input[1]>='1' && input[1]<='7'))
         ok=nc_raster_decode(input,bytes,&out,&w,&h);
+#ifndef NC_IMAGE_TERMINAL
     else if (looks_like_svg(input,bytes)) {
         ok=nc_svg_decode(input,bytes,&out,&w,&h,jpeg);
     }
+#endif
     else {
         if (bytes < 12) return 0;
         unsigned char *rgba = !memcmp(input,"\0\0\1\0",4)
@@ -313,12 +347,14 @@ int nc_image_encode_source(const char *ext,const unsigned *pixels,int w,int h,
             memcpy(*out,jpeg->data,jpeg->size);
             return jpeg->size;
         }
+#ifndef NC_IMAGE_TERMINAL
         if (!strcmp(ext,".svg")) return nc_svg_wrap(jpeg->data,jpeg->size,w,h,"jpeg",out);
         if (!strcmp(ext,".pdf")) {
             int components=nc_pdf_jpeg_components(jpeg,w,h);
             if (components==1 || components==3)
                 return nc_pdf_wrap(jpeg,w,h,components,out);
         }
+#endif
     }
     return nc_image_encode(ext,pixels,w,h,out);
 }

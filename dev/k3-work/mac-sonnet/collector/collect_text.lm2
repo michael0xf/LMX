@@ -1,0 +1,117 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<stdint.h>"
+
+# What stays in an arena after a text of one MiB was read into it, every reference let go, and the arena collected (mac-sonnet, 28 December, asked by opus).
+# The reading is the two steps of sys.fromLmx (kernel/sys.lm2): L1Graph\arena_bytes_count\read and Literal\arena_structure_to_int_platformed\read
+CollectText:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(8192U)
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        if: canonical = 0 || arena = 0
+            return: 2
+        graph :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        owner :@KernelLmx Message\arena_graph\plain(arena graph)
+        if: graph = 0 || owner = 0
+            return: 3
+        room :size_t 1100000U
+        text :@char (cast: (@char) c.malloc(room))
+        if: text = 0
+            return: 4
+        written :size_t 0U
+        block :int 0
+        while: written < 1048576U
+            wrote :int c.snprintf((cast: (@char) ((cast: (uintptr_t) text) + written)) room - written "p%07d:\n    a :int %d\n    b :[]char \"text %d\"\n" block block block)
+            written := written + (cast: (size_t) wrote)
+            block := block + 1
+        chunk :@KernelChunk arena\first
+        chunks :size_t 0U
+        capacity :size_t 0U
+        used :size_t 0U
+        while: chunk != 0
+            chunks := chunks + 1U
+            capacity := capacity + chunk\capacity
+            used := used + chunk\used
+            chunk := chunk\next
+        c.printf("base text=%zu blocks=%d chunks=%zu capacity=%zu used=%zu\n" written block chunks capacity used)
+        document :@KernelLmx L1Graph\arena_bytes_count\read(arena text written)
+        if: document = 0
+            return: 5
+        if: Literal\arena_structure_to_int_platformed\read(arena document) != 0
+            return: 6
+        chunk := arena\first
+        chunks := 0U
+        capacity := 0U
+        used := 0U
+        while: chunk != 0
+            chunks := chunks + 1U
+            capacity := capacity + chunk\capacity
+            used := used + chunk\used
+            chunk := chunk\next
+        c.printf("read chunks=%zu capacity=%zu used=%zu fields=%zu\n" chunks capacity used length(document))
+        status :int Collection\arena_thread\collect(arena 0)
+        chunk := arena\first
+        chunks := 0U
+        capacity := 0U
+        used := 0U
+        while: chunk != 0
+            chunks := chunks + 1U
+            capacity := capacity + chunk\capacity
+            used := used + chunk\used
+            chunk := chunk\next
+        c.printf("collected status=%d chunks=%zu capacity=%zu used=%zu\n" status chunks capacity used)
+        # what the roots reach now: the walk of a collection with nothing swept, over a scratch arena of its own
+        aside :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        if: aside = 0 || Message\arena_graph\plain(aside aside\root) = 0
+            return: 7
+        handed :@@ (cast: (@@) c.malloc(sizeof(@)))
+        state :@KernelLmx Collection\arena_handed_count_scratch\reach(arena handed 0U aside)
+        if: state = 0
+            return: 8
+        context :@CollectionFields (cast: (@CollectionFields) state\storage)
+        visited :@KernelSet (cast: (@KernelSet) (context\visited)@)
+        structures :size_t 0U
+        structure_bytes :size_t 0U
+        characters :size_t 0U
+        character_bytes :size_t 0U
+        others :size_t 0U
+        other_bytes :size_t 0U
+        at :size_t 0U
+        while: at < visited\count
+            value :@byte (cast: (@byte) visited\items[at])
+            at := at + 1U
+            if: Arena\arena_address_count_to_ref_KernelChunk\probe(arena value 1U) = 0
+                continue
+            type :@KernelLmx Records\value\type_of(value)
+            shape :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            family :@KernelLmx shape\family
+            bytes :size_t Types\item\bytes(type) + sizeof(@)
+            if: family = Types\arena_to_ref_lmx\structure(arena) || family = Types\arena_to_ref_lmx\meta(arena)
+                item :@KernelLmx (cast: (@KernelLmx) value)
+                structures := structures + 1U
+                structure_bytes := structure_bytes + bytes + length(item) * sizeof(@)
+            else:
+                if: family = Types\arena_to_ref_lmx\characters(arena)
+                    letters :@KernelLmx (cast: (@KernelLmx) value)
+                    characters := characters + 1U
+                    character_bytes := character_bytes + bytes + length(letters)
+                else:
+                    others := others + 1U
+                    other_bytes := other_bytes + bytes
+        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+        row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+        rows :size_t 0U
+        while: row != 0
+            rows := rows + 1U
+            link :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+            row := (cast: (@KernelLmx) (link\next)@)
+        type_row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+        type_rows :size_t 0U
+        while: type_row != 0
+            type_rows := type_rows + 1U
+            row_link :@KernelLinkFields (cast: (@KernelLinkFields) type_row\storage)
+            type_row := (cast: (@KernelLmx) (row_link\next)@)
+        c.printf("live structures=%zu bytes=%zu characters=%zu bytes=%zu others=%zu bytes=%zu name_rows=%zu type_rows=%zu\n" structures structure_bytes characters character_bytes others other_bytes rows type_rows)
+        return: 0

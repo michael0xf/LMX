@@ -4,19 +4,19 @@
 
 ## 1. test_explicit_groups_cannot_exceed_multidimensional_rank
 
-Файл: `docs/spec/validation/array_storage_reference_test.py`, строки 469–472.
+Файл: `docs/spec/validation/array_storage_reference_test.py`: определение теста на строке 469, блок assert — строки 470–472.
 
 ```python
-nested = G((G((G((1, 2)),)), G((G((3, 4)),))))
-with self.assertRaises(ShapeDiagnostic):
-    ints(nested, axes=(None, 2))
+nested = G((G((G((1, 2)),)), G((G((3, 4)),))))          # 470
+with self.assertRaises(ShapeDiagnostic):                # 471
+    ints(nested, axes=(None, 2))                        # 472
 ```
 
 - Вход: три уровня групп (`G` внутри `G` внутри `G`), листья 1, 2, 3, 4.
-- В вызове `ints(nested, axes=(None, 2))` нет `rank`: `rank=2` — умолчание хелпера `ints` (строка 17). Далее `typed_initializer(..., rank=2, axes=(None, 2))` (`docs/spec/tools/array_storage_reference.py:248`).
+- В вызове `ints(nested, axes=(None, 2))` нет `rank`: `rank=2` — умолчание хелпера `ints` (строка 17; `typed_initializer(region, rank, ...)` — строка 18). Строка 248 в `docs/spec/tools/array_storage_reference.py` — первая строка определения `typed_initializer`, не вызов. Значения приходят через `ints` (строки 17–18). Ближайший буквальный вызов с rank 2 — `array_storage_reference_test.py:298`, там `axes=(1, 2)`.
 - Ожидается `ShapeDiagnostic`, а не `RankDiagnostic`.
-- Правило договора: `docs/spec/ARRAY_STORAGE.en.md:679–686` (пункт 2 начинается строкой 679; строки 684–686 — правила глубины: остаток, произведение известных размеров, явные границы структуры).
-- Назначение от mac-haiku: host-only. Автору решить, нарушает ли группа в последней оси явную границу (682–686). Отказ в `array_storage_reference.py:280–281` договором не описан.
+- Правило договора: `docs/spec/ARRAY_STORAGE.en.md:679–686`, пункт 2. Дословно: «At a higher rank, a list of child Structures supplies one axis.» (строки 680–681). Строки 684–686 — правила глубины: остаток, произведение известных размеров, явные границы структуры.
+- Решение opus: тест 469 — не host-only, а program. `f5_t469a` = 4 и `f5_t469b` = 3 на обоих путях; `f5_t469c` — отказ: переводчик отказывает словами «not written» (форма), интерпретатор — отказом по договору о форме массива.
 - Тест не говорит, какой из этих шагов даёт отказ. Видно только, что исключение `ShapeDiagnostic`.
 
 ## 2. test_left_absence_and_right_identity_are_preserved
@@ -36,6 +36,7 @@ self.assertEqual(actuals.depth, 2)
 - Глубина 2: `assertEqual(actuals.depth, 2)`.
 - Номера строк: 53 — определение метода, 55 — вызов `prepareInvocation`, 56 — assert на `ABSENT`, 57 — на `right`, 58 — на глубину. Диапазон 53–58; строка 59 пустая.
 - Расхождение с текстом: `docs/spec/OPERATION_FORMS.md:253` говорит «объявленная, но пропущенная сторона получает `nil`». Тест проверяет `ABSENT`. Это уже отмечено в `files-1-2.tsv`.
+- Вопрос «nil или ABSENT» открыт, решает opus. Строки для него: `html/LMX_semantics.en.md:648` — «an omitted side receives `nil`» для допущенной формы; `:3745` — «omission and an explicit `nil` are different»; `:3747` — «A missing side in operator notation receives `nil` afresh». Закрытым вопрос не считать.
 
 ## 3. test_duplicate_depth_rejected_before_value_request
 
@@ -73,7 +74,7 @@ with self.assertRaisesRegex(FormError, "duplicate argument: depth"):
 ## Поправка от mac-haiku (проверено Workflow wuf4x5nvk, share fdbde275c)
 
 - Пункт 2: ABSENT-assert на строке 56, right на 57, depth на 58 (исправлено выше). Вопрос автору: nil или ABSENT для пропущенной стороны (`OPERATION_FORMS.md:253` против `operation_call_reference.py:85` и `92`). Назначение: вопрос автору.
-- Пункт 1: назначение host-only, автор решает про явную границу в последней оси (682–686).
+- Пункт 1: назначение — program (f5_t469a=4, f5_t469b=3, f5_t469c — отказ; решение opus). Прежнее host-only снято.
 - Пункт 3: назначение owed, форма «повторный depth до вычисления выражения» (`html/LMX_semantics.en.md:1226`).
 - Пункт 4: назначение owed только по `fuse`; значение 50 покрыто `f4_07` на обоих путях, `fuse` на строке 226 не записан.
 

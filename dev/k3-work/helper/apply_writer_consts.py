@@ -3,11 +3,12 @@
 The header line (`/*@ text*/`, `/* text <length> <hash> <items> <writer> */`) is written by the tool at tool.lm2:1999 through
 Splice\\text_count_items_to_ref_char\\headline; this patch adds, right after that header and before the C text, two lines:
 
-    const unsigned long long lm_text_length = <length of the text beside the binary>ULL;
-    const unsigned long long lm_text_hash = 0x<FNV-1a of that text, the one headline writes>ULL;
+    static const unsigned long long lm_text_length = <length of the text beside the binary>ULL;
+    static const unsigned long long lm_text_hash = 0x<FNV-1a of that text, the one headline writes>ULL;
 
-Nobody reads them in 231; the start of 232 compares them with the text it reads. They are not `static`: a constant nobody reads then gives no
--Wunused warning. A graph without text writes no header (head = 0), so it writes none of these lines either.
+Nobody reads them in 231; the start of 232 compares them with the text it reads. They are `static` (opus, 28 December): two C texts linked into one
+program must not clash by name. Under -Wall a static constant that nobody reads gives a warning; none of our builds uses -Wall, and 232 reads them.
+A graph without text writes no header (head = 0), so it writes none of these lines either.
 
 splice.lm2 is not changed: its comparison builds the header by headline itself and cuts its last 20 bytes, so the header it compares with stays the same.
 
@@ -35,7 +36,7 @@ block = '''                    # 231: the two constants written after the header
                         consts :@LowerText LowerOut\\to_ref_text\\new()
                         if: consts = 0
                             result := 3
-                        if: consts != 0 && (LowerOut\\text_word_to_int\\add(consts "const unsigned long long lm_text_length = ") != 0 || LowerOut\\text_number_to_int\\write(consts length(said)) != 0 || LowerOut\\text_word_to_int\\add(consts "ULL;\\n") != 0 || LowerOut\\text_word_to_int\\add(consts "const unsigned long long lm_text_hash = 0x") != 0 || Splice\\text_value_to_int\\hexed(consts consts_hash) != 0 || LowerOut\\text_word_to_int\\add(consts "ULL;\\n") != 0 || LowerOut\\text_bytes_count_to_int\\add(headed consts\\bytes consts\\used) != 0)
+                        if: consts != 0 && (LowerOut\\text_word_to_int\\add(consts "static const unsigned long long lm_text_length = ") != 0 || LowerOut\\text_number_to_int\\write(consts length(said)) != 0 || LowerOut\\text_word_to_int\\add(consts "ULL;\\n") != 0 || LowerOut\\text_word_to_int\\add(consts "static const unsigned long long lm_text_hash = 0x") != 0 || Splice\\text_value_to_int\\hexed(consts consts_hash) != 0 || LowerOut\\text_word_to_int\\add(consts "ULL;\\n") != 0 || LowerOut\\text_bytes_count_to_int\\add(headed consts\\bytes consts\\used) != 0)
                             result := 3
                         if: consts != 0
                             LowerOut\\text_to_int\\release(consts)

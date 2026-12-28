@@ -168,16 +168,16 @@ mail uses the common graph allocation and ownership mechanisms. Constant propert
 ordinary namespace operation; its results do not replace source receivers.
 
 <a id="start-modes"></a>
-**No application holds the kernel's graph in memory.** The kernel works by its machine code, and the graph of its own source
-text is needed by no application, the full one included. The graphs in memory are those of the loaded programs: a full
-application is the compact build and the graphs of all the programs loaded. "All or nothing" is said of the libraries that
-a product is built with, not of the kernel's graph ([the author's decision, 28 December 2026](../DECISIONS.md#no-kernel-graph-in-memory)).
+**The loader’s graph is the only graph packaged in a compact build.** The kernel’s graph lives only in Git.
+It is never held in memory and never ships with any build, including the full build. The kernel runs as machine code.
+A full application adds program graphs to the compact build as those programs are loaded. “All or nothing” refers
+to the libraries included in the product ([the author’s decision of 28 December 2026](../DECISIONS.md#no-kernel-graph-in-memory)).
 
-The kernel of today does not yet meet this; that is a state that goes, and it is no rule. Today there are two modes of
-start, and the build sets the mode. In the full mode the binary reads the whole text of the kernel and holds its whole graph: so are built
-the tool, the interpreter and both published builds, LMX Commander and the embeddable LMX. In the compact mode it reads no
-text of the kernel and holds none of its graph and names; where a product in this mode asks for the kernel's graph and the
-translator can see it, the translation is refused with words that say so. No mode reads the kernel's graph in part.
+**Migration status on 28 December 2026.** The earlier implementation has two startup modes. In full mode the
+binary reads the entire kernel text and retains its graph. The tool, interpreter, LMX Commander and embeddable LMX
+were built this way. This behaviour conflicts with the packaging rule. In compact mode the binary skips the kernel
+text and retains neither the kernel’s graph nor its names. If the translator detects a request for that graph in
+compact mode, it rejects the translation and explains why. Neither startup mode reads a partial kernel graph.
 
 The common P0 closing mechanism recognizes a blank physical line outside escaped content as a
 complete close to the current document root, and the level becomes 0. It closes open vertical and

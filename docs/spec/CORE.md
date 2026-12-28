@@ -823,8 +823,9 @@ by node. There is no static mirror of the graph
 ([one graph, methods in the binary](../../html/LMX_semantics.en.md#graph-and-methods-binary)). One tool of the
 kernel, written in LMX, takes a ready LMX graph and creates LMX code that builds an exact copy of it. That code
 is ordinary LMX: the translator translates it with the rest, and compiled it builds the graph without parsing.
-The tool repeats the graph it is given, whole. The start of the kernel does not need it: the kernel works by its machine
-code, and no application holds the kernel's graph in memory ([the start](kernel-implementation.en.md#start-modes)). A graph built by the tool differs in nothing from the graph that `sys.fromLmx` gives
+The tool repeats the graph it is given, whole. The kernel runs as machine code. Its graph lives only
+in Git, never resides in memory and never ships with any build, including the full build. The compact build packages
+only the loader’s graph ([startup and packaging](kernel-implementation.en.md#start-modes)). A graph built by the tool differs in nothing from the graph that `sys.fromLmx` gives
 ([the author's words, 20 December 2026](../DECISIONS.md#graph-tool-repeats-a-graph-whole)). A translation
 whose output grows with the size of the graph instead of the size of the methods is a defect; the class that this tool creates is the exception, since it repeats a graph. Translating
 the kernel, tens of thousands of lines, takes seconds, as a single-pass compiler does; minutes mean a walk

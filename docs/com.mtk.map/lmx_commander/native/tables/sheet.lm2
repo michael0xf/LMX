@@ -37,6 +37,10 @@ NcSheet:
         failure :int 0
         ready :int 0
         revision :int 0
+        history :@int 0
+        position :int 0
+        endAt :int 0
+        limit :int 0
     ---
     books:
         return: @Book
@@ -75,6 +79,11 @@ NcSheet:
     document:
         d :@Book
         release:
+            c.free(d\history)
+            d\history := 0
+            d\position := 0
+            d\endAt := 0
+            d\limit := 0
             c.free(d\bytes)
             c.free(d\slots)
             c.free(d\first)

@@ -1,0 +1,282 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# One undo log per book. Each command has a length at both ends, a shared
+# transfer id (zero for a local change) and packed (slot, offset) pairs.
+# Swapping a pair with its slot turns an undo record into its redo record.
+NcChange:
+    import: @NcSheet
+    import: @NcGrid
+    Serial:
+        last :int 0
+    ---
+    space:
+        d :@Book
+        count :int
+        return: int
+        ensure:
+            if: count <= 0 || count > 134217726 || d\revision >= 2147483646
+                return: 0
+            size :int 3 + 2 * count
+            if: d\position > 268435456 - size
+                return: 0
+            needed :int d\position + size
+            if: needed > d\limit
+                capacity :int d\limit
+                if: capacity = 0
+                    capacity := 64
+                while: capacity < needed
+                    capacity *= 2
+                next :@int index\larger(d\history capacity)
+                if: next = 0
+                    return: 0
+                d\history := next
+                d\limit := capacity
+            return: 1
+    log:
+        d :@Book
+        start :int
+        exchange:
+            i :int start + 2
+            stop :int start + d\history[start] - 1
+            while: i < stop
+                slot :int d\history[i]
+                before :int d\slots[slot]
+                d\slots[slot] := d\history[i + 1]
+                d\history[i + 1] := before
+                i += 2
+            d\revision += 1
+    commit:
+        d :@Book
+        pairs :@int
+        count :int
+        token :int
+        apply:
+            at :int d\position
+            size :int 3 + 2 * count
+            d\history[at] := size
+            d\history[at + 1] := token
+            c.memcpy(d\history + at + 2 pairs (cast: (size_t) (count * 2)) * sizeof(int))
+            d\history[at + size - 1] := size
+            log\exchange(d at)
+            d\position += size
+            d\endAt := d\position
+    step:
+        d :@Book
+        redo :int
+        return: int
+        start:
+            if: d = 0 || d\revision >= 2147483646
+                return: -1
+            if: redo
+                if: d\position < d\endAt
+                    return: d\position
+            else:
+                if: d\position > 0
+                    return: d\position - d\history[d\position - 1]
+            return: -1
+        apply:
+            pos :int step\start(d redo)
+            if: pos < 0
+                return: 0
+            log\exchange(d pos)
+            d\position := pos
+            if: redo
+                d\position += d\history[pos]
+            return: 1
+    history:
+        d :@Book
+        peer :@Book
+        redo :int
+        return: int
+        # Both ends must point at this exact operation before either changes.
+        # A later edit, a closed peer or a branched redo returns a conflict.
+        change:
+            pos :int step\start(d redo)
+            if: pos < 0
+                return: 0
+            token :int d\history[pos + 1]
+            if: token != 0
+                other :int step\start(peer redo)
+                if: peer = d || other < 0 || peer\history[other + 1] != token
+                    return: -1
+                step\apply(peer redo)
+            return: step\apply(d redo)
+    # Incoming strings are separate from the moving destination pool.
+    append:
+        d :@Book
+        data :@char
+        kind :int
+        decimal :int
+        return: int
+        store:
+            if: kind = 0
+                return: 0
+            lengthOfText :size_t c.strlen(data)
+            if: lengthOfText > 1073741822U
+                return: -1
+            n :int (cast: (int) lengthOfText)
+            if: pool\reserve(d (n + 2)) = 0
+                return: -1
+            off :int d\used
+            d\bytes[off] := kind
+            c.memcpy(d\bytes + off + 1 data lengthOfText + 1U)
+            if: kind = 2 && decimal != d\decimal
+                point :@char c.strchr(d\bytes + off + 1 decimal)
+                if: point != 0
+                    point[0] := d\decimal
+            d\used += n + 2
+            return: off
+    entry:
+        d :@Book
+        row :int
+        col :int
+        text :@char
+        return: int
+        # A null pointer clears a cell. Empty text is a distinct value.
+        edit:
+            slot :int place\slot(d row col)
+            if: d\ready = 0 || slot < 0 || space\ensure(d 1) = 0
+                return: 0
+            pair :[2]int
+            pair[0] := slot
+            pair[1] := 0
+            if: text != 0
+                kind :int 1
+                if: text[0] = 39
+                    text += 1
+                else:
+                    kind := field\kind(text d\decimal)
+                pair[1] := append\store(d text kind d\decimal)
+                if: pair[1] < 0
+                    return: 0
+            commit\apply(d @pair[0] 1 0)
+            return: 1
+    # Input and output slots are unique within each side. A plan is built
+    # from the two view orders before any change to a book takes place.
+    plan:
+        a :@Book
+        b :@Book
+        pairs :@int
+        count :int
+        move :int
+        return: int
+        apply:
+            if: count = 0
+                return: 0
+            from :@int pairs + (count * 2)
+            clearCount :int 0
+            if: move && a = b
+                occupied :@char (cast: (@char) c.calloc((cast: (size_t) ((b\cells + 7) / 8)) 1U))
+                if: occupied = 0
+                    return: 0
+                j :int 0
+                while: j < count
+                    target :int pairs[j * 2]
+                    occupied[target / 8] := occupied[target / 8] | (1 << (target % 8))
+                    j += 1
+                j := 0
+                while: j < count
+                    origin :int from[j * 2]
+                    if: (occupied[origin / 8] & (1 << (origin % 8))) = 0
+                        from[clearCount * 2] := origin
+                        from[clearCount * 2 + 1] := 0
+                        clearCount += 1
+                    j += 1
+                c.free(occupied)
+            if: space\ensure(b (count + clearCount)) = 0
+                return: 0
+            token :int 0
+            if: move && a != b
+                if: Serial\last = 2147483647 || space\ensure(a count) = 0
+                    return: 0
+                Serial\last += 1
+                token := Serial\last
+            if: a != b
+                saved :int b\used
+                i :int 0
+                while: i < count
+                    at :int i * 2 + 1
+                    off :int pairs[at]
+                    copied :int append\store(b (a\bytes + off + 1) a\bytes[off] a\decimal)
+                    if: copied < 0
+                        b\used := saved
+                        return: 0
+                    pairs[at] := copied
+                    i += 1
+            commit\apply(b pairs (count + clearCount) token)
+            if: token != 0
+                commit\apply(a from count token)
+            return: 1
+    transfer:
+        src :@View
+        dst :@View
+        move :int
+        return: int
+        # 0 means no change. Hidden marks require a selection decision (-2).
+        # Destination expansion and ambiguous multi-cell targets return -3.
+        paste:
+            a :@Book source\get(src)
+            b :@Book source\get(dst)
+            if: a = 0 || b = 0 || src = dst || src\cursor < 0 || src\cursor >= src\visible || dst\cursor < 0 || dst\cursor >= dst\visible
+                return: 0
+            count :int src\selected
+            row0 :int src\cursor
+            col0 :int src\column
+            if: count = 0
+                count := 1
+            else:
+                row0 := src\visible
+                col0 := a\columns
+                r :int 0
+                seen :int 0
+                while: r < src\visible
+                    id :int src\order[r]
+                    base :int a\first[id]
+                    p :int base
+                    while: p < a\first[id + 1]
+                        if: bit\marked(src p)
+                            if: r < row0
+                                row0 := r
+                            if: p - base < col0
+                                col0 := p - base
+                            seen += 1
+                        p += 1
+                    r += 1
+                if: seen != count
+                    return: -2
+            if: src\selected = 0 && place\slot(a src\order[row0] col0) < 0
+                return: -3
+            if: dst\selected > 0 || count > 67108863
+                return: -3
+            pairs :@int (cast: (@int) c.calloc((cast: (size_t) count) (4U * sizeof(int))))
+            if: pairs = 0
+                return: 0
+            n :int 0
+            row :int row0
+            while: row < src\visible && n < count
+                rec :int src\order[row]
+                c0 :int col0
+                while: c0 < a\first[rec + 1] - a\first[rec] && n < count
+                    slot :int a\first[rec] + c0
+                    if: src\selected = 0 || bit\marked(src slot)
+                        rr :int dst\cursor + row - row0
+                        cc :int dst\column + c0 - col0
+                        if: rr >= dst\visible
+                            c.free(pairs)
+                            return: -3
+                        dest :int place\slot(b dst\order[rr] cc)
+                        if: dest < 0
+                            c.free(pairs)
+                            return: -3
+                        pairs[n * 2] := dest
+                        pairs[n * 2 + 1] := a\slots[slot]
+                        pairs[(count + n) * 2] := slot
+                        n += 1
+                    c0 += 1
+                row += 1
+            result :int 0
+            if: n = count
+                result := plan\apply(a b pairs n move)
+            c.free(pairs)
+            return: result

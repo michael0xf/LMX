@@ -4,6 +4,40 @@ include: "<string.h>"
 SheetCheck:
     import: @NcSheet
     import: @NcGrid
+    import: @NcChange
+    moveTest:
+        a :@Book
+        b :@Book
+        x :@View
+        y :@View
+        return: int
+        run:
+            if: parse\oneByte(a "A\nB\nC\nD") = 0 || attach\open(x a 0) = 0 || attach\open(y a 0) = 0
+                return: 41
+            y\cursor := 1
+            if: area\mark(x 0 2 0 0 1) = 0 || transfer\paste(x y 1) != 1
+                return: 42
+            if: place\offset(a 0 0) || c.strcmp(value\read(a 1 0) "A") || c.strcmp(value\read(a 2 0) "B") || c.strcmp(value\read(a 3 0) "C")
+                return: 43
+            if: history\change(a 0 0) != 1 || history\change(a 0 1) != 1 || history\change(a 0 0) != 1
+                return: 44
+            if: c.strcmp(value\read(a 0 0) "A") || c.strcmp(value\read(a 1 0) "B") || c.strcmp(value\read(a 2 0) "C") || c.strcmp(value\read(a 3 0) "D")
+                return: 45
+            view\release(y)
+            if: parse\oneByte(b "x\ny\nz") = 0 || attach\open(y b 0) = 0 || area\mark(x 1 1 0 0 0) = 0
+                return: 46
+            if: transfer\paste(x y 0) != 1 || c.strcmp(value\read(b 0 0) "A") || c.strcmp(value\read(b 1 0) "y") || c.strcmp(value\read(b 2 0) "C")
+                return: 47
+            if: history\change(b 0 0) != 1 || transfer\paste(x y 1) != 1 || place\offset(a 0 0) || place\offset(a 2 0)
+                return: 48
+            if: entry\edit(b 1 0 "edit") = 0 || history\change(a b 0) != -1 || place\offset(a 0 0) || c.strcmp(value\read(b 1 0) "edit")
+                return: 49
+            if: history\change(b a 0) != 1 || history\change(a b 0) != 1 || c.strcmp(value\read(a 2 0) "C") || c.strcmp(value\read(b 2 0) "z")
+                return: 50
+            if: history\change(b a 1) != 1 || c.strcmp(value\read(b 0 0) "A") || place\offset(a 0 0)
+                return: 51
+            c.printf("PASS sparse copy, overlapping move, paired undo, conflict, redo\n")
+            return: 0
     price:
         d :@Book
         v :@View
@@ -112,5 +146,16 @@ SheetCheck:
                 return: 1
             result :int suite\run(d)
             document\release(d)
+            if: result = 0
+                b :@Book books\make()
+                x :@View views\make()
+                y :@View views\make()
+                if: b = 0 || x = 0 || y = 0
+                    return: 40
+                result := moveTest\run(d b x y)
+                view\release(x)
+                view\release(y)
+                document\release(d)
+                document\release(b)
             c.printf("LMX Tables check %d\n" result)
             return: result

@@ -1,0 +1,44 @@
+# A made Thread's method throws the declared failure BigFail with a bigint payload, 123456789012345678901234567890; the asker's catch gets the number and its handler runs, the answer does not (haiku for coder, 28 December)
+BigFails:
+    BigFail
+Thrower:
+    return: bigint
+    give:
+        throws: copy(@BigFails)
+        value :bigint 123456789012345678901234567890
+        throw: BigFail(value)
+        return: value
+Got:
+    number :bigint 0
+    seen :int 0
+    put:
+        b :bigint
+        Got\number := b
+        Got\seen := Got\seen + 1
+Counted:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            Counted\worker := sys.thread(@Thrower)
+            other :@ Counted\worker
+            post:
+                ask:
+                    other\give()
+                answer:
+                    Got\put
+                catch:
+                    code :bigint
+                    BigFail:
+                        Got\number := code
+                        Got\seen := Got\seen + 10
+        if: Counted\n < 400 && Got\seen = 0
+            sys.endturn()
+        if: Counted\n < 420
+            sys.endturn()
+        want :bigint 123456789012345678901234567890
+        sys.platform\text_code\line("seen", Got\seen)
+        return: (cast: (int) (Got\seen != 10 || Got\number != want))
+Counted\go()

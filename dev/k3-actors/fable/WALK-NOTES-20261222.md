@@ -3956,3 +3956,61 @@ sonnet, by reading: `frame\supplied` is 64 bits; interpreter.lm2 :9743, :9823, :
 - Rows: 64 inputs on both roads, one answer; 65 — the compiled road answers, the interpreter refuses by those words. Asked of
   sonnet: whether the machine code of `sys.translate` has a mask of its own.
 The same family as the fixed 32 that left `yield`: a fixed size silently wrong beyond itself.
+
+**Section 92, plan item 50, the second half (28 December; mac's question; D, mine).** mac's first half runs on both roads:
+`[]int` / `[]@` as an actual to an input `t :lmx` is the descriptor, the same as `type(xs)`; an input that expects none
+refuses by the words of the conversion table. The second half refuses the declaration by a descriptor from a variable as
+such (`n :t 5`: «A name whose TYPE is not known here»; `out :t []`, `out :t [1 2]`: «A square that is not an index … before a
+TYPE») — not the empty list. Scalars by a descriptor in the library: 6 lines in 5 files (mac-finder,
+dev/k3-work/mac-finder/TYPE-VARIABLE-DECLS.md); not now.
+mac proposed for `out :arrayType []`: `length`, `sys.resize`, the address, passing and returning allowed; `out[i]` refused by
+words on both roads, the interpreter too, so that the roads agree. **Ruled:** the first part yes. The index is NOT refused by
+a rule: it is a form not written yet on the compiled road, said so in its words; the author's rule of 26 December (native
+L2's bans are for speed; a read through a place whose TYPE is known only at run finds it once, the receiving place gives the
+reading's TYPE) covers it, and mac-numbers' index through a bare `@` (bareindex, 231) is the mechanism — joined in this slice
+if it is a few lines. **The interpreter is not made to refuse what it can do:** two roads may differ where one has a form not
+written yet; the row records the note on one and the value on the other.
+
+**Section 91, the next slice: a mark INSIDE a declaration (28 December; fifth's question before writing; D, mine).** fifth's
+mend of the trailing mark is on main (fb1647261: s3215/01a 7 on both roads, `length` 3, the round trip equal, 11 rows, m8.sh
+4 of 4; the draft read first — docs/com.mtk.map collects marks by one depth-first walk and pairs them in one Cursor pass). My
+row `x :int 7 {m} + 1` = 8 did not hold: that is this next slice. fifth: a place is a record that REPLACES the declaration's
+Frame, and a record holds no mark; (a) the reader puts the mark before the declaration; (b) the Frame stays with the mark and
+every reader of a field goes through it.
+**Ruled: (a).** (b) is out by the author's rule of 24 December — the clean graph has one structural form and no consumer asks
+how a thing was written. And (a) is right in itself: a ready declaration is one cell, marks stand between cells (a mark inside
+a word disappears for the same reason, 2.8.1), so the mark takes the nearest place of the sequence — before the declaration
+(«Ведущая метка помещается перед обычным элементом на его уровне»). Said aloud: a run opened between TYPE and value encloses
+the whole declaration. My «the marks stay where they are written» is withdrawn in that part.
+One distinction asked of fifth: a computed declaration «retains its written expression» (17.3.11) — if the graph keeps it as a
+sequence of cells, a mark inside stays a cell of it and the evaluator passes it by kind; else (a) there too. The sentence for
+grammar 2.8.1 after his slice.
+
+## 94. A C call in a method that no compiled code calls and a letter asks (28 Dec; fifth, c-keys; NOT ruled yet)
+
+fifth's page dev/k3-work/fifth/c-keys/QUESTION-20261228.md (abe2e4500): s3527/01a (`c.memmove` in a method asked by `post`)
+is refused on 230 — «a call of a function of C that the program's own text does not call this way» — because the interpreter
+calls C only through the rows the translator wrote, and writes them for compiled methods alone. Ways: A none (230); B a row
+for every method (breaks the author's block with `c.sqrt` and no `<math.h>`: out); C B with a table of C99 header names in the
+kernel; D rows only for methods named after `post: ask:`, compiled like called ones.
+**So far:** C is out — a list of C names in the kernel beside the general road, which exists (the catalogue's adapters are
+LMX methods calling `c.*`, compiled with the build). D is the end I lean to (the author, 28 December: an interpreted actor is
+a clone of the interpreter, made on purpose; a compiled program's own actor runs machine code — so a method its text asks by
+a letter is used by it and compiled), but NOT now: the acceptance's rows «by a letter» may reach the interpreter by the very
+fallback that D removes. Asked of fifth: how those rows reach the interpreter and how many stand on it; whether the target
+can be taken by address and not by name; whether a text read at run reaches C through an adapter method. The order, if D:
+the explicit `sys` operation that hands a Structure to the interpreter (mine, owed), the letter rows onto it, then D.
+c-keys is out of 231; nobody waits.
+
+**Section 94, RULED (28 December, on fifth's facts): A stays; D only after the interpreter has an explicit way in.**
+fifth: a letter reaches the interpreter by FALLBACK alone — it runs machine code where its method has a native row
+(exchange.lm2 by_row), and a method has a row only where compiled code reaches it; nothing explicit chooses the interpreter.
+So D today would turn every letter-only row native and the table would stay green while testing nothing of the interpreter.
+The target cannot be taken by address in general (the Thread reference is known only at run): by names. The interpreter
+calls a method that has a row by its row (interpreter.lm2 ~:12040), so an adapter it reaches runs with its C; whether a text
+read by `sys.fromLmx` can name an adapter of the program is not probed.
+**The order:** (1) the explicit `sys` operation that hands a Structure to the interpreter and gives an actor — my design, now
+with three waiters (D; honest interpreter rows; the interpreted actor of the author's words of 28 December); finder gathers
+what is written (dev/k3-work/finder/INTERPRETER-ON-PURPOSE-20261228.md); (2) the rows «by a letter» move onto it; (3) D.
+**Until then, a guard asked of Opus and fifth:** the acceptance counts how many of its letter rows ended in the interpreter
+and says the number at the end of a table. C (a table of C99 header names in the kernel) is not laid.

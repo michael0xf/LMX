@@ -1,0 +1,51 @@
+include: "<stddef.h>"
+
+# block_step.lm2 (mac-numbers, 28 December): a step by name through a place declared by a `@:` block, both roads
+Rec:
+    maxLength :int 40
+    kind :int 2
+
+Get:
+    return: @
+    run:
+        return: @Rec
+
+Take:
+    n :int
+    return: int
+    run:
+        return: n
+
+# the library's `@: target values`: two inputs that are bare `@`
+Sum:
+    @: a b
+    return: int
+    of:
+        x :int a\maxLength
+        y :int b\kind
+        return: x + y
+
+Body:
+    return: int
+    run:
+        # the library's `info := FxSeqInfo\get(source)` in a `@:` block, then `info\maxLength`: the place is a bare `@`, the field is found by name
+        @:
+            info := Get\run()
+        if: Take\run(info\maxLength) != 40
+            return: 1
+        k :int info\kind
+        if: k != 2
+            return: 2
+        @: one := Get\run(), two := Get\run()
+        k1 :int two\maxLength
+        k2 :int one\kind
+        if: k1 + k2 != 42
+            return: 3
+        if: Sum\of(@Rec @Rec) != 42
+            return: 4
+        return: 0
+
+Probe:
+    return: int
+    run:
+        return: Body\run()

@@ -1,0 +1,4 @@
+Probe:
+    return: int
+    run:
+        return: (v :int 7)

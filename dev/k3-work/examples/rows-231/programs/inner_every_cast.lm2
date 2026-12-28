@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        n :int (cast: (int) (w :double 2.5) * 2.0) + 1
+        return: n

@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        g :float (f :float 1.5) + 1.0
+        return: (cast: (int) (f + g))

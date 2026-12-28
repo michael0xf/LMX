@@ -1,0 +1,11 @@
+F:
+    x :int
+    v :int 5
+    return: int
+    value:
+        return: x * 10 + v
+Probe:
+    return: int
+    run:
+        a :int 1
+        return: F\value(a && (v := 2))

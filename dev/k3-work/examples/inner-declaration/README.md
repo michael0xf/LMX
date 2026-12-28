@@ -1,4 +1,4 @@
-# inner-declaration: a declaration inside an expression (LMX_semantics :606)
+# inner-declaration: a declaration inside an expression (LMX_semantics :1221)
 
 `apply.py KERNELFOLDER` over 229 (96304a03b). «A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its assigned value»: `1 + (v :int 2) + 3` is 6 and `v` is seen after it.
 

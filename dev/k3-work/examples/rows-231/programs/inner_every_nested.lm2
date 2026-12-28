@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        n :int 1 + (a :int (b :int 2) + 3)
+        return: n * 100 + a * 10 + b

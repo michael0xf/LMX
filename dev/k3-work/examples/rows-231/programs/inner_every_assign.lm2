@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := (v :int 4)
+        return: r + v

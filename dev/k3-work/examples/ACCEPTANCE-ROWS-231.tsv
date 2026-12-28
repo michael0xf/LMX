@@ -1,0 +1,53 @@
+# a TYPE written as a path takes the steps a path takes (type-path, opus)
+type_path_taken	../programs/type_path_taken.lm2	Probe\run	3	a TYPE written as a path, `p :@D\const\Inner`, is taken and read
+type_path_taken_letter	../programs/type_path_taken_letter.lm2	-	3	a TYPE written as a path, `p :@D\const\Inner`, is taken and read (the interpreter, by a letter)
+type_path_bare	../programs/type_path_bare.lm2	Probe\run	3	the same without a value
+type_path_bare_letter	../programs/type_path_bare_letter.lm2	-	3	the same without a value (the interpreter, by a letter)
+type_path_through	../programs/type_path_through.lm2	Probe\run	refused:11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name	a path in a TYPE passes over no modifier block: the words of a step
+type_path_through_letter	../programs/type_path_through_letter.lm2	-	126	a path in a TYPE passes over no modifier block: the words of a step (the interpreter, by a letter)
+type_path_bare_through	../programs/type_path_bare_through.lm2	Probe\run	refused:11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name	the same without a value
+type_path_bare_through_letter	../programs/type_path_bare_through_letter.lm2	-	126	the same without a value (the interpreter, by a letter)
+# every TYPE, and the operand of an actual (inner-declaration with inner-declaration-all)
+inner_every_assign	../programs/inner_every_assign.lm2	Probe\run	8	the value of an assignment
+inner_every_assign_letter	../programs/inner_every_assign_letter.lm2	-	8	the value of an assignment (the interpreter, by a letter)
+inner_every_bool	../programs/inner_every_bool.lm2	Probe\run	5	a bool
+inner_every_bool_letter	../programs/inner_every_bool_letter.lm2	-	5	a bool (the interpreter, by a letter)
+inner_every_call_declaration	../programs/inner_every_call_declaration.lm2	Probe\run	96	in an operand of an actual the declaration belongs to the caller: 352 as an exit
+inner_every_call_declaration_letter	../programs/inner_every_call_declaration_letter.lm2	-	96	in an operand of an actual the declaration belongs to the caller: 352 as an exit (the interpreter, by a letter)
+inner_every_call_named	../programs/inner_every_call_named.lm2	Probe\run	96	in an operand of a named actual `x := 1 + (w :int 2)`: 352 as an exit
+inner_every_call_named_letter	../programs/inner_every_call_named_letter.lm2	-	96	in an operand of a named actual `x := 1 + (w :int 2)`: 352 as an exit (the interpreter, by a letter)
+inner_every_cast	../programs/inner_every_cast.lm2	Probe\run	6	under a cast
+inner_every_cast_letter	../programs/inner_every_cast_letter.lm2	-	6	under a cast (the interpreter, by a letter)
+inner_every_char	../programs/inner_every_char.lm2	Probe\run	131	a char
+inner_every_char_letter	../programs/inner_every_char_letter.lm2	-	131	a char (the interpreter, by a letter)
+inner_every_condition	../programs/inner_every_condition.lm2	Probe\run	9	in an `if:` condition
+inner_every_condition_letter	../programs/inner_every_condition_letter.lm2	-	9	in an `if:` condition (the interpreter, by a letter)
+inner_every_float	../programs/inner_every_float.lm2	Probe\run	4	a float
+inner_every_float_letter	../programs/inner_every_float_letter.lm2	-	4	a float (the interpreter, by a letter)
+inner_every_nested	../programs/inner_every_nested.lm2	Probe\run	140	a declaration in a declaration in an operand: 652 as an exit
+inner_every_nested_letter	../programs/inner_every_nested_letter.lm2	-	140	a declaration in a declaration in an operand: 652 as an exit (the interpreter, by a letter)
+inner_every_pointer	../programs/inner_every_pointer.lm2	Probe\run	14	a pointer
+inner_every_pointer_letter	../programs/inner_every_pointer_letter.lm2	-	14	a pointer (the interpreter, by a letter)
+inner_every_return	../programs/inner_every_return.lm2	Probe\run	7	the value of `return:`
+inner_every_return_letter	../programs/inner_every_return_letter.lm2	-	7	the value of `return:` (the interpreter, by a letter)
+inner_every_struct_pointer	../programs/inner_every_struct_pointer.lm2	Probe\run	6	a pointer to a Structure
+inner_every_struct_pointer_letter	../programs/inner_every_struct_pointer_letter.lm2	-	6	a pointer to a Structure (the interpreter, by a letter)
+inner_every_while_literal	../programs/inner_every_while_literal.lm2	Probe\run	6	a literal declaration in a `while:` condition is assigned at every check
+inner_every_while_literal_letter	../programs/inner_every_while_literal_letter.lm2	-	6	a literal declaration in a `while:` condition is assigned at every check (the interpreter, by a letter)
+inner_every_widths	../programs/inner_every_widths.lm2	Probe\run	143	short, size_t and long: 655 as an exit
+inner_every_widths_letter	../programs/inner_every_widths_letter.lm2	-	143	short, size_t and long: 655 as an exit (the interpreter, by a letter)
+inner_every_bigint	../programs/inner_every_bigint.lm2	Probe\run	1	packages: number; a bigint declared inside an expression
+inner_every_decimal	../programs/inner_every_decimal.lm2	Probe\run	1	packages: number; a decimal declared inside an expression
+# an assignment inside an actual writes the receiving call's input, on both roads (actual-assign-interp, LMX_semantics :1217)
+actual_assign_pair_assign	../programs/actual_assign_pair_assign.lm2	Probe\run	71	`F(1 + (v := 2))` writes the input of the receiving call: the caller's v is unchanged (327 as an exit)
+actual_assign_pair_assign_letter	../programs/actual_assign_pair_assign_letter.lm2	-	71	`F(1 + (v := 2))` writes the input of the receiving call: the caller's v is unchanged (327 as an exit) (the interpreter, by a letter)
+actual_assign_pair_declare	../programs/actual_assign_pair_declare.lm2	Probe\run	96	`F(1 + (v :int 2))`, one letter apart: the caller declares v (352 as an exit)
+actual_assign_pair_declare_letter	../programs/actual_assign_pair_declare_letter.lm2	-	96	`F(1 + (v :int 2))`, one letter apart: the caller declares v (352 as an exit) (the interpreter, by a letter)
+actual_assign_assign_alone	../programs/actual_assign_assign_alone.lm2	Probe\run	32	the input v of the receiving call takes the assigned value
+actual_assign_assign_alone_letter	../programs/actual_assign_assign_alone_letter.lm2	-	32	the input v of the receiving call takes the assigned value (the interpreter, by a letter)
+actual_assign_nested	../programs/actual_assign_nested.lm2	Probe\run	83	each call takes the assignments of its own actuals
+actual_assign_nested_letter	../programs/actual_assign_nested_letter.lm2	-	83	each call takes the assignments of its own actuals (the interpreter, by a letter)
+actual_assign_given_twice	../programs/actual_assign_given_twice.lm2	Probe\run	refused:11 the call gives one input twice	an input given by name and by an assignment inside its own actual
+actual_assign_given_twice_letter	../programs/actual_assign_given_twice_letter.lm2	-	126	an input given by name and by an assignment inside its own actual (the interpreter, by a letter)
+actual_assign_guarded	../programs/actual_assign_guarded.lm2	Probe\run	refused:15 a named input assigned where C decides whether it is computed	an assignment C may skip gives no input
+actual_assign_guarded_letter	../programs/actual_assign_guarded_letter.lm2	-	126	an assignment C may skip gives no input (the interpreter, by a letter)

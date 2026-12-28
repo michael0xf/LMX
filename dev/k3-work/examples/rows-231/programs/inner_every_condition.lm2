@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        if: (v :int 9) > 0
+            return: v
+        return: 0

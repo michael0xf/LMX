@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# A DECLARATION INSIDE AN EXPRESSION (LMX_semantics :606: «A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its
+# A DECLARATION INSIDE AN EXPRESSION (LMX_semantics :1221: «A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its
 # assigned value»). Before the statement the place is declared, `name :TYPE 0`; in the expression the assignment `name := value` stands in the declaration's cell, so the
 # order, the lazy branches, a `while:` condition and the conversion are those of an assignment. The graph is not changed: the statement is read through copies.
 # Only a TYPE word of the system; a declaration that is a whole actual stays data, as before. Base: 6a9eb0ed1 (228). Usage: apply.py KERNELFOLDER

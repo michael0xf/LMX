@@ -1,0 +1,51 @@
+include: "<stddef.h>"
+
+# the same by a letter; 77, or the number of the check
+Body:
+    return: int
+    run:
+        a :[2][3]int [1 2 3 4 5 6]
+        p :[]int a[1:4]
+        if: length(p) != 3U || p[0] != 2 || p[2] != 4
+            return: 1
+        r :[]int a[::-1]
+        if: length(r) != 6U || r[0] != 6 || r[5] != 1
+            return: 2
+        f :[2]int a[4:6]
+        if: f[0] != 5 || f[1] != 6
+            return: 3
+        p[0] := 9
+        if: a[0][1] != 2
+            return: 4
+        return: 0
+
+Probe:
+    return: int
+    run:
+        r :int Body\run()
+        if: r != 0
+            return: r
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# slice_flat.lm2 (mac-numbers, 28 December): one suffix of an Array of two axes is its flat sequence, both roads
+Body:
+    return: int
+    run:
+        a :[2][3]int [1 2 3 4 5 6]
+        p :[]int a[1:4]
+        if: length(p) != 3U || p[0] != 2 || p[2] != 4
+            return: 1
+        r :[]int a[::-1]
+        if: length(r) != 6U || r[0] != 6 || r[5] != 1
+            return: 2
+        f :[2]int a[4:6]
+        if: f[0] != 5 || f[1] != 6
+            return: 3
+        p[0] := 9
+        if: a[0][1] != 2
+            return: 4
+        return: 0
+
+Probe:
+    return: int
+    run:
+        return: Body\run()

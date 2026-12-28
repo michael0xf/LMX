@@ -1,0 +1,571 @@
+row	road	group	file:line	text
+parser_stream	ParserStreamCheck\run	Platform	lmx-dev/kernel-3/tests/parser_stream.lm2:10	root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+parser_stream	ParserStreamCheck\run	Platform	lmx-dev/kernel-3/tests/parser_stream.lm2:53	Platform\text\line("failed case:")
+parser_stream	ParserStreamCheck\run	Platform	lmx-dev/kernel-3/tests/parser_stream.lm2:60	Platform\text_code\line("not yet written" (cast: (int) unwritten))
+parser_stream	ParserStreamCheck\run	Platform	lmx-dev/kernel-3/tests/parser_stream.lm2:61	Platform\text_code\line("records read" (cast: (int) found))
+parser_stream	ParserStreamCheck\run	Memory	lmx-dev/kernel-3/tests/parser_stream.lm2:131	if: same = 0 && expected_bytes > 8U && Memory\left_right_count\compare(expected "REFUSED " 8U) = 0
+parser_stream	ParserStreamCheck\run	Memory	lmx-dev/kernel-3/tests/parser_stream.lm2:132	same := (cast: (int) (Memory\text\measure(printed) >= expected_bytes && Memory\left_right_count\compare(printe
+parser_stream	ParserStreamCheck\run	Memory	lmx-dev/kernel-3/tests/parser_stream.lm2:132	same := (cast: (int) (Memory\text\measure(printed) >= expected_bytes && Memory\left_right_count\compare(printe
+parser_set	ParserSetCheck\run	Platform	lmx-dev/kernel-3/tests/parser_set.lm2:18	root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+parser_set	ParserSetCheck\run	Platform	lmx-dev/kernel-3/tests/parser_set.lm2:81	Platform\text_code\line("  in the no-space catalogue as NS" (cast: (int) entry))
+parser_set	ParserSetCheck\run	Platform	lmx-dev/kernel-3/tests/parser_set.lm2:97	Platform\text_code\line("compared and equal" (cast: (int) equal))
+parser_set	ParserSetCheck\run	Platform	lmx-dev/kernel-3/tests/parser_set.lm2:98	Platform\text_code\line("records read" (cast: (int) found))
+parser_set	ParserSetCheck\run	Platform	lmx-dev/kernel-3/tests/parser_set.lm2:100	Platform\text_code\line("failed cases:" (cast: (int) failed))
+parser_set	ParserSetCheck\run	Memory	lmx-dev/kernel-3/tests/parser_set.lm2:195	if: Memory\text\measure(printed) = 15U && Memory\left_right_count\compare(printed "NOT WRITTEN YET" 15U) = 0
+parser_set	ParserSetCheck\run	Memory	lmx-dev/kernel-3/tests/parser_set.lm2:195	if: Memory\text\measure(printed) = 15U && Memory\left_right_count\compare(printed "NOT WRITTEN YET" 15U) = 0
+parser_set	ParserSetCheck\run	Memory	lmx-dev/kernel-3/tests/parser_set.lm2:215	if: document\code = 99 && Memory\left_right_count\compare(document\message "form not written yet" 20U) = 0
+parser_set	ParserSetCheck\run	Memory	lmx-dev/kernel-3/tests/parser_set.lm2:218	Memory\destination_source_count\copy(out, "NOT WRITTEN YET", 15U)
+parser_set	ParserSetCheck\run	Memory	lmx-dev/kernel-3/tests/parser_set.lm2:233	if: bytes > 8U && Memory\left_right_count\compare(expected, "REFUSED ", 8U) = 0
+parser_set	ParserSetCheck\run	Memory	lmx-dev/kernel-3/tests/parser_set.lm2:234	return: size >= bytes && Memory\left_right_count\compare(printed, expected, bytes - 1U) = 0 && printed[bytes -
+parser_service	ParserServiceCheck\run	Platform	lmx-dev/kernel-3/tests/parser_service.lm2:37	Platform\text\line("kernel parser service: PASS")
+parser_service	ParserServiceCheck\run	Names	lmx-dev/kernel-3/tests/parser_service.lm2:56	if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_sl
+parser_service	ParserServiceCheck\run	Names	lmx-dev/kernel-3/tests/parser_service.lm2:56	if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_sl
+parser_service	ParserServiceCheck\run	Names	lmx-dev/kernel-3/tests/parser_service.lm2:56	if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_sl
+parser_service	ParserServiceCheck\run	Names	lmx-dev/kernel-3/tests/parser_service.lm2:56	if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || Names\arena_sl
+parser_service	ParserServiceCheck\run	Literal	lmx-dev/kernel-3/tests/parser_service.lm2:61	if: sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena "a b" 3U))) = 0
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:66	Platform\text\line("families of the generator: 23")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:67	Platform\text\line("parser random: 16 seeds of 84 sources, mismatches:")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:78	Platform\text\line("kernel parser random: PASS")
+parser_random	ParserRandomCheck\run	Child	lmx-dev/kernel-3/tests/parser_random.lm2:1261	dump_str\add("structure fields=2\n  frame head=\"Root\" body=structure fields=1\n    frame head=\"Child\" body
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3340	Platform\text\line("@@MISMATCH")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3341	Platform\text_code\line("family" (cast: (int) current_family))
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3347	Platform\text\line("source:")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3350	Platform\text\line("expected:")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3352	Platform\text\line("read:")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3354	Platform\text\line("@@END")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3401	Platform\text\line("the typed leaf of the source, counted from 1:")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3446	Platform\text\line("first difference at line")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3448	Platform\text\line("expected line")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3450	Platform\text\line("actual line")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3480	Platform\text\line("parser random mismatch")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3482	Platform\text\line("seed")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3484	Platform\text\line("index")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3486	Platform\text\line("family of the source")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3488	Platform\text\line("source")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3490	Platform\text\line("expected dump")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3493	Platform\text\line("printed text")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3495	Platform\text\line("actual dump")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3500	Platform\text\line("no diagnostic record from the parser")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3506	Platform\text\line("refusal code")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3508	Platform\text\line("refusal line")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3510	Platform\text\line("refusal column")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3512	Platform\text\line("refusal message")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3544	Platform\text\line("kind")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3546	Platform\text\line("family")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3548	Platform\text\line("mismatches")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3560	Platform\text\line("refusal code")
+parser_random	ParserRandomCheck\run	Platform	lmx-dev/kernel-3/tests/parser_random.lm2:3562	Platform\text\line("refusals with this code")
+l1_graph	L1GraphCheck\run	Platform	lmx-dev/kernel-3/tests/l1_graph.lm2:34	Platform\text\line("kernel l1_graph: PASS")
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:53	if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena first) "x") = 0
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:53	if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena first) "x") = 0
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:55	if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena second) "p") = 0
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:55	if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena second) "p") = 0
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:58	if: first_type = 0 || L1Graph\head_equals\same(arena Types\arena_type_to_ref_lmx\system_name(arena first_type)
+l1_graph	L1GraphCheck\run	Types	lmx-dev/kernel-3/tests/l1_graph.lm2:58	if: first_type = 0 || L1Graph\head_equals\same(arena Types\arena_type_to_ref_lmx\system_name(arena first_type)
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:63	if: L1Graph\head_equals\same(arena Types\arena_type_to_ref_lmx\system_name(arena L1Graph\type_base\steps(arena
+l1_graph	L1GraphCheck\run	Types	lmx-dev/kernel-3/tests/l1_graph.lm2:63	if: L1Graph\head_equals\same(arena Types\arena_type_to_ref_lmx\system_name(arena L1Graph\type_base\steps(arena
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:63	if: L1Graph\head_equals\same(arena Types\arena_type_to_ref_lmx\system_name(arena L1Graph\type_base\steps(arena
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:94	if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena skipped) "#skip") = 0
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:94	if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena skipped) "#skip") = 0
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:121	if: L1Graph\declaration_cell\is(arena first) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:121	if: L1Graph\declaration_cell\is(arena first) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:121	if: L1Graph\declaration_cell\is(arena first) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:121	if: L1Graph\declaration_cell\is(arena first) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:121	if: L1Graph\declaration_cell\is(arena first) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:132	if: L1Graph\declaration_cell\is(arena second) = 0 || L1Graph\slots\count(declared) != 2U || L1Graph\head_equal
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:132	if: L1Graph\declaration_cell\is(arena second) = 0 || L1Graph\slots\count(declared) != 2U || L1Graph\head_equal
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:132	if: L1Graph\declaration_cell\is(arena second) = 0 || L1Graph\slots\count(declared) != 2U || L1Graph\head_equal
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:132	if: L1Graph\declaration_cell\is(arena second) = 0 || L1Graph\slots\count(declared) != 2U || L1Graph\head_equal
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:135	if: L1Graph\declaration_cell\is(arena third) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:135	if: L1Graph\declaration_cell\is(arena third) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:135	if: L1Graph\declaration_cell\is(arena third) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:135	if: L1Graph\declaration_cell\is(arena third) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:135	if: L1Graph\declaration_cell\is(arena third) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:150	if: L1Graph\declaration_cell\is(arena field_a) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:150	if: L1Graph\declaration_cell\is(arena field_a) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:150	if: L1Graph\declaration_cell\is(arena field_a) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:150	if: L1Graph\declaration_cell\is(arena field_a) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:150	if: L1Graph\declaration_cell\is(arena field_a) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:152	if: L1Graph\declaration_cell\is(arena field_c) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:152	if: L1Graph\declaration_cell\is(arena field_c) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:152	if: L1Graph\declaration_cell\is(arena field_c) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:152	if: L1Graph\declaration_cell\is(arena field_c) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:152	if: L1Graph\declaration_cell\is(arena field_c) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:155	if: L1Graph\declaration_type\record(arena fifth) = 0 || L1Graph\head_equals\same(arena L1Graph\cell_name\looku
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:155	if: L1Graph\declaration_type\record(arena fifth) = 0 || L1Graph\head_equals\same(arena L1Graph\cell_name\looku
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:155	if: L1Graph\declaration_type\record(arena fifth) = 0 || L1Graph\head_equals\same(arena L1Graph\cell_name\looku
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:176	if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_b) "@Shape") = 0 || L1Graph\head_equ
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:176	if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_b) "@Shape") = 0 || L1Graph\head_equ
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:176	if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_b) "@Shape") = 0 || L1Graph\head_equ
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:176	if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_b) "@Shape") = 0 || L1Graph\head_equ
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:178	if: L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena cell_b) "b") = 0 || L1Graph\head_equa
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:178	if: L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena cell_b) "b") = 0 || L1Graph\head_equa
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:178	if: L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena cell_b) "b") = 0 || L1Graph\head_equa
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:178	if: L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena cell_b) "b") = 0 || L1Graph\head_equa
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:183	if: L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena cell_k) "k") = 0
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:183	if: L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena cell_k) "k") = 0
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:188	if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_point) "Point") = 0 || L1Graph\head_
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:188	if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_point) "Point") = 0 || L1Graph\head_
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:188	if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_point) "Point") = 0 || L1Graph\head_
+l1_graph	L1GraphCheck\run	L1Graph	lmx-dev/kernel-3/tests/l1_graph.lm2:188	if: L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena cell_point) "Point") = 0 || L1Graph\head_
+l1_two_routes	L1TwoRoutes\run	Platform	lmx-dev/kernel-3/tests/l1_two_routes.lm2:39	Platform\text\line("kernel l1_two_routes: PASS")
+l1_two_routes	L1TwoRoutes\run	Platform	lmx-dev/kernel-3/tests/l1_two_routes.lm2:56	Platform\text\line("a string with marks, not counted: its outcome follows")
+l1_two_routes	L1TwoRoutes\run	Platform	lmx-dev/kernel-3/tests/l1_two_routes.lm2:63	root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+l1_two_routes	L1TwoRoutes\run	Platform	lmx-dev/kernel-3/tests/l1_two_routes.lm2:65	Platform\text\line("LMX_KERNEL_TEST_ROOT is not set")
+l1_two_routes	L1TwoRoutes\run	Platform	lmx-dev/kernel-3/tests/l1_two_routes.lm2:70	Platform\text\line("tests/l1_unit.lm2 is not read")
+l1_two_routes	L1TwoRoutes\run	L1Graph	lmx-dev/kernel-3/tests/l1_two_routes.lm2:72	marker :@char "L1Graph\\read\\source(arena PrinterCheck\\arena_text\\made(arena \""
+l1_two_routes	L1TwoRoutes\run	Platform	lmx-dev/kernel-3/tests/l1_two_routes.lm2:119	Platform\text\line("the texts of tests/l1_unit.lm2 compared: how many, then the sum of those that differ or gi
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:147	LowerOut\text_word_to_int\add(name "l1_unit text ")
+l1_two_routes	L1TwoRoutes\run	Platform	lmx-dev/kernel-3/tests/l1_two_routes.lm2:168	Platform\text\line("the one Reader answers no graph:")
+l1_two_routes	L1TwoRoutes\run	Platform	lmx-dev/kernel-3/tests/l1_two_routes.lm2:173	Platform\text\line("the parser service answers no graph:")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:242	LowerOut\text_word_to_int\add(text "a cell with none beside it, at depth ")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:244	LowerOut\text_char_to_int\put(text '\n')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:246	LowerOut\text_word_to_int\add(text "the one Reader: ")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:249	LowerOut\text_word_to_int\add(text "the parser service: ")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:268	LowerOut\text_word_to_int\add(text "at depth ")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:270	LowerOut\text_char_to_int\put(text '\n')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:271	LowerOut\text_word_to_int\add(text "the one Reader: ")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:273	LowerOut\text_word_to_int\add(text "the parser service: ")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:328	LowerOut\text_word_to_int\add(text "operand Frames beside their cells, streams where the one Reader wraps, and
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:330	LowerOut\text_char_to_int\put(text '\n')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:431	LowerOut\text_char_to_int\put(text ' ')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:433	LowerOut\text_char_to_int\put(text ' ')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:436	LowerOut\text_char_to_int\put(text '-')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:439	LowerOut\text_word_to_int\add(text "<composite>")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:442	LowerOut\text_word_to_int\add(text " : ")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:454	LowerOut\text_char_to_int\put(text '?')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:459	LowerOut\text_char_to_int\put(text '*')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:461	LowerOut\text_char_to_int\put(text ' ')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:465	LowerOut\text_char_to_int\put(text '-')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:467	LowerOut\text_word_to_int\add(text " \"")
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:469	LowerOut\text_char_to_int\put(text '"')
+l1_two_routes	L1TwoRoutes\run	LowerOut	lmx-dev/kernel-3/tests/l1_two_routes.lm2:470	LowerOut\text_char_to_int\put(text '\n')
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:32	root :@char Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:34	Platform\text\line("Pair: no root in LMX_KERNEL_TEST_ROOT")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:59	Platform\text\line("Pair: no list of the refused sources under the root")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:63	Platform\text\line("Pair: the list of the refused sources does not read")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:89	Platform\text_code\line("Pair refused check: failures" refused)
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:95	Platform\text\line("kernel pair: PASS")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:115	Platform\text\line("Pair: no file under the root:")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:118	Platform\text\line("=== file")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:170	modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:171	Platform\text\line("=== file")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:173	Platform\text\line("the files of the kernel are no cases here: no list in LMX_KERNEL_TEST_MODULES")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:175	Platform\text\line("the files of the kernel, by LMX_KERNEL_TEST_MODULES")
+pair	Pair\run	Memory	lmx-dev/kernel-3/tests/pair.lm2:186	if: end - at > 24U && Memory\left_right_count\compare(modules + at "lmx-dev/kernel-3/kernel/" 24U) = 0
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:201	Platform\text\line("Pair: the module list names no file under lmx-dev/kernel-3/kernel/")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:222	Platform\text\line("Pair: no file under the root:")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:236	bytes :@char Platform\path_out_count\read("build/probe/scratch/pair.txt" @count)
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:238	Platform\text\line("Pair: no file at build/probe/scratch/pair.txt")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:257	Platform\text\line("Pair: the file needs two texts")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:272	Platform\text\line("--- the first text is refused by the Reader")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:276	Platform\text\line("--- the second text is refused by the Reader")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:280	Platform\text\line("--- the first text is refused by the Builder")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:283	Platform\text\line("--- the second text is refused by the Builder")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:291	Platform\text\line("--- the graphs differ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:358	LowerOut\text_word_to_int\add(head "Pair refused check: ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:360	LowerOut\text_word_to_int\add(head " ")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:499	modules :@char Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:544	LowerOut\text_word_to_int\add(head "=== case ")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:554	Platform\path_line_text_detail\report("--- the Reader refuses a source: passed over" first\line first\message 
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:561	Platform\text\line("--- refused by the Builder: passed over")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:574	Platform\text\line("--- a name in quotes: the writer refuses it, passed over")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:580	Platform\text\line("--- source")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:582	Platform\text\line("--- toLmx fails")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:583	Platform\text_code\line("failure" failed)
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:589	Platform\text\line("--- text")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:597	Platform\path_line_text_detail\report("--- the Reader refuses the written text: passed over" second\line secon
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:599	Platform\text\line("--- source")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:606	Platform\text\line("--- the written text is refused by the Builder")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:613	Platform\text\line("--- the graphs differ; the graph read again")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:662	LowerOut\text_word_to_int\add(line "--- census")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:666	LowerOut\text_char_to_int\put(line ' ')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:668	LowerOut\text_char_to_int\put(line ' ')
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:736	Platform\text\line("--- alike")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:740	Platform\text\line("--- alike; cells counted by the rules of the comparer")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:742	LowerOut\text_word_to_int\add(line "--- alike; ")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:793	Platform\text\line("--- the comparer's memory is short")
+pair	Pair\run	Platform	lmx-dev/kernel-3/tests/pair.lm2:845	Platform\text\line("--- the comparer's memory is short")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1009	LowerOut\text_word_to_int\add(line "--- the graphs differ at cell ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1012	LowerOut\text_word_to_int\add(line ", in its name")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1019	LowerOut\text_word_to_int\add(line "    the cell read first: ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1021	LowerOut\text_char_to_int\put(line '\n')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1022	LowerOut\text_word_to_int\add(line "    the cell read again:  ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1024	LowerOut\text_char_to_int\put(line '\n')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1037	LowerOut\text_word_to_int\add(line "no TYPE")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1039	LowerOut\text_word_to_int\add(line "TYPE ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1042	LowerOut\text_word_to_int\add(line ", ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1044	LowerOut\text_word_to_int\add(line " bytes")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1046	LowerOut\text_word_to_int\add(line ", the text ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1060	LowerOut\text_word_to_int\add(line ", the value ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1072	LowerOut\text_word_to_int\add(line "-")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1083	LowerOut\text_word_to_int\add(line "…")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1086	LowerOut\text_word_to_int\add(line "TYPE[family ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1088	LowerOut\text_word_to_int\add(line ", bytes ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1090	LowerOut\text_word_to_int\add(line ", alignment ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1092	LowerOut\text_word_to_int\add(line ", target ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1095	LowerOut\text_word_to_int\add(line ", axes ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1097	LowerOut\text_word_to_int\add(line ", requirements ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1099	LowerOut\text_word_to_int\add(line ", numeric ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1101	LowerOut\text_word_to_int\add(line ", template ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1103	LowerOut\text_word_to_int\add(line ", rank ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1105	LowerOut\text_char_to_int\put(line ']')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1168	LowerOut\text_word_to_int\add(line "   ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1170	LowerOut\text_word_to_int\add(line "… ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1174	LowerOut\text_word_to_int\add(line "[[")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1177	LowerOut\text_word_to_int\add(line "]]")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1178	LowerOut\text_char_to_int\put(line ' ')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1181	LowerOut\text_word_to_int\add(line "…")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1182	LowerOut\text_char_to_int\put(line '\n')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1200	LowerOut\text_word_to_int\add(line "   ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1204	LowerOut\text_word_to_int\add(line "… the root is too long for the stack here")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1218	LowerOut\text_word_to_int\add(line "[[")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1221	LowerOut\text_char_to_int\put(line ')')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1223	LowerOut\text_word_to_int\add(line "]]")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1225	LowerOut\text_char_to_int\put(line '}')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1233	LowerOut\text_char_to_int\put(line ' ')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1235	LowerOut\text_char_to_int\put(line ':')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1237	LowerOut\text_char_to_int\put(line '{')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1239	LowerOut\text_char_to_int\put(line '[')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1241	LowerOut\text_char_to_int\put(line '(')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1255	LowerOut\text_word_to_int\add(line " … the stack is full here")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1278	LowerOut\text_char_to_int\put(line ']')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1279	LowerOut\text_char_to_int\put(line '\n')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1304	LowerOut\text_word_to_int\add(line "…")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1312	LowerOut\text_word_to_int\add(line " …")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1319	LowerOut\text_char_to_int\put(line ')')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1321	LowerOut\text_char_to_int\put(line ']')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1323	LowerOut\text_char_to_int\put(line '}')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1328	LowerOut\text_word_to_int\add(line " …")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1354	LowerOut\text_char_to_int\put(line '(')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1360	LowerOut\text_word_to_int\add(line " [")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1363	LowerOut\text_char_to_int\put(line '{')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1368	LowerOut\text_char_to_int\put(line '#')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1374	LowerOut\text_char_to_int\put(line ' ')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1381	LowerOut\text_char_to_int\put(line ':')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1386	LowerOut\text_char_to_int\put(line '#')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1388	LowerOut\text_word_to_int\add(line "(no comment)")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1395	LowerOut\text_word_to_int\add(line "\\n")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1398	LowerOut\text_word_to_int\add(line "\\r")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1402	LowerOut\text_char_to_int\put(line '|')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1411	LowerOut\text_char_to_int\put(line '<')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1413	LowerOut\text_char_to_int\put(line '>')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1419	LowerOut\text_char_to_int\put(line '{')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1424	LowerOut\text_char_to_int\put(line '|')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1426	LowerOut\text_char_to_int\put(line '<')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1428	LowerOut\text_char_to_int\put(line '>')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1433	LowerOut\text_char_to_int\put(line '}')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1562	LowerOut\text_char_to_int\put(line ' ')
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1564	LowerOut\text_word_to_int\add(line ": ")
+pair	Pair\run	LowerOut	lmx-dev/kernel-3/tests/pair.lm2:1566	LowerOut\text_char_to_int\put(line '\n')
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:34	Platform\text\line("numbers pairs: a verdict differs from its expectation")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:36	Platform\text\line("numbers pairs: 7 pairs, every verdict as expected")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:71	Platform\text\line("  TYPE of the family decimal (typeDecimal)")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:73	Platform\text\line("  TYPE of the family hex (typeHex)")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:75	Platform\text\line("  TYPE of another family")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:86	Platform\text\line("pair")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:92	Platform\text\line("  a source the Reader refuses: MISMATCH")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:95	Platform\text\line("  a source that is not one atom: MISMATCH")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:102	Platform\text\line("  a field without a record: MISMATCH")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:107	Platform\text\line("  the first record")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:110	Platform\text\line("  length")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:112	Platform\text\line("  the second record")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:115	Platform\text\line("  length")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:123	Platform\text\line("  the bytes of the value: the same")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:125	Platform\text\line("  the bytes of the value: different")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:130	Platform\text\line("  verdict: one record")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:132	Platform\text\line("  verdict: two records")
+numbers_pairs	NumbersPairsCheck\run	Platform	lmx-dev/kernel-3/tests/numbers_pairs.lm2:135	Platform\text\line("  MISMATCH: the verdict is not the expected one")
+fold_random_gen	FoldRandomGen\run	Message	lmx-dev/kernel-3/tests/fold_random_gen.lm2:136	@char: setup_text := """        canonical :@KernelArena Message\chunk_size\open(4096U)
+fold_random_gen	FoldRandomGen\run	Thread	lmx-dev/kernel-3/tests/fold_random_gen.lm2:147	Thread\item\make_current(thread)"""
+fold_random_gen	FoldRandomGen\run	Thread	lmx-dev/kernel-3/tests/fold_random_gen.lm2:187	@char: tail_text := """        Thread\item\make_current(0)
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:191	Platform\text\line("fold random: every valid pair gives the same value, width and signedness in its four forms
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:193	Platform\text_code\line("fold random: pairs and sources that differ", (cast: (int) differs))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:217	Platform\text_code\line("fold pair differs, number" (cast: (int) number))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:218	Platform\text\line("  source LB:")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:220	Platform\text\line("  source LU:")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:222	Platform\text\line("  source EU:")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:224	Platform\text\line("  source EB:")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:230	Platform\text\line("  value LB:")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:232	Platform\text\line("  value LU:")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:234	Platform\text\line("  value EU:")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:236	Platform\text\line("  value EB:")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:238	Platform\text_code\line("  width LB" (cast: (int) w1))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:239	Platform\text_code\line("  width LU" (cast: (int) w2))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:240	Platform\text_code\line("  width EU" (cast: (int) w3))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:241	Platform\text_code\line("  width EB" (cast: (int) w4))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:242	Platform\text_code\line("  signed LB" (cast: (int) s1))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:243	Platform\text_code\line("  signed LU" (cast: (int) s2))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:244	Platform\text_code\line("  signed EU" (cast: (int) s3))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:245	Platform\text_code\line("  signed EB" (cast: (int) s4))
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:257	Platform\text\line("exact source refused by the Reader: MISMATCH")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:261	Platform\text\line("exact source is not one record: MISMATCH")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:274	Platform\text\line("exact source differs from its written value: MISMATCH")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:286	Platform\text\line("undefined source refused by the Reader: MISMATCH")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:290	Platform\text\line("undefined source without a record: MISMATCH")
+fold_random_gen	FoldRandomGen\run	Platform	lmx-dev/kernel-3/tests/fold_random_gen.lm2:299	Platform\text\line("undefined source is a value, not an operation: MISMATCH")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:900	Platform\text\line("fold random: every valid pair gives the same value, width and signedness in its four forms
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:902	Platform\text_code\line("fold random: pairs and sources that differ", (cast: (int) differs))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:926	Platform\text_code\line("fold pair differs, number" (cast: (int) number))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:927	Platform\text\line("  source LB:")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:929	Platform\text\line("  source LU:")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:931	Platform\text\line("  source EU:")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:933	Platform\text\line("  source EB:")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:939	Platform\text\line("  value LB:")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:941	Platform\text\line("  value LU:")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:943	Platform\text\line("  value EU:")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:945	Platform\text\line("  value EB:")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:947	Platform\text_code\line("  width LB" (cast: (int) w1))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:948	Platform\text_code\line("  width LU" (cast: (int) w2))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:949	Platform\text_code\line("  width EU" (cast: (int) w3))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:950	Platform\text_code\line("  width EB" (cast: (int) w4))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:951	Platform\text_code\line("  signed LB" (cast: (int) s1))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:952	Platform\text_code\line("  signed LU" (cast: (int) s2))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:953	Platform\text_code\line("  signed EU" (cast: (int) s3))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:954	Platform\text_code\line("  signed EB" (cast: (int) s4))
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:966	Platform\text\line("exact source refused by the Reader: MISMATCH")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:970	Platform\text\line("exact source is not one record: MISMATCH")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:983	Platform\text\line("exact source differs from its written value: MISMATCH")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:995	Platform\text\line("undefined source refused by the Reader: MISMATCH")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:999	Platform\text\line("undefined source without a record: MISMATCH")
+fold_random	FoldRandomCheck\run	Platform	lmx-dev/kernel-3/tests/fold_random.lm2:1008	Platform\text\line("undefined source is a value, not an operation: MISMATCH")
+walk_random_gen	WalkRandomGen\run1	Platform	lmx-dev/kernel-3/tests/walk_random_gen.lm2:1312	put\add(0U, "                Platform\\text\\line(\"walk random: W")
+walk_random_gen	WalkRandomGen\run1	Platform	lmx-dev/kernel-3/tests/walk_random_gen.lm2:1384	put\add(2U, "            Platform\\text\\line(\"walk random, seed ")
+walk_random_gen	WalkRandomGen\run1	Platform	lmx-dev/kernel-3/tests/walk_random_gen.lm2:1388	put\add(2U, "        Platform\\text_code\\line(\"walk random: methods that differ\", (cast: (int) differs))\n"
+deliver_letter	DeliverLetterCheck\run	Platform	lmx-dev/kernel-3/tests/deliver_letter.lm2:42	Platform\text\line("deliver letter: PASS")
+translate_asked	TranslateAsked\run	Memory	lmx-dev/kernel-3/tests/translate_asked.lm2:29	if: Memory\left_right_count\compare(lowered + seek "struct: P0Document" 18U) = 0
+translate_asked	TranslateAsked\run	Platform	lmx-dev/kernel-3/tests/translate_asked.lm2:42	if: TranslateAsked\one\ask("Probe:\n    import: @layout\n    return: int\n    run:\n        xs :[2]int [1 2]\n
+sljit_int	SljitInt\run	Literal	lmx-dev/kernel-3/tests/sljit_int.lm2:233	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_int	SljitInt\run	Literal	lmx-dev/kernel-3/tests/sljit_int.lm2:273	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:48	Platform\text_code\line("the first row that differs: refused_repeated_name", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:52	Platform\text_code\line("the first row that differs: refused_repeated_call", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:56	Platform\text_code\line("the first row that differs: pointer_return_other", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:60	Platform\text_code\line("the first row that differs: pointer_return_field", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:64	Platform\text_code\line("the first row that differs: refused_wrong_arity", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:68	Platform\text_code\line("the first row that differs: computed_field", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:72	Platform\text_code\line("the first row that differs: view_refused", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:76	Platform\text_code\line("the first row that differs: os_branch_absent", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:80	Platform\text_code\line("the first row that differs: os_branch_signature", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:84	Platform\text_code\line("the first row that differs: os_branch_other", 0)
+refused_rows_a	RefusedRowsA\run	Platform	lmx-dev/kernel-3/tests/refused_rows_a.lm2:88	Platform\text_code\line("the first row that differs: refused_static_incompatible", 0)
+refused_rows_b	RefusedRowsB\run	Platform	lmx-dev/kernel-3/tests/refused_rows_b.lm2:48	Platform\text_code\line("the first row that differs: refused_split_head", 0)
+refused_rows_b	RefusedRowsB\run	Platform	lmx-dev/kernel-3/tests/refused_rows_b.lm2:52	Platform\text_code\line("the first row that differs: refused_split_head_b", 0)
+refused_rows_b	RefusedRowsB\run	Platform	lmx-dev/kernel-3/tests/refused_rows_b.lm2:56	Platform\text_code\line("the first row that differs: refused_structure_zeros", 0)
+refused_rows_b	RefusedRowsB\run	Platform	lmx-dev/kernel-3/tests/refused_rows_b.lm2:60	Platform\text_code\line("the first row that differs: pointer_field_other", 0)
+refused_rows_b	RefusedRowsB\run	Platform	lmx-dev/kernel-3/tests/refused_rows_b.lm2:64	Platform\text_code\line("the first row that differs: refused_step_over_modifier", 0)
+refused_rows_b	RefusedRowsB\run	Platform	lmx-dev/kernel-3/tests/refused_rows_b.lm2:68	Platform\text_code\line("the first row that differs: modified_row_name", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:48	Platform\text_code\line("the first row that differs: modified_row_path", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:52	Platform\text_code\line("the first row that differs: modified_row_named", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:56	Platform\text_code\line("the first row that differs: refused_immutable_store", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:60	Platform\text_code\line("the first row that differs: refused_immutable_step", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:64	Platform\text_code\line("the first row that differs: refused_immutable_address", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:66	if: RefusedRowsC\first\ask("include: \"<stdio.h>\"\n\n# `return: x` in a method whose group declares no result
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:68	Platform\text_code\line("the first row that differs: losses_return_no_result", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:72	Platform\text_code\line("the first row that differs: refused_structure_array", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:76	Platform\text_code\line("the first row that differs: method_table_by_path", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:80	Platform\text_code\line("the first row that differs: address_other_layout_refused", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:84	Platform\text_code\line("the first row that differs: refused_structure_element", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:88	Platform\text_code\line("the first row that differs: refused_repeated_group", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:92	Platform\text_code\line("the first row that differs: refused_repeated_module", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:96	Platform\text_code\line("the first row that differs: refused_unknown_type_input", 0)
+refused_rows_c	RefusedRowsC\run	Platform	lmx-dev/kernel-3/tests/refused_rows_c.lm2:100	Platform\text_code\line("the first row that differs: refused_unknown_type_pointer", 0)
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:48	Platform\text_code\line("the first row that differs: refused_computed_default_address", 0)
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:50	if: RefusedRowsD\first\ask("# single row of the forms of Arrays and Structures: refused by the translator: a f
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:52	Platform\text_code\line("the first row that differs: arrays_pointer_depth_m11", 0)
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:54	if: RefusedRowsD\first\ask("# single row of the control and call forms: nested_owner_places; generated by gen_
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:56	Platform\text_code\line("the first row that differs: control_calls_c09", 0)
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:60	Platform\text_code\line("the first row that differs: refused_array_field_text", 0)
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:64	Platform\text_code\line("the first row that differs: refused_unresolved_length", 0)
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:68	Platform\text_code\line("the first row that differs: refused_choose_branch", 0)
+refused_rows_d	RefusedRowsD\run	Platform	lmx-dev/kernel-3/tests/refused_rows_d.lm2:72	Platform\text_code\line("the first row that differs: refused_choose_no_case", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:48	Platform\text_code\line("the first row that differs: refused_step_over_case", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:52	Platform\text_code\line("the first row that differs: refused_left_out_no_value", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:56	Platform\text_code\line("the first row that differs: refused_left_out_pointer", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:60	Platform\text_code\line("the first row that differs: group_assign_count", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:64	Platform\text_code\line("the first row that differs: group_structure_count", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:68	Platform\text_code\line("the first row that differs: refused_throw_undeclared", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:72	Platform\text_code\line("the first row that differs: refused_throws_unhandled", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:76	Platform\text_code\line("the first row that differs: refused_catch_twice", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:80	Platform\text_code\line("the first row that differs: refused_unset_local", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:84	Platform\text_code\line("the first row that differs: refused_unset_group", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:88	Platform\text_code\line("the first row that differs: refused_unset_branch", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:92	Platform\text_code\line("the first row that differs: group_occurrence_missing", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:96	Platform\text_code\line("the first row that differs: group_occurrence_types", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:100	Platform\text_code\line("the first row that differs: refused_throws_value_many", 0)
+refused_rows_e	RefusedRowsE\run	Platform	lmx-dev/kernel-3/tests/refused_rows_e.lm2:104	Platform\text_code\line("the first row that differs: refused_throws_missing", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:48	Platform\text_code\line("the first row that differs: array_to_c", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:52	Platform\text_code\line("the first row that differs: refused_unset_after_block", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:56	Platform\text_code\line("the first row that differs: refused_throws_expression", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:60	Platform\text_code\line("the first row that differs: call_result_by_position", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:64	Platform\text_code\line("the first row that differs: call_result_no_argument", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:68	Platform\text_code\line("the first row that differs: refused_array_input_length", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:72	Platform\text_code\line("the first row that differs: group_arrays_count", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:76	Platform\text_code\line("the first row that differs: refused_array_assign_longer", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:80	Platform\text_code\line("the first row that differs: refused_throws_ring", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:84	Platform\text_code\line("the first row that differs: array_shorter", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:88	Platform\text_code\line("the first row that differs: array_longer", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:92	Platform\text_code\line("the first row that differs: group_arrays_longer", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:96	Platform\text_code\line("the first row that differs: array_flat_five", 0)
+refused_rows_f	RefusedRowsF\run	Platform	lmx-dev/kernel-3/tests/refused_rows_f.lm2:100	Platform\text_code\line("the first row that differs: piece_break_without_loop", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:48	Platform\text_code\line("the first row that differs: array_other_axes", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:52	Platform\text_code\line("the first row that differs: array_shape_contradicts", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:56	Platform\text_code\line("the first row that differs: refused_array_declared_shorter", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:60	Platform\text_code\line("the first row that differs: refused_array_input_shorter", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:64	Platform\text_code\line("the first row that differs: refused_unset_void", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:68	Platform\text_code\line("the first row that differs: refused_unset_locals_65", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:72	Platform\text_code\line("the first row that differs: refused_valueless_path", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:76	Platform\text_code\line("the first row that differs: refused_valueless_path_declared", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:80	Platform\text_code\line("the first row that differs: route_scalar_into_array", 0)
+refused_rows_g	RefusedRowsG\run	Platform	lmx-dev/kernel-3/tests/refused_rows_g.lm2:84	Platform\text_code\line("the first row that differs: route_array_as_pointer", 0)
+native_rows_check	NativeRowsCheck\run	Thread	lmx-dev/kernel-3/tests/native_rows_check.lm2:57	plain :@char "Thread\\ref\\current"
+native_rows_check	NativeRowsCheck\run	Platform	lmx-dev/kernel-3/tests/native_rows_check.lm2:81	Platform\text_code\line("native rows check: failed" (cast: (int) failed))
+os_native_rows	OsNativeRows\run	NativeRows	lmx-dev/kernel-3/tests/os_native_rows.lm2:18	if: NativeRows\arena_root_bytes_count_number\installed(arena root "Demo\\own\\run" 12U 5U length(root)) != 0 |
+os_native_rows	OsNativeRows\run	NativeRows	lmx-dev/kernel-3/tests/os_native_rows.lm2:18	if: NativeRows\arena_root_bytes_count_number\installed(arena root "Demo\\own\\run" 12U 5U length(root)) != 0 |
+os_native_rows	OsNativeRows\run	NativeRows	lmx-dev/kernel-3/tests/os_native_rows.lm2:20	if: NativeRows\arena_root_bytes_count_number\installed(arena root "Demo\\plain\\run" 14U 7U length(root)) != 0
+os_native_rows	OsNativeRows\run	Memory	lmx-dev/kernel-3/tests/os_native_rows.lm2:29	if: Memory\text\measure(platform) = 3U && Memory\left_right_count\compare(platform "win" 3U) = 0
+os_native_rows	OsNativeRows\run	Memory	lmx-dev/kernel-3/tests/os_native_rows.lm2:29	if: Memory\text\measure(platform) = 3U && Memory\left_right_count\compare(platform "win" 3U) = 0
+os_native_rows	OsNativeRows\run	Memory	lmx-dev/kernel-3/tests/os_native_rows.lm2:32	if: Memory\text\measure(platform) = 3U && Memory\left_right_count\compare(platform "mac" 3U) = 0
+os_native_rows	OsNativeRows\run	Memory	lmx-dev/kernel-3/tests/os_native_rows.lm2:32	if: Memory\text\measure(platform) = 3U && Memory\left_right_count\compare(platform "mac" 3U) = 0
+os_native_rows	OsNativeRows\run	Tables	lmx-dev/kernel-3/tests/os_native_rows.lm2:61	return: OsNativeRows\row_number\slot(Tables\arena_key\native(arena OsNativeRows\arena_structure_word_to_ref_lm
+interpreter_sys	InterpreterSys\run	Thread	lmx-dev/kernel-3/tests/interpreter_sys.lm2:47	if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :
+interpreter_sys	InterpreterSys\run	Thread	lmx-dev/kernel-3/tests/interpreter_sys.lm2:47	if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :
+interpreter_sys	InterpreterSys\run	Literal	lmx-dev/kernel-3/tests/interpreter_sys.lm2:47	if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :
+interpreter_sys	InterpreterSys\run	Memory	lmx-dev/kernel-3/tests/interpreter_sys.lm2:47	if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :
+interpreter_sys	InterpreterSys\run	Thread	lmx-dev/kernel-3/tests/interpreter_sys.lm2:50	if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :
+interpreter_sys	InterpreterSys\run	Thread	lmx-dev/kernel-3/tests/interpreter_sys.lm2:50	if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :
+interpreter_sys	InterpreterSys\run	Literal	lmx-dev/kernel-3/tests/interpreter_sys.lm2:50	if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :
+interpreter_sys	InterpreterSys\run	Memory	lmx-dev/kernel-3/tests/interpreter_sys.lm2:50	if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :
+stale_interp	StaleInterp\run	Platform	lmx-dev/kernel-3/tests/stale_interp.lm2:45	Platform\text_code\line("answer" (cast: (int) value\magnitude))
+stale_interp	StaleInterp\run	Platform	lmx-dev/kernel-3/tests/stale_interp.lm2:53	Platform\text\line("stale_int expected 7")
+stale_interp	StaleInterp\run	Platform	lmx-dev/kernel-3/tests/stale_interp.lm2:56	Platform\text\line("stale_zero expected 0")
+stale_interp	StaleInterp\run	Platform	lmx-dev/kernel-3/tests/stale_interp.lm2:59	Platform\text\line("stale_bump expected 221")
+stale_interp	StaleInterp\run	Platform	lmx-dev/kernel-3/tests/stale_interp.lm2:62	Platform\text\line("stale_twice expected 41")
+stale_interp	StaleInterp\run	Platform	lmx-dev/kernel-3/tests/stale_interp.lm2:65	Platform\text\line("stale_loop expected 6")
+stale_interp	StaleInterp\run	Platform	lmx-dev/kernel-3/tests/stale_interp.lm2:68	Platform\text\line("stale_actual expected 14")
+sljit_widths	SljitWidths\run	Literal	lmx-dev/kernel-3/tests/sljit_widths.lm2:229	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_calls	SljitCalls\run	Literal	lmx-dev/kernel-3/tests/sljit_calls.lm2:147	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:10	return: (cast: (int) Memory\text\measure("hello")) + a - b
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:16	return: (cast: (int) Memory\text\measure("")) + a
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:34	Memory\destination_source_count\copy(p "abcde" 5U)
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:43	return: (cast: (int) Memory\text\measure("ab")) + (cast: (int) Memory\text\measure("abcde")) * 10 + Probe\g_me
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:43	return: (cast: (int) Memory\text\measure("ab")) + (cast: (int) Memory\text\measure("abcde")) * 10 + Probe\g_me
+sljit_native	SljitNative\run	Literal	lmx-dev/kernel-3/tests/sljit_native.lm2:75	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_native	SljitNative\run	Memory	lmx-dev/kernel-3/tests/sljit_native.lm2:125	source :@char "Probe:\n    g_measured:\n        int: a b\n        return: int\n        measured:\n            
+sljit_fields	SljitFields\run	Literal	lmx-dev/kernel-3/tests/sljit_fields.lm2:91	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_fields	SljitFields\run	Memory	lmx-dev/kernel-3/tests/sljit_fields.lm2:141	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_addresses	SljitAddresses\run	Literal	lmx-dev/kernel-3/tests/sljit_addresses.lm2:114	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_addresses	SljitAddresses\run	Memory	lmx-dev/kernel-3/tests/sljit_addresses.lm2:164	source :@char "Probe:\n    g_locals:\n        int: a b\n        return: int\n        locals:\n            x :i
+sljit_addresses	SljitAddresses\run	Memory	lmx-dev/kernel-3/tests/sljit_addresses.lm2:164	source :@char "Probe:\n    g_locals:\n        int: a b\n        return: int\n        locals:\n            x :i
+sljit_addresses	SljitAddresses\run	Memory	lmx-dev/kernel-3/tests/sljit_addresses.lm2:164	source :@char "Probe:\n    g_locals:\n        int: a b\n        return: int\n        locals:\n            x :i
+sljit_addresses	SljitAddresses\run	Memory	lmx-dev/kernel-3/tests/sljit_addresses.lm2:164	source :@char "Probe:\n    g_locals:\n        int: a b\n        return: int\n        locals:\n            x :i
+sljit_addresses	SljitAddresses\run	Memory	lmx-dev/kernel-3/tests/sljit_addresses.lm2:164	source :@char "Probe:\n    g_locals:\n        int: a b\n        return: int\n        locals:\n            x :i
+sljit_addresses	SljitAddresses\run	Memory	lmx-dev/kernel-3/tests/sljit_addresses.lm2:164	source :@char "Probe:\n    g_locals:\n        int: a b\n        return: int\n        locals:\n            x :i
+sljit_addresses	SljitAddresses\run	Memory	lmx-dev/kernel-3/tests/sljit_addresses.lm2:164	source :@char "Probe:\n    g_locals:\n        int: a b\n        return: int\n        locals:\n            x :i
+sljit_sizes	SljitSizes\run	Literal	lmx-dev/kernel-3/tests/sljit_sizes.lm2:75	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_sizes	SljitSizes\run	Memory	lmx-dev/kernel-3/tests/sljit_sizes.lm2:125	source :@char "Probe:\n    import: @layout\n    g_system:\n        int: a b\n        return: int\n        syst
+sljit_sizes	SljitSizes\run	Memory	lmx-dev/kernel-3/tests/sljit_sizes.lm2:125	source :@char "Probe:\n    import: @layout\n    g_system:\n        int: a b\n        return: int\n        syst
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:63	Platform\text_code\line("the first pair that differs: two heads", 0)
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:67	Platform\text_code\line("the first pair that differs: three heads", 0)
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:71	Platform\text_code\line("the first pair that differs: a second colon missing: the block stands beside b", 0)
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:75	Platform\text_code\line("the first pair that differs: two heads and a third word without a colon: beside it, i
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:79	Platform\text_code\line("the first pair that differs: a decrease after the block", 0)
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:83	Platform\text_code\line("the first pair that differs: a block under the block", 0)
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:87	Platform\text_code\line("the first pair that differs: else: if: in CODE", 0)
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:91	Platform\text_code\line("the first pair that differs: a marker after two heads completes the inner one", 0)
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:95	Platform\text_code\line("the first pair that differs: a marker of dashes at the level of the body", 0)
+reader_heads_on_a_line	HeadsOnALine\run	Platform	lmx-dev/kernel-3/tests/reader_heads_on_a_line.lm2:99	Platform\text_code\line("the first pair that differs: a marker is what makes the anonymous sibling", 0)
+refused_name_words	RefusedNameWords\run	Platform	lmx-dev/kernel-3/tests/refused_name_words.lm2:48	Platform\text_code\line("the first row that differs: a_name_the_program_lacks", 0)
+refused_name_words	RefusedNameWords\run	Platform	lmx-dev/kernel-3/tests/refused_name_words.lm2:52	Platform\text_code\line("the first row that differs: a_word_not_written", 0)
+sljit_procedures	SljitProcedures\run	Literal	lmx-dev/kernel-3/tests/sljit_procedures.lm2:82	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_named	SljitNamed\run	Names	lmx-dev/kernel-3/tests/sljit_named.lm2:22	k := Names\arena_bytes_count\intern(arena "abcde" 5U)
+sljit_named	SljitNamed\run	Literal	lmx-dev/kernel-3/tests/sljit_named.lm2:55	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+sljit_named	SljitNamed\run	Thread	lmx-dev/kernel-3/tests/sljit_named.lm2:105	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_named	SljitNamed\run	Thread	lmx-dev/kernel-3/tests/sljit_named.lm2:105	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_named	SljitNamed\run	Names	lmx-dev/kernel-3/tests/sljit_named.lm2:105	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_named	SljitNamed\run	Thread	lmx-dev/kernel-3/tests/sljit_named.lm2:105	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_named	SljitNamed\run	Thread	lmx-dev/kernel-3/tests/sljit_named.lm2:105	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_named	SljitNamed\run	Names	lmx-dev/kernel-3/tests/sljit_named.lm2:105	source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        cou
+sljit_many	SljitMany\run	Literal	lmx-dev/kernel-3/tests/sljit_many.lm2:85	number :@KernelLmx Literal\arena_spelled\system(arena "int")
+translate_spelled	TranslateSpelled\run	Thread	lmx-dev/kernel-3/tests/translate_spelled.lm2:10	source :@char "Probe:\n    import: @layout\n    placed:\n        slot :@@\n        return: int\n        kind:\
+translate_spelled	TranslateSpelled\run	Thread	lmx-dev/kernel-3/tests/translate_spelled.lm2:10	source :@char "Probe:\n    import: @layout\n    placed:\n        slot :@@\n        return: int\n        kind:\
+translate_spelled	TranslateSpelled\run	Printer	lmx-dev/kernel-3/tests/translate_spelled.lm2:10	source :@char "Probe:\n    import: @layout\n    placed:\n        slot :@@\n        return: int\n        kind:\
+sljit_said	SljitSaid\run	L1CName	lmx-dev/kernel-3/tests/sljit_said.lm2:16	second :@char L1CName\name(0, 0U, 0U, "Probe\\g\\second", 14U)
+sljit_said	SljitSaid\run	L1CName	lmx-dev/kernel-3/tests/sljit_said.lm2:17	third :@char L1CName\name(0, 0U, 0U, "Probe\\g\\third", 13U)
+sljit_said	SljitSaid\run	LowerOut	lmx-dev/kernel-3/tests/sljit_said.lm2:18	LowerOut\text_word_to_int\add(source "Probe:\n    g:\n        a :int\n        return: int\n        quiet:\n   
+sljit_said	SljitSaid\run	LowerOut	lmx-dev/kernel-3/tests/sljit_said.lm2:20	LowerOut\text_word_to_int\add(source "(a) + ")
+sljit_said	SljitSaid\run	LowerOut	lmx-dev/kernel-3/tests/sljit_said.lm2:22	LowerOut\text_word_to_int\add(source "(a)\n            strange: b\n            return: b\n        second:\n   
+sljit_unit_ops	SljitUnitOps\run	Memory	lmx-dev/kernel-3/tests/sljit_unit_ops.lm2:286	source :@char "Probe:\n    import: @layout\n    picked:\n        index :int\n        return: double\n        v
+sljit_unit_ops	SljitUnitOps\run	Memory	lmx-dev/kernel-3/tests/sljit_unit_ops.lm2:286	source :@char "Probe:\n    import: @layout\n    picked:\n        index :int\n        return: double\n        v
+sljit_unit_ops	SljitUnitOps\run	Platform	lmx-dev/kernel-3/tests/sljit_unit_ops.lm2:311	Platform\text_code\line("machine code answers" got)
+sljit_unit_ops	SljitUnitOps\run	Platform	lmx-dev/kernel-3/tests/sljit_unit_ops.lm2:312	Platform\text_code\line("C answers" want)
+step_find	StepFind\run	Names	lmx-dev/kernel-3/tests/step_find.lm2:9	row :@@ Names\arena_structure_bytes_count\step(arena (cast: (@KernelLmx) doc) "Row" 3U)
+step_find	StepFind\run	Names	lmx-dev/kernel-3/tests/step_find.lm2:10	second :@@ Names\arena_structure_bytes_count\step(arena (cast: (@KernelLmx) row@) "second" 6U)
+step_find	StepFind\run	Names	lmx-dev/kernel-3/tests/step_find.lm2:13	again :@@ Names\arena_structure_bytes_count\step(arena (cast: (@KernelLmx) doc) "Row" 3U)
+step_find_missing	StepFindMissing\run	Names	lmx-dev/kernel-3/tests/step_find_missing.lm2:9	absent :@@ Names\arena_structure_bytes_count\step(arena (cast: (@KernelLmx) doc) "Rows" 4U)
+sljit_places	SljitPlaces\run	Platform	lmx-dev/kernel-3/tests/sljit_places.lm2:29	Platform\text_code\line("answered" answered)
+sljit_places	SljitPlaces\run	Platform	lmx-dev/kernel-3/tests/sljit_places.lm2:30	Platform\text_code\line("counted" (cast: (int) place))
+sljit_places	SljitPlaces\run	Platform	lmx-dev/kernel-3/tests/sljit_places.lm2:31	Platform\text_code\line("in C" (cast: (int) real))
+sljit_places	SljitPlaces\run	Platform	lmx-dev/kernel-3/tests/sljit_places.lm2:2469	Platform\text_code\line("places that differ from C" wrong)
+translate_bodies	TranslateBodies\run	Platform	lmx-dev/kernel-3/tests/translate_bodies.lm2:15	Platform\text\line("the product holds this method, and the test asks nothing; choose another")
+translate_bodies	TranslateBodies\run	Clock	lmx-dev/kernel-3/tests/translate_bodies.lm2:21	if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\pa
+translate_bodies	TranslateBodies\run	Clock	lmx-dev/kernel-3/tests/translate_bodies.lm2:21	if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\pa
+translate_bodies	TranslateBodies\run	Clock	lmx-dev/kernel-3/tests/translate_bodies.lm2:21	if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\pa
+translate_bodies	TranslateBodies\run	GraphTool	lmx-dev/kernel-3/tests/translate_bodies.lm2:21	if: lacks\one("Clock\\deadline_now_to_size_t\\milliseconds") != 0 || lacks\one("Clock\\deadline_now_to_int\\pa
+translate_bodies	TranslateBodies\run	Clock	lmx-dev/kernel-3/tests/translate_bodies.lm2:24	source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n  
+translate_bodies	TranslateBodies\run	Thread	lmx-dev/kernel-3/tests/translate_bodies.lm2:24	source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n  
+translate_bodies	TranslateBodies\run	Thread	lmx-dev/kernel-3/tests/translate_bodies.lm2:24	source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n  
+translate_bodies	TranslateBodies\run	GraphTool	lmx-dev/kernel-3/tests/translate_bodies.lm2:24	source :@char "Probe:\n    import: @layout\n    asked:\n        x :int\n        return: int\n        left:\n  
+translate_same_path	TranslateSamePath\run	Memory	lmx-dev/kernel-3/tests/translate_same_path.lm2:8	source :@char "Memory:\n    count_size:\n        count :size_t\n        size :size_t\n        return: @\n     
+translate_same_path	TranslateSamePath\run	Platform	lmx-dev/kernel-3/tests/translate_same_path.lm2:18	Platform\text\line("both methods of one path are in the unit")
+sljit_c_calls	SljitCCalls\run	Platform	lmx-dev/kernel-3/tests/sljit_c_calls.lm2:138	Platform\text_code\line("calls of C that differ from C" wrong)
+interpreter_empty_value	InterpreterEmptyValue\run	Memory	lmx-dev/kernel-3/tests/interpreter_empty_value.lm2:40	if: InterpreterEmptyValue\text_expected\gives("Model:\n    n :int 0\nBlock:\n    middle :[]char \"\"\n    ints
+interpreter_empty_value	InterpreterEmptyValue\run	Memory	lmx-dev/kernel-3/tests/interpreter_empty_value.lm2:40	if: InterpreterEmptyValue\text_expected\gives("Model:\n    n :int 0\nBlock:\n    middle :[]char \"\"\n    ints
+interpreter_empty_value	InterpreterEmptyValue\run	Thread	lmx-dev/kernel-3/tests/interpreter_empty_value.lm2:40	if: InterpreterEmptyValue\text_expected\gives("Model:\n    n :int 0\nBlock:\n    middle :[]char \"\"\n    ints
+interpreter_empty_value	InterpreterEmptyValue\run	Thread	lmx-dev/kernel-3/tests/interpreter_empty_value.lm2:40	if: InterpreterEmptyValue\text_expected\gives("Model:\n    n :int 0\nBlock:\n    middle :[]char \"\"\n    ints
+sljit_c_wrappers	SljitCWrappers\run	Walk	lmx-dev/kernel-3/tests/sljit_c_wrappers.lm2:70	group :@@ Walk\arena_named_to_ref_ref\found(arena root Names\arena_bytes_count\intern(arena "Told" 4U))
+sljit_c_wrappers	SljitCWrappers\run	Names	lmx-dev/kernel-3/tests/sljit_c_wrappers.lm2:70	group :@@ Walk\arena_named_to_ref_ref\found(arena root Names\arena_bytes_count\intern(arena "Told" 4U))
+sljit_c_wrappers	SljitCWrappers\run	Walk	lmx-dev/kernel-3/tests/sljit_c_wrappers.lm2:73	method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\intern(
+sljit_c_wrappers	SljitCWrappers\run	Names	lmx-dev/kernel-3/tests/sljit_c_wrappers.lm2:73	method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\intern(
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:121	Platform\text_code\line("made" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:130	Platform\text_code\line("stored" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:139	Platform\text_code\line("casted" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:148	Platform\text_code\line("of_real" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:157	Platform\text_code\line("of_small" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:166	Platform\text_code\line("of_negative_zero" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:175	Platform\text_code\line("of_wide" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:184	Platform\text_code\line("of_address" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:193	Platform\text_code\line("summed" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:202	Platform\text_code\line("added" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:211	Platform\text_code\line("held" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:220	Platform\text_code\line("asked" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:229	Platform\text_code\line("compared" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:238	Platform\text_code\line("to_real" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:247	Platform\text_code\line("chosen" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:256	Platform\text_code\line("given" xs[i])
+sljit_bool	SljitBool\run	Platform	lmx-dev/kernel-3/tests/sljit_bool.lm2:265	Platform\text_code\line("passed" xs[i])
+c225_s1834_02a_interp	C225S1834I\check	Platform	lmx-dev/kernel-3/tests/c225_s1834_02a_interp.lm2:37	Platform\text\line("the group of the method is not in the program")
+c225_s1834_02a_interp	C225S1834I\check	Platform	lmx-dev/kernel-3/tests/c225_s1834_02a_interp.lm2:41	Platform\text\line("the method is not in its group")
+c225_s1834_02a_interp	C225S1834I\check	Platform	lmx-dev/kernel-3/tests/c225_s1834_02a_interp.lm2:55	Platform\text\line("the value is negative")
+c225_s1834_02a_interp	C225S1834I\check	Platform	lmx-dev/kernel-3/tests/c225_s1834_02a_interp.lm2:58	Platform\text\line("ended")
+sljit_call_index	SljitTime\run	Platform	lmx-dev/kernel-3/tests/sljit_call_index.lm2:75	source :@char "include: \"<stddef.h>\"\ninclude: \"<stdlib.h>\"\ninclude: \"<stdint.h>\"\ninclude: \"<string.h
+stored_piece_interp	StoredPieceInterp\run	Writer	lmx-dev/kernel-3/tests/stored_piece_interp.lm2:39	if: StoredPieceInterp\text_expected\gives("Holder:\n    code :@ 0\nStore:\n    code :@\n    run:\n        Hold
+stored_piece_interp	StoredPieceInterp\run	Writer	lmx-dev/kernel-3/tests/stored_piece_interp.lm2:41	if: StoredPieceInterp\text_expected\gives("Holder:\n    code :@ 0\nStore:\n    code :@\n    run:\n        Hold
+stored_piece_interp	StoredPieceInterp\run	Writer	lmx-dev/kernel-3/tests/stored_piece_interp.lm2:43	if: StoredPieceInterp\text_expected\gives("Holder:\n    code :@ 0\nStore:\n    code :@\n    run:\n        Hold
+stored_piece_interp	StoredPieceInterp\run	Writer	lmx-dev/kernel-3/tests/stored_piece_interp.lm2:43	if: StoredPieceInterp\text_expected\gives("Holder:\n    code :@ 0\nStore:\n    code :@\n    run:\n        Hold

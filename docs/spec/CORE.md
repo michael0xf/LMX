@@ -154,12 +154,12 @@ path.
 <a id="base-bring-up"></a>
 #### The base is brought up in one finite sequence
 
-A type description is itself a Structure of records, a record carries a TypeRef, and the service tables of the
-arena are ordinary Lmx data. So `arena`, `types` and `records` cannot be finished one after another.
+A type description is itself a Structure of records, a record carries a TypeRef, and a service table of the
+arena is, as a whole, one ordinary Lmx Array ([5.1](kernel-implementation.en.md#no-service-structures)). So `arena`, `types` and `records` cannot be finished one after another.
 
 1. The arena of the first Message gives the first chunk.
 2. The primary descriptions are placed at stable addresses before any other record: those that describe a type
-   description itself, the Lmx header and the records of the service tables. Their set is fixed and is listed
+   description itself, the Lmx header, and the address and the Array of addresses of which a service table is made. Their set is fixed and is listed
    in the component.
 3. Their fields are filled, and the references between them are linked. The cycle is finite because the set is
    fixed.

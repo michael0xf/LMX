@@ -1,0 +1,3 @@
+model_block_read	model_block_read.lm2	Probe\run	7	a field of a block of the Model behind a pointer (s1430/05a)
+model_block_store	model_block_store.lm2	Probe\run	10	stored through the pointer into the block of the value, 5 + 5
+model_block_deep	model_block_deep.lm2	Probe\run	32	two blocks deep, then a field of the Model itself

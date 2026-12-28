@@ -1,0 +1,15 @@
+Model:
+    a:
+        b:
+            x :int
+    k :int
+Item:
+    a:
+        b:
+            x :int 30
+    k :int 2
+Probe:
+    return: int
+    run:
+        p :@Model @Item
+        return: p\a\b\x + p\k

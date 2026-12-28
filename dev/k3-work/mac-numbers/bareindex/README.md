@@ -8,6 +8,9 @@ element's TYPE; a number is neither read out of nor written into an entry of a S
 
 Not yet: `p[i] += v` and a group assignment through a bare `@`.
 
-**Rows of the whole table that this part turns** (found by opus's trial t231c): `probe_read_int` now answers 6; `entry_lmx_bare_number` (`p :@ @ElRec`, `p[0] := 7`), refused at the
-translation by 230, translates and stops as the program runs (abort: «a number is not written through a pointer into what is no Array of numbers: p»). By fable_pc's ruling of
+**Where the element's TYPE is found as the program runs**: only `p[i]` of a bare `@`. A base of a named Structure (`b :@Body @Body`, `b[1]`) is read as before: its refusals stay at the translation.
+A written `0` into an entry of addresses is the null address, as before; into an Array of numbers it is the number 0.
+
+**Rows of the whole table that this part turns** (opus's trials t231c, t231e; `ACCEPTANCE-CHANGED.tsv`): `probe_read_int` → 6, `probe_write_int` → 40, `probe_write_double` → 2,
+`entry_lmx_bare_number` (`p :@ @ElRec`, `p[0] := 7`) → abort as the program runs («a number is not written through a pointer into what is no Array of numbers: p»): by fable_pc's ruling of
 27 December the written value of a bare `@` is no proof of what it holds.

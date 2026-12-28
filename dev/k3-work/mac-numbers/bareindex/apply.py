@@ -59,6 +59,32 @@ edit("names.lm2", [
                 Platform\\text\\abort("the conversion table has no route from the TYPE of the value to the TYPE of the element\\n")
                 return: 1
         ---
+        # `p[i] := 0` through a bare `@`: a written 0 is the null address where the entry holds an address, and the number 0 where p holds an Array of numbers
+        entry_index_bytes_count_zero_to_int:
+            source :@KernelLmx
+            index :longlong
+            named :@char
+            return: int
+            written:
+                if: source = 0
+                    Platform\\text\\abort("a dereference of a null pointer\\n")
+                arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
+                of_source :@KernelLmx Records\\value\\type_of((cast: (@byte) source))
+                element :@KernelLmx 0
+                if: of_source != 0
+                    shape :@KernelTypeFields (cast: (@KernelTypeFields) of_source\\storage)
+                    if: shape\\family = Types\\arena_to_ref_lmx\\characters(arena) && (shape\\target)@ != 0
+                        element := (cast: (@KernelLmx) (shape\\target)@)
+                if: element != 0 && ConversionTable\\arithmetic_class\\of(arena element) >= 0
+                    if: index < 0LL || (cast: (ulonglong) index) >= (cast: (ulonglong) length(source))
+                        c.fputs("an index beyond the length of the Array that the pointer holds: " c.stderr)
+                        c.fputs(named c.stderr)
+                        Platform\\text\\abort("\\n")
+                    c.memset(((cast: (@byte) source\\storage) + (cast: (size_t) index) * Types\\item\\bytes(element)) 0 Types\\item\\bytes(element))
+                    return: 0
+                (Records\\owner_entry_to_ref_ref\\entry(source index))@ := 0
+                return: 0
+        ---
         # an element of what a bare `@` holds, in the TYPE `spelled` that its place states: the address of the element, or of the converted value in `place`
         entry_index_bytes_count_spelled_place_to_ref:
             source :@KernelLmx
@@ -110,9 +136,32 @@ last = max(int(n) for n in re.findall(r"if: at = (\d+)U", walk_text[head:tail]))
 ends = "\r\n" if "\r\n" in walk_text else "\n"
 entry = "                if: at = %dU" % (last + 1) + ends + '                    return: "Names\\\\entry_index_bytes_count_spelled_place_to_ref"' + ends
 entry += "                if: at = %dU" % (last + 2) + ends + '                    return: "Names\\\\entry_index_bytes_count_spelled_value_to_int"' + ends
+entry += "                if: at = %dU" % (last + 3) + ends + '                    return: "Names\\\\entry_index_bytes_count_zero_to_int"' + ends
 (K / "walk.lm2").write_bytes((walk_text[:line_start] + entry + walk_text[line_start:]).encode("utf-8"))
 
 edit("walk.lm2", [
+    # where the element's TYPE is found as the program runs: `p[i]` of a bare `@`, of no Structure named
+    ('''            # 1 where the node is `p[i]` and what is known when the program is translated, the Structure of p and a written i, says that the entry is no Structure or that there is none
+            scalar:
+''', '''            # 1 where the node is `p[i]` of a bare `@`, of no Structure named
+            bare:
+                arena :@KernelArena state\\arena
+                if: Walk\\state_slot_to_int_entry\\indexed(state slot) = 0
+                    return: 0
+                label :@KernelLmx Names\\arena_slot\\lookup(arena slot)
+                kept_wanted :@KernelLmx state\\wanted
+                kept_found :@KernelLmx state\\found
+                answer :int 0
+                state\\wanted := Names\\arena_bytes_count\\intern(arena (cast: (@char) label\\storage) length(label) - 1U)
+                state\\found := 0
+                if: state\\wanted != 0 && Walk\\state_to_int\\find(state) = 1
+                    answer := (cast: (int) (state\\found = Types\\arena_to_ref_lmx\\pointer(arena)))
+                state\\wanted := kept_wanted
+                state\\found := kept_found
+                return: answer
+            # 1 where the node is `p[i]` and what is known when the program is translated, the Structure of p and a written i, says that the entry is no Structure or that there is none
+            scalar:
+''', 1),
     # the writer: an entry whose place states an arithmetic TYPE is read as that TYPE
     ('''                kept_to :@KernelLmx state\\callee
                 if: LowerOut\\text_char_to_int\\put(text '(') != 0
@@ -127,7 +176,7 @@ edit("walk.lm2", [
                 stated_as :@KernelLmx Walk\\state_holder_to_ref_lmx_stated\\type(state holder)
                 stated_word :@KernelLmx 0
                 stated_place :size_t 0U
-                if: stated_as != 0 && ConversionTable\\arithmetic_class\\of(arena stated_as) >= 0
+                if: stated_as != 0 && ConversionTable\\arithmetic_class\\of(arena stated_as) >= 0 && Walk\\state_slot_to_int_entry\\bare(state slot) != 0
                     stated_word := Types\\arena_type_to_ref_lmx\\system_name(arena stated_as)
                 if: stated_word != 0
                     entered := Walk\\state_text_text_text_to_ref_lmx\\library(state "Names" "entry_index_bytes_count_spelled_place_to_ref" "typed")
@@ -206,7 +255,12 @@ edit("walk.lm2", [
                 word :@KernelLmx Types\\arena_type_to_ref_lmx\\system_name(arena given)
                 if: word = 0
                     return: -1
-                writer :@KernelLmx Walk\\state_text_text_text_to_ref_lmx\\library(state "Names" "entry_index_bytes_count_spelled_value_to_int" "written")
+                nought :int Walk\\state_slot_to_int\\written_zero(state value)
+                writer :@KernelLmx 0
+                if: nought != 0
+                    writer := Walk\\state_text_text_text_to_ref_lmx\\library(state "Names" "entry_index_bytes_count_zero_to_int" "written")
+                else:
+                    writer := Walk\\state_text_text_text_to_ref_lmx\\library(state "Names" "entry_index_bytes_count_spelled_value_to_int" "written")
                 if: writer = 0
                     return: Walk\\state_form_to_int\\note(state "a store into an element through a bare pointer without the kernel's writer" 0)
                 state\\stated_serial := state\\stated_serial + 1U
@@ -236,8 +290,14 @@ edit("walk.lm2", [
                 index :int Walk\\state_slot_text_to_int\\node(state (cast: (@@) holder\\storage) text)
                 if: index != 0
                     return: index
-                if: LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text word) != 0 || LowerOut\\text_word_to_int\\add(text "\\", (cast: (@) @lm_element") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text base) != 0 || LowerOut\\text_word_to_int\\add(text "\\")\\n") != 0
-                    return: 2
+                if: nought = 0
+                    if: LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text word) != 0 || LowerOut\\text_word_to_int\\add(text "\\", (cast: (@) @lm_element") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0
+                        return: 2
+                    if: LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text base) != 0 || LowerOut\\text_word_to_int\\add(text "\\")\\n") != 0
+                        return: 2
+                else:
+                    if: LowerOut\\text_word_to_int\\add(text "), \\"") != 0 || LowerOut\\text_lmx_to_int\\add(text base) != 0 || LowerOut\\text_word_to_int\\add(text "\\")\\n") != 0
+                        return: 2
                 state\\wanted := kept_wanted
                 state\\found := kept_found
                 return: 0
@@ -266,7 +326,7 @@ edit("walk.lm2", [
                     if: side = 1U
                         mine := right
                         other := left
-                    if: mine\\type = Types\\arena_to_ref_lmx\\pointer(state\\arena) && other\\type != 0 && ConversionTable\\arithmetic_class\\of(state\\arena other\\type) >= 0 && Walk\\state_slot_to_int_entry\\indexed(state both + side) != 0
+                    if: mine\\type = Types\\arena_to_ref_lmx\\pointer(state\\arena) && other\\type != 0 && ConversionTable\\arithmetic_class\\of(state\\arena other\\type) >= 0 && Walk\\state_slot_to_int_entry\\bare(state both + side) != 0
                         if: Walk\\state_holder_type_to_int_stated\\kept(state (cast: (@KernelLmx) both[side]) other\\type) = 0
                             return: 3
                         mine\\type := other\\type
@@ -280,7 +340,7 @@ edit("walk.lm2", [
 ''', '''                if: Walk\\state_slot_to_int_entry\\value(state value) != 0 && Walk\\state_holder_type_to_int_stated\\taken(state (cast: (@KernelLmx) value@) into) != 0
                     return: 1
                 # `x :int source[i]`: the place states the TYPE of the element found while the program runs
-                if: into != 0 && Walk\\state_slot_to_int_entry\\indexed(state value) != 0 && ConversionTable\\arithmetic_class\\of(state\\arena into) >= 0
+                if: into != 0 && Walk\\state_slot_to_int_entry\\bare(state value) != 0 && ConversionTable\\arithmetic_class\\of(state\\arena into) >= 0
                     if: Walk\\state_holder_type_to_int_stated\\kept(state (cast: (@KernelLmx) value@) into) != 0
                         return: 1
 ''', 1),
@@ -288,7 +348,9 @@ edit("walk.lm2", [
     ('''                if: celled != 0
                     out\\type := Types\\arena_to_ref_lmx\\pointer(arena)
 ''', '''                if: celled != 0
-                    out\\type := Walk\\state_holder_to_ref_lmx_stated\\type(state holder)
+                    out\\type := 0
+                    if: seen = 1 && held = Types\\arena_to_ref_lmx\\pointer(arena)
+                        out\\type := Walk\\state_holder_to_ref_lmx_stated\\type(state holder)
                     if: out\\type = 0 || ConversionTable\\arithmetic_class\\of(arena out\\type) < 0
                         out\\type := Types\\arena_to_ref_lmx\\pointer(arena)
 ''', 1),
@@ -299,7 +361,7 @@ edit("walk.lm2", [
                 holder :@KernelLmx (cast: (@KernelLmx) node@)
                 found :int Walk\\state_slot_to_int_entry\\value(state node)
 ''', '''                name :@KernelLmx Names\\arena_slot\\lookup(arena node)
-                if: Walk\\state_slot_to_int_entry\\indexed(state node) != 0
+                if: Walk\\state_slot_to_int_entry\\bare(state node) != 0
                     if: type != 0
                         if: ConversionTable\\arithmetic_class\\of(arena type) < 0 || Walk\\state_holder_type_to_int_stated\\kept(state (cast: (@KernelLmx) node@) type) = 0
                             return: -1

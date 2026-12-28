@@ -23,6 +23,15 @@ Write:
         target[index + 1] := value + 1
         return: 0
 
+# a written 0 is the number 0 of the element where the pointer holds an Array of numbers
+Zero:
+    target :@
+    int: index
+    return: int
+    at:
+        target[index] := 0
+        return: 0
+
 Body:
     return: int
     run:
@@ -37,6 +46,9 @@ Body:
         Write\at(@d 1 4)
         if: d[0] != 0.5 || d[1] != 4.0 || d[2] != 5.0
             return: 3
+        Zero\at(@a 2)
+        if: a[2] != 0 || a[1] != 41
+            return: 4
         return: 0
 
 Probe:

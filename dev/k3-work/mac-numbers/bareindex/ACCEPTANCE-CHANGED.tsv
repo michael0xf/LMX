@@ -1,0 +1,4 @@
+probe_write_int	../programs/probe_write_int.lm2	Probe\run	40	a number is written into the element of the Array that a bare @ holds
+probe_write_double	../programs/probe_write_double.lm2	Probe\run	2	the same into a []double: the value goes by the table
+probe_read_int	../programs/probe_read_int.lm2	Probe\run	6	source[index] through a bare @, read in the TYPE of its place
+entry_lmx_bare_number	../programs/entry_lmx_bare_number.lm2	ElBareNumber\run	abort	a bare @ is no proof of what it holds: the number is refused as the program runs

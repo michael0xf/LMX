@@ -3,7 +3,20 @@ owned byte records: 34799, distinct in their arena 26007, held again 8792 (10381
 the most repeated: 256 times, 4 bytes: '\n'
 released arenas: 4094, 40.4 MB in all, the greatest one 37.4 MB; peak of asked bytes at one time 187.4 MB
 counts: binds 876219, marks 0, reverts 0, binds after a mark not reverted 0, thread collects 0
-exit 2, 206920 KiB resident
+exit 2, 213292 KiB resident
+makers of byte records: all, of them held again
+  10044     118  Literal_arena_bytes_count_text < Reader_state_list_text_count_to_int_comm
+   8721      32  Names_arena_bytes_count_intern < Reader_state_at_stop_to_int_piece
+   8071    5325  Literal_arena_bytes_count_text < Literal_arena_text_count_ordinary
+   3259       0  Names_arena_bytes_count_intern < Reader_state_at_stop_to_int_quoted
+   3219    3219  Literal_arena_bytes_count_text < Literal_arena_bytes_count_literal
+    476       0  Names_arena_bytes_count_intern < Reader_state_at_stop_past_spelled_to_int
+    327       0  Names_arena_bytes_count_intern < Reader_state_at_past_to_ref_byte_value
+    191      87  Admission_arena_element_count_terminated < Admission_arena_type_literal_negate_poin
+    152       1  Names_arena_bytes_count_intern < NativeRows_arena_base_bytes_count_from_t
+    137       3  Names_arena_bytes_count_intern < Builder_arena_slot_to_ref_lmx_marked
+     49       0  Names_arena_bytes_count_intern < Reader_state_at_stop_to_int_declaration
+     48       0  Names_arena_bytes_count_intern < Operations_arena_signs_count_text_uses_p
 live: 3510814 allocations, requested 152.6 MB, padding 0.6 MB, owner entries 34799 = 0.8 MB; chunks 40: capacity 185.2 MB, used 153.2, free 31.2 MB
 == kinds
 name rows                               876218    77.4 MB

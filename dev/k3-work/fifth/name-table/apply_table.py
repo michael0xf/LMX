@@ -3,6 +3,8 @@
 import io, os, shutil, sys
 
 kernel = sys.argv[1]
+if not os.path.exists(os.path.join(kernel, "layout.lm2")):
+    sys.exit("apply_table.py: no kernel folder (no layout.lm2): " + kernel)
 here = os.path.dirname(os.path.abspath(sys.argv[0]))
 src = os.path.join(here, "kernel", "row_table.lm2")
 if not os.path.exists(src):

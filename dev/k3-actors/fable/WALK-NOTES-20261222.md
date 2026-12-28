@@ -4051,3 +4051,21 @@ Read: 14.3, 14.3.1, 14.3.2, 10.3.1; the draft's lines. Nothing run.
    bare name of a declared Structure stands for its group — one structural source; `copy(@Source)` hands the same by pointer.
    No mend of the thirteen lines, no refusal. «Адрес это адрес» (25 December) is about an Array given to a pointer input.
    Told to the author as mine: the book shows only `copy(@Source)`.
+
+## 96. A program names a group of the kernel by a bare name (28 Dec; Opus, found by mac-sonnet and haiku; D, mine)
+
+`Memory\text\measure("abc")` in an ordinary program: the translator refuses («the name is not declared Memory»), the
+interpreter answers 3. The same with `Literal` (haiku). The kernel's items lie in the same root list before the program's
+(fifth: the first `arena\kernel_end` items are the sealed chain, the rest the program's).
+Read: DECISIONS :593 «Первый шаг в пакет ядра или в подключённый файл пишется точкой», :27 «нет зарезервированных имён»;
+grammar :1098, :1104; the draft (no `FxKernel:` declared in the library). Nothing run.
+- **The rule:** a program's names are what it declares, imports or includes, and the packages by the dot. The kernel's own
+  groups are implementation, no names of the language: a bare `Memory` is «the name is not declared» on both roads. Seen, each
+  of them would be a name a user cannot give to his own group. The translator is right; the interpreter leaks.
+- **`FxKernel` for the library:** a kernel package (small-letter name) whose root holds the group, taken by one line
+  `import: <package>.*` in the library; its writings `FxKernel\…` stay. Not a name open to every program.
+- **The interpreter's lookup** stops where the translator's stops, with the same words — after a count (finder): rows whose
+  program part names a kernel group by a bare name, also through `sys.fromLmx`; the kernel's own tests keep seeing it.
+- Rows: a program with its OWN group `Memory` — its own answer on both roads; the bare kernel name refused on both; the
+  library with the `import:` line.
+- Not ruled, left as it is: an explicit path from the root of the actor's graph (a leading `\`).

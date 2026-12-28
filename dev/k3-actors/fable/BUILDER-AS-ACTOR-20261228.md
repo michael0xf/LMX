@@ -124,3 +124,21 @@ builder's own data of one job; it is freed after the turn).
    for the writers (:2414-2421). A read of a graph allocates nothing in the graph's arena: the parts go back by the
    call's outputs. A slice after S1, or the judge «reached = made» does not close.
 The table of sonnet's page («записи в ячейки дерева») is the list of the slices S3.
+
+## How the Emit lays the records (28 December, night; by the author's two words of the night)
+
+«это ядро, все решения делайте максимально оптимизированные как по скорости, так и по памяти.» And of what the arena held:
+«Многократное превышение использования памяти не может не отражаться косвенно на производительности … поток {type value}
+даёт многократный прирост скорости по сравнению со случаями, когда данные перепутаны. И вы как специально хранили в куче
+какой-то мусор прямо вслед за {type value}.» (In an arena that gives memory in order, a row of 88 bytes was asked right
+after each record at its bind, a filler for each field right after each new Structure, the drafts beside the value.)
+1. **One stream in the order of the text, and nothing else among the records:** a Structure's header, its storage and its
+   leaves one after another; names in the table, apart; no filler, no draft, no row between two records of the graph.
+2. **A record with a storage of known length is one request:** header and storage together.
+3. **Data and text in chunks of their own:** the value records of declared places apart from the Structures of the text,
+   so that an actor that gives up its graph (`sys.dropGraph()`) gives back whole chunks and a program's data lie together.
+4. **A word is made once** (one record for a spelling in the context).
+5. **A declaration that waits for a Model is emitted as written at once** (sonnet: 25 653 wait at the tool's start and not
+   one is settled by a later append); a late settle replaces the address in the slot and the judge counts the dead record.
+The judge of the layout: speed's walk of the whole graph — instructions, seconds and cache misses — beside the same walk
+of today's arena.

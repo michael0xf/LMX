@@ -1,0 +1,10 @@
+Box:
+    x :int 4
+Probe:
+    return: int
+    run:
+        b :@Box @Box
+        q :@ (cast: (@) b)
+        p :@Box (cast: (@Box) q)
+        p\x := 7
+        return: b\x + 1

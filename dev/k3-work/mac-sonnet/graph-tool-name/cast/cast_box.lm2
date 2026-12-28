@@ -1,0 +1,8 @@
+Box:
+    x :int 4
+Probe:
+    return: int
+    run:
+        q :@ @Box
+        p :@Box (cast: (@Box) q)
+        return: p\x + 1

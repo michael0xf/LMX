@@ -138,6 +138,16 @@ void nc_picture_move(int key) {
 static int nc_pan(int pos,int dim,int room) {
     return dim<=room || pos<0?0:pos>dim-room?dim-room:pos;
 }
+static unsigned nc_picture_colour(unsigned c,int x,int y) {
+    unsigned a=c>>24;
+    if (a==255) return c;
+    unsigned gray=((x/8+y/8)&1)?170:215;
+    unsigned back=gray*(255-a)+127;
+    unsigned red=(((c>>16)&255)*a+back)/255;
+    unsigned green=(((c>>8)&255)*a+back)/255;
+    unsigned blue=((c&255)*a+back)/255;
+    return 0xff000000|(red<<16)|(green<<8)|blue;
+}
 static void nc_blit_picture(const NcFrame *f) {
     const NcRaster *r=&photo.shown;
     if (!r->pixels || !f->imageWidth || !f->imageHeight) return;
@@ -165,16 +175,7 @@ static void nc_blit_picture(const NcFrame *f) {
         unsigned *dst=(unsigned *)ui.canvas->pixels+(y+j)*(ui.canvas->pitch/4)+x;
         for (int i=0;i<dw;++i) {
             int sx=photo.actual?photo.dx+i:(int)((int64_t)i*r->w/dw);
-            unsigned c=src[sx],a=c>>24;
-            if (a==255) dst[i]=c;
-            else {
-                unsigned gray=((i/8+j/8)&1)?170:215;
-                unsigned back=gray*(255-a)+127;
-                unsigned red=(((c>>16)&255)*a+back)/255;
-                unsigned green=(((c>>8)&255)*a+back)/255;
-                unsigned blue=((c&255)*a+back)/255;
-                dst[i]=0xff000000|(red<<16)|(green<<8)|blue;
-            }
+            dst[i]=nc_picture_colour(src[sx],i,j);
         }
     }
 }

@@ -139,7 +139,11 @@ tree > a > tree > Left > Tools > Выделения      /demo/Right
 
 Если афиша уже есть в файле, сначала откройте его каталог на панели, затем нажмите **Alt+N**, **F3** и выберите файл. Подойдёт текст в кодировке UTF-8. Нажав в редакторе **F2**, вы сохраните изменения в Mix. Исходный файл останется на месте.
 
-Для работы с другого компьютера укажите вместо `127.0.0.1` адрес машины владельца в вашей сети. [Познакомьте машины](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md#пригласить-второго-человека) и перезапустите службу. Коллега войдёт в Commander командой `./mix panel` с тем же адресом.
+Для работы с другого компьютера [познакомьте машины](commander-download.ru.md#pair). Запустите службу на машине владельца, например `./mix documents 192.168.1.20`. Вместо адреса из примера укажите адрес этой машины в вашей сети.
+
+В обычном окне Commander нажмите **Alt+N**. Владелец оставляет режим **Owner**, гость клавишей **Tab** выбирает **Guest**. Оба вводят адрес владельца и нажимают **Enter**. Если служба использует другой порт, укажите его после адреса, например `192.168.1.20:4482`.
+
+Открыть окно сразу с нужным подключением можно командами `./mix host-window 192.168.1.20` у владельца и `./mix window 192.168.1.20` у гостя. Для терминала используйте соответственно `host-panel` и `panel`.
 
 Выделите афишу в дереве, нажмите **F8**, **1** и выберите права гостя. **1** разрешает читать, **2** — предлагать поправки, **3** — править. Для работы вдвоём выберите **3**. По **F9** вы можете впоследствии изменить права или отозвать их.
 
@@ -173,6 +177,7 @@ tree > a > tree > Left > Tools > Выделения      /demo/Right
 
 **F6** открывает историю. Выберите строку стрелками и нажмите **Enter**. Можно заглянуть в любую редакцию, пока остальные продолжают работу. Для возврата к прежнему тексту целиком нажмите в просмотре **F2** и подтвердите выбор клавишей **Y**. В истории появится ещё одна редакция.
 
+<a id="shared-replace"></a>
 ### Найти, заменить и отдать в печать
 
 Сохраните черновик. Нажмите **Ctrl+F**, введите `кассе` и нажмите **Enter**. Следующее нажатие **Enter** перенесёт вас к следующему совпадению, **F3** — к предыдущему. Прописные и строчные буквы различаются.
@@ -237,7 +242,7 @@ A17
 Для сортировки по имени выберите **Сортировка** в меню соответствующей панели. Первые две строки останутся на месте. Пункт **Исходный порядок** отменяет сортировку.
 
 <a id="tools"></a>
-[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=tools&lang=ru#calculator) · [MP3-плеер](read.html?doc=tools&lang=ru#player) · [Блокнот](read.html?doc=tools&lang=ru#notes) · [Архивы ZIP](read.html?doc=tools&lang=ru#archives) · [Процессы](read.html?doc=tools&lang=ru#processes). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Терминал SSH](read.html?doc=ssh&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [Чат с агентом](read.html?doc=chat&lang=ru).
+[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=tools&lang=ru#calculator) · [MP3-плеер](read.html?doc=tools&lang=ru#player) · [Блокнот](read.html?doc=tools&lang=ru#notes) · [Архивы ZIP](read.html?doc=tools&lang=ru#archives) · [Процессы](read.html?doc=tools&lang=ru#processes). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) (с версии 230) · [Чат с агентом](read.html?doc=chat&lang=ru).
 
 <a id="portrait"></a>
 ## Вертикальное расположение панелей

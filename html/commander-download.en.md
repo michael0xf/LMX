@@ -43,15 +43,20 @@ Open the destination folder in one panel. Select a file in the other, press **F5
 | Esc | Cancel or leave the viewer |
 | F10 | Exit Commander |
 
+<a id="pair"></a>
 ## Work with someone on another computer
 
 Replace `192.168.1.20` with the owner's address on your local network. On Windows, use `.\mix.exe` wherever you see `./mix`.
 
 1. The **owner** runs `./mix init` once, then `./mix offer 192.168.1.20`. On the second computer, the **guest** runs `./mix join 192.168.1.20`.
 2. The owner reads the 12 characters to the guest over the phone. The guest types them and tells the owner when `Code matches` appears. The guest types `YES` first, then the owner does the same. Wait for `Both machines pinned`. This pairs the computers. The owner still chooses who may use each document.
-3. The owner starts `./mix documents 192.168.1.20`, leaves it running and opens `./mix host-panel 192.168.1.20` in another terminal. The guest opens `./mix panel 192.168.1.20`. Pairing uses TCP port 4480 and shared documents use TCP port 4481.
+3. The owner starts `./mix documents 192.168.1.20` and leaves it running. Start Commander with `./mix` and press **Alt+N**. The owner keeps **Owner** selected. The guest presses **Tab** to select **Guest**. Both enter `192.168.1.20` and press **Enter**. Pairing uses TCP port 4480 and shared documents use TCP port 4481.
 4. The owner presses **Alt+N**, then **F7**, types a name and presses **Enter**. Press **F4** to edit, **F2** to save and **Esc** to return.
 5. Select the document, press **F8**, then **1**, and choose a permission. Use **1** for reading, **2** for suggesting changes or **3** for editing. Give the guest the complete single-use code, including the digits before the hyphen. It expires in ten minutes. The guest presses **Alt+N**, **F8**, **2**, types the code and presses **Enter**. To remove access, the owner presses **F9**, selects the guest and presses **Enter**, then **0**.
+
+To connect at startup, the owner runs `./mix host-window 192.168.1.20` and the guest runs `./mix window 192.168.1.20`. For a terminal use `host-panel` and `panel` respectively.
+
+**Bulk editing.** Open a shared document with **F4** and save your draft. Press **Ctrl+F**, type the search text and press **Enter**. Press **Tab** and type the replacement. **F4** replaces one match and **F7** replaces all matches, skipping text another editor has already changed. Press **Esc** to close the search and **Ctrl+Z** to undo the entire replacement.
 
 Next time, repeat only step 3. To work alone, run `./mix init` once and use the owner's commands in step 3 with `127.0.0.1`.
 

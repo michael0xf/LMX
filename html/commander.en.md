@@ -139,7 +139,11 @@ In the directory containing `mix` in the [Commander kit](https://github.com/mich
 
 If you already have the notice in a file, open its directory in a panel, press **Alt+N**, then **F3** and select the file. Use UTF-8 text. **F2** in the editor saves changes to Mix and leaves the original file untouched.
 
-To work from another machine, substitute the owner’s network address for `127.0.0.1`. [Pair the machines](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/http/network/kit/START.md#пригласить-второго-человека) and restart the service. Your colleague starts Commander with `./mix panel` followed by the same address.
+To work from another computer, [pair the machines](commander-download.en.md#pair). Start the service on the owner’s computer with `./mix documents 192.168.1.20`, substituting its local network address.
+
+In a regular Commander window press **Alt+N**. The owner keeps **Owner** selected. The guest presses **Tab** to choose **Guest**. Both enter the owner’s address and press **Enter**. To use a different port, append it to the address, for example `192.168.1.20:4482`.
+
+To open a window with a connection already configured, the owner runs `./mix host-window 192.168.1.20` and the guest runs `./mix window 192.168.1.20`. For terminal mode use `host-panel` and `panel` respectively.
 
 Select the notice in the tree and press **F8**, then **1**. Choose **1** for reading, **2** for suggesting changes or **3** for editing. For this example choose **3**. Use **F9** later to change or revoke access.
 
@@ -173,6 +177,7 @@ The time is back to six. The audience will still enter from the riverside and go
 
 **F6** opens the history. Select a line with the arrow keys and press **Enter**. You can read an earlier version while others carry on editing. To restore the entire text, press **F2** in the preview and confirm with **Y**. The restored text becomes a new revision.
 
+<a id="shared-replace"></a>
 ### Find, replace and send to the printer
 
 Save your draft. Press **Ctrl+F**, type `кассе` and press **Enter**. **Enter** again finds the next occurrence, **F3** the previous one. The search is case-sensitive.
@@ -237,7 +242,7 @@ Press **Ctrl+O**, then **Alt+T**. Select `cat -n` from the [sessions list](https
 Choose **Sort** from the panel menu to sort the list by name. The first two entries stay in place. **Original order** restores the previous sequence.
 
 <a id="tools"></a>
-[LMX Tools](read.html?doc=tools&lang=en) (**Alt+Y**) — [Calculator](read.html?doc=tools&lang=en#calculator) · [MP3 player](read.html?doc=tools&lang=en#player) · [Notepad](read.html?doc=tools&lang=en#notes) · [ZIP archives](read.html?doc=tools&lang=en#archives) · [Processes](read.html?doc=tools&lang=en#processes). [Applications in the full edition](read.html?doc=tools&lang=en#applications) — [LMX Paint](read.html?doc=paint&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [SSH terminal](read.html?doc=ssh&lang=en) · [LMX IDE](read.html?doc=ide&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [Agent chat](read.html?doc=chat&lang=en).
+[LMX Tools](read.html?doc=tools&lang=en) (**Alt+Y**) — [Calculator](read.html?doc=tools&lang=en#calculator) · [MP3 player](read.html?doc=tools&lang=en#player) · [Notepad](read.html?doc=tools&lang=en#notes) · [ZIP archives](read.html?doc=tools&lang=en#archives) · [Processes](read.html?doc=tools&lang=en#processes). [Applications in the full edition](read.html?doc=tools&lang=en#applications) — [LMX Paint](read.html?doc=paint&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [LMX IDE](read.html?doc=ide&lang=en) (from version 230) · [Agent chat](read.html?doc=chat&lang=en).
 
 <a id="portrait"></a>
 ## Panels in portrait orientation

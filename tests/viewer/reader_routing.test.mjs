@@ -98,11 +98,15 @@ test("both editions render a stable project list and the language page links bac
       .replace(/<ul>[\s\S]*?<\/ul>/g, "");
     assert.equal(sections.match(/<li>/g).length, 14);
     assert.ok(sections.includes('<li><span id="md-downloads">'));
+    const download = index.split('id="md-downloads"')[1].split("</ol>")[0];
+    assert.ok(download.indexOf("<h2") > download.indexOf("LMX-Commander-Window-"));
+    assert.ok(download.includes("doc=microservice&amp;lang=" + lang + "#service"));
+    assert.ok(download.includes("doc=commander&amp;lang=" + lang + "#shared-replace"));
     const contents = links(sections);
     assert.equal(contents.length, 13);
     assert.deepEqual(contents.slice(0, 4).map(route), ["language", "commander", "agents", "microservice"]);
     assert.equal(contents.filter(link => route(link) === "commander").length, 1);
-    const apps = ["paint", "db-navigator", "ssh", "ide", "math", "chat"];
+    const apps = ["paint", "db-navigator", "ssh", "math", "ide", "chat"];
     assert.deepEqual(contents.slice(4, 10).map(route), ["tools", ...apps.slice(1)]);
     assert.ok(!contents.some(link => route(link) === "paint"));
     const tools = render("tools", lang);

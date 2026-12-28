@@ -1,0 +1,437 @@
+include: "<math.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# The values and all six experiments belong to the application. The SDL
+# port draws lines and dots and caches the result between changes.
+NcMath:
+    State:
+        active :int 0
+        demo :int 0
+        running :int 0
+        row :int 0
+        dirty :int 1
+        a :double 0.0
+        b :double 0.0
+        oldA :double 0.0
+        oldB :double 0.0
+        history :int 0
+        overlay :int 0
+        editing :int 0
+        input :@char 0
+        error :int 0
+    ---
+    app:
+        return: int
+        open:
+            State\input := (cast: (@char) c.calloc(32U 1U))
+            if: State\input = 0
+                return: 1
+            State\active := 1
+            State\running := 0
+            return: app\reset()
+        close:
+            c.nc_math_close()
+            c.free(State\input)
+            State\input := 0
+            State\active := 0
+            return: 1
+        reset:
+            State\history := 0
+            State\overlay := 0
+            State\editing := 0
+            State\error := 0
+            State\row := 0
+            State\dirty := 1
+            State\a := 0.0
+            State\b := 0.0
+            if: State\demo = 1
+                State\a := 2.01
+                State\b := 0.004
+            if: State\demo = 2
+                State\a := 28.0
+                State\b := 10.0
+            if: State\demo = 3
+                State\a := 137.50776
+                State\b := 1200.0
+            if: State\demo = 4
+                State\a := -1.4
+                State\b := 1.6
+            if: State\demo = 5
+                State\a := 2.8
+                State\b := 4.0
+            return: 1
+    label:
+        i :int
+        return: @char
+        name:
+            if: i = 0
+                return: "1. Парабола"
+            if: i = 1
+                return: "2. Гармониограф"
+            if: i = 2
+                return: "3. Лоренц"
+            if: i = 3
+                return: "4. Подсолнух Фогеля"
+            if: i = 4
+                return: "5. Клиффорд"
+            return: "6. Бифуркации"
+        first:
+            if: i = 0
+                return: "h"
+            if: i = 1
+                return: "b"
+            if: i = 2
+                return: "rho"
+            if: i = 3
+                return: "angle"
+            if: i = 4
+                return: "a"
+            return: "left"
+        second:
+            if: i = 0
+                return: "k"
+            if: i = 1
+                return: "decay"
+            if: i = 2
+                return: "sigma"
+            if: i = 3
+                return: "seeds"
+            if: i = 4
+                return: "b"
+            return: "right"
+        formula:
+            if: i = 0
+                return: "y = (x - h)² + k"
+            if: i = 1
+                return: "x = exp(-decay t) sin(3t)    y = exp(-decay t) sin(bt)"
+            if: i = 2
+                return: "dx = sigma(y - x)   dy = x(rho - z) - y   dz = xy - 8z/3"
+            if: i = 3
+                return: "r = √n    φ = n × angle"
+            if: i = 4
+                return: "x' = sin(ay) + cos(ax)    y' = sin(bx) + 0.7 cos(by)"
+            return: "x' = r × x × (1 - x)    left ≤ r ≤ right"
+    plot:
+        a :double
+        b :double
+        old :int
+        curve:
+            # Map x in [-5,5] and y in [-3,9] to the viewport.
+            if: old = 0
+                i :int -4
+                while: i <= 8
+                    line :double (cast: (double) i)
+                    ink :int 0x183350
+                    if: i = 0
+                        ink := 0x8CAAC7
+                    if: i <= 4
+                        c.nc_math_line((line / 5.0) (-1.0) (line / 5.0) 1.0 ink)
+                    if: i >= -2
+                        y :double (line - 3.0) / 6.0
+                        c.nc_math_line((-1.0) y 1.0 y ink)
+                    i += 1
+                c.nc_math_dot(0.4 (1.0 / 6.0) 9 0xFFBE61)
+            color :int 0x52E5EA
+            if: old
+                color := 0xAA83FF
+            j :int 0
+            px :double 0.0
+            py :double 0.0
+            while: j <= 1000
+                x :double (cast: (double) j) * 0.01 - 5.0
+                y :double ((x - a) * (x - a) + b - 3.0) / 6.0
+                x := x / 5.0
+                if: j > 0
+                    c.nc_math_line(px py x y color)
+                px := x
+                py := y
+                j += 1
+            c.nc_math_dot(0.4 (((2.0 - a) * (2.0 - a) + b - 3.0) / 6.0) 6 color)
+        harmonograph:
+            x :double 0.0
+            y :double 0.0
+            i :int 1
+            while: i <= 20000
+                t :double (cast: (double) i) * 0.01
+                length :double 0.94 * c.exp(0.0 - b * t)
+                nx :double length * c.sin(3.0 * t)
+                ny :double length * c.sin(a * t)
+                c.nc_math_line(x y nx ny 0x68E5CE)
+                x := nx
+                y := ny
+                i += 1
+        lorenz:
+            # Heun's method. Restart each run from the same point.
+            x :double 1.0
+            y :double 1.0
+            z :double 1.0
+            i :int 0
+            while: i < 16000
+                dx :double b * (y - x)
+                dy :double x * (a - z) - y
+                dz :double x * y - 8.0 * z / 3.0
+                nx :double x + dx * 0.005
+                ny :double y + dy * 0.005
+                nz :double z + dz * 0.005
+                px :double x
+                pz :double z
+                x := x + (dx + b * (ny - nx)) * 0.0025
+                y := y + (dy + nx * (a - nz) - ny) * 0.0025
+                z := z + (dz + nx * ny - 8.0 * nz / 3.0) * 0.0025
+                color :int 0x56D3F5
+                if: y > x
+                    color := 0xE590AC
+                c.nc_math_line((px / 23.0) ((pz - 25.0) / 26.0) (x / 23.0) ((z - 25.0) / 26.0) color)
+                i += 1
+        sunflower:
+            step :double a * 0.017453292519943295
+            i :int 1
+            count :int (cast: (int) b)
+            size :int (cast: (int) (340.0 / c.sqrt(b)))
+            while: i <= count
+                n :double (cast: (double) i)
+                radius :double 0.95 * c.sqrt(n / b)
+                angle :double n * step
+                ink :int 0xFFC852
+                if: radius < 0.62
+                    ink := 0xF49942
+                if: radius < 0.3
+                    ink := 0xD7693C
+                c.nc_math_dot((radius * c.cos(angle)) (radius * c.sin(angle)) size ink)
+                i += 1
+        clifford:
+            x :double 0.0
+            y :double 0.0
+            i :int 0
+            while: i < 180000
+                nx :double c.sin(a * y) + c.cos(a * x)
+                y := c.sin(b * x) + 0.7 * c.cos(b * y)
+                x := nx
+                if: i >= 100
+                    c.nc_math_dot((0.47 * x) (0.47 * y) 0 0x182437)
+                i += 1
+        bifurcation:
+            i :int 0
+            while: i <= 1024
+                u :double (cast: (double) i) / 1024.0
+                r :double a + (b - a) * u
+                x :double 0.32
+                j :int 0
+                while: j < 480
+                    x := r * x * (1.0 - x)
+                    if: j >= 320
+                        c.nc_math_dot((1.92 * u - 0.96) (1.92 * x - 0.96) 0 0x352827)
+                    j += 1
+                i += 1
+        draw:
+            if: State\demo = 0
+                plot\curve(a b old)
+            if: State\demo = 1
+                plot\harmonograph(a b old)
+            if: State\demo = 2
+                plot\lorenz(a b old)
+            if: State\demo = 3
+                plot\sunflower(a b old)
+            if: State\demo = 4
+                plot\clifford(a b old)
+            if: State\demo = 5
+                plot\bifurcation(a b old)
+    parameter:
+        a :double
+        b :double
+        return: int
+        valid:
+            if: State\demo = 0
+                return: a >= -5.0 && a <= 5.0 && b >= -3.0 && b <= 9.0
+            if: State\demo = 1
+                return: a >= 0.0 && a <= 12.0 && b >= 0.0 && b <= 1.0
+            if: State\demo = 2
+                return: a >= 0.0 && a <= 60.0 && b > 0.0 && b <= 30.0
+            if: State\demo = 3
+                return: a >= -360.0 && a <= 360.0 && b >= 1.0 && b <= 10000.0 && c.floor(b) = b
+            if: State\demo = 4
+                return: a >= -10.0 && a <= 10.0 && b >= -10.0 && b <= 10.0
+            return: a >= 0.0 && a < b && b <= 4.0
+        set:
+            if: parameter\valid(a b) = 0
+                State\error := 1
+                return: 1
+            if: State\a != a || State\b != b
+                State\history := 1
+                State\oldA := State\a
+                State\oldB := State\b
+                State\a := a
+                State\b := b
+                State\dirty := 1
+            State\editing := 0
+            State\error := 0
+            return: 1
+    adjust:
+        direction :double
+        return: int
+        move:
+            step :double 1.0
+            if: State\demo = 1 || State\demo >= 4
+                step := 0.01
+            if: State\demo = 1 && State\row
+                step := 0.001
+            if: State\demo = 3 && State\row = 0
+                step := 0.1
+            if: State\row
+                return: parameter\set(State\a (c.round((State\b + step * direction) * 1000000.0) / 1000000.0))
+            return: parameter\set((c.round((State\a + step * direction) * 1000000.0) / 1000000.0) State\b)
+    input:
+        k :int
+        return: int
+        read:
+            text :@char State\input
+            n :size_t c.strlen(text)
+            if: k = 27
+                State\editing := 0
+            if: k = 8 && n > 0U
+                text[n - 1U] := 0
+            if: k = 21
+                text[0] := 0
+            if: k = 2000 && n < 14U
+                key :@char NcConsole\text\key()
+                ch :char key[0]
+                if: ch = ','
+                    ch := '.'
+                if: (ch >= '0' && ch <= '9') || ch = '.' || ch = '-'
+                    text[n] := ch
+                    text[n + 1U] := 0
+            if: k = 13
+                end :@char 0
+                value :double c.strtod(text @end)
+                if: end = text || end[0] != 0
+                    State\error := 1
+                    return: 1
+                if: State\row
+                    return: parameter\set(State\a value)
+                return: parameter\set(value State\b)
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            State\error := 0
+            if: k = 1010
+                return: app\close()
+            if: State\editing
+                return: input\read(k)
+            if: k = 27
+                if: State\running = 0
+                    return: app\close()
+                State\running := 0
+                return: 1
+            if: State\running = 0
+                if: k = 1101 || k = 1203
+                    State\demo := (State\demo + 5) % 6
+                    return: app\reset()
+                if: k = 1102 || k = 1204
+                    State\demo := (State\demo + 1) % 6
+                    return: app\reset()
+                if: k = 2000
+                    s :@char NcConsole\text\key()
+                    if: s[0] >= '1' && s[0] <= '6'
+                        State\demo := s[0] - '1'
+                        app\reset()
+                        k := 13
+                if: k = 1202 && NcConsole\device\mouseX() < 23
+                    row :int NcConsole\device\mouseY() - 2
+                    if: row >= 0 && row < 6
+                        State\demo := row
+                        app\reset()
+                        k := 13
+                if: k = 13
+                    State\running := 1
+                return: 1
+            if: k >= 1202 && k <= 1204 && NcConsole\device\mouseX() < 23
+                hit :int NcConsole\device\mouseY() - 3
+                if: hit >= 0 && hit < 2
+                    State\row := hit
+                    if: k = 1202
+                        k := 13
+                if: hit = 3 && k = 1202
+                    k := 1002
+                if: hit = 4 && k = 1202
+                    k := 1003
+            if: k = 1002
+                return: app\reset()
+            if: k = 1003 && State\demo = 0
+                State\overlay := 1 - State\overlay
+                State\dirty := 1
+            if: k = 26 && State\history
+                return: parameter\set(State\oldA State\oldB)
+            if: k = 1101 || k = 1102 || k = 9 || k = 1111
+                State\row := 1 - State\row
+            if: k = 1107 || k = 1204
+                return: adjust\move(-1.0)
+            if: k = 1108 || k = 1203
+                return: adjust\move(1.0)
+            if: k = 13
+                State\editing := 1
+                text :@char State\input
+                text[0] := 0
+            return: 1
+    field:
+        i :int
+        name :@char
+        value :double
+        draw:
+            line :[128]char
+            selected :int State\row = i
+            c.snprintf(@line[0] 128U " %s = %.10g" name value)
+            if: selected && State\editing
+                c.snprintf(@line[0] 128U " %s = %s_" name State\input)
+            NcConsole\line\put(3 + i 0 23 selected @line[0])
+    screen:
+        w :int
+        h :int
+        return: int
+        draw:
+            if: w < 40 || h < 11
+                c.nc_math_close()
+                NcConsole\line\put(0 0 w 5 "LMX Math   Увеличьте окно   Esc")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            demo :int State\demo
+            NcConsole\line\put(0 0 w 6 " LMX Math    Демонстрации")
+            hint :@char " ↑ ↓ Выбрать   Enter Открыть   Esc Закрыть"
+            if: State\running = 0
+                i :int 0
+                while: i < 6
+                    NcConsole\line\put(i + 2 0 23 (i = demo) label\name(i))
+                    i += 1
+            else:
+                NcConsole\line\put(1 0 23 6 label\name(demo))
+                field\draw(0 label\first(demo) State\a)
+                field\draw(1 label\second(demo) State\b)
+                NcConsole\line\put(6 0 23 4 " F2 Сначала")
+                if: demo = 0
+                    NcConsole\line\put(7 0 23 4 " F3 Показать прежний")
+                    if: State\overlay
+                        NcConsole\line\put(7 0 23 4 " F3 Скрыть прежний")
+                    line :[80]char
+                    y :double (2.0 - State\a) * (2.0 - State\a) + State\b
+                    c.snprintf(@line[0] 80U " y(2) = %.8g" y)
+                    NcConsole\line\put(8 0 23 3 @line[0])
+                hint := " ↑ ↓ Выбрать   ← → Изменить   Enter Ввести   Ctrl+Z Отмена   Esc Назад"
+                if: State\editing
+                    hint := " Enter Применить   Esc Отмена"
+            NcConsole\line\put(h - 2 0 w 6 label\formula(demo))
+            if: State\error
+                hint := " Проверьте число и его диапазон. Esc — отмена"
+            NcConsole\line\put(h - 1 0 w 4 hint)
+            redraw :int c.nc_math_begin(23 State\dirty)
+            if: redraw < 0
+                NcConsole\line\put(2 24 (w - 24) 5 "Нет памяти для графика")
+            if: redraw > 0
+                plot\draw(State\a State\b 0)
+                if: State\demo = 0 && State\overlay && State\history
+                    plot\curve(State\oldA State\oldB 1)
+                State\dirty := 0
+            NcConsole\cursor\finish(-1 0)
+            return: 1

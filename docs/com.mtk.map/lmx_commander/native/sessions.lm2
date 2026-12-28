@@ -29,6 +29,8 @@ NcSessions:
         pending :@char 0
         used :int 0
         closing :int 0
+        ssh :int 0
+        exitCode :int -1
     Book:
         list :@@ 0
         count :int 0
@@ -48,6 +50,9 @@ NcSessions:
         cols :int
         return: int
         size:
+            # An SSH screen can outlive its PTY until the owner closes it.
+            if: fd = -1
+                return: 0
             shape :c.NcTerminalSize sys.c\zero(c.NcTerminalSize)
             shape\ws_row := rows
             shape\ws_col := cols
@@ -87,6 +92,7 @@ NcSessions:
     # for a PTY, or the child's stdout pipe. Input is the separate stdin
     # pipe in plain mode. Ready carries errors only and closes on exec.
     child:
+        ssh :int
         cwd :@char
         cmd :@char
         selfExe :@char
@@ -118,6 +124,27 @@ NcSessions:
             NcSessions\environment\filter(0 0)
             if: tty && c.setenv("TERM" "xterm-256color" 1) != 0
                 return: -1
+            if: ssh
+                # Only the child edits its copy of the validated address.
+                # Pass a literal host and a separate port. Some versions of
+                # OpenSSH cannot parse bracketed IPv6 in an SSH URI.
+                host :@char cmd + 6
+                bracket :@char c.strchr(host '[')
+                port :@char 0
+                if: bracket != 0
+                    end :@char c.strchr(bracket ']')
+                    if: end[1] = ':'
+                        port := end + 2
+                    end[0] := 0
+                    c.memmove(bracket bracket + 1 (c.strlen(bracket + 1) + 1U))
+                else:
+                    port := c.strchr(host ':')
+                    if: port != 0
+                        port[0] := 0
+                        port += 1
+                if: port != 0
+                    return: c.execl(c.NC_SSH_CLIENT "ssh" "-t" "-o" "StrictHostKeyChecking=ask" "-p" port "--" host (cast: (@char) 0))
+                return: c.execl(c.NC_SSH_CLIENT "ssh" "-t" "-o" "StrictHostKeyChecking=ask" "--" host (cast: (@char) 0))
             if: selfExe != 0
                 if: tty
                     return: c.execl(selfExe selfExe (cast: (@char) 0))
@@ -156,7 +183,7 @@ NcSessions:
                 return: -1
             failed :char 1
             if: pid = 0
-                rc :int NcSessions\child\exec(cwd cmd selfExe tty output input ready)
+                rc :int NcSessions\child\exec(record\ssh cwd cmd selfExe tty output input ready)
                 while: c.write(ready[1] @failed 1U) < 0 && c.errno = c.EINTR
                     continue
                 c._exit(127)
@@ -188,7 +215,7 @@ NcSessions:
         return: int
         connect:
             selfExe :@char 0
-            # 0 shell, 1 a script with the same executable, 2 an installed app.
+            # 0 shell, 1 script, 2 installed app, 3 system OpenSSH.
             if: direct = 2
                 if: tty = 0 || cmd[0] != '/'
                     return: -1
@@ -427,6 +454,68 @@ NcSessions:
         return: int
         start:
             return: NcSessions\begin\connect(cwd path 1 rows cols 2)
+    # Restrict input to one [user@]host[:port]. Keep omitted options
+    # omitted, so Host aliases can supply User, Port and IdentityFile.
+    destination:
+        text :@char
+        return: int
+        valid:
+            if: text = 0 || text[0] = 0 || c.strlen(text) > 512U
+                return: 0
+            i :int 0
+            if: c.strchr(text '@') != 0
+                if: text[0] = '-' || text[0] = '@'
+                    return: 0
+                while: text[i] != '@'
+                    if: c.strchr("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-" text[i]) = 0
+                        return: 0
+                    i += 1
+                i += 1
+            if: text[i] = '['
+                i += 1
+                colons :int 0
+                while: text[i] != ']'
+                    if: text[i] = 0 || c.strchr("0123456789abcdefABCDEF:." text[i]) = 0
+                        return: 0
+                    if: text[i] = ':'
+                        colons += 1
+                    i += 1
+                if: colons < 2
+                    return: 0
+                i += 1
+            else:
+                if: text[i] = 0 || text[i] = '-' || text[i] = ':' || text[i] = '.'
+                    return: 0
+                while: text[i] != 0 && text[i] != ':'
+                    if: c.strchr("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-" text[i]) = 0
+                        return: 0
+                    i += 1
+            if: text[i] = 0
+                return: 1
+            if: text[i] != ':'
+                return: 0
+            i += 1
+            port :int 0
+            while: text[i] != 0
+                if: text[i] < '0' || text[i] > '9'
+                    return: 0
+                port := port * 10 + text[i] - '0'
+                if: port > 65535
+                    return: 0
+                i += 1
+            return: port > 0
+    remote:
+        cwd :@char
+        address :@char
+        rows :int
+        cols :int
+        return: int
+        start:
+            if: address = 0 || c.strlen(address) > 512U
+                return: -2
+            uri :[520]char
+            c.snprintf(@uri[0] 520U "ssh://%s" address)
+            return: NcSessions\begin\connect(cwd @uri[0] 1 rows cols 3)
     begin:
         cwd :@char
         cmd :@char
@@ -438,6 +527,8 @@ NcSessions:
         connect:
             if: cwd = 0 || cmd = 0 || cmd[0] = 0 || c.strlen(cmd) > 4096U
                 return: -1
+            if: direct = 3 && (pty = 0 || c.strncmp(cmd "ssh://" 6U) != 0 || NcSessions\destination\valid(cmd + 6) = 0)
+                return: -2
             if: pty = 0
                 if: NcSessions\slots\find(0) != 0
                     return: -1
@@ -453,13 +544,15 @@ NcSessions:
             record\width := cols
             record\used := 0
             record\closing := 0
+            record\ssh := (direct = 3)
+            record\exitCode := -1
             record\id := 0
             record\vt := 0
             if: pty != 0
                 record\vt := (cast: (@) MixaVTerm\size\fit(0 rows cols))
                 if: record\vt = 0
                     return: -1
-            record\label := (cast: (@char) c.malloc(c.strlen(cmd) + 1U))
+            record\label := (cast: (@char) c.malloc(c.strlen(cmd) + 40U))
             record\pending := (cast: (@char) c.malloc(65536U))
             if: record\label != 0 && record\pending != 0
                 c.strcpy(record\label cmd)
@@ -581,12 +674,20 @@ NcSessions:
         return: int
         alive:
             return: NcSessions\slots\find(id) != 0
+        dismiss:
+            record :@Job NcSessions\slots\find(id)
+            if: record = 0 || record\exitCode < 0
+                return: 0
+            record\closing := 3
+            return: 1
         stop:
             slot :int 0
             while: slot < NcSessions\Book\count
                 record :@Job NcSessions\slots\at(slot)
                 if: record\id = id
-                    status :int NcSessions\process\wait(record 1)
+                    status :int record\exitCode
+                    if: status < 0
+                        status := NcSessions\process\wait(record 1)
                     NcSessions\retire\finish(slot status)
                     return: 0
                 slot += 1
@@ -679,6 +780,13 @@ NcSessions:
                 return: 0
             while: slot < NcSessions\Book\count
                 record :@Job NcSessions\slots\at(slot)
+                if: record\exitCode >= 0
+                    if: record\closing = 3
+                        NcSessions\retire\finish(slot record\exitCode)
+                        modified := 1
+                    else:
+                        slot += 1
+                    continue
                 NcSessions\channel\flush(record)
                 # Bound each process to 64 KiB per turn. A busy terminal
                 # cannot prevent other jobs or keyboard events from running.
@@ -698,6 +806,15 @@ NcSessions:
                 if: n < 0
                     status :int NcSessions\process\wait(record 0)
                     if: status >= 0
+                        # A connection error may arrive before the first paint.
+                        # Reap now, retain just the final screen until Enter.
+                        if: record\ssh
+                            record\exitCode := status
+                            record\closing := 2
+                            c.snprintf(record\label + c.strlen(record\label) 40U "  [exit %d]  Enter Close" status)
+                            modified := 1
+                            slot += 1
+                            continue
                         NcSessions\retire\finish(slot status)
                         modified := 1
                         continue

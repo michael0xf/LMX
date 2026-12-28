@@ -18,7 +18,21 @@ if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
-${CC:-tcc} $CFLAGS -std=c99 -I"$here" -I"$vt/include" -o "$tmp/product/lmx" "$tmp/product/lmx.c" "$vt/src/"*.c $LIBS
+${CC:-tcc} $CFLAGS -std=c99 "-DNC_SSH_CLIENT=\"$tmp/fake-ssh\"" -I"$here" -I"$vt/include" -o "$tmp/product/lmx" "$tmp/product/lmx.c" "$vt/src/"*.c $LIBS
+# Never consult a real SSH client, account, network, key or known_hosts file.
+cat > "$tmp/fake-ssh" <<'EOF'
+#!/bin/sh
+set -eu
+[ -t 0 ] && [ -t 1 ] && [ "$#" = 7 ] || exit 99
+[ "$1" = -t ] && [ "$2" = -o ] && [ "$3" = StrictHostKeyChecking=ask ] || exit 98
+[ "$4" = -p ] && [ "$5" = 2222 ] && [ "$6" = -- ] && [ "$7" = 'guest@::1' ] || exit 97
+echo "Client on PTY"
+IFS= read -r line
+[ "$line" = ping ] || exit 96
+echo "Reply in $(stty size)"
+exit 17
+EOF
+chmod +x "$tmp/fake-ssh"
 cd "$tmp/home"
 printf '%s\n' 'include: fixture' > example.txt
 export HOME=$PWD LC_ALL=${LMX_TEST_UTF8:-C.UTF-8} LESS= LESSHISTFILE=- LESSSECURE=1

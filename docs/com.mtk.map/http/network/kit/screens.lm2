@@ -22,6 +22,9 @@ KitScreen:
             nil :@char 0
             env :[]@char [@profile[0] @base[0] "PATH=/usr/bin:/bin" "TERM=xterm-256color" "LMX_LEFT=Left" "LMX_RIGHT=Right" c.CHECK_LANG nil]
             argv :[]@char [c.getenv("CHECK_PAIR") mode "127.0.0.1" @number[0] nil]
+            if: c.strcmp(mode "local-owner") = 0 || c.strcmp(mode "local-guest") = 0
+                argv[1] := "terminal"
+                argv[2] := 0
             started :int PseudoTerminal.command\connect(argv[0] @argv[0] @env[0]) > 0
             return: c.chdir(root) = 0 && started
     # On Linux a kit may include a separate SDL distribution. Its launcher
@@ -98,6 +101,11 @@ KitScreen:
                 if: TerminalSet.slot\select(a\valueint) = 0
                     return: 0
                 key :@char c.cJSON_GetStringValue(b)
+                if: key != 0 && c.strcmp(key "@address") = 0
+                    address :[64]char
+                    c.snprintf(@address[0] 64U "127.0.0.1:%d\r" port)
+                    PseudoTerminal.input\send(@address[0])
+                    return: Editor.page\wait(d 0 1)
                 if: key != 0 && key[0] = 64
                     return: EditorInvite.action\run(key d)
                 return: Editor.step\run(b d c.cJSON_GetArrayItem(row 4))

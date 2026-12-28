@@ -1,0 +1,299 @@
+#ifndef NC_GUI_PAINT_H
+#define NC_GUI_PAINT_H
+
+/* SDL raster port for NcPaint. The viewer owns its original, immutable
+   frame. The editor owns the current pixels, one undo and a PNG stream.
+   No filenames, file descriptors or language objects cross this boundary. */
+typedef struct {
+    unsigned *data;
+    int w,h,dirty;
+} NcBitmap;
+typedef struct {
+    int x,y,w,h;             /* clip rectangle in screen pixels */
+    int left,top,zoom;       /* screen origin of image (0,0) and pixel size */
+} NcPaintView;
+static struct {
+    NcBitmap image,undo;
+    NcPaintView view[2];
+    int active,x,y,cx,cy,panX,panY,zoom;
+    int stroke,changed,pan,dragX,dragY;
+    unsigned ink;
+    SDL_IOStream *png;
+    char info[256];
+} brush;
+
+int nc_paint_active(void) { return brush.active; }
+int nc_paint_dirty(void) { return brush.image.dirty; }
+void nc_paint_dispose_png(void) {
+    if (brush.png) SDL_CloseIO(brush.png);
+    brush.png=NULL;
+}
+void nc_paint_end(void) {
+    nc_paint_dispose_png();
+    free(brush.image.data);
+    free(brush.undo.data);
+    memset(&brush,0,sizeof brush);
+}
+static void nc_paint_center(void) {
+    brush.cx=brush.x=brush.image.w/2;
+    brush.cy=brush.y=brush.image.h/2;
+    brush.panX=brush.panY=0;
+    brush.stroke=brush.pan=0;
+}
+int nc_paint_ready(void) {
+    if (brush.image.data) return 1;
+    if (!brush.active || !photo.shown.pixels) return 0;
+    int w=photo.shown.w,h=photo.shown.h;
+    size_t size=(size_t)w*h*sizeof(unsigned);
+    unsigned *data=malloc(size);
+    if (!data) return 0;
+    memcpy(data,photo.shown.pixels,size);
+    brush.image=(NcBitmap){data,w,h,0};
+    nc_paint_center();
+    return 1;
+}
+int nc_paint_begin(int blank) {
+    nc_paint_end();
+    if (blank) {
+        brush.image=(NcBitmap){calloc(256*256,sizeof(unsigned)),256,256,0};
+        if (!brush.image.data) return 0;
+        nc_paint_center();
+    }
+    brush.active=1;
+    brush.zoom=8;
+    brush.ink=0xff126bd6;
+    ui.select=ui.drag=0;
+    return 1;
+}
+static unsigned nc_paint_pixel(void) {
+    return brush.image.data[brush.y*brush.image.w+brush.x];
+}
+static int nc_paint_bound(int n,int upper) {
+    return n<0?0:n>upper?upper:n;
+}
+static void nc_paint_mark(int x,int y,int follow) {
+    brush.x=nc_paint_bound(x,brush.image.w-1);
+    brush.y=nc_paint_bound(y,brush.image.h-1);
+    if (follow) { brush.cx=brush.x; brush.cy=brush.y; }
+}
+void nc_paint_move(int dx,int dy) {
+    nc_paint_mark(brush.x+dx,brush.y+dy,1);
+    NcPaintView *v=&brush.view[0];
+    if (brush.x<brush.panX || brush.x>=brush.panX+v->w)
+        brush.panX=brush.x-v->w/2;
+    if (brush.y<brush.panY || brush.y>=brush.panY+v->h)
+        brush.panY=brush.y-v->h/2;
+}
+void nc_paint_zoom(int dir) {
+    if (dir>0 && brush.zoom<64) brush.zoom*=2;
+    if (dir<0 && brush.zoom>2) brush.zoom/=2;
+    brush.cx=brush.x; brush.cy=brush.y;
+}
+void nc_paint_pick(void) { brush.ink=nc_paint_pixel(); }
+void nc_paint_ink(int r,int g,int b,int a) {
+    brush.ink=((unsigned)a<<24)|((unsigned)r<<16)|((unsigned)g<<8)|(unsigned)b;
+}
+int nc_paint_undo(void) {
+    if (!brush.undo.data) return 0;
+    int resize=brush.image.w!=brush.undo.w || brush.image.h!=brush.undo.h;
+    free(brush.image.data);
+    brush.image=brush.undo;
+    brush.undo=(NcBitmap){0};
+    brush.stroke=0;
+    if (resize) nc_paint_center();
+    return 1;
+}
+/* A drag, including the interpolated pixels between motion events, takes
+   one undo slot. A repeated click on the same RGBA value takes none. */
+static int nc_paint_stroke(int x,int y,int first) {
+    NcBitmap *b=&brush.image;
+    int dx=abs(brush.x-x),sx=x<brush.x?1:-1;
+    int dy=-abs(brush.y-y),sy=y<brush.y?1:-1;
+    int error=dx+dy;
+    if (first) brush.changed=0;
+    for (;;) {
+        int i=y*b->w+x;
+        if (b->data[i]!=brush.ink) {
+            if (!brush.changed) {
+                size_t size=(size_t)b->w*b->h*sizeof(unsigned);
+                unsigned *copy=realloc(brush.undo.data,size);
+                if (!copy) { brush.stroke=0; return 0; }
+                memcpy(copy,b->data,size);
+                brush.undo=*b; brush.undo.data=copy;
+                brush.changed=1;
+            }
+            b->data[i]=brush.ink;
+            b->dirty=1;
+        }
+        if (x==brush.x && y==brush.y) return 1;
+        int twice=2*error;
+        if (twice>=dy) { error+=dy; x+=sx; }
+        if (twice<=dx) { error+=dx; y+=sy; }
+    }
+}
+int nc_paint_put(void) { return nc_paint_stroke(brush.x,brush.y,1); }
+
+/* Image mode resamples the source using nearest neighbours. Canvas mode
+   only translates it. Zero-filled margins have RGBA (0,0,0,0). */
+int nc_paint_resize(int w,int h,int image,int keep,int anchor) {
+    NcBitmap b=brush.image;
+    if (!b.data || w<1 || w>65535 || anchor<0 || anchor>8) return 0;
+    if (!h && image) {
+        int64_t height=((int64_t)b.h*w+b.w/2)/b.w;
+        if (height>65535) return 0;
+        h=height?(int)height:1;
+    }
+    if (h<1 || h>65535) return 0;
+    int sw=image?w:b.w,sh=image?h:b.h;
+    int cw=image && keep?b.w:w,ch=image && keep?b.h:h;
+    if (ch>NC_IMAGE_RASTER/(4*cw)) return 0;
+    if (w==b.w && h==b.h) return 1;
+    int left=(cw-sw)*(anchor%3)/2,top=(ch-sh)*(anchor/3)/2;
+    unsigned *out=calloc((size_t)cw*ch,sizeof(unsigned));
+    if (!out) return 0;
+    for (int y=top>0?top:0;y<ch && y<top+sh;++y) {
+        int sy=(int)((int64_t)(y-top)*b.h/sh);
+        for (int x=left>0?left:0;x<cw && x<left+sw;++x) {
+            int sx=(int)((int64_t)(x-left)*b.w/sw);
+            out[y*cw+x]=b.data[sy*b.w+sx];
+        }
+    }
+    free(brush.undo.data);
+    brush.undo=b;
+    brush.image=(NcBitmap){out,cw,ch,1};
+    nc_paint_center();
+    return 1;
+}
+int nc_paint_encode(void) {
+    nc_paint_dispose_png();
+    NcBitmap b=brush.image;
+    SDL_Surface *surface=SDL_CreateSurfaceFrom(b.w,b.h,SDL_PIXELFORMAT_ARGB8888,b.data,b.w*4);
+    if (!surface) return 0;
+    brush.png=SDL_IOFromDynamicMem();
+    int ok=brush.png && SDL_SavePNG_IO(surface,brush.png,false);
+    SDL_DestroySurface(surface);
+    Sint64 n=ok?SDL_GetIOSize(brush.png):0;
+    if (n<=0 || n>NC_IMAGE_BYTES) { nc_paint_dispose_png(); return 0; }
+    return (int)n;
+}
+char *nc_paint_png(void) {
+    return SDL_GetPointerProperty(SDL_GetIOProperties(brush.png),SDL_PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER,NULL);
+}
+void nc_paint_saved(void) {
+    brush.image.dirty=0;
+    brush.undo.dirty=1;
+}
+#define NC_RGBA(c) (((c)>>16)&255),(((c)>>8)&255),((c)&255),((c)>>24)
+char *nc_paint_info(int line) {
+    char *s=brush.info;
+    if (line==0)
+        snprintf(s,sizeof brush.info,"LMX Paint %s %d × %d    1:1    Лупа ×%d",brush.image.dirty?"*":" ",
+            brush.image.w,brush.image.h,brush.zoom);
+    if (line==1) {
+        unsigned p=nc_paint_pixel();
+        snprintf(s,sizeof brush.info,"(%d, %d)   RGBA %u %u %u %u    Кисть %u %u %u %u",
+                 brush.x,brush.y,NC_RGBA(p),NC_RGBA(brush.ink));
+    }
+    if (line==2) snprintf(s,sizeof brush.info,"%d %d",brush.image.w,brush.image.h);
+    if (line==3) snprintf(s,sizeof brush.info,"%u %u %u %u",NC_RGBA(brush.ink));
+    return s;
+}
+#undef NC_RGBA
+
+static void nc_paint_view(int lens,int x,int y,int w,int h) {
+    NcBitmap b=brush.image;
+    int z=lens?brush.zoom:1;
+    NcPaintView *v=&brush.view[lens];
+    *v=(NcPaintView){x,y,w,h,0,0,z};
+    if (lens) {
+        v->left=x+(w-z)/2-brush.cx*z;
+        v->top=y+(h-z)/2-brush.cy*z;
+    } else {
+        brush.panX=nc_pan(brush.panX,b.w,w);
+        brush.panY=nc_pan(brush.panY,b.h,h);
+        v->left=x+(w>b.w?(w-b.w)/2:-brush.panX);
+        v->top=y+(h>b.h?(h-b.h)/2:-brush.panY);
+    }
+    nc_fill(x,y,w,h,lens?0xff192535:0xff101923);
+    int x0=v->left>x?v->left:x, y0=v->top>y?v->top:y;
+    int x1=v->left+b.w*z, y1=v->top+b.h*z;
+    if (x1>x+w) x1=x+w;
+    if (y1>y+h) y1=y+h;
+    for (int j=y0;j<y1;++j) {
+        unsigned *dst=(unsigned *)ui.canvas->pixels+j*(ui.canvas->pitch/4);
+        unsigned *row=b.data+((j-v->top)/z)*b.w;
+        for (int i=x0;i<x1;++i) {
+            unsigned c=row[(i-v->left)/z];
+            dst[i]=nc_picture_colour(c,i-x,j-y);
+            if (z>=8 && (!((j-v->top)%z) || !((i-v->left)%z)))
+                dst[i]=0xff000000u|((dst[i]&0xfefefe)>>1);
+        }
+    }
+    /* Outline the selected pixel without replacing its centre at 1:1. */
+    int d=lens?0:2;
+    int ax=v->left+brush.x*z-d,ay=v->top+brush.y*z-d,size=z+2*d;
+    SDL_Rect clip={x,y,w,h};
+    SDL_SetSurfaceClipRect(ui.canvas,&clip);
+    for (int border=0;border<=1;++border) {
+        unsigned color=border?0xff161616:0xffffde57;
+        int n=size+2*border,l=ax-border,t=ay-border;
+        nc_fill(l,t,n,1,color); nc_fill(l,t+n-1,n,1,color);
+        nc_fill(l,t,1,n,color); nc_fill(l+n-1,t,1,n,color);
+    }
+    SDL_SetSurfaceClipRect(ui.canvas,NULL);
+}
+static void nc_blit_paint(const NcFrame *f) {
+    if (!brush.image.data || !f->imageHeight || f->rows!=ui.rows || f->cols!=ui.cols) return;
+    int split=ui.px/2,top=f->imageY*ui.ch,height=f->imageHeight*ui.ch;
+    if (split<4 || height<1 || top<0 || top+height>ui.py) return;
+    nc_paint_view(0,0,top,split-1,height);
+    nc_paint_view(1,split+1,top,ui.px-split-1,height);
+}
+/* Return a redraw event to the regular Commander loop. Only pixels inside
+   one valid viewport can be sampled. Crossing the gutter ends a stroke. */
+static int nc_paint_mouse(const SDL_Event *e,int *col,int *row) {
+    int down=e->type==SDL_EVENT_MOUSE_BUTTON_DOWN;
+    int motion=e->type==SDL_EVENT_MOUSE_MOTION;
+    int wheel=e->type==SDL_EVENT_MOUSE_WHEEL;
+    if (e->type==SDL_EVENT_MOUSE_BUTTON_UP) { brush.stroke=brush.pan=0; return 0; }
+    float fx=motion?e->motion.x:wheel?e->wheel.mouse_x:e->button.x;
+    float fy=motion?e->motion.y:wheel?e->wheel.mouse_y:e->button.y;
+    int x=(int)(fx*ui.px/ui.logicalW),y=(int)(fy*ui.py/ui.logicalH);
+    *col=x/ui.cw; *row=y/ui.ch;
+    if (!brush.image.data || !ui.frame || !ui.frame->imageHeight) return 0;
+    if (down && e->button.button==SDL_BUTTON_LEFT && *row<ui.frame->imageY) return 1202;
+    if (motion && brush.pan) {
+        brush.panX+=brush.dragX-x; brush.panY+=brush.dragY-y;
+        brush.dragX=x; brush.dragY=y;
+        return 1205;
+    }
+    for (int i=0;i<2;++i) {
+        NcPaintView v=brush.view[i];
+        if (x<v.x || y<v.y || x>=v.x+v.w || y>=v.y+v.h) continue;
+        if (wheel) {
+            float dy=e->wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e->wheel.y:e->wheel.y;
+            if (dy) nc_paint_zoom(dy>0?1:-1);
+            return 1205;
+        }
+        if (!i && down && e->button.button==SDL_BUTTON_MIDDLE) {
+            brush.pan=1; brush.dragX=x; brush.dragY=y; brush.stroke=0;
+            return 0;
+        }
+        if (x<v.left || y<v.top) break;
+        int px=(x-v.left)/v.zoom,py=(y-v.top)/v.zoom;
+        if (px>=brush.image.w || py>=brush.image.h) break;
+        int ox=brush.x,oy=brush.y;
+        nc_paint_mark(px,py,!i);
+        if (down && e->button.button==SDL_BUTTON_RIGHT) nc_paint_pick();
+        if (down && e->button.button==SDL_BUTTON_LEFT) {
+            brush.stroke=1+i;
+            if (!nc_paint_put()) return 1206;
+        } else if (motion && brush.stroke==1+i && (e->motion.state&SDL_BUTTON_LMASK)) {
+            if (!nc_paint_stroke(ox,oy,0)) return 1206;
+        } else brush.stroke=0;
+        return 1205;
+    }
+    brush.stroke=0;
+    return 0;
+}
+#endif

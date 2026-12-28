@@ -637,7 +637,7 @@ seconds: 60
 
 Сама библиотека `liblmx.so` с графом ядра и загрузчиком после распаковки занимает **9,93 МБ**. Сколько придётся получить сверх того, зависит от того, что вы собрались делать.
 
-Полная сборка [LMX Commander 227](verify-downloads.ru.md#commander) для Linux x86-64 занимает 16,89 МБ в ZIP-архиве и 51,99 МБ после распаковки. В каталоге LMX есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
+Полная сборка [LMX Commander 227-r2](verify-downloads.ru.md#commander) для Linux x86-64 занимает 16,95 МБ в ZIP-архиве и 52,18 МБ после распаковки. В каталоге LMX есть даже [расчёт орбит искусственных спутников](operators/orbit.ru.md) и [поддержка формата netCDF-5 (CDF-5)](operators/document-netcdf.ru.md). Компиляторы и Python устанавливаются отдельно.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

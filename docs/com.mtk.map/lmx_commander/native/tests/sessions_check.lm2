@@ -76,6 +76,35 @@ SessionCheck:
                     again := now + 100U
                 c.poll(0 0U 5)
             return: 0
+    ssh:
+        return: int
+        run:
+            if: NcSessions\destination\valid("alias") = 0 || NcSessions\destination\valid("guest@[::1]:22") = 0
+                return: 50
+            if: NcSessions\destination\valid("user:pass@server") || NcSessions\destination\valid("user@-o") || NcSessions\destination\valid("host extra")
+                return: 51
+            if: NcSessions\destination\valid("host:0") || NcSessions\destination\valid("host:65536") || NcSessions\destination\valid("host:") || NcSessions\destination\valid("[::1")
+                return: 52
+            if: NcSessions\remote\start("." "-option" 20 68) != -2 || NcSessions\remote\start("." "host;echo" 20 68) != -2
+                return: 53
+            id :int NcSessions\remote\start("." "guest@[::1]:2222" 20 68)
+            if: id <= 0 || SessionCheck\probe\observed(id 0 "Client on PTY") = 0
+                return: 54
+            if: NcSessions\job\dismiss(id) || NcSessions\fit\resize(23 71) != 0 || NcSessions\input\send(id "ping\r") != 0
+                return: 55
+            if: SessionCheck\probe\observed(id 2 "Reply in 23 71") = 0
+                return: 56
+            again :int 0
+            while: c.strstr(NcSessions\text\name(id) "[exit 17]") = 0 && again < 200
+                c.poll(0 0U 5)
+                NcSessions\tick\pump()
+                again += 1
+            if: again = 200 || NcSessions\input\send(id "closed") != -1 || NcSessions\fit\resize(27 80) != 0
+                return: 57
+            if: NcSessions\job\dismiss(id) = 0 || NcSessions\tick\pump() = 0 || NcSessions\job\alive(id)
+                return: 58
+            c.puts("SSH literal destination, PTY resize, interaction, final screen and close OK")
+            return: 0
     start:
         return: int
         jobs:
@@ -144,6 +173,8 @@ SessionCheck:
             code :int SessionCheck\terminal\screen()
             if: code = 0
                 code := SessionCheck\start\jobs()
+            if: code = 0
+                code := SessionCheck\ssh\run()
             NcSessions\tick\close()
             if: code != 0
                 c.printf("sessions: check %d failed\n" code)

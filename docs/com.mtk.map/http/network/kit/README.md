@@ -29,6 +29,18 @@ CC=cc sh docs/com.mtk.map/http/network/kit/build.sh nographics noaudio "$TOOL" "
 [исполняет файл в Commander](../../../lmx_commander/native/README.md#запуск-файла-lmx).
 Достаточно распаковать архив и указать путь к своему файлу.
 
+Из нового каталога с [описанием службы](../../orders/service.lmx) выполните
+`/path/to/mix service > generated.lm2`. Построитель создаст исходники службы и
+точку входа в `program.lm2`. Для компиляции нужен [Tool и компилятор C](../../../../../lmx-dev/libraries/service/README.md).
+
+В комплекте для Linux и macOS команда `./mix` открывает подключение к общим
+документам по **Alt+N**. **Tab** переключает владельца и гостя. Введите
+адрес службы в виде `IP[:порт]` и нажмите **Enter**. Подготовка профилей
+прежняя — `mix init`, знакомство через `mix offer` и `mix join`, запуск службы
+командой `mix documents IP`. Сценарий `sh check.sh TOOL KIT remote`
+проверяет этот путь от знакомства до массовой правки **F7**, отмены и
+восстановления текста из журнала после перезапуска.
+
 [Внешние зависимости и кандидаты для встраивания](DEPENDENCIES.ru.md) · [Состав и размеры](INVENTORY.md) · [Русская инструкция](../../../../../html/commander-download.ru.md) · [English instructions](../../../../../html/commander-download.en.md) · [Проверка обновления](upgrade/README.md)
 
 Из корня репозитория укажите в переменной `TOOL` путь к исполняемому

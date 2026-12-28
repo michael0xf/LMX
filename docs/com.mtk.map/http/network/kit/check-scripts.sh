@@ -24,3 +24,26 @@ printf '%s\n' 'Status:' '    return: int' '    run:' '        return: 7' 'c.puts
 printf '%s\n' 7 >>"$work/expected"
 run 7
 echo 'PASS script output and exit status with and without return.'
+
+# Use the real service model and launcher in an empty directory. No compiler,
+# installed packages or network access are needed to generate the sources.
+orders=$(cd "$(dirname "$0")/../../orders" && pwd -P)
+cp "$orders/service.lmx" "$work/service.lmx"
+(
+    cd "$work"
+    generate() {
+        env -i LC_ALL=C HOME="$work" TERM=dumb PATH=/nonexistent "$kit/mix" service </dev/null
+    }
+    generate >generated.lm2
+    grep -Fq 'CREATE TABLE IF NOT EXISTS orders' generated.lm2
+    cmp program.lm2 "$orders/program.lm2"
+    printf 'keep this file\n' >program.lm2
+    if generate >repeat.lm2 2>refusal; then exit 1; fi
+    printf 'keep this file\n' | cmp - program.lm2
+    test ! -s repeat.lm2
+    rm program.lm2
+    printf 'service: 0\n' >service.lmx
+    if generate >invalid.lm2 2>refusal; then exit 1; fi
+    test ! -e program.lm2 && test ! -s invalid.lm2
+)
+echo 'PASS microservice builder, existing file protection and invalid description.'

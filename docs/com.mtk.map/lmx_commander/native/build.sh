@@ -25,7 +25,11 @@ cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
 # The local compact comparison omits the interpreter and network MCP.
 start=${LMX_START:-full}
 case "$start" in
-    full) cp "$here/script.lm2" "$dir/src/modules/" ;;
+    full)
+        cp "$here/script.lm2" "$dir/src/modules/"
+        generator=$root/lmx-dev/libraries/service/generator
+        cp "$generator/model.lm2" "$dir/src/modules/service_model.lm2"
+        cp "$generator/emit.lm2" "$dir/src/modules/service_emit.lm2" ;;
     compact) cp "$here/script_compact.lm2" "$dir/src/modules/script.lm2" ;;
     *) echo 'LMX_START must be full or compact' >&2; exit 2 ;;
 esac
@@ -60,7 +64,19 @@ if [ "${NC_SDL:-0}" = 1 ]; then sh "$here/gui/assemble.sh" "$dir/src/modules"; f
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
 for name in layout menus example; do
     printf 'static unsigned char nc_%s_doc[] = {\n' "$name"
-    od -An -v -tu1 "$docs/$name.lmx" | awk '{for(i=1;i<=NF;i++)printf "%s,",$i;print ""}'
+    asset="$docs/$name.lmx"
+    if [ "$name" = menus ] && [ "${NC_SDL:-0}" != 1 ]; then
+        # A terminal has no pixel surface. Omit the whole window-only item.
+        awk '
+            /^            item:$/ { if (row && !skip) printf "%s", row; row=$0 ORS; skip=0; next }
+            /^                key: "(PAINT|MATH)"$/ { skip=1 }
+            /^    item:$/ { if (row && !skip) printf "%s", row; row=""; skip=0 }
+            { if (row) row=row $0 ORS; else print }
+            END { if (row && !skip) printf "%s", row }
+        ' "$asset" > "$dir/menus.lmx"
+        asset="$dir/menus.lmx"
+    fi
+    od -An -v -tu1 "$asset" | awk '{for(i=1;i<=NF;i++)printf "%s,",$i;print ""}'
     echo '0};'
 done >"$dir/assets.h"
 sh "$root/tools/lmx_dev/about.sh" "$dir/lmx_about.h"

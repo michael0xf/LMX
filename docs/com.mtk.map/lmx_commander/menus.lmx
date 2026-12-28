@@ -270,6 +270,15 @@ document:
                 key: "PLAYER"
                 caption: "🎧  MP3-плеер"
             item:
+                key: "PAINT"
+                caption: "🎨  LMX Paint"
+            item:
+                key: "SSH"
+                caption: "SSH — Новое подключение"
+            item:
+                key: "MATH"
+                caption: "📈  LMX Math"
+            item:
                 key: "NOTES"
                 caption: "📝  Блокнот"
             item:

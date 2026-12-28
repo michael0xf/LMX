@@ -1,0 +1,371 @@
+# Window-only editor. NcWindow keeps the reader and both panels alive.
+# The SDL port owns straight RGBA pixels. Paths and publication stay here.
+NcPaint:
+    State:
+        direct :int 0
+        blank :@ 0
+        saved :int 0
+        dialog :int 0
+        replace :int 0
+        anchor :int 4
+        keep :int 0
+        line :@char 0
+        notice :@char 0
+    ---
+    menu:
+        p :@NcWindow.Page
+        return: int
+        open:
+            if: NcWindow\State\reader != 0
+                NcWindow\State\note := "Сначала закройте открытый документ"
+                return: 1
+            NcWindow\listing\close(p)
+            if: p\focus >= 0 && NcDirectory\info\folder(p\folder p\focus) = 0 && c.nc_picture_name(NcDirectory\row\name(p\folder p\focus))
+                return: NcWindow\document\open(p 1)
+            # With no selected image, start on a transparent 256 × 256 canvas.
+            # Keep the destination pinned even if the directory moves.
+            target :@CmdFiles.Path CmdFiles\frames\make()
+            if: target = 0
+                return: 1
+            path :@char NcDirectory\child\join(p\folder "drawing.png")
+            if: CmdFiles\resolve\pin(target 1 path) < 0
+                CmdFiles\frame\close(target)
+                NcWindow\State\note := "Не удалось открыть каталог"
+                return: 1
+            State\blank := target
+            return: start\edit(0)
+    start:
+        direct :int
+        return: int
+        edit:
+            if: c.nm_viewing()
+                NcWindow\State\note := "Откройте локальную копию"
+                return: 1
+            State\direct := direct
+            State\saved := 0
+            State\dialog := 0
+            State\notice := 0
+            State\line := (cast: (@char) c.calloc(256U 1U))
+            if: State\line = 0 || c.nc_paint_begin(State\blank != 0) = 0
+                NcWindow\State\note := "Нет памяти для Paint"
+                return: editor\close()
+            return: 1
+    editor:
+        return: int
+        close:
+            c.nc_paint_end()
+            c.free(State\line)
+            State\line := 0
+            if: State\blank != 0
+                CmdFiles\frame\close((cast: (@CmdFiles.Path) State\blank))
+                State\blank := 0
+            if: State\direct
+                NcWindow\reader\close((cast: (@NcWindow.Page) NcWindow\State\reader))
+            if: State\saved
+                NcWindow\operation\refresh()
+            return: 1
+        save:
+            line :@char State\line
+            n :size_t c.strlen(line)
+            if: n < 5U || c.strcmp(line + (n - 4U) ".png") != 0 || c.strcspn(line "/\\:") != n || NcDirectory\check\safe(line) = 0
+                State\notice := "Укажите имя с расширением .png без пути"
+                return: 1
+            bytes :int c.nc_paint_encode()
+            if: bytes <= 0 || c.nc_paint_png() = 0
+                c.nc_paint_dispose_png()
+                State\notice := "Не удалось записать PNG. Предел файла 64 МиБ"
+                return: 1
+            folder :@CmdFiles.Path (cast: (@CmdFiles.Path) State\blank)
+            if: folder = 0
+                folder := CmdText\files\home()
+            rc :int -c.ENOMEM
+            stream :@CmdFiles.Stream CmdFiles\streams\make()
+            if: stream != 0
+                rc := file\publish(folder stream c.nc_paint_png() bytes)
+                CmdFiles\io\release(folder stream)
+            c.nc_paint_dispose_png()
+            if: rc < 0
+                State\notice := "Ошибка записи PNG"
+                if: rc = -c.EEXIST
+                    State\notice := "Файл уже существует. Выберите другое имя"
+                    State\replace := 1
+                return: 1
+            c.nc_paint_saved()
+            State\dialog := 0
+            State\saved := 1
+            State\notice := "Копия PNG сохранена"
+            return: 1
+    file:
+        p :@CmdFiles.Path
+        f :@CmdFiles.Stream
+        data :@char
+        bytes :int
+        return: int
+        publish:
+            # Always publish a separate file, including for animated or
+            # high-depth sources. There is no check-then-overwrite path.
+            rc :int CmdFiles\io\temp(p f)
+            if: rc < 0
+                return: rc
+            while: bytes > 0
+                n :int CmdFiles\slice\write(f data bytes)
+                if: n < 0
+                    return: n
+                data += n
+                bytes -= n
+            if: c.fsync(f\output) != 0
+                return: 0 - c.errno
+            fd :int f\output
+            f\output := -1
+            if: c.close(fd) != 0
+                return: 0 - c.errno
+            if: CmdFiles\io\ours(p f) = 0
+                return: -c.ESTALE
+            rc := CmdFiles\rename\exclusive(p\dst f\work p\dst State\line 1)
+            if: rc = 0
+                work :@char f\work
+                work[0] := 0
+            return: rc
+    prompt:
+        mode :int
+        return: int
+        open:
+            State\dialog := mode
+            State\replace := 1
+            State\anchor := 4
+            State\keep := 0
+            line :@char State\line
+            if: mode = 1 || mode = 2
+                c.strcpy(line c.nc_paint_info(2))
+            if: mode = 3
+                c.strcpy(line c.nc_paint_info(3))
+            if: mode = 4
+                c.strcpy(line "drawing.png")
+                if: State\blank = 0
+                    p :@CmdFiles.Path CmdText\files\home()
+                    if: c.strlen(p\source) <= 244U
+                        c.strcpy(line p\source)
+                        suffix :@char c.strrchr(line '.')
+                        if: suffix != 0 && suffix != line
+                            suffix[0] := 0
+                        c.strcat(line "-paint.png")
+            return: 1
+    numbers:
+        return: int
+        apply:
+            s :@char State\line
+            values :[4]int
+            count :int 0
+            while: s[0] != 0
+                if: s[0] = 32
+                    s += 1
+                else:
+                    n :size_t c.strspn(s "0123456789")
+                    if: n = 0U || n > 5U || count >= 4
+                        return: 0
+                    values[count] := c.atoi(s)
+                    count += 1
+                    s += n
+            if: State\dialog = 3
+                if: count != 4 || values[0] > 255 || values[1] > 255 || values[2] > 255 || values[3] > 255
+                    return: 0
+                c.nc_paint_ink(values[0] values[1] values[2] values[3])
+                return: 1
+            if: count = 1 && State\dialog = 1
+                values[1] := 0
+            else:
+                if: count != 2 || values[1] = 0
+                    return: 0
+            return: c.nc_paint_resize(values[0] values[1] (State\dialog = 1) State\keep State\anchor)
+    input:
+        k :int
+        return: int
+        press:
+            line :@char State\line
+            if: k = 27
+                State\dialog := 0
+                return: 1
+            if: State\dialog = 5
+                if: k = 2000
+                    choice :@char NcConsole\text\key()
+                    if: choice[0] = 'y' || choice[0] = 'Y'
+                        return: editor\close()
+                return: 1
+            if: k = 13
+                if: State\dialog = 4
+                    return: editor\save()
+                if: numbers\apply()
+                    State\dialog := 0
+                else:
+                    State\notice := "Проверьте значения и размер изображения"
+                return: 1
+            if: State\dialog <= 2
+                if: k = 9 && State\dialog = 1
+                    State\keep := 1 - State\keep
+                if: k = 1101 && State\anchor >= 3
+                    State\anchor -= 3
+                if: k = 1102 && State\anchor < 6
+                    State\anchor += 3
+                if: k = 1107 && State\anchor % 3 > 0
+                    State\anchor -= 1
+                if: k = 1108 && State\anchor % 3 < 2
+                    State\anchor += 1
+            n :size_t c.strlen(line)
+            if: k = 8 && n > 0U
+                State\replace := 0
+                n -= 1U
+                while: n > 0U && (line[n] & 192) = 128
+                    n -= 1U
+                line[n] := 0
+            if: k = 21
+                line[0] := 0
+            if: k = 2000
+                text :@char NcConsole\text\key()
+                if: State\replace
+                    line[0] := 0
+                    State\replace := 0
+                if: c.strlen(line) + c.strlen(text) < 256U
+                    c.strcat(line text)
+            return: 1
+    key:
+        k :int
+        return: int
+        press:
+            if: k = 1205
+                return: 1
+            State\notice := 0
+            if: k = 1202
+                k := toolbar\buttons(NcConsole\device\mouseX() NcConsole\device\mouseY())
+            if: k = 1010
+                k := 27
+            if: State\dialog
+                return: input\press(k)
+            if: k = 27
+                if: c.nc_paint_dirty()
+                    return: prompt\open(5)
+                return: editor\close()
+            if: c.nc_paint_ready() = 0
+                return: 1
+            if: k = 1002
+                return: prompt\open(4)
+            if: k >= 1005 && k <= 1007
+                return: prompt\open(k - 1004)
+            if: k = 1107
+                c.nc_paint_move(-1 0)
+            if: k = 1108
+                c.nc_paint_move(1 0)
+            if: k = 1101
+                c.nc_paint_move(0 -1)
+            if: k = 1102
+                c.nc_paint_move(0 1)
+            if: k = 1103
+                c.nc_paint_zoom(1)
+            if: k = 1104
+                c.nc_paint_zoom(-1)
+            if: k = 1008
+                c.nc_paint_pick()
+            if: k = 1206 || ((k = 1009 || k = 13) && c.nc_paint_put() = 0)
+                State\notice := "Недостаточно памяти для отмены"
+            if: k = 26 && c.nc_paint_undo() = 0
+                State\notice := "Нет правки для отмены"
+            return: 1
+    button:
+        x :int
+        y :int
+        col :int
+        row :int
+        key :int
+        caption :@char
+        return: int
+        show:
+            width :int NcConsole\measure\length(caption)
+            if: x < 0
+                NcConsole\line\put(row col width 1 caption)
+            if: row = y && x >= col && x < col + width
+                return: key
+            return: 0
+    toolbar:
+        x :int
+        y :int
+        return: int
+        buttons:
+            key :int button\show(x y 0 1 1005 " F5 Изображение ")
+            key += button\show(x y 17 1 1006 " F6 Холст ")
+            key += button\show(x y 28 1 1007 " F7 RGBA ")
+            key += button\show(x y 38 1 1002 " F2 PNG ")
+            key += button\show(x y 47 1 26 " Ctrl+Z ")
+            key += button\show(x y 56 1 27 " Esc ")
+            key += button\show(x y 0 2 1008 " F8 Взять цвет ")
+            key += button\show(x y 16 2 1009 " F9 Поставить цвет ")
+            key += button\show(x y 36 2 1103 " PgUp + ")
+            key += button\show(x y 45 2 1104 " PgDn - ")
+            return: key
+    screen:
+        w :int
+        h :int
+        return: int
+        draw:
+            if: w < 24 || h < 9
+                NcConsole\line\put(0 0 w 5 "LMX Paint   Увеличьте окно")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            if: c.nc_paint_ready() = 0
+                NcConsole\line\put(0 0 w 1 "LMX Paint    Esc")
+                NcConsole\line\put(1 0 w 3 c.nc_picture_status())
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            NcConsole\line\put(0 0 w 6 c.nc_paint_info(0))
+            toolbar\buttons(-1 -1)
+            NcConsole\line\put(h - 2 0 w 6 c.nc_paint_info(1))
+            hint :@char "ЛКМ — рисовать   ПКМ — взять цвет   Средняя — сдвиг   Колесо — лупа"
+            if: State\dialog = 0
+                c.nc_picture_rect(0 3 w (h - 5))
+            else:
+                hint := "Enter — применить   Esc — отменить   Ctrl+U — очистить"
+                if: State\dialog = 5
+                    hint := "Y — закрыть без сохранения    Esc — вернуться в Paint"
+                    NcConsole\line\put(4 0 w 5 "Сбросить изменения?")
+                else:
+                    title :@char "Цвет   R G B A   от 0 до 255"
+                    if: State\dialog = 4
+                        title := "Копия PNG в том же каталоге   Введите новое имя"
+                    if: State\dialog = 1
+                        title := "Изображение   Ширина и высота через пробел или только ширина для сохранения пропорций"
+                    if: State\dialog = 2
+                        title := "Холст   Ширина и высота через пробел. За границами холста рисунок обрезается"
+                    NcConsole\line\put(3 0 w 6 title)
+                    NcConsole\line\put(4 0 w 3 State\line)
+                    if: State\dialog <= 2
+                        mode :@char "Tab — оставить размер холста"
+                        if: State\keep
+                            mode := "Холст прежний. Tab — изменить"
+                        if: State\dialog = 2
+                            mode := "Поля прозрачные"
+                        buf :[512]char
+                        pos :@char "центр"
+                        if: State\anchor = 0
+                            pos := "сверху слева"
+                        if: State\anchor = 1
+                            pos := "сверху"
+                        if: State\anchor = 2
+                            pos := "сверху справа"
+                        if: State\anchor = 3
+                            pos := "слева"
+                        if: State\anchor = 5
+                            pos := "справа"
+                        if: State\anchor = 6
+                            pos := "снизу слева"
+                        if: State\anchor = 7
+                            pos := "снизу"
+                        if: State\anchor = 8
+                            pos := "снизу справа"
+                        c.snprintf(@buf[0] 512U "Стрелки — привязка    %s    %s" pos mode)
+                        NcConsole\line\put(5 0 w 4 @buf[0])
+            if: State\notice != 0
+                hint := State\notice
+            NcConsole\line\put(h - 1 0 w 4 hint)
+            if: State\dialog > 0 && State\dialog < 5
+                NcConsole\cursor\finish(4 NcConsole\measure\length(State\line))
+            else:
+                NcConsole\cursor\finish(-1 0)
+            return: 1

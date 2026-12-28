@@ -140,6 +140,14 @@ sqlite3 -readonly "$D/orders/build.sqlite" < docs/com.mtk.map/http/orders/mappin
 <a id="service"></a>
 ## Сборка по описанию service.lmx
 
+В [полной сборке LMX Commander](index.html?lang=ru#downloads) есть построитель микросервисов. Поместите [описание заказов](../docs/com.mtk.map/http/orders/service.lmx) в новый каталог под именем `service.lmx`. Из этого каталога запустите построитель, указав путь к распакованной программе.
+
+```sh
+../LMX-Commander/mix service > generated.lm2
+```
+
+В `generated.lm2` будут описание записи, запросы к базе и обработчики HTTP, в `program.lm2` — точка входа. Для получения исходников компилятор не нужен. Чтобы [собрать исполняемый файл](#run), установите транслятор LMX и компилятор C.
+
 Откройте [описание службы](../docs/com.mtk.map/http/orders/service.lmx). В разделе `model` ключом записи `Order` объявлено поле `id`. Два маршрута связывают эту запись с запросами магазина и склада.
 
 ```lmx

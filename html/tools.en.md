@@ -11,8 +11,8 @@ Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and pre
 - [LMX Paint](read.html?doc=paint&lang=en) lets you [resize an image](read.html?doc=paint&lang=en#size), [resize the canvas](read.html?doc=paint&lang=en#canvas) and [edit individual pixels under a magnifier](read.html?doc=paint&lang=en#lens). The other panel shows each change at actual size.
 - [Database navigator](read.html?doc=db-navigator&lang=en) opens two databases side by side. Compare an order in a MySQL table with a delivery note in a MongoDB collection.
 - [SSH terminal](read.html?doc=ssh&lang=en) lets you run commands and use a full-screen editor on another computer.
-- [LMX IDE](read.html?doc=ide&lang=en) displays a running program’s code and the values of its variables. Turn the mouse wheel over a value to change it.
 - [LMX Math](read.html?doc=math&lang=en) draws graphs and pictures. Choose the sunflower from the demonstrations menu and watch the pattern change as you adjust the angle between successive seeds.
+- [LMX IDE](read.html?doc=ide&lang=en) (from version 230) — work with source code and variable values while a program runs.
 - [Agent chat](read.html?doc=chat&lang=en) opens beside the current panel when you press **Alt+A**. Mark some files and ask how much space a copy will take.
 
 [![Tools is open on the left. The LMX directory remains visible on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)

@@ -643,7 +643,7 @@ NcWindow:
         k :int
         return: int
         edit:
-            if: State\inputMode != 0 && State\inputMode != 11 && State\inputMode != 12
+            if: State\inputMode != 0 && State\inputMode != 11 && State\inputMode != 12 && State\inputMode != 14
                 State\suffix := 0
             State\suffix := inputLine\edit(State\line State\suffix k)
             return: 1
@@ -782,6 +782,9 @@ NcWindow:
                 ch[0] := (cast: (char) k)
                 ch[1] := 0
                 passed :int NcSessions\input\send(id @ch[0])
+                return: 1
+            if: k >= 1001 && k <= 1009
+                functionKey :int NcSessions\keyboard\send(id (256 + k - 1000) 0 0)
                 return: 1
             if: k >= 1101 && k <= 1110
                 vt :int k - 1096
@@ -2345,6 +2348,28 @@ NcWindow:
             if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
                 return: commandLine\edit(k)
             return: 1
+    sshKey:
+        k :int
+        return: int
+        press:
+            if: k = 13
+                p :@Page side\get(State\side)
+                id :int NcSessions\remote\start(NcDirectory\location\base(p\folder) State\line (NcConsole\device\height() - 1) NcConsole\device\width())
+                if: id < 0
+                    State\note := "Cannot start /usr/bin/ssh. Check OpenSSH and the session limit."
+                    if: id = -2
+                        State\note := "SSH   [user@]host[:port]   Example: alice@server:2222"
+                    return: 1
+                State\active := id
+                State\shown := 0
+            if: k = 27 || k = 13
+                State\inputMode := 0
+                State\suffix := 0
+                c.strcpy(State\line "")
+                return: 1
+            if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
+                return: commandLine\edit(k)
+            return: 1
     noteLine:
         row :int
         width :int
@@ -2367,6 +2392,8 @@ NcWindow:
             NcConsole\line\put(row 0 2 4 "? ")
             NcConsole\line\put(row 2 (width - 2) 3 text + start)
             hint :@char "Блокнот   Enter Save    Esc Cancel"
+            if: State\inputMode = 14
+                hint := "SSH   [user@]host[:port]   Enter Connect   Esc Cancel"
             if: State\inputMode = 12
                 hint := "Find rows   Enter Next   Up Previous   Tab List   Esc Cancel"
                 if: Names\files
@@ -2383,6 +2410,17 @@ NcWindow:
         key :@char
         return: int
         choose:
+            if: c.strcmp(key "SSH") = 0
+                if: c.nc_drives
+                    State\note := "The SSH terminal requires Linux or macOS"
+                    return: 1
+                if: c.strlen(State\line) != 0U
+                    State\note := "Clear the command line before connecting"
+                    return: 1
+                listing\close(p)
+                State\suffix := 0
+                State\inputMode := 14
+                return: 1
             if: c.strcmp(key "CONTINUE") = 0 || c.strcmp(key "CORRECT") = 0
                 if: p\answer = 0 || p\formula = 0
                     return: 0
@@ -3303,7 +3341,7 @@ NcWindow:
             else:
                 if: console\paint()
                     return: 0
-            if: State\inputMode = 11 || State\inputMode = 12
+            if: State\inputMode = 11 || State\inputMode = 12 || State\inputMode = 14
                 return: noteLine\paint(prompt w)
             NcConsole\line\put(prompt 0 2 3 "> ")
             NcConsole\line\put(prompt 2 w - 2 3 State\line)
@@ -3832,6 +3870,8 @@ NcWindow:
             if: k < 0 || (k = 1010 && State\phase = 0 && State\reader = 0)
                 State\quit := 1
                 return: 1
+            if: State\active > 0 && (k = 13 || k = 27) && NcSessions\job\dismiss(State\active)
+                return: 1
             if: k = 1201
                 fit :int NcSessions\fit\resize(NcConsole\device\height() - 1 NcConsole\device\width())
                 return: 1
@@ -3888,6 +3928,8 @@ NcWindow:
                 return: resultKey\press(k)
             if: State\inputMode = 11
                 return: noteKey\press(k)
+            if: State\inputMode = 14
+                return: sshKey\press(k)
             if: State\inputMode = 3
                 if: k = 9
                     if: c.nm_viewing() || NcDbEditor\State\memory

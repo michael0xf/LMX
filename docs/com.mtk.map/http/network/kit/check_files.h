@@ -70,6 +70,15 @@ static int run_local(const char *app,const char *action) {
     } else {
         join(path,app,"terminal" SEP "lmx_commander" EXE);
     }
+#ifndef _WIN32
+    /* A local launch opens no connection. Alt+N can ask the same launcher
+       to start its paired client, with the same profile as 'mix panel'. */
+    if (!action || strcmp(action,"check")) {
+        char launcher[CAP];
+        join(launcher,app,"mix");
+        set("LMX_COMMANDER_MIX",launcher);
+    }
+#endif
     char *args[]={path,NULL};
     return launch(args);
 }

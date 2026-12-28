@@ -2,20 +2,22 @@
 
 Mikhail Kravchenko · [mtkravchenko@gmail.com](mailto:mtkravchenko@gmail.com) · [LMX website](https://michael0xf.github.io/LMX/)
 
-Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/227/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
+Each ZIP has a separate Ed25519 signature. Save the ZIP, its signature and the [public key](downloads/227-r2/LMX-Ed25519.pem) in one folder. Run the command there with the name of your archive. This example uses OpenSSL 3 and Commander for Linux x86-64.
 
 ```sh
-openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-227-linux-x86_64.zip -sigfile LMX-Commander-Window-227-linux-x86_64.zip.sig
+openssl pkeyutl -verify -pubin -inkey LMX-Ed25519.pem -rawin -in LMX-Commander-Window-227-r2-linux-x86_64.zip -sigfile LMX-Commander-Window-227-r2-linux-x86_64.zip.sig
 ```
 
 Look for `Signature Verified Successfully`. If verification fails, do not run the program. Sizes refer to the ZIP files, using 1 MB = 1,000,000 bytes.
 
 <a id="commander"></a>
-## LMX Commander 227
+## LMX Commander 227-r2
 
-[Linux x86-64 · ZIP 16.89 MB](downloads/227/LMX-Commander-Window-227-linux-x86_64.zip) · 51.99 MB unpacked · [.sig](downloads/227/LMX-Commander-Window-227-linux-x86_64.zip.sig) · [SHA-256](downloads/227/SHA256SUMS) · [Checksum file signature](downloads/227/SHA256SUMS.sig)
+[Linux x86-64 · ZIP 16.95 MB](downloads/227-r2/LMX-Commander-Window-227-r2-linux-x86_64.zip) · 52.18 MB unpacked · [.sig](downloads/227-r2/LMX-Commander-Window-227-r2-linux-x86_64.zip.sig) · [SHA-256](downloads/227-r2/SHA256SUMS) · [Checksum file signature](downloads/227-r2/SHA256SUMS.sig)
 
 Extract the archive, open the `LMX-Commander` directory and run `./mix check`. Use `./mix` to open a window or `./mix terminal` to start Commander in a terminal. [Getting started](commander-download.en.md).
+
+[LMX Paint](paint.en.md) and [LMX Math](math.en.md) run in windowed mode. The [SSH terminal](ssh.en.md) uses the system OpenSSH client. Press **Alt+N** for [shared editing](commander.en.md#wwm). The `mix service` command starts the [microservice builder](microservice.en.md#service).
 
 The built-in [MP3 player](tools.en.md#player) runs in graphical mode. The [database navigator](db-navigator.en.md) supports SQLite, MySQL, PostgreSQL and MongoDB. Compilers and Python are installed separately.
 

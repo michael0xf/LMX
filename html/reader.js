@@ -878,8 +878,14 @@
         // Prose inside a cell keeps the colour and number of its table row.
         if (el.closest("td,th,caption")) continue;
         // Tight list items have inline content and may also contain nested block lists.
-        const nodes = [...el.childNodes].filter(node =>
-          node.nodeType === Node.TEXT_NODE || !/^(UL|OL|P|PRE|BLOCKQUOTE|TABLE|DIV|DETAILS|SUMMARY|H[1-6])$/.test(node.tagName));
+        const block = node => /^(UL|OL|P|PRE|BLOCKQUOTE|TABLE|DIV|DETAILS|SUMMARY|H[1-6])$/.test(node?.tagName);
+        const nodes = [...el.childNodes].filter(node => {
+          // Markdown separates child blocks with newlines. Moving those into
+          // the numbered label renders a blank line per block under pre-line.
+          if (el.tagName === "LI" && node.nodeType === Node.TEXT_NODE &&
+              !node.textContent.trim() && (block(node.previousSibling) || block(node.nextSibling))) return false;
+          return !block(node);
+        });
         if (nodes.some(node => node.textContent.trim() || node.nodeName === "IMG" || node.querySelector?.("img"))) {
           const first = nodes[0];
           const marker = document.createComment("");

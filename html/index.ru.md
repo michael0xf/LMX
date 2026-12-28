@@ -25,11 +25,17 @@
 5. [LMX Tools](read.html?doc=tools&lang=ru) — как подправить рисунок под лупой, прослушать запись или заглянуть в архив.
 6. [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) — как сопоставить, например, таблицу MySQL и коллекцию MongoDB.
 7. [Терминал SSH](read.html?doc=ssh&lang=ru) — командная строка и полноэкранные программы другой машины.
-8. [LMX IDE](read.html?doc=ide&lang=ru) — текст программы и значения её переменных во время исполнения.
-9. [LMX Math](read.html?doc=math&lang=ru) — от параболы до аттрактора Лоренца. В каждом примере можно изменить и параметры, и саму программу.
+8. [LMX Math](read.html?doc=math&lang=ru) — от параболы до аттрактора Лоренца. Меняйте параметры и сразу наблюдайте, как меняется рисунок.
+9. [LMX IDE](read.html?doc=ide&lang=ru) (с версии 230) — текст программы и значения её переменных во время исполнения.
 10. [Чат с агентом](read.html?doc=chat&lang=ru) — как задать вопрос о том, что сейчас на панели.
 11. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
-13. <a id="downloads"></a>**Скачать LMX Commander 227** · [Подписи и контрольные суммы](verify-downloads.ru.md)
-    - Полная графическая версия — [Linux x86-64 · ZIP 16,89 МБ](downloads/227/LMX-Commander-Window-227-linux-x86_64.zip) · после распаковки 51,99 МБ
+13. <a id="downloads"></a>**Скачать LMX Commander 227-r2** · [Подписи и контрольные суммы](verify-downloads.ru.md)
+    - Полная графическая версия — [Linux x86-64 · ZIP 16,95 МБ](downloads/227-r2/LMX-Commander-Window-227-r2-linux-x86_64.zip) · после распаковки 52,18 МБ
+    ## Что входит в полную сборку LMX Commander (около 52 МБ)
+    > Единое автономное приложение для оконного и терминального режимов объединяет работу с файлами, данными, кодом и ИИ-агентами.
+    - **Файлы и редактирование.** Классический двухпанельный файловый менеджер, блокнот с [удалённой массовой правкой](read.html?doc=commander&lang=ru#shared-replace) и встроенный [MP3-плеер](read.html?doc=tools&lang=ru#player).
+    - **Данные и бэкенд.** Оригинальный [навигатор по базам данных](read.html?doc=db-navigator&lang=ru) и [построитель микросервисов](read.html?doc=microservice&lang=ru#service).
+    - **ИИ и живая среда.** Встроенный [ИИ-чат](read.html?doc=chat&lang=ru), [локальный API и MCP-сервер по HTTP](read.html?doc=agents&lang=ru), живой интерпретатор LMX с сериализацией состояния в исходный код.
+    - **В разработке.** [LMX Paint](read.html?doc=paint&lang=ru), [терминал SSH](read.html?doc=ssh&lang=ru), [LMX Math](read.html?doc=math&lang=ru) и полноценная [IDE](read.html?doc=ide&lang=ru) (начиная с версии 230).
 14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

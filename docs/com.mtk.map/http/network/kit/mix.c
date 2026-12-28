@@ -321,6 +321,7 @@ static int usage(void) {
     fputs("LMX Commander\n"
           "    mix about\n"
           "    mix --run FILE.lmx\n"
+          "    mix service > generated.lm2    Read service.lmx and create program.lm2\n"
           "    mix install --help             mix install list\n"
 #ifdef LMX_DISTRIBUTION
           "    mix                            mix check\n"
@@ -343,7 +344,7 @@ static int usage(void) {
 }
 static int run(int argc,char **argv) {
     if ((argc==2 && !strcmp(argv[1],"about")) ||
-        (argc>1 && (!strcmp(argv[1],"install") || !strcmp(argv[1],"--run")))) {
+        (argc>1 && (!strcmp(argv[1],"install") || !strcmp(argv[1],"--run") || !strcmp(argv[1],"service")))) {
         char app[CAP],exe[CAP];
         location(app);
         join(exe,app,"terminal" SEP "lmx_commander" EXE);
@@ -380,11 +381,14 @@ static int run(int argc,char **argv) {
     int agent=second || !strcmp(action,"offer-agent") || !strcmp(action,"join-agent");
     int offer=!strcmp(action,"offer") || !strcmp(action,"offer-agent") || !strcmp(action,"offer-agent2");
     int invite=offer || agent || !strcmp(action,"join");
-    int host=!strcmp(action,"host-panel") || !strcmp(action,"host-window");
+    /* Pipe mode for a connection requested from the local Alt+N dialog.
+       It uses exactly the same address validation and profile as a panel. */
+    int pipe_client=!strcmp(action,"--host-client") || !strcmp(action,"--guest-client");
+    int host=!strcmp(action,"host-panel") || !strcmp(action,"host-window") || !strcmp(action,"--host-client");
     int node=!strcmp(action,"node"), window=!strcmp(action,"window") || !strcmp(action,"host-window");
     if (init) {
         if (argc!=2) return usage();
-    } else if (argc<3 || (!invite && !node && !docs && !host && !window && strcmp(action,"panel")) ||
+    } else if (argc<3 || (!invite && !node && !docs && !host && !window && !pipe_client && strcmp(action,"panel")) ||
                (node?argc<4:argc>4) || lmx_wwm_host(argv[2],NULL)<4) return usage();
     char *port=argc==4+node?argv[3+node]:(invite?"4480":"4481");
     if (!*port || strlen(port)>5 || strspn(port,"0123456789")!=strlen(port) ||
@@ -436,6 +440,12 @@ static int run(int argc,char **argv) {
         set("LMX_SHARE_ROOT",NULL); set("LMX_SHARE_POLICY",NULL); set("LMX_SHARE_PROGRAM",NULL);
         set("LMX_TREE_MODE",NULL);
         set("LMX_TREE_IP",argv[2]); set("LMX_TREE_PORT",port);
+        if (pipe_client) {
+            set("LMX_TREE_MODE","panel");
+            join(exe,app,"client" SEP "lmx" EXE);
+            char *args[]={exe,NULL};
+            return launch(args);
+        }
 #ifdef _WIN32
         /* nc_win_client receives a Commander path (/C:/...), whereas
            the launcher and the owner's settings use native Windows paths. */

@@ -26,3 +26,6 @@ export LMX_LEFT=Left LMX_RIGHT=Right
 unset LMX_COMMANDER_API LMX_COMMANDER_PIPE LMX_COMMANDER_SOCKET
 SDL_VIDEO_DRIVER=dummy "$out/bin/$app"
 test -s landscape.bmp && test -s portrait.bmp
+LMX_SDL_PAINT=1 SDL_VIDEO_DRIVER=dummy "$out/bin/$app"
+test -s Left/paint-copy.png
+LMX_SDL_MATH=1 SDL_VIDEO_DRIVER=dummy "$out/bin/$app"

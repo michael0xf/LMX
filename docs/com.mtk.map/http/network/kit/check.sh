@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run the unpacked kit with private profiles. From the repository root.
 set -eu
-[ "$#" -ge 2 ] || { echo 'sh check.sh TOOL KIT [files|documents|keyboard ...]' >&2; exit 2; }
+[ "$#" -ge 2 ] || { echo 'sh check.sh TOOL KIT [files|documents|keyboard|remote ...]' >&2; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd -P)
 kit=$(cd "$2" && pwd -P)
 tool=$(realpath "$1")
@@ -27,7 +27,7 @@ export CHECK_PAIR="$kit/mix" CHECK_CLIENT="$kit/client/lmx" CHECK_ADAPTER="$adap
 i=0
 for name in "$@"; do
     case "$name" in
-        files) ;;
+        files|remote) ;;
         documents|keyboard) CHECK_PYTHON=$(command -v "${PYTHON:-python3}"); export CHECK_PYTHON ;;
         *) echo "Unknown kit test: $name" >&2; exit 2 ;;
     esac

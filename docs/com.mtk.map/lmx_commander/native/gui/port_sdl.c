@@ -69,7 +69,10 @@ int nc_gui_geometry(int *w,int *h,int *px,int *py) {
     *w=ui.cols; *h=ui.rows; *px=ui.px; *py=ui.py;
     return 1;
 }
+void nc_math_close(void);
 void nc_gui_close(void) {
+    nc_math_close();
+    nc_paint_end();
     nc_collect_picture(1);
     if (ui.window) SDL_StopTextInput(ui.window);
     if (ui.font) nc_font_close(ui.font);
@@ -125,6 +128,8 @@ static void nc_fill(int x,int y,int width,int height,unsigned pixel) {
     SDL_Rect r={x,y,width,height};
     SDL_FillSurfaceRect(ui.canvas,&r,pixel);
 }
+#include "paint.h"
+#include "math_plot.h"
 static void nc_draw(int x,int y,int w,const char *s,int len,unsigned fg) {
     if (x<0 || y<0 || x+w>ui.px || y+ui.ch>ui.py || !len || (len==1 && *s==' ')) return;
     int stride=ui.canvas->pitch/4;
@@ -199,7 +204,9 @@ void nc_present(const NcFrame *f) {
         if (p->attrs&NC_UNDERLINE) nc_fill(x,y+ui.ch-2,w,1,nc_pixel(ink.fg));
         if (p->attrs&NC_STRIKE) nc_fill(x,y+ui.ch/2,w,1,nc_pixel(ink.fg));
     }
-    nc_blit_picture(f);
+    if (brush.active) nc_blit_paint(f);
+    else nc_blit_picture(f);
+    nc_math_blit();
     nc_caret(f);
     SDL_Surface *dest=SDL_GetWindowSurface(ui.window);
     if (dest && SDL_BlitSurface(ui.canvas,NULL,dest,NULL)) SDL_UpdateWindowSurface(ui.window);
@@ -347,6 +354,9 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     else nc_test_drive();
 #endif
     if (!SDL_WaitEventTimeout(&e,wait)) return 0;
+    if (brush.active && (e.type==SDL_EVENT_MOUSE_MOTION || e.type==SDL_EVENT_MOUSE_WHEEL ||
+                         e.type==SDL_EVENT_MOUSE_BUTTON_DOWN || e.type==SDL_EVENT_MOUSE_BUTTON_UP))
+        return nc_paint_mouse(&e,x,y);
     switch (e.type) {
     case SDL_EVENT_QUIT: case SDL_EVENT_WINDOW_CLOSE_REQUESTED: return 1010;
     case SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED:
@@ -355,6 +365,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         return nc_size()?1201:0;
     case SDL_EVENT_WINDOW_EXPOSED: nc_repaint(); break;
     case SDL_EVENT_WINDOW_FOCUS_LOST:
+        brush.stroke=brush.pan=0;
         free(ui.editing); ui.editing=NULL;
         ui.select=ui.drag=0; SDL_SetCursor(SDL_GetDefaultCursor()); nc_repaint(); break;
     case SDL_EVENT_KEY_DOWN: return nc_key_event(&e.key,out);

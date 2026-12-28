@@ -637,7 +637,7 @@ For the first time the agent and I consult the same [book](#catalog). We read th
 
 Once unpacked, `liblmx.so` takes up **9.93 MB**, including the kernel graph and the loader. What else you need to download depends on the job.
 
-The full [LMX Commander 227](verify-downloads.en.md#commander) package for Linux x86-64 takes up 16.89 MB as a ZIP and 51.99 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
+The full [LMX Commander 227-r2](verify-downloads.en.md#commander) package for Linux x86-64 takes up 16.95 MB as a ZIP and 52.18 MB unpacked. The LMX catalog even includes [satellite orbit calculations](operators/orbit.en.md) and [support for the netCDF-5 (CDF-5) format](operators/document-netcdf.en.md). Compilers and Python are installed separately.
 
 <a id="sqlite"></a>
 <a id="bindings-example"></a>

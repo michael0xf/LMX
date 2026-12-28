@@ -25,11 +25,17 @@ For example, in a folder of drawings it helps to see the price of each part alon
 5. [LMX Tools](read.html?doc=tools&lang=en) — touch up a picture under a magnifying glass, play a recording or look inside an archive.
 6. [Database navigator](read.html?doc=db-navigator&lang=en) — compare a MySQL table with a MongoDB collection side by side.
 7. [SSH terminal](read.html?doc=ssh&lang=en) — use a remote shell and full-screen programs.
-8. [LMX IDE](read.html?doc=ide&lang=en) — inspect a running program and change the values of its variables.
-9. [LMX Math](read.html?doc=math&lang=en) — from a parabola to the Lorenz attractor. Change the parameters or the program itself.
+8. [LMX Math](read.html?doc=math&lang=en) — from a parabola to the Lorenz attractor. Change a parameter and see the plot update.
+9. [LMX IDE](read.html?doc=ide&lang=en) (from version 230) — inspect a running program and change the values of its variables.
 10. [Agent chat](read.html?doc=chat&lang=en) — ask about the document, selection or recording in the current pane.
 11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
-13. <a id="downloads"></a>**Download LMX Commander 227** · [Signatures and checksums](verify-downloads.en.md)
-    - Full graphical edition — [Linux x86-64 · ZIP 16.89 MB](downloads/227/LMX-Commander-Window-227-linux-x86_64.zip) · 51.99 MB unpacked
+13. <a id="downloads"></a>**Download LMX Commander 227-r2** · [Signatures and checksums](verify-downloads.en.md)
+    - Full graphical edition — [Linux x86-64 · ZIP 16.95 MB](downloads/227-r2/LMX-Commander-Window-227-r2-linux-x86_64.zip) · 52.18 MB unpacked
+    ## What’s included in the full LMX Commander package (about 52 MB)
+    > One standalone application brings files, data, code and AI agents together in both windowed and terminal modes.
+    - **Files and editing.** A classic two-pane file manager, a text editor with [remote bulk editing](read.html?doc=commander&lang=en#shared-replace) and a built-in [MP3 player](read.html?doc=tools&lang=en#player).
+    - **Data and backend.** The LMX [database navigator](read.html?doc=db-navigator&lang=en) and [microservice builder](read.html?doc=microservice&lang=en#service).
+    - **AI and live programming.** Built-in [AI chat](read.html?doc=chat&lang=en), a [local API and an MCP server over HTTP](read.html?doc=agents&lang=en) and a live LMX interpreter that serializes its state back into source code.
+    - **In development.** [LMX Paint](read.html?doc=paint&lang=en), an [SSH terminal](read.html?doc=ssh&lang=en), [LMX Math](read.html?doc=math&lang=en) and a full [IDE](read.html?doc=ide&lang=en) (starting with version 230).
 14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

@@ -174,7 +174,7 @@ source_zip mix "$net/program.lm2" "wwm@$version,crypto@$version" \
     docs/com.mtk.map/http/app/ docs/com.mtk.map/http/shared/ docs/com.mtk.map/http/address.lm2 \
     "$net/" ":(exclude)$net/kit/" ":(exclude)$net/mcp/"
 source_zip commander-src "$cmd/native/window.lm2" \
-    "mix@$version,mcp@$version,db@$version,install@$version,$(dep libvterm),$(dep decnumber)" \
+    "mix@$version,mcp@$version,db@$version,service@$version,install@$version,$(dep libvterm),$(dep decnumber)" \
     "$cmd/" "$net/kit/" ":(exclude)$cmd/native/gui/" ":(exclude)$cmd/native/player/"
 source_zip commander-window-src "$cmd/native/gui/device.lm2" "commander-src@$version,$(dep miniaudio)" "$cmd/native/gui/"
 source_zip player-src "$cmd/native/player/player.lm2" "$(dep miniaudio),$(dep decnumber)" \

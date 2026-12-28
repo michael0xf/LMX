@@ -1,61 +1,61 @@
 # LMX Paint
 
-Use LMX Paint to resize an image, extend or crop its canvas, and edit individual pixels under a magnifier. One panel shows the image at actual size and the other shows a magnified detail. You can draw in either panel.
+Use LMX Paint to resize an image, extend or crop its canvas, and edit individual pixels under a magnifier. The left panel shows the image at actual size. The right panel shows a magnified detail. You can draw in either panel.
 
-[Image size](#size) · [Canvas size](#canvas) · [Editing under the magnifier](#lens) · [Colour and opacity](#colour) · [Saving](#save) · [Agent chat](#agent)
+[Image size](#size) · [Canvas size](#canvas) · [Editing under the magnifier](#lens) · [Colour and opacity](#colour) · [Saving](#save) · [Asking the agent](#agent)
 
-In the graphical edition of [LMX Commander](commander.en.md#view), select an image file and press **F4**. If you opened the image with **F3**, press **F4** in the viewer. You can also open Paint from [LMX Tools](read.html?doc=tools&lang=en#applications) with **Alt+Y → Applications → LMX Paint**.
+In the graphical edition of [LMX Commander](commander.en.md#view), select a local PNG, JPEG, GIF, WebP or BMP file and press **F4**. If you opened the image with **F3**, press **F4** in the viewer.
+
+To start a new drawing, select a directory and choose [**Alt+Y → Applications → LMX Paint**](read.html?doc=tools&lang=en#applications). This opens a transparent 256 × 256 canvas. If you select an image instead, the same command opens it.
 
 <a id="size"></a>
 ## Resizing the image
 
 Suppose you have a 16 × 16 pixel icon with a blue border one pixel thick. A button needs a 32 × 32 pixel icon. Should the border get thicker too?
 
-If so, choose **Image**, lock the proportions and enter a width of 32 pixels. Paint calculates the height for you. To change the proportions, set the width and height independently.
+If so, press **F5 (Image)**, enter `32` and press **Enter**. A single number sets the width. Paint calculates the height to preserve the proportions. To change the proportions, type the width and height separated by a space, for example `32 24`.
 
 Doubling both dimensions turns each pixel into a 2 × 2 square of the same colour. The blue border is now two pixels thick. The canvas grows with the image. It is the entire rectangular area that Paint saves to the file.
 
 <a id="canvas"></a>
 ## Resizing the canvas
 
-Start with the same 16 × 16 icon. If you have already enlarged it, press **Ctrl+Z** to undo the change. Now choose **Canvas** and enter the same dimensions, 32 × 32 pixels. The icon stays at 16 × 16 and the border stays one pixel thick.
+If you have already enlarged the icon, press **Ctrl+Z** to undo the change. Now press **F6 (Canvas)**, enter `32 32` and press **Enter**. The icon stays at 16 × 16 and the border stays one pixel thick.
 
-Choose one of nine positions to anchor the image. The centre position gives the icon a transparent margin of eight pixels on every side. Anchor the bottom right corner to put all the extra space above the icon and to its left.
+By default Paint centres the icon with a transparent margin of eight pixels on each side. To choose another of the nine anchor positions, use the arrow keys before confirming. For example, **↓** and **→** anchor the icon in the bottom right corner, leaving the extra space above and to the left.
 
-Shrinking the canvas crops anything outside its new edges. Check the proposed edges before confirming.
-
-To shrink the icon while keeping the canvas dimensions, choose **Image → Keep canvas size**. The same nine positions let you place the smaller icon.
+Shrinking the canvas crops anything outside its new edges. To shrink the icon while keeping the canvas dimensions, press **F5**, enter the new image size and press **Tab**. Use the arrow keys to position the image and press **Enter**.
 
 <a id="lens"></a>
 ## Editing under the magnifier
 
-Suppose the blue border on the right of the 16 × 16 icon has a one-pixel gap. Point at the gap in the actual-size view. The magnifier in the other panel centres on it.
-
-Turn the wheel over the magnifier. At eight times magnification, one image pixel occupies an 8 × 8 square on screen. The icon itself is still 16 × 16 pixels.
+Suppose the right side of the blue border has a one-pixel gap. Point at the gap in the left panel. The magnifier in the right panel centres on it.
 
 1. Move the pointer into the magnifier. The area stays put while the marker on the actual-size icon follows the pointer.
 2. Right-click a blue pixel beside the gap to pick up its colour.
 3. Left-click the gap to fill it. Look at the other panel to see whether the border is even.
 
-You can also use the arrow keys with **Pick colour** and **Set pixel**. Each keypress moves the marker by one image pixel at any magnification. The top left pixel is at (0, 0). The bottom right pixel of our icon is at (15, 15).
+Turn the mouse wheel or press **PgUp** and **PgDn** to change the magnification. At eight times magnification, one image pixel occupies an 8 × 8 square on screen. The image dimensions stay the same. To pan a large image, drag with the middle mouse button in the left panel.
+
+Each press of an arrow key moves the marker by one image pixel at any magnification. Press **F8** to pick up the colour under the marker and **F9** to set the pixel. The top left pixel is at (0, 0). The bottom right pixel of a 16 × 16 icon is at (15, 15).
 
 <a id="colour"></a>
 ## Colour and opacity
 
-The status line shows the colour under the pointer alongside the selected colour. The four **RGBA** values give the red, green and blue components and the opacity. You can edit each value separately from 0 to 255.
+The status line shows the coordinates, the colour under the pointer and the brush colour. Press **F7 (RGBA)** and enter four numbers from 0 to 255 separated by spaces. They give the red, green and blue components and the opacity.
 
-Pick the blue of the border, reduce **A** from 255 to 128 and set a pixel. It becomes translucent. Clicking again leaves the value at 128. Set it to zero and the pixel becomes transparent, retaining its three colour components. The chequered background appears only on screen.
+For example, enter `0 0 255 128`, press **Enter** and set a pixel. It becomes translucent blue. Clicking again leaves the opacity at 128. Set it to zero and the pixel becomes transparent, retaining its three colour components. The chequered background appears only on screen.
 
 <a id="save"></a>
 ## Saving an image
 
-Press **Ctrl+Z** to undo the last edit, including a change to the image or canvas size. To save your work, press **F2** and check the filename.
+**Ctrl+Z** undoes the last edit, including a change to the image or canvas size. To save a copy, press **F2**, check the filename and its `.png` extension, then press **Enter**. For example, Paint suggests `icon-paint.png` for `icon.png`.
 
-Paint writes a PNG with eight bits per channel. If the original uses another format, has greater colour depth or contains several frames, Paint offers to save the current frame as a separate PNG. If another program has changed the original, save your copy separately.
+The copy appears in the same directory. If the name is taken, Paint asks you to choose another. The original file stays intact. Paint saves one frame as a PNG with eight bits per RGBA channel. For animated GIF and WebP files, Paint opens the first frame.
 
-**Esc** takes you back to the viewer or the file list from which you opened Paint.
+**Esc** takes you back to the viewer or file list. If you have unsaved changes, press **Y** to discard them or **Esc** to return to the drawing.
 
 <a id="agent"></a>
-## What changed at the edge?
+## Why is the pixel invisible?
 
-Mark a pixel on the border and press **Alt+A**. [Agent chat](chat.en.md#open) takes the place of the magnifier. Check the coordinates and colour under **What the agent sees**. You might ask why the pixel is still invisible after you changed its colour from blue to red. The fourth number will tell you. The proposed colour appears beside the previous one. Press **Esc** to return to the previous magnification.
+Note the coordinates and the four RGBA values under the marker. Save your drawing and return to the file list with **Esc**. Press **Alt+A** and include the values in your [question to the agent](chat.en.md#question). For example, “The pixel at (15, 8) has RGBA 255 0 0 0. Why do I see a chequered background instead of red?”

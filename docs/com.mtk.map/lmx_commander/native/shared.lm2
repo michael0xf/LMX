@@ -29,6 +29,9 @@ NcShared:
         retry :int 0
         active :int 0
         tree :int 0
+        remote :@char 0
+        port :@char 0
+        guest :int 0
         incoming :@ 0
         ready :int 0
         actor :int 0
@@ -66,6 +69,11 @@ NcShared:
             c.signal(c.SIGPIPE c.SIG_DFL)
             NcSessions\environment\filter(1 State\tree)
             if: State\tree
+                if: State\remote != 0
+                    mode :@char "--host-client"
+                    if: State\guest
+                        mode := "--guest-client"
+                    return: c.execl(exe exe mode State\remote State\port (cast: (@char) 0))
                 if: c.setenv("LMX_TREE_MODE" "panel" 1) < 0
                     return: -1
             else:
@@ -97,6 +105,8 @@ NcShared:
             exe :@char c.getenv("LMX_MIX_CLIENT")
             if: State\tree
                 exe := c.getenv("LMX_TREE_CLIENT")
+                if: State\remote != 0
+                    exe := c.getenv("LMX_COMMANDER_MIX")
             if: exe = 0 || exe[0] != '/'
                 return: 0
             fd :[4]int
@@ -168,6 +178,10 @@ NcShared:
             State\subject := 0
             State\active := 0
             State\tree := 0
+            c.free(State\remote)
+            State\remote := 0
+            State\port := 0
+            State\guest := 0
             State\result := 0
     # The tree client serializes its writes. Only fresh requests call
     # issue. A transport retry sends the original State\request verbatim.

@@ -73,8 +73,11 @@ NcTree:
         open:
             panel\close()
             exe :@char c.getenv("LMX_TREE_CLIENT")
+            local :int exe = 0
+            if: local
+                exe := c.getenv("LMX_COMMANDER_MIX")
             if: exe = 0 || exe[0] != '/'
-                State\result := "Set LMX_TREE_CLIENT to the absolute path of the trusted client"
+                State\result := "Run mix host-panel IP or mix panel IP (LMX_TREE_CLIENT)"
                 return: 1
             NcShared\State\request := (cast: (@char) c.malloc(32768U))
             NcShared\State\response := (cast: (@char) c.malloc(163841U))
@@ -87,6 +90,42 @@ NcTree:
                 return: 1
             State\focus := 0
             NcShared\State\tree := 1
+            if: local
+                State\mode := 4
+                return: 1
+            return: query\send(1)
+    # Profiles are resolved by mix. Keep a separate address for reconnects,
+    # independent of the edit buffers used by the document tree.
+    connection:
+        return: int
+        start:
+            address :@char State\input
+            if: address[0] = 0
+                if: NcShared\State\guest
+                    State\result := "Enter the address of the document owner"
+                    return: 1
+                address := "127.0.0.1"
+            if: c.strlen(address) > 63U || c.strspn(address "0123456789.:") != c.strlen(address)
+                State\result := "Expected IPv4 or IPv4:port"
+                return: 1
+            remote :@char c.strdup(address)
+            if: remote = 0
+                State\result := "Cannot start connection"
+                return: 1
+            port :@char c.strchr(remote 58)
+            if: port != 0
+                port[0] := 0
+                port := port + 1U
+                if: c.strlen(port) > 5U || c.strchr(port 58) != 0 || c.atoi(port) < 1 || c.atoi(port) > 65535
+                    c.free(remote)
+                    State\result := "Expected a port from 1 to 65535"
+                    return: 1
+            else:
+                port := "4481"
+            NcShared\State\remote := remote
+            NcShared\State\port := port
+            view\clear()
+            State\result := 0
             return: query\send(1)
     data:
         return: @c.cJSON
@@ -271,6 +310,8 @@ NcTree:
             if: NcDocuments\State\mode = 0 && NcFiles\State\mode = 0
                 view\clear()
             State\result := "No reply   R Retry"
+            if: NcShared\State\remote != 0 && State\cursor = 0
+                State\result := "Check pairing and mix documents IP   R Retry   Esc Close"
             return: 1
         refresh:
             if: NcShared\State\retry
@@ -523,6 +564,20 @@ NcTree:
                 NcConsole\line\put(2 0 width 5 "Resize   Esc Back")
                 NcConsole\cursor\finish(-1 0)
                 return: 1
+            if: State\mode = 4
+                NcConsole\line\put(1 0 width 3 "Alt+N   Shared documents")
+                role :@char "Owner   IP[:port]   default 127.0.0.1:4481"
+                if: NcShared\State\guest
+                    role := "Guest   Owner IP[:port]   default port 4481"
+                NcConsole\line\put(2 0 width 6 role)
+                NcConsole\line\put(3 0 width 3 State\input)
+                NcConsole\line\put(5 0 width 3 "Owner   mix init (once), then mix documents IP")
+                NcConsole\line\put(6 0 width 3 "Pair    mix offer IP  /  Guest   mix join IP")
+                if: State\result != 0
+                    NcConsole\line\put(height - 2 0 width 5 State\result)
+                NcConsole\line\put(height - 1 0 width 46 "Tab Owner/Guest   Enter Connect   Esc Close")
+                NcConsole\cursor\finish(3 NcConsole\measure\length(State\input))
+                return: 1
             if: NcDocuments\State\mode
                 return: NcDocuments\screen\draw(width height)
             if: doc != 0
@@ -612,6 +667,15 @@ NcTree:
         k :int
         return: int
         prompt:
+            if: State\mode = 4
+                if: k = 27
+                    return: panel\close()
+                if: k = 9
+                    NcShared\State\guest := 1 - NcShared\State\guest
+                    State\result := 0
+                    return: 1
+                if: k = 13
+                    return: connection\start()
             if: k = 27
                 c.memset(State\input 0 512U)
                 State\mode := 0

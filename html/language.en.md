@@ -90,7 +90,9 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 
 [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en).
 
-**Embedding LMX.** The compact LMX kernel can be embedded in any program capable of calling C functions in a shared library. LMX itself provides gateways to [C99](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway). The same `py.*` gateway works with either an external or an embedded Python interpreter. An installer is available for the embeddable version.
+**Embedding LMX.** LMX provides gateways to [C99](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway). The same `py.*` gateway works with either an external or an embedded Python interpreter.
+
+**Modularity through the C API.** The embedded LMX kernel (2.90 MB zipped, about 10 MB unpacked) can be linked to applications written in any language that supports the C ABI. The built-in installer can set up the full working environment when needed.
 
 [Embeddable library API](read.html?doc=c-api&lang=en)
 
@@ -99,7 +101,7 @@ With explicit contracts, a type system, and pervasive low-level operations — s
 | Linux x86-64 kit | ZIP archive | Unpacked |
 | --- | --- | --- |
 | LMX-Embedded 227-abi1-preview2 | 2.90 MB | 10.04 MB |
-| [LMX Commander 227](verify-downloads.en.md#commander) | 16.89 MB | 51.99 MB |
+| [LMX Commander 227-r2](verify-downloads.en.md#commander) | 16.95 MB | 52.18 MB |
 | Loader library 226-r2 | 2.39 MB | 8.93 MB |
 
 The `liblmx.so` library itself takes up **9.93 MB** in the unpacked LMX-Embedded kit. The remaining files are headers, examples, the Python package, the verification program and licenses.

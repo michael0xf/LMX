@@ -7,11 +7,13 @@ On a remote computer, change to the directory containing a program, fix a mistak
 <a id="connect"></a>
 ## Connecting
 
-In [LMX Commander](commander.en.md#tools) press **Alt+Y** and choose **Applications → SSH → New connection**. SSH (Secure Shell) gives you a command shell on another computer over a secure connection. Enter the host address, username and port. The usual SSH port is 22.
+In [LMX Commander](commander.en.md#tools), press **Alt+Y** and choose **Applications → SSH — New connection**. SSH (Secure Shell) gives you access to a command shell on another computer.
 
-On your first visit, Commander shows the server key fingerprint. Compare it with the fingerprint supplied by the administrator. You can accept the key for one session or save it. If the key changes on a subsequent visit, Commander stops the connection. Find out why it changed before replacing the saved key.
+Enter an address and press **Enter**. For example, `anna@server:2222` connects to the host `server` as `anna` on port `2222`. Enclose an IPv6 address in square brackets, as in `anna@[2001:db8::7]`. You can omit the username and port. The usual SSH port is 22.
 
-To sign in with a password, enter it when prompted. To use a key, specify the path to your private key file in the connection settings. If the key is protected, Commander asks for its passphrase separately. Save a frequently used connection under a short name.
+On Linux and macOS, Commander starts the system OpenSSH client. You can enter a host alias from `~/.ssh/config`. OpenSSH reads connection settings such as the path to a key file from there as well.
+
+On your first connection, compare the server key fingerprint with the one supplied by the administrator. If they match, confirm that you want to save the key. If the key changes, the connection stops. Find out why before replacing the saved key. Enter your password or key passphrase when OpenSSH prompts you.
 
 <a id="shell"></a>
 ## One shell for the whole session
@@ -34,27 +36,22 @@ Run `pwd` and repeat `echo "$$  $ORDER"`. You are still in `/tmp`, in the same s
 <a id="keys"></a>
 ## Which program gets the key?
 
-In a terminal editor **F3** might start a search. In Commander it expands the panel. The hint line shows which program has the keyboard.
+The remote program receives **Tab**, **Esc** and **F3**. For example, **F3** might start a search in an editor. **Ctrl+O** returns control to Commander.
 
-| Keyboard owner | Available keys |
-| --- | --- |
-| Remote program | Use the program’s own keys, including **Tab**, **Esc** and **F3**. **Ctrl+O** gives control back to Commander. To send **Ctrl+O** itself, use the menu. |
-| Commander | Press **Tab** to switch panels and **F3** to expand the terminal or restore its previous size. Press **Enter** in the terminal panel to return the keyboard to the remote program. |
-
-When the panel changes size, the remote program receives its new dimensions in rows and columns.
+In the graphical edition, press **Alt+Enter** to move the terminal into one pane or expand it to fill the window again. Press **Ctrl+Tab** to switch to the other pane. When the terminal changes size, the remote program receives its new dimensions in rows and columns.
 
 <a id="sessions"></a>
 ## Returning to a running program
 
-Choose **Hide** to return to the previous directory listing. To resume work, press [**Alt+T**](commander.en.md#bookmarks) and select the session by name and number. Opening the profile again from the SSH list starts another session. This gives you two terminals on the same machine, side by side.
+Press **Ctrl+O** to hide the terminal and return to the previous directory listing. To resume work, press [**Alt+T**](commander.en.md#bookmarks), select the session by name and number and press **Enter**. Choosing **SSH — New connection** again opens a second session.
 
-**Disconnect** closes the connection. If the link drops, you can still read and copy the last screen. Reconnecting starts a new session. Before repeating your last command, check whether it took effect.
+To disconnect, type `exit` in the remote shell. When you sign out or the connection drops, the last screen and exit code remain visible until you press **Enter** or **Esc**. Reconnecting starts a new session. Before repeating the last command, check whether it took effect.
 
 To browse a shared directory on another computer, use the [Places menu](commander.en.md#remote).
 
 <a id="agent"></a>
 ## Understanding a message
 
-Press **Ctrl+O** to give the keyboard back to Commander. Select the relevant lines and press **Alt+A**. In the [chat](chat.en.md), check which lines will accompany your question. The first line containing a filename and the two lines that follow often tell you why a build failed. Remove passwords and other secrets from the selection.
+If a build fails, note the filename, line number and first error message. Press **Ctrl+O**, then **Alt+A**, and include those details in your question to the [agent](chat.en.md). Leave out passwords and other secrets.
 
-When you accept a suggested command it stays in a separate buffer. You can review it, edit it and transfer it to the command line. It runs when you press **Enter** in the terminal.
+Review the suggested command. Press **Alt+T** to return to the right session and enter the command in the terminal.

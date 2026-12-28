@@ -11,7 +11,7 @@
                 c.nc_picture_rect(p\x (p\y + 1) p\w (p\h - 2))
                 if: c.nc_picture_ready() = 0
                     NcConsole\line\put(p\y + 1 p\x p\w 3 c.nc_picture_status())
-                c.snprintf(@buf[0] 16384U "%s  Enter Fit/1:1  PgUp/PgDn  F3  Esc" c.nc_picture_status())
+                c.snprintf(@buf[0] 16384U "%s  F4 Paint  Enter Fit/1:1  PgUp/PgDn  F3  Esc" c.nc_picture_status())
                 NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 @buf[0])
             return: 1
     photoKey:
@@ -19,6 +19,8 @@
         k :int
         return: int
         press:
+            if: k = 1004
+                return: NcPaint.start\edit(0)
             if: k != 1103 && k != 1104
                 c.nc_picture_move(k)
                 return: 1

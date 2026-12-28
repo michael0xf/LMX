@@ -24,14 +24,14 @@ sh docs/com.mtk.map/lmx_commander/native/player/release.sh "$TOOL" out-player
 
 ## Подписанные программы на сайте
 
-[Графический Commander 227 для Linux x86-64](https://michael0xf.github.io/LMX/?lang=ru#downloads) собран GCC. В комплект входят терминальный режим, MP3-плеер и клиенты баз данных. Компиляторы и Python устанавливаются отдельно. [Встраиваемая библиотека](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru) поставляется с ядром, установщиком модулей и libcurl. [Проверка подписи и установка транслятора с GCC](../../../html/verify-downloads.ru.md).
+[Графический Commander 227-r2 для Linux x86-64](https://michael0xf.github.io/LMX/?lang=ru#downloads) собран GCC. В комплект входят терминальный режим, MP3-плеер и клиенты баз данных. Компиляторы и Python устанавливаются отдельно. [Встраиваемая библиотека](https://michael0xf.github.io/LMX/html/read.html?doc=language&lang=ru) поставляется с ядром, установщиком модулей и libcurl. [Проверка подписи и установка транслятора с GCC](../../../html/verify-downloads.ru.md).
 
-В Commander 227 встроен список № 7. [Опубликованный список № 9](modules.lmx) добавляет сам архив Commander 227. Для `embedded` и `lmx-tool` сохранены адреса 226-r2. При публикации одного нового приложения проверьте, что все используемые записи прежних выпусков остались в подписываемом списке и указывают на существующие архивы.
+В Commander 227-r2 встроен список № 9. [Опубликованный список № 10](modules.lmx) добавляет архив Commander 227-r2. Для `embedded` и `lmx-tool` сохранены адреса 226-r2. При публикации одного нового приложения проверьте, что все используемые записи прежних выпусков остались в подписываемом списке и указывают на существующие архивы.
 
 Чтобы подготовить следующий выпуск на Linux или в WSL, поместите все проверенные ZIP в одну папку. Укажите новый номер версии и номер списка больше опубликованного. Сборка программ должна использовать открытый ключ проекта и последний подписанный список. Команда выполняется в корне проекта. Для подписи издателю нужен OpenSSL 3. Приложениям он не требуется.
 
 ```sh
-LMX_VERSION=228 LMX_SERIAL=10 sh lmx-dev/libraries/install/sign-site.sh \
+LMX_VERSION=228 LMX_SERIAL=11 sh lmx-dev/libraries/install/sign-site.sh \
   "$HOME/.config/lmx/LMX-Ed25519-private.pem" out-228 dist-228/*.zip
 (cd out-228 && sha256sum -c SHA256SUMS)
 ```

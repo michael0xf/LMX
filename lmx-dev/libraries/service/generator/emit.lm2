@@ -332,19 +332,27 @@ ServiceMain:
     main:
         return: int
         run:
+            return: output\generate("wb")
+    # A standalone build owns its temporary directory. Commander instead
+    # creates the entry point exclusively inside the user's working directory.
+    output:
+        mode :@char
+        return: int
+        generate:
             spec :@ServiceModel @(service\ServiceModel)
             if: service.source\read("service.lmx" spec) != 0
                 service.model\close(spec)
                 return: 1
+            program :@ c.fopen("program.lm2" mode)
+            if: program = 0
+                c.perror("program.lm2")
+                service.model\close(spec)
+                return: 2
             ServiceWriter\model\declarations(spec)
             ServiceWriter\model\bindings(spec)
             ServiceWriter\model\handler(spec)
             ServiceWriter\model\response(spec)
             ServiceWriter\model\application(spec)
-            program :@ c.fopen("program.lm2" "wb")
-            if: program = 0
-                service.model\close(spec)
-                return: 2
             written :int c.fprintf(program "%sApp.start\\run()\n" spec\record)
             closed :int c.fclose(program)
             service.model\close(spec)

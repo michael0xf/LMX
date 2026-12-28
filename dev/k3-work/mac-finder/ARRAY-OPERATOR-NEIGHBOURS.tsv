@@ -1,0 +1,60 @@
+# Для opus / examples: (1) сравнение квадратных знаков книги (html/LMX_semantics.ru.md 6.2.4, 6.4, 6.4.2) с таблицей operations.lm2:190–192 и reader.lm2:1996; (2) соседи судей s0710/01a, 02a, s0785/04a, s2433/04a — программы books и строки приёмки с [*], поэлементными знаками или .(d).
+## 1. Квадратные знаки книги и таблица ядра
+книжный знак	в operations.lm2:190–192	замечание
+[+] [-] ([-]A)	да (`[+] [-]`)	префиксная форма `[-]A` — по комментарию 189–190 та же строка
+[*]	да	векторное/матричное/batch (книга 6.4.2)
+[/]	да (`[/]` как `*`)	комментарий 190: строка `[/]` — как `*`; книга: «Найти X из X B = A» — семантика другая, проверить
+[**]	да (`[**]` как `**`)	целая степень (книга 6.4.2)
+[\]	НЕТ	решение A X = B: в таблице отсутствует
+[=]	НЕТ	сравнение матриц целиком (книга: одно логическое значение)
+[!=]	НЕТ	сравнение матриц целиком
+[%]	есть в таблице, в книге не назван	лишний знак относительно книги
+[+: 1:], [*: 1:0], [/: 0=0] и др. (6.4.1)	нет (в 190–192 не видно)	списки осей; reader.lm2:1996 упоминает `[+: 1:]`, `[*: ()]` — проверить по reader.lm2:1841–1997
+## 2. Соседи (книжные программы с [*], .(d), [+], [=], [**], [/], **)
+книжных программ: 20
+программа	строка	текст	ожидаемый ответ 225
+g0621/02a.lm2	1	***	8
+g0621/02a.lm2	3	***	8
+g0621/02b.lm2	1	***	отказ нет чистой закрывающей границы блочного комментария
+g0621/02b.lm2	3	***x	отказ нет чистой закрывающей границы блочного комментария
+m6394/01a.lm2	4	power :int 2 ** 3 ** 2	51
+m6394/01b.lm2	4	return: (2 ** 3) ** 2	64
+s0569/01a.lm2	5	return: x ** 3 ** 2 / 8	64
+s0569/01b.lm2	5	return: (x ** 3) ** 2 / 8	8
+s0569/02a.lm2	5	return: 2 * x ** 2	18
+s0569/02b.lm2	5	return: (2 * x) ** 2	36
+s0710/01a.lm2	4	throws: copy(@`[*]`\throws)	19
+s0710/01a.lm2	6	p :[2][2]int (a [*] b)	19
+s0710/01b.lm2	4	throws: copy(@`[*]`\throws)	отказ двусторонняя операция [*] не принимает скаляры
+s0710/01b.lm2	6	p :[2][2]int (a .(0)[*] b)	отказ двусторонняя операция [*] не принимает скаляры
+s0710/02a.lm2	7	p :[2][2]int (a .(0)* b)	32
+s0710/02b.lm2	7	p :[2][2]int (a .(0)* b)	отказ размеры осей обхода не совпадают
+s0785/01a.lm2	4	throws: copy(@`[*]`\throws) ReceiverIndex	12
+s0785/01a.lm2	7	p :[2][1][1]int (a [*] b)	12
+s0785/01b.lm2	4	throws: copy(@`[*]`\throws) ReceiverIndex	отказ не совпадают размеры осей пакета матриц
+s0785/01b.lm2	7	p :[2][1][1]int (a [*] b)	отказ не совпадают размеры осей пакета матриц
+s0785/02b.lm2	4	throws: copy(@`[/]`\throws) ReceiverIndex	отказ вырожденная матрица коэффициентов B
+s0785/02b.lm2	7	x :[2][2]double (a [/] b)	отказ вырожденная матрица коэффициентов B
+s0785/04a.lm2	4	throws: copy(@`[*]`\throws) copy(@`*`\throws)	41
+s0785/04a.lm2	6	return: (a [*] b, a .(1)[*] b, a * b)	41
+s0785/04b.lm2	4	throws: copy(@`[*]`\throws) copy(@`*`\throws)	87
+s0785/04b.lm2	6	return: (a [*] b, a .(1)[*] b, a * b)	87
+s0785/05a.lm2	4	throws: copy(@`[**]`\throws)	1
+s0785/05a.lm2	6	return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 5)	1
+s0785/05b.lm2	4	throws: copy(@`[**]`\throws)	0
+s0785/05b.lm2	6	return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 4)	0
+s2433/01b.lm2	5	return: x ** 2	9
+## 3. Строки приёмки с [*], [+], [=], [**] или .(d)* (соседи судей)
+case	тест	вход	ожидаемый	примечание
+builder_pair	builder_pair.lm2	BuilderPairCheck\run	0	
+parser_set	parser_set.lm2	ParserSetCheck\run	0	
+parser_service	parser_service.lm2	ParserServiceCheck\run	0	
+signs_table	signs_table.lm2	SignsTable\run	0	the table of the signs: each of the 48 asked by row(name) answers as it did while the table stood as calls
+graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	a graph built from its text and built by the tool's commands print the same bytes by toLmx
+throws_copy_operator	throws_copy_operator.lm2	ThrowsCopyCheck\run	21	the failure list of an operator that declares none, copied (LMX_semantics :1690)
+reader_doors	reader_doors.lm2	ReaderDoors\run	0	broken texts through the reader: refused by words or read whole; a path of 7 to 40 steps
+hostile_texts	hostile_texts.lm2	HostileTexts\run	0	broken texts: the code of the refusal of each, its place and words; the number of the first one that answers otherwise
+hostile_texts_mended	hostile_texts_mended.lm2	HostileTextsMended\run	0	finds 1 and 4 of cloud-opus-3: [*][] is refused, [+][7] loses no value, heads glued forty levels deep are read; on 222 it falls
+broadcast_times	../programs/broadcast_times.lm2	BROADCAST_TIMES\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
+broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
+scalar_broadcast	../programs/scalar_broadcast.lm2	SCALAR_BROADCAST\run	6	examples: `a .(0)* b` of two numbers into a scalar place is 6 (refused by words before 229)

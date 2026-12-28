@@ -1,27 +1,27 @@
-theme	file_hits	first_hits (file:line name)
-sort	13 files, 199 lines	archive.lm2:6307 comment ; archive.lm2:6308 comment ; archive.lm2:6309 comment
-hash	20 files, 1827 lines	archive.lm2:1136 XXH32_hash_t ; archive.lm2:1166 XXH64_hash_t ; archive.lm2:1527 input_length_seed_to_XXH32_hash_t
-heap	13 files, 262 lines	archive.lm2:6311 HeapSort ; archive.lm2:8327 mz_zip_extract_archive_file_to_heap_v2 ; archive.lm2:8395 mz_zip_extract_archive_file_to_heap
-regex	5 files, 182 lines	document.lm2:9609 pCtx_szLabel_uTagRequirement_pRegex_to_void ; document.lm2:9618 comment ; document.lm2:9620 QCBORDecode_GetRegexInMapSZ
-utf8	16 files, 841 lines	audio.lm2:39795 comment ; audio.lm2:39812 comment ; audio.lm2:39842 comment
-date	26 files, 1790 lines	archive.lm2:1486 comment ; archive.lm2:1611 comment ; archive.lm2:1618 comment
-matrix	13 files, 2722 lines	astro.lm2:381 comment ; astro.lm2:382 comment ; astro.lm2:384 comment
-lu	1 files, 8 lines	audio.lm2:18891 matrix_ludecomp_crout ; audio.lm2:18902 matrix_ludecomp_doolittle ; audio.lm2:20039 matrixf_ludecomp_crout
-qr	2 files, 9 lines	audio.lm2:18794 matrix_gramschmidt ; audio.lm2:18873 matrix_qrdecomp_gramschmidt ; audio.lm2:19911 matrixf_gramschmidt
-svd	0 files, 0 lines	нет (искал: \bsvd)
-eigen	1 files, 10 lines	seq.lm2:2988 comment ; seq.lm2:2989 comment ; seq.lm2:2990 comment
-det	3 files, 29 lines	audio.lm2:18715 comment ; audio.lm2:18717 matrix_det ; audio.lm2:19832 comment
-inverse	3 files, 20 lines	audio.lm2:18746 matrix_inv ; audio.lm2:19863 matrixf_inv ; audio.lm2:20440 matrixc_inv
-solve	4 files, 37 lines	audio.lm2:18443 comment ; audio.lm2:18655 comment ; audio.lm2:18665 comment
-fft	2 files, 213 lines	audio.lm2:6834 fftfilt_cccf_arguments ; audio.lm2:6839 comment ; audio.lm2:6842 fftfilt_cccf_copy
-random	19 files, 1828 lines	archive.lm2:1855 comment ; archive.lm2:7375 comment ; archive.lm2:7376 comment
-diff	1 files, 2 lines	archive.lm2:14379 comment ; archive.lm2:14382 comment
-compress	15 files, 2790 lines	archive.lm2:81 comment ; archive.lm2:83 comment ; archive.lm2:99 comment
-zip	1 files, 297 lines	archive.lm2:298 comment ; archive.lm2:301 comment ; archive.lm2:314 comment
-crypto	7 files, 2503 lines	archive.lm2:6194 comment ; archive.lm2:6196 comment ; archive.lm2:6197 comment
-sha	4 files, 173 lines	archive.lm2:3551 CSha256 ; archive.lm2:4794 comment ; archive.lm2:5682 mixed_ref_CSha256_ref_Byte
-base64	5 files, 94 lines	crypto.lm2:2316 comment ; crypto.lm2:2320 comment ; crypto.lm2:2322 bin2base64
-json	7 files, 805 lines	audio.lm2:55879 comment ; audio.lm2:55895 comment ; audio.lm2:55911 comment
-bigint	4 files, 75 lines	code.lm2:1676 sljit_emit_op2cmpz ; crypto.lm2:20596 comment ; document.lm2:9681 QCBORDecode_GetBignumInMapSZ
-decimal	14 files, 2094 lines	astro.lm2:3036 comment ; audio.lm2:31343 comment ; audio.lm2:31349 comment
-uuid	3 files, 48 lines	document.lm2:9637 pCtx_szLabel_uTagRequirement_pUUID_to_void ; document.lm2:9646 comment ; document.lm2:9648 QCBORDecode_GetBinaryUUIDInMapSZ
+theme	method_name_hits	method_names (file:line name, first 3)	comment_word_hits	comment_words (file:line, first 2)
+sort	63	archive.lm2:6311 HeapSort ; audio.lm2:19271 optim_sort ; db.lm2:1887 opts_sort_to_void	136	archive.lm2:6307 ; archive.lm2:6308
+hash	579	archive.lm2:1136 XXH32_hash_t ; archive.lm2:1166 XXH64_hash_t ; archive.lm2:1527 input_length_seed_to_XXH32_hash_t	1248	archive.lm2:1534 ; archive.lm2:1535
+heap	107	archive.lm2:6311 HeapSort ; archive.lm2:8327 mz_zip_extract_archive_file_to_heap_v2 ; archive.lm2:8395 mz_zip_extract_archive_file_to_heap	155	archive.lm2:8445 ; archive.lm2:9608
+regex	98	document.lm2:9609 pCtx_szLabel_uTagRequirement_pRegex_to_void ; document.lm2:9620 QCBORDecode_GetRegexInMapSZ ; document.lm2:10160 pCtx_nLabel_uTagRequirement_pRegex_to_void	69	document.lm2:9618 ; document.lm2:10169
+utf8	268	crypto.lm2:20051 mbedtls_asn1_write_utf8_string ; db.lm2:923 UTF8PROC_DLLEXPORT_const_char ; db.lm2:933 UTF8PROC_DLLEXPORT_const_utf8proc_property_t	573	audio.lm2:39795 ; audio.lm2:39812
+date	680	archive.lm2:1620 LZ4F_compressUpdate ; archive.lm2:2229 XXH32_update ; archive.lm2:2278 XXH64_update	1641	archive.lm2:1486 ; archive.lm2:1611
+matrix multiply	18	audio.lm2:18839 matrix_mul_hermitian ; audio.lm2:18854 matrix_mul_transpose ; audio.lm2:18942 matrix_mul	0	
+matrix det	14	audio.lm2:18717 matrix_det ; audio.lm2:19834 matrixf_det ; audio.lm2:20485 matrixc_det	0	
+matrix inverse	17	audio.lm2:18746 matrix_inv ; audio.lm2:19863 matrixf_inv ; audio.lm2:20440 matrixc_inv	3	number.lm2:17351 ; number.lm2:17353
+LU	8	audio.lm2:18891 matrix_ludecomp_crout ; audio.lm2:18902 matrix_ludecomp_doolittle ; audio.lm2:20039 matrixf_ludecomp_crout	0	
+QR	8	audio.lm2:18794 matrix_gramschmidt ; audio.lm2:18873 matrix_qrdecomp_gramschmidt ; audio.lm2:19911 matrixf_gramschmidt	0	
+SVD	0	нет (искал: svd)	0	
+eigen	1	seq.lm2:2996 ke_eigen_sd	9	seq.lm2:2988 ; seq.lm2:2989
+linear solve	30	audio.lm2:18657 matrix_cgsolve ; audio.lm2:18667 matrix_linsolve ; audio.lm2:19645 matrixf_cgsolve	296	archive.lm2:1792 ; archive.lm2:9731
+FFT	191	audio.lm2:6834 fftfilt_cccf_arguments ; audio.lm2:6842 fftfilt_cccf_copy ; audio.lm2:6852 fftfilt_cccf_destroy	339	audio.lm2:6839 ; audio.lm2:6849
+random	217	archive.lm2:7378 XzUnpacker_PrepareToRandomBlockDecoding ; audio.lm2:5775 chromosome_init_random ; code.lm2:2863 SDLTest_RandomIntegerInRange	1611	archive.lm2:1855 ; archive.lm2:7375
+diff	0	нет (искал: \bdiff)	296	archive.lm2:1324 ; archive.lm2:1935
+compress	531	archive.lm2:1006 LZ4F_compressOptions_t ; archive.lm2:1026 LZ4F_decompressOptions_t ; archive.lm2:1242 compressBound	2259	archive.lm2:81 ; archive.lm2:83
+zip	93	archive.lm2:288 zip_strerror ; archive.lm2:292 zipname_filenames_len_to_int ; archive.lm2:304 zip_create	346	archive.lm2:298 ; archive.lm2:301
+crypto	1179	archive.lm2:6199 AesCbc_Decode ; archive.lm2:6207 AesCbc_Decode_HW ; archive.lm2:6215 AesCbc_Decode_HW_256	1339	archive.lm2:6194 ; archive.lm2:6196
+sha	243	archive.lm2:3551 CSha256 ; archive.lm2:5682 mixed_ref_CSha256_ref_Byte ; archive.lm2:5690 Sha256_Final	125	archive.lm2:4794 ; archive.lm2:5687
+base64	25	crypto.lm2:2322 bin2base64 ; crypto.lm2:2403 base64_encoded_len ; crypto.lm2:5780 base642bin	69	crypto.lm2:2316 ; crypto.lm2:2320
+json	238	db.lm2:2255 out_json_len_error_to_native_bool ; db.lm2:2269 gcp_access_token_try_parse_from_json ; db.lm2:2291 out_json_len_error_to_native_bool	567	audio.lm2:55879 ; audio.lm2:55895
+bigint	2	code.lm2:1676 sljit_emit_op2cmpz ; number.lm2:11 bigint	3	number.lm2:1438 ; number.lm2:1769
+decimal	203	base_mpdecimal.help.lm2:1 C99Help_base_mpdecimal ; db.lm2:1023 bson_decimal128_t ; db.lm2:8430 ref_const_bson_decimal128_t	1891	astro.lm2:3036 ; audio.lm2:31343
+uuid	24	document.lm2:9637 pCtx_szLabel_uTagRequirement_pUUID_to_void ; document.lm2:9648 QCBORDecode_GetBinaryUUIDInMapSZ ; document.lm2:10188 pCtx_nLabel_uTagRequirement_pUUID_to_void	24	document.lm2:9646 ; document.lm2:10197

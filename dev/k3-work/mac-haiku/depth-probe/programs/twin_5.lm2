@@ -14,7 +14,6 @@ Probe:
         go:
             throws: copy(@(Probe\Callee\f\throws))
             return: Probe\Callee\f(1, depth := 2)
-        return: int
         run:
             throws: copy(@(Caller\go\throws))
             return: Caller\go()

@@ -16,7 +16,6 @@ Probe:
         return: int
         go:
             return: Probe\Pair\add(.(2)Probe\Callee\h(1), 5)
-        return: int
         run:
             return: Outer\go()
     return: int

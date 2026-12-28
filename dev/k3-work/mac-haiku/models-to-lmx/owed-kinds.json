@@ -169,11 +169,11 @@
  },
  "M6:234": {
   "kind": "program",
-  "note": "rule: an assignment into an existing Array copies and keeps the destination's identity, parent and TypeRef; the source stays its own instance (ARRAY_STORAGE.en.md:346-347). Target program: an alias of the destination sees the new elements, and a later write to the source does not reach the destinati"
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M6:248": {
   "kind": "program",
-  "note": "rule: the capacity query of a dynamic Array with no reserve entry returns its length (ARRAY_STORAGE.en.md:237-239). Target program: an equal-length dynamic Array of two elements with no reserve entry; sys.capacity gives 2. The fixed refusals are already covered by sys_fixed_capacity, sys_fixed_reser"
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M6:259": {
   "kind": "program",
@@ -233,7 +233,7 @@
  },
  "M3:100": {
   "kind": "program",
-  "note": "program: write a new program for the failure part (test lines 107-109: the selected arm raises ChosenFailure and the caller must catch or declare it), next to f3_08a-c. Rule: html/LMX_semantics.en.md:1795. Catch is already written (f3_03b answers 42 on both roads), and no author question blocks it."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M3:111": {
   "kind": "form",
@@ -413,15 +413,15 @@
  },
  "M5:22": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:5 (the declaration invents no empty array) and :225 (dynamic when an axis is unspecified). Target: new program that declares v :[]int with no initializer, reads length 0, checks that a second declaration is a separate value, and grows it with sys.resize."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:32": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:138 (var :[2][5]int has storage of ten elements, is fixed, has no capacity; no zero fill is promised). Target: new program var :[2][5]int with all ten elements written and one read back; the zero-fill part stays model-only. Mapping error to fix: dispositions names f5_02 for"
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:43": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:224 and :645-647 (an explicit [2][0][3]int keeps its empty shape and an instance descriptor; no capacity). Target: new program z :[2][0][3]int with length 0 and rank 3; sys.resize refused in words as sys_array_fixed (acceptance_cases.tsv:1245) does."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:104": {
   "kind": "program",
@@ -429,15 +429,15 @@
  },
  "M5:115": {
   "kind": "program",
-  "note": "rule: LMX_semantics.en.md:1988 (a number is checked as an address candidate for the receiving pointer type; a refused candidate leaves the target unchanged). Target: new program: take the address of a variable, turn it into a number, assign it back to a pointer place (accepted); assign a candidate o"
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:139": {
   "kind": "program",
-  "note": "rule: LMX_semantics.en.md:1950 (a single @ is a void pointer) and :1988 (a number is checked as an address candidate). Target: new program: a @ place assigned a positive number, then 0 (null), read back. Open point, not blocking: the test also admits -8; the cited lines do not say whether a negative"
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:150": {
   "kind": "program",
-  "note": "rule: LMX_semantics.en.md:1987 (a pointer place stores the admitted address); ARRAY_STORAGE.ru.md section 1 declares a depth-2 place ptr_to_ptr :@(2)int. Target: new program: a :@(2)int place assigned a depth-1 pointer value (refused in words, target unchanged) and a numeric address candidate (store"
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:166": {
   "kind": "form",
@@ -453,7 +453,7 @@
  },
  "M5:214": {
   "kind": "interpreter",
-  "note": "flat offset past the end: the compiled road writes past the Array; program to be written with a SKIP entry (mac-haiku)"
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): interpreter owed; see the reason in the table"
  },
  "M5:221": {
   "kind": "interpreter",
@@ -468,12 +468,12 @@
   "note": "form: slice index form with a negative step (SliceSpec(step=-1) over a zero-extent Array). The probe scalar_offset(source, (0,)), past the end of length 0, is an interpreter-only check (README Narrowing). The zero-extent rank part is a program."
  },
  "M5:249": {
-  "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:589-596 (';' ends an anonymous Structure; the two forms are equal). The disposition's 'no row covers it' is wrong for the fixed [3][2]int case, which rule_g0960_01a already checks. Target: new program with the dynamic [][]int: `[1 2; 3 4; 5 6]` and `[[1 2] [3 4] [5 6]]` equ"
+  "kind": "interpreter",
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): interpreter owed; see the reason in the table"
  },
  "M5:259": {
-  "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:592-600 (the ';' form and the nested form are equal; flat storage 1,2,3,1,2,4,1,2,3 for a=1, b=2, c=3, d=4). Target: the same new program as M5:249, with the test rows 1 2 3 / 1 2 4 / 1 2 3 and the flat storage checked by index."
+  "kind": "interpreter",
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): interpreter owed; see the reason in the table"
  },
  "M5:267": {
   "kind": "form",
@@ -509,19 +509,19 @@
  },
  "M5:370": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:696-698 (one remaining size is derived by exact division; a flat remainder is checked at any depth). Target: new program `m :[][3]int [1 2 3 4 5 6]` (flat stream, no rows): length 6, shape (2, 3), m[1][2] = 6."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:384": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:230-231 (the reserve value does not create a new TypeRef). Target: new program: two []int of length 2, sys.reserve(8) on one; their types are equal (as type_of_array checks), and sys.capacity gives 8 and 2."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:394": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:788-790 (resize keeps the instance and TypeRef; length and storage change). Target: new program `a :[][2]int [1 2]`: sys.reserve(6), sys.resize(4) with the new values kept, sys.capacity 6, and a resize to 5 refused in words (the test's ShapeDiagnostic)."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:405": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:699-700 (a written zero size needs zero elements; other unknown axes stay unknown). Target: new program `z :[][3]int []`: length 0 and shape (0, 3), with the written 3 kept."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:421": {
   "kind": "form",
@@ -533,11 +533,11 @@
  },
  "M5:441": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:104-106 (a line break does not set an axis or row boundary). Target: new program: `[][3]int` from twelve values written over several physical lines gives shape (4, 3); the axes (None, 5) are refused."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:449": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:624-625 and :681-689 (the rank-two rule applies to the next axes above rank two). Target: new program with the rank-three initializer `[][2][2]int` given as complete nested groups, flat groups and mixed groups. The single-element nested form is written (rule_s0126_02b); no "
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:458": {
   "kind": "form",
@@ -557,10 +557,10 @@
  },
  "M5:522": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:806-807 (a field copy moves the stored record addresses into the destination slots, without copying records or changing their parent). Target: new program: copy a Structure's []@ field to another; change a record through the copy and read it through the original."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M5:538": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:429-432 (an Array stores its declared elements directly; []lmx stores checked pointers). Target: new program: a []int of [3 5 8] holds the three values with no records; a []lmx of two links to one Structure gives the same target for both elements."
+  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  }
 }

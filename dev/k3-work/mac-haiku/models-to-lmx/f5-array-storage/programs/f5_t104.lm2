@@ -1,19 +1,18 @@
-# f5_t104; array_storage_reference_test.py: test_pointer_rhs_is_obtained_once_without_evaluating_a_target
+# f5_t104; array_storage_reference_test.py: test_pointer_rhs_is_obtained_once_without_evaluating_a_target (take in a group of its own; one return per group)
 # contract: LMX_semantics :1983 obtains the right-hand side once, so take() runs once: calls is 1 and p holds the address of target (7): 1 * 10 + 7 = 17
-# ARRAY_STORAGE.ru.md:690 is about initializer elements; the pointer right side is LMX_semantics :1983
-# forms: number_to_pointer.lm2:7 (return: @int before a member), f5_10 (member counter), ownership.lm2:535 (pointer := call), pointer_field_address.lm2:13 (@(path)), routed_places.lm2:12 (p :@int 0)
-F5_T104:
-    import: @layout
+Take104:
     calls :int 0
     target :int 7
     return: @int
     take:
-        F5_T104\calls := F5_T104\calls + 1
-        hold :@int @(F5_T104\target)
+        Take104\calls := Take104\calls + 1
+        hold :@int @(Take104\target)
         return: hold
+F5_T104:
+    import: @layout
     return: int
     run:
         p :@int 0
-        p := F5_T104\take()
-        return: F5_T104\calls * 10 + p@
+        p := Take104\take()
+        return: Take104\calls * 10 + p@
 end: F5_T104

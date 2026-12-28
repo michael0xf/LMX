@@ -1,0 +1,15 @@
+# f5_t508b; array_storage_reference_test.py: the same as f5_t508 without import: @layout (does the interpreter signal fall without it?)
+# contract: ARRAY_STORAGE.ru.md:445 and :451; kernel rows field_slot_replaced and interpreter_field_slot; the same program without the import line (opus, 27 Dec)
+F5_T508B:
+    second :int 20
+    return: int
+    run:
+        before :int F5_T508B\second
+        slots :@[]@ @F5_T508B
+        replacement :int 21
+        slots[0] := @replacement
+        after :int F5_T508B\second
+        if: after != 20 && after != 21
+            return: 1
+        return: before
+end: F5_T508B

@@ -6,7 +6,6 @@ Probe:
     get:
         Probe\calls := Probe\calls + 1
         return: 0
-    return: int
     run:
         c :int (0 && (5 .(Probe\get())+ 6))
         d :int (1 || (5 .(Probe\get())+ 6))

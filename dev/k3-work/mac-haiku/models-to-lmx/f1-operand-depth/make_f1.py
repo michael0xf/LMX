@@ -81,6 +81,12 @@ CASES = [
 CASES.extend(NIL_CASES)
 
 
+# WALK-NOTES 74 (opus, 27 Dec): one result description per group; the shared rule is in one_return.py
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from one_return import one_return
+
+
 def main():
     expected, manifest = ['program\texpected'], ['program\thost_test\tcontract_source\texpected']
     for name, test, source, value, text in CASES:
@@ -88,7 +94,7 @@ def main():
             value, source = 'record', 'PENDING by fable_pc (expectation not fixed): ' + source
         header = (f'# {name}; operand_depth_reference_test.py: {test}\n'
                   f'# contract: {source}\n')
-        body = header + text
+        body = header + one_return(text)
         (P / f'{name}.lm2').write_text(body, encoding='utf-8', newline='\n')
         twin = '\n'.join(line for line in body.split('\n') if not line.startswith('end: '))
         (TW / f'{name}.lm3').write_text(twin, encoding='utf-8', newline='\n')

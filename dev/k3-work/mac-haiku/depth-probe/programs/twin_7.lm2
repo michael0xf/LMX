@@ -16,7 +16,6 @@ Probe:
         return: int
         go:
             return: Probe\Pair\add(Probe\Callee\h(1, depth := 2), 5)
-        return: int
         run:
             return: Outer\go()
     return: int

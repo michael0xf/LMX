@@ -207,6 +207,11 @@ Probe:
 end: Probe
 '''))
 
+# WALK-NOTES 74 (opus, 27 Dec): one result description per group; the shared rule is in one_return.py
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from one_return import one_return
+
 for n, what, path, args, template in PAIRS:
     probe_text = template.replace('@@CALL@@', probe_call(path, args))
     twin_text = template.replace('@@CALL@@', twin_call(path, args))
@@ -214,9 +219,9 @@ for n, what, path, args, template in PAIRS:
                if l[:1] in '+-' and l[:3] not in ('+++', '---')]
     assert len(changed) == 2, (n, changed)   # one removed line and one added line: the call line
     with open(os.path.join(PROG, f'probe_{n}.lm2'), 'w', encoding='utf-8') as f:
-        f.write(probe_text)
+        f.write(one_return(probe_text))
     with open(os.path.join(PROG, f'twin_{n}.lm2'), 'w', encoding='utf-8') as f:
-        f.write(twin_text)
+        f.write(one_return(twin_text))
     print(f'pair {n}: {what}')
     print('   probe:', probe_call(path, args))
     print('   twin: ', twin_call(path, args))

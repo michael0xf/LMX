@@ -97,13 +97,19 @@ HOST_ONLY = [
 ]
 
 
+# WALK-NOTES 74 (opus, 27 Dec): one result description per group; the shared rule is in one_return.py
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from one_return import one_return
+
+
 def main():
     expected, manifest = ['program\texpected'], ['program\thost_test\tcontract\texpected']
     for name, test, contract, value, text in CASES:
         if name in {'f2_09', 'f2_10', 'f2_11', 'f2_17'}:
             value, contract = 'record', 'PENDING by fable_pc (expectation not fixed): ' + contract
         header = f'# {name}; operation_call_reference.py via the host test: {test}\n# contract: {contract}\n'
-        body = header + text
+        body = header + one_return(text)
         (P / f'{name}.lm2').write_text(body, encoding='utf-8', newline='\n')
         twin = '\n'.join(line for line in body.split('\n') if not line.startswith('end: '))
         (TW / f'{name}.lm3').write_text(twin, encoding='utf-8', newline='\n')

@@ -18,7 +18,6 @@ Probe:
                 NotChosen:
                     return: 7
             return: value
-        return: int
         run:
             return: Caller\go()
     return: int

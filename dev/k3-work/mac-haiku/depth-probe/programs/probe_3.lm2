@@ -7,7 +7,6 @@ Probe:
             x :int
             depth :int 0
             return: x + n
-        return: int
         go:
             return: Probe\Stranger\call(1)
     Stranger:

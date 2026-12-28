@@ -13,7 +13,6 @@ Probe:
         go:
             context: k :int 3
             return: .(2)Probe\Callee\f(1)
-        return: int
         run:
             return: Caller\go()
     return: int

@@ -6,15 +6,12 @@ Probe:
     cond:
         Probe\calls := Probe\calls + 1
         return: 2
-    return: int
     yes:
         Probe\calls := Probe\calls + 1
         return: 17
-    return: int
     no:
         Probe\calls := Probe\calls + 1
         return: 99
-    return: int
     run:
         chosen :int (Probe\cond() ? Probe\yes() : Probe\no())
         return: chosen * 10 + Probe\calls

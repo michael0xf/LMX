@@ -14,7 +14,6 @@ Probe:
         go:
             throws: copy(@(Probe\Callee\f\throws))
             return: .(2)Probe\Callee\f(1)
-        return: int
         run:
             throws: copy(@(Caller\go\throws))
             return: Caller\go()

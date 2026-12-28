@@ -1,0 +1,62 @@
+include: "<stdio.h>"
+
+# THE CONTROL LETTERS LIVE (mac, 28 December; DEBUG-STAND-AND-STEP, section 5): `pause` to a Thread that runs nothing is kept on it; the call that comes next stands at its
+# first statement (`pause` is answered then: outcome standing); `continue`, already waiting in the box, is taken there and answered (running); the call runs to its end (11).
+# Exit 0 = the three answers came and the value is 11
+Busy:
+    step :int 0
+    work:
+        return: int
+        state:
+            Busy\step := Busy\step + 1
+            Busy\step := Busy\step + 10
+            return: Busy\step
+Seen:
+    replies :int 0
+    value :int 0
+    first:
+        @KernelLmx: got
+        show:
+            Seen\replies := Seen\replies + 1
+            text :@KernelLmx sys.toLmx(got)
+            c.printf("pause answered: %.*s\n", (cast: (int) length(text)), (cast: (@char) text\storage))
+    third:
+        @KernelLmx: got
+        show:
+            Seen\replies := Seen\replies + 1
+            text :@KernelLmx sys.toLmx(got)
+            c.printf("continue answered: %.*s\n", (cast: (int) length(text)), (cast: (@char) text\storage))
+    result:
+        number :int
+        take:
+            Seen\replies := Seen\replies + 1
+            Seen\value := number
+Client:
+    turns :int 0
+    worker :@ 0
+    return: int
+    go:
+        Client\turns := Client\turns + 1
+        if: Client\turns = 1
+            Client\worker := sys.thread(@Busy)
+            other :@ Client\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "pause")
+                answer:
+                    Seen\first\show
+            post:
+                ask:
+                    other\work\state()
+                answer:
+                    Seen\result\take
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "continue")
+                answer:
+                    Seen\third\show
+        if: Seen\replies < 3 && Client\turns < 100
+            sys.endturn()
+        c.printf("replies %d, value %d\n", Seen\replies, Seen\value)
+        return: (cast: (int) (Seen\replies != 3 || Seen\value != 11))
+Client\go()

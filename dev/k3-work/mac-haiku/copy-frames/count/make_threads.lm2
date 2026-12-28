@@ -1,0 +1,24 @@
+# A MADE THREAD COPIES WHAT ITS CODE NAMES WHEN IT IS MADE (the rule of copied_reads.lm2): ThreadWorker names one place of its own Structure,
+# one place of the neighbour ThreadShared and one place of the program's Structure, so each `sys.thread(@ThreadWorker)` copies all three.
+# The program makes 500 Threads, one a turn, keeps the last one in `worker` and asks none of them. Exit 0 = 500 Threads made.
+ThreadShared:
+    k :int 7
+ThreadWorker:
+    here :int 1
+    reads:
+        return: int
+        state:
+            return: ThreadWorker\here + ThreadShared\k + MakeThreads\s
+MakeThreads:
+    import: @layout
+    s :int 2
+    made :int 0
+    worker :@ 0
+    return: int
+    turn:
+        MakeThreads\made := MakeThreads\made + 1
+        MakeThreads\worker := sys.thread(@ThreadWorker)
+        if: MakeThreads\made < 500
+            sys.endturn()
+        return: 0
+end: MakeThreads

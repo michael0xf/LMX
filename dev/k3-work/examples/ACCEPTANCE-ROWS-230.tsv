@@ -20,3 +20,18 @@ step_call_under_modifier	../programs/step_call_under_modifier.lm2	Probe\run	refu
 step_call_under_modifier_letter	../programs/step_call_under_modifier_letter.lm2	-	126	a call through such a step (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
 step_write_under_modifier	../programs/step_write_under_modifier.lm2	Probe\run	refused:11 a step of a path takes a physical field	a write through such a step
 step_write_under_modifier_letter	../programs/step_write_under_modifier_letter.lm2	-	126	a write through such a step (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+# a declaration inside an expression gives the value assigned (inner-declaration, LMX_semantics :606)
+inner_declaration_s0599_01a	../programs/inner_declaration_s0599_01a.lm2	Probe\run	6	s0599/01a: a declaration inside an expression gives the value assigned
+inner_declaration_s0599_01a_letter	../programs/inner_declaration_s0599_01a_letter.lm2	-	6	s0599/01a: a declaration inside an expression gives the value assigned (the interpreter, by a letter)
+inner_declaration_s0599_01b	../programs/inner_declaration_s0599_01b.lm2	Probe\run	9	s0599/01b
+inner_declaration_s0599_01b_letter	../programs/inner_declaration_s0599_01b_letter.lm2	-	9	s0599/01b (the interpreter, by a letter)
+inner_declaration_read_after	../programs/inner_declaration_read_after.lm2	Probe\run	8	the declared name is seen after the expression
+inner_declaration_read_after_letter	../programs/inner_declaration_read_after_letter.lm2	-	8	the declared name is seen after the expression (the interpreter, by a letter)
+inner_declaration_while	../programs/inner_declaration_while.lm2	Probe\run	34	a declaration in the condition of `while:` is assigned at every check
+inner_declaration_while_letter	../programs/inner_declaration_while_letter.lm2	-	34	a declaration in the condition of `while:` is assigned at every check (the interpreter, by a letter)
+inner_declaration_double	../programs/inner_declaration_double.lm2	Probe\run	5	the value is converted as in a declaration
+inner_declaration_double_letter	../programs/inner_declaration_double_letter.lm2	-	5	the value is converted as in a declaration (the interpreter, by a letter)
+inner_declaration_two	../programs/inner_declaration_two.lm2	Probe\run	11	two declarations in one expression
+inner_declaration_two_letter	../programs/inner_declaration_two_letter.lm2	-	11	two declarations in one expression (the interpreter, by a letter)
+inner_declaration_if	../programs/inner_declaration_if.lm2	Probe\run	14	a declaration in the condition of `if:`
+inner_declaration_if_letter	../programs/inner_declaration_if_letter.lm2	-	14	a declaration in the condition of `if:` (the interpreter, by a letter)

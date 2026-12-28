@@ -1,0 +1,61 @@
+# Соседи для групповых присваиваний и `return: (… …)`: строки build/mac/acc230-table.tsv как есть, программа содержит `(… …) :=` или `return: (… …)`; не больше 60, одна строка на программу.
+walk_random_s2	walk_random_s2.lm2	WalkRandomCheck2\run	0	full seed 2; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3	walk_random_s3.lm2	WalkRandomCheck3\run	0	full seed 3; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1	walk_random_c1.lm2	WalkRandomCheck11\run	0	compatible seed 1 (the same families without conditional and x++): every result and final place is its builder value
+walk_random_c2	walk_random_c2.lm2	WalkRandomCheck12\run	0	compatible seed 2 (as c1)
+walk_random_c3	walk_random_c3.lm2	WalkRandomCheck13\run	0	compatible seed 3 (as c1)
+walk_random_s2_negative_control	walk_random_s2_negative_control.lm2	WalkRandomCheck2\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3_negative_control	walk_random_s3_negative_control.lm2	WalkRandomCheck3\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1_negative_control	walk_random_c1_negative_control.lm2	WalkRandomCheck11\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_c2_negative_control	walk_random_c2_negative_control.lm2	WalkRandomCheck12\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_c3_negative_control	walk_random_c3_negative_control.lm2	WalkRandomCheck13\run	1	control: one expected place of W3 changed by one; must FAIL and print W3 differs
+walk_random_s2_branch_control	walk_random_s2_branch_control.lm2	WalkRandomCheck2\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1); needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_s3_branch_control	walk_random_s3_branch_control.lm2	WalkRandomCheck3\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1); needs the tool built from a tree with sonnet 83b49d989 and 84a8402b1 (conditional, x++, array initial value); refused until then
+walk_random_c1_branch_control	walk_random_c1_branch_control.lm2	WalkRandomCheck11\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+walk_random_c2_branch_control	walk_random_c2_branch_control.lm2	WalkRandomCheck12\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+walk_random_c3_branch_control	walk_random_c3_branch_control.lm2	WalkRandomCheck13\run	1	control: the last if comparator of the program turned round; must FAIL (exit 1)
+interpreter_check	interpreter_check.lm2	InterpreterCheck\run	0	the interpreter runs a method of a graph read from a text: a value of each case, and a refusal by its rule
+interpreter_random_s1	interpreter_random_s1.lm2	InterpreterRandomCheck\run	0	helper: random methods by both roads, seed 1, with its control
+interpreter_random_s2	interpreter_random_s2.lm2	InterpreterRandomCheck2\run	0	helper: random methods by both roads, seed 2, with its control
+family_types	family/family_types.lm2	TypesFamilyVL\run	0	every operator over the TYPEs of the numbers, one cell for each, compared with the value the books give
+family_types_control	control/family_types_control.lm2	TypesFamilyVL\run	1	its control: one expected value changed, one line that names the cell
+pointer_family	family/pointer_family.lm2	PointerFamily\run	0	the matrix of pointer: every operator and place, each cell against the value the books give (haiku)
+pointer_control	control/pointer_control.lm2	PointerFamily\run	1	its control: one expected value changed, one line that names the cell
+group_assign	group_assign.lm2	GroupAssign\run	0	a group assignment as the book writes it: both sides unfolded, every value held before the places are written
+group_arrays	group_arrays.lm2	GroupArrays\run	0	Arrays in the assignment of a group: every source is held first, then each place takes its elements
+group_arrays_mixed	group_arrays_mixed.lm2	GroupArraysMixed\run	0	Arrays and numbers in one assignment of a group
+group_elements	group_elements.lm2	GroupElements\run	0	two Structure elements exchange by a group
+group_run_length	group_run_length.lm2	GroupRunLength\run	134	a pair of a group whose count is short at run ends the run before a store
+array_other_type	array_other_type.lm2	ArrayOtherType\run	0	elements of another TYPE are converted one by one
+group_pointer_takes_array	group_pointer_takes_array.lm2	GroupPointerTakesArray\run	0	a pointer place of a group assignment keeps the address of an Array, as a single assignment does
+sljit_int	sljit_int.lm2	SljitInt\run	0	packages: sljit; SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)
+group_fill	group_fill.lm2	GroupFill\run	0	a single value fills an Array place of a group
+sljit_wide	sljit_wide.lm2	SljitWide\run	0	packages: sljit; SLJIT slice 2b: methods over long and pointers from the graph of their L1, C and SLJIT (and the interpreter for numbers)
+group_return_not_written	group_return_not_written.lm2	GroupReturnNotWritten\run	refused:15 a call that can fail inside a larger expression) run in GroupReturnNotWritten\run	a group return assigned to a group of locals, from e099: the group is taken since 198, the call that throws before it is not written yet
+interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
+root_e099	root_e099.lm2	E099\run	refused:15 throws expression (a call that can fail inside a larger expression)	a returned group behind a call that throws, not written yet
+root_group_count	root_group_count.lm2	GroupReturnB\run	refused:11 the two sides of a group assignment have different numbers of places	a group returned by a call, assigned to a group
+root_group_next	root_group_next.lm2	GroupReturnE\run	0	one method called twice: the first result held keeps its elements
+root_group_swap	root_group_swap.lm2	GroupReturnC\run	0	a group returned by a call, assigned to a group
+root_group_three	root_group_three.lm2	GroupReturnA\run	0	a group returned by a call, assigned to a group
+root_group_twice	root_group_twice.lm2	GroupReturnD\run	0	the second element of a group result, through its slot
+root_book_p_e099	root_book_p_e099.lm2	P_E099_NOTHROWS\run	0	example 99 without throws: a group of three elements returned (book :1857)
+interpreter_told	interpreter_told.lm2	InterpreterTold\run	0	the TYPE of an expression told without evaluating it, in the interpreter: the branch of a conditional not chosen, choose(type(EXPRESSION))
+interpreter_fill	interpreter_fill.lm2	InterpreterFill\run	0	in the interpreter a group assignment fills an Array at its place with the value, every right value taken before the first store (the case group_fill)
+interpreter_wide_operands	interpreter_wide_operands.lm2	InterpreterWideOperands\run	0	a wchar_t operand is promoted to int, in the interpreter
+block_e110	../programs/book/e110.lm2	E110\run	0	the author's block, example 112 (LMX_semantics.en.md:2472)
+block_p_e099_nothrows	../programs/book/p_e099_nothrows.lm2	P_E099_NOTHROWS\run	0	the author's block, p_e099_nothrows (part: without the example's `throws:` line): example 101 (LMX_semantics.en.md:2001)
+sljit_widths	sljit_widths.lm2	SljitWidths\run	0	packages: sljit; SLJIT: every integer width, signed and unsigned, C, interpreter and SLJIT over a table of edges
+callback_graph	callback_graph.lm2	CallbackGraph\run	0	own: (a row already in the table: this note) a handler by address called back by C reads its graph; the entry takes it
+refused_callback_hidden	refused_callback_hidden.lm2	CallbackHidden\run	refused:15 the address of a method that needs a place of an owner above is kept, called or given to C	the same refusal, its words name the reason now
+interpreter_store_table	interpreter_store_table.lm2	InterpreterStoreTable\run	0	a store into a place asks the conversion table, as the translator does
+interpreter_books	interpreter_books.lm2	InterpreterBooks\run	0	the silent faults of the check of the books, parts B and C, in the interpreter
+interpreter_const	interpreter_const.lm2	InterpreterConst\run	0	const protects a binding in the interpreter as in the translator
+sljit_many	sljit_many.lm2	SljitMany\run	0	packages: sljit; SLJIT: methods of more than four formals inside a unit, C, interpreter and SLJIT
+book_sys98_countervalue	../programs/book_sys98_countervalue.lm2	BOOK_SYS98_COUNTERVALUE\run	1	examples: the block of the book, the answer its text tells
+book_basic162_price	../programs/book_basic162_price.lm2	BOOK_BASIC162_PRICE\run	2	examples: the block of the book, the answer its text tells
+interpreter_book	interpreter_book.lm2	InterpreterBook\run	0	examples: the same blocks asked of the interpreter
+group_assign_unset	group_assign_unset.lm2	GroupAssignUnset\run	0	a group assignment gives every place of its left its value, a place never written among them
+interpreter_group_assign_unset	interpreter_group_assign_unset.lm2	InterpreterGroupAssignUnset\run	0	the same in the interpreter; a right side that reads no value is refused
+group_assign_copy	group_assign_copy.lm2	GroupAssignCopy\run	0	(with copy.py) a copied Structure on the right gives its fields by position
+interpreter_group_assign_copy	interpreter_group_assign_copy.lm2	InterpreterGroupAssignCopy\run	0	(with copy.py) the same in the interpreter

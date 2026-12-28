@@ -349,3 +349,12 @@ opus: 08fcc70b1 taken for 229; bare field Holder\code() first, then A2. apply_fi
 
 ## 27 December, 22:41
 opus: field taken; piece-in-a-field owed after A2 (README). One run slot until midnight (the whole table of 228 runs). A2 begins.
+
+## 27 December, 22:43
+A2 = apply_convert.py (over apply_filled): primitive conversions in ConversionTable (arena only), interpreter delegates (words stay), filled converts other TYPEs by the actor's table (filled_places updated: converts, forbidden refused). Big numbers stay (library calls through the interpreter). Building + number/interpreter rows (g426.sh, /tmp/k3-coder-a2), one run slot until midnight.
+
+## 27 December, 22:53
+A2 build: two faults of my script mended (the replaced block ended at an inner ---; truncated must not read type). Rebuilding with 310 rows (g426.sh).
+
+## 27 December, 23:02
+mac takes filled's modifier blocks (opus); I touch only the TYPE-mismatch branch of filled (apply_convert) - told mac. A2 build running.

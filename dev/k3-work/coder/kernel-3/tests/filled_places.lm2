@@ -41,14 +41,31 @@ FilledPlaces:
             return: 5
         if: FilledPlaces\int_at\read(places 0U) != 3 || FilledPlaces\int_at\read(places 1U) != 9
             return: 6
-        # a TYPE that is not the input's: refused by words
-        wrong :@KernelLmx FilledPlaces\named\read("x :size_t 9U\n")
-        if: wrong = 0
+        # another TYPE is converted by a route of the actor's table: an integer keeps its value
+        wide :@KernelLmx FilledPlaces\named\read("x :size_t 9U\n")
+        if: wide = 0
             return: 7
-        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target wrong places @words) != 1 || words = 0
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target wide places @words) != 0 || FilledPlaces\int_at\read(places 0U) != 9
             return: 8
-        if: c.strcmp(words "the conversion table has no route from the TYPE of the actual to the TYPE of the input at a call by a record") != 0
+        # no route of the initial table takes a floating value into an integer place
+        part :@KernelLmx FilledPlaces\named\read("y :double 7.75\n")
+        if: part = 0
+            return: 13
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target part places @words) != 1
+            return: 15
+        # a row of the program's own admits it, truncated
+        if: ConversionTable\add\row(arena "double" "int") != 0
             return: 9
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target part places @words) != 0 || FilledPlaces\int_at\read(places 1U) != 7
+            return: 14
+        # forbidden again: refused by words
+        if: ConversionTable\add\forbidden(arena "double" "int") != 0
+            return: 17
+        words := 0
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target part places @words) != 1 || words = 0
+            return: 18
+        if: c.strcmp(words "the conversion table has no route from the TYPE of the actual to the TYPE of the input at a call by a record") != 0
+            return: 16
         # a name of no input
         stray :@KernelLmx FilledPlaces\named\read("w :int 1\n")
         if: stray = 0

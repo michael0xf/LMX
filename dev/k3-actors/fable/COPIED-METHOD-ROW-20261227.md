@@ -194,3 +194,35 @@ the base of point 1, which every arena holds. All three are right in any Thread 
 **The loan while translating** is the translator's own means of finding the kernel's names by the ordinary climb. It
 may stay until the kernel has a root of its own for names (KERNEL-NAMES, slice 5); then the lookup is «the lexical
 chain to a zero parent, then the kernel's root», and the loan goes.
+
+## 8. Section 6 said more than the lines: a named Structure above is NOT carried (mac's row, 27 Dec, late)
+
+mac, dev/k3-work/mac/copied-rows/copied_reads.lm2 with its README (main), on the released 227, by the interpreter: a
+letter's method in a made Thread reads its own group (`CopiedWorker\Box\here`, 30) and does not read
+`CopiedShared\k` (another Structure of the root) nor `CopiedReads\s` (the program's Structure): «a path whose
+Structure is not found is not interpreted yet». The row of section 6, point 3, is red before any machine row.
+
+**My reading was too wide.** `free_carry` (graph_transfer.lm2 :1040-1047) takes a cell of an ancestor only where
+its form is `Printer\field\record` or `Printer\field\declaration`. A named Structure with a body is
+`Printer\field\frame` (printer.lm2 :10-27: record 4, frame 13, declaration 14). So what is carried of the chain is a
+named value of an ancestor (`k :int 7` written in the module itself); a Structure of an ancestor that the code
+names by the first step of a path is passed over in silence. I read that test and did not ask what form a named
+Structure has. mac's other guess (the interpreter looks elsewhere) is not needed: the cell is absent in the copy.
+Asked of mac, to make it sure: the same row with `k :int 7` written at the root and read by its bare name.
+
+**Against the book, and the mend.** 14.3.3: «the complete used graph, including required references». A Structure
+that a carried method names is used. So `free_carry` takes a `frame` too, and what it carries is scanned in its turn
+for the names IT reads and does not declare, by the one map, until nothing new is found («one source target becomes
+one copied target and cycles remain cycles»). What Retention holds stays by its address inside the copy as it does
+now (F17), so the kernel's Structures are not copied by this. More than 4096 names, or a name found in no ancestor,
+are not silence: the first is the refusal of the copy that is there, the second leaves the cell absent and its read
+says words (point 2 of section 6).
+
+**What a program sees, and it follows from the book:** a made Thread that names a Structure of its maker's module
+has its own copy of it, as it stood when the Thread was made; later writes of the maker are not seen there, and its
+own are not seen by the maker (:3635, «Each L3 Thread is independent in lexical context and memory … not … a shared
+program graph»). Sharing goes by letters. To be told to the author as a consequence, not asked.
+
+**For B.** The row is red today on both roads alike, so no machine row can be judged by it yet; steps 1–3 of
+section 5 do not wait. The mend of the copier is a job of its own (who: Opus), and its judge is mac's row, 2730.
+Point 1 of section 6 («one rule, one copier») stands and is the same change seen from the callers.

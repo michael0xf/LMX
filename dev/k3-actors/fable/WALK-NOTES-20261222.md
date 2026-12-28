@@ -3151,3 +3151,20 @@ text of 25 December), in TYPE_REFERENCES :57-58 and in REVISION_2026-12-01 (both
 DECISIONS#name-goes-with-the-record). The Python model keeps a name on the record and has no table from a name to a
 slot; its two tests say that the former name is found no more. My search of html and docs/spec finds no sentence of
 the old model left. His checks: verify_documentation PASS, check_docs OK, 48 of 48 tests of the model.
+
+## 75. The root's exit value where a `catch:` follows the last call (27 Dec; Opus; D, mine; read, nothing run)
+
+The root ends with `Probe\give()` and then `catch:` with a handler; nothing is thrown. **The exit value is the
+call's.** The rule is the book's sentence of section 68 (:3643): «the value of the last statement the root
+executed, where that statement is an expression whose value nobody took». On the straight pass a `catch` is not
+executed: 10.3.2, «Its named handler bodies are skipped on the initial straight-line pass … normal completion then
+continues after the entire catch container». So the last statement executed is the call.
+- Not because `catch:` hooks the statement before it, as `else` and `until` do: «The scope extends to the next
+  `catch` at the same level or to the end of the block … It also covers calls nested inside `if` bodies, loops and
+  anonymous blocks». It is a landing point of the block; the answer is the same for another reason.
+- With the fence or without it: one graph («Оформление не хранится»), one answer; both roads.
+- Where the failure is delivered, the handler's body is code of the root, and the same sentence decides: its last
+  statement executed, where an expression, gives the value; a transfer gives none. So «the handler ends without
+  `return:`» is not 0 by itself, and `return: 3` there is a transfer at an entry that «declares no result, so
+  return at that entry is bare»: none, 0. If 228 answers 3 for it, that is another question and comes to me before
+  it is kept or removed.

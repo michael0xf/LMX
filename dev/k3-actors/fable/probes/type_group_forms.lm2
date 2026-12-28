@@ -1,0 +1,29 @@
+# type_group_forms.lm2 (fable_pc, 28 December 2026; a probe): three writings of one type group — on one line with a colon,
+# in round brackets, and as a block. The author hopes they have long been interchangeable; each method is due 7.
+OneLine:
+    return: int
+    run:
+        int: last := 3, total := 4
+        return: last + total
+Round:
+    return: int
+    run:
+        int(last := 3, total := 4)
+        return: last + total
+Block:
+    return: int
+    run:
+        int:
+            last := 3, total := 4
+        return: last + total
+Column:
+    return: int
+    run:
+        int:
+            last := 3
+            total := 4
+        return: last + total
+Probe:
+    return: int
+    run:
+        return: OneLine\run() + Round\run() + Block\run() + Column\run()

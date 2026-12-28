@@ -1,0 +1,2 @@
+pointer_of_integer	../programs/pointer_of_integer.lm2	Probe\run	0	an integer expression into a bare @ is cast; read back as put
+pointer_int_interp	pointer_int_interp.lm2	PointerIntInterp\run	0	the same by the interpreter

@@ -364,3 +364,15 @@ mac takes filled's modifier blocks (opus); I touch only the TYPE-mismatch branch
 
 ## 27 December, 23:26
 Piece in a field: the interpreter refuses at the call in all three cases (writer alive, ended, receiver only stores); told fable_pc and opus; waiting for fable_pc. apply_229.py (five parts) applies over join228; run once over 228's commit when it is on main. Next: neighbours' places, then NOT-WRITTEN-228 items.
+
+## 27 December, 23:28
+fable ruled piece in a field (WALK-NOTES §78): field holds the written code's Structure address; told opus: interpreter part small, compiled needs a method row for a written piece (230 size) - proposed interpreter in 229, compiled keeps words. examples: no textual overlap. Now item 3 (s1242, s1414, p := -8) while 228 is not yet on main.
+
+## 27 December, 23:32
+item 3: s1242/05a,05b,06a and s1414/01a translate and answer right with my stack (2,1,4,1); p := -8 / 3 - 5 got no cast - apply_ptrint.py, rows ptrint-rows.tsv, building (g435.sh). Then: interpreter half of the stored piece (§78). 228 still not on main.
+
+## 27 December, 23:42
+228 on main 6a9eb0ed1. Running the one stack (apply_229 + apply_stored + apply_ptrint) over it with number/interp/call/pointer rows, g438.sh, /tmp/k3-coder-s229, LMX_LIST=1. Then neighbours, share, tell opus. Join order: mac-opus, me, examples, mac-sonnet.
+
+## 28 December, 01:07
+Stack over 228: 987/989 (two red new tests of mine). apply_ptrint.py (cast + sign in the interpreter) green: opus lays 229 five parts + ptrint into join229. apply_stored.py NOT green (interpreter: stored piece still "statement of this form is not interpreted yet"), opus waits for my word. Next: stored; then mac-numbers' two items (field with method whose result TYPE is a path: translator refuses its own native rows, dev/k3-work/mac-numbers/mathlinear; type(x) of a scalar auto input T gives C that does not compile).

@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        S :@ (
+            field :int 10
+            7
+            field :int 20
+            7
+        )
+        return: 1

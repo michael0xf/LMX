@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        S :@ (a :int 1 b :int 2)
+        return: a

@@ -1,0 +1,8 @@
+# own copy of the semantics of an assignment: `a := a * a` writes into a, so the Array that b names sees the new elements on both roads
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[2]int [3 4]
+        a := a * a
+        return: a[0] + a[1]

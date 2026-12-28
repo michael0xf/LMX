@@ -50,20 +50,28 @@ GROUPS = r'''        state_slot_under_to_int:
             # WHERE A DECLARATION IS EXECUTED (LMX_semantics :1221): `under` is 0 at the level of a statement, 1 inside an operand (lifted), 2 at an actual of a call,
             # 3 inside an operand of an actual. An actual starts afresh: a declaration there is data and a group there is a piece, whose statements are lifted each in its
             # own place when the piece is written; so is the operand of a named actual `name := (…)`, where `:=` names the input (7.6.1); a literal Structure `@(…)`
-            # holds fields. In an operand of an actual `name := value` would write the CALLEE's place (:1217), so there the whole declaration is made before the statement
+            # holds fields. In an operand of an actual `name := value` would write the CALLEE's place (:1217), so there the whole declaration is made before the statement.
+            # 4 inside DATA (a group of several fields, `@(…)`, the value under a bare `:@` or a Structure's declaration): its declarations are fields and declare nothing
+            # in the method; an operand inside a field's value is computed by the method, so a declaration there is lifted
             # what the cell passes down to its parts
             below:
                 arena :@KernelArena state\arena
                 field :int Printer\arena_place\field(arena slot)
                 label :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: field = Printer\field\group && under != 2
+                    several :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: several != 0 && length(several) != 1U
+                        return: 4
                 if: field != Printer\field\frame || label = 0 || Printer\arena_name_word\equals(arena label "\\") != 0
                     return: under
+                if: Printer\arena_name_word\equals(arena label "@") != 0
+                    return: 4
                 if: Printer\arena_name_word\equals(arena label ":=") != 0
-                    if: under >= 2
+                    if: under = 2 || under = 3
                         return: under
                     return: 1
-                if: Printer\arena_name_word\equals(arena label "@") = 0 && (Operations\list_name_to_ref_sign\row(state\ops label) != 0 || Printer\arena_name_word\equals(arena label "return") != 0 || Printer\arena_name_word\equals(arena label "cast") != 0)
-                    if: under >= 2
+                if: (Operations\list_name_to_ref_sign\row(state\ops label) != 0 || Printer\arena_name_word\equals(arena label "return") != 0 || Printer\arena_name_word\equals(arena label "cast") != 0)
+                    if: under = 2 || under = 3
                         return: 3
                     return: 1
                 return: 2
@@ -84,7 +92,7 @@ GROUPS = r'''        state_slot_under_to_int:
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
                 while: at < length(node)
-                    if: Walk\state_slot_under_to_int\holds(state cells + at Walk\state_int_size_int_int_to_int\initial(state field at under passed)) != 0
+                    if: Walk\state_slot_under_to_int\holds(state cells + at Walk\state_int_size_int_int_to_int\initial(state field at under passed node)) != 0
                         return: 1
                     at := at + 1U
                 return: 0
@@ -95,14 +103,28 @@ GROUPS = r'''        state_slot_under_to_int:
             at :size_t
             under :int
             below :int
+            node :@KernelLmx
             return: int
-            # an initial value is an expression of the declaration that runs: it is lifted from
+            # an initial value is an expression of the declaration that runs: it is lifted from; under a bare `:@`, `:lmx` or a Structure's TYPE it is data
             initial:
-                if: field = Printer\field\declaration && at = 2U && under != 2
-                    if: under = 3
-                        return: 3
-                    return: 1
-                return: below
+                if: field != Printer\field\declaration || at != 2U || under = 2
+                    return: below
+                arena :@KernelArena state\arena
+                if: node != 0 && length(node) >= 2U
+                    cells :@@ (cast: (@@) node\storage)
+                    word :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
+                    if: Printer\arena_place\field(arena cells + 1U) = Printer\field\atom && word != 0
+                        bytes :@char (cast: (@char) word\storage)
+                        i :size_t 0U
+                        while: i < length(word) && bytes[i] = '@'
+                            i := i + 1U
+                        if: (i = length(word) && i != 0U) || Printer\arena_name_word\equals(arena word "lmx") != 0
+                            return: 4
+                        if: i = 0U && Types\arena_bytes_description\get(arena bytes length(word)) = 0 && Walk\state_name_to_ref_lmx\structure(state word) != 0
+                            return: 4
+                if: under = 3
+                    return: 3
+                return: 1
         ---
         state_slot_under_to_ref_ref:
             state :@WalkState
@@ -133,7 +155,7 @@ GROUPS = r'''        state_slot_under_to_int:
                 copy :@KernelLmx 0
                 at :size_t 0U
                 while: at < length(node)
-                    here :int Walk\state_int_size_int_int_to_int\initial(state field at under below)
+                    here :int Walk\state_int_size_int_int_to_int\initial(state field at under below node)
                     got :@@ Walk\state_slot_under_to_ref_ref\rewritten(state cells + at here found count)
                     if: got = 0
                         return: 0
@@ -190,7 +212,7 @@ GROUPS = r'''        state_slot_under_to_int:
                         return: slot
                     cells :@@ (cast: (@@) node\storage)
                     # a declaration inside the value is lifted first, in the order of evaluation
-                    inner :@@ Walk\state_slot_under_to_ref_ref\rewritten(state cells + 2U Walk\state_int_size_int_int_to_int\initial(state Printer\field\declaration 2U under 1) found count)
+                    inner :@@ Walk\state_slot_under_to_ref_ref\rewritten(state cells + 2U Walk\state_int_size_int_int_to_int\initial(state Printer\field\declaration 2U under 1 node) found count)
                     if: inner = 0
                         return: 0
                     if: count@ + 1U >= length(found)

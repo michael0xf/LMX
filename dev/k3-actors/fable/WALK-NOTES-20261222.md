@@ -3529,3 +3529,9 @@ head at the root's direct level; the refused ones are of named blocks misused (a
 counted from the root: it opens an unnamed structure in the root; the indent is not dropped. So released 229 is right to refuse
 g0596/01a (the block with no name runs as CODE and `second: 2` in it needs a callable), the reader is not changed, the two programs
 of Astra are mended on her side. The clarification for grammar 2.6.4 and DECISIONS: DOC-CLARIFY-STALE-INDENT-20261228.md.
+
+**Section 81, the documents (28 Dec).** Grammar 2.6.4 in both editions (0ef90f13d, Opus; read by me in place), docs/DECISIONS.md
+«old-indent-after-a-blank-line», the contract docs/spec/LMX_grammar «Сброс уровня» with provenance/grammar.json (94250e1c0,
+mac-opus; read by me). The contract's sentence that stood before — «Отступ следующей строки проверяется от корня и не может заново
+открыть завершённую форму» — already said (2); my search request to finder had named `html/` only. Still owed: helper's fact about
+the tree the released reader builds for the line, then the row of g0596/01a (refused) and its control without the blank line.

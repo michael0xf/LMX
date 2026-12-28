@@ -188,8 +188,10 @@ six checks. Not in it: the depth of an observation beyond scalars; objects reach
 executions of one Thread and a continuation as a target; over and out; machine code between two runs shown as more
 than its entry.
 
-**No IDE is needed to judge it.** The judge is an ordinary LMX program: a parent that starts the child interpreted,
-posts the control calls and reads the replies.
+**No IDE is needed to judge it.** The judge is an ordinary LMX program: a parent that makes a child whose method the
+interpreter runs, posts the control calls and reads the replies. (Corrected 28 December: I had written «starts the child
+interpreted»; no such start exists in `sys.thread`. Today the interpreter runs a method that has no row in the copy, for
+example one that takes the graph. See the last section.)
 
 Rows:
 1. The example. `pause`; the call of the entry; `next` until the position is the `return`; the observation shows
@@ -295,3 +297,39 @@ is refused «as the written value of a declaration is». That was wrong on both 
 **Nothing changes in the language or in 228.** `c :char 300` is 44 and is right; no refusal is owed at a declaration,
 and no count is needed. Three passages of this page are rewritten above (check 6, row 4, the last of «Names»). A
 number that fits NO numeric TYPE is another thing (the grammar, 1.3: an error where a number is required).
+
+## A kept control call on a Thread whose letter runs machine code (fifth's find, 28 December; D, mine; read, nothing run)
+
+fifth, joining the three halves: a letter's method with a native row runs by `by_row`, no point is met, and a `pause` kept on the
+Thread is never answered — not even `finished`, because only the interpreter's end of a run says it. mac's probe stands only
+because its method takes the graph and is interpreted on a child Thread.
+
+The book: 15.5.1 (ru :3077) — the mode is chosen for each Thread at `endturn`; «В интерпретируемом Thread интерпретатор исполняет
+граф и вызывает нативную реализацию метода там, где она есть»; «Вызов выполняется один раз в режиме своего Thread». 15.15.4 —
+«Native calls may be indivisible; debugging neither clears native nor silently changes the mode of a Thread».
+
+1. A marked Thread's letter does not move to the interpreter's road: that would be debugging that clears native. A `pause` asks
+   for a stand at the next point, not for a change of the mode.
+2. A turn that runs only machine code has no point; the stand is not owed. The reply is: it belongs to the Thread's turn, not to
+   the interpreter's run. A turn that ends with a control call still kept and no stand made answers it `finished`, with the value
+   where the call gave one, and the call is spent. The same on both roads.
+3. Cost when nobody debugs: one read of the Thread's cell at the end of a turn that came by a letter; row 12 gets a letter by row.
+4. A stand before a letter's native call (its entry as a point) is not in the first slice.
+5. Rows that step inside a method use a method the interpreter runs (mac's shape), and say why in a comment. A new row: a `pause`
+   kept, a letter whose method has a row — `finished` with the value, on both products.
+
+**Not decided:** the form by which a program asks for an interpreted Thread. 15.5.1 says «при `endturn`» and no more that I have
+read; asked of finder (books, contract, DECISIONS, my pages). No form → a design after the slice, shown to the author.
+
+**The same day, from finder's search (books, contract, DECISIONS; opened by me).** docs/spec/CORE.md :339-351, the author's words
+of 18 December: «The interpreter is its own L3 Thread; the mode is chosen at `endturn`» … it starts «many independent copies of
+itself, one for each interpreted actor» … «The native part stays clean: it carries no API and no provision for the interpreter or
+for any future extension … the compiled native part knows nothing of it» … choosing the interpreter or native code at every method
+«broke the actor architecture and is withdrawn». So point 1 above is the contract's, and point 2 is bounded: the read of the kept
+call sits in the Thread module's end of a turn, never in a method's machine code nor in the call by row.
+
+**A gap, established:** no sentence of the books or the contract gives the FORM by which a program gets an actor run by the
+interpreter — no argument of `sys.endturn`, no field, no operation, no default named (semantics 15.5.1 :3077, :3589, :3987;
+17.7's table of `sys.compile` and `sys.endturn`; editing the graph does not clear native entries, :3386, :4026; no operation that
+takes machine code off a method). It does not block the first slice (rows keep the shape of a method the interpreter runs). It is
+a design owed by me for the IDE (plan item 43), to be shown to the author as a proposal, not asked bare.

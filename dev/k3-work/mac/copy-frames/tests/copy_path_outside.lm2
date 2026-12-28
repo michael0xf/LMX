@@ -1,6 +1,6 @@
-# THE TARGET OUTSIDE, under COPIED-METHOD-ROW section 8 (fable_pc, 27 December; the book :2597): `p :@int @(Outside\cell)` names `Outside`, so a made
-# Thread that copies `Shared` carries `Outside` too and reads its own copy. It writes 60 into its copy and answers what `p` reads: 60. The maker's
-# `Outside\cell` stays 6: nothing of the maker is read or written. Exit 0 = both held.
+# THE TARGET OUTSIDE (COPIED-METHOD-ROW section 11, fable_pc; book 15.8.1): `p :@int @(Outside\cell)` names `Outside`, so a made Thread that
+# copies `Shared` carries `Outside` too, by the one map. It reads 6 through its own `p`, writes 60 into its copy, and answers what it read: 6.
+# The maker's `Outside\cell` stays 6: nothing of the maker is written. Exit 0 = both held.
 Outside:
     cell :int 6
 Shared:
@@ -8,8 +8,9 @@ Shared:
     read:
         return: int
         one:
+            was :int p@
             Outside\cell := 60
-            return: p@
+            return: was
 Heard:
     done :int 0
     got :int 0
@@ -39,7 +40,7 @@ PostCopyOutside:
             sys.endturn()
         if: Heard\done != 1
             return: 2
-        if: Heard\got != 60
+        if: Heard\got != 6
             return: 3
         if: Outside\cell != 6
             return: 4

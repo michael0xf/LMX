@@ -1,8 +1,9 @@
 include: "<stddef.h>"
 
-# A LETTER'S CALL IN A MADE THREAD (COPIED-METHOD-ROW-20261227.md, section 9; 15.4, 15.5, 17.1): the Thread has the Structure it was made from and
-# nothing above it. A read of its own group is answered (30); a read of another Structure of the module or of the program's Structure is refused by
-# words and not answered, by the interpreter today and by the row when the copy has one. Exit 0 = the first answered, the other two not
+# A LETTER'S CALL IN A MADE THREAD (book 15.8.1; docs/spec 3234 and 3429): `sys.thread(@S)` is merge's deep copy of the used graph, so what
+# the code of S names lexically in an ancestor is copied by the one map, as it stands when the Thread is made. The reads of its own group (30), of
+# another Structure of the module (7) and of a place of the program's Structure (2) are all answered from the copy; the maker's `s` is changed
+# after the Thread is made and the Thread does not see it. Exit 0 = all three, by the values of the making moment
 CopiedShared:
     k :int 7
 CopiedWorker:
@@ -22,15 +23,20 @@ CopiedWorker:
             return: CopiedReads\s
 CopiedSeen:
     mine :int 0
-    above :int 0
+    module :int 0
+    program :int 0
     own:
         value :int
         state:
             CopiedSeen\mine := value
-    far:
+    of_module:
         value :int
         state:
-            CopiedSeen\above := CopiedSeen\above + 1
+            CopiedSeen\module := value
+    of_program:
+        value :int
+        state:
+            CopiedSeen\program := value
 CopiedReads:
     import: @layout
     s :int 2
@@ -45,6 +51,7 @@ CopiedReads:
         if: CopiedReads\turns = 1
             CopiedReads\worker := sys.thread(@CopiedWorker)
             asked :@ CopiedReads\worker
+            CopiedReads\s := 5
             post:
                 ask:
                     asked\mine\state()
@@ -54,17 +61,19 @@ CopiedReads:
                 ask:
                     asked\module\state()
                 answer:
-                    CopiedSeen\far\state
+                    CopiedSeen\of_module\state
             post:
                 ask:
                     asked\program\state()
                 answer:
-                    CopiedSeen\far\state
+                    CopiedSeen\of_program\state
         if: arena\waits != 0
             sys.endturn()
         if: CopiedSeen\mine != 30
             return: 1
-        if: CopiedSeen\above != 0
+        if: CopiedSeen\module != 7
             return: 2
+        if: CopiedSeen\program != 2
+            return: 3
         return: 0
 end: CopiedReads

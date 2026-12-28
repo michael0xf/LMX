@@ -1,0 +1,201 @@
+# THE CONTROL LETTERS OF THE DEBUGGER (DEBUG-STAND-AND-STEP-20261227.md, «Section 5 completed»): an ordinary `post` to the Thread that is to stand, whose path is the one
+# name `sys.interpreter`. They are counted where they come into the box (ThreadFields `control`), and a standing Thread takes them out of the middle of its inbox:
+# every other letter stays, in its order. The reply leaves at once, not with the letters of the turn, since the turn stands.
+immutable:
+    Control:
+        import: @layout
+        letter_to_int:
+            letter :@KernelLmx
+            return: int
+            # 1 where the letter is a control letter: a call whose path is the one name `sys.interpreter`
+            control:
+                if: letter = 0 || Exchange\letter_to_int\kind(letter) != Exchange\kinds\call
+                    return: 0
+                path :@KernelLmx (cast: (@KernelLmx) Exchange\letter_index\cell(letter Exchange\fields\path))
+                if: path = 0 || length(path) != 1U
+                    return: 0
+                said :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) path\storage))@)
+                if: said = 0 || length(said) != 15U
+                    return: 0
+                return: (cast: (int) (Memory\left_right_count\compare((cast: (@char) said\storage) "sys.interpreter" 15U) = 0))
+        ---
+        thread_change_to_int:
+            thread :@KernelLmx
+            change :int
+            return: int
+            # the count of the control letters that wait in the box, under the box's monitor
+            counted:
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0 || fields\control = 0
+                    return: 0
+                Memory\flag_value\store(fields\control Memory\flag\load(fields\control) + change)
+                return: 0
+        ---
+        arena_item_target_donor_to_int:
+            arena :@KernelArena
+            @KernelLmx: item box target
+            donor :@KernelArena
+            return: int
+            # a letter into the inbox, a control one counted; the monitor counts the nested entry of accept
+            accept:
+                if: Control\letter_to_int\control(target) = 0
+                    return: Post\arena_box_target_donor\accept(arena box target donor)
+                if: Post\box_to_int\enter(box) != Post\status\ok
+                    return: Post\status\invalid
+                done :int Post\arena_box_target_donor\accept(arena box target donor)
+                if: done = Post\status\ok
+                    Control\thread_change_to_int\counted(item 1)
+                Post\box_to_int\leave(box)
+                return: done
+        ---
+        letter_name_to_ref_byte:
+            letter :@KernelLmx
+            const: name :@char
+            return: @byte
+            # the value of the cell of the Structure that `take` made that is called name, a name no program writes
+            of:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                cells :@@ (cast: (@@) letter\storage)
+                at :size_t 0U
+                while: at < length(letter)
+                    said :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: said != 0 && Printer\arena_name_word\equals(arena said name) != 0
+                        return: (cast: (@byte) cells[at])
+                    at := at + 1U
+                return: 0
+        ---
+        letter:
+            thread :@KernelLmx
+            return: @KernelLmx
+            # the first control letter of the box of the Thread, taken out; the Structure of its call's actuals, each cell under its name, and two cells of the reply.
+            # 0 where there is none
+            take:
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                if: fields = 0 || arena = 0 || (fields\mail)@ = 0
+                    return: 0
+                box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+                if: Post\box_to_int\enter(box) != Post\status\ok
+                    return: 0
+                posts :@PostFields Post\box_to_ref_PostFields\fields(box)
+                inbox :@KernelLmx (cast: (@KernelLmx) (posts\inbox)@)
+                size :size_t 0U
+                slots :@@ 0
+                if: inbox != 0 && inbox\storage != 0
+                    size := length(inbox)
+                    slots := (cast: (@@) inbox\storage)
+                head :size_t (posts\inbox_head)@
+                over :size_t 0U
+                letter :@KernelLmx 0
+                donor :@KernelArena 0
+                while: size != 0U && letter = 0 && over < (posts\inbox_count)@
+                    row :@KernelLmx (cast: (@KernelLmx) slots[(head + over) % size])
+                    slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) row\storage)
+                    held :@KernelLmx (cast: (@KernelLmx) (slot\target)@)
+                    if: Control\letter_to_int\control(held) != 0
+                        letter := held
+                        donor := (cast: (@KernelArena) (slot\source_arena)@)
+                    else:
+                        over := over + 1U
+                if: letter != 0 && donor != 0
+                    given :@ (cast: (@) letter)
+                    if: Ownership\destination_source_handed_count_to_int\attach(arena donor @given 1U) != 0
+                        letter := 0
+                    else:
+                        Ownership\arena\release(donor)
+                if: letter = 0
+                    Post\box_to_int\leave(box)
+                    return: 0
+                # the letters before it move one place up, so that the order of the others stays
+                while: over > 0U
+                    to_row :@KernelLmx (cast: (@KernelLmx) slots[(head + over) % size])
+                    from_row :@KernelLmx (cast: (@KernelLmx) slots[(head + over - 1U) % size])
+                    to_slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) to_row\storage)
+                    from_slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) from_row\storage)
+                    (to_slot\target)@ := (from_slot\target)@
+                    (to_slot\source_arena)@ := (from_slot\source_arena)@
+                    over := over - 1U
+                first_row :@KernelLmx (cast: (@KernelLmx) slots[head % size])
+                first_slot :@PostInboxSlotFields (cast: (@PostInboxSlotFields) first_row\storage)
+                (first_slot\target)@ := 0
+                (first_slot\source_arena)@ := 0
+                (posts\inbox_head)@ := (head + 1U) % size
+                (posts\inbox_count)@ := (posts\inbox_count)@ - 1U
+                Control\thread_change_to_int\counted(thread 0 - 1)
+                Post\box_to_int\leave(box)
+                Post\arena_target\received(arena letter)
+                asker :@KernelLmx Deliver\letter\read(letter)
+                wait :@byte Exchange\letter_index\cell(letter Exchange\fields\wait)
+                inputs :@KernelLmx (cast: (@KernelLmx) Exchange\letter_index\cell(letter Exchange\fields\inputs))
+                if: asker = 0 || wait = 0 || inputs = 0
+                    return: 0
+                count :size_t length(inputs)
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 count + 2U)
+                if: made = 0
+                    return: 0
+                cells :@@ (cast: (@@) made\storage)
+                from :@@ (cast: (@@) inputs\storage)
+                at :size_t 0U
+                while: at < count
+                    cells[at] := from[at]
+                    spelled :@KernelLmx Names\arena_slot\lookup(arena from + at)
+                    if: spelled != 0 && Names\arena_slot_record\bind(arena cells + at spelled) != 0
+                        return: 0
+                    at := at + 1U
+                type :@KernelLmx Types\arena_to_ref_lmx\thread_pointer(arena)
+                cells[count] := (cast: (@) Records\arena_description_source\write(arena type @asker))
+                cells[count + 1U] := (cast: (@) Records\arena_description_source\write(arena Records\value\type_of(wait) wait))
+                to_name :@KernelLmx Names\arena_bytes_count\intern(arena "sys.asker" 9U)
+                wait_name :@KernelLmx Names\arena_bytes_count\intern(arena "sys.wait" 8U)
+                if: cells[count] = 0 || cells[count + 1U] = 0 || to_name = 0 || wait_name = 0
+                    return: 0
+                if: Names\arena_slot_record\bind(arena cells + count to_name) != 0 || Names\arena_slot_record\bind(arena cells + (count + 1U) wait_name) != 0
+                    return: 0
+                return: Message\arena_graph\plain(arena made)
+            # the standing Thread sleeps until a letter comes into its box, or a short time
+            wait:
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0 || (fields\mail)@ = 0
+                    return: 0
+                Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 10U)
+                return: 0
+        ---
+        letter_answer:
+            thread :@KernelLmx
+            @KernelLmx: letter answer
+            return: int
+            # the reply of the control letter that `take` gave, on an arena of its own, delivered AT ONCE: nothing the standing turn has laid may leave with it
+            reply:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                if: arena = 0 || letter = 0
+                    return: 1
+                said_to :@byte Control\letter_name_to_ref_byte\of(letter "sys.asker")
+                said_wait :@byte Control\letter_name_to_ref_byte\of(letter "sys.wait")
+                if: said_to = 0 || said_wait = 0
+                    return: 1
+                asker :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) said_to))@)
+                number :ulonglong (cast: (@ulonglong) said_wait)@
+                if: number = 0ULL || asker = 0
+                    return: 0
+                donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                if: donor = 0
+                    return: 1
+                record :@byte 0
+                if: answer != 0
+                    record := Exchange\source_destination_value_to_ref_byte\carried(arena donor answer)
+                    if: record = 0
+                        Ownership\arena\release(donor)
+                        return: 1
+                payload :@KernelLmx Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\reply number 0 0 record 0)
+                if: payload != 0 && Exchange\item_destination_to_int\near(thread asker) != 0
+                    message :@KernelLmx Deliver\arena_destination_payload\create(donor thread payload)
+                    if: message != 0 && Deliver\arena_postman_letter_destination_donor\send(arena thread message asker donor) = Deliver\status\ok
+                        return: 0
+                    Ownership\arena\release(donor)
+                    return: 1
+                # an asker of another process: by the letters that leave
+                if: payload != 0 && Exchange\arena_from_to_payload_donor\posted(arena thread asker payload donor) = 0
+                    return: 0
+                Ownership\arena\release(donor)
+                return: 1
+end: Control

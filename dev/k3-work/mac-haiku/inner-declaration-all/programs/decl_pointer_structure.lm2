@@ -1,0 +1,10 @@
+# decl_pointer_structure: pointer @Point to the Structure Point is declared inside the initializer of q and read on the next line; the program returns 1 when the read passes.
+Point:
+    x :int
+    y :int
+Probe:
+    return: int
+    run:
+        q :@Point (p :@Point)
+        r :@Point p
+        return: 1

@@ -1,0 +1,6 @@
+# decl_char: char c is declared inside the initializer of n and read on the next line; predicted n = 1 + 65 = 66, then 66 + 65 = 131.
+Probe:
+    return: int
+    run:
+        n :int 1 + (c :char 65)
+        return: n + c

@@ -1,0 +1,5 @@
+# group_psi (mac-haiku, 28 December 2026; a group named by a Greek capital letter): the entry is its run method. Expected 6.
+Ψ:
+    return: int
+    run:
+        return: 6

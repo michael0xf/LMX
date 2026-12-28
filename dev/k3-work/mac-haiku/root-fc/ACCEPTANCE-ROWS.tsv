@@ -1,0 +1,5 @@
+finally_catch_fails	finally_catch_fails.lm2	-	6	root finally before a call under catch; the call throws; the handler gives 6
+finally_catch_ok	finally_catch_ok.lm2	-	6	the same catch; the call does not throw and returns 6
+finally_catch_group_fails	finally_catch_group_fails.lm2	-	6	as fails, inside a group after ---
+finally_catch_group_ok	finally_catch_group_ok.lm2	-	6	as ok, inside a group after ---
+finally_catch_once	finally_catch_once.lm2	-	6	the finally runs once: turn 2 exits with 6

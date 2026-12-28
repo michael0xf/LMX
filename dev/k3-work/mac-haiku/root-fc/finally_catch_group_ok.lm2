@@ -1,0 +1,19 @@
+# finally_catch_group_ok (mac-haiku, 28 December 2026): as finally_catch_ok, inside a group after ---. Expected 6.
+Probe:
+    return: int
+    seen :int 0
+    six:
+        return: 6
+    ok:
+        return: 6
+---
+Run:
+    return: int
+    go:
+        finally:
+            Probe\seen := 100
+        Probe\ok()
+        catch:
+            Missed:
+                Probe\six()
+Run\go()

@@ -1,0 +1,8 @@
+# decl_widths: short s and size_t z are declared inside the initializer of n, long l inside m; each is read on a later line; predicted n + s + z = 6 + 2 + 3 = 11.
+Probe:
+    return: int
+    run:
+        n :int 1 + (s :short 2) + (z :size_t 3)
+        m :long (l :long 4)
+        k :long l
+        return: n + s + z

@@ -1,0 +1,8 @@
+# greek_name.lm2 (fable_pc, 28 December 2026; a probe of the reader only): Greek letters as bare names, written in UTF-8
+# (each letter is two bytes: CE B1, CE B2). Asked by the author: may Greek letters stand in an identifier without backticks.
+Probe:
+    return: int
+    run:
+        α :int 2
+        β :int 3
+        return: α * β

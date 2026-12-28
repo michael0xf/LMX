@@ -1,0 +1,20 @@
+# finally_catch_group_fails (mac-haiku, 28 December 2026): as finally_catch_fails, but the call and the catch are inside a group after ---. Expected 6.
+Probe:
+    return: int
+    seen :int 0
+    six:
+        return: 6
+    fail:
+        throws: Missed
+        throw: Missed()
+---
+Run:
+    return: int
+    go:
+        finally:
+            Probe\seen := 100
+        Probe\fail()
+        catch:
+            Missed:
+                Probe\six()
+Run\go()

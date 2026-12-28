@@ -1,0 +1,7 @@
+# decl_float: float f is declared inside the initializer of g and read on the next line; the program returns 1 when the read passes.
+Probe:
+    return: int
+    run:
+        g :float (f :float 1.5)
+        h :float f
+        return: 1

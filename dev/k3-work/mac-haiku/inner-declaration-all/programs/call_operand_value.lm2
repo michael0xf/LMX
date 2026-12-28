@@ -1,0 +1,10 @@
+# call_operand_value: the answer is only the value of the call Read\value(1 + (v :int 2)) = 3; v is declared in the operand and is not read.
+Read:
+    x :int
+    return: int
+    value:
+        return: x
+Probe:
+    return: int
+    run:
+        return: Read\value(1 + (v :int 2))

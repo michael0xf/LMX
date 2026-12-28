@@ -85,3 +85,7 @@ while [ "$i" -le 5 ]; do
     i=$((i + 1))
 done
 awk -v name="$PROG" '{ s += $1; if (n == 0 || $2 + 0 > m) m = $2 + 0; n++ } END { printf "%s: real avg %.3f s over %d runs; max resident set size %.0f bytes\n", name, s / n, n, m }' "$W/times.txt"
+
+# 6. the program's own sum of the sys.thread calls (its line «sys.thread total ms N», one per run): the average over the runs, next to the memory (mac, 28 December)
+ms=$(awk '/sys.thread total ms/ { s += $NF; n++ } END { if (n == 0) exit 1; printf "%.3f", s / n }' "$W"/run*.out) || fail "в выводе программы нет строки «sys.thread total ms» (нужна программа с замером)"
+echo "$PROG: sys.thread total ms avg $ms over 5 runs"

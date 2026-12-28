@@ -1,6 +1,8 @@
-# A MADE THREAD COPIES WHAT ITS CODE NAMES WHEN IT IS MADE (the rule of copied_reads.lm2): ThreadWorker names one place of its own Structure,
-# one place of the neighbour ThreadShared and one place of the program's Structure, so each `sys.thread(@ThreadWorker)` copies all three.
-# The program makes 500 Threads, one a turn, keeps the last one in `worker` and asks none of them. Exit 0 = 500 Threads made.
+# A MADE THREAD COPIES WHAT ITS CODE NAMES (the rule of copied_reads.lm2) - mac's cost measure, 28 December 2026: ThreadWorker names one place of its own
+# Structure, one place of the neighbour ThreadShared and one place of the program's Structure. The program makes 100 Threads, one a turn. Each sys.thread call is
+# timed alone with the CPU time of this thread (c.clock_gettime_nsec_np(c.CLOCK_THREAD_CPUTIME_ID), mac: the process clock counts the other threads too). The sum is
+# printed once, on the hundredth turn, as "sys.thread total ms N". Exit 0 = 100 Threads made.
+include: "<time.h>"
 ThreadShared:
     k :int 7
 ThreadWorker:
@@ -13,12 +15,18 @@ MakeThreads:
     import: @layout
     s :int 2
     made :int 0
+    total :ulonglong 0
     worker :@ 0
     return: int
     turn:
-        MakeThreads\made := MakeThreads\made + 1
+        began :ulonglong c.clock_gettime_nsec_np(c.CLOCK_THREAD_CPUTIME_ID)
         MakeThreads\worker := sys.thread(@ThreadWorker)
-        if: MakeThreads\made < 500
+        ended :ulonglong c.clock_gettime_nsec_np(c.CLOCK_THREAD_CPUTIME_ID)
+        MakeThreads\total := MakeThreads\total + (ended - began)
+        MakeThreads\made := MakeThreads\made + 1
+        if: MakeThreads\made < 100
             sys.endturn()
+        if: MakeThreads\made = 100
+            c.printf("sys.thread total ms %f\n" ((cast: (double) MakeThreads\total) / 1000000.0))
         return: 0
 end: MakeThreads

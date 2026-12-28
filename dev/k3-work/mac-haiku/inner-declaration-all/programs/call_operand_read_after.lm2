@@ -1,0 +1,11 @@
+# call_operand_read_after: v is declared in the operand of Read\value; the call's value is 1 + 2 = 3, and v is read on the next line, not in the call's expression; the answer is 3 + 2 = 5.
+Read:
+    x :int
+    return: int
+    value:
+        return: x
+Probe:
+    return: int
+    run:
+        r :int Read\value(1 + (v :int 2))
+        return: r + v

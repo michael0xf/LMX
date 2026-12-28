@@ -1,0 +1,7 @@
+# decl_bool: bool b is declared inside the initializer of b2 and read on the next line; the program returns 1 when the read passes.
+Probe:
+    return: int
+    run:
+        b2 :bool (b :bool true)
+        c2 :bool b
+        return: 1

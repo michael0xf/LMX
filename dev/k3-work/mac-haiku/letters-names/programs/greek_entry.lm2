@@ -1,0 +1,5 @@
+# greek_entry (mac-haiku, 28 December 2026; opus's row, entry by a letter): the entry is the method named by a Greek letter. Expected 6.
+Probe:
+    return: int
+    α:
+        return: 2 * 3

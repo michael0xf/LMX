@@ -226,3 +226,54 @@ program graph»). Sharing goes by letters. To be told to the author as a consequ
 **For B.** The row is red today on both roads alike, so no machine row can be judged by it yet; steps 1–3 of
 section 5 do not wait. The mend of the copier is a job of its own (who: Opus), and its judge is mac's row, 2730.
 Point 1 of section 6 («one rule, one copier») stands and is the same change seen from the callers.
+
+## 9. Section 8 is WITHDRAWN: a made Thread has its Structure and nothing above it (28 Dec, 00:20; mac and Opus)
+
+mac wrote the mend of section 8 in his folder (dev/k3-work/mac/copy-frames; `copied_reads` 2730) and met two rows of
+the table that expect the opposite: `copy_path_outside` (691, exit 2: «a pointer place to a target outside the
+copied part: refused by words, the copy never answers») and `post_native_made` (601: `peek` reads `Heard\bumps` of
+the maker's root and is refused). Both were written on my ruling of 23–24 December (THREAD-OF-A-PROGRAM :347, «A
+read outside the copy fails; it never reads the maker»; COMPILED-CODE-AND-THE-GRAPH §1, «A climb that meets
+`parent = 0` before its path ends is the loud refusal … nothing of the maker is read»). He asks which of my two
+rules holds. **The one of December 23–24. Section 8 was wrong, and so was the sentence of section 6 that called the
+carry «14.3.3 … done».**
+
+**Why.** 14.3.3 is the contract of `merge` («Deep copying with one map», under 14.3). The making of a Thread has
+sentences of its own, and tonight I ruled from the copier with those not open:
+- 15.4: «A Message owns an isolated graph».
+- 15.5: «A child actor inherits its parent's conversion table. Other data and references—parent state, bootstrap
+  settings, method Arrays, eternal branches and service references—are supplied explicitly when creating
+  `lmx_message` or `lmx_thread`».
+- 17.1 (:3630, :3635): «A parent equal to 0 … occurs at every Thread's R0»; «Each L3 Thread is independent in
+  lexical context and memory … not parent(R0), a shared lexical frame or a shared program graph».
+- 9.3.3 (:1684), of a root with parent 0: «External names reached only through the removed parent link are
+  unavailable».
+- The author's textbook («Откуда берётся первое письмо»): `life\startChild(@Painter …)` and then everything the
+  actor needs — its own address, the screen, the keyboard, the journal, the route — by the first letter
+  `blue\Start\begin(selfAddress := blue screen := screen …)`.
+So what a made Thread has is the Structure it was made from; whatever else it needs is given by the creating call or
+by a letter. A name or a stored address that leads above that Structure is not there: words at the read, on both
+roads, and nothing of the maker is read or copied in silence. Opus's question, `p :@int @(Outside\cell)` written in
+DATA: the same sentence («Other data and references»); not carried; the row's exit 2 stands.
+
+**What follows.**
+1. `copy_path_outside` and `post_native_made` keep their expectations. mac's copy-frames is not joined. His
+   `copied_reads` is kept with the book's answers: the read of its own group is answered (30); the letters that
+   read `CopiedShared\k` and `CopiedReads\s` are refused by words and not answered, by the interpreter and by the
+   row alike.
+2. **The carry of named values is against the same sentences.** `free_carry` came on 26 December (coder,
+   a9a4cf702, with the root made an owner; released in 226) and stands behind four rows: `root_worker_read`,
+   `root_worker_write`, `root_worker_array`, `root_worker_independent`. I had not judged it. A value of the maker's
+   root is «parent state» as much as a Structure of it is; no rule tells the two apart. So it goes, and the first
+   three rows become refusals by words. Not tonight and not by my word alone: first a count (finder) of every test,
+   program and example where code of a made Thread names something above its Structure; and the author is told,
+   since it turns a released answer.
+3. Section 6, point 1 («one rule, one copier») is narrowed: 14.3.3 governs `merge` and a copy inside one Thread. A
+   letter carries what its own contract says; a Thread is made by 15.5.
+4. For B nothing changes in the order of the jobs. A machine method in a made Thread reads its own Structure by its
+   row; a read above it climbs out of the copy and says the words the read has. Section 7 stands: the kernel's base
+   is the one thing every Thread holds without being given it.
+
+**My fault, twice in one evening on one page:** I ruled on the copier from the copier's lines and one sentence of
+`merge`, without opening my own pages of 23–24 December or looking in the table for the rows of a made Thread. Both
+stood there, one of them marked for me.

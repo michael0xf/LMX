@@ -207,7 +207,7 @@ and no future T cell or inner record reserved. The layout is not a C union.
 
 There are three storage cases.
 
-1. A word carrying only a name needs a single TypeRef. A declaration without a value also has `sizeof(value) = 0`, but every such atom still receives its own record address; equal absence types do not share one named record. The arena's value-address-to-name table holds all names and reuses one canonical string address for identical spellings. Brackets and separators receive no names.
+1. A bare word in the text is the word itself: one record for its spelling in the context, and every slot that holds that word holds the address of that one record; an occurrence is told by its owner and its place, with the occurrence number where the owner holds the word more than once. Nothing writes into a word's record: a store by path writes into a declared place, and a store by index replaces the address held in the slot. A declaration without a value has `sizeof(value) = 0` and a record address of its own; equal absence types do not share one named record. The arena's value-address-to-name table holds all names and reuses one canonical string address for identical spellings. Brackets and separators receive no names.
 2. A finished primitive in a declaration, assignment or argument occupies `value`. The leaf in `i :int 5` has name `i` and record `{int 5}`. A number that remains an unresolved operand retains its typed spelling and exact name; it is not replaced in advance by a ready `double`. When the receiving place is known, the builder fills its `value` directly at the place's TYPE precision: `x :ldouble 0.1` obtains an `ldouble` value without an intermediate `double` or second rounding. The suffixes `0.1f` and `0.1L` are retained; a ready value is not reread from text and keeps its actual TYPE.
 3. LMX Structures themselves, of every kind, custom ones and arrays included; the contents of `value` depend
    on the `type` field of the `{type value}` record and how the arena is organized, as described above.
@@ -285,7 +285,7 @@ stable addresses and does not collect.
 |---|---|
 | Number primitive | The corresponding target-machine T value; exact scalar layout and numeric semantics follow the machine profile |
 | `uninit:T` | Its TypeRef only; zero payload, no reserved T cell and no inner T record (§3.2) |
-| Word | A pointer to the canonical identifier string; operators and receiver words use this same representation |
+| Word | One record for a spelling in the context, named by the canonical identifier string; a slot holds the address of that record; operators and receiver words use this same representation |
 | Reference | A typed reference cell containing an address, or zero under its ordinary contract |
 | Ordinary/immutable Structure | One flat Lmx descriptor with the corresponding complete TypeRef |
 | Array of T | The same Lmx descriptor; its TypeRef supplies the complete element requirement T; numeric storage is dense T and reference storage is `void *` |

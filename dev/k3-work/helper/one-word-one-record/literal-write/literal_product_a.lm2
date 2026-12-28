@@ -1,0 +1,30 @@
+# literal-write probe, product road, form (a) of coder, 28 December 2026 (helper; facts only, nothing is fixed)
+# t :[]char "abc", then the write t[0] := 'X'. The same literal "abc" is the text of u. The program's own field abc is 7.
+# The run returns bits: 1 = the place t[0] is X after the write, 2 = the second occurrence u[0] is X, 4 = the field abc is 7.
+# 5 = the write changed only its own place (separate copies of the literal); 7 = the second occurrence changed too.
+include: "<stddef.h>"
+LitProductA:
+    import: @layout
+    abc :int 7
+    return: int
+    run:
+        t :[]char "abc"
+        u :[]char "abc"
+        t[0] := 'X'
+        bits :int 0
+        if: (cast: (int) t[0]) = 88
+            bits := bits + 1
+            Platform\text\line("place t[0]: X")
+        if: (cast: (int) t[0]) != 88
+            Platform\text\line("place t[0]: not X")
+        if: (cast: (int) u[0]) = 88
+            bits := bits + 2
+            Platform\text\line("second occurrence u[0]: X")
+        if: (cast: (int) u[0]) != 88
+            Platform\text\line("second occurrence u[0]: not X")
+        if: abc = 7
+            bits := bits + 4
+            Platform\text\line("field abc: 7")
+        if: abc != 7
+            Platform\text\line("field abc: changed")
+        return: bits

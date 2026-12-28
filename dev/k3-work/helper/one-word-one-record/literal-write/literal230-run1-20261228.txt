@@ -1,0 +1,31 @@
+rows: 6; tabs per line: 4 
+== the released kernel 230 with the literal-write probes; the tool /home/<user>/k3-tool/lmx
+=== prepare: program c13d0854a0110f15 (prepare program c13d0854a0110f15 kept (key 052b2882c83af682, built by the given tool); table 0 s)
+=== the acceptance by the tool: /home/<user>/k3-tool/lmx (94cad3737360d726…); the sources: /tmp/k3-helper-literal230/tree/lmx-dev/kernel-3 (104 files of the kernel); 6 cases; 1 at once
+literal_interp_a           | PASS
+literal_interp_b           | FAIL exit 13, expected 5
+literal_interp_c           | FAIL exit 13, expected 5
+literal_product_a          | PASS
+literal_product_b          | PASS
+literal_product_c          | PASS
+--- what the tool refused, every first line once with its count:
+--- what the preparation refused (26 December: its own words, the table's PREPARE lines), every first line once with its count:
+win32: 1 programs compiled and linked, not a word (1 s)
+=== prepare (program): 0 rows with packages 0.0 s; 6 other rows 2.7 s
+=== 4 of 6 PASS; 2 ran with another exit; 0 not built by TinyCC; 0 refused by the tool; 0 refused by the preparation; 0 known red; 0 not applicable; the translator's own fault: 0
+=== products of the table: 3 start whole, 3 start compact (6 products)
+refusals told by the number alone: 0
+acceptance exit 1
+== results
+# prepare: program c13d0854a0110f15 (prepare program c13d0854a0110f15 kept (key 052b2882c83af682, built by the given tool); table 0 s)
+literal_interp_a	PASS
+literal_interp_b	FAIL exit 13, expected 5
+literal_interp_c	FAIL exit 13, expected 5
+literal_product_a	PASS
+literal_product_b	PASS
+literal_product_c	PASS
+== done
+queued in room: 0
+18:42:45
+
+[exited with code 0]

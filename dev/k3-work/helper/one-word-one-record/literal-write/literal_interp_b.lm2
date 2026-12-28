@@ -1,0 +1,52 @@
+# literal-write probe, reading road, form (b) of coder, 28 December 2026 (helper; facts only, nothing is fixed)
+# The text holds the group S (t :[]char "abc") and the group LitB whose run writes S\t[0] := 'X'. The text is read by L1Graph and the last method
+# (LitB run) is interpreted, as array_address_interp.lm2 does. The value is bits + 8 * quoted + 64 * names, as in literal_interp_a.lm2.
+# Values: 200 text refused, 201 no value made, 202 run refused (its words are printed), 203 graph text not written, 204 value not known.
+include: "<stddef.h>"
+LitInterpB:
+    import: @layout
+    text_run:
+        text :@char
+        return: int
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 200
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 201
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            if: flow != Interpreter\flows\returned
+                if: rule != 0
+                    Platform\text\line(rule)
+                Memory\address\free(value)
+                return: 202
+            if: value\state != Static\states\known
+                Memory\address\free(value)
+                return: 204
+            bits :int (cast: (int) value\magnitude)
+            Memory\address\free(value)
+            written :@KernelLmx sys.toLmx(arena graph)
+            if: written = 0
+                return: 203
+            chars :@char (cast: (@char) written\storage)
+            triples :int 0
+            quoted :int 0
+            i :size_t 1U
+            while: i + 3U < length(written)
+                if: chars[i] = 'X' && chars[i + 1U] = 'b' && chars[i + 2U] = 'c'
+                    triples := triples + 1
+                    if: (cast: (int) chars[i - 1U]) = 34 && (cast: (int) chars[i + 3U]) = 34
+                        quoted := quoted + 1
+                i := i + 1U
+            return: bits + 8 * quoted + 64 * (triples - quoted)
+    return: int
+    run:
+        return: LitInterpB\text_run\gives("S:\n    t :[]char \"abc\"\nLitB:\n    abc :int 7\n    return: int\n    run:\n        u :[]char \"abc\"\n        S\\t[0] := 'X'\n        bits :int 0\n        if: (cast: (int) S\\t[0]) = 88\n            bits := bits + 1\n            Platform\\text\\line(\"place (field t of S)[0]: X\")\n        if: (cast: (int) S\\t[0]) != 88\n            Platform\\text\\line(\"place (field t of S)[0]: not X\")\n        if: (cast: (int) u[0]) = 88\n            bits := bits + 2\n            Platform\\text\\line(\"second occurrence u[0]: X\")\n        if: (cast: (int) u[0]) != 88\n            Platform\\text\\line(\"second occurrence u[0]: not X\")\n        if: abc = 7\n            bits := bits + 4\n            Platform\\text\\line(\"field abc: 7\")\n        if: abc != 7\n            Platform\\text\\line(\"field abc: changed\")\n        return: bits\n")

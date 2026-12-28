@@ -1,0 +1,24 @@
+== ./literal_interp_a/run.out
+place t[0]: X
+second occurrence u[0]: not X
+field abc: 7
+== ./literal_interp_b/run.out
+place (field t of S)[0]: X
+second occurrence u[0]: not X
+field abc: 7
+== ./literal_interp_c/run.out
+place p[0]: X
+second occurrence u[0]: not X
+field abc: 7
+== ./literal_product_a/run.out
+place t[0]: X
+second occurrence u[0]: not X
+field abc: 7
+== ./literal_product_b/run.out
+place (field t of S)[0]: X
+second occurrence u[0]: not X
+field abc: 7
+== ./literal_product_c/run.out
+place p[0]: X
+second occurrence u[0]: not X
+field abc: 7

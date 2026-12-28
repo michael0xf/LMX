@@ -1,0 +1,6 @@
+literal_product_a	literal_product_a.lm2	LitProductA\run	5	literal-write (a) product road: t :[]char "abc", t[0] := X; bits 1 place, 2 second occurrence, 4 field abc
+literal_product_b	literal_product_b.lm2	LitProductB\run	5	literal-write (b) product road: S field t, S\t[0] := X
+literal_product_c	literal_product_c.lm2	LitProductC\run	5	literal-write (c) product road: p :@char "abc", p[0] := X
+literal_interp_a	literal_interp_a.lm2	LitInterpA\run	5	literal-write (a) reading road: text read by L1Graph and interpreted; value bits + 8 * quoted + 64 * names
+literal_interp_b	literal_interp_b.lm2	LitInterpB\run	5	literal-write (b) reading road: S field t, S\t[0] := X; value bits + 8 * quoted + 64 * names
+literal_interp_c	literal_interp_c.lm2	LitInterpC\run	5	literal-write (c) reading road: p :@char "abc", p[0] := X; value bits + 8 * quoted + 64 * names

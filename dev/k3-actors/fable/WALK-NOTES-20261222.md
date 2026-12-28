@@ -3392,3 +3392,29 @@ an input left out is the call's data, the activation's own place of `int` is mad
 required (:1854, «A statically known incompatibility in a call's data is diagnosed when that call is compiled»;
 17.3, «An own place belongs to this call»). The compiled call must hand the parameter a value in any case. Not
 refused: a call that gives the input; a Structure that nothing calls. Read, nothing run.
+
+**Section 44 asked again from the `lmx` side (Opus, by mac-opus and haiku; Astra's s3921/03a, 04a, 04b; 28 Dec; D,
+mine; read, nothing run).** The ruling of 25 December stands and is completed. The book, 17.3.11 (now :3966):
+«Explicit paths inspect the written record. Given `field :int 5`, `D\field` yields the stored int value. Given
+`field :int f()` … the path returns that record and does not call f … Evaluating a path's base, index, occurrence,
+or slice bounds remains ordinary expression work; it does not execute the selected record»; «Taking `@(D\field)`
+addresses the singleton declaration record in the graph»; «A ready primitive declaration is already a typed value
+record»; «The source declaration is a Structure without a ready value payload». 11.1: «The type `lmx` means a pointer
+to any Structure … a checked initialization of the pointer, not a general cast from any address».
+**The path never computes, at any place; the place then admits what the path gave, by the ordinary rules.**
+
+| Written in the field | What `D\field` gives | At an `int` place | At an `lmx` place |
+| --- | --- | --- | --- |
+| a number, or an expression the builder finished (`(2 * 3)`) | the stored value | the value | refused by words: an `int` is no Structure |
+| a call, or an expression that needs a method | the declaration's record, a Structure with no ready value | refused by words (section 44: no conversion of a declaration's record into `int`) | the address of that record; nothing runs |
+
+- So Opus's «at an `int` place the path computes» is not the book's. The value of a computed field is had by its
+  bare name inside its owner's call (s3921/03b, 1), where the activation's own place obtains it.
+- «The field's record or the value's record» for a number: one record («already a typed value record»). Who wants
+  its address writes `@(D\field)`, and the pointer is `@int` or a bare `@`, not `lmx`.
+- An input `x :lmx` given `D\field`: the same as the declaration, one admission for an actual and for a written
+  value. `record :lmx D\field` in another method (04b): the same, 0. `Pick\get()\field` (04a): the base runs once,
+  the record is taken, 1.
+- `length(D\field)` and `type(D\field)`: neither executes anything; they take what the path gave. What they answer
+  for the record of a computed declaration I have not judged: the Builder's form of that record is to be shown by a
+  row first.

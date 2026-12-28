@@ -151,3 +151,32 @@ about 9 % at -O2. Under a tenth in both readings, so **the Structure form stands
 after the join for 229. Owed with that slice: the same count on the real Structure, with the making of the records
 in it. Beside the question: the pair costs 228 instructions where a plain call costs 8.6; that is a place for
 speed's circle, not for this form.
+
+**The real count refutes the form for the compiled road; the fifth cell is taken (mac-sonnet, by letter, 28 December;
+his run on the Mac: 228 with join229, Apple clang 17.0.0, M1, 10 000 000 calls, the base taken away, median of
+three).** The count of 27 December (+5 %) was of C edited by hand and was wrong; he says so. With the Structure
+written (his share 0472386ed, not in a release):
+
+| instructions a call | -O2, words → records | -O0, words → records |
+| --- | --- | --- |
+| one activation, one `yield` in a `while:` | 229 → 427 (+87 %) | 706 → 1308 (+85 %) |
+| three `yield` and a return an activation | 198 → 346 (+75 %) | 613 → 1063 (+73 %) |
+| two `yield` in a loop that sees other places | 232 → 1840, the peak of memory 1.3 MB → 1.43 GB | |
+
+His causes: each side finds the link twice; his Structure is as wide as each `yield`'s own places and is made anew
+when the width changes. Both can be mended, and what the mended form would cost a scalar he cannot promise before it
+is written.
+**Decided by the condition I set on 27 December («more than about a tenth, and his fifth cell is taken»), his B, for
+230:** in compiled code the scalars stay in the words as released; one Structure of reference cells holds what the
+collector must see, and only in a method that keeps such a place across a `yield`. Programs of the released kernels
+pay nothing.
+- «References» are every place that holds an address of the arena: an Array, and a pointer (`@`, `@T`, `lmx`) to a
+  record, as his first page said. Not Arrays alone.
+- The Structure is made once for the occurrence, as wide as the method has such places at its widest `yield`, and
+  cleared when the activation ends.
+- Owed with it: the count again (a generator of scalars must cost what the words cost, to the instruction; one with
+  an Array, its number); the row that a collection between two resumptions keeps the Arrays; the shape that grew to
+  1.43 GB as a row with a bound on memory.
+**What stays of the other form:** it is how the INTERPRETER keeps a suspended frame, and that does not change. One
+form for both roads would serve a print of a compiled suspended activation; nothing asks for that print now (the
+debugger's first slices are of interpreted code), so it is not bought at 87 %, nor at an unknown price.

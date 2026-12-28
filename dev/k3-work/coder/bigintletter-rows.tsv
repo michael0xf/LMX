@@ -1,1 +1,3 @@
 letters_bigint_reply	../programs/letters_bigint_reply.lm2	-	0	packages: number; a bigint of several words over a letter and back, kept and read turns later
+failure_payload_c_probe	../programs/failure_payload_c_probe.lm2	-	0	packages: number; a failure reaches an ordinary catch with a bigint place in the written text: the C builds (red on 230: TCC)
+letters_bigint_failure	../programs/letters_bigint_failure.lm2	-	0	packages: number; a made Thread throws a declared failure with a bigint over a letter

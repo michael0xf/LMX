@@ -3,6 +3,5 @@ useroperator_02_above_times	../programs/useroperator_02_above_times.lm2	Probe\ru
 useroperator_03_parens	../programs/useroperator_03_parens.lm2	Probe\run	220	case 3: the parenthesis is the right operand (200 + 200 * 10 / 100)
 useroperator_04_chain_left_to_right	../programs/useroperator_04_chain_left_to_right.lm2	Probe\run	121	case 4: two in a row, left to right (110, then 110 + 11)
 useroperator_05_unary_minus	../programs/useroperator_05_unary_minus.lm2	Probe\run	16	case 5: -(80 Percent\addPercent 5) + 100 (-84 + 100)
-useroperator_06_prefix	../programs/useroperator_06_prefix.lm2	Probe\run	5	case 6: prefix Neg\neg (template left 0, right 1): Neg\neg 5 + 10
-useroperator_07_suffix	../programs/useroperator_07_suffix.lm2	Probe\run	5	case 7: suffix (template left 1, right 0): 5 Neg\neg + 10
 useroperator_08_to_lmx	../programs/useroperator_08_to_lmx.lm2	Probe\run	0	case 8: sys.toLmx(@Holder) holds the text 80 Percent\addPercent 5; 0 when it does, 1 when not
+useroperator_09_template_path	../programs/useroperator_09_template_path.lm2	Probe\run	84	the template named by a path

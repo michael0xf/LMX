@@ -1,12 +1,10 @@
 # A made Thread's method throws the declared failure BigFail with a bigint payload, 123456789012345678901234567890; the asker's catch gets the number and its handler runs, the answer does not (haiku for coder, 28 December)
-BigFails:
-    BigFail
 Thrower:
     give:
         value :bigint 123456789012345678901234567890
         return: bigint
         made:
-            throws: copy(@BigFails)
+            throws: BigFail
             throw: BigFail(value)
             return: value
 Got:
@@ -31,11 +29,11 @@ Counted:
                         other\give\made()
                     answer:
                         Got\put
-                catch:
-                    code :bigint
-                    BigFail:
-                        Got\number := code
-                        Got\seen := Got\seen + 10
+                    catch:
+                        code :bigint
+                        BigFail:
+                            Got\number := code
+                            Got\seen := Got\seen + 10
             ---
         if: Counted\n < 400 && Got\seen = 0
             sys.endturn()

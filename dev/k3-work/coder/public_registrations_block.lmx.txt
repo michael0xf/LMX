@@ -1,0 +1,40 @@
+sys.operators:
+    to_operand:
+        operation :@ @(FxToOperand\`->`)
+        template :lmx @(FxOperatorTemplates\binary)
+    identity:
+        operation :@ @(FxIdentity\identity)
+        template :lmx @(FxOperatorTemplates\prefix)
+    maybe_bind:
+        operation :@ @(FxMaybeBindOperand\bind)
+        template :lmx @(FxOperatorTemplates\binary)
+    result_bind:
+        operation :@ @(FxResultBindOperand\bind)
+        template :lmx @(FxOperatorTemplates\binary)
+    record:
+        operation :@ @(FxRecordOperands\record)
+        template :lmx @(FxOperatorTemplates\suffix)
+    rx_then:
+        operation :@ @(RxThenOperand\then)
+        template :lmx @(FxOperatorTemplates\binary)
+    rx_times:
+        operation :@ @(RxRepeatOperands\times)
+        template :lmx @(FxOperatorTemplates\binary)
+    rx_at_least:
+        operation :@ @(RxRepeatOperands\atLeast)
+        template :lmx @(FxOperatorTemplates\binary)
+    rx_at_most:
+        operation :@ @(RxRepeatOperands\atMost)
+        template :lmx @(FxOperatorTemplates\binary)
+    rx_optional:
+        operation :@ @(RxOptionalOperand\optional)
+        template :lmx @(FxOperatorTemplates\suffix)
+    between:
+        operation :@ @(FxBetween\between)
+        template :lmx @(FxOperatorTemplates\binary)
+    iterate_until_stop:
+        operation :@ @(FxIterateUntilStop\iterateUntilStop)
+        template :lmx @(FxOperatorTemplates\binary)
+    value_type:
+        operation :@ @(FxValueType\type)
+        template :lmx @(FxOperatorTemplates\suffix)

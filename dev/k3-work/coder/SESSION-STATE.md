@@ -438,3 +438,17 @@ bigintletter published 24cdd6d1b (opus, mac told). Pending: helper asan/tsan A/B
 
 ## 28 December, 11:19
 230 = be5e0b91d. generic + bigintletter verified over it: 513/513, told opus (main cfec03923). helper re-runs B with the mended tool (the first B was without the mend). Operator: refused cast is in the reader part (g570 variants running). haiku's failure row: translated C does not build (KernelLmx * lm_p1_1 = "";) - translator fault to reduce.
+
+## 28 December, 12:04
+opus: read Astra's draft before more operator code (AGENT_RULES look-for-the-draft-first). Page OPERATOR-DRAFT-ASTRA-20261228.md (20effae15) sent to opus and fable_pc; operator code waits for their answer. Reader-cut bisect btha3l251 running (build only).
+
+## 28 December, 12:16
+fable_pc: built text's operator table = root sys.operators: blocks (written above the use, and in texts included/imported before it); register() is runtime for later-built texts. 13 public records sent (public_registrations_block.lmx.txt). apply_useroperator now two-sided only, template by path, over 230 (no apply_registry: in 230; order generic, bigintletter, useroperator). Waiting: g574 cuts (refused cast in Reader registered), g580 failure-payload C probe. Next part (232): store sys.operators, address resolution, included texts, unary adjoining.
+
+## 28 December, 12:22
+fable_pc (author 17 Dec): an operator cannot be used in the text that defines it; the table is the building actor's sys.operators (earlier build or stores at run), not the text's own root block. s0618/01a turns into a refusal row. Operator slice stops until opus places it; rows list sent to fable_pc. Do not lay apply_useroperator. Still mine: fp probe (failure with bigint payload by post -> C does not compile).
+Operator part (232, opus places): storage sys.operators (Array of records, resize, store, table from it, addresses). Rows 01/09-as-written -> refusal, words (fable): «a method defined in this text cannot serve as an operator in it: operators are built before the text that uses them (LMX_semantics 6.2); put it into a package built earlier, or register it at run and read the text by sys.fromLmx». 02,03,04,05,08,09-by-path move to the road store-at-run -> fromLmx -> run.
+Author, 28 December (via fable_pc): «Смысл регистрации — операторы уходят в ядро. … К моменту сборки ничего больше не проверяется.» Builder only READS sys.operators as the kernel has it at build start; no execution/check in a build; record checks belong to registration. Judge: store into sys.operators in a running actor, then sys.fromLmx text using it.
+
+## 28 December, 12:38
+231 left from me: failure with a bigint payload. Cause: handler local head "name :bigint 0" -> L1 writes "" (also on clean 230). Mend in apply_bigintletter.py (held_array -> @KernelLmx), rows failure_payload_c_probe + letters_bigint_failure; build g550 running. Operators -> 232 (store, fromLmx builder reads it, both executors; write sonnet for the emitter after 1+2); toLmx of a stored method address must print the path (fifth's find, opus).

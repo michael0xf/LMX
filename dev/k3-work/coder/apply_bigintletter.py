@@ -51,6 +51,19 @@ edit('writer.lm2', [('''Types\\arena_type_to_int\\bigint_cell(arena Records\\val
 ''', '''Types\\arena_type_to_int\\held_array(arena Records\\value\\type_of(value)) = 0 && (cast: (@@) value)@ != 0
 ''', 1)])
 
+# a handler's local of such a TYPE is a pointer in C: declared as one, its 0 is a null pointer (`bigint 0` there was written as an empty text)
+edit('walk.lm2', [('''                if: LowerOut\\text_word_to_int\\add(line "    ") != 0 || Walk\\state_word_first_second_text_to_int\\numbered(state word first second line) != 0 || LowerOut\\text_word_to_int\\add(line " :") != 0 || Walk\\state_model_text_to_int\\spelled(state type line) != 0 || LowerOut\\text_word_to_int\\add(line " 0\\n") != 0
+''', '''                spelled_as :int 0
+                if: LowerOut\\text_word_to_int\\add(line "    ") != 0 || Walk\\state_word_first_second_text_to_int\\numbered(state word first second line) != 0 || LowerOut\\text_word_to_int\\add(line " :") != 0
+                    spelled_as := 2
+                if: spelled_as = 0 && Types\\arena_type_to_int\\held_array(state\\arena type) != 0
+                    spelled_as := LowerOut\\text_word_to_int\\add(line "@KernelLmx")
+                else:
+                    if: spelled_as = 0
+                        spelled_as := Walk\\state_model_text_to_int\\spelled(state type line)
+                if: spelled_as != 0 || LowerOut\\text_word_to_int\\add(line " 0\\n") != 0
+''', 1)])
+
 edit('exchange.lm2', [
     ('''                if: Interpreter\\state_type_to_int\\pointered(state value\\type) = 0
                     return: Interpreter\\state_type_value_to_ref_byte\\record(state value\\type value)

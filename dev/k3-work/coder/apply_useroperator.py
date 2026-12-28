@@ -1,7 +1,9 @@
-"""The user operator of `sys.operators` (LMX_semantics :621-623; s0618/01a): the reading half.
-The Reader registers, at the close of the root `sys.operators:`, the path of each record's `operation` with the sides its `template` writes; a registered
-path written with the operands its sides need is a sign of the highest expression priority, left to right, and the node it makes is headed by the path
-(`var PATH` for the suffix form). Over 229. Usage: python3 -I apply_useroperator.py TREE
+"""The two-sided user operator of `sys.operators` by the static block (LMX_semantics :621-623, :650; s0618/01a): a step to Astra's registry
+(docs/spec/patterns/LMX_Fn_Receivers, OPERATOR_REGISTRATION_MIGRATION.md; dev/k3-work/coder/OPERATOR-DRAFT-ASTRA-20261228.md). The Reader fills ONE
+table at the close of the root `sys.operators:`: the path of each record's `operation` whose `template` (named or by a path) writes `left` and `right`
+both 1. A registered path written between two operands is a sign of the highest expression priority, left to right, and the node is headed by the path;
+the walk and the interpreter call the method that head names. The store `sys.operators`, the name resolved to the method's address and the unary forms
+are the next part. Over 230. Usage: python3 -I apply_useroperator.py TREE
 """
 import pathlib
 import sys
@@ -25,12 +27,12 @@ def edit(name, pairs):
 edit('layout.lm2', [
     ('''            block_level :size_t
         # one open list of the reader''', '''            block_level :size_t
-            # the user operators that the root `sys.operators:` of the text registers: the paths, the uses of each and how many stand
-            users :@@KernelLmx, user_uses :@int, user_count :size_t
+            # the table of the user operators: the paths the root `sys.operators:` of the text registers, and how many stand
+            users :@@KernelLmx, user_count :size_t
         # one open list of the reader'''),
     ('''            linear :int
         # what the walk gives a node''', '''            linear :int
-            # the row of every head that a registered user operator wrote (a path `P\\m`, or `var P\\m` of the suffix form): the highest expression priority, left to right
+            # the row of every head that a registered user operator wrote (a path `P\\m`): the highest expression priority, left to right
             user_row :@ExpressionSign
         # what the walk gives a node'''),
 ])
@@ -48,7 +50,7 @@ edit('operations.lm2', [
                     Memory\\address\\free(list)
                     return: 0
                 own\\name := 0
-                own\\uses := Operand\\uses\\infix | Operand\\uses\\prefix | Operand\\uses\\suffix
+                own\\uses := Operand\\uses\\infix
                 own\\priority := 145
                 own\\rightward := 0
                 own\\threshold := 145
@@ -67,36 +69,6 @@ edit('operations.lm2', [
                     return: list\\user_row
                 return: 0
 '''),
-    ('''            sign:
-                if: name = list\\pre_increment || name = list\\post_increment
-''', '''            sign:
-                if: Operations\\arena_name_to_int_user\\written(list\\arena name) = 2
-                    return: Names\\arena_bytes_count\\intern(list\\arena (cast: (@char) name\\storage) + 4U length(name) - 4U)
-                if: name = list\\pre_increment || name = list\\post_increment
-'''),
-    ('''                if: name = list\\address
-                    head := list\\post_address
-                if: head = 0
-                    return: 0
-''', '''                if: name = list\\address
-                    head := list\\post_address
-                if: head = 0 && Operations\\arena_name_to_int_user\\written(list\\arena name) = 1
-                    size :size_t length(name)
-                    spelled :@char (cast: (@char) Memory\\count_size\\allocate(size + 4U 1U))
-                    if: spelled = 0
-                        return: 0
-                    Memory\\destination_source_count\\copy(spelled "var " 4U)
-                    Memory\\destination_source_count\\copy(spelled + 4U (cast: (@char) name\\storage) size)
-                    head := Names\\arena_bytes_count\\intern(list\\arena spelled size + 4U)
-                    Memory\\address\\free(spelled)
-                if: head = 0
-                    return: 0
-'''),
-    ('''                if: name = list\\post_increment || name = list\\post_decrement || name = list\\post_address
-                    return: 3
-''', '''                if: name = list\\post_increment || name = list\\post_decrement || name = list\\post_address || Operations\\arena_name_to_int_user\\written(list\\arena name) = 2
-                    return: 3
-'''),
     ('''        ---
         list_to_int:
             list :@OperationList
@@ -105,7 +77,7 @@ edit('operations.lm2', [
             arena :@KernelArena
             name :@KernelLmx
             return: int
-            # 1 for the head of a node that a registered user operator wrote, characters with a `\\` inside (the step alone is one byte), 2 for its suffix form `var PATH`, 0 otherwise
+            # 1 for the head of a node that a registered user operator wrote, characters with a `\\` inside (the step alone is one byte), 0 otherwise
             written:
                 if: name = 0 || length(name) < 3U
                     return: 0
@@ -115,8 +87,6 @@ edit('operations.lm2', [
                 at :size_t 1U
                 while: at + 1U < length(name)
                     if: bytes[at] = '\\\\'
-                        if: length(name) > 4U && bytes[0] = 'v' && bytes[1] = 'a' && bytes[2] = 'r' && bytes[3] = ' '
-                            return: 2
                         return: 1
                     at += 1U
                 return: 0
@@ -152,8 +122,8 @@ edit('reader.lm2', [
             made :@KernelLmx
             roots :@OperationList
             return: int
-            # the root `sys.operators:` has closed: each record whose `operation` is a path under `@` and whose `template` names a Structure of the root that writes
-            # `left` and `right` registers the path as a sign with the uses of those sides (LMX_semantics :621-623); a record of another shape registers nothing.
+            # the root `sys.operators:` has closed: each record whose `operation` is a path under `@` and whose `template` is a Structure of the root that writes
+            # `left` and `right` both 1 puts the path into the table (LMX_semantics :621-623); a record of another shape registers nothing.
             # 0, or 1 where memory is short or more than 256 are registered
             registered:
                 records :@@ (cast: (@@) made\\storage)
@@ -176,33 +146,24 @@ edit('reader.lm2', [
                         continue
                     left_side :int Reader\\state_made_to_ref_lmx_user\\side(state form "left")
                     right_side :int Reader\\state_made_to_ref_lmx_user\\side(state form "right")
-                    uses :int 0
-                    if: left_side = 0 && right_side = 1
-                        uses := Operand\\uses\\prefix
-                    if: left_side = 1 && right_side = 0
-                        uses := Operand\\uses\\suffix
-                    if: left_side = 1 && right_side = 1
-                        uses := Operand\\uses\\infix
-                    if: uses = 0
+                    # the unary forms are written adjoining their operand (LMX_semantics :650), a part of their own
+                    if: left_side != 1 || right_side != 1
                         continue
                     path :@KernelLmx Reader\\state_made_to_ref_lmx_user\\path(state addressed)
                     if: path = 0
                         continue
                     if: state\\users = 0
                         state\\users := (cast: (@@KernelLmx) Arena\\arena_count_alignment\\allocate(state\\scratch 256U * sizeof(@) sys.alignof(@)))
-                        state\\user_uses := (cast: (@int) Arena\\arena_count_alignment\\allocate(state\\scratch 256U * sizeof(int) sys.alignof(int)))
-                        if: state\\users = 0 || state\\user_uses = 0
+                        if: state\\users = 0
                             return: 1
                     known :size_t 0U
                     while: known < state\\user_count && state\\users[known] != path
                         known += 1U
                     if: known < state\\user_count
-                        state\\user_uses[known] := state\\user_uses[known] | uses
                         continue
                     if: state\\user_count >= 256U
                         return: 1
                     state\\users[state\\user_count] := path
-                    state\\user_uses[state\\user_count] := uses
                     state\\user_count := state\\user_count + 1U
                 return: 0
         ---
@@ -230,20 +191,44 @@ edit('reader.lm2', [
             roots :@OperationList
             aimed :@KernelLmx
             return: @KernelLmx
-            # the Structure of the root that the one cell of `aimed` names, 0 where none does
+            # the Structure that the one cell of `aimed` names, a name of the root or a path from it, 0 where none does
             template:
                 word :@KernelLmx (cast: (@KernelLmx) (cast: (@@) aimed\\storage)[0])
+                if: word = 0
+                    return: 0
+                if: Records\\value\\type_of((cast: (@byte) word)) = state\\template\\structure
+                    word := Reader\\state_made_to_ref_lmx_user_path\\path(state aimed)
                 if: word = 0 || Records\\value\\type_of((cast: (@byte) word)) != Types\\arena_to_ref_lmx\\characters(state\\arena)
                     return: 0
-                i :size_t 0U
-                while: i < roots\\root_count
-                    root :@KernelLmx (cast: (@KernelLmx) (roots\\roots + i)@)
-                    i += 1U
-                    if: root = 0 || Records\\value\\type_of((cast: (@byte) root)) != state\\template\\structure
-                        continue
-                    bound :@KernelLmx Names\\arena_address\\lookup(state\\arena (cast: (@) root))
-                    if: bound != 0 && bound = word
-                        return: root
+                bytes :@char (cast: (@char) word\\storage)
+                size :size_t length(word)
+                at :size_t 0U
+                found :@KernelLmx 0
+                while: at < size
+                    end :size_t at
+                    while: end < size && bytes[end] != '\\\\'
+                        end += 1U
+                    part :@KernelLmx Names\\arena_bytes_count\\intern(state\\arena bytes + at end - at)
+                    if: part = 0
+                        return: 0
+                    within :@@ (cast: (@@) roots\\roots)
+                    count :size_t roots\\root_count
+                    if: at != 0U
+                        within := (cast: (@@) found\\storage)
+                        count := length(found)
+                    found := 0
+                    i :size_t 0U
+                    while: i < count && found = 0
+                        child :@KernelLmx (cast: (@KernelLmx) (within + i)@)
+                        i += 1U
+                        if: child = 0 || Records\\value\\type_of((cast: (@byte) child)) != state\\template\\structure
+                            continue
+                        bound :@KernelLmx Names\\arena_address\\lookup(state\\arena (cast: (@) child))
+                        if: bound != 0 && bound = part
+                            found := child
+                    if: found = 0 || end >= size
+                        return: found
+                    at := end + 1U
                 return: 0
         ---
         state_made_to_int_user_side:
@@ -312,7 +297,7 @@ edit('reader.lm2', [
             state :@ReadState
             size_t: at stop
             return: int
-            # a registered user operator at `at`, its path written whole and not as a call, with the operands its sides need (LMX_semantics :621): -1 where there is
+            # a registered user operator at `at`, its path written whole and not as a call, between two operands (LMX_semantics :621, :650): -1 where there is
             # none, so the word is read as any other; 0, or 1 where the reading is refused
             operator:
                 text :@char state\\text
@@ -348,20 +333,9 @@ edit('reader.lm2', [
                         right := 1
                 ops :@OperationList state\\open\\ops
                 left :int (cast: (int) (ops\\last != 0 && ops\\waiting = 0))
-                uses :int state\\user_uses[found]
-                applied :int 0
-                outcome :int 0
-                if: left != 0 && right != 0 && (uses & Operand\\uses\\infix) != 0
-                    applied := 1
-                    outcome := Operations\\list_name_to_int\\infix(ops name)
-                if: left != 0 && right = 0 && (uses & Operand\\uses\\suffix) != 0
-                    applied := 1
-                    outcome := Operations\\list_name_to_int\\suffix(ops name)
-                if: left = 0 && right != 0 && (uses & Operand\\uses\\prefix) != 0
-                    applied := 1
-                    outcome := Operations\\list_name_to_int\\prefix(ops name)
-                if: applied = 0
+                if: left = 0 || right = 0
                     return: -1
+                outcome :int Operations\\list_name_to_int\\infix(ops name)
                 if: outcome < 0
                     return: Reader\\state_code_at_message\\refuse(state 1 0U "out of memory while building the graph")
                 if: outcome != 0
@@ -372,23 +346,6 @@ edit('reader.lm2', [
         ---
         state_list_index_to_int:
 '''),
-])
-# the writer: a path sign stands apart from its operand, prefix and suffix too
-edit('writer.lm2', [
-    ('''                        sign :@KernelLmx Operations\\list_name_to_ref_lmx\\sign(state\\signs name)
-                        Printer\\state_bytes_count\\write(state\\page (cast: (@char) sign\\storage) length(sign))
-''', '''                        sign :@KernelLmx Operations\\list_name_to_ref_lmx\\sign(state\\signs name)
-                        Printer\\state_bytes_count\\write(state\\page (cast: (@char) sign\\storage) length(sign))
-                        if: Operations\\arena_name_to_int_user\\written(state\\page\\arena sign) != 0
-                            Printer\\state\\space(state\\page)
-'''),
-    ('''                    else:
-                        Printer\\state_bytes_count\\write(state\\page (cast: (@char) sign\\storage) length(sign))
-                if: (form\\flags & (Writer\\flag\\bracket | Writer\\flag\\opened)) != 0''', '''                    else:
-                        if: Operations\\arena_name_to_int_user\\written(state\\page\\arena sign) != 0
-                            Printer\\state\\space(state\\page)
-                        Printer\\state_bytes_count\\write(state\\page (cast: (@char) sign\\storage) length(sign))
-                if: (form\\flags & (Writer\\flag\\bracket | Writer\\flag\\opened)) != 0'''),
 ])
 # the walk: a node headed by a path is a call of the method that path names, its cells the actuals (no sign row for it here)
 edit('walk.lm2', [
@@ -413,15 +370,13 @@ edit('walk.lm2', [
             state :@WalkState
             name :@KernelLmx
             return: @KernelLmx
-            # the head of a node that a registered user operator wrote is the path of its method, `P\\m` (`var P\\m` of the suffix form): `container` gives the
+            # the head of a node that a registered user operator wrote is the path of its method, `P\\m` : `container` gives the
             # Structure that holds the method, found from the level of the group outward, and `last` the name of the method in it
             container:
                 arena :@KernelArena state\\arena
                 bytes :@char (cast: (@char) name\\storage)
                 size :size_t length(name)
                 at :size_t 0U
-                if: Operations\\arena_name_to_int_user\\written(arena name) = 2
-                    at := 4U
                 found :@KernelLmx 0
                 first :int 1
                 while: at < size
@@ -483,14 +438,12 @@ edit('interpreter.lm2', [
             state :@InterpreterState
             name :@KernelLmx
             return: @KernelLmx
-            # the method that the head of a user operator's node names, the path `P\\m` (`var P\\m` of the suffix form), step by step; 0 where it names none
+            # the method that the head of a user operator's node names, the path `P\\m`, step by step; 0 where it names none
             held:
                 arena :@KernelArena state\\arena
                 bytes :@char (cast: (@char) name\\storage)
                 size :size_t length(name)
                 at :size_t 0U
-                if: Operations\\arena_name_to_int_user\\written(arena name) = 2
-                    at := 4U
                 base :@KernelLmx 0
                 first :int 1
                 while: at <= size
@@ -523,7 +476,7 @@ text, made = re.subn(r'( +)state\\list := Operations\\arena_signs_count_to_ref_l
 assert made == 2, made
 if not os.environ.get('ONLY') or 'exchange' in os.environ['ONLY'].split(','):
     q.write_bytes(text.replace('\n', '\r\n' if b'\r\n' in raw else '\n').encode('utf-8'))
-print('applied useroperator reading, writing, the walk and the interpreter')
+print('applied useroperator reading, the walk and the interpreter')
 HERE = pathlib.Path(__file__).resolve().parent
 rows = [r for r in (HERE / 'operator-rows.tsv').read_text(encoding='utf-8').splitlines() if r]
 for r in rows:

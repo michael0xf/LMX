@@ -1,0 +1,43 @@
+include: "<stdio.h>"
+
+# graph_by_book (sonnet, 28 December): what sys.fromLmx of the kernel makes for five small texts. Run under gdb with breakpoints on the allocators between
+# the two marks of each text.
+GraphByBook:
+    import: @layout
+    mark:
+        number :int
+        made :@KernelLmx
+        return: int
+        begin:
+            c.fflush(c.stdout)
+            return: number
+        end:
+            c.fflush(c.stdout)
+            return: number
+    one:
+        number :int
+        source :@char
+        return: int
+        read:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            GraphByBook\mark\begin(number 0)
+            graph :@KernelLmx sys.fromLmx(arena text)
+            GraphByBook\mark\end(number graph)
+            if: graph = 0
+                return: 1
+            c.printf("TEXT %d graph %p length %lu\n" number (cast: (@) graph) (cast: (ulong) length(graph)))
+            return: 0
+    return: int
+    run:
+        if: GraphByBook\one\read(1 "x :int 5\n") != 0
+            return: 1
+        if: GraphByBook\one\read(2 "S:\n    a :int 1\n    b :int 2\n") != 0
+            return: 2
+        if: GraphByBook\one\read(3 "int: a := 1, b := 2\n") != 0
+            return: 3
+        if: GraphByBook\one\read(4 "inc:\n    a :int\n    return: a + 1\n") != 0
+            return: 4
+        if: GraphByBook\one\read(5 "s :[]char \"hi\"\n# a comment\n") != 0
+            return: 5
+        return: 0

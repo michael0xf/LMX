@@ -1,0 +1,12 @@
+# cg2.sh: build the probe by the tool, again with -g, and run under gdb with walk.py
+S=/mnt/c/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/8270bbe9-b963-4602-8e14-d1b0ec0459f2/scratchpad/s23
+bash $S/gb.sh > /tmp/k3-sonnet-gb.build 2>&1; grep -a "PASS;" /tmp/k3-sonnet-gb.build | cut -c1-60
+export TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc TCC_LIBDIR=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
+O=/tmp/k3-coder-sonnet-gb; P=$O/graph_by_book/product; cd /tmp/k3-tree-sonnet-gb
+. tools/lmx_dev/target_row.sh; lmx_target "$P/lmx.build" /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 2>/dev/null
+$TCC -B"$TCC_LIBDIR" $CFLAGS -g -o $P/lmx-g $P/lmx.c $LIBS 2>&1 | head -3
+b=$(nm $P/lmx-g | grep -o "l_GraphByBook_mark_begin_[0-9a-f]*" | head -1); e=$(nm $P/lmx-g | grep -o "l_GraphByBook_mark_end_[0-9a-f]*" | head -1)
+sed "s/l_GraphByBook_mark_begin_SYM/$b/; s/l_GraphByBook_mark_end_SYM/$e/" $S/walk.py > /tmp/k3-sonnet-walk.py
+cp $P/lmx.lmx $P/lmx-g.lmx; cd $P && ulimit -v $((4*1024*1024)) && timeout 900 gdb -q -batch -ex "set pagination off" -x /tmp/k3-sonnet-walk.py -ex run ./lmx-g > /tmp/k3-sonnet-walk.out 2>&1
+grep -c "^R " /tmp/k3-sonnet-walk.out; grep "Error\|rror:\|signal" /tmp/k3-sonnet-walk.out | head -5
+cp /tmp/k3-sonnet-walk.out $S/walk.out; date +%H:%M

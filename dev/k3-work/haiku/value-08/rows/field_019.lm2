@@ -1,0 +1,5 @@
+Probe:
+    value :int 019
+    return: int
+    run:
+        return: 7

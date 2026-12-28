@@ -9,6 +9,7 @@ def edit(name, a, b):
     open(p, "w", encoding="utf-8", newline="").write(s.replace(a, b).replace("\n", nl))
 edit("layout.lm2", "            sought_words :@@, sought_answers :@char, sought_count :size_t, sought_room :size_t\n", """            sought_words :@@, sought_answers :@char, sought_count :size_t, sought_room :size_t
             # the last answer of state_to_int system_method, for the top Structure of a method, while system_end and the collections stand
+            # it may be kept because the first system_end cells of the root are laid before a walk and never replaced: a change of a kernel cell during a walk would break it
             system_top :@KernelLmx, system_end_at :size_t, system_at :size_t, system_is :int
 """)
 hit = "                if: state\\system_top = top && state\\system_end_at = state\\arena\\system_end && state\\system_at = state\\arena\\collections\n                    return: state\\system_is\n"

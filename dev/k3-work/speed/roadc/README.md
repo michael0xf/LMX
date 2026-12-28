@@ -23,3 +23,6 @@ reading, scanning and the Builder's passes (3.66 G and 1.21 G) go. About 1.4 –
 ## Memory of the start (194 MiB resident)
 The arena is asked for 199.5 MB in 3.76 M allocations; the heap holds about 211 MB of chunks: little slack, about 5 %. The largest askers: the rows that bind names (`Names record_bind` → association rows, about 72 MB), the name table reserved at the start (33.6 MB, two allocations),
 the lists of the Reader (31 MB), records' descriptions (28 MB). No plain waste found: the memory is the graph and its names.
+
+## The row that waits for the cast (opus, 28 December)
+When a cast to a TYPE that is no system word is written (mac-sonnet, after FxKernel slice 1), add to the table: `graph_tool.lm2 GraphToolCheck\make 0 two:graph_tool_run.lm2:GraphToolRun\run:11` — `two:` then takes the second program from the first build (opus changes `acceptance_by_tool_wsl.sh`); check it by a run.

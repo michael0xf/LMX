@@ -26,3 +26,13 @@ form_tern_fail	form_tern_fail.lm2	-	refused:11	-	a ternary as the last root line
 form_fail_plain	form_fail_plain.lm2	-	refused:11	-	the control of form_tern_fail: the same uncaught declared failure as the plain last root line: refused by words
 form_decr_post	form_decr_post.lm2	-	7	value:7	x-- as the last root line gives the prior value: x = 7 gives 7 (LMX_semantics, the paragraph of increments)
 form_decr_pre	form_decr_pre.lm2	-	6	value:6	--x as the last root line gives the new stored value: x = 7 gives 6
+form_path_choose	form_path_choose.lm2	-	8	-	g1138/01a (LMX_grammar :1118-:1130): a computed step of a path, choose(type(x)), gives the case of the TYPE of x; \value of it is 8 (the translator road; the cost must not double with each level)
+form_path_add	form_path_add.lm2	-	refused:11	-	g1138/01b (LMX_grammar :1140): a computed step of a path that is a number (1 + 2) is no pointer: refused by words before the writing begins
+throws_int	throws_int.lm2	-	7	-	opus, 228: the smallest program: a method with throws: copy(@Shared) called last by the root returns its 7 (the root writes return)
+throws_double	throws_double.lm2	-	0	-	a double (no route to int) called last by the root with throws: the exit is 0 by the fallback return: 0; the C compiles
+throws_named_root	throws_named_root.lm2	-	7	-	acceptance empty_named_list (row 2177) with the root line EMPTY_NAMED_LIST\run() as its last line
+throws_operator_root	throws_operator_root.lm2	-	42	-	acceptance empty_operator_list (row 2178) with the root line EMPTY_OPERATOR_LIST\run() as its last line
+throws_caught_root	throws_caught_root.lm2	-	0	-	a method with a real throws: Missed, called last by the root in a --- block with catch:; exit 0 for now, pending fable_pc (whether a block with catch: gives its value to the root; 5 where it does)
+throws_short	throws_short.lm2	-	7	-	opus, 228: a method declared return: short with throws: copy(@Shared), called last by the root: its 7
+throws_nested	throws_nested.lm2	-	8	-	opus, 228: Twice\run(Probe\give()) with give declaring throws: copy(@Shared): 2 * 4
+throws_sum	throws_sum.lm2	-	5	-	opus, 228: Probe\give() + 1 with give declaring throws: the sum is written and returned: 4 + 1

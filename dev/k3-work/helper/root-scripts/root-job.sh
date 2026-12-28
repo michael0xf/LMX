@@ -19,6 +19,12 @@ if [ "${APPLY:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_exit.py" "$T" || ex
 if [ "${TERN:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_ternary.py" "$T" || exit 2; fi
 # the increments as the last root line (UPD=1, on top of APPLY=1 TERN=1): apply_root_update.py, the translator's two places and the interpreter's one (28 December)
 if [ "${UPD:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_update.py" "$T" || exit 2; fi
+# the rewrite of statement_told and of the fallback return of the root (REWRITE=1, on top of APPLY=1; 28 December, opus: the line is written twice)
+if [ "${REWRITE:-0}" = 1 ]; then python3 -B "$ROOTS/apply_root_rewrite.py" "$T" || exit 2; fi
+# the TYPE answers kept while a method is written (MEMO=1, on top of the rest; 28 December): apply_type_memo.py, the walk's table and its state fields
+if [ "${MEMO:-0}" = 1 ]; then python3 -B "$ROOTS/apply_type_memo.py" "$T" || exit 2; fi
+# the refusal of a computed path step whose TYPE is a number, before the writing (PREF=1; 28 December): apply_path_number_refusal.py
+if [ "${PREF:-0}" = 1 ]; then python3 -B "$ROOTS/apply_path_number_refusal.py" "$T" || exit 2; fi
 # every case of the table of scripts (the names of scripts.tsv) plus the conditional and interpreter rows of the base
 NAMES="cond_untaken_taken cond_untaken_other interpreter_check $(tr -d '\r' < "$ROOTS/scripts.tsv" | tail -n +2 | cut -f1 | tr '\n' ' ')"
 cp "$ROWS/untaken-taken.lm2" "$T/lmx-dev/kernel-3/tests/cond_untaken_taken.lm2" || exit 2

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# an empty list of the program: 7
+SharedFailures:
+EMPTY_NAMED_LIST:
+    return: int
+    run:
+        throws: copy(@SharedFailures)
+        return: 7
+EMPTY_NAMED_LIST\run()

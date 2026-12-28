@@ -1,0 +1,8 @@
+Shared:
+Probe:
+    return: int
+    give:
+        throws: copy(@Shared)
+        return: 4
+end: Probe
+Probe\give() + 1

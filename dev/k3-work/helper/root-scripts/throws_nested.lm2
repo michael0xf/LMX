@@ -1,0 +1,14 @@
+Shared:
+Probe:
+    return: int
+    give:
+        throws: copy(@Shared)
+        return: 4
+end: Probe
+Twice:
+    x :int
+    return: int
+    run:
+        return: x * 2
+end: Twice
+Twice\run(Probe\give())

@@ -8,6 +8,16 @@
   check, not by the table's runner again), one used `u@` of a pointer to an Array, which the translator does not write yet (removed).
 - Not written by the translator, unchanged by this part: elementwise signs over `a :[]int [1 2 3]` (no written size); `u@` of `u :@[]T` as an Array operand.
 
+## For 232, assigned by opus on 28 December (book places asked, then code; mac-numbers: slice 4 is not started, it is mine)
+
+- `a .(d)[*] b`. LMX_semantics 6.2.4 (ru :724): `A .(0)[*] B` takes elements first and wants a base contract for them, so on matrices of numbers it is a REFUSAL BY
+  RULE (s0710/01b waits the words of a two-sided `[*]` that takes no scalars), not "not written" (broadcast_matrix, today's words). Computed: `.(1)[*]`, 6.4.2
+  (ru :835-843): `a .(1)[*] b` of `[2][2]` = `[17 53]`, the dot products of the pairs of rows. Code: `state_mapped_product_text_to_int` (walk) and `multiplied`
+  (interpreter): an outer loop over d axes and vector by vector, refused today. It lies over mac-numbers' `sliceops` in `state_array_sign_left_right_to_int`.
+- `u@` of `u :@[]int` as an operand: `ptr@` is dereference (ru :2287), an Array reached through a pointer takes part by its element TYPE (OPERATOR_DEPTH, ru
+  :109): a form not written. Code, not verified: the suffix check of walk.lm2 does not exclude a pointer TYPE (:23537 in 231); the interpreter's
+  `state_array_operand_to_int` takes `pointed(slot)` too.
+
 ## Debts for 232 (mac-opus, 28 December): two forms my probes were refused at. Do not write them before 231 is out
 
 A probe is changed to go green only with such a note beside it: `array-mend-231` probe `arrays_stay` got written sizes (debt 1), probe `deref` was removed (debt 2).

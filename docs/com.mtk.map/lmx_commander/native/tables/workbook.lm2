@@ -1,0 +1,137 @@
+include: "<port_xlsx.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# docs/tasks/LMX_Tables.ru.md, XLSX. The archive owns the list. Duplicate
+# the chosen name before closing it. The caller may present names in turn.
+NcWorkbook:
+    import: @NcSheet
+    tab:
+        reader :@
+        indexOfSheet :int
+        return: @char
+        name:
+            if: reader = 0 || indexOfSheet < 0
+                return: 0
+            list :@ c.xlsxioread_sheetlist_open(reader)
+            if: list = 0
+                return: 0
+            chosen :@char 0
+            i :int 0
+            while: i <= indexOfSheet
+                title :@char (cast: (@char) c.xlsxioread_sheetlist_next(list))
+                if: title = 0
+                    break
+                if: i = indexOfSheet
+                    chosen := c.strdup(title)
+                i += 1
+            c.xlsxioread_sheetlist_close(list)
+            return: chosen
+    cell:
+        d :@Book
+        data :@char
+        flags :int
+        return: int
+        put:
+            if: (flags & c.NC_X_GAP) != 0
+                return: record\fieldEnd(d)
+            if: (flags & c.NC_X_STYLE) != 0
+                d\warnings := d\warnings | 1
+            kind :int 1
+            if: (flags & c.NC_X_FORMULA) != 0
+                d\warnings := d\warnings | 2
+                if: (flags & c.NC_X_VALUE) = 0 || data[0] = 0
+                    d\warnings := d\warnings | 4
+                    kind := 3
+            if: kind != 3
+                if: (flags & c.NC_X_VALUE) = 0 && (flags & c.NC_X_TEXT) = 0
+                    return: record\fieldEnd(d)
+                if: (flags & c.NC_X_ERROR) != 0
+                    kind := 4
+                else:
+                    if: (flags & (c.NC_X_TEXT | c.NC_X_OTHER)) = 0 && data[0] != 0
+                        kind := field\kind(data 46)
+                        if: kind != 2
+                            d\warnings := d\warnings | 8
+            n :size_t c.strlen(data)
+            if: n > 1073741822U || pool\reserve(d (cast: (int) n)) = 0
+                return: 0
+            c.memcpy(d\bytes + d\used data n)
+            d\used += (cast: (int) n)
+            d\mode := 1
+            if: record\fieldEnd(d) = 0
+                return: 0
+            d\bytes[d\slots[d\cells - 1]] := kind
+            return: 1
+    batch:
+        d :@Book
+        sheet :@
+        budget :int
+        return: int
+        # 0 pending, 1 complete, -1 failed. Closing both XLSX I/O handles
+        # and releasing the unready document cancels the import.
+        next:
+            if: d\bytes = 0 || d\failure || d\ready || budget < 1 || c.nc_xlsx_state(sheet) < 0
+                return: -1
+            while: budget > 0
+                if: c.xlsxioread_sheet_next_row(sheet) = 0
+                    if: c.nc_xlsx_state(sheet) != 1
+                        d\failure := 1
+                        return: -1
+                    return: record\finish(d)
+                flags :int 0
+                while: 1
+                    data :@char c.nc_xlsx_cell(sheet @flags)
+                    if: data = 0
+                        break
+                    ok :int cell\put(d data flags)
+                    c.xlsxioread_free(data)
+                    if: ok = 0
+                        d\failure := 2
+                        return: -1
+                if: record\rowEnd(d) = 0
+                    d\failure := 2
+                    return: -1
+                budget -= 1
+            return: 0
+    # The writer receives only a new private file owned by the caller.
+    # Unknown caches and errors never become numeric zero. Confirmation
+    # is required before dropping a formula or exporting a number as text.
+    export:
+        d :@Book
+        writer :@
+        allowLoss :int
+        return: int
+        values:
+            if: d\ready = 0 || d\failure || writer = 0 || d\columns > 16384 || d\rows > 1048576
+                return: 0
+            if: d\warnings && allowLoss = 0
+                return: -1
+            i :int 0
+            while: i < d\cells
+                off :int d\slots[i]
+                kind :int d\bytes[off]
+                p :@char d\bytes + off + 1
+                if: kind >= 3 && allowLoss = 0
+                    return: -1
+                if: kind = 2 && c.strchr(p d\decimal) != 0 && allowLoss = 0
+                    return: -1
+                i += 1
+            row :int 0
+            while: row < d\rows
+                j :int d\first[row]
+                while: j < d\first[row + 1]
+                    at :int d\slots[j]
+                    tag :int d\bytes[at]
+                    data :@char d\bytes + at + 1
+                    if: tag = 0 || tag = 3
+                        c.xlsxiowrite_add_cell_string(writer 0)
+                    else:
+                        if: tag = 2 && c.strchr(data d\decimal) = 0
+                            c.xlsxiowrite_add_cell_int(writer c.strtoll(data 0 10))
+                        else:
+                            c.xlsxiowrite_add_cell_string(writer data)
+                    j += 1
+                c.xlsxiowrite_next_row(writer)
+                row += 1
+            return: 1

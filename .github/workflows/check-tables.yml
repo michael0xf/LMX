@@ -22,6 +22,10 @@ jobs:
             seed/linux
             tools/lmx_dev
             third_party/lmx_c99_compact/vendor/decnumber
+            third_party/lmx_c99_compact/vendor/expat
+            third_party/lmx_c99_compact/vendor/zlib
+            third_party/lmx_c99_compact/vendor/xlsxio
+            third_party/lmx_c99_compact/extensions/xlsxio/adapters
             docs/com.mtk.map/lmx_commander/native/tables
       - name: Compile the repository seed and translate the L2 checks
         shell: bash
@@ -44,6 +48,19 @@ jobs:
           out="$RUNNER_TEMP/tables/product"
           source tools/lmx_dev/target_row.sh
           lmx_target seed/linux/lmx.build ""
-          dec=third_party/lmx_c99_compact/vendor/decnumber
-          gcc $CFLAGS -std=c99 -DDECNUMDIGITS=34 -I"$dec" "$out/lmx.c" "$dec/decNumber.c" "$dec/decContext.c" -o "$out/lmx" $LIBS
-          "$out/lmx"
+          n=docs/com.mtk.map/lmx_commander/native/tables
+          v=third_party/lmx_c99_compact/vendor
+          a=third_party/lmx_c99_compact/extensions/xlsxio/adapters
+          z="$v/zlib"
+          x="$v/expat"
+          d="$v/decnumber"
+          gcc $CFLAGS -std=c99 -DDECNUMDIGITS=34 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE64_SOURCE=1 \
+            -DXML_STATIC -DBUILD_XLSXIO_STATIC -DBUILD_XLSXIO -DUSE_MINIZIP \
+            -I"$d" -I"$n" -I"$v/xlsxio/include" -I"$v/xlsxio/lib" -I"$z" -I"$z/contrib" \
+            -I"$x" -I"$x/lib" -I"$a" "$out/lmx.c" "$n/port_xlsx.c" \
+            "$a"/{sharedstrings_posix,write}.c "$d"/{decNumber,decContext}.c \
+            "$x"/lib/{xmlparse,xmlrole,xmltok,xcs,random_arc4random,random_arc4random_buf,random_getentropy,random_getrandom}.c \
+            "$z"/contrib/minizip/{zip,unzip,ioapi}.c \
+            "$z"/{adler32,crc32,inffast,inflate,inftrees,zutil,deflate,trees}.c -o "$out/lmx" $LIBS
+          cd "$out"
+          ./lmx

@@ -1,0 +1,85 @@
+include: "<stdio.h>"
+include: "<minizip/zip.h>"
+include: "<port_xlsx.h>"
+
+WorkbookCheck:
+    import: @NcSheet
+    part:
+        zip :@
+        name :@char
+        data :@char
+        return: int
+        put:
+            if: c.zipOpenNewFileInZip(zip name 0 0 0 0 0 0 0 0) != 0
+                return: 0
+            ok :int c.zipWriteInFileInZip(zip data (cast: (uint) c.strlen(data))) = 0
+            return: c.zipCloseFileInZip(zip) = 0 && ok
+    fixture:
+        z :@
+        return: int
+        build:
+            if: part\put(z "[Content_Types].xml" "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/worksheets/a.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/><Override PartName=\"/xl/worksheets/b.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/></Types>") = 0
+                return: 0
+            if: part\put(z "_rels/.rels" "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"r1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"xl/workbook.xml\"/></Relationships>") = 0
+                return: 0
+            if: part\put(z "xl/workbook.xml" "<workbook xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets><sheet name=\"Cover\" sheetId=\"1\" r:id=\"r3\"/><sheet name=\"Prices\" sheetId=\"2\" r:id=\"r17\"/></sheets></workbook>") = 0
+                return: 0
+            if: part\put(z "xl/_rels/workbook.xml.rels" "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"r3\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/a.xml\"/><Relationship Id=\"r17\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/b.xml\"/></Relationships>") = 0
+                return: 0
+            if: part\put(z "xl/worksheets/a.xml" "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData/></worksheet>") = 0
+                return: 0
+            return: part\put(z "xl/worksheets/b.xml" "<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><sheetData><row r=\"1\"><c r=\"A1\" t=\"inlineStr\"><is><t>00123</t></is></c><c r=\"C1\"><f>1+1</f></c><c r=\"D1\"><f>6*7</f><v>42</v></c></row><row r=\"2\"><c r=\"A2\" t=\"inlineStr\"><is><t>123</t></is></c><c r=\"B2\"/><c r=\"C2\"><v>0</v></c></row></sheetData></worksheet>")
+    read:
+        d :@Book
+        path :@char
+        tab :int
+        return: int
+        load:
+            reader :@ c.xlsxioread_open(path)
+            if: reader = 0
+                return: 0
+            name :@char NcWorkbook.tab\name(reader tab)
+            result :int -1
+            if: name != 0 && c.strcmp(name "Prices") = 0 && dialect\begin(d 44 46 34)
+                sheet :@ c.xlsxioread_sheet_open(reader name c.XLSXIOREAD_SKIP_NONE)
+                if: sheet != 0
+                    result := 0
+                    while: result = 0
+                        result := NcWorkbook.batch\next(d sheet 1)
+                    c.xlsxioread_sheet_close(sheet)
+            c.free(name)
+            c.xlsxioread_close(reader)
+            c.printf("xlsx result=%d rows=%d cols=%d warnings=%d\n" result d\rows d\columns d\warnings)
+            return: result = 1 && d\columns = 4 && d\rows = 2
+    suite:
+        d :@Book
+        return: int
+        run:
+            z :@ c.zipOpen("input.xlsx" 0)
+            if: z = 0
+                return: 71
+            ok :int fixture\build(z)
+            if: c.zipClose(z 0) != 0 || ok = 0
+                return: 72
+            if: read\load(d "input.xlsx" 1) = 0
+                return: 73
+            if: (d\warnings & 6) != 6 || c.strcmp(value\read(d 0 0) "00123") || place\offset(d 0 1) != 0 || d\bytes[place\offset(d 0 2)] != 3 || c.strcmp(value\read(d 0 3) "42")
+                return: 74
+            if: d\bytes[place\offset(d 1 0)] != 1 || place\offset(d 1 1) || d\bytes[place\offset(d 1 2)] != 2
+                return: 75
+            writer :@ c.xlsxiowrite_open("values.xlsx" "Prices")
+            if: writer = 0
+                return: 76
+            refused :int NcWorkbook.export\values(d writer 0)
+            sent :int NcWorkbook.export\values(d writer 1)
+            if: c.xlsxiowrite_close(writer) != 0 || refused != -1 || sent != 1
+                return: 77
+            document\release(d)
+            if: read\load(d "values.xlsx" 0) = 0
+                return: 78
+            if: c.strcmp(value\read(d 0 0) "00123") || place\offset(d 0 1) || place\offset(d 0 2) || c.strcmp(value\read(d 0 3) "42")
+                return: 79
+            if: d\bytes[place\offset(d 1 0)] != 1 || place\offset(d 1 1) || c.strcmp(value\read(d 1 2) "0")
+                return: 80
+            c.puts("PASS second sheet, gap, uncached and cached formulas, explicit blank, text code, XLSX export")
+            return: 0

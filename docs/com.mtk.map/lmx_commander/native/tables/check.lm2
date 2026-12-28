@@ -188,5 +188,8 @@ SheetCheck:
                 view\release(y)
                 document\release(d)
                 document\release(b)
+            if: result = 0
+                result := WorkbookCheck.suite\run(d)
+                document\release(d)
             c.printf("LMX Tables check %d\n" result)
             return: result

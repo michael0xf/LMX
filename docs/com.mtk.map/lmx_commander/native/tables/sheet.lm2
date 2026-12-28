@@ -36,6 +36,7 @@ NcSheet:
         high :int 0
         failure :int 0
         ready :int 0
+        warnings :int 0
         revision :int 0
         history :@int 0
         position :int 0
@@ -122,6 +123,7 @@ NcSheet:
             d\started := 0
             d\need := 0
             d\failure := 0
+            d\warnings := 0
             d\revision := 0
             if: pool\reserve(d 3) = 0
                 return: 0

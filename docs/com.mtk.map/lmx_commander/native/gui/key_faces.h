@@ -39,7 +39,7 @@ typedef struct {
     char label[16];
 } NcFace;
 static struct {
-    int x,y,w,h,r,n,numeric;
+    int x,y,w,h,r,n,numeric,rows;
     double gap_x,gap_y;
     NcFace face[82];
 } pad;
@@ -66,9 +66,7 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
     } else return 0;
     /* Allow one gap per eleven pixels of key diameter. Try the extra
        three columns at the original key size, then grow into the row
-       they free up. The separator counts as two gaps instead of one.
-       Vertical gap weights: half at the top, three doubled between
-       groups, two at the bottom, singles elsewhere. */
+       they free up. Keep sizing independent of gap distribution. */
     int diameter=SDL_min(pad.w*11/(13*12),pad.h*22/(7*22+23));
     diameter=SDL_min(diameter,513);
     if (diameter<3) return 0;
@@ -80,40 +78,62 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
         if (!(diameter&1)) --diameter;
     }
     pad.r=diameter/2;
-    int columns=pad.numeric?16:13, rows=pad.numeric?6:7;
+    int columns=pad.numeric?16:13;
+    pad.rows=7-pad.numeric;
     pad.gap_x=(pad.w-columns*diameter)/(double)(columns+pad.numeric);
-    pad.gap_y=(pad.h-rows*diameter)/(rows+4.5);
-    return pad.r>=1;
+    /* One gap at each edge and between rows. Add a second unit
+       before and after the function row, before the last row and below it. */
+    pad.gap_y=(pad.h-pad.rows*diameter)/(double)(pad.rows+1+4);
+    return 1;
 }
+
+static double nc_row_top(int line) {
+    int extra=(line>=1)+(line>=2)+(line==pad.rows-1);
+    return line*(2*pad.r+1)+(line+1+extra)*pad.gap_y;
+}
+
+static double nc_main_slot(int line,int col) {
+    if (line==0) {
+        /* Keep the language selectors together and reserve the last
+           two slots for swapping and closing the pane. */
+        int languages=2+(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
+        double margin=languages==2?1:0.5;
+        double start=pad.numeric?0:margin;
+        if (col==0) return start;
+        if (col<5) return start+0.5+col;
+        if (col>=8) return start+12-2*margin-1.5*(9-col);
+        double step=languages==4?1:1.5;
+        return start+languages+2+(col-5)*step;
+    }
+    if (line==pad.rows-1) {
+        /* Keep the arrow pairs together on either side of Space. */
+        return 0.5+1.5*col-0.5*((col>=3)+(col>=7));
+    }
+    /* Anchor the stagger to the last letter row in either layout. */
+    int inset=(pad.rows-2-line)&1;
+    return col+0.5*inset;
+}
+
 void nc_keycap(int row,int col,int role,const char *label) {
     if (pad.n>=(int)SDL_arraysize(pad.face) || pad.r<1 || !label || !*label) return;
-    /* Offsets from the pane centre in half steps. Adjacent keys are
-       always two or three units apart. The extra language slots, when
-       absent, keep their column IDs but have no face or hit area. */
-    static const signed char top[3][10]={
-        {-10,-7,-5, 0, 0,-2,1,4,7,10},
-        {-11,-8,-6,-4, 0,-1,2,5,8,11},
-        {-11,-8,-6,-4,-2, 1,3,5,8,11}
-    };
-    static const signed char bottom[]={-11,-8,-5,-3,0,3,6,8,11};
-    int offset=2*col-11-(row&1);
-    if (row==0) {
-        int extra=(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
-        offset=top[extra][col];
-    } else if (row==6) offset=bottom[col];
     NcFace *b=&pad.face[pad.n++];
     b->row=row; b->col=col; b->role=role;
-    /* Keep logical row/column IDs for hit testing and shifted labels.
-       Round absolute positions once so fractional gaps never accumulate. */
-    int d=2*pad.r+1, line=row;
-    double slot=6+offset*0.5;
-    if (pad.numeric && row==2) {
-        /* Wrap the original row in groups of three, including shifted symbols. */
-        slot=13+col%3;
-        line=2+col/3;
-    } else if (pad.numeric && row>2) --line;
-    double x=slot*d+(slot+0.5+(slot>=13))*pad.gap_x;
-    double y=line*d+(line+0.5+(line>=1)+(line>=2)+(line==6-pad.numeric))*pad.gap_y;
+    /* Preserve logical key IDs. Only the visible layout changes. */
+    int d=2*pad.r+1;
+    int side=pad.numeric && (row==2 || (row==1 && col>=11));
+    double slot,y;
+    if (side) {
+        double pitch=d+pad.gap_y;
+        double first=nc_row_top(2)-pitch/2;
+        /* Ins and Del straddle an empty slot above the wrapped number row. */
+        slot=13+(row==1?2*(col-11):col%3);
+        y=row==1?first-d-2*pad.gap_y:first+(col/3)*pitch;
+    } else {
+        int line=row-(pad.numeric && row>2);
+        slot=nc_main_slot(line,col);
+        y=nc_row_top(line);
+    }
+    double x=slot*d+(slot+0.5+side)*pad.gap_x;
     b->x=pad.x+pad.r+(int)(x+0.5);
     b->y=pad.y+pad.r+(int)(y+0.5);
     snprintf(b->label,sizeof b->label,"%s",label);

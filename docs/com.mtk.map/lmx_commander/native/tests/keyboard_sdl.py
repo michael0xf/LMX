@@ -77,33 +77,44 @@ def check_grid(ui, extra, numeric=False):
     assert all(k.radius == r and x+r <= k.x < x+width-r and
                y+r <= k.y < y+height-r for k in caps)
     main = [row for i, row in enumerate(rows) if not numeric or i != 2]
+    if numeric:
+        assert main[0][0].x == main[2][0].x  # AI and Tab share the left edge.
+        ins, delete = main[1][-2:]
+        main[1] = main[1][:-2]
     columns = 16 if numeric else 13
     gap = (width - columns*d) / (17 if numeric else 13)
     step = d + gap
-    assert abs(rows[1][0].x - r - x - gap/2) <= 0.51
-    center = rows[1][6].x
+    assert abs(main[1][1].x - main[1][0].x - step) <= 1.01  # Esc to F1
+    assert abs(rows[3][0].x - r - x - gap/2) <= 0.51
+    center = rows[3][6].x
     assert rows[6][4].x == center
     for row in main:
         assert all(k.y == row[0].y for k in row)
         halves = [round(2*(k.x - center)/step) for k in row]
         assert all(abs(k.x - center - h*step/2) <= 1.01 for k, h in zip(row, halves))
         assert all(b - a in (2, 3) for a, b in zip(halves, halves[1:])), halves
+    # Each ordinary row sits halfway between the keys in the next one.
+    for upper, lower in zip(main[1:-2], main[2:-1]):
+        assert abs(abs(upper[0].x - lower[0].x) - step/2) <= 1.01
 
     # Check the visible gaps between disks, including both outside edges.
     tops = [row[0].y - r for row in main]
-    unit = (height - len(main)*d) / (len(main) + 4.5)
-    assert abs(tops[0] - y - unit/2) <= 0.51
-    for i, (a, b) in enumerate(zip(tops, tops[1:])):
-        weight = 2 if i in (0, 1, len(main)-2) else 1
+    weights = [2, 2] + [1]*(len(main)-4) + [2]
+    unit = (height - len(main)*d) / (1 + sum(weights) + 2)
+    assert abs(tops[0] - y - unit) <= 0.51
+    for a, b, weight in zip(tops, tops[1:], weights):
         assert abs(b - a - d - weight*unit) <= 1.01
     assert abs(y + height - tops[-1] - d - 2*unit) <= 0.51
-    right = rows[1][-1].x
+    right = rows[3][-1].x
     if numeric:
         block = sorted(rows[2], key=lambda k: (k.y, k.x))
         assert ''.join(k.label for k in block) == '1234567890-='
         assert abs(block[0].x - right - d - 2*gap) <= 1.01
+        assert ins.x == block[0].x and delete.x == block[2].x
+        assert ins.y == delete.y and abs(block[0].y - ins.y - d - 2*unit) <= 1.01
+        assert all((k.x - block[1].x)**2 + (k.y - ins.y)**2 > r*r for k in caps)
         for i, k in enumerate(block):
-            assert k.y == main[2+i//3][0].y
+            assert abs(k.y - main[2][0].y - (i//3 - 0.5)*(d+unit)) <= 1.01
             assert abs(k.x - block[0].x - (i%3)*step) <= 1.01
         right = block[-1].x
     assert abs(x + width - right - r - 1 - gap/2) <= 0.51
@@ -250,6 +261,11 @@ def layouts(ui):
     press(ui, 'F3')
     wide = check_grid(ui, 2, numeric=True)
     block = sorted((k for k in wide if k.row == 2), key=lambda k: (k.y, k.x))
+    ins = key(ui, 'Ins')
+    ui.event(f'pixel {block[1].x} {ins.y}')
+    ui.wait('aхвост', 5)
+    press(ui, 'a', '←', 'Del')
+    ui.wait('aхвост', 5)
     for k in block:
         ui.event(f'pixel {k.x} {k.y}')
     ui.wait('a1234567890-=хвост', 5)

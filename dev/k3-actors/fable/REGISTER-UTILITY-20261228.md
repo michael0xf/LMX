@@ -97,3 +97,16 @@ aimed list; a machine address in a field not declared with a method is printed a
 
 The result of the utility is a package beside the kernel, taken at every start; the registration's code runs once, in the
 utility; a compiled program carries the operators it uses and needs no package at run.
+
+## The compiler is not the utility's business (the author, 28 December, my chat, slips corrected)
+
+To Opus's point «a user of the embeddable build has no C compiler»: «ну если у него нет, то зачем ему регистрировать
+сборкой? У нас установщик написан (надеюсь), Астра писала; установщик устанавливает компиляторы, какие нужны, и python. Но это
+совершенно независимый процесс; если его не делали, то и регистрировать компиляцией не получится — это понятно».
+**So:** installing a compiler is a process of its own, the installer's; the utility neither installs one nor calls the
+installer. Where no compiler is installed, the compiled slice of the utility refuses by words that say so and that
+registration at run (half a) needs none. The first two slices (no compilation) do not ask for a compiler at all.
+**The fact behind his «надеюсь»** (read by me, 28 December): the installer is written — lmx-dev/libraries/install; its
+published list modules.lmx holds `gcc` (3 entries), `clang` (5), `tcc` (5), `python` (12), `lmx-tool`, `embedded`,
+`commander-window`, `toy`; README.md :40-58 gives `./mix install add gcc 15.2.0-1 --online --yes` and says that `lmx-tool`
+names its compiler by `needs: "gcc@15.2.0-1"`. Whether each entry installs and runs on each platform today I have not run.

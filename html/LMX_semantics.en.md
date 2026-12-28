@@ -1033,12 +1033,14 @@ In the following three examples, the description is written directly to the righ
 
 <a id="signature-description-consumption"></a>
 ```lmx
-SumSignature :: (int: a b; return: int)
+SumSignature :: (int: α β; return: int)
 SameSignature :: (int: first := 7, second := computeDefault(); return: int)
 WithHelper :: (x :int computeDefault(); Helper(internal :int 3), return: int)
 ```
 
-SumSignature and SameSignature have the same signature type: two int inputs and an int result. The names a, b and first, second may differ, as may the written defaults. Matching depends on the type requirements and their order. All parts of an Array, pointer or qualified type requirement are preserved.
+SumSignature and SameSignature have the same signature type: two int inputs and an int result. The names α, β and first, second may differ, as may the written defaults. Matching depends on the type requirements and their order. All parts of an Array, pointer or qualified type requirement are preserved.
+
+The Greek letters here are ordinary names: code admits those that have no Latin look-alike ([grammar, 1.2](LMX_grammar.en.md#identifiers)).
 
 Reading a description extracts requirements from its declarations. For example, `x :int computeDefault()` describes one int input, while the computeDefault call remains unexecuted in the source description. WithHelper also has one int input and an int result: Helper is a nested Structure definition, so its internal field does not become an input of this signature.
 
@@ -1046,7 +1048,7 @@ Reading a description extracts requirements from its declarations. For example, 
 
 ```lmx
 SumData:
-    int: a b
+    int: α β
     return: int
 
 SumSignature :: @SumData
@@ -1070,15 +1072,15 @@ A signature can constrain a callable pointer:
 
 ```lmx
 SumContext:
-    int: a b
+    int: α β
     return: int
     sum:
-        return: a + b
+        return: α + β
 
 sumPtr :@SumSignature @(SumContext\sum)
 ```
 
-`sumPtr(a := 2, b := 3)` calls SumContext\sum and yields 5. SumSignature describes its input and result requirements; execution uses the body of the method that sumPtr points to. Defaults, argument requiredness, `context` permissions and declared failures also belong to that method. Using the signature preserves its ordinary execution behavior.
+`sumPtr(α := 2, β := 3)` calls SumContext\sum and yields 5. SumSignature describes its input and result requirements; execution uses the body of the method that sumPtr points to. Defaults, argument requiredness, `context` permissions and declared failures also belong to that method. Using the signature preserves its ordinary execution behavior.
 
 <a id="fn-satisfies"></a>
 ### 7.5. Matching a signature and using its labels
@@ -2493,13 +2495,13 @@ For `(a b c) := (c d a)`, the grouper passes one left group and one right group 
 
 ```lmx
 int:
-    a := 1
-    b := 2
-    c := 3
-(c b a) := (a b c)
+    α := 1
+    β := 2
+    γ := 3
+(γ β α) := (α β γ)
 ```
 
-The final values are c = 1, b = 2 and a = 3. During Expression evaluation, the grouper removes single-element wrappers: `(((x y)))` yields `(x y)`, retaining the group as one operand. The source graph keeps every written parenthesis. A separate non-group RHS follows the assignment rules. An lmx value is grouped within the RHS; assignment reads its elements under its own contract.
+The final values are γ = 1, β = 2 and α = 3. During Expression evaluation, the grouper removes single-element wrappers: `(((x y)))` yields `(x y)`, retaining the group as one operand. The source graph keeps every written parenthesis. A separate non-group RHS follows the assignment rules. An lmx value is grouped within the RHS; assignment reads its elements under its own contract.
 
 A bare name of a declared Structure on either side stands for its group, so `A := B` assigns the fields of `B` to the fields of `A` by position. For two declared Structures of two int fields each:
 

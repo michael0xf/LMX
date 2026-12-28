@@ -745,9 +745,11 @@ A unary operation always adjoins its operand: neither a space nor a line break m
 x++
 @x
 x@
-a + b * c
+α + β * γ
 x := 5
 ```
+
+The Greek letters here are ordinary names ([1.2](#identifiers)).
 
 `a-b` and `x:=5` are errors. `1 +2` contains a separate `1` and unary `+2`, not addition. An exact name such as `` `a-b` `` stays one name, including its backticks.
 

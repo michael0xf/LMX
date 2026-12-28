@@ -24,23 +24,25 @@ Compare [two ways to group powers](math.en.md#operator-power). In `2 ** 3 ** 2` 
 <a id="operator-swap"></a>
 ### Swapping two numbers
 
-Suppose `a` is 3 and `b` is 7. After the [two assignments](../LMX_semantics.en.md#assignment-inside-expression) `a := b` and `b := a`, both variables hold 7. To swap the values without a temporary variable, assign both at once.
+Suppose `α` is 3 and `β` is 7. After the [two assignments](../LMX_semantics.en.md#assignment-inside-expression) `α := β` and `β := α`, both variables hold 7. To swap the values without a temporary variable, assign both at once.
 
 ```lmx
 Swap:
     return: int
     run:
-        a :int 3
-        b :int 7
-        (a b) := (b a)
-        return: 10 * a + b
+        α :int 3
+        β :int 7
+        (α β) := (β α)
+        return: 10 * α + β
 ```
 
-In a [group assignment](../LMX_semantics.en.md#group-assign), LMX evaluates and checks the entire right-hand side before the first write. Here `(b a)` produces the pair `(7 3)`. The original value of `a` is still available for `b` after the write to `a`.
+The Greek letters here are ordinary names: code admits those that have no Latin look-alike ([grammar, 1.2](../LMX_grammar.en.md#identifiers)).
+
+In a [group assignment](../LMX_semantics.en.md#group-assign), LMX evaluates and checks the entire right-hand side before the first write. Here `(β α)` produces the pair `(7 3)`. The original value of `α` is still available for `β` after the write to `α`.
 
 ![Sequential writes leave two sevens. A simultaneous swap leaves 7 and 3.](../figures/basic-swap.en.svg)
 
-`Swap\run()` returns 73. The tens digit is the new value of `a` and the units digit is the new value of `b`.
+`Swap\run()` returns 73. The tens digit is the new value of `α` and the units digit is the new value of `β`.
 
 The same technique orders two adjacent [array elements](seq.en.md#operator-index).
 

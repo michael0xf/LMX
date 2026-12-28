@@ -6111,7 +6111,7 @@ Combined:
     merge(@Original @Replacement)
 ```
 
-Модельный слот y заменяется внутри одного merge. Два объявления y в окружающем namespace Combined эта запись не создаёт. Готовая структура целиком передаётся как `@Combined`; голая ссылка Combined в обычных актуалах сохраняет собственную группу. Группа нескольких указателей может быть одним аргументом операции, чей договор right читает такую группу.
+Модельный слот y заменяется внутри одного merge. Два объявления y в окружающем namespace Combined эта запись не создаёт. Готовая структура целиком передаётся как `@Combined`; голая ссылка Combined в обычных актуалах сохраняет собственную группу. Группа нескольких указателей может быть одним аргументом операции, чей договор right читает такую группу. Путь извне, например `Combined\y`, читает записанное и результата merge не видит; чтобы прочитать поле результата, его берут в кадр: `m :@ (merge(@Original @Replacement))`, затем `m\y`.
 
 ### Copy разделяет записи; смена parent явна
 
@@ -6238,7 +6238,7 @@ Combined:
     merge(@Original @Replacement)
 ```
 
-The model slot for y is replaced within this one merge. This form does not declare y twice in the surrounding Combined namespace. Passing an existing result Structure whole uses `@Combined`; a bare Combined in an ordinary argument sequence retains its own group. A group of several pointers can be one argument to an operation whose right-side contract reads that group.
+The model slot for y is replaced within this one merge. This form does not declare y twice in the surrounding Combined namespace. Passing an existing result Structure whole uses `@Combined`; a bare Combined in an ordinary argument sequence retains its own group. A group of several pointers can be one argument to an operation whose right-side contract reads that group. A path from outside, such as `Combined\y`, reads what is written and does not see the result of the merge; to read a field of the result, take it into the frame: `m :@ (merge(@Original @Replacement))`, then `m\y`.
 
 ### Copy shares records; parent mutation is explicit
 

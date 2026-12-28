@@ -21,7 +21,7 @@ Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and pre
 - [LMX Math](read.html?doc=math&lang=en) — change the coefficients of an equation and watch the graph update.
 - [Calculator](#calculator) keeps a history of calculations. Select an earlier expression to edit it or use its result in a new calculation.
 - [MP3 player](#player) plays tracks from a directory in the background. Press **Esc** to free both panels. Choose the player again from the **Alt+Y** menu to see the current track and playback position.
-- [Klava](#keyboard) is an on-screen keyboard that occupies one panel. Type in the other panel, switch layouts and enter shortcuts with one finger.
+- [Klava](#keyboard) splits the active panel in half. The document or terminal stays in one half and the keys appear in the other.
 - [ZIP archives](#archives) — browse the contents of an archive without extracting it.
 - [Processes and terminals](#processes) — run commands, review their history and return to a running program’s terminal.
 - [LMX IDE from version 230](read.html?doc=ide&lang=en) — step through a program and edit its variables as it runs.
@@ -65,7 +65,9 @@ Press **Alt+A** to open [agent chat](read.html?doc=chat&lang=en#player). Give th
 <a id="keyboard"></a>
 ## Klava
 
-Klava is the on-screen keyboard in the graphical edition of [LMX Commander](read.html?doc=commander&lang=en#portrait). Open a file with **F4**, then tap the yellow **⌨** button in the other panel’s title bar or press **Alt+K**. The cursor stays in the text. Tap **⇄** to swap the panels or **×** to restore the panel that Klava occupied.
+Klava is the on-screen keyboard in the graphical edition of [LMX Commander](read.html?doc=commander&lang=en#portrait). Open a file with **F4** and tap the yellow **⌨** in the editor’s title bar or press **Alt+K**. Klava takes half the editor panel. The cursor stays in the text and the other panel keeps its size.
+
+To match the screenshot, turn the screen upright, expand the editor across both panels with **F3**, then open Klava. The keys appear below the text in a tall panel or to the right in a wide, shallow one. Tap **⇄** to swap the two halves. Tap **×** or press **Alt+K** again to give the editor its full area back. Klava works the same way in a [terminal](read.html?doc=commander&lang=en#terminal).
 
 The keys are round and all the same size. A tap in a gap types nothing. Even if you miss a key after pressing **Shift**, the next letter will still be uppercase.
 

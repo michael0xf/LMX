@@ -30,6 +30,8 @@
             if: c.nc_picture_page(step) || p\backToTerms || c.nm_viewing()
                 return: 1
             source :@Page side\get(1 - State\side)
+            if: p\readerHere
+                source := p
             i :int source\focus + step
             count :int NcDirectory\count\size(source\folder)
             while: i >= 0 && i < count

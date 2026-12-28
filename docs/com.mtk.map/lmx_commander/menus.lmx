@@ -66,6 +66,9 @@ document:
             item:
                 key: "SAMPLE"
                 caption: "Вложенный документ"
+            item:
+                key: "TERMPANE"
+                caption: "Терминал   Ctrl+O"
     item:
         key: "F2"
         caption: "Меню пользователя"

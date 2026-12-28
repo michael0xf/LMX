@@ -24,8 +24,6 @@ NcNav:
             if: State\header = 0
                 State\header := MixaData\lookup\get(NcWindow\State\arena NcWindow\State\layoutDoc "header" 0U)
                 State\first := NcWindow\State\left
-            if: NcWindow\State\shown
-                State\logOffset := 0
             return: 0
         # Standalone views have no panel header. Reserve their last row.
         extra:
@@ -64,7 +62,7 @@ NcNav:
                 return: bar\draw(p p\x p\y p\w)
             return: 0
         docked:
-            return: NcWindow\State\dockId > 0 && p = NcWindow\side\get(NcWindow\State\dockSide)
+            return: p\terminalId != 0
         slot:
             if: p = NcWindow\State\overlay
                 return: 2
@@ -93,6 +91,8 @@ NcNav:
             if: NcWindow\State\inputMode != 0 && NcWindow\State\inputMode != 3 && NcWindow\State\inputMode != 12
                 return: 0
             if: NcWindow\State\popup = 2
+                return: 23
+            if: p\terminalId < 0
                 return: 23
             if: docked() || p\mode = 13
                 return: 21
@@ -187,7 +187,7 @@ NcNav:
             if: p\database != 0
                 context := 21
             if: pane\docked(p)
-                context := 22
+                context := 100 + p\terminalId
             if: p = NcIde\State\owner
                 context := 30 + NcIde\State\view
             if: p = NcWindow\State\overlay
@@ -243,6 +243,11 @@ NcNav:
             if: action < 3
                 return: -h
             return: h
+        log:
+            State\logOffset -= step()
+            if: State\logOffset < 0
+                State\logOffset := 0
+            return: 1
         list:
             if: action = 1 || action = 8
                 return: NcWindow\shift\move(p (3 + (action = 8)))
@@ -391,6 +396,8 @@ NcNav:
             if: screen\extra()
                 return: standalone\press(action text)
             k :int 1103 + (action = 8)
+            if: p\terminalId < 0
+                return: scroll\log(p action)
             if: pane\docked(p)
                 return: NcWindow\child\forward(k)
             if: p\mode = 13
@@ -437,14 +444,13 @@ NcNav:
                     i :int 0
                     while: i < 2
                         q :@NcWindow.Page NcWindow\side\get(i)
-                        if: q != NcKeyPanel\State\page && (NcWindow\State\full = 0 || i = NcWindow\State\side) && y = q\y && x >= q\x && x < q\x + q\w
+                        if: (NcWindow\State\full = 0 || i = NcWindow\State\side) && y = q\y && x >= q\x && x < q\x + q\w
                             p := q
-                            if: NcWindow\State\reader = 0 || p = NcWindow\State\reader || p\database != 0 || p\chat
+                            if: NcWindow\State\reader = 0 || p = NcWindow\State\reader || p\database != 0 || p\chat || pane\docked(p) || p\mode = 13
                                 NcWindow\State\side := i
-                            if: NcWindow\State\dockId > 0
                                 NcWindow\State\active := 0
-                                if: pane\docked(p)
-                                    NcWindow\State\active := NcWindow\State\dockId
+                                if: p\terminalId > 0
+                                    NcWindow\State\active := p\terminalId
                             break
                         i += 1
                     if: i = 2

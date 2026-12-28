@@ -85,7 +85,9 @@ def terminal(ui):
     ui.event('text WORLD')
     ui.event('Return')
     frame = ui.wait('WORLD', 5, occurrences=2)
-    assert frame.count('ELL') == 3 and 'HELLO\nHELLO\nWORLD\nWORLD' in frame, frame
+    rows = [row.split()[0] if row.split() else '' for row in frame.splitlines()]
+    first = rows.index('HELLO')
+    assert frame.count('ELL') == 3 and rows[first:first+4] == ['HELLO']*2 + ['WORLD']*2, frame
     ui.event('Ctrl+D')
     ui.wait('Left-00.txt', 6)
 

@@ -43,10 +43,26 @@ static struct {
     NcFace face[82];
 } pad;
 
-void nc_keyboard_begin(int x,int y,int w,int h) {
+/* Split the owner's original rectangle just once. Keep a whole number
+   of text cells on the content side and centre the keys in exactly
+   half the pixels. An odd spare half-cell stays at the inner seam. */
+int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
     pad.n=0;
-    pad.x=x*ui.cw; pad.w=w*ui.cw;
-    pad.y=y*ui.ch; pad.h=h*ui.ch;
+    pad.x=*x*ui.cw; pad.w=*w*ui.cw;
+    pad.y=*y*ui.ch; pad.h=*h*ui.ch;
+    /* Fit the 13 by 7 key grid below the content, or beside it for a
+       wide, short pane. Do not move the outer draggable divider. */
+    if (*h>=6 && (pad.w*7<=pad.h*13 || *w<24)) {
+        pad.h/=2;
+        if (flipped) *y+=*h-*h/2;
+        else pad.y+=*h*ui.ch-pad.h;
+        *h/=2;
+    } else if (*w>=24 && *h>=3) {
+        pad.w/=2;
+        if (flipped) *x+=*w-*w/2;
+        else pad.x+=*w*ui.cw-pad.w;
+        *w/=2;
+    } else return 0;
     int step=pad.w/13;
     if (step>pad.h/7) step=pad.h/7;
     pad.dx=pad.w/13;
@@ -55,6 +71,7 @@ void nc_keyboard_begin(int x,int y,int w,int h) {
     if (pad.dy>step*5/4) pad.dy=step*5/4;
     pad.r=(step-1)/2-step/24;
     if (pad.r>256) pad.r=256;
+    return pad.r>=1;
 }
 void nc_keycap(int row,int col,int role,const char *label) {
     if (pad.n>=(int)SDL_arraysize(pad.face) || pad.r<1 || !label || !*label) return;
@@ -145,7 +162,8 @@ static void nc_draw_keys(int light) {
     int r=pad.r, stride=ui.canvas->pitch/4;
     for (int i=0;i<pad.n;++i) {
         const NcFace *b=&pad.face[i];
-        if (b->x-r<0 || b->x+r>=ui.px || b->y-r<0 || b->y+r>=ui.py) continue;
+        if (b->x-r<pad.x || b->x+r>=pad.x+pad.w || b->y-r<pad.y || b->y+r>=pad.y+pad.h ||
+            b->x-r<0 || b->x+r>=ui.px || b->y-r<0 || b->y+r>=ui.py) continue;
         NcInk ink=nc_face_ink(b->role,light);
         unsigned bg=nc_pixel(ink.bg);
         /* A one-pixel antialiased rim, clipped to the hit circle. */

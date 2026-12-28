@@ -116,7 +116,7 @@ def check_circles(ui):
 def launcher(ui):
     # Each button opens the chosen pane. The left and right ends of the
     # rendered control work, not just the cell under the icon.
-    for side, visible, covered in ((0, 'other.txt', 'demo.txt'), (1, 'demo.txt', 'other.txt')):
+    for side in (0, 1):
         frame = ui.wait('[Kbd]', 5)
         buttons = [(x, y) for y, line in enumerate(frame.splitlines())
                    for x in range(len(line)) if line.startswith('[Kbd]', x)]
@@ -125,30 +125,38 @@ def launcher(ui):
         ui.event(f'tap {x + side * 4} {y}')
         key(ui, 'US')
         frame = ui.frame()
-        assert visible in frame and covered not in frame, frame
+        assert 'demo.txt' in frame and 'other.txt' in frame, frame
+        assert frame.count('[Kbd]') == 1, frame
+        caps = keycaps(ui)
+        if side == 0:
+            edge = max(k.x + k.radius for k in caps)
+        else:
+            assert min(k.x - k.radius for k in caps) > edge
         press(ui, '×')
-        ui.wait(covered, 5)
+        assert not keycaps(ui)
 
 
 def panels(ui):
-    # An unfinished command keeps focus. Both swaps must move the hit boxes.
+    # Ctrl+U moves the page and its keys. ⇄ swaps just the two halves.
     ui.event('text prefix-')
     ui.event('Alt+K')
     right = key(ui, 'US')
-    assert 'other.txt' not in ui.frame()
+    assert 'other.txt' in ui.frame()
     press(ui, 'US', 'a', 'Ctrl', 'u')
-    assert key(ui, 'US').x < right.x
+    left = key(ui, 'US')
+    assert left.x < right.x
     press(ui, 'a', '⇄')
-    assert key(ui, 'US').x == right.x
+    flipped = key(ui, 'US')
+    assert flipped.x == left.x and flipped.y < left.y
     press(ui, 'a', '⇧', '⇧', 'A', 'A', '⇪', 'a', '×')
     frame = ui.wait('other.txt', 5)
     assert 'prefix-aaaAAa' in frame, frame
     ui.event('Escape')
 
-    # With no active input, Alt+K covers the current panel instead.
+    # Keys act on the owner, with the neighbouring listing still visible.
     ui.event('Alt+K')
     key(ui, 'RU')
-    assert 'demo.txt' not in ui.frame()
+    assert 'demo.txt' in ui.frame()
     ui.event('Down')
     ui.event('Insert')
     ui.wait('*other.txt', 5)
@@ -223,7 +231,13 @@ def layouts(ui):
     ui.wait('aB яхвост', 5)
     ui.event('portrait')
     ui.wait('Bottom', 5)
-    check_grid(ui, 2)
+    small = check_grid(ui, 2)
+    press(ui, 'F3')
+    large = check_grid(ui, 2)
+    assert large[0].radius > small[0].radius
+    assert ui.frame().count('⎗') == 1
+    press(ui, 'F3')
+    assert keycaps(ui) == small and ui.frame().count('⎗') == 2
     ui.event('snapshot')
     bmp = (ui.tmp / 'sdl.bmp').read_bytes()
     assert bmp[:2] == b'BM'

@@ -208,7 +208,15 @@ If the owner permits you to [run programs](https://github.com/michael0xf/LMX/blo
 <a id="terminal"></a>
 ## Command line and terminals
 
-When the panels are visible, the top menu is followed by a single [terminal](reading/terminal.en.md#reading-content) line containing the input cursor. Press **Ctrl+O** to hide both panels. The line and cursor return to their position in the terminal log. Press **Ctrl+O** again to restore the panels.
+**In the graphical Commander built from source**, choose **Left → Терминал** or **Right → Терминал**, or press **Ctrl+O** in the panel you want. The command log opens there. The other panel can keep showing files, an editor or another running program.
+
+Type `pty cat -n` and press **Enter**. Press **Ctrl+Tab** to switch panels and run `pty cat` there. Input goes to the terminal with the cursor. Press **F3** or **Alt+Enter** to expand it across both panels and again to restore it. **Ctrl+U** swaps the panels. **Alt+K** splits just the current panel between the terminal and [Klava](read.html?doc=tools&lang=en#keyboard).
+
+[![Two terminals. Klava occupies the lower half of the right panel while cat -n runs on the left.](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)
+
+[Terminal and Klava in portrait orientation](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)
+
+**In the text edition**, a single [terminal](reading/terminal.en.md#reading-content) line appears below the top menu. Press **Ctrl+O** to hide both panels. The line and cursor return to their position in the command log. Press **Ctrl+O** again to restore the panels.
 
 Type `echo LMX` and hide the panels before pressing **Enter**. Compare the position of the input line in the two views. The second shows the output of the preceding `ls` command above that line.
 
@@ -220,7 +228,7 @@ In command-line mode **Enter** submits the text from the beginning of the line t
 
 In the terminal, **Commands → Operation plans** lists the plans you confirmed. Each operation reports its outcome when it finishes. **Share → Copy path to terminal** inserts the selected filename into an empty command line, quoting it for the shell.
 
-A program that controls its own screen and cursor runs in a separate terminal. When you switch to another program, the first terminal continues to update its display. Press **Ctrl+O** to return to the panels.
+A program that controls its own screen and cursor runs in a separate terminal. When you switch to another program, the first terminal continues to update its display. **Ctrl+O** hides the session and leaves the program running.
 
 In the terminal type `pty cat -n` and press **Enter**. Type `A17` and press **Enter** again. The [process screen](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/pty.txt) shows your input followed by the numbered response.
 

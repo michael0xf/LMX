@@ -82,10 +82,10 @@ NcMachine:
                         c.nm_discard_keys()
                         State\waitSide := other
                         n :int y - peer\y - 1 + peer\top
-                        if: peer\mode != 13 && n >= peer\top && n < peer\count && y < peer\y + peer\h - 1
+                        if: peer\mode != 13 && peer\terminalId = 0 && n >= peer\top && n < peer\count && y < peer\y + peer\h - 1
                             peer\focus := n
                     return: 1
-                if: State\waitSide = other
+                if: State\waitSide = other && peer\terminalId = 0
                     if: k >= 1101 && k <= 1106
                         return: NcWindow.shift\move(peer k - 1100)
                     if: k = 1203 || k = 1204
@@ -377,7 +377,7 @@ NcMachine:
                     State\note := "The collection is empty"
                     return: 1
                 NcWindow.listing\close(p)
-            if: p\mode = 11 || (copying && q\mode != 0 && b = 0) || (p\mode != 0 && a = 0)
+            if: p\mode = 11 || (copying && (q\terminalId != 0 || (q\mode != 0 && b = 0))) || (p\mode != 0 && a = 0)
                 State\note := "Open a directory first"
                 return: 1
             marked :int CmdMarks.list\count(State\side)
@@ -653,6 +653,7 @@ NcMachine:
             return: 1
         detach:
             NcRemoteTerm\view\close()
+            State\full := 0
             p\mode := 12
             return: 1
     keys:
@@ -664,6 +665,7 @@ NcMachine:
                 if: k = 1400 || k = 1510
                     return: terminal\detach(p)
                 if: k = 1412 || k = 1511
+                    State\full := 0
                     State\side := 1 - State\side
                     return: 1
                 if: NcRemoteTerm.key\press(k) = 0

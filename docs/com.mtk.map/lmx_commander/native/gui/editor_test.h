@@ -46,6 +46,36 @@ static void nc_test_shared(void) {
         e.type=SDL_EVENT_KEYMAP_CHANGED;
         nc_test_assert(SDL_PushEvent(&e),"layout change");
     }
+    else if (!strcmp(command,"clipboard")) {
+        char *text=SDL_GetClipboardText();
+        FILE *out=fopen("sdl.clipboard","wb");
+        nc_test_assert(text && out && fputs(text,out)>=0 && fclose(out)==0,"read test clipboard");
+        SDL_free(text);
+    }
+    else if (!strcmp(command,"keybounds")) {
+        FILE *out=fopen("sdl.bounds","wb");
+        nc_test_assert(out && ui.frame->keypad,"keyboard rectangle");
+        fprintf(out,"%d %d %d %d %d %d %d %d\n",pad.x,pad.y,pad.w,pad.h,
+                ui.cols,ui.rows,ui.cw,ui.ch);
+        nc_test_assert(fclose(out)==0,"close keyboard rectangle");
+    }
+    else if (!strncmp(command,"divider ",8)) {
+        int to;
+        nc_test_assert(ui.panels && sscanf(command+8,"%d",&to)==1,"drag to cell");
+        SDL_Event e={0};
+        e.type=SDL_EVENT_MOUSE_BUTTON_DOWN;
+        e.button.button=SDL_BUTTON_LEFT;
+        e.button.x=(ui.stacked?1.5f:ui.divider-0.5f)*ui.cw*ui.logicalW/ui.px;
+        e.button.y=(ui.stacked?ui.divider+1.5f:6.5f)*ui.ch*ui.logicalH/ui.py;
+        nc_test_assert(SDL_PushEvent(&e),"grab divider");
+        e.type=SDL_EVENT_MOUSE_MOTION;
+        e.motion.x=(ui.stacked?1.5f:to-0.5f)*ui.cw*ui.logicalW/ui.px;
+        e.motion.y=(ui.stacked?to+1.5f:6.5f)*ui.ch*ui.logicalH/ui.py;
+        nc_test_assert(SDL_PushEvent(&e),"drag divider");
+        e.type=SDL_EVENT_MOUSE_BUTTON_UP;
+        e.button.button=SDL_BUTTON_LEFT;
+        nc_test_assert(SDL_PushEvent(&e),"release divider");
+    }
     else if (!strcmp(command,"keylabels")) {
         FILE *keys=fopen("sdl.keys","wb");
         nc_test_assert(keys!=NULL,"key list");

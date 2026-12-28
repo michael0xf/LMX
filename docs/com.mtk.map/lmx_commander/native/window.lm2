@@ -47,6 +47,8 @@ NcWindow:
         top :int 0
         focus :int -1
         mode :int 0
+        terminalId :int 0
+        readerHere :int 0
         menu :@ 0
         caption :@char 0
         saved :int 0
@@ -814,6 +816,7 @@ NcWindow:
         show:
             State\shown := 1
             State\active := 0
+            p\terminalId := 0
             if: p\mode != 1
                 exitCode :int listing\close(p)
                 p\saved := p\focus
@@ -1030,7 +1033,7 @@ NcWindow:
             other :@Page side\get(1 - State\side)
             if: here
                 other := p
-            if: other\database != 0 && (op = 5 || op = 6)
+            if: (other\database != 0 || other\terminalId != 0 || other\mode = 13) && (op = 5 || op = 6)
                 State\note := "Select a file panel as the destination"
                 return: 1
             if: other\mode >= 11 && (op = 5 || op = 6)
@@ -1163,7 +1166,7 @@ NcWindow:
             target :@char ""
             if: op = 5 || op = 6
                 peer :@Page side\get(1 - State\side)
-                if: peer\database != 0
+                if: peer\database != 0 || peer\terminalId != 0 || peer\mode = 13
                     State\note := "Select a file panel as the destination"
                     return: 1
                 target := NcDirectory\child\join(peer\folder leaf)
@@ -1202,11 +1205,14 @@ NcWindow:
         edit :int
         return: int
         show:
-            # Keep an open database visible when editing an existing file.
+            # Keep a neighbouring database or terminal visible. A keyboard
+            # follows its owner when opening a file in place.
             opposite :@Page side\get(1 - State\side)
-            if: opposite\database = 0 && opposite != NcKeyPanel\State\page
+            if: opposite\database = 0 && opposite\terminalId = 0 && opposite\mode != 13 && NcKeyPanel\State\page = 0
                 State\side := 1 - State\side
             r :@Page side\get(State\side)
+            # The keyboard and peer session may close before Save As or Esc.
+            r\readerHere := r != opposite
             if: r\mode = 11 || r\mode = 12
                 r\resumeMachine := r\mode
                 r\localFocus := r\saved
@@ -1657,7 +1663,8 @@ NcWindow:
                 notebook\show(p)
                 if: p\trailAt >= 0
                     trailStore\restore(p p\trailAt)
-            if: NcKeyPanel\State\page = 0
+            opposite :@Page side\get(1 - State\side)
+            if: p\readerHere = 0 && NcKeyPanel\State\page = 0 && opposite\terminalId = 0 && opposite\mode != 13
                 State\side := 1 - State\side
             return: 1
     manuscript:
@@ -2562,6 +2569,9 @@ NcWindow:
         key :@char
         return: int
         show:
+            if: p\terminalId != 0
+                p\terminalId := 0
+                State\full := 0
             if: p\mode != 0
                 wasOpen :int listing\close(p)
             section :@KernelLmx data\item(State\menus key)
@@ -3389,11 +3399,11 @@ NcWindow:
                         p\y := 2
                         p\w := w
                         p\h := space
-                    if: State\popup = 0 && p = NcKeyPanel\State\page
-                        NcKeyPanel\panel\paint(p)
-                    if: State\popup = 0 && p != NcKeyPanel\State\page && (State\full = 0 || i = State\side)
+                    if: State\popup = 0 && (State\full = 0 || i = State\side)
+                        if: p = NcKeyPanel\State\page
+                            NcKeyPanel\panel\paint(p)
                         result :int panel\paint(p (i = State\side))
-                        if: NcKeyPanel\State\page = 0
+                        if: p != NcKeyPanel\State\page && (State\reader = 0 || p = State\reader || p\terminalId != 0 || p\chat || p\database != 0 || p\mode = 13)
                             NcKeyPanel\panel\toggle(p)
                     i += 1
                 if: State\popup
@@ -3447,7 +3457,7 @@ NcWindow:
             if: State\popup = 0 && State\shown && focused\mode = 6 && NcEmbed\owner\active(focused\sample)
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
-            if: State\reader != 0 && State\inputMode = 0 && State\shown
+            if: State\reader != 0 && State\inputMode = 0 && State\shown && focused\terminalId = 0
                 NcConsole\cursor\finish(State\caretY State\caretX)
                 return: 1
             n :int (cast: (int) c.strlen(State\line))
@@ -3742,9 +3752,6 @@ NcWindow:
             if: key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
                 if: p\mode >= 11 || (peerPage\mode >= 11 && (key[1] = '5' || key[1] = '6'))
                     return: NcMachine.action\start(p (key[1] - '0'))
-                if: peerPage\mode = 13 && key[1] <= '4'
-                    State\note := "Detach the other terminal first"
-                    return: 1
             if: p\mode >= 11
                 State\note := "Esc returns to local files"
                 return: 1
@@ -3800,7 +3807,9 @@ NcWindow:
                 return: selectedPath\insert(p)
             if: c.strcmp(key "PLANS") = 0 || c.strcmp(key "HISTORY") = 0
                 return: records\show(p key)
-            if: c.strcmp(key "RUN") = 0 || c.strcmp(key "OUTPUT") = 0
+            if: c.strcmp(key "RUN") = 0 || c.strcmp(key "OUTPUT") = 0 || c.strcmp(key "TERMPANE") = 0
+                if: p\menu != 0 && NcKeyPanel\control\available()
+                    listing\close(p)
                 State\active := 0
                 State\shown := 0
                 return: 1
@@ -3892,7 +3901,7 @@ NcWindow:
             i :int 0
             while: i < 2
                 p :@Page side\get(i)
-                if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
+                if: (State\full = 0 || i = State\side) && x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
                     State\side := i
                     if: p\database != 0
                         return: NcDatabase.mouse\select(p x y)
@@ -3986,7 +3995,7 @@ NcWindow:
                         return: panels\swap()
                 if: current\chat && k != 1010
                     return: chatKey\press(current k)
-                if: k = 1397 && current\mode != 13 && peer\mode != 13
+                if: k = 1397 && current\mode != 13 && peer\mode != 13 && peer\terminalId = 0
                     return: chatPanel\show(peer current)
             if: State\shown && State\inputMode = 0 && State\reader = 0 && State\popup = 0 && current\mode >= 11
                 if: NcMachine.keys\press(current k)
@@ -4035,7 +4044,7 @@ NcWindow:
                         return: locate\next(1)
                     if: typed = 4
                         origin :@Page side\get(1 - State\side)
-                        if: NcIde\State\owner != 0
+                        if: NcIde\State\owner != 0 || current\readerHere || origin\terminalId != 0 || origin\mode = 13
                             origin := current
                         to :@char NcDirectory\child\join(origin\folder State\line)
                         if: c.strlen(to) = 0U || NcDirectory\check\safe(to) = 0
@@ -4065,7 +4074,7 @@ NcWindow:
                     return: 1
             if: (k = 1501 || k = 1502) && State\inputMode = 0 && State\shown && State\reader = 0
                 targetPane :@Page side\get(k - 1501)
-                if: targetPane\mode = 13 || c.strlen(State\line) != 0U
+                if: targetPane\mode = 13 || targetPane\terminalId != 0 || c.strlen(State\line) != 0U
                     return: 1
                 State\side := k - 1501
                 return: NcMachine.places\show(targetPane)
@@ -4204,7 +4213,7 @@ NcWindow:
                 return: 0
             host :@Page side\get(State\side)
             other :@Page side\get(1 - State\side)
-            if: host\database != 0 || other\database != 0 || host\chat || other\chat || host\mode >= 11 || other\mode >= 11
+            if: host\terminalId != 0 || other\terminalId != 0 || host\database != 0 || other\database != 0 || host\chat || other\chat || host\mode >= 11 || other\mode >= 11
                 return: -2
             if: host\mode = 6 && NcEmbed\owner\active(host\sample)
                 return: -2

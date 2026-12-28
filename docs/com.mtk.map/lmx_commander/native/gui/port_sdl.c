@@ -255,6 +255,14 @@ static void nc_caret(const NcFrame *f) {
 }
 #include "key_faces.h"
 #include "nav_faces.h"
+/* Linear selections span whole intervening rows. Two NC_VT rectangles
+   can now share a row or column, so also clip to the anchor's pane. */
+static int nc_same_terminal(const NcFrame *f,int anchor,int i) {
+    if (f->cells[i].role!=NC_VT) return 0;
+    if (!ui.panels) return 1;
+    if (ui.stacked) return (anchor/f->cols<ui.divider+2)==(i/f->cols<ui.divider+2);
+    return (anchor%f->cols<ui.divider)==(i%f->cols<ui.divider);
+}
 void nc_present(const NcFrame *f) {
     ui.frame=f;
     int lo=ui.anchor<ui.extent?ui.anchor:ui.extent;
@@ -286,7 +294,7 @@ void nc_present(const NcFrame *f) {
             if (p->role==NC_NAV_OFF+5 || p->role==NC_NAV_HINT) ink.fg=f->light?0x517284:0x7c929e;
         }
         if (p->attrs&NC_NAV_MATCH) ink=(NcInk){0x06245c,0xffdb74};
-        if (ui.select && i>=lo && i<=hi && (!ui.terminalSelection || p->role==NC_VT)) ink=(NcInk){0,0xa0dfff};
+        if (ui.select && i>=lo && i<=hi && (!ui.terminalSelection || nc_same_terminal(f,ui.anchor,i))) ink=(NcInk){0,0xa0dfff};
         nc_fill(x,y-extra,w,ui.ch+extra,nc_pixel(ink.bg));
         if (p->len) nc_draw(x,y-extra/2,w,f->text+p->off,p->len,nc_pixel(ink.fg));
         if (p->role==NC_NAV_FOCUS) nc_fill(x,y+ui.ch-1,w,1,0xff48e9eb);
@@ -313,6 +321,7 @@ static void nc_copy(void) {
         start=f->y*f->cols; end=start+f->cols-1;
         terminal=f->cells[start+f->x].role==NC_VT;
     }
+    int origin=ui.select?ui.anchor:start+f->x;
     if (end<start) { int t=start; start=end; end=t; }
     if (start<0 || end>=f->rows*f->cols) return;
     char *s=malloc(f->used+(size_t)(end-start+1)+f->rows+1);
@@ -321,7 +330,7 @@ static void nc_copy(void) {
     int last=-1;
     for (int i=start;i<=end;++i) {
         const NcCell *p=f->cells+i;
-        if (terminal && p->role!=NC_VT) continue;
+        if (terminal && !nc_same_terminal(f,origin,i)) continue;
         int row=i/f->cols;
         if (last>=0 && row!=last) {
             while (at && s[at-1]==' ') --at;
@@ -508,7 +517,7 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
         return nc_queue(e.text.text,out);
     case SDL_EVENT_MOUSE_WHEEL: {
         float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
-        if (!dy) break;
+        if (!dy || nc_key_hit(e.wheel.mouse_x,e.wheel.mouse_y)) break;
         if (SDL_GetModState()&SDL_KMOD_CTRL) return nc_zoom(ui.height+(dy>0?1:-1));
         if (nc_hit(e.wheel.mouse_x,e.wheel.mouse_y,x,y)) return dy>0?1203:1204;
         break;
@@ -516,8 +525,13 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_MOUSE_BUTTON_DOWN:
         if (e.button.button==SDL_BUTTON_LEFT && nc_hit(e.button.x,e.button.y,x,y)) {
             int hit=nc_key_hit(e.button.x,e.button.y);
-            if (hit<0) break;
             if (hit>0) return hit;
+            /* The last row of the upper pane doubles as the divider.
+               A gap between keys on that row must still allow a drag. */
+            if (hit<0) {
+                if (nc_on_divider(*x,*y)) ui.drag=1;
+                break;
+            }
             if (nc_launcher_at(ui.frame,*x,*y)) { ui.select=0; return 1526; }
             const NcFrame *frame=ui.frame;
             if (frame && !frame->failed && *x<frame->cols && *y<frame->rows) {
@@ -547,7 +561,8 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_MOUSE_MOTION:
         if (!nc_hit(e.motion.x,e.motion.y,x,y)) break;
         if (ui.drag && ui.total) {
-            ui.split=(ui.stacked?*y-1:*x+1)*1000/ui.total;
+            /* Round up so converting back to cells lands on the chosen edge. */
+            ui.split=((ui.stacked?*y-1:*x+1)*1000+ui.total-1)/ui.total;
             if (ui.split<1) ui.split=1;
             if (ui.split>999) ui.split=999;
             return 1201;

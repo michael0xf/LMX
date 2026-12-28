@@ -76,14 +76,14 @@ NcKeyboard:
             c.strcpy(out label)
             return: 2000
 
-# The SDL port returns the row and column of a visible disk. The covered pane
-# remains intact and never receives a cursor or an input event.
+# The keyboard belongs to the page that requested it. Each frame starts
+# with that page's normal bounds, even when expanded or after a swap.
 NcKeyPanel:
     import: @layout
     State:
         page :@ 0
         visible :int 0
-        restore :int 0
+        flipped :int 0
     ---
     control:
         return: int
@@ -96,33 +96,26 @@ NcKeyPanel:
                 State\visible := 0
                 NcKeyboard\keys\reset()
                 c.nc_keyboard_active(0)
-                if: State\restore && NcWindow\State\reader != 0
-                    NcWindow\State\full := 1
-                State\restore := 0
+                State\flipped := 0
             return: 0
         update:
             State\visible := 0
             if: State\page != 0
-                if: State\page = NcWindow\side\get(NcWindow\State\side) || NcWindow\State\full || NcWindow\State\shown = 0 || NcWindow\State\popup != 0
-                    State\restore := 0
+                if: State\page != NcWindow\side\get(NcWindow\State\side) || NcWindow\State\shown = 0 || NcWindow\State\popup != 0
                     control\close()
             return: 0
     pane:
         index :int
         return: int
         open:
-            if: State\page != 0
+            owner :@NcWindow.Page NcWindow\side\get(index)
+            if: State\page = owner
                 return: control\close()
-            target :int NcWindow\State\side
-            active :@NcWindow.Page NcWindow\side\get(target)
-            if: NcWindow\State\dockId && NcWindow\State\dockSide = target
-                index := 1 - target
-            if: NcNav\State\editing != 0 || NcWindow\State\reader != 0 || active\chat || active\database != 0 || active\mode = 13 || active\mode = 6 || NcWindow\State\inputMode != 0 || NcWindow\State\line[0] != 0 || NcWindow\State\full
-                index := 1 - target
-            State\restore := NcWindow\State\full
-            NcWindow\State\full := 0
-            State\page := NcWindow\side\get(index)
-            NcWindow\State\side := 1 - index
+            control\close()
+            if: NcNav\State\editing != owner
+                NcNav\State\editing := 0
+            NcWindow\State\side := index
+            State\page := owner
             NcKeyboard\keys\reset()
             c.nc_keyboard_active(1)
             return: 0
@@ -181,9 +174,7 @@ NcKeyPanel:
             if: col = 8
                 label := "⇄"
                 if: hit
-                    if: NcWindow\State\dockId > 0
-                        NcWindow\State\dockSide := 1 - NcWindow\State\dockSide
-                    NcWindow\panels\swap()
+                    State\flipped := 1 - State\flipped
                     return: 0
             if: col = 9
                 label := "×"
@@ -309,19 +300,16 @@ NcKeyPanel:
         paint:
             if: NcWindow\State\phase != 0
                 return: 0
-            top :int p\y
-            if: top = 2 && NcWindow\State\inputMode != 0
-                top += 1
-            height :int p\y + p\h - top
-            if: height < 3 || p\w < 12
-                NcConsole\line\put(top p\x p\w 5 "Close keyboard")
-                return: 0
+            if: p\y = 2 && NcWindow\State\inputMode != 0
+                p\y += 1
+                p\h -= 1
+            if: c.nc_keyboard_begin(@(p\x) @(p\y) @(p\w) @(p\h) State\flipped) = 0
+                return: control\close()
             selected :@char c.nc_key_title(NcKeyboard\State\layout)
             if: NcKeyboard\State\manual = 0 || (NcKeyboard\State\layout != 4 && selected[0] = 0)
                 NcKeyboard\State\layout := c.nc_key_default()
             State\visible := 1
             c.nc_key_frame()
-            c.nc_keyboard_begin(p\x top p\w height)
             row :int 0
             while: row < 7
                 col :int 0
@@ -346,12 +334,7 @@ NcKeyPanel:
             if: NcWindow\State\popup != 0
                 return: k
             if: NcWindow\State\shown = 0
-                if: NcWindow\State\active <= 0 || (k != 1407 && k != 1526)
-                    return: k
-                NcWindow\State\dockId := NcWindow\State\active
-                NcWindow\State\dockSide := NcWindow\State\side
-                NcWindow\State\shown := 1
-                return: pane\open(1 - NcWindow\State\side)
+                return: k
             if: k >= 1600 && k < 1712
                 if: State\page != 0 && State\visible && NcWindow\State\phase = 0
                     return: key\show((k - 1600) / 16 (k - 1600) % 16 1)
@@ -368,7 +351,7 @@ NcKeyPanel:
             y :int NcConsole\Screen\mouseY
             if: k = 1526
                 # The SDL port only emits this event for a visible button.
-                if: State\page != 0 || NcWindow\State\phase != 0
+                if: NcWindow\State\phase != 0
                     return: 0
                 if: NcWindow\State\inputMode || NcWindow\State\full
                     return: pane\open(NcWindow\State\side)
@@ -390,10 +373,4 @@ NcKeyPanel:
                                 c.strcpy(NcConsole\Screen\keys "y")
                                 return: 2000
                     return: k
-                p :@NcWindow.Page (cast: (@NcWindow.Page) State\page)
-                if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
-                    if: State\visible = 0
-                        return: control\close()
-                    return: 0
-                return: k
             return: k

@@ -1,11 +1,62 @@
-    # A live session is a view over the invoking page. Neither file list
-    # is closed, so both paths, selections and history survive a round trip.
+    # The shared window requests a console via shown=0 and active=id.
+    # Resolve that request before layout. A page owns its view across swaps.
+    # terminalId: zero restores the page, -1 is the command log, >0 a PTY.
+    dockFrame:
+        release:
+            view :@Page side\get(State\side)
+            other :@Page side\get(1 - State\side)
+            view\terminalId := 0
+            State\full := 0
+            State\active := 0
+            NcKeyPanel\control\close()
+            if: other = State\reader
+                State\side := 1 - State\side
+        update:
+            p :@Page side\get(State\side)
+            peer :@Page side\get(1 - State\side)
+            if: State\shown = 0
+                id :int State\active
+                if: id = 0
+                    id := -1
+                    NcNav\State\logOffset := 0
+                if: peer\terminalId = id
+                    peer\terminalId := 0
+                p\terminalId := id
+                State\shown := 1
+            if: peer\terminalId > 0 && NcSessions\job\alive(peer\terminalId) = 0
+                peer\terminalId := 0
+            State\active := 0
+            if: p\terminalId > 0
+                if: NcSessions\job\alive(p\terminalId)
+                    State\active := p\terminalId
+                else:
+                    release()
+    # A neighbouring editor may paint last and update the document caret.
+    # Keep the child cursor until both panels have been drawn.
+    dockCaret:
+        x :int 0
+        y :int -1
     dock:
         p :@Page
+        log:
+            NcConsole\line\put(p\y p\x p\w (p != side\get(State\side)) "Terminal   Ctrl+O")
+            bottom :int NcSessions\tick\lines() - (p\h - 1)
+            if: bottom < 0
+                bottom := 0
+            if: NcNav\State\logOffset > bottom
+                NcNav\State\logOffset := bottom
+            row :int 0
+            while: row < p\h - 1
+                NcConsole\line\put(p\y + 1 + row p\x p\w 3 NcSessions\text\log(bottom - NcNav\State\logOffset + row))
+                row += 1
         paint:
-            id :int State\dockId
-            focused :int State\side = State\dockSide
-            State\caretY := -1
+            id :int p\terminalId
+            if: id < 0
+                log()
+                return
+            focused :int p = side\get(State\side)
+            if: focused
+                dockCaret\y := -1
             NcConsole\line\put(p\y p\x p\w (1 - focused) NcSessions\text\name(id))
             if: NcSessions\viewport\fit(id (p\h - 1) p\w) = 0
                 NcConsole\line\put(p\y + 1 p\x p\w 5 "Resize failed")
@@ -17,70 +68,83 @@
             x :int NcSessions\job\x(id)
             y :int NcSessions\job\y(id)
             if: focused && x >= 0 && y >= 0 && x < p\w && y < p\h - 1
-                State\caretX := p\x + x
-                State\caretY := p\y + 1 + y
+                dockCaret\x := p\x + x
+                dockCaret\y := p\y + 1 + y
+    logInput:
+        p :@Page
+        k :int
+        return: int
+        press:
+            if: k = 13
+                NcNav\State\logOffset := 0
+                return: console\submit()
+            if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
+                return: commandLine\edit(k)
+            if: k = 27
+                c.strcpy(State\line "")
+                State\suffix := 0
+            if: k = 4
+                eof :int NcSessions\job\eof(0)
+            if: k = 3
+                stopped :int NcSessions\job\stop(0)
+            if: k = 1103 || k = 1104
+                return: NcNav\scroll\log(p (1 + 7 * (k = 1104)))
+            if: k = 1101 || k = 1102 || k = 1203 || k = 1204
+                return: NcNav\scroll\log(p (2 + 5 * (k = 1102 || k = 1204)))
+            return: 1
     dockInput:
         k :int
         return: int
         handle:
+            # Each visible terminal gets its own final dimensions in paint.
             if: k = 1201
-                if: State\dockId = 0
-                    resized :int NcSessions\viewport\fit(State\active (NcConsole\device\height() - 1) NcConsole\device\width())
                 return: 1
-            if: k = 1510
-                if: State\dockId = 0
-                    State\dockId := State\active
-                    State\dockSide := State\side
-                    State\full := 0
-                    State\shown := 1
-                else:
-                    State\active := State\dockId
-                    State\side := State\dockSide
-                    State\dockId := 0
-                    State\shown := 0
-                    fitted :int NcSessions\viewport\fit(State\active (NcConsole\device\height() - 1) NcConsole\device\width())
-                return: 1
-            if: State\dockId > 0
-                if: k = 15 || k = 1416
-                    State\dockId := 0
-                    State\active := 0
-                    if: k = 1416
-                        return: terminals\show(side\get(State\side))
-                    return: 1
-                if: k = 1511
-                    State\side := 1 - State\side
-                    State\active := 0
-                    if: State\side = State\dockSide
-                        State\active := State\dockId
-                    return: 1
-                if: k = 1202
-                    view :@Page side\get(State\dockSide)
-                    x :int NcConsole\device\mouseX()
-                    y :int NcConsole\device\mouseY()
-                    if: y >= view\y && y < view\y + view\h && x >= view\x && x < view\x + view\w
-                        State\side := State\dockSide
-                        State\active := State\dockId
-                        return: 1
-                    if: State\active > 0 && y >= 2 && y < NcConsole\device\height() - 1
-                        State\side := 1 - State\dockSide
-                        State\active := 0
-                        return: 1
-                    State\active := 0
-                if: State\active = 0
-                    if: k = 9
-                        State\side := State\dockSide
-                        State\active := State\dockId
-                        return: 1
-                    if: (k >= 1101 && k <= 1106) || k = 1203 || k = 1204
-                        return: 0
-                    # A command that may reuse either panel removes only the view.
-                    State\dockId := 0
-                    return: 0
-            if: k = 15 || k = 1416
+            if: State\shown = 0 || State\popup || State\phase || State\inputMode || State\results
                 return: 0
-            if: k >= 1001 && k <= 1009
-                sent :int NcSessions\keyboard\send(State\active (256 + k - 1000) 0 0)
+            p :@Page side\get(State\side)
+            peer :@Page side\get(1 - State\side)
+            local :int p\terminalId != 0
+            terminal :int local || p\mode = 13
+            if: terminal = 0 && peer\terminalId = 0 && peer\mode != 13
+                return: 0
+            if: k = 1511 || (k = 9 && terminal = 0 && State\reader = 0 && p\database = 0 && p\chat = 0)
+                State\full := 0
+                State\side := 1 - State\side
                 return: 1
+            if: k = 21 && terminal
+                return: panels\swap()
+            if: k = 1202
+                x :int NcConsole\device\mouseX()
+                y :int NcConsole\device\mouseY()
+                if: State\full = 0 && x >= peer\x && x < peer\x + peer\w && y >= peer\y && y < peer\y + peer\h
+                    State\side := 1 - State\side
+                    return: 1
+                if: terminal && y = 0 && State\reader = 0
+                    return: mouse\click(x y)
+                if: terminal && y >= NcConsole\device\height() - 1 - State\stacked
+                    return: mouse\click(x y)
+                return: terminal
+            if: terminal = 0
+                return: 0
+            if: k = 1003 || k = 1510
+                State\full := 1 - State\full
+                return: 1
+            if: k = 1010 && State\reader != 0
+                State\side := 1 - State\side
+                State\full := 0
+                return: 1
+            if: local = 0
+                return: NcMachine.keys\press(p k)
+            if: k = 15 || k = 1416
+                if: k = 1416 && peer = State\reader
+                    State\note := "Close the document with Esc before choosing a session"
+                    return: 1
+                dockFrame\release()
+                if: k = 1416
+                    return: terminals\show(p)
+                return: 1
+            if: p\terminalId < 0
+                return: logInput\press(p k)
             if: k = 1111
                 back :int NcSessions\keyboard\send(State\active 2 0 1)
                 return: 1

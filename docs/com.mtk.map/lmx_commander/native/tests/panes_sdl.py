@@ -1,0 +1,204 @@
+"""Two real PTYs in an NC_SDL_CHECK window, driven exclusively by SDL events."""
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+
+from keyboard_sdl import Sdl, key, keycaps, press, tap
+
+
+def pair(ui, left, right):
+    # cat echoes each line twice (terminal echo and process output). Checking
+    # columns catches a focus error even when both strings are still visible.
+    ui.wait(left, 5, occurrences=2)
+    frame = ui.wait(right, 5, occurrences=2)
+    for word, side in ((left, 0), (right, 1)):
+        columns = [row.index(word) for row in frame.splitlines() if word in row]
+        assert len(columns) == 2 and all((x > 0) == side for x in columns), frame
+
+
+def start(ui):
+    ui.event('text pty cat')
+    ui.event('Return')
+
+
+def resume_first(ui, number):
+    ui.event('Alt+T')
+    frame = ui.wait(f'PTY #{number}', 5)
+    assert frame.count('one') == 2, frame
+    ui.event('Home')
+    ui.event('Down')
+    ui.event('Down')
+    ui.event('Return')
+
+
+def bounds(ui):
+    ui.event('keybounds')
+    x, y, w, h, cols, rows, cw, ch = map(int, (ui.tmp / 'sdl.bounds').read_text().split())
+    keys = keycaps(ui)
+    assert keys and all(x <= b.x - b.radius and b.x + b.radius < x + w and
+                        y <= b.y - b.radius and b.y + b.radius < y + h for b in keys)
+    return (x, y, w, h), cols, rows, cw, ch
+
+
+def geometry(exe):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name in ('Left', 'Right'):
+            (root / name).mkdir()
+            (root / name / f'{name}.txt').touch()
+        ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us')
+        try:
+            ui.wait('Left.txt', 8)
+            tap(ui, 'Right')
+            ui.event('End')
+            ui.wait('Терминал   Ctrl+O', 5)
+            ui.event('Return')
+            frame = ui.wait('Terminal   Ctrl+O', 5)
+            assert 'Left.txt' in frame and 'Right.txt' not in frame
+            ui.send('echo pane-log\r')
+            ui.wait('[exit 0]', 6)
+            ui.event('Alt+K')
+            box, cols, rows, cw, ch = bounds(ui)
+            height = (rows - 3) * ch
+            assert box == (cols//2*cw, 2*ch + height//2, (cols//2 - 1)*cw, height//2), box
+            ui.event('divider 28')
+            box, *_ = bounds(ui)
+            assert box == (28*cw, 2*ch + height//2, (cols - 29)*cw, height//2), box
+            ui.event('Ctrl+O')
+            assert not keycaps(ui) and 'Right.txt' in ui.frame()
+
+            ui.event('Tab')
+            ui.event('Ctrl+O')
+            frame = ui.wait('pane-log', 5)
+            assert 'Right.txt' in frame and 'Left.txt' not in frame
+            ui.event('portrait')
+            ui.wait('Bottom', 5)
+            ui.event('F3')
+            ui.event('Alt+K')
+            box, cols, rows, cw, ch = bounds(ui)
+            width, half = cols*cw, (rows - 4)*ch//2
+            assert box == (0, 2*ch + half, width, half), box
+            assert 'Right.txt' not in ui.frame()
+            press(ui, '⇄')
+            assert bounds(ui)[0] == (0, 2*ch, width, half)
+            press(ui, '⇄', '×')
+            assert not keycaps(ui) and 'Right.txt' not in ui.frame()
+            ui.event('Alt+Return')
+            ui.wait('Right.txt', 5)
+            ui.event('Alt+K')
+            # The top pane is now shallow. The keys sit beside the log.
+            short = bounds(ui)[0]
+            assert short[0] == width//2 and short[2] == width//2, short
+            ui.event('divider 20')
+            assert bounds(ui)[0] == (0, 12*ch, width, 10*ch)
+            # Drag through a gap below the bottom row of keys.
+            ui.event('divider 27')
+            assert bounds(ui)[0] == (0, 2*ch + 27*ch//2, width, 27*ch//2)
+            assert 'Right.txt' in ui.frame()
+            press(ui, '×')
+            ui.event('Ctrl+O')
+            assert 'Right.txt' in ui.wait('Left.txt', 5)
+        finally:
+            ui.close()
+    print('PASS SDL terminal menu, command log, half-pane bounds, divider, rotation and fullscreen')
+
+
+def exercise(exe):
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name in ('Left', 'Right'):
+            (root / name).mkdir()
+            (root / name / f'{name}.txt').write_bytes(f'{name} document'.encode())
+        ui = Sdl(str(exe), root, XKB_DEFAULT_LAYOUT='us')
+        try:
+            ui.wait('Left.txt', 8)
+            start(ui)
+            frame = ui.wait('cat', 5)
+            assert 'Left.txt' not in frame and 'Right.txt' in frame, frame
+            ui.send('alpha\r')
+            ui.wait('alpha', 5, occurrences=2)
+
+            # Opening a document on the file side must leave the PTY alone.
+            ui.event('Ctrl+Tab')
+            ui.event('Down')
+            ui.event('F4')
+            frame = ui.wait('Right document', 5)
+            assert frame.count('alpha') == 2, frame
+            ui.event('Ctrl+Tab')
+            ui.send('shell')
+            ui.wait('shell', 5)
+            ui.event('Ctrl+Insert')
+            ui.event('clipboard')
+            assert (ui.tmp / 'sdl.clipboard').read_text() == 'shell'
+            ui.event('Return')
+            frame = ui.wait('shell', 5, occurrences=2)
+            assert 'Right document' in frame and 'Edit *' not in frame, frame
+            ui.event('Ctrl+Tab')
+            ui.event('Escape')
+            ui.wait('Right.txt', 5)
+            start(ui)
+            ui.wait('cat', 5, occurrences=2)
+            ui.event('Alt+K')
+            press(ui, 'US', 'b', 'e', 't', 'a', '↵')
+            pair(ui, 'alpha', 'beta')
+            ui.send('clip')
+            frame = ui.wait('clip', 5)
+            assert any('shell' in row and 'clip' in row for row in frame.splitlines()), frame
+            ui.event('Ctrl+Insert')
+            ui.event('clipboard')
+            assert (ui.tmp / 'sdl.clipboard').read_text() == 'clip'
+            ui.event('Return')
+            ui.wait('clip', 5, occurrences=2)
+            right = key(ui, 'US')
+
+            # A keyboard stays with its owner while the outer layout changes.
+            press(ui, 'F3')
+            frame = ui.wait('beta', 5, occurrences=2)
+            assert 'alpha' not in frame and key(ui, 'US').x < right.x, frame
+            ui.event('Alt+Return')
+            pair(ui, 'alpha', 'beta')
+            assert key(ui, 'US') == right
+            ui.event('Ctrl+U')
+            pair(ui, 'beta', 'alpha')
+            left = key(ui, 'US')
+            assert left.x < right.x
+            press(ui, '⇄', 'o', 'n', 'e', '↵', '×')
+            pair(ui, 'one', 'alpha')
+
+            # A mouse click focuses a PTY without reopening it. Detaching
+            # restores just that side's folder, with the child still alive.
+            tap(ui, 'alpha')
+            ui.send('two\r')
+            pair(ui, 'one', 'two')
+            ui.event('Ctrl+O')
+            frame = ui.wait('Left.txt', 5)
+            assert frame.count('one') == 2 and 'two' not in frame, frame
+            resume_first(ui, 1)
+            pair(ui, 'one', 'two')
+            ui.event('Ctrl+D')
+            frame = ui.wait('Left.txt', 5)
+            assert frame.count('one') == 2, frame
+            ui.event('Tab')
+            ui.send('last\r')
+            ui.wait('last', 5, occurrences=2)
+
+            # Selecting the live session from its neighbour must transfer
+            # the PTY, never draw the same process on both sides.
+            ui.event('Ctrl+Tab')
+            resume_first(ui, 2)
+            frame = ui.wait('Right.txt', 5)
+            assert frame.count('last') == 2 and 'Left.txt' not in frame, frame
+            ui.event('Ctrl+D')
+            frame = ui.wait('Left.txt', 5)
+            assert 'Right.txt' in frame and 'last' not in frame, frame
+        finally:
+            ui.close()
+    print('PASS SDL independent PTYs, peer editor, focus, keyboard, expand, swap, detach and return')
+
+
+if __name__ == '__main__':
+    if not __debug__ or len(sys.argv) != 2:
+        raise SystemExit('usage: python3 -B panes_sdl.py /path/to/lmx_commander')
+    if sys.platform.startswith('linux'):
+        geometry(Path(sys.argv[1]).resolve())
+        exercise(Path(sys.argv[1]).resolve())

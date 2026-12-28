@@ -74,7 +74,7 @@ for name in layout menus example; do
         # A terminal has no pixel surface. Omit the whole window-only item.
         awk '
             /^            item:$/ { if (row && !skip) printf "%s", row; row=$0 ORS; skip=0; next }
-            /^                key: "(PAINT|MATH)"$/ { skip=1 }
+            /^                key: "(PAINT|MATH|TERMPANE)"$/ { skip=1 }
             /^    item:$/ { if (row && !skip) printf "%s", row; row=""; skip=0 }
             { if (row) row=row $0 ORS; else print }
             END { if (row && !skip) printf "%s", row }

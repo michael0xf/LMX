@@ -15,3 +15,4 @@ L08_letter	exit 126, expected 10	exit 126 with our words, expected REFUSED	expec
 alpha_local_letter	new	REFUSED, our words	interpreter road
 alpha_method_letter	new	REFUSED, our words	interpreter road
 omicron_local_letter	new	REFUSED, our words	interpreter road
+L13_sys_names_roundtrip	REFUSED, the name is not declared Arena (the program in programs/)	PASS 0 (the program in tests/, where import: @layout resolves)	placement of the program, not the kernel; the interpreter road passes it

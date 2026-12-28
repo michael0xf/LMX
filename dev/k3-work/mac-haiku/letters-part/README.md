@@ -23,7 +23,7 @@ Pairs, 2 rows: P1 cena_bare_call refused by the words of the rule; P2 cena_backq
 Interpreter road, 11 rows: PASS 6 (L01, L06, L07, L10, L11, L13); refused 5: L02_letter and L08_letter (126 with our words), alpha_local_letter, alpha_method_letter, omicron_local_letter (the translator's refusal by the words of the rule).
 
 Open:
-- L13 (sys_names_roundtrip) on the compiled road: "the name is not declared Arena", while the interpreter road passes L13. A run with the program placed beside the tests (where import: @layout of the passing examples resolves) is queued; its result comes separately.
+- L13 (sys_names_roundtrip): on the compiled road the program in programs/ is refused "the name is not declared Arena" (the import: @layout does not resolve there). The same program placed in tests/ PASSES on the compiled road (result 0, checked on the clean 230 and by the same placement in the generation). The interpreter road passes it in programs/. So the cause is the placement of the program, not the kernel; the row of L13 should point to tests/.
 - The name of a method is not printed by the interpreter's refusal; the words of the rule do not carry the name (recorded; does not hold the release).
 
-Changes against the first run: ACCEPTANCE-CHANGED.tsv (17 rows, the rows whose answer changed and the new ones).
+Changes against the first run: ACCEPTANCE-CHANGED.tsv (18 rows, the rows whose answer changed and the new ones).

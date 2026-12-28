@@ -1,0 +1,83 @@
+folder	source_files	readme_title	status_pages	last_commit
+docs/com.mtk.map/examples	3			2026-12-26 8d1e9e4e9 [Astra-2] Ф1 (У1). Поля массивов и групповой обмен Mix на ядре 223
+docs/com.mtk.map/former_spec	0	Прежняя спецификация: сеть, HTTP и шифрование Mix		2026-12-23 6b5b8a407 work_plan, LMX_blog: the agents API with MCP and SQLite, Mix, all platforms with Android last (the author, 23 December)
+docs/com.mtk.map/http	87	Mix по HTTP · проект API Message		2026-12-28 f6ffb51d7 [astra] Read help from Windows GUI through pipes in mix check and verify the signed 229-r1 kit
+docs/com.mtk.map/java_original	0	com.mtk.map		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/com.mtk.map/lmx_commander	147	LMX Commander как документ LMX		2026-12-28 e5c2a9022 [Astra-2] Mark the temporary Math matrix expansion for removal after bootstrap support
+docs/com.mtk.map/p0	10	P0 ↔ MIX: Cursor, локальный переразбор и документы-якоря		2026-12-26 4319bacbf [Astra-2] Ц5 — coverage and P0 coordinate checks in L2
+docs/com.mtk.map/rights	7	Mix. Роли, передача прав и шифрование выбранных данных		2026-12-25 dd6091315 [astra-web] Recover the protected Mix owner, live cursor grants and exact receipts on /wwm
+docs/com.mtk.map/src	22		KERNEL-STATUS.md, KERNEL-STATUS.md	2026-12-26 30286ef49 [Astra-2] Ц5 — native metadata binding, snapshot and single-method checks on L2
+docs/com.mtk.map/validation	43	Проверки com.mtk.map и P0–MIX	kernel_status.lm2, kernel_status.sh	2026-12-26 c22c2b687 [Astra-2] Ц5 — exercise the Canvas HTTP session from L2
+docs/com.mtk.map/world	7	World Wide Mix · один глобальный документ		2026-12-25 5e7411f3f [astra] Edit shared Mix documents through live cursors over /wwm (the author's patch of 25 December, 5)
+docs/runtime_server/agent	33	Как открыть работающую программу LMX для агента		2026-12-26 49467f6c6 [Astra-1] 219 · Утечка WalkState при ответе на письмо, проверка книг и Receivers
+docs/runtime_server/examples	7			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/runtime_server/fixtures	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/runtime_server/native	10	Один адрес для Commander и MCP		2026-12-27 f7fa86ef3 [astra-2] Run peer LMX actors on C and Python callers and ship signed GCC SDK 227 preview 2
+docs/runtime_server/schema	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/runtime_server/sljit	19	SLJIT в работающем приложении		2026-12-25 6debfb327 docs/runtime_server/sljit: the draft's check says a refusal of the interpreter in its words, never as the value 0 (sonn
+docs/runtime_server/src	8			2026-12-24 708fcd397 [astra] MCP and Commander through one L3 text endpoint: the owner runs in kernel-3, the Python gateway is replaced by L
+docs/runtime_server/validation	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/tasks/lmx_c_api	0			2026-12-27 2ae841d32 [codex] Описать API LMX без рабочих пометок и открыть примеры прямо на сайте
+docs/tasks/math	3	«Демонстрации» LMX Math		2026-12-27 9f185402b LMX: встроить клиенты MySQL, PostgreSQL и MongoDB, описать шесть приложений Commander и их MCP, добавить демонстрации M
+docs/spec/examples/array_expressions	16	Поэлементные операции и матричное произведение		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/examples/array_storage	46	Как многомерный массив хранит элементы		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/examples/assignment_forms	46	Присваивание и запись в срез		2026-12-27 e59991dae An index out of range is the implicit failure `interpreter`: the books and the examples say so (WALK-NOTES 72, fable_pc
+docs/spec/examples/control	1			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/examples/data_frames	24	Где метод меняет переменную		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/examples/dynamic_binding	18	Как `context` выбирает значение по имени		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/examples/expression_slices	20	Условные выражения и срезы		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/examples/external_gpl_operators	0	Два пользовательских оператора с разнородными аргументами		2026-12-27 77b94d797 docs/spec and the copies in tests/doc_examples: import: @Name, an Array given to a pointer by @values, as kernel 227 as
+docs/spec/examples/lmx_expression_revision	3	Границы ссылки на данные и формы операторов		2026-12-27 77b94d797 docs/spec and the copies in tests/doc_examples: import: @Name, an Array given to a pointer by @values, as kernel 227 as
+docs/spec/examples/operator_depth	10	Глубина поэлементного обхода		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/examples/sequences	1			2026-12-15 30066a184 html
+docs/core_catalog/additions	0			2026-12-25 3be54a8dc [astra] Use the included file as the package root (the author's patch of 25 December, 6)
+docs/core_catalog/bindings	862	Прямые C-адаптеры		2026-12-28 b0b20867b [mac-sonnet] the sources of the examples: one-line type groups as blocks (group_examples, library_examples) and the sam
+docs/core_catalog/bridge	4			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/core_catalog/c_shims	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/core_catalog/core	10	Каталог функций ядра		2026-12-25 31e2c0d28 [astra] Separate door, mcp and wwm and edit shared Mix branches over HTTP (the author's patch of 25 December, 4)
+docs/core_catalog/examples	234			2026-12-27 8549dd2ca [astra-2] Bundle OpenSSL 3.5.10, support nographics and noaudio, audit build dependencies
+docs/core_catalog/help	0	LMX library help		2026-12-28 b0b20867b [mac-sonnet] the sources of the examples: one-line type groups as blocks (group_examples, library_examples) and the sam
+docs/core_catalog/matrix	3	Матричные операции: существующие backends, точное подключение и альтернативы		2026-12-25 3be54a8dc [astra] Use the included file as the package root (the author's patch of 25 December, 6)
+docs/core_catalog/new_primitives	2	Числа в LMX и их библиотечные реализации		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/core_catalog/reading	0	Shared reading pages		2026-12-25 db72306bd [texts] After the cleaning of the history: the links, the data and the sums name the commits of the new history
+docs/core_catalog/reference	0			2026-12-25 3be54a8dc [astra] Use the included file as the package root (the author's patch of 25 December, 6)
+docs/core_catalog/signature_adapters	120			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/core_catalog/signatures	186	Сигнатуры адаптеров C		2026-12-25 3be54a8dc [astra] Use the included file as the package root (the author's patch of 25 December, 6)
+docs/core_catalog/sqlite_catalog	4	SQLite-каталог LMX		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/core_catalog/tools	0	Catalogue maintenance tools		2026-12-25 c72c40f32 render_type_table.py writes LF and UTF-8 on every system
+docs/core_catalog/types	55	Общие данные и конвертеры границы L3/L2		2026-12-25 165bdb1d1 docs: bool is _Bool in the type catalogue; the sentence about bool and the Array paragraph are mended in the generator
+docs/core_catalog/validation	0	Проверки и границы результатов		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/c99_archive/tools	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/c99_archive/validation	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/short	0	LMX: краткие правила		2026-12-25 3be54a8dc [astra] Use the included file as the package root (the author's patch of 25 December, 6)
+docs/tools/__pycache__	0			
+lmx-dev/redesign/astra/verification_20261214_docs	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+lmx-dev/redesign/astra/verification_20261214_followup	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/01_ui_and_navigation/examples	7			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/02_architecture_and_boundaries/examples	12			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/02_architecture_and_boundaries/extended_comparisons	1			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/03_domain_and_persistence/examples	22			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/03_domain_and_persistence/extended_comparisons	3			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/04_events_and_consistency/examples	9			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/05_cloud_and_resilience/examples	14			2026-12-26 030e6b34f [texts] books: one bound argument of partial in square brackets; length counts comments and Mix marks (the author, 26 D
+docs/spec/patterns/05_cloud_and_resilience/extended_comparisons	3			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/06_async_and_messages/examples	15			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/07_state_coordination/examples	6			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/08_objects_and_composition/examples	10			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/09_functional_computation/examples	13			2026-12-26 030e6b34f [texts] books: one bound argument of partial in square brackets; length counts comments and Mix marks (the author, 26 D
+docs/spec/patterns/09_functional_computation/review	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/09_functional_computation/tools	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/10_algorithms/examples	18			2026-12-26 030e6b34f [texts] books: one bound argument of partial in square brackets; length counts comments and Mix marks (the author, 26 D
+docs/spec/patterns/10_algorithms/tests	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/11_state_and_simulation_patterns/examples	9			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/11_state_and_simulation_patterns/tests	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/LMX_Fn_Receivers/examples	9			2026-12-27 77b94d797 docs/spec and the copies in tests/doc_examples: import: @Name, an Array given to a pointer by @values, as kernel 227 as
+docs/spec/patterns/LMX_Fn_Receivers/src	46			2026-12-27 1086cecd0 docs/spec: the published `slice` of the library is FxSeqSlicePublic\slice and declares SequenceStep (WALK-NOTES 71, fab
+docs/spec/patterns/LMX_Fn_Receivers/tests	62			2026-12-27 1086cecd0 docs/spec: the published `slice` of the library is FxSeqSlicePublic\slice and declares SequenceStep (WALK-NOTES 71, fab
+docs/spec/patterns/LMX_Fn_Receivers/tools	0		kernel_status.py, kernel_status.py	2026-12-27 c5e0caced [examples] public.lmx: the same names by their package paths (graph.names -> RxNames\names), 222 of them, generated
+docs/spec/patterns/LMX_Fn_Receivers/validation	16			2026-12-26 af364d61c [examples] LMX_Fn_Receivers: the four places that kept prefix := (4) say [4], replay.py's controls take [4] (the author
+docs/spec/patterns/comparison_sources/	0			2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames
+docs/spec/patterns/examples/haskell	0			
+docs/spec/patterns/examples/lmx	0			
+docs/spec/patterns/tools/__pycache__	0			
+docs/spec/patterns/validation/previews	0	Рендеры текущих публикаций		2026-12-14 3ac52c293 [terra] keep L1 helper writes in lexical call frames

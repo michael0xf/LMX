@@ -61,6 +61,18 @@ NEW = r"""            # the runner starts the last method of the last group (hel
             fits :int 0
             if: last > 0U
                 fits := (cast: (int) (Printer\arena_place\field(arena cells + (last - 1U)) = Printer\field\frame && Records\value\type_of((cast: (@byte) cells[last - 1U])) = Types\arena_to_ref_lmx\structure(arena)))
+                # a root call line is a frame named `\` (the Reader's frame of a path: l1_emit_expr.lm2:1096), so a named Structure's name is a word with no `\` in it (helper, 28 December; haiku's (b): the call line passed the test above)
+                if: fits != 0
+                    head :@KernelLmx Names\arena_slot\lookup(arena cells + (last - 1U))
+                    if: head = 0
+                        fits := 0
+                    else:
+                        head_bytes :@char (cast: (@char) head\storage)
+                        path_at :size_t 0U
+                        while: path_at < length(head)
+                            if: head_bytes[path_at] = '\\'
+                                fits := 0
+                            path_at := path_at + 1U
             if: fits = 0
                 c.puts("lm3: this runner starts the last method of the text; a line of the root after it is not run: put it into a method, or run the text by the Commander")
                 Memory\address\free(text)

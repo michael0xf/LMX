@@ -134,12 +134,15 @@ immutable:
                 seen :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "seen")
                 if: current = 0 || seen = 0 || length(current) != length(seen) || Memory\left_right_count\compare((cast: (@char) current\storage) (cast: (@char) seen\storage) length(seen)) != 0
                     return: InterpreterDebug\arena_value_to_ref_lmx\stale(arena current)
-                # 5. the right: a `const:` place is refused as an assignment in the program refuses it
+                # 5. the right: a `const:` place is refused as an assignment in the program refuses it, asked of the bare name as a program writes it
+                one :@KernelLmx InterpreterDebug\arena_name_to_ref_lmx\atom(arena name)
+                if: one = 0 || length(one) != 1U
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a place is a name of the call")
                 kept_frame :@InterpreterFrame state\frame
                 kept_block :@KernelLmx state\running_block
                 state\frame := frame
                 state\running_block := frame\at_list
-                constant :int Interpreter\state_cell_to_int_const\bound(state place_cell)
+                constant :int Interpreter\state_cell_to_int_const\bound(state (cast: (@@) one\storage))
                 state\frame := kept_frame
                 state\running_block := kept_block
                 if: constant != 0
@@ -170,6 +173,23 @@ immutable:
                 answer :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena text\bytes)
                 LowerOut\text_to_int\release(text)
                 return: answer
+        ---
+        arena_name_to_ref_lmx:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: @KernelLmx
+            # the Structure of one bare word, the name
+            atom:
+                if: name = 0
+                    return: 0
+                text :@LowerText LowerOut\to_ref_text\new()
+                if: text = 0
+                    return: 0
+                LowerOut\text_name_to_int\add(text name)
+                LowerOut\text_word_to_int\add(text "\n")
+                made :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena text\bytes)
+                LowerOut\text_to_int\release(text)
+                return: made
         ---
         arena_value_to_ref_lmx:
             arena :@KernelArena

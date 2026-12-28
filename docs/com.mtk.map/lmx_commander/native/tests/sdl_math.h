@@ -12,7 +12,7 @@ static unsigned nc_test_math_plot(void) {
 }
 static void nc_test_math(void) {
     static int phase;
-    static unsigned preview[6];
+    static unsigned preview[8];
     SDL_Event e={0};
     switch (phase) {
     case 0:
@@ -25,31 +25,31 @@ static void nc_test_math(void) {
         for (int i=0;i<5;i++) nc_test_key(SDLK_DOWN,0);
         nc_test_key(SDLK_RETURN,0);
         break;
-    case 2: case 3: case 4: case 5: case 6: case 7:
+    case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
         nc_test_assert(nc_test_has("Демонстрации"),"Math menu");
         preview[phase-2]=nc_test_math_plot();
         for (int i=0;i<phase-2;i++)
-            nc_test_assert(preview[i]!=preview[phase-2],"six distinct previews");
+            nc_test_assert(preview[i]!=preview[phase-2],"eight distinct previews");
         nc_test_key(SDLK_DOWN,0);
         break;
-    case 8:
+    case 10:
         nc_test_key(SDLK_RETURN,0);
         nc_test_key(SDLK_RIGHT,0);
         nc_test_key(SDLK_F3,0);
         break;
-    case 9:
+    case 11:
         nc_test_assert(nc_test_has("y(2) = 1") && nc_test_has("Скрыть прежний") &&
                        nc_test_math_plot()!=preview[0],"Math parabola and previous curve");
         nc_test_key(SDLK_RIGHT,0);
         break;
-    case 10:
+    case 12:
         nc_test_assert(nc_test_has("y(2) = 0") && nc_test_has("h = 2"),"Math tangent");
         e.type=SDL_EVENT_KEY_DOWN; e.key.scancode=SDL_SCANCODE_Z; e.key.mod=SDL_KMOD_CTRL;
         nc_test_assert(SDL_PushEvent(&e),"Math undo");
         nc_test_key(SDLK_DOWN,0);
         nc_test_key(SDLK_LEFT,0);
         break;
-    case 11:
+    case 13:
         nc_test_assert(nc_test_has("y(2) = 0") && nc_test_has("k = -1") &&
                        nc_test_has("h = 1"),"Math second parabola");
         nc_test_key(SDLK_ESCAPE,0);
@@ -58,20 +58,49 @@ static void nc_test_math(void) {
         nc_test_text("135,1");
         nc_test_key(SDLK_RETURN,0);
         break;
-    case 12:
+    case 14:
         nc_test_assert(nc_test_has("α = 135.1") && nc_test_math_plot()!=preview[3],
                        "Math sunflower numeric input");
         nc_test_key(SDLK_F2,0);
         break;
-    case 13:
+    case 15:
         nc_test_assert(nc_test_has("α = 137.50776") && nc_test_math_plot()==preview[3],
                        "Math restore sunflower");
         nc_test_key(SDLK_ESCAPE,0);
+        nc_test_text("7");
+        nc_test_key(SDLK_RETURN,0);
+        nc_test_text("0");
+        nc_test_key(SDLK_RETURN,0);
+        break;
+    case 16:
+        nc_test_assert(nc_test_has("α = 0") && nc_test_has("q = 0.969") &&
+                       nc_test_math_plot()!=preview[6],"Math nested squares");
+        nc_test_key(SDLK_F2,0);
+        break;
+    case 17:
+        nc_test_assert(nc_test_math_plot()==preview[6],"Math restore spiral");
+        nc_test_key(SDLK_ESCAPE,0);
+        nc_test_text("8");
+        nc_test_key(SDLK_RIGHT,0);
+        break;
+    case 18:
+        nc_test_assert(nc_test_has("m = 6") && nc_test_has("n = 8") &&
+                       nc_test_math_plot()!=preview[7],"Math Chladni modes");
+        nc_test_key(SDLK_RIGHT,0);
+        nc_test_key(SDLK_RIGHT,0);
+        break;
+    case 19:
+        nc_test_assert(nc_test_has("m = 9"),"Math skip equal modes");
+        nc_test_key(SDLK_F2,0);
+        break;
+    case 20:
+        nc_test_assert(nc_test_math_plot()==preview[7],"Math restore plate");
+        nc_test_key(SDLK_ESCAPE,0);
         nc_test_key(SDLK_ESCAPE,0);
         break;
-    case 14:
+    case 21:
         nc_test_assert(!nc_plot && !nc_test_has("Демонстрации"),"Math close");
-        puts("PASS Math six previews, parameters, previous curve, undo, input, reset and close");
+        puts("PASS Math eight previews, parameters, previous curve, undo, input, reset and close");
         nc_test_key(SDLK_F10,0);
         break;
     default: nc_test_assert(0,"Math did not quit");

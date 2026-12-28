@@ -1,8 +1,90 @@
 # LMX Math
 
-Change a parameter in LMX Math and the plot updates immediately. Reduce the angle between successive sunflower seeds from 137.50776° to 135°. Straight rays take the place of the spirals. Can you predict how many rays will appear?
+Can you draw a spiral using only the straight sides of 96 squares? Open [LMX Commander](commander.en.md#tools), press **Alt+Y** and choose **Applications → LMX Math**. Press **7** in the **Demonstrations** menu.
 
-[Demonstrations](#demos) · [Sunflower](#sunflower) · [Parabola](#parabola) · [Program](#program) · [What else to plot](#experiments) · [Asking about a plot](#agent)
+[Spiral of squares](#spiral) · [Chladni figures](#chladni) · [Demonstrations](#demos) · [Sunflower](#sunflower) · [Parabola](#parabola) · [Program](#program) · [What else to plot](#experiments) · [Asking about a plot](#agent)
+
+<a id="spiral"></a>
+## How to twist a square into a spiral
+
+[![The same scale factor with a turn of 0°, 4° or 45° at each step](math-spiral.png)](math-spiral.png)
+
+Start with the middle picture. Each square turns through 4° and keeps 96.9% of the previous side length. Set `α = 0` and press **→** four times. Follow the same end of the turquoise side from one square to the next. Its path traces a spiral.
+
+Each column of the matrix `P` holds one corner of the square. The first row gives the horizontal coordinates and the second gives the vertical ones.
+
+```lmx
+P :[2][4]double [0.66 -0.66 -0.66 0.66; 0.66 0.66 -0.66 -0.66]
+Q :[2][4]double
+```
+
+Two numbers determine the turn and the change in size. Here `a` is the angle in degrees and `b` is the scale factor.
+
+```lmx
+α :double a * 3.141592653589793 / 180.0
+q :double b
+x :double q * c.cos(α)
+y :double q * c.sin(α)
+```
+
+Arrange the two numbers in a transformation matrix.
+
+```lmx
+R :[2][2]double
+R[0][0] := x
+R[0][1] := -y
+R[1][0] := y
+R[1][1] := x
+```
+
+A single [matrix product](../docs/spec/ARRAY_EXPRESSIONS.en.md) applies the transformation to all four corners.
+
+```lmx
+Q := R [*] P
+```
+
+Each column of `Q` now holds a new corner. The program joins the corners of the original square, copies the coordinates from `Q` into `P` and repeats the step. Try `α = 45`. Why do the sides line up with the sides of the first square every second step?
+
+<a id="chladni"></a>
+## Where will the sand settle?
+
+Sprinkle sand on a thin plate and make it vibrate. The grains move away from the places that shake the most and collect along lines that stay still. The patterns they form are called Chladni figures.
+
+Press **Esc**, then **8**. Leave `n = 8` and press **→** twice. The pattern changes as `m` goes from 5 to 6 to 7. Why does one bright diagonal stay in place?
+
+[![Nodal lines for m = 5, 6 and 7 with n fixed at 8](math-chladni.png)](math-chladni.png)
+
+In this model, two waves fit along one edge of a square. The numbers `m` and `n` count their half-waves. Set up two vectors and a matrix for all pairs of points.
+
+```lmx
+u :[321]double
+v :[321]double
+H :[321][321]double
+```
+
+For each index `i` from 0 to 320, calculate two values.
+
+```lmx
+t :double 3.141592653589793 * i / 320.0
+u[i] := c.cos(m * t)
+v[i] := c.cos(n * t)
+```
+
+We now need every pair of points. The empty parentheses in `[*: ()]` keep the two axes independent. Multiplying every element of `u` by every element of `v` gives a grid of 103,041 products.
+
+```lmx
+H := u [*: ()] v
+```
+
+Reflect the grid across its diagonal and subtract the reflection from the original.
+
+```lmx
+z :double H[i][j] - H[j][i]
+```
+
+Wherever `i = j`, a value cancels itself. The diagonal therefore stays at zero. Gold marks the places where the difference is close to zero. What will happen to the other colours if you swap `m` and `n`?
+
+Look for `spiral` and `chladni` in the [LMX Math source](../docs/com.mtk.map/lmx_commander/native/gui/math.lm2). The [Commander build script](../docs/com.mtk.map/lmx_commander/native/gui/math_seed.awk) expands these two matrix expressions into loops for the bootstrap translator.
 
 <a id="demos"></a>
 ## Demonstrations
@@ -23,6 +105,8 @@ The parameters appear to the left of the plot. Select one with **↑** or **↓*
 | **Vogel’s sunflower** | Arrange 1,200 seeds on eight rays by changing just the angle of rotation. |
 | **Clifford** | Each point determines the position of the next. Keep `β = 1.6` and turn the wheel one notch over `α`. How far did the bright folds move when the parameter changed by 0.01? |
 | **Bifurcations** | Set the limits to `left = 3.82` and `right = 3.86`. Three distinct branches emerge among the scattered points. Find where each branch splits in two. |
+| **[Spiral of squares](#spiral)** | Change the angle from 4° to −4°. What happens if you also set `q = 1`? |
+| **[Chladni figures](#chladni)** | Find two distinct integers `m` and `n` from 1 to 16 that make both diagonals light up. |
 
 <a id="sunflower"></a>
 ## Where did the spirals go?

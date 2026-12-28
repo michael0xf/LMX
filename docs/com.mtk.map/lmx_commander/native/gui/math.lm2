@@ -3,7 +3,7 @@ include: "<stdlib.h>"
 include: "<stdio.h>"
 include: "<string.h>"
 
-# The values and all six experiments belong to the application. The SDL
+# The values and all eight experiments belong to the application. The SDL
 # port draws lines and dots and caches the result between changes.
 NcMath:
     State:
@@ -61,6 +61,12 @@ NcMath:
             if: State\demo = 5
                 State\a := 2.8
                 State\b := 4.0
+            if: State\demo = 6
+                State\a := 4.0
+                State\b := 0.969
+            if: State\demo = 7
+                State\a := 5.0
+                State\b := 8.0
             return: 1
     label:
         i :int
@@ -76,7 +82,11 @@ NcMath:
                 return: "4. Подсолнух Фогеля"
             if: i = 4
                 return: "5. Клиффорд"
-            return: "6. Бифуркации"
+            if: i = 5
+                return: "6. Бифуркации"
+            if: i = 6
+                return: "7. Спираль квадратов"
+            return: "8. Фигуры Хладни"
         first:
             if: i = 0
                 return: "h"
@@ -88,7 +98,11 @@ NcMath:
                 return: "α"
             if: i = 4
                 return: "α"
-            return: "left"
+            if: i = 5
+                return: "left"
+            if: i = 6
+                return: "α"
+            return: "m"
         second:
             if: i = 0
                 return: "k"
@@ -100,7 +114,11 @@ NcMath:
                 return: "seeds"
             if: i = 4
                 return: "β"
-            return: "right"
+            if: i = 5
+                return: "right"
+            if: i = 6
+                return: "q"
+            return: "n"
         formula:
             if: i = 0
                 return: "y = (x - h)² + k"
@@ -112,7 +130,11 @@ NcMath:
                 return: "r = √n    φ = n × α"
             if: i = 4
                 return: "x' = sin(αy) + cos(αx)    y' = sin(βx) + 0.7 cos(βy)"
-            return: "x' = r × x × (1 - x)    left ≤ r ≤ right"
+            if: i = 5
+                return: "x' = r × x × (1 - x)    left ≤ r ≤ right"
+            if: i = 6
+                return: "Q = R [*] P    α (°), q"
+            return: "H = u [*: ()] v    z = H[i][j] - H[j][i]"
     plot:
         a :double
         b :double
@@ -231,6 +253,69 @@ NcMath:
                         c.nc_math_dot((1.92 * u - 0.96) (1.92 * x - 0.96) 0 0x352827)
                     j += 1
                 i += 1
+        spiral:
+            α :double a * 3.141592653589793 / 180.0
+            q :double b
+            x :double q * c.cos(α)
+            y :double q * c.sin(α)
+            R :[2][2]double
+            R[0][0] := x
+            R[0][1] := -y
+            R[1][0] := y
+            R[1][1] := x
+            P :[2][4]double [0.66 -0.66 -0.66 0.66; 0.66 0.66 -0.66 -0.66]
+            Q :[2][4]double
+            k :int 0
+            while: k < 96
+                Q := R [*] P
+                i :int 0
+                while: i < 4
+                    j :int (i + 1) % 4
+                    ink :int 0x50EACB
+                    if: i = 1
+                        ink := 0x67ABFF
+                    if: i = 2
+                        ink := 0xD387FF
+                    if: i = 3
+                        ink := 0xFFBE72
+                    c.nc_math_line(P[0][i] P[1][i] P[0][j] P[1][j] ink)
+                    i += 1
+                i := 0
+                while: i < 4
+                    P[0][i] := Q[0][i]
+                    P[1][i] := Q[1][i]
+                    i += 1
+                k += 1
+        chladni:
+            m :double a
+            n :double b
+            u :[321]double
+            v :[321]double
+            H :[321][321]double
+            i :int 0
+            while: i <= 320
+                t :double 3.141592653589793 * i / 320.0
+                u[i] := c.cos(m * t)
+                v[i] := c.cos(n * t)
+                i += 1
+            H := u [*: ()] v
+            i := 0
+            while: i <= 320
+                j :int 0
+                while: j <= 320
+                    z :double H[i][j] - H[j][i]
+                    # A narrow gold ridge at each node, with a wider cyan halo.
+                    glow :double 1.0 / (1.0 + 32.0 * z * z)
+                    ridge :double glow * glow * glow * glow
+                    red :double 12.0 + 44.0 * glow + 199.0 * ridge
+                    if: z < 0.0
+                        red := red + 58.0 * (1.0 - glow)
+                    green :double 26.0 + 208.0 * glow
+                    blue :double 65.0 + 186.0 * glow - 110.0 * ridge
+                    ink :int (cast: (int) red) * 65536 + (cast: (int) green) * 256 + (cast: (int) blue)
+                    c.nc_math_dot((0.006 * i - 0.96) (0.006 * j - 0.96) 3 ink)
+                    j += 1
+                i += 1
         draw:
             if: State\demo = 0
                 plot\curve(a b old)
@@ -244,6 +329,10 @@ NcMath:
                 plot\clifford(a b old)
             if: State\demo = 5
                 plot\bifurcation(a b old)
+            if: State\demo = 6
+                plot\spiral(a b old)
+            if: State\demo = 7
+                plot\chladni(a b old)
     parameter:
         a :double
         b :double
@@ -259,7 +348,11 @@ NcMath:
                 return: a >= -360.0 && a <= 360.0 && b >= 1.0 && b <= 10000.0 && c.floor(b) = b
             if: State\demo = 4
                 return: a >= -10.0 && a <= 10.0 && b >= -10.0 && b <= 10.0
-            return: a >= 0.0 && a < b && b <= 4.0
+            if: State\demo = 5
+                return: a >= 0.0 && a < b && b <= 4.0
+            if: State\demo = 6
+                return: a >= -180.0 && a <= 180.0 && b >= 0.5 && b <= 1.0
+            return: a >= 1.0 && a <= 16.0 && b >= 1.0 && b <= 16.0 && c.floor(a) = a && c.floor(b) = b && a != b
         set:
             if: parameter\valid(a b) = 0
                 State\error := 1
@@ -279,12 +372,15 @@ NcMath:
         return: int
         move:
             step :double 1.0
-            if: State\demo = 1 || State\demo >= 4
+            if: State\demo = 1 || State\demo = 4 || State\demo = 5
                 step := 0.01
-            if: State\demo = 1 && State\row
+            if: (State\demo = 1 || State\demo = 6) && State\row
                 step := 0.001
             if: State\demo = 3 && State\row = 0
                 step := 0.1
+            if: State\demo = 7 && c.fabs(State\a - State\b) = 1.0
+                if: (State\row && State\b + direction = State\a) || (State\row = 0 && State\a + direction = State\b)
+                    step := 2.0
             if: State\row
                 return: parameter\set(State\a (c.round((State\b + step * direction) * 1000000.0) / 1000000.0))
             return: parameter\set((c.round((State\a + step * direction) * 1000000.0) / 1000000.0) State\b)
@@ -334,20 +430,20 @@ NcMath:
                 return: 1
             if: State\running = 0
                 if: k = 1101 || k = 1203
-                    State\demo := (State\demo + 5) % 6
+                    State\demo := (State\demo + 7) % 8
                     return: app\reset()
                 if: k = 1102 || k = 1204
-                    State\demo := (State\demo + 1) % 6
+                    State\demo := (State\demo + 1) % 8
                     return: app\reset()
                 if: k = 2000
                     s :@char NcConsole\text\key()
-                    if: s[0] >= '1' && s[0] <= '6'
+                    if: s[0] >= '1' && s[0] <= '8'
                         State\demo := s[0] - '1'
                         app\reset()
                         k := 13
                 if: k = 1202 && NcConsole\device\mouseX() < 23
-                    row :int NcConsole\device\mouseY() - 2
-                    if: row >= 0 && row < 6
+                    row :int NcConsole\device\mouseY() - 1
+                    if: row >= 0 && row < 8
                         State\demo := row
                         app\reset()
                         k := 13
@@ -408,8 +504,8 @@ NcMath:
             hint :@char " ↑ ↓ Выбрать   Enter Открыть   Esc Закрыть"
             if: State\running = 0
                 i :int 0
-                while: i < 6
-                    NcConsole\line\put(i + 2 0 23 (i = demo) label\name(i))
+                while: i < 8
+                    NcConsole\line\put(i + 1 0 23 (i = demo) label\name(i))
                     i += 1
             else:
                 NcConsole\line\put(1 0 23 6 label\name(demo))

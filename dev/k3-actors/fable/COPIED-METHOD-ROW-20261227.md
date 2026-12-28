@@ -158,3 +158,39 @@ the book's. Not judged here, they do not touch B: F02 (a computed TYPE kept by i
 **For B this changes section 4, point 2, to «shown for `Thread\of`»**, and the order of the jobs stays: the probe of
 the C, the entry handed the owner, `by_row` and `carried`. Job 4 becomes the count of point 1 and the two rows of
 points 2 and 3. Nothing of the copier must be mended before mac and sonnet write.
+
+## 7. A unit of `sys.translate`: the kernel is no lexical ancestor; no parent is lent at run (27 Dec, late; Opus, on sonnet's probe)
+
+sonnet's probe of the C (dev/k3-work/sonnet/probe-owner, reported by Opus, not read by me): in the product the bodies
+count from their hidden inputs, no climb from the root in a body; in the unit the text's own places too. So section 1
+holds. What the unit takes from `current()` is a place of the KERNEL (walk.lm2 `state_kernel_root_to_int\written`
+writes `Thread\…\graph(Thread\…\current())`), and the Structure given to `sys.translate` has parent 0 when it runs:
+translator.lm2 :473-494 lends it the Thread's graph while it translates and gives it back. Read by me: those lines;
+calls.lm2 :38-48; layout.lm2 :314; stub.lm2 :402; thread.lm2 :41.
+
+**Two things that the loan mixes, each with its own rule.**
+1. **The kernel's places.** The kernel is one for the process and is no lexical ancestor of any Structure of a
+   program (my page of 24 December, §2: «one address for the process, kept in the arena»; the walk says the same at
+   :35586). That address exists: `arena\program_graph`, set by the stub (stub.lm2 :402) and handed to the arena of
+   every made Thread (thread.lm2 :41); `Calls\product_graph\root` reads it. So a unit takes the kernel's base from
+   the arena of the Thread that runs it, once at the head of a method that needs it, and never from
+   `graph(current())`: in the root's Thread the two are the same address, in a made Thread the second is the copy
+   of its Structure and holds no cell of the kernel. Only cells below `kernel_end` are read through it, which is
+   the sealed part («only independent: immutable data is read between arenas»).
+2. **The Structure's own place.** It has the parent it has. With parent 0 nothing above it exists for it (9.3.3,
+   :1684: «External names reached only through the removed parent link are unavailable»), and the walk refuses such
+   a read at translation already («a place above the translated Structure is read, and its parent is only lent by
+   sys.translate»). With a parent, its places above are counted from the owner by `parent` at run, like any
+   method's; if the parent is changed after the translation, compiled code owes nothing until it is compiled again
+   (the author, 25 December).
+So at run nobody lends anything: not R0 of the unit (sonnet's first offer; an entry called by its row has no R0 above
+it, and a loan writes a cell of the graph that another reader would see), and not a hidden input handed down from R0
+(his second; the same entry has nobody to hand it). Opus's leaning is point 2.
+
+**His two cases.** One text given to two translations, a unit run in a made Thread: the unit depends on the
+Structure's own subtree, on its chain where it has one (carried to a made Thread by `free_carry`, section 6), and on
+the base of point 1, which every arena holds. All three are right in any Thread that holds the Structure or its copy.
+
+**The loan while translating** is the translator's own means of finding the kernel's names by the ordinary climb. It
+may stay until the kernel has a root of its own for names (KERNEL-NAMES, slice 5); then the lookup is «the lexical
+chain to a zero parent, then the kernel's root», and the loan goes.

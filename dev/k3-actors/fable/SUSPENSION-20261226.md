@@ -103,3 +103,40 @@ His list of what the first slice refuses is right.
 The same hour, for «the place of a free name»: a place of the ROOT changed by the root's code and read by a method
 is 5 9, as inside a group — :2346 «a name not declared there may refer to a lexically bound place in an outer
 frame»; R0 differs in nothing. The kernel's 5 5 in silence (222, 223) is a fault, with plan item 33.
+
+## The kept places of a suspended activation are one Structure, on both roads (27 Dec, late; mac-sonnet's page and Opus's question; D, mine; read, nothing run)
+
+mac-sonnet (`dev/k3-work/mac-sonnet/yield-loop/PAGE-FOR-FABLE.md`, 49189652f): the compiled road keeps the places of
+a suspended activation as words of `size_t`, two a place, which the collector does not read; an `each:` holds two
+references (the Array it goes over and the method's own Array), so he proposes a fifth cell of the link, a Structure
+of N reference cells, with the scalars left in the words. Opus asks whether the kept places could be what the
+interpreter's frame is. Read: his page; `turn.lm2` :15-60; `interpreter.lm2` :8076-8125, :8160-8168;
+`collection.lm2` :86-87; the book, 10.4, :354, :2210, :151, 15.15.4.
+
+**Opus's form, because the interpreter keeps it so already.** interpreter.lm2 :8077-8080: «What an activation retains
+is its frame … hung on the method … by a link of the list that the field `producers` of the arena holds: the method,
+the Array, the next link, and the Structure of the places, which the collector keeps with what its records hold».
+So the kernel has two lists and two forms today: `producers`, whose link holds the frame's places, an ordinary
+Structure of `{type value}` records; and `suspended`, whose link holds raw words that only the compiled method can
+read. A fifth cell would make the second form two containers parted by the kind of a value, and still not the first.
+- The book: «Together these places form the call frame» (:354); a frame variable is a `{type value}` record
+  (:2210); «A suspended continuation retains its references»; and 15.15.4: «The target is a particular Thread or
+  continuation», with an observation «by the same `toLmx`». A kept activation is such a continuation. One form
+  serves the collector, the print and the resumption, and adds no cell of a new kind.
+- **The compiled road, then:** the places that live across a `yield` are records of one ordinary Structure hung on
+  the link, in the order of their declarations: a scalar its `{type value}` record, a pointer its pointer record, an
+  Array its own record — the cell holds the Array and nothing is copied (his «not proposed» stands). The words keep
+  what is no place: the number of the `yield`, the lexical reference. Places that do not live across a `yield` stay
+  machine locals. No name is bound for these records: a compiled product may hold no table of names, and a print
+  pairs the cells with the method's declarations by their order. The Structure is made once for an activation and
+  cleared when it ends, as the words are.
+- **Each road resumes its own.** «Already selected CODE and active frames retain their targets» (15.15.3): an
+  activation suspended by the interpreter goes on in the interpreter though its method has machine code since. So
+  one form does not ask for one position: the interpreter keeps the list and the number, the compiled method its own
+  number. One list for both, with a mark of the road, is the natural end and no part of this slice.
+- **The cost, to be counted before it is kept** (speed, or his own count): instructions of one `yield` and its
+  resumption for a generator of three scalars and one Array, by the words of today and by the Structure. By reading
+  it is the same stores and loads, one more load a place (the cell, then the record), and once for an activation the
+  making of the records in place of one Array. If the pair of `yield` and resumption grows by more than about a
+  tenth, his fifth cell is taken instead: references in a Structure, scalars in words.
+- Meanwhile `for:` and `until:` with scalars go on as they are.

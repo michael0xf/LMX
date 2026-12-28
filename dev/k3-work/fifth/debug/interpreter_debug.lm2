@@ -11,12 +11,28 @@ immutable:
         thread_to_int:
             thread :@KernelLmx
             return: int
-            # 1 where a control letter waits in the box of the Thread
-            pending:
+            # 1 where a stop at the point is wanted: the Thread is marked, or a control letter waits in its box
+            wanted:
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
-                if: fields = 0 || fields\control = 0
+                if: fields = 0 || fields\control = 0 || fields\marked = 0
                     return: 0
+                if: (fields\marked)@ != 0
+                    return: 1
                 return: Memory\flag\load(fields\control)
+        ---
+        thread_letter_to_int:
+            thread :@KernelLmx
+            letter :@KernelLmx
+            return: int
+            # the Thread keeps one control call whose reply waits for a stand: 1 where it is kept now, 0 where one waits already. A `pause` of a Thread that runs
+            # nothing is kept so: the next run stands at its first statement and answers it
+            kept:
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0 || fields\asked = 0 || (fields\asked)@ != 0
+                    return: 0
+                (fields\asked)@ := (cast: (@) letter)
+                (fields\marked)@ := 1
+                return: 1
         ---
         state_to_size_t:
             state :@InterpreterState
@@ -41,12 +57,12 @@ immutable:
                 if: fields = 0 || fields\stands = 0
                     return: Interpreter\flows\next
                 (fields\stands)@ := (fields\stands)@ + 1U
-                # a `next` whose reply waits for this stand
-                if: state\stand_waiting != 0
-                    asked :@KernelLmx state\stand_waiting
-                    state\stand_waiting := 0
+                # the call whose reply waits for this stand
+                if: (fields\asked)@ != 0
+                    asked :@KernelLmx (cast: (@KernelLmx) (fields\asked)@)
+                    (fields\asked)@ := 0
                     Control\letter_answer\reply(thread asked InterpreterDebug\state_to_ref_lmx\observed(state))
-                state\marked := 0
+                (fields\marked)@ := 0
                 while: 1
                     if: Thread\item_to_int\running(thread) = 0
                         return: Interpreter\flows\ended
@@ -74,8 +90,9 @@ immutable:
                     return: 0
                 if: action != 0 && Printer\arena_name_word\equals(state\arena action "next") != 0
                     # the reply leaves when the run stands again
-                    state\stand_waiting := letter
-                    state\marked := 1
+                    if: InterpreterDebug\thread_letter_to_int\kept(thread letter) = 0
+                        Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\refused(state\arena "a call that waits for a stand is kept already"))
+                        return: 0
                     return: 1
                 if: action != 0 && Printer\arena_name_word\equals(state\arena action "continue") != 0
                     Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\outcome(state\arena "outcome: running"))
@@ -216,10 +233,12 @@ immutable:
             return: int
             # the run ends while a `next` waits for a stand: its reply says so, with the value where there is one
             finished:
-                asked :@KernelLmx state\stand_waiting
-                state\stand_waiting := 0
-                if: state\began = 0 || asked = 0
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(state\began)
+                if: fields = 0 || fields\asked = 0 || (fields\asked)@ = 0
                     return: 0
+                asked :@KernelLmx (cast: (@KernelLmx) (fields\asked)@)
+                (fields\asked)@ := 0
+                (fields\marked)@ := 0
                 text :@LowerText LowerOut\to_ref_text\new()
                 if: text = 0
                     return: 0

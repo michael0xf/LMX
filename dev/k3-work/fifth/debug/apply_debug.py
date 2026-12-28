@@ -19,6 +19,8 @@ edit("layout.lm2", [
             requests :@size_t
             # the control letters waiting in the box (kernel/control.lm2 counts them), the activations of the interpreter numbered so far and the stands
             control :@int, activations :@size_t, stands :@size_t
+            # the control call whose reply waits for a stand, and a stop at the next point wanted (a `pause` of a Thread that runs nothing leaves both)
+            asked :@@, marked :@int
 """),
 (r"""            block :@KernelLmx
             # which inputs an explicit actual of this call supplied, by the number of the place (LMX_semantics 17.3.10)
@@ -37,14 +39,8 @@ edit("message.lm2", [
                     thread\control := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
                     thread\activations := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
                     thread\stands := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
-"""),
-])
-edit("layout.lm2", [
-(r"""            payload :@StaticValue, payload_count :size_t
-""", r"""            payload :@StaticValue, payload_count :size_t
-            # a stop at the next point is wanted, and the control letter whose reply waits for a stand
-            marked :int
-            stand_waiting :@KernelLmx
+                    thread\asked := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                    thread\marked := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
 """),
 ])
 edit("interpreter.lm2", [
@@ -81,7 +77,7 @@ edit("interpreter.lm2", [
 # a `next` whose reply still waits when the run ends is told that it ended
 (r"""                result\rule := failure
                 rule@ := state\rule
-""", r"""                if: state\stand_waiting != 0
+""", r"""                if: state\began != 0
                     InterpreterDebug\state_flow_result_to_int\finished(state flow result)
                 result\rule := failure
                 rule@ := state\rule
@@ -97,7 +93,7 @@ edit("interpreter.lm2", [
                         state\frame\at_list := code
                         state\frame\at := at
                     # the observation point: a control letter waits, or the run was marked to stop here (DEBUG-STAND-AND-STEP, section 1)
-                    if: state\began != 0 && (state\marked != 0 || InterpreterDebug\thread_to_int\pending(state\began) != 0)
+                    if: state\began != 0 && InterpreterDebug\thread_to_int\wanted(state\began) != 0
                         stood :int InterpreterDebug\state_to_int\stand(state)
                         if: stood != Interpreter\flows\next
                             return: stood

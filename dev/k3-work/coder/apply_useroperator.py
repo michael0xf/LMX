@@ -10,6 +10,9 @@ tree = pathlib.Path(sys.argv[1])
 
 
 def edit(name, pairs):
+    import os
+    if os.environ.get('ONLY') and name.split('.')[0] not in os.environ['ONLY'].split(','):
+        return
     p = tree / 'lmx-dev/kernel-3/kernel' / name
     b = p.read_bytes()
     s = b.decode('utf-8').replace('\r\n', '\n')
@@ -270,39 +273,40 @@ edit('reader.lm2', [
             # the path written under `@` as one interned name, `P\\m`; 0 where it is none
             path:
                 node :@KernelLmx (cast: (@KernelLmx) (cast: (@@) addressed\\storage)[0])
-                size_t: count := 0U, total := 0U
-                parts :[16]@KernelLmx
-                while: node != 0 && Records\\value\\type_of((cast: (@byte) node)) = state\\template\\structure && length(node) = 2U && count < 15U
-                    if: Names\\arena_address\\lookup(state\\arena (cast: (@) node)) != state\\template\\step
+                # the length first, then the path written from its end
+                walking :@KernelLmx node
+                total :size_t 0U
+                steps :size_t 0U
+                while: walking != 0 && Records\\value\\type_of((cast: (@byte) walking)) = state\\template\\structure && length(walking) = 2U && steps < 64U
+                    if: Names\\arena_address\\lookup(state\\arena (cast: (@) walking)) != state\\template\\step
                         return: 0
-                    cells :@@ (cast: (@@) node\\storage)
-                    parts[count] := (cast: (@KernelLmx) (cells + 1U)@)
-                    node := (cast: (@KernelLmx) cells[0])
-                    count += 1U
-                if: count = 0U
-                    return: 0
-                parts[count] := node
-                i :size_t 0U
-                while: i <= count
-                    part :@KernelLmx parts[i]
+                    cells :@@ (cast: (@@) walking\\storage)
+                    part :@KernelLmx (cast: (@KernelLmx) (cells + 1U)@)
                     if: part = 0 || Records\\value\\type_of((cast: (@byte) part)) != Types\\arena_to_ref_lmx\\characters(state\\arena)
                         return: 0
                     total += length(part) + 1U
-                    i += 1U
+                    walking := (cast: (@KernelLmx) cells[0])
+                    steps += 1U
+                if: steps = 0U || walking = 0 || Records\\value\\type_of((cast: (@byte) walking)) != Types\\arena_to_ref_lmx\\characters(state\\arena)
+                    return: 0
+                total += length(walking)
                 spelled :@char (cast: (@char) Arena\\arena_count_alignment\\allocate(state\\scratch total 1U))
                 if: spelled = 0
                     return: 0
-                at :size_t 0U
-                i := count + 1U
-                while: i > 0U
-                    i -= 1U
-                    part :@KernelLmx parts[i]
+                at :size_t total
+                walking := node
+                i :size_t 0U
+                while: i < steps
+                    cells :@@ (cast: (@@) walking\\storage)
+                    part :@KernelLmx (cast: (@KernelLmx) (cells + 1U)@)
+                    at -= length(part)
                     Memory\\destination_source_count\\copy(spelled + at (cast: (@char) part\\storage) length(part))
-                    at += length(part)
-                    if: i > 0U
-                        spelled[at] := '\\\\'
-                        at += 1U
-                return: Names\\arena_bytes_count\\intern(state\\arena spelled at)
+                    at -= 1U
+                    spelled[at] := '\\\\'
+                    walking := (cast: (@KernelLmx) cells[0])
+                    i += 1U
+                Memory\\destination_source_count\\copy(spelled (cast: (@char) walking\\storage) length(walking))
+                return: Names\\arena_bytes_count\\intern(state\\arena spelled total)
         ---
         state_at_stop_to_int_user:
             state :@ReadState
@@ -458,4 +462,81 @@ edit('walk.lm2', [
         state_step_out_to_int:
 '''),
 ])
-print('applied useroperator reading, writing and the walk')
+# the interpreter: a node headed by a path is a call (no sign row for it here), and the method is found by the path's steps
+edit('interpreter.lm2', [
+    ('''                    state\\list := Operations\\arena_signs_count_to_ref_list\\open(arena signs signed)
+''', '''                    state\\list := Operations\\arena_signs_count_to_ref_list\\open(arena signs signed)
+                    if: state\\list != 0
+                        state\\list\\user_row := 0
+'''),
+    ('''                    callee := Interpreter\\state_name_to_ref_lmx\\modeled(state word)
+                    if: callee != 0 && callee\\parent != 0
+''', '''                    callee := Interpreter\\state_name_to_ref_lmx\\modeled(state word)
+                    if: callee = 0 && Operations\\arena_name_to_int_user\\written(arena word) != 0
+                        callee := Interpreter\\state_name_to_ref_lmx_user\\held(state word)
+                        if: callee = 0
+                            return: Interpreter\\state_rule_to_int\\refuse(state "the path of this user operator names no method here")
+                    if: callee != 0 && callee\\parent != 0
+'''),
+    ('''        state_holder_to_int_context:
+''', '''        state_name_to_ref_lmx_user:
+            state :@InterpreterState
+            name :@KernelLmx
+            return: @KernelLmx
+            # the method that the head of a user operator's node names, the path `P\\m` (`var P\\m` of the suffix form), step by step; 0 where it names none
+            held:
+                arena :@KernelArena state\\arena
+                bytes :@char (cast: (@char) name\\storage)
+                size :size_t length(name)
+                at :size_t 0U
+                if: Operations\\arena_name_to_int_user\\written(arena name) = 2
+                    at := 4U
+                base :@KernelLmx 0
+                first :int 1
+                while: at <= size
+                    end :size_t at
+                    while: end < size && bytes[end] != '\\\\'
+                        end += 1U
+                    part :@KernelLmx Names\\arena_bytes_count\\intern(arena bytes + at end - at)
+                    if: part = 0
+                        return: 0
+                    if: first != 0
+                        base := Interpreter\\state_name_to_ref_lmx\\begun(state part)
+                        first := 0
+                    else:
+                        base := Interpreter\\state_base_name_to_ref_lmx\\stepped(state base part)
+                    if: base = 0 || end >= size
+                        return: base
+                    at := end + 1U
+                return: 0
+        ---
+        state_holder_to_int_context:
+'''),
+])
+edit('exchange.lm2', [])
+import os
+q = tree / 'lmx-dev/kernel-3/kernel/exchange.lm2'
+raw = q.read_bytes()
+text = raw.decode('utf-8').replace('\r\n', '\n')
+import re
+text, made = re.subn(r'( +)state\\list := Operations\\arena_signs_count_to_ref_list\\open\(arena signs signed\)\n', lambda m: m.group(0) + m.group(1) + 'if: state\\list != 0\n' + m.group(1) + '    state\\list\\user_row := 0\n', text)
+assert made == 2, made
+if not os.environ.get('ONLY') or 'exchange' in os.environ['ONLY'].split(','):
+    q.write_bytes(text.replace('\n', '\r\n' if b'\r\n' in raw else '\n').encode('utf-8'))
+print('applied useroperator reading, writing, the walk and the interpreter')
+HERE = pathlib.Path(__file__).resolve().parent
+rows = [r for r in (HERE / 'operator-rows.tsv').read_text(encoding='utf-8').splitlines() if r]
+for r in rows:
+    f = r.split('\t')[1]
+    name = f.split('/')[-1]
+    (tree / 'lmx-dev/kernel-3/programs').mkdir(parents=True, exist_ok=True)
+    (tree / 'lmx-dev/kernel-3/programs' / name).write_bytes((HERE / 'kernel-3/programs' / name).read_bytes().replace(b'\r\n', b'\n'))
+q = tree / 'tools/lmx_dev/acceptance_cases.tsv'
+if q.exists():
+    b = q.read_bytes()
+    nl = '\r\n' if b'\r\n' in b else '\n'
+    lines = b.decode('utf-8').replace('\r\n', '\n').rstrip('\n').split('\n')
+    have = {line.split('\t')[0] for line in lines}
+    lines += [r for r in rows if r.split('\t')[0] not in have]
+    q.write_bytes((nl.join(lines) + nl).encode('utf-8'))
+print('operator rows written')

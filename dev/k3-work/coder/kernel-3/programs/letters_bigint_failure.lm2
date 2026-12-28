@@ -2,17 +2,18 @@
 BigFails:
     BigFail
 Thrower:
-    return: bigint
     give:
-        throws: copy(@BigFails)
         value :bigint 123456789012345678901234567890
-        throw: BigFail(value)
-        return: value
+        return: bigint
+        made:
+            throws: copy(@BigFails)
+            throw: BigFail(value)
+            return: value
 Got:
     number :bigint 0
     seen :int 0
     put:
-        b :bigint
+        b :bigint 0
         Got\number := b
         Got\seen := Got\seen + 1
 Counted:
@@ -24,16 +25,18 @@ Counted:
         if: Counted\n = 1
             Counted\worker := sys.thread(@Thrower)
             other :@ Counted\worker
-            post:
-                ask:
-                    other\give()
-                answer:
-                    Got\put
+            ---
+                post:
+                    ask:
+                        other\give\made()
+                    answer:
+                        Got\put
                 catch:
                     code :bigint
                     BigFail:
                         Got\number := code
                         Got\seen := Got\seen + 10
+            ---
         if: Counted\n < 400 && Got\seen = 0
             sys.endturn()
         if: Counted\n < 420

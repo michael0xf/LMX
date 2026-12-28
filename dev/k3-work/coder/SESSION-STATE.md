@@ -432,3 +432,9 @@ bf422d597: apply_generic + printed row (231). Now the user operator (231+, OPERA
 
 ## 28 December, 10:02
 bigint in letters: cause = travelled() writes only the reference for a bigint (pointered=0). Mend apply_bigintletter.py (exchange.lm2) + letters_bigint_reply row; build bw82k2w8i (g530); helper asan before/after. When green: share for 231, tell opus and mac. Then resume the operator (walk built: bwtx2x446; interpreter next).
+
+## 28 December, 10:34
+bigintletter published 24cdd6d1b (opus, mac told). Pending: helper asan/tsan A/B reports; haiku fixing rows letters_bigint_fields/_failure; mac 50x. Then resume the operator: apply_useroperator trial exit 2 ("a cast TYPE that is not one system TYPE name ... at the name cast"), interpreter part not written.
+
+## 28 December, 11:19
+230 = be5e0b91d. generic + bigintletter verified over it: 513/513, told opus (main cfec03923). helper re-runs B with the mended tool (the first B was without the mend). Operator: refused cast is in the reader part (g570 variants running). haiku's failure row: translated C does not build (KernelLmx * lm_p1_1 = "";) - translator fault to reduce.

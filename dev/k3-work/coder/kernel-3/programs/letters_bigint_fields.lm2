@@ -1,10 +1,10 @@
-# A structure with a bigint field goes to a made Thread by post: ask:; the method takes its copy, doubles the field and returns the structure; answer: gives the same structure back, its field is 2 * 123456789012345678901234567890 (haiku for coder, 28 December)
+# A structure with a bigint field goes to a made Thread as a pointer (@pair) by post: ask:; the method doubles the field of its copy and returns the pointer; answer: gets it; the field is 2 * 123456789012345678901234567890 (haiku for coder, 28 December)
 Pair:
     x :bigint 123456789012345678901234567890
 Doubles:
     pair:
-        p :Pair
-        return: Pair
+        p :@Pair
+        return: @Pair
         twice:
             p\x := p\x * 2
             return: p
@@ -12,7 +12,7 @@ Got:
     seen :int 0
     fine :int 0
     put:
-        q :Pair
+        q :@Pair
         Got\seen := Got\seen + 1
         if: q\x = 246913578024691357802469135780
             Got\fine := 1
@@ -25,10 +25,12 @@ Counted:
         if: Counted\n = 1
             Counted\worker := sys.thread(@Doubles)
             other :@ Counted\worker
+            want :bigint 123456789012345678901234567890
             pair :Pair
+            pair\x := want
             post:
                 ask:
-                    other\pair\twice(pair)
+                    other\pair\twice(@pair)
                 answer:
                     Got\put
         if: Counted\n < 400 && Got\seen = 0

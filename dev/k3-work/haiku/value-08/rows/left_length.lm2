@@ -1,0 +1,11 @@
+# left_length (haiku, 28 Dec 2026; length(@R) answers, no call leaves an input out)
+R:
+    a :int 08
+    return: int
+    check:
+        return: 7
+Probe:
+    return: int
+    run:
+        n :int (cast: (int) length(@R))
+        return: 1

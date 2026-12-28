@@ -1,0 +1,10 @@
+# left_refused (haiku, 28 Dec 2026; opus: R: a :int 08, check does not read a; R\check() is refused with the words)
+R:
+    a :int 08
+    return: int
+    check:
+        return: 7
+Probe:
+    return: int
+    run:
+        return: (cast: (int) R\check())

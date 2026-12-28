@@ -1,0 +1,10 @@
+# left_given (haiku, 28 Dec 2026; the same with a given: R\check(3) answers)
+R:
+    a :int 08
+    return: int
+    check:
+        return: 7
+Probe:
+    return: int
+    run:
+        return: (cast: (int) R\check(3))

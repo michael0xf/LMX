@@ -1,0 +1,4 @@
+left_refused	refused:11 a written number is no number: a digit its base has not, or an unknown suffix (LMX_grammar 1.3)	Probe\run
+left_given	7	Probe\run
+left_length	1	Probe\run
+left_text	77	LeftText\run

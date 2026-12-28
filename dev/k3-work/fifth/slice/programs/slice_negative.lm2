@@ -1,0 +1,8 @@
+# a negative step, its omitted stop, and clipping with it
+SliceNegative:
+    return: int
+    run:
+        nums :[]int [0 1 2 3 4 5 6]
+        s :[]int nums[100:-100:-2]
+        e :[]int nums[:-1:-1]
+        return: s[1] * 10 + (cast: (int) length(e))

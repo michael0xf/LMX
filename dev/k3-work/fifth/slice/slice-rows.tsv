@@ -1,0 +1,3 @@
+interpreter_slice	../tests/interpreter_slice.lm2	InterpreterSlice\run	0	the bracket slice on the interpreter: read, store, the step of zero
+slice_clipped	../programs/slice_clipped.lm2	SliceClipped\run	44	bounds out of range are clipped, compiled
+slice_negative	../programs/slice_negative.lm2	SliceNegative\run	40	a negative step with clipped bounds, compiled

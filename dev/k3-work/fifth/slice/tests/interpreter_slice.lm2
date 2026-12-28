@@ -1,0 +1,92 @@
+include: "<stddef.h>"
+
+# THE BRACKET SLICE ON THE INTERPRETER (WALK-NOTES-20261222.md, sections 66 and 71; TERNARY_AND_SLICES sections 3 and 8). Each case is a text of its own; the number of
+# the case that failed, 0 where all are right
+InterpreterSlice:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # a start below zero counts from the end
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        values :[4]int [2 4 6 8]\n        part :[]int values[-1:4]\n        return: part[0]\n" 8ULL) = 0
+            return: 1
+        # a plain slice
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        values :[4]int [2 4 6 8]\n        part :[]int values[1:4]\n        return: part[0]\n" 4ULL) = 0
+            return: 2
+        # bounds out of range are clipped
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        values :[4]int [2 4 6 8]\n        part :[]int values[-9:99]\n        return: (cast: (int) length(part))\n" 4ULL) = 0
+            return: 3
+        # a negative step
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        values :[4]int [2 4 6 8]\n        part :[]int values[::-1]\n        return: part[0]\n" 8ULL) = 0
+            return: 4
+        # an omitted stop of a negative step is not -1
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        values :[4]int [2 4 6 8]\n        part :[]int values[:-1:-1]\n        return: (cast: (int) length(part))\n" 0ULL) = 0
+            return: 5
+        # clipped with a negative step
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        s :[]int nums[100:-100:-2]\n        return: s[1]\n" 4ULL) = 0
+            return: 6
+        # a step of zero is SequenceStep, caught by its name
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        s :[]int nums[0:4:0]\n        catch:\n            SequenceStep:\n                return: 7\n        return: 0\n" 7ULL) = 0
+            return: 7
+        # a step of zero computed at run, uncaught
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        z :int 0\n        s :[]int nums[::z]\n        return: 0\n" 0ULL "a failure that no caller handles left the method that was started") = 0
+            return: 8
+        # a slice is a new Array of the elements
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        s :[]int nums[1:3]\n        s[0] := 9\n        return: nums[1] * 10 + s[0]\n" 19ULL) = 0
+            return: 9
+        # the bounds are expressions, a conditional among them
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        flag :int 1\n        s :[]int nums[flag ? 1 : 2:6:2]\n        return: s[0] * 100 + s[1] * 10 + s[2]\n" 135ULL) = 0
+            return: 10
+        # the store into a slice reads the source before it writes: an overlap keeps the values
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        nums[::-1] := nums\n        return: nums[0] * 100 + nums[1] * 10 + nums[2]\n" 654ULL) = 0
+            return: 11
+        # a store of another length is refused
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        src :[]int [9 10 11]\n        nums[1:3] := src\n        return: nums[1]\n" 0ULL "the Array does not take that shape: its written extents and the source's differ") = 0
+            return: 12
+        # `.:` repeats an Array of one element
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        one :[]int [9]\n        nums[1:3] .: one\n        return: nums[1] * 10 + nums[2]\n" 99ULL) = 0
+            return: 13
+        # a scalar fills the slice
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        nums[1:3] .: 8\n        return: nums[1] * 10 + nums[2]\n" 88ULL) = 0
+            return: 14
+        # a scalar fills the slice by `:=` too
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        nums[4:] := 3\n        return: nums[3] * 100 + nums[4] * 10 + nums[6]\n" 333ULL) = 0
+            return: 15
+        # the slice of two separators written together
+        if: InterpreterSlice\text_expected\gives("main:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        s :[]int nums[::2]\n        return: (cast: (int) length(s)) * 10 + s[3]\n" 46ULL) = 0
+            return: 16
+        # each bound is obtained once
+        if: InterpreterSlice\text_expected\gives("Probe:\n    calls :int 0\n    return: int\n    start:\n        Probe\\calls := Probe\\calls + 1\n        return: 0\n    return: int\n    stop:\n        Probe\\calls := Probe\\calls + 1\n        return: 3\n    return: int\n    step:\n        Probe\\calls := Probe\\calls + 1\n        return: 1\nmain:\n    return: int\n    run:\n        nums :[]int [0 1 2 3 4 5 6]\n        s :[]int nums[Probe\\start():Probe\\stop():Probe\\step()]\n        return: Probe\\calls\n" 3ULL) = 0
+            return: 17
+        return: 0
+end: InterpreterSlice

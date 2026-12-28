@@ -1,0 +1,8 @@
+# bounds out of range in brackets are clipped, never refused (TERNARY_AND_SLICES section 3)
+SliceClipped:
+    return: int
+    run:
+        values :[4]int [2 4 6 8]
+        part :[]int values[-9:99]
+        back :[]int values[9:-9:-1]
+        return: (cast: (int) length(part)) * 10 + (cast: (int) length(back))

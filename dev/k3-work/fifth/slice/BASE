@@ -1,0 +1,1 @@
+228 (6a9eb0ed1; checked there that it applies; built and run over join228 with method-node): apply_slice.py over kernel/arrays.lm2 and interpreter.lm2; tests/interpreter_slice.lm2, programs/ and slice-rows.tsv.

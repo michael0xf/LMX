@@ -1,0 +1,95 @@
+diff --git a/lmx-dev/kernel-3/kernel/exchange.lm2 b/lmx-dev/kernel-3/kernel/exchange.lm2
+index 1c6aab7..5f33e08 100644
+--- a/lmx-dev/kernel-3/kernel/exchange.lm2
++++ b/lmx-dev/kernel-3/kernel/exchange.lm2
+@@ -96,6 +96,18 @@ immutable:
+                     at := at\next
+                 return: nearest
+         ---
++        arena_waits_to_int:
++            arena :@KernelArena
++            return: int
++            # 1 where an answer that was asked for has neither come nor run out: its letter rings the bell of the box
++            awaited:
++                at :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
++                while: at != 0
++                    if: at\told = 0
++                        return: 1
++                    at := at\next
++                return: 0
++        ---
+         arena_box_to_ref_ExchangeWait:
+             arena :@KernelArena
+             box :@KernelLmx
+diff --git a/lmx-dev/kernel-3/kernel/executor.lm2 b/lmx-dev/kernel-3/kernel/executor.lm2
+index 9b45b5f..1e013bd 100644
+--- a/lmx-dev/kernel-3/kernel/executor.lm2
++++ b/lmx-dev/kernel-3/kernel/executor.lm2
+@@ -224,6 +224,9 @@ immutable:
+                 previous :@KernelLmx Thread\ref_lmx\current()
+                 Thread\item\make_current(thread)
+                 while: Executor\root_end\running(thread) != 0 && Executor\root_end\success(thread) = 0
++                    own :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
++                    if: own != 0
++                        own\turn_ended := 0
+                     mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                     box :@KernelLmx 0
+                     if: mine != 0
+@@ -242,6 +245,8 @@ immutable:
+                         continue
+                     if: Executor\root_end\running(thread) = 0
+                         continue
++                    if: own != 0 && own\turn_ended != 0 && own\door = 0 && Exchange\arena_waits_to_int\awaited(own) = 0
++                        continue
+                     Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) Thread\item_to_ref_KernelArena\arena(thread) Clock\ulong\now()))
+                 Thread\item\make_current(previous)
+                 # a refused turn of R0 refuses the run
+diff --git a/lmx-dev/kernel-3/kernel/running_lane.lm2 b/lmx-dev/kernel-3/kernel/running_lane.lm2
+index 64f4ea7..f978165 100644
+--- a/lmx-dev/kernel-3/kernel/running_lane.lm2
++++ b/lmx-dev/kernel-3/kernel/running_lane.lm2
+@@ -83,7 +83,12 @@ immutable:
+                     # it waits for a letter or a stop, each of which rings the bell of the box, for its period at the longest; a stop asked during the step waits not
+                     if: Thread\item_to_int\running(owner) = 0
+                         continue
+-                    Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule Thread\item_to_ref_KernelArena\arena(owner) Clock\ulong\now()))
++                    # THE PERIOD IS FOR A THREAD WITH NOTHING TO DO (fable_pc, 28 December). A turn ended by sys.endturn(), or a letter's turn before the main algorithm,
++                    # leaves the main algorithm due: the next step follows at once - unless the Thread awaits an answer or a document, or its turn is lent
++                    own :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
++                    if: own != 0 && own\main_due != 0 && own\door = 0 && Memory\cell\acquire(slot\runner) = 0 && Exchange\arena_waits_to_int\awaited(own) = 0
++                        continue
++                    Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
+                 # the lane's last act concerning the child: when the child has ended, the lane gives it back (its own cell only, release order); a child
+                 # still running is left to the parent, which steps or settles it
+                 if: Thread\item_to_int\running(owner) = 0
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 2158358..d5ccd8f 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -109,8 +109,10 @@ immutable:
+                         Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
+                     if: Door\item_to_int\turned(thread) != 0
+                         return: 1
+-                # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)
+-                Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) arena Clock\ulong\now()))
++                # the turn ended by sys.endturn(): the program has its own work and goes on at once. Only one that awaits an answer or a document sleeps (the author, 17
++                # December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md), and the answer's letter wakes it by the bell of the box
++                if: arena = 0 || arena\door != 0 || Exchange\arena_waits_to_int\awaited(arena) != 0
++                    Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) arena Clock\ulong\now()))
+                 return: 1
+         ---
+         arena_record_to_int:
+diff --git a/lmx-dev/kernel-3/kernel/thread.lm2 b/lmx-dev/kernel-3/kernel/thread.lm2
+index b43662c..196aa7f 100644
+--- a/lmx-dev/kernel-3/kernel/thread.lm2
++++ b/lmx-dev/kernel-3/kernel/thread.lm2
+@@ -657,6 +657,9 @@ immutable:
+                     return: status\invalid
+                 point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\landing)@)
+                 (fields\leap_stop)@ := 1
++                ending :@KernelArena item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++                if: ending != 0
++                    ending\turn_ended := 1
+                 c.longjmp(point@, 1)
+                 return: status\ok
+         work_to_int:

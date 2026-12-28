@@ -1,0 +1,17 @@
+# the root ends 100 turns by sys.endturn(); "start" and "done" are timed from outside
+include: "<stdio.h>"
+Probe:
+    import: @layout
+    turns :int 0
+    return: int
+    turn:
+        Probe\turns := Probe\turns + 1
+        if: Probe\turns = 1
+            c.printf("start\n")
+            c.fflush(c.NULL)
+        if: Probe\turns < 100
+            sys.endturn()
+        c.printf("done\n")
+        c.fflush(c.NULL)
+        return: 0
+end: Probe

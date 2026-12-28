@@ -1,0 +1,33 @@
+# the root awaits an answer that takes three seconds, ending its turns meanwhile: the processor time of the process tells whether that is a busy loop
+include: "<unistd.h>"
+Slow:
+    wait:
+        return: int
+        three:
+            c.usleep(3000000U)
+            return: 1
+Seen:
+    got :int 0
+    take:
+        value :int
+        note:
+            Seen\got := value
+Probe:
+    import: @layout
+    worker :@ 0
+    return: int
+    turn:
+        if: Probe\worker = 0
+            Probe\worker := sys.thread(@Slow)
+            to :@ Probe\worker
+            if: to = 0
+                return: 2
+            post:
+                ask:
+                    to\wait\three()
+                answer:
+                    Seen\take\note
+        if: Seen\got = 0
+            sys.endturn()
+        return: 0
+end: Probe

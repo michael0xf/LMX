@@ -1,0 +1,28 @@
+# a made Thread ends 100 turns by sys.endturn() on its own lane; its maker sleeps in its own turn meanwhile
+include: "<stdio.h>"
+include: "<unistd.h>"
+Looper:
+    n :int 0
+    Looper\n := Looper\n + 1
+    if: Looper\n = 1
+        c.printf("start\n")
+        c.fflush(c.NULL)
+    if: Looper\n < 100
+        sys.endturn()
+    c.printf("done\n")
+    c.fflush(c.NULL)
+Probe:
+    import: @layout
+    return: int
+    turn:
+        w :@KernelLmx sys.thread(@Looper)
+        if: w = 0
+            return: 2
+        # the interpreted Thread calls C only as the program calls it itself: these frames give it c.printf and c.fflush
+        never :int 0
+        if: never = 1
+            c.printf("never\n")
+            c.fflush(c.NULL)
+        c.sleep(25U)
+        return: 0
+end: Probe

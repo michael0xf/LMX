@@ -101,6 +101,18 @@ exchange.edit('''        arena_box_to_ref_ExchangeWait:
                     at := at\\next
                 return: nearest
         ---
+        arena_waits_to_int:
+            arena :@KernelArena
+            return: int
+            # 1 where an answer that was asked for has neither come nor run out: its letter rings the bell of the box
+            awaited:
+                at :@ExchangeWait (cast: (@ExchangeWait) arena\\waits)
+                while: at != 0
+                    if: at\\told = 0
+                        return: 1
+                    at := at\\next
+                return: 0
+        ---
         arena_box_to_ref_ExchangeWait:
             arena :@KernelArena
             box :@KernelLmx
@@ -113,7 +125,12 @@ lane.edit('''                    # it waits for a letter, a millisecond at the l
 ''', '''                    # it waits for a letter or a stop, each of which rings the bell of the box, for its period at the longest; a stop asked during the step waits not
                     if: Thread\\item_to_int\\running(owner) = 0
                         continue
-                    Post\\box_milliseconds_to_int\\await(box Schedule\\item_arena_now_to_uint\\pause(schedule Thread\\item_to_ref_KernelArena\\arena(owner) Clock\\ulong\\now()))
+                    # THE PERIOD IS FOR A THREAD WITH NOTHING TO DO (fable_pc, 28 December). A turn ended by sys.endturn(), or a letter's turn before the main algorithm,
+                    # leaves the main algorithm due: the next step follows at once - unless the Thread awaits an answer or a document, or its turn is lent
+                    own :@KernelArena Thread\\item_to_ref_KernelArena\\arena(owner)
+                    if: own != 0 && own\\main_due != 0 && own\\door = 0 && Memory\\cell\\acquire(slot\\runner) = 0 && Exchange\\arena_waits_to_int\\awaited(own) = 0
+                        continue
+                    Post\\box_milliseconds_to_int\\await(box Schedule\\item_arena_now_to_uint\\pause(schedule own Clock\\ulong\\now()))
 ''')
 lane.save()
 
@@ -121,14 +138,21 @@ stub = Source('stub.lm2')
 stub.edit('''                    Post\\box_milliseconds_to_int\\await((cast: (@KernelLmx) (mine\\mail)@) 1U)
 ''', '''                    Post\\box_milliseconds_to_int\\await((cast: (@KernelLmx) (mine\\mail)@) Schedule\\item_arena_now_to_uint\\pause(Thread\\item_to_ref_lmx\\schedule(thread) 0 Clock\\ulong\\now()))
 ''')
-stub.edit('''                Post\\box_milliseconds_to_int\\await((cast: (@KernelLmx) (fields\\mail)@) 1U)
-''', '''                Post\\box_milliseconds_to_int\\await((cast: (@KernelLmx) (fields\\mail)@) Schedule\\item_arena_now_to_uint\\pause(Thread\\item_to_ref_lmx\\schedule(thread) arena Clock\\ulong\\now()))
+stub.edit('''                # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)
+                Post\\box_milliseconds_to_int\\await((cast: (@KernelLmx) (fields\\mail)@) 1U)
+''', '''                # the turn ended by sys.endturn(): the program has its own work and goes on at once. Only one that awaits an answer or a document sleeps (the author, 17
+                # December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md), and the answer's letter wakes it by the bell of the box
+                if: arena = 0 || arena\\door != 0 || Exchange\\arena_waits_to_int\\awaited(arena) != 0
+                    Post\\box_milliseconds_to_int\\await((cast: (@KernelLmx) (fields\\mail)@) Schedule\\item_arena_now_to_uint\\pause(Thread\\item_to_ref_lmx\\schedule(thread) arena Clock\\ulong\\now()))
 ''')
 stub.save()
 
 executor = Source('executor.lm2')
 executor.edit('''                    outcome :int item_entry_ticks_now\\step(item entry 1U Clock\\ulong\\now())
-''', '''                    mine :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(thread)
+''', '''                    own :@KernelArena Thread\\item_to_ref_KernelArena\\arena(thread)
+                    if: own != 0
+                        own\\turn_ended := 0
+                    mine :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(thread)
                     box :@KernelLmx 0
                     if: mine != 0
                         box := (cast: (@KernelLmx) (mine\\mail)@)
@@ -143,6 +167,8 @@ executor.edit('''                    # R0 gets its next step in the next millise
                     if: box != 0 && Post\\box_to_size_t\\head(box) != before && Post\\box_to_size_t\\inbox(box) != 0U
                         continue
                     if: Executor\\root_end\\running(thread) = 0
+                        continue
+                    if: own != 0 && own\\turn_ended != 0 && own\\door = 0 && Exchange\\arena_waits_to_int\\awaited(own) = 0
                         continue
                     Post\\box_milliseconds_to_int\\await(box Schedule\\item_arena_now_to_uint\\pause(Thread\\item_to_ref_lmx\\schedule(thread) Thread\\item_to_ref_KernelArena\\arena(thread) Clock\\ulong\\now()))
 ''')
@@ -199,5 +225,20 @@ thread.edit('''                if: fields = 0
                         Post\\box_to_int\\leave(box)
                     ---
                 return: status\\ok
+''')
+# sys.endturn says so in the arena, on every road (the interpreter's catches said it already)
+thread.edit('''                point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\\landing)@)
+                (fields\\leap_stop)@ := 1
+                c.longjmp(point@, 1)
+                return: status\\ok
+        work_to_int:
+''', '''                point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\\landing)@)
+                (fields\\leap_stop)@ := 1
+                ending :@KernelArena item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
+                if: ending != 0
+                    ending\\turn_ended := 1
+                c.longjmp(point@, 1)
+                return: status\\ok
+        work_to_int:
 ''')
 thread.save()

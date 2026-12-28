@@ -10,7 +10,7 @@ L09_throws_letter	../programs/throws_letter.lm2	-	6	a failure named by a Greek c
 L10_pi_double	../programs/pi_double.lm2	Probe\run	58	π as a double field, arithmetic without bigint; the exit code is 314 mod 256 (opus): expected 58
 L11_loop_label	../programs/loop_label_letters.lm2	LoopLabel\run	0	a label named by a Russian word: continue and break select the outer loop
 L12_const_letters	../programs/const_letters.lm2	Ω\run	6	a constant field π in a group named by a Greek capital letter
-L13_sys_names_roundtrip	../tests/sys_names_roundtrip.lm2	SysNamesRoundtrip\run	0	sys.toLmx and sys.fromLmx keep Russian and Greek names: the same bytes on the second write
+L13_sys_names_roundtrip	sys_names_roundtrip.lm2	SysNamesRoundtrip\run	0	sys.toLmx and sys.fromLmx keep Russian and Greek names: the same bytes on the second write
 alpha_local	../programs/alpha_local.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a local named by the capital Alpha, CE 91 (opus): refused by words
 omicron_local	../programs/omicron_local.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a local named by the small omicron, CE BF (opus): refused by words
 alpha_method	../programs/alpha_method.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a method named by the capital Alpha, called from run (opus): refused by words

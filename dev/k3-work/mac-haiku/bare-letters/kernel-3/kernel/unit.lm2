@@ -1230,10 +1230,10 @@ immutable:
                     if: method_name != 0 && Printer\arena_name\composite(arena method_name) = 0 && Names\bytes_count_to_int\bare((cast: (@char) method_name\storage) length(method_name)) = 0
                         Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) Names\to_ref_char\bare_letter() node)
                         return: 1
-                    # a data field of the group that holds the method (the input of its run, as in L08): a bare name of executed code in it is refused here by the words of the rule
+                    # the DATA of the group are the inputs of its methods, so names of executed code: a bare name of executed code in it is refused here by the words of the rule
                     owner_group :@KernelLmx node\parent
                     if: owner_group != 0
-                        group_cells :@KernelLmx (cast: (@KernelLmx) owner_group\storage)
+                        group_cells :@@ (cast: (@@) owner_group\storage)
                         group_at :size_t 0U
                         while: group_at < length(owner_group)
                             if: Printer\arena_place\field(arena group_cells + group_at) = Printer\field\declaration

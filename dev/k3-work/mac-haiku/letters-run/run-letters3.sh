@@ -1,11 +1,11 @@
 #!/bin/sh
-# mac-haiku, 28 December 2026: the letter rows of 231 on the generation with the third-round overlays (unit.lm2 walks the data of the method group), with the rows in the words of the acceptance table, L13 from tests/ (build/mac-haiku/letters-gen-overlay3).
+# mac-haiku, 28 December 2026: the letter rows of 231 on the generation with the third-round overlays (unit.lm2 walks the data of the method group), with the rows in the words of the acceptance table, L13 from tests/ (build/mac-haiku/letters-gen-overlay4).
 cd /Users/mtk0xf/nyahska_planet/git/LMX || exit 1
-G=build/mac-haiku/letters-gen-overlay3
+G=build/mac-haiku/letters-gen-overlay4
 L=dev/k3-work/mac-haiku/letters-part
 ACC=dev/k3-work/mac/mac_acceptance.sh
 cp -f $L/programs/*.lm2 $G/sources/programs/ || exit 1
-cp -f $L/tests/sys_names_roundtrip.lm2 $G/sources/tests/ || exit 1
+cp -f $L/tests/sys_names_roundtrip.lm2 $L/tests/sys_names_roundtrip_letter.lm2 $G/sources/tests/ || exit 1
 run() {
     road=$1; table=$2; out=$3
     echo "=== table $table, road $road, out $out"
@@ -13,7 +13,7 @@ run() {
     env LMX_CASE_WAY="$road" sh "$ACC" "$G" "$out" --table "$table" --jobs 2
     echo "=== exit $? for $out"
 }
-run long  $L/ACCEPTANCE-ROWS.tsv              build/mac-haiku/ov3-letters-long
-run long  $L/ACCEPTANCE-PAIR-ROWS.tsv         build/mac-haiku/ov3-pairs-long
-run short $L/ACCEPTANCE-LETTER-ROWS.tsv       build/mac-haiku/ov3-letters-short
+run long  $L/ACCEPTANCE-ROWS.tsv              build/mac-haiku/ov4-letters-long
+run long  $L/ACCEPTANCE-PAIR-ROWS.tsv         build/mac-haiku/ov4-pairs-long
+run short $L/ACCEPTANCE-LETTER-ROWS.tsv       build/mac-haiku/ov4-letters-short
 echo "=== letter rows of the third round done"

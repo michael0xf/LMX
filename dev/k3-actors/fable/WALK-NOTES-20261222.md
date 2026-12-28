@@ -3168,3 +3168,33 @@ continues after the entire catch container». So the last statement executed is 
   `return:`» is not 0 by itself, and `return: 3` there is a transfer at an entry that «declares no result, so
   return at that entry is bare»: none, 0. If 228 answers 3 for it, that is another question and comes to me before
   it is kept or removed.
+
+## 76. `return: 3` in the root is its value (27 Dec, late; Opus's runs on released 227 and on j228b; D, mine; nothing run by me)
+
+His runs: a file of the one line `return: 3` exits 3; the root's handler ending with `return: 3`, the failure
+thrown: 3; the handler ending with the call `Probe\six()`: 0. The row `root_return` (a bare `return`: 0) is old; no
+row asks `return: 3` of the root. Section 75 read the book's sentence as «none, 0». **It stays 3, and the sentence
+is mended. Not a question for the author: he has said both halves.**
+- 27 December, of the exit code: «Пускай код выхода будет как сейчас, но логичней всего сменить ему message — это
+  будет обратный message в заглушку». As it is now is 3.
+- 26 December, of the very sentence: «это вообще старая фраза и не важна. Делайте в максимально общем виде без
+  костылей. Можете так оставить если хотите — заглушка-экзекутор должна же откуда-то брать код выхода».
+- The general form is the one of plan item 42: the start is a call carried by a Message, and the root's value is
+  its reply. A value is given by `return: value` in every code of the language; the root is no exception. Where the
+  root ends without one, the last statement it executed gives the value if it is an expression whose value nobody
+  took (section 68). That is one rule with two sources, and «a transfer supplies none» was mine and too wide: a
+  bare `return`, `break` and `continue` supply none; `return: value` supplies its value.
+- The stub makes the system's code of that value by the clause that stands: the value where it has a route to
+  `int` in the table of the root's actor, else 0, no refusal. The same for both sources: the value is the root's,
+  the code is the stub's, and another actor that starts the program takes the value as it is.
+- So the handler that ends with `Probe\six()` gives 6 (229), by the rule of section 75; and `return: 3` in a handler
+  of the root gives 3.
+**The book, :3643, mended (the keeper of the books; both editions):** «The root's value is the file's exit value.
+A `return: value` in the root's code gives it. Where the root ends without one, it is the value of the last
+statement the root executed, where that statement is an expression whose value nobody took: an assignment, a
+declaration, a condition, a bare `return` or another transfer supplies none. A value that has no route to `int`
+supplies none either, and the exit value is then 0. R0 declares no result TYPE and takes no inputs.» The words «so
+return at that entry is bare» go.
+**Rows:** `return: 3` alone: 3; `return: 3` in a method called from the root as its last statement: that call's
+value; the handler of the root with `return: 3`: 3, with `Probe\six()` last: 6, with an assignment last: 0;
+`return` bare: 0 (root_return); `return: "text"`: 0.

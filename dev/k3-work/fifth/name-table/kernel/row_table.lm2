@@ -110,9 +110,10 @@ immutable:
                                 return: slots + at
                             return: slots + (at * width + 1U)
                         at := (at + 1U) & mask
-                    one := 0
+                    after :@KernelLmx 0
                     if: length(one) > 2U
-                        one := (cast: (@KernelLmx) held[2])
+                        after := (cast: (@KernelLmx) held[2])
+                    one := after
                 return: 0
         ---
         # a word written into a row of the table: what stood goes into the open journal first. 0, or 1 where memory is short
@@ -185,6 +186,7 @@ immutable:
                     return: 0
                 mask :size_t RowTable\table_width_to_size_t\capacity(table width) - 1U
                 next :size_t at
+                column :size_t 0U
                 while: 1
                     next := (next + 1U) & mask
                     moved :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width next 0U)
@@ -192,7 +194,7 @@ immutable:
                         break
                     home :size_t (Names\address_to_size_t\hash(moved@) & mask)
                     if: ((next - home) & mask) >= ((next - at) & mask)
-                        column :size_t 0U
+                        column := 0U
                         while: column < width
                             if: RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table width at column) moved[column]) != 0
                                 return: 1
@@ -305,8 +307,9 @@ immutable:
                 counted@ := counted@ + before
                 return: 0
         ---
-        # a return to a checkpoint: the journal above mark, newest first, puts back what stood. The headers (the Array and the count of each table) the checkpoint has put
-        # back already; a word written into an Array made after the point is left alone, its storage is gone with the trial's chunks
+        # a return to a checkpoint: the journal above mark, newest first, puts back what stood. The order of a return: the headers (the Array and the count of each table)
+        # are put back, then this, and only THEN are the trial's chunks freed, for an entry may name a table made inside the trial. A word written into an Array made
+        # after the point is left alone
         arena_size_t_to_int:
             arena :@KernelArena
             mark :size_t

@@ -3,17 +3,24 @@
 # walk that stops short, leaves the old walk. apply.py KERNEL_FOLDER [check]  (with `check` every answer of a table is walked anew and compared)
 import sys
 d = sys.argv[1] + "/"
-check = len(sys.argv) > 2
+mode = sys.argv[2] if len(sys.argv) > 2 else ""
+check = mode == "check"
 def edit(name, a, b):
     p = d + name; s = open(p, encoding="utf-8", newline="").read(); nl = "\r\n" if "\r\n" in s else "\n"; s = s.replace("\r\n", "\n")
     assert s.count(a) == 1, (name, a[:80], s.count(a))
     open(p, "w", encoding="utf-8", newline="").write(s.replace(a, b).replace("\n", nl))
+if mode == "old":
+    # the kernel as it is, with one line a walk of the old two
+    edit("walk.lm2", "                    walk :@GraphWalkState GraphWalk\\arena_structure\\open(arena top)\n                    if: walk = 0\n                        return: 1\n                    node :@KernelLmx top\n", "                    Platform\\text\\line(\"old anywhere\")\n                    walk :@GraphWalkState GraphWalk\\arena_structure\\open(arena top)\n                    if: walk = 0\n                        return: 1\n                    node :@KernelLmx top\n")
+    edit("walk.lm2", "                if: Walk\\arena_level_name_slot_to_int\\declared_else(arena top_level name state\\form_slot) != 0\n", "                Platform\\text\\line(\"old elsewhere\")\n                if: Walk\\arena_level_name_slot_to_int\\declared_else(arena top_level name state\\form_slot) != 0\n")
+    print("ok")
+    sys.exit(0)
 edit("layout.lm2", "            sought_words :@@, sought_answers :@char, sought_count :size_t, sought_room :size_t\n", """            sought_words :@@, sought_answers :@char, sought_count :size_t, sought_room :size_t
             # the names the graph declares, gathered by one walk (kernel/walk.lm2 gathered, elsewhere): triples of an open table of 65536, the root it was
             # gathered from, the names in it, and 1 in full where the table cannot answer
             declared_rows :@@, declared_top :@KernelLmx, declared_count :size_t, declared_full :int
             level_rows :@@, level_top :@KernelLmx, level_count :size_t, level_full :int
-            # the binds and collections of the arena when each was gathered: a graph changed since is gathered again
+            # the collections of the arena when each was gathered: a collected graph is gathered again (the binds are not asked: they move at almost every question, and the walk is the cost)
             declared_at_binds :size_t, level_at_binds :size_t
 """)
 edit("walk.lm2", "                Memory\\address\\free(state\\sought_answers)\n", """                Memory\\address\\free(state\\sought_answers)
@@ -44,8 +51,8 @@ edit("walk.lm2", "            looked_for:\n                arena :@KernelArena s
                     top := top\\parent
                 if: top = 0
                     return: 1
-                if: state\\declared_top != top || state\\declared_at_binds != state\\arena\\binds + state\\arena\\collections
-                    state\\declared_at_binds := state\\arena\\binds + state\\arena\\collections
+                if: state\\declared_top != top || state\\declared_at_binds != state\\arena\\collections
+                    state\\declared_at_binds := state\\arena\\collections
                     Walk\\state_level_to_int\\gather(state top)
                 if: state\\declared_full != 0
                     return: Walk\\state_word_to_int\\looked_for(state word)
@@ -59,9 +66,9 @@ edit("walk.lm2", "            looked_for:\n                arena :@KernelArena s
                 top :@KernelLmx state\\form_group
                 while: top\\parent != 0
                     top := top\\parent
-                if: state\\level_top != top || state\\level_at_binds != state\\arena\\binds + state\\arena\\collections
+                if: state\\level_top != top || state\\level_at_binds != state\\arena\\collections
                     state\\level_top := top
-                    state\\level_at_binds := state\\arena\\binds + state\\arena\\collections
+                    state\\level_at_binds := state\\arena\\collections
                     state\\level_count := 0U
                     state\\level_full := 0
                     if: state\\level_rows = 0
@@ -178,4 +185,7 @@ edit("walk.lm2", "        # whether a word is held by no declaration, method, gr
                 return: 0
         ---
         # whether a word is held by no declaration, method, group, TYPE or door of the graph""")
+if mode == "count":
+    edit("walk.lm2", "                state\\declared_top := node\n", "                state\\declared_top := node\n                Platform\\text\\line(\"gathered declared\")\n")
+    edit("walk.lm2", "                    state\\level_count := 0U\n", "                    state\\level_count := 0U\n                    Platform\\text\\line(\"gathered level\")\n")
 print("ok")

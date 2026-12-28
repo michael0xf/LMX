@@ -22,3 +22,7 @@ The lookup itself is 1.0–1.7 tables and 1.2–2.5 probes a call (216 M calls o
 ## Chosen first
 The walks of the whole graph for one name (rows 3 and 4): one walk that gathers the declared names, then each question is one find; and the words of a refused `call_method` computed once, not twice.
 After it row 6 (the graph read at every start): it is what 2700 rows of every night pay, and it wants a design (fable_pc).
+
+## The declared names, tried (28 December)
+Keyed by the arena's binds and collections the tables were gathered anew at 14 of 15 questions and it was a loss: Mix 24.3 → 26.7 G, Commander 41.7 → 46.4 G. The old walks are few (Commander 15, astra 3, unit 14, Mix 4 and 168 of `declared_else`) and stop early.
+Keyed by the collections only it pays (Commander 41.7 → 35.6, Mix 24.3 → 22.9, astra_mcp 13.46 → 13.74, the unit 150.4 → 150.4); it is shared only when the whole table by the check build says no answer differs (`../declared/`).

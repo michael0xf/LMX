@@ -11,5 +11,6 @@ Proof (k234, over the stack of 229 with merge-held, dispatch and import-code): g
 
 Owed, refused by words:
 - a constant by its number from an import, `(1)k`;
-- such a call as a statement of its own, not asked yet;
-- `import: @(A\G)` where G holds methods: refused by the translator with or without a number, while `A\G\(1)read()` answers.
+- such a call as a statement of its own, not asked yet.
+
+`import: @(A\G)` where G holds methods needs the part group-address.

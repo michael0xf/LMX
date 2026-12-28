@@ -1,0 +1,13 @@
+# `import: @(A\G)` in a method, a method of the group by its bare name
+A:
+    G:
+        k :int 3
+        return: int
+        read:
+            return: 6 + k
+Probe:
+    return: int
+    run:
+        import: @(A\G)
+        return: read()
+end: Probe

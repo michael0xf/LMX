@@ -1,0 +1,3 @@
+group_address_value	../programs/group_address_value.lm2	Probe\run	2	`@(A\G)` of a group of methods is the address of that Structure
+group_address_import	../programs/group_address_import.lm2	Probe\run	9	`import: @(A\G)` in a method, a method of the group by its bare name
+group_address_number	../programs/group_address_number.lm2	Probe\run	69	two methods of one name in such a source, by their numbers

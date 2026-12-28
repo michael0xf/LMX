@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+yield_each_gc_index	yield_each_gc_index.lm2	-	0	the variant of yield_each_gc with an index loop in place of each:: the turns, the collection and yield: itself

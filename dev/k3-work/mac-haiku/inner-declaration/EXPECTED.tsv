@@ -1,0 +1,6 @@
+program	expected
+inner_read_after	8
+inner_while	34
+inner_double	5
+inner_two	11
+inner_if	14

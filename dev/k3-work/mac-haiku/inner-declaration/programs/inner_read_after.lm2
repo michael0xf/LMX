@@ -1,0 +1,10 @@
+# inner_read_after: v is declared inside the actual of a call (LMX_semantics 608); the call's input x gets 1 + 2 + 3 = 6, and v, declared in the actual, is 2 after it: 6 + 2 = 8.
+Read:
+    x :int
+    return: int
+    value:
+        return: x
+Probe:
+    return: int
+    run:
+        return: Read\value(1 + (v :int 2) + 3) + v

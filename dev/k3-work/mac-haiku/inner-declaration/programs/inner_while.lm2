@@ -1,0 +1,10 @@
+# inner_while: the declaration in the condition of while: (c :int i + 1) is made at each check, and c stays visible after the loop: i goes 1, 2, 3, n is 3, and the last check gives c = 4, so 3 * 10 + 4 = 34.
+Probe:
+    return: int
+    run:
+        i :int 0
+        n :int 0
+        while: (c :int i + 1) < 4
+            i := c
+            n := n + 1
+        return: n * 10 + c

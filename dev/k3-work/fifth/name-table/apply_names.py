@@ -802,4 +802,26 @@ mend(os.path.join(tests, "name_identity.lm2"), [("""            row :@KernelLmx 
                         selves += 1U
                 at := at + 1U
 """)])
+# `equals` of a name read the letters before it knew that the record is a string: the interpreter asks it of a written literal too (`sizeof(9LL)`), whose record has no
+# letters, and whether it crashed hung on what lay behind it. The TYPE is asked first
+mend(k("printer.lm2"), [("""                letters :@char (cast: (@char) name\\storage)
+                if: length(name) != 0U && letters[0] != word[0]
+                    return: 0
+                if: Records\\value\\type_of((cast: (@byte) name)) != Types\\arena_to_ref_lmx\\characters(arena)
+                    return: 0
+""", """                if: Records\\value\\type_of((cast: (@byte) name)) != Types\\arena_to_ref_lmx\\characters(arena)
+                    return: 0
+                letters :@char (cast: (@char) name\\storage)
+                if: length(name) != 0U && letters[0] != word[0]
+                    return: 0
+""")])
+# a collection walks only where something was allocated since the last one: the case counted on the index of names being made again between its two walks, so it
+# allocates itself
+mend(os.path.join(tests, "memory.lm2"), [("""            if: Collection\\arena_thread\\collect(arena 0) != 0 || Arena\\arena_address\\owns_value(arena, (cast: (@byte) continuation)) != 0
+                return: 52
+""", """            if: Graph\\arena_parent_count\\create(arena 0 0U) = 0
+                return: 51
+            if: Collection\\arena_thread\\collect(arena 0) != 0 || Arena\\arena_address\\owns_value(arena, (cast: (@byte) continuation)) != 0
+                return: 52
+""")])
 print("ok the names are a table: names, layout, types, stub, checkpoint, child, graph_transfer, collection, ownership, three tests")

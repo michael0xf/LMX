@@ -234,7 +234,13 @@ immutable:
                     return: "memory is short"
                 Memory\destination_source_count\copy(kept state\answer sizeof(StaticValue))
                 state\rule := 0
-                flow :int Interpreter\state_type_slot_to_int_placed\computed(state type cell)
+                flow :int Interpreter\flows\next
+                source :@byte (cast: (@byte) cell@)
+                # a letter's actual is a value record, read as a place is; a document's `value: 0.8` is code, computed as the right side of `:=` is
+                if: source != 0 && Arena\arena_address\held_record(state\arena source) != 0 && Records\value\type_of(source) != Types\arena_to_ref_lmx\structure(state\arena)
+                    flow := Interpreter\state_record_value_to_int\loaded(state source state\answer)
+                else:
+                    flow := Interpreter\state_type_slot_to_int_placed\computed(state type cell)
                 if: flow = Interpreter\flows\next
                     flow := Interpreter\state_type_record_value_to_int\stored(state type record state\answer)
                 words :@char 0
@@ -269,28 +275,42 @@ immutable:
                     return: 1
                 return: (cast: (int) (Printer\arena_name_word\equals(arena text "true") != 0 || Printer\arena_name_word\equals(arena text "false") != 0))
         ---
+        arena_letter_name_to_int:
+            arena :@KernelArena
+            letter :@KernelLmx
+            name :@char
+            return: int
+            # the number of the cell of the letter's field called name, `stand: 5` of a document and `stand := 5` of a post alike; -1 where there is none
+            found:
+                cells :@@ (cast: (@@) letter\storage)
+                at :size_t 0U
+                while: at < length(letter)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && Printer\arena_name_word\equals(arena label name) != 0
+                        return: (cast: (int) at)
+                    if: Printer\arena_place\field(arena cells + at) != Printer\field\frame && (cells + at)@ != 0 && Arena\arena_address\held_record(arena (cast: (@byte) (cells + at)@)) != 0
+                        borne :@KernelLmx Names\arena_address\lookup(arena (cells + at)@)
+                        if: borne != 0 && Printer\arena_name_word\equals(arena borne name) != 0
+                            return: (cast: (int) at)
+                    at := at + 1U
+                return: -1
+        ---
         arena_letter_name_to_ref_ref:
             arena :@KernelArena
             letter :@KernelLmx
             name :@char
             return: @@
-            # the cell of the value of the letter's field called name, `stand: 5` of a document and `stand := 5` of a post alike; 0 where there is none
+            # the cell of the value of the field called name; 0 where there is none
             held:
+                at :int InterpreterDebug\arena_letter_name_to_int\found(arena letter name)
+                if: at < 0
+                    return: 0
                 cells :@@ (cast: (@@) letter\storage)
-                at :size_t 0U
-                while: at < length(letter)
-                    field :int Printer\arena_place\field(arena cells + at)
-                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
-                    if: (label = 0 || Printer\arena_name_word\equals(arena label name) = 0) && field != Printer\field\frame && (cells + at)@ != 0 && Arena\arena_address\held_record(arena (cast: (@byte) (cells + at)@)) != 0
-                        label := Names\arena_address\lookup(arena (cells + at)@)
-                    if: label != 0 && Printer\arena_name_word\equals(arena label name) != 0
-                        if: field != Printer\field\frame
-                            return: cells + at
-                        inner :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
-                        if: length(inner) = 1U
-                            return: (cast: (@@) inner\storage)
-                        return: 0
-                    at := at + 1U
+                if: Printer\arena_place\field(arena cells + (cast: (size_t) at)) != Printer\field\frame
+                    return: cells + (cast: (size_t) at)
+                inner :@KernelLmx (cast: (@KernelLmx) (cells + (cast: (size_t) at))@)
+                if: length(inner) = 1U
+                    return: (cast: (@@) inner\storage)
                 return: 0
         ---
         arena_letter_name_to_ref_lmx_written:
@@ -298,17 +318,25 @@ immutable:
             letter :@KernelLmx
             name :@char
             return: @KernelLmx
-            # the value of the field called name as the Writer writes it, `0.75`, `'B'`, `"next"`, or a bare word
+            # the value of the field called name as the Writer writes it, `0.75`, `'B'`, `"next"`, or a bare word; 0 where there is none
             text:
-                cell :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter name)
-                if: cell = 0 || cell@ = 0
+                at :int InterpreterDebug\arena_letter_name_to_int\found(arena letter name)
+                if: at < 0
                     return: 0
-                if: Arena\arena_address\held_record(arena (cast: (@byte) cell@)) != 0 && Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\structure(arena)
+                cells :@@ (cast: (@@) letter\storage)
+                cell :@@ cells + (cast: (size_t) at)
+                if: Printer\arena_place\field(arena cell) != Printer\field\frame
+                    if: cell@ = 0 || Arena\arena_address\held_record(arena (cast: (@byte) cell@)) = 0
+                        return: 0
                     return: Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) cell@) Printer\part\value 0U)
-                word :@KernelLmx Names\arena_slot\lookup(arena cell)
-                if: word = 0
+                written :@KernelLmx sys.toLmx(arena (cast: (@KernelLmx) cell@))
+                if: written = 0 || length(written) = 0U
                     return: 0
-                return: ExecutorMail\arena_parent_bytes_count\create(arena letter (cast: (@char) word\storage) length(word))
+                bytes :@char (cast: (@char) written\storage)
+                size :size_t length(written)
+                while: size > 0U && bytes[size - 1U] = '\n'
+                    size := size - 1U
+                return: ExecutorMail\arena_parent_bytes_count\create(arena letter bytes size)
         ---
         arena_letter_name_to_ref_lmx:
             arena :@KernelArena

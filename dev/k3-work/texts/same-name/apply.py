@@ -647,8 +647,16 @@ ed('interpreter.lm2',
                 if: walking\\list = 0
                     walking\\list := state\\running_method
                 walking\\index := (cast: (size_t) -1)
-                met\\asked := asked
-                said :int Walk\\state_into_to_int\\find(walking met)
+                # the rule is about what an `import:` line gives: a name that none gives is left to the search of before, whatever stands near (a handler of a post declares
+                # its names in blocks of its own)
+                line_met :c.NameHit sys.c\\zero(c.NameHit)
+                said :int 0
+                if: Walk\\state_copy_source_to_int\\imported(walking @line_met) != 0
+                    walking\\copy_owner := 0
+                    walking\\copy_merge := 0
+                    walking\\found := 0
+                    met\\asked := asked
+                    said := Walk\\state_into_to_int\\find(walking met)
                 given_by :@KernelLmx walking\\copy_owner
                 walking\\copy_owner := 0
                 walking\\copy_merge := 0
@@ -737,11 +745,12 @@ ed('interpreter.lm2',
                     while: around != 0
                         given :@KernelLmx Walk\\state_holder_name_to_ref_lmx\\exposed(walking around name)
                         bearers :int walking\\named
-                        if: around = state\\running_method
+                        # only a level where a line gives the name is asked here
+                        if: bearers != 0 && around = state\\running_method
                             of_group :@KernelLmx Walk\\state_holder_name_to_ref_lmx\\level(walking level name)
                             if: walking\\named = 1 && Walk\\state_holder_name_own_to_int\\doubled(walking level name of_group) != 0
                                 walking\\named := 2
-                            if: walking\\named != 0 && (bearers = 0 || walking\\named > 1 || of_group != given)
+                            if: walking\\named != 0 && (walking\\named > 1 || of_group != given)
                                 bearers := bearers + walking\\named
                         if: bearers > 1
                             return: Interpreter\\state_rule_to_int\\refuse(state "the name is declared more than once at this level; write (i)name")
@@ -752,6 +761,24 @@ ed('interpreter.lm2',
                         around := around\\parent
                 while: level != 0
                     if: Interpreter\\structure_name_to_size_t\\times(arena level name) != 0U
+'''),
+)
+# the index knows where the `import:` lines stood; what a cell holds now may be another thing, stored through a pointer (row import_slot_replaced)
+ed('walk.lm2',
+('''                        operands :@KernelLmx (cast: (@KernelLmx) cells[level\\import_cells[which]])
+''','''                        # the cell may hold another thing now: a store through a pointer replaced it
+                        if: Printer\\arena_place\\field(arena cells + level\\import_cells[which]) != Printer\\field\\frame
+                            continue
+                        operands :@KernelLmx (cast: (@KernelLmx) cells[level\\import_cells[which]])
+'''),
+('''                        place :size_t again\\import_cells[count]
+                        if: place >= stop
+                            break
+''','''                        place :size_t again\\import_cells[count]
+                        if: place >= stop
+                            break
+                        if: Printer\\arena_place\\field(arena cells + place) != Printer\\field\\frame
+                            continue
 '''),
 )
 print('same-name lies')

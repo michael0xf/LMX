@@ -1,0 +1,2 @@
+slice_list_store_letter	slice_list_store_letter.lm2	-	126	a written list into a slice is refused in words, not written as its address
+slice_list_fill_letter	slice_list_fill_letter.lm2	-	126	the same by `.:`

@@ -64,6 +64,41 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
+        arena_letter_to_ref_lmx:
+            arena :@KernelArena
+            letter :@KernelLmx
+            return: @KernelLmx
+            # the Structure of the call's actuals, each cell under its name, and two cells of the reply under names no program writes
+            written:
+                asker :@KernelLmx Deliver\letter\read(letter)
+                wait :@byte Exchange\letter_index\cell(letter Exchange\fields\wait)
+                inputs :@KernelLmx (cast: (@KernelLmx) Exchange\letter_index\cell(letter Exchange\fields\inputs))
+                if: asker = 0 || wait = 0 || inputs = 0
+                    return: 0
+                count :size_t length(inputs)
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 count + 2U)
+                if: made = 0
+                    return: 0
+                cells :@@ (cast: (@@) made\storage)
+                from :@@ (cast: (@@) inputs\storage)
+                at :size_t 0U
+                while: at < count
+                    cells[at] := from[at]
+                    spelled :@KernelLmx Names\arena_slot\lookup(arena from + at)
+                    if: spelled != 0 && Names\arena_slot_record\bind(arena cells + at spelled) != 0
+                        return: 0
+                    at := at + 1U
+                type :@KernelLmx Types\arena_to_ref_lmx\thread_pointer(arena)
+                cells[count] := (cast: (@) Records\arena_description_source\write(arena type @asker))
+                cells[count + 1U] := (cast: (@) Records\arena_description_source\write(arena Records\value\type_of(wait) wait))
+                to_name :@KernelLmx Names\arena_bytes_count\intern(arena "sys.asker" 9U)
+                wait_name :@KernelLmx Names\arena_bytes_count\intern(arena "sys.wait" 8U)
+                if: cells[count] = 0 || cells[count + 1U] = 0 || to_name = 0 || wait_name = 0
+                    return: 0
+                if: Names\arena_slot_record\bind(arena cells + count to_name) != 0 || Names\arena_slot_record\bind(arena cells + (count + 1U) wait_name) != 0
+                    return: 0
+                return: Message\arena_graph\plain(arena made)
+        ---
         letter:
             thread :@KernelLmx
             return: @KernelLmx
@@ -124,40 +159,34 @@ immutable:
                 Control\thread_change_to_int\counted(thread 0 - 1)
                 Post\box_to_int\leave(box)
                 Post\arena_target\received(arena letter)
-                asker :@KernelLmx Deliver\letter\read(letter)
-                wait :@byte Exchange\letter_index\cell(letter Exchange\fields\wait)
-                inputs :@KernelLmx (cast: (@KernelLmx) Exchange\letter_index\cell(letter Exchange\fields\inputs))
-                if: asker = 0 || wait = 0 || inputs = 0
-                    return: 0
-                count :size_t length(inputs)
-                made :@KernelLmx Graph\arena_parent_count\create(arena 0 count + 2U)
-                if: made = 0
-                    return: 0
-                cells :@@ (cast: (@@) made\storage)
-                from :@@ (cast: (@@) inputs\storage)
-                at :size_t 0U
-                while: at < count
-                    cells[at] := from[at]
-                    spelled :@KernelLmx Names\arena_slot\lookup(arena from + at)
-                    if: spelled != 0 && Names\arena_slot_record\bind(arena cells + at spelled) != 0
-                        return: 0
-                    at := at + 1U
-                type :@KernelLmx Types\arena_to_ref_lmx\thread_pointer(arena)
-                cells[count] := (cast: (@) Records\arena_description_source\write(arena type @asker))
-                cells[count + 1U] := (cast: (@) Records\arena_description_source\write(arena Records\value\type_of(wait) wait))
-                to_name :@KernelLmx Names\arena_bytes_count\intern(arena "sys.asker" 9U)
-                wait_name :@KernelLmx Names\arena_bytes_count\intern(arena "sys.wait" 8U)
-                if: cells[count] = 0 || cells[count + 1U] = 0 || to_name = 0 || wait_name = 0
-                    return: 0
-                if: Names\arena_slot_record\bind(arena cells + count to_name) != 0 || Names\arena_slot_record\bind(arena cells + (count + 1U) wait_name) != 0
-                    return: 0
-                return: Message\arena_graph\plain(arena made)
+                return: Control\arena_letter_to_ref_lmx\written(arena letter)
             # the standing Thread sleeps until a letter comes into its box, or a short time
             wait:
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
                 if: fields = 0 || (fields\mail)@ = 0
                     return: 0
                 Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 10U)
+                return: 0
+        ---
+        thread_letter_to_ref_char:
+            thread :@KernelLmx
+            letter :@KernelLmx
+            return: @char
+            # a control letter that the ordinary turn took: the Thread runs no program. `pause` is kept on the Thread (its reply leaves at the first stand of the next
+            # run) and 0 is the answer; otherwise the words that refuse it. Either way it no longer waits in the box
+            idle:
+                Control\thread_change_to_int\counted(thread 0 - 1)
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                if: arena = 0
+                    return: "sys.interpreter: the Thread has no arena"
+                made :@KernelLmx Control\arena_letter_to_ref_lmx\written(arena letter)
+                if: made = 0
+                    return: "sys.interpreter: no memory"
+                action :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\word(arena made "action")
+                if: action = 0 || Printer\arena_name_word\equals(arena action "pause") = 0
+                    return: "sys.interpreter: the Thread runs no program now"
+                if: InterpreterDebug\thread_letter_to_int\kept(thread made) = 0
+                    return: "sys.interpreter: a call already waits for a stand"
                 return: 0
         ---
         letter_answer:

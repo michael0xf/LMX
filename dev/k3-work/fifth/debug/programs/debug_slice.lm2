@@ -46,8 +46,11 @@ Seen:
                 ok := (cast: (int) (c.strstr(said, "another stand") != 0))
             if: Seen\step = 9
                 ok := (cast: (int) (c.strstr(said, "holds another value") != 0 && c.strstr(said, "0.75") != 0))
-            if: Seen\step = 10 || Seen\step = 11
+            if: Seen\step = 10
                 ok := (cast: (int) (c.strstr(said, "outcome: refused") != 0))
+            # the words of the refused fraction before are not said again
+            if: Seen\step = 11
+                ok := (cast: (int) (c.strstr(said, "outcome: refused") != 0 && c.strstr(said, "from double") = 0))
             if: Seen\step = 12
                 ok := (cast: (int) (c.strstr(said, "const place is not written") != 0))
             if: Seen\step = 13

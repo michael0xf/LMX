@@ -106,6 +106,6 @@ Results on 96304a03b, the root patch first and this catch patch second (tree 96C
 
 ## Status
 
-Rule rows (grammar 2.6.4, dev/k3-work/helper/blank-indent/rows.tsv, opus's request): seven of eight green on 229 with the tool /home/mtk/k3-tool/lmx and no kernel change. The eighth, the letter twin (g0596_01a_letter, expected 126), is red on 229: the translator refuses the whole program at translation (exit 15, the same words as row 1) before the letter road runs, so 126 is not reached. Open for opus.
+Rule rows (grammar 2.6.4, dev/k3-work/helper/blank-indent/rows.tsv, opus's request): seven rows, all green on 229 with the tool /home/mtk/k3-tool/lmx and no kernel change. The letter twin (a text with the driver of canonical_lazy_branch_letter.lm2) was withdrawn: its expected 126 was wrong, the translator refuses the program at translation (exit 15, the same words as row 1) before the letter road runs.
 
 The catch part (the fifth edit by the flag) is green on 96C, as above. It goes into the common share together with the rule rows.

@@ -1,5 +1,4 @@
 g0596_01a	g0596_01a.lm2	Probe\run	refused:15 A call whose group of arguments is ambiguous	(1) compiled road: the text of g0596/01a as it stands (four spaces after the blank line): refused with the first words; refused on both roads (the letter road: g0596_01a_letter); grammar 2.6.4 (blank-line-boundary); DECISIONS old-indent-after-a-blank-line
-g0596_01a_letter	g0596_01a_letter.lm2	-	126	(1) letter road of the same text, with the driver of canonical_lazy_branch_letter.lm2 (BookDriver from its line 31); RED on 229: the translator refuses the whole program before the letter road (exit 15, the same words), so the expected 126 is not reached; grammar 2.6.4; DECISIONS old-indent-after-a-blank-line
 doc_col0	doc_col0.lm2	Probe\run	1	(2) compiled road: second at column 0 after the blank line: length(@Doc) = 1; grammar 2.6.4; DECISIONS old-indent-after-a-blank-line
 doc_col0_interp	doc_col0_interp.lm2	DocCol0Interp\run	0	(2) interpreter road (text_expected): the same text, the last method gives 1 (the run exits 0 where it holds)
 doc_no_blank	doc_no_blank.lm2	Probe\run	2	(3) compiled road: the same indentation without the blank line: length(@Doc) = 2

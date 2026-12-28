@@ -99,22 +99,28 @@ def check_grid(ui, extra, numeric=False):
 
     # Check the visible gaps between disks, including both outside edges.
     tops = [row[0].y - r for row in main]
-    weights = [2, 2] + [1]*(len(main)-4) + [2]
-    unit = (height - len(main)*d) / (1 + sum(weights) + 2)
-    assert abs(tops[0] - y - unit) <= 0.51
-    for a, b, weight in zip(tops, tops[1:], weights):
-        assert abs(b - a - d - weight*unit) <= 1.01
-    assert abs(y + height - tops[-1] - d - 2*unit) <= 0.51
+    free = height - len(main)*d
+    unit = free / (11 if numeric else 12)
+    gaps = [tops[0] - y] + [b - a - d for a, b in zip(tops, tops[1:])]
+    gaps.append(y + height - tops[-1] - d)
+    single = [gaps[0], *gaps[3:-2]]
+    double = gaps[1:3] + gaps[-2:]
+    assert sum(gaps) == free
+    assert all(abs(g - unit) < 1 for g in single), gaps
+    assert len(set(double)) == 1 and abs(double[0] - 2*unit) < 1, gaps
+    if numeric and free == 48:
+        assert gaps == [4, 9, 9, 4, 4, 9, 9]
     right = rows[3][-1].x
     if numeric:
         block = sorted(rows[2], key=lambda k: (k.y, k.x))
         assert ''.join(k.label for k in block) == '1234567890-='
         assert abs(block[0].x - right - d - 2*gap) <= 1.01
         assert ins.x == block[0].x and delete.x == block[2].x
-        assert ins.y == delete.y and abs(block[0].y - ins.y - d - 2*unit) <= 1.01
+        assert ins.y == delete.y and block[0].y - ins.y - d == double[0]
         assert all((k.x - block[1].x)**2 + (k.y - ins.y)**2 > r*r for k in caps)
+        pitch = d + sum(single)/len(single)
         for i, k in enumerate(block):
-            assert abs(k.y - main[2][0].y - (i//3 - 0.5)*(d+unit)) <= 1.01
+            assert abs(k.y - main[2][0].y - (i//3 - 0.5)*pitch) <= 1.01
             assert abs(k.x - block[0].x - (i%3)*step) <= 1.01
         right = block[-1].x
     assert abs(x + width - right - r - 1 - gap/2) <= 0.51

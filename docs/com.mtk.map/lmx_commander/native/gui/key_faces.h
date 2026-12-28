@@ -39,7 +39,7 @@ typedef struct {
     char label[16];
 } NcFace;
 static struct {
-    int x,y,w,h,r,n,numeric,rows;
+    int x,y,w,h,r,n,numeric,rows,double_gap_y;
     double gap_x,gap_y;
     NcFace face[82];
 } pad;
@@ -81,15 +81,25 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
     int columns=pad.numeric?16:13;
     pad.rows=7-pad.numeric;
     pad.gap_x=(pad.w-columns*diameter)/(double)(columns+pad.numeric);
-    /* One gap at each edge and between rows. Add a second unit
-       before and after the function row, before the last row and below it. */
-    pad.gap_y=(pad.h-pad.rows*diameter)/(double)(pad.rows+1+4);
+    /* Six rows have seven gaps including both edges. Four gaps count
+       twice. The side block reuses the same spacing without consuming
+       any of the main block's height. */
+    const int expanded=4;
+    int gaps=pad.rows+1, free_y=pad.h-pad.rows*diameter;
+    int unit=free_y/(gaps+expanded);
+    int spare=free_y%(gaps+expanded);
+    /* Give each double gap the same whole pixels. Distribute any
+       remaining pixels across the single gaps only. */
+    pad.double_gap_y=2*unit+spare/expanded;
+    pad.gap_y=unit+(spare%expanded)/(double)(gaps-expanded);
     return 1;
 }
 
 static double nc_row_top(int line) {
-    int extra=(line>=1)+(line>=2)+(line==pad.rows-1);
-    return line*(2*pad.r+1)+(line+1+extra)*pad.gap_y;
+    /* Double gaps before and after F1..F10, before Ctrl and below it. */
+    int expanded=(line>=1)+(line>=2)+(line==pad.rows-1);
+    int single=line+1-expanded;
+    return line*(2*pad.r+1)+single*pad.gap_y+expanded*pad.double_gap_y;
 }
 
 static double nc_main_slot(int line,int col) {
@@ -127,7 +137,7 @@ void nc_keycap(int row,int col,int role,const char *label) {
         double first=nc_row_top(2)-pitch/2;
         /* Ins and Del straddle an empty slot above the wrapped number row. */
         slot=13+(row==1?2*(col-11):col%3);
-        y=row==1?first-d-2*pad.gap_y:first+(col/3)*pitch;
+        y=row==1?first-d-pad.double_gap_y:first+(col/3)*pitch;
     } else {
         int line=row-(pad.numeric && row>2);
         slot=nc_main_slot(line,col);

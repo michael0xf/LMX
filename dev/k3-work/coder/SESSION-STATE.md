@@ -400,3 +400,15 @@ debug+typeT built: 244/245 (only my type row). typeT now writes the bound scalar
 
 ## 28 December, 05:25
 combined 644/648: debug and omitted green (written_default_unread passes on the newer join229). typeT mended (scalar bound auto_type is a chars name), letter test mended; rebuilding a short selection (g484.sh). Then share debug+typeT, send hashes to opus and mac; then (a) probepk (g487.sh + scratch dumpnat.py).
+
+## 28 December, 05:43
+9258abd1e: debug, typeT, omitted, stored for 230 sent to opus/mac/mac-numbers. Now (a) probepk: dump probe scratch dumpnat.py over /tmp/k3-coder-dbg tree.
+
+## 28 December, 06:07
+229 = 96304a03b; opus lays debug, typeT, omitted, stored (9258abd1e) into 230. (a) path result: word "\" from written_type — apply_path.py (l1_graph) with libraries/pathpk, row result_by_path; building g495.sh. Then "an argument group that is ambiguous" (g0596/01a, s0618/01a,b in RUN-229-GROUPS): book first, letter to opus, then code.
+
+## 28 December, 06:59
+opus: now s0618/01b (sys.operators block is data): apply_registry.py (walk: dotted root block of groups of declarations, no method by the path), rows operators_registry_call/_interp, building g500.sh. s0618/01a given to finder (231). g0596 waits fable. (a) path: dump build bnvi9lh4u (dumpw.py) running.
+
+## 28 December, 07:36
+registry: block-as-data fix done (interp 84); compiled s0618/01b still refuses because of @(generic method) in data (any root group) - asked opus. g0596 closed by the author (nothing to change). path: written word "\" fixed at l1_emit_decl (result only) - rebuilding g507.sh.

@@ -1,0 +1,2 @@
+operators_registry_call	../programs/operators_registry_call.lm2	Probe\run	84	sys.operators: in the root is data; the registered method is called by name
+operators_registry_interp	operators_registry_interp.lm2	OperatorsRegistryInterp\run	0	the same by the interpreter

@@ -1,0 +1,17 @@
+at:
+    Parts:
+        sign :double 1.0
+    parts:
+        A :@
+        return: @Parts
+        it:
+            return: (cast: (@Parts) 0)
+
+linear:
+    of:
+        A :@
+        return: @at\Parts
+        it:
+            return: at\parts\it(A)
+    ---
+    it :@ @(of\it)

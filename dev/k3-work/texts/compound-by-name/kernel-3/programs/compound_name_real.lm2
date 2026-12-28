@@ -1,0 +1,14 @@
+# a double and a float; a written fraction takes the TYPE of the field
+CnH:
+    x :double 1.5
+    y :float 2.5
+Cn3:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\x += 2
+        d\y *= 0.5
+        ++d\x
+        return: (cast: (int) (CnH\x * 10.0 + (cast: (double) CnH\y) * 4.0))
+end: Cn3

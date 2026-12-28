@@ -1,0 +1,13 @@
+# a field under immutable: words
+CnH:
+    m :int 1
+    immutable:
+        n :int 5
+Cn15:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\immutable\n += 1
+        return: CnH\m
+end: Cn15

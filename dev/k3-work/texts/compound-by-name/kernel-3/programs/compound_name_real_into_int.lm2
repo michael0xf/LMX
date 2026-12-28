@@ -1,0 +1,11 @@
+# an int += 0.5: no route from double to int
+CnH:
+    n :int 5
+Cn6:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\n += 0.5
+        return: CnH\n
+end: Cn6

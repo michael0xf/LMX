@@ -143,6 +143,13 @@ ed('names.lm2',('''            # `inside` holds the Structure the field was foun
                         if: spelled[0] != '@' && spelled[0] != '#'
                             named :@char spelled
                             if: spelled[0] = '0'
+'''),('''                c.fputs(", from " c.stderr)
+                c.fputs(spelled c.stderr)
+''','''                c.fputs(", from " c.stderr)
+                if: spelled[0] = '#'
+                    c.fputs("a written number with a fraction" c.stderr)
+                else:
+                    c.fputs(spelled c.stderr)
 '''))
 ed('walk.lm2',('''                        if: Walk\\lmx_text_to_int\\among(word ":=") = 0 || length(body) != 2U
                             return: Walk\\state_form_to_int\\note(state "a store by this sign into a field found by name: `:=` is written alone" 0)
@@ -196,7 +203,11 @@ ed('walk.lm2',('''                        if: Walk\\lmx_text_to_int\\among(word 
                 if: typed != 0
                     return: typed
                 literal :int 0
-                if: alone = 0 && given = 0 && Walk\\state_slot_to_int\\spelled(state value) != 0
+                # a written fraction is of no TYPE before a place takes it: what it is told as has no name of its own
+                untold :int (cast: (int) (given = 0))
+                if: given != 0
+                    untold := (cast: (int) (Walk\\arena_type_to_int\\link(arena given) != 0 || Types\\arena_type_to_ref_lmx\\system_name(arena given) = 0))
+                if: alone = 0 && untold != 0 && Walk\\state_slot_to_int\\spelled(state value) != 0
                     digits :@KernelLmx Names\\arena_slot\\lookup(arena value)
                     written_as :@char (cast: (@char) digits\\storage)
                     each :size_t 0U

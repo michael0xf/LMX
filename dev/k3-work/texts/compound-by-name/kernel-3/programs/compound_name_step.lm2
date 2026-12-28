@@ -1,0 +1,15 @@
+# `++d\n`, `d\n++`, `--d\m`, `d\m--` as statements
+CnH:
+    n :int 5
+    m :int 7
+Cn2:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        ++d\n
+        --d\m
+        d\n++
+        d\m--
+        return: CnH\n * 10 + CnH\m
+end: Cn2

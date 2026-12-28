@@ -1,0 +1,13 @@
+# a division by zero: words
+CnH:
+    n :int 5
+    immutable:
+        k :int 1
+Cn10:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\n /= 0
+        return: CnH\n
+end: Cn10

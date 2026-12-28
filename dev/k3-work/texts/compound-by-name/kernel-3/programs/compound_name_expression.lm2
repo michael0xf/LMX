@@ -1,0 +1,14 @@
+# the right side computed
+CnH:
+    n :int 5
+Cn9:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        a :int 3
+        b :double 2.0
+        d\n += a * 2
+        d\n -= (cast: (int) b)
+        return: CnH\n
+end: Cn9

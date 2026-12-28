@@ -1,0 +1,13 @@
+# `d\n += 3` and `d\m *= 2`, n and m found by name
+CnH:
+    n :int 5
+    m :int 7
+Cn1:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\n += 3
+        d\m *= 2
+        return: CnH\n * 10 + CnH\m
+end: Cn1

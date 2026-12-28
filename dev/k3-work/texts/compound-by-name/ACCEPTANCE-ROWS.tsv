@@ -1,0 +1,15 @@
+compound_name_add	../programs/compound_name_add.lm2	Cn1\run	94	`d\n += 3` and `d\m *= 2`, n and m found by name
+compound_name_step	../programs/compound_name_step.lm2	Cn2\run	75	`++d\n`, `d\n++`, `--d\m`, `d\m--` as statements
+compound_name_real	../programs/compound_name_real.lm2	Cn3\run	50	a double and a float; a written fraction takes the TYPE of the field
+compound_name_char_uint	../programs/compound_name_char_uint.lm2	Cn4\run	66	a char and an uint: the operation in the TYPE of C, the field takes its low bits
+compound_name_integer_signs	../programs/compound_name_integer_signs.lm2	Cn5\run	27	/= %= <<= >>= |= ^= &=
+compound_name_real_into_int	../programs/compound_name_real_into_int.lm2	Cn6\run	abort	an int += 0.5: no route from double to int
+compound_name_cycle	../programs/compound_name_cycle.lm2	Cn7\run	27	in a cycle
+compound_name_address	../programs/compound_name_address.lm2	Cn8\run	abort	a step of an address by name: words
+compound_name_expression	../programs/compound_name_expression.lm2	Cn9\run	9	the right side computed
+compound_name_zero	../programs/compound_name_zero.lm2	Cn10\run	abort	a division by zero: words
+compound_name_fraction	../programs/compound_name_fraction.lm2	Cn11\run	25	`:=` with a written fraction into a double and a float
+compound_name_fraction_int	../programs/compound_name_fraction_int.lm2	Cn12\run	abort	`:=` with a written fraction into an int: words
+compound_name_right_first	../programs/compound_name_right_first.lm2	Cn13\run	82	the right side changes the field: the old value is read after it, as `CnH\n +=` does
+compound_name_immutable	../programs/compound_name_immutable.lm2	Cn15\run	abort	a field under immutable: words
+compound_name_through	../programs/compound_name_through.lm2	Cn17\run	18	through a field that is a pointer

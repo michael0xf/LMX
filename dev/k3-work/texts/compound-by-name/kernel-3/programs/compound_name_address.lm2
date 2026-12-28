@@ -1,0 +1,11 @@
+# a step of an address by name: words
+CnH:
+    q :@ 0
+Cn8:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\q += 1
+        return: 3
+end: Cn8

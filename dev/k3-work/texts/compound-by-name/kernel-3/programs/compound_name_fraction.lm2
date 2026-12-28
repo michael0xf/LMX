@@ -1,0 +1,16 @@
+# `:=` with a written fraction into a double and a float
+CnH:
+    x :double 1.5
+    y :float 2.5
+Cn11:
+    return: int
+    run:
+        d :@ 0
+        d := @CnH
+        d\x := 0.5
+        d\y := 0.1
+        d\x -= 0.25
+        if: CnH\y != (cast: (float) 0.1)
+            return: 1
+        return: (cast: (int) (CnH\x * 100.0))
+end: Cn11

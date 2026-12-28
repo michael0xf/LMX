@@ -31,6 +31,9 @@ EDITS = {
             '                # a literal cell of the root is no group: a statement with no effect (opus, 27 December), passed over as a comment is\n'
             '                if: Printer\\arena_place\\field(arena top_cell) = Printer\\field\\literal\n'
             '                    continue\n'
+            '                # a text of the root is held as an Array of characters: a statement with no effect, which the walk passes over (walk.lm2 11175); no group\n'
+            '                if: top_name = 0 && WalkText\\arena_slot_array_to_int\\array(arena top_cell) != 0\n'
+            '                    continue\n'
             '                if: top_name = 0 || top_value = 0 || Records\\value\\type_of((cast: (@byte) top_value)) != Types\\arena_to_ref_lmx\\structure(arena)\n',
         ),
     ],

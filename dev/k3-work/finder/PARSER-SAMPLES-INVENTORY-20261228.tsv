@@ -1,0 +1,150 @@
+name	status	source_head	book_place_by_name	decisions_section1_by_name
+standalone_fence	PENDING_KERNEL3	---\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+nest	PENDING_KERNEL3	a:\n    b: c\n        d\n    e\nf g\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+chain	PENDING_KERNEL3	a: b: x\n  c\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+chain_empty	PENDING_KERNEL3	a: b:\n  c\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+anonymous	PENDING_KERNEL3	x\n    y\n    z\nw\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+dedent_mid	PENDING_KERNEL3	a:\n    b:\n        c\n    d\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+blank	PENDING_KERNEL3	a:\n    b\n\n    c\nd\n	LMX_grammar.en.md:596 (2.6.4 Blank physical lines)	DECISIONS «Пустая строка закрывает все открытые блоки …»
+blank_spaces	PENDING_KERNEL3	a:\n    b\n  \t\n    c\n	LMX_grammar.en.md:596 (2.6.4 Blank physical lines)	DECISIONS «Пустая строка закрывает все открытые блоки …»
+fence_open	PENDING_KERNEL3	a\n---\n    b\nc\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+fence_close	PENDING_KERNEL3	a:\n    b\n    ---\n        c\n    d\n---\ne\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+fence_root_deeper	PENDING_KERNEL3	---\n    x\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+fence_end	PENDING_KERNEL3	a\n---\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+fence_twice	PENDING_KERNEL3	a:\n    b\n    ---\n    ---\n        c\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+fence_indented	PENDING_KERNEL3	x\n    ---\n    y\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+fence_long	PENDING_KERNEL3	a\n--------------------------------------	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+dots	PENDING_KERNEL3	a:\n. b:\n. . c\n. d\ne\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+dot_first	PENDING_KERNEL3	.\n. . x\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+dot_gap	PENDING_KERNEL3	.\n. . x\n. y\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+dot_root	PENDING_KERNEL3	.\nx\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+dot_item	PENDING_KERNEL3	. x\ny\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+dot_items	PENDING_KERNEL3	a\n. x\n. y\nz\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+dot_comment	PENDING_KERNEL3	a:\n    b\n. # sep\n. . c\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+wrap_fence	PENDING_KERNEL3	a: x\n    b\n    ---\n    c\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+wrap_fence_child	PENDING_KERNEL3	a: x\n    ---\n        c\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+wrap_block	PENDING_KERNEL3	a: x\n===\nq\n===\n    y\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+wrap_deeper	PENDING_KERNEL3	a: x\n    b\n        c\n    d\ne\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+wrap_inner	PENDING_KERNEL3	a: b: x\n    d\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+wrap_declaration	PENDING_KERNEL3	x :int 5\n    y\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+soft_then_zero	PENDING_KERNEL3	a: b: x\ny\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+end_inside	PENDING_KERNEL3	f:\n    x\n    end: f\ny\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+block	PENDING_KERNEL3	x:\n===\ntext\n===\ny\n	LMX_grammar.en.md:286 (1.4.3 Block text)	DECISIONS «Сырой текст любого объёма …» (блочный текст через `=`)
+block_root	PENDING_KERNEL3	===\ntext\n===\ny\n	LMX_grammar.en.md:286 (1.4.3 Block text)	DECISIONS «Сырой текст любого объёма …» (блочный текст через `=`)
+block_empty	PENDING_KERNEL3	a\n===\n===\n	LMX_grammar.en.md:286 (1.4.3 Block text)	DECISIONS «Сырой текст любого объёма …» (блочный текст через `=`)
+block_fence	PENDING_KERNEL3	a\n---\n===\ntext\n===\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+block_chain	PENDING_KERNEL3	a: b: c\n===\nq\n===\n	LMX_grammar.en.md:286 (1.4.3 Block text)	DECISIONS «Сырой текст любого объёма …» (блочный текст через `=`)
+block_blank	PENDING_KERNEL3	x:\n===\n\ntext\n\n===\ny\n	LMX_grammar.en.md:596 (2.6.4 Blank physical lines)	DECISIONS «Пустая строка закрывает все открытые блоки …»
+block_signs	PENDING_KERNEL3	x:\n====\na === b\n====\n	LMX_grammar.en.md:286 (1.4.3 Block text)	DECISIONS «Сырой текст любого объёма …» (блочный текст через `=`)
+raw	PENDING_KERNEL3	a\n***\nnote\n***\nb\n	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+raw_stars	PENDING_KERNEL3	a\n***\n****\n** x\n***\nb\n	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+raw_at_end	PENDING_KERNEL3	a\n***\n***	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+column_jump	PENDING_KERNEL3	a:\n    b\n        c\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+column_first	PENDING_KERNEL3	a:\n        b\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+tabs	PENDING_KERNEL3	a:\n\tb\n\t\tc\n        d\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+dash_comment	PENDING_KERNEL3	a:\n    b\n--- # done\nc\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+bom	PENDING_KERNEL3	\ufeffa b\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+crlf	PENDING_KERNEL3	a:\r\n    b\r\n\r\nc\r\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+no_final_break	PENDING_KERNEL3	a:\n    b	не сопоставлено	—
+numbers	PENDING_KERNEL3	f: 1 2U 0x10\n    g\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+declarations	PENDING_KERNEL3	x :int 5\nlong:\n    c\n    7\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_dedent	PENDING_KERNEL3	a:\n    b\n  c\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_dedent_wrap	PENDING_KERNEL3	a: b: x\n        d\n    e\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_unmatched	PENDING_KERNEL3	a:\n    b\n        c\n     d\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_increase	PENDING_KERNEL3	a:\n. . . b\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_first_level	PENDING_KERNEL3	. . . x\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_dashes_text	PENDING_KERNEL3	--- x\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+refused_dashes_long	PENDING_KERNEL3	----------------------------------------	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+refused_raw_open	PENDING_KERNEL3	a\n***\nnote\n	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+refused_raw_text	PENDING_KERNEL3	*** x\n***\n	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+refused_raw_long	PENDING_KERNEL3	****************************************	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+refused_block_open	PENDING_KERNEL3	===\ntext\n	LMX_grammar.en.md:286 (1.4.3 Block text)	DECISIONS «Сырой текст любого объёма …» (блочный текст через `=`)
+refused_block_text	PENDING_KERNEL3	=== x\n===\n	LMX_grammar.en.md:286 (1.4.3 Block text)	DECISIONS «Сырой текст любого объёма …» (блочный текст через `=`)
+refused_block_long	PENDING_KERNEL3	========================================	LMX_grammar.en.md:286 (1.4.3 Block text)	DECISIONS «Сырой текст любого объёма …» (блочный текст через `=`)
+call	PENDING_KERNEL3	a(b)\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+stars	PENDING_KERNEL3	a\n** x\n	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+dedent_many	PENDING_KERNEL3	a:\n    b:\n        c:\n            d\ne\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+dot_dedent	PENDING_KERNEL3	a\n.\n. . b\nc\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+refused_delimiter	PENDING_KERNEL3	. . .\nx\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+marker_below	PENDING_KERNEL3	x\n y\n  ---\n     c\na:\n d\n  ---\n     e\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+dot_numbers	PENDING_KERNEL3	x .5 .5e3\n(b, .713e12) f(.5,-.5)\nc:\n    	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+dot_levels	PENDING_KERNEL3	a:\n.5\nb:\n..5\nc:\n. 5\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+dot_words	PENDING_KERNEL3	[TK..e, []] a..(2) b.. c\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+number_spellings	PENDING_KERNEL3	x 08 0x 1e 1e+x 1.2.foo 1..5\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+depth_parts	PENDING_KERNEL3	(a, .(2)) f(.(2), b) (a, .(2) + c)\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_zero_word	PENDING_KERNEL3	a\x00b\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_zero_exact	PENDING_KERNEL3	x `a\x00b`\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+refused_zero_string	PENDING_KERNEL3	x "a\x00b"\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+zero_raw	PENDING_KERNEL3	"""a\x00b"""\n===\nc\x00\n===\nd # \x00\n***\n\x00\n***\n	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+end_words	PENDING_KERNEL3	f:\n    x\nend: f\nreturn: 0\nuntil: y\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+double_equals	PENDING_KERNEL3	== x\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+group_lines	PENDING_KERNEL3	D: (\n    a\n    b\n        c\n    d\n)\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+group_dots	PENDING_KERNEL3	D: (\n. a\n. b\n)\n	LMX_grammar.en.md (dot word/level rule; search «dot» in 2.6.x) — не сопоставлено точной строкой	—
+group_comma	PENDING_KERNEL3	f(a + 1,\n    b)\n	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+comma_expressions	PENDING_KERNEL3	f(a, -b)\nf(a + 1, b)\nf(a b - c, d)\nf(a b	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+comma_between	PENDING_KERNEL3	f(a, b + c, d)\n	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+comma_body	PENDING_KERNEL3	f:\n    n :int 1\n    x := y,\n    p@ := m\n	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+comma_colon_frame	PENDING_KERNEL3	f:\n    n :int 1\n    p@ := m,\n    return:	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+comma_segments	PENDING_KERNEL3	f(a - b, c d; e - f)\n	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+comma_skipped	PENDING_KERNEL3	f(a,, -b)\n	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+comma_trailing	PENDING_KERNEL3	f(a - b,)\n	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+group_nested	PENDING_KERNEL3	f(g(a\n        b)\n    c)\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+group_blank	PENDING_KERNEL3	f: (1\n      \n    2)\n	LMX_grammar.en.md:596 (2.6.4 Blank physical lines)	DECISIONS «Пустая строка закрывает все открытые блоки …»
+group_shallow	PENDING_KERNEL3	D: (\n        a\n    b\n)\n	не сопоставлено (по имени; нужна чтение образца)	см. DECISIONS раздел 1, по теме
+mix_mark	PENDING_KERNEL3	{a}\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+mix_inline	PENDING_KERNEL3	x: {color: red} a\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+mix_waits	PENDING_KERNEL3	a:\n    b\n{m}\n    c\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+mix_end	PENDING_KERNEL3	a:\n    b\n{m}\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+mix_end_inline	PENDING_KERNEL3	a: x\n{m}\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+mix_blank	PENDING_KERNEL3	a:\n{m}\n\n    b: 1\n	LMX_grammar.en.md:596 (2.6.4 Blank physical lines)	DECISIONS «Пустая строка закрывает все открытые блоки …»
+mix_leading	PENDING_KERNEL3	a:\n{c} b\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+mix_dashes	PENDING_KERNEL3	a\n--- {m}\nb\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+mix_comment	PENDING_KERNEL3	f(a {# )} b)\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+mix_empty	PENDING_KERNEL3	x: {}\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+mix_spaced	PENDING_KERNEL3	{ x }\ny: ( z\n)\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+mix_multiline	PENDING_KERNEL3	x: {p: (q\n   r)}\ny: 1\n	LMX_semantics.en.md / grammar Mix marks (2.8) — не сопоставлено точной строкой	DECISIONS «Mix — перекрывающаяся разметка …»
+string_mark	PENDING_KERNEL3	x: "a{m}" b, c\ny: 1\n	LMX_grammar.en.md (string marks) — не сопоставлено точной строкой	DECISIONS «Обычные кавычки понимают escape …»
+string_mark_faults	PENDING_KERNEL3	x: "{(}{a ?}{z}" y\n	LMX_grammar.en.md (string marks) — не сопоставлено точной строкой	DECISIONS «Обычные кавычки понимают escape …»
+string_mark_unmatched	PENDING_KERNEL3	x: """{ "{y}" {z"""\n	LMX_grammar.en.md (string marks) — не сопоставлено точной строкой	DECISIONS «Обычные кавычки понимают escape …»
+string_mark_nested	PENDING_KERNEL3	x: """a{p: "q{r}"}"""\n	LMX_grammar.en.md (string marks) — не сопоставлено точной строкой	DECISIONS «Обычные кавычки понимают escape …»
+string_mark_group	PENDING_KERNEL3	D: (\n    "{a}" b\n)\n	LMX_grammar.en.md (string marks) — не сопоставлено точной строкой	DECISIONS «Обычные кавычки понимают escape …»
+off_atom	PENDING_KERNEL3	#x\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_paren	PENDING_KERNEL3	x #)\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_mark_paren	PENDING_KERNEL3	x: a {#)} b\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_remainder	PENDING_KERNEL3	x %(y + 1)\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_frame	PENDING_KERNEL3	#x: 1\ny\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_block	PENDING_KERNEL3	#Draft:\n    title: "Draft"\n    pages: 12	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_after_atom	PENDING_KERNEL3	#Draft: 1\nx #(y + 1)\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_composite	PENDING_KERNEL3	#a[i]: 1\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_path	PENDING_KERNEL3	#a\\b: 1\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_square	PENDING_KERNEL3	#a[i] y\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_anonymous	PENDING_KERNEL3	#(a b) c\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_after_comma	PENDING_KERNEL3	#f(a), #g: 1\n	LMX_grammar.en.md (comma rule; DECISIONS «Запятая заканчивает выражение …») 	DECISIONS «Запятая заканчивает выражение: если оно занимает несколько полей…»
+off_in_call	PENDING_KERNEL3	f(a, #(b))\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_declaration	PENDING_KERNEL3	#int: x 5\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_nested	PENDING_KERNEL3	#x: f\n    #y: 1\nz\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_group	PENDING_KERNEL3	D: (\n    a\n    #b:\n        c\n    d\n)\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+off_lost	PENDING_KERNEL3	#x: a ) b\n	LMX_grammar.en.md 2.7 (disabled source; `#` glued) — не сопоставлено точной строкой	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_places	PENDING_KERNEL3	# top\nD:\n    # inner\n    f: a # tail\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_column0	PENDING_KERNEL3	f:\n    a\n# note\n    b\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_deeper	PENDING_KERNEL3	f:\n    a\n        # deep\nb\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_order	PENDING_KERNEL3	f:\n    a:\n        x\n# first\n        # se	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_blank	PENDING_KERNEL3	f:\n    a\n    # in f\n\nb\n	LMX_grammar.en.md:596 (2.6.4 Blank physical lines)	DECISIONS «Пустая строка закрывает все открытые блоки …»
+comment_blank_root	PENDING_KERNEL3	f:\n    a\n# root\n\nb\n	LMX_grammar.en.md:596 (2.6.4 Blank physical lines)	DECISIONS «Пустая строка закрывает все открытые блоки …»
+comment_last	PENDING_KERNEL3	f:\n    a\n    # last	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_raw	PENDING_KERNEL3	a\n***\nnote one\n\nnote two\n***\nb\n	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+comment_raw_empty	PENDING_KERNEL3	***\n***\n	LMX_grammar.en.md:657 (2.7, raw comment fence); :1295 raw_comment_fence; :286 (1.4.3 block text) for raw blocks	DECISIONS «Забор из 3–80 дефисов …»; «Сырой текст любого объёма …»; «Обычные кавычки понимают escape; сырые формы …»
+comment_dashes	PENDING_KERNEL3	a:\n    b\n--- # done\nc\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+comment_dots	PENDING_KERNEL3	a:\n    b\n. # sep\n. . c\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_before_dashes	PENDING_KERNEL3	a:\n    b\n    # inside a\n---\nc\n	LMX_grammar.en.md:525 (2.6.1 Level markers and fences)	DECISIONS «Забор из 3–80 дефисов ставит явную границу …»
+comment_tail_only	PENDING_KERNEL3	a: x\n    # c\nb\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_tail_wrap	PENDING_KERNEL3	a: x\n    # c\n    y\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_anonymous	PENDING_KERNEL3	x\n    # c\n    y\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_head	PENDING_KERNEL3	a: # head\n    b\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_spaced_forms	PENDING_KERNEL3	# x: 1\n#\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_in_mark	PENDING_KERNEL3	x: a {# )} b\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_spaces	PENDING_KERNEL3	#  two  spaces \t\r\n#\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_group	PENDING_KERNEL3	f(a, # one\n    b) # two\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_disabled	PENDING_KERNEL3	#x: 1 # off\ny\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_mix	PENDING_KERNEL3	x: {a # in\n    b}\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»
+comment_before_mark	PENDING_KERNEL3	{a}\n# c\nx\n	LMX_grammar.en.md:632 (2.7 Comments and disabled source)	DECISIONS «`#` вплотную к Structure отключает её …»

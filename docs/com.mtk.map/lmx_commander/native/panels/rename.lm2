@@ -1,0 +1,100 @@
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# LMX_Rename.ru.md, plan only. Never open, move or delete files here.
+# Columns are directory, original basename, proposed basename. The owner
+# resolves directory identity and filesystem-specific comparison rules.
+NcRename:
+    import: @NcGrid
+    import: @NcSheet
+    import: @NcChange
+    name:
+        leaf :@char
+        return: int
+        allowed:
+            if: leaf = 0 || leaf[0] = 0 || c.strcmp(leaf ".") = 0 || c.strcmp(leaf "..") = 0
+                return: 0
+            return: c.strchr(leaf 47) = 0 && c.strchr(leaf 92) = 0
+    series:
+        v :@View
+        prefix :@char
+        start :int
+        step :int
+        width :int
+        keepExtension :int
+        return: int
+        # The view supplies only the order. After the one commit, proposals
+        # stay attached to their original files even when sorted differently.
+        number:
+            d :@Book source\get(v)
+            if: d = 0 || d\columns < 3 || d\rows <= v\header || prefix = 0 || width < 1 || width > 255 || c.strlen(prefix) > 65535U
+                return: 0
+            count :int v\visible - v\header
+            if: count < 1 || space\ensure(d count) = 0
+                return: 0
+            pairs :@int index\larger(0 (count * 2))
+            if: pairs = 0
+                return: 0
+            saved :int d\used
+            n :int 0
+            r :int v\header
+            ordinal :longlong start
+            while: r < v\visible
+                id :int v\order[r]
+                r += 1
+                pos :int place\slot(d id 2)
+                if: pos < 0
+                    n := 0
+                    break
+                if: v\selected && bit\marked(v pos) = 0
+                    continue
+                original :@char value\read(d id 1)
+                ext :@char ""
+                if: keepExtension
+                    dot :@char c.strrchr(original 46)
+                    if: dot != 0 && dot != original && dot[1] != 0
+                        ext := dot
+                bytes :size_t c.strlen(prefix) + c.strlen(ext) + 280U
+                next :@char (cast: (@char) c.malloc(bytes))
+                if: next = 0
+                    n := 0
+                    break
+                written :int c.snprintf(next bytes "%s%0*lld%s" prefix width ordinal ext)
+                offset :int -1
+                if: written > 0 && (cast: (size_t) written) < bytes && name\allowed(next)
+                    offset := append\store(d next 1 d\decimal)
+                c.free(next)
+                if: offset < 0
+                    n := 0
+                    break
+                pairs[n * 2] := pos
+                pairs[n * 2 + 1] := offset
+                ordinal += step
+                n += 1
+            if: n > 0
+                commit\apply(d pairs n 0)
+            else:
+                d\used := saved
+            c.free(pairs)
+            return: n
+    # An exact duplicate in the same directory blocks the plan even
+    # when the second row is filtered out. This is not a disk preflight.
+    duplicate:
+        d :@Book
+        row :int
+        first :int
+        return: int
+        find:
+            if: row < first || row >= d\rows || first < 0 || d\columns < 3
+                return: -2
+            leaf :@char value\read(d row 2)
+            if: name\allowed(leaf) = 0
+                return: -2
+            dir :@char value\read(d row 0)
+            i :int first
+            while: i < d\rows
+                if: i != row && c.strcmp(dir value\read(d i 0)) = 0 && c.strcmp(leaf value\read(d i 2)) = 0
+                    return: i
+                i += 1
+            return: -1

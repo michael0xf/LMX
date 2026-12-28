@@ -1,0 +1,83 @@
+include: "<math.h>"
+include: "<stdlib.h>"
+include: "<kiss_fftr.h>"
+
+# LMX_Audio.ru.md, 4096-frame Hann window. The caller lends an immutable
+# interleaved snapshot. No device or playback cursor is involved.
+NcSpectrum:
+    signal:
+        input :@double
+        frames :int
+        channels :int
+        channel :int
+        center :int
+        sampleRate :int
+        levels :@double
+        actual :@int
+        return: int
+        # Write 2049 dBFS values and the half-open source interval.
+        # Return the strongest bin, -1 for silence, -2 for failure.
+        peak:
+            if: frames < 0 || channels <= 0 || channel < -1 || channel >= channels || center < 0 || center > frames || sampleRate <= 0
+                return: -2
+            if: input = 0 || levels = 0 || actual = 0 || frames > 2147483647 / channels
+                return: -2
+            first :int center - 2048
+            actual[0] := first
+            if: first < 0
+                actual[0] := 0
+            actual[1] := frames
+            if: frames - center > 2048
+                actual[1] := center + 2048
+            buf :[4096]double
+            weight :double 0.0
+            i :int 0
+            while: i < 4096
+                w :double 0.5 - 0.5 * c.cos(6.283185307179586 * i / 4095.0)
+                weight += w
+                buf[i] := 0.0
+                if: i >= actual[0] - first && i < actual[1] - first
+                    base :int (i + first) * channels
+                    if: channel >= 0
+                        buf[i] := input[base + channel] * w
+                    else:
+                        sum :double 0.0
+                        j :int 0
+                        while: j < channels
+                            sum += input[base + j]
+                            j += 1
+                        buf[i] := sum * w / channels
+                i += 1
+            cfg :@ c.kiss_fftr_alloc(4096 0 0 0)
+            if: cfg = 0
+                return: -2
+            bins :@c.kiss_fft_cpx (cast: (@c.kiss_fft_cpx) c.calloc(2049U sizeof(c.kiss_fft_cpx)))
+            if: bins = 0
+                c.kiss_fftr_free(cfg)
+                return: -2
+            c.kiss_fftr(cfg @buf[0] bins)
+            c.kiss_fftr_free(cfg)
+            top :int -1
+            high :double 0.0
+            k :int 0
+            while: k <= 2048
+                bin :@c.kiss_fft_cpx bins + k
+                amplitude :double c.hypot(bin\r bin\i) / weight
+                if: k > 0 && k < 2048
+                    amplitude *= 2.0
+                if: amplitude > high
+                    high := amplitude
+                    top := k
+                if: amplitude > 0.0
+                    levels[k] := 20.0 * c.log10(amplitude)
+                else:
+                    levels[k] := 0.0 - c.HUGE_VAL
+                k += 1
+            c.free(bins)
+            return: top
+    bin:
+        index :int
+        rate :int
+        return: double
+        hz:
+            return: index * 1.0 * rate / 4096.0

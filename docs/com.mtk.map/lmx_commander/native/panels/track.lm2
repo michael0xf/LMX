@@ -1,0 +1,133 @@
+include: "<port_geodesic.h>"
+include: "<stdlib.h>"
+include: "<math.h>"
+include: "<string.h>"
+
+# LMX_GPS.ru.md, calculation rules. The caller supplies the mapped
+# latitude, longitude, UTC seconds, height and segment columns. -1 means
+# an absent optional column. Do not derive an edge from view neighbours.
+NcTrack:
+    import: @layout
+    import: @NcSheet
+    import: @NcGrid
+    Summary:
+        path :double 0.0
+        timed :double 0.0
+        seconds :double 0.0
+        climb :double 0.0
+        descent :double 0.0
+        gaps :int 0
+        missingTime :int 0
+        missingHeight :int 0
+        invalid :int 0
+    ---
+    summaries:
+        return: @Summary
+        make:
+            s :@Summary (cast: (@Summary) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Summary)))
+            return: s
+    scalar:
+        d :@Book
+        row :int
+        col :int
+        result :@double
+        return: int
+        read:
+            off :int place\offset(d row col)
+            if: d\bytes[off] != 2
+                return: 0
+            data :@char d\bytes + off + 1
+            buf :[64]char
+            if: c.strlen(data) >= 64U
+                return: 0
+            c.strcpy(@buf[0] data)
+            point :@char c.strchr(@buf[0] d\decimal)
+            if: point != 0
+                point[0] := 46
+            endAt :@char 0
+            result[0] := c.strtod(@buf[0] @endAt)
+            return: endAt[0] = 0 && c.isfinite(result[0])
+    trip:
+        v :@View
+        latitude :int
+        longitude :int
+        utc :int
+        altitude :int
+        segment :int
+        selectedOnly :int
+        s :@Summary
+        return: int
+        measure:
+            d :@Book source\get(v)
+            if: d = 0 || d\ready = 0 || latitude < 0 || longitude < 0 || latitude >= d\columns || longitude >= d\columns || latitude = longitude
+                return: 0
+            if: utc >= d\columns || altitude >= d\columns || segment >= d\columns
+                return: 0
+            earth :c.NcGeodesic sys.c\zero(c.NcGeodesic)
+            c.geod_init(@earth 6378137.0 (1.0 / 298.257223563))
+            s\path := 0.0
+            s\timed := 0.0
+            s\seconds := 0.0
+            s\climb := 0.0
+            s\descent := 0.0
+            s\invalid := 0
+            s\gaps := 0
+            s\missingTime := 0
+            s\missingHeight := 0
+            prev :int -1
+            prevLat :double 0.0
+            prevLon :double 0.0
+            r :int v\header
+            while: r < d\rows
+                take :int 1
+                if: selectedOnly
+                    i :int d\first[r]
+                    take := 0
+                    while: i < d\first[r + 1]
+                        if: bit\marked(v i)
+                            take := 1
+                            break
+                        i += 1
+                if: take = 0
+                    prev := -1
+                    r += 1
+                    continue
+                lat :double 0.0
+                lon :double 0.0
+                if: scalar\read(d r latitude @lat) = 0 || scalar\read(d r longitude @lon) = 0 || c.fabs(lat) > 90.0 || c.fabs(lon) > 180.0
+                    if: s\invalid = 0
+                        s\invalid := r + 1
+                    s\gaps += 1
+                    prev := -1
+                    r += 1
+                    continue
+                if: prev >= 0 && (segment < 0 || c.strcmp(value\read(d prev segment) value\read(d r segment)) = 0)
+                    distance :double 0.0
+                    c.geod_inverse(@earth prevLat prevLon lat lon @distance 0 0)
+                    s\path += distance
+                    a :double 0.0
+                    b :double 0.0
+                    if: scalar\read(d prev utc @a) && scalar\read(d r utc @b) && b > a
+                        s\timed += distance
+                        s\seconds += b - a
+                    else:
+                        s\missingTime += 1
+                    if: scalar\read(d prev altitude @a) && scalar\read(d r altitude @b)
+                        if: b > a
+                            s\climb += b - a
+                        else:
+                            s\descent += a - b
+                    else:
+                        s\missingHeight += 1
+                prev := r
+                prevLat := lat
+                prevLon := lon
+                r += 1
+            return: 1
+    speed:
+        s :@Summary
+        return: double
+        kmh:
+            if: s\seconds <= 0.0
+                return: -1.0
+            return: 3.6 * s\timed / s\seconds

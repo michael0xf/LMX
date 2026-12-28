@@ -1,0 +1,71 @@
+# LMX_PDF.ru.md, Add pages. Validate every number and the required
+# capacity before writing even the first page. Keep duplicates in order.
+NcPageRange:
+    selection:
+        text :@char
+        pages :int
+        dest :@int
+        capacity :int
+        bad :@int
+        return: int
+        parse:
+            bad[0] := 0
+            if: text = 0 || pages < 1 || capacity < 0
+                return: -1
+            pass :int 0
+            while: pass < 2
+                i :int 0
+                count :int 0
+                while: 1
+                    start :int 0
+                    stop :int 0
+                    range :int 0
+                    while: 1
+                        while: text[i] = 32 || text[i] = 9
+                            i += 1
+                        if: text[i] < 48 || text[i] > 57
+                            return: -1
+                        num :int 0
+                        while: text[i] >= 48 && text[i] <= 57
+                            digit :int text[i] - 48
+                            if: num > (2147483647 - digit) / 10
+                                return: -1
+                            num := num * 10 + digit
+                            i += 1
+                        if: num < 1 || num > pages
+                            bad[0] := num
+                            return: -1
+                        while: text[i] = 32 || text[i] = 9
+                            i += 1
+                        if: range
+                            stop := num
+                            break
+                        start := num
+                        stop := num
+                        if: text[i] != 45
+                            break
+                        i += 1
+                        range := 1
+                    if: stop < start
+                        bad[0] := stop
+                        return: -1
+                    n :int stop - start + 1
+                    if: n > 2147483647 - count
+                        return: -1
+                    if: pass
+                        j :int 0
+                        while: j < n
+                            dest[count + j] := start - 1 + j
+                            j += 1
+                    count += n
+                    if: text[i] = 0
+                        break
+                    if: text[i] != 44
+                        return: -1
+                    i += 1
+                if: dest = 0 || pass
+                    return: count
+                if: count > capacity
+                    return: -2
+                pass += 1
+            return: -1

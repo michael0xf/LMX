@@ -1,0 +1,121 @@
+include: "<math.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+PanelCheck:
+    import: @NcSheet
+    import: @NcGrid
+    load:
+        d :@Book
+        v :@View
+        text :@char
+        return: int
+        table:
+            view\release(v)
+            document\release(d)
+            if: dialect\begin(d 59 46 34) = 0 || chunk\feed(d text (cast: (int) c.strlen(text))) = 0 || record\finish(d) = 0
+                return: 0
+            return: attach\open(v d 0)
+    grid:
+        d :@Book
+        v :@View
+        return: int
+        route:
+            if: load\table(d v "0;0;0;10;A\n0;0.001;10;14;A\n0;0.002;20;11;A\n50;120;20;;B") = 0
+                return: 11
+            s :@NcTrack.Summary NcTrack.summaries\make()
+            if: s = 0 || NcTrack.trip\measure(v 0 1 2 3 4 0 s) = 0
+                return: 12
+            speed :double NcTrack.speed\kmh(s)
+            c.printf("GPS metres=%.3f seconds=%.0f km/h=%.3f ascent=%.0f descent=%.0f\n" s\path s\seconds speed s\climb s\descent)
+            if: c.fabs(s\path - 222.64) > 0.02 || s\seconds != 20.0 || c.fabs(speed - 40.08) > 0.02 || s\climb != 4.0 || s\descent != 3.0
+                return: 13
+            if: area\mark(v 0 0 0 0 1) = 0 || area\mark(v 2 2 0 0 1) = 0
+                return: 14
+            key :int -4
+            if: order\sort(v @key 1) = 0 || NcTrack.trip\measure(v 0 1 2 3 4 0 s) = 0 || c.fabs(s\path - 222.64) > 0.02
+                return: 15
+            if: NcTrack.trip\measure(v 0 1 2 3 4 1 s) = 0 || s\path != 0.0
+                return: 16
+            if: load\table(d v "0;179.999;5;1\n0;-179.999;5;\n91;0;6;3\n10;10;8;5") = 0
+                return: 17
+            if: NcTrack.trip\measure(v 0 1 2 3 -1 0 s) = 0 || c.fabs(s\path - 222.64) > 0.02 || s\missingTime != 1 || s\missingHeight != 1 || s\invalid != 3
+                return: 18
+            c.puts("PASS GPS segments, nonadjacent selection, altitude sort, antimeridian, invalid latitude, missing time/height")
+            return: 0
+        names:
+            if: load\table(d v "Берег;a.jpg;a.jpg\nБерег;b.jpg;b.jpg\nПорт;c.jpg;c.jpg") = 0
+                return: 21
+            if: NcRename.series\number(v "Море " 1 1 2 1) != 3 || c.strcmp(value\read(d 0 2) "Море 01.jpg") || c.strcmp(value\read(d 2 2) "Море 03.jpg")
+                return: 22
+            if: NcChange.entry\edit(d 1 2 "Море 01.jpg") = 0 || filter\narrow(v 1 "a.jpg" -1 0 0) = 0 || NcRename.duplicate\find(d 0 0) != 1
+                return: 23
+            if: NcChange.history\change(d 0 0) != 1 || NcRename.duplicate\find(d 0 0) != -1 || NcChange.history\change(d 0 0) != 1 || c.strcmp(value\read(d 1 2) "b.jpg")
+                return: 24
+            if: NcRename.name\allowed("") || NcRename.name\allowed("..") || NcRename.name\allowed("a/b") || NcRename.name\allowed("a\\b")
+                return: 25
+            if: load\table(d v "A;.profile;\nB;archive.tar.gz;") = 0 || NcRename.series\number(v "x" 1 1 1 1) != 2 || c.strcmp(value\read(d 0 2) "x1") || c.strcmp(value\read(d 1 2) "x2.gz")
+                return: 26
+            if: NcChange.entry\edit(d 1 2 "x1") = 0 || NcRename.duplicate\find(d 0 0) != -1
+                return: 27
+            c.puts("PASS rename numbering, hidden conflict, two directories, undo, extensions")
+            return: 0
+    cases:
+        return: int
+        pages:
+            output :[8]int
+            invalid :int 0
+            output[0] := 77
+            if: NcPageRange.selection\parse("3,9" 3 @output[0] 8 @invalid) != -1 || invalid != 9 || output[0] != 77
+                return: 31
+            if: NcPageRange.selection\parse("3,1,5-7" 7 @output[0] 4 @invalid) != -2 || output[0] != 77
+                return: 32
+            if: NcPageRange.selection\parse("3,1,5-7,1" 7 @output[0] 8 @invalid) != 6 || output[0] != 2 || output[1] != 0 || output[2] != 4 || output[4] != 6 || output[5] != 0
+                return: 33
+            if: NcPageRange.selection\parse("2147483648" 7 @output[0] 8 @invalid) != -1 || NcPageRange.selection\parse("1," 7 @output[0] 8 @invalid) != -1
+                return: 34
+            c.puts("PASS page order, repeats, capacity, atomic rejection of invalid range")
+            return: 0
+        audio:
+            input :[4096]double
+            levels :[2049]double
+            clip :[2]int
+            pass :int 0
+            while: pass < 3
+                gain :double 1.0
+                if: pass = 1
+                    gain := c.pow(10.0 (0.0 - 6.0) / 20.0)
+                if: pass = 2
+                    gain := 0.0
+                i :int 0
+                while: i < 4096
+                    input[i] := gain * c.sin(6.283185307179586 * 750.0 * i / 48000.0)
+                    i += 1
+                peak :int NcSpectrum.signal\peak(@input[0] 4096 1 0 2048 48000 @levels[0] @clip[0])
+                if: pass < 2
+                    if: peak != 64 || NcSpectrum.bin\hz(peak 48000) != 750.0 || c.fabs(levels[64] + 6.0 * pass) > 0.01
+                        return: 41
+                    c.printf("KissFFT peak=%d Hz=%.0f dBFS=%.3f\n" peak NcSpectrum.bin\hz(peak 48000) levels[peak])
+                else:
+                    if: peak != -1
+                        return: 42
+                pass += 1
+            if: NcSpectrum.signal\peak(@input[0] 4096 1 0 0 48000 @levels[0] @clip[0]) != -1 || clip[0] != 0 || clip[1] != 2048
+                return: 43
+            c.puts("PASS Hann 4096, silence, zero padding")
+            return: 0
+        run:
+            d :@Book books\make()
+            v :@View views\make()
+            if: d = 0 || v = 0
+                return: 1
+            result :int grid\route(d v)
+            if: result = 0
+                result := grid\names(d v)
+            view\release(v)
+            document\release(d)
+            if: result = 0
+                result := cases\pages()
+            if: result = 0
+                result := cases\audio()
+            return: result

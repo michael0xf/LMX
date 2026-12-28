@@ -1,0 +1,62 @@
+name: LMX panel checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/com.mtk.map/lmx_commander/native/panels/**'
+      - 'docs/com.mtk.map/lmx_commander/native/tables/sheet.lm2'
+      - 'docs/com.mtk.map/lmx_commander/native/tables/view.lm2'
+      - 'docs/com.mtk.map/lmx_commander/native/tables/changes.lm2'
+      - '.github/workflows/check-panels.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  panels:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            seed/linux
+            tools/lmx_dev
+            third_party/lmx_c99_compact/vendor/geodesic
+            third_party/lmx_c99_compact/vendor/kissfft
+            third_party/lmx_c99_compact/vendor/decnumber
+            docs/com.mtk.map/lmx_commander/native/tables
+            docs/com.mtk.map/lmx_commander/native/panels
+      - name: Compile the repository seed and translate the L2 checks
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/panels"
+          mkdir -p "$out"/{tool,src/modules,product}
+          source tools/lmx_dev/target_row.sh
+          lmx_target seed/linux/lmx.build ""
+          cp seed/linux/lmx.{c,lmx} "$out/tool/"
+          gcc $CFLAGS -o "$out/tool/lmx" "$out/tool/lmx.c" $LIBS
+          cp docs/com.mtk.map/lmx_commander/native/panels/*.lm2 "$out/src/modules/"
+          cp docs/com.mtk.map/lmx_commander/native/tables/{sheet,view,changes}.lm2 "$out/src/modules/"
+          printf '%s\n' 'recipe:' '    start: compact' '    packages: modules' '    product: "lmx.c"' '    checks:' >"$out/src/recipe.lm2"
+          echo 'PanelCheck.cases\run()' >"$out/src/program.lm2"
+          "$out/tool/lmx" "$out/src/recipe.lm2" "$out/src" "$out/src/program.lm2" "$out/product"
+      - name: Run the translated checks
+        shell: bash
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/panels/product"
+          source tools/lmx_dev/target_row.sh
+          lmx_target seed/linux/lmx.build ""
+          n=docs/com.mtk.map/lmx_commander/native
+          v=third_party/lmx_c99_compact/vendor
+          d="$v/decnumber"
+          k="$v/kissfft"
+          g="$v/geodesic/src"
+          gcc $CFLAGS -std=c99 -DDECNUMDIGITS=34 -Dkiss_fft_scalar=double \
+            -I"$n/panels" -I"$d" -I"$k" -I"$g" "$out/lmx.c" "$g/geodesic.c" \
+            "$k"/{kiss_fft,kiss_fftr}.c "$d"/{decNumber,decContext}.c -o "$out/lmx" $LIBS
+          "$out/lmx"

@@ -1,0 +1,106 @@
+include: "<stddef.h>"
+import: fx.*
+
+# the same by a letter; 77, or the number of the check
+Body:
+    return: int
+    run:
+        throws: FxKernelFailure ReceiverIndex SequenceElement
+        a :[]int [5 6 7]
+        info :@ FxKernel\arrayInfo(@a)
+        bits :int info\elementBits
+        packed :int info\dense
+        if: bits != 32 || packed != 1
+            return: 1
+        v :@ FxKernel\arrayRead(@a 1)
+        w :@ FxKernel\arrayAdmit(@a v)
+        FxKernel\arrayWrite(@a 0 w)
+        if: a[0] != 6
+            return: 2
+        # a value of int admitted into a double Array is converted by the table
+        d :[]double [0.5 0.5]
+        e :@ FxKernel\arrayAdmit(@d v)
+        FxKernel\arrayWrite(@d 1 e)
+        if: d[1] != 6.0 || d[0] != 0.5
+            return: 3
+        # an Array of addresses gives the stored reference itself
+        x :int 9
+        p :[]@ [@x]
+        q :@int FxKernel\arrayRead(@p 0)
+        if: q@ != 9
+            return: 4
+        return: 0
+
+Beyond:
+    return: int
+    run:
+        throws: FxKernelFailure ReceiverIndex
+        a :[]int [5 6 7]
+        v :@ FxKernel\arrayRead(@a 3)
+        return: 9
+
+First:
+    return: int
+    run:
+        r :int 0
+        r := Body\run()
+        catch:
+            FxKernelFailure:
+                r := 100
+            ReceiverIndex:
+                r := 101
+            SequenceElement:
+                r := 102
+        return: r
+
+Second:
+    return: int
+    run:
+        r :int 0
+        r := Beyond\run()
+        catch:
+            FxKernelFailure:
+                r := 103
+            ReceiverIndex:
+                r := 0
+        return: r
+
+Both:
+    return: int
+    run:
+        r :int First\run()
+        if: r != 0
+            return: r
+        r := Second\run()
+        return: r
+
+Probe:
+    return: int
+    run:
+        r :int Both\run()
+        if: r != 0
+            return: r
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

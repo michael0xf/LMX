@@ -1,10 +1,11 @@
+import: fx.*
 Probe:
     return: int
     run:
         int: got := 0, other := 0
         ---
-            FxKernel\raise(name := "X", payload := 0)
+            p :@ FxKernel\signature(subject := 0)
             catch:
                 FxKernelFailure:
-                    got := 8
+                    got := 7
         return: got

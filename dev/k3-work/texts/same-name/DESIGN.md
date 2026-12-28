@@ -4,6 +4,8 @@ Design; nothing of the kernel is written. To be laid over the released 230 and m
 
 **Rule** (fable_pc, 28 December; html/LMX_semantics 5.4.1, 7.1; docs/spec 704ae77fe). An imported name belongs to the level of its `import` line on a par with the declarations of that level. The list of a method and the DATA of its group are one level. A nested block is a level of its own and hides the outer one. Numbers go in the written order: the DATA of the group, then the CODE; an `import` line gives its declarations at its place, its sources in the order written.
 
+The order of the numbers is fable_pc's reading of semantics 7.1 and :383, not words of the author; the author was told so. If it is turned, one sentence of the contract (704ae77fe) and the rows with `(i)` change, nothing else.
+
 **Today** (229 with the parts of 230, both roads; A gives `const: k :int 6` and `read` = 8)
 
 | Case | Today | Due bare | `(0)` | `(1)` |

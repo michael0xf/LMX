@@ -154,6 +154,8 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 
 В пункте плана и в письме о готовой части стоит строка «черновик: путь» или «черновика нет, искал там-то».
 
+Так же ищут готовую библиотеку на C. Слова автора, 28 декабря 2026 года: «Кстати, не забывайте и про си-либы из библиотеки при разработке, чтобы не писать на lmx то, что написано там где-то уже и может работать заведомо быстрей». Адаптеры лежат в [`docs/core_catalog/bindings`](docs/core_catalog/bindings/README.md) (страницы помощи — у 181 библиотеки), исходники — в `third_party/lmx_c99_compact/vendor`. То, что там уже написано и работает быстрее, на LMX заново не пишут, а подключают адаптером. В строке пункта: «си-библиотека: имя» или «нет, искал в каталоге».
+
 <a id="speed-up-lmx-only"></a>
 **Only LMX is made faster; a script is rewritten in LMX.** The author, 25 December 2026 (verbatim): «ускоряем только LMX, Python не ускоряем а переписываем на LMX». No Python, shell, PowerShell or JavaScript of the project is optimised. A slow script goes up in the queue of [item 19 of the plan](work_plan.md); what the sites cannot work without stays. On 27 December 2026 he added (verbatim): «вообще, лишних сил на иноязычные скрипты не тратьте — они всё равно все переписываются». So a Python, shell, PowerShell or JavaScript script gets only the small mend without which today's work stops; it is not extended, polished or moved to LMX parameters. New checks and tools are written in LMX.
 

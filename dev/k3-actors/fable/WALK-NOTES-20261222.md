@@ -3881,3 +3881,28 @@ after «…и голое `k` неоднозначно.» (semantics :383): ru «
 читают записанную Structure и имён из её `import` не видят.» / en «The first name of a path is looked up as a bare name is; the
 later steps of a path read the written Structure and do not see names from its `import`.» Rows: `A\k` with an own and an
 imported `k` gives the own one; `k\m()` as the first name of a path with both is refused as ambiguous.
+
+**Section 90, the bracket case closed — and my reading of group_nested WITHDRAWN (28 December; haiku's
+dev/k3-work/haiku/samples/indent_census3.out; two checks of mine through the service):** the reader is right to accept
+`f(g(a` / `        b)` / `    c)`. Within ONE region the rule works already: tests/parser/current/group_shallow_line_refused.lmx
+(`D: (` / `        a` / `    b` / `)`) is refused — «bounded form continuation must stay inside the form»; resume_nested.lmx is
+accepted. In group_nested the level at eight spaces is opened inside `g(` and closed with it (grammar :484: «Парная `)` …
+завершает свою область и открытые в ней короткие формы»), so the third line is the first deeper line of `f(`. No two
+readings, no new refusal. The census: no working program has the form; 8 lines outside brackets are files the reader refuses
+anyway, L3 or fixtures; no file mixes tabs and spaces.
+**So of the 149 samples three differ from the book:** `== x` and `#a\b: 1` (the reader refuses, the book accepts) and tabs
+against spaces in indentation (the reader accepts, counting a tab as one character; refused by words). After the fence.
+
+## 92. A call that can fail as the value of a later member of a type group (28 Dec; mac-numbers, the sequences draft; D, mine)
+
+Draft: docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx :50-52 (`@:` / `info := FxSeqInfo\get(source)` /
+`out := FxSeqAllocate\make(info\arrayType count)`), sequences_mutation.lmx :21. Released 230 (mac-numbers's run): «throws
+expression (a call that can fail inside a larger expression)» (walk.lm2 :40527) when the member is not the first; the first
+passes. Read: the draft's lines; layout.lm2 :1719 (the lifting of such a call into a statement of its own); rows lifted_calls,
+root_e099. Nothing run. **The kernel's debt; the draft is not touched.** Each member of a type group is a declaration of its
+own and the call is its whole value; the lifting exists and must serve a later member. It also breaks today's «four writings
+of a type group agree» (28 of 28): not with a failing call. Row asked of mac-numbers in all four writings; Opus names the
+executor.
+Not ruled: «an operation whose operands only a conversion joins» (walk.lm2 :35956) on sequences_core.lmx :40,
+`@: out := (arrayType: []), info := FxSeqInfo\get(out)` — three smallest programs asked (the construction by a TYPE held in a
+variable; the same by a written TYPE; the pointer place receiving it).

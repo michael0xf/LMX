@@ -162,3 +162,9 @@ roads (records, binds, allocations, interning) is the 1.4 to 1.8 G that remains.
    beforehand, so the name table can be reserved exactly (33.6 MB today, by the text's length).
 5. **Road A does not stop:** what remains after C is A's ground on either road.
 Told to the author: the numbers, the bar, and that a full product grows by 9.4 MB if it is built. Not asked.
+
+**Corrections from Opus (28 December):** B1 is done — the acceptance gives the rows to the tool as lists in portions of 300
+since 27 December (tools/lmx_dev/acceptance_by_tool_wsl.sh :385-391, LMX_LIST=1); the judge of section 4.B1 (every product by
+the list equal to its product by a single start: the C, the text, the exit, the words) has no record yet — asked on a sample
+(haiku). And `graph_tool_run.lm2` is no file in git: it is the second build of tests/graph_tool.lm2 by speed's page; speed
+makes it a row so that the refusal on the cast is seen. Plan item 49 carries the bar.

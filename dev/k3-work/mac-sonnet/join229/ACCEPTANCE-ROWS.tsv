@@ -1,0 +1,16 @@
+finally_stop	finally_stop.lm2	FinallyStop\run	12	`sys.endturn()` runs the actions of the scopes it leaves, innermost first
+finally_stop_far	finally_stop_far.lm2	FinallyStopFar\run	12	the turn ended in a callee: its action, then the caller's
+finally_stop_flag	finally_stop_flag.lm2	FinallyStopFlag\run	5	a stop by the Thread's flag, in a loop; a loop of the action runs to its end
+finally_restart	finally_restart.lm2	FinallyRestart\run	1	was a refusal until slice 4: retry, redo, continue and break in scopes
+finally_refused_loop	finally_refused_loop.lm2	FinallyRefusedLoop\run	3	was a refusal until slice 4: a loop inside a scope
+finally_refused_called_loop	finally_refused_called_loop.lm2	FinallyRefusedCalledLoop\run	3	was a refusal until slice 4: a loop in a method called from a scope
+finally_stop_exit	finally_stop_exit.lm2	FinallyStopExit\run	5	an action that returns takes the place of the stop, which comes again at the next loop
+handler_called	handler_called.lm2	HandlerCalled\run	3	a handler of a catch called by its path (books s0896_1)
+handler_called_own	handler_called_own.lm2	HandlerCalledOwn\run	7	the handler's own place shadows the run's
+thrown_text	thrown_text.lm2	ThrownText\run	4	a text written at the throw into a place :@char
+thrown_text_place	thrown_text_place.lm2	ThrownTextPlace\run	116	the same read through the pointer
+thrown_variable	thrown_variable.lm2	ThrownVariable\run	refused:15 throws payload (a value of another TYPE than its place)	an Array named at the throw, as at a call
+yield_for	yield_for.lm2	YieldFor\run	3	`yield` in the body of `for:`
+yield_until	yield_until.lm2	YieldUntil\run	6	`yield` in a block closed by `until:`
+yield_two	yield_two.lm2	YieldTwo\run	112	two `yield` in one body of `for:`
+yield_loop_refused	../programs/yield_loop_refused.lm2	YieldLoopRefused\run	refused:15 A `yield` in the body of `each:` is not written yet. yield in YieldLoopRefused\next	CHANGED: `for:` and `until:` are written, `each:` waits for the form of its references

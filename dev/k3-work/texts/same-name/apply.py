@@ -472,4 +472,183 @@ ed('walk.lm2',
                                 break
                             around := around\\parent
 '''))
+# THE INTERPRETER asks the walk of the translator what a name means, and only where an `import:` line stands near
+ed('layout.lm2',
+('''            running_block :@KernelLmx
+''','''            running_block :@KernelLmx
+            # the block (or the method) of which it was last asked whether an `import:` line stands in it or in a level above it, and the answer
+            import_block :@KernelLmx
+            import_told :int
+'''),
+('''            # how many runs of the interpreter stand in this arena: their places are records of it that no root holds
+''','''            # 1 from the moment a text gives the word `import`: without it no name of a level comes from another source
+            import_met :int
+            # how many runs of the interpreter stand in this arena: their places are records of it that no root holds
+'''),
+)
+ed('names.lm2',
+('''                # the word of the system TYPE `decimal`, met: the roots remember it (layout.lm2, decimal_written)
+''','''                # the word `import`, met (layout.lm2, import_met)
+                if: count = 6U && bytes[0] = 'i' && bytes[1] = 'm' && bytes[2] = 'p' && bytes[3] = 'o' && bytes[4] = 'r' && bytes[5] = 't'
+                    arena\\import_met := 1
+                # the word of the system TYPE `decimal`, met: the roots remember it (layout.lm2, decimal_written)
+'''),
+)
+ed('interpreter.lm2',
+('''        # `(i)name` of an activation: the i-th place of the name, counted from 0 in the order of declaration, among those of the innermost level that has the name (the
+''','''        # what a name of the running block means where `import:` lines stand near it: they give names on a par with the declarations of their level (LMX_semantics 5.4.1, 7.1)
+        state_name_asked_met_to_int:
+            state :@InterpreterState
+            name :@KernelLmx
+            asked :int
+            met :@NameHit
+            return: int
+            # whether an `import:` line stands in the running block or in a level above it; the root of all is not read. Told once a block
+            near:
+                arena :@KernelArena state\\arena
+                if: arena\\import_met = 0 || state\\frame = 0 || state\\running_method = 0
+                    return: 0
+                from :@KernelLmx state\\running_block
+                if: from = 0
+                    from := state\\running_method
+                if: from = state\\import_block
+                    return: state\\import_told
+                told :int 0
+                up :@KernelLmx from
+                while: up != 0 && up\\parent != 0 && told = 0
+                    cells :@@ (cast: (@@) up\\storage)
+                    at :size_t 0U
+                    while: at < length(up)
+                        word :@KernelLmx Names\\arena_slot\\lookup(arena cells + at)
+                        if: word != 0 && length(word) = 6U && Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && Printer\\arena_name_word\\equals(arena word "import") != 0
+                            told := 1
+                            break
+                        at := at + 1U
+                    up := up\\parent
+                state\\import_block := from
+                state\\import_told := told
+                return: told
+            # asked 0 the bare name, else its number from 1: 0 nothing is told (no line is near, or no level has the name); 1 the name is a constant that a line gives, its cell in met;
+            # 2 an own declaration, its number among the own ones in met asked; 3 the level has more bearers than one, or has not that number
+            joined:
+                if: name = 0 || Interpreter\\state_name_asked_met_to_int\\near(state name asked met) = 0
+                    return: 0
+                walking :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)
+                if: walking = 0
+                    return: 0
+                @KernelLmx: kept_wanted := walking\\wanted, kept_group := walking\\group, kept_method := walking\\method, kept_list := walking\\list, kept_found := walking\\found
+                kept_index :size_t walking\\index
+                kept_rule :@char walking\\rule
+                walking\\wanted := name
+                walking\\group := state\\frame\\group
+                walking\\method := state\\running_method
+                walking\\list := state\\running_block
+                if: walking\\list = 0
+                    walking\\list := state\\running_method
+                walking\\index := (cast: (size_t) -1)
+                met\\asked := asked
+                said :int Walk\\state_into_to_int\\find(walking met)
+                given_by :@KernelLmx walking\\copy_owner
+                walking\\copy_owner := 0
+                walking\\copy_merge := 0
+                walking\\wanted := kept_wanted
+                walking\\group := kept_group
+                walking\\method := kept_method
+                walking\\list := kept_list
+                walking\\found := kept_found
+                walking\\index := kept_index
+                walking\\rule := kept_rule
+                if: said = 3
+                    return: 3
+                if: said = 0
+                    return: 0
+                if: given_by != 0 && given_by = met\\owner && met\\cell != 0
+                    word_of :@KernelLmx Names\\arena_address\\lookup(state\\arena (cast: (@) given_by))
+                    if: word_of != 0 && Printer\\arena_name_word\\equals(state\\arena word_of "const") != 0
+                        return: 1
+                return: 2
+        ---
+        # `(i)name` of an activation: the i-th place of the name, counted from 0 in the order of declaration, among those of the innermost level that has the name (the
+'''),
+('''            return: int
+            selected:
+                at :@InterpreterFrame state\\frame
+''','''            return: int
+            selected:
+                joined_met :c.NameHit sys.c\\zero(c.NameHit)
+                if: Interpreter\\state_name_asked_met_to_int\\joined(state name 0 @joined_met) = 3 && Interpreter\\state_name_to_ref_ref\\visible(state name) != 0
+                    return: Interpreter\\state_rule_to_int\\refuse(state "the name is declared more than once at this level; write (i)name")
+                at :@InterpreterFrame state\\frame
+'''),
+('''            # a constant that an `import:` of the running method, of its group or of a group above exposes: its cell in the source. It is read only: an assignment does not ask here
+''','''            # the place that a read of the bare name takes: a constant that an `import:` line nearer than any own declaration gives, else the place of an open frame
+            read:
+                joined_met :c.NameHit sys.c\\zero(c.NameHit)
+                if: Interpreter\\state_name_asked_met_to_int\\joined(state name 0 @joined_met) = 1
+                    return: joined_met\\cell
+                return: Interpreter\\state_name_to_ref_ref\\visible(state name)
+            # a constant that an `import:` of the running method, of its group or of a group above exposes: its cell in the source. It is read only: an assignment does not ask here
+'''),
+('''                    found := Interpreter\\state_name_to_ref_ref\\visible(state named)
+                    # a declaration of a level above, no frame of which is open here (a method run in a copy): its record stands in the graph
+''','''                    found := Interpreter\\state_name_to_ref_ref\\read(state named)
+                    # a declaration of a level above, no frame of which is open here (a method run in a copy): its record stands in the graph
+'''),
+('''                        found :@@ Interpreter\\state_name_to_ref_ref\\visible(state named)
+                        if: found = 0
+                            found := Interpreter\\state_name_to_ref_ref\\declared_in_graph(state named)
+                        if: found = 0 && Printer\\arena_name_word\\equals(arena named "c.lmx_thread_current") != 0
+''','''                        found :@@ Interpreter\\state_name_to_ref_ref\\read(state named)
+                        if: found = 0
+                            found := Interpreter\\state_name_to_ref_ref\\declared_in_graph(state named)
+                        if: found = 0 && Printer\\arena_name_word\\equals(arena named "c.lmx_thread_current") != 0
+'''),
+('''                found :@@ Interpreter\\state_name_index_to_ref_ref\\occurrence(state named (cast: (size_t) answer\\magnitude))
+                if: found = 0 && Interpreter''','''                # own declarations and what the `import:` lines give are numbered together
+                number :size_t (cast: (size_t) answer\\magnitude)
+                joined_met :c.NameHit sys.c\\zero(c.NameHit)
+                joined :int 0
+                if: answer\\magnitude < 1000ULL
+                    joined := Interpreter\\state_name_asked_met_to_int\\joined(state named (cast: (int) number) + 1 @joined_met)
+                if: joined = 2 && joined_met\\asked > 0
+                    number := (cast: (size_t) (joined_met\\asked - 1))
+                found :@@ 0
+                if: joined = 1
+                    found := joined_met\\cell
+                else:
+                    found := Interpreter\\state_name_index_to_ref_ref\\occurrence(state named number)
+                if: found = 0 && Interpreter'''),
+('''                if: name = 0 || state\\frame = 0
+                    return: Interpreter\\flows\\next
+                level :@KernelLmx state\\frame\\group
+                while: level != 0
+                    if: Interpreter\\structure_name_to_size_t\\times(arena level name) != 0U
+''','''                if: name = 0 || state\\frame = 0
+                    return: Interpreter\\flows\\next
+                level :@KernelLmx state\\frame\\group
+                # what the `import:` lines of a level give stands on a par with its own (LMX_semantics 5.4.1, 7.1); the list of the method and its group are one level
+                joined_met :c.NameHit sys.c\\zero(c.NameHit)
+                if: Interpreter\\state_name_asked_met_to_int\\near(state name 0 @joined_met) != 0 && state\\running_method\\parent = level
+                    walking :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)
+                    if: walking = 0
+                        return: Interpreter\\flows\\memory
+                    around :@KernelLmx state\\import_block
+                    while: around != 0
+                        given :@KernelLmx Walk\\state_holder_name_to_ref_lmx\\exposed(walking around name)
+                        bearers :int walking\\named
+                        if: around = state\\running_method
+                            of_group :@KernelLmx Walk\\state_holder_name_to_ref_lmx\\level(walking level name)
+                            if: walking\\named != 0 && (bearers = 0 || walking\\named > 1 || of_group != given)
+                                bearers := bearers + walking\\named
+                        if: bearers > 1
+                            return: Interpreter\\state_rule_to_int\\refuse(state "the name is declared more than once at this level; write (i)name")
+                        if: bearers = 1
+                            return: Interpreter\\flows\\next
+                        if: around = state\\running_method
+                            break
+                        around := around\\parent
+                while: level != 0
+                    if: Interpreter\\structure_name_to_size_t\\times(arena level name) != 0U
+'''),
+)
 print('same-name lies')

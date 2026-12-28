@@ -6,4 +6,4 @@ Proven with `stub_filled.py` in the place of `filled` (it fills only a call with
 
 ## Over 228 (6a9eb0ed1), for 229: `over228.sh TREE`
 
-coder's filled and its conversion, `const:` inputs, then the road by the row (`apply_rowcall` is in 228 already). Generations equal; the 341 rows of 228 with `post:` pass. A result of a library's number TYPE goes the old road: read back by the row from a made Thread it came wrong (`interpreter_decimal`), under study with coder.
+coder's filled and its conversion, `const:` inputs, then the road by the row (`apply_rowcall` is in 228 already). Generations equal; the 341 rows of 228 with `post:` pass. A result of a library's number TYPE goes the old road: read back by the row from a made Thread it came wrong (`interpreter_decimal`): coder's conversion wrote rubbish for module numbers (mended by his `apply_convfix.py`, to come); inputs of such a TYPE go the old road too. Verified again: 341/341.

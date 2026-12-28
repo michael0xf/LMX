@@ -90,7 +90,14 @@ GROUP = '''        arena_method_group_inputs_value_words:
                         count :size_t 0U
                         while: places[count] != 0
                             count := count + 1U
-                        if: Calls\\arena_formals_count_actuals_codes_to_int\\placed(arena places count actuals codes) = 0
+                        # a library's number filled into a made Thread came wrong (interpreter_decimal, `made`): such inputs go the old road
+                        numbers :int 0
+                        each :size_t 0U
+                        while: each < count
+                            if: InterpreterNumbers\\arena_type_to_ref_char\\module(arena Records\\value\\type_of((cast: (@byte) places[each]))) != 0
+                                numbers := 1
+                            each := each + 1U
+                        if: numbers = 0 && Calls\\arena_formals_count_actuals_codes_to_int\\placed(arena places count actuals codes) = 0
                             # `sys.endturn()` in native code leaves by a long jump to a landing of this call's own
                             turn :@ThreadFields Thread\\item_to_ref_ThreadFields\\fields(Thread\\ref_lmx\\current())
                             outer :@ 0

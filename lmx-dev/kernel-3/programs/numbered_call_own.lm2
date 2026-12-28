@@ -1,0 +1,10 @@
+# `(1)read()`: the second of two methods of the own group
+Probe:
+    return: int
+    read:
+        return: 6
+    read:
+        return: 9
+    run:
+        return: (1)read()
+end: Probe

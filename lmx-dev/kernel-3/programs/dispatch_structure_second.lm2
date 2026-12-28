@@ -1,0 +1,29 @@
+# `p :@S @S` passes a branch of another Structure and fits the one whose fields S has
+Model:
+    x :int 0
+Other:
+    z :int 0
+Real:
+    x :double 0.0
+S:
+    x :int 5
+    y :int 1
+Actions:
+    case:
+        first:
+            p :@Other
+            return: int
+            read:
+                return: 1
+        second:
+            p :@Model
+            return: int
+            read:
+                return: 10 + p\x
+Args:
+    p :@S @S
+Probe:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Probe

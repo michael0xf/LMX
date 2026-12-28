@@ -1,0 +1,11 @@
+# book s2933/01a: two groups import one source
+Library:
+    const: limit :int 9
+Stored:
+    import: @Library
+Probe:
+    return: int
+    run:
+        import: @Library
+        return: limit
+end: Probe

@@ -1,0 +1,9 @@
+# a constant of the source by its bare name
+Library:
+    const: limit :int 9
+Probe:
+    return: int
+    run:
+        import: @Library
+        return: limit
+end: Probe

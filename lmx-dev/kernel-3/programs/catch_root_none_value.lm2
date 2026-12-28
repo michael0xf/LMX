@@ -1,0 +1,18 @@
+Probe:
+    return: int
+    run:
+        return: 7
+Risky:
+    value :int
+    return: int
+    attempt:
+        throws: Missed
+        if: value = 0
+            throw: Missed()
+        return: value
+Probe\run()
+---
+    Risky\attempt(5)
+    catch:
+        Missed:
+            return: 3

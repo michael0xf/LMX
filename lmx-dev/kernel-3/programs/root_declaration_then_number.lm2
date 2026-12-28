@@ -1,0 +1,6 @@
+# the same pair at the end of a root: the number is the last statement, its value is the value of the file (LMX_semantics 5.5, 17.1)
+First:
+    return: int
+    run:
+        return: 5
+x :int First\run() 2

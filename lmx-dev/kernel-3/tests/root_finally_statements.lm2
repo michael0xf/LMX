@@ -1,0 +1,10 @@
+# statements between the `finally:` and the value run before the action. 10
+RootFinallyStatements:
+    n :int 4
+    set:
+        RootFinallyStatements\n := 9
+finally: RootFinallyStatements\n := 100
+RootFinallyStatements\set()
+if: RootFinallyStatements\n != 9
+    return: 3
+RootFinallyStatements\n + 1

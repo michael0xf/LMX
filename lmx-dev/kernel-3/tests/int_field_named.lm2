@@ -1,0 +1,46 @@
+include: "<stddef.h>"
+
+# g1138 (LMX_grammar 1138-1151): a branch under case: may bear the name of a TYPE. Tree\case\int\value is 8 by both roads (compiled, and the interpreter over the graph of the same
+# text), and the graph of that text is written by sys.toLmx and read again the same. 0 where all three hold.
+Tree:
+    case:
+        int:
+            value :int 8
+
+IntFieldNamed:
+    import: @layout
+    return: int
+    run:
+        if: Tree\case\int\value != 8
+            return: 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :@char "Tree:\n    case:\n        int:\n            value :int 8\nProbe:\n    return: int\n    read:\n        return: Tree\\case\\int\\value\n"
+        refused :@P0Document 0
+        graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+        if: graph = 0
+            return: 2
+        cells :@@ (cast: (@@) graph\storage)
+        group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+        if: value = 0
+            return: 3
+        back :@KernelLmx sys.toLmx(arena graph)
+        if: back = 0
+            return: 4
+        graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+        right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = 8ULL))
+        if: right = 0 && rule != 0
+            Platform\text\line(rule)
+        Memory\address\free(value)
+        if: right = 0
+            return: 5
+        again :@KernelLmx sys.fromLmx(arena back)
+        if: again = 0
+            return: 6
+        twice :@KernelLmx sys.toLmx(arena again)
+        if: twice = 0 || length(twice) != length(back) || Memory\left_right_count\compare((cast: (@char) twice\storage) (cast: (@char) back\storage) length(back)) != 0
+            return: 7
+        return: 0

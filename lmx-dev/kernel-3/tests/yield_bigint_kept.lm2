@@ -1,0 +1,33 @@
+# a `bigint` holds a reference to its Array: kept across a `yield`, over a turn end and new Arrays, it is the same number (packages: number). 0
+YieldBigintGen:
+    return: int
+    next:
+        big :bigint 100000000000000000000000
+        big := big + 1
+        yield: 1
+        if: big != 100000000000000000000001
+            return: 3
+        return: 2
+YieldBigintKept:
+    turns :int 0
+    wrong :int 0
+    churn:
+        temp :bigint 99999999999999999999999
+        temp := temp + temp
+        return: 0
+    return: int
+    go:
+        YieldBigintKept\turns := YieldBigintKept\turns + 1
+        k :int 0
+        while: k < 300
+            YieldBigintKept\churn()
+            k += 1
+        got :int YieldBigintGen\next()
+        if: YieldBigintKept\turns = 1
+            if: got != 1
+                YieldBigintKept\wrong := 1
+            sys.endturn()
+        if: YieldBigintKept\turns = 2 && got != 2
+            YieldBigintKept\wrong := 1
+        return: YieldBigintKept\wrong
+YieldBigintKept\go()

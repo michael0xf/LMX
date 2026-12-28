@@ -1,0 +1,15 @@
+Probe:
+    return: int
+    run:
+        return: 7
+    fail:
+        throws: Missed
+        throw: Missed()
+    six:
+        return: 6
+Probe\run()
+---
+    Probe\fail()
+    catch:
+        Missed:
+            Probe\six()

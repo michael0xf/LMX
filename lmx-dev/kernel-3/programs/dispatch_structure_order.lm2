@@ -1,0 +1,29 @@
+# the first branch that S satisfies, before the one of its own TYPE
+Model:
+    x :int 0
+Other:
+    z :int 0
+Real:
+    x :double 0.0
+S:
+    x :int 5
+    y :int 1
+Actions:
+    case:
+        first:
+            p :@Model
+            return: int
+            read:
+                return: 20 + p\x
+        second:
+            p :@S
+            return: int
+            read:
+                return: 30 + p\y
+Args:
+    p :@S @S
+Probe:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Probe

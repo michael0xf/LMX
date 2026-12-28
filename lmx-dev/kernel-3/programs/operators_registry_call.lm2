@@ -1,0 +1,18 @@
+# A REGISTRY IN THE ROOT, `sys.operators:` (LMX_semantics 6.2), is data: the program beside it runs, and the method it registers is called by name
+Plain:
+    x :int 80
+    y :int 5
+    return: int
+    addPercent:
+        return: x + x * y / 100
+Binary:
+    left :int 1
+    right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Plain\addPercent)
+        template :lmx @Binary
+Probe:
+    return: int
+    run:
+        return: Plain\addPercent()

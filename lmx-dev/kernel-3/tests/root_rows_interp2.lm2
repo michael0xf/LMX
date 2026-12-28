@@ -1,0 +1,135 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+
+# root_rows_interp2.lm2 (helper, 28 December 2026; opus: path (a), the interpreter's own road for a root, as the Commander's script.lm2 runs its script).
+# Each row is a fresh arena of its own (the interpreter takes the first run of an arena as the program's root, interpreter.lm2:11299 and :5455): a graph
+# that holds a system prefix (one Structure `Sys:`) and then the row's text, read by `continued` into the same arena; the cells before `first` are the
+# system's (arena\system_end := first, as script.lm2 sets it); the run is of the root itself, group and method the graph, a method with no parent
+# (rooted, interpreter.lm2:11169). The value is the exit value in result (interpreter.lm2:8590: the root's last expression). One file, one run.
+# A row not right prints its name; exit 0 where all eight give their value, else the number of rows not right.
+RootRowsInterp2:
+    import: @layout
+    text_expected:
+        prefix :@char
+        text :@char
+        expected :ulonglong
+        words :@char 0
+        return: int
+        # 1 where the root of the text (after the prefix) gives the expected value
+        gives:
+            outer :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: outer = 0
+                return: 0
+            home :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(outer), outer\chunk_size)
+            if: home = 0
+                return: 0
+            root :@KernelLmx Graph\arena_parent_count\create(home 0 2U)
+            if: root = 0
+                return: 0
+            refusal :@P0Document 0
+            settled :size_t 0U
+            failed :int Builder\arena_root_bytes_count_refusal\continued(home root prefix Memory\text\measure(prefix) @refusal @settled)
+            if: failed != 0
+                return: 0
+            first :size_t length(root)
+            failed := Builder\arena_root_bytes_count_refusal\continued(home root text Memory\text\measure(text) @refusal @settled)
+            if: failed != 0
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            saved :size_t home\system_end
+            home\system_end := first
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(home root root 0 value @rule 0 0)
+            home\system_end := saved
+            right :int (cast: (int) (flow = Interpreter\flows\returned && ((value\state = Static\states\known && value\magnitude = expected) || (expected = 0 && value\state = Static\states\none))))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            if: right = 0
+                c.printf("answer %llu negative %d flow %d state %d\n" value\magnitude (cast: (int) value\negative) flow (cast: (int) value\state))
+            Memory\address\free(value)
+            return: right
+        # 1 where the root of the text is refused with exactly the words given (the rule's text, the same comparison as interpreter_check's expected rule): a row right when the refusal comes
+        refuses:
+            outer :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: outer = 0
+                return: 0
+            home :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(outer), outer\chunk_size)
+            if: home = 0
+                return: 0
+            root :@KernelLmx Graph\arena_parent_count\create(home 0 2U)
+            if: root = 0
+                return: 0
+            refusal :@P0Document 0
+            settled :size_t 0U
+            failed :int Builder\arena_root_bytes_count_refusal\continued(home root prefix Memory\text\measure(prefix) @refusal @settled)
+            if: failed != 0
+                return: 0
+            first :size_t length(root)
+            failed := Builder\arena_root_bytes_count_refusal\continued(home root text Memory\text\measure(text) @refusal @settled)
+            if: failed != 0
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            saved :size_t home\system_end
+            home\system_end := first
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(home root root 0 value @rule 0 0)
+            home\system_end := saved
+            right :int (cast: (int) (flow = Interpreter\flows\refused && rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            if: right = 0
+                c.printf("answer %llu negative %d flow %d state %d\n" value\magnitude (cast: (int) value\negative) flow (cast: (int) value\state))
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\nif: 1\n    Probe\\run()\n", (cast: (ulonglong) 85) "") = 0
+            Platform\text\line("row call_in_if: not 85")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\nif: 0\n    Probe\\run()\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row call_in_if_false: not 0")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\n    six:\n        return: 6\nif: 1\n    Probe\\run()\nelse:\n    Probe\\six()\n", (cast: (ulonglong) 85) "") = 0
+            Platform\text\line("row if_else_true: not 85")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\n    six:\n        return: 6\nif: 0\n    Probe\\run()\nelse:\n    Probe\\six()\n", (cast: (ulonglong) 6) "") = 0
+            Platform\text\line("row if_else_false: not 6")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "i :int 3\nif: 1\n    i + 4\n", (cast: (ulonglong) 7) "") = 0
+            Platform\text\line("row sum_in_if: not 7")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\nwhile: 0\n    Probe\\run()\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row while: not 0")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\ni :int 0\nfor: (i := 0) (i < 2) i++\n    Probe\\run()\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row for: not 0")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "return: 3\n", (cast: (ulonglong) 3) "") = 0
+            Platform\text\line("row return_3: not 3")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\nif: 1\n    if: 1\n        Probe\\run()\n", (cast: (ulonglong) 85) "") = 0
+            Platform\text\line("row if_in_if: not 85")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\n---\n    Probe\\run()\n", (cast: (ulonglong) 85) "") = 0
+            Platform\text\line("row block_end_call: not 85")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\refuses("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    run:\n        k :int 0\n        k + 1\nProbe\\run()\n", (cast: (ulonglong) 0) "a statement of this form is not interpreted yet") = 0
+            Platform\text\line("row callee_no_leak: not refused with the words of a statement of this form")
+            failed := failed + 1
+        # the end of the root (LMX_semantics 17.1; 3643 for a loop, 1806 for finally:): a loop at the end gives none; a finally: keeps the retained result
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\nnumbers :[]int [3 5 7]\neach: (item :int) numbers\n    Probe\\run()\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row each_call_end: not 0")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\ngrow:\n    Probe\\run()\nuntil: 1 = 1\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row until_call_end: not 0")
+            failed := failed + 1
+        if: RootRowsInterp2\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 85\n    six:\n        return: 6\nProbe\\run()\nfinally:\n    Probe\\six()\n", (cast: (ulonglong) 85) "") = 0
+            Platform\text\line("row finally_call_end: not 85")
+            failed := failed + 1
+        return: failed

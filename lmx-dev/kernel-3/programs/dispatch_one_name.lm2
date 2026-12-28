@@ -1,0 +1,22 @@
+# two branches of one name, told by the TYPE of the element
+Actions:
+    case:
+        same:
+            x :double
+            return: int
+            read:
+                return: 1
+        same:
+            x :int
+            return: int
+            read:
+                return: 40 + x
+Args:
+    x :int 3
+More:
+    x :double 1.0
+Di10:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args) + dispatch(@Actions, "read", @More)
+end: Di10

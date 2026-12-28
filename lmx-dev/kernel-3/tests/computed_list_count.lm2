@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        n :size_t 2U
+        a :[n]int [5 6 7]
+        return: a[0]

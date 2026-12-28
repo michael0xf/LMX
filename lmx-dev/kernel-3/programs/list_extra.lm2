@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# a list and one piece too many
+# a list and one piece more: the 4 is the next field of the body, a literal as a statement
 LIST_EXTRA:
     return: int
     run:

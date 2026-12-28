@@ -1,0 +1,8 @@
+D:
+    immutable:
+        Inner:
+            n :int 3
+Probe:
+    return: int
+    run:
+        return: D\Inner\n

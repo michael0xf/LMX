@@ -1,0 +1,21 @@
+# no branch has the method
+Actions:
+    case:
+        int:
+            x :int
+            return: int
+            read:
+                return: 11 + x
+    case:
+        double:
+            x :double
+            return: int
+            read:
+                return: 13
+Args:
+    x :int 3
+Di7:
+    return: int
+    run:
+        return: dispatch(@Actions, "write", @Args)
+end: Di7

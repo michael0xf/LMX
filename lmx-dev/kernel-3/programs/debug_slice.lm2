@@ -1,0 +1,168 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# THE DEBUGGER'S FIRST SLICE (DEBUG-STAND-AND-STEP section 6, rows 1-5 and 7) as one program: a worker that computes from 0.75, started stopped (`pause`, then its call);
+# `next` to its return; writes refused (an earlier stand, another value seen, a fraction and a text into an int, a const) and made (300 into a char is 44, 0.8 into the rate);
+# the observation; `continue`; the worker answers 80. Exit 0 = every answer as the page says and the value 80; else the number of the first answer that is not
+Worker:
+    zero :int 0
+    calc:
+        return: int
+        main:
+            rate :double 0.75
+            letter :char 65
+            n :int 5
+            unused :int
+            const: limit :int 9
+            return: (cast: (int) (rate * 100.0)) + Worker\zero
+Seen:
+    import: @layout
+    step :int 0
+    bad :int 0
+    value :int 0
+    done :int 0
+    reply:
+        @KernelLmx: got
+        show:
+            Seen\step := Seen\step + 1
+            text :@KernelLmx sys.toLmx(got)
+            # the reply as a string of C: its bytes copied here, a zero after them
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
+            c.printf("%d: %s\n", Seen\step, said)
+            ok :int 0
+            if: Seen\step = 1
+                ok := (cast: (int) (c.strstr(said, "stand: 1") != 0))
+            if: Seen\step > 1 && Seen\step < 8
+                ok := (cast: (int) (c.strstr(said, "outcome: standing") != 0))
+            if: Seen\step = 8
+                ok := (cast: (int) (c.strstr(said, "another stand") != 0))
+            if: Seen\step = 9
+                ok := (cast: (int) (c.strstr(said, "holds another value") != 0 && c.strstr(said, "0.75") != 0))
+            if: Seen\step = 10
+                ok := (cast: (int) (c.strstr(said, "outcome: refused") != 0))
+            # the words of the refused fraction before are not said again
+            if: Seen\step = 11
+                ok := (cast: (int) (c.strstr(said, "outcome: refused") != 0 && c.strstr(said, "from double") = 0))
+            if: Seen\step = 12
+                ok := (cast: (int) (c.strstr(said, "const place is not written") != 0))
+            if: Seen\step = 13
+                ok := (cast: (int) (c.strstr(said, "former: 'A'") != 0))
+            if: Seen\step = 14
+                ok := (cast: (int) (c.strstr(said, "former: 0.75") != 0))
+            if: Seen\step = 15
+                ok := (cast: (int) (c.strstr(said, "rate :double 0.8") != 0 && c.strstr(said, "letter :char ','") != 0 && c.strstr(said, "limit :int 9") != 0 && c.strstr(said, "unused :int") != 0 && c.strstr(said, "unused :int 0") = 0))
+            if: Seen\step = 16
+                ok := (cast: (int) (c.strstr(said, "outcome: running") != 0))
+            if: ok = 0 && Seen\bad = 0
+                Seen\bad := Seen\step
+            other :@ Client\worker
+            # six `next`: the stands of the five declarations, the `const:` block and its one line; the seventh stands at the return
+            if: Seen\step < 7
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "next")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 7
+                old :double 0.75
+                new :double 0.8
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := 1, call := 1, place := "rate", seen := old, value := new)
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 8
+                other_value :double 0.5
+                new2 :double 0.8
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := 7, call := 1, place := "rate", seen := other_value, value := new2)
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 9
+                half :double 2.5
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := 7, call := 1, place := "n", seen := 5, value := half)
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 10
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := 7, call := 1, place := "n", seen := 5, value := "five")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 11
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := 7, call := 1, place := "limit", seen := 9, value := 10)
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 12
+                was :char 65
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := 7, call := 1, place := "letter", seen := was, value := 300)
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 13
+                old3 :double 0.75
+                new3 :double 0.8
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "write", stand := 7, call := 1, place := "rate", seen := old3, value := new3)
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 14
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "observe")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 15
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "continue")
+                    answer:
+                        Seen\reply\show
+    result:
+        number :int
+        take:
+            Seen\value := number
+            Seen\done := 1
+Client:
+    turns :int 0
+    worker :@ 0
+    return: int
+    go:
+        Client\turns := Client\turns + 1
+        if: Client\turns = 1
+            Client\worker := sys.thread(@Worker)
+            other :@ Client\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "pause")
+                answer:
+                    Seen\reply\show
+            post:
+                ask:
+                    other\calc\main()
+                answer:
+                    Seen\result\take
+        if: (Seen\done = 0 || Seen\step < 16) && Client\turns < 400
+            sys.endturn()
+        c.printf("answers %d, value %d, first wrong %d\n", Seen\step, Seen\value, Seen\bad)
+        if: Seen\bad != 0
+            return: Seen\bad
+        if: Seen\step != 16 || Seen\value != 80
+            return: 99
+        return: 0
+Client\go()

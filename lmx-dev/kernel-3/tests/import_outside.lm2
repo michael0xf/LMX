@@ -1,0 +1,11 @@
+# a name imported inside a nested block is not visible after the block: refused
+Library:
+    const: x :int 4
+    return: int
+Root:
+    return: int
+    run:
+        if: (1 < 2)
+            import: @Library
+        return: x
+end: Root

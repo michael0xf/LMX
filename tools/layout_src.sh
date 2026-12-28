@@ -26,11 +26,11 @@ files_of() {
         graph) echo "graph builder fold admission l1_graph printer writer graph_walk graph_put graph_tool address_table" ;;
         expression) echo "operations operand static" ;;
         binding) echo "modifiers" ;;
-        interpreter) echo "interpreter interpreter_post interpreter_numbers door native_rows" ;;
+        interpreter) echo "interpreter interpreter_post interpreter_debug interpreter_numbers door native_rows" ;;
         translator) echo "walk walk_text translator native_thunks unit unit_check unit_declarations unit_text calls lower_text target sys catalogue" ;;
         l1) echo "l1_cname l1_emit_decl l1_emit_expr l1_emit_fn l1_emit_header l1_emit_stmt l1_headers l1_path l1_platform l1_state l1_text l1_unit splice" ;;
         cdoor) echo "cdoor cdoor_records atomic_doors l1_receivers layout thread_tls callback platform" ;;
-        thread) echo "message thread thread_mail post deliver exchange schedule turn executor executor_mail manager running_lane running_work service settle orphan child reparent process_deadline stub execution_roots retention collection graph_transfer clock" ;;
+        thread) echo "message thread thread_mail control post deliver exchange schedule turn executor executor_mail manager running_lane running_work service settle orphan child reparent process_deadline stub execution_roots retention collection graph_transfer clock" ;;
         tool) echo "recipe tool" ;;
     esac
 }

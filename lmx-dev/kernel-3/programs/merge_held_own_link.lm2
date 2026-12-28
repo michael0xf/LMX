@@ -1,0 +1,17 @@
+# a branch with a reference inside itself
+independent:
+    immutable:
+        Branch:
+            in:
+                k :int 4
+            r :@ @in
+Holder:
+    link :@ @Branch
+Extra:
+    z :int 1
+Mh3:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\link = @Branch)) * 10 + Branch\in\k
+end: Mh3

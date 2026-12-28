@@ -1,0 +1,14 @@
+# `@(A\G)` of a group of methods is the address of that Structure
+A:
+    G:
+        k :int 3
+        return: int
+        read:
+            return: 6 + k
+Probe:
+    return: int
+    run:
+        p :@ 0
+        p := @(A\G)
+        return: (cast: (int) (p = @(A\G))) + 1
+end: Probe

@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# computed_list.lm2 (mac-numbers, 28 December): a written list where an axis is computed, both roads
+Body:
+    return: int
+    run:
+        n :size_t 2U
+        a :[n]int [5 6]
+        b :[n][3]int [1 2 3 4 5 6]
+        if: a[0] != 5 || a[1] != 6 || length(a) != 2U
+            return: 1
+        if: length(b) != 6U || b[0] != 1 || b[5] != 6
+            return: 2
+        a[1] := 9
+        if: a[1] != 9
+            return: 3
+        return: 0
+
+Probe:
+    return: int
+    run:
+        return: Body\run()

@@ -1,0 +1,10 @@
+# the Structure holds no `case`
+Actions:
+    x :int 1
+Args:
+    x :int 3
+Di8:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Di8

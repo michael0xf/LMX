@@ -1,0 +1,14 @@
+Probe:
+    return: int
+    run:
+        return: 7
+    fail:
+        throws: Missed
+        throw: Missed()
+Probe\run()
+x :int 0
+---
+    Probe\fail()
+    catch:
+        Missed:
+            x := 1

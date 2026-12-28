@@ -1072,6 +1072,12 @@ immutable:
             return: int
             # THE ONE CALL of a letter and of an answer, on the lane of the Thread whose graph holds the method: found by its names, checked as an ordinary call, made once; its value in value. Why it refuses is in words
             called:
+                made :int made_once()
+                current :@KernelLmx Thread\ref_lmx\current()
+                if: current != 0
+                    InterpreterDebug\thread_value_to_int\ended(current value made)
+                return: made
+            made_once:
                 words@ := 0
                 if: method = 0
                     words@ := "a letter calls a method that is not there"
@@ -1121,6 +1127,14 @@ immutable:
                     return: Exchange\served\memory
                 words :@char 0
                 handles :@KernelLmx (cast: (@KernelLmx) Exchange\letter_index\cell(letter Exchange\fields\handles))
+                if: Control\letter_to_int\control(letter) != 0
+                    Memory\address\free(value)
+                    refusal :@char Control\thread_letter_to_ref_char\idle(Thread\ref_lmx\current() letter)
+                    if: refusal = 0
+                        return: Exchange\served\done
+                    if: Exchange\arena_from_to_wait_words\refused(arena Thread\ref_lmx\current() asker wait@ refusal) != 0
+                        return: Exchange\served\memory
+                    return: Exchange\served\refused
                 asked :@KernelLmx Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) path)
                 if: Exchange\arena_method_handles_to_int\covered(arena asked handles) = 0
                     Memory\address\free(value)

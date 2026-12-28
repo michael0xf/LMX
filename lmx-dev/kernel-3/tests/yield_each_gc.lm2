@@ -1,0 +1,49 @@
+# yield_each_gc: the generator's each: runs over its own input array and writes its own local array; yield: item gives each value.
+# Between two values the turn ends (sys.endturn; the root restarts at its first line, the pattern of yield_turns.lm2, 17.7), and a collection
+# can run there. Each turn makes 300 new arrays, so the memory a collection frees is reused. The program returns 0 when the values 3, 5, 7
+# arrive in order (digits 357), their sum is 15, the count is 3, and 1200 arrays were made (junk 3600); anything else returns 1.
+YieldEachGen:
+    numbers :[]int [3 5 7]
+    return: int
+    next:
+        throws: Stop
+        marks :[]int [0 0 0]
+        each: (item :int) numbers
+            marks[0] := item
+            yield: item
+            marks[1] := marks[0]
+        throw: Stop()
+YieldEachGc:
+    turns :int 0
+    total :int 0
+    count :int 0
+    digits :int 0
+    junk :int 0
+    stopped :int 0
+    got :int 0
+    wrong :int 0
+    churn:
+        temp :[]int [7 7 7]
+        return: (cast: (int) length(temp))
+    return: int
+    go:
+        YieldEachGc\turns := YieldEachGc\turns + 1
+        k :int 0
+        while: k < 300
+            YieldEachGc\junk := YieldEachGc\junk + YieldEachGc\churn()
+            k += 1
+        YieldEachGc\got := YieldEachGen\next()
+        catch:
+            Stop:
+                YieldEachGc\stopped := 1
+        ---
+        if: YieldEachGc\stopped = 0
+            YieldEachGc\total := YieldEachGc\total + YieldEachGc\got
+            YieldEachGc\digits := YieldEachGc\digits * 10 + YieldEachGc\got
+            YieldEachGc\count := YieldEachGc\count + 1
+            sys.endturn()
+        if: YieldEachGc\stopped = 1
+            if: YieldEachGc\total != 15 || YieldEachGc\digits != 357 || YieldEachGc\count != 3 || YieldEachGc\junk != 3600
+                YieldEachGc\wrong := 1
+        return: YieldEachGc\wrong
+YieldEachGc\go()

@@ -1,0 +1,9 @@
+# text_mid_method: a text literal in the middle of a method has no effect: 70 + 7 = 77 (opus, 27 Dec)
+TextMidMethod:
+    return: int
+    run:
+        total :int 70
+        """beta"""
+        total += 7
+        return: total
+end: TextMidMethod

@@ -1,0 +1,13 @@
+# a local Array is a place a suspended activation keeps by its reference: read before and after the `yield`; 5, then 3 + 7: 15
+YieldArrayKept:
+    return: int
+    next:
+        numbers :[]int [3 5 7]
+        yield: numbers[1]
+        yield: numbers[0] + numbers[2]
+        return: 9
+    run:
+        a :int YieldArrayKept\next()
+        b :int YieldArrayKept\next()
+        return: a + b
+end: YieldArrayKept

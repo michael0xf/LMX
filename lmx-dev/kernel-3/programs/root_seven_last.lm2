@@ -1,0 +1,7 @@
+# root_seven_last: the root's last statement is the literal 7, so the exit is 7 (LMX_semantics 17.1); the call before it is dropped
+Five:
+    return: int
+    run:
+        return: 5
+Five\run()
+7

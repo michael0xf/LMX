@@ -1,0 +1,10 @@
+# a constant of the source by its bare name, `import:` in the method block
+Library:
+    const: k :int 7
+    return: int
+Root:
+    return: int
+    run:
+        import: @Library
+        return: k
+end: Root

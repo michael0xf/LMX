@@ -1,0 +1,31 @@
+include: "<stddef.h>"
+
+# sys_descriptor_structure.lm2 (mac-numbers, 28 December): sys.descriptor of a Structure reads its header fields
+Held:
+    x :int 5
+    y :int 6
+
+Body:
+    return: int
+    run:
+        d :@ sys.descriptor(Held)
+        # all three read
+        if: (cast: (int) (d\length)@) != 2
+            return: 1
+        if: (cast: (@byte) (d\parent)@) = 0
+            return: 2
+        if: (cast: (@byte) (d\storage)@) = 0
+            return: 3
+        p :@Held @Held
+        e :@ sys.descriptor(p)
+        if: (cast: (int) (e\length)@) != 2
+            return: 4
+        g :@ sys.descriptor(@Held)
+        if: (cast: (int) (g\length)@) != 2
+            return: 5
+        return: 0
+
+Probe:
+    return: int
+    run:
+        return: Body\run()

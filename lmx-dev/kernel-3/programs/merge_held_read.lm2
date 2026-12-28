@@ -1,0 +1,19 @@
+# the branch is read through the copy; the rest of the copy is its own
+independent:
+    immutable:
+        Branch:
+            x :int 8
+            in:
+                k :int 4
+Holder:
+    link :@ @Branch
+    n :int 5
+Extra:
+    z :int 1
+Mh5:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\n := 6
+        return: m\link\x * 10 + Holder\n
+end: Mh5

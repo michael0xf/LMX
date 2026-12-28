@@ -1567,7 +1567,60 @@ SljitInt:
             return: 106
         fault := 0
         code_deep33 :@ SljitEmit\method\compile(group_deep33, SljitInt\node_word\named(group_deep33 "deep33"), @fault)
-        if: code_deep33 != 0 || fault != 15
-            return: 103
+        if: code_deep33 = 0 || fault != 0
+            return: 111
+        f_deep33 :@S code_deep33
+        live_deep33 :@KernelLmx SljitInt\node_word\named(own_probe "g_deep33")
+        method_deep33 :@KernelLmx SljitInt\node_word\named(live_deep33 "deep33")
+        if: live_deep33 = 0 || method_deep33 = 0
+            return: 112
+        a_deep33_0 :int 0
+        b_deep33_0 :int 0
+        c_deep33_0 :int Probe\g_deep33\deep33(a_deep33_0, b_deep33_0)
+        if: f_deep33(a_deep33_0, b_deep33_0) != c_deep33_0
+            return: 113
+        i_deep33_0 :longlong 0
+        if: SljitInt\walked\asked(live_deep33, method_deep33, a_deep33_0, b_deep33_0, @i_deep33_0) = 0 || i_deep33_0 != (cast: (longlong) c_deep33_0)
+            return: 114
+        a_deep33_1 :int 3
+        b_deep33_1 :int 4
+        c_deep33_1 :int Probe\g_deep33\deep33(a_deep33_1, b_deep33_1)
+        if: f_deep33(a_deep33_1, b_deep33_1) != c_deep33_1
+            return: 113
+        i_deep33_1 :longlong 0
+        if: SljitInt\walked\asked(live_deep33, method_deep33, a_deep33_1, b_deep33_1, @i_deep33_1) = 0 || i_deep33_1 != (cast: (longlong) c_deep33_1)
+            return: 114
+        a_deep33_2 :int 0 - 3
+        b_deep33_2 :int 4
+        c_deep33_2 :int Probe\g_deep33\deep33(a_deep33_2, b_deep33_2)
+        if: f_deep33(a_deep33_2, b_deep33_2) != c_deep33_2
+            return: 113
+        i_deep33_2 :longlong 0
+        if: SljitInt\walked\asked(live_deep33, method_deep33, a_deep33_2, b_deep33_2, @i_deep33_2) = 0 || i_deep33_2 != (cast: (longlong) c_deep33_2)
+            return: 114
+        a_deep33_3 :int 5
+        b_deep33_3 :int 0 - 7
+        c_deep33_3 :int Probe\g_deep33\deep33(a_deep33_3, b_deep33_3)
+        if: f_deep33(a_deep33_3, b_deep33_3) != c_deep33_3
+            return: 113
+        i_deep33_3 :longlong 0
+        if: SljitInt\walked\asked(live_deep33, method_deep33, a_deep33_3, b_deep33_3, @i_deep33_3) = 0 || i_deep33_3 != (cast: (longlong) c_deep33_3)
+            return: 114
+        a_deep33_4 :int 0 - 11
+        b_deep33_4 :int 0 - 13
+        c_deep33_4 :int Probe\g_deep33\deep33(a_deep33_4, b_deep33_4)
+        if: f_deep33(a_deep33_4, b_deep33_4) != c_deep33_4
+            return: 113
+        i_deep33_4 :longlong 0
+        if: SljitInt\walked\asked(live_deep33, method_deep33, a_deep33_4, b_deep33_4, @i_deep33_4) = 0 || i_deep33_4 != (cast: (longlong) c_deep33_4)
+            return: 114
+        a_deep33_5 :int 46000
+        b_deep33_5 :int 46000
+        c_deep33_5 :int Probe\g_deep33\deep33(a_deep33_5, b_deep33_5)
+        if: f_deep33(a_deep33_5, b_deep33_5) != c_deep33_5
+            return: 113
+        i_deep33_5 :longlong 0
+        if: SljitInt\walked\asked(live_deep33, method_deep33, a_deep33_5, b_deep33_5, @i_deep33_5) = 0 || i_deep33_5 != (cast: (longlong) c_deep33_5)
+            return: 114
         return: 0
 end: SljitInt

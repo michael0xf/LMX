@@ -1,0 +1,19 @@
+# it refers to another immutable Structure: kept
+immutable:
+    Fixed:
+        n :int 1
+independent:
+    immutable:
+        Branch:
+            k :int 4
+            link :@ @Fixed
+Holder:
+    to :@ @Branch
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\to = @Branch)) + 1
+end: Probe

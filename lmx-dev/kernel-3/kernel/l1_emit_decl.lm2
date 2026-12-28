@@ -366,6 +366,12 @@ immutable:
                 printed_size := length(written_name)
                 if: printed = 0 || base = 0
                     return: refusal\refuse(rule\declaration(), owner\of(arena current name))
+                # a result whose TYPE is named by a path (`@at\Parts`): a pointer to a Structure of another group, spelled as `@Parts` is
+                if: name != 0 && base@ = '\\'
+                    base := "void"
+                    base_size := 4U
+                    if: steps = 0U
+                        steps := 1U
                 if: noted != 0
                     if: steps != 0U
                         if: LowerOut\text_word_to_int\add(noted "@ ") != 0

@@ -1,0 +1,30 @@
+include: "<stddef.h>"
+
+# sys_descriptor_array.lm2 (mac-numbers, 28 December): sys.descriptor of an Array gives the addresses of its header fields
+Body:
+    return: int
+    run:
+        a :[]int [7 8 9]
+        d :@LmxDescriptor sys.descriptor(a)
+        # the three addresses are the live fields of the Array's header
+        if: (d\length)@ != 3U
+            return: 1
+        if: (cast: (@int) (d\storage)@)[1] != 8
+            return: 2
+        (d\length)@ := 2U
+        if: length(a) != 2U
+            return: 3
+        (d\length)@ := 3U
+        if: a[2] != 9
+            return: 4
+        # as the books write it, with no Model: the place takes the one of the value
+        e :[]int [4 5]
+        h :@ sys.descriptor(e)
+        if: (cast: (int) (h\length)@) != 2 || (cast: (int) length(h)) != 3
+            return: 5
+        return: 0
+
+Probe:
+    return: int
+    run:
+        return: Body\run()

@@ -1,0 +1,70 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# A CONTROL CALL KEPT, AND A TURN THAT MEETS NO POINT (fable_pc, 28 December): a `pause` kept on an idle Thread, then a letter whose method runs by its machine code.
+# No stand is owed; the reply is: `finished` with the value. The same letter again, with no call kept, gives its ordinary answer and nothing else.
+# Exit 0 = one control reply that says so, and both calls gave 42
+Plain:
+    calc:
+        return: int
+        sum:
+            x :int 40
+            return: x + 2
+Seen:
+    import: @layout
+    replies :int 0
+    value :int 0
+    bad :int 1
+    done :int 0
+    reply:
+        @KernelLmx: got
+        show:
+            Seen\replies := Seen\replies + 1
+            text :@KernelLmx sys.toLmx(got)
+            # the reply as a string of C: its bytes copied here, a zero after them
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
+            c.printf("pause answered: %s\n", said)
+            if: c.strstr(said, "outcome: finished") != 0 && c.strstr(said, "value: 42") != 0
+                Seen\bad := 0
+    result:
+        number :int
+        take:
+            Seen\value := Seen\value + number
+            Seen\done := Seen\done + 1
+Client:
+    turns :int 0
+    worker :@ 0
+    return: int
+    go:
+        Client\turns := Client\turns + 1
+        if: Client\turns = 1
+            Client\worker := sys.thread(@Plain)
+            other :@ Client\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "pause")
+                answer:
+                    Seen\reply\show
+            post:
+                ask:
+                    other\calc\sum()
+                answer:
+                    Seen\result\take
+            post:
+                ask:
+                    other\calc\sum()
+                answer:
+                    Seen\result\take
+        if: (Seen\done < 2 || Seen\replies < 1) && Client\turns < 200
+            sys.endturn()
+        c.printf("replies %d, value %d\n", Seen\replies, Seen\value)
+        return: (cast: (int) (Seen\bad != 0 || Seen\value != 84 || Seen\replies != 1))
+Client\go()

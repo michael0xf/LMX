@@ -1,0 +1,29 @@
+# a field of another TYPE, a field that is not there
+Model:
+    x :int 0
+Other:
+    z :int 0
+Real:
+    x :double 0.0
+S:
+    x :int 5
+    y :int 1
+Actions:
+    case:
+        first:
+            p :@Real
+            return: int
+            read:
+                return: 1
+        second:
+            p :@Other
+            return: int
+            read:
+                return: 2
+Args:
+    p :@S @S
+Probe:
+    return: int
+    run:
+        return: dispatch(@Actions, "read", @Args)
+end: Probe

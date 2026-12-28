@@ -864,6 +864,8 @@ immutable:
             declaring:
                 if: cell = 0 || name = 0 || length(name) = 0U
                     return: 0
+                if: Builder\arena_cell_to_int\branch(arena cell) != 0
+                    return: 0
                 # a head that begins with @ or [ writes a TYPE, a pointer or an Array; else it is a system TYPE word
                 first :char ((cast: (@char) name\storage))[0]
                 if: first != '@' && first != '[' && Types\arena_bytes_description\get(arena (cast: (@char) name\storage) length(name)) = 0
@@ -877,6 +879,17 @@ immutable:
                         return: 0
                     at := at + 1U
                 return: 1
+        ---
+        arena_cell_to_int:
+            arena :@KernelArena
+            cell :@KernelLmx
+            return: int
+            # 1 where cell is the block of a Frame that stands directly under `case`: a branch Structure, whatever word names it, never a type group (LMX_grammar 6.2)
+            branch:
+                if: cell = 0 || cell\parent = 0
+                    return: 0
+                over :@KernelLmx Names\arena_address\lookup(arena (cast: (@) cell\parent))
+                return: (cast: (int) (over != 0 && length(over) = 4U && Printer\arena_name_word\equals(arena over "case") != 0))
         ---
         arena_include_to_int:
             arena :@KernelArena
@@ -2044,7 +2057,6 @@ immutable:
                 if: level = 0 || name = 0
                     return: 0
                 reason :int 0
-                system :int Builder\arena_asker_to_int\systems(arena level position)
                 here :@KernelLmx level
                 while: here != 0
                     cut_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) here))
@@ -2077,7 +2089,7 @@ immutable:
                     if: here\parent = 0 && matches != 0U && Walk\arena_name_to_int\heads_statement(arena name) != 0
                         found := 0
                         matches := 0U
-                    if: here\parent = 0 && arena\system_end != 0U && system = 0 && matches != 0U
+                    if: here\parent = 0 && arena\system_end != 0U && matches != 0U && Builder\arena_asker_to_int\systems(arena level position) = 0
                         Builder\arena_root_cells_to_int\seen_by_program(arena here name @found @matches)
                     if: matches > 1U && reason = 0
                         reason := 5

@@ -1,0 +1,7 @@
+# names_plain: a group with one field x, the value 4, and Names\x (no space, no backquotes) is 4 (opus, 28 December: the rows with and without the space).
+Names:
+    x: 4
+Probe:
+    return: int
+    run:
+        return: Names\x

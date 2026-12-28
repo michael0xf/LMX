@@ -1,9 +1,0 @@
-# the first slice of `yield` refuses, by its words, a `yield` where a place that is no scalar is seen: what it holds would have to be kept from the collector
-YieldReferenceRefused:
-    return: int
-    next:
-        numbers :[]int [3 5 7]
-        yield: numbers[1]
-        return: 9
-    run:
-        return: YieldReferenceRefused\next()

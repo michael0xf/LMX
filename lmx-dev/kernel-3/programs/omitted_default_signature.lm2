@@ -1,0 +1,30 @@
+# AN INPUT LEFT OUT OF A CALL THROUGH A POINTER TO A SIGNATURE (LMX_semantics 7.2): the default is the CALLED method's, not the signature's. 0, or the number of the check
+Contract :: (x :int 1; return: int)
+Plain:
+    n :int 2
+    return: int
+    read:
+        return: n
+Taking:
+    x :int 5
+    return: int
+    read:
+        return: x
+ViaPlain:
+    return: int
+    run:
+        p :@Contract @(Plain\read)
+        return: p()
+ViaTaking:
+    return: int
+    run:
+        q :@Contract @(Taking\read)
+        return: q()
+Probe:
+    return: int
+    run:
+        if: ViaPlain\run() != 2
+            return: 1
+        if: ViaTaking\run() != 5
+            return: 2
+        return: 0

@@ -1,0 +1,57 @@
+include: "<stddef.h>"
+
+# the same by a letter; 77, or the number of the check
+Held:
+    x :int 5
+    y :int 6
+
+Body:
+    return: int
+    run:
+        d :@ sys.descriptor(Held)
+        # all three read
+        if: (cast: (int) (d\length)@) != 2
+            return: 1
+        if: (cast: (@byte) (d\parent)@) = 0
+            return: 2
+        if: (cast: (@byte) (d\storage)@) = 0
+            return: 3
+        p :@Held @Held
+        e :@ sys.descriptor(p)
+        if: (cast: (int) (e\length)@) != 2
+            return: 4
+        g :@ sys.descriptor(@Held)
+        if: (cast: (int) (g\length)@) != 2
+            return: 5
+        return: 0
+
+Probe:
+    return: int
+    run:
+        r :int Body\run()
+        if: r != 0
+            return: r
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

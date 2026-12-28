@@ -1,0 +1,18 @@
+# the branch refers to a Structure that is not immutable: refused, not hidden by copying (LMX_semantics 14.3.3, 9.3.2)
+Mutable:
+    n :int 1
+independent:
+    immutable:
+        Branch:
+            k :int 4
+            link :@ @Mutable
+Holder:
+    to :@ @Branch
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\to = @Branch)) + 1
+end: Probe

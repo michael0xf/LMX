@@ -13,7 +13,7 @@ immutable:
                     return: Post\status\invalid
                 box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
                 if: queue = Post\lane\inbox
-                    return: Post\arena_box_target_donor\accept(arena box target donor)
+                    return: Control\arena_item_target_donor_to_int\accept(arena item box target donor)
                 if: queue = Post\lane\outbox
                     if: donor != 0 && donor != arena
                         return: Post\status\refused

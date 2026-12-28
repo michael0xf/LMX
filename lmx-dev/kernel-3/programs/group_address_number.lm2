@@ -1,0 +1,16 @@
+# two methods of one name in such a source, by their numbers
+A:
+    G:
+        return: int
+        read:
+            return: 6
+        read:
+            return: 9
+Probe:
+    return: int
+    run:
+        import: @(A\G)
+        n :int (0)read() * 10
+        n += (1)read()
+        return: n
+end: Probe

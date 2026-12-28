@@ -1,0 +1,12 @@
+# the same, `import:` in the group of the method
+Library:
+    x :int 5
+    return: int
+    read:
+        return: x + 2
+Probe:
+    import: @Library
+    return: int
+    run:
+        return: read()
+end: Probe

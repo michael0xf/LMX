@@ -1,0 +1,20 @@
+# `worker\sys.interpreter(mode := "debug", action := "next")` posted to a worker: until its halves stand the recipient does not know the operation
+Quiet:
+    x :int 0
+Counted:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            Counted\worker := sys.thread(@Quiet)
+            other :@ Counted\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "next")
+        if: Counted\n < 50
+            sys.endturn()
+        sys.platform\text_code\line("sent", Counted\n)
+        return: 0
+Counted\go()

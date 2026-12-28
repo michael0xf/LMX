@@ -1,0 +1,120 @@
+# row9.lm2 (helper, 28 December 2026; DEBUG-STAND-AND-STEP section 6, row 9, FIRST HALF ONLY: a letter the child laid before the stand has not arrived while it
+# stands and arrives after its turn). The second half (`success` is not set at a stand) is not in this program: user code has no `success` field (finder, 28
+# December: the kernel reads it through Memory flags only). The shape is fifth's (28 December): the parent makes a Thread reference of itself (me) and passes
+# it to the child's method; the child keeps it as `back`, lays a letter to the parent's observer (back\Seen\note\take()) and then sets `laid`. The parent pauses
+# the child, starts the method, and steps with `next` (and `observe`) until the observation shows `laid :int 1`: the letter is laid, the child stands after it.
+# Then the letter must not have arrived; the parent continues the child; the letter must have arrived, and the value must be 75.
+# Exit 0 = so; 1 = the letter arrived while the child stood, or the child did not stand; 2 = the value or the arrival is wrong; 3 = the observation never
+# showed the letter laid (the positive control failed).
+include: "<stdio.h>"
+include: "<string.h>"
+Worker:
+    zero :int 0
+    calc:
+        return: int
+        main:
+            back :@
+            laid :int 0
+            rate :double 0.75
+            post:
+                ask:
+                    back\Seen\note\take()
+            laid := 1
+            return: (cast: (int) (rate * 100.0)) + Worker\zero
+Seen:
+    import: @layout
+    step :int 0
+    last :int 0
+    standing :int 0
+    laid_seen :int 0
+    continued :int 0
+    arrived :int 0
+    bad :int 0
+    value :int 0
+    done :int 0
+    note:
+        take:
+            Seen\arrived := Seen\arrived + 1
+    reply:
+        @KernelLmx: got
+        show:
+            Seen\step := Seen\step + 1
+            text :@KernelLmx sys.toLmx(got)
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
+            c.printf("%d: %s\n", Seen\step, said)
+            if: Seen\step = 1
+                Seen\standing := (cast: (int) (c.strstr(said, "outcome: standing") != 0))
+            if: Seen\laid_seen = 0 && c.strstr(said, "laid :int 1") != 0
+                Seen\laid_seen := 1
+                if: Seen\arrived != 0
+                    Seen\bad := 1
+            other :@ Client\worker
+            if: Seen\laid_seen = 0 && Seen\bad = 0 && Seen\step < 16
+                if: Seen\last = 1
+                    Seen\last := 2
+                    post:
+                        ask:
+                            other\sys.interpreter(mode := "debug", action := "observe")
+                        answer:
+                            Seen\reply\show
+                else:
+                    Seen\last := 1
+                    post:
+                        ask:
+                            other\sys.interpreter(mode := "debug", action := "next")
+                        answer:
+                            Seen\reply\show
+            if: Seen\laid_seen = 0 && Seen\bad = 0 && Seen\step >= 16
+                Seen\bad := 3
+            if: Seen\continued = 0 && (Seen\laid_seen != 0 || Seen\bad = 3)
+                Seen\continued := 1
+                Seen\last := 3
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "continue")
+                    answer:
+                        Seen\reply\show
+    result:
+        number :int
+        take:
+            Seen\value := number
+            Seen\done := 1
+Client:
+    turns :int 0
+    worker :@ 0
+    return: int
+    go:
+        Client\turns := Client\turns + 1
+        if: Client\turns = 1
+            me :@ Thread.ref_lmx\current()
+            Client\worker := sys.thread(@Worker)
+            other :@ Client\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "pause")
+                answer:
+                    Seen\reply\show
+            post:
+                ask:
+                    other\calc\main(me)
+                answer:
+                    Seen\result\take
+        if: (Seen\done = 0 || Seen\arrived < 1) && Client\turns < 400
+            sys.endturn()
+        c.printf("steps %d, standing %d, laid seen %d, arrived %d, value %d, bad %d\n", Seen\step, Seen\standing, Seen\laid_seen, Seen\arrived, Seen\value, Seen\bad)
+        if: Seen\bad != 0
+            return: Seen\bad
+        if: Seen\standing = 0
+            return: 1
+        if: Seen\value != 75 || Seen\arrived != 1
+            return: 2
+        return: 0
+Client\go()

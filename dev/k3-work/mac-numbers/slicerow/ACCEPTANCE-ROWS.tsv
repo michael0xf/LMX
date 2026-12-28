@@ -1,0 +1,3 @@
+slice_row	slice_row.lm2	Probe\run	0	a row and a column of an Array of two axes
+slice_row_letter	slice_row_letter.lm2	-	77	the same by a letter
+slice_row_outside	slice_row_outside.lm2	Probe\run	abort	a row beyond the Array

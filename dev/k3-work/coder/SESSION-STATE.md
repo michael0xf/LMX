@@ -391,3 +391,12 @@ apply_omitted.py (p() through a signature pointer goes by the record: called met
 
 ## 28 December, 03:22
 omitted (p() through a signature takes the called method's defaults) 437/438; the one refused, written_default_unread (08), checked in the debug build. apply_debug.py (sys.interpreter letter on both roads, inputs declared once in walk) building g484.sh (/tmp/k3-coder-dbg). mac-numbers finds in dev/k3-work/mac-numbers/finds/ (path result + type(A) of scalar T) next.
+
+## 28 December, 03:39
+debug + typeT building together (g484.sh, /tmp/k3-coder-dbg). mac agreed (compares the name by bytes), fifth agreed names/types. After: mac-numbers (a) path result + return (cast:(@Parts) 0) with packages: probepk (finds/path-result).
+
+## 28 December, 04:36
+debug+typeT built: 244/245 (only my type row). typeT now writes the bound scalar TYPE by through_to_ref_lmx; combined build debug+typeT+omitted over current join229 running (g484.sh) with post letter row and mac-numbers' type_of_T. Then (a) probepk (scratch g487.sh).
+
+## 28 December, 05:25
+combined 644/648: debug and omitted green (written_default_unread passes on the newer join229). typeT mended (scalar bound auto_type is a chars name), letter test mended; rebuilding a short selection (g484.sh). Then share debug+typeT, send hashes to opus and mac; then (a) probepk (g487.sh + scratch dumpnat.py).

@@ -1,0 +1,22 @@
+# `type(A)` of a scalar input of an automatic TYPE (mac-numbers): the same TYPE as a local of that TYPE, for each TYPE the method is taken at. 0, or the number of the check
+include: "<stddef.h>"
+
+g:
+    T :lmx
+    A :T
+    return: int
+    same:
+        if: type(A) != type(A)
+            return: 1
+        return: 0
+
+Probe:
+    return: int
+    run:
+        a :int 5
+        if: g\same(a) != 0
+            return: 2
+        d :double 2.5
+        if: g\same(d) != 0
+            return: 3
+        return: 0

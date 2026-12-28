@@ -1,0 +1,29 @@
+# the debugger's ask posted by a method the interpreter runs (a letter calls it): 0 when the post went and the method ran on
+Quiet:
+    x :int 0
+Sender:
+    sent :int 0
+    worker :@ 0
+    go:
+        send:
+            Sender\worker := sys.thread(@Quiet)
+            w :@ Sender\worker
+            post:
+                ask:
+                    w\sys.interpreter(mode := "debug", action := "next")
+            Sender\sent := Sender\sent + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Sender\go\send()
+        if: Counted\n < 400 && Sender\sent = 0
+            sys.endturn()
+        sys.platform\text_code\line("sent", Sender\sent)
+        return: (cast: (int) (Sender\sent != 1))
+Counted\go()

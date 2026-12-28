@@ -55,8 +55,7 @@ edit('walk.lm2', [
     ('''                    state\\top := state\\top - 1U
                     if: typed != 0
                         return: typed
-                    word :@KernelLmx 0
-''', '''                    state\\top := state\\top - 1U
+                    # what the letter carries: a number as it is;''', '''                    state\\top := state\\top - 1U
                     if: typed != 0
                         return: typed
                     if: control != 0
@@ -69,8 +68,7 @@ edit('walk.lm2', [
                             return: Walk\\state_rule_to_int\\refuse(state "sys.interpreter: stand and call take a whole number")
                         if: Printer\\arena_name_word\\equals(arena (cast: (@KernelLmx) labels[at]) "action") != 0
                             action_given := 1
-                    word :@KernelLmx 0
-'''),
+                    # what the letter carries: a number as it is;'''),
     ('''                number :size_t places + given
                 outcome :int 0
                 if: answer = 0
@@ -93,14 +91,18 @@ edit('interpreter_post.lm2', [
                 if: done != Interpreter\\flows\\next
 ''', '''                done :int Interpreter\\flows\\next
                 if: control != 0
-                    done := InterpreterPost\\state_ask_to_int\\controlled(state actuals)
+                    done := InterpreterPost\\state_actuals_to_int_control\\controlled(state actuals)
                 if: done = Interpreter\\flows\\next
                     done := InterpreterPost\\state_ask_to_int\\filled(state ask steps + from count - from actuals)
                 if: done != Interpreter\\flows\\next
 '''),
-    ('''            # the names of the path and the values of the actuals, in their order
-            filled:
-''', '''            # the debugger's operation: its actuals named, `action` given, a text where a text is declared, a whole number where one is (`Walk arena_name_to_int_control`)
+    ('''        state_ask_to_int:
+            state :@InterpreterState
+''', '''        # the debugger's operation: its actuals named, `action` given, a text where a text is declared, a whole number where one is (`Walk arena_name_to_int_control`)
+        state_actuals_to_int_control:
+            state :@InterpreterState
+            actuals :@KernelLmx
+            return: int
             controlled:
                 arena :@KernelArena state\\arena
                 action_given :int 0
@@ -143,8 +145,9 @@ edit('interpreter_post.lm2', [
                 if: action_given = 0
                     return: Interpreter\\state_rule_to_int\\refuse(state "sys.interpreter: action is not given")
                 return: Interpreter\\flows\\next
-            # the names of the path and the values of the actuals, in their order
-            filled:
+        ---
+        state_ask_to_int:
+            state :@InterpreterState
 '''),
 ])
 print('applied debug')

@@ -1,0 +1,4 @@
+yield_for	yield_for.lm2	YieldFor\run	3	`yield` in the body of `for:`
+yield_until	yield_until.lm2	YieldUntil\run	6	`yield` in a block closed by `until:`
+yield_two	yield_two.lm2	YieldTwo\run	112	two `yield` in one body of `for:`
+yield_loop_refused	../programs/yield_loop_refused.lm2	YieldLoopRefused\run	refused:15 A `yield` in the body of `each:` is not written yet. yield in YieldLoopRefused\next	CHANGED: `for:` and `until:` are written, `each:` waits for the form of its references

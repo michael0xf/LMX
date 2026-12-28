@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # An Array declared from a value that is an Array (opus, 28 December): a name, a path and a method's `[]T` result were taken; `c ? x : y` of two Arrays was refused («An
 # operator applied to a whole Array»). The branch taken is held once, and the declaration takes it as it takes a name: its elements and its length, the TYPE of the place stays.
-#   python3 -B apply.py TREE   (walk.lm2; over release 229 with the parts of 230)
+#   python3 -B apply.py TREE   (walk.lm2, interpreter.lm2; over release 229 with the parts of 230)
 import pathlib, shutil, sys
 
 here = pathlib.Path(__file__).resolve().parent
@@ -101,6 +101,30 @@ edit("walk.lm2", [
                 return: 0
         ---
         state_array_of_to_ref_lmx:
+''', 1),
+])
+edit("interpreter.lm2", [
+    ('''                if: Interpreter\\state_type_slot_to_int\\written(state type slot) != 0
+                    built :int Interpreter\\state_type_slot_to_int\\listed(state type slot)
+''', '''                # `c ? x : y` of Arrays: the condition, then the branch taken stands for the value
+                if: Printer\\arena_place\\field(arena slot) = Printer\\field\\frame && Names\\arena_slot\\lookup(arena slot) != 0 && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena slot) "?:") != 0 && length((cast: (@KernelLmx) slot@)) = 3U
+                    branch_cells :@@ (cast: (@@) ((cast: (@KernelLmx) slot@))\\storage)
+                    told :int Interpreter\\state_slot_to_int\\computed(state branch_cells)
+                    if: told != Interpreter\\flows\\next
+                        return: told
+                    condition :@StaticValue state\\answer
+                    if: condition\\floating = 3
+                        return: Interpreter\\state_rule_to_int\\refuse(state "no row for this sign and these TYPEs: decimal")
+                    held_true :int 0
+                    if: condition\\floating != 0
+                        held_true := (cast: (int) (condition\\floated != (cast: (ldouble) 0)))
+                    else:
+                        held_true := (cast: (int) (condition\\magnitude != 0ULL))
+                    if: held_true != 0
+                        return: Interpreter\\state_type_slot_object_to_int\\given(state type branch_cells + 1U object)
+                    return: Interpreter\\state_type_slot_object_to_int\\given(state type branch_cells + 2U object)
+                if: Interpreter\\state_type_slot_to_int\\written(state type slot) != 0
+                    built :int Interpreter\\state_type_slot_to_int\\listed(state type slot)
 ''', 1),
 ])
 if (here / "ACCEPTANCE-ROWS.tsv").exists():

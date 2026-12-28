@@ -67,11 +67,40 @@ of those strings' addresses, with no rows either.
 | **The way without a table** (no memory for the index: `Tables\head_key\find` over the rows) | None. The table is the relation; a growth that fails is «memory is short», as any allocation that fails. |
 | **«The newest row»** of an address | One entry for an address; a new bind replaces the name. |
 
-## The other relations made of rows
+## The table as a whole, and one module for every service table (ruled 28 December, evening)
 
-`native` (address → native descriptor), the modifiers (address → marks), `reserves`: the same row, the same chain
-(tables.lm2, modifiers.lm2). The same form: a table of entries. Names first, by his order; the others by speed's counts of
-live records by kind. If any other record holds more than `{type value}`, it comes onto this page.
+The author's measure, as Opus relays it: a value is `{type value}`, a Structure has its header, a name is a row of a table;
+whatever else lies in the arena needs a sentence of the books, or goes.
+- **The table as a whole is an ordinary Structure with its TypeRef:** a dense Array of rows, the count of occupied rows
+  (`size_t`), and the address of the table asked next where one exists. Nothing of it is raw bytes of the arena — today's
+  `KernelNameIndex` and its slots are (names.lm2 :1176-1214), and go with the rows.
+- **A row is W cells of that Array** (W from 1 to 4, a parameter of the module; the first cell is the key) and nothing else.
+- **The dense TYPE** is `@` where every cell of a row is an address, `size_t` where a row holds a number or a flag.
+- **Two uses of the one module:** found by hashing the first cell; appended in order.
+- **The collection does not mark through a table, it sweeps it;** the transfer and the join walk its rows by their own step.
+
+| Table (coder's inventory, dev/k3-work/coder/TABLES-A-STRUCTURE-A-ROW-20261228.md, tool 230) | Live rows, bytes a row today | Row in the form | Who |
+| --- | --- | --- | --- |
+| names | 864 983 × 88, and the index 33.6 MB | (value address, name address), hashed | fifth |
+| native `{method → descriptor}` | 3 342 × 144 | (Structure address, descriptor address), hashed; the descriptor stays an ordinary Structure (contract §7; the book on `sys.native`) | mac-opus |
+| reserves | 0 | (Array address, capacity), `size_t`, hashed | mac-opus |
+| TYPE rows | 111 × 64 | one cell, appended, the newest last | coder |
+| conversions | 4 × about 220 | {from, to, receiver, forbidden}, appended; «the newest by from» by a plain index | coder |
+| common TYPEs | 7 × 64 | {left, right, common}, walked | coder |
+| sets of modifiers (modifiers.lm2 :56-90) | 0; only tests/repair_graph.lm2 :27-33 calls them | **NOT cut:** the rules of 14 December, 01-LMX-rules.ru.md :120 — «в арене находятся таблицы адресов, помеченных соответствующим модификатором. Хранятся только записи со значением `true`». A table with a row of ONE cell for each modifier. Astra's draft of the sets is not connected (architecture :131, :166): the kernel still reads the word over the node; the connection is a debt for the plan, after the stop | mac-opus |
+
+**Moved as is, a debt written down:** the conversions and common TYPEs lie in `arena_canonical`, shared by all actors, while the
+book gives every actor its own table (guide :1712). Making it per actor changes behaviour; it waits for the lift of the stop.
+
+**Contract (mac-opus, read in place by me):** 5.1 and #no-service-structures (0c2b89256) — a row is two addresses and nothing
+more; the table as a whole is built on Lmx. CORE.md #base-bring-up (3f282fdc1) — «a service table of the arena is, as a
+whole, one ordinary Lmx Array»; the primary descriptions name «the address and the Array of addresses of which a service
+table is made» in place of «the records of the service tables». Finder's list of 679 sentences
+(dev/k3-work/finder/NAME-TABLE-SENTENCES-20261228.tsv): outside the two places mended, the books and the contract speak of
+the table as a whole.
+
+**Not a table at all:** the «28 MB of records' descriptions» are the value records of the graph itself (each with its
+TypeRef, contract §2.0) — speed's parts 2 and 3 say whether three allocations a cell is what the contract asks.
 
 ## Size
 

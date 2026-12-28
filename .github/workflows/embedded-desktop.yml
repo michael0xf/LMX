@@ -5,7 +5,7 @@ name: LMX Embedded desktop SDK
       architecture:
         type: choice
         description: Mac CPU
-        options: [arm64, x86_64]
+        options: [arm64, x86_64, both]
         default: arm64
   push:
     branches: [main]
@@ -16,13 +16,17 @@ permissions:
 
 jobs:
   macos:
-    runs-on: ${{ inputs.architecture == 'arm64' && 'macos-26' || 'macos-15-intel' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: ${{ fromJSON(inputs.architecture == 'x86_64' && '["x86_64"]' || inputs.architecture == 'arm64' && '["arm64"]' || '["arm64","x86_64"]') }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 60
     defaults:
       run:
         shell: bash
     env:
-      MAC_ARCH: ${{ inputs.architecture || 'x86_64' }}
+      MAC_ARCH: ${{ matrix.arch }}
       LMX_VERSION: 229-abi1-preview1
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
@@ -66,7 +70,7 @@ jobs:
           # A release can precede the next update of seed/linux.
           # Rebuild the Tool from the release's kernel and verify its output.
           hash=156bb30ec69d5fdac86d69ce04f1b38e219128ec3e32cb53eb1810432b395e4f
-          if ! echo "$hash  $tool/lmx.c" | shasum -a 256 -c -; then
+          if [ "$(shasum -a 256 "$tool/lmx.c" | awk '{print $1}')" != "$hash" ]; then
             src="$RUNNER_TEMP/source"
             mkdir "$src"
             cp -R lmx-dev/kernel-3/{kernel,recipe.lm2,tool-program.lm2} "$src/"

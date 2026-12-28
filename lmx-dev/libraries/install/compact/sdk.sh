@@ -45,8 +45,16 @@ sdk_exports() {
             nm -D -g --defined-only -P "$binary" >"$out/symbols"
             awk '{print $1}' "$out/symbols" >"$out/exported" ;;
         mac)
-            nm -gUj "$binary" >"$out/symbols"
-            sed 's/^_//' "$out/symbols" >"$out/exported" ;;
+            # dyld resolves the Mach-O export trie. The object symbol table
+            # reported by nm can also contain linker-generated symbols.
+            xcrun objdump --macho --exports-trie "$binary" >"$out/symbols"
+            awk '
+                $1 ~ /^0x[[:xdigit:]]+$/ || $1 == "[re-export]" {
+                    name = $2
+                    sub(/^_/, "", name)
+                    print name
+                }
+            ' "$out/symbols" >"$out/exported" ;;
         win)
             dump=$("$cc" -print-prog-name=objdump)
             "$dump" -p "$binary" >"$out/symbols"
@@ -57,6 +65,8 @@ sdk_exports() {
     sort "$out/exported" >"$out/exported.sorted"
     cmp "$sdk/exports.txt" "$out/exported.sorted" || {
         echo "Unexpected export list in $binary" >&2
+        diff -u "$sdk/exports.txt" "$out/exported.sorted" >&2 || :
+        if [ "$target" = mac ]; then head -60 "$out/symbols" >&2; fi
         exit 1
     }
 }

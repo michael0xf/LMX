@@ -1,0 +1,193 @@
+name: Check Windows x64 downloads
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/check-win.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - product: Commander
+            version: "229"
+            archive: LMX-Commander-Window-229-windows-x64.zip
+          - product: Embedded
+            version: 229-abi1-preview1
+            archive: LMX-Embedded-229-abi1-preview1-windows-x64.zip
+    env:
+      RELEASE: html/downloads/${{ matrix.version }}
+      ARCHIVE: ${{ matrix.archive }}
+      PRODUCT: LMX-${{ matrix.product }}
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.gitattributes
+            /LICENSE
+            /html/downloads/${{ matrix.version }}/
+            /lmx-dev/libraries/install/modules.pub
+            /lmx-dev/libraries/api/python/tests/
+            /docs/com.mtk.map/http/network/kit/check_window.py
+
+      - name: Verify publisher, signed SHA256SUMS and ZIP before unpacking
+        id: unpack
+        shell: python
+        run: |
+          import hashlib, os, re, struct, subprocess, sys, zipfile
+          from pathlib import Path
+          if sys.platform != "win32" or struct.calcsize("P") != 8 or sys.version_info < (3, 11):
+              sys.exit("Native Windows x64 Python 3.11+ required")
+          print(sys.version)
+          release = Path(os.environ["RELEASE"])
+          archive = os.environ["ARCHIVE"]
+          publisher = Path("lmx-dev/libraries/install/modules.pub").read_text("ascii").strip()
+          os.chdir(release)
+          pem = "LMX-Ed25519.pem"
+          subprocess.run(["openssl", "version"], check=True)
+          der = subprocess.check_output(["openssl", "pkey", "-pubin", "-in", pem, "-outform", "DER"])
+          if len(publisher) != 64 or der.hex() != "302a300506032b6570032100" + publisher:
+              sys.exit("Release key differs from the project's Ed25519 public key")
+          for item in ("SHA256SUMS", archive):
+              subprocess.run(["openssl", "pkeyutl", "-verify", "-pubin", "-inkey", pem,
+                              "-rawin", "-in", item, "-sigfile", item + ".sig"], check=True)
+          seen = set()
+          for line in Path("SHA256SUMS").read_text("ascii").splitlines():
+              entry = re.fullmatch(r"([0-9a-f]{64})  ([a-zA-Z0-9][a-zA-Z0-9._-]*)", line)
+              if not entry or entry[2].casefold() in seen:
+                  sys.exit("Invalid or duplicate SHA256SUMS entry")
+              filename = entry[2]
+              with open(filename, "rb") as src:
+                  if hashlib.file_digest(src, "sha256").hexdigest() != entry[1]:
+                      sys.exit("SHA-256 mismatch for " + filename)
+              seen.add(filename.casefold())
+              print("Verified", filename)
+          if not {s.casefold() for s in (archive, archive + ".sig", pem)} <= seen:
+              sys.exit("Incomplete signed manifest")
+          destination = Path(os.environ["RUNNER_TEMP"]) / "verified"
+          destination.mkdir()
+          with zipfile.ZipFile(archive) as z:
+              prefix = os.environ["PRODUCT"] + "/"
+              if not z.namelist() or any(not p.startswith(prefix) or ".." in p.split("/")
+                                        or "\\" in p or ":" in p for p in z.namelist()):
+                  sys.exit("Unexpected ZIP layout")
+              z.extractall(destination)
+          if (destination / os.environ["PRODUCT"] / "TEST-ONLY.txt").exists():
+              sys.exit("Unexpected test fixture")
+
+      - name: Check the kit, local profiles, shared editing and restart
+        if: matrix.product == 'Commander'
+        shell: python
+        run: |
+          import os, subprocess
+          from pathlib import Path
+          kit = Path(os.environ["RUNNER_TEMP"]) / "verified/LMX-Commander"
+          subprocess.run([kit / "mix.exe", "check"], cwd=kit, check=True, timeout=480)
+
+      - name: Test all three database clients in terminal and windowed Commander
+        if: "!cancelled() && steps.unpack.outcome == 'success' && matrix.product == 'Commander'"
+        shell: python
+        run: |
+          import os, re, subprocess, sys
+          from pathlib import Path
+          temp = Path(os.environ["RUNNER_TEMP"])
+          kit = temp / "verified/LMX-Commander"
+          if not (kit / "licenses/DB-NOTICES.txt").stat().st_size:
+              sys.exit("Missing database notices")
+          for mode in ("terminal", "window"):
+              home = temp / ("db-" + mode)
+              home.mkdir()
+              env = {k: os.environ[k] for k in ("SystemRoot", "WINDIR")}
+              env.update(HOME=str(home), USERPROFILE=str(home), TEMP=str(home), TMP=str(home),
+                         LMX_KIT_HOME=str(home / "profile"), PATH=env["SystemRoot"] + r"\System32")
+              exe = kit / mode / "lmx_commander.exe"
+              # A GUI executable may have no stdout. Always wait for its exit status.
+              result = subprocess.run([exe, "--db-clients"], cwd=home, env=env, timeout=90,
+                                      stdin=subprocess.DEVNULL, stdout=subprocess.PIPE)
+              print(mode, result.returncode, result.stdout.decode("utf-8", "replace"))
+              result.check_returncode()
+              if mode == "terminal" and not re.search(rb"(?m)^MySQL .+, PostgreSQL .+, MongoDB .+\r?$", result.stdout):
+                  sys.exit("Missing client version report")
+
+      - name: Load the bundled DLLs and draw an SDL window with the Windows driver
+        if: "!cancelled() && steps.unpack.outcome == 'success' && matrix.product == 'Commander'"
+        shell: python
+        run: |
+          import os, subprocess, sys
+          from pathlib import Path
+          gui = Path(os.environ["RUNNER_TEMP"]) / "verified/LMX-Commander/window"
+          subprocess.run([sys.executable, "-I", "-B", "docs/com.mtk.map/http/network/kit/check_window.py",
+                          gui, "--open"], check=True, timeout=60)
+
+      - name: Open the packaged Commander window and close it normally
+        if: "!cancelled() && steps.unpack.outcome == 'success' && matrix.product == 'Commander'"
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path $env:RUNNER_TEMP 'verified/LMX-Commander/window/lmx_commander.exe'
+          $work = New-Item -Type Directory -Path (Join-Path $env:RUNNER_TEMP 'gui-test')
+          $env:LMX_LEFT = (New-Item -Type Directory -Path "$work/Left").FullName
+          $env:LMX_RIGHT = (New-Item -Type Directory -Path "$work/Right").FullName
+          $env:LMX_KIT_HOME = "$work/profile"
+          $env:HOME = $work.FullName
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $app = Start-Process -FilePath $exe -WorkingDirectory $work.FullName -PassThru
+          try {
+            $timer = [Diagnostics.Stopwatch]::StartNew()
+            do {
+              Start-Sleep -Milliseconds 200
+              $app.Refresh()
+              if ($app.HasExited) { throw "Early exit: $($app.ExitCode)" }
+              if ($timer.Elapsed.TotalSeconds -gt 60) { throw "No Commander window" }
+            } until ($app.MainWindowHandle -ne 0 -and $app.MainWindowTitle -eq 'LMX Commander')
+            if (!$app.WaitForInputIdle(15000) -or !$app.Responding) { throw 'Unresponsive Commander window' }
+            Write-Host "Opened $($app.MainWindowTitle)"
+            if (!$app.CloseMainWindow() -or !$app.WaitForExit(30000)) { throw 'Window did not close' }
+            if ($app.ExitCode -ne 0) { throw "Commander failed: $($app.ExitCode)" }
+          } finally {
+            if (!$app.HasExited) { $app.Kill(); $app.WaitForExit() }
+            $app.Dispose()
+          }
+
+      - name: Run the offline SDK check and exercise ABI 1 through ctypes and the packaged Python module
+        if: matrix.product == 'Embedded'
+        shell: python
+        run: |
+          import ctypes, os, subprocess, sys, unittest
+          from pathlib import Path
+          sdk = Path(os.environ["RUNNER_TEMP"]) / "verified/LMX-Embedded"
+          dll = sdk / "lmx.dll"
+          tests = Path("lmx-dev/libraries/api/python/tests").resolve()
+          os.chdir(sdk)
+          os.environ["PATH"] = os.environ["SystemRoot"] + r"\System32"
+          subprocess.run([sdk / "check.exe"], check=True, timeout=90)
+          out = subprocess.check_output([sys.executable, "-I", "-S", "-B", "example.py", dll], timeout=60)
+          if out.strip() != b"count: 1":
+              sys.exit("Unexpected document from example.py")
+          lib = ctypes.CDLL(str(dll))
+          names = Path("exports.txt").read_text("ascii").splitlines()
+          lib.lmx_abi.argtypes = []
+          lib.lmx_abi.restype = ctypes.c_ulong
+          if len(set(names)) != 34 or lib.lmx_abi() != 1:
+              sys.exit("Expected 34 ABI 1 exports")
+          for name in names:
+              getattr(lib, name)
+          sys.path.insert(0, str(sdk))
+          os.environ["LMX_TEST_LIBRARY"] = str(dll)
+          import lmx
+          if Path(lmx.__file__).resolve().parent != sdk.resolve() / "lmx":
+              sys.exit("Python package not loaded from the archive")
+          suite = unittest.defaultTestLoader.discover(str(tests))
+          if not suite.countTestCases() or not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():
+              sys.exit("Python SDK tests failed")

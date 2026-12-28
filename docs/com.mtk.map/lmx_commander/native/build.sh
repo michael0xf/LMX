@@ -103,7 +103,9 @@ case $target in
 esac
 case $with_db in
     1)
-        [ "$target" != win ] || { echo "Trilogy requires POSIX sockets" >&2; exit 2; }
+        if [ "$target" = win ]; then
+            export LMX_DB_TARGET=win
+        fi
         cp "$lib/db/clients/check.lm2" "$here/db_command.lm2" "$dir/src/modules/"
         printf '%s\n' 'NcDbCommand.app\run()' > "$dir/src/program.lm2" ;;
     0) printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2" ;;
@@ -159,6 +161,17 @@ for source in $LMX_CSOURCES "$lib/db/page.c" "$lib/db/navigator.c" "$lib/db/rows
     objects="$objects $obj"
 done
 vt=$vendor/libvterm
+vt_sources="$vt/src/*.c"
+if [ "$target" = win ] && "${CC:-tcc}" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __MINGW64__ '; then
+    # The vendor's ELF visibility attributes have no effect on PE.
+    for source in $vt_sources; do
+        i=$((i+1))
+        obj=$dir/$i.o
+        "${CC:-tcc}" $vf -Wno-attributes -std=c99 -I"$vt/include" -c -o "$obj" "$source"
+        objects="$objects $obj"
+    done
+    vt_sources=
+fi
 set --
 if [ "${NC_SDL:-0}" = 1 ]; then
     . "$here/gui/link.sh"
@@ -178,7 +191,7 @@ ${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
     -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
-    -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/product/lmx.c" $objects "$vt/src/"*.c "$@" $(cat "$dir/https/libs") $LIBS
+    -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/product/lmx.c" $objects $vt_sources "$@" $(cat "$dir/https/libs") $LIBS
 lmx_catalogue "$root" "$tool" "$dir/product"
 mv -f "$dir/build.sqlite" "$out/lmx_commander.sqlite"
 mv -f "$dir/product/lmx.lmx" "$out/lmx_commander.lmx"

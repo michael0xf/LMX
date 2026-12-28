@@ -17,6 +17,21 @@ if [ "$(pwd -P)" = "$root" ]; then
         set -- "$@" "$arg"
     done
 fi
+if [ "$LMX_KIT_TARGET" = win ]; then
+    # The same package rows serve TinyCC and GCC. With MinGW use SDK
+    # import libraries and compile the generated unit with Winsock 2 first.
+    for arg do
+        shift
+        case "$arg" in
+            -ladvapi32.lib|*/pins_advapi32.def) arg=-ladvapi32 ;;
+            # Keep dyad's local fallback distinct from the Winsock import in libpq.
+            */dyad.c) set -- "$@" -Dinet_ntop=lmx_dyad_inet_ntop ;;
+            */lmx.c) set -- "$@" -DMICROSOFT_WINDOWS_WINBASE_H_DEFINE_INTERLOCKED_CPLUSPLUS_OVERLOADS=0 -include winsock2.h ;;
+        esac
+        set -- "$@" "$arg"
+    done
+    set -- -Os -static -s "$@"
+fi
 if [ "$LMX_KIT_TARGET" = linux ]; then
     set -- -include "$here/linux-c99.h" "$@"
     # Object-only C99 probes do not need link flags or optimization.

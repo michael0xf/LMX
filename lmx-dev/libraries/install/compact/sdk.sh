@@ -35,7 +35,7 @@ esac
 set -- -I"$sdk" "$@"
 binary=$sdk/$dll
 vf="$vf -DSODIUM_STATIC -I$PWD/docs/com.mtk.map/http/app -I$LMX_LIBRARIES/llhttp/include -I$LMX_LIBRARIES/dyad/src"
-if [ "$target" = win ]; then vf="$vf -I$PWD/docs/com.mtk.map/http/app/win"; fi
+if [ "$target" = win ]; then vf="$vf -DCJSON_HIDE_SYMBOLS -I$PWD/docs/com.mtk.map/http/app/win"; fi
 sdk_exports() {
     # Inspect the linked binary, including cross-built DLLs. A linker can
     # silently accept a version script entry for an absent definition.

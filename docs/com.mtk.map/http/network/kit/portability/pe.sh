@@ -6,4 +6,10 @@ tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 trap 'exit 1' HUP INT TERM
 objdump -p "$1" >"$tmp"
-awk '/^The Import Tables/ { table=1; next } /^The / { table=0 } table' "$tmp"
+# Windows DLL names are case insensitive. Preserve the spelling of exports.
+awk '
+    /^The Import Tables/ { table=1; next }
+    /^The / { table=0 }
+    table && /DLL Name:/ { sub(/[^[:space:]]+$/, tolower($NF)) }
+    table
+' "$tmp"

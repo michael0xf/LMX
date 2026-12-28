@@ -13,6 +13,9 @@ if command -v flock >/dev/null; then
     flock 9
 fi
 unset CFLAGS CPPFLAGS LDFLAGS LIBS
+if [ "${LMX_DB_TARGET:-}" = win ]; then
+    exec sh "$here/win/build.sh" "$out"
+fi
 export CC=${LMX_DB_CC:-cc}
 export LMX_DB_JOBS=${LMX_DB_JOBS:-2}
 set --

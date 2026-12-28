@@ -90,6 +90,7 @@ select_cc() {
 }
 notices() {
     mkdir "$1/licenses"
+    if [ "$TARGET" = win ]; then cp "$stage/source/licenses/winpthreads.txt" "$1/licenses/"; fi
     for item in LMX libsodium miniz mbedtls zlib curl CC0-1.0 NOTICES; do
         cp "$stage/source/licenses/$item.txt" "$1/licenses/"
     done

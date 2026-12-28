@@ -69,9 +69,11 @@ MySQL, PostgreSQL и MongoDB. Включён режим `LMX_DB_CLIENTS=1`.
   Если [проба компоновки](portability/atomics.c) показывает, что компилятору
   нужна libatomic, путь к ней можно задать в `ATOMIC`.
 * Для кросс-сборки Windows с Linux x86-64 предусмотрен `RELEASE_TARGET=win`.
-  Компилятор `WINDOWS_CC` по умолчанию — `x86_64-w64-mingw32-gcc`.
-  Для проверки импорта нужен `objdump`. Клиент MySQL (Trilogy) требует
-  POSIX-сокеты. До переноса этого клиента полный выпуск для Windows закрыт.
+  Нужен MinGW-w64 x64 с моделью потоков POSIX. По умолчанию `WINDOWS_CC`
+  и `LMX_DB_CC` указывают на `x86_64-w64-mingw32-gcc`. Для проверки
+  импорта нужен `objdump`. [Сборщик клиентов для Windows](../../../../../lmx-dev/libraries/db/clients/win/build.sh)
+  использует CMake, Ninja, GNU Make, Python 3, Bison, Flex, M4 и Perl.
+  В комплект входят SQLite, Trilogy с Winsock, libpq и MongoDB C Driver.
 * На Mac нужны GCC и средства разработки Xcode. Укажите настоящий GCC
   через `HOSTCC`, например `HOSTCC=gcc-15`, если командой `gcc` вызывается
   Apple Clang. Цель по умолчанию — `mac`. Для всего комплекта сборщик
@@ -159,15 +161,42 @@ Commander без открытия окна. Проверку вывода на �
 приоритет над `LMX_KIT_WINDOW` и исключает всю папку `window` вместе с её
 библиотеками, в этом случае имя архива снова начинается с `LMX-Commander-226-r2-`.
 
+Для полной версии Windows x64 запустите сборщик из корня репозитория.
+
+```sh
+K=docs/com.mtk.map/http/network/kit
+HOSTCC=gcc WINDOWS_CC=x86_64-w64-mingw32-gcc RELEASE_TARGET=win \
+    LMX_VERSION=228 LMX_KIT_WINDOW=1 SDL_RUNTIME="$PWD/win-runtime" \
+    LMX_DB_CLIENTS=1 LMX_DB_BUILD="$PWD/db-win-x64" LMX_DB_JOBS=3 \
+    sh "$K/release.sh" "$TOOL" "$PWD/windows-out"
+```
+
+В `win-runtime` положите три DLL для x64, перечисленные выше. В каталоге
+`db-win-x64` останутся библиотеки и тест `test_socket.exe` для запуска
+на Windows. Без `LMX_DB_BUILD` сборщик использует временный каталог.
+Архив `LMX-Commander-Window-228-windows-x64.zip` появится в `windows-out`.
+
 ### Что проверяет сборщик
 
 Перед упаковкой [проверка на LMX](portability/README.md) собирает C пакетов
 в режиме C99 и проверяет импорты всех шести программ терминального комплекта.
-Для полной сборки [проверка клиентов](check-db.sh) требует уведомления о лицензиях
+На родной платформе [проверка клиентов](check-db.sh) требует уведомления о лицензиях
 и запускает `terminal/lmx_commander --db-clients` в пустом профиле без доступа
 к программам из PATH. Встроенная проверка выводит версии MySQL, PostgreSQL и MongoDB
-и выполняет локальные пробы без подключения к серверу. В терминальном архиве
-нет SDL3, проигрывателя и библиотек шрифтов. При `TERM=dumb` в Unix
+и выполняет локальные пробы без подключения к серверу.
+
+При кросс-сборке Windows сборщик проверяет лицензии в `licenses/DB-NOTICES.txt`
+и наличие строк трёх клиентов и встроенной проверки в каждом варианте Commander.
+Исполняемые файлы Windows на Linux он не запускает. На Windows распакуйте
+архив и запустите проверку в PowerShell из каталога `LMX-Commander`.
+
+```powershell
+.\terminal\lmx_commander.exe --db-clients
+if ($LASTEXITCODE -ne 0) { throw "Database client check failed" }
+```
+
+В терминальном архиве нет SDL3, проигрывателя и библиотек шрифтов.
+При `TERM=dumb` в Unix
 Commander выводит панели построчно, без цвета и перемещения курсора.
 
 Имя архива включает версию и платформу. Без `LMX_VERSION` сборка
@@ -259,7 +288,8 @@ CC=cc sh kit/build.sh "$TOOL" "$HOME/LMX"
 LMX_DB_CLIENTS=0 CC=tcc sh kit/build.sh "$TOOL" "$HOME/LMX-small"
 ```
 
-В Windows x64 (MSYS2) серверные клиенты по умолчанию отключены. Если `CC`
+При прямом запуске `kit/build.sh` в Windows x64 (MSYS2) серверные клиенты
+по умолчанию отключены. Если `CC`
 указывает на обёртку TinyCC, вызов `-ar rcs` из [сборщика HTTPS](../../../../../lmx-dev/libraries/install/https/win.sh)
 передавайте компилятору без дополнительных ключей. Так TinyCC упаковывает
 объектные файлы в библиотеку. Для кросс-сборки из Linux укажите отдельный

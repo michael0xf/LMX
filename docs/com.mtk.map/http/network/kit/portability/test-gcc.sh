@@ -10,7 +10,7 @@ trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
 tool=$(realpath "$1")
 export HOSTCC=${HOSTCC:-gcc} LMX_VERSION=compiler-test
-unset LMX_DB_CLIENTS LMX_DB_CC LMX_KIT_WINDOW RELEASE_TARGET LMX_NO_GRAPHICS
+unset LMX_DB_CLIENTS LMX_DB_CC LMX_KIT_WINDOW RELEASE_TARGET LMX_NO_GRAPHICS SDL_RUNTIME
 require_release_gcc "$HOSTCC"
 # Reuse GCC as a fixture to simulate the compatibility macros of other frontends.
 printf '%s\n' '#!/bin/sh' 'exec gcc -D__TINYC__=927 "$@"' >"$work/frontend"
@@ -29,9 +29,16 @@ reject_release 'require GCC' HOSTCC="$work/frontend"
 reject_release 'require GCC' LMX_DB_CC="$work/frontend"
 reject_release 'require GCC' LMX_KIT_WINDOW=1 SDL_CC="$work/frontend"
 if [ "$(uname -m)" = x86_64 ]; then
-    for target in arm64 win static; do
+    for target in arm64 static; do
         reject_release 'LMX_DB_CLIENTS=0 explicitly' RELEASE_TARGET="$target"
     done
+    reject_release 'require GCC' RELEASE_TARGET=win WINDOWS_CC="$work/frontend"
+    reject_release 'Expected MinGW-w64 x64 GCC' RELEASE_TARGET=win LMX_DB_CC="$HOSTCC"
+    # Simulate just the target probe. Stop at the missing runtime before compiling.
+    printf '%s\n' '#!/bin/sh' 'if [ "$1" = -dumpmachine ]; then echo x86_64-w64-mingw32; exit; fi' \
+        'exec gcc "$@"' >"$work/mingw"
+    chmod +x "$work/mingw"
+    reject_release 'Set SDL_RUNTIME' RELEASE_TARGET=win LMX_KIT_WINDOW=1 WINDOWS_CC="$work/mingw"
     reject_release 'require GCC' RELEASE_TARGET=win LMX_DB_CLIENTS=0 WINDOWS_CC="$work/frontend"
 fi
 sh "$here/build.sh" "$tool" "$work/guard"

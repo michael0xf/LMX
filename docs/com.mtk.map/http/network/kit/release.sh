@@ -1,5 +1,5 @@
 #!/bin/sh
-# Native GCC release on Linux or macOS. Additional Linux cross targets are opt-in.
+# Native GCC release on Linux or macOS. Linux can also cross-build Windows x64.
 # The output directory is published locally only once every step succeeds.
 set -eu
 export LC_ALL=C
@@ -48,16 +48,25 @@ case "$(uname -s):$(uname -m)" in
     *) echo 'Build on x86-64 or ARM64 Linux or macOS.' >&2; exit 2 ;;
 esac
 require_release_gcc "$hostcc" || exit 2
+require_windows_gcc() {
+    require_release_gcc "$1" || return 2
+    [ "$("$1" -dumpmachine)" = x86_64-w64-mingw32 ] || {
+        echo "Expected MinGW-w64 x64 GCC: $1" >&2; return 2; }
+}
 export LMX_DB_CLIENTS=${LMX_DB_CLIENTS:-1}
 case "$LMX_DB_CLIENTS" in
     1)
         case "$targets" in
-            win|arm64|static)
-                echo "Server clients need a native POSIX desktop build. Choose LMX_DB_CLIENTS=0 explicitly for a SQLite-only $targets kit." >&2
+            win)
+                export LMX_DB_CC=${LMX_DB_CC:-$WINDOWS_CC}
+                require_windows_gcc "$LMX_DB_CC" || exit 2 ;;
+            arm64|static)
+                echo "Server clients are unavailable for $targets. Choose LMX_DB_CLIENTS=0 explicitly for a SQLite-only $targets kit." >&2
                 exit 2 ;;
-        esac
-        export LMX_DB_CC=${LMX_DB_CC:-$hostcc}
-        require_release_gcc "$LMX_DB_CC" || exit 2 ;;
+            *)
+                export LMX_DB_CC=${LMX_DB_CC:-$hostcc}
+                require_release_gcc "$LMX_DB_CC" || exit 2 ;;
+        esac ;;
     0) ;;
     *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
 esac
@@ -88,7 +97,7 @@ for required in zip unzip; do
     command -v "$required" >/dev/null || { echo "Missing build command: $required" >&2; exit 2; }
 done
 case "$targets" in
-    win) require_release_gcc "$WINDOWS_CC" || exit 2 ;;
+    win) require_windows_gcc "$WINDOWS_CC" || exit 2 ;;
     static) require_release_gcc "$MUSL_CC" || exit 2 ;;
     arm64) require_release_gcc "$ARM64_CC" || exit 2 ;;
 esac
@@ -100,6 +109,25 @@ stage=$(mktemp -d "$parent/.commander.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' HUP INT TERM
 mkdir "$stage/out"
+if [ "$targets" = win ] && [ "$LMX_DB_CLIENTS" = 1 ]; then
+    # Keep cross-built SDKs separate from the native database cache.
+    export LMX_DB_BUILD=${LMX_DB_BUILD:-"$stage/db-win"}
+fi
+check_windows_clients() {
+    for label in 'MySQL (Trilogy)' 'PostgreSQL (libpq)' 'MongoDB C Driver' 'libbson (including jsonsl)' 'OpenSSL 3'; do
+        grep -Fxq "$label" "$1/licenses/DB-NOTICES.txt" || {
+            echo "Missing Windows database license notice: $label" >&2; return 1; }
+    done
+    set -- "$1/terminal/lmx_commander.exe" "$1/window/lmx_commander.exe"
+    if [ "${LMX_KIT_WINDOW:-0}" != 1 ]; then set -- "$1"; fi
+    for app do
+        for marker in 'Trilogy ' 'libpq %d.%d' 'libmongoc' 'MySQL %s, PostgreSQL %s, MongoDB %s'; do
+            grep -aFq "$marker" "$app" || {
+                echo "Missing Windows database marker in $app: $marker" >&2; return 1; }
+        done
+    done
+    printf '%s\n' 'Static Windows database checks passed. Run terminal\lmx_commander.exe --db-clients separately on Windows.' >&2
+}
 sh "$here/portability/build.sh" "$tool" "$stage/guard"
 for target in $targets; do
     platform=$target
@@ -156,7 +184,11 @@ CHECK_ARM64
     inspect=$policy
     if [ "$target" = arm64-gnu ]; then inspect=arm64-gnu; fi
     sh "$here/portability/inspect.sh" "$stage/guard/driver/product/lmx" "$inspect" "$dir"
-    if [ "$LMX_DB_CLIENTS" = 1 ]; then sh "$here/check-db.sh" "$dir"; fi
+    if [ "$LMX_DB_CLIENTS" = 1 ]; then
+        if [ "$target" = win ]; then check_windows_clients "$dir"
+        else sh "$here/check-db.sh" "$dir"
+        fi
+    fi
     if [ "$target" != win ] && [ "$target" != arm64 ]; then sh "$here/check-scripts.sh" "$dir"; fi
     (
         cd "$stage/$target"

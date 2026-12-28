@@ -15,6 +15,9 @@ kit=$(cd "$1" && pwd -P)
 dest=$kit/licenses
 mkdir "$dest"
 cp "$root/LICENSE" "$dest/LMX.txt"
+if [ "$target" = win ]; then
+    cp "$root/docs/com.mtk.map/http/network/kit/portability/winpthreads-COPYING.txt" "$dest/winpthreads.txt"
+fi
 if [ "$target" = linux ] && [ "${LMX_KIT_TARGET:-}" = static ]; then
     musl_notice=${MUSL_COPYRIGHT:-"$root/docs/com.mtk.map/http/network/kit/portability/musl-COPYRIGHT.txt"}
     cp "$musl_notice" "$dest/musl.txt"
@@ -66,7 +69,9 @@ db_notice() {
 }
 db_licenses() {
     set --
-    for app in "$kit/terminal/lmx_commander" "$kit/window/lmx_commander"; do
+    suffix=
+    if [ "$target" = win ]; then suffix=.exe; fi
+    for app in "$kit/terminal/lmx_commander$suffix" "$kit/window/lmx_commander$suffix"; do
         if [ -f "$app" ]; then set -- "$@" "$app"; fi
     done
     [ "$#" -gt 0 ] || return 0
@@ -102,7 +107,7 @@ db_licenses() {
         fi
     } > "$dest/DB-NOTICES.txt"
 }
-if [ "$target" != win ]; then db_licenses; fi
+db_licenses
 
 # Optional developer kits can carry an SDL window alongside the terminal.
 if [ -d "$kit/window" ]; then

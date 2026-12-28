@@ -138,7 +138,8 @@ def configure(args):
     if args.openssl_include:
         # Do not fall through to a system SDK if a local archive is missing.
         env["CPPFLAGS"] = "-I" + args.openssl_include
-        env["LIBS"] = "-pthread" + (" -ldl" if sys.platform.startswith("linux") else "")
+        env["LIBS"] = ("-lws2_32 -lgdi32 -lcrypt32 -ladvapi32 -luser32" if args.host else
+                       "-pthread" + (" -ldl" if sys.platform.startswith("linux") else ""))
         for lib in ("crypto", "ssl"):
             archive = Path(args.openssl_libdir, "lib" + lib + ".a").resolve(strict=True)
             needle = f'LIBS="-l{lib} '

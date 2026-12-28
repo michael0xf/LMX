@@ -1,0 +1,178 @@
+intern places: refs/opus/graph3p, lmx-dev/kernel-3/ (file column is relative to lmx-dev/kernel-3/)
+text searched: arena_bytes_count\intern (exact text)
+
+by class (HEURISTIC: rules in the reason column; please check every unclear row by hand):
+  intern: 52
+  find: 28
+  unclear: 154
+  comment: 2
+  total rows: 236 (235 in walk, interpreter, unit + 1 in builder.lm2:2399 inside marked)
+
+by file (class counts in brackets: intern/find/unclear/comment):
+  kernel/builder.lm2: 1  [0/0/1/0]
+  kernel/interpreter.lm2: 59  [9/6/44/0]
+  kernel/unit.lm2: 12  [0/2/10/0]
+  kernel/walk.lm2: 164  [43/20/99/2]
+
+why 235 here and haiku's numbers (walk 148, interpreter 62, unit 12?):
+  grep of the exact text gives walk.lm2 164 lines, interpreter.lm2 59, unit.lm2 12 (235). Each line holds one call (no line has two).
+  walk.lm2: 2 of the 164 lines are comments (so 162 code lines); interpreter.lm2 and unit.lm2 have no comment lines with it.
+  So: 164 is the number of lines, 162 the number of code lines in walk; the numbers 148 and 62 are NOT reproduced here (haiku's rule for counting is unknown to me; not checked).
+  head_known: defined at builder.lm2:3141–3177; no intern call inside.
+  marked: defined at builder.lm2:2386–2402 (one call at 2399, catalogued as builder.lm2 row); collection.lm2:668–677; splice.lm2:455–456; walk.lm2:10516–10525, 24369–24396, 28699–28718; writer.lm2:1215–1228 (no call inside those except builder 2399).
+
+unclear rows (154):
+  kernel/builder.lm2:2399  marked
+  kernel/interpreter.lm2:952  immutable\Interpreter\state_base_step_to_ref_lmx\reached
+  kernel/interpreter.lm2:1164  immutable\Interpreter\state_holder_place_type_itself_to_int\walked
+  kernel/interpreter.lm2:1339  immutable\Interpreter\state_callee_actuals_labels_to_int\handed
+  kernel/interpreter.lm2:1706  immutable\Interpreter\state_slot_to_ref_lmx_aimed\named\else
+  kernel/interpreter.lm2:1992  immutable\Interpreter\state_holder_to_int\begun
+  kernel/interpreter.lm2:2225  immutable\Interpreter\state_holder_to_int\reached\else
+  kernel/interpreter.lm2:3342  immutable\Interpreter\state_slot_to_ref_lmx\told
+  kernel/interpreter.lm2:3406  immutable\Interpreter\state_slot_to_ref_lmx\of_element
+  kernel/interpreter.lm2:3872  immutable\Interpreter\state_slot_to_int_entry\indexed
+  kernel/interpreter.lm2:5076  immutable\Interpreter\state_code_left_right_to_int\moved
+  kernel/interpreter.lm2:5614  immutable\Interpreter\state_slot_to_int\pointed
+  kernel/interpreter.lm2:5710  immutable\Interpreter\state_slot_to_int\through_type
+  kernel/interpreter.lm2:5818  immutable\Interpreter\state_slot_to_int\above
+  kernel/interpreter.lm2:5920  immutable\Interpreter\state_slot_to_int\aligned
+  kernel/interpreter.lm2:6567  immutable\Interpreter\state_slot_to_int\computed
+  kernel/interpreter.lm2:6596  immutable\Interpreter\state_slot_to_int\computed
+  kernel/interpreter.lm2:6883  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:6909  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:6920  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:6932  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:6935  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:6989  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:7003  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:7045  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:7060  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:7071  immutable\Interpreter\state_slot_to_int\called
+  kernel/interpreter.lm2:7454  immutable\Interpreter\state_slot_to_int\typed_of
+  kernel/interpreter.lm2:7539  immutable\Interpreter\state_slot_to_int\sized
+  kernel/interpreter.lm2:7645  immutable\Interpreter\state_slot_to_int\sized_expression
+  kernel/interpreter.lm2:7744  immutable\Interpreter\state_slot_to_int\declared
+  kernel/interpreter.lm2:8033  immutable\Interpreter\state_slot_to_int\targeted
+  kernel/interpreter.lm2:8588  immutable\Interpreter\state_slot_to_int\assigned
+  kernel/interpreter.lm2:8617  immutable\Interpreter\state_slot_to_int\assigned
+  kernel/interpreter.lm2:8771  immutable\Interpreter\state_slot_to_int\eached
+  kernel/interpreter.lm2:8772  immutable\Interpreter\state_slot_to_int\eached
+  kernel/interpreter.lm2:9408  immutable\Interpreter\state_array_sign_left_right_to_int\multiplied
+  kernel/interpreter.lm2:9409  immutable\Interpreter\state_array_sign_left_right_to_int\multiplied
+  kernel/interpreter.lm2:10515  immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled
+  kernel/interpreter.lm2:10562  immutable\Interpreter\state_group_holder_same_from_count_present_taken_result_to_int\filled
+  kernel/interpreter.lm2:11024  immutable\Interpreter\state_slot_same_position_from_count_to_int\computed_source
+  kernel/interpreter.lm2:11648  immutable\Interpreter\state_group_label_marker_to_int\is_type\else
+  kernel/interpreter.lm2:12161  immutable\Interpreter\arena_label_to_ref_lmx\aside
+  kernel/interpreter.lm2:12314  immutable\Interpreter\state_group_method_code_head_to_int\gathered
+  kernel/interpreter.lm2:12948  immutable\Interpreter\state_slot_name_word_to_int\zero_placed
+  kernel/unit.lm2:336  immutable\Unit\arena_entries_declarations_methods_errors_to_int\write
+  kernel/unit.lm2:417  immutable\Unit\arena_entries_declarations_methods_errors_to_int\write
+  kernel/unit.lm2:858  immutable\Unit\arena_node_slot_to_int_import\nowhere
+  kernel/unit.lm2:1071  immutable\Unit\state_root_key_to_int\from
+  kernel/unit.lm2:1257  immutable\Unit\state_root_key_to_int\from
+  kernel/unit.lm2:1470  immutable\Unit\state_root_key_to_int\from
+  kernel/unit.lm2:1539  immutable\Unit\arena_lmx_to_ref_lmx\target
+  kernel/unit.lm2:2975  immutable\Unit\state_slot_key_to_int\root\else\else
+  kernel/unit.lm2:3133  immutable\Unit\state_slot_key_to_int\block\else
+  kernel/unit.lm2:3177  immutable\Unit\state_text_size_to_int\method_module
+  kernel/walk.lm2:1679  immutable\Walk\state_slot_to_ref_lmx_addressed\structure
+  kernel/walk.lm2:2024  immutable\Walk\arena_group_name_to_int\cut
+  kernel/walk.lm2:2837  immutable\Walk\state_slot_to_ref_lmx\written_digits
+  kernel/walk.lm2:2854  immutable\Walk\state_slot_to_ref_lmx\checking
+  kernel/walk.lm2:2952  immutable\Walk\state_head_type_to_int\head
+  kernel/walk.lm2:2959  immutable\Walk\state_head_type_to_int\head
+  kernel/walk.lm2:2996  immutable\Walk\state_path_to_ref_lmx\pointer_word
+  kernel/walk.lm2:3456  immutable\Walk\state_source_text_to_int\written
+  kernel/walk.lm2:4929  immutable\Walk\state_many_text_to_int\assigned
+  kernel/walk.lm2:5005  immutable\Walk\state_many_size_text_to_int\held
+  kernel/walk.lm2:6822  immutable\Walk\state_place_name_to_ref_lmx\of
+  kernel/walk.lm2:6933  immutable\Walk\state_serial_indent_text_to_int_step\asked
+  kernel/walk.lm2:8151  immutable\Walk\state_route_into_to_int\routed_into
+  kernel/walk.lm2:8167  immutable\Walk\state_route_into_to_int\routed_into
+  kernel/walk.lm2:8711  immutable\Walk\state_admission_to_int\told
+  kernel/walk.lm2:8734  immutable\Walk\state_admission_to_int\admits
+  kernel/walk.lm2:8876  immutable\Walk\state_signature_to_ref_lmx\pointed
+  kernel/walk.lm2:9221  immutable\Walk\state_type_word_to_int\names_nothing
+  kernel/walk.lm2:9243  immutable\Walk\state_unknown_to_int\names_no_type
+  kernel/walk.lm2:9374  immutable\Walk\state_word_to_int\undeclared
+  kernel/walk.lm2:9697  immutable\Walk\state_node_text_to_int\variant
+  kernel/walk.lm2:12192  immutable\Walk\state_slot_indent_text_to_int\array_local
+  kernel/walk.lm2:14371  immutable\Walk\state_slot_indent_text_to_int\declaration
+  kernel/walk.lm2:14376  immutable\Walk\state_slot_indent_text_to_int\declaration
+  kernel/walk.lm2:14485  immutable\Walk\state_head_text_to_int\shown
+  kernel/walk.lm2:14555  immutable\Walk\state_text_to_int\aliased_tail
+  kernel/walk.lm2:14568  immutable\Walk\state_text_to_int\aliased_tail
+  kernel/walk.lm2:14569  immutable\Walk\state_text_to_int\aliased_tail
+  kernel/walk.lm2:14922  immutable\Walk\state_holder_text_to_int\own
+  kernel/walk.lm2:14955  immutable\Walk\state_holder_text_to_int\aliases
+  kernel/walk.lm2:14956  immutable\Walk\state_holder_text_to_int\aliases
+  kernel/walk.lm2:15178  immutable\Walk\state_holder_text_to_int\result_type
+  kernel/walk.lm2:16625  immutable\Walk\state_slot_text_to_int_entry\slot_of
+  kernel/walk.lm2:16948  immutable\Walk\state_slot_text_to_int_array\element\else
+  kernel/walk.lm2:18003  immutable\Walk\state_entry_to_int\shaped
+  kernel/walk.lm2:18093  immutable\Walk\state_made_to_int\reached\else
+  kernel/walk.lm2:19884  immutable\Walk\state_name_to_ref_lmx_array\bracketed
+  kernel/walk.lm2:19923  immutable\Walk\arena_node_name_bracket_aimed_to_int\touched
+  kernel/walk.lm2:19959  immutable\Walk\state_square_name_to_ref_lmx\member
+  kernel/walk.lm2:20154  immutable\Walk\state_slot_under_to_ref_ref\declared
+  kernel/walk.lm2:20171  immutable\Walk\state_slot_under_to_ref_ref\declared\else
+  kernel/walk.lm2:20194  immutable\Walk\state_slot_under_to_ref_ref\declared
+  kernel/walk.lm2:20498  immutable\Walk\state_type_text_to_int_class\written
+  kernel/walk.lm2:22303  immutable\Walk\state_slot_out_to_int\word
+  kernel/walk.lm2:22661  immutable\Walk\state_slot_out_to_int\index
+  kernel/walk.lm2:22808  immutable\Walk\state_slot_out_to_int\described
+  kernel/walk.lm2:22817  immutable\Walk\state_slot_out_to_int\described
+  kernel/walk.lm2:22829  immutable\Walk\state_slot_out_to_int\described
+  kernel/walk.lm2:22862  immutable\Walk\state_slot_out_to_int\described
+  kernel/walk.lm2:22888  immutable\Walk\state_slot_out_to_int\queried
+  kernel/walk.lm2:23428  immutable\Walk\state_slot_out_to_int\infix\else
+  kernel/walk.lm2:24240  immutable\Walk\state_word_size_size_to_ref_lmx_piece\spelled
+  kernel/walk.lm2:25753  immutable\Walk\state_held_call_to_ref_lmx\key
+  kernel/walk.lm2:26166  immutable\Walk\state_slot_to_int_piece\names
+  kernel/walk.lm2:26753  immutable\Walk\state_auto_to_ref_lmx\spelling
+  kernel/walk.lm2:27257  immutable\Walk\state_auto_word_to_ref_lmx\spelled
+  kernel/walk.lm2:27638  immutable\Walk\state_imports_to_ref_lmx\declaring
+  kernel/walk.lm2:27711  immutable\Walk\state_name_to_ref_lmx\structure_typed
+  kernel/walk.lm2:27738  immutable\Walk\state_name_to_ref_lmx\c_word
+  kernel/walk.lm2:27747  immutable\Walk\state_name_to_ref_lmx\c_word
+  kernel/walk.lm2:27757  immutable\Walk\state_name_to_ref_lmx\c_word
+  kernel/walk.lm2:27770  immutable\Walk\state_name_to_ref_lmx\c_word
+  kernel/walk.lm2:27846  immutable\Walk\state_name_to_ref_lmx\connected
+  kernel/walk.lm2:27878  immutable\Walk\state_name_to_ref_lmx\signature
+  kernel/walk.lm2:27967  immutable\Walk\state_name_to_ref_lmx\typedef
+  kernel/walk.lm2:28013  immutable\Walk\state_name_to_ref_lmx\aliased
+  kernel/walk.lm2:28079  immutable\Walk\state_name_to_ref_lmx\aliased
+  kernel/walk.lm2:28090  immutable\Walk\state_name_to_ref_lmx\aliased
+  kernel/walk.lm2:28181  immutable\Walk\state_sys_to_ref_lmx\method
+  kernel/walk.lm2:28420  immutable\Walk\state_slot_indent_text_to_int_cells\returned
+  kernel/walk.lm2:28472  immutable\Walk\state_text_to_int_cells\local_cells
+  kernel/walk.lm2:28520  immutable\Walk\state_text_to_ref_lmx\owner_step
+  kernel/walk.lm2:28764  immutable\Walk\arena_holder_text_to_ref_lmx\module
+  kernel/walk.lm2:28803  immutable\Walk\state_text_text_to_ref_lmx\library
+  kernel/walk.lm2:30007  immutable\Walk\state_slot_shape_to_ref_lmx_yield\named
+  kernel/walk.lm2:30676  immutable\Walk\state_door_to_ref_lmx\layout
+  kernel/walk.lm2:30724  immutable\Walk\state_head_to_ref_lmx\structure
+  kernel/walk.lm2:30793  immutable\Walk\state_head_to_ref_lmx\base
+  kernel/walk.lm2:30833  immutable\Walk\state_head_to_ref_lmx\path_word
+  kernel/walk.lm2:31008  immutable\Walk\state_dotted_to_int\valued
+  kernel/walk.lm2:31474  immutable\Walk\state_step_out_to_int\advance
+  kernel/walk.lm2:32056  immutable\Walk\state_step_out_to_int\indexed
+  kernel/walk.lm2:32239  immutable\Walk\state_slot_origin_to_ref_lmx\asked
+  kernel/walk.lm2:32712  immutable\Walk\state_element_to_int\written_structure
+  kernel/walk.lm2:33198  immutable\Walk\state_holder_type_text_to_int_stated\written
+  kernel/walk.lm2:33619  immutable\Walk\state_holder_text_to_int_beside\written
+  kernel/walk.lm2:33921  immutable\Walk\state_slot_value_to_ref_lmx_depthed\appended
+  kernel/walk.lm2:33923  immutable\Walk\state_slot_value_to_ref_lmx_depthed\appended
+  kernel/walk.lm2:33944  immutable\Walk\state_slot_to_ref_ref_quoted\sign
+  kernel/walk.lm2:33955  immutable\Walk\state_slot_to_ref_ref_quoted\sign
+  kernel/walk.lm2:35070  immutable\Walk\state_slot_text_to_int\plain
+  kernel/walk.lm2:39144  immutable\Walk\state_slot_to_int_machine\operator
+  kernel/walk.lm2:39194  immutable\Walk\state_library_face_to_ref_lmx\faced
+  kernel/walk.lm2:39196  immutable\Walk\state_library_face_to_ref_lmx\faced
+  kernel/walk.lm2:39198  immutable\Walk\state_library_face_to_ref_lmx\faced
+  kernel/walk.lm2:39377  immutable\Walk\state_method_faults_to_int\read_list\else
+  kernel/walk.lm2:39411  immutable\Walk\state_covering_to_ref_lmx\taker
+  kernel/walk.lm2:40377  immutable\Walk\state_name_taker_callee_serial_indent_text_to_int\delivered
+  kernel/walk.lm2:41402  immutable\Walk\state_indent_name_to_int_constant\table

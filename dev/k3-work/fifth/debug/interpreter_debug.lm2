@@ -262,6 +262,41 @@ immutable:
                 LowerOut\text_to_int\release(text)
                 return: 0
         ---
+        state_type_record_to_ref_char:
+            state :@InterpreterState
+            type :@KernelLmx
+            record :@byte
+            cell :@@
+            return: @char
+            # the value written at cell goes into the record as `:=` puts it; 0 where it did, else the words that refuse it. Nothing of the run is left changed besides
+            put:
+                kept_rule :@char state\rule
+                kept_thrown :@KernelLmx state\thrown
+                kept :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                if: kept = 0
+                    return: "memory is short"
+                Memory\destination_source_count\copy(kept state\answer sizeof(StaticValue))
+                state\rule := 0
+                flow :int Interpreter\flows\next
+                source :@byte (cast: (@byte) cell@)
+                # a letter's actual is a value record, read as a place is; a document's `value: 0.8` is code, computed as the right side of `:=` is
+                if: source != 0 && Arena\arena_address\held_record(state\arena source) != 0 && Records\value\type_of(source) != Types\arena_to_ref_lmx\structure(state\arena)
+                    flow := Interpreter\state_record_value_to_int\loaded(state source state\answer)
+                else:
+                    flow := Interpreter\state_type_slot_to_int_placed\computed(state type cell)
+                if: flow = Interpreter\flows\next
+                    flow := Interpreter\state_type_record_value_to_int\stored(state type record state\answer)
+                words :@char 0
+                if: flow != Interpreter\flows\next
+                    words := state\rule
+                    if: words = 0
+                        words := "the TYPE of the place does not admit the value"
+                state\rule := kept_rule
+                state\thrown := kept_thrown
+                Memory\destination_source_count\copy(state\answer kept sizeof(StaticValue))
+                Memory\address\free(kept)
+                return: words
+        ---
         arena_text_to_int:
             arena :@KernelArena
             text :@KernelLmx

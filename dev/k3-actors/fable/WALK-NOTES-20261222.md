@@ -3332,3 +3332,32 @@ inside the call, and 11 again at the next call. (c) the writer is called again a
 the second activation's `n` changes. (d) a piece that names nothing of the writer: the same value on both roads.
 (e) compiled, a piece that names its writer's place, through the field: the words of point 5. (f) what `sys.toLmx`
 prints for the field after the store: not judged; a row that shows it first.
+
+## 79. A public Structure whose operations give results of different kinds: `math.linear\slogdet(A)` beside `norm(A)` (28 Dec; Opus, by mac-numbers; D, mine; read, nothing run)
+
+mac-numbers (dev/k3-work/mac-numbers/mathlinear, aac9eae2f): `linear` is a group with `T :lmx`, `A :T`,
+`return: double` and the methods `norm`, `cond`; `slogdet` gives a Structure and one group has one result (section
+74), so it stands as `math.linear_at\parts\slogdet(@A)`. The contract writes `math.linear\slogdet(A)`
+(TENSOR_EXPRESSIONS 7.42) and lists some 24 operations of the package with results of every kind (:763).
+
+**The book has the form, and it is the author's own example of this very package.** html/operators/math.en.md
+:34-60: `mathExample` holds a group `sqrtContext` (`value :double`, `return: double`, the method `sqrt`) and beside it
+the field `sqrt :@ @(sqrtContext\sqrt)`; the client calls `mathExample\sqrt(9.0)`. The public Structure is a holder
+of names; under each name stands a bare field with the address of a method; each method stands in a group of its own
+with its own DATA and its own `return`. The author's library writes its 438 public names so (LMX_Fn_Receivers
+`src/public.lmx`: `fun:` / `const:` / `slice :@ @(FxSeqSlicePublic\slice)`). My page of 25 December,
+CALL-THROUGH-A-FIELD, is its contract, and the rows 1184–1195 (`field_call_*`; 1188 is the author's example) are in
+the released kernels. So:
+- `linear` holds the groups (one for each signature: `norm` and `cond` may share one, `slogdet` has its own with
+  `return:` of its Structure) and the fields `norm :@ @(…)`, `cond :@ @(…)`, `slogdet :@ @(…)`. Every public name
+  of the package is written the same way, so that the 24 are one form. `linear` itself has no DATA.
+- The call `math.linear\slogdet(A)` reads the field and calls what it holds; the signature is the stored method's
+  own (its group's `T :lmx`, `A :T`), so the matrix arrives with its TYPE as in a direct call.
+- Not the book's way: a Structure `slogdet` inside `linear` called by its own name (a group is called by a method of
+  it: three steps); a `copy` of a method into the public group; an untyped result.
+**Owed by the kernel: nothing for the form.** To be shown by his rows, and told as a find if one is refused: the
+field call through a package's path (`math.` and then `linear\slogdet`); the automatic TYPE input filled through a
+field call; `parts\sign` read from a bare `@` place that took the call's result (the step by name through a place of
+unknown Structure, approved 26 December, if it is not built yet).
+**`const:` or bare:** both are the book's; the rows of today are of bare fields, the library's are under `const:`.
+Bare first; `const:` when a row of a const field called by a path passes.

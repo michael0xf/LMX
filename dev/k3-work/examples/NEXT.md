@@ -8,12 +8,43 @@
   check, not by the table's runner again), one used `u@` of a pointer to an Array, which the translator does not write yet (removed).
 - Not written by the translator, unchanged by this part: elementwise signs over `a :[]int [1 2 3]` (no written size); `u@` of `u :@[]T` as an Array operand.
 
+## Debts for 232 (mac-opus, 28 December): two forms my probes were refused at. Do not write them before 231 is out
+
+A probe is changed to go green only with such a note beside it: `array-mend-231` probe `arrays_stay` got written sizes (debt 1), probe `deref` was removed (debt 2).
+
+1. A sign over whole Arrays declared by a list without a size. The translator refuses (15, "An operator applied to a whole Array is not written yet. b");
+   the interpreter computes (7); with `:[3]int` both roads work. The length is known from the list, so FIRST read what the book and the author's draft say of
+   operators over Arrays: a refusal by rule, or a form not written.
+
+       Probe:
+           return: int
+           run:
+               throws: copy(@`*`\throws)
+               a :[]int [1 2 3]
+               b :[]int [1 5 3]
+               s :[3]int (a + b)
+               return: s[1]
+
+2. `u@` of `u :@[]int` as an operand of a sign. Refused on both roads: the translator by 15 "A suffix operator (the dereference p@ or an increment) applied to a
+   whole Array is not written yet. u", the interpreter in a letter by other words, "no route from the TYPE of the value" (exit 126). The probe declared `a` by a
+   list, so ask it again with `:[3]int`, apart from debt 1.
+
+       Probe:
+           return: int
+           run:
+               throws: copy(@`*`\throws)
+               a :[]int [1 2 3]
+               u :@[]int @a
+               s :[3]int (u@ + a)
+               return: s[0] + s[1] * 10
+
 # examples: handoff (28 December 2026: stopped by the author's order, the graph is brought to the specification first; 231 is frozen)
 
 - Delivered and proven: `eb5b200ec` (inner-declaration-231, type-path, actual-assign-interp), `33f1c0acf` (array-operators: signs over whole Arrays of machine
   TYPEs and `[*]`, both roads; 36 rows 36/0, neighbours 47/0, rows of 230/231 84/0, 60 rows of the table).
 - SAVED, NOT PROVEN: `array-operators/apply.py` — a comparison into an Array that is not bool is a rule's refusal (code 11, fable_pc, LMX_semantics :2001);
   only array_group_compared was asked (both roads), the 36 rows were not run after it. `ACCEPTANCE-CHANGED-ARRAYS.tsv`: the two rows that turn.
+  Proven the same evening over 231, as part of `array-mend-231`.
 - Open: the translator refuses Arrays declared `[]T` by a list (array_group_operation, array_group_scalar; the interpreter answers 56 and 192); an Array as an
   actual and by `return:`, array inputs, sizes known at run; the scalar `a [*] b` of two vectors; `[**]` only through the draft (FxMatrixPower); the bridge
   `FxKernel\operandDepthContext` (mine, after mac-numbers; kernel_contracts.lmx, PD01); s1140/01b (ADAPTER_IMPLEMENTATION.md :8 :20, mac-finder's

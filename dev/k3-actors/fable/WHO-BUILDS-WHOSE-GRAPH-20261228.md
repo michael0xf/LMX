@@ -178,3 +178,13 @@ record holds; only this returns memory to the system, and the approved limit say
 The default of 64 KiB stands: it is a whole number of pages everywhere and is the granularity of `VirtualAlloc`. The two
 calls are one small pair in the platform layer, on L2 by the C libraries. Judges: helper's probe on Linux and Windows; the
 start's time beside the last (one call of the system a chunk).
+
+**CORRECTED the same night after Opus's question (every Message has an arena of its own, thousands a second):** «64 KiB
+for every arena» was wrong. (1) An arena's FIRST chunk has the size of what is known at its making — a letter's content, a
+child's copied graph; the default of 64 KiB is for the chunks that follow in an arena that grows by itself. A thousand
+queued letters of 200 bytes are 200 KB, not 64 MB. (2) Where a chunk comes from is decided by its size: of the default
+size or larger — from the system directly; smaller — from the C heap, which answers in tens of nanoseconds and uses the
+block again at once; what stays after a burst is bounded by the small blocks alive at the peak, and that bound is
+measured. (3) No empty chunks kept by a lane (64 to 128 KiB an actor, idle too), no pool shared by lanes (a lock outside
+the mail). Judges (mac-sonnet): letters a second before and after; resident after a burst of ten thousand letters and
+after it drains; the same for one-turn Threads; a thousand letters lying queued.

@@ -3693,3 +3693,24 @@ Opened: 14.3.1 with its example, section 24 above, my note of the author's words
 What moves: both roads refuse with the words of merge; the three rows as written are rows of the refusal, and 7, 8, 33 are shown
 through the frame (`c :@ (copy(@Original))`, `c\x`, `c\y`, `c\y := 3`); s2499/02a, 02b mended to the frame form. A sentence for
 14.3.1, both editions, the twin of 14.3.2's, to be published with the kernel that refuses. Told to the author.
+
+## 89. The table of operators for a text that is built: what is written; `register()` is the store at run (28 Dec; coder and Opus; D, mine)
+
+Asked: for the program's own text, built before anything runs, is the table the root block `sys.operators:` alone, and does the
+draft's `register()` act only on texts read after it; or may a package's registration be executed at building, as a test is?
+Read: coder's dev/k3-work/coder/OPERATOR-DRAFT-ASTRA-20261228.md; semantics 6.2 (ru :621-650); the draft's
+operator_registration.lmx and public_registrations.lmx. Nothing run.
+- 6.2: «Операторы выражений регистрируются и компилируются раньше, чем строится граф, который ими пользуется: построитель находит
+  их в таблице операторов»; «Запись в storage `sys.operators` содержит `operation :@` … и `template :lmx`»; «Транслятор получает
+  адреса регистраций до исполнения; нативный L2 не ищет их по строковым именам»; «Обычный helper
+  `FxRegisterOperator\register(operation template)` добавляет запись».
+**The rule, with no new mechanism.** (1) `sys.operators` is one storage of the actor, an Array of records; a root block
+`sys.operators:` of a text is its written content, and the builder computes the addresses of the records at building (the four
+conditions). (2) A text being built sees the records above its use and those of the texts read before it (`include:`,
+`import:`, a package), in the order of reading. (3) `register()` — any store into the storage — acts on what that actor builds
+afterwards (`sys.fromLmx`, a module read later). (4) A package's registration is not executed at building: the test phase is
+after the building; code run by the builder before grouping would be a new mechanism and no sentence gives it. Told to the
+author as his to add if he wants it.
+**For the draft:** public_registrations.lmx gets a written block of the same thirteen records beside
+`RegisterPublicOperators\register()` (mended, no rule changed); coder sends the records first. Operators are told by the
+ADDRESS of the method, not by the spelling; unary forms adjoin (:650), a spaced unary writing is read by the general rules.

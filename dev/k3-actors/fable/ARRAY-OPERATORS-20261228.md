@@ -208,3 +208,24 @@ count by a step, overlap), both roads (interpreter_slice, slice_store_letter) �
 written: a slice or an index row of an Array of several axes (slice_row; walk.lm2 :11325), an Array that owns its instances
 (interpreter.lm2 :4366, :4486), a written list or another slice as the source of a store (walk.lm2 :6785, :6793), a slice
 given to an Array of a written extent (walk.lm2 :11670). Asked into the plan beside the operators.
+
+## The route to the draft's executors is the bridge, not the kernel (28 December, late; asked by examples; D, mine)
+
+examples translated the twenty methods of the draft by the tool of 230 (dev/k3-work/examples/array-operators/DRAFT-REFUSALS.md,
+df2e26af1): 3 of 20 pass; and asked how the kernel's preparation reaches the executors, which are not in the public face.
+Read: that page; KERNEL_REQUIREMENTS.md «PD01 — operandDepthContext(frame; arguments)» and §6; kernel_contracts.lmx :50-52.
+**It does not reach them.** The draft's own route: the operation's row is a library method named by the sign (the book names it
+so: `throws: copy(@`[*]`\throws)`); it asks the bridge `FxKernel\operandDepthContext` (`FxKernelOperandDepthContextAPI :: (@:
+frame arguments; return: @)`) for the context of the table of that section (base, hasResult, frame → singleResult, count, inputs,
+read, layout, write, allocate) and hands it to the private executor; the elements go through arrayInfo, arrayRead, arrayAdmit,
+arrayWrite (§6). So the «preparation» of this page is a PROVIDER OF THE BRIDGE (item 34), and what the public face lacks is the
+entries named by the signs. For whole `[*]` and the lists of axes the draft says «common operation preparation» and gives no
+signature: if none is found, a sibling of `operandDepthContext` is the one thing added, shown to me first.
+**Slice 1 stays** as the translator's own loop for machine TYPEs: §6 allows it («A prepared native path may use direct typed
+loads/stores without observable boxing»); the item's line: «черновик: …; свой цикл для машинных типов, потому что черновик
+вызывает метод на каждый элемент».
+**The refusals are general debts of the kernel, none about Arrays:** «A statement that is a bare word is not written yet» —
+15 of 20: `FxThrows` is written by semantics 10.3.1 word for word (a list of names, `throws: copy(@SharedFailures)`); the step
+through a bare `@` (approved 26 December) and the call through a field of a method that takes a place of an owner above it
+(sonnet's item 36); a cast to a TYPE that is no system TYPE; a field named as an operand; a call of a method reached through a
+path. Sent to Opus as the order of the work, with finder's counts over KERNEL-STATUS of 224 (FxKernel 71, bare `@` 53).

@@ -263,3 +263,11 @@ base form `call` with `catch:` (137), `signature` (139) and `satisfies` (88), th
 roads (fifth, 6d172a92e); the header's addresses and an Array's TYPE are still owed. So `arrayInfo`, which the table of 25 December marks «L + K» by `type`, `length`,
 `sys.descriptor`, waits for that form too; `length` and `type` are there. See
 ARRAY-LENGTHS-AT-ASSIGNMENT-20261223.md, the last lines.
+
+## 28 December: the two members, restated for mac-opus's split (dev/k3-work/texts/fxkernel/SLICES.md)
+
+After the author's rule of 28 December (a draft is connected and mended, not lost): `renameFields` is not written — the draft
+disagrees with «a name goes with the record» (25 December) and is mended when its turn comes, from its two call sites;
+until then the name throws `FxKernelFailure`. `releaseCall` is written last, and only if `prepare` cannot be tied to the exit of
+the activation that prepared it; otherwise an empty body, so that the library translates unchanged. `operandDepthContext`
+(PD01) is needed now, for the Array draft. Told to the author again in one line.

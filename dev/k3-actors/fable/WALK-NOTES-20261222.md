@@ -4022,3 +4022,32 @@ yet» (:8180-8181, :9651-9652). What remains of step 1 is one place: :9666 (`req
 64th by other words («does not supply a required input»). Step 2 (no limit; the mask by the method's number of inputs) stays
 as it was, not urgent: the three «methods of more than 64 inputs» of finder's heuristic counted the body's locals
 (tests/l1_state `checks` has one input). I had told the author «a silent wrong found»; told him the correction.
+
+**Section 89, the table of operators and a made actor (28 December; coder's question; D, mine).** `sys.operators` is kept like
+the conversion table: one for an actor, in its arena. A made actor (`sys.thread`, and `sys.interpret` as its twin) starts
+with a copy of its maker's table as it stands at the making, registers in its own from then on, and nothing is shared after;
+a letter carries no table. Ground: the guide :1712 of the sibling table («Дочерний актор наследует таблицу и может задать
+свою. Отправка Message другому актору не переносит туда таблицу отправителя») and the book's rule of a made Thread (15.5,
+15.8.1, 17.1). The records' addresses follow the copy's one map. Sentence for semantics 6.2, both editions, to be published
+with the kernel that has the storage (232): ru «Таблица операторов у каждого актора своя: актор, созданный `sys.thread`,
+получает копию таблицы создателя на момент создания и дальше регистрирует у себя; письмо таблицу не переносит.» / en «Each
+actor has its own operator table: an actor made by `sys.thread` receives a copy of its maker's table as it stands at the
+making and registers in its own from then on; a letter does not carry the table.»
+
+## 95. A group that takes its inputs and its `return:` through `copy: Inputs` (28 Dec; Opus, from the library's page of 230; D, mine)
+
+Draft: docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardText.lmx :138-148 and twelve more groups (coreComparisonGroups
+:375 :382 :425; coreStandardText :145 :151 :157 :193 :199 :252 :258; fn_operand :46; monadic_forms :39 :47):
+`FxTrimInputs:` with `@: text chars predicate := 0 same := 0` and `return: @`; `FxTrim:` / `copy: FxTrimInputs` / `trim:` …
+`return: FxSequenceTrim\trim(…)`. Released 230, both roads: «return: value in a method whose group describes no result».
+Read: 14.3, 14.3.1, 14.3.2, 10.3.1; the draft's lines. Nothing run.
+1. **The kernel's debt, both roads (mac).** 14.3.2: «Принимающая операция включает полученные поля в свою последовательность
+   или пространство имён … в роли DATA читается по контракту данных»; 10.3.1: «Скопированные поля становятся его описанием
+   отказов»; `return` stays at its written position, the result description in DATA, an ordinary node. The kernel takes the
+   inputs from the copy and leaves `return:` behind — half of one sequence. Rows: the smallest of the kind equal to the fields
+   written out; `throws:` among copied fields; a `return:` written beside a copied one refused as a repeated description.
+2. **The writing `copy: Name` stands.** It occurs in no book, in no page of the contract, in no source of the kernel (my
+   grep): the library's own writing. The general rules read it one way: the short form of `copy(Name)` (grammar 2.4), and a
+   bare name of a declared Structure stands for its group — one structural source; `copy(@Source)` hands the same by pointer.
+   No mend of the thirteen lines, no refusal. «Адрес это адрес» (25 December) is about an Array given to a pointer input.
+   Told to the author as mine: the book shows only `copy(@Source)`.

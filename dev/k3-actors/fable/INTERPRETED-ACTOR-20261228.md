@@ -72,3 +72,24 @@ should not need one — the native part «knows nothing of it»; and making an a
 
 The name `sys.interpret` (his to change); that the fallback of today is his withdrawn rule of 18 December still alive in the
 Exchange and goes at step 3; that no rule of the book changes.
+
+## fifth's facts (28 December; read in the code, not probed) and what they settle
+
+1. **A copy keeps the rows.** Every method copied by GraphTransfer takes the original's row number (graph_transfer.lm2
+   ~:517/560 → `NativeRows…\carried`, except `takes & 1`), so an actor of `sys.thread(@S)` runs machine code. **For the twin
+   the copy does not carry rows:** its methods are rowless, the Exchange's `by_row` gives −1, the interpreter runs them; what
+   is not copied — the sealed kernel — keeps its rows and runs native. So «the methods of the handed Structure are
+   interpreted, what lies outside is called as machine code» needs no test at each method: it is the one flag of the maker.
+2. **The hole:** a field that holds `@(Owner\method)` holds the machine address put there at start, the copy keeps the value,
+   and a call through it would run native. **Ruled (D):** in the copy made for `sys.interpret`, a field whose machine address
+   belongs to a method INSIDE the copied graph is set to the copy's node of that method (the copy's map already redirects
+   references to copied targets; a machine address is the one kind it passes as a number). A method outside the copied graph
+   keeps its address. In the first slice if it is small; otherwise a row of its own that names it, never silent.
+3. **The debugger of 230:** its mark is a mark, not a road — the Thread is native, the control calls are served at
+   interpreted points, `by_row` reads no mark. So today a stand is possible only where the turn is interpreted; with
+   `sys.interpret` a program that is to be stepped everywhere makes its actors by it. Nothing of the debugger changes.
+4. **The place:** beside the maker in thread.lm2 (:42, the `copy_free` call) — one maker with a flag; the interpreter needs no
+   copy machinery of its own.
+Rows for step 1: an actor made by `sys.interpret(@S)` answers a letter with the same value as one made by `sys.thread(@S)`;
+the guard's count shows its letters in the interpreter and the twin's in machine code; a method of the kernel called from it
+runs native; the field of point 2.

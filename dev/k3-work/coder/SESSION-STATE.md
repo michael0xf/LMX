@@ -412,3 +412,9 @@ opus: now s0618/01b (sys.operators block is data): apply_registry.py (walk: dott
 
 ## 28 December, 07:36
 registry: block-as-data fix done (interp 84); compiled s0618/01b still refuses because of @(generic method) in data (any root group) - asked opus. g0596 closed by the author (nothing to change). path: written word "\" fixed at l1_emit_decl (result only) - rebuilding g507.sh.
+
+## 28 December, 08:01
+758955dc1: apply_path (239/239). registry rebuild with the ordinary-method rows running (g500.sh). Fact for s0618/01b: an ordinary method's @ in DATA is its C function; asked fable_pc what a generic method puts. Delegated: finder (D4, s0618/01a search), helper (blank-line tree print and rows).
+
+## 28 December, 08:22
+fable: a generic method's field holds its node; apply_generic.py (unit.lm2 state_to_int_fields\listed skips automatic methods) + rows (01b, toLmx print). Point 3 (call through such a field) is its own slice, not taken. registry build running (g500), then g511 (registry+generic).

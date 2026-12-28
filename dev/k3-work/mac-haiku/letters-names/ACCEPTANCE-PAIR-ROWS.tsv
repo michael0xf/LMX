@@ -1,2 +1,2 @@
-P1_cena_bare_call	../programs/cena_bare_call.lm2	Probe\run	REFUSED	a method named by a bare Russian word, declared and called by its path D\цена(): refused by words
+P1_cena_bare_call	../programs/cena_bare_call.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a method named by a bare Russian word, declared and called by its path D\цена(): refused by words
 P2_cena_backquoted_call	../programs/cena_backquoted_call.lm2	Probe\run	11	the same method with the name in backquotes: works

@@ -1,16 +1,16 @@
 L01_greek_name	../programs/greek_name.lm2	Probe\run	6	Greek letters as bare names, the probe as it is
-L02_russian_name	../programs/russian_name.lm2	Probe\run	REFUSED	a Russian word as a bare name, the probe as it is; the rule refuses it by design (opus, fable_pc, author): expected REFUSED
+L02_russian_name	../programs/russian_name.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a Russian word as a bare name, the probe as it is; the rule refuses it by design (opus, fable_pc, author): expected REFUSED
 L03_greek_entry	../programs/greek_entry.lm2	Probe\α	6	entry: the method named by a Greek letter
-L04_russian_entry	../programs/russian_entry.lm2	Probe\число	REFUSED	entry: the method named by a Russian word; refused by the words of the rule at the method (opus): expected REFUSED
+L04_russian_entry	../programs/russian_entry.lm2	Probe\число	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	entry: the method named by a Russian word; refused by the words of the rule at the method (opus): expected REFUSED
 L05_group_psi	../programs/group_psi.lm2	Ψ\run	6	the group named by a Greek capital letter
 L06_input_by_name	../programs/input_by_name.lm2	Probe\run	6	a Greek input called by name (ε := 3)
 L07_input_by_path	../programs/input_by_path.lm2	Probe\run	6	a Greek input called by path (twice(3))
-L08_field_letter	../programs/field_letter.lm2	Probe\run	REFUSED	a Russian field of a group read by path; a DATA field of the group that holds the method run, the input of run (opus): expected REFUSED
+L08_field_letter	../programs/field_letter.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a Russian field of a group read by path; a DATA field of the group that holds the method run, the input of run (opus): expected REFUSED
 L09_throws_letter	../programs/throws_letter.lm2	-	6	a failure named by a Greek capital letter in throws:, caught at the root
 L10_pi_double	../programs/pi_double.lm2	Probe\run	58	π as a double field, arithmetic without bigint; the exit code is 314 mod 256 (opus): expected 58
 L11_loop_label	../programs/loop_label_letters.lm2	LoopLabel\run	0	a label named by a Russian word: continue and break select the outer loop
 L12_const_letters	../programs/const_letters.lm2	Ω\run	6	a constant field π in a group named by a Greek capital letter
-L13_sys_names_roundtrip	../programs/sys_names_roundtrip.lm2	SysNamesRoundtrip\run	0	sys.toLmx and sys.fromLmx keep Russian and Greek names: the same bytes on the second write
-alpha_local	../programs/alpha_local.lm2	Probe\run	REFUSED	a local named by the capital Alpha, CE 91 (opus): refused by words
-omicron_local	../programs/omicron_local.lm2	Probe\run	REFUSED	a local named by the small omicron, CE BF (opus): refused by words
-alpha_method	../programs/alpha_method.lm2	Probe\run	REFUSED	a method named by the capital Alpha, called from run (opus): refused by words
+L13_sys_names_roundtrip	../tests/sys_names_roundtrip.lm2	SysNamesRoundtrip\run	0	sys.toLmx and sys.fromLmx keep Russian and Greek names: the same bytes on the second write
+alpha_local	../programs/alpha_local.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a local named by the capital Alpha, CE 91 (opus): refused by words
+omicron_local	../programs/omicron_local.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a local named by the small omicron, CE BF (opus): refused by words
+alpha_method	../programs/alpha_method.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a method named by the capital Alpha, called from run (opus): refused by words

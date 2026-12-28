@@ -1230,6 +1230,18 @@ immutable:
                     if: method_name != 0 && Printer\arena_name\composite(arena method_name) = 0 && Names\bytes_count_to_int\bare((cast: (@char) method_name\storage) length(method_name)) = 0
                         Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) Names\to_ref_char\bare_letter() node)
                         return: 1
+                    # a data field of the group that holds the method (the input of its run, as in L08): a bare name of executed code in it is refused here by the words of the rule
+                    owner_group :@KernelLmx node\parent
+                    if: owner_group != 0
+                        group_cells :@KernelLmx (cast: (@KernelLmx) owner_group\storage)
+                        group_at :size_t 0U
+                        while: group_at < length(owner_group)
+                            if: Printer\arena_place\field(arena group_cells + group_at) = Printer\field\declaration
+                                field_name :@KernelLmx Names\arena_slot\lookup(arena group_cells + group_at)
+                                if: field_name != 0 && Printer\arena_name\composite(arena field_name) = 0 && Names\bytes_count_to_int\bare((cast: (@char) field_name\storage) length(field_name)) = 0
+                                    Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) Names\to_ref_char\bare_letter() node)
+                                    return: 1
+                            group_at := group_at + 1U
                     # a method under `os:` is walked with the names of its own branch, and the methods of the same path under the other
                     # branches are written too: one C text for every platform, one C name of several bodies
                     state\target := 0

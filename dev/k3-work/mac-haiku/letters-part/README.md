@@ -14,7 +14,7 @@ Checked: on git archive be5e0b91d lmx-dev/kernel-3/kernel the first run gives fi
 
 ## The words of the refusal
 "a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes"
-- translator: refusal at code 11 (state\refused); the diagnostic does not print the words with "at the name"; the method name is named by the list itself (checked on P1 and alpha_method).
+- translator: refusal at code 11 (state\refused); the diagnostic names the name: "at the name число", "in Probe\Α" (tool.lm2:1493; corrected by opus). The list states the words of the rule; the method name follows from the diagnostic.
 - interpreter: state_rule_to_int\refuse with this text; the answer 126 "a call of a post was not made: ..." carries the same words (checked on L02_letter and L08_letter).
 
 ## Results (generation overlay2, both roads)

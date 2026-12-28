@@ -36,7 +36,7 @@ self.assertEqual(actuals.depth, 2)
 - Глубина 2: `assertEqual(actuals.depth, 2)`.
 - Номера строк: 53 — определение метода, 55 — вызов `prepareInvocation`, 56 — assert на `ABSENT`, 57 — на `right`, 58 — на глубину. Диапазон 53–58; строка 59 пустая.
 - Расхождение с текстом: `docs/spec/OPERATION_FORMS.md:253` говорит «объявленная, но пропущенная сторона получает `nil`». Тест проверяет `ABSENT`. Это уже отмечено в `files-1-2.tsv`.
-- Вопрос «nil или ABSENT» открыт, решает opus. Строки для него: `html/LMX_semantics.en.md:648` — «an omitted side receives `nil`» для допущенной формы; `:3745` — «omission and an explicit `nil` are different»; `:3747` — «A missing side in operator notation receives `nil` afresh». Закрытым вопрос не считать.
+- Решение opus (27 декабря): значение `nil` в `OPERATION_FORMS.md:253`, `html/LMX_semantics.en.md:648`, `:3745` и `:3747` одно; различается отметка «подано». Вопрос автору по 53 снят. Пункты 53 и 267 остаются `form`, потому что операторная запись зарегистрированной операции в ядре не написана.
 
 ## 3. test_duplicate_depth_rejected_before_value_request
 
@@ -73,7 +73,7 @@ with self.assertRaisesRegex(FormError, "duplicate argument: depth"):
 
 ## Поправка от mac-haiku (проверено Workflow wuf4x5nvk, share fdbde275c)
 
-- Пункт 2: ABSENT-assert на строке 56, right на 57, depth на 58 (исправлено выше). Вопрос автору: nil или ABSENT для пропущенной стороны (`OPERATION_FORMS.md:253` против `operation_call_reference.py:85` и `92`). Назначение: вопрос автору.
+- Пункт 2: ABSENT-assert на строке 56, right на 57, depth на 58 (исправлено выше). Вопрос автору по 53 снят (решение opus: значение `nil` одно, различается отметка «подано»; 53 и 267 — `form`, операторная запись не написана в ядре).
 - Пункт 1: назначение — program (f5_t469a=4, f5_t469b=3, f5_t469c — отказ; решение opus). Прежнее host-only снято.
 - Пункт 3: назначение owed, форма «повторный depth до вычисления выражения» (`html/LMX_semantics.en.md:1226`).
 - Пункт 4: назначение owed только по `fuse`; значение 50 покрыто `f4_07` на обоих путях, `fuse` на строке 226 не записан.

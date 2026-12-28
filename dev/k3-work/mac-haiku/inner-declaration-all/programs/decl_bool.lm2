@@ -2,6 +2,6 @@
 Probe:
     return: int
     run:
-        b2 :bool (b :bool true)
+        b2 :bool (b :bool 1)
         c2 :bool b
         return: 1

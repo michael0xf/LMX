@@ -1,0 +1,29 @@
+# field_letter (mac-haiku, 28 December 2026; a Russian-word field of a group read by path): 5 * 2 gives 10.
+Probe:
+    return: int
+    цена :int 5
+    run:
+        return: Probe\цена * 2
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

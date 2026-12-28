@@ -4678,13 +4678,13 @@
     },
     {
       "path": "kernel-implementation.en.md",
-      "bytes": 135318,
-      "sha256": "08b994f2c9870fd4ba2c39ea9001a9bb084806207111ee6ee3d2c6e320e8887b"
+      "bytes": 135454,
+      "sha256": "f7509c9fba6ea9a7f365f8b03b2a026861f6e8adffea1061b1717844996487a9"
     },
     {
       "path": "kernel-implementation.ru.md",
-      "bytes": 237334,
-      "sha256": "5dfcc6cccf11b777d4c335ec257eee406861b3466e6d4076510676111eb48c13"
+      "bytes": 237527,
+      "sha256": "62ff045e7cc3552484b9ea3e058e823d49dd321aa481ecdd8f4c241dbd17c839"
     },
     {
       "path": "patterns/01_iterator_comparison.en.md",

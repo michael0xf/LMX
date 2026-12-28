@@ -161,7 +161,8 @@ graph, which the tool of the build writes beside the C under the product's name 
 it once, before the program's native code runs. This does not depend on the interpreter: work with the graph is a base of the language, and
 a compiled program has it with no interpreter present. A program has one graph in memory, whole: no part of it, and no second one. A graph built by
 the tool's code differs in nothing from the graph that `sys.fromLmx` gives. It is the only graph of its L3 Thread: `sys.toLmx` writes it at any moment,
-and `sys.fromLmx` can replace it. The full self-build reads the kernel's sources through `sys.fromLmx`. An ordinary
+and `sys.fromLmx` can replace it. The full self-build reads the kernel's sources through `sys.fromLmx`
+as it reads the text of any program it translates: this is the graph of the program being translated, not a graph of the running kernel. An ordinary
 program is raised by the running kernel through `sys.fromLmx`. Neither start executes arbitrary initializers or
 `test` to prepare future calls. Construction from text, `sys.fromLmx`, copy/merge results, child reservation, and
 mail uses the common graph allocation and ownership mechanisms. Constant property acquisition, admission, or DATA consumption uses its own

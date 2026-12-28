@@ -1,0 +1,7 @@
+D:
+    const:
+        n :int 3
+Probe:
+    return: int
+    run:
+        return: D\const\n

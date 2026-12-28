@@ -1,0 +1,9 @@
+D:
+    Mid:
+        const:
+            Inner:
+                n :int 3
+Probe:
+    return: int
+    run:
+        return: D\Mid\Inner\n

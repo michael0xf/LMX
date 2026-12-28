@@ -1,0 +1,10 @@
+S:
+    int:
+        a := 4
+    int:
+        b := 5
+        c := 6
+Probe:
+    return: int
+    run:
+        return: S\(1)int[1] * 10 + S\(0)int[0]

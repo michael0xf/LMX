@@ -1,0 +1,8 @@
+D:
+    const:
+        Inner:
+            n :int 3
+Probe:
+    return: int
+    run:
+        return: D\const\Inner\n

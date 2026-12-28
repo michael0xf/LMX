@@ -1,0 +1,22 @@
+# examples' rows for 230: elements of a declaring group of one TYPE by their numbers (group-element). Programs: rows-230/programs/.
+group_index_write	../programs/group_index_write.lm2	Probe\run	7	s0405/01a: `Object\int[1] := 7`, element 1 of the group, read by its name
+group_index_write_letter	../programs/group_index_write_letter.lm2	-	7	s0405/01a: `Object\int[1] := 7`, element 1 of the group, read by its name (the interpreter, by a letter)
+group_index_other	../programs/group_index_other.lm2	Probe\run	12	s0405/01b: a write of element 0 leaves element 1
+group_index_other_letter	../programs/group_index_other_letter.lm2	-	12	s0405/01b: a write of element 0 leaves element 1 (the interpreter, by a letter)
+group_index_read_write	../programs/group_index_read_write.lm2	Probe\run	143	a read and a write of elements by their numbers
+group_index_read_write_letter	../programs/group_index_read_write_letter.lm2	-	143	a read and a write of elements by their numbers (the interpreter, by a letter)
+group_index_one_line	../programs/group_index_one_line.lm2	Probe\run	30	`S\int[1] + S\int[0]` of a group written in one line
+group_index_one_line_letter	../programs/group_index_one_line_letter.lm2	-	30	`S\int[1] + S\int[0]` of a group written in one line (the interpreter, by a letter)
+group_field_without_word	../programs/group_field_without_word.lm2	Probe\run	refused:11 a field of a declaring group is reached through the group's TYPE word	s0296/01b: `S\x` without the TYPE word
+group_index_past_end	../programs/group_index_past_end.lm2	Probe\run	refused:15 This kind of path step is not written yet	an element the group does not declare
+# a step of a path takes a field that stands directly in the Structure reached (direct-step, s1646/01b)
+step_modified_named	../programs/step_modified_named.lm2	Probe\run	3	s1646/01a: the path names the modifier
+step_modified_named_letter	../programs/step_modified_named_letter.lm2	-	3	s1646/01a: the path names the modifier (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+step_under_modifier	../programs/step_under_modifier.lm2	Probe\run	refused:11 a step of a path takes a physical field	s1646/01b: a step does not look into a modifier's block
+step_under_modifier_letter	../programs/step_under_modifier_letter.lm2	-	126	s1646/01b: a step does not look into a modifier's block (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+step_under_immutable	../programs/step_under_immutable.lm2	Probe\run	refused:11 a step of a path takes a physical field	the same under `immutable`
+step_under_immutable_letter	../programs/step_under_immutable_letter.lm2	-	126	the same under `immutable` (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+step_call_under_modifier	../programs/step_call_under_modifier.lm2	Probe\run	refused:11 a step of a path takes a physical field	a call through such a step
+step_call_under_modifier_letter	../programs/step_call_under_modifier_letter.lm2	-	126	a call through such a step (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)
+step_write_under_modifier	../programs/step_write_under_modifier.lm2	Probe\run	refused:11 a step of a path takes a physical field	a write through such a step
+step_write_under_modifier_letter	../programs/step_write_under_modifier_letter.lm2	-	126	a write through such a step (the interpreter, by a letter: it refuses, and the answer of the driver stays 126)

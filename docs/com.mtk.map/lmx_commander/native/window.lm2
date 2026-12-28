@@ -79,6 +79,12 @@ NcWindow:
         top :int 0
         attach :int -1
         document :size_t 0U
+    # One player owns the directory and the audio device. A panel only
+    # displays its list. Hiding or moving that panel must not reopen a track.
+    Playback:
+        handle :@ 0
+        panel :@ 0
+        top :int 0
     Journal:
         rows :@@char 0
         commands :int 0
@@ -2047,7 +2053,13 @@ NcWindow:
                 c.free(p\caption)
                 p\caption := 0
             if: p\provider != 0
-                CommanderTools\rows\close(p\provider)
+                if: p\provider = Playback\handle
+                    Playback\panel := 0
+                    Playback\top := p\top
+                    if: CommanderTools\rows\current(p\provider) < 0
+                        playback\release()
+                else:
+                    CommanderTools\rows\close(p\provider)
                 p\provider := 0
             return: 1
         applications:
@@ -2073,36 +2085,33 @@ NcWindow:
             if: CommanderTools\backend\audio() = 0
                 State\note := "Audio playback requires the window edition"
                 return: 1
-            handle :@ CommanderTools\list\open(NcDirectory\location\base(p\folder) 2)
-            if: CommanderTools\rows\count(handle) = 0
-                CommanderTools\rows\close(handle)
-                State\note := "No MP3 files in this directory"
+            if: Playback\panel = p
                 return: 1
+            handle :@ Playback\handle
+            current :int CommanderTools\rows\current(handle)
+            if: current < 0
+                handle := CommanderTools\list\open(NcDirectory\location\base(p\folder) 2)
+                if: CommanderTools\rows\count(handle) = 0
+                    CommanderTools\rows\close(handle)
+                    State\note := "No MP3 files in this directory"
+                    return: 1
+            if: Playback\panel != 0
+                listing\close((cast: (@Page) Playback\panel))
             closed :int listing\close(p)
+            Playback\handle := handle
+            Playback\panel := p
             p\saved := p\focus
             p\oldTop := p\top
             p\provider := handle
             p\mode := 4
             p\caption := literal\read(data\item(State\menus "PLAYER") "caption")
             p\count := CommanderTools\rows\count(handle)
+            p\elapsed := CommanderTools\rows\elapsed(handle)
+            if: current >= 0
+                p\focus := current
+                p\top := Playback\top
+                return: shift\move(p 9)
             return: shift\move(p 10)
-        tick:
-            if: p\mode != 4
-                return: 0
-            current :int CommanderTools\rows\current(p\provider)
-            if: current < 0
-                return: 0
-            if: CommanderTools\player\step(p\provider 0 0) != 0
-                State\note := "Cannot decode MP3"
-                return: 1
-            now :int CommanderTools\rows\current(p\provider)
-            elapsed :int CommanderTools\rows\elapsed(p\provider)
-            if: current = now && p\elapsed = elapsed
-                return: 0
-            p\elapsed := elapsed
-            if: current != now && now >= 0
-                p\focus := now
-            return: 1
         result:
             answer :[128]char
             if: CommanderTools\calc\evaluate(State\line @answer[0]) != 0
@@ -2172,6 +2181,38 @@ NcWindow:
             if: icon[0] = 0
                 return: c.snprintf(out 512U "%3d  %s" (i + 1) name)
             return: c.snprintf(out 512U "%3d  %s  [%s]" (i + 1) name icon)
+    playback:
+        return: int
+        release:
+            CommanderTools\rows\close(Playback\handle)
+            Playback\handle := 0
+            Playback\panel := 0
+            Playback\top := 0
+            return: 0
+        tick:
+            handle :@ Playback\handle
+            if: handle = 0
+                return: 0
+            current :int CommanderTools\rows\current(handle)
+            if: current < 0
+                return: 0
+            failed :int CommanderTools\player\step(handle 0 0)
+            if: failed
+                State\note := "Cannot decode MP3"
+            now :int CommanderTools\rows\current(handle)
+            p :@Page (cast: (@Page) Playback\panel)
+            if: p = 0
+                if: now < 0
+                    playback\release()
+                return: failed
+            elapsed :int CommanderTools\rows\elapsed(handle)
+            if: current = now && p\elapsed = elapsed
+                return: 0
+            p\elapsed := elapsed
+            if: current != now && now >= 0
+                p\focus := now
+                shift\move(p 9)
+            return: 1
     music:
         p :@Page
         key :int
@@ -3233,7 +3274,7 @@ NcWindow:
                     c.snprintf(@buf[0] 512U " %d / %d  Enter Run LMX   F3 View   F4 Edit" (p\focus + 1) p\count)
             if: p\mode = 4
                 if: CommanderTools\line\draw(p\provider p\w @buf[0] 512U) <= 0
-                    c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop")
+                    c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop   Esc Hide")
             NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 @buf[0])
             return: ok
     buttons:
@@ -4230,9 +4271,7 @@ NcWindow:
                     dirty := 1
                 if: NcEmbed\owner\pump(right\sample)
                     dirty := 1
-                if: provider\tick(side\get(0))
-                    dirty := 1
-                if: provider\tick(side\get(1))
+                if: playback\tick()
                     dirty := 1
                 if: (State\popup = 3 || State\popup = 4) && NcShared\exchange\pump()
                     if: State\popup = 4 && NcShared\State\tree = 0
@@ -4347,6 +4386,7 @@ NcWindow:
             r :@Page (cast: (@Page) State\right)
             NcEmbed\owner\close(r\sample)
             provider\close(r)
+            playback\release()
             c.free(r\formula)
             c.free(r\answer)
             c.free(r\lastRead)

@@ -1,0 +1,55 @@
+hooked: binds 1, marks 1, reverts 1, thread collects 1
+counts: binds 876219, marks 0, reverts 0, binds after a mark not reverted 0, thread collects 0
+exit 2, 207084 KiB resident
+live: 3510814 allocations, requested 152.6 MB, padding 0.6 MB, owner entries 34799 = 0.8 MB; chunks 40: capacity 185.2 MB, used 153.2, free 31.2 MB
+askers	count	bytes	padding	owned
+Names_arena_slots_to_ref_name_index_crea < Names_arena_names_reserve_address_table < Stub_program_to_ref_lmx_read	2	33554464	0	0
+Records_arena_association_row < Names_arena_address_record_bind < Reader_state_at_past_to_ref_byte_atom	336096	29576448	0	0
+Records_arena_association_row < Names_arena_address_record_bind < Operations_list_name_count_to_ref_lmx_ma	232002	20416176	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create	522438	16718016	36504	0
+Records_arena_association_row < Names_arena_address_record_bind < Reader_state_list_to_int_close	143988	12670944	0	0
+Records_arena_description_fresh < Graph_arena_parent_count_create	990408	7923264	0	0
+Records_arena_association_row < Names_arena_address_record_bind < Reader_state_at_past_to_ref_byte_value	64828	5704864	192060	0
+Records_arena_association_row < Names_arena_address_record_bind < Builder_arena_structure_index_status_to_	49528	4358464	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Operations_list_name_count_to_ref_lmx_ma	232002	3778648	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Reader_state_list_to_ref_lmx_made	207121	3242480	0	0
+Records_arena_description_fresh < Reader_state_at_past_to_ref_byte_atom	336096	2688768	7173	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text < Reader_state_list_text_count_to_int_comm	10044	1199808	10044	10044
+Records_arena_association_row < Names_arena_address_record_bind < Builder_arena_structure_slot_literal	14257	1254616	54804	0
+Records_arena_association_row < Names_arena_address_record_bind < Names_arena_bytes_count_intern	13258	1166704	45391	0
+Records_arena_association_row < Names_arena_address_record_bind < Names_arena_slot_record_rename	11379	1001352	5298	0
+Records_arena_association_row < Names_arena_address_record_bind < Reader_state_list_text_count_to_int_comm	10062	885456	35326	0
+Builder_arena_root_from_graph < Builder_arena_root_graph < L1Graph_arena_bytes_count_refusal_read	25442	814144	4	0
+Literal_arena_family_type_source_record < Numbers_arena_text_count_to_ref_byte_aut	48158	577896	192632	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text	21396	684672	1454	0
+Types_arena_type_negative_magnitude_to_r < Types_arena_type_negative_magnitude_to_r	52877	645102	11666	0
+Names_arena_name_index_widen_spellings < Names_arena_row_to_int_spelling < Names_arena_address_record_bind	5	507904	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Builder_arena_structure_index_status_to_	21485	478680	0	0
+Records_arena_description_parent_count_c < Names_arena_bytes_count_intern	13258	424256	1648	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text < Literal_arena_text_count_ordinary	8071	197029	8071	8071
+Records_arena_description_parent_count_c < Names_arena_bytes_count_intern < Reader_state_at_stop_to_int_piece	8721	122956	8721	8721
+Reader_state_at_past_to_ref_byte_value < Reader_state_at_past_to_int_word	16649	266384	1245	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Reader_state_at_stop_to_int_computed	16169	258704	0	0
+Records_arena_description_fresh < Builder_arena_structure_index_status_to_	28043	224344	0	0
+Records_arena_description_parent_count_c < Names_arena_bytes_count_intern < Reader_state_at_stop_to_int_quoted	3259	122505	3259	3259
+Literal_arena_family_type_source_record < Literal_arena_literal_text_count_integer	16624	201716	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < Builder_arena_name_to_ref_lmx_head	16185	129664	0	0
+Tables_arena_key_value_head_install < Tables_arena_key_value_native	6734	107744	0	0
+Records_arena_description_parent_count_c < Tables_arena_key_value_head_install	3367	107744	0	0
+Records_arena_description_parent_count_c < Literal_arena_bytes_count_text < Literal_arena_bytes_count_literal	3219	13638	3219	3219
+Records_arena_description_parent_count_c < Tables_arena_key_value_head_install < Tables_arena_key_value_native	3367	80808	0	0
+Records_arena_association_row < Names_arena_address_record_bind < Fold_arena_value_to_ref_byte_finished	762	67056	3008	0
+Literal_arena_bytes_count_literal < Reader_state_at_past_to_ref_byte_value	3219	51504	8895	0
+NativeRows_arena_method_number_kept < NativeRows_arena_root_from_to_to_int_bou	3367	53872	0	0
+Names_arena_slots_to_ref_name_index_crea < Names_arena_to_ref_name_index_addresses < Names_arena_address_record_bind	4	32832	3	0
+Records_arena_description_fresh < Admission_arena_type_uninitialized	3980	31840	0	0
+Literal_arena_family_type_source_record < Literal_arena_literal_text_count_charact	3219	28971	0	0
+Records_arena_description_parent_count_c < Graph_arena_parent_count_create < NativeRows_arena_method_number_kept	3367	26936	0	0
+Names_arena_slots_to_ref_name_index_crea < Names_arena_to_ref_name_index_spellings < Names_arena_bytes_count_find	6	24672	0	0
+Types_arena_item_family_bytes_alignment_ < Types_arena_family_bytes_alignment_targe	1305	20880	0	0
+Records_arena_description_parent_count_c < Names_arena_bytes_count_intern < Reader_state_at_stop_past_spelled_to_int	476	4745	476	476
+rest of the askers	4571	123760	4913	1009
+counts: binds 894269, marks 0, reverts 0, binds after a mark not reverted 0, thread collects 0
+small translation exit 0, 239572 KiB
+
+[exited with code 0]

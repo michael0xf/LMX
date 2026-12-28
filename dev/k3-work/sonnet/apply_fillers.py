@@ -90,4 +90,20 @@ once("""                list\\slot := 1U
                 return: Operations\\list_node_to_int\\modified(list made)
             # a sign between two operands""")
 path.write_bytes(text.replace("\n", nl).encode("utf-8"))
+
+# the tests that counted on a new Structure's fields being records already: the atoms they name are their own now
+path = pathlib.Path(sys.argv[1]) / "lmx-dev/kernel-3/tests/names.lm2"
+if path.exists():
+    data = path.read_bytes()
+    nl = "\r\n" if b"\r\n" in data else "\n"
+    text = data.decode("utf-8").replace("\r\n", "\n")
+    once("""        slots :@@ (cast: (@@) data\\storage)
+""", """        slots :@@ (cast: (@@) data\\storage)
+        # a new Structure's field holds nothing until it is set: the atoms named here are this test's own records
+        slots[0] := (cast: (@) Records\\arena_description\\fresh(arena Types\\arena_to_ref_lmx\\absent_pointer(arena)))
+        slots[1] := (cast: (@) Records\\arena_description\\fresh(arena Types\\arena_to_ref_lmx\\absent_pointer(arena)))
+        if: slots[0] = 0 || slots[1] = 0
+            return: 2
+""")
+    path.write_bytes(text.replace("\n", nl).encode("utf-8"))
 print("applied fillers")

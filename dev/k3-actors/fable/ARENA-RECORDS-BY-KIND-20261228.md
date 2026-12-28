@@ -35,6 +35,21 @@ His words, slips corrected: «Всё или ничего относилось к
   methods for a product, the interpreter's finding of a kernel method, the binding of native rows by the kernel's nodes
   (stub.lm2 :292-296), `sys.native`, the debugger — each with what it really needs of it (a name, a signature, an entry).
 
+## THE LIMITS, APPROVED BY THE AUTHOR (28 December, night, my chat)
+
+His words, slips corrected: «Спасибо, утверждаете это правило. Астра постепенно добавляет приложений, которые полную сборку
+слегка увеличивают — это понятно.»
+1. **The full application started, nothing opened: not above 25 MB of process memory.** Today: the published terminal
+   Commander 229-r2 on Windows, file 9.0 MB — 181 MB at rest, 190 at the peak, 2.3 s of CPU to start (Opus, 28 December);
+   the text beside it is 7.3 MB, mostly the kernel's. To be confirmed by a build; it grows a little as applications are
+   added to the full build, which he accepts.
+2. Started, no program's graph loaded: live data in the arenas up to 1 MB; the process = the binary + 4 MB.
+3. Each loaded graph: no more than 4 bytes of live memory for a byte of its source.
+4. While a text is loaded: for that time no more than as much again, given back to the system after.
+5. The process above the live data: the binary, about 2 MB of the C runtime and stacks, one chunk an arena; nothing freed
+   stays with the process.
+Every release is checked by these; speed's account by kind is the judge.
+
 ## The author's measure of the whole (28 December, evening, my chat): the graph is not much larger than its source
 
 «Бинарник + Граф в памяти, а последний не сильно больше исходника.» And he asked the width of `size_t` and of a pointer on

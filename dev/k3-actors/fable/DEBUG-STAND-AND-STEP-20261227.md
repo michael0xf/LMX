@@ -360,3 +360,24 @@ program hands a Structure to the interpreter, and that operation is the kernel's
 Asked of finder (kernel, reading): where the kernel already makes Threads that interpret a graph (interpreter.lm2 `asker`,
 `service`; the parser service; the tool), which names reach the interpreter from a program, where a letter's road is chosen.
 The design of the operation follows that reading; it is not a proposal to the author any more, only a thing to tell him.
+
+**No actor is unclonable (the author, my chat, 28 December, slips corrected):** «То есть у нас не должно быть каких-то неклонируемых
+акторов, заодно просмотрите код Астры — я у неё просил убирать все локи за пределами почты, она там додумалась в микросервисе
+что-то лочить». Two things. (1) A rule: every actor can be cloned, the kernel's own included — the interpreter, the parser
+service, the tool's service; none is a single instance held by a state outside its graph and arena. The operation that gives a
+program an interpreted actor is therefore the ordinary making of a clone, with nothing special for the interpreter. (2) A task:
+Astra's code is read for locks outside the mail (DECISIONS: «Почта — единственная синхронизация: замков вне почты нет»; CORE.md
+:731). The search is with finder (where her code lies; every lock in it; what she and the author wrote of it); I judge what
+comes back and write to her through her file.
+
+**What finder read of the kernel (join229, reading, his):** a letter whose method has no row is interpreted by a call of
+`Interpreter\arena_group_method_arguments_result_rule_to_int\run` on the lane of the Thread that took the letter (exchange.lm2
+:1088-1092), no other Thread is made there; the Threads that interpret a foreign graph are made by the kernel's own parts only
+(interpreter.lm2 :11885 `asker`, :11913 `service`; parser_service.lm2 :46; tool.lm2 :2084-2086), each a child of its maker; no
+system name reaches the interpreter from a program in that tree; the rows interpreter_* all use the one inner entry `run`.
+
+**A singleton complains by itself (the author, my chat, 28 December, slips corrected):** «Если актор склонировали, а он спроектирован вот прям как железный синглтон — он должен ругаться сам, по своей внутренней логике». So the kernel neither forbids nor
+guards a clone: cloning is always possible, and an actor that is meant to be the only one notices its second copy by its own
+logic and refuses by words. No flag «unclonable», no list of singletons in the kernel. For the reading of the kernel's own actors
+the question becomes: which of them are singletons by design, and does each say so itself when made twice — or does it break in
+silence, or is it kept single by a guard outside it.

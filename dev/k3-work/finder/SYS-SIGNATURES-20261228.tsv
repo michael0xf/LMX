@@ -1,0 +1,42 @@
+path	line	inputs (как написано в группе)	return (объявленный return группы)
+sys\door\answered	14	-	int
+sys\platform\buffer_size\binary	21	buffer :@char, size :size_t	@char
+sys\platform\directory\close	25	directory :@	нет
+sys\platform\directory_to_ref_char\next_name	30	directory :@	@char
+sys\platform\utf16\to_utf8	36	wide :@char, start :size_t	@char
+sys\platform\wide_put\put	42	buffer :@char, at :size_t, unit :int	нет
+sys\platform\wide_words\split	47	wide :@char	@@char
+sys\platform\wide_words\block	49	wide :@char	@@char
+sys\platform\env_text\lookup	55	table :@@char, name :@char	@char
+sys\platform\name\environment	60	name :@char	@char
+sys\platform\path\open_directory	65	path :@char	@
+sys\platform\path_to_int\make_folder	70	path :@char	int
+sys\platform\path_to_int\remove_folder	72	path :@char	int
+sys\platform\path_to_int\remove_file	74	path :@char	int
+sys\platform\path_to_int\kind_of	76	path :@char	int
+sys\platform\path_link\make	83	path :@char, target :@char, folder :int	int
+sys\platform\path_to_char\full_path	88	path :@char	@char
+sys\platform\path_mode\open	94	path :@char, mode :@char	@
+sys\platform\stream_bytes_count\write	101	stream :@, bytes :@, count :size_t	size_t
+sys\platform\stream_status\close	106	stream :@	int
+sys\platform\path_out_count\read	112	path :@char, out_count :@size_t	@char
+sys\platform\text\line	116	text :@char	нет
+sys\platform\text_code\line	121	text :@char, code :int	нет
+sys\platform\text_count\line	126	text :@char, count :size_t	нет
+sys\platform\uint64_t\read	130	-	uint64_t
+sys\memory\address\free	135	address :@	нет
+sys\memory\count_size\allocate	141	count :size_t, size :size_t	@
+sys\memory\destination_source_count\copy	147	destination :@, source :@, count :size_t	нет
+sys\memory\flag_value\store	152	flag :@int, value :int	нет
+sys\memory\left_right_count\compare	159	left :@, right :@, count :size_t	int
+sys\memory\text\measure	164	text :@char	size_t
+sys\fromLmx	174	arena :@KernelArena, operand :@KernelLmx	@KernelLmx
+sys\toLmx	184	arena :@KernelArena, operand :@KernelLmx	@KernelLmx
+sys\thread	194	arena :@KernelArena, operand :@KernelLmx	@KernelLmx
+sys\endturn	198	arena :@KernelArena, operand :@KernelLmx	@KernelLmx
+sys\translate	205	arena :@KernelArena, operand :@KernelLmx	@KernelLmx
+sys\compile	211	arena :@KernelArena, operand :@KernelLmx	@KernelLmx
+sys\priority\priority	224	arena :@KernelArena, operand :[]char	int
+sys\capacity\capacity	251	arena :@KernelArena, operand :@KernelLmx	size_t
+sys\resize\resize	263	arena :@KernelArena, operand :@KernelLmx, count :size_t	int
+sys\reserve\reserve	274	arena :@KernelArena, operand :@KernelLmx, count :size_t	int

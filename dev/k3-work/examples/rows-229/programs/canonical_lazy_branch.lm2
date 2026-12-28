@@ -21,7 +21,6 @@ Caller:
             NotChosen:
                 return: 7
         return: value
-    return: int
     run:
         return: Caller\go()
 end: Caller

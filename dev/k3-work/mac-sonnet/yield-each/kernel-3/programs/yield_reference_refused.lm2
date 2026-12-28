@@ -1,0 +1,9 @@
+# a `yield` where a place that is neither a scalar of a system TYPE nor an Array is seen is refused by its words: a pointer would have to be kept from the collector
+YieldReferenceRefused:
+    return: int
+    next:
+        letters :@char "ab"
+        yield: (cast: (int) letters[0])
+        return: 9
+    run:
+        return: YieldReferenceRefused\next()

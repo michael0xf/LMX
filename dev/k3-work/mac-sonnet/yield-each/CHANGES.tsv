@@ -1,0 +1,2 @@
+DROP	yield_loop_refused	`for:`, `until:` and `each:` are all written now
+CHANGED	yield_reference_refused	its program holds a pointer: an Array is kept now

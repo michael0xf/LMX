@@ -1,0 +1,7 @@
+yield_each_book	yield_each_book.lm2	YieldEachBook\run	15	`yield` in the body of `each:`, its end taken by a `catch:`
+yield_each_gc	yield_each_gc.lm2	-	0	`yield` in `each:` with a turn end and 1200 new Arrays between values: both Arrays are kept
+yield_each_nested	yield_each_nested.lm2	YieldEachNested\run	42	`yield` in a branch inside `each:`
+yield_each_kinds	yield_each_kinds.lm2	YieldEachKinds\run	118	two `yield` of one method that see other places
+yield_for_local	yield_for_local.lm2	YieldForLocal\run	26	a local of a `for:` body ends with the loop after a `yield`
+yield_array_kept	yield_array_kept.lm2	YieldArrayKept\run	15	a local Array over two `yield`
+yield_reference_refused	../programs/yield_reference_refused.lm2	YieldReferenceRefused\run	refused:15 that is no scalar of a system TYPE is seen is not written yet. letters in YieldReferenceRefused\next	CHANGED: a pointer is still refused, an Array is kept

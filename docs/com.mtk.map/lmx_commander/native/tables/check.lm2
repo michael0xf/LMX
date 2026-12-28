@@ -3,6 +3,28 @@ include: "<string.h>"
 
 SheetCheck:
     import: @NcSheet
+    import: @NcGrid
+    price:
+        d :@Book
+        v :@View
+        return: int
+        check:
+            if: attach\open(v d 1) = 0 || area\mark(v 1 2 3 3 1) = 0 || area\mark(v 1 1 3 3 1) = 0
+                return: 31
+            a :[64]char
+            b :[64]char
+            lo :[64]char
+            hi :[64]char
+            if: totals\calculate(v @a[0] @b[0] @lo[0] @hi[0]) = 0 || v\selected != 2 || v\numbers != 2 || v\filled != 2
+                return: 32
+            c.printf("sum=%s avg=%s min=%s max=%s\n" @a[0] @b[0] @lo[0] @hi[0])
+            if: c.strcmp(@a[0] "19,50") || c.strcmp(@b[0] "9,75") || c.strcmp(@lo[0] "7,00") || c.strcmp(@hi[0] "12,50")
+                return: 33
+            if: area\mark(v 1 1 0 0 1) = 0 || totals\calculate(v @a[0] @b[0] @lo[0] @hi[0]) = 0 || v\selected != 3 || v\numbers != 2 || c.strcmp(@a[0] "19,50")
+                return: 34
+            if: area\mark(v 1 2 3 3 0) = 0 || totals\calculate(v @a[0] @b[0] @lo[0] @hi[0]) = 0 || v\selected != 1 || v\numbers != 0 || c.strcmp(@a[0] "—")
+                return: 35
+            return: 0
     parse:
         d :@Book
         src :@char
@@ -26,6 +48,13 @@ SheetCheck:
                 return: 12
             if: d\bytes[place\offset(d 1 0)] != 1 || d\bytes[place\offset(d 2 3)] != 2
                 return: 13
+            v :@View views\make()
+            if: v = 0
+                return: 30
+            status :int price\check(d v)
+            view\release(v)
+            if: status != 0
+                return: status
             f :@c.FILE c.tmpfile()
             if: f = 0 || output\write(d f) = 0
                 return: 14

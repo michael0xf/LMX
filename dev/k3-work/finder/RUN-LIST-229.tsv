@@ -1,0 +1,85 @@
+rank	road	program (under dev/k3-work/astra-web/books/)	role	verdict (228)	expected (CHECKS-225 col 4)	file exists
+2	DIRECT	s3611/03b.lm2	first	RIGHT	отказ required, x заполнен из активного вызова без явного аргумента	yes
+4	DIRECT	g0577/04b.lm2	first	DIFFERENT	отказ при завершении тела значение не возвращено	yes
+6	LETTER	s2113/04a.lm2	first	OPEN	3	yes
+6	LETTER	s2207/01a.lm2	further	OPEN	3	yes
+6	LETTER	s2207/01b.lm2	further	OPEN	3	yes
+6	LETTER	s2207/02b.lm2	further	OPEN	3	yes
+6	LETTER	s2344/01a.lm2	further	OPEN	3	yes
+6	LETTER	s2344/01b.lm2	further	OPEN	3	yes
+6	LETTER	s2344/02a.lm2	further	OPEN	3	yes
+11	LETTER	s3611/03b.lm2	first	RIGHT	отказ required, x заполнен из активного вызова без явного аргумента	yes
+12	DIRECT	g0596/01a.lm2	first	OPEN	1	yes
+12	DIRECT	s0618/01a.lm2	further	OPEN	1	yes
+12	DIRECT	s0618/01b.lm2	further	OPEN	1	yes
+13	LETTER	g0596/01a.lm2	first	OPEN	1	yes
+17	LETTER	s2046/03a.lm2	first	OPEN	33	yes
+17	LETTER	s2046/03b.lm2	further	OPEN	33	yes
+17	LETTER	s2092/01a.lm2	further	OPEN	33	yes
+19	DIRECT	s0618/04a.lm2	first	OPEN	7	yes
+19	DIRECT	s0618/05a.lm2	further	OPEN	7	yes
+19	DIRECT	s0618/05b.lm2	further	OPEN	7	yes
+20	LETTER	s0618/04a.lm2	first	OPEN	7	yes
+22	DIRECT	s1548/03a.lm2	first	OPEN	0	yes
+29	LETTER	s3527/01a.lm2	first	OPEN	22	yes
+29	LETTER	s3527/01b.lm2	further	OPEN	22	yes
+30	DIRECT	s2542/01a.lm2	first	OPEN	9	yes
+30	DIRECT	s2542/01b.lm2	further	OPEN	9	yes
+31	LETTER	s2542/01a.lm2	first	OPEN	9	yes
+31	LETTER	s2542/01b.lm2	further	OPEN	9	yes
+32	LETTER	s1652/01a.lm2	first	OPEN	0	yes
+32	LETTER	s1652/01b.lm2	further	OPEN	0	yes
+33	LETTER	s3611/04a.lm2	first	OPEN	1	yes
+33	LETTER	s3611/04b.lm2	further	OPEN	1	yes
+34	LETTER	s0599/01a.lm2	first	OPEN	6	yes
+34	LETTER	s0599/01b.lm2	further	OPEN	6	yes
+35	LETTER	g0728/03a.lm2	first	OPEN	11	yes
+35	LETTER	g0728/03b.lm2	further	OPEN	11	yes
+36	LETTER	s2560/01a.lm2	first	OPEN	1	yes
+36	LETTER	s2560/01c.lm2	further	OPEN	1	yes
+37	DIRECT	s0618/02a.lm2	first	OPEN	6	yes
+38	DIRECT	s0710/01a.lm2	first	DIFFERENT	19	yes
+39	LETTER	g0577/04b.lm2	first	DIFFERENT	отказ при завершении тела значение не возвращено	yes
+40	DIRECT	s1140/01b.lm2	first	OPEN	42	yes
+41	LETTER	s0618/02a.lm2	first	OPEN	6	yes
+42	LETTER	s3921/04a.lm2	first	DIFFERENT	1	yes
+43	LETTER	s1140/01b.lm2	first	OPEN	42	yes
+44	LETTER	s2433/04a.lm2	first	OPEN	8	yes
+45	DIRECT	s1646/01b.lm2	first	DIFFERENT	отказ поле Inner отсутствует непосредственно в D	yes
+46	DIRECT	s2499/03a.lm2	first	OPEN	9	yes
+47	LETTER	s0710/02a.lm2	first	DIFFERENT	32	yes
+48	LETTER	s0710/01a.lm2	first	DIFFERENT	19	yes
+49	DIRECT	s1430/05a.lm2	first	OPEN	7	yes
+50	LETTER	s2370/03b.lm2	first	RIGHT	отказ несколько вхождений одной ссылки	yes
+51	DIRECT	s3215/01a.lm2	first	OPEN	7	yes
+52	LETTER	s0983/02a.lm2	first	OPEN	7	yes
+53	DIRECT	s0211/01a.lm2	first	OPEN	3	yes
+54	LETTER	g1081/02a.lm2	first	OPEN	11	yes
+54	LETTER	g1081/02b.lm2	further	OPEN	11	yes
+54	LETTER	s0377/01a.lm2	further	OPEN	11	yes
+54	LETTER	s0377/01b.lm2	further	OPEN	11	yes
+54	LETTER	s0377/02a.lm2	further	OPEN	11	yes
+54	LETTER	s0947/01a.lm2	further	OPEN	11	yes
+54	LETTER	s0947/01b.lm2	further	OPEN	11	yes
+54	LETTER	s2177/04a.lm2	further	OPEN	11	yes
+54	LETTER	s2177/04b.lm2	further	OPEN	11	yes
+54	LETTER	s2933/01a.lm2	further	OPEN	11	yes
+55	DIRECT	s0785/01a.lm2	first	DIFFERENT	12	yes
+56	DIRECT	s2113/04a.lm2	first	DIFFERENT	3	yes
+57	DIRECT	g0728/03a.lm2	first	OPEN	11	yes
+58	DIRECT	g0941/01a.lm2	first	OPEN	2	yes
+59	LETTER	g0771/01a.lm2	first	OPEN	5	yes
+59	LETTER	g0771/01b.lm2	further	OPEN	5	yes
+59	LETTER	g1004/01a.lm2	further	OPEN	5	yes
+59	LETTER	g1004/01b.lm2	further	OPEN	5	yes
+60	LETTER	s2177/03a.lm2	first	OPEN	1	yes
+60	LETTER	s2177/03b.lm2	further	OPEN	1	yes
+60	LETTER	s2933/02a.lm2	further	OPEN	1	yes
+61	DIRECT	s2177/03a.lm2	first	OPEN	1	yes
+62	DIRECT	s1913/03a.lm2	first	OPEN	17	yes
+62	DIRECT	s1913/03b.lm2	further	OPEN	17	yes
+63	DIRECT	s2177/04a.lm2	first	DIFFERENT	1	yes
+64	DIRECT	s1652/01a.lm2	first	OPEN	0	yes
+65	DIRECT	s0896/01a.lm2	first	OPEN	3	yes
+66	DIRECT	s2433/04a.lm2	first	OPEN	8	yes
+67	DIRECT	s0710/02a.lm2	first	DIFFERENT	32	yes

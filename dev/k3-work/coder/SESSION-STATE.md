@@ -340,3 +340,6 @@ code() 18/19: only `@Count\bump` written (no parens) at a statement-called input
 
 ## 27 December, 22:31
 08fcc70b1: code() 19/19 on both roads; told opus. Owed: bare field Holder\code(). Next: A2 (the conversions out of the interpreter into a module without state, rows of all the numbers).
+
+## 27 December, 22:33
+opus: 08fcc70b1 taken for 229; bare field Holder\code() first, then A2. apply_field.py (over apply_code): the field's read parsed as text, called by record in return and as a statement; interpreter the same. Rows field-rows.tsv. Building (g422.sh).

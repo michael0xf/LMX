@@ -1,0 +1,14 @@
+# a field of the TYPE @ called: what it holds is called (opus)
+Count:
+    n :int 0
+    bump:
+        Count\n += 1
+Holder:
+    code :@ 0
+Probe:
+    return: int
+    run:
+        Holder\code := @(Count\bump)
+        Holder\code()
+        Holder\code()
+        return: Count\n - 2

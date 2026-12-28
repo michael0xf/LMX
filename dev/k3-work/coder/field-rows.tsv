@@ -1,0 +1,4 @@
+field_code	../programs/field_code.lm2	Probe\run	7	a field of the TYPE @ holding an address is called, its value taken
+field_code_stmt	../programs/field_code_stmt.lm2	Probe\run	0	the same as a statement
+field_code_null	../programs/field_code_null.lm2	Probe\run	11	a field that holds nothing: words
+field_code_interp	field_code_interp.lm2	FieldCodeInterp\run	0	the same by the interpreter

@@ -1,0 +1,12 @@
+# a field of the TYPE @ called: what it holds is called (opus)
+Calc:
+    return: int
+    seven:
+        return: 7
+Holder:
+    code :@ 0
+Probe:
+    return: int
+    run:
+        Holder\code := @(Calc\seven)
+        return: Holder\code()

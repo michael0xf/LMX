@@ -25,7 +25,7 @@
 | `FxKernelFailure`, `FxTypeToken`, `ReceiverIndex`, `SequenceSize`, `SequenceElement` | не имеют определения `Name:` в src; это имена отказов, перечисленные в списках `throws` и бросаемые через `throw: Name()` | имена отказов языка (нет определения) | `throw: SequenceSize()`, `throw: ReceiverIndex()`, `throw: SequenceElement()` — форма `throw: Name()` |
 | `sys.resize` | язык, L2: docs/spec/L2_spec_en.md:145-146 («sys.resize(S, n) changes length and provides storage») | форма языка (встроенная) | применяется к `target :@` без TYPE (sequences_mutation.lmx:39, 42, 61) |
 | `sys.reserve` | язык, L2: docs/spec/L2_spec_en.md:146 («sys.reserve(S, n) ensures reserve without changing length») | форма языка (встроенная) | `sys.reserve(target newSize)` (sequences_mutation.lmx:39) |
-| `length(...)` на `:@` | язык | встроенная форма | `length(target)` (sequences_mutation.lmx:18, 74 в sequences.lmx:74 и т. п.) — на `target :@` без TYPE |
+| `length(...)` на `:@` | язык | встроенная форма | `length(target)`, `length(values)` (sequences_mutation.lmx:18-19) — на `target :@` и `values :@` без TYPE; `length(source)` (sequences.lmx:74) |
 | `copy(@(…\throws))` | язык | форма: копия списка отказов | `copy(@(FxThrows\mutation))` (sequences_mutation.lmx:13, 76) |
 
 ## 2. Что делает splice и replaceRange (коротко, для вопроса «что просят»)

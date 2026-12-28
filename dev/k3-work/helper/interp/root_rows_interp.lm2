@@ -1,0 +1,60 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# root_rows_interp.lm2 (helper, 28 December 2026; opus, 229 item 3): the ROOT code of a text run by the interpreter inside a program, the rows of 229:
+# call_in_if 85, its false 0, if/else 85 and 6, sum in if 7, while 0, for 0, return 3. The pattern of root_call_interp.lm2 and interpreter_field_slot.lm2,
+# but the text is the root itself: its graph is the group and the method of the run (the interpreter's rooted frame: a method with no parent,
+# interpreter.lm2:11169), so the graph gets NO parent here (a parent would make it a method of a group, not the root). The value is the exit value of
+# the root (interpreter.lm2:8590: the root's last expression). One file, one run; exit 0 where all eight rows give their value, else the number of rows not right.
+RootRowsInterp:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        words :@char 0
+        return: int
+        # 1 where the root of the text gives the expected value
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena graph graph 0 value @rule 0 0)
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        if: RootRowsInterp\text_expected\gives("Probe:\n    return: int\n    run:\n        return: 85\nif: 1\n    Probe\\run()\n", (cast: (ulonglong) 85) "") = 0
+            Platform\text\line("row call_in_if: not 85")
+            failed := failed + 1
+        if: RootRowsInterp\text_expected\gives("Probe:\n    return: int\n    run:\n        return: 85\nif: 0\n    Probe\\run()\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row call_in_if_false: not 0")
+            failed := failed + 1
+        if: RootRowsInterp\text_expected\gives("Probe:\n    return: int\n    run:\n        return: 85\n    six:\n        return: 6\nif: 1\n    Probe\\run()\nelse:\n    Probe\\six()\n", (cast: (ulonglong) 85) "") = 0
+            Platform\text\line("row if_else_true: not 85")
+            failed := failed + 1
+        if: RootRowsInterp\text_expected\gives("Probe:\n    return: int\n    run:\n        return: 85\n    six:\n        return: 6\nif: 0\n    Probe\\run()\nelse:\n    Probe\\six()\n", (cast: (ulonglong) 6) "") = 0
+            Platform\text\line("row if_else_false: not 6")
+            failed := failed + 1
+        if: RootRowsInterp\text_expected\gives("i :int 3\nif: 1\n    i + 4\n", (cast: (ulonglong) 7) "") = 0
+            Platform\text\line("row sum_in_if: not 7")
+            failed := failed + 1
+        if: RootRowsInterp\text_expected\gives("Probe:\n    return: int\n    run:\n        return: 85\nwhile: 0\n    Probe\\run()\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row while: not 0")
+            failed := failed + 1
+        if: RootRowsInterp\text_expected\gives("Probe:\n    return: int\n    run:\n        return: 85\ni :int 0\nfor: (i := 0) (i < 2) i++\n    Probe\\run()\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row for: not 0")
+            failed := failed + 1
+        if: RootRowsInterp\text_expected\gives("return: 3\n", (cast: (ulonglong) 3) "") = 0
+            Platform\text\line("row return_3: not 3")
+            failed := failed + 1
+        return: failed

@@ -108,7 +108,7 @@ immutable:
                             return: slots + (at * width + 1U)
                         at := (at + 1U) & mask
                     one := 0
-                    if: length((cast: (@KernelLmx) table@)) > 2U
+                    if: length(one) > 2U
                         one := (cast: (@KernelLmx) held[2])
                 return: 0
         ---
@@ -211,7 +211,7 @@ immutable:
                 held :@@ (cast: (@@) table\storage)
                 old :@KernelLmx (cast: (@KernelLmx) held[0])
                 capacity :size_t length(old) / width
-                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Types\arena_to_ref_lmx\type_of_record(old) table 2U * capacity * width 0)
+                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table 2U * capacity * width 0)
                 if: grown = 0
                     return: 1
                 Memory\destination_value_count\fill(grown\storage 0 2U * capacity * width * sizeof(@))
@@ -259,7 +259,7 @@ immutable:
                 if: number = capacity
                     held :@@ (cast: (@@) table\storage)
                     old :@KernelLmx (cast: (@KernelLmx) held[0])
-                    grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Types\arena_to_ref_lmx\type_of_record(old) table 2U * capacity * width 0)
+                    grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table 2U * capacity * width 0)
                     if: grown = 0
                         return: -1L
                     Memory\destination_value_count\fill(grown\storage 0 2U * capacity * width * sizeof(@))
@@ -288,7 +288,7 @@ immutable:
                 capacity :size_t 16U
                 while: capacity < before + counted@
                     capacity := capacity * 2U
-                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Types\arena_to_ref_lmx\type_of_record(old) table capacity * width 0)
+                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table capacity * width 0)
                 if: grown = 0
                     return: 1
                 Memory\destination_value_count\fill(grown\storage 0 capacity * width * sizeof(@))

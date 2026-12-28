@@ -3744,3 +3744,22 @@ by address); the table's source becomes the building actor's `sys.operators`. (c
 interpreter's road: a compiled method stored into `sys.operators` at run, then a text read by `sys.fromLmx` that uses it.
 (d) So of points (1) to (3) above: (1) stands; (2) is narrowed — a root block serves texts built LATER, not its own text;
 (3) stands. Sent to Opus and coder; the DECISIONS line with his words given to Opus.
+
+**Section 89, ANSWERED by the author (28 December, my chat, slips corrected):** to my question «what is executed, and when, as a
+ready package is connected to the builder» — «Смысл регистрации — операторы уходят в ядро. То есть этот процесс должен быть
+вообще отдельным. К моменту сборки ничего больше не проверяется. Я ответил на твой вопрос?»
+**So (my words back to him):** registration is a process of its own whose result is a KERNEL that holds the operators — their
+compiled methods and their records in `sys.operators`. Building a text is another process: the builder reads the table it
+has, executes nothing and checks nothing of operators. My proposal «the root code of a package runs when the package is
+connected to the builder» is WITHDRAWN: nothing runs at a connection during a build. What follows: a program cannot make an
+operator for its own text; the library's registration (13 calls and 209 `asOperand` publications) runs in the separate process
+that makes the kernel which includes the library (the full build); the compact kernel has the language's own operators only.
+In a running actor a store into its `sys.operators` followed by `sys.fromLmx` is, by my reading, the same order — first the
+registration, then a building that only reads — told to him as mine.
+**Sentence for semantics 6.2, both editions, after «…построитель находит их в таблице операторов.»:**
+ru «Регистрация — отдельный процесс: операторы становятся частью ядра, которым потом строят тексты. При построении текста
+построитель только читает готовую таблицу, ничего не исполняет и не проверяет; поэтому метод не служит оператором в том
+тексте, где он сам определён.»
+en «Registration is a separate process: the operators become part of the kernel that later builds texts. While building a
+text, the builder only reads the ready table and neither executes nor checks anything; so a method does not serve as an
+operator in the text where it is itself defined.»

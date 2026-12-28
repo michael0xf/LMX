@@ -3524,3 +3524,8 @@ the tree the released reader builds for the line. Put to the author as (i) or (i
 What stands from the section: at the root's DIRECT level an undeclared head with a value is a field (grammar 3.7; released 229
 does it). finder's list of rows (59 files with an untyped `name: value` in column 0) has none that expects a refusal of such a
 head at the root's direct level; the refused ones are of named blocks misused (a ring, several values, a side missing).
+
+**Section 81, ANSWERED by the author (28 Dec, my chat): «(2)».** The level of a line with the old indentation after a blank line is
+counted from the root: it opens an unnamed structure in the root; the indent is not dropped. So released 229 is right to refuse
+g0596/01a (the block with no name runs as CODE and `second: 2` in it needs a callable), the reader is not changed, the two programs
+of Astra are mended on her side. The clarification for grammar 2.6.4 and DECISIONS: DOC-CLARIFY-STALE-INDENT-20261228.md.

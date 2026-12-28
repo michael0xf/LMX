@@ -611,7 +611,18 @@ Next:
 
 The [factory example](LMX_semantics_guide.en.md#factory-result) also shows block ownership: `Product`, `Factory` and `Demo` remain three root Structures separated by blank lines. Replacing each such boundary with a `---` fence at level 0 preserves the tree.
 
-A blank line adds no graph field. Leading and repeated blank lines leave the level at 0. A later line with the old indentation is read relative to the new root; it does not continue the closed Structure. A single newline between two nonempty lines, or a single final newline at the end of a file, does not by itself form a blank line.
+A blank line adds no graph field. Leading and repeated blank lines leave the level at 0. A later line with the old indentation is read relative to the new root; it does not continue the closed Structure. Its level is counted from the root: a line indented by one level opens an anonymous Structure in the root, as a deeper line after a scalar does.
+
+```lmx
+Doc:
+    first: 1
+
+    second: 2
+```
+
+Here `second: 2` does not belong to `Doc`. The root has two fields: `Doc` and an anonymous Structure that holds `second: 2`.
+
+A single newline between two nonempty lines, or a single final newline at the end of a file, does not by itself form a blank line.
 
 Blankness is determined from physical source before comments are removed. A line containing `#`, level dots or other text is not blank. Inside an exact identifier, raw text or a raw comment, blank lines remain contents and do not close outer blocks. The string literal `""` is also contents: one field with empty text.
 

@@ -19,19 +19,15 @@ Order: the author's, by opus (first 10 ms, then 100 ms, then «это настр
 No limit of the kernel is: the turn limit, the limit of a child and of an orphan, the closing deadline, the parser's limit and
 the time of an awaited answer compare the clock with a stamp.
 
-## The mend: a Thread that has work waits not (fable_pc and opus, 28 December; `endturn-over-slice.patch` over 16ca8a830)
+## After `sys.endturn()` a short sleep, as in 230 (fable_pc and opus, 28 December; the author's words of 17 December)
 
-The period is for a Thread with nothing to do. After a turn ended by `sys.endturn()` - and after a letter's turn that stands
-before the main algorithm (`arena\main_due`) - the next step follows at once, on the lane, at the root (`Stub\again\turn`,
-called only after `sys.endturn()`) and in the executor's loop (`sys.endturn` now says so in `arena\turn_ended` on every road).
-It sleeps, woken by the bell, while it awaits an answer (`Exchange\arena_waits_to_int\awaited`), has a door (a document rings
-no bell: it waits up to a period), or its turn is lent.
+«на endturn он засыпает но не на долго». After a turn ended by `sys.endturn()` - and after a letter's turn that stands before
+the main algorithm (`arena\main_due`) - the Thread sleeps 1 ms at most, woken by the bell: on the lane, at the root
+(`Stub\again\turn`) and in the executor's loop (`sys.endturn` says so in `arena\turn_ended` on every road). The period of
+100 ms is only for a Thread with nothing due. So a program that works turn by turn goes as fast as in 230.
 
-Said plainly: a Thread that computes by `sys.endturn()` while it awaits an answer goes one turn a period until the answer comes;
-one that only counts turns while it waits for something that is no awaited answer and no letter spins.
-
-Turns a second at the root (10 000 turns): base231 643; with 16ca8a830 9 (100 turns); mended 395 654. 200 letters there and back
-under the same load: base231, 16ca8a830 and the mend all about 5 s.
+The step «at once» of 42a1338bd is withdrawn. Files: `apply.py`, then `short-sleep.py` (or `short-sleep-over-endturn.patch`
+over a tree that has `apply.py`).
 
 ## What is not changed
 

@@ -1,0 +1,62 @@
+# a letter that reaches a made Thread between its last turn and its stop must be answered or go to `undelivered:`, never be lost. 60 rounds: a Thread that fails at its third
+# turn is made, asked after 1 to 6 turns of the root, and the root waits for the wait to close; 9 a letter that nobody answered, 2 the sum of both is not the rounds
+Dying:
+    Box:
+        turns :int 0
+    never:
+        Dying\Box\turns := 0
+    bad:
+        go:
+            throws: Bad
+            throw: Bad()
+    ask:
+        return: int
+        state:
+            return: 1
+    Box\turns := Box\turns + 1
+    if: Box\turns < 3
+        sys.endturn()
+    Dying\bad\go()
+Seen:
+    answered :int 0
+    refused :int 0
+    take:
+        value :int
+        state:
+            Seen\answered := Seen\answered + 1
+Probe:
+    import: @layout
+    rounds :int 0
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        Probe\turns := Probe\turns + 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: Probe\turns > 3000
+            return: 9
+        if: Probe\worker = 0
+            Probe\worker := sys.thread(@Dying)
+            Probe\turns := 0
+        if: Probe\turns <= Probe\rounds - (Probe\rounds / 6) * 6
+            sys.endturn()
+        if: Probe\turns = Probe\rounds - (Probe\rounds / 6) * 6 + 1
+            asked :@ Probe\worker
+            post:
+                ask:
+                    asked\ask\state()
+                answer:
+                    Seen\take\state
+                undelivered:
+                    Seen\refused := Seen\refused + 1
+            sys.endturn()
+        if: arena\waits != 0
+            sys.endturn()
+        Probe\rounds := Probe\rounds + 1
+        Probe\worker := 0
+        if: Probe\rounds < 60
+            sys.endturn()
+        if: Seen\answered + Seen\refused != 60
+            return: 2
+        return: 0
+end: Probe

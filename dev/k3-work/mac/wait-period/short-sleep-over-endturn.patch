@@ -1,0 +1,43 @@
+diff --git a/lmx-dev/kernel-3/kernel/executor.lm2 b/lmx-dev/kernel-3/kernel/executor.lm2
+index 1e013bd..82ddbe7 100644
+--- a/lmx-dev/kernel-3/kernel/executor.lm2
++++ b/lmx-dev/kernel-3/kernel/executor.lm2
+@@ -245,7 +245,8 @@ immutable:
+                         continue
+                     if: Executor\root_end\running(thread) = 0
+                         continue
+-                    if: own != 0 && own\turn_ended != 0 && own\door = 0 && Exchange\arena_waits_to_int\awaited(own) = 0
++                    if: own != 0 && own\turn_ended != 0
++                        Post\box_milliseconds_to_int\await(box 1U)
+                         continue
+                     Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) Thread\item_to_ref_KernelArena\arena(thread) Clock\ulong\now()))
+                 Thread\item\make_current(previous)
+diff --git a/lmx-dev/kernel-3/kernel/running_lane.lm2 b/lmx-dev/kernel-3/kernel/running_lane.lm2
+index f978165..0a523cf 100644
+--- a/lmx-dev/kernel-3/kernel/running_lane.lm2
++++ b/lmx-dev/kernel-3/kernel/running_lane.lm2
+@@ -86,7 +86,9 @@ immutable:
+                     # THE PERIOD IS FOR A THREAD WITH NOTHING TO DO (fable_pc, 28 December). A turn ended by sys.endturn(), or a letter's turn before the main algorithm,
+                     # leaves the main algorithm due: the next step follows at once - unless the Thread awaits an answer or a document, or its turn is lent
+                     own :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)
+-                    if: own != 0 && own\main_due != 0 && own\door = 0 && Memory\cell\acquire(slot\runner) = 0 && Exchange\arena_waits_to_int\awaited(own) = 0
++                    if: own != 0 && own\main_due != 0 && Memory\cell\acquire(slot\runner) = 0
++                        # a short sleep as in 230, ended by the bell: «на endturn он засыпает но не на долго» (the author, 17 December)
++                        Post\box_milliseconds_to_int\await(box 1U)
+                         continue
+                     Post\box_milliseconds_to_int\await(box Schedule\item_arena_now_to_uint\pause(schedule own Clock\ulong\now()))
+                 # the lane's last act concerning the child: when the child has ended, the lane gives it back (its own cell only, release order); a child
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 79b0ac3..8a6774c 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -111,8 +111,7 @@ immutable:
+                         return: 1
+                 # the turn ended by sys.endturn(): the program has its own work and goes on at once. Only one that awaits an answer or a document sleeps (the author, 17
+                 # December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md), and the answer's letter wakes it by the bell of the box
+-                if: arena = 0 || arena\door != 0 || Exchange\arena_waits_to_int\awaited(arena) != 0
+-                    Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) arena Clock\ulong\now()))
++                Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 1U)
+                 return: 1
+         ---
+         arena_record_to_int:

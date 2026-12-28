@@ -3763,3 +3763,33 @@ ru «Регистрация — отдельный процесс: операт�
 en «Registration is a separate process: the operators become part of the kernel that later builds texts. While building a
 text, the builder only reads the ready table and neither executes nor checks anything; so a method does not serve as an
 operator in the text where it is itself defined.»
+
+**Section 89, CORRECTED by the author the same evening (my chat, slips corrected):** «Одно но: регистрация — это не сборка ядра.
+Регистрация — это отдельный процесс. В работающей программе мы регистрируем новый оператор, он становится частью транслятора
+и интерпретатора, после чего мы собираем что хотим с этими операторами; в этом примере вообще нет компиляции — один sljit.»
+**So my reading «the result is a kernel that holds them … the full build carries the library's operators, the compact kernel
+only the language's own … a build step that keeps the graph in the product» is WRONG and withdrawn.** Registration is a step
+of its own inside a running program: a store into its `sys.operators`; the operator is then part of that program's translator
+and interpreter; the program then builds whatever texts it wants with it (`sys.fromLmx`; the interpreter, or `sys.translate`
+by SLJIT — no C compilation). What I had called «the one place I added myself» is the mechanism itself. Plan item 48 (b) is
+no build step and goes; (a) is the whole: the storage, the builder reading it, both executors. The question sent to fifth
+(how the product carries the kernel's graph) is withdrawn.
+**The sentence of 6.2, mended, both editions (replaces the first of the two published this evening):**
+ru «Регистрация — отдельный процесс в работающей программе: зарегистрированный оператор становится частью её транслятора и
+интерпретатора, и после этого программа строит с ним любые тексты.»
+en «Registration is a separate process in a running program: a registered operator becomes part of its translator and
+interpreter, and after that the program builds any texts with it.»
+The second sentence («При построении текста построитель только читает готовую таблицу …») stays.
+
+**Section 89, fifth's answers to the withdrawn question (28 December; read in the tree of main, nothing run; kept, not built on):**
+1. At start the stub reads `<binary>.lmx` beside the binary (Stub\program_to_ref_lmx\read): the graph as BUILT, printed back
+   (tool.lm2 ~:1975-2010: `answer\compared_text`, else `sys.toLmx(home root)`), taken at the START of sys.compile. What cannot be
+   named is refused by words («a target that the text cannot name»), never dropped. Not checked: records held by Array cells
+   and merge copies.
+2. `@(Owner\method)` in a field inside a Structure becomes a pointer record with the method's node, listed in
+   arena\aimed_methods; at start the row's entry address is put for the node where the product has machine code. The writer
+   turns a machine address into a name only for a field declared with a method: a machine address stored at run into
+   `operation :@ nil` would be written as a NUMBER (not checked). A method put into a field at run is not in the aimed list.
+3. The tool already calls methods of the graph it read by the interpreter (the recipe's `checks`, tool.lm2 ~:2071-2110), but
+   after the product is written, and tests only.
+The two open facts of point 1 and 2 passed to Opus as facts, not tasks.

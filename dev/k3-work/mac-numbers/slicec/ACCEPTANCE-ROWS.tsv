@@ -1,0 +1,3 @@
+slice_store	slice_store.lm2	Probe\run	0	a store into a slice: fill, `.:`, an Array, overlap; SequenceStep caught
+slice_store_letter	slice_store_letter.lm2	-	77	the same by a letter
+slice_store_count	slice_store_count.lm2	Probe\run	abort	`:=` of an Array of another count: the failure interpreter

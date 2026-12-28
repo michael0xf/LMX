@@ -132,7 +132,9 @@ edit("walk.lm2", [
             # the store into a slice of an Array of one axis held by its name; -1 where the target is no such slice
             stored:
                 arena :@KernelArena state\\arena
-                if: Printer\\arena_place\\field(arena target) != Printer\\field\\frame
+                # `nums[1:3]` stands as a square that bears the word's name, or as a frame
+                kind :int Printer\\arena_place\\field(arena target)
+                if: kind != Printer\\field\\frame && kind != Printer\\field\\square
                     return: -1
                 indexing :@KernelLmx Names\\arena_slot\\lookup(arena target)
                 if: indexing = 0 || length(indexing) < 2U || ((cast: (@char) indexing\\storage))[length(indexing) - 1U] != '['
@@ -180,12 +182,13 @@ edit("walk.lm2", [
                 if: length((cast: (@KernelLmx) (fields\\axes)@)) != 1U
                     return: -1
                 value :@@ target + 1U
-                if: Printer\\arena_place\\field(arena value) = Printer\\field\\square
-                    return: Walk\\state_form_to_int\\note(state "slice_value" "A written list as the source of a store into a slice is not written yet.")
-                if: Printer\\arena_place\\field(arena value) = Printer\\field\\frame
+                value_kind :int Printer\\arena_place\\field(arena value)
+                if: value_kind = Printer\\field\\square || value_kind = Printer\\field\\frame
                     of_value :@KernelLmx Names\\arena_slot\\lookup(arena value)
+                    # a written list bears `[`; `values[0:1]` bears the word's name: an element by its index is a value, a slice is not written yet here
+                    if: value_kind = Printer\\field\\square && (of_value = 0 || length(of_value) < 2U)
+                        return: Walk\\state_form_to_int\\note(state "slice_value" "A written list as the source of a store into a slice is not written yet.")
                     if: of_value != 0 && length(of_value) > 1U && ((cast: (@char) of_value\\storage))[length(of_value) - 1U] = '['
-                        # `values[0:1]` on the right: an element by its index is a value, a slice is not written yet here
                         inner_parts :@KernelLmx (cast: (@KernelLmx) value@)
                         inner_cells :@@ (cast: (@@) inner_parts\\storage)
                         look :size_t 0U
@@ -268,7 +271,7 @@ edit("walk.lm2", [
                 if: LowerOut\\text_number_to_int\\write(text flags) != 0 || Walk\\state_serial_text_to_int_bounds\\passed(state serial text) != 0
                     return: 2
                 if: listed != 0
-                    if: LowerOut\\text_word_to_int\\add(text ", (cast: (@byte) lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "s\\\\storage), length(lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "s)") != 0
+                    if: LowerOut\\text_word_to_int\\add(text ", (cast: (@byte) lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "s\\\\storage), lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "s\\\\length") != 0
                         return: 2
                 else:
                     if: LowerOut\\text_word_to_int\\add(text ", (cast: (@byte) @lm_sl") != 0 || LowerOut\\text_number_to_int\\write(text serial) != 0 || LowerOut\\text_word_to_int\\add(text "v), 1U") != 0

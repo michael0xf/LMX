@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+
+# the same by a letter; 77, or the number of the check
+g:
+    m :@[]int
+    return: int
+    take:
+        return: m[3] * 10 + (cast: (int) length(m))
+
+Body:
+    return: int
+    run:
+        target :[2][2]int [[1 2] [3 4]]
+        source :[2][2]int [[5 6] [7 8]]
+        alias :@[]int @target
+        target := source
+        # the elements stand flat, the alias is the same instance
+        if: alias[0] != 5 || alias[1] != 6 || alias[2] != 7 || alias[3] != 8
+            return: 1
+        if: length(alias) != 4U
+            return: 2
+        alias[2] := 9
+        if: target[1][0] != 9
+            return: 3
+        if: g\take(@target) != 84
+            return: 4
+        return: 0
+
+Probe:
+    return: int
+    run:
+        r :int Body\run()
+        if: r != 0
+            return: r
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

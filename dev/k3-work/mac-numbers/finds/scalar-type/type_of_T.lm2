@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+g:
+    T :lmx
+    A :T
+    return: int
+    same:
+        return: (cast: (int) (type(A) = type(A)))
+
+Probe:
+    return: int
+    run:
+        a :int 5
+        return: g\same(a)

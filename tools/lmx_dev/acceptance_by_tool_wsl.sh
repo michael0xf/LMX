@@ -369,26 +369,49 @@ ROW
     entry=$(printf '%s' "$entry" | tr -d '\r')
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -lt 1200 ]; }; do sleep 0.3; done
     PHASE=$1 "$OUT/one.sh" "$name" "$file" "$entry" "$expected" "$note" &
-done < "$LIST"
+done < "${PART:-$LIST}"
 wait
 }
 if [ "$LISTROAD" = 0 ]; then
     each_row ""
 else
-    each_row prepare
-    cat "$OUT"/*/list.line > "$OUT/list.tsv" 2> /dev/null
+    # in portions (opus, 27 December): the products of one portion only wait on the disk for their compile, and one fall of the parent costs one portion.
+    # A row whose child has no line, or one that says it was killed or could not start (125 and above), is translated by a start of its own, whole:
+    # a row is never told from an empty answer. LMX_LIST_PORTION: rows a portion (300)
     places=$JOBS; [ "$places" -le 9 ] || places=9
-    t0=$(date +%s)
-    ( cd "$OUT" && ulimit -v $((1212 * 1024)) && exec "$TOOL" "$OUT/list.tsv" 900 "$places" > "$OUT/list.out" 2> "$OUT/list.err" )
-    echo "=== the list road: exit $? for $(wc -l < "$OUT/list.tsv") cases, $places places, $(($(date +%s) - t0)) s"
-    # each case: its exit from the parent's line, its words from NAME.words beside its product (one file: the words of both streams)
-    while IFS="$TAB" read -r name rest; do
-        code=$(awk -v n="$name" '$1 == "case" && $2 == n && $3 == "exit" { print $4; exit }' "$OUT/list.out")
-        printf '%s\n' "${code:-125}" > "$OUT/$name/told"
-        if [ -f "$OUT/$name/$name.words" ]; then mv "$OUT/$name/$name.words" "$OUT/$name/tool.out"; else : > "$OUT/$name/tool.out"; fi
-        : > "$OUT/$name/tool.err"
-    done < "$OUT/list.tsv"
-    each_row rest
+    split -l "${LMX_LIST_PORTION:-300}" -a 3 "$LIST" "$OUT/portion."
+    again=0
+    for PART in "$OUT"/portion.???; do
+        rows_of=$PART
+        each_row prepare
+        : > "$PART.list"
+        while IFS="$TAB" read -r name rest; do
+            [ -f "$OUT/$name/list.line" ] && cat "$OUT/$name/list.line" >> "$PART.list"
+        done < "$rows_of"
+        [ -s "$PART.list" ] || continue
+        t0=$(date +%s)
+        ( cd "$OUT" && ulimit -v $((1212 * 1024)) && exec "$TOOL" "$PART.list" 900 "$places" > "$PART.out" 2> "$PART.err" )
+        echo "=== the list road: exit $? for $(wc -l < "$PART.list") cases, $places places, $(($(date +%s) - t0)) s"
+        : > "$PART.redo"
+        # each case: its exit from the parent's line, its words from NAME.words beside its product (one file: the words of both streams)
+        while IFS="$TAB" read -r name rest; do
+            code=$(awk -v n="$name" '$1 == "case" && $2 == n && $3 == "exit" { print $4; exit }' "$PART.out")
+            if [ -z "$code" ] || [ "$code" -ge 125 ]; then
+                echo "=== the list road gave no answer for $name (${code:-no line}): a start of its own"
+                awk -F'\t' -v n="$name" '$1 == n' "$rows_of" >> "$PART.redo"
+                rm -rf "${OUT:?}/${name:?}"
+                again=$((again + 1))
+                continue
+            fi
+            printf '%s\n' "$code" > "$OUT/$name/told"
+            if [ -f "$OUT/$name/$name.words" ]; then mv "$OUT/$name/$name.words" "$OUT/$name/tool.out"; else : > "$OUT/$name/tool.out"; fi
+            : > "$OUT/$name/tool.err"
+        done < "$PART.list"
+        if [ -s "$PART.redo" ]; then PART=$PART.redo; each_row ""; PART=$rows_of; fi
+        each_row rest
+    done
+    PART=
+    echo "=== the list road: $again rows translated by a start of their own"
 fi
 { printf '# prepare: %s\n' "$PREP_NOTE"; cat "$OUT"/*/result.tsv 2> /dev/null | sort; } > "$OUT/results.tsv"
 grep -v '^#' "$OUT/results.tsv" | awk -F'\t' '{ printf "%-26s | %s\n", $1, $2 }'

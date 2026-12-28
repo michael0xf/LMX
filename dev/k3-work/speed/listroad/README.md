@@ -12,3 +12,6 @@ The first 300 rows of the table on one tree (j228b), 8 at once, one after the ot
 | rows | 300 PASS | 300 PASS |
 
 The verdict lines do not differ; 572 files of the products (`lmx.c`, `lmx.lmx`) are byte for byte the same.
+
+In portions (opus): 300 rows are prepared, translated by one start, compiled and run, then the next (`LMX_LIST_PORTION`). A row whose child has no line or ends with 125 and above (killed, could not start)
+is translated by a start of its own and the log says which. `generations_wsl.sh` and `daily_wsl.sh` add `--list` when `LMX_LIST=1`. `kill.sh`: 40 rows in portions of 15, one child killed: 40 PASS both ways, no verdict differs.

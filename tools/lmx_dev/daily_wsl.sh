@@ -223,7 +223,7 @@ main() {
         # so that a kernel's table runs beside the clean clone, the generations, the layout and the form gate
         whole=""
         [ "${ROOM_PLACE:-}" = whole ] || whole="bash $CLONE/tools/lmx_dev/room_wsl.sh --whole"
-        $whole bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 8 $ONLY_CASES > "$run/acceptance.log" 2>&1
+        $whole bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 8 $([ "${LMX_LIST:-0}" = 1 ] && echo --list) $ONLY_CASES > "$run/acceptance.log" 2>&1
         summary=$(grep -a '^=== [0-9]' "$run/acceptance.log" | tail -n 1 | sed 's/^=== //')
         win32_line=$(grep -a '^win32: ' "$run/acceptance.log" | tail -n 1)
         case $win32_line in "win32: RED"*) red "the acceptance: $win32_line" ;; ?*) say "- the acceptance: $win32_line" ;; esac

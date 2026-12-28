@@ -187,7 +187,7 @@ if [ "$#" -gt 0 ] && [ "$code" = 0 ]; then
     else
         TOOL_NOTE="generation 3, TinyCC (binary sha256 $(sha "$B/3/lmx")); the gcc -O1 build failed: see tool-gcc/compile.out"
     fi
-    bash "$CHECKOUT/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$CHECKOUT" "$TOOL_ACC" "$OUT/acceptance" --jobs 8 "$@" 2>&1 | cut -c1-240
+    bash "$CHECKOUT/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$CHECKOUT" "$TOOL_ACC" "$OUT/acceptance" --jobs 8 $([ "${LMX_LIST:-0}" = 1 ] && echo --list) "$@" 2>&1 | cut -c1-240
     code=$?
     if [ -f "$OUT/acceptance/results.tsv" ]; then
         { echo "# tool: $TOOL_NOTE"; cat "$OUT/acceptance/results.tsv"; } > "$OUT/acceptance/results.tsv.new" && mv "$OUT/acceptance/results.tsv.new" "$OUT/acceptance/results.tsv"

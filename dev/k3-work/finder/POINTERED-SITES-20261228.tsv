@@ -1,0 +1,105 @@
+# POINTERED-SITES-20261228 (finder, for coder; release tree lmx-dev/kernel-3/kernel, working tree; read-only)
+
+Definition: interpreter.lm2:2382 `pointered:` (group `state_type_to_int`): returns 1 when `fields\family = Types\arena_to_ref_lmx\pointer(state\arena)` AND `Types\arena_type_to_int\bigint_cell(state\arena type) = 0`, else 0 (line 2386). So a bigint TYPE (a library cell) gives 0 — the exclusion is written here, in the same line.
+Not the same test: walk.lm2:8313 `pointered:` (`Builder\arena_type_count\pointers(arena type 1U 0)`), operations.lm2:454 `Walk\arena_type_to_ref_lmx\pointered(arena left)`.
+Travel decision (exchange.lm2:894 `travels:`): returns 1 for thread_pointer; else 1 when the target is a link or a Structure (`Walk\arena_type_to_int\link` / `\structure`). Sites that decide copy vs release with it: exchange.lm2:924, 1249.
+Letters: interpreter_post.lm2:42, 360 (the answer of a post, and the ask must be a pointer to a Thread).
+Per-site detail (file:line, method, the text) follows; rows where the decision is about copy or release are marked by reading the next line only where noted.
+
+file	line	method	text (cut 150)
+door.lm2	466	else	if: Interpreter\state_type_to_int\pointered(state value\type) != 0
+exchange.lm2	924	returns_address	found := (cast: (int) (Interpreter\state_type_to_int\pointered(state type) != 0 && Exchange\arena_type_to_int\travels(arena type) = 0))
+exchange.lm2	1247	travelled	if: Interpreter\state_type_to_int\pointered(state value\type) = 0
+interpreter.lm2	702	else	if: type = 0 || Interpreter\state_type_to_int\pointered(state type) = 0
+interpreter.lm2	719	pointed	if: Interpreter\state_type_to_int\pointered(state state\answer\type) = 0 || state\answer\magnitude = 0ULL
+interpreter.lm2	951	described	if: Interpreter\state_type_to_int\pointered(state type) = 0
+interpreter.lm2	970	standing	if: type = 0 || type = Types\arena_to_ref_lmx\structure(state\arena) || Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	977	registered	if: Interpreter\state_type_to_int\pointered(state type) = 0
+interpreter.lm2	1049	walked	if: Interpreter\state_type_to_int\pointered(state as) = 0
+interpreter.lm2	1057	walked	if: state\answer\floating != 0 || Interpreter\state_type_to_int\pointered(state state\answer\type) != 0
+interpreter.lm2	1439	named	if: Interpreter\state_type_to_int\pointered(state kind) = 0
+interpreter.lm2	1477	spanned	if: Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	1488	alignment	if: Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	1502	alignment	if: one != 0 && Interpreter\state_type_to_int\pointered(state one) = 0
+interpreter.lm2	1547	field	if: Interpreter\state_type_to_int\pointered(state kind) = 0
+interpreter.lm2	1622	recorded	if: Interpreter\state_type_to_int\pointered(state next_as) = 0
+interpreter.lm2	1699	begun	if: Interpreter\state_type_to_int\pointered(state of_type) = 0
+interpreter.lm2	1718	begun	if: found = 0 || found@ = 0 || Interpreter\state_type_to_int\pointered(state Records\value\type_of((cast: (@byte) found@))) = 0
+interpreter.lm2	1776	based	if: state\answer\floating != 0 || state\answer\magnitude != 0ULL || Interpreter\state_type_to_int\pointered(state state\answer\type) != 0
+interpreter.lm2	1783	based	if: state\aimed_type != 0 && state\target != 0 && Interpreter\state_type_to_int\pointered(state state\aimed_type) != 0
+interpreter.lm2	1823	else	if: Interpreter\state_type_to_int\pointered(state pointing\type) = 0
+interpreter.lm2	1888	declared_address	if: type = 0 || Interpreter\state_type_to_int\pointered(state type) = 0
+interpreter.lm2	2364	floating	if: type = 0 || Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	2382	state_type_to_int	pointered:
+interpreter.lm2	2389	header	if: pointered() = 0
+interpreter.lm2	2400	stepping	if: pointered() != 0
+interpreter.lm2	2443	begun	if: Interpreter\state_type_to_int\pointered(state kind) = 0 || Interpreter\state_type_to_ref_lmx_record\registered(state kind) != 0
+interpreter.lm2	2645	passes	if: given = 0 || place = 0 || Interpreter\state_type_to_int\pointered(state given) = 0 || Interpreter\state_type_to_int\pointered(state place) = 0
+interpreter.lm2	2651	passes	if: (cast: (@KernelLmx) (((cast: (@KernelTypeFields) place\storage))\target)@) = any && Interpreter\state_type_to_int\pointered(state (cast: (@KernelL
+interpreter.lm2	3088	of_element	if: under != slot || Interpreter\state_type_to_int\pointered(state place_type) = 0
+interpreter.lm2	3150	loaded	if: Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	3212	stored	if: Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	3214	stored	if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type val
+interpreter.lm2	3220	stored	if: address != 0U && Interpreter\state_type_to_int\pointered(state value\type) = 0 && Interpreter\state_type_address_to_int_mismatched\mismatched(stat
+interpreter.lm2	3243	stored	if: Static\arena_type_to_int\scalar(arena type) = 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_to_in
+interpreter.lm2	3245	stored	if: Interpreter\state_type_to_int\pointered(state value\type) != 0 && Types\item_to_ref_lmx\numeric(type) != Types\arena_to_ref_lmx\logical_class(aren
+interpreter.lm2	3456	else	if: Interpreter\state_type_to_ref_lmx\element(state type) = Literal\arena_spelled\system(arena "char") && Interpreter\state_type_to_int\pointered(stat
+interpreter.lm2	3553	numbered	if: Interpreter\state_type_to_int\pointered(state given) != 0
+interpreter.lm2	3570	aimed	if: Interpreter\state_type_to_int\pointered(state type) = 0
+interpreter.lm2	3588	slot	if: answer\floating != 0 || Interpreter\state_type_to_int\pointered(state answer\type) != 0
+interpreter.lm2	3627	behind	if: type = 0 || Interpreter\state_type_to_int\pointered(state type) = 0
+interpreter.lm2	3841	listed	if: Interpreter\state_type_to_int\pointered(state state\answer\type) != 0
+interpreter.lm2	4129	else	if: answer\state = Static\states\none || answer\floating != 0 || Interpreter\state_type_to_int\pointered(state answer\type) != 0
+interpreter.lm2	4385	record	if: Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	4386	record	if: value\floating != 0 || (Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type val
+interpreter.lm2	4423	place	if: Interpreter\state_type_to_ref_lmx\element(state type) = Literal\arena_spelled\system(arena "char") && Interpreter\state_type_to_int\pointered(stat
+interpreter.lm2	4444	place	if: Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	4455	place	if: type = Types\arena_to_ref_lmx\structure(arena) && Interpreter\state_type_to_int\pointered(state value\type) != 0
+interpreter.lm2	4462	place	if: Interpreter\state_type_to_int\pointered(state type) != 0 && Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_ty
+interpreter.lm2	4549	moved	if: Interpreter\state_type_to_int\pointered(state left\type) = 0 && code = Static\operators\add
+interpreter.lm2	4552	moved	if: Interpreter\state_type_to_int\pointered(state pointer\type) = 0 || number\floating != 0
+interpreter.lm2	4560	moved	if: Interpreter\state_type_to_int\pointered(state number\type) != 0
+interpreter.lm2	4607	compared	if: right = 0 || (Interpreter\state_type_type_to_int\passes(state left\type right\type) = 0 && (left\type != 0 || left\magnitude != 0ULL) && (right\ty
+interpreter.lm2	5046	numbered	if: answer\floating != 0 || (answer\negative != 0 && answer\magnitude != 0ULL) || Interpreter\state_type_to_int\pointered(state answer\type) != 0
+interpreter.lm2	5099	found_index	if: Interpreter\state_type_to_int\pointered(state state\answer\type) = 0 || state\answer\magnitude = 0ULL
+interpreter.lm2	5125	found_index	if: element_type != 0 && element_type != Types\arena_to_ref_lmx\structure(arena) && Interpreter\state_type_to_int\pointered(state element_type) != 0
+interpreter.lm2	5152	through_type	if: target = 0 || Interpreter\state_type_to_int\pointered(state target) = 0
+interpreter.lm2	5155	through_type	while: target != 0 && Interpreter\state_type_to_int\pointered(state target) != 0
+interpreter.lm2	5394	after_group	if: Interpreter\state_type_to_int\pointered(state stands_as) = 0
+interpreter.lm2	5401	after_group	if: state\answer\floating != 0 || Interpreter\state_type_to_int\pointered(state state\answer\type) != 0
+interpreter.lm2	5504	element	if: kind = 0 && more = 0U && Interpreter\state_type_to_int\pointered(state Records\value\type_of(record)) != 0
+interpreter.lm2	5512	element	if: Interpreter\state_type_to_int\pointered(state state\answer\type) != 0
+interpreter.lm2	5590	element	if: answer\floating != 0 || Interpreter\state_type_to_int\pointered(state answer\type) != 0
+interpreter.lm2	6214	else	points :int Interpreter\state_type_to_int\pointered(state (state\values + at)\type)
+interpreter.lm2	6216	else	points := (cast: (int) (points != 0 || Interpreter\state_type_to_int\pointered(state other\type) != 0))
+interpreter.lm2	6303	called	if: state\answer\type != 0 && Interpreter\state_type_to_int\pointered(state state\answer\type) != 0 && state\answer\magnitude != 0ULL
+interpreter.lm2	6349	called	if: counted\magnitude != 0ULL && Interpreter\state_type_to_int\pointered(state counted\type) != 0
+interpreter.lm2	6499	called	if: pointer_at != 0 && pointer_at@ != 0 && Interpreter\state_type_to_int\pointered(state Records\value\type_of((cast: (@byte) pointer_at@))) != 0
+interpreter.lm2	6824	sized	if: Interpreter\state_type_to_int\pointered(state kind) != 0
+interpreter.lm2	6955	else	if: Interpreter\state_type_to_int\pointered(state taken) != 0
+interpreter.lm2	6994	casted	if: Interpreter\state_type_to_int\pointered(state state\answer\type) = 0
+interpreter.lm2	7007	casted	if: answer\type != 0 && answer\floating = 3 && Types\arena_type_to_int\bigint_cell(arena answer\type) != 0 && Interpreter\state_type_to_int\pointered(
+interpreter.lm2	7019	casted	if: Interpreter\state_type_to_int\pointered(state kind) != 0
+interpreter.lm2	7025	casted	if: Interpreter\state_type_to_int\pointered(state answer\type) != 0
+interpreter.lm2	7395	aimed_at_by	if: Interpreter\state_type_to_int\pointered(state answer\type) = 0
+interpreter.lm2	7408	aimed_at_by	if: pointed_type != 0 && (Static\arena_type_to_int\scalar(arena pointed_type) != 0 || Interpreter\state_type_to_int\pointered(state pointed_type) != 0
+interpreter.lm2	7622	grouped	if: Interpreter\state_type_to_int\pointered(state state\answer\type) = 0 || state\answer\magnitude = 0ULL
+interpreter.lm2	7638	else	if: Interpreter\state_type_to_int\pointered(state state\answer\type) != 0 && state\answer\magnitude != 0ULL
+interpreter.lm2	7887	assigned	if: Interpreter\state_type_to_int\pointered(state of_record) != 0
+interpreter.lm2	7897	assigned	if: Printer\arena_place\field(arena cells) != Printer\field\atom && state\answer\magnitude != 0ULL && state\answer\type != 0 && Interpreter\state_type
+interpreter.lm2	7936	stepped	if: Interpreter\state_type_to_int\pointered(state of_record) != 0 || stepped_module != 0
+interpreter.lm2	8240	answered	if: Interpreter\state_type_to_int\pointered(state state\frame\type) = 0
+interpreter.lm2	8257	answered	if: Interpreter\state_type_to_int\pointered(state type) != 0 && Interpreter\state_slot_to_int\evaluated_address(state (cast: (@@) holder\storage)) != 
+interpreter.lm2	8288	answered	if: Interpreter\state_type_to_int\pointered(state type) != 0
+interpreter.lm2	8291	answered	if: result\floating != 0 || (Interpreter\state_type_to_int\pointered(state result\type) != 0 && Interpreter\state_type_type_to_int\passes(state type r
+interpreter.lm2	8296	answered	if: Interpreter\state_type_to_int\pointered(state result\type) != 0 && (Static\arena_type_to_int\scalar(state\arena type) = 0 || Interpreter\state_typ
+interpreter.lm2	8408	compared	if: one\type = Types\arena_to_ref_lmx\lmx_pointer(arena) && Interpreter\state_type_to_int\pointered(state two\type) = 0 && !(Printer\arena_place\field
+interpreter.lm2	9282	viewing	if: status != 0 || read = 0 || Interpreter\state_type_to_int\pointered(state read) = 0
+interpreter.lm2	9357	described	if: state\frame\type = 0 || (Types\arena_type_to_int\bigint_cell(arena state\frame\type) = 0 && Interpreter\state_type_to_ref_lmx\element(state state\
+interpreter.lm2	9573	modeled	if: type = 0 || value\type = 0 || Interpreter\state_type_to_int\pointered(state type) = 0 || Interpreter\state_type_to_int\pointered(state value\type)
+interpreter.lm2	9616	none	if: type = 0 || value\type = 0 || Interpreter\state_type_to_int\pointered(state value\type) = 0 || Interpreter\state_type_to_int\pointered(state type)
+interpreter.lm2	10396	coded	if: Interpreter\state_type_to_int\pointered(state Records\value\type_of(record)) = 0
+interpreter_post.lm2	42	made	if: Interpreter\state_type_to_int\pointered(state answer\type) != 0
+interpreter_post.lm2	360	else	if: Interpreter\state_type_to_int\pointered(state state\answer\type) = 0
+operations.lm2	454	prefixed	answer\result := Walk\arena_type_to_ref_lmx\pointered(arena left)
+walk.lm2	8313	arena_type_to_ref_lmx	pointered:

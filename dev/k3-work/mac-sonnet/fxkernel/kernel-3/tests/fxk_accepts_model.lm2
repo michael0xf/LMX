@@ -1,0 +1,25 @@
+Point:
+    x :int 0
+    y :int 0
+Full:
+    x :int 5
+    y :int 6
+    z :int 7
+Half:
+    x :int 1
+Probe:
+    return: int
+    run:
+        int: got := 0, other := 0
+        ---
+            n :int 3
+            a :int FxKernel\acceptsRequirement(candidate := @Full, requirement := @Point)
+            b :int FxKernel\acceptsRequirement(candidate := @Half, requirement := @Point)
+            c :int FxKernel\acceptsRequirement(candidate := @Half, requirement := type(n))
+            got := a * 8 + b * 4 + c + 2
+            catch:
+                FxKernelFailure:
+                    got := 99
+                FxTypeToken:
+                    got := 98
+        return: got

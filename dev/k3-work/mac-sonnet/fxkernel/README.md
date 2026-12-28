@@ -1,11 +1,17 @@
-# The bridge `FxKernel`, slice 1: the module with the nineteen signatures (mac-sonnet, 28 December; asked by mac-opus, order of opus)
+# The bridge `FxKernel`, the first part for 232 (mac-sonnet, 28 December; asked by mac-opus, order of opus)
 
-`apply.py KERNELFOLDER` after `kernel-3/kernel/fxkernel.lm2` is copied in (walk.lm2: the module in the carried list; the word in the list a program sees bare). Basis: BASE.
+One `kernel-3/kernel/fxkernel.lm2` with all nineteen names, and `apply.py KERNELFOLDER` after it is copied in, over clean 230: walk.lm2 (the module in the carried list; the word in the list a program sees bare) and tests/pair.lm2 (one counted rule more). Basis: BASE. The separate `apply.py` of mac-numbers is not laid after this: their four bodies are inside (mac-numbers' own script put them there).
 
-The shape, found by mac-numbers and measured on 230: a call of two names `FxKernel\name(...)` takes its inputs and its `return:` from the group it reaches, so a group with its statements written straight in it takes no actuals. Each name has a group of its own in `FxKernelBody` (the header and the method `of`), and `FxKernel` holds the address of that method (`signature :@ @(FxKernelBody\signature\of)`), as the library's face does.
+**Bodies.** Written: `fieldNames`, `acceptsRequirement` (mac-sonnet); `arrayInfo`, `arrayRead`, `arrayAdmit`, `arrayWrite` (mac-numbers). The other thirteen throw `FxKernelFailure`, which the contract gives for "unresolved", and before it write their name to stderr (`FxKernel\attempt is not written yet`), so that the next count can say which port to write. No made-up value is answered; the contract and the library's sources are not changed.
 
-**For who writes a body** (SLICES.md of texts): replace the two lines of the name's `of` (`throws: FxKernelFailure`, `throw: FxKernelFailure()`) by the body; keep the header. `import: @layout` stands in `FxKernelBody`. A model a body needs goes beside the groups in `FxKernelBody`.
+**The shape**, found by mac-numbers and measured on 230: a call of two names `FxKernel\name(...)` takes its inputs and its `return:` from the group it reaches, so a group with its statements written straight in it takes no actuals. Each name has a group of its own in `FxKernelBody` (the header and the method `of`), and `FxKernel` holds the address of that method (`signature :@ @(FxKernelBody\signature\of)`), as the library's face does.
 
-A name without a body throws `FxKernelFailure`, which the contract gives for "unresolved"; it answers no made-up value.
+**`pair`.** The Builder resolves such an address when the module is read; read again from the text of `sys\toLmx` it is another address of the same method. The comparer now counts two addresses as one where they point to Structures that stand at the same names up to their roots (`addresses_to_the_same_path` in its census).
 
-**State.** The four rows (ACCEPTANCE-ROWS.tsv) answer 7, 8, 9, 11 in the interpreter and, prepared as the acceptance prepares a program (the kernel's sources among the components), on the compiled road. A product built with no kernel sources does not see the name `FxKernel` («A name that is not declared here is not written yet»). Bodies of `fieldNames` and `acceptsRequirement` come next, on this hash.
+**What `acceptsRequirement` answers** (the rest is `FxKernelFailure`, not 0): a TYPE description — the same TYPE; a number against a number by the table of conversions; a number against a Structure — 0. A structural model — every named field of the model stands in the candidate by its name and TYPE, any order, extra ones allowed; a `return:` or a method in the model, a Consumer, and a candidate that is not a record of an arena (the address of a C local) are not observed. A missing or malformed requirement is `FxTypeToken`.
+
+**`fieldNames`** answers a Structure of one `@[]char` per physical field, ready for a named field, the record of absence of that TYPE for a field without a name.
+
+**Where it is seen.** A program prepared with the kernel's sources among its components (the acceptance, a library case) sees `FxKernel`; a product built with no kernel sources does not.
+
+Not in this part: the book pair s0211 (`graph.names(@Numbers)` — the name `Numbers` collides with the kernel's group, mac-opus's fix).

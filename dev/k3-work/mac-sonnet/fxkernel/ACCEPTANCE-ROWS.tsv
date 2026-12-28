@@ -1,4 +1,6 @@
-fxk_signature	fxk_signature.lm2	Probe\run	7	a name without a body throws FxKernelFailure
+fxk_signature	fxk_signature.lm2	Probe\run	7	a name without a body throws FxKernelFailure and names itself on stderr
 fxk_raise	fxk_raise.lm2	Probe\run	8	a name without a result
 fxk_frameslot	fxk_frameslot.lm2	Probe\run	9	three inputs by name
-fxk_accepts	fxk_accepts.lm2	Probe\run	11	a default input left out
+fxk_accepts	fxk_accepts.lm2	Probe\run	11	a missing requirement is FxTypeToken, a default input left out
+fxk_fieldnames	fxk_fieldnames.lm2	Probe\run	26	fieldNames: the names of the fields in order
+fxk_accepts_model	fxk_accepts_model.lm2	Probe\run	10	acceptsRequirement over a model and over a TYPE

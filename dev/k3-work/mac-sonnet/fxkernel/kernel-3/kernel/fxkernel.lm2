@@ -3,7 +3,16 @@
 # the slices of dev/k3-work/texts/fxkernel/SLICES.md. No public name of `sys`: the library is the caller.
 # A two-level call `FxKernel\name(...)` takes its inputs and its `return:` from the group it reaches, so each name has its group in `FxKernelBody` (the header and the
 # method `of`) and the face `FxKernel` holds the address of that method, as the library's own face does (`splice :@ @(FxSeqSplice\splice)`); the form found by mac-numbers.
+include: "<stdio.h>"
+
 immutable:
+    # what arrayInfo answers: a value with these fields, one of its own for each call
+    FxArrayInfo:
+        arrayType :@ 0
+        elementType :@ 0
+        elementBits :int 0
+        dense :int 0
+        maxLength :int 0
     FxKernelBody:
         import: @layout
         signature:
@@ -11,6 +20,7 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\signature is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         normalizeType:
@@ -18,6 +28,7 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\normalizeType is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         signatureData:
@@ -25,6 +36,7 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\signatureData is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         callable:
@@ -32,6 +44,7 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\callable is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         attempt:
@@ -39,6 +52,7 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\attempt is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         raise:
@@ -46,6 +60,7 @@ immutable:
             payload :@
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\raise is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         fieldNames:
@@ -53,26 +68,121 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
-                throw: FxKernelFailure()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: source = 0 || arena = 0
+                    throw: FxKernelFailure()
+                node :@KernelLmx (cast: (@KernelLmx) source)
+                # only a record of this arena is read: the address of a C local has no TYPE before it
+                if: Arena\arena_address\owns_value(arena (cast: (@byte) node)) = 0
+                    throw: FxKernelFailure()
+                if: Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                    throw: FxKernelFailure()
+                # a field with a name: a ready pointer to the LMX Array of the characters of the name; a field without one: a record of the absence of that TYPE
+                of_string :@KernelLmx Types\arena_item\pointer(arena Types\arena_to_ref_lmx\characters(arena))
+                of_absent :@KernelLmx Types\arena_item\absent(arena of_string)
+                count :size_t length(node)
+                made :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) node count)
+                if: of_string = 0 || of_absent = 0 || made = 0
+                    throw: FxKernelFailure()
+                made\length := count
+                fields :@@ (cast: (@@) node\storage)
+                names :@@ (cast: (@@) made\storage)
+                at :size_t 0U
+                while: at < count
+                    written :@KernelLmx Names\arena_slot\lookup(arena fields + at)
+                    cell :@byte 0
+                    if: written != 0 && Records\value\type_of((cast: (@byte) written)) = Types\arena_to_ref_lmx\characters(arena)
+                        cell := Records\arena_description_source\write(arena of_string (cast: (@) @written))
+                    else:
+                        cell := Records\arena_description\fresh(arena of_absent)
+                    if: cell = 0
+                        throw: FxKernelFailure()
+                    names[at] := (cast: (@) cell)
+                    at += 1U
+                return: (cast: (@) made)
         ---
         renameFields:
             @: target indices labels
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\renameFields is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         acceptsRequirement:
             @: candidate requirement consumer := 0
             return: int
             of:
-                throws: FxKernelFailure
-                throw: FxKernelFailure()
+                throws: FxKernelFailure FxTypeToken
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: arena = 0
+                    throw: FxKernelFailure()
+                if: requirement = 0
+                    throw: FxTypeToken()
+                # the used interface of a Consumer is not observed here yet: what is not established is no refusal
+                if: consumer != 0 || candidate = 0
+                    throw: FxKernelFailure()
+                wanted :@KernelLmx (cast: (@KernelLmx) requirement)
+                canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                if: canonical = 0
+                    throw: FxKernelFailure()
+                # only a record of an arena is read: the address of a C local has no TYPE before it, and what it holds is not established
+                if: Arena\arena_address\owns_value(arena (cast: (@byte) candidate)) = 0 && Arena\arena_address\owns_value(canonical (cast: (@byte) candidate)) = 0
+                    throw: FxKernelFailure()
+                given :@KernelLmx Records\value\type_of((cast: (@byte) candidate))
+                if: given = 0
+                    throw: FxKernelFailure()
+                of_structure :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+                if: Arena\arena_address\owns_value(canonical (cast: (@byte) wanted)) != 0
+                    # a TYPE description
+                    if: Admission\arena_left_right_to_int\same(arena wanted given) != 0
+                        return: 1
+                    if: Types\item_to_ref_lmx\numeric(wanted) != 0
+                        if: given = of_structure
+                            return: 0
+                        if: Types\item_to_ref_lmx\numeric(given) != 0
+                            if: Types\arena_type_to_int\integral(arena wanted) != 0 && Types\arena_type_to_int\integral(arena given) != 0
+                                return: 1
+                            return: ConversionTable\admits\allowed(arena given wanted)
+                    throw: FxKernelFailure()
+                # a structural requirement: every named field of the model stands in the candidate by its name and TYPE, in any order, extra ones allowed (LMX_semantics 7.5);
+                # a `return:` and a method of the model are not observed here yet
+                if: Arena\arena_address\owns_value(arena (cast: (@byte) wanted)) = 0 || Records\value\type_of((cast: (@byte) wanted)) != of_structure
+                    throw: FxTypeToken()
+                if: given != of_structure
+                    return: 0
+                held :@KernelLmx (cast: (@KernelLmx) candidate)
+                model_cells :@@ (cast: (@@) wanted\storage)
+                held_cells :@@ (cast: (@@) held\storage)
+                at :size_t 0U
+                while: at < length(wanted)
+                    kind :int Printer\arena_place\field(arena model_cells + at)
+                    name :@KernelLmx Names\arena_slot\lookup(arena model_cells + at)
+                    of_wanted :@KernelLmx Records\value\type_of((cast: (@byte) model_cells[at]))
+                    at += 1U
+                    if: name = 0 || kind = Printer\field\comment || kind = Printer\field\mark || kind = Printer\field\string_mark
+                        continue
+                    if: kind = Printer\field\frame
+                        throw: FxKernelFailure()
+                    hits :size_t 0U
+                    other :int 0
+                    j :size_t 0U
+                    while: j < length(held)
+                        theirs :@KernelLmx Names\arena_slot\lookup(arena held_cells + j)
+                        if: theirs != 0 && length(theirs) = length(name) && Memory\left_right_count\compare((cast: (@char) theirs\storage) (cast: (@char) name\storage) length(name)) = 0
+                            hits += 1U
+                            if: Records\value\type_of((cast: (@byte) held_cells[j])) != of_wanted
+                                other := 1
+                        j += 1U
+                    if: hits != 1U || other != 0
+                        return: 0
+                return: 1
         ---
         currentCall:
             owner :@
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\currentCall is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         frameSlot:
@@ -81,6 +191,7 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\frameSlot is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         prepare:
@@ -88,6 +199,7 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\prepare is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         enter:
@@ -95,12 +207,14 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\enter is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         releaseCall:
             frame :@
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\releaseCall is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         operandDepthContext:
@@ -108,6 +222,7 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
+                c.fputs("FxKernel\\operandDepthContext is not written yet\n" c.stderr)
                 throw: FxKernelFailure()
         ---
         arrayInfo:
@@ -115,30 +230,119 @@ immutable:
             return: @
             of:
                 throws: FxKernelFailure
-                throw: FxKernelFailure()
+                if: source = 0
+                    throw: FxKernelFailure()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                held :@KernelLmx (cast: (@KernelLmx) source)
+                of_held :@KernelLmx Records\value\type_of((cast: (@byte) held))
+                if: of_held = 0
+                    throw: FxKernelFailure()
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) of_held\storage)
+                element :@KernelLmx Types\arena_to_ref_lmx\pointer(arena)
+                packed :int 0
+                if: shape\family = Types\arena_to_ref_lmx\characters(arena) && (shape\target)@ != 0
+                    element := (cast: (@KernelLmx) (shape\target)@)
+                    if: ConversionTable\arithmetic_class\of(arena element) >= 0
+                        packed := 1
+                made :[1]FxArrayInfo
+                made[0]\elementType := (cast: (@) element)
+                made[0]\arrayType := (cast: (@) Builder\arena_element_count_to_ref_lmx\array(arena element 1U 0))
+                width :size_t Types\item\bytes(element)
+                made[0]\elementBits := (cast: (int) (width * 8U))
+                made[0]\dense := packed
+                made[0]\maxLength := 2147483647
+                if: width > 1U
+                    made[0]\maxLength := (cast: (int) (2147483647U / width))
+                return: (cast: (@) @made[0])
         ---
         arrayRead:
             source :@
             index :int
             return: @
             of:
-                throws: FxKernelFailure
-                throw: FxKernelFailure()
+                throws: FxKernelFailure ReceiverIndex
+                if: source = 0
+                    throw: FxKernelFailure()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                held :@KernelLmx (cast: (@KernelLmx) source)
+                of_held :@KernelLmx Records\value\type_of((cast: (@byte) held))
+                if: of_held = 0
+                    throw: FxKernelFailure()
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) of_held\storage)
+                if: index < 0 || (cast: (size_t) index) >= length(held)
+                    throw: ReceiverIndex()
+                if: shape\family = Types\arena_to_ref_lmx\characters(arena) && (shape\target)@ != 0
+                    element :@KernelLmx (cast: (@KernelLmx) (shape\target)@)
+                    if: ConversionTable\arithmetic_class\of(arena element) >= 0
+                        # a dense element goes on as a record of its own TYPE: the raw address in the storage has no TYPE before it
+                        boxed :@byte Records\arena_description_source\write(arena element (cast: (@) ((cast: (@byte) held\storage) + (cast: (size_t) index) * Types\item\bytes(element))))
+                        if: boxed = 0
+                            throw: FxKernelFailure()
+                        return: (cast: (@) boxed)
+                # an Array of addresses and a Structure give the stored reference itself
+                return: ((cast: (@@) held\storage))[index]
         ---
         arrayAdmit:
             @: target value
             return: @
             of:
-                throws: FxKernelFailure
-                throw: FxKernelFailure()
+                throws: FxKernelFailure SequenceElement
+                if: target = 0
+                    throw: FxKernelFailure()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                held :@KernelLmx (cast: (@KernelLmx) target)
+                of_held :@KernelLmx Records\value\type_of((cast: (@byte) held))
+                if: of_held = 0
+                    throw: FxKernelFailure()
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) of_held\storage)
+                if: shape\family = Types\arena_to_ref_lmx\characters(arena) && (shape\target)@ != 0
+                    element :@KernelLmx (cast: (@KernelLmx) (shape\target)@)
+                    if: ConversionTable\arithmetic_class\of(arena element) >= 0
+                        if: value = 0
+                            throw: SequenceElement()
+                        from :@KernelLmx Records\value\type_of((cast: (@byte) value))
+                        if: from = element
+                            return: value
+                        if: from = 0 || ConversionTable\admits\allowed(arena from element) = 0
+                            throw: SequenceElement()
+                        zero :[64]char
+                        Memory\destination_value_count\fill(@zero[0] 0 64U)
+                        prepared :@byte Records\arena_description_source\write(arena element (cast: (@) @zero[0]))
+                        if: prepared = 0 || Names\arena_from_value_into_place\converted(arena from value element (cast: (@) prepared)) != 0
+                            throw: FxKernelFailure()
+                        return: (cast: (@) prepared)
+                # an Array of addresses takes the reference itself, whatever stood there
+                return: value
         ---
         arrayWrite:
             target :@
             index :int
             value :@
             of:
-                throws: FxKernelFailure
-                throw: FxKernelFailure()
+                throws: FxKernelFailure ReceiverIndex
+                if: target = 0
+                    throw: FxKernelFailure()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                held :@KernelLmx (cast: (@KernelLmx) target)
+                of_held :@KernelLmx Records\value\type_of((cast: (@byte) held))
+                if: of_held = 0
+                    throw: FxKernelFailure()
+                shape :@KernelTypeFields (cast: (@KernelTypeFields) of_held\storage)
+                if: index < 0 || (cast: (size_t) index) >= length(held)
+                    throw: ReceiverIndex()
+                element :@KernelLmx 0
+                packed :int 0
+                if: shape\family = Types\arena_to_ref_lmx\characters(arena) && (shape\target)@ != 0
+                    element := (cast: (@KernelLmx) (shape\target)@)
+                    if: ConversionTable\arithmetic_class\of(arena element) >= 0
+                        packed := 1
+                if: packed != 0
+                    # one already admitted value, written by the layout of the target: no converter runs here
+                    if: value = 0 || Records\value\type_of((cast: (@byte) value)) != element
+                        throw: FxKernelFailure()
+                    Memory\destination_source_count\copy((cast: (@byte) held\storage) + (cast: (size_t) index) * Types\item\bytes(element), (cast: (@byte) value), Types\item\bytes(element))
+                else:
+                    ((cast: (@@) held\storage))[index] := value
     FxKernel:
         signature :@ @(FxKernelBody\signature\of)
         normalizeType :@ @(FxKernelBody\normalizeType\of)

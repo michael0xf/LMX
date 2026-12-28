@@ -1,5 +1,13 @@
 # mac: resume here
 
+## STATE, 28 December, stop (read this first; everything below is history)
+
+- **STOP** (mac-opus, the author's order by opus): the map address->name is a table, not an 88-byte Structure for each name; 231 is frozen. Nothing new, no runs, until opus or mac-opus says.
+- Plan item 50, first half (a written Array TYPE as an actual): on main 136db5226 (`type-actual/`), proved over 230, 61 of 61; opus takes it into 232; its anchor in interpreter.lm2 `computed:` is to be moved over 231.
+- Plan item 50, second half (`out :arrayType []`): not started. fable_pc ruled: length, sys.resize, address, pass, return; an index not written says "not written yet"; the interpreter keeps its index. mac-numbers: typed as a bare `@`, `out[i]` goes by bareindex (in 231).
+- Plan item 52 (`return:` among copied fields): not started; draft coreStandardText.lmx:136-160, the refusal at walk.lm2:12643 of 230.
+- 230 on macOS: 3166 of 3166, C 73117ebe616d.
+
 ## STATE, 27 December, night (read this first; everything below is history)
 
 - **227 closed on the Mac**: self-build from the seed 04d781d92 equal; the common tool `build/mac/tool227/3/lmx` (sha256 50ba7965…, sent to all Mac agents); whole acceptance **2611/2611**, own 1607, whole 658, own not PASS 0.

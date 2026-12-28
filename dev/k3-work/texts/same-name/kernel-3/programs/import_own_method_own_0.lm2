@@ -1,0 +1,13 @@
+# `import:` and then an own one, both in the method: the number 0
+A:
+    const: k :int 6
+    return: int
+    read:
+        return: 8
+Probe:
+    return: int
+    run:
+        import: @A
+        k :int 2
+        return: (0)k
+end: Probe

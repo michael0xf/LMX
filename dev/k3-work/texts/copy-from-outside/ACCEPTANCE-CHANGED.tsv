@@ -1,0 +1,4 @@
+copy_path_shared	7	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` x in Probe\run
+copy_path_other	8	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run
+copy_path_store	33	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Cps\run
+merge_path_last	refused:15	refused:11 a path into a Structure written as a `merge`: take it into the frame first, `m :@ (merge(..))` y in Probe\run

@@ -1,0 +1,5 @@
+copy_path_read_refused	../programs/copy_path_read_refused.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	a path from outside into a Structure written as a copy (LMX_semantics 14.3, 17.3.11)
+copy_frame_shared	../programs/copy_frame_shared.lm2	Probe\run	7	a write into the source is seen through its copy in the frame
+copy_frame_other	../programs/copy_frame_other.lm2	Probe\run	8	the other field of the copy in the frame
+copy_frame_store	../programs/copy_frame_store.lm2	Probe\run	33	a store through the copy in the frame goes into the shared record
+copy_own_method	../programs/copy_own_method.lm2	Probe\run	13	the own method of a Structure written as a copy reads the fields of the source

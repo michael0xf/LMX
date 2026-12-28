@@ -1,0 +1,11 @@
+# the records of a source are shared by its copy: a write into the source is seen through the copy in the frame
+Original:
+    x :int 5
+    y :int 8
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        Original\x := 7
+        return: c\x
+end: Probe

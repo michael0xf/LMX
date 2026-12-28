@@ -1,0 +1,14 @@
+# a method of the group and one of an `import:` in the method: the number 0
+A:
+    const: k :int 6
+    return: int
+    read:
+        return: 8
+Probe:
+    return: int
+    read:
+        return: 3
+    run:
+        import: @A
+        return: (0)read()
+end: Probe

@@ -1,0 +1,11 @@
+# a path from outside into a Structure written as a copy reads what is written, and no field stands there
+Original:
+    x :int 5
+    y :int 8
+Copied:
+    copy(@Original)
+Probe:
+    return: int
+    run:
+        return: Copied\y
+end: Probe

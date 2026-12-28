@@ -1,0 +1,11 @@
+# the other field of a copy in the frame
+Original:
+    x :int 5
+    y :int 8
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        Original\x := 7
+        return: c\y
+end: Probe

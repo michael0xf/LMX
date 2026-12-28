@@ -4,7 +4,7 @@ include: "<time.h>"
 
 # What one collection of an arena costs (mac-sonnet, 28 December, asked by opus). COL_N records, each a Structure of four empty slots; COL_LIVE tenths of
 # them stay held by one list that the arena's graph names; COL_SPREAD 1 spreads the live ones among the dead (every tenth), 0 makes them first and together.
-# COL_LIVE 0 keeps none; COL_SPREAD 2 keeps the first record of every chunk and no other (COL_LIVE is not read then). COL_WALK 1 stops after the first collection (the count of its instructions), 2 goes on; 0 builds and stops: the base that the count of instructions is taken from
+# COL_LIVE 0 keeps none; COL_SPREAD 2 keeps the first record of every chunk and no other, 3 the last record alone, 4 sixteen records laid evenly (COL_LIVE is not read then). COL_CHUNK: the arena's own chunk size, 8192 where it is not said. COL_WALK 1 stops after the first collection (the count of its instructions), 2 goes on; 0 builds and stops: the base that the count of instructions is taken from
 CollectCost:
     import: @layout
     return: int
@@ -22,7 +22,11 @@ CollectCost:
         canonical :@KernelArena Message\chunk_size\open(8192U)
         if: canonical = 0
             return: 2
-        arena :@KernelArena Message\canonical_chunk_size\open(canonical 8192U)
+        said_chunk :@char Platform\name\environment("COL_CHUNK")
+        chunk_size :size_t 8192U
+        if: said_chunk != 0
+            chunk_size := (cast: (size_t) c.atol(said_chunk))
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical chunk_size)
         if: arena = 0
             return: 3
         graph :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
@@ -30,7 +34,7 @@ CollectCost:
         if: graph = 0 || owner = 0
             return: 4
         live_count :size_t n / 10U * live
-        if: spread = 2
+        if: spread > 1
             live_count := 64U
         if: live_count = 0U
             live_count := 1U
@@ -49,13 +53,18 @@ CollectCost:
                 if: arena\last != seen && held < live_count
                     keep := 1
                     seen := arena\last
-            else:
-                if: spread != 0
-                    if: i % 10U < live
-                        keep := 1
-                else:
-                    if: i < n / 10U * live
-                        keep := 1
+            if: spread = 3
+                if: i = n - 1U
+                    keep := 1
+            if: spread = 4
+                if: i % (n / 16U) = n / 32U && held < live_count
+                    keep := 1
+            if: spread = 1
+                if: i % 10U < live
+                    keep := 1
+            if: spread = 0
+                if: i < n / 10U * live
+                    keep := 1
             if: keep != 0
                 if: Graph\arena_owner_index_value\put(arena list held (cast: (@byte) record)) != 0
                     return: 7

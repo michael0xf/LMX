@@ -1,0 +1,17 @@
+# Для 231 (mac-haiku). Читал ветку на main, HEAD 23171fc7b (ядро в kernel-3/kernel). Только чтение.
+# (1) Источник отказа «a method that the unit calls is not written in it»
+файл:строка	функция (группа)	что происходит	форма имени
+translator.lm2:220	Translator\arena_made_declarations_methods_to_ref_lmx\compiled (строка 141 → 150)	сам отказ: строка «a method that the unit calls is not written in it: » + имя из UnitCheck, через Translator\arena_made_rule_node_to_ref_lmx\refused	имя из C-текста: l_<путь>_<16 hex>, в той форме, как его пишет L1CName
+translator.lm2:214	то же (compiled)	lost := UnitCheck\text_count_first_width_to_int\find(printed, ...): ищет первый вызов без объявления	C-текст (после L1CName)
+unit_check.lm2:10-40 (find)	UnitCheck\text_count_first_width_to_int\find	объявления — метки l_..._<16 hex> в начале строки; вызовы — с отступом; строки в кавычках пропускаются; отвечает смещением и шириной первого неописанного имени	C-имя l_..._<hash>, без кавычек исходника
+l1_cname.lm2:125-128	L1CName\name	формирует C-имя метода: l_ + readable + _ + hash	см. выше; обратная кавычка и пробел в исходном имени превращаются в _ (readable)
+# (2) Место, где чтение пути `Names\x` или `Names\`x y`` решает «поле или метод»
+walk.lm2:29003-29025	Walk\state_... (шаг пути; вычисление is_group)	is_group := (state\named = 1 && inside holds_method) — если шаг указывает на группу с методами, путь становится методом (out\container := inside, pathtype := 0); иначе шаг идёт в Walk\state_type_slot_to_ref_lmx\step	имя шага берётся из Names\arena_slot\lookup (ключ Names: с кавычками, если они были в тексте); пробел и кавычки не снимаются
+walk.lm2:21377-21386	Walk\state_type_slot_to_ref_lmx\step	тип члена по шагу: Walk\state_type_name_to_ref_lmx\member(state current Names\arena_slot\lookup(slot)); поле или метод даёт тип члена	имя с кавычками из Names (ключ)
+walk.lm2:21390-21420	Walk\state_type_name_to_ref_lmx\member	сначала прямые cells с этим именем (Frame), потом scan контейнера (единственное совпадение)	имя из Names с кавычками
+walk.lm2:29440-29447	Walk\state_... (шаг через индекс `name[...]`)	member := Names\arena_bytes_count\intern(name, length(name) - 1U): имя обрезается на последний байт; held := state_type_name_to_ref_lmx\member(...)	ОБРЕЗАННОЕ имя (на один байт короче); для `x y` в кавычках срез захватывает закрывающую кавычку — проверить, что это шаг индекса, а не обычного поля
+unit.lm2:2485-2500	Unit\state_slot_to_int\method	группа является методом, если: имя не знак/слово оператора, и (не declares(name) или holds_method) и внутри есть оператор вызова	имя из Names (ключ, с кавычками)
+unit.lm2:2452	Unit\state_slot_to_int\member (кадр member)	если declares(member_name) = 0 → 1 (член, а не DATA)	имя из Names
+walk.lm2:14052; 14458; 16240; 17175; 17525; 33524	Unit\state_slot_to_int\method (вызовы в обходе)	решают, является ли ячейка методом, при обходе	имя из Names (ключ)
+interpreter.lm2:743-771	комментарии к шагу пути без вызова	«a path step without a call (an atom) that names a method group» — интерпретатор отказывает в той же форме	имя шага из пути, как пишется
+# Оговорки: не все места разобраны. Не выяснено, где именно пробел в `x y` обрезается до «x» — в прочитанном коде Names-ключ хранит имя целиком (reader.lm2:3352-3368); отдельно проверить срез в walk.lm2:29446.

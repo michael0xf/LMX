@@ -1,0 +1,222 @@
+include: "<miniz.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+
+# End-to-end PDF assembly. Generate a small independent source with inherited
+# page resources and a text layer on top of one shared image. The content
+# streams are deliberately uncompressed so we can check their bytes on disk.
+PdfPanels:
+    sample:
+        out :@char
+        pdf:
+            offsets :[11]int
+            c.strcpy(out "%PDF-1.4\n")
+            i :int 1
+            while: i <= 10
+                offsets[i] := (cast: (int) c.strlen(out))
+                c.sprintf((out + offsets[i]) "%d 0 obj\n" i)
+                if: i = 1
+                    c.strcat(out "<< /Type /Catalog /Pages 2 0 R >>")
+                if: i = 2
+                    c.strcat(out "<< /Type /Pages /Count 3 /Kids [3 0 R 4 0 R 5 0 R] /MediaBox [0 0 300 500] /CropBox [10 10 290 490] /Resources << /Font << /F 9 0 R >> /XObject << /I 10 0 R >> >> >>")
+                if: i >= 3 && i <= 5
+                    c.sprintf((out + c.strlen(out)) "<< /Type /Page /Parent 2 0 R /Contents %d 0 R >>" (i + 3))
+                if: i >= 6 && i <= 8
+                    c.sprintf((out + c.strlen(out)) "<< /Length 66 >>\nstream\nq 30 0 0 60 20 90 cm /I Do Q BT /F 13 Tf 40 110 Td (Page %c) Tj ET\nendstream" (i + 59))
+                if: i = 9
+                    c.strcat(out "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+                if: i = 10
+                    c.strcat(out "<< /Type /XObject /Subtype /Image /Width 1 /Height 1 /BitsPerComponent 8 /ColorSpace /DeviceRGB /Length 3 >>\nstream\nRGB\nendstream")
+                c.strcat(out "\nendobj\n")
+                i += 1
+            xref :int (cast: (int) c.strlen(out))
+            c.strcat(out "xref\n0 11\n0000000000 65535 f \n")
+            i := 1
+            while: i <= 10
+                c.sprintf((out + c.strlen(out)) "%010d 00000 n \n" offsets[i])
+                i += 1
+            c.sprintf((out + c.strlen(out)) "trailer\n<< /Size 11 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" xref)
+    # Two uncompressed grayscale strips, 2x1 and 1x2, in separate IFDs.
+    scan:
+        out :@char
+        tiff:
+            c.memset(out 0 240U)
+            c.memcpy(out "II*\000\010" 5U)
+            tags :[9]char
+            c.memcpy(@tags[0] "\000\001\002\003\006\021\025\026\027" 9U)
+            page :int 0
+            while: page < 2
+                base :int (8 + page * 114)
+                out[base] := 9
+                tag :int 0
+                while: tag < 9
+                    pos :int base + 2 + 12 * tag
+                    out[pos] := tags[tag]
+                    out[pos + 1] := 1
+                    out[pos + 2] := 3
+                    out[pos + 4] := 1
+                    out[pos + 8] := 1
+                    tag += 1
+                out[base + 10] := (cast: (char) (2 - page))
+                out[base + 22] := (cast: (char) (1 + page))
+                out[base + 34] := 8
+                out[base + 64] := 4
+                out[base + 70] := (cast: (char) (236 + page * 2))
+                out[base + 94] := (cast: (char) (1 + page))
+                out[base + 106] := 2
+                page += 1
+            out[118] := 122
+            c.memcpy((out + 236) "\000\377\140\200" 4U)
+    photos:
+        return: int
+        make:
+            tiff :[240]char
+            scan\tiff(@tiff[0])
+            if: check.file\write("Left/E.tif" @tiff[0] 240U) = 0
+                return: 0
+            n :size_t 0U
+            data :@char (cast: (@char) c.tdefl_write_image_to_png_file_in_memory("\177\000\000\200" 1 1 4 @n))
+            if: data = 0
+                return: 0
+            ok :int check.file\write("Left/D.png" data n)
+            c.free(data)
+            return: ok
+    result:
+        path :@char
+        mixed :int
+        inspect:
+            if: check.terminal\failed()
+                return
+            f :@c.FILE c.fopen(path "rb")
+            if: f = 0
+                PseudoTerminal.failure\report("Missing PDF" path)
+                return
+            bytes :[32769]char
+            size :size_t c.fread(@bytes[0] 1U 32768U f)
+            Panels.expect\that((c.fclose(f) = 0 && size > 0U && size < 32768U) "Bad size" path)
+            i :size_t 0U
+            while: i < size
+                if: bytes[i] = 0
+                    bytes[i] := 32
+                i += 1
+            bytes[size] := 0
+            d :@char @bytes[0]
+            Panels.expect\that((c.strncmp(d "%PDF-" 5U) = 0 && c.strstr(d "%%EOF") != 0) "PDF envelope" path)
+            Panels.expect\that((c.strstr(d "/Helvetica") != 0 && c.strstr(d "/CropBox") != 0 && c.strstr(d "\nRGB") != 0) "Lost shared resources or CropBox" path)
+            a :@char c.strstr(d "(Page A) Tj")
+            last :@char c.strstr(d "(Page C) Tj")
+            Panels.expect\that((a != 0 && c.strstr(d "(Page B)") = 0) "Unexpected text layers" path)
+            angle :@char c.strstr(d "/Rotate 90")
+            Panels.expect\that((angle != 0 && c.strstr((angle + 1) "/Rotate 90") = 0) "Expected one rotated page" path)
+            if: mixed
+                Panels.expect\that((c.strstr(d "/Count 4") != 0) "Expected four pages" path)
+                Panels.expect\that((last != 0 && last < a) "Expected C before A" path)
+            else:
+                Panels.expect\that((c.strstr(d "/Count 2") != 0) "Expected two copies" path)
+                Panels.expect\that((last = 0) "Unexpected page C" path)
+    fixture:
+        name :@char
+        src :@char
+        multi :int
+        return: int
+        open:
+            sample\pdf(src)
+            if: Panels.folder\prepare(name) = 0 || Panels.file\put("Left/A.pdf" src) = 0 || Panels.file\put("Right/peer.txt" "untouched") = 0
+                return: 0
+            if: c.strcmp(name "conflict") = 0 && (c.link("Left/A.pdf" "Left/alias.pdf") != 0 || Panels.file\put("Left/keep.pdf" "untouched") = 0)
+                return: 0
+            if: multi && photos\make() = 0
+                return: 0
+            if: Panels.test\open() = 0
+                return: 0
+            check.window\resize(184 40)
+            check.screen\step("" "peer.txt")
+            check.screen\step("\033[B" "A.pdf")
+            if: multi
+                check.screen\step("\033[2~\033[B\033[2~\033[B\033[2~" "3 selected")
+            check.screen\step("\033y\033[F\033[A\033[A\033[A\033[A\033[A\033[A\r" "Страницы 1–3")
+            return: 1
+    mixed:
+        return: int
+        run:
+            src :[4096]char
+            if: fixture\open("mixed" @src[0] 1) = 0
+                return: 1
+            check.screen\step("3,9\r" "Нет страницы 9")
+            check.screen\step("\0043,1\r" "Страницы 1–2")
+            check.screen\step("2\r" "Предпросмотр недоступен")
+            check.line\has(0 "Сборка PDF")
+            check.line\has(0 "Страниц 4")
+            check.screen\step("\033[F\033OS\033[D" "3  E.tif  №2  90°")
+            check.line\has(0 "4  D.png  №1  0°")
+            check.screen\step("\025\033OR" "E.tif")
+            check.screen\step("\033OR\025\033OQ" "Сохранить PDF")
+            check.screen\step("mix.pdf\r" "PDF сохранён")
+            result\inspect("Left/mix.pdf" 1)
+            check.screen\step("\033" "Сборка PDF")
+            check.screen\step("\033" "peer.txt")
+            Panels.expect\that(Panels.file\same("Left/A.pdf" @src[0]) "Edited PDF input" "A.pdf")
+            Panels.expect\that(Panels.file\same("Right/peer.txt" "untouched") "Other panel changed" "peer.txt")
+            return: check.terminal\close()
+    repeat:
+        return: int
+        run:
+            src :[4096]char
+            if: fixture\open("repeat" @src[0] 0) = 0
+                return: 1
+            check.screen\step("1\r" "Предпросмотр недоступен")
+            check.screen\step("\033[17~\033OS" "90°")
+            check.screen\step("\033[19~" "Страниц 1")
+            check.line\lacks(0 "90°")
+            check.screen\step("\032" "2  A.pdf  №1  90°")
+            check.line\has(0 "1  A.pdf  №1  0°")
+            check.screen\step("\033OQ" "Сохранить PDF")
+            check.screen\step("twice.pdf\r" "PDF сохранён")
+            result\inspect("Left/twice.pdf" 0)
+            check.screen\step("\033" "Сборка PDF")
+            check.screen\step("\033" "peer.txt")
+            Panels.expect\that(Panels.file\same("Left/A.pdf" @src[0]) "Edited PDF input" "A.pdf")
+            return: check.terminal\close()
+    picker:
+        return: int
+        run:
+            src :[4096]char
+            if: fixture\open("picker" @src[0] 0) = 0 || Panels.file\put("Right/P.pdf" @src[0]) = 0
+                return: 1
+            check.screen\step("1\r" "Предпросмотр недоступен")
+            check.screen\step("\033[15~" "Добавить из каталога")
+            check.screen\step("\033[B\033[15~" "Страницы 1–3")
+            check.screen\step("2,2\r" "Страниц 3")
+            check.line\has(0 "3  P.pdf  №2")
+            check.screen\step("\032" "Страниц 1")
+            check.screen\step("\031" "Страниц 3")
+            check.screen\step("\033" "Закрыть без сохранения")
+            check.screen\step("\r" "peer.txt")
+            Panels.expect\that(Panels.file\same("Right/P.pdf" @src[0]) "Edited PDF input" "P.pdf")
+            return: check.terminal\close()
+    conflict:
+        return: int
+        run:
+            src :[4096]char
+            if: fixture\open("conflict" @src[0] 0) = 0
+                return: 1
+            check.screen\step("3,1\r" "Предпросмотр недоступен")
+            check.screen\step("\033OQalias.pdf\r" "Нельзя заменить исходный файл")
+            Panels.expect\that(Panels.file\same("Left/A.pdf" @src[0]) "Alias changed source" "A.pdf")
+            check.screen\step("\033OQkeep.pdf\r" "Заменить")
+            if: c.unlink("Left/A.pdf") != 0
+                PseudoTerminal.failure\report("Cannot remove source" "A.pdf")
+            check.screen\step("\r" "Изменился источник")
+            Panels.expect\that(Panels.file\same("Left/keep.pdf" "untouched") "Replaced output on failure" "keep.pdf")
+            check.screen\step("\033" "Закрыть без сохранения")
+            check.screen\step("\r" "peer.txt")
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            if: mixed\run() || repeat\run() || conflict\run() || picker\run()
+                return: 1
+            c.puts("PASS PDF PTY, mixed PDF/PNG/TIFF, ranges, text over image, undo, source alias and stale input")
+            return: 0

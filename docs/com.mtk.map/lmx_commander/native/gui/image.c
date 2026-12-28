@@ -1,5 +1,5 @@
-/* The terminal embeds the same checked raster reader and PNG writer as
-   the window. Only the window builds a shared library with page codecs. */
+/* Both front ends share the checked raster reader and the PDF/TIFF ports.
+   The terminal links these directly, without a window runtime. */
 #ifndef NC_IMAGE_TERMINAL
 #define NC_IMAGE_BUILD
 #endif
@@ -47,14 +47,12 @@ static void *resize_block(void *ptr, size_t bytes) {
 
 static void *new_block(size_t bytes) { return resize_block(NULL, bytes); }
 
-#ifndef NC_IMAGE_TERMINAL
 static void *zero_block(size_t n, size_t size) {
     if (!size || n > NC_IMAGE_WORK / size) return NULL;
     void *data = new_block(n * size);
     if (data) memset(data, 0, n * size);
     return data;
 }
-#endif
 
 static void release_block(void *ptr) {
     if (ptr) {
@@ -219,9 +217,9 @@ static unsigned char *first_image(const unsigned char *p, int bytes, int *w, int
 }
 
 #include "image_raster.h"
-#ifndef NC_IMAGE_TERMINAL
 #include "image_tiff.h"
 #include "image_pdfio.h"
+#ifndef NC_IMAGE_TERMINAL
 #include "image_pdf_bitmap.h"
 #include "image_pdf_scan.h"
 #include "image_pdf.h"
@@ -286,12 +284,12 @@ int nc_image_decode_source(const unsigned char *input,int bytes,int page,int *pa
 #ifndef NC_IMAGE_TERMINAL
     if (!memcmp(input,"%PDF-",5))
         ok=nc_pdf_decode(input,bytes,page,&count,&out,&w,&h,jpeg);
-    else if (!memcmp(input,"II*\0",4) || !memcmp(input,"MM\0*",4) ||
-             !memcmp(input,"II+\0",4) || !memcmp(input,"MM\0+",4))
-        ok=nc_tiff_decode(input,bytes,page,&count,&out,&w,&h);
     else
 #endif
-    if (page) return 0;
+    if (!memcmp(input,"II*\0",4) || !memcmp(input,"MM\0*",4) ||
+             !memcmp(input,"II+\0",4) || !memcmp(input,"MM\0+",4))
+        ok=nc_tiff_decode(input,bytes,page,&count,&out,&w,&h);
+    else if (page) return 0;
     else if (!memcmp(input,"qoif",4) || (input[0]=='P' && input[1]>='1' && input[1]<='7'))
         ok=nc_raster_decode(input,bytes,&out,&w,&h);
 #ifndef NC_IMAGE_TERMINAL
@@ -368,3 +366,5 @@ int nc_image_decode(const unsigned char *input, int bytes,
 void nc_image_free(unsigned int *pixels) {
     if (pixels) free((Block *)pixels - 1);
 }
+
+#include "../pdf/port_pdf_codec.h"

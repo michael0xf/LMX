@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'docs/com.mtk.map/lmx_commander/native/qr/**'
+      - 'docs/com.mtk.map/lmx_commander/native/pdf/**'
       - 'docs/com.mtk.map/lmx_commander/native/qr_*.lm2'
       - 'docs/com.mtk.map/lmx_commander/native/gui/image*.c'
       - 'docs/com.mtk.map/lmx_commander/native/gui/image*.h'
@@ -38,7 +39,10 @@ jobs:
             third_party/lmx_c99_compact/vendor/quirc
             third_party/lmx_c99_compact/vendor/qrcodegen
             docs/com.mtk.map/lmx_commander/native/gui
+            docs/com.mtk.map/lmx_commander/native/pdf
+            docs/com.mtk.map/lmx_commander/native/tables
             docs/com.mtk.map/lmx_commander/native/qr
+            docs/com.mtk.map/lmx_commander/ports
       - name: Compile the repository seed and translate the L2 checks
         shell: bash
         run: |
@@ -65,6 +69,9 @@ jobs:
           v=third_party/lmx_c99_compact/vendor
           q="$v/quirc/lib"
           sh "$n/gui/build_image.sh" "$out"
+          gcc -std=c99 -I"$n" "$n/pdf/check.c" -L"$out" -lnc_image -Wl,-rpath,"$out" -o "$out/pdf_check"
+          mkdir "$out/documents"
+          "$out/pdf_check" "$out/documents"
           gcc $CFLAGS -std=c99 -I"$n" -I"$q" -I"$v/qrcodegen/c" "$out/lmx.c" \
             "$q"/{quirc,identify,decode,version_db}.c "$v/qrcodegen/c/qrcodegen.c" \
             -o "$out/lmx" -L"$out" -lnc_image -Wl,-rpath,"$out" $LIBS

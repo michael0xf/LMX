@@ -1,0 +1,187 @@
+include: "<qr/port_qr_view.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+
+# Render only a settled cursor. The owner replaces a queued request if
+# either the row, its presentation, or the panel geometry has changed.
+# Three recent views, up to 8 MiB each. Source stamps are checked even
+# on hits. Entries are local to a single plan.
+NcPdfView:
+    import: @NcPdfFile
+    State:
+        first :@uint 0
+        second :@uint 0
+        third :@uint 0
+        keys :@int 0
+        next :int 0
+        due :uint64_t 0U
+        zoom :int 100
+        status :int 0
+        lastId :int 0
+    ---
+    cache:
+        i :int
+        return: @uint
+        get:
+            if: i = 0
+                return: State\first
+            if: i = 1
+                return: State\second
+            return: State\third
+    slot:
+        i :int
+        pixels :@uint
+        return: int
+        put:
+            c.free(cache\get(i))
+            if: i = 0
+                State\first := pixels
+            if: i = 1
+                State\second := pixels
+            if: i = 2
+                State\third := pixels
+            return: 1
+    shape:
+        i :int
+        w :@int
+        h :@int
+        return: int
+        read:
+            s :@ NcPdfPlan.file\src(i)
+            n :int NcPdfPlan.row\page(i)
+            angle :int (NcPdfPlan.row\turn(i) + page\rotate(s n)) % 360
+            w[0] := page\width(s n)
+            h[0] := page\height(s n)
+            if: src\kind(s) != 1 && (NcPdfPlan\State\paper = 0 || w[0] <= 0 || h[0] <= 0)
+                w[0] := 595
+                h[0] := 842
+                return: 1
+            if: angle % 180
+                t :int w[0]
+                w[0] := h[0]
+                h[0] := t
+            return: 0
+    # One clipped paper rectangle. Margins keep their size in points
+    # when the view is magnified. No scaling of a partial PDF raster.
+    draw:
+        i :int
+        pw :int
+        ph :int
+        return: @uint
+        make:
+            w :int 0
+            h :int 0
+            a4 :int shape\read(i @w @h)
+            if: pw <= 0 || ph <= 0 || w <= 0 || h <= 0 || pw > 2097152 / ph
+                return: 0
+            dw :int pw
+            dh :int c.nc_qr_project(h dw w)
+            if: dh > ph
+                dh := ph
+                dw := c.nc_qr_project(w dh h)
+            dw := c.nc_qr_project(dw State\zoom 100)
+            dh := c.nc_qr_project(dh State\zoom 100)
+            gap :int c.nc_qr_project(NcPdfPlan\State\margin dw w) * a4
+            rw :int dw - gap * 2
+            rh :int dh - gap * 2
+            if: rw < 1 || rh < 1 || rw > 8388608 / rh
+                return: 0
+            s :@ NcPdfPlan.file\src(i)
+            n :int NcPdfPlan.row\page(i)
+            r :@ image\preview(s n NcPdfPlan.row\turn(i) NcPdfPlan\State\background rw rh)
+            if: r = 0
+                return: 0
+            out :@uint (cast: (@uint) c.calloc((cast: (size_t) (pw * ph)) sizeof(uint)))
+            if: out != 0 && dim\columns(r) = rw && dim\rows(r) = rh && src\current(s)
+                dx :int (pw - dw) / 2
+                dy :int (ph - dh) / 2
+                c.nc_qr_raster(out pw ph (dx + gap) (dy + gap) rw rh raster\pixels(r) rw rh 0)
+                if: gap
+                    y :int 0
+                    while: y < ph
+                        if: y >= dy && y < dy + dh
+                            x :int 0
+                            while: x < pw
+                                if: x >= dx && x < dx + dw && (x < dx + gap || x >= dx + dw - gap || y < dy + gap || y >= dy + dh - gap)
+                                    out[y * pw + x] := 4294967295U
+                                x += 1
+                        y += 1
+            else:
+                c.free(out)
+                out := 0
+            dim\release(r)
+            return: out
+    view:
+        return: int
+        close:
+            c.nc_qr_layer(0 0 0 0 0)
+            slot\put(0 0)
+            slot\put(1 0)
+            slot\put(2 0)
+            c.free(State\keys)
+            State\keys := 0
+            State\zoom := 100
+            State\status := 0
+            State\due := 0U
+            return: 1
+        tick:
+            if: State\due = 0U || sys.platform\uint64_t\read() < State\due
+                return: 0
+            State\due := 0U
+            keys :@int State\keys
+            i :int NcPdfPlan\State\cursor
+            if: keys = 0 || i < 0 || i >= NcPdfPlan\State\count || NcPdfPlan.row\id(i) != keys[0]
+                return: 0
+            if: keys[3] != State\zoom || keys[4] != NcPdfPlan.row\turn(i) || keys[5] != NcPdfPlan\State\paper || keys[6] != NcPdfPlan\State\margin || keys[7] != NcPdfPlan\State\background
+                return: 0
+            n :int State\next
+            slot\put(n 0)
+            slot\put(n draw\make(i keys[1] keys[2]))
+            c.memcpy(keys + (n + 1) * 8 keys 8U * sizeof(int))
+            State\next := (n + 1) % 3
+            return: 1
+    panel:
+        x :int
+        y :int
+        w :int
+        h :int
+        return: int
+        show:
+            i :int NcPdfPlan\State\cursor
+            if: i < 0 || i >= NcPdfPlan\State\count || w < 1 || h < 1
+                return: 0
+            if: State\keys = 0
+                State\keys := (cast: (@int) c.calloc(32U sizeof(int)))
+            keys :@int State\keys
+            if: keys = 0
+                return: -1
+            req :[8]int
+            req[0] := NcPdfPlan.row\id(i)
+            req[1] := w * c.nc_qr_cw()
+            req[2] := h * c.nc_qr_ch()
+            req[3] := State\zoom
+            req[4] := NcPdfPlan.row\turn(i)
+            req[5] := NcPdfPlan\State\paper
+            req[6] := NcPdfPlan\State\margin
+            req[7] := NcPdfPlan\State\background
+            if: src\current(NcPdfPlan.file\src(i)) = 0
+                State\due := 0U
+                return: -2
+            if: src\kind(NcPdfPlan.file\src(i)) = 1
+                State\due := 0U
+                return: -1
+            j :int 0
+            while: j < 3
+                if: c.memcmp(keys + (j + 1) * 8 @req[0] 8U * sizeof(int)) = 0
+                    State\due := 0U
+                    buf :@uint cache\get(j)
+                    if: buf = 0
+                        return: -1
+                    c.nc_qr_layer(buf x y w h)
+                    return: 1
+                j += 1
+            if: State\due = 0U || c.memcmp(keys @req[0] 8U * sizeof(int)) != 0
+                c.memcpy(keys @req[0] 8U * sizeof(int))
+                State\due := sys.platform\uint64_t\read() + 55U
+            return: 0

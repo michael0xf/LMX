@@ -45,8 +45,8 @@ cp "$here"/table_*.lm2 "$dir/src/modules/"
 for name in qr link; do
     cp "$here/qr/$name.lm2" "$dir/src/modules/qr_$name.lm2"
 done
-cp "$here/panels/rename.lm2" "$dir/src/modules/"
-for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2; do
+cp "$here/panels/rename.lm2" "$here/panels/pages.lm2" "$dir/src/modules/"
+for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2 "$here"/pdf_*.lm2; do
     if [ -f "$source" ]; then cp "$source" "$dir/src/modules/"; fi
 done
 if [ "${NC_SDL:-0}" = 1 ]; then
@@ -185,17 +185,12 @@ qr=$vendor/qrcodegen/c
 scan=$vendor/quirc/lib
 CFLAGS="$CFLAGS -I$qr -I$scan"
 LMX_CSOURCES="$LMX_CSOURCES $qr/qrcodegen.c $scan/quirc.c $scan/identify.c $scan/decode.c $scan/version_db.c"
-# The SDL window and mirror already link nc_image. The terminal needs
-# just its memory-only raster reader and PNG writer, with no GUI runtime.
+# SDL and its mirror already link nc_image. Only terminal builds link
+# the same memory-only TIFF/PDFio and QR image ports into the executable.
 if [ "${NC_SDL:-0}" != 1 ] && [ -z "${NC_MIRROR_RUNTIME:-}" ]; then
-    for unit in "$here/gui/image.c" "$vendor/miniz/miniz_tdef.c"; do
-        obj=$dir/${unit##*/}.o
-        ${CC:-tcc} $vf -std=c99 -DNDEBUG -DNC_IMAGE_TERMINAL \
-            -I"$vendor/stb" -I"$vendor/qoi" -I"$vendor/miniz" \
-            -DMINIZ_NO_ARCHIVE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
-            -c "$unit" -o "$obj"
-        objects="$objects $obj"
-    done
+    CC="${CC:-tcc}" sh "$here/pdf/build.sh" "$vendor" "$dir/pdf" "$target"
+    objects="$objects $(echo "$dir"/pdf/*.o)"
+    if [ "$target" = win ]; then LIBS="-ladvapi32 $LIBS"; fi
 fi
 i=0
 for source in $LMX_CSOURCES "$lib/db/page.c" "$lib/db/navigator.c" "$lib/db/rows.c" "$lib/db/transfer.c"; do

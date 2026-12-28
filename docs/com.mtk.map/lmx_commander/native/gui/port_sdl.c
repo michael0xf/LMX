@@ -430,7 +430,7 @@ int nc_key_miss(int pending,const char *next,int dead,char *out) {
 static int nc_zoom(int height) {
     return nc_typeface(height) && nc_size()?1201:0;
 }
-extern int nc_table_active;
+extern int nc_table_active, nc_panel_zoom;
 extern int nc_table_clipboard(const char *);
 void nc_table_publish(const char *text) { SDL_SetClipboardText(text); }
 extern int nc_ssh_clipboard(const char *);
@@ -589,7 +589,10 @@ int nc_gui_event(int wait,char *out,int *x,int *y) {
     case SDL_EVENT_MOUSE_WHEEL: {
         float dy=e.wheel.direction==SDL_MOUSEWHEEL_FLIPPED?-e.wheel.y:e.wheel.y;
         if (!dy || nc_key_hit(e.wheel.mouse_x,e.wheel.mouse_y)) break;
-        if (SDL_GetModState()&SDL_KMOD_CTRL) return nc_zoom(ui.height+(dy>0?1:-1));
+        if (SDL_GetModState()&SDL_KMOD_CTRL) {
+            if (nc_panel_zoom && nc_table_active) return dy>0 ? 1821 : 1822;
+            return nc_zoom(ui.height+(dy>0?1:-1));
+        }
         if (nc_hit(e.wheel.mouse_x,e.wheel.mouse_y,x,y)) return dy>0?1203:1204;
         break;
     }

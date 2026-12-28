@@ -25,6 +25,7 @@ case $target in
             } > "$dir/SDL3.def"
             printf '%s\n' 'LIBRARY ncfont.dll' EXPORTS nc_font_open nc_font_close nc_font_draw > "$dir/ncfont.def"
             printf '%s\n' 'LIBRARY nc_image.dll' EXPORTS nc_image_decode nc_image_decode_page nc_image_free nc_image_encode nc_image_release nc_image_decode_source nc_image_encode_source > "$dir/nc_image.def"
+            grep -E '^NC_IMAGE_API ' "$here/pdf/port_pdf_api.h" | grep -Eo 'nc_pdf_[a-zA-Z0-9_]+\(' | tr -d '(' >> "$dir/nc_image.def"
             set -- "$@" "$dir/nc_image.def" "$dir/SDL3.def" "$dir/ncfont.def" -Wl,-subsystem=gui
         fi ;;
     linux)

@@ -1,0 +1,679 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+
+# One owner per document. A page id indexes a dense, immutable pair
+# (source slot, one-based page). The sign of each order entry is its mark,
+# the two low bits of its magnitude are quarter turns. History shares the
+# files and pairs, retaining just one int per page of each previous order.
+NcPdfPlan:
+    State:
+        paths :@@char 0
+        sources :@@ 0
+        refs :@int 0
+        files :int 0
+        kept :int 0
+        sourceId :int 0
+        total :int 0
+        next :int 0
+        pages :int 0
+        bad :int 0
+        items :@int 0
+        capacity :int 0
+        used :int 0
+        added :int 0
+        rows :@int 0
+        count :int 0
+        cursor :int 0
+        marked :int 0
+        anchor :int -1
+        paper :int 0
+        margin :int 18
+        background :int 16777215
+        versions :@@int 0
+        at :int 0
+        last :int 0
+        saved :int 0
+        retained :int 0
+        dirty :int 0
+    ---
+    row:
+        i :int
+        return: int
+        id:
+            return: c.abs(State\rows[i]) / 4
+        turn:
+            return: c.abs(State\rows[i]) % 4 * 90
+        slot:
+            return: State\items[row\id(i) * 2 - 2]
+        page:
+            return: State\items[row\id(i) * 2 - 1]
+        marked:
+            return: State\rows[i] < 0
+        selected:
+            if: State\marked
+                return: row\marked(i)
+            return: i = State\cursor
+    file:
+        i :int
+        return: @
+        src:
+            inputs :@@ State\sources
+            return: inputs[row\slot(i)]
+    name:
+        i :int
+        return: @char
+        path:
+            return: State\paths[row\slot(i)]
+        leaf:
+            return: c.strrchr(name\path(i) 47) + 1
+    move:
+        i :int
+        shift :int
+        return: int
+        cursor:
+            if: i < 0 || i >= State\count
+                return: 0
+            if: shift
+                if: State\anchor < 0
+                    State\anchor := State\cursor
+                lo :int State\anchor
+                hi :int i
+                if: lo > hi
+                    lo := i
+                    hi := State\anchor
+                j :int 0
+                while: j < State\count
+                    value :int c.abs(State\rows[j])
+                    if: j >= lo && j <= hi
+                        value := -value
+                    State\rows[j] := value
+                    j += 1
+                State\marked := hi - lo + 1
+            else:
+                State\anchor := -1
+            State\cursor := i
+            return: 1
+    space:
+        extra :int
+        return: int
+        ensure:
+            # Id * 4 + turn must remain representable as a positive int.
+            if: extra < 0 || extra > 536870911 - State\used - State\added
+                return: 0
+            need :int State\used + State\added + extra
+            if: need <= State\capacity
+                return: 1
+            size :int State\capacity * 2 + 32
+            if: size < need || size > 536870911
+                size := need
+            buf :@int (cast: (@int) c.realloc(State\items (cast: (size_t) size) * 2U * sizeof(int)))
+            if: buf = 0
+                return: 0
+            State\items := buf
+            State\capacity := size
+            return: 1
+    version:
+        count :int
+        return: @int
+        make:
+            buf :@int (cast: (@int) c.malloc((cast: (size_t) (6 + count)) * sizeof(int)))
+            if: buf != 0
+                buf[0] := count
+                buf[1] := State\cursor
+                buf[2] := State\marked
+                buf[3] := State\paper
+                buf[4] := State\margin
+                buf[5] := State\background
+            return: buf
+    history:
+        return: int
+        setup:
+            if: State\versions != 0
+                return: 1
+            empty :@int version\make(0)
+            if: empty = 0
+                return: 0
+            State\versions := (cast: (@@int) c.calloc(129U sizeof(@)))
+            if: State\versions = 0
+                c.free(empty)
+                return: 0
+            State\versions[0] := empty
+            State\rows := empty + 6
+            return: 1
+        remember:
+            v :@int State\versions[State\at]
+            v[1] := State\cursor
+            v[2] := State\marked
+            return: 1
+        restore:
+            v :@int State\versions[State\at]
+            State\count := v[0]
+            State\cursor := v[1]
+            State\marked := v[2]
+            State\paper := v[3]
+            State\margin := v[4]
+            State\background := v[5]
+            State\rows := v + 6
+            State\anchor := -1
+            State\dirty := State\at != State\saved
+            return: 1
+    # Track views pinning each open file. Pruning the last undoable
+    # version releases its bytes while keeping its identity for F2.
+    pin:
+        v :@int
+        delta :int
+        return: int
+        adjust:
+            inputs :@@ State\sources
+            i :int 0
+            while: i < v[0]
+                id :int c.abs(v[i + 6]) / 4
+                slot :int State\items[id * 2 - 2]
+                State\refs[slot] += delta
+                if: State\refs[slot] = 0
+                    NcPdfFile.src\retire(inputs[slot])
+                i += 1
+            return: 1
+    commit:
+        v :@int
+        return: int
+        push:
+            history\remember()
+            pin\adjust(v 1)
+            if: State\saved > State\at
+                State\saved := -1
+            while: State\last > State\at
+                old :@int State\versions[State\last]
+                State\retained -= old[0]
+                pin\adjust(old -1)
+                c.free(old)
+                State\last -= 1
+            # At most 128 changes and 32 MiB of order entries. Always keep
+            # the last undo even if one document alone exceeds that budget.
+            while: State\at > 0 && (State\at >= 128 || State\retained + v[0] > 8388608)
+                oldest :@int State\versions[0]
+                State\retained -= oldest[0]
+                pin\adjust(oldest -1)
+                c.free(oldest)
+                c.memmove(State\versions State\versions + 1 (cast: (size_t) State\at) * sizeof(@))
+                State\at -= 1
+                if: State\saved >= 0
+                    State\saved -= 1
+            State\retained += v[0]
+            State\at += 1
+            State\last := State\at
+            State\versions[State\at] := v
+            return: history\restore()
+    style:
+        paper :int
+        margin :int
+        background :int
+        return: int
+        set:
+            if: paper < 0 || paper > 1 || margin < 0 || margin >= 298 || background < 0 || background > 16777215
+                return: 0
+            if: State\paper = paper && State\margin = margin && State\background = background
+                return: 1
+            if: history\setup() = 0
+                return: 0
+            v :@int version\make(State\count)
+            if: v = 0
+                return: 0
+            v[3] := paper
+            v[4] := margin
+            v[5] := background
+            c.memcpy(v + 6 State\rows (cast: (size_t) State\count) * sizeof(int))
+            return: commit\push(v)
+    # Passes through the order are stable, including a discontinuous group.
+    place:
+        index :int
+        return: int
+        before:
+            if: index < 0 || index > State\count || State\count = 0
+                return: 0
+            v :@int version\make(State\count)
+            if: v = 0
+                return: 0
+            j :int 0
+            group :int 0
+            while: group < 3
+                i :int 0
+                while: i < State\count
+                    part :int 1
+                    if: row\selected(i) = 0
+                        part := 0
+                        if: i >= index
+                            part := 2
+                    if: group = part
+                        if: i = State\cursor
+                            v[1] := j
+                        v[j + 6] := State\rows[i]
+                        j += 1
+                    i += 1
+                group += 1
+            if: c.memcmp(v + 6 State\rows (cast: (size_t) State\count) * sizeof(int)) = 0
+                c.free(v)
+                return: 0
+            return: commit\push(v)
+    shift:
+        step :int
+        return: int
+        group:
+            if: State\count < 2
+                return: 0
+            v :@int version\make(State\count)
+            if: v = 0
+                return: 0
+            rows :@int v + 6
+            c.memcpy(rows State\rows (cast: (size_t) State\count) * sizeof(int))
+            i :int 1
+            if: step > 0
+                i := State\count - 2
+            changed :int 0
+            while: i >= 0 && i < State\count
+                dest :int i + step
+                if: row\selected(i) && rows[dest] > 0
+                    rows[i] := rows[dest]
+                    rows[dest] := State\rows[i]
+                    if: v[1] = i
+                        v[1] := dest
+                    else:
+                        if: v[1] = dest
+                            v[1] := i
+                    changed := 1
+                i -= step
+            if: changed = 0
+                c.free(v)
+                return: 0
+            return: commit\push(v)
+    # The queue is private until every requested range validates. Ids and
+    # source slots after used/files can be abandoned without touching undo.
+    queue:
+        return: int
+        discard:
+            inputs :@@ State\sources
+            while: State\total > State\files
+                State\total -= 1
+                i :int State\total
+                if: inputs[i] != 0
+                    NcPdfFile.src\close(inputs[i])
+                c.free(State\paths[i])
+            State\added := 0
+            State\pages := 0
+            State\next := State\files
+            State\kept := State\files
+            State\sourceId := 0
+            return: -1
+        insert:
+            n :int State\added
+            if: n = 0
+                queue\discard()
+                return: 0
+            v :@int version\make(State\count + n)
+            if: v = 0
+                return: queue\discard()
+            at :int 0
+            if: State\count > 0
+                at := State\cursor + 1
+            v[1] := at
+            rows :@int v + 6
+            c.memcpy(rows State\rows (cast: (size_t) at) * sizeof(int))
+            j :int 0
+            while: j < n
+                rows[at + j] := (State\used + j + 1) * 4
+                j += 1
+            c.memcpy(rows + at + n State\rows + at (cast: (size_t) (State\count - at)) * sizeof(int))
+            State\used += n
+            State\files := State\kept
+            State\total := State\kept
+            State\next := State\kept
+            State\added := 0
+            State\pages := 0
+            commit\push(v)
+            return: 0
+        consume:
+            inputs :@@ State\sources
+            i :int State\next
+            k :int State\kept
+            if: State\sourceId = k
+                State\refs[k] := 0
+                if: k != i
+                    State\paths[k] := State\paths[i]
+                    State\paths[i] := 0
+                    inputs[k] := inputs[i]
+                    inputs[i] := 0
+                State\kept += 1
+            else:
+                c.free(State\paths[i])
+                State\paths[i] := 0
+            State\next += 1
+            State\pages := 0
+            return: 1
+        advance:
+            inputs :@@ State\sources
+            while: State\next < State\total
+                path :@char State\paths[State\next]
+                if: NcDirectory.check\safe(path) = 0
+                    return: 2
+                # Adding another range of an open file does not load a
+                # second copy of its bytes. A changed file gets a new slot.
+                slot :int 0
+                while: slot < State\kept
+                    if: c.strcmp(path State\paths[slot]) = 0 && NcPdfFile.src\current(inputs[slot])
+                        break
+                    slot += 1
+                State\sourceId := slot
+                if: slot = State\kept
+                    src :@ NcPdfFile.path\source(path)
+                    if: src = 0
+                        return: 2
+                    inputs[State\next] := src
+                    State\pages := NcPdfFile.src\count(src)
+                else:
+                    State\pages := NcPdfFile.src\count(inputs[slot])
+                if: State\pages < 1
+                    return: 2
+                if: State\pages > 1
+                    return: 1
+                if: space\ensure(1) = 0
+                    return: queue\discard()
+                j :int (State\used + State\added) * 2
+                State\items[j] := State\sourceId
+                State\items[j + 1] := 1
+                State\added += 1
+                queue\consume()
+            return: queue\insert()
+    label:
+        return: @char
+        pending:
+            if: State\next >= State\total
+                return: ""
+            path :@char State\paths[State\next]
+            if: NcDirectory.check\safe(path) = 0
+                return: "Недопустимое имя"
+            return: c.strrchr(path 47) + 1
+    pick:
+        text :@char
+        return: int
+        enqueue:
+            inputs :@@ State\sources
+            if: text = 0 || text[0] != '/'
+                return: 0
+            path :@char c.strdup(text)
+            if: path = 0
+                return: 0
+            State\paths[State\total] := path
+            inputs[State\total] := 0
+            State\total += 1
+            return: 1
+        accept:
+            if: text = 0 || State\next >= State\total || State\pages < 1
+                return: -1
+            State\bad := 0
+            bad :int 0
+            n :int State\pages
+            chosen :@int 0
+            if: text[0] != 0
+                n := NcPageRange.selection\parse(text State\pages 0 0 @bad)
+                if: n < 1
+                    State\bad := bad
+                    return: -2
+            if: space\ensure(n) = 0
+                return: queue\discard()
+            if: text[0] != 0
+                chosen := (cast: (@int) c.malloc((cast: (size_t) n) * sizeof(int)))
+                if: chosen = 0
+                    return: queue\discard()
+                if: NcPageRange.selection\parse(text State\pages chosen n @bad) != n
+                    c.free(chosen)
+                    return: -2
+            i :int 0
+            j :int (State\used + State\added) * 2
+            while: i < n
+                page :int i + 1
+                if: chosen != 0
+                    page := chosen[i] + 1
+                State\items[j] := State\sourceId
+                State\items[j + 1] := page
+                i += 1
+                j += 2
+            c.free(chosen)
+            State\added += n
+            queue\consume()
+            return: queue\advance()
+    batch:
+        p :@NcWindow.Page
+        return: int
+        start:
+            queue\discard()
+            State\bad := 0
+            if: p = 0 || p\folder = 0 || p\mode != 0 || p\terminalId != 0 || p\chat || p\tables != 0 || p\database != 0
+                return: -1
+            if: history\setup() = 0
+                return: -1
+            side :int NcWindow\State\side
+            marks :@CmdMarks.Book CmdMarks.panel\get(side)
+            count :int CmdMarks.list\count(side)
+            if: count < 0 || count > 536870910 - State\files
+                return: -1
+            room :size_t (cast: (size_t) (State\files + count + 1))
+            names :@@char (cast: (@@char) c.realloc(State\paths room * sizeof(@)))
+            if: names = 0
+                return: -1
+            State\paths := names
+            inputs :@@ (cast: (@@) c.realloc(State\sources room * sizeof(@)))
+            if: inputs = 0
+                return: -1
+            State\sources := inputs
+            refs :@int (cast: (@int) c.realloc(State\refs room * sizeof(int)))
+            if: refs = 0
+                return: -1
+            State\refs := refs
+            if: count > 0
+                i :int 0
+                while: i < marks\used
+                    item :@char marks\rows[i]
+                    if: item[0] = '+' && pick\enqueue(item + 1) = 0
+                        return: queue\discard()
+                    i += 1
+            else:
+                leaf :@char NcDirectory.row\name(p\folder p\focus)
+                if: leaf = 0 || pick\enqueue(NcDirectory.child\join(p\folder leaf)) = 0
+                    return: queue\discard()
+            return: queue\advance()
+    check:
+        path :@char
+        return: int
+        output:
+            inputs :@@ State\sources
+            State\bad := 0
+            if: State\count = 0 || path = 0
+                return: 0
+            visited :@char (cast: (@char) c.calloc((cast: (size_t) State\files) 1U))
+            if: visited = 0
+                return: 0
+            status :int 1
+            i :int 0
+            while: i < State\files
+                src :@ inputs[i]
+                if: src != 0 && (c.strcmp(State\paths[i] path) = 0 || NcPdfFile.dest\same(src path))
+                    status := -1
+                    break
+                i += 1
+            i := 0
+            while: status = 1 && i < State\count
+                slot :int row\slot(i)
+                if: visited[slot] = 0
+                    if: NcPdfFile.src\current(inputs[slot]) = 0
+                        State\bad := i + 1
+                        status := -2
+                    visited[slot] := 1
+                i += 1
+            c.free(visited)
+            return: status
+    action:
+        return: int
+        mark:
+            if: State\count = 0
+                return: 0
+            i :int State\cursor
+            if: row\marked(i)
+                State\marked -= 1
+            else:
+                State\marked += 1
+            State\rows[i] := -State\rows[i]
+            State\anchor := -1
+            return: 1
+        unmark:
+            i :int 0
+            while: i < State\count && State\marked
+                if: State\rows[i] < 0
+                    State\rows[i] := -State\rows[i]
+                    State\marked -= 1
+                i += 1
+            State\anchor := -1
+            return: 1
+        up:
+            return: shift\group(-1)
+        down:
+            return: shift\group(1)
+        duplicate:
+            if: State\count = 0
+                return: 0
+            n :int State\marked
+            if: n = 0
+                n := 1
+            if: space\ensure(n) = 0
+                return: 0
+            v :@int version\make(State\count + n)
+            if: v = 0
+                return: 0
+            i :int State\count - 1
+            while: row\selected(i) = 0
+                i -= 1
+            at :int i + 1
+            v[1] := at
+            i := 0
+            j :int 0
+            while: i < State\count
+                value :int c.abs(State\rows[i])
+                if: i < at
+                    v[i + 6] := value
+                else:
+                    v[i + n + 6] := value
+                if: row\selected(i)
+                    State\items[State\used * 2] := row\slot(i)
+                    State\items[State\used * 2 + 1] := row\page(i)
+                    State\used += 1
+                    copy :int State\used * 4 + value % 4
+                    if: State\marked
+                        copy := -copy
+                    v[at + j + 6] := copy
+                    j += 1
+                i += 1
+            return: commit\push(v)
+        rotate:
+            if: State\count = 0
+                return: 0
+            v :@int version\make(State\count)
+            if: v = 0
+                return: 0
+            i :int 0
+            while: i < State\count
+                value :int State\rows[i]
+                if: row\selected(i)
+                    value := row\id(i) * 4 + (c.abs(value) % 4 + 1) % 4
+                    if: row\marked(i)
+                        value := -value
+                v[i + 6] := value
+                i += 1
+            return: commit\push(v)
+        remove:
+            if: State\count = 0
+                return: 0
+            n :int State\marked
+            if: n = 0
+                n := 1
+            v :@int version\make(State\count - n)
+            if: v = 0
+                return: 0
+            i :int 0
+            j :int 0
+            while: i < State\count
+                if: i = State\cursor
+                    v[1] := j
+                if: row\selected(i) = 0
+                    v[j + 6] := State\rows[i]
+                    j += 1
+                i += 1
+            if: v[1] >= j && j > 0
+                v[1] := j - 1
+            v[2] := 0
+            return: commit\push(v)
+        undo:
+            if: State\at = 0
+                return: 0
+            history\remember()
+            State\at -= 1
+            return: history\restore()
+        redo:
+            if: State\at = State\last
+                return: 0
+            history\remember()
+            State\at += 1
+            return: history\restore()
+        clean:
+            State\saved := State\at
+            State\dirty := 0
+            return: 1
+        cancel:
+            queue\discard()
+            return: 1
+        skip:
+            inputs :@@ State\sources
+            if: State\next >= State\total
+                return: -1
+            i :int State\next
+            if: inputs[i] != 0
+                NcPdfFile.src\close(inputs[i])
+            c.free(State\paths[i])
+            State\paths[i] := 0
+            inputs[i] := 0
+            State\pages := 0
+            State\next += 1
+            return: queue\advance()
+        close:
+            State\files := 0
+            queue\discard()
+            c.free(State\paths)
+            c.free(State\sources)
+            c.free(State\items)
+            c.free(State\refs)
+            State\refs := 0
+            if: State\versions != 0
+                i :int 0
+                while: i <= State\last
+                    c.free(State\versions[i])
+                    i += 1
+                c.free(State\versions)
+            State\paths := 0
+            State\sources := 0
+            State\items := 0
+            State\rows := 0
+            State\versions := 0
+            State\bad := 0
+            State\capacity := 0
+            State\used := 0
+            State\count := 0
+            State\cursor := 0
+            State\marked := 0
+            State\anchor := -1
+            State\paper := 0
+            State\margin := 18
+            State\background := 16777215
+            State\at := 0
+            State\last := 0
+            State\saved := 0
+            State\retained := 0
+            State\dirty := 0
+            return: 1

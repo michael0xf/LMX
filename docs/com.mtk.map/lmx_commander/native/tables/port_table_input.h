@@ -12,6 +12,7 @@
 typedef struct { char text[8192]; } NcTableBuffer;
 typedef struct { char text[1024]; } NcTableLine;
 int nc_table_active;
+int nc_panel_zoom;
 static char *nc_table_paste;
 int nc_table_clipboard(const char *text) {
     if (!nc_table_active) return 0;

@@ -18,6 +18,9 @@ for name in qoi stb quirc; do
     cmp "$root/third_party/lmx_c99_compact/vendor/$name/LICENSE" "$tmp/old/licenses/$name.txt"
 done
 cmp "$root/third_party/lmx_c99_compact/vendor/qrcodegen/LICENSE_NOTICE.txt" "$tmp/old/licenses/qrcodegen.txt"
+cmp "$root/third_party/lmx_c99_compact/vendor/libtiff/LICENSE.md" "$tmp/old/licenses/libtiff.txt"
+cmp "$root/third_party/lmx_c99_compact/vendor/pdfio/LICENSE" "$tmp/old/licenses/pdfio.txt"
+cmp "$root/third_party/lmx_c99_compact/vendor/pdfio/NOTICE" "$tmp/old/licenses/pdfio-NOTICE.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/xlsxio/LICENSE.txt" "$tmp/old/licenses/xlsxio.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/expat/COPYING" "$tmp/old/licenses/expat.txt"
 cmp "$root/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/LICENSE.Info-Zip" "$tmp/old/licenses/Info-Zip.txt"

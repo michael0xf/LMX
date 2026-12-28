@@ -54,7 +54,8 @@ static inline off_t nc_pdfio_seek(pdfio_file_t *pdf, off_t offset, int whence) {
 }
 #else
 /* Included by image.c after the allocator definitions. */
-void *nc_pdfio_alloc(size_t bytes) { return new_block(bytes); }
+/* PDFio copies even empty dictionaries with a zero-byte allocation. */
+void *nc_pdfio_alloc(size_t bytes) { return new_block(bytes ? bytes : 1); }
 void *nc_pdfio_zero(size_t n,size_t bytes) { return zero_block(n,bytes); }
 void *nc_pdfio_resize(void *p,size_t bytes) { return resize_block(p,bytes); }
 void nc_pdfio_free(void *p) { release_block(p); }

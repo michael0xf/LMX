@@ -1,0 +1,120 @@
+include: "<pdf/port_pdf.h>"
+
+# Page numbers are one-based. Rotations are clockwise degrees.
+# A writer borrows its input handles until finish or abort consumes it.
+NcPdfFile:
+    path:
+        path :@char
+        return: @
+        source:
+            return: c.nc_pd_open(path)
+        capture:
+            return: c.nc_tf_capture(path)
+    src:
+        s :@c.NcPdFile
+        return: int
+        count:
+            if: s = 0
+                return: 0
+            return: c.nc_pdf_count(s\input)
+        kind:
+            if: s = 0
+                return: 0
+            return: c.nc_pdf_kind(s\input)
+        current:
+            if: s = 0 || s\input = 0
+                return: 0
+            return: c.nc_tf_current(@(s\stamp) s\path)
+        retire:
+            if: s = 0
+                return: 0
+            c.nc_pdf_dispose(s\input)
+            c.nc_pdf_drop(s\data)
+            s\input := 0
+            s\data := 0
+            return: 1
+        close:
+            c.nc_pd_close(s)
+            return: 1
+    dest:
+        s :@c.NcPdFile
+        path :@char
+        return: int
+        same:
+            return: c.nc_pd_same(s path)
+    page:
+        s :@c.NcPdFile
+        n :int
+        return: int
+        width:
+            return: c.nc_pdf_width(s\input n)
+        height:
+            return: c.nc_pdf_height(s\input n)
+        rotate:
+            return: c.nc_pdf_rotate(s\input n)
+    image:
+        s :@c.NcPdFile
+        n :int
+        rot :int
+        bg :int
+        w :int
+        h :int
+        return: @
+        preview:
+            if: src\kind(s) <= 1 || src\current(s) = 0
+                return: 0
+            return: c.nc_pdf_preview(s\input n rot bg w h)
+    raster:
+        r :@
+        return: @uint
+        pixels:
+            return: c.nc_pdf_pixels(r)
+    dim:
+        r :@
+        return: int
+        columns:
+            return: c.nc_pdf_columns(r)
+        rows:
+            return: c.nc_pdf_rows(r)
+        release:
+            c.nc_pdf_release(r)
+            return: 1
+    output:
+        path :@char
+        stamp :@
+        return: @
+        begin:
+            return: c.nc_pd_begin(path stamp)
+    add:
+        writer :@c.NcPdWriter
+        s :@c.NcPdFile
+        n :int
+        rot :int
+        paper :int
+        margin :int
+        bg :int
+        return: int
+        append:
+            if: writer = 0 || writer\failed
+                return: 0
+            writer\failed := 1
+            if: c.nc_pd_track(writer s) = 0
+                return: 0
+            if: c.nc_pdf_append(writer\out s\input n rot paper margin bg) = 0
+                return: 0
+            writer\failed := 0
+            return: 1
+    write:
+        writer :@c.NcPdWriter
+        return: int
+        abort:
+            c.nc_pd_cleanup(writer)
+            return: 1
+        finish:
+            if: writer = 0
+                return: 0
+            ok :int 0
+            if: writer\failed = 0 && c.nc_pdf_seal(writer\out) && c.nc_pd_check(writer) && c.nc_pd_unchanged(writer)
+                ok := c.nc_tf_commit(@(writer\temp) writer\path writer\prior) = 1
+            c.nc_pd_cleanup(writer)
+            return: ok

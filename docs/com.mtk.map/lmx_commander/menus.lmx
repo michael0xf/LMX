@@ -252,6 +252,10 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "MAKE_PDF"
+                action: "pdf"
+                caption: "Собрать PDF"
+            item:
                 key: "RENAME_GROUP"
                 action: "rename"
                 caption: "Переименование"

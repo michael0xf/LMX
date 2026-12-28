@@ -3,6 +3,8 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<port_table_file.h>"
 
+include: "<port_table_input.h>"
+
 # A tool temporarily draws over a pair of pages. Retain the page identities,
 # not copies of a directory, session, selection, editor or navigation history.
 NcPair:
@@ -36,10 +38,13 @@ NcPair:
                 State\chat := 0
             if: State\kind = 8
                 NcQrUi.session\release()
+            if: State\kind = 10
+                NcPdfUi.session\release()
             if: State\kind = 9
                 NcRenameUi.session\release()
             NcWindow\State\full := State\full
             focus\set(page\main())
+            c.nc_panel_zoom := 0
             State\kind := 0
             State\home := 0
             return: 1
@@ -53,9 +58,12 @@ NcPair:
             if: p\menu != 0
                 NcWindow.listing\close(p)
             State\kind := kind
+            c.nc_panel_zoom := kind >= 10
             State\home := p
             State\full := NcWindow\State\full
             NcWindow\State\full := 0
+            if: kind = 10 && NcPdfUi.session\open()
+                return: 1
             if: kind = 9 && NcRenameUi.session\open()
                 return: 1
             if: kind = 8 && NcQrUi.session\open()
@@ -70,6 +78,8 @@ NcPair:
                 return: NcWindow.chat\paint(p)
             if: State\kind = 8
                 return: NcQrUi.surface\paint(p selected)
+            if: State\kind = 10
+                return: NcPdfUi.surface\paint(p selected)
             if: State\kind = 9
                 return: NcRenameUi.surface\paint(p selected)
             return: 0
@@ -80,6 +90,8 @@ NcPair:
         paint:
             if: State\kind = 8
                 return: NcQrUi.bar\paint(w y)
+            if: State\kind = 10
+                return: NcPdfUi.bar\paint(w y)
             if: State\kind = 9
                 return: NcRenameUi.bar\paint(w y)
             return: 0
@@ -99,6 +111,8 @@ NcPair:
                     NcWindow.chat\close(other)
                     State\chat := 0
                     return: 1
+            if: State\kind = 10 && NcPdfUi\State\mode != 0 && State\chat = 0
+                return: NcPdfUi.key\press(k)
             if: State\kind = 9 && NcRenameUi\State\mode != 0 && State\chat = 0
                 return: NcRenameUi.key\press(k)
             if: k = 1397 && State\chat = 0
@@ -126,6 +140,8 @@ NcPair:
                     focus\set(other)
                     if: other = State\chat
                         return: 1
+            if: State\kind = 10
+                return: NcPdfUi.key\press(k)
             if: State\kind = 9
                 return: NcRenameUi.key\press(k)
             if: State\kind = 8

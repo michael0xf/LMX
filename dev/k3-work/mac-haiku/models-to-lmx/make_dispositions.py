@@ -99,7 +99,7 @@ OVR[('M1', 53)] = dict(cat='owed', programs='f1_nil_a,f1_nil_b,f1_nil_c', reason
 OVR[('M2', 267)] = dict(cat='owed', programs='f1_nil_a,f1_nil_b,f1_nil_c', reason=R267)
 OVR[('M3', 111)] = dict(cat='owed', programs='', reason=R111)
 OVR[('M5', 355)] = dict(cat='acceptance', acc='type_of_array', reason='same for the identity of the type: two []int of lengths 2 and 3 share one description (type_of_array.lm2, the row expected 0); the shapes (lines 358) are instance facts, not in this row')
-OVR[('M5', 469)] = dict(cat='program', programs='f5_t469a,f5_t469b', reason='superseded (opus, 27 Dec) by ARRAY_STORAGE.en.md:679-686: the nested groups are admitted, the stream is 1 2 3 4, length 4 and v[1][0] is 3 on both roads (f5_t469a, f5_t469b). The refusal beside it, [[1 2 3]] into [][2]int (f5_t469c), is refused by the interpreter with the shape diagnostic; the translator refuses it with the unequal-row words of the form (see M5 267)')
+OVR[('M5', 469)] = dict(cat='program', programs='f5_t469a,f5_t469b', reason='superseded (opus, 27 Dec) by ARRAY_STORAGE.en.md:679-686: the nested groups are admitted, the stream is 1 2 3 4, length 4 and v[1][0] is 3 on both roads (f5_t469a, f5_t469b). The refusal beside it, [[1 2 3]] into [][2]int (f5_t469c), is refused by the translator in form words (the extent [2] before a TYPE is not written in this position yet, as f5_05) and by the interpreter in words (the Array does not take that shape: a contract refusal); both count as ok under the refusal rule')
 
 KINDS = json.load(open(os.path.join(HERE, 'owed-kinds.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'owed-kinds.json')) else {}
 MODELS = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6']

@@ -1,0 +1,59 @@
+(lldb) target create "./plain"
+Current executable set to '/private/tmp/claude-501/s/090774407979/scratchpad/lln/plain' (arm64).
+(lldb) run
+Process 31338 launched: '/private/tmp/claude-501/s/090774407979/scratchpad/lln/plain' (arm64)
+Process 31338 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=1, address=0x0)
+    frame #0: 0x00000001002168e0 plain`lmx_bigint_compare(a=0x0000000000000000, a_count=0, b=0x00000005754a0c0c, b_count=2) at lmx_bigint.c:112:9
+   109 	{
+   110 	    int order = 0;
+   111 	    size_t i;
+-> 112 	    if (a[0] != b[0]) return a[0] ? -1 : 1;
+    	        ^
+   113 	    if (a_count != b_count) order = a_count < b_count ? -1 : 1;
+   114 	    else for (i = a_count; i-- > 1 && !order; ) if (a[i] != b[i]) order = a[i] < b[i] ? -1 : 1;
+   115 	    return a[0] ? -order : order;
+Target 0: (plain) stopped.
+(lldb) thread list
+Process 31338 stopped
+* thread #1: tid = 0x3be9e00, 0x00000001002168e0 plain`lmx_bigint_compare(a=0x0000000000000000, a_count=0, b=0x00000005754a0c0c, b_count=2) at lmx_bigint.c:112:9, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=1, address=0x0)
+  thread #2: tid = 0x3be9fd4, 0x0000000182abf50c libsystem_kernel.dylib`__psynch_cvwait + 8
+(lldb) bt 30
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=1, address=0x0)
+  * frame #0: 0x00000001002168e0 plain`lmx_bigint_compare(a=0x0000000000000000, a_count=0, b=0x00000005754a0c0c, b_count=2) at lmx_bigint.c:112:9
+    frame #1: 0x0000000100218474 plain`l_number_bigint_left_right_order_to_int_co_2c6fac45ee461954(left=0x000000089e4c2748, right=0x00000005754a0bf0) at lmx.c:180401:12
+    frame #2: 0x0000000100217800 plain`l_number_bigint_left_right_to_int_equal_2a27dca69dbd36aa(left=0x000000089e4c2748, right=0x00000005754a0bf0) at lmx.c:180219:21
+    frame #3: 0x0000000100218790 plain`l_lm_program__Got_big_put_4135fb6cf365b0a4(lm0_graph=0x0000000575491328, b=0x000000089e4c2748) at lmx.c:180542:9
+    frame #4: 0x0000000100213f64 plain`l_LmProgramNative_thunk_s24_a56d3c093ac4b9d2(actuals=0x000000089ec9c050, result=0x000000089f004280, failure=0x000000089f0042c0, entry=0x000000010021875c, graph=0x0000000575491328) at lmx.c:179590:5
+    frame #5: 0x00000001000d4b30 plain`l_Calls_row_thunks_count_actuals_result_fa_f4f4a5703ece9488(row=0x000000010027c920, thunks=0x000000010027d678, count=34, actuals=0x000000089ec9c050, result=0x000000089f004280, failure=0x000000089f0042c0, graph=0x0000000575491328) at lmx.c:68189:18
+    frame #6: 0x00000001000c212c plain`l_Interpreter_state_group_method_from_coun_8a97ed1362104859(state=0x000000089e000e00, group=0x0000000575491328, method=0x00000005754912a0, from=0, count=1, present=0x0000000000000000) at lmx.c:42289:14
+    frame #7: 0x00000001000b7ca4 plain`l_Interpreter_state_group_method_from_coun_73a774a04d8c2c56(state=0x000000089e000e00, group=0x0000000575491328, method=0x00000005754912a0, from=0, count=1, present=0x0000000000000000) at lmx.c:42075:12
+    frame #8: 0x00000001000b01b4 plain`l_Interpreter_arena_group_method_arguments_2afcce38b98d0315(arena=0x000000010090cdd0, group=0x0000000575491328, method=0x00000005754912a0, arguments=0x000000089f08e330, result=0x000000010090d390, rule=0x000000016fdfe308, named=1, payload=0x0000000000000000, letter=1) at lmx.c:41741:12
+    frame #9: 0x00000001001f92c0 plain`l_Exchange_arena_method_inputs_value_words_6bdf7c52a1119a23(arena=0x000000010090cdd0, method=0x00000005754912a0, inputs=0x000000089f08e330, value=0x000000010090d390, answered=0, handled=0, words=0x000000016fdfe3a0, thrown=0x0000000000000000) at lmx.c:62767:16
+    frame #10: 0x00000001001fa06c plain`l_Exchange_arena_ask_value_answered_87f511e3051fe26a(arena=0x000000010090cdd0, ask=0x000000010090d340, came="H'L\x9e\b", value=0x000000010090d390) at lmx.c:63118:19
+    frame #11: 0x00000001001e61c0 plain`l_Exchange_reply_run_7e5f6d1531ee8ac1(letter=0x000000089f0933e0) at lmx.c:62632:16
+    frame #12: 0x00000001001bda64 plain`l_Exchange_item_to_int_served_7b0af94ad6b078c4(item=0x000000057549a898) at lmx.c:62101:12
+    frame #13: 0x000000010018b654 plain`l_Exchange_item_end_turned_dc5cd4a062d52655(item=0x000000057549a898, end=0) at lmx.c:61890:19
+    frame #14: 0x0000000100036f7c plain`l_Stub_again_turn_3db5b4534c465524(lm0_graph=0x0000000571aba030, thread=0x000000057549a898) at lmx.c:14322:9
+    frame #15: 0x00000001000365a8 plain`main(argc=1, argv=0x000000016fdfece0) at lmx.c:180685:13
+    frame #16: 0x0000000182743da4 dyld`start + 6992
+(lldb) thread backtrace all -c 8
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=1, address=0x0)
+  * frame #0: 0x00000001002168e0 plain`lmx_bigint_compare(a=0x0000000000000000, a_count=0, b=0x00000005754a0c0c, b_count=2) at lmx_bigint.c:112:9
+    frame #1: 0x0000000100218474 plain`l_number_bigint_left_right_order_to_int_co_2c6fac45ee461954(left=0x000000089e4c2748, right=0x00000005754a0bf0) at lmx.c:180401:12
+    frame #2: 0x0000000100217800 plain`l_number_bigint_left_right_to_int_equal_2a27dca69dbd36aa(left=0x000000089e4c2748, right=0x00000005754a0bf0) at lmx.c:180219:21
+    frame #3: 0x0000000100218790 plain`l_lm_program__Got_big_put_4135fb6cf365b0a4(lm0_graph=0x0000000575491328, b=0x000000089e4c2748) at lmx.c:180542:9
+    frame #4: 0x0000000100213f64 plain`l_LmProgramNative_thunk_s24_a56d3c093ac4b9d2(actuals=0x000000089ec9c050, result=0x000000089f004280, failure=0x000000089f0042c0, entry=0x000000010021875c, graph=0x0000000575491328) at lmx.c:179590:5
+    frame #5: 0x00000001000d4b30 plain`l_Calls_row_thunks_count_actuals_result_fa_f4f4a5703ece9488(row=0x000000010027c920, thunks=0x000000010027d678, count=34, actuals=0x000000089ec9c050, result=0x000000089f004280, failure=0x000000089f0042c0, graph=0x0000000575491328) at lmx.c:68189:18
+    frame #6: 0x00000001000c212c plain`l_Interpreter_state_group_method_from_coun_8a97ed1362104859(state=0x000000089e000e00, group=0x0000000575491328, method=0x00000005754912a0, from=0, count=1, present=0x0000000000000000) at lmx.c:42289:14
+    frame #7: 0x00000001000b7ca4 plain`l_Interpreter_state_group_method_from_coun_73a774a04d8c2c56(state=0x000000089e000e00, group=0x0000000575491328, method=0x00000005754912a0, from=0, count=1, present=0x0000000000000000) at lmx.c:42075:12
+  thread #2
+    frame #0: 0x0000000182abf50c libsystem_kernel.dylib`__psynch_cvwait + 8
+    frame #1: 0x0000000182b00154 libsystem_pthread.dylib`_pthread_cond_wait + 1024
+    frame #2: 0x00000001000984f4 plain`l_Platform_bell_waiter_wait_b835ee733a5c788f(bell=0x000000010090cfd0, milliseconds=1) at lmx.c:19981:5
+    frame #3: 0x0000000100094328 plain`l_Post_box_milliseconds_to_int_await_907082163501a063(box=0x000000089f034b68, milliseconds=1) at lmx.c:29439:9
+    frame #4: 0x00000001000a7e74 plain`l_RunningLane_payload_begin_ad7f37ae93c848bd(payload=0x000000089f034d08) at lmx.c:68654:5
+    frame #5: 0x00000001000a9054 plain`l_RunningWork_payload_begin_ab20c11d12cfd742(payload=0x000000089f036fa0) at lmx.c:77336:19
+    frame #6: 0x00000001000b9180 plain`l_Callback_packet_run_7dcd634dfc2b8067(packet=0x000000089f037068) at lmx.c:82535:18
+    frame #7: 0x00000001000b1dd8 plain`l_Callback_thread_entry_posix_113faf19fa1bc39e(argument=0x000000089f037068) at lmx.c:82593:5
+(lldb) quit 1

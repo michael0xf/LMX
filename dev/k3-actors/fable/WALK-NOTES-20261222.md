@@ -3246,3 +3246,38 @@ So, by mode:
 taken: runs. A method with `return: value` in one branch of an `if:` and none in the other, the value used on the
 valueless branch: the interpreter, the implicit `interpreter`; compiled L3, refused at compilation; compiled L2,
 translated with the `warning`. `if:` and `else:` both returning: no warning and no refusal.
+
+**Section 77 CORRECTED after finder's count and a row I had not looked for (27 Dec, late; D, mine; read, nothing
+run).** finder, dev/k3-work/finder/NO-RETURN-228.tsv (24377e0d0): 69 methods declare a result and hold no
+`return: value`. Opus saw that my line 1 was too wide: six of them are the book's own `fail` methods that end by
+`throw:` and whose call stands in an expression. It was too wide twice more, and I withdraw it as written:
+- two give their values by `yield:` (`Squares\next`, `YieldOther\next`): no `return: value` is not «no value»;
+- **the row `end_without_value` (247, in the table since long, citing the same sentence of 8.1) takes
+  `held :@Model Held\falls()` and answers 0.** A declaration from a call that gave none is lawful there, and it is
+  right: the place is declared and has no value, the book's typed absence (2.2; «With no source, the place stays
+  uninitialized»). I wrote a new refusal at translation without looking for the row that stands on the same
+  sentence: the fault of this morning's section 71 again.
+
+**The rule, said by what a use needs.** A call that ended without a value gave none; absence is a state of a place
+and never a number (2.2: «There is no universal missing-value encoding»).
+- (a) The call as a statement: nothing is needed. Lawful.
+- (b) A declaration `x :T f()`: the place is made and has no value. Lawful (row 247).
+- (c) `return: f()`: the method that returns it ends without a value, as by a bare `return`. Lawful. (Mine; it
+  follows from 8.1 and from (b); the author may turn it.)
+- (d) The value itself is needed: an operand, a condition, an index, an actual of an input that takes a value, the
+  right side of an assignment. This is the «reading … that has no value yet» of 9.1.4, and its table decides: the
+  interpreter, when it is reached, the implicit `interpreter` with the method named; compiled L3, once at
+  compilation, by the conservative rule of line 3 above; compiled L2, no check while it runs.
+- **No refusal at translation in L2**, also not for «certain» cases: a body that can come to its end by the
+  conservative rule may in fact never do so (its last statement a call that always throws), and :1854 speaks of what
+  is known. The translator says a `warning` at a use of kind (d) where the callee holds no `return: value` and no
+  `yield:` and can come to its end.
+- **What the translator does owe: where it sees that a call gives none, it writes none and not a number.** A
+  callee that holds no `return: value` and no `yield:` gives none whenever it ends; a `return: f()` of such a callee
+  is the call and then an end without a value; a method all of whose returns are such gives none itself. So
+  g0577/04b is no refusal: `Probe\run` gives none, the root's last statement supplies none, and the exit value is 0
+  by section 76's clause. 106 was the fault; Astra's expected refusal is not the book's either (grammar :593 says
+  only that completion «supplies no return value»).
+**Rows.** g0577/04b: 0 on both roads. Row 247 as it stands. `Part\read() + 1` with that `read`: the interpreter,
+the implicit `interpreter`; the translator, the `warning`, and C's rule at run. The book's `1 ? 42 :
+Unselected\fail()` and `total += Squares\next(4)`: no warning.

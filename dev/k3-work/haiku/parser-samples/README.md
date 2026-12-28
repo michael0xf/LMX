@@ -28,3 +28,28 @@ operator sequence as a field; the readers refuse), off_path (the book: `#` glued
 Draft against book (11 rows; the readers agree with the book): blank, fence_long, block_signs, number_spellings, mix_dashes, mix_comment,
 off_in_call, comment_in_mark (the draft refuses, the book accepts); off_atom, off_paren, off_lost (the draft accepts, the book refuses).
 No verdict of the book (6): dot_comment, stars, depth_parts, mix_empty, comment_dots, comment_before_mark.
+
+## Decisions of fable_pc (28 December 2026) on the rows left open
+
+- dot_comment, comment_dots, stars, mix_empty, comment_before_mark: the book accepts (grammar :431 for the dotted separators; :373 for
+  operator sequences as fields; the others as the readers say). The readers accept. Right.
+- depth_parts: the book refuses (grammar 5.6: `.(exp)op` is one structure with a head `.` and two fields; `.(` begins a modifier, and a
+  modifier without an operation is unfinished). The readers refuse. Right.
+- dot_words: the book does not forbid it; the readers accept; the draft's refusal is the JavaScript parser's of 14 December. Right.
+- tabs: the book's refusal for an indent that cannot be compared (tabs against spaces); the readers accept. A reader debt for after the
+  fences; no file of the repository mixes the two (see the census). Tab width is not defined by the book.
+- group_nested: waits for the count of the dedents inside brackets (below). Open.
+- double_equals and off_path: debts of the reader (the reader must accept `== x` as a field of DATA, and `#a\b: 1` as a disabled
+  Structure). Open.
+
+## The census of dedents (indent_census3.py, the output indent_census3.out)
+
+Sources (.lm2, .lmx, .lm3 outside old/ and third_party, no build/ or .venv): 38613 files. A disabled Structure (`#Name:`, `#(`) opens a
+level; a line of Mix marks alone at column zero changes no level; the lines inside a multi-line triple-quoted text are not structure.
+- Outside brackets, our sources: 8 (dev/k3-work/astra-web/books/g0427/01b.lm2:4, the reader refuses it; dev/pointer_forms/helper/p2911/
+  probes/wide7/wm_line1..4.lm3; steps/handoff/coder-20261129/p0mix-a4/fixtures/nested_round_square.lmx:6; tests/doc_examples/site/
+  fragments/REVIEW_NOTES_4c8a534f719f.lmx:3; docs/spec/REVIEW_NOTES.md:287 in a ```lmx block).
+- Inside brackets: 2 (dev/k3-actors/fable/probes/p_group_nested.lm2:3; steps/handoff/coder-20261129/p0mix-a4/fixtures/nested_round_square.lmx:5).
+- Negative tests, apart: 7 (tests/parser/current/group_shallow_line_refused.lmx:3,4; tests/parser/current/resume_nested.lmx:5,6;
+  tests/parser/imported/01-old-worked/tests/test4.lmx:18,22,28).
+- Files with a structure line mixing tabs and spaces: 0. Run copies (dev/k3-work/helper/run): 8 lines, not sources.

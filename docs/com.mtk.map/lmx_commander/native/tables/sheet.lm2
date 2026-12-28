@@ -8,6 +8,7 @@ include: "<string.h>"
 # At each nonzero offset: one type byte, UTF-8, zero. Missing fields cost
 # nothing. Offset zero means blank, distinct from the text of length zero.
 NcSheet:
+    import: @layout
     Book:
         bytes :@char 0
         used :int 0
@@ -40,7 +41,8 @@ NcSheet:
     books:
         return: @Book
         make:
-            return: (cast: (@Book) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Book)))
+            book :@Book (cast: (@Book) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Book)))
+            return: book
     # A row index includes its end sentinel. Never wrap a signed count or
     # multiply an unbounded number of rows by the widest record.
     index:

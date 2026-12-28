@@ -3906,3 +3906,39 @@ executor.
 Not ruled: «an operation whose operands only a conversion joins» (walk.lm2 :35956) on sequences_core.lmx :40,
 `@: out := (arrayType: []), info := FxSeqInfo\get(out)` — three smallest programs asked (the construction by a TYPE held in a
 variable; the same by a written TYPE; the pointer place receiving it).
+
+**Section 92, the second refusal ruled (28 December; mac-numbers' three programs on 230; finder's
+dev/k3-work/finder/TYPE-AS-VALUE-20261228.md):** `out :@ (arrayType: [])` and `@: out := (arrayType: [])` give the catch-all
+note «an operation whose operands only a conversion joins» (walk.lm2 :35956: an expression whose TYPE the walk did not find);
+`out :@ ([]int: [])` gives «A square suffix `[..]` on a path step … is not written yet»; `Make\make([]int)` gives «A field named
+as an operand is not written yet».
+- **The book has no form «an unnamed value by a TYPE» `(T: value)`** (finder: neither edition, nor the contract). It has the
+  form the draft needs: semantics 5.5 — «`a :T b` uses a previously obtained descriptor T»; «Вычисляемый тип сначала получает
+  описание в локальном дескрипторе типов кадра … Явно пустой Array является значением». And `held :@ (group)` «создаёт
+  указатель на написанную безымянную структуру» (:2003) — so the draft's pointer would aim at a wrapper, not at the Array.
+- **So the draft (sequences_core.lmx :40, `FxSeqAllocate\make`) is mended to the book:** `out :arrayType []`, the address
+  written (`@out`; the author, 25 December). Not laid before a probe on 230 (three programs: the declaration and `length`;
+  `sys.resize(@out 3)`; the method returning `@out`). If the declaration by a descriptor known at run does not translate, it
+  is a debt of the kernel with a clear rule of 5.5.
+- **A TYPE written as an actual** (`Make\make([]int)`): the book gives the automatic input `T :lmx` (6.2) and `T := type(x)`;
+  finder did not confirm the line of sequences.lmx :119; the exact places asked before a ruling.
+
+**The author on C libraries (28 December, my chat, slips corrected):** «Кстати, не забывайте и про си-либы из библиотеки при
+разработке, чтобы не писать на lmx то, что написано там где-то уже и может работать заведомо быстрей». Into
+AGENT_RULES#look-for-the-draft-first (Opus); finder's table dev/k3-work/finder/C-LIBRARIES-20261228.tsv (docs/core_catalog/bindings:
+181 libraries with help pages, by Opus's count; 223 is the number of the folder's entries). Numbers already stand on decNumber, mpdecimal and libtommath (my page of 23 December); the
+matrix family of `math.linear` and regex name their library before they are written.
+
+**B1's judge (Opus, 28 December):** 60 rows of 60 equal by the list road and by single starts on the tool of the early 231 —
+43 programs with lmx.c and lmx.lmx byte for byte, 17 refusals with equal words and results; not in the sample: a row red at
+run, a reader's refusal with a place.
+
+**Section 92, a TYPE written as an actual: ruled — the kernel's debt (28 December; mac-finder's
+dev/k3-work/mac-finder/TYPE-AS-ACTUAL.md; D, mine).** `FxSeqAllocate\make([]@, 0)`, `…make([]int, count)`; the input is
+`arrayType :lmx` (sequences_core.lmx :32-35); released 230: «A field named as an operand is not written yet». Semantics :128,
+both editions: «Если метод ожидает описание типа (TYPE), данные (DATA) или целый объект (WHOLE), он читает аргумент в этой
+роли». So the actual is read by the role of its input; the draft is right. 62 places (52 with `[]@`, 10 with `[]int`; about
+thirty distinct in src; the 63rd match, `FxPartial\partial(@(…), [5])`, is a list of one prefix argument and no TYPE) — every
+method of the library that makes a new Array. It goes together with the declaration by a descriptor held in a variable
+(`out :arrayType []`, 5.5), which is the book's form for the draft's one line `(arrayType: [])`. Rows: a method with `t :lmx`
+given `[]int`, `[]@`, `type(a)`; an actual TYPE to an input that expects none is refused by words. Opus names the executor.

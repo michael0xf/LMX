@@ -1,0 +1,83 @@
+# The builder written anew: an LMX program with its own arena that creates another's graph (fable_pc, 28 December 2026; the slices; no code)
+
+D, mine, for the slices and the judges; the form is the author's (WHO-BUILDS-WHOSE-GRAPH-20261228.md). **The ground is the
+books and his words, not the draft:** when I wrote that I was reading Astra's draft he answered (my chat, slips corrected):
+«Причём здесь этот дурацкий черновик, если в нём name она превратила в гигантскую структуру, когда там даже не строка, а
+переиспользованная строка должна была быть?» The draft is read here only as a list of what goes.
+**Read:** semantics ru, the first paragraphs on the graph («Из результата разбора построитель создаёт **чистый граф**») and
+15.6; l1_graph.lm2 :88-122 (the one method that reads a text: the Reader, then the Builder, in the same arena); who calls
+it (stub.lm2 :156, :292, :326; tool.lm2 :687, :1624, :1834; door.lm2 :393; parser_service.lm2 :116; interpreter_debug.lm2
+:430, :476; and Reader with Builder called apart in catalogue.lm2 :166-181 and translator.lm2 :263-289); stub.lm2 :268-304
+(the kernel's items read into the sealed chain); builder.lm2 :1-40. **Not read:** the reader and the builder whole, the
+mail, thread.lm2. **Nothing run.**
+
+## The form in four lines
+
+1. The builder — reader, parser, builder — is an LMX program: a Thread with its own arena.
+2. The result of the parse and everything it works with are its own ordinary LMX records.
+3. It creates another's graph: every finished record is made once, in the arena of the graph's owner; no draft is ever
+   there, nothing is replaced there in place.
+4. Its own data go with it, or by the ordinary collection at the end of its turn.
+
+## Opus's five points
+
+**1. Which slice first: the builder's Thread with the present code in it.** A builder of 3 289 lines and a reader of 4 191
+are proven by some three thousand rows; written anew in one piece they are proven by nothing until the last day. So the new
+builder GROWS inside the form, and the form holds from the first slice:
+- S1 gives the builder its Thread and arena; the reader reads there; the present builder still settles the tree in place —
+  but the tree is now the builder's own data; a new pass, **the Emit**, walks the settled tree and creates the finished
+  graph in the owner's arena by the makers that exist. From S1 on the owner's arena holds only what was made once.
+- Then the present builder's steps move into the Emit one at a time, until nothing settles in place and the Emit is the
+  builder. Each step is a slice with the whole table behind it.
+The other order — the new makers first, the Thread last — keeps the bug alive until the end and has no judge on the way.
+
+**2. The dense group of a TYPE: one place in the Emit from its first day, switched on as its own slice (S2).** The Emit is
+written with one place where a group is created. In S1 that place makes today's form, because S1's judge is the stored text
+and the C byte for byte and the dense form changes what four consumers read. S2 turns it to the book's dense `[n]T` together
+with those readers. So nothing is «laid upon it later»: the place exists from the first day. The cases I have not ruled (a
+member that is a computation; a group in CODE) wait for sonnet's count.
+
+**3. The judge that nothing of the builder is in the owner's arena** — speed's guard, on every slice: after a read, in the
+owner's arena «reached = made», in bytes and in allocations; and in the builder's arena after its turn no chunk is held,
+or exactly what it keeps by a reference of its own, named and counted.
+
+**4. What of today's reader stays: all of it.** Its reading of signs and levels is not touched. What changes is where it
+writes: the builder's arena. Later (S4) its remaining memory that is no LMX record becomes one: the document's scratch arena
+(source_document.lm2, P0Document, freed by `document\close`) and the plain buffers (`Memory\count_size\allocate`).
+
+**5. The start's cost** is a judge of every slice: the tool's start in instructions and seconds beside the last one. S1 adds
+the Emit's walk — the finished records are made a second time — and takes nothing else; the names as a table and the
+fillers come before it. If S1 passes today's 3.8 s, the first step moved into the Emit is the one that makes the most
+records twice (S3a). Not promised: measured. Road C (plan item 49) is the end for the kernel's own graph: no parse at all.
+
+## The slices
+
+| Slice | What | Judge, beside the present ones (equal generations, stored text and C byte for byte, the whole table) |
+| --- | --- | --- |
+| S0, in work | Names as a table; the other tables; the fillers out | speed's account before and after |
+| **S1** | The builder's Thread and arena. The one method that reads a text keeps its name and its callers; inside it the request goes to the builder: the reader and the present builder work in the builder's arena, the Emit creates the finished graph in the owner's arena with its names. At the start the stub makes the builder's Thread first; the kernel's items are created in the sealed chain already finished | points 3 and 5; the 28.7 MB of the start's garbage gone from the sealed chain |
+| **S2** | The dense group in the Emit, with its readers (translator, interpreter, writer, `sys.translate`) | rows of groups by case; the stored text prints the group as written |
+| **S3a…** | The present builder's steps into the Emit, one a slice, the dearest first: a declaration with a finished value and its typed literal made once, straight from the tree; folding of known expressions; composite names and TYPE heads; declarations that wait for a Model | point 5 beside the last; in the builder's arena the settled copies are gone |
+| S3z | `Builder\arena_root\graph` (in place) deleted; the Emit is the builder | nothing calls it; «THE LIMIT» is gone from the head of builder.lm2 |
+| S4 | The reader's and the builder's memory that is no LMX record becomes ordinary records and local Arrays of the builder's Thread | finder's list (dev/k3-work/finder/READING-MEMORY-20261228.md) is empty; ASan |
+| S5 | Texts read at run through the same request: `sys.fromLmx` of a program, the tool's reading of a user's program, the debugger, the catalogue, the translator's two inner texts | point 3 in each caller's arena |
+
+## Facts wanted before S1 is written (each from the one who knows the code)
+
+- **How the request reaches the builder inside a running turn** (the tool, `sys.fromLmx`, the debugger need the graph in
+  the same turn): what the kernel's `ask` does today — fifth. The form is fixed either way: the request and the reply are
+  Messages, the builder's code runs as the builder's Thread (its local Arrays take ITS arena), its turn ends before the
+  caller goes on. Not fixed: whether that is a letter with a reply or a turn of the builder nested in the caller's.
+- **The order at the start:** the canonical arena is owned by the first Thread (coder). Which Thread is first when the
+  builder's is made before any graph, and what the builder's Thread needs of the base (contract CORE.md #base-bring-up) —
+  mac-opus.
+- **What the builder reads of the graph it has already given away** (Models, TYPEs, names of earlier texts of one job) and
+  how many declarations wait for a Model across texts — sonnet, coder. In S1 one job is one request (the stub gives the
+  kernel's items as one text already, stub.lm2 :292), so nothing waits across turns.
+- **What the Emit must create beside the cells:** type_rows, TYPE descriptions of the text, reserves, modifiers' marks —
+  coder's list from the copy measure.
+
+## Not ruled here
+
+The dense group's two cases. Whether a job of many texts is one turn or a turn a text once jobs grow (the peak is the
+builder's own data of one job; it is freed after the turn).

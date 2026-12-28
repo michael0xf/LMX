@@ -1,0 +1,70 @@
+rank	road	words (NOT-WRITTEN-228)	kernel file:line (join229)	method	program file (the example)	book line	other road answers the same program
+1	LETTER	the method declares a failure that the post has	CHECK by hand: best walk.lm2:1153	-	dev/k3-work/astra-web/books/s0211/01a.lm2	html/LMX_semantics.en.md:213	not checked
+2	DIRECT	required: no actual supplied the input (checked when the line is reached, LMX_semantics :648, :2941)	CHECK by hand: best interpreter.lm2:8179	-	dev/k3-work/astra-web/books/s3611/03b.lm2	html/LMX_semantics.en.md:3655	not checked
+3	DIRECT	a number 08 that cannot be written as a final integer	CHECK by hand: best translator.lm2:220	-	dev/k3-work/astra-web/books/s0056/03b.lm2	html/LMX_semantics.en.md:64	not checked
+4	DIRECT	the body of a method completed by indentation supplies no return value	CHECK by hand: best walk.lm2:1157	-	dev/k3-work/astra-web/books/g0577/04b.lm2	html/LMX_grammar.en.md:593	not checked
+5	LETTER	a path that names no one value is not interprete	interpreter.lm2:2000	else	dev/k3-work/astra-web/books/s0405/01a.lm2	html/LMX_semantics.en.md:426	not checked
+6	LETTER	sys.descriptor of a value is not interpreted yet	interpreter.lm2:6264	called	dev/k3-work/astra-web/books/s2113/04a.lm2	html/LMX_semantics.en.md:2142	not checked
+7	LETTER	a Thread stops: Probe\run, called by a letter, failed, and nobody catches it: interprete	CHECK by hand: best interpreter.lm2:7319	-	dev/k3-work/astra-web/books/s1516/02b.lm2	html/LMX_semantics.en.md:1529	not checked
+8	DIRECT	A call whose lexical parent is needed here is not written yet	walk.lm2:20559	queried	dev/k3-work/astra-web/books/s1242/05a.lm2	html/LMX_semantics.en.md:1264	not checked
+9	DIRECT	This word of the language is not written yet	walk.lm2:451	sentence	dev/k3-work/astra-web/books/g1081/02a.lm2	html/LMX_grammar.en.md:1134	not checked
+10	DIRECT	a field with no value behind a pointer	walk.lm2:4952	else	dev/k3-work/astra-web/books/s1414/01a.lm2	html/LMX_semantics.en.md:1416	not checked
+11	LETTER	required: no actual of this call supplied the in	interpreter.lm2:8179	supplied	dev/k3-work/astra-web/books/s3611/03b.lm2	html/LMX_semantics.en.md:3655	not checked
+12	DIRECT	A call whose group of arguments is ambiguous (several groups, none named) is refus	walk.lm2:20284	call	dev/k3-work/astra-web/books/g0596/01a.lm2	html/LMX_grammar.en.md:598	not checked
+13	LETTER	A call whose group of arguments is ambiguous (several groups, none named) is refus	walk.lm2:20284	call	dev/k3-work/astra-web/books/g0596/01a.lm2	html/LMX_grammar.en.md:598	not checked
+14	DIRECT	A declaration written as a value in this position is not written yet	walk.lm2:19796	type	dev/k3-work/astra-web/books/s0599/01a.lm2	html/LMX_semantics.en.md:607	not checked
+15	DIRECT	This kind of path step is not written yet	walk.lm2:28955	else	dev/k3-work/astra-web/books/s0405/01a.lm2	html/LMX_semantics.en.md:426	not checked
+16	LETTER	a named block of several expressions in an opera	walk.lm2:24936	expression	dev/k3-work/astra-web/books/s3215/01a.lm2	html/LMX_semantics.en.md:3221	not checked
+17	LETTER	a place of this TYPE is not interpreted yet	interpreter.lm2:1908	declared_address	dev/k3-work/astra-web/books/s2046/03a.lm2	html/LMX_semantics.en.md:2085	not checked
+18	DIRECT	an input left out of a call through a pointer to a signature	walk.lm2:32465	else	dev/k3-work/astra-web/books/s0911/01a.lm2	html/LMX_semantics.en.md:915	not checked
+19	DIRECT	examples/probe.lm2:20: missing separator	CHECK by hand: best reader.lm2:1970	-	dev/k3-work/astra-web/books/s0618/04a.lm2	html/LMX_semantics.en.md:647	not checked
+20	LETTER	examples/probe.lm2:20: missing separator	CHECK by hand: best reader.lm2:1970	-	dev/k3-work/astra-web/books/s0618/04a.lm2	html/LMX_semantics.en.md:647	not checked
+21	DIRECT	warning: a number that is no literal comes to a pointer place and is taken as an a	CHECK by hand: best interpreter.lm2:1058	-	dev/k3-work/astra-web/books/s3921/03a.lm2	html/LMX_semantics.en.md:3927	not checked
+22	DIRECT	A statement that is a bare word is not written yet	walk.lm2:11384	statement_once	dev/k3-work/astra-web/books/s1548/03a.lm2	html/LMX_semantics.en.md:1560	not checked
+23	DIRECT	A statement that is a literal is not written yet	walk.lm2:11547	else	dev/k3-work/astra-web/books/g0164/01a.lm2	html/LMX_grammar.en.md:184	not checked
+24	DIRECT	A statement that is a literal is not written yet. in the root of the file: the cod	walk.lm2:11547	else	dev/k3-work/astra-web/books/g1180/01b.lm2	html/LMX_grammar.en.md:1184	not checked
+25	LETTER	A statement that is a literal is not written yet. in the root of the file: the cod	walk.lm2:11547	else	dev/k3-work/astra-web/books/g1180/01b.lm2	html/LMX_grammar.en.md:1184	not checked
+26	DIRECT	LMX signal 6 lmx: merge: a branch qualified `independent` and `immutable` was to be copied	arrays.lm2:813	made	dev/k3-work/astra-web/books/s2560/01a.lm2	html/LMX_semantics.en.md:2571	not checked
+27	DIRECT	Tool timeout	CHECK by hand: best interpreter_post.lm2:153	-	dev/k3-work/astra-web/books/g1138/01a.lm2	html/LMX_grammar.en.md:1140	not checked
+28	LETTER	Tool timeout	CHECK by hand: best interpreter_post.lm2:153	-	dev/k3-work/astra-web/books/g1138/01a.lm2	html/LMX_grammar.en.md:1140	not checked
+29	LETTER	a call of a function of C that the program's own	CHECK by hand: best interpreter.lm2:1404	-	dev/k3-work/astra-web/books/s3527/01a.lm2	html/LMX_semantics.en.md:3533	not checked
+30	DIRECT	a path into a Structure written as a `merge`: take it into the frame first, `m :@	walk.lm2:28857	else	dev/k3-work/astra-web/books/s2542/01a.lm2	html/LMX_semantics.en.md:2555	not checked
+31	LETTER	a path into a Structure written as a merge is no	CHECK by hand: best interpreter.lm2:1996	-	dev/k3-work/astra-web/books/s2542/01a.lm2	html/LMX_semantics.en.md:2555	not checked
+32	LETTER	a path whose Structure is not found is not inter	interpreter.lm2:1762	based	dev/k3-work/astra-web/books/s1652/01a.lm2	html/LMX_semantics.en.md:1667	not checked
+33	LETTER	a place of this TYPE is not interpreted yet: @	interpreter.lm2:1908	declared_address	dev/k3-work/astra-web/books/s3611/04a.lm2	html/LMX_semantics.en.md:3657	not checked
+34	LETTER	an expression of this form is not interpreted ye	interpreter.lm2:6054	else	dev/k3-work/astra-web/books/s0599/01a.lm2	html/LMX_semantics.en.md:607	not checked
+35	LETTER	the address of what a path does not reach is not	interpreter.lm2:7555	pathed	dev/k3-work/astra-web/books/g0728/03a.lm2	html/LMX_grammar.en.md:745	not checked
+36	LETTER	нет ответа	CHECK by hand: best l1_text.lm2:177	-	dev/k3-work/astra-web/books/s2560/01a.lm2	html/LMX_semantics.en.md:2571	not checked
+37	DIRECT	Steps taken from the result of a call (a field behind a returned value) are not wr	walk.lm2:29096	else	dev/k3-work/astra-web/books/s0618/02a.lm2	html/LMX_semantics.en.md:641	not checked
+38	DIRECT	This operator sign in an expression is not written yet	walk.lm2:20942	infix	dev/k3-work/astra-web/books/s0710/01a.lm2	html/LMX_semantics.en.md:722	not checked
+39	LETTER	a call that gives no value is used as a value	interpreter.lm2:4195	stored	dev/k3-work/astra-web/books/g0577/04b.lm2	html/LMX_grammar.en.md:593	not checked
+40	DIRECT	a local that points to a Structure of the source	walk.lm2:12477	declaration	dev/k3-work/astra-web/books/s1140/01b.lm2	html/LMX_semantics.en.md:1142	not checked
+41	LETTER	a method whose group describes no integer result	interpreter.lm2:9277	described	dev/k3-work/astra-web/books/s0618/02a.lm2	html/LMX_semantics.en.md:641	not checked
+42	LETTER	a path through a call that gives no pointer to a	interpreter.lm2:1643	recorded	dev/k3-work/astra-web/books/s3921/04a.lm2	html/LMX_semantics.en.md:3927	not checked
+43	LETTER	a place of this TYPE is not interpreted yet: @Co	interpreter.lm2:1908	declared_address	dev/k3-work/astra-web/books/s1140/01b.lm2	html/LMX_semantics.en.md:1142	not checked
+44	LETTER	a statement of this form is not interpreted yet	interpreter.lm2:5827	statement	dev/k3-work/astra-web/books/s2433/04a.lm2	html/LMX_semantics.en.md:2481	not checked
+45	DIRECT	a step of a path takes a physical field: the field stands under a modifier, which	walk.lm2:20830	path	dev/k3-work/astra-web/books/s1646/01b.lm2	html/LMX_semantics.en.md:1650	not checked
+46	DIRECT	a step through a bare `@` with no written value of a known model: declare the plac	walk.lm2:28876	else	dev/k3-work/astra-web/books/s2499/03a.lm2	html/LMX_semantics.en.md:2514	not checked
+47	LETTER	a value that is no number is not interpreted yet	interpreter.lm2:6043	else	dev/k3-work/astra-web/books/s0710/02a.lm2	html/LMX_semantics.en.md:724	not checked
+48	LETTER	an operation of this sign is not interpreted yet	interpreter.lm2:6171	operated	dev/k3-work/astra-web/books/s0710/01a.lm2	html/LMX_semantics.en.md:722	not checked
+49	DIRECT	an operation whose operands only a conversion joins	walk.lm2:34110	typed	dev/k3-work/astra-web/books/s1430/05a.lm2	html/LMX_semantics.en.md:1502	not checked
+50	LETTER	sys.indexof: the field does not stand once among	interpreter.lm2:5135	found_index	dev/k3-work/astra-web/books/s2370/03b.lm2	html/LMX_semantics.en.md:2376	not checked
+51	DIRECT	the field is a declaration that is not one record	walk.lm2:35603	pointed_field	dev/k3-work/astra-web/books/s3215/01a.lm2	html/LMX_semantics.en.md:3221	not checked
+52	LETTER	the running program holds no machine code of a m	CHECK by hand: best walk.lm2:459	-	dev/k3-work/astra-web/books/s0983/02a.lm2	html/LMX_semantics.en.md:1005	not checked
+53	DIRECT	throws list (what is copied is no list and no method of the program) copy in the r	walk.lm2:36166	else	dev/k3-work/astra-web/books/s0211/01a.lm2	html/LMX_semantics.en.md:213	not checked
+54	LETTER	a call of what is not one method of the program	interpreter.lm2:1404	else	dev/k3-work/astra-web/books/g1081/02a.lm2	html/LMX_grammar.en.md:1134	not checked
+55	DIRECT	a failure of the method called is neither caught nor declared in the throws of the	interpreter.lm2:1322	else	dev/k3-work/astra-web/books/s0785/01a.lm2	html/LMX_semantics.en.md:798	not checked
+56	DIRECT	the sys operations are not written in this slice	walk.lm2:20234	call	dev/k3-work/astra-web/books/s2113/04a.lm2	html/LMX_semantics.en.md:2142	not checked
+57	DIRECT	A call of a method reached through a path is not written yet	walk.lm2:454	sentence	dev/k3-work/astra-web/books/g0728/03a.lm2	html/LMX_grammar.en.md:745	not checked
+58	DIRECT	An Array of Structures is not written in this declaration form	walk.lm2:12593	declaration	dev/k3-work/astra-web/books/g0941/01a.lm2	html/LMX_grammar.en.md:947	not checked
+59	LETTER	an index of this form is not interpreted yet	interpreter.lm2:1028	else	dev/k3-work/astra-web/books/g0771/01a.lm2	html/LMX_grammar.en.md:783	not checked
+60	LETTER	a name that no place of the method has is not in	interpreter.lm2:5474	else	dev/k3-work/astra-web/books/s2177/03a.lm2	html/LMX_semantics.en.md:2181	not checked
+61	DIRECT	A name that is not declared here is not written yet	walk.lm2:19958	word	dev/k3-work/astra-web/books/s2177/03a.lm2	html/LMX_semantics.en.md:2181	not checked
+62	DIRECT	A step names no Structure, no declared place, and no TYPE word of a declaring bloc	walk.lm2:28867	else	dev/k3-work/astra-web/books/s1913/03a.lm2	html/LMX_semantics.en.md:1933	not checked
+63	DIRECT	an Array declared from a value that is no written list and no Array name refs in P	walk.lm2:10642	else	dev/k3-work/astra-web/books/s2177/04a.lm2	html/LMX_semantics.en.md:2193	not checked
+64	DIRECT	the name is declared more than once at this level; write (i)name	interpreter.lm2:740	several	dev/k3-work/astra-web/books/s1652/01a.lm2	html/LMX_semantics.en.md:1667	not checked
+65	DIRECT	throws payload (a place of a catch for the values of a failure)	walk.lm2:38874	caught	dev/k3-work/astra-web/books/s0896/01a.lm2	html/LMX_semantics.en.md:899	not checked
+66	DIRECT	An operator applied to a whole Array is not written yet	walk.lm2:20990	infix	dev/k3-work/astra-web/books/s2433/04a.lm2	html/LMX_semantics.en.md:2481	not checked
+67	DIRECT	an Array declared from a value that is no written list and no Array name p in Prob	walk.lm2:10642	else	dev/k3-work/astra-web/books/s0710/02a.lm2	html/LMX_semantics.en.md:724	not checked
+# NOTE (finder): kernel place = best match of the words against every refusal text in worktrees/join229 kernel-3/kernel (difflib ratio; rows below 0.7 marked CHECK). The program line is not extracted: the example file is named. The other road is not checked by running: the column says so.
+# GROUPS (same kernel place for more than one rank): walk.lm2:20284 <- ranks 12, 13; interpreter.lm2:1908 <- ranks 17, 33, 43; walk.lm2:11547 <- ranks 23, 24, 25; walk.lm2:10642 <- ranks 63, 67

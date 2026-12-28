@@ -295,7 +295,8 @@ case "$expected" in
         if [ "$ran" != 0 ]; then result "FAIL the first build's program exit $ran"; exit 0; fi
         rest=${expected#two:}; second_file=${rest%%:*}; rest=${rest#*:}; second_entry=${rest%%:*}; want=${rest##*:}
         mkdir -p "$folder/second/product"
-        cp "$SOURCES/tests/$second_file" "$folder/built/" || exit 2
+        # a second source that the first program wrote itself is taken as written; otherwise it is the one of tests/
+        [ -f "$folder/built/$second_file" ] || cp "$SOURCES/tests/$second_file" "$folder/built/" || exit 2
         # the second source was printed by the first program: of a case of tests/ it is kernel code, built as the first one is
         kernel_case=
         case "$file" in */*) ;; *) kernel_case=1 ;; esac

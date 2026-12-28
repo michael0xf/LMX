@@ -3574,3 +3574,22 @@ call is not touched. A second `v` on the caller's level is the ordinary refusal 
 unevaluated leaves `v` declared with no value (9.1.4). One sentence with the example for 6.1.3, both editions, sent to Opus (the
 author's standing order on clarifications); I read it in place when published. A row: the two forms one letter apart with an f
 that has its own `v`.
+
+## 84. `x :int 1 2` and `a :[3]int [1 2 3] 4`: the declaration takes one value, the rest is the next value of the list (28 Dec; Opus)
+
+The early whole table of 230 turned the row list_extra (tools/lmx_dev/acceptance_cases.tsv :2303; it expected `refused:15 A
+statement that is a literal is not written yet`): with the literal as a statement (27 December) the surplus number is such a
+statement. Opus's run on the trial tool of 230 (helper's print): the graph is the same for the number on the declaration's line
+and on the next line — the method's list holds the declaration and, beside it, a literal; the declaration's Frame does not hold it.
+
+D, mine; opened the row and semantics 5.5; the search is finder's (books, contract, DECISIONS: no sentence refuses a second atom);
+nothing run by me. **The consequence stands (Opus's way (a)).**
+- Semantics 5.5 (ru :407): `a :int 5` declares a place with the requirement `int` and the value `5`; «В обычном потоке `a T b`
+  остаются тремя значениями». Grammar :847: «необязательное значение — после типа»; :134: one leaf `{type value}`.
+- A value nobody takes is a lawful statement: 17.1 takes the root's exit value from it. In DATA the same line gives two fields
+  (rows `Doc: f 5` → 2).
+- (b), a refusal of a literal right after a declaration, would be a rule about neighbours that the graph does not hold, and a
+  ban for a slip. No warning either: it would fire on every text of a Mix document.
+So `x :int 1 2` gives `x` = 1 and a value 2 that nobody takes; `a :[3]int [1 2 3] 4` gives the three elements and a 4. Rows:
+list_extra → 1; `x :int 1 2` → 1; the pair at the end of a root, where the file's value is the trailing number. One sentence for
+semantics 5.5, both editions (sent to Opus). **Told to the author as a consequence he may turn.**

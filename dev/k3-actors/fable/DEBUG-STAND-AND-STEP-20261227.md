@@ -381,3 +381,18 @@ guards a clone: cloning is always possible, and an actor that is meant to be the
 logic and refuses by words. No flag «unclonable», no list of singletons in the kernel. For the reading of the kernel's own actors
 the question becomes: which of them are singletons by design, and does each say so itself when made twice — or does it break in
 silence, or is it kept single by a guard outside it.
+
+## The kernel's own actors read against «every actor can be cloned» (sonnet's table, 28 December; D below is mine)
+
+`dev/k3-work/sonnet/KERNEL-ACTORS-TWICE-20261228.md` (ef835174d; kernel 229, reading, the statics found by finder). Each actor
+answers one of three: stands twice; a singleton that says so itself; kept single from outside or breaking in silence (the fault).
+- The root, the checks' interpreter, the tool's Threads, the letter's Thread, `sys.thread`: stand twice. A second Thread on an
+  arena that has one is refused by words — the general rule of one Thread an arena. Outside graph and arena: the TLS key and the
+  table of the environment; neither names an actor.
+- **The parser service, the one fault:** a second `start` on the same context silently writes itself into `roots\parser`
+  (parser_service.lm2 :55); the first lives on unasked, and its late answer is dropped in silence (:318). Ruled: not a refusal
+  of `start` (that would make a singleton with no reason). `start` makes the parser, returns its address and fills the cell only
+  when it is empty; the cell is the context's reference to its default parser; a second one is asked by whoever holds its
+  address. The branch at :318 refuses by words. A row: two parsers on one context, each answers.
+- **Beside it, a fault of another kind:** the tool's checks Thread writes its verdict into a cell of the tool's graph by address
+  (`verdict_at`). One arena, one writer; another Thread is reached by `post` only. The verdict goes by a letter; placed by Opus.

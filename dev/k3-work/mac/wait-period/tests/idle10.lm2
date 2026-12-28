@@ -1,0 +1,51 @@
+# an idle program with 10 made Threads: nothing is sent, the root ends its turns for about 12 s (the wake-ups are counted from outside)
+include: "<time.h>"
+Worker:
+    echo:
+        n :int
+        return: int
+        back:
+            return: n
+Probe:
+    import: @layout
+    made :int 0
+    started :long 0
+    return: int
+    turn:
+        if: Probe\made = 0
+            Probe\made := 1
+            Probe\started := c.time(c.NULL)
+            w0 :@KernelLmx sys.thread(@Worker)
+            if: w0 = 0
+                return: 1
+            w1 :@KernelLmx sys.thread(@Worker)
+            if: w1 = 0
+                return: 2
+            w2 :@KernelLmx sys.thread(@Worker)
+            if: w2 = 0
+                return: 3
+            w3 :@KernelLmx sys.thread(@Worker)
+            if: w3 = 0
+                return: 4
+            w4 :@KernelLmx sys.thread(@Worker)
+            if: w4 = 0
+                return: 5
+            w5 :@KernelLmx sys.thread(@Worker)
+            if: w5 = 0
+                return: 6
+            w6 :@KernelLmx sys.thread(@Worker)
+            if: w6 = 0
+                return: 7
+            w7 :@KernelLmx sys.thread(@Worker)
+            if: w7 = 0
+                return: 8
+            w8 :@KernelLmx sys.thread(@Worker)
+            if: w8 = 0
+                return: 9
+            w9 :@KernelLmx sys.thread(@Worker)
+            if: w9 = 0
+                return: 10
+        if: c.time(c.NULL) - Probe\started < 13
+            sys.endturn()
+        return: 0
+end: Probe

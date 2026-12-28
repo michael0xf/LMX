@@ -1,0 +1,21 @@
+# one made Thread, asleep in its wait; its maker sleeps half a second in its turn, says "last" and returns: the time from that line to the end of the process is measured from outside
+include: "<stdio.h>"
+include: "<unistd.h>"
+Worker:
+    echo:
+        n :int
+        return: int
+        back:
+            return: n
+Probe:
+    import: @layout
+    return: int
+    turn:
+        w :@KernelLmx sys.thread(@Worker)
+        if: w = 0
+            return: 2
+        c.usleep(500000U)
+        c.printf("last\n")
+        c.fflush(c.NULL)
+        return: 0
+end: Probe

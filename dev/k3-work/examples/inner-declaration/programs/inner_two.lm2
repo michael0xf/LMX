@@ -1,0 +1,5 @@
+# inner_two: two declarations in one expression: (a :int 2) * (b :int 3) + a + b = 6 + 2 + 3 = 11.
+Probe:
+    return: int
+    run:
+        return: (a :int 2) * (b :int 3) + a + b

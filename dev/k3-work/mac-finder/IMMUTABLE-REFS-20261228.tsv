@@ -1,0 +1,38 @@
+# IMMUTABLE-REFS-20261228 (mac-finder, read only). Scan of LMX sources for fields under immutable: whose value is @Name or @(A\B).
+# Rule: html/LMX_semantics.en.md 9.3.2 (Stored reference to an external object: require an already immutable target).
+# Scope: *.lm2 *.lm3 *.lmx *.lm *.txt in the listed folders; fenced blocks of html/*.md and docs/spec/*.md. Not counted: values that are calls, casts, return: @x, import: @layout; fields inside run: bodies. Names resolved inside the same file only.
+# Column "внутри метода": the field sits under a group with return:/throws: (a method). These rows include declarations and code locals; they are listed, not dropped.
+# Folder | LMX files | files with the word immutable | immutable blocks | rows (all kinds)
+# dev/k3-work/astra-web/books | 764 | 5 | 3 | 0
+# docs/com.mtk.map | 343 | 6 | 0 | 0
+# docs/spec/patterns | 277 | 3 | 0 | 0
+# html/textbook | 3 | 0 | 0 | 0
+# lmx-dev/kernel-3/kernel | 102 | 102 | 102 | 6
+# lmx-dev/kernel-3/programs | 1208 | 10 | 4 | 0
+# lmx-dev/kernel-3/tests | 1647 | 31 | 17 | 10
+# lmx-dev/libraries | 128 | 6 | 0 | 0
+# md-examples:docs/spec | 570 fenced blocks | 0 with the word immutable | 0 | 0
+# md-examples:html/ | 513 fenced blocks | 0 with the word immutable | 0 | 0
+# Totals by kind (folder, kind, внутри метода):
+# lmx-dev/kernel-3/kernel | ВНУТРЬ | внутри метода=да | 3
+# lmx-dev/kernel-3/kernel | МЕТОД | внутри метода=да | 3
+# lmx-dev/kernel-3/tests | МЕТОД | внутри метода=да | 8
+# lmx-dev/kernel-3/tests | МЕТОД | внутри метода=нет | 2
+# ИЗМЕНЯЕМОЕ found: 0. НЕЯСНО found: 0. IMMUTABLE found: 0.
+папка	файл:строка	вид	поле как написано	цель	где объявлена	внутри метода
+lmx-dev/kernel-3/kernel	lmx-dev/kernel-3/kernel/admission.lm2:79	ВНУТРЬ	source :@ @address	@address	цель в той же ветви immutable (address, строка 76)	да
+lmx-dev/kernel-3/kernel	lmx-dev/kernel-3/kernel/literal.lm2:416	ВНУТРЬ	source :@ @value	@value	цель в той же ветви immutable (value, строка 395)	да
+lmx-dev/kernel-3/kernel	lmx-dev/kernel-3/kernel/literal.lm2:431	ВНУТРЬ	source :@ @twice	@twice	цель в той же ветви immutable (twice, строка 429)	да
+lmx-dev/kernel-3/kernel	lmx-dev/kernel-3/kernel/process_deadline.lm2:29	МЕТОД	entry :@ProcessDeadline_Entry @(payload\watch)	@(payload\watch)	адрес метода watch (строка 78)	да
+lmx-dev/kernel-3/kernel	lmx-dev/kernel-3/kernel/running_work.lm2:100	МЕТОД	bridge :@RunningWork_Bridge @(payload\begin)	@(payload\begin)	адрес метода begin (строка 112)	да
+lmx-dev/kernel-3/kernel	lmx-dev/kernel-3/kernel/thread.lm2:853	МЕТОД	target :@Enter @(payload\run)	@(payload\run)	адрес метода run (строка 885)	да
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/exchange_loop.lm2:12	МЕТОД	start :@Host @(ExchangeLoop\lexical\start)	@(ExchangeLoop\lexical\start)	адрес метода start (строка 43)	да
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/executor.lm2:10	МЕТОД	refusing :@Body @(ExecutorCheck\arena_lexical_result\refusing)	@(ExecutorCheck\arena_lexical_result\refusing)	адрес метода refusing (строка 30)	нет
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/executor.lm2:9	МЕТОД	awaited :@Host @(ExecutorCheck\lexical\awaited)	@(ExecutorCheck\lexical\awaited)	адрес метода awaited (строка 14)	нет
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/field_signed_fixed.lm2:18	МЕТОД	handler :@S @(addition\add)	@(addition\add)	адрес метода add (строка 13)	да
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/field_signed_fixed.lm2:19	МЕТОД	bare :@ @(addition\add)	@(addition\add)	адрес метода add (строка 13)	да
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/parser_service.lm2:12	МЕТОД	asking :@Host @(ParserServiceCheck\lexical\asking)	@(ParserServiceCheck\lexical\asking)	адрес метода asking (строка 42)	да
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/service_text.lm2:20	МЕТОД	asking :@Host @(ServiceTextCheck\lexical\asking)	@(ServiceTextCheck\lexical\asking)	адрес метода asking (строка 41)	да
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/thread.lm2:10	МЕТОД	fail :@Body @(ThreadCheck\arena_lexical_result\fail)	@(ThreadCheck\arena_lexical_result\fail)	адрес метода fail (строка 31)	да
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/turn_lent.lm2:13	МЕТОД	start :@Host @(TurnLentCheck\lexical\start)	@(TurnLentCheck\lexical\start)	адрес метода start (строка 48)	да
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/turn_lent_ground.lm2:11	МЕТОД	start :@Host @(TurnLentGroundCheck\lexical\start)	@(TurnLentGroundCheck\lexical\start)	адрес метода start (строка 46)	да

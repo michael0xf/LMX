@@ -68,5 +68,18 @@ ed('walk.lm2',
                         if: LowerOut\\text_bytes_count_to_int\\add(given kept\\bytes kept\\used) != 0
                             return: 2
                         LowerOut\\text_to_int\\release(kept)
+'''),
+# `return: S\\f()`: a field whose declaration writes a method is called as any field is; only one that writes none is found by its record at run
+('''                            if: typed != 0 && Printer\\arena_name_word\\equals(arena typed "@") != 0
+                                bare := 1
+                        member := member + 1U
+''','''                            if: typed != 0 && Printer\\arena_name_word\\equals(arena typed "@") != 0
+                                bare := 1
+                        member := member + 1U
+                    named_before :int state\\named
+                    aimed_cell :@@ 0
+                    if: bare != 0 && Walk\\state_holder_name_cell_to_ref_lmx\\aimed(state found called @aimed_cell) != 0
+                        bare := 0
+                    state\\named := named_before
 '''))
 print('field-owner-faults lies')

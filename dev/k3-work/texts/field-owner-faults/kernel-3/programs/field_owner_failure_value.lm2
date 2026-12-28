@@ -5,8 +5,7 @@ Owner:
         a :int
         return: int
         of:
-            throws:
-                Bad: code :int
+            throws: Bad
             if: a < 0
                 throw: Bad(a + 9)
             return: a * 10 + k
@@ -18,7 +17,8 @@ Asked:
     go:
         return: Box\f(x)
         catch:
-            Bad: code :int
+            code :int
+            Bad:
                 return: code
 Probe:
     return: int

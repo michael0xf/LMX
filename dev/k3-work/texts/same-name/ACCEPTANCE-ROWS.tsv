@@ -14,3 +14,4 @@ import_own_inner_own	../programs/import_own_inner_own.lm2	Probe\run	2	an own nam
 import_own_inner_import	../programs/import_own_inner_import.lm2	Probe\run	6	the imported name of a nested block hides the own one of the method (LMX_semantics 5.4.1, 7.1)
 import_own_outer	../programs/import_own_outer.lm2	Outer\Probe\run	6	the imported name of the method hides the own one of an outer group (LMX_semantics 5.4.1, 7.1)
 import_own_same_twice	../programs/import_own_same_twice.lm2	Probe\run	6	one source named by two lines gives one name (LMX_semantics 5.4.1, 7.1)
+numbered_const_own_last	../programs/numbered_const_own_last.lm2	Probe\run	21	the own declarations behind an `import:` line of two sources bear the numbers 2 and 3 (LMX_semantics 5.4.1, 7.1)

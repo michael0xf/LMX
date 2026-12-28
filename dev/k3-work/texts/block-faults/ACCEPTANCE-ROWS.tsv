@@ -1,0 +1,5 @@
+block_fault_second	../programs/block_fault_second.lm2	Probe\run	71	a call that can fail in a block reads an earlier member of the same block (LMX_semantics, throws; the block TYPE:)
+block_fault_two	../programs/block_fault_two.lm2	Probe\run	91	two calls that can fail in one block, the second reads the first (LMX_semantics, throws; the block TYPE:)
+block_fault_inner	../programs/block_fault_inner.lm2	Probe\run	121	a call that can fail inside a larger value of a member that reads an earlier one (LMX_semantics, throws; the block TYPE:)
+block_fault_first	../programs/block_fault_first.lm2	Probe\run	121	a call that can fail as the first member, and one that cannot after it (LMX_semantics, throws; the block TYPE:)
+block_fault_late	../programs/block_fault_late.lm2	Probe\run	101	the failure of the second member: the first is computed, what follows is not (LMX_semantics, throws; the block TYPE:)

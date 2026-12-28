@@ -1,0 +1,25 @@
+# a call that can fail as the first member, and one that cannot after it
+May:
+    a :int
+    return: int
+    fail:
+        throws: Bad
+        if: a < 0
+            throw: Bad()
+        return: a + 1
+Asked:
+    v :int
+    return: int
+    go:
+        int:
+            x := May\fail(v)
+            a := x * 2
+        return: a + x
+        catch:
+            Bad:
+                return: 1
+Probe:
+    return: int
+    run:
+        return: Asked\go(3) * 10 + Asked\go(-1)
+end: Probe

@@ -1,0 +1,25 @@
+# a call that can fail in a block reads an earlier member of the same block
+May:
+    a :int
+    return: int
+    fail:
+        throws: Bad
+        if: a < 0
+            throw: Bad()
+        return: a + 1
+Asked:
+    v :int
+    return: int
+    go:
+        int:
+            a := v
+            x := May\fail(a)
+        return: a + x
+        catch:
+            Bad:
+                return: 1
+Probe:
+    return: int
+    run:
+        return: Asked\go(3) * 10 + Asked\go(-1)
+end: Probe

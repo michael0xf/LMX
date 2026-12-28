@@ -1,0 +1,23 @@
+# two calls that can fail in one block, the second reads the first
+May:
+    a :int
+    return: int
+    fail:
+        throws: Bad
+        if: a < 0
+            throw: Bad()
+        return: a + 1
+Asked:
+    v :int
+    return: int
+    go:
+        int: x := May\fail(v), y := May\fail(x)
+        return: x + y
+        catch:
+            Bad:
+                return: 1
+Probe:
+    return: int
+    run:
+        return: Asked\go(3) * 10 + Asked\go(-1)
+end: Probe

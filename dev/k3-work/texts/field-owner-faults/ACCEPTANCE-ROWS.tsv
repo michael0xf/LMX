@@ -1,0 +1,4 @@
+field_owner_failure	../programs/field_owner_failure.lm2	Probe\run	37	a method that takes a place of an owner above it and declares a failure, called through a field: 36, and the failure is caught
+field_owner_failure_other	../programs/field_owner_failure_other.lm2	Probe\run	78	another method stored into the field: it is called by its address, with the inputs and the place of the failure: 72 + 5 + 1
+field_owner_failure_value	../programs/field_owner_failure_value.lm2	Probe\run	44	the failure carries a value: 36 + 8
+field_owner_failure_none	../programs/field_owner_failure_none.lm2	Probe\run	6	no input at all: the place of the failure alone is handed by the address

@@ -1,0 +1,27 @@
+# the failure carries a value: 36 + 8
+Owner:
+    k :int 6
+    group:
+        a :int
+        return: int
+        of:
+            throws:
+                Bad: code :int
+            if: a < 0
+                throw: Bad(a + 9)
+            return: a * 10 + k
+Box:
+    f :@ @(Owner\group\of)
+Asked:
+    x :int
+    return: int
+    go:
+        return: Box\f(x)
+        catch:
+            Bad: code :int
+                return: code
+Probe:
+    return: int
+    run:
+        return: Asked\go(3) + Asked\go(-1)
+end: Probe

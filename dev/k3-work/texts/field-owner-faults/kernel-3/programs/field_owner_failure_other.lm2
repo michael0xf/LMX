@@ -1,0 +1,36 @@
+# another method stored into the field: it is called by its address, with the inputs and the place of the failure: 72 + 5 + 1
+Owner:
+    k :int 6
+    group:
+        a :int
+        return: int
+        of:
+            throws: Bad
+            if: a < 0
+                throw: Bad()
+            return: a * 10 + k
+Plain:
+    a :int
+    return: int
+    of:
+        throws: Bad
+        if: a = 7
+            throw: Bad()
+        return: a
+Box:
+    f :@ @(Owner\group\of)
+Asked:
+    x :int
+    return: int
+    go:
+        return: Box\f(x)
+        catch:
+            Bad:
+                return: 1
+Probe:
+    return: int
+    run:
+        first :int Asked\go(3)
+        Box\f := @(Plain\of)
+        return: first * 2 + Asked\go(5) + Asked\go(7)
+end: Probe

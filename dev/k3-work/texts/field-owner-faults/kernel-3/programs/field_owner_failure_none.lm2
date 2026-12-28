@@ -1,0 +1,24 @@
+# no input at all: the place of the failure alone is handed by the address
+Owner:
+    k :int 6
+    group:
+        return: int
+        of:
+            throws: Bad
+            if: k = 0
+                throw: Bad()
+            return: k
+Box:
+    f :@ @(Owner\group\of)
+Asked:
+    return: int
+    go:
+        return: Box\f()
+        catch:
+            Bad:
+                return: 1
+Probe:
+    return: int
+    run:
+        return: Asked\go()
+end: Probe

@@ -1,0 +1,9 @@
+file:line	method (caller)	expression given as lexical	meaning	note
+lmx-dev/kernel-3/kernel/thread.lm2:1078	Thread\dispatch (1049)	parent(graph): Calls\entry_lexical\invoke(entry parent(graph))	parent (of the Thread's graph; 0 where the graph is a root)	the only runtime caller of entry_lexical (grep, join228)
+lmx-dev/kernel-3/kernel/walk.lm2:16011	walker template: a call of a named path	"lm0_graph (written as the first argument `call ""lm0_graph""`)"	the owner the caller stands in: the structure (group) of the calling method itself	a text the walker writes for every call of a named path; not a runtime call site
+lmx-dev/kernel-3/kernel/walk.lm2:37222	walker: a call through a marked path (owner_above_to_ref climb)	lm0_graph with `parent` applied `climbed` times	parent (of the owner), climbed n times; 0 where the climb reaches the root (owner_above_to_ref returns 0)	the climb is the walker's, see walk.lm2:35695–35720
+lmx-dev/kernel-3/kernel/unit.lm2:593	unit: R0 entry (begin)	lm0_graph of R0 (its own formal, set by the caller)	root (R0's lexical is the root; walk.lm2:37058)	one place, the program's entry
+lmx-dev/kernel-3/kernel/native_thunks.lm2:242	native thunks (bits of a row)	not a call: `lm0_graph` as a name of a formal sets bit 1 (takes)	—	a row's takes bit; no value is passed here
+lmx-dev/kernel-3/kernel/unit.lm2:585	unit: R0 formal declaration	not a call: declares lm0_graph	—	declaration only
+lmx-dev/kernel-3/kernel/calls.lm2:291	Calls\entry_lexical\invoke	entry(lexical): forwards the value it was given	—	forwarder
+(count)	—	places passing NOT parent (the owner, or the root): walk.lm2:16011 (owner, template) and unit.lm2:593 (root). Places passing parent: thread.lm2:1078 and walk.lm2:37222 (climb)	—	exchange.lm2, interpreter*.lm2 and native_rows.lm2 pass no lexical value to a compiled entry (grep)

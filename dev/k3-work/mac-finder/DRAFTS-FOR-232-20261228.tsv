@@ -7,3 +7,21 @@
 6	type@ через нулевой указатель и nil; Array из значения вызова (s2177)	dev/k3-actors/fable/WALK-NOTES-20261222.md (раздел про Model и ссылку, :314–319, :633–646)	частично: про ссылку на Model; про type@ и nil нет
 cite-mac	сохранённый test: как данные, @(Stored\test) (s1548)	dev/k3-actors/fable/BUILD-TESTS-STAGE-3-20261223.md:28–34 («A test: form is DATA: a Frame headed test whose fields hand the checking Structure by a reference (test: op @checkIncrement)»); :22 цитирует :1468	есть: test: — данные, принадлежит своему Consumer; совпадает с книгой (1563/1468)
 cite-haiku	крючок проверки букв в state_base_step_to_ref_lmx\reached и соседях (interpreter.lm2:881, 1908, 3222, 5014/5028)	нет в dev/k3-work/** и dev/k3-actors/** кроме черновика mac-haiku/bare-letters (его оверлей)	нет, искал dev/k3-work и dev/k3-actors по «bare letter», «буквенн», «bare_letter»; есть только mac-haiku/bare-letters и examples/ACCEPTANCE-ROWS-231.tsv (строка type_path_bare_letter)
+## раздел 2: docs/spec/patterns/LMX_Fn_Receivers, docs/tasks, docs/spec/examples, docs/com.mtk.map, docs/runtime_server, docs/core_catalog (2218 файлов, *.lmx *.md *.json *.lm2 с отбором)
+пункт	слова	путь:строка	что там есть
+1	import, occurrence, ambiguous	docs/spec/patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md:77	«The selected graph occurrence and activation identify the owner» — occurrence как выбор вхождения, без правила import
+1	ambiguous	docs/spec/patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md:299	«A genuinely ambiguous role…» — контракт публикации, не правило языка
+2	immutable, seal, retain	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:4459	`immutable: Money:` — пример объявления; правило построения не описано
+2	retain	docs/spec/patterns/LMX_Fn_Receivers/REGEX_IMPLEMENTATION.md:47	«copy transfers stored addresses… while retaining addressed records» — copy сохраняет адреса записей
+2	seal	—	нет (найдено только в docs/core_catalog/reading как id примера, не про seal языка)
+3	signature, contract, ::, callable	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:7	«Name :: DATA и -> строят одинаковый позиционный тип, кроме сохранённого отношения именованной сигнатуры…» — сигнатура с сохранённым именем
+3	contract	docs/spec/patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md:8	ссылка на «integrated semantics, adapter behavior» как авторитетный контракт
+3	callable	docs/spec/patterns/LMX_Fn_Receivers/ADAPTER_IMPLEMENTATION.md:20	«Inspect and invoke the actual reached callable» — вызов достигнутого callable
+4	path, record, field, does not call	docs/spec/API.md:215 (LMX_Fn_Receivers/API.md:215)	«Безымянная Structure не вызывается» — правило вызова
+4	does not call	docs/spec/patterns/LMX_Fn_Receivers/tests/adapter_acceptance.json:277	ожидаемый ответ приёмки адаптера, не про путь через вызов
+4	path through a call to a record	—	нет; искал «path…record», «does not call», «не вызыва» в перечисленных папках
+5	model, satisfies, nested field	docs/runtime_server/sljit/check/returns.lm2:103	«Change a returned array through one of its nested fields» — пример вложенного поля
+5	model/satisfies + nested field (block of Model via pointer)	—	нет: шаблон satisfies…field/model не дал строк; satisfies в REGEX_IMPLEMENTATION.md:191 — другое (результат int)
+6	typeOf, type@, nil, types(	docs/tasks/to_fable_operands_arguments_priorities.md:75	«type(x) читает объявленный тип; type@ проходит указательную цепочку и возвращает nil для нулевого указателя» — прямая фраза
+6	types(	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:352, :360	`RxTypesInto\types(source, @output)`, `RxTypes\types(source)` — вызовы, без правила
+6	typeOf	—	нет ни одного совпадения

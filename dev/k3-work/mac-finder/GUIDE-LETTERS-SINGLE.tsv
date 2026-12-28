@@ -1,0 +1,67 @@
+редакция	первая строка блока	строка заголовка	заголовок	однобуквенные	первая строка кода	строки прозы с именами	зеркало в docs/spec/examples
+ru	35	32	### 1.1 Одиночное объявление и группа переменных	abx	x :int 5	a:[23, 30, 31, 39, 47, 61]; b:[39, 47, 73, 161, 449, 450]; x:[39, 75, 77, 79, 132, 136]	docs/spec/examples/data_frames/001_own_and_retained_outer.lm3
+ru	131	126	## 2. Как записана структура	xy	Point:	x:[35, 39, 75, 77, 79, 136]; y:[138, 264, 267, 269, 645, 648]	нет
+ru	181	165	### 2.2 Имена и текст	Si	S :@ (	S:[66, 75, 79, 178, 390, 395]; i:[176, 191, 459, 466, 467, 468]	нет
+ru	204	195	### 2.3 Отступы и return	x	SquareData:	x:[35, 39, 75, 77, 79, 132]	нет
+ru	263	256	### 3.1 Граф и исполнение	y	mark()	y:[133, 138, 267, 269, 645, 648]	нет
+ru	293	277	### 3.2 Группировка и вычисление	n	OneBranch:	n:[301, 1209, 1316, 1371]	нет
+ru	354	338	### 3.3 Зарегистрированные формы одного оператора	T	operators:	T:[382, 902, 904, 907, 1137, 1349]	docs/spec/examples/lmx_expression_revision/003_operator_sides.lm3
+ru	390	385	### 3.4 Группировка массивов в выражении	S	S: 2 + 3	S:[66, 75, 79, 178, 181, 188]	нет
+ru	398	385	### 3.4 Группировка массивов в выражении	S	1 + 2 + S + 4	S:[66, 75, 79, 178, 181, 188]	нет
+ru	413	385	### 3.4 Группировка массивов в выражении	S	print(1 + 2 + S + 4)	S:[66, 75, 79, 178, 181, 188]	нет
+ru	449	444	### 3.5 Запись оператора и выбор одного места	ab	a + b	a:[23, 30, 31, 36, 39, 47]; b:[36, 39, 47, 73, 161, 564]	-
+ru	462	444	### 3.5 Запись оператора и выбор одного места	i	AdvanceIndex:	i:[176, 187, 188, 191, 459, 471]	нет
+ru	548	538	### 4.2 Порядок аргументов	x	Model:	x:[35, 39, 75, 77, 79, 132]	docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3
+ru	599	592	### 4.3 Позиционная и именованная передача	abf	f(a := 1, b := 2)	a:[23, 30, 31, 36, 39, 47]; b:[36, 39, 47, 73, 161, 449]; f:[3, 142, 596, 738, 740, 745]	нет
+ru	642	637	### 4.4 Описание и получение результата	xy	PairData:	x:[35, 39, 75, 77, 79, 132]; y:[133, 138, 264, 267, 269, 648]	нет
+ru	657	652	### 4.5 Одна шапка и два кадра	x	Shared:	x:[35, 39, 75, 77, 79, 132]	нет
+ru	674	652	### 4.5 Одна шапка и два кадра	x	Example:	x:[35, 39, 75, 77, 79, 132]	docs/spec/examples/lmx_expression_revision/001_static_expansion.lm3
+ru	778	773	### 5.2 Описание интерфейса вызова	ab	SumSignature :: (int: a b; return: int)	a:[23, 30, 31, 36, 39, 47]; b:[36, 39, 47, 73, 161, 449]	нет
+ru	792	773	### 5.2 Описание интерфейса вызова	ab	sumPtr(b := 3, a := 2)	a:[23, 30, 31, 36, 39, 47]; b:[36, 39, 47, 73, 161, 449]	нет
+ru	839	834	### 5.3 Сигнатуры из последовательности типов	f	f :: (int -> (int int))	f:[3, 142, 596, 599, 600, 601]	нет
+ru	881	876	#### Пример: собственное значение во вложенном блоке	x	Worker:	x:[35, 39, 75, 77, 79, 132]	docs/spec/examples/dynamic_binding/004_external_place.lm3
+ru	902	897	### 5.5 Доступ к контексту вызывающего	Tx	T :lmx	T:[355, 356, 357, 382, 907, 1137]; x:[35, 39, 75, 77, 79, 132]	docs/spec/examples/lmx_expression_revision/003_operator_sides.lm3
+ru	1066	1058	### 6.1 Чтение и присваивание указателей	pqxy	PointRefs:	p:[1063, 1080, 1088, 1089, 1090, 1097]; q:[1063, 1079, 1080, 1107]; x:[35, 39, 75, 77, 79, 132]; y:[133, 138, 264, 267, 269, 645]	нет
+ru	1088	1058	### 6.1 Чтение и присваивание указателей	p	p :@int	p:[1063, 1071, 1073, 1074, 1075, 1076]	docs/spec/examples/expression_slices/007_pointer_neighbor.lm3
+ru	1127	1122	### 6.2 Полное требование к массиву	p	p :@Model	p:[1063, 1071, 1073, 1074, 1075, 1076]	нет
+ru	1170	1122	### 6.2 Полное требование к массиву	Nabcde	[][N]int: [1 2 3 4 5 6]	N:[1137, 1141, 1142, 1143, 1242]; a:[23, 30, 31, 36, 39, 47]; b:[36, 39, 47, 73, 161, 449]; c:[47, 1047, 1049, 1397, 1400, 1425]; d:[1316]; e:[1178]	нет
+ru	1197	1122	### 6.2 Полное требование к массиву	ab	Struct[2] := [a b]	a:[23, 30, 31, 36, 39, 47]; b:[36, 39, 47, 73, 161, 449]	нет
+ru	1381	1337	### 6.5 Просмотр типа	T	Identity:	T:[355, 356, 357, 382, 902, 904]	docs/spec/examples/assignment_forms/003_element_assignment_identity.lm3
+ru	1392	1337	### 6.5 Просмотр типа	Tabc	Arithmetic:	T:[355, 356, 357, 382, 902, 904]; a:[23, 30, 31, 36, 39, 47]; b:[36, 39, 47, 73, 161, 449]; c:[47, 1047, 1049, 1172, 1425, 1821]	нет
+ru	1473	1468	### 6.7 Видимость не заменяет родителя	Da	D :@ (	D:[703, 866, 1311, 1484, 1486, 1489]; a:[23, 30, 31, 36, 39, 47]	нет
+ru	1489	1468	### 6.7 Видимость не заменяет родителя	D	D :@ (	D:[703, 866, 1311, 1473, 1481, 1484]	нет
+ru	1525	1520	### 7.1 Копирование ячеек	xy	Source:	x:[35, 39, 75, 77, 79, 132]; y:[133, 138, 264, 267, 269, 645]	docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3
+ru	1699	1686	### 8.1 Запуск программы	a	send: exit(exit_code: a; stdout: ""; stderr: "")	a:[23, 30, 31, 36, 39, 47]	нет
+en	35	32	### 1.1 Single declarations and variable groups	abx	x :int 5	a:[3, 5, 7, 14, 15, 23]; b:[39, 47, 73, 161, 449, 450]; x:[39, 75, 77, 79, 132, 136]	docs/spec/examples/data_frames/001_own_and_retained_outer.lm3
+en	131	126	## 2. Writing a Structure	xy	Point:	x:[35, 39, 75, 77, 79, 136]; y:[138, 264, 267, 269, 645, 648]	нет
+en	181	165	### 2.2 Names and text	Si	S :@ (	S:[66, 75, 79, 178, 390, 395]; i:[176, 191, 459, 466, 467, 468]	нет
+en	204	195	### 2.3 Indentation and return	x	SquareData:	x:[35, 39, 75, 77, 79, 132]	нет
+en	263	256	### 3.1 The graph and execution	y	mark()	y:[133, 138, 267, 269, 645, 648]	нет
+en	293	277	### 3.2 Grouping and evaluation	n	OneBranch:	n:[301, 1209, 1316, 1371]	нет
+en	354	338	### 3.3 Registered forms of one operator	T	operators:	T:[382, 902, 904, 907, 1137, 1349]	docs/spec/examples/lmx_expression_revision/003_operator_sides.lm3
+en	390	385	### 3.4 Grouping arrays within an expression	S	S: 2 + 3	S:[66, 75, 79, 178, 181, 188]	нет
+en	398	385	### 3.4 Grouping arrays within an expression	S	1 + 2 + S + 4	S:[66, 75, 79, 178, 181, 188]	нет
+en	413	385	### 3.4 Grouping arrays within an expression	S	print(1 + 2 + S + 4)	S:[66, 75, 79, 178, 181, 188]	нет
+en	449	444	### 3.5 Operator spelling and one selected place	ab	a + b	a:[3, 5, 7, 14, 15, 23]; b:[36, 39, 47, 73, 161, 564]	-
+en	462	444	### 3.5 Operator spelling and one selected place	i	AdvanceIndex:	i:[176, 187, 188, 191, 459, 471]	нет
+en	548	538	### 4.2 Argument order	x	Model:	x:[35, 39, 75, 77, 79, 132]	docs/spec/examples/data_frames/008_raw_graph_modifiers.lm3
+en	599	592	### 4.3 Positional and named supply	abf	f(a := 1, b := 2)	a:[3, 5, 7, 14, 15, 23]; b:[36, 39, 47, 73, 161, 449]; f:[3, 142, 596, 738, 740, 745]	нет
+en	642	637	### 4.4 Describing and producing a result	xy	PairData:	x:[35, 39, 75, 77, 79, 132]; y:[133, 138, 264, 267, 269, 648]	нет
+en	657	652	### 4.5 One header and two frames	x	Shared:	x:[35, 39, 75, 77, 79, 132]	нет
+en	674	652	### 4.5 One header and two frames	x	Example:	x:[35, 39, 75, 77, 79, 132]	docs/spec/examples/lmx_expression_revision/001_static_expansion.lm3
+en	778	773	### 5.2 Describing a callable interface	ab	SumSignature :: (int: a b; return: int)	a:[3, 5, 7, 14, 15, 23]; b:[36, 39, 47, 73, 161, 449]	нет
+en	792	773	### 5.2 Describing a callable interface	ab	sumPtr(b := 3, a := 2)	a:[3, 5, 7, 14, 15, 23]; b:[36, 39, 47, 73, 161, 449]	нет
+en	839	834	### 5.3 Type-token signatures	f	f :: (int -> (int int))	f:[3, 142, 596, 599, 600, 601]	нет
+en	881	876	#### Example: a separate value in a nested block	x	Worker:	x:[35, 39, 75, 77, 79, 132]	docs/spec/examples/dynamic_binding/004_external_place.lm3
+en	902	897	### 5.5 Accessing the caller's context	Tx	T :lmx	T:[355, 356, 357, 382, 907, 1137]; x:[35, 39, 75, 77, 79, 132]	docs/spec/examples/lmx_expression_revision/003_operator_sides.lm3
+en	1066	1058	### 6.1 Reading and assigning pointers	pqxy	PointRefs:	p:[1063, 1080, 1088, 1089, 1090, 1097]; q:[1063, 1079, 1080, 1107]; x:[35, 39, 75, 77, 79, 132]; y:[133, 138, 264, 267, 269, 645]	нет
+en	1088	1058	### 6.1 Reading and assigning pointers	p	p :@int	p:[1063, 1071, 1073, 1074, 1075, 1076]	docs/spec/examples/expression_slices/007_pointer_neighbor.lm3
+en	1127	1122	### 6.2 The complete Array requirement	p	p :@Model	p:[1063, 1071, 1073, 1074, 1075, 1076]	нет
+en	1170	1122	### 6.2 The complete Array requirement	Nabcde	[][N]int: [1 2 3 4 5 6]	N:[1137, 1141, 1142, 1143, 1242]; a:[3, 5, 7, 14, 15, 23]; b:[36, 39, 47, 73, 161, 449]; c:[47, 1047, 1049, 1397, 1400, 1425]; d:[1316]; e:[1178]	нет
+en	1197	1122	### 6.2 The complete Array requirement	ab	Struct[2] := [a b]	a:[3, 5, 7, 14, 15, 23]; b:[36, 39, 47, 73, 161, 449]	нет
+en	1381	1337	### 6.5 Inspecting a type	T	Identity:	T:[355, 356, 357, 382, 902, 904]	docs/spec/examples/assignment_forms/003_element_assignment_identity.lm3
+en	1392	1337	### 6.5 Inspecting a type	Tabc	Arithmetic:	T:[355, 356, 357, 382, 902, 904]; a:[3, 5, 7, 14, 15, 23]; b:[36, 39, 47, 73, 161, 449]; c:[47, 1047, 1049, 1172, 1425, 1821]	нет
+en	1473	1468	### 6.7 Visibility does not replace a parent	Da	D :@ (	D:[703, 866, 1311, 1484, 1486, 1489]; a:[3, 5, 7, 14, 15, 23]	нет
+en	1489	1468	### 6.7 Visibility does not replace a parent	D	D :@ (	D:[703, 866, 1311, 1473, 1481, 1484]	нет
+en	1525	1520	### 7.1 Copying slots	xy	Source:	x:[35, 39, 75, 77, 79, 132]; y:[133, 138, 264, 267, 269, 645]	docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3
+en	1699	1686	### 8.1 Starting the program	a	send: exit(exit_code: a; stdout: ""; stderr: "")	a:[3, 5, 7, 14, 15, 23]	нет

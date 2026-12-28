@@ -529,7 +529,10 @@ NcSessions:
                 record\vt := (cast: (@) MixaVTerm\size\fit(0 rows cols))
                 if: record\vt = 0
                     return: -1
-            record\label := (cast: (@char) c.malloc(c.strlen(cmd) + 1024U))
+            labelSize :size_t c.strlen(cmd) + 1U
+            if: direct = 3 && labelSize < c.NC_SSH_LABEL_BYTES
+                labelSize := c.NC_SSH_LABEL_BYTES
+            record\label := (cast: (@char) c.malloc(labelSize))
             record\pending := (cast: (@char) c.malloc(65536U))
             if: record\label != 0 && record\pending != 0
                 c.strcpy(record\label cmd)

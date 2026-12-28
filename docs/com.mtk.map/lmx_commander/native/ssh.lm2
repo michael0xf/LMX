@@ -17,9 +17,10 @@
             s\stage := stage
             s\deadline := c.time(0) + 30
             c.snprintf(s\status 160U "%s" message)
-            c.snprintf(record\label 1024U "SSH #%d  %s  %s  %s" record\id message s\profile\name s\profile\address)
             if: stage = 9
-                c.snprintf(record\label 1024U "SSH #%d %s %s %s" record\id s\profile\name s\host message)
+                c.snprintf(record\label c.NC_SSH_LABEL_BYTES "SSH #%d %s %s %s" record\id s\profile\name s\host s\status)
+            else:
+                c.snprintf(record\label c.NC_SSH_LABEL_BYTES "SSH #%d  %s  %s  %s" record\id s\status s\profile\name s\profile\address)
             if: stage = 10
                 s\panel := 1
                 record\closing := 2

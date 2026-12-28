@@ -87,7 +87,8 @@
             tip :@char "Esc Cancel"
             draft :@c.NcProfile c.nc_ssh_profile(0)
             item :@c.NcProfile c.nc_ssh_profile(1)
-            buf :[1024]char
+            # NcProfile name (544), two spaces, address (512), NUL
+            buf :[1059]char
             if: m = 1 || m = 3
                 trusted :int m = 3
                 count :int c.nc_ssh_store(4 * trusted 0 0 0)
@@ -111,7 +112,7 @@
                     else:
                         if: c.nc_ssh_store(1 + 4 * trusted (i - 1) item 0) != 1
                             break
-                        c.snprintf(@buf[0] 1024U "%s  %s" item\name item\address)
+                        c.snprintf(@buf[0] 1059U "%s  %s" item\name item\address)
                     NcConsole\line\put(y + at x width (40 + (i = Ssh\row)) @buf[0])
                     i += 1
                     at += 1

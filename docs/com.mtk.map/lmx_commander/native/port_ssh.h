@@ -29,6 +29,11 @@ typedef struct NcSsh {
     int generation, proposed;
 } NcSsh;
 
+/* "SSH #", signed decimal int, three pairs of spaces, three strings, NUL.
+   The shorter online form substitutes host for address. */
+#define NC_SSH_LABEL_BYTES (5U + 11U + 6U + sizeof(((NcSsh *)0)->status) \
+    + sizeof(((NcProfile *)0)->name) - 1U + sizeof(((NcProfile *)0)->address) - 1U)
+
 static int nc_ssh_phase(NcSsh *s) { return s?s->stage:0; }
 static int nc_ssh_waiting(NcSsh *s) { return s && s->stage!=9; }
 static void nc_ssh_zero(void *p, size_t n) {

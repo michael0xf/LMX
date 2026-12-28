@@ -1,0 +1,17 @@
+# Поиск по поручению mac-haiku (только чтение). Часть 1: пути к тесту array_automatic_letter.lm2. Часть 2: разделы про вычисляемые оси и a[i][j].
+# Часть 1 — пути (все существуют; «на main» — файл отслеживается git):
+путь	на main	строк	комментарий
+lmx-dev/kernel-3/tests/array_automatic_letter.lm2	да	78	основная копия ядра 229; строка 77 в таблице приёмки (tools/lmx_dev/acceptance_cases.tsv:2806)
+src/tests/array_automatic_letter.lm2	да	78	копия в src/tests/ (тот же текст)
+dev/k3-work/mac-numbers/autoarray/tests/array_automatic_letter.lm2	да	78	папка autoarray/tests/ из поручения, в рабочей папке mac-numbers
+# копии в build/ (generated, не брать как источник): build/texts/mc/k241/..., build/mac/g229/..., build/mac-haiku/..., build/mac-numbers/aq/r9/...
+#
+# Часть 2 — разделы (файл, строка, раздел, фраза):
+файл	строка	раздел	фраза
+html/LMX_semantics.en.md	2109	12.1.2. Axis requirements (#### 12.1.2)	`[N]T` — одна ось размера N; N может быть нулём
+html/LMX_semantics.en.md	2118	12.1.2. Axis requirements	«If N is a variable, both @(N)T and [N]T require a number from the frame. In []T there is no expression … The extent is unspecified, so the Array length can change.»
+html/LMX_semantics.en.md	2189	12.1.5. Indexing and addresses	«Adjacent matrix[i][j] indices use one flat Array and known strides.»
+docs/spec/TYPE_DECLARATION_FORMS.md	448	## 7. Explicit and dynamic axis sizes: [N]T, [][N]T, [A][B]T	«A number inside a bracket pair gives the length of that axis. Empty brackets leave the length open.»
+docs/spec/BRACKET_SUBPARSER.en.md	116	## 7. The closer and the input of semantic analysis	«Computed types retain … [n]T and [n]@(m)T preserve their expressions as written.»
+docs/spec/L2_spec_en.md	1054	### Name strings and priority queries	«a[i][j] addresses a rectangular multidimensional Array»
+html/LMX_grammar.en.md	946	#### When a count is known	«If n is a variable, it gives the extent in [n]T»

@@ -84,7 +84,8 @@ immutable:
                     at := (at + 1U) & mask
                 return: at
         ---
-        # the address of the cell after the key in the row of key, asking the next tables too; 0 where no table holds the key.
+        # the address of the cell after the key in the row of key (of a table of width 1, the key's own cell: it says the key is there), asking the next tables too; 0 where
+        # no table holds the key.
         # THE ADDRESS IS FOR READING ALONE, and only until the next put, remove or settle (the row moves). A word is replaced by put: a write through this address would
         # pass the checkpoint's journal by, and could change the kernel's table, which every actor shares
         table_width_key_to_ref_ref:
@@ -105,6 +106,8 @@ immutable:
                     at :size_t (hashed & mask)
                     while: slots[at * width] != 0
                         if: slots[at * width] = key
+                            if: width = 1U
+                                return: slots + at
                             return: slots + (at * width + 1U)
                         at := (at + 1U) & mask
                     one := 0
@@ -142,7 +145,8 @@ immutable:
                 cell@ := word
                 return: 0
         ---
-        # a hashed table: a new row of key and word, or the word of the key replaced (the width 2 of names and native; the next tables are not written). 0, or 1
+        # a hashed table: a new row of key and word, or the word of the key replaced (the width 2 of names and native; width 1 is a set of keys, the word is not used; the
+        # next tables are not written). 0, or 1
         arena_table_width_key_word_to_int:
             arena :@KernelArena
             table :@KernelLmx
@@ -162,6 +166,8 @@ immutable:
                     if: RowTable\arena_table_cell_word_to_int\written(arena table first key) != 0
                         return: 1
                     counted@ := counted@ + 1U
+                if: width = 1U
+                    return: 0
                 return: RowTable\arena_table_cell_word_to_int\written(arena table first + 1U word)
         ---
         arena_table_width_key_to_int:

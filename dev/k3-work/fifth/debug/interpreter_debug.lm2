@@ -1,0 +1,502 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+
+# Pause, step and the calls of a run (dev/k3-actors/fable/DEBUG-STAND-AND-STEP-20261227.md; plan item 43). The interpreter asks before each statement of a list
+# whether a control letter waits or the run is marked to stop, and stands there, inside its turn, on its own stack. The control letters are kernel/control.lm2's
+# (mac): Control\letter\take and wait, Control\letter_answer\reply. The observation is one LMX text read back into a Structure.
+immutable:
+    InterpreterDebug:
+        import: @layout
+        thread_to_int:
+            thread :@KernelLmx
+            return: int
+            # 1 where a control letter waits in the box of the Thread
+            pending:
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0 || fields\control = 0
+                    return: 0
+                return: Memory\flag\load(fields\control)
+        ---
+        state_to_size_t:
+            state :@InterpreterState
+            return: size_t
+            # the number of a new activation of this Thread, never given twice
+            numbered:
+                if: state\began = 0
+                    return: 0U
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(state\began)
+                if: fields = 0 || fields\activations = 0
+                    return: 0U
+                (fields\activations)@ := (fields\activations)@ + 1U
+                return: (fields\activations)@
+        ---
+        state_to_int:
+            state :@InterpreterState
+            return: int
+            # the stand: the control letters are served one after another until one lets the run go on, or the Thread is stopped
+            stand:
+                thread :@KernelLmx state\began
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                if: fields = 0 || fields\stands = 0
+                    return: Interpreter\flows\next
+                (fields\stands)@ := (fields\stands)@ + 1U
+                # a `next` whose reply waits for this stand
+                if: state\stand_waiting != 0
+                    asked :@KernelLmx state\stand_waiting
+                    state\stand_waiting := 0
+                    Control\letter_answer\reply(thread asked InterpreterDebug\state_to_ref_lmx\observed(state))
+                state\marked := 0
+                while: 1
+                    if: Thread\item_to_int\running(thread) = 0
+                        return: Interpreter\flows\ended
+                    letter :@KernelLmx Control\letter\take(thread)
+                    if: letter = 0
+                        Control\letter\wait(thread)
+                        continue
+                    if: InterpreterDebug\state_letter_to_int\served(state letter) != 0
+                        return: Interpreter\flows\next
+                return: Interpreter\flows\next
+        ---
+        state_letter_to_int:
+            state :@InterpreterState
+            letter :@KernelLmx
+            return: int
+            # one control letter at a stand: 1 where the run goes on
+            served:
+                thread :@KernelLmx state\began
+                action :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\word(state\arena letter "action")
+                if: action != 0 && Printer\arena_name_word\equals(state\arena action "pause") != 0
+                    Control\letter_answer\reply(thread letter InterpreterDebug\state_to_ref_lmx\observed(state))
+                    return: 0
+                if: action != 0 && Printer\arena_name_word\equals(state\arena action "observe") != 0
+                    Control\letter_answer\reply(thread letter InterpreterDebug\state_to_ref_lmx\observed(state))
+                    return: 0
+                if: action != 0 && Printer\arena_name_word\equals(state\arena action "next") != 0
+                    # the reply leaves when the run stands again
+                    state\stand_waiting := letter
+                    state\marked := 1
+                    return: 1
+                if: action != 0 && Printer\arena_name_word\equals(state\arena action "continue") != 0
+                    Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\outcome(state\arena "outcome: running"))
+                    return: 1
+                if: action != 0 && Printer\arena_name_word\equals(state\arena action "write") != 0
+                    Control\letter_answer\reply(thread letter InterpreterDebug\state_letter_to_ref_lmx\written(state letter))
+                    return: 0
+                Control\letter_answer\reply(thread letter InterpreterDebug\arena_word_to_ref_lmx\outcome(state\arena "outcome: refused\ndiagnostic: \"this action is not written yet\""))
+                return: 0
+        ---
+        state_letter_to_ref_lmx:
+            state :@InterpreterState
+            letter :@KernelLmx
+            return: @KernelLmx
+            # A WRITE (section 4): an assignment the owner executes at a stand into a place of a live call, after six checks in their order; at the first that fails the
+            # answer says it and nothing is changed
+            written:
+                arena :@KernelArena state\arena
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(state\began)
+                if: fields = 0 || fields\stands = 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "no stand")
+                # 1. the stand the request was made of
+                named_stand :size_t InterpreterDebug\arena_letter_name_to_size_t\number(arena letter "stand")
+                if: named_stand != (fields\stands)@
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the request is of another stand than the present one")
+                # 2. the call lives
+                wanted :size_t InterpreterDebug\arena_letter_name_to_size_t\number(arena letter "call")
+                frame :@InterpreterFrame state\frame
+                while: frame != 0 && (frame\block != 0 || frame\number != wanted)
+                    frame := frame\caller
+                if: frame = 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the call has ended")
+                # 3. the place is there and holds a value
+                place_cell :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter "place")
+                if: place_cell = 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a place is a name of the call")
+                name :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\word(arena letter "place")
+                places :@@ (cast: (@@) frame\places\storage)
+                record :@byte 0
+                at :size_t 0U
+                while: at < frame\used && record = 0
+                    held :@byte (cast: (@byte) places[at])
+                    if: held != 0 && (frame\level = 0 || (frame\level)[at] != 0) && Names\arena_address\lookup(arena (cast: (@) held)) = name
+                        record := held
+                    else:
+                        at := at + 1U
+                if: record = 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the call has no such place")
+                if: frame\unmade != 0 && (cast: (int) (frame\unmade)[at]) != 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place holds no value")
+                type :@KernelLmx Records\value\type_of(record)
+                if: Types\item_to_ref_lmx\numeric(type) = 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "only a place of a number is written in this slice")
+                # 4. the version: the place holds what the request saw
+                current :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record Printer\part\value 0U)
+                seen :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "seen")
+                if: current = 0 || seen = 0 || length(current) != length(seen) || Memory\left_right_count\compare((cast: (@char) current\storage) (cast: (@char) seen\storage) length(seen)) != 0
+                    return: InterpreterDebug\arena_value_to_ref_lmx\stale(arena current)
+                # 5. the right: a `const:` place is refused as an assignment in the program refuses it
+                kept_frame :@InterpreterFrame state\frame
+                kept_block :@KernelLmx state\running_block
+                state\frame := frame
+                state\running_block := frame\at_list
+                constant :int Interpreter\state_cell_to_int_const\bound(state place_cell)
+                state\frame := kept_frame
+                state\running_block := kept_block
+                if: constant != 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a const place is not written")
+                # 6. the TYPE: the new value goes into the place as the program's own `place := value` puts it, by the actor's conversion table; the debugger adds no check of
+                # its own (the page, check 6): between integer TYPEs the low bits are kept (LMX_semantics 2.6), and what has no route is refused by the table's words
+                value_cell :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter "value")
+                given :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter "value")
+                if: value_cell = 0 || given = 0 || InterpreterDebug\arena_text_to_int\written(arena given) = 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "a write names the new value, written as a value")
+                former :@KernelLmx current
+                words :@char InterpreterDebug\state_type_record_to_ref_char\put(state type record value_cell)
+                if: words != 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena words)
+                now :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record Printer\part\value 0U)
+                if: now = 0
+                    return: 0
+                text :@LowerText LowerOut\to_ref_text\new()
+                if: text = 0
+                    return: 0
+                LowerOut\text_word_to_int\add(text "outcome: standing\nstand: ")
+                LowerOut\text_number_to_int\write(text (fields\stands)@)
+                LowerOut\text_word_to_int\add(text "\nformer: ")
+                LowerOut\text_bytes_count_to_int\add(text (cast: (@char) former\storage) length(former))
+                LowerOut\text_word_to_int\add(text "\nvalue: ")
+                LowerOut\text_bytes_count_to_int\add(text (cast: (@char) now\storage) length(now))
+                LowerOut\text_word_to_int\add(text "\n")
+                answer :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena text\bytes)
+                LowerOut\text_to_int\release(text)
+                return: answer
+        ---
+        arena_value_to_ref_lmx:
+            arena :@KernelArena
+            present :@KernelLmx
+            return: @KernelLmx
+            # the refusal of a write whose `seen` differs carries the present value
+            stale:
+                if: present = 0
+                    return: InterpreterDebug\arena_word_to_ref_lmx\refused(arena "the place holds another value")
+                text :@LowerText LowerOut\to_ref_text\new()
+                if: text = 0
+                    return: 0
+                LowerOut\text_word_to_int\add(text "outcome: refused\ndiagnostic: \"the place holds another value\"\nvalue: ")
+                LowerOut\text_bytes_count_to_int\add(text (cast: (@char) present\storage) length(present))
+                LowerOut\text_word_to_int\add(text "\n")
+                answer :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena text\bytes)
+                LowerOut\text_to_int\release(text)
+                return: answer
+        ---
+        state_flow_result_to_int:
+            state :@InterpreterState
+            flow :int
+            result :@StaticValue
+            return: int
+            # the run ends while a `next` waits for a stand: its reply says so, with the value where there is one
+            finished:
+                asked :@KernelLmx state\stand_waiting
+                state\stand_waiting := 0
+                if: state\began = 0 || asked = 0
+                    return: 0
+                text :@LowerText LowerOut\to_ref_text\new()
+                if: text = 0
+                    return: 0
+                if: flow = Interpreter\flows\refused || flow = Interpreter\flows\uncaught || flow = Interpreter\flows\memory
+                    LowerOut\text_word_to_int\add(text "outcome: failed\n")
+                else:
+                    LowerOut\text_word_to_int\add(text "outcome: finished\n")
+                    if: flow != Interpreter\flows\ended && result != 0 && result\type != 0
+                        record :@byte Interpreter\state_type_value_to_ref_byte\record(state result\type result)
+                        if: record != 0
+                            said :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(state\arena record Printer\part\value 0U)
+                            if: said != 0 && length(said) != 0U
+                                LowerOut\text_word_to_int\add(text "value: ")
+                                LowerOut\text_bytes_count_to_int\add(text (cast: (@char) said\storage) length(said))
+                                LowerOut\text_word_to_int\add(text "\n")
+                Control\letter_answer\reply(state\began asked InterpreterDebug\arena_word_to_ref_lmx\outcome(state\arena text\bytes))
+                LowerOut\text_to_int\release(text)
+                return: 0
+        ---
+        state_type_record_to_ref_char:
+            state :@InterpreterState
+            type :@KernelLmx
+            record :@byte
+            cell :@@
+            return: @char
+            # the value written at cell goes into the record as `:=` puts it; 0 where it did, else the words that refuse it. Nothing of the run is left changed besides
+            put:
+                kept_rule :@char state\rule
+                kept_thrown :@KernelLmx state\thrown
+                kept :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                if: kept = 0
+                    return: "memory is short"
+                Memory\destination_source_count\copy(kept state\answer sizeof(StaticValue))
+                state\rule := 0
+                flow :int Interpreter\state_type_slot_to_int_placed\computed(state type cell)
+                if: flow = Interpreter\flows\next
+                    flow := Interpreter\state_type_record_value_to_int\stored(state type record state\answer)
+                words :@char 0
+                if: flow != Interpreter\flows\next
+                    words := state\rule
+                    if: words = 0
+                        words := "the TYPE of the place does not admit the value"
+                state\rule := kept_rule
+                state\thrown := kept_thrown
+                Memory\destination_source_count\copy(state\answer kept sizeof(StaticValue))
+                Memory\address\free(kept)
+                return: words
+        ---
+        arena_text_to_int:
+            arena :@KernelArena
+            text :@KernelLmx
+            return: int
+            # 1 where the text of a request is a value as written, not a name or a call: a number, a character, a text, true or false
+            written:
+                said :@char (cast: (@char) text\storage)
+                size :size_t length(text)
+                if: size = 0U
+                    return: 0
+                first :size_t 0U
+                if: said[0] = '-'
+                    first := 1U
+                if: first >= size
+                    return: 0
+                if: said[first] >= '0' && said[first] <= '9'
+                    return: 1
+                if: first = 0U && (said[0] = '\'' || said[0] = '"')
+                    return: 1
+                return: (cast: (int) (Printer\arena_name_word\equals(arena text "true") != 0 || Printer\arena_name_word\equals(arena text "false") != 0))
+        ---
+        arena_letter_name_to_ref_ref:
+            arena :@KernelArena
+            letter :@KernelLmx
+            name :@char
+            return: @@
+            # the cell of the value of the letter's field called name, `stand: 5` of a document and `stand := 5` of a post alike; 0 where there is none
+            held:
+                cells :@@ (cast: (@@) letter\storage)
+                at :size_t 0U
+                while: at < length(letter)
+                    field :int Printer\arena_place\field(arena cells + at)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: (label = 0 || Printer\arena_name_word\equals(arena label name) = 0) && field != Printer\field\frame && (cells + at)@ != 0 && Arena\arena_address\held_record(arena (cast: (@byte) (cells + at)@)) != 0
+                        label := Names\arena_address\lookup(arena (cells + at)@)
+                    if: label != 0 && Printer\arena_name_word\equals(arena label name) != 0
+                        if: field != Printer\field\frame
+                            return: cells + at
+                        inner :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        if: length(inner) = 1U
+                            return: (cast: (@@) inner\storage)
+                        return: 0
+                    at := at + 1U
+                return: 0
+        ---
+        arena_letter_name_to_ref_lmx_written:
+            arena :@KernelArena
+            letter :@KernelLmx
+            name :@char
+            return: @KernelLmx
+            # the value of the field called name as the Writer writes it, `0.75`, `'B'`, `"next"`, or a bare word
+            text:
+                cell :@@ InterpreterDebug\arena_letter_name_to_ref_ref\held(arena letter name)
+                if: cell = 0 || cell@ = 0
+                    return: 0
+                if: Arena\arena_address\held_record(arena (cast: (@byte) cell@)) != 0 && Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: Printer\arena_record_part_to_ref_lmx\text(arena (cast: (@byte) cell@) Printer\part\value 0U)
+                word :@KernelLmx Names\arena_slot\lookup(arena cell)
+                if: word = 0
+                    return: 0
+                return: ExecutorMail\arena_parent_bytes_count\create(arena letter (cast: (@char) word\storage) length(word))
+        ---
+        arena_letter_name_to_ref_lmx:
+            arena :@KernelArena
+            letter :@KernelLmx
+            name :@char
+            return: @KernelLmx
+            # the name said by the field called name, as a name of the graph: `action: next` and `action := "next"` give next
+            word:
+                said :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter name)
+                if: said = 0 || length(said) = 0U
+                    return: 0
+                bytes :@char (cast: (@char) said\storage)
+                size :size_t length(said)
+                if: size >= 2U && bytes[0] = '"' && bytes[size - 1U] = '"'
+                    bytes := bytes + 1
+                    size := size - 2U
+                return: Names\arena_bytes_count\intern(arena bytes size)
+        ---
+        arena_letter_name_to_size_t:
+            arena :@KernelArena
+            letter :@KernelLmx
+            name :@char
+            return: size_t
+            # the number written in the field of the letter called name; 0 where there is none
+            number:
+                said :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx_written\text(arena letter name)
+                if: said = 0
+                    return: 0U
+                digits :@char (cast: (@char) said\storage)
+                value :size_t 0U
+                at :size_t 0U
+                while: at < length(said) && digits[at] >= '0' && digits[at] <= '9'
+                    value := value * 10U + (cast: (size_t) (digits[at] - '0'))
+                    at := at + 1U
+                return: value
+        ---
+        arena_word_to_ref_lmx:
+            arena :@KernelArena
+            text :@char
+            return: @KernelLmx
+            # the Structure of an answer written as a text
+            outcome:
+                refusal :@P0Document 0
+                made :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refusal)
+                if: made = 0 && refusal != 0
+                    Document\document\close(refusal)
+                return: made
+            refused:
+                said :@char (cast: (@char) Memory\count_size\allocate(256U 1U))
+                if: said = 0
+                    return: 0
+                c.snprintf(said 256U "outcome: refused\ndiagnostic: \"%s\"\n" text)
+                answer :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena said)
+                Memory\address\free(said)
+                return: answer
+        ---
+        state_to_ref_lmx:
+            state :@InterpreterState
+            return: @KernelLmx
+            # the observation at a stand: the outcome, the number of the stand, and the calls of the run from the innermost out, each with its number, its method,
+            # its place in the method and its places
+            observed:
+                text :@LowerText LowerOut\to_ref_text\new()
+                if: text = 0
+                    return: 0
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(state\began)
+                stood :size_t 0U
+                if: fields != 0 && fields\stands != 0
+                    stood := (fields\stands)@
+                LowerOut\text_word_to_int\add(text "outcome: standing\nstand: ")
+                LowerOut\text_number_to_int\write(text stood)
+                LowerOut\text_word_to_int\add(text "\n")
+                frame :@InterpreterFrame state\frame
+                # where it stands: the place of the innermost activation
+                while: frame != 0 && (frame\block != 0 || frame\method = 0 || frame\at_list = 0)
+                    frame := frame\caller
+                if: frame != 0
+                    LowerOut\text_word_to_int\add(text "position:")
+                    InterpreterDebug\state_frame_text_to_int\position(state frame text)
+                    LowerOut\text_word_to_int\add(text "\n")
+                LowerOut\text_word_to_int\add(text "calls:\n")
+                frame := state\frame
+                while: frame != 0
+                    if: frame\block = 0 && frame\method != 0
+                        InterpreterDebug\state_frame_text_to_int\called(state frame text)
+                    frame := frame\caller
+                made :@KernelLmx 0
+                if: text\failed = 0
+                    refusal :@P0Document 0
+                    made := L1Graph\arena_bytes_count_refusal\read(state\arena text\bytes text\used @refusal)
+                    if: made = 0 && refusal != 0
+                        Document\document\close(refusal)
+                LowerOut\text_to_int\release(text)
+                return: made
+        ---
+        state_frame_text_to_int:
+            state :@InterpreterState
+            frame :@InterpreterFrame
+            text :@LowerText
+            return: int
+            # one call of the list
+            called:
+                arena :@KernelArena state\arena
+                LowerOut\text_word_to_int\add(text "    call:\n        number: ")
+                LowerOut\text_number_to_int\write(text (cast: (size_t) frame\number))
+                LowerOut\text_word_to_int\add(text "\n        method: ")
+                InterpreterDebug\state_lmx_text_to_int\path(state frame\method text)
+                LowerOut\text_word_to_int\add(text "\n")
+                if: frame\at_list != 0
+                    LowerOut\text_word_to_int\add(text "        at:")
+                    InterpreterDebug\state_frame_text_to_int\position(state frame text)
+                    LowerOut\text_word_to_int\add(text "\n")
+                shown :int 0
+                at :size_t 0U
+                while: frame\places != 0 && at < frame\used
+                    # a place of a block that was left is not written
+                    if: frame\level != 0 && (frame\level)[at] = 0
+                        at := at + 1U
+                        continue
+                    if: shown = 0
+                        LowerOut\text_word_to_int\add(text "        places:\n")
+                        shown := 1
+                    InterpreterDebug\state_frame_text_to_int_placed\placed(state frame text at)
+                    at := at + 1U
+                return: 0
+            # the numbers of the cells from the method down to the statement that runs
+            position:
+                at :@KernelLmx frame\at_list
+                numbers :@size_t (cast: (@size_t) Memory\count_size\allocate(64U sizeof(size_t)))
+                if: numbers = 0
+                    return: 1
+                count :size_t 1U
+                numbers[0] := frame\at
+                while: at != 0 && at != frame\method && at\parent != 0 && count < 64U
+                    numbers[count] := Records\arena_list_child_to_size_t\position(state\arena at\parent at)
+                    count := count + 1U
+                    at := at\parent
+                while: count > 0U
+                    count := count - 1U
+                    LowerOut\text_word_to_int\add(text " ")
+                    LowerOut\text_number_to_int\write(text numbers[count])
+                Memory\address\free(numbers)
+                return: 0
+        ---
+        state_frame_text_to_int_placed:
+            state :@InterpreterState
+            frame :@InterpreterFrame
+            text :@LowerText
+            at :size_t
+            return: int
+            # one place: `name :TYPE value` by the Writer's own spellers, and `name :TYPE` alone where it holds no value
+            placed:
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) frame\places\storage)
+                record :@byte (cast: (@byte) cells[at])
+                if: record = 0
+                    return: 0
+                name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
+                if: name = 0
+                    return: 0
+                type_text :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record Printer\part\type 0U)
+                if: type_text = 0
+                    return: 0
+                LowerOut\text_word_to_int\add(text "            ")
+                LowerOut\text_name_to_int\add(text name)
+                LowerOut\text_word_to_int\add(text " :")
+                LowerOut\text_bytes_count_to_int\add(text (cast: (@char) type_text\storage) length(type_text))
+                if: frame\unmade = 0 || (cast: (int) (frame\unmade)[at]) = 0
+                    value_text :@KernelLmx Printer\arena_record_part_to_ref_lmx\text(arena record Printer\part\value 0U)
+                    if: value_text != 0 && length(value_text) != 0U
+                        LowerOut\text_word_to_int\add(text " ")
+                        LowerOut\text_bytes_count_to_int\add(text (cast: (@char) value_text\storage) length(value_text))
+                LowerOut\text_word_to_int\add(text "\n")
+                return: 0
+        ---
+        state_lmx_text_to_int:
+            state :@InterpreterState
+            node :@KernelLmx
+            text :@LowerText
+            return: int
+            # the path of a Structure of the graph by the names of those that hold it, `Probe\run`
+            path:
+                if: node = 0
+                    return: 0
+                if: node\parent != 0 && node\parent\parent != 0
+                    InterpreterDebug\state_lmx_text_to_int\path(state node\parent text)
+                    LowerOut\text_word_to_int\add(text "\\")
+                name :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) node))
+                if: name != 0
+                    LowerOut\text_name_to_int\add(text name)
+                return: 0

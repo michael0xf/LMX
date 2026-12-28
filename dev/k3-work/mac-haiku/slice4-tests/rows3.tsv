@@ -1,0 +1,4 @@
+# case	test file	entry	expected exit	note
+interpreter_sizes	interpreter_sizes.lm2	InterpreterSizes\run	0	sizeof of a record of the registry of C in the interpreter: 22 records against C
+sljit_places	sljit_places.lm2	SljitPlaces\run	0	packages: sljit; SLJIT: the place of every field of every record of the kernel, counted for a unit, is the one C gives it
+sljit_call_index	sljit_call_index.lm2	SljitTime\run	0	packages: sljit; SLJIT: an element of the Array that a call gives

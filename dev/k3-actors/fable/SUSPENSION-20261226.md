@@ -180,3 +180,17 @@ pay nothing.
 **What stays of the other form:** it is how the INTERPRETER keeps a suspended frame, and that does not change. One
 form for both roads would serve a print of a compiled suspended activation; nothing asks for that print now (the
 debugger's first slices are of interpreted code), so it is not bought at 87 %, nor at an unknown price.
+
+## B is written and counted (mac-sonnet, 28 December; his numbers, on the Mac: 228 + join229 + the words fix, being re-proved over released 229)
+
+Instructions per suspension and resumption, -O2, less the base, 10 000 000 calls, words → B: one activation 228 → 228; three
+`yield` and a return 197 → 197; two `yield` of one loop seeing other places 232 → 232, peak 1.3 MB. With a local Array (a
+refusal before): 432 and 353, the extra 200 being the link looked up twice a side. Rows: yield_each_gc (both Arrays kept across
+turn ends and collections), yield_each_bounded (the shape that grew stays at 1.3 MB), yield_bigint_kept (`bigint` is a pointer
+TYPE). Every holder of an arena address is kept: Arrays, `@`, `@T`, `lmx`, `bigint`.
+
+D, mine; read his letter, nothing run. Accepted on the count. The width «as wide as the method's names», not «its widest
+`yield`», is right (a bound from the method's own text, made once, cells emptied as values are taken back); my wording is
+withdrawn. **Open before the join:** the «+32 where it has a loop» is a fixed number — the writer counts the unnamed places of
+the loops (it has the body before the first `yield`), or the 33rd is refused by words at translation with a row and the count is
+named as owed; no silent overflow. The link looked up twice a side is a candidate for speed's circle, not a condition.

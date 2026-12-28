@@ -3471,3 +3471,29 @@ they use»; 17.3.11 «evaluates the computed defaults of the unsupplied inputs t
 computed input does not execute». An input no method reads is not data the body uses. That the compiled call must
 hand the parameter something proves nothing: it hands 0, and nobody reads it.
 What remains of the addendum: (B) for `value :int 08` that nobody reads, and `x: 08`.
+
+## 81. A line `second: 2` in the root whose name is declared nowhere: a field of the root (28 Dec; coder through Opus)
+
+The program: dev/k3-work/astra-web/books/g0596/01a.lm2 (Astra, from grammar 2.6.4) — `Doc:` with `first: 1`, a blank line, then
+`    second: 2` with the stale indent, `Probe` returns `length(@Doc)`, due 1; g1180/01b the same with `tail: 4`. The released kernel
+takes `second: 2` for a call of a method `second` and refuses by words.
+
+D, mine; the places were found by finder (five letters, 28 Dec) and opened by me; nothing run.
+- Grammar 3.7 (ru :810-824), the book's own example: `Width: 8 + 2`, `Height: 3 + 1`, `Area: Width * Height` in a root, named blocks,
+  used by name; the green row tests/named_blocks.lm2 has `NbOne: 7` in its root; tests/book_length_g1081_03a.lm2 has `Doc: "text"`.
+- Semantics :478 «В DATA `Name: tail` создаёт обычную Structure с записанным содержимым»; guide :59; 1.2 (:96) «Исходный файл сам
+  является Structure»; grammar 2.6.4 «разные поля корня».
+- Semantics 3.2 (:265-267): a Frame is not marked as call or declaration, its use defines the role; reached as CODE the head chooses
+  a method. :519 «В CODE `x: j` требует вызываемую цель x» (a method's CODE). 17.1 (:3633): the root still has «обычные объявления,
+  вызовы». Plan K10: «именованное определение инертно, анонимное исполняется по своему ресиверу».
+
+**The rule.** The root is the file's Structure and its level holds fields. A root line whose head names a callable that exists is a
+call when the root reaches it; one whose head names nothing callable declares a Structure of the root with the written content —
+inert when the root runs, counted by `length`, reached by its path, its name giving its contents where a value is due (3.7). In a
+method's CODE an undeclared head stays refused (:519), except the label over a loop or `retryable`. So g0596/01a and g1180/01b
+expect rightly.
+
+**Not known:** why the kernel takes `NbOne: 7` and refuses `second: 2`. A probe of three variants is asked of Opus (the stale
+indent; column 0; column 0 and the name used). **Consequence told to the author:** a mistyped call in the root becomes a silent
+field, as it already does inside any Structure; no warning proposed (it would fire on every exported member). finder still owes
+the rows with such lines in a root.

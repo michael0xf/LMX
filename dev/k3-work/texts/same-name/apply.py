@@ -572,6 +572,16 @@ ed('names.lm2',
 '''),
 )
 ed('interpreter.lm2',
+('''                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\begun(state start)
+                    i :size_t 1U
+''','''                    if: state\\names != 0
+                        state\\names\\named := 0
+                    base :@KernelLmx Interpreter\\state_name_to_ref_lmx\\begun(state start)
+                    # two bearers of the first name, one of them given by an `import:` line of the level
+                    if: base = 0 && state\\names != 0 && state\\names\\named > 1
+                        return: Interpreter\\state_rule_to_int\\refuse(state "the name is declared more than once at this level; write (i)name")
+                    i :size_t 1U
+'''),
 ('''        # `(i)name` of an activation: the i-th place of the name, counted from 0 in the order of declaration, among those of the innermost level that has the name (the
 ''','''        # what a name of the running block means where `import:` lines stand near it: they give names on a par with the declarations of their level (LMX_semantics 5.4.1, 7.1)
         state_name_asked_met_to_int:

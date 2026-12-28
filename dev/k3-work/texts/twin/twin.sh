@@ -4,6 +4,7 @@
 [ $# -eq 4 ] || { echo "twin.sh TOOL PROGRAM.lm2 PATH OUT"; exit 2; }
 here=$(cd "$(dirname "$0")" && pwd); tool=$1; program=$2; path=$3; out=$4; name=$(basename "$program" .lm2)
 [ ! -e "$out" ] || [ -z "$(ls -A "$out")" ] || { echo "$name: $out is not empty"; exit 2; }
+case $path in *'\\'*) echo "$name: the path $path has a doubled backslash"; exit 2 ;; esac
 mkdir -p "$out/src" "$out/p" || exit 2
 # the closing line of the text would make the driver's lines part of what it closes
 { grep -v '^end:' "$program"; LMX_TWIN_PATH=$path perl -pe 's/Probe\\run/$ENV{LMX_TWIN_PATH}/g' "$here/driver.lm2"; } > "$out/src/program.lm2"

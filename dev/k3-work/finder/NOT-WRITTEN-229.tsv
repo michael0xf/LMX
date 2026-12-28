@@ -1,137 +1,137 @@
-name	road	program	book_expected	measured_on_229	category
-book229_g0577_04b	DIRECT	g0577/04b.lm2	отказ при завершении тела значение не возвращено	FAIL exit 125, expected 0	no answer / signal (exit 125)
-book229_g0577_04b_letter	LETTER	g0577/04b.lm2	отказ при завершении тела значение не возвращено	FAIL exit 126, expected 0	no answer / signal (exit 126)
-book229_g0596_01a	DIRECT	g0596/01a.lm2	1	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, 	refused by words (book expects a number)
-book229_g0596_01a_letter	LETTER	g0596/01a.lm2	1	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, 	refused by words (book expects a number)
-book229_g0728_03a	DIRECT	g0728/03a.lm2	11	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. 	refused by words (book expects a number)
-book229_g0728_03a_letter	LETTER	g0728/03a.lm2	11	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_g0728_03b	DIRECT	g0728/03b.lm2	10	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. 	refused by words (book expects a number)
-book229_g0728_03b_letter	LETTER	g0728/03b.lm2	10	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_g0771_01a	DIRECT	g0771/01a.lm2	5	PASS	right
-book229_g0771_01a_letter	LETTER	g0771/01a.lm2	5	PASS	right
-book229_g0771_01b	DIRECT	g0771/01b.lm2	4	FAIL exit 4, expected 5	another number
-book229_g0771_01b_letter	LETTER	g0771/01b.lm2	4	FAIL exit 4, expected 5	another number
-book229_g0941_01a	DIRECT	g0941/01a.lm2	2	REFUSED the tool's exit 15: An Array of Structures is not written in this declaration form	refused by words (book expects a number)
-book229_g0941_01a_letter	LETTER	g0941/01a.lm2	2	PASS	right
-book229_g1004_01a	DIRECT	g1004/01a.lm2	8	FAIL exit 8, expected 5	another number
-book229_g1004_01a_letter	LETTER	g1004/01a.lm2	8	FAIL exit 8, expected 5	another number
-book229_g1004_01b	DIRECT	g1004/01b.lm2	4	FAIL exit 4, expected 5	another number
-book229_g1004_01b_letter	LETTER	g1004/01b.lm2	4	FAIL exit 4, expected 5	another number
-book229_g1081_02a	DIRECT	g1081/02a.lm2	11	REFUSED the tool's exit 15: This word of the language is not written yet. dispatch	refused by words (book expects a number)
-book229_g1081_02a_letter	LETTER	g1081/02a.lm2	11	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_g1081_02b	DIRECT	g1081/02b.lm2	13	REFUSED the tool's exit 15: This word of the language is not written yet. dispatch	refused by words (book expects a number)
-book229_g1081_02b_letter	LETTER	g1081/02b.lm2	13	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_s0211_01a	DIRECT	s0211/01a.lm2	3	REFUSED the tool's exit 11: the name is declared more than once at this level; write (i)na	refused by words (book expects a number)
-book229_s0211_01a_letter	LETTER	s0211/01a.lm2	3	FAIL exit 126, expected 3	no answer / signal (exit 126)
-book229_s0377_01a	DIRECT	s0377/01a.lm2	17	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. 	refused by words (book expects a number)
-book229_s0377_01a_letter	LETTER	s0377/01a.lm2	17	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_s0377_01b	DIRECT	s0377/01b.lm2	2	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. 	refused by words (book expects a number)
-book229_s0377_01b_letter	LETTER	s0377/01b.lm2	2	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_s0377_02a	DIRECT	s0377/02a.lm2	9	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. 	refused by words (book expects a number)
-book229_s0377_02a_letter	LETTER	s0377/02a.lm2	9	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_s0599_01a	DIRECT	s0599/01a.lm2	6	REFUSED the tool's exit 15: A declaration written as a value in this position is not writt	refused by words (book expects a number)
-book229_s0599_01a_letter	LETTER	s0599/01a.lm2	6	FAIL exit 126, expected 6	no answer / signal (exit 126)
-book229_s0599_01b	DIRECT	s0599/01b.lm2	9	REFUSED the tool's exit 15: A declaration written as a value in this position is not writt	refused by words (book expects a number)
-book229_s0599_01b_letter	LETTER	s0599/01b.lm2	9	FAIL exit 126, expected 6	no answer / signal (exit 126)
-book229_s0618_01a	DIRECT	s0618/01a.lm2	84	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, 	refused by words (book expects a number)
-book229_s0618_01a_letter	LETTER	s0618/01a.lm2	84	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, 	refused by words (book expects a number)
-book229_s0618_01b	DIRECT	s0618/01b.lm2	84	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, 	refused by words (book expects a number)
-book229_s0618_01b_letter	LETTER	s0618/01b.lm2	84	REFUSED the tool's exit 15: A call whose group of arguments is ambiguous (several groups, 	refused by words (book expects a number)
-book229_s0618_02a	DIRECT	s0618/02a.lm2	6	REFUSED the tool's exit 15: Steps taken from the result of a call (a field behind a return	refused by words (book expects a number)
-book229_s0618_02a_letter	LETTER	s0618/02a.lm2	6	FAIL exit 126, expected 6	no answer / signal (exit 126)
-book229_s0618_04a	DIRECT	s0618/04a.lm2	7	REFUSED the tool's exit 9: /tmp/k3-coder-finder229b/book229_s0618_04a/sources/test/book229	refused by words (book expects a number)
-book229_s0618_04a_letter	LETTER	s0618/04a.lm2	7	REFUSED the tool's exit 9: /tmp/k3-coder-finder229b/book229_s0618_04a_letter/sources/progr	refused by words (book expects a number)
-book229_s0618_05a	DIRECT	s0618/05a.lm2	4	REFUSED the tool's exit 9: /tmp/k3-coder-finder229b/book229_s0618_05a/sources/test/book229	refused by words (book expects a number)
-book229_s0618_05a_letter	LETTER	s0618/05a.lm2	4	REFUSED the tool's exit 9: /tmp/k3-coder-finder229b/book229_s0618_05a_letter/sources/progr	refused by words (book expects a number)
-book229_s0618_05b	DIRECT	s0618/05b.lm2	16	REFUSED the tool's exit 9: /tmp/k3-coder-finder229b/book229_s0618_05b/sources/test/book229	refused by words (book expects a number)
-book229_s0618_05b_letter	LETTER	s0618/05b.lm2	16	REFUSED the tool's exit 9: /tmp/k3-coder-finder229b/book229_s0618_05b_letter/sources/progr	refused by words (book expects a number)
-book229_s0710_01a	DIRECT	s0710/01a.lm2	19	REFUSED the tool's exit 15: This operator sign in an expression is not written yet. [*]	refused by words (book expects a number)
-book229_s0710_01a_letter	LETTER	s0710/01a.lm2	19	FAIL exit 126, expected 19	no answer / signal (exit 126)
-book229_s0710_02a	DIRECT	s0710/02a.lm2	32	REFUSED the tool's exit 15: an Array declared from a value that is no written list and no 	refused by words (book expects a number)
-book229_s0710_02a_letter	LETTER	s0710/02a.lm2	32	FAIL exit 126, expected 32	no answer / signal (exit 126)
-book229_s0785_01a	DIRECT	s0785/01a.lm2	12	REFUSED the tool's exit 11: a failure of the method called is neither caught nor declared 	refused by words (book expects a number)
-book229_s0785_01a_letter	LETTER	s0785/01a.lm2	12	FAIL exit 126, expected 12	no answer / signal (exit 126)
-book229_s0896_01a	DIRECT	s0896/01a.lm2	3	PASS	right
-book229_s0896_01a_letter	LETTER	s0896/01a.lm2	3	PASS	right
-book229_s0947_01a	DIRECT	s0947/01a.lm2	64	FAIL exit 64, expected 11	another number
-book229_s0947_01a_letter	LETTER	s0947/01a.lm2	64	FAIL exit 64, expected 11	another number
-book229_s0947_01b	DIRECT	s0947/01b.lm2	36	FAIL exit 36, expected 11	another number
-book229_s0947_01b_letter	LETTER	s0947/01b.lm2	36	FAIL exit 36, expected 11	another number
-book229_s0983_02a	DIRECT	s0983/02a.lm2	7	PASS	right
-book229_s0983_02a_letter	LETTER	s0983/02a.lm2	7	PASS	right
-book229_s1140_01b	DIRECT	s1140/01b.lm2	42	REFUSED the tool's exit 15: a local that points to a Structure of the source fn	refused by words (book expects a number)
-book229_s1140_01b_letter	LETTER	s1140/01b.lm2	42	FAIL exit 126, expected 42	no answer / signal (exit 126)
-book229_s1430_05a	DIRECT	s1430/05a.lm2	7	REFUSED the tool's exit 15: an operation whose operands only a conversion joins \	refused by words (book expects a number)
-book229_s1430_05a_letter	LETTER	s1430/05a.lm2	7	PASS	right
-book229_s1548_03a	DIRECT	s1548/03a.lm2	0	REFUSED the tool's exit 15: A statement that is a bare word is not written yet. op	refused by words (book expects a number)
-book229_s1548_03a_letter	LETTER	s1548/03a.lm2	0	PASS	right
-book229_s1646_01b	DIRECT	s1646/01b.lm2	отказ поле Inner отсутствует непосредственно в D	REFUSED the tool's exit 11: a step of a path takes a physical field: the field stands unde	refused by words (book refuses too)
-book229_s1646_01b_letter	LETTER	s1646/01b.lm2	отказ поле Inner отсутствует непосредственно в D	FAIL exit 3, expected 0	another answer (book refuses; tool ran)
-book229_s1652_01a	DIRECT	s1652/01a.lm2	0	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. 	refused by words (book expects a number)
-book229_s1652_01a_letter	LETTER	s1652/01a.lm2	0	FAIL exit 126, expected 0	no answer / signal (exit 126)
-book229_s1652_01b	DIRECT	s1652/01b.lm2	3	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. 	refused by words (book expects a number)
-book229_s1652_01b_letter	LETTER	s1652/01b.lm2	3	FAIL exit 126, expected 0	no answer / signal (exit 126)
-book229_s1913_03a	DIRECT	s1913/03a.lm2	17	REFUSED the tool's exit 15: A step names no Structure, no declared place, and no TYPE word	refused by words (book expects a number)
-book229_s1913_03a_letter	LETTER	s1913/03a.lm2	17	FAIL exit 126, expected 17	no answer / signal (exit 126)
-book229_s1913_03b	DIRECT	s1913/03b.lm2	11	REFUSED the tool's exit 15: A step names no Structure, no declared place, and no TYPE word	refused by words (book expects a number)
-book229_s1913_03b_letter	LETTER	s1913/03b.lm2	11	FAIL exit 126, expected 17	no answer / signal (exit 126)
-book229_s2046_03a	DIRECT	s2046/03a.lm2	33	REFUSED the tool's exit 15: An Array of Structures is not written in this declaration form	refused by words (book expects a number)
-book229_s2046_03a_letter	LETTER	s2046/03a.lm2	33	FAIL exit 126, expected 33	no answer / signal (exit 126)
-book229_s2046_03b	DIRECT	s2046/03b.lm2	30	REFUSED the tool's exit 15: An Array of Structures is not written in this declaration form	refused by words (book expects a number)
-book229_s2046_03b_letter	LETTER	s2046/03b.lm2	30	FAIL exit 126, expected 33	no answer / signal (exit 126)
-book229_s2092_01a	DIRECT	s2092/01a.lm2	6	REFUSED the tool's exit 15: An Array of Structures is not written in this declaration form	refused by words (book expects a number)
-book229_s2092_01a_letter	LETTER	s2092/01a.lm2	6	FAIL exit 126, expected 33	no answer / signal (exit 126)
-book229_s2113_04a	DIRECT	s2113/04a.lm2	3	REFUSED the tool's exit 15: the sys operations are not written in this slice a	refused by words (book expects a number)
-book229_s2113_04a_letter	LETTER	s2113/04a.lm2	3	FAIL exit 126, expected 3	no answer / signal (exit 126)
-book229_s2177_03a	DIRECT	s2177/03a.lm2	1	REFUSED the tool's exit 15: A name that is not declared here is not written yet. nil	refused by words (book expects a number)
-book229_s2177_03a_letter	LETTER	s2177/03a.lm2	1	FAIL exit 126, expected 1	no answer / signal (exit 126)
-book229_s2177_03b	DIRECT	s2177/03b.lm2	0	REFUSED the tool's exit 15: A name that is not declared here is not written yet. nil	refused by words (book expects a number)
-book229_s2177_03b_letter	LETTER	s2177/03b.lm2	0	FAIL exit 126, expected 1	no answer / signal (exit 126)
-book229_s2177_04a	DIRECT	s2177/04a.lm2	1	REFUSED the tool's exit 15: an Array declared from a value that is no written list and no 	refused by words (book expects a number)
-book229_s2177_04a_letter	LETTER	s2177/04a.lm2	1	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_s2177_04b	DIRECT	s2177/04b.lm2	0	REFUSED the tool's exit 15: an Array declared from a value that is no written list and no 	refused by words (book expects a number)
-book229_s2177_04b_letter	LETTER	s2177/04b.lm2	0	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_s2207_01a	DIRECT	s2207/01a.lm2	2	REFUSED the tool's exit 15: the sys operations are not written in this slice a	refused by words (book expects a number)
-book229_s2207_01a_letter	LETTER	s2207/01a.lm2	2	FAIL exit 126, expected 3	no answer / signal (exit 126)
-book229_s2207_01b	DIRECT	s2207/01b.lm2	1	REFUSED the tool's exit 15: the sys operations are not written in this slice a	refused by words (book expects a number)
-book229_s2207_01b_letter	LETTER	s2207/01b.lm2	1	FAIL exit 126, expected 3	no answer / signal (exit 126)
-book229_s2207_02b	DIRECT	s2207/02b.lm2	0	REFUSED the tool's exit 15: the sys operations are not written in this slice a	refused by words (book expects a number)
-book229_s2207_02b_letter	LETTER	s2207/02b.lm2	0	FAIL exit 126, expected 3	no answer / signal (exit 126)
-book229_s2344_01a	DIRECT	s2344/01a.lm2	2	REFUSED the tool's exit 15: the sys operations are not written in this slice a	refused by words (book expects a number)
-book229_s2344_01a_letter	LETTER	s2344/01a.lm2	2	FAIL exit 126, expected 3	no answer / signal (exit 126)
-book229_s2344_01b	DIRECT	s2344/01b.lm2	3	REFUSED the tool's exit 15: the sys operations are not written in this slice a	refused by words (book expects a number)
-book229_s2344_01b_letter	LETTER	s2344/01b.lm2	3	FAIL exit 126, expected 3	no answer / signal (exit 126)
-book229_s2344_02a	DIRECT	s2344/02a.lm2	3	REFUSED the tool's exit 15: the sys operations are not written in this slice a	refused by words (book expects a number)
-book229_s2344_02a_letter	LETTER	s2344/02a.lm2	3	FAIL exit 126, expected 3	no answer / signal (exit 126)
-book229_s2370_03b	DIRECT	s2370/03b.lm2	отказ несколько вхождений одной ссылки	FAIL exit 16, expected 0	another answer (book refuses; tool ran)
-book229_s2370_03b_letter	LETTER	s2370/03b.lm2	отказ несколько вхождений одной ссылки	FAIL exit 126, expected 0	no answer / signal (exit 126)
-book229_s2433_04a	DIRECT	s2433/04a.lm2	8	REFUSED the tool's exit 15: An operator applied to a whole Array is not written yet. y	refused by words (book expects a number)
-book229_s2433_04a_letter	LETTER	s2433/04a.lm2	8	FAIL exit 126, expected 8	no answer / signal (exit 126)
-book229_s2499_03a	DIRECT	s2499/03a.lm2	9	PASS	right
-book229_s2499_03a_letter	LETTER	s2499/03a.lm2	9	PASS	right
-book229_s2542_01a	DIRECT	s2542/01a.lm2	9	REFUSED the tool's exit 15: a path into a Structure written as a `merge`: take it into the	refused by words (book expects a number)
-book229_s2542_01a_letter	LETTER	s2542/01a.lm2	9	FAIL exit 126, expected 9	no answer / signal (exit 126)
-book229_s2542_01b	DIRECT	s2542/01b.lm2	5	REFUSED the tool's exit 15: a path into a Structure written as a `merge`: take it into the	refused by words (book expects a number)
-book229_s2542_01b_letter	LETTER	s2542/01b.lm2	5	FAIL exit 126, expected 9	no answer / signal (exit 126)
-book229_s2560_01a	DIRECT	s2560/01a.lm2	1	FAIL exit 134, expected 1	no answer / signal (exit 134)
-book229_s2560_01a_letter	LETTER	s2560/01a.lm2	1	FAIL exit 126, expected 1	no answer / signal (exit 126)
-book229_s2560_01c	DIRECT	s2560/01c.lm2	1	FAIL exit 134, expected 1	no answer / signal (exit 134)
-book229_s2560_01c_letter	LETTER	s2560/01c.lm2	1	FAIL exit 126, expected 1	no answer / signal (exit 126)
-book229_s2933_01a	DIRECT	s2933/01a.lm2	9	REFUSED the tool's exit 15: A call of a method reached through a path is not written yet. 	refused by words (book expects a number)
-book229_s2933_01a_letter	LETTER	s2933/01a.lm2	9	FAIL exit 126, expected 11	no answer / signal (exit 126)
-book229_s2933_02a	DIRECT	s2933/02a.lm2	15	FAIL exit 15, expected 1	another number
-book229_s2933_02a_letter	LETTER	s2933/02a.lm2	15	FAIL exit 126, expected 1	no answer / signal (exit 126)
-book229_s3215_01a	DIRECT	s3215/01a.lm2	7	REFUSED the tool's exit 15: the field is a declaration that is not one record value	refused by words (book expects a number)
-book229_s3215_01a_letter	LETTER	s3215/01a.lm2	7	FAIL exit 126, expected 7	no answer / signal (exit 126)
-book229_s3527_01a	DIRECT	s3527/01a.lm2	22	PASS	right
-book229_s3527_01a_letter	LETTER	s3527/01a.lm2	22	FAIL exit 126, expected 22	no answer / signal (exit 126)
-book229_s3527_01b	DIRECT	s3527/01b.lm2	11	FAIL exit 11, expected 22	another number
-book229_s3527_01b_letter	LETTER	s3527/01b.lm2	11	FAIL exit 126, expected 22	no answer / signal (exit 126)
-book229_s3611_03b	DIRECT	s3611/03b.lm2	отказ required, x заполнен из активного вызова без явного аргумента	FAIL exit 16, expected 0	another answer (book refuses; tool ran)
-book229_s3611_03b_letter	LETTER	s3611/03b.lm2	отказ required, x заполнен из активного вызова без явного аргумента	FAIL exit 126, expected 0	no answer / signal (exit 126)
-book229_s3611_04a	DIRECT	s3611/04a.lm2	1	PASS	right
-book229_s3611_04a_letter	LETTER	s3611/04a.lm2	1	PASS	right
-book229_s3611_04b	DIRECT	s3611/04b.lm2	8	FAIL exit 8, expected 1	another number
-book229_s3611_04b_letter	LETTER	s3611/04b.lm2	8	FAIL exit 8, expected 1	another number
-book229_s3921_04a	DIRECT	s3921/04a.lm2	1	REFUSED the tool's exit 15: warning: a number that is no literal comes to a pointer place 	refused by words (book expects a number)
-book229_s3921_04a_letter	LETTER	s3921/04a.lm2	1	FAIL exit 126, expected 1	no answer / signal (exit 126)
+name	road	program	book_expected	measured_on_229	refusal_words	category
+book229_g0577_04b	DIRECT	g0577/04b.lm2	отказ при завершении тела значение не возвращено	exit 125		signal / no answer (exit 125)
+book229_g0577_04b_letter	LETTER	g0577/04b.lm2	отказ при завершении тела значение не возвращено	exit 126	a call of a post was not made: a call that gives no value is used as a value	right (book refuses)
+book229_g0596_01a	DIRECT	g0596/01a.lm2	1	refused by words (tool)		refused by words (book number)
+book229_g0596_01a_letter	LETTER	g0596/01a.lm2	1	refused by words (tool)		refused by words (book number)
+book229_g0728_03a	DIRECT	g0728/03a.lm2	11	refused by words (tool)		refused by words (book number)
+book229_g0728_03a_letter	LETTER	g0728/03a.lm2	11	exit 126	a call of a post was not made: the address of what a path does not reach is not interpreted yet	refused by words (book number)
+book229_g0728_03b	DIRECT	g0728/03b.lm2	10	refused by words (tool)		refused by words (book number)
+book229_g0728_03b_letter	LETTER	g0728/03b.lm2	10	exit 126	a call of a post was not made: the address of what a path does not reach is not interpreted yet	refused by words (book number)
+book229_g0771_01a	DIRECT	g0771/01a.lm2	5	PASS		right
+book229_g0771_01a_letter	LETTER	g0771/01a.lm2	5	PASS		right
+book229_g0771_01b	DIRECT	g0771/01b.lm2	4	exit 4		right
+book229_g0771_01b_letter	LETTER	g0771/01b.lm2	4	exit 4		right
+book229_g0941_01a	DIRECT	g0941/01a.lm2	2	refused by words (tool)		refused by words (book number)
+book229_g0941_01a_letter	LETTER	g0941/01a.lm2	2	PASS		right
+book229_g1004_01a	DIRECT	g1004/01a.lm2	8	exit 8		right
+book229_g1004_01a_letter	LETTER	g1004/01a.lm2	8	exit 8		right
+book229_g1004_01b	DIRECT	g1004/01b.lm2	4	exit 4		right
+book229_g1004_01b_letter	LETTER	g1004/01b.lm2	4	exit 4		right
+book229_g1081_02a	DIRECT	g1081/02a.lm2	11	refused by words (tool)		refused by words (book number)
+book229_g1081_02a_letter	LETTER	g1081/02a.lm2	11	exit 126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	refused by words (book number)
+book229_g1081_02b	DIRECT	g1081/02b.lm2	13	refused by words (tool)		refused by words (book number)
+book229_g1081_02b_letter	LETTER	g1081/02b.lm2	13	exit 126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	refused by words (book number)
+book229_s0211_01a	DIRECT	s0211/01a.lm2	3	refused by words (tool)		refused by words (book number)
+book229_s0211_01a_letter	LETTER	s0211/01a.lm2	3	exit 126	a call of a post was not made: the method declares a failure that the post has no catch for	refused by words (book number)
+book229_s0377_01a	DIRECT	s0377/01a.lm2	17	refused by words (tool)		refused by words (book number)
+book229_s0377_01a_letter	LETTER	s0377/01a.lm2	17	exit 126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	refused by words (book number)
+book229_s0377_01b	DIRECT	s0377/01b.lm2	2	refused by words (tool)		refused by words (book number)
+book229_s0377_01b_letter	LETTER	s0377/01b.lm2	2	exit 126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	refused by words (book number)
+book229_s0377_02a	DIRECT	s0377/02a.lm2	9	refused by words (tool)		refused by words (book number)
+book229_s0377_02a_letter	LETTER	s0377/02a.lm2	9	exit 126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	refused by words (book number)
+book229_s0599_01a	DIRECT	s0599/01a.lm2	6	refused by words (tool)		refused by words (book number)
+book229_s0599_01a_letter	LETTER	s0599/01a.lm2	6	exit 126	a call of a post was not made: an expression of this form is not interpreted yet	refused by words (book number)
+book229_s0599_01b	DIRECT	s0599/01b.lm2	9	refused by words (tool)		refused by words (book number)
+book229_s0599_01b_letter	LETTER	s0599/01b.lm2	9	exit 126	a call of a post was not made: an expression of this form is not interpreted yet	refused by words (book number)
+book229_s0618_01a	DIRECT	s0618/01a.lm2	84	refused by words (tool)		refused by words (book number)
+book229_s0618_01a_letter	LETTER	s0618/01a.lm2	84	refused by words (tool)		refused by words (book number)
+book229_s0618_01b	DIRECT	s0618/01b.lm2	84	refused by words (tool)		refused by words (book number)
+book229_s0618_01b_letter	LETTER	s0618/01b.lm2	84	refused by words (tool)		refused by words (book number)
+book229_s0618_02a	DIRECT	s0618/02a.lm2	6	refused by words (tool)		refused by words (book number)
+book229_s0618_02a_letter	LETTER	s0618/02a.lm2	6	exit 126	a call of a post was not made: a method whose group describes no integer result is not interpreted yet	refused by words (book number)
+book229_s0618_04a	DIRECT	s0618/04a.lm2	7	refused by words (tool)		refused by words (book number)
+book229_s0618_04a_letter	LETTER	s0618/04a.lm2	7	refused by words (tool)		refused by words (book number)
+book229_s0618_05a	DIRECT	s0618/05a.lm2	4	refused by words (tool)		refused by words (book number)
+book229_s0618_05a_letter	LETTER	s0618/05a.lm2	4	refused by words (tool)		refused by words (book number)
+book229_s0618_05b	DIRECT	s0618/05b.lm2	16	refused by words (tool)		refused by words (book number)
+book229_s0618_05b_letter	LETTER	s0618/05b.lm2	16	refused by words (tool)		refused by words (book number)
+book229_s0710_01a	DIRECT	s0710/01a.lm2	19	refused by words (tool)		refused by words (book number)
+book229_s0710_01a_letter	LETTER	s0710/01a.lm2	19	exit 126	a call of a post was not made: an operation of this sign is not interpreted yet	refused by words (book number)
+book229_s0710_02a	DIRECT	s0710/02a.lm2	32	refused by words (tool)		refused by words (book number)
+book229_s0710_02a_letter	LETTER	s0710/02a.lm2	32	exit 126	a call of a post was not made: an operation of this sign is not interpreted yet	refused by words (book number)
+book229_s0785_01a	DIRECT	s0785/01a.lm2	12	refused by words (tool)		refused by words (book number)
+book229_s0785_01a_letter	LETTER	s0785/01a.lm2	12	exit 126	a call of a post was not made: the method declares a failure that the post has no catch for	refused by words (book number)
+book229_s0896_01a	DIRECT	s0896/01a.lm2	3	PASS		right
+book229_s0896_01a_letter	LETTER	s0896/01a.lm2	3	PASS		right
+book229_s0947_01a	DIRECT	s0947/01a.lm2	64	exit 64		right
+book229_s0947_01a_letter	LETTER	s0947/01a.lm2	64	exit 64		right
+book229_s0947_01b	DIRECT	s0947/01b.lm2	36	exit 36		right
+book229_s0947_01b_letter	LETTER	s0947/01b.lm2	36	exit 36		right
+book229_s0983_02a	DIRECT	s0983/02a.lm2	7	PASS		right
+book229_s0983_02a_letter	LETTER	s0983/02a.lm2	7	PASS		right
+book229_s1140_01b	DIRECT	s1140/01b.lm2	42	refused by words (tool)		refused by words (book number)
+book229_s1140_01b_letter	LETTER	s1140/01b.lm2	42	exit 126	a call of a post was not made: a place of this TYPE is not interpreted yet: @Contract	refused by words (book number)
+book229_s1430_05a	DIRECT	s1430/05a.lm2	7	refused by words (tool)		refused by words (book number)
+book229_s1430_05a_letter	LETTER	s1430/05a.lm2	7	PASS		right
+book229_s1548_03a	DIRECT	s1548/03a.lm2	0	refused by words (tool)		refused by words (book number)
+book229_s1548_03a_letter	LETTER	s1548/03a.lm2	0	PASS		right
+book229_s1646_01b	DIRECT	s1646/01b.lm2	отказ поле Inner отсутствует непосредственно в D	refused by words (tool)		right (book refuses)
+book229_s1646_01b_letter	LETTER	s1646/01b.lm2	отказ поле Inner отсутствует непосредственно в D	exit 3		another (book refuses; tool ran)
+book229_s1652_01a	DIRECT	s1652/01a.lm2	0	refused by words (tool)		refused by words (book number)
+book229_s1652_01a_letter	LETTER	s1652/01a.lm2	0	exit 126	a call of a post was not made: a path whose Structure is not found is not interpreted yet	refused by words (book number)
+book229_s1652_01b	DIRECT	s1652/01b.lm2	3	refused by words (tool)		refused by words (book number)
+book229_s1652_01b_letter	LETTER	s1652/01b.lm2	3	exit 126	a call of a post was not made: a path whose Structure is not found is not interpreted yet	refused by words (book number)
+book229_s1913_03a	DIRECT	s1913/03a.lm2	17	refused by words (tool)		refused by words (book number)
+book229_s1913_03a_letter	LETTER	s1913/03a.lm2	17	exit 126	a call of a post was not made: a path that names no one value is not interpreted yet	refused by words (book number)
+book229_s1913_03b	DIRECT	s1913/03b.lm2	11	refused by words (tool)		refused by words (book number)
+book229_s1913_03b_letter	LETTER	s1913/03b.lm2	11	exit 126	a call of a post was not made: a path that names no one value is not interpreted yet	refused by words (book number)
+book229_s2046_03a	DIRECT	s2046/03a.lm2	33	refused by words (tool)		refused by words (book number)
+book229_s2046_03a_letter	LETTER	s2046/03a.lm2	33	exit 126	a call of a post was not made: a place of this TYPE is not interpreted yet	refused by words (book number)
+book229_s2046_03b	DIRECT	s2046/03b.lm2	30	refused by words (tool)		refused by words (book number)
+book229_s2046_03b_letter	LETTER	s2046/03b.lm2	30	exit 126	a call of a post was not made: a place of this TYPE is not interpreted yet	refused by words (book number)
+book229_s2092_01a	DIRECT	s2092/01a.lm2	6	refused by words (tool)		refused by words (book number)
+book229_s2092_01a_letter	LETTER	s2092/01a.lm2	6	exit 126	a call of a post was not made: a place of this TYPE is not interpreted yet	refused by words (book number)
+book229_s2113_04a	DIRECT	s2113/04a.lm2	3	refused by words (tool)		refused by words (book number)
+book229_s2113_04a_letter	LETTER	s2113/04a.lm2	3	exit 126	a call of a post was not made: sys.descriptor of a value is not interpreted yet	refused by words (book number)
+book229_s2177_03a	DIRECT	s2177/03a.lm2	1	refused by words (tool)		refused by words (book number)
+book229_s2177_03a_letter	LETTER	s2177/03a.lm2	1	exit 126	a call of a post was not made: a name that no place of the method has is not interpreted yet	refused by words (book number)
+book229_s2177_03b	DIRECT	s2177/03b.lm2	0	refused by words (tool)		refused by words (book number)
+book229_s2177_03b_letter	LETTER	s2177/03b.lm2	0	exit 126	a call of a post was not made: a name that no place of the method has is not interpreted yet	refused by words (book number)
+book229_s2177_04a	DIRECT	s2177/04a.lm2	1	refused by words (tool)		refused by words (book number)
+book229_s2177_04a_letter	LETTER	s2177/04a.lm2	1	exit 126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	refused by words (book number)
+book229_s2177_04b	DIRECT	s2177/04b.lm2	0	refused by words (tool)		refused by words (book number)
+book229_s2177_04b_letter	LETTER	s2177/04b.lm2	0	exit 126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	refused by words (book number)
+book229_s2207_01a	DIRECT	s2207/01a.lm2	2	refused by words (tool)		refused by words (book number)
+book229_s2207_01a_letter	LETTER	s2207/01a.lm2	2	exit 126	a call of a post was not made: sys.descriptor of a value is not interpreted yet	refused by words (book number)
+book229_s2207_01b	DIRECT	s2207/01b.lm2	1	refused by words (tool)		refused by words (book number)
+book229_s2207_01b_letter	LETTER	s2207/01b.lm2	1	exit 126	a call of a post was not made: sys.descriptor of a value is not interpreted yet	refused by words (book number)
+book229_s2207_02b	DIRECT	s2207/02b.lm2	0	refused by words (tool)		refused by words (book number)
+book229_s2207_02b_letter	LETTER	s2207/02b.lm2	0	exit 126	a call of a post was not made: sys.descriptor of a value is not interpreted yet	refused by words (book number)
+book229_s2344_01a	DIRECT	s2344/01a.lm2	2	refused by words (tool)		refused by words (book number)
+book229_s2344_01a_letter	LETTER	s2344/01a.lm2	2	exit 126	a call of a post was not made: sys.descriptor of a value is not interpreted yet	refused by words (book number)
+book229_s2344_01b	DIRECT	s2344/01b.lm2	3	refused by words (tool)		refused by words (book number)
+book229_s2344_01b_letter	LETTER	s2344/01b.lm2	3	exit 126	a call of a post was not made: sys.descriptor of a value is not interpreted yet	refused by words (book number)
+book229_s2344_02a	DIRECT	s2344/02a.lm2	3	refused by words (tool)		refused by words (book number)
+book229_s2344_02a_letter	LETTER	s2344/02a.lm2	3	exit 126	a call of a post was not made: sys.descriptor of a value is not interpreted yet	refused by words (book number)
+book229_s2370_03b	DIRECT	s2370/03b.lm2	отказ несколько вхождений одной ссылки	exit 16		right (book refuses)
+book229_s2370_03b_letter	LETTER	s2370/03b.lm2	отказ несколько вхождений одной ссылки	exit 126	a call of a post was not made: sys.indexof: the field does not stand once among the elements of the parent	right (book refuses)
+book229_s2433_04a	DIRECT	s2433/04a.lm2	8	refused by words (tool)		refused by words (book number)
+book229_s2433_04a_letter	LETTER	s2433/04a.lm2	8	exit 126	a call of a post was not made: a statement of this form is not interpreted yet	refused by words (book number)
+book229_s2499_03a	DIRECT	s2499/03a.lm2	9	PASS		right
+book229_s2499_03a_letter	LETTER	s2499/03a.lm2	9	PASS		right
+book229_s2542_01a	DIRECT	s2542/01a.lm2	9	refused by words (tool)		refused by words (book number)
+book229_s2542_01a_letter	LETTER	s2542/01a.lm2	9	exit 126	a call of a post was not made: a path into a Structure written as a merge is not interpreted yet: take it into	refused by words (book number)
+book229_s2542_01b	DIRECT	s2542/01b.lm2	5	refused by words (tool)		refused by words (book number)
+book229_s2542_01b_letter	LETTER	s2542/01b.lm2	5	exit 126	a call of a post was not made: a path into a Structure written as a merge is not interpreted yet: take it into	refused by words (book number)
+book229_s2560_01a	DIRECT	s2560/01a.lm2	1	exit 134	lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet	signal / no answer (exit 134)
+book229_s2560_01a_letter	LETTER	s2560/01a.lm2	1	exit 126		signal / no answer (126, no words)
+book229_s2560_01c	DIRECT	s2560/01c.lm2	1	exit 134	lmx: merge: a branch qualified `independent` and `immutable` was to be copied: retaining it is not written yet	signal / no answer (exit 134)
+book229_s2560_01c_letter	LETTER	s2560/01c.lm2	1	exit 126		signal / no answer (126, no words)
+book229_s2933_01a	DIRECT	s2933/01a.lm2	9	refused by words (tool)		refused by words (book number)
+book229_s2933_01a_letter	LETTER	s2933/01a.lm2	9	exit 126	a call of a post was not made: a call of what is not one method of the program is not interpreted yet	refused by words (book number)
+book229_s2933_02a	DIRECT	s2933/02a.lm2	15	exit 15		right
+book229_s2933_02a_letter	LETTER	s2933/02a.lm2	15	exit 126	a call of a post was not made: a name that no place of the method has is not interpreted yet	refused by words (book number)
+book229_s3215_01a	DIRECT	s3215/01a.lm2	7	refused by words (tool)		refused by words (book number)
+book229_s3215_01a_letter	LETTER	s3215/01a.lm2	7	exit 126	a call of a post was not made: a named block of several expressions in an operation is not interpreted yet	refused by words (book number)
+book229_s3527_01a	DIRECT	s3527/01a.lm2	22	PASS		right
+book229_s3527_01a_letter	LETTER	s3527/01a.lm2	22	exit 126	a call of a post was not made: a call of a function of C that the program's own text does not call this way: c	refused by words (book number)
+book229_s3527_01b	DIRECT	s3527/01b.lm2	11	exit 11		right
+book229_s3527_01b_letter	LETTER	s3527/01b.lm2	11	exit 126	a call of a post was not made: a call of a function of C that the program's own text does not call this way: c	refused by words (book number)
+book229_s3611_03b	DIRECT	s3611/03b.lm2	отказ required, x заполнен из активного вызова без явного аргумента	exit 16		right (book refuses)
+book229_s3611_03b_letter	LETTER	s3611/03b.lm2	отказ required, x заполнен из активного вызова без явного аргумента	exit 126	a call of a post was not made: required: no actual of this call supplied the input	right (book refuses)
+book229_s3611_04a	DIRECT	s3611/04a.lm2	1	PASS		right
+book229_s3611_04a_letter	LETTER	s3611/04a.lm2	1	PASS		right
+book229_s3611_04b	DIRECT	s3611/04b.lm2	8	exit 8		right
+book229_s3611_04b_letter	LETTER	s3611/04b.lm2	8	exit 8		right
+book229_s3921_04a	DIRECT	s3921/04a.lm2	1	refused by words (tool)		refused by words (book number)
+book229_s3921_04a_letter	LETTER	s3921/04a.lm2	1	exit 126	a call of a post was not made: a path through a call that gives no pointer to a record of C is not interpreted	refused by words (book number)

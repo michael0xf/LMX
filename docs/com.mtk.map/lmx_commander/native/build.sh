@@ -148,6 +148,11 @@ if [ "$with_db" = 1 ]; then CFLAGS="$CFLAGS -DLMX_NAV_SERVERS"; fi
 LMX_CSOURCES=
 sh "$app/prepare.sh" "$LMX_LIBRARIES" "$dir/prepared/dyad" "$dir/rows" || exit 2
 packages_apply "$dir/rows" "$dir/product/lmx.c" || exit 2
+# The navigator calls SQLite from C even if no interpreted db.sqlite
+# method survived the compact start. Use the same bundled implementation.
+if [ "$start" = compact ] && ! grep -Fq '#include <lmx_sqlite3.c>' "$dir/product/lmx.c"; then
+    LMX_CSOURCES="$LMX_CSOURCES $vendor/sqlite3/lmx_sqlite3.c"
+fi
 # Keep vendor warnings separate from the generated product's strict flags.
 vf=
 for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done

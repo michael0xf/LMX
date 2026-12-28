@@ -3198,3 +3198,51 @@ return at that entry is bare» go.
 **Rows:** `return: 3` alone: 3; `return: 3` in a method called from the root as its last statement: that call's
 value; the handler of the root with `return: 3`: 3, with `Probe\six()` last: 6, with an assignment last: 0;
 `return` bare: 0 (root_return); `return: "text"`: 0.
+
+**Section 76, the books are mended: cb256c75d (mac-opus, 27 Dec 22:28), read by me on main.** html semantics :3643 (en)
+and :3644 (ru), docs/spec/LMX_semantics :66 in both editions, provenance/semantics-book.md. The words «so return at
+that entry is bare» and «its `return` has no argument» stand nowhere. The list of what supplies none is the one I
+gave him on his question: «the condition of an `if:`, a loop's step, element retrieval or condition test, a bare
+`return` or another transfer», with «the last statement of a body that an `if:` took counts, and a loop at the end
+of the root supplies none» (the book's three words for a loop's head are of :1741). Owed by the kernel, said in his
+commit: 227 and 228 give 0 for a call that stands last in the body of an `if:` at the root, where the rule gives
+its value (call_in_if 85); helper, 229. DECISIONS#root-exit-value is Opus's, with the release.
+
+## 77. A method that describes a result and ends without `return: value`, and its value is used (27 Dec, late; Opus, from Astra's g0577/04b; D, mine; read, nothing run)
+
+`Part: return: int`, `read:` with `x :int 6`, `x += 1` and no `return:`; `Probe` returns `Part\read()`: exit 106 on
+the candidate of 228, a number nobody wrote. **The book has the rule and the table of who checks it; nothing is to
+be invented.**
+- **The call has no value.** 8.1 (:1352): «Each activation obtains its own result when `return: value` executes in
+  CODE. Bare return exits without a value; ordinary completion of the body likewise leaves the call without a
+  return value». So such an end is lawful in itself, and a call that ignores the result is right. And 2.2: an absent
+  primitive «holds neither an indeterminate number nor space set aside»; absence is not zero.
+- **Using it is «reading … that has no value yet», and 9.1.4 says who checks that:** «The types of operands, reading
+  a local place that has no value yet, access, and writing to a constant by name are checked by compiled L3 once,
+  when the code is compiled … The interpreter checks them when it reaches the operation. There are no other
+  automatic checks»; and of native L2, that what it checks while running is the lengths of Arrays and `running`.
+So, by mode:
+1. **At translation, every level, where it is certain:** the target of the call is seen and its body holds no
+   `return: value` at all. The use of its value is refused by words that name the method (:1854, «A statically
+   known incompatibility in a call's data is diagnosed when that call is compiled»). g0577/04b is this case, and
+   Astra-1's reading of a refusal is right for it.
+2. **The interpreter, L2 and L3:** when a call that ended without a value is asked for it, the implicit failure
+   `interpreter`, with the method named. A call whose value nobody takes goes on.
+3. **Compiled L3:** once, at compilation: a use of the value of a seen target whose body can come to its end, or to
+   a bare `return`, is refused. The rule of «can come to its end» is the ordinary conservative one of such a check
+   and is written once for the walk: a body does not come to its end where its last statement is `return: value`
+   or `throw:`, an `if:` with a last `else:` all of whose bodies do not, a block whose last statement does not, a
+   loop with no condition and no `break`.
+4. **Compiled L2:** no check while it runs: the callee cannot know whether its caller takes the value, and the list
+   of 9.1.4 is closed. It is C's own rule, the machine contract (:3632): the value is undefined when used. The
+   translator says a `warning` (the book's word, :2137) where it sees a target that can end so and a use of its
+   value; case 1 is refused there too.
+- **Not chosen:** a stop at the end of every method that describes a result (it would refuse the lawful call that
+  takes no value); a flag handed back at every call (paid by every call: «the checks … must be cheap»).
+- **A count first** (finder, or the walk's own census): methods with a declared result whose body holds no
+  `return: value`; and those whose body can come to its end. Over the kernel, its tests and programs, the libraries
+  and the books' programs. Line 1 is written at once; the warning and line 3 after the count.
+**Rows.** g0577/04b: refused at translation, the method named. The same `read` called as a statement, its value not
+taken: runs. A method with `return: value` in one branch of an `if:` and none in the other, the value used on the
+valueless branch: the interpreter, the implicit `interpreter`; compiled L3, refused at compilation; compiled L2,
+translated with the `warning`. `if:` and `else:` both returning: no warning and no refusal.

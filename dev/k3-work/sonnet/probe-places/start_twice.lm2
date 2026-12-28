@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# which step of a second parser's start refuses, in R0's own turn
+immutable:
+    StartTwice:
+        import: @layout
+        return: int
+        run:
+            item :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            c.printf("cell %d, children %d\n" (cast: (int) ((roots\parser)@ != 0)) (cast: (int) Thread\item_to_size_t\count(item)))
+            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            graph :@KernelLmx Graph\arena_parent_count\create(own 0 0U)
+            service :@KernelLmx Thread\arena_graph_limit\create(own, graph, (cast: (ulong) -1))
+            c.printf("own %d graph %d service %d\n" (cast: (int) (own != 0)) (cast: (int) (graph != 0)) (cast: (int) (service != 0)))
+            c.printf("body %d\n" Calls\arena_graph_body\put(own graph @(ParserService\arena_lexical_result\serve)))
+            c.printf("add %d\n" Thread\arena_parent_child\add(arena item service))
+            schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+            c.printf("wait %d\n" Schedule\item_now\wait(schedule Clock\ulong\now()))
+            c.printf("start %d\n" RunningLane\arena_schedule\start(own schedule))
+            second :@KernelLmx ParserService\arena_thread\start(arena item)
+            c.printf("start by the method %d\n" (cast: (int) (second != 0)))
+            return: 0

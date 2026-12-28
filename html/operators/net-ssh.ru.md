@@ -419,7 +419,8 @@
   Проверим, успешно ли завершился вызов `session_handshake`.
 
   ```lm2
-  int: status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
+  int:
+      status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -816,7 +817,8 @@ IsNonblocking:
   Сверим ответ `session_free` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net.ssh\libssh2\session_free(session), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\session_free(session), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2075,7 +2077,8 @@ IsNonblocking:
   Сверим ответ `publickey_shutdown` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2483,7 +2486,8 @@ IsNonblocking:
   Сверим ответ `channel_free` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2618,7 +2622,8 @@ IsNonblocking:
   Сверим ответ `channel_eof` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4140,7 +4145,8 @@ SFTP и SCP задают файловый обмен с собственными
   Сверим ответ `sftp_shutdown` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

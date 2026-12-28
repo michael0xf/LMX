@@ -943,7 +943,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_net_set_block` succeeded.
 
   ```lm2
-  int: status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
+  int:
+      status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

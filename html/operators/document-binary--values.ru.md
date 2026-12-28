@@ -121,7 +121,8 @@
   Измерим отклонение результата `SwapFloat` от опорного значения `reference`.
 
   ```lm2
-  float: observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
+  float:
+      observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

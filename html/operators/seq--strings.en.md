@@ -2023,7 +2023,8 @@ Two groups plus the entire match require three slots.
   Compare the result of `ks_resize` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := seq.klib\ks_resize(s size), matches := observed = expected
+  int:
+      observed := seq.klib\ks_resize(s size), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

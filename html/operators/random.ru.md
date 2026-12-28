@@ -2526,7 +2526,8 @@ FirstDraw:
   Измерим отклонение результата `randf` от опорного значения `reference`.
 
   ```lm2
-  float: observed := random.sdl\randf(), difference := observed - reference
+  float:
+      observed := random.sdl\randf(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2743,7 +2744,8 @@ FirstDraw:
   Получим номер грани игрального кубика.
 
   ```lm2
-  uint32_t: sides := 6, face := random.pcg_c\pcg32_boundedrand(sides) + 1
+  uint32_t:
+      sides := 6, face := random.pcg_c\pcg32_boundedrand(sides) + 1
   ```
 
   Вызов даёт число от 0 до 5. После прибавления единицы доступны грани 1–6.

@@ -196,7 +196,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Record the answer from `TIFFIsTiled` and count true results.
 
   ```lm2
-  int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
+  int:
+      matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
   if: flag
       matches += 1
   ```
@@ -563,7 +564,8 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
   Compare the result of `TIFFReadDirectory` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
+  int:
+      observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1046,7 +1048,8 @@ Before writing, set dimensions, sample types and data organization through tags.
   Compare the result of `TIFFFlush` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
+  int:
+      observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

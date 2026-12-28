@@ -1739,7 +1739,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_ipcrypt_bytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2209,7 +2210,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_stream_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.

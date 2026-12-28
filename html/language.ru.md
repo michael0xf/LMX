@@ -17,7 +17,8 @@
 
 ```lmx
 observer:
-    int: last := 0, total := 0
+    int:
+        last := 0, total := 0
     return: int
     events:
         value :int

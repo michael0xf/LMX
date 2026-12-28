@@ -242,7 +242,8 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   Для фильтра с шириной перехода 0,1 зададим подавление 60 дБ.
 
   ```lm2
-  float: transition := 0.1, attenuation := 60.0
+  float:
+      transition := 0.1, attenuation := 60.0
   taps :uint audio.dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
   ```
 

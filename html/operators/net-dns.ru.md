@@ -48,7 +48,8 @@ DNS превращает имя в адрес и возвращает други
   Подготовим запрос адреса IPv4 для имени example.com. Передадим это имя в строке C name. Число 1 обозначает класс Internet и тип записи A, а номер 42 позволит узнать ответ.
 
   ```lm2
-  int: dnsClass := 1, recordType := 1
+  int:
+      dnsClass := 1, recordType := 1
   queryId :ushort 42
   packet :@uchar
   int:
@@ -2761,7 +2762,8 @@ Resolver хранит серверы, параметры и активные з�
   Сверим ответ `ares_library_init` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net.dns\cares\ares_library_init(flags), matches := observed = expected
+  int:
+      observed := net.dns\cares\ares_library_init(flags), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

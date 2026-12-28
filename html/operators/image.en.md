@@ -2835,7 +2835,8 @@ LastPixel:
     canvas :image.olive\Olivec_Canvas
     return: native_bool
     run:
-        int: column := 1, row := 2
+        int:
+            column := 1, row := 2
         return: image.olive\olivec_in_bounds(canvas column row)
 ```
 
@@ -3031,7 +3032,8 @@ Resizing produces an image with different dimensions. The filter determines how 
   Compare the result of `stbir_build_samplers` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
+  int:
+      observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3631,7 +3633,8 @@ Resizing produces an image with different dimensions. The filter determines how 
   Compare the result of `stbir_resize_extended` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
+  int:
+      observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

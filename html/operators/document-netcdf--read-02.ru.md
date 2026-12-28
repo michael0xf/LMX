@@ -2431,7 +2431,8 @@ stride выбирает расстояние между соседними эл�
   Проверим, успешно ли завершился вызов `ncrecget`.
 
   ```lm2
-  int: status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

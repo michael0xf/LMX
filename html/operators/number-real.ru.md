@@ -91,7 +91,8 @@
   Сверим ответ `mpf_const_0` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1551,7 +1552,8 @@
   Сверим ответ `bfdec_get_int32` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
+  int:
+      observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1868,7 +1870,8 @@
   Сверим ответ `is_nan` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.real\libbf\is_nan(a), matches := observed = expected
+  int:
+      observed := number.real\libbf\is_nan(a), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2707,7 +2710,8 @@ ComparePrecise:
   Сверим ответ `mpf_abs` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3746,7 +3750,8 @@ ComparePrecise:
   Сверим ответ `mpf_normalize` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4057,7 +4062,8 @@ ComparePrecise:
   Сверим ответ `mpf_cos` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4365,7 +4371,8 @@ ComparePrecise:
   Сверим ответ `mpf_ln` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4655,7 +4662,8 @@ ComparePrecise:
   Сверим ответ `resize` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.real\libbf\resize(r len), matches := observed = expected
+  int:
+      observed := number.real\libbf\resize(r len), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

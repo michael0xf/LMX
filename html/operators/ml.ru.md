@@ -6176,7 +6176,8 @@ LinearOutput:
 PredictionLoss:
     return: double
     run:
-        double: prediction := 3.0, target := 1.0
+        double:
+            prediction := 3.0, target := 1.0
         return: ml.afan_neural_network\compute_error(prediction target)
 ```
 
@@ -7622,7 +7623,8 @@ FixedPrediction:
   Сравним результат `kad_size_var` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
+  int:
+      measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

@@ -937,7 +937,8 @@
   Сверим ответ `redisReconnect` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected
+  int:
+      observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2266,7 +2267,8 @@ RESP-парсер принимает порции байтов и собирае
   Сверим ответ `redisBufferRead` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected
+  int:
+      observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3348,7 +3350,8 @@ Adapter цикла событий регистрирует чтение, зап�
   Измерим отклонение результата `redisPollGetNow` от опорного значения `reference`.
 
   ```lm2
-  double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference
+  double:
+      observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4802,7 +4805,8 @@ Adapter цикла событий регистрирует чтение, зап�
   Сверим ответ `redisBufferWrite` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected
+  int:
+      observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -5596,7 +5600,8 @@ Adapter цикла событий регистрирует чтение, зап�
   Сверим ответ `redisLibevAttach` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected
+  int:
+      observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

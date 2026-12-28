@@ -5381,7 +5381,8 @@ LDAP — протокол доступа к каталогу, например �
 
   ```lm2
   info :@os.apr_util\apr_ldap_err_t
-  int: status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
+  int:
+      status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
   ```
 
   При успехе поле reason содержит название реализации. Прочитайте его до очистки пула.
@@ -5502,7 +5503,8 @@ LDAP — протокол доступа к каталогу, например �
   Перед перезапуском службы закроем все соединения LDAP и завершим работу подсистемы TLS.
 
   ```lm2
-  int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
+  int:
+      status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
   ```
 
   При успехе получим 1. На платформах, где отдельная очистка не нужна, функция тоже возвращает код 0.
@@ -5532,7 +5534,8 @@ LDAP — протокол доступа к каталогу, например �
 
   ```lm2
   detail :@os.apr_util\apr_ldap_err_t
-  int: status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
+  int:
+      status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
   ```
 
   Код 0 подтверждает завершение инициализации. Для проверки сертификата сервера потребуются настройки доверенных центров сертификации.
@@ -6193,7 +6196,8 @@ Skip list хранит элементы в заданном порядке ср�
   Сравним результат `GetNumLogicalCPUCores` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
+  int:
+      measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -7401,7 +7405,8 @@ Skip list хранит элементы в заданном порядке ср�
   Сохраним ответ `ldap_is_ldap_url` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
+  int:
+      matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
   if: flag
       matches += 1
   ```
@@ -7886,7 +7891,8 @@ Skip list хранит элементы в заданном порядке ср�
   Сверим ответ `os_thread_equal` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
+  int:
+      observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

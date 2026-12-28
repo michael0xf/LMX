@@ -1374,7 +1374,8 @@ A file can contain several fonts. Select an offset and initialize before reading
   Compare the result of `stbtt_GetNumberOfFonts` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
+  int:
+      measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

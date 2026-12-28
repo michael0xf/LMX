@@ -607,7 +607,8 @@ FFT переводит блок между временным и частотн�
   Сверим ответ `fft_execute` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
+  int:
+      observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

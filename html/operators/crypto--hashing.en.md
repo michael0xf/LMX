@@ -510,7 +510,8 @@ Family parameters select the output size; keyed forms also accept a key.
   How much space does a hexadecimal display of `crypto_generichash_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2173,7 +2174,8 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   How much space does a hexadecimal display of `crypto_hash_sha256_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2958,7 +2960,8 @@ This family includes operations on Keccak state and result-producing functions b
   How much space does a hexadecimal display of `crypto_hash_sha3256_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.

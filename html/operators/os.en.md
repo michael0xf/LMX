@@ -5708,7 +5708,8 @@ You can now read or change connection options. The `option` number determines th
 
   ```lm2
   info :@os.apr_util\apr_ldap_err_t
-  int: status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
+  int:
+      status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
   ```
 
   On success the reason field names the toolkit. Read it before clearing the pool.
@@ -5829,7 +5830,8 @@ You can now read or change connection options. The `option` number determines th
   Close all LDAP connections before restarting the service, then finish using its TLS subsystem.
 
   ```lm2
-  int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
+  int:
+      status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
   ```
 
   On success finished is 1. Platforms that need no separate cleanup also return status 0.
@@ -5859,7 +5861,8 @@ You can now read or change connection options. The `option` number determines th
 
   ```lm2
   detail :@os.apr_util\apr_ldap_err_t
-  int: status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
+  int:
+      status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
   ```
 
   Status 0 confirms initialization. Server certificate verification also requires trusted certificate authorities.
@@ -6528,7 +6531,8 @@ A category and priority characterize a log entry; an error message describes the
   Compare the result of `GetNumLogicalCPUCores` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
+  int:
+      measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -7753,7 +7757,8 @@ LDAP context and options prepare a connection and parse directory-service addres
   Record the answer from `ldap_is_ldap_url` and count true results.
 
   ```lm2
-  int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
+  int:
+      matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
   if: flag
       matches += 1
   ```
@@ -8245,7 +8250,8 @@ Conversions associate a portable resource representation with its platform handl
   Compare the result of `os_thread_equal` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
+  int:
+      observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

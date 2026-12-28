@@ -184,7 +184,8 @@ Encode bit sequences and detect or correct errors.
   Count the flags set in the byte 0x35.
 
   ```lm2
-  uint: mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
+  uint:
+      mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
   ```
 
   The binary spelling 00110101 has four set bits.

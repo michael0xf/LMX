@@ -950,7 +950,8 @@ OverlappingDiscs:
   Измерим отклонение результата `c2Dot` от опорного значения `reference`.
 
   ```lm2
-  float: observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - reference
+  float:
+      observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

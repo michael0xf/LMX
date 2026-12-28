@@ -1231,7 +1231,8 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   Compare the result of `qnsearch_step` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
+  int:
+      observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

@@ -773,7 +773,8 @@ Vector components, arithmetic, norms, directions and products.
   Measure how far the result of `vec3_hadd` lies from `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
+  float:
+      observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2482,7 +2483,8 @@ Vector components, arithmetic, norms, directions and products.
   Test whether the nonzero grid vectors (2, 1) and (−1, 2) are perpendicular.
 
   ```lm2
-  int: product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
+  int:
+      product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
   ```
 
   Their dot product is −2 + 2 = 0. They form a right angle.
@@ -3803,7 +3805,8 @@ Vector components, arithmetic, norms, directions and products.
   Compare the result of `ivec3_norm` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
+  int:
+      observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6488,7 +6491,8 @@ Vector components, arithmetic, norms, directions and products.
   Measure how far the result of `perlin_vec4` lies from `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
+  float:
+      observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

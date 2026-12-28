@@ -1063,7 +1063,8 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 BlockWithHeader:
     return: int
     run:
-        int: sourceBytes := 10, capacity := archive.lz4\compressBound(sourceBytes)
+        int:
+            sourceBytes := 10, capacity := archive.lz4\compressBound(sourceBytes)
         if: capacity = 0
             return: 0
         return: capacity + 4
@@ -1663,7 +1664,8 @@ CompressionMargin:
   Сверим ответ `deflateReset` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := archive.zlib\deflateReset(strm), matches := observed = expected
+  int:
+      observed := archive.zlib\deflateReset(strm), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2689,7 +2691,8 @@ CompressionMargin:
   Сверим ответ `mz_deflateEnd` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected
+  int:
+      observed := archive.miniz\mz_deflateEnd(pStream), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2845,7 +2848,8 @@ CompressionMargin:
   Сверим ответ `LZ4F_compressionLevel_max` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = expected
+  int:
+      observed := archive.lz4\LZ4F_compressionLevel_max(), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -1762,7 +1762,8 @@ This family transforms addresses with a selected key; variants differ in input f
   How much space does a hexadecimal display of `crypto_ipcrypt_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2232,7 +2233,8 @@ Functions produce a byte stream or combine it with a message using XOR.
   How much space does a hexadecimal display of `crypto_stream_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_stream_keybytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.

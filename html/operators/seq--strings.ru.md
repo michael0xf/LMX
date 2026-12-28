@@ -2017,7 +2017,8 @@ MatchSlots:
   Сверим ответ `ks_resize` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := seq.klib\ks_resize(s size), matches := observed = expected
+  int:
+      observed := seq.klib\ks_resize(s size), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -1423,7 +1423,8 @@ Rotation representation, quaternion composition and interpolation.
   Measure how far the result of `quat_imaglen` lies from `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
+  float:
+      observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2620,7 +2621,8 @@ Rotation representation, quaternion composition and interpolation.
   The quaternion q turns a camera by a quarter turn. Express the angle in degrees.
 
   ```lm2
-  float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
+  float:
+      radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
   ```
 
   About 1.57 radians converts to 90°.

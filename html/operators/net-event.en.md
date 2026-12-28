@@ -180,7 +180,8 @@ Completion operations close an exchange or release resources owned by an object.
   Check whether `evutil_closesocket` succeeded.
 
   ```lm2
-  int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
+  int:
+      status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -713,7 +714,8 @@ A timeout determines the next handler invocation or the completion of a pending 
   Check whether `remove_timer` succeeded.
 
   ```lm2
-  int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0
+  int:
+      status := net.event\libevent\remove_timer(ev), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1036,7 +1038,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `evrpc_make_request` succeeded.
 
   ```lm2
-  int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
+  int:
+      status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

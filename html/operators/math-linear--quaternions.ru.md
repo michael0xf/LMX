@@ -1423,7 +1423,8 @@
   Измерим отклонение результата `quat_imaglen` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
+  float:
+      observed := math.linear\cglm\quat_imaglen(q), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2579,7 +2580,8 @@
   Кватернион q задаёт поворот камеры на четверть оборота. Выразим угол в градусах.
 
   ```lm2
-  float: radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
+  float:
+      radians := math.linear\cglm\quat_angle(q), degrees := radians * 57.29578
   ```
 
   Из 1,57 радиана получим примерно 90°.

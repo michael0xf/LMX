@@ -254,7 +254,8 @@ Writing sends prepared data and reports how much of the operation completed.
   Compare the result of `hid_write` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
+  int:
+      observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

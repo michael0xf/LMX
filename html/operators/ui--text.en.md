@@ -3088,7 +3088,8 @@ Nk_str_len returns the code-point count; nk_str_len_char returns the byte count.
   Compare the result of `nk_str_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
+  int:
+      measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

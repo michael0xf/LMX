@@ -940,7 +940,8 @@ A synchronous context waits for command replies. An asynchronous context attache
   Compare the result of `redisReconnect` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected
+  int:
+      observed := db.redis\hiredis\redisReconnect(c), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2281,7 +2282,8 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   Compare the result of `redisBufferRead` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected
+  int:
+      observed := db.redis\hiredis\redisBufferRead(c), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3364,7 +3366,8 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
   Measure how far the result of `redisPollGetNow` lies from `reference`.
 
   ```lm2
-  double: observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference
+  double:
+      observed := db.redis\hiredis\redisPollGetNow(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4868,7 +4871,8 @@ SDS strings track length and capacity separately from content. They can grow or 
   Compare the result of `redisBufferWrite` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected
+  int:
+      observed := db.redis\hiredis\redisBufferWrite(c done), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5666,7 +5670,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   Compare the result of `redisLibevAttach` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected
+  int:
+      observed := db.redis\hiredis\redisLibevAttach(ac), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

@@ -4410,7 +4410,8 @@
   Сравним результат `plm_get_width` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
+  int:
+      measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4904,7 +4905,8 @@ CanReadStartCode:
   Сверим ответ `nestegg_read_reset` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
+  int:
+      observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

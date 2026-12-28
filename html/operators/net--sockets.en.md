@@ -1460,7 +1460,8 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Measure how far the result of `dyad_getTime` lies from `reference`.
 
   ```lm2
-  double: observed := net.dyad\dyad_getTime(), difference := observed - reference
+  double:
+      observed := net.dyad\dyad_getTime(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

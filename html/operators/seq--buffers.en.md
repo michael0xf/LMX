@@ -1289,7 +1289,8 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   Measure how far the result of `kf_gammap` lies from `reference`.
 
   ```lm2
-  double: observed := seq.klib\kf_gammap(s z), difference := observed - reference
+  double:
+      observed := seq.klib\kf_gammap(s z), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

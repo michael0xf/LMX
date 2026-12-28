@@ -2972,7 +2972,8 @@ UnpackLetters:
     @: block letters
     return: int
     run:
-        int: packedBytes := 8, capacity := 3
+        int:
+            packedBytes := 8, capacity := 3
         return: image.cute_png\cp_inflate(block packedBytes letters capacity)
 ```
 
@@ -2995,7 +2996,8 @@ DecodeInvalidHeader:
     descriptor :@image.qoi\qoi_desc
     return: @
     run:
-        int: size := 22, channels := 4
+        int:
+            size := 22, channels := 4
         return: image.qoi\qoi_decode(data size descriptor channels)
 ```
 

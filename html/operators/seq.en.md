@@ -4477,7 +4477,8 @@ Generators retain state between samples, distributions transform random values, 
   Measure how far the result of `crand32_real` lies from `reference`.
 
   ```lm2
-  double: observed := seq.stc\crand32_real(), difference := observed - reference
+  double:
+      observed := seq.stc\crand32_real(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

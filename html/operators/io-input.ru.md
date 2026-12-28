@@ -3558,7 +3558,8 @@ Gamepad или joystick — открытое устройство, которо�
   Сравним результат `GetNumJoystickHats` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
+  int:
+      measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4017,7 +4018,8 @@ Gamepad или joystick — открытое устройство, которо�
   Сравним результат `GetNumJoystickButtons` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
+  int:
+      measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4327,7 +4329,8 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   Сравним результат `GetNumGamepadTouchpads` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
+  int:
+      measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

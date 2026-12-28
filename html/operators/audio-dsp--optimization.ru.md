@@ -1223,7 +1223,8 @@
   Сверим ответ `qnsearch_step` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
+  int:
+      observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

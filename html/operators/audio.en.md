@@ -2342,7 +2342,8 @@ A volume control at 0 decibels preserves the source level. Convert it to an ampl
 UnchangedSample:
     return: float
     run:
-        float: decibels := 0.0, gain := audio.miniaudio\ma_volume_db_to_linear(decibels)
+        float:
+            decibels := 0.0, gain := audio.miniaudio\ma_volume_db_to_linear(decibels)
         return: gain * 0.25
 ```
 

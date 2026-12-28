@@ -2371,7 +2371,8 @@ Estimate the grid size for a continuous wavelet transform of eight samples. Each
 ScalePositions:
     return: int
     run:
-        int: samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)
+        int:
+            samples := 8, scales := math.transform\wavelib\getCWTScaleLength(samples)
         return: scales * samples
 ```
 

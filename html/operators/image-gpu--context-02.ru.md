@@ -426,7 +426,8 @@
   Измерим отклонение результата `sapp_widthf` от опорного значения `reference`.
 
   ```lm2
-  float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
+  float:
+      observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

@@ -22,7 +22,8 @@ This ordinary LMX method computes group count when groupSize > 0. For 1000 items
 
 ```lmx
 DispatchSize:
-    size_t: count := 1000, groupSize := 64
+    size_t:
+        count := 1000, groupSize := 64
     return: size_t
     groups:
         full :size_t (count / groupSize)

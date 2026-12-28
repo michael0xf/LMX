@@ -250,7 +250,8 @@ Design filters and process sample sequences.
   Set a transition width of 0.1 and 60 dB of attenuation.
 
   ```lm2
-  float: transition := 0.1, attenuation := 60.0
+  float:
+      transition := 0.1, attenuation := 60.0
   taps :uint audio.dsp\liquid_dsp\estimate_req_filter_len(transition attenuation)
   ```
 

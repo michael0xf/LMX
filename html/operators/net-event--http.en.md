@@ -2641,7 +2641,8 @@ A request retains HTTP message parameters and is associated with a connection; a
   Record the answer from `evhttp_request_is_owned` and count true results.
 
   ```lm2
-  int: matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
+  int:
+      matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
   if: flag
       matches += 1
   ```

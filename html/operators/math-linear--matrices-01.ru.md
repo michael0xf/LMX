@@ -70,7 +70,8 @@
   Измерим отклонение результата `mat2_det` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference
+  float:
+      observed := math.linear\cglm\mat2_det(m), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -3301,7 +3302,8 @@
   Измерим отклонение результата `mat3_det` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
+  float:
+      observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

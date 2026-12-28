@@ -1849,7 +1849,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `psa_key_id_is_builtin` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
+  int:
+      matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
   if: flag
       matches += 1
   ```
@@ -3870,7 +3871,8 @@ The following methods operate on the selected family’s state and data.
   How much space does a hexadecimal display of `crypto_kem_seedbytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -5881,7 +5883,8 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_mpi_lset` succeeded.
 
   ```lm2
-  int: status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
+  int:
+      status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

@@ -196,7 +196,8 @@ TIFF можно читать построчно, полосами или пли�
   Сохраним ответ `TIFFIsTiled` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
+  int:
+      matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
   if: flag
       matches += 1
   ```
@@ -563,7 +564,8 @@ TIFF можно читать построчно, полосами или пли�
   Сверим ответ `TIFFReadDirectory` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
+  int:
+      observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1042,7 +1044,8 @@ TIFF можно читать построчно, полосами или пли�
   Сверим ответ `TIFFFlush` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
+  int:
+      observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

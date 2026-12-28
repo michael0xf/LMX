@@ -539,7 +539,8 @@
 
   ```lm2
   step :ui.microui\mu_Real 0.5
-  int: flags := ui.microui\mu_number_ex(ctx amount step format options), redraw := flags = 4
+  int:
+      flags := ui.microui\mu_number_ex(ctx amount step format options), redraw := flags = 4
   ```
 
   При изменении числа перетаскиванием функция устанавливает флаг `MU_RES_CHANGE` со значением 4. Тогда `redraw` равно 1.

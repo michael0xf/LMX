@@ -300,7 +300,8 @@
   Сравним результат `xmlDictSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
+  int:
+      measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -973,7 +974,8 @@
   Сравним результат `xmlHashSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
+  int:
+      measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

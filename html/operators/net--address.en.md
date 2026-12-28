@@ -261,7 +261,8 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   Record the answer from `sockaddr_is_wildcard` and count true results.
 
   ```lm2
-  int: matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
+  int:
+      matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
   if: flag
       matches += 1
   ```

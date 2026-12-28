@@ -60,7 +60,8 @@ SDL_GetNumAllocations вызывается без аргументов и воз
   Сравним результат `GetNumAllocations` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
+  int:
+      measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3773,7 +3774,8 @@ PoolAlignment:
   Сверим ответ `tlsf_check` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
+  int:
+      observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -475,7 +475,8 @@
   Путь анимации равен 320 пикселям. Как далеко объект продвинется за первую половину времени при экспоненциальном разгоне?
 
   ```lm2
-  float: elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)
+  float:
+      elapsed := 0.5, pixels := 320.0 * math.linear\cglm\ease_exp_in(elapsed)
   ```
 
   Пройдена 1/32 пути, то есть 10 пикселей. Основное движение придётся на вторую половину.
@@ -1335,7 +1336,8 @@
 AnimatedPosition:
     return: float
     run:
-        float: time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)
+        float:
+            time := 0.5, progress := math.linear\cglm\glmc_ease_quad_in(time)
         return: progress * 100.0
 ```
 
@@ -1461,7 +1463,8 @@ AnimatedPosition:
   Найдём середину плавного перехода.
 
   ```lm2
-  float: t := 0.5, weight := math.linear\cglm\smooth(t)
+  float:
+      t := 0.5, weight := math.linear\cglm\smooth(t)
   ```
 
   При `t = 0.5` вес равен 0,5.

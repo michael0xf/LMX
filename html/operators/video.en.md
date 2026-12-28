@@ -4624,7 +4624,8 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   Compare the result of `plm_get_width` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
+  int:
+      measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -5118,7 +5119,8 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   Compare the result of `nestegg_read_reset` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
+  int:
+      observed := video.nestegg\nestegg_read_reset(context), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

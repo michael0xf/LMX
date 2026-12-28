@@ -1485,7 +1485,8 @@
   Сверим ответ `sys_mbox_valid` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
+  int:
+      observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -1344,7 +1344,8 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   WordCharacter:
       return: int
       run:
-          int: code := 55, result := text.sdl\isalnum(code)
+          int:
+              code := 55, result := text.sdl\isalnum(code)
           return: result != 0
   ```
 
@@ -2913,7 +2914,8 @@ Comparison determines string order; search locates a character or substring. Len
   Compare the result of `fnmatch_test` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := text.apr\fnmatch_test(pattern), matches := observed = expected
+  int:
+      observed := text.apr\fnmatch_test(pattern), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4920,7 +4922,8 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   The C string weight holds 2.75 kilograms. Convert it to grams.
 
   ```lm2
-  double: kilos := text.sdl\atof(weight), grams := kilos * 1000.0
+  double:
+      kilos := text.sdl\atof(weight), grams := kilos * 1000.0
   ```
 
   The result is 2750 grams. The input uses a decimal point.

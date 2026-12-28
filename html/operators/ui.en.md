@@ -2501,7 +2501,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Measure how far the result of `nk_window_get_width` lies from `reference`.
 
   ```lm2
-  float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
+  float:
+      observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

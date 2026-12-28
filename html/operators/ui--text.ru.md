@@ -3088,7 +3088,8 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
   Сравним результат `nk_str_len` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
+  int:
+      measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

@@ -533,7 +533,8 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   Проверим, успешно ли завершился вызов `ncmpi_sync_numrecs`.
 
   ```lm2
-  int: status := document.netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0
+  int:
+      status := document.netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

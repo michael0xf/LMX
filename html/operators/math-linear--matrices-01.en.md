@@ -70,7 +70,8 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   Measure how far the result of `mat2_det` lies from `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\mat2_det(m), difference := observed - reference
+  float:
+      observed := math.linear\cglm\mat2_det(m), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -3305,7 +3306,8 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   Measure how far the result of `mat3_det` lies from `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
+  float:
+      observed := math.linear\cglm\mat3_det(mat), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

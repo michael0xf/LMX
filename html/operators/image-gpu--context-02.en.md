@@ -426,7 +426,8 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   Measure how far the result of `sapp_widthf` lies from `reference`.
 
   ```lm2
-  float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
+  float:
+      observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

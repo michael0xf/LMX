@@ -6890,7 +6890,8 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
   Compute Euler’s constant using the digamma function. Its value at 1 is the negative of this constant.
 
   ```lm2
-  double: x := 1.0, gamma := 0.0 - math.integrate\stroud_rule\lmx_stroud_r8_psi(x)
+  double:
+      x := 1.0, gamma := 0.0 - math.integrate\stroud_rule\lmx_stroud_r8_psi(x)
   ```
 
   The result is approximately 0.577216.

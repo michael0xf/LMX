@@ -9723,7 +9723,8 @@ The number of logical processors can help you choose a worker count. When distri
   Leave one logical processor for the user interface and use the rest for worker threads.
 
   ```lm2
-  int: cores := os.thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1
+  int:
+      cores := os.thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1
   ```
 
   Eight processors give seven workers. If only one is available or the count is unknown, use one worker.

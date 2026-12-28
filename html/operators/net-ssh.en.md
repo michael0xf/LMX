@@ -434,7 +434,8 @@ The following methods operate on the selected family’s state and data.
   Check whether `session_handshake` succeeded.
 
   ```lm2
-  int: status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
+  int:
+      status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -840,7 +841,8 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `session_free` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net.ssh\libssh2\session_free(session), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\session_free(session), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2143,7 +2145,8 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `publickey_shutdown` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2560,7 +2563,8 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `channel_free` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2696,7 +2700,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `channel_eof` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4247,7 +4252,8 @@ Completion operations close an exchange or release resources owned by an object.
   Compare the result of `sftp_shutdown` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
+  int:
+      observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

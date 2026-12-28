@@ -2716,7 +2716,8 @@
   Сохраним ответ `nk_nine_slice_is_sub9slice` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
+  int:
+      matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
   if: flag
       matches += 1
   ```

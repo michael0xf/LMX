@@ -994,7 +994,8 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Check whether `nc_free_vlen` succeeded.
 
   ```lm2
-  int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1173,7 +1174,8 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Check whether `nc_free_string` succeeded.
 
   ```lm2
-  int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

@@ -1077,7 +1077,8 @@ An archive contains named entries with sizes and data. Open the archive, then se
   Check whether `zip_entry_close` succeeded.
 
   ```lm2
-  int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
+  int:
+      status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -4096,7 +4097,8 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   Compare the result of `unzClose` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := archive.minizip\unzClose(file), matches := observed = expected
+  int:
+      observed := archive.minizip\unzClose(file), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

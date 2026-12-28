@@ -150,7 +150,8 @@ Vector components, arithmetic, norms, directions and products.
   The vector readings holds four temperatures of 18, 20, 21 and 21 degrees. Find their mean.
 
   ```lm2
-  float: total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0
+  float:
+      total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0
   ```
 
   They sum to 80 and average 20 degrees.

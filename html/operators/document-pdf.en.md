@@ -2753,7 +2753,8 @@ Create a page with dimensions and content, then add it to the document. Page num
   Measure how far the result of `pdf_height` lies from `reference`.
 
   ```lm2
-  float: observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed - reference
+  float:
+      observed := document.pdf\pdfgen\pdf_height(pdf), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

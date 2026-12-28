@@ -2049,7 +2049,8 @@ MatrixProduct:
   В каждой из двух строк матрицы хранятся три измерения. Поменяем строки местами в том же буфере.
 
   ```lm2
-  uint: rows := 2, columns := 3
+  uint:
+      rows := 2, columns := 3
   status :int audio.dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
   ```
 
@@ -3838,7 +3839,8 @@ MatrixProduct:
   В матрице комплексных чисел из трёх строк и двух столбцов поменяем местами первую и последнюю строки.
 
   ```lm2
-  uint: rows := 3, columns := 2
+  uint:
+      rows := 3, columns := 2
   status :int audio.dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
   ```
 
@@ -4870,7 +4872,8 @@ MatrixProduct:
   Выясним, квадратная ли разреженная матрица. Передадим два адреса для количества строк и столбцов.
 
   ```lm2
-  uint: rows := 0, columns := 0
+  uint:
+      rows := 0, columns := 0
   int:
       status := audio.dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
       square := status = 0 && rows = columns

@@ -123,7 +123,8 @@ SqrtExampleClient:
   Measure how far the result of `struve` lies from `reference`.
 
   ```lm2
-  double: observed := math.cephes\struve(v x), difference := observed - reference
+  double:
+      observed := math.cephes\struve(v x), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -170,7 +171,8 @@ Comparison establishes the order of values; classification checks properties suc
   DirectedSpeed:
       return: double
       run:
-          double: speed := 4.5, direction := -1.0
+          double:
+              speed := 4.5, direction := -1.0
           return: math.sdl\copysign(speed direction)
   ```
 
@@ -639,7 +641,8 @@ Comparison establishes the order of values; classification checks properties suc
   ClockHours:
       return: double
       run:
-          double: elapsed := 53.5, period := 24.0
+          double:
+              elapsed := 53.5, period := 24.0
           return: math.sdl\fmod(elapsed period)
   ```
 
@@ -2297,7 +2300,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   DirectionAngle:
       return: double
       run:
-          double: vertical := 1.0, horizontal := 1.0
+          double:
+              vertical := 1.0, horizontal := 1.0
           return: math.sdl\atan2(vertical horizontal)
   ```
 
@@ -2465,7 +2469,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   Project an eight-metre ray inclined at 60° onto the horizontal axis. Supply the angle in radians.
 
   ```lm2
-  double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
+  double:
+      angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
   ```
 
   The cosine is 0.5, so the projection is four metres.
@@ -3010,7 +3015,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ScreenDiagonal:
       return: double
       run:
-          double: width := 12.0, height := 5.0
+          double:
+              width := 12.0, height := 5.0
           return: math.cephes\hypot(width height)
   ```
 
@@ -3559,7 +3565,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   CompoundGrowth:
       return: double
       run:
-          double: factor := 1.5, periods := 2.0
+          double:
+              factor := 1.5, periods := 2.0
           return: math.sdl\pow(factor periods)
   ```
 
@@ -3896,7 +3903,8 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   UniformWeight:
       return: double
       run:
-          double: first := 1.0, second := 1.0
+          double:
+              first := 1.0, second := 1.0
           return: math.cephes\beta(first second)
   ```
 
@@ -4936,7 +4944,8 @@ A square has area 81. Take the square root to get the side length and then calcu
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math.sdl\sqrt(area)
+        double:
+            area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -4957,7 +4966,8 @@ Find the probability below the centre of a standard normal distribution. At the 
 NormalMidpoint:
     return: double
     run:
-        double: offset := 0.0, errorFunction := math.cephes\erf(offset)
+        double:
+            offset := 0.0, errorFunction := math.cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -5000,7 +5010,8 @@ Complex operations process real and imaginary parts together. Magnitude returns 
   Measure how far the result of `cabs` lies from `reference`.
 
   ```lm2
-  double: observed := math.cephes\cabs(z), difference := observed - reference
+  double:
+      observed := math.cephes\cabs(z), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -6322,7 +6333,8 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
   Compare the result of `mtherr` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := math.cephes\mtherr(name code), matches := observed = expected
+  int:
+      observed := math.cephes\mtherr(name code), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -6365,7 +6377,8 @@ A binary operator receives one left and one right operand. Either may be a whole
 Power binds more tightly than a unary sign on its left and accepts one on its right: `-2 ** 2` means `-(2 ** 2)`, while `2 ** -2` means `2 ** (-2)`. Ordinary operations on Arrays work elementwise.
 
 ```lmx
-int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
+int:
+    normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ```
 
 Here `normal = 14` and `sequential = 20`. Nested groups retain their own boundaries in both cases.

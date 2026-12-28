@@ -892,7 +892,8 @@ return: 0
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kx_seedbytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.

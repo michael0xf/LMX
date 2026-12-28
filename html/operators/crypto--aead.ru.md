@@ -142,7 +142,8 @@ AEAD одновременно шифрует сообщение и провер�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis128l_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -275,7 +276,8 @@ TaggedSize:
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis256_abytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.

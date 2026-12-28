@@ -307,7 +307,8 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Compare the result of `xmlDictSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
+  int:
+      measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -986,7 +987,8 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   Compare the result of `xmlHashSize` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
+  int:
+      measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

@@ -121,7 +121,8 @@ A value has a type and the corresponding payload. Inspect the type before readin
   Measure how far the result of `SwapFloat` lies from `reference`.
 
   ```lm2
-  float: observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
+  float:
+      observed := document.binary\sdl\SwapFloat(x), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

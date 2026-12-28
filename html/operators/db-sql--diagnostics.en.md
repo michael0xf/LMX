@@ -2677,7 +2677,8 @@ Read error codes and messages from the object that performed the operation. Quer
   Compare the result of `str_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
+  int:
+      measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

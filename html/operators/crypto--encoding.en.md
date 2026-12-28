@@ -324,7 +324,8 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   Check whether `mbedtls_asn1_get_len` succeeded.
 
   ```lm2
-  int: status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
+  int:
+      status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

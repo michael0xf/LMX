@@ -1270,7 +1270,8 @@ APR brigade связывает последовательность buckets. Buc
   Измерим отклонение результата `kf_gammap` от опорного значения `reference`.
 
   ```lm2
-  double: observed := seq.klib\kf_gammap(s z), difference := observed - reference
+  double:
+      observed := seq.klib\kf_gammap(s z), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

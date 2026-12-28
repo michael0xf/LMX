@@ -6196,7 +6196,8 @@ A network predicted 3 when the expected output was 1. Measure the loss as half t
 PredictionLoss:
     return: double
     run:
-        double: prediction := 3.0, target := 1.0
+        double:
+            prediction := 3.0, target := 1.0
         return: ml.afan_neural_network\compute_error(prediction target)
 ```
 
@@ -7644,7 +7645,8 @@ The prediction is 0.5 and the resulting loss is zero.
   Compare the result of `kad_size_var` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
+  int:
+      measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

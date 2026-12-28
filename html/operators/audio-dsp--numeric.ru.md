@@ -928,7 +928,8 @@
   Измерим отклонение результата `sincf` от опорного значения `reference`.
 
   ```lm2
-  float: observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference
+  float:
+      observed := audio.dsp\liquid_dsp\sincf(_x), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

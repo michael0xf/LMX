@@ -601,7 +601,8 @@
   Проверим, успешно ли завершился вызов `ncabort`.
 
   ```lm2
-  int: status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\ncabort(ncid), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -767,7 +768,8 @@
   Сверим ответ `NC_RO_sync` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
+  int:
+      observed := document.netcdf\netcdf\NC_RO_sync(ncid), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

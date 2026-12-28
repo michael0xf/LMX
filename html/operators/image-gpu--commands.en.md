@@ -2212,7 +2212,8 @@ No arguments: these methods return the WebGPU queue or current compute-pass enco
   Compare the result of `sgl_num_vertices` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
+  int:
+      measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

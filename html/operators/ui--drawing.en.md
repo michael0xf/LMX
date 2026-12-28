@@ -2719,7 +2719,8 @@ An image refers to a renderer resource; a subimage selects a rectangular region.
   Record the answer from `nk_nine_slice_is_sub9slice` and count true results.
 
   ```lm2
-  int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
+  int:
+      matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
   if: flag
       matches += 1
   ```

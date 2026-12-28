@@ -2257,7 +2257,8 @@ A window function gives a sample's weight within a finite block. Spectral analys
   Compare the result of `cvsd_print` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
+  int:
+      observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

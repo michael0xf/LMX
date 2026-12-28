@@ -125,7 +125,8 @@ SqrtExampleClient:
   Измерим отклонение результата `struve` от опорного значения `reference`.
 
   ```lm2
-  double: observed := math.cephes\struve(v x), difference := observed - reference
+  double:
+      observed := math.cephes\struve(v x), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -171,7 +172,8 @@ SqrtExampleClient:
   DirectedSpeed:
       return: double
       run:
-          double: speed := 4.5, direction := -1.0
+          double:
+              speed := 4.5, direction := -1.0
           return: math.sdl\copysign(speed direction)
   ```
 
@@ -635,7 +637,8 @@ SqrtExampleClient:
   ClockHours:
       return: double
       run:
-          double: elapsed := 53.5, period := 24.0
+          double:
+              elapsed := 53.5, period := 24.0
           return: math.sdl\fmod(elapsed period)
   ```
 
@@ -2235,7 +2238,8 @@ DistanceFromOrigin:
   DirectionAngle:
       return: double
       run:
-          double: vertical := 1.0, horizontal := 1.0
+          double:
+              vertical := 1.0, horizontal := 1.0
           return: math.sdl\atan2(vertical horizontal)
   ```
 
@@ -2388,7 +2392,8 @@ DistanceFromOrigin:
   Луч длиной 8 м наклонён на 60°. Найдём его горизонтальную проекцию, передав угол в радианах.
 
   ```lm2
-  double: angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
+  double:
+      angle := 1.0471975512, metres := 8.0 * math.sdl\cos(angle)
   ```
 
   Косинус угла равен 0,5. Проекция составит 4 м.
@@ -2909,7 +2914,8 @@ DistanceFromOrigin:
   ScreenDiagonal:
       return: double
       run:
-          double: width := 12.0, height := 5.0
+          double:
+              width := 12.0, height := 5.0
           return: math.cephes\hypot(width height)
   ```
 
@@ -3432,7 +3438,8 @@ DistanceFromOrigin:
   CompoundGrowth:
       return: double
       run:
-          double: factor := 1.5, periods := 2.0
+          double:
+              factor := 1.5, periods := 2.0
           return: math.sdl\pow(factor periods)
   ```
 
@@ -3751,7 +3758,8 @@ DistanceFromOrigin:
   UniformWeight:
       return: double
       run:
-          double: first := 1.0, second := 1.0
+          double:
+              first := 1.0, second := 1.0
           return: math.cephes\beta(first second)
   ```
 
@@ -4791,7 +4799,8 @@ DistanceFromOrigin:
 SquarePerimeter:
     return: double
     run:
-        double: area := 81.0, side := math.sdl\sqrt(area)
+        double:
+            area := 81.0, side := math.sdl\sqrt(area)
         return: side * 4.0
 ```
 
@@ -4812,7 +4821,8 @@ SquarePerimeter:
 NormalMidpoint:
     return: double
     run:
-        double: offset := 0.0, errorFunction := math.cephes\erf(offset)
+        double:
+            offset := 0.0, errorFunction := math.cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -4855,7 +4865,8 @@ NormalMidpoint:
   Измерим отклонение результата `cabs` от опорного значения `reference`.
 
   ```lm2
-  double: observed := math.cephes\cabs(z), difference := observed - reference
+  double:
+      observed := math.cephes\cabs(z), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -6177,7 +6188,8 @@ NormalMidpoint:
   Сверим ответ `mtherr` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := math.cephes\mtherr(name code), matches := observed = expected
+  int:
+      observed := math.cephes\mtherr(name code), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6220,7 +6232,8 @@ NormalMidpoint:
 Степень связывается сильнее унарного знака слева и допускает его справа: `-2 ** 2` означает `-(2 ** 2)`, а `2 ** -2` — `2 ** (-2)`. Обычные операции над Array применяются поэлементно.
 
 ```lmx
-int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
+int:
+    normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ```
 
 Здесь `normal = 14`, `sequential = 20`. Вложенные группы в обоих случаях сохраняют собственные границы.

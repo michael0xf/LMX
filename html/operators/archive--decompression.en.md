@@ -2333,7 +2333,8 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   Compare the result of `mz_inflateEnd` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
+  int:
+      observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3681,7 +3682,8 @@ Code `MORE` (1) means data remains. Collect it with `heatshrink_decoder_poll` be
   Compare the result of `inflate` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := archive.zlib\inflate(strm flush), matches := observed = expected
+  int:
+      observed := archive.zlib\inflate(strm flush), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

@@ -312,7 +312,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_asn1_get_len`.
 
   ```lm2
-  int: status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
+  int:
+      status := crypto.mbedtls\mbedtls_asn1_get_len(p end len), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

@@ -734,7 +734,8 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
   A box measures 3 by 4 by 12. Find the radius of the sphere through its corners.
 
   ```lm2
-  float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
+  float:
+      diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
   ```
 
   The diagonal is 13 and the radius is 6.5.

@@ -960,7 +960,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `mdns_is_string_ref` and count true results.
 
   ```lm2
-  int: matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)
+  int:
+      matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)
   if: flag
       matches += 1
   ```

@@ -3813,7 +3813,8 @@ An axis, ball or hat value describes the current position of that input control.
   Compare the result of `GetNumJoystickHats` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
+  int:
+      measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4293,7 +4294,8 @@ Functions read button states and associate identifiers with labels.
   Compare the result of `GetNumJoystickButtons` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
+  int:
+      measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -4609,7 +4611,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   Compare the result of `GetNumGamepadTouchpads` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
+  int:
+      measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

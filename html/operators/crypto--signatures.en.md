@@ -136,7 +136,8 @@ These operations perform group arithmetic and validate element representations.
   Record the answer from `crypto_core_ed25519_is_valid_point` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)
+  int:
+      matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -736,7 +737,8 @@ Key preparation, signing and verification use a matching variant and message for
   How much space does a hexadecimal display of `crypto_sign_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2510,7 +2512,8 @@ An ECDSA context connects curve parameters, a key and the message hash.
   Compare the result of `mbedtls_ecdsa_can_do` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
+  int:
+      observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

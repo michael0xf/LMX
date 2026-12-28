@@ -4406,7 +4406,8 @@ DictionarySize:
   Измерим отклонение результата `crand32_real` от опорного значения `reference`.
 
   ```lm2
-  double: observed := seq.stc\crand32_real(), difference := observed - reference
+  double:
+      observed := seq.stc\crand32_real(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

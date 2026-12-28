@@ -2553,7 +2553,8 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   Measure how far the result of `randf` lies from `reference`.
 
   ```lm2
-  float: observed := random.sdl\randf(), difference := observed - reference
+  float:
+      observed := random.sdl\randf(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -2781,7 +2782,8 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   Roll a six-sided die.
 
   ```lm2
-  uint32_t: sides := 6, face := random.pcg_c\pcg32_boundedrand(sides) + 1
+  uint32_t:
+      sides := 6, face := random.pcg_c\pcg32_boundedrand(sides) + 1
   ```
 
   The call yields 0 through 5. Adding one produces 1 through 6.

@@ -938,7 +938,8 @@
   Проверим, успешно ли завершился вызов `mbedtls_net_set_block`.
 
   ```lm2
-  int: status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
+  int:
+      status := net.mbedtls\mbedtls_net_set_block(ctx), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

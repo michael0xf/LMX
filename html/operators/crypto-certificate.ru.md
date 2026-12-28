@@ -850,7 +850,8 @@
   Сохраним ответ `mbedtls_x509_crt_is_revoked` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+  int:
+      matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
   if: flag
       matches += 1
   ```
@@ -2275,7 +2276,8 @@
   Сохраним ответ `mbedtls_x509_time_is_past` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
+  int:
+      matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
   if: flag
       matches += 1
   ```

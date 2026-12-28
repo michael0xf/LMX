@@ -150,7 +150,8 @@
   Вектор readings хранит четыре температуры — 18, 20, 21 и 21 градус. Вычислим среднее.
 
   ```lm2
-  float: total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0
+  float:
+      total := math.linear\cglm\vec4_hadd(readings), mean := total / 4.0
   ```
 
   Сумма равна 80, средняя температура равна 20 градусам.

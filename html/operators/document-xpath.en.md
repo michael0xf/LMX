@@ -3256,7 +3256,8 @@ A context holds the current node, namespaces, variables and available functions.
   Record the answer from `xmlXPathIsInf` and count true results.
 
   ```lm2
-  int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
+  int:
+      matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
   if: flag
       matches += 1
   ```

@@ -231,7 +231,8 @@
   Сверим ответ `hid_write` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
+  int:
+      observed := io.device\sdl\hid_write(dev data length), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -3801,7 +3801,8 @@ Handshake согласует параметры и проверяет сторо
   Сохраним ответ `mbedtls_ssl_is_handshake_over` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+  int:
+      matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
   if: flag
       matches += 1
   ```
@@ -4270,7 +4271,8 @@ Handshake согласует параметры и проверяет сторо
   Проверим, успешно ли завершился вызов `mbedtls_ssl_session_reset`.
 
   ```lm2
-  int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
+  int:
+      status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

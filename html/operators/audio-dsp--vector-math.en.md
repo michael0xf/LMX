@@ -2040,7 +2040,8 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Each row of a two-row matrix holds three readings. Swap the rows in the original buffer.
 
   ```lm2
-  uint: rows := 2, columns := 3
+  uint:
+      rows := 2, columns := 3
   status :int audio.dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
   ```
 
@@ -3802,7 +3803,8 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Swap the first and last rows of a three-by-two complex matrix.
 
   ```lm2
-  uint: rows := 3, columns := 2
+  uint:
+      rows := 3, columns := 2
   status :int audio.dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
   ```
 
@@ -4836,7 +4838,8 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   Check whether a sparse matrix is square. Pass two addresses for the row and column counts.
 
   ```lm2
-  uint: rows := 0, columns := 0
+  uint:
+      rows := 0, columns := 0
   int:
       status := audio.dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
       square := status = 0 && rows = columns

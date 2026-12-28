@@ -528,7 +528,8 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   Buffer `utf` starts with the Cyrillic letter “я” in UTF-8. Find the byte length of its first character.
 
   ```lm2
-  int: bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
+  int:
+      bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
   ```
 
   The letter “я” occupies two bytes. A result of −1 is an error and cannot be used as a length.

@@ -956,7 +956,8 @@ DnsNumber:
   Сохраним ответ `mdns_is_string_ref` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)
+  int:
+      matches := 0, flag := net.discovery\mdns\mdns_is_string_ref(val)
   if: flag
       matches += 1
   ```

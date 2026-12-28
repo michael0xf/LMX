@@ -2578,7 +2578,8 @@
   Сверим ответ `lo_tell` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := db.sql\postgresql_libpq\lo_tell(conn fd), matches := observed = expected
+  int:
+      observed := db.sql\postgresql_libpq\lo_tell(conn fd), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

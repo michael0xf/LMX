@@ -321,7 +321,8 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   Compare the wide command strings Open and OPEN ignoring case.
 
   ```lm2
-  int: order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
+  int:
+      order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
   ```
 
   The strings compare equal and the command is recognized.
@@ -1494,7 +1495,8 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   Check whether `iconv_close` succeeded.
 
   ```lm2
-  int: status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
+  int:
+      status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

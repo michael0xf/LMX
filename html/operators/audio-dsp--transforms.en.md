@@ -607,7 +607,8 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `fft_execute` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
+  int:
+      observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

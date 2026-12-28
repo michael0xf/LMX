@@ -892,7 +892,8 @@ The [test runner](../../lmx-dev/libraries/crypto/tests/kx.sh) checks all nine bi
   How much space does a hexadecimal display of `crypto_kx_seedbytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.

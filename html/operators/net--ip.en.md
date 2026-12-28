@@ -1828,7 +1828,8 @@ ICMP handles control replies and reports problems delivering IP packets.
   Compare the host names Example.ORG and example.org ignoring ASCII case.
 
   ```lm2
-  int: order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
+  int:
+      order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
   ```
 
   Both names identify the same host.

@@ -1919,7 +1919,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
   Compare the result of `exp_digits` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.decimal\mpdecimal\exp_digits(exp), matches := observed = expected
+  int:
+      observed := number.decimal\mpdecimal\exp_digits(exp), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

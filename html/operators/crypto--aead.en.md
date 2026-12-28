@@ -142,7 +142,8 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
   How much space does a hexadecimal display of `crypto_aead_aegis128l_keybytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -275,7 +276,8 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
   How much space does a hexadecimal display of `crypto_aead_aegis256_abytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.

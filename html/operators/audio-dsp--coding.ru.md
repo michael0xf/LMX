@@ -183,7 +183,8 @@ CRC добавляет проверку целостности, FEC — избы
   Посчитаем активные флаги в байте 0x35.
 
   ```lm2
-  uint: mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
+  uint:
+      mask := 0x35, active := audio.dsp\liquid_dsp\liquid_count_ones(mask)
   ```
 
   В двоичной записи 00110101 четыре единицы.

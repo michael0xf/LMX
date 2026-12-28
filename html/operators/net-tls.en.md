@@ -4430,7 +4430,8 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   Record the answer from `mbedtls_ssl_is_handshake_over` and count true results.
 
   ```lm2
-  int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+  int:
+      matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
   if: flag
       matches += 1
   ```
@@ -4931,7 +4932,8 @@ Creation and initialization prepare working state; reset returns it to the start
   Check whether `mbedtls_ssl_session_reset` succeeded.
 
   ```lm2
-  int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
+  int:
+      status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

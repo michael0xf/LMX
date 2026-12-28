@@ -724,7 +724,8 @@
   Коробка box имеет размеры 3 × 4 × 12. Найдём радиус сферы с центром в середине коробки, проходящей через её вершины.
 
   ```lm2
-  float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
+  float:
+      diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
   ```
 
   Диагональ равна 13, радиус равен 6,5.

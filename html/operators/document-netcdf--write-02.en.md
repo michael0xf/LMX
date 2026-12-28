@@ -3819,7 +3819,8 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Check whether `ncrecput` succeeded.
 
   ```lm2
-  int: status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

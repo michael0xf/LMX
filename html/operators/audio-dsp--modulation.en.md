@@ -949,7 +949,8 @@ Convert symbols to signals and recover symbols from received signals.
   Compare the result of `freqdem_print` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
+  int:
+      observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2752,7 +2753,8 @@ Convert symbols to signals and recover symbols from received signals.
   Record the answer from `liquid_modem_is_psk` and count true results.
 
   ```lm2
-  int: matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+  int:
+      matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
   if: flag
       matches += 1
   ```

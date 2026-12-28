@@ -1291,7 +1291,8 @@ SharedName:
   WordCharacter:
       return: int
       run:
-          int: code := 55, result := text.sdl\isalnum(code)
+          int:
+              code := 55, result := text.sdl\isalnum(code)
           return: result != 0
   ```
 
@@ -2763,7 +2764,8 @@ SharedName:
   Сверим ответ `fnmatch_test` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := text.apr\fnmatch_test(pattern), matches := observed = expected
+  int:
+      observed := text.apr\fnmatch_test(pattern), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4699,7 +4701,8 @@ FindRun:
   В строке C weight записано 2.75 килограмма. Переведём массу в граммы.
 
   ```lm2
-  double: kilos := text.sdl\atof(weight), grams := kilos * 1000.0
+  double:
+      kilos := text.sdl\atof(weight), grams := kilos * 1000.0
   ```
 
   Получим 2750 г. Десятичный разделитель в исходной строке — точка.

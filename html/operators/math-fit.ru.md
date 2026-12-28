@@ -414,7 +414,8 @@ MissingResidualFunction:
     report :@math.fit\cmpfit\mp_result
     return: int
     run:
-        int: samples := 1, parameterCount := 1
+        int:
+            samples := 1, parameterCount := 1
         return: math.fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 

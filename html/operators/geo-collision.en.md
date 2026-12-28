@@ -963,7 +963,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Measure how far the result of `c2Dot` lies from `reference`.
 
   ```lm2
-  float: observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - reference
+  float:
+      observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.

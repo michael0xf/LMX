@@ -17,7 +17,8 @@ The **live LMX interpreter** in [Commander](commander.en.md) runs programs witho
 
 ```lmx
 observer:
-    int: last := 0, total := 0
+    int:
+        last := 0, total := 0
     return: int
     events:
         value :int

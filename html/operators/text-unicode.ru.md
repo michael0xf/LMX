@@ -318,7 +318,8 @@
   Сравним две широкие строки с названиями команды, Open и OPEN, без учёта регистра.
 
   ```lm2
-  int: order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
+  int:
+      order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
   ```
 
   Строки равны по этому правилу. Команда будет распознана.
@@ -1439,7 +1440,8 @@ CharsetNumber:
   Проверим, успешно ли завершился вызов `iconv_close`.
 
   ```lm2
-  int: status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
+  int:
+      status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

@@ -3217,7 +3217,8 @@ XPath работает с boolean, числами, строками и набо�
   Сохраним ответ `xmlXPathIsInf` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
+  int:
+      matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
   if: flag
       matches += 1
   ```

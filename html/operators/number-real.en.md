@@ -91,7 +91,8 @@ Mathematical constants are computed with specified precision and rounding so the
   Compare the result of `mpf_const_0` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1583,7 +1584,8 @@ Mathematical constants are computed with specified precision and rounding so the
   Compare the result of `bfdec_get_int32` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
+  int:
+      observed := number.real\libbf\bfdec_get_int32(pres a), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1900,7 +1902,8 @@ Mathematical constants are computed with specified precision and rounding so the
   Compare the result of `is_nan` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.real\libbf\is_nan(a), matches := observed = expected
+  int:
+      observed := number.real\libbf\is_nan(a), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2746,7 +2749,8 @@ The negative result −1 places the first number before the second in ascending 
   Compare the result of `mpf_abs` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3813,7 +3817,8 @@ The negative result −1 places the first number before the second in ascending 
   Compare the result of `mpf_normalize` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4132,7 +4137,8 @@ The negative result −1 places the first number before the second in ascending 
   Compare the result of `mpf_cos` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4440,7 +4446,8 @@ The negative result −1 places the first number before the second in ascending 
   Compare the result of `mpf_ln` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected
+  int:
+      observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4730,7 +4737,8 @@ The negative result −1 places the first number before the second in ascending 
   Compare the result of `resize` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := number.real\libbf\resize(r len), matches := observed = expected
+  int:
+      observed := number.real\libbf\resize(r len), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

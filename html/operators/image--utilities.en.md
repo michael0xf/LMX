@@ -1074,7 +1074,8 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   Compare the result of `njGetHeight` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16
+  int:
+      measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -2189,7 +2190,8 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
   Record the answer from `stbi_is_hdr` and count true results.
 
   ```lm2
-  int: matches := 0, flag := image.stb\stbi_is_hdr(filename)
+  int:
+      matches := 0, flag := image.stb\stbi_is_hdr(filename)
   if: flag
       matches += 1
   ```
@@ -2270,7 +2272,8 @@ SelectIcon:
     icons :@image.libnsbmp\ico_collection
     return: @image.libnsbmp\bmp_image
     run:
-        uint16_t: width := 32, height := 32
+        uint16_t:
+            width := 32, height := 32
         return: image.libnsbmp\ico_find(icons width height)
 ```
 

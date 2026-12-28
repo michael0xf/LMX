@@ -773,7 +773,8 @@
   Измерим отклонение результата `vec3_hadd` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
+  float:
+      observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2476,7 +2477,8 @@
   Проверим, перпендикулярны ли два ненулевых вектора сетки с координатами (2, 1) и (−1, 2).
 
   ```lm2
-  int: product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
+  int:
+      product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
   ```
 
   Скалярное произведение равно −2 + 2 = 0. Направления образуют прямой угол.
@@ -3797,7 +3799,8 @@
   Сверим ответ `ivec3_norm` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
+  int:
+      observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -6476,7 +6479,8 @@
   Измерим отклонение результата `perlin_vec4` от опорного значения `reference`.
 
   ```lm2
-  float: observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
+  float:
+      observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

@@ -3819,7 +3819,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `ncrecput`.
 
   ```lm2
-  int: status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

@@ -4455,7 +4455,8 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   Check whether `nc_put_var` succeeded.
 
   ```lm2
-  int: status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\nc_put_var(ncid varid op), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

@@ -179,7 +179,8 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `evutil_closesocket`.
 
   ```lm2
-  int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
+  int:
+      status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -691,7 +692,8 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `remove_timer`.
 
   ```lm2
-  int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0
+  int:
+      status := net.event\libevent\remove_timer(ev), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1005,7 +1007,8 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `evrpc_make_request`.
 
   ```lm2
-  int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
+  int:
+      status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

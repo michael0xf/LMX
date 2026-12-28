@@ -2657,7 +2657,8 @@
   Сравним результат `str_length` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
+  int:
+      measured := db.sql\sqlite3\str_length(inputSqlite3Str1), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

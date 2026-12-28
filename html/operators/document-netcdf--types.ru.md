@@ -994,7 +994,8 @@
   Проверим, успешно ли завершился вызов `nc_free_vlen`.
 
   ```lm2
-  int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1168,7 +1169,8 @@
   Проверим, успешно ли завершился вызов `nc_free_string`.
 
   ```lm2
-  int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

@@ -5794,7 +5794,8 @@
   Разделим экран горизонтально между двумя игроками.
 
   ```lm2
-  float: height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
+  float:
+      height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
   ```
 
   При высоте 1080 пикселей каждый вид получит по 540.
@@ -6014,7 +6015,8 @@
   Переведём среднюю длительность кадра из секунд в миллисекунды.
 
   ```lm2
-  double: seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
+  double:
+      seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
   ```
 
   При частоте 60 кадров в секунду кадр длится около 16,67 мс.

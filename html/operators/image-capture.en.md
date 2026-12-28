@@ -618,7 +618,8 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Compare the result of `GetNumCameraDrivers` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
+  int:
+      measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

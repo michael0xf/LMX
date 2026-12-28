@@ -1646,7 +1646,8 @@
   Сохраним ответ `psa_key_id_is_builtin` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
+  int:
+      matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
   if: flag
       matches += 1
   ```
@@ -3391,7 +3392,8 @@ Encapsulation получает общий секрет и передаваемо
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_kem_seedbytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -5340,7 +5342,8 @@ Key wrapping защищает материал ключа для хранени�
   Проверим, успешно ли завершился вызов `mbedtls_mpi_lset`.
 
   ```lm2
-  int: status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
+  int:
+      status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

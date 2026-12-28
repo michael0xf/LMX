@@ -2203,7 +2203,8 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Сверим ответ `mz_inflateEnd` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
+  int:
+      observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3386,7 +3387,8 @@ PendingOutput:
   Сверим ответ `inflate` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := archive.zlib\inflate(strm flush), matches := observed = expected
+  int:
+      observed := archive.zlib\inflate(strm flush), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

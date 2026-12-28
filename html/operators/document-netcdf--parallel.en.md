@@ -561,7 +561,8 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   Check whether `ncmpi_sync_numrecs` succeeded.
 
   ```lm2
-  int: status := document.netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0
+  int:
+      status := document.netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

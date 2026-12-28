@@ -219,7 +219,8 @@ A result exposes rows and columns, their types, lengths and NULL flags. Read val
   Compare the result of `column_count` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16
+  int:
+      measured := db.sql\sqlite3\column_count(pStmt), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

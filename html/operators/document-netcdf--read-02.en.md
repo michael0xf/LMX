@@ -2431,7 +2431,8 @@ stride selects the distance between adjacent elements along each file dimension.
   Check whether `ncrecget` succeeded.
 
   ```lm2
-  int: status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.

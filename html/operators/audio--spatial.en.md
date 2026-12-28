@@ -38,7 +38,8 @@ Spatial processing relates a source's position and direction to the listener. At
   Place the sound at the centre of the stereo field.
 
   ```lm2
-  float: left := 0.0, right := 1.0
+  float:
+      left := 0.0, right := 1.0
   audio.cute_sound\cs_set_global_pan((left + right) / 2.0)
   ```
 

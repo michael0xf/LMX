@@ -2658,7 +2658,8 @@ LastPixel:
     canvas :image.olive\Olivec_Canvas
     return: native_bool
     run:
-        int: column := 1, row := 2
+        int:
+            column := 1, row := 2
         return: image.olive\olivec_in_bounds(canvas column row)
 ```
 
@@ -2850,7 +2851,8 @@ LastPixel:
   Сверим ответ `stbir_build_samplers` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
+  int:
+      observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3436,7 +3438,8 @@ LastPixel:
   Сверим ответ `stbir_resize_extended` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
+  int:
+      observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

@@ -923,7 +923,8 @@ Verification checks signatures, certificate constraints and selected trust ancho
   Record the answer from `mbedtls_x509_crt_is_revoked` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
+  int:
+      matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_crt_is_revoked(crt crl)
   if: flag
       matches += 1
   ```
@@ -2423,7 +2424,8 @@ Queries read certificate fields; initialization and release manage the context l
   Record the answer from `mbedtls_x509_time_is_past` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
+  int:
+      matches := 0, flag := crypto.certificate\mbedtls\mbedtls_x509_time_is_past(to)
   if: flag
       matches += 1
   ```

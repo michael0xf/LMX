@@ -79,7 +79,8 @@
   Широта точки на карте задана в радианах. Переведём её в градусы для подписи.
 
   ```lm2
-  double: latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)
+  double:
+      latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)
   ```
 
   Получим примерно 45° северной широты.
@@ -1797,7 +1798,8 @@ R-tree отбирает объекты по пересечению их прям
   Сверим ответ `isValidVertex` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := geo.h3\isValidVertex(vertex), matches := observed = expected
+  int:
+      observed := geo.h3\isValidVertex(vertex), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2903,7 +2905,8 @@ IndexedObjects:
   Сравним результат `DBFGetRecordCount` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
+  int:
+      measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4669,7 +4672,8 @@ ColumnCount:
   Сравним результат `getBaseCellNumber` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16
+  int:
+      measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.

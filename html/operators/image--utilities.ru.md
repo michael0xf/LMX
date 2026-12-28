@@ -1072,7 +1072,8 @@ PositiveRemainder:
   Сравним результат `njGetHeight` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16
+  int:
+      measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2190,7 +2191,8 @@ ImageCentre:
   Сохраним ответ `stbi_is_hdr` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := image.stb\stbi_is_hdr(filename)
+  int:
+      matches := 0, flag := image.stb\stbi_is_hdr(filename)
   if: flag
       matches += 1
   ```
@@ -2271,7 +2273,8 @@ SelectIcon:
     icons :@image.libnsbmp\ico_collection
     return: @image.libnsbmp\bmp_image
     run:
-        uint16_t: width := 32, height := 32
+        uint16_t:
+            width := 32, height := 32
         return: image.libnsbmp\ico_find(icons width height)
 ```
 

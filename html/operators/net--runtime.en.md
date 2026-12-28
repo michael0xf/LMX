@@ -1497,7 +1497,8 @@ Queues retain pending work and event servicing advances communication.
   Compare the result of `sys_mbox_valid` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
+  int:
+      observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

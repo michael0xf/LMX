@@ -510,7 +510,8 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_generichash_bytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2063,7 +2064,8 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_hash_sha256_bytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -2838,7 +2840,8 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_hash_sha3256_bytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
+  size_t:
+      bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.

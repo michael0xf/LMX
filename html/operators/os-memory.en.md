@@ -61,7 +61,8 @@ SDL_GetNumAllocations takes no arguments and returns the number of outstanding S
   Compare the result of `GetNumAllocations` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
+  int:
+      measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -3817,7 +3818,8 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
   Compare the result of `tlsf_check` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
+  int:
+      observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.

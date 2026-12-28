@@ -2255,7 +2255,8 @@
   Сверим ответ `cvsd_print` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
+  int:
+      observed := audio.dsp\liquid_dsp\cvsd_print(_q), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

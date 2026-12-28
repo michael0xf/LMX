@@ -4236,7 +4236,8 @@ imap задаёт расстояния между элементами по ос
   Проверим, успешно ли завершился вызов `nc_get_var`.
 
   ```lm2
-  int: status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
+  int:
+      status := document.netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.

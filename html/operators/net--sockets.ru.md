@@ -1447,7 +1447,8 @@
   Измерим отклонение результата `dyad_getTime` от опорного значения `reference`.
 
   ```lm2
-  double: observed := net.dyad\dyad_getTime(), difference := observed - reference
+  double:
+      observed := net.dyad\dyad_getTime(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

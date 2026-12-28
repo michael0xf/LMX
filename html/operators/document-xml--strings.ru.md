@@ -520,7 +520,8 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
   В начале буфера `utf` находится буква «я» в UTF-8. Проверим, сколько байтов занимает первый знак.
 
   ```lm2
-  int: bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
+  int:
+      bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
   ```
 
   Для «я» получим 2. Если функция вернёт −1, использовать результат как длину нельзя.

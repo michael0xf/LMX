@@ -6048,7 +6048,8 @@ For example, window rendering creates a graphics device, associates the window w
   Divide the screen horizontally between two players.
 
   ```lm2
-  float: height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
+  float:
+      height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
   ```
 
   At 1080 pixels high, each view gets 540 pixels.
@@ -6268,7 +6269,8 @@ For example, window rendering creates a graphics device, associates the window w
   Convert average frame duration from seconds to milliseconds.
 
   ```lm2
-  double: seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
+  double:
+      seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
   ```
 
   At 60 frames per second each frame takes about 16.67 ms.

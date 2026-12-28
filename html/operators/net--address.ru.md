@@ -252,7 +252,8 @@
   Сохраним ответ `sockaddr_is_wildcard` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
+  int:
+      matches := 0, flag := net.apr\sockaddr_is_wildcard(addr)
   if: flag
       matches += 1
   ```

@@ -1919,7 +1919,8 @@
   Сверим ответ `exp_digits` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := number.decimal\mpdecimal\exp_digits(exp), matches := observed = expected
+  int:
+      observed := number.decimal\mpdecimal\exp_digits(exp), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.

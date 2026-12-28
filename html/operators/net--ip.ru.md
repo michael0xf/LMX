@@ -1803,7 +1803,8 @@ ICMP обрабатывает служебные ответы и сообщен�
   Сравним имена узлов Example.ORG и example.org без учёта регистра латинских букв.
 
   ```lm2
-  int: order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
+  int:
+      order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
   ```
 
   При разном регистре букв имена всё равно совпадают.

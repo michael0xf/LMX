@@ -949,7 +949,8 @@
   Сверим ответ `freqdem_print` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
+  int:
+      observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2749,7 +2750,8 @@
   Сохраним ответ `liquid_modem_is_psk` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+  int:
+      matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
   if: flag
       matches += 1
   ```

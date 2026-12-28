@@ -2447,7 +2447,8 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Измерим отклонение результата `nk_window_get_width` от опорного значения `reference`.
 
   ```lm2
-  float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
+  float:
+      observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.

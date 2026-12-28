@@ -1077,7 +1077,8 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   Compare the result of `GetNumGPUDrivers` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16
+  int:
+      measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.

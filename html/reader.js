@@ -55,7 +55,7 @@
     calculator: ["html/read.html", "html/calculator", "Calculator", "Калькулятор"],
     player: ["html/read.html", "html/player", "MP3 player", "MP3-плеер"],
     keyboard: ["html/read.html", "html/keyboard", "Klava", "Клава"],
-    notes: ["html/read.html", "html/notes", "Notepad", "Блокнот"],
+    notes: ["html/read.html", "html/notes", "Notepad with remote bulk editing", "Блокнот с удалённой массовой правкой"],
     archives: ["html/read.html", "html/archives", "ZIP archives", "Архивы ZIP"],
     processes: ["html/read.html", "html/processes", "Processes and terminals", "Процессы и терминалы"],
     "paint": ["html/read.html", "html/paint", "LMX Paint", "LMX Paint"],
@@ -96,7 +96,7 @@
 
   const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v67</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v68</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -194,7 +194,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=67", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=68", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -484,7 +484,7 @@
     calculator: ["Edit a previous calculation or continue from its result.", "Как исправить выражение и продолжить вычисления с его результата."],
     player: ["Play a folder of MP3 files while using Commander.", "Как слушать музыку и работать с файлами в Commander."],
     keyboard: ["Use the on-screen keyboard in a Commander editor or terminal.", "Как печатать в редакторе и терминале с экранной клавиатуры Commander."],
-    notes: ["Keep temporary notes in both panels and open a shared document.", "Как вести заметки в двух панелях и открыть общий документ."],
+    notes: ["Replace text throughout a shared Mix document and undo your own edits.", "Удалённая массовая правка в общем документе Mix. Как отменить свои замены и сохранить правки коллег."],
     archives: ["Check filenames in a ZIP archive without extracting it.", "Как проверить содержимое ZIP-архива без распаковки."],
     processes: ["Run a command and return to its terminal session.", "Как запустить команду и вернуться к работающему процессу."],
     "paint": [

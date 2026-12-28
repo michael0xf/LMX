@@ -18,7 +18,7 @@ const CAPTIONS = new Map(Object.entries({
   'calculator.en':'Calculator', 'calculator.ru':'Калькулятор',
   'player.en':'MP3 player', 'player.ru':'MP3-плеер',
   'keyboard.en':'Klava', 'keyboard.ru':'Клава',
-  'notes.en':'Notepad', 'notes.ru':'Блокнот',
+  'notes.en':'Notepad with remote bulk editing', 'notes.ru':'Блокнот с удалённой массовой правкой',
   'archives.en':'ZIP archives', 'archives.ru':'Архивы ZIP',
   'processes.en':'Processes and terminals', 'processes.ru':'Процессы и терминалы',
   'paint.en':'LMX Paint', 'paint.ru':'LMX Paint',

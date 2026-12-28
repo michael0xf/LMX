@@ -158,10 +158,14 @@ test("both editions render a stable project list and the language page links bac
       assert.ok(introductions.includes("&amp;lang=" + lang + key + '"'), key);
     }
     const catalog = tools.split('id="md-applications"')[1].split("</ul>")[0];
-    for (const key of ["#lens", "#pages"]) {
+    for (const key of ["#shared-replace", "#wwm", "#size", "#canvas", "#lens", "#save", "#pages"]) {
       assert.ok(catalog.includes(key + '"'), key);
     }
-    assert.ok(render("notes", lang).includes("#shared-replace"));
+    const notes = render("notes", lang).split("<h2>")[0];
+    assert.ok(notes.includes("#shared-replace") && notes.includes("#wwm"));
+    const feature = lang === "ru" ? "удалённой массовой правкой" : "remote bulk editing";
+    assert.ok(catalog.includes(feature) && notes.includes(feature));
+    assert.ok(notes.includes("Ctrl+Z") && catalog.includes("Ctrl+Z"));
     for (const app of [...apps, ...toolPages]) {
       const link = 'href="read.html?doc=' + app + '&amp;lang=' + lang + '"';
       assert.ok(tools.includes(link), link);

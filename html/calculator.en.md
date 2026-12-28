@@ -1,5 +1,7 @@
 # Calculator
 
+Calculator keeps a history of calculations.
+
 Open **Alt+Y → Calculator**. Two items cost 120 and 80, and delivery adds 15%. Enter `(120+80)*1.15` and press **Enter**. The total is 230.
 
 [![The result 230.00 and the original expression in the right panel.](../docs/com.mtk.map/lmx_commander/lmx-commander-calculator.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-calculator.png)

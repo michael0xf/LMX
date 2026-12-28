@@ -1,5 +1,7 @@
 # MP3 player
 
+MP3 player plays tracks from a directory in the background.
+
 [Start Commander in a window](commander-download.en.md) with `./mix` on Linux or macOS, or `.\mix.exe` in Windows PowerShell. The player uses one of the panels in the Commander window.
 
 Open a directory of recordings and choose **Alt+Y → MP3 player**. The list shows MP3 files from that directory, skipping subfolders. Leave the cursor on the first track or select another, then press **Enter** to start playback. The player continues in filename order.

@@ -1,0 +1,21 @@
+# the turn is ended in a method called from a scope that has its own: the callee's action, then the caller's. 12
+include: "<stddef.h>"
+
+FinallyStopFar:
+    St:
+        trace :int 0
+    Calls:
+        return: int
+        leave:
+            finally:
+                FinallyStopFar\St\trace := FinallyStopFar\St\trace * 10 + 1
+            sys.endturn()
+            return: 0
+    return: int
+    run:
+        x :int 1
+        finally:
+            c.exit(FinallyStopFar\St\trace * 10 + x + 1)
+        x := FinallyStopFar\Calls\leave()
+        return: x
+end: FinallyStopFar

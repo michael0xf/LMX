@@ -1,0 +1,17 @@
+# `sys.endturn()` in a scope runs the actions of the scopes it leaves, the inner one first, and ends the turn. The outer action gives the exit: 12
+include: "<stddef.h>"
+
+FinallyStop:
+    return: int
+    run:
+        trace :int 0
+        finally:
+            c.exit(trace * 10 + 2)
+        ---
+            finally:
+                trace := trace * 10 + 1
+            sys.endturn()
+            trace := 9
+        ---
+        return: 0
+end: FinallyStop

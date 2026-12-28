@@ -82,6 +82,9 @@ unwound and led back as a `yield` is: machine code may lie under the interpreted
 - **A Thread that runs machine code** has no point until interpreted code is reached. The control call waits in the
   box and the client's own wait may run out: «A timeout cannot interrupt arbitrary native instructions». Nothing
   makes the Thread interpreted: «debugging neither clears native nor silently changes the mode of a Thread».
+  (Completed 28 December: a kept control call is answered at the first of two — a point, which is the stand, or the end of
+  the letter's call that ran after it was kept, which is `finished` with the value, and the call is spent. While machine code
+  runs with no such end it waits, as said here. See the last section.)
 
 ## 3. What is shown
 
@@ -333,3 +336,27 @@ interpreter — no argument of `sys.endturn`, no field, no operation, no default
 17.7's table of `sys.compile` and `sys.endturn`; editing the graph does not clear native entries, :3386, :4026; no operation that
 takes machine code off a method). It does not block the first slice (rows keep the shape of a method the interpreter runs). It is
 a design owed by me for the IDE (plan item 43), to be shown to the author as a proposal, not asked bare.
+
+**Where the read sits (fifth, 28 December; accepted).** In `Exchange`'s one call of a letter
+(`arena_method_inputs_value_words_thrown\called`), after `by_row` or the interpreter returned there: mail code, common to both
+roads, with the value at hand; not in `item_end\turned`, which is the end of the Thread, where the mail's own rule for calls left
+answers. Rows: debug_finished (a `pause` kept, a letter whose method has a row → `finished` with 42) and its control (the same
+letter with no call kept gives the ordinary answer only).
+
+## The gap is not a gap: the interpreter has clones (the author, my chat, 28 December)
+
+To the sentence «it remains unclear how a program asks to run an actor by the interpreter and not by machine code; the books have
+no such form» the author answered (slips corrected): «а что тут неясного? У интерпретатора могут же быть свои клоны?»
+
+It is his sentence of 18 December in the contract (docs/spec/CORE.md :339-351): the interpreter «is itself a separate L3 Thread,
+even when it starts many independent copies of itself, one for each interpreted actor». I had read it and still looked for a form
+on the actor that is made (an argument of `sys.thread` or of `endturn`). There is none because none is needed.
+
+**What follows — D, mine, said back to him:** an interpreted actor is a clone of the interpreter that executes the graph of the
+given Structure. A program does not switch a made Thread's mode: it hands the Structure to the interpreter, an ordinary actor,
+which makes a clone of itself for it; the clone's address is the address of the interpreted actor, and letters to it are run by
+interpretation. `sys.thread(@S)` stays as it is. No new form of the language; what is owed is the ordinary operation by which a
+program hands a Structure to the interpreter, and that operation is the kernel's to name in `sys`.
+Asked of finder (kernel, reading): where the kernel already makes Threads that interpret a graph (interpreter.lm2 `asker`,
+`service`; the parser service; the tool), which names reach the interpreter from a program, where a letter's road is chosen.
+The design of the operation follows that reading; it is not a proposal to the author any more, only a thing to tell him.

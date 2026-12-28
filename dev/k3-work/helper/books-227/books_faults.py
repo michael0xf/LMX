@@ -22,6 +22,9 @@ REFUSAL_TOOL = ('Tool 9', 'Tool 11', 'Tool 15')
 
 def answer_class(text):
     s = text.strip()
+    # a row that waits for the library beside it and the list by its path (229; opus, 28 December): neither right nor wrong
+    if s.startswith('needs the library beside it'):
+        return ('pending', None)
     if s.startswith('Tool timeout'):
         return ('timeout', None)
     # the DIRECT road of a refusal row: the translator accepted it, the C build worked, the binary was not run (books/check.py line 95):
@@ -84,7 +87,7 @@ for b, c, r in zip(base, cand, rows):
         sys.exit(2)
 
 tally = Counter()
-both, cand_only, base_only, text_rows = [], [], [], []
+both, cand_only, base_only, text_rows, pending = [], [], [], [], []
 for b, c, r in zip(base, cand, rows):
     exp = expected_class(r[7])
     if exp[0] == 'text':
@@ -97,14 +100,16 @@ for b, c, r in zip(base, cand, rows):
         verdicts[road] = (bv, cv, b[bi].strip(), c[ci].strip())
         tally[('base', road, bv)] += 1
         tally[('cand', road, cv)] += 1
-    bad_base = any(v[0] != 'right' for v in verdicts.values())
-    bad_cand = any(v[1] != 'right' for v in verdicts.values())
+    bad_base = any(v[0] not in ('right', 'pending') for v in verdicts.values())
+    bad_cand = any(v[1] not in ('right', 'pending') for v in verdicts.values())
     if bad_base and bad_cand:
         both.append((r[5], r[7].strip(), verdicts))
     elif bad_cand:
         cand_only.append((r[5], r[7].strip(), verdicts))
     elif bad_base:
         base_only.append((r[5], r[7].strip(), verdicts))
+    elif any(v[0] == 'pending' or v[1] == 'pending' for v in verdicts.values()):
+        pending.append((r[5], r[7].strip(), verdicts))
 
 def cell(text):
     return text.replace('|', '/')[:90]
@@ -114,16 +119,17 @@ with open(REPORT, 'w', encoding='utf-8', newline='\n') as f:
     f.write('Expected values are the column `expected` of STATEMENTS.tsv; a row with a sentence as its expected value is not judged here (%d rows). '
             'Answers of each road: DIRECT (translator) and LETTER (interpreter). `timeout` is the answer «Tool timeout» of the check.\n\n' % len(text_rows))
     f.write('Counts per tree and road (rows judged: %d):\n\n' % (len(rows) - len(text_rows)))
-    f.write('| tree | road | right | wrong value | refused (not written yet) | timeout | built, not run (refusal row) | other |\n|---|---|---|---|---|---|---|---|\n')
+    f.write('| tree | road | right | wrong value | refused (not written yet) | timeout | built, not run (refusal row) | other | pending 229 |\n|---|---|---|---|---|---|---|---|---|\n')
     for tree in ('base', 'cand'):
         for road in ('DIRECT', 'LETTER'):
-            f.write('| %s | %s | %d | %d | %d | %d | %d | %d |\n' % (
+            f.write('| %s | %s | %d | %d | %d | %d | %d | %d | %d |\n' % (
                 '227' if tree == 'base' else 'candidate', road,
                 tally[(tree, road, 'right')], tally[(tree, road, 'wrong-value')],
-                tally[(tree, road, 'refused')], tally[(tree, road, 'timeout')], tally[(tree, road, 'built')], tally[(tree, road, 'other')]))
+                tally[(tree, road, 'refused')], tally[(tree, road, 'timeout')], tally[(tree, road, 'built')], tally[(tree, road, 'other')], tally[(tree, road, 'pending')]))
     f.write('\nRows not right on both trees: %d; only on the candidate: %d; only on 227: %d.\n\n' % (len(both), len(cand_only), len(base_only)))
     for title, group in (('Not right on both trees', both), ('Not right only on the candidate (against 227)', cand_only),
-                         ('Not right only on 227 (right on the candidate)', base_only)):
+                         ('Not right only on 227 (right on the candidate)', base_only),
+                         ('Pending 229: the library beside it and the list by its path (neither right nor wrong)', pending)):
         f.write('## %s\n\n' % title)
         if not group:
             f.write('none\n\n')

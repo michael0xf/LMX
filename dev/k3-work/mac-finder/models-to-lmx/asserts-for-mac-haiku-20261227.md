@@ -16,7 +16,7 @@ with self.assertRaises(ShapeDiagnostic):                # 471
 - В вызове `ints(nested, axes=(None, 2))` нет `rank`: `rank=2` — умолчание хелпера `ints` (строка 17; `typed_initializer(region, rank, ...)` — строка 18). Строка 248 в `docs/spec/tools/array_storage_reference.py` — первая строка определения `typed_initializer`, не вызов. Значения приходят через `ints` (строки 17–18). Ближайший буквальный вызов с rank 2 — `array_storage_reference_test.py:298`, там `axes=(1, 2)`.
 - Ожидается `ShapeDiagnostic`, а не `RankDiagnostic`.
 - Правило договора: `docs/spec/ARRAY_STORAGE.en.md:679–686`, пункт 2. Дословно: «At a higher rank, a list of child Structures supplies one axis.» (строки 680–681). Строки 684–686 — правила глубины: остаток, произведение известных размеров, явные границы структуры.
-- Решение opus: тест 469 — не host-only, а program. `f5_t469a` = 4 и `f5_t469b` = 3 на обоих путях; `f5_t469c` — отказ: переводчик отказывает словами «not written» (форма), интерпретатор — отказом по договору о форме массива.
+- Решение opus: тест 469 — не host-only, а program. `f5_t469a` = 4 и `f5_t469b` = 3 на обоих путях; `f5_t469c` — отказ: переводчик отказывает словами «is not written in this position yet» (как у f5_05), интерпретатор — «the Array does not take that shape» (договорный отказ).
 - Тест не говорит, какой из этих шагов даёт отказ. Видно только, что исключение `ShapeDiagnostic`.
 
 ## 2. test_left_absence_and_right_identity_are_preserved

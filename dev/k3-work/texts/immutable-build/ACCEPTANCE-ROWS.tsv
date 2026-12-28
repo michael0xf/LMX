@@ -5,3 +5,4 @@ immutable_build_one_line	../programs/immutable_build_one_line.lm2	Probe\run	refu
 immutable_build_inside	../programs/immutable_build_inside.lm2	Probe\run	3	a reference into the branch
 immutable_build_method	../programs/immutable_build_method.lm2	Probe\run	9	the address of a method, called through the field
 immutable_build_const	../programs/immutable_build_const.lm2	Probe\run	5	`const:` is not named by the rule
+immutable_interp	immutable_interp.lm2	ImmutableInterp\run	0	the same rule asked of the interpreter: four texts refused by its words, five accepted

@@ -106,3 +106,21 @@ ordinary collection at the end of each — is lawful too and is not needed for S
 
 The dense group's two cases. Whether a job of many texts is one turn or a turn a text once jobs grow (the peak is the
 builder's own data of one job; it is freed after the turn).
+
+## After sonnet's page (dev/k3-work/sonnet/BUILDER-REPLACES-20261228.md, e6dcca228): four rulings
+
+1. **A builder serves a session of appends:** open, append a text (any number of times), close. The stub: one builder for
+   the kernel's items and the program after them; the tool: one for its whole reading (it appends at tool.lm2 :578, :584,
+   :863, :869, :1459, :1467, :1480, :1640, :1697; the catalogue at :186); `sys.fromLmx`: open, append, close in one call.
+   Between appends its arena is collected by the ordinary collection and keeps only its knowledge; at the close it goes
+   whole. Both halves of the author's sentence.
+2. **The builder's lists move to the builder:** `waiting_cells`, `waiting_lost`, `packages_found` lie in the owner's arena
+   today (builder.lm2 :160-175, :1187-1205) and are the builder's own data. `aimed_methods` and `aimed_addresses` stay with
+   the graph (native_rows.lm2 :293 and unit.lm2 :2673 read them); their form is asked of sonnet.
+3. **A declaration that waits for a Model:** not ruled before the count (waits to the end / settled by a later append; who
+   reads the graph between appends).
+4. **Reads that allocate go.** `arena_place_declared_to_ref_lmx\head` makes a Structure of one cell at every read of a
+   declaration (:3172-3177), canonises the word `@…` (:2399); `arena_slot_to_ref_lmx\plain` makes a copy of a declaration
+   for the writers (:2414-2421). A read of a graph allocates nothing in the graph's arena: the parts go back by the
+   call's outputs. A slice after S1, or the judge «reached = made» does not close.
+The table of sonnet's page («записи в ячейки дерева») is the list of the slices S3.

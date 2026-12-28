@@ -13,6 +13,44 @@ and the builder (who makes what for a cell); speed's full account and sonnet's a
 пожалуйста, не продолжайте разработку!» · «Убирайте и тщательно исследуйте всё остальное. Нет ли там ещё мусора. Потому что
 в 10 раз — тоже подозрительно много. Пока не сократить до минимума — нет смысла работать, ядро бракованное и нерабочее».
 
+## The author's measure of the whole (28 December, evening, my chat): the graph is not much larger than its source
+
+«Бинарник + Граф в памяти, а последний не сильно больше исходника.» And he asked the width of `size_t` and of a pointer on
+Windows: 8 bytes each in a 64-bit build (ours); `long` there is 4.
+
+**What that measure says of us** (my count of the files; the rest from the accounts above):
+- the kernel's source: 104 files, **7.6 MB** (4.2 MB without comment lines and indentation; 490 thousand words);
+- the graph of the start today: 152.6 MB live — **twenty times** the source;
+- the «floor» I gave, about 37 MB by today's forms of record — still **five times** the source. So that floor is not his
+  measure, and I had named it as the goal.
+- Why five times even when clean: 781 thousand cells for 7.6 MB of text is about 10 bytes of text a cell, and a cell costs
+  about 47 bytes of memory on a machine of 8-byte addresses — a slot of 8; a record with its TypeRef of 8 and a value, or
+  a Structure's TypeRef and header of 32; an entry of the name table of 16.
+
+**The count by the book over the whole graph** (mac-numbers, dev/k3-work/mac-numbers/BOOK-FLOOR-20261228.md, 551fe815d
+and 1bc427697; the five small texts agree with sonnet's to the byte): **27.8 to 35.4 MB** against 152.6 — 4.3 to 5.5 times,
+not ten; against the source 3.7 to 4.7 times. The two bounds differ in one thing: whether a bare word has a record and a
+name of its own. By kind, the upper bound: Structures with a head 295 100 cells, 14.5 MB and as many names; bare words
+311 448 cells (places of a method 135 901, steps of a path 70 454, words of the language 42 192, outer names 44 522, names
+of TYPE 18 379), 2.5 MB and as many names; Structures without a name 55 897; comments 9 951; declarations 21 170; number
+literals 62 831; 9 470 distinct spellings.
+
+**RULED (D), 28 December: a bare word is ONE record for its spelling in a context; the occurrence is the slot.**
+- The book: semantics :105 — «**Link** — упоминание структуры по имени, атом `Struct` в тексте; своей ячейки у него нет»;
+  :2417 — «Если два слота содержат один адрес, таблица имён вернёт для них одно имя. Чтобы выбрать одно из вхождений, нужна
+  содержащая структура, а при неоднозначности ещё и номер вхождения»; :217 — «В `Numbers: 7 7` два вхождения имеют одно
+  имя `7`». The author: «Имена переиспользуются, не размножать одинаковые!»
+- What said otherwise is the contract's :210 and records.lm2 :676 («Distinct source atoms need distinct value addresses»):
+  its reason holds between different names only. Narrowed: a DECLARATION without a value keeps its own record.
+- Nothing writes into a word's record: `S\x := value` writes into a declared place, a store by index replaces the address
+  in the slot (:2206-2208). A mark of a modifier belongs to an object or a declaration, never to a bare word.
+- The work is in the kernel's habits: whatever is kept «by the address of a cell» for a word is kept by the slot; the
+  line of a refusal; `sys.indexof` with one word twice under one owner. Lists and rows asked before the code.
+- 311 448 records and as many entries go: the lower bound, 27.8 MB. Into the Emit of the new builder from its first day.
+- The free number literals are the same rule (key: TYPE and spelling), a step later, after a row showing that nothing
+  writes into a free literal's record by a path of its name.
+- The heads of Structures keep their names: each is the name of its own record.
+
 ## The measure
 
 A value is `{type value}`. A Structure has its header. A name is a row of a table. Whatever else lies in the arena needs a

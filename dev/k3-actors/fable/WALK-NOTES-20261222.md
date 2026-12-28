@@ -4131,3 +4131,28 @@ names a field of data as the field is named; the backquotes are part of a name. 
 sentence for grammar 1.2, both editions, sent to Opus: «Ограничение относится к именам, которые объявляет сам код: метода,
 входа, локального места. Имя поля данных в пути пишется так, как поле названо: `D\цена`. Кавычки входят в имя: `` `цена` `` и
 `цена` — разные имена.»
+
+## 100. The mail: what the author said and what the frozen 231 has (28 Dec; fifth's facts, checked by him in the code)
+
+The author (my chat, slips corrected): «В языке есть доступ во все си либы и даже synchronised для построения почты. Кто
+просил почту строить почтой? Вы строите на l2 нормальную синхронизацию с будильником, которая используется только в почте.»
+Said to my sentence that a reading cannot be served by a letter; the reading stays a call (semantics :2851, «заблокированный
+текущий ход не может ждать собственного будущего ответа»), nothing of it goes through the mail.
+What stands (fifth):
+1. A Thread's lane between turns (running_lane.lm2 ~:60-86) calls `Post\box_milliseconds_to_int\await(box 1U)`
+   (post.lm2 :513-525): it waits for the box's bell — mutex and condvar, an event on Windows (platform.lm2 :542, :969-1092) —
+   for NO MORE THAN 1 ms; with no bell it sleeps 1 ms.
+2. The sender wakes it: the delivery rings under the box's monitor (post.lm2 :184, :355); else the 1 ms runs out.
+3. The watch of a child is on turns, with no timer: the child at the end of its turn (turn.lm2 :174-186) renews its mark
+   `alive` if the parent has erased it, else after `slot\limit` sets `running := 0`; the parent in its turn erases the
+   marks (thread.lm2 :850-890).
+4. One lock that is taken by spinning: the monitor of the mail's box (post.lm2 :186-236, spin with `sleep(0)` every 64
+   tries; control.lm2 :43, :113 take it too). pthread mutex and condvar only inside the bell. No lock outside the mail;
+   atomic flags and counters are outside it: the states of a Thread (running, success, alive, handoff_ready), the
+   publication of an arena's chain of chunks (arena.lm2 :163-238, :511), the carriers of callbacks (callback.lm2 :66-156),
+   started native threads (running_work.lm2 :21-121), deadlines (process_deadline.lm2 :57-96).
+5. The form `synchronized` does not occur in the kernel (0 places); locks are taken by C calls and atomics.
+**Against his form, as I read it (not ruled, a line for the plan after the graph):** the wait is cut into ticks of 1 ms —
+an idle Thread wakes a thousand times a second, a poll with a bell on top, where an alarm waits until the bell or the
+nearest deadline; the box's monitor spins; the mail is not built with `synchronized`, which the kernel does not have as a
+form at all. With him: a wake-up exists and the sender rings it; no lock outside the mail.

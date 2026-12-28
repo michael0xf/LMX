@@ -3,6 +3,8 @@ include: "<stdio.h>"
 # THE CONTROL LETTERS LIVE (mac, 28 December; DEBUG-STAND-AND-STEP, section 5): `pause` to a Thread that runs nothing is kept on it; the call that comes next stands at its
 # first statement (`pause` is answered then: outcome standing); `continue`, already waiting in the box, is taken there and answered (running); the call runs to its end (11).
 # Exit 0 = the three answers came and the value is 11
+# `work` writes its own Structure, so it takes the graph and has no row in the made Thread: the interpreter runs it and there are points to stand at (DEBUG-STAND,
+# «A kept control call», item 5; machine code has none, and debugging does not move a letter off it)
 Busy:
     step :int 0
     work:

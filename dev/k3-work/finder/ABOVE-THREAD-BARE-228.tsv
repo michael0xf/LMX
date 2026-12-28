@@ -1,0 +1,14 @@
+# CHECKED: for each making site (sys.thread, startChild, lmx_thread, Thread\of, Child\create) found in origin/main, the Structure G is taken from the making text; its block is read in the same file; the bare names used in its lines are listed (keywords, names declared inside G and names beginning with lm or c_ are skipped); a name declared outside G at any indent is reported with file:line, kind and where (root = indent 0; owner = a header enclosing G; sibling/other = elsewhere).
+# NOT CHECKED: 18 sites whose G is not a header in the same file (patterns.json, l1_receivers.lm2, templates); names in G's inputs and in called methods; values read through a path; names declared in another file (import); the classification of 'sibling/other' rows; the 85 sites that gave no row are not each read by hand. A missing row is not proof.
+file	making_line	making_text	G	bare name read or written in G	declared at (file:line)	kind	where declared	read or written	lines in G
+html/textbook/Kukushka_Martyshka.lmx	439	screen :@ life\startChild(@Screen, lane := ui)	Screen	i	html/textbook/Kukushka_Martyshka.lmx:318	value	sibling/other	written	[258, 258, 258, 258]
+lmx-dev/kernel-3/programs/root_worker_array.lm2	24	worker :@ sys.thread(@Taker)	Taker	m	lmx-dev/kernel-3/programs/root_worker_array.lm2:3	value	root	read	[15]
+lmx-dev/kernel-3/programs/root_worker_array.lm2	24	worker :@ sys.thread(@Taker)	Taker	xs	lmx-dev/kernel-3/programs/root_worker_array.lm2:2	Array	root	read	[15]
+lmx-dev/kernel-3/programs/root_worker_independent.lm2	26	worker :@ sys.thread(@Taker)	Taker	k	lmx-dev/kernel-3/programs/root_worker_independent.lm2:2	value	root	read	[15]
+lmx-dev/kernel-3/programs/root_worker_read.lm2	23	worker :@ sys.thread(@Taker)	Taker	k	lmx-dev/kernel-3/programs/root_worker_read.lm2:2	value	root	read	[14]
+lmx-dev/kernel-3/programs/root_worker_write.lm2	34	worker :@ sys.thread(@Taker)	Taker	k	lmx-dev/kernel-3/programs/root_worker_write.lm2:2	value	root	written	[19, 20, 25]
+lmx-dev/kernel-3/tests/post_catch.lm2	60	worker :@KernelLmx sys.thread(@CatchWorker)	CatchWorker	tooBig	lmx-dev/kernel-3/tests/post_catch.lm2:69	Structure	sibling/other	read	[10, 13]
+lmx-dev/kernel-3/tests/post_catch.lm2	61	other :@KernelLmx sys.thread(@CatchWorker)	CatchWorker	tooBig	lmx-dev/kernel-3/tests/post_catch.lm2:69	Structure	sibling/other	read	[10, 13]
+lmx-dev/kernel-3/tests/post_catch_values.lm2	37	worker :@KernelLmx sys.thread(@ThrowWorker)	ThrowWorker	odd	lmx-dev/kernel-3/tests/post_catch_values.lm2:48	Structure	sibling/other	read	[8, 12]
+lmx-dev/kernel-3/tests/post_catch_values.lm2	37	worker :@KernelLmx sys.thread(@ThrowWorker)	ThrowWorker	tooBig	lmx-dev/kernel-3/tests/post_catch_values.lm2:46	Structure	sibling/other	read	[8, 10]
+lmx-dev/kernel-3/tests/post_interpreted.lm2	111	worker :@KernelLmx sys.thread(@AskerWorker)	AskerWorker	by	lmx-dev/kernel-3/tests/post_interpreted.lm2:78	value	sibling/other	written	[33]

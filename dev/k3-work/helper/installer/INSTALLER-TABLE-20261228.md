@@ -37,7 +37,7 @@
 | Linux, по сети | python 3.14.11 | 21.5 | — | да: 1 | — |
 | Linux, по сети | gcc 15.2.0-1 (+lmx-tool 226-r2 по `needs`) | 51.7 | да: 0.3 (C99) | да: 42 | — |
 | Linux, по сети | tcc 2025.10.27 | отказ за 5.5 | — (не установлен) | — (не установлен) | `Verified …whl`, затем `Missing entry tccbox/tcc_dist/bin/tcc. No files installed.` (колесо: `tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/bin/tcc`) |
-| Linux, вручную (колесо из каталога, SHA-256 верна) | tcc 2025.10.27 | — | ручной прогон, см. 3.8 | ручной прогон, см. 3.8 | см. 3.8 |
+| Linux, вручную (колесо из каталога, SHA-256 верна) | tcc 2025.10.27 | — | нет: ни по умолчанию, ни с явными путями (3.7, 3.7а) | не собран (3.7а) | `crt1.o`, `crti.o` not found; `bits/libc-header-start.h` not found (3.7); `stddef.h` not found при `-B` (3.7а) |
 | Linux, `--from` | отрицательный тест: tcc, один изменённый байт | отказ за 4.7 | — | — | `tcc 2025.10.27: wrong size or SHA-256. The file may be another version.` |
 | Linux | повторная установка python | отказ за 4.5 | — | — | `Destination already exists. Keep it or remove this version first.` |
 | Linux | удаление python, gcc; tcc не установлен | 5.6, 5.1; tcc — отказ 4.4 | — | — | код 0 для установленных; после удаления gcc остаётся lmx-tool (README: удаление одного оставляет другой) |
@@ -130,14 +130,35 @@
 
 ### 3.7 Linux, tcc по рукам (`tcc-hand-linux.sh`)
 
-Результат: `<результат появится здесь по окончании комнатного прогона>`.
+Команды: `curl -sSL -o <X>/tcc.whl <первичный адрес колеса Linux из modules.lmx>`; SHA-256 сверена с `modules.lmx` (`186668c7ec43b30158c000709766b78e8eed59af7da126841475d6710e35132c`); `python3 -c "import zipfile; zipfile.ZipFile(…).extractall(…)"`; затем `…/tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/bin/tcc -v` и `… -o hello_tcc hello.c`.
+
+Вывод (задача в комнате `bxtyv6jb2`, код 0):
+
+- `sha256 matches modules.lmx`
+- `version: tcc version 0.9.28rc 2025-10-17 mob@01d1b7b (x86_64 Linux)`
+- компиляция: код 1: `tcc: error: file 'crt1.o' not found`, `tcc: error: file 'crti.o' not found`, `In file included from …/hello.c:1:`, `/usr/include/stdio.h:27: error: include file 'bits/libc-header-start.h' not found`
+- `no binary to run`
+
+Вывод: сам tcc из колеса запускается, но по умолчанию не находит системные файлы glibc в multiarch-каталогах (`crt1.o`, `crti.o`, заголовки в `/usr/include/x86_64-linux-gnu`). Проверка с явными путями — в 3.7а.
+
+### 3.7а Linux, tcc по рукам, с явными системными путями (`tcc-hand-linux-paths.sh`)
+
+Команда: `tcc -B/usr/lib/x86_64-linux-gnu -I/usr/include/x86_64-linux-gnu -L/usr/lib/x86_64-linux-gnu -o hello_tcc_paths hello.c` (`tcc` — тот же распакованный из колеса, что в 3.7). Задача в комнате `bv88p0toi`, код 0.
+
+Вывод:
+
+- системные файлы есть: `/usr/lib/x86_64-linux-gnu/crt1.o`, `/usr/lib/x86_64-linux-gnu/crti.o`, `/usr/include/x86_64-linux-gnu/bits/libc-header-start.h`
+- компиляция: код 1: `tcc: error: file 'crt1.o' not found`, `tcc: error: file 'crti.o' not found`, `/usr/include/stdio.h:33: error: include file 'stddef.h' not found`
+- `no binary to run`
+
+Вывод: явные пути не помогают. `-B` переносит каталог библиотек tcc, и тогда пропадает его собственный `stddef.h`. Файлы `crt1.o` и `crti.o` tcc по-видимому ищет по путям, вшитым при сборке, а `-L` их не покрывает. Гипотеза не проверялась до конца: точный флаг, который решил бы задачу (если он есть), не искался. Итог: колесо tcc не собирает программы на glibc этой системы ни по умолчанию, ни с явными путями.
 
 ### 3.8 Что из этого следует
 
 1. **Linux по сети работает** для списка, python и gcc: проверка SHA-256, распаковка, компиляция и запуск (42 и 1).
 2. **Windows по сети не работает** в сборке mix.exe на TinyCC: отказ до TLS. CA-файл не помогает. Это дефект самой сборки TinyCC (путь соединения).
 3. **На Windows без CA-файла опубликованный Commander не проверяет сертификат**: системные корни не используются. Для пользователя по сети не работает из коробки.
-4. **Установка через `--from` работает** для python и gcc на Windows (компиляция и запуск). Компилятор tcc из колеса работает вручную на Windows.
+4. **Установка через `--from` работает** для python и gcc на Windows (компиляция и запуск). Компилятор tcc из колеса работает вручную на Windows. На Linux тот же компилятор из колеса запускается, но не собирает программы на glibc этой системы (3.7, 3.7а).
 5. **Каталог: запись tcc неверна на обеих платформах** — путь в колесе `tccbox-2025.10.27.data/purelib/…`, в каталоге записано `tccbox/tcc_dist/…`. Исправить может только владелец подписанного списка (новый serial).
 6. **Поведение установщика:** отрицательный тест (один байт) — отказ по словам «wrong size or SHA-256», ничего не ставится. Повторная установка — отказ «Destination already exists», не тихий пропуск. `list --online --yes` при сбое сети возвращает код 0 и молча оставляет кеш.
 

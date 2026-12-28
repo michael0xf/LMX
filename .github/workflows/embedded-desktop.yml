@@ -1,6 +1,12 @@
 name: LMX Embedded desktop SDK
 "on":
   workflow_dispatch:
+    inputs:
+      architecture:
+        type: choice
+        description: Mac CPU
+        options: [arm64, x86_64]
+        default: arm64
   push:
     branches: [main]
     paths: [".github/workflows/embedded-desktop.yml"]
@@ -9,13 +15,14 @@ permissions:
   contents: read
 
 jobs:
-  macos-arm64:
-    runs-on: macos-26
+  macos:
+    runs-on: ${{ inputs.architecture == 'arm64' && 'macos-26' || 'macos-15-intel' }}
     timeout-minutes: 60
     defaults:
       run:
         shell: bash
     env:
+      MAC_ARCH: ${{ inputs.architecture || 'x86_64' }}
       LMX_VERSION: 229-abi1-preview1
       LMX_PRODUCT: embedded
       INSTALL: lmx-dev/libraries/install
@@ -30,7 +37,7 @@ jobs:
       - name: Compile the host Tool from this revision's seed with GNU GCC
         run: |
           set -euo pipefail
-          test "$(uname -m)" = arm64
+          test "$(uname -m)" = "$MAC_ARCH"
           gcc-15 --version
           gcc-15 -dumpmachine
           "$CXX" --version
@@ -92,7 +99,7 @@ jobs:
           chmod +x "$RUNNER_TEMP/sdk-gcc"
           CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$TOOL" "$dist"
           cd "$dist"
-          archive="LMX-Embedded-$LMX_VERSION-macos-arm64.zip"
+          archive="LMX-Embedded-$LMX_VERSION-macos-$MAC_ARCH.zip"
           shasum -a 256 -c SHA256SUMS
           shasum -a 256 "$archive" | cmp SHA256SUMS -
           unzip -q "$archive" -d "$RUNNER_TEMP/unpacked"
@@ -103,7 +110,7 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/unpacked/LMX-Embedded"
           for binary in liblmx.dylib check; do
-            test "$(lipo -archs "$binary")" = arm64
+            test "$(lipo -archs "$binary")" = "$MAC_ARCH"
             otool -L "$binary" | tee "$RUNNER_TEMP/$binary.deps"
             awk '
               NR == 1 { next }
@@ -141,9 +148,9 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: LMX-Embedded-${{ env.LMX_VERSION }}-macos-arm64
+          name: LMX-Embedded-${{ env.LMX_VERSION }}-macos-${{ env.MAC_ARCH }}
           path: |
-            ${{ runner.temp }}/dist/LMX-Embedded-${{ env.LMX_VERSION }}-macos-arm64.zip
+            ${{ runner.temp }}/dist/LMX-Embedded-${{ env.LMX_VERSION }}-macos-${{ env.MAC_ARCH }}.zip
             ${{ runner.temp }}/dist/SHA256SUMS
           if-no-files-found: error
           compression-level: 0

@@ -3142,3 +3142,12 @@ ones: f5_t104 with its twin, and two of the Commander's L3 text, `lmx_commander/
   paths its methods are called by; it is a draft of a patch («His patches are drafts: we mend them ourselves»), and
   the writer of it mends it. The author is told, since it is the style of the whole text and he may want it to mean
   something: that would be a new rule of the language, and it could not rest on the fence.
+
+**Section 73, the mend of the contract is made: 18592ce03 (mac-opus, 27 Dec 21:56), 9 files; read by me on main.**
+ARRAY_STORAGE, both editions: «A name belongs to the **record**, not to the storage slot that holds the record's
+address. When a slot takes the address of another record, the field there bears that record's name, and the former
+name stays with its own record». The same rule now in the copies of the guide in docs/spec (brought to the html
+text of 25 December), in TYPE_REFERENCES :57-58 and in REVISION_2026-12-01 (both sentences mended, with a link to
+DECISIONS#name-goes-with-the-record). The Python model keeps a name on the record and has no table from a name to a
+slot; its two tests say that the former name is found no more. My search of html and docs/spec finds no sentence of
+the old model left. His checks: verify_documentation PASS, check_docs OK, 48 of 48 tests of the model.

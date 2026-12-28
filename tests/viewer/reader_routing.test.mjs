@@ -118,7 +118,7 @@ test("both editions render a stable project list and the language page links bac
       programs.add(doc + target.hash);
     }
     for (const target of ["commander", "db-navigator", "microservice", "tools#notes", "commander#wwm",
-      "chat", "agents", "agents#mcp", "language#interpreter", "paint", "ssh", "math", "tools#player",
+      "chat", "agents", "agents#mcp", "language#interpreter", "paint", "ssh", "math", "tools#player", "tools#keyboard",
       "tools#calculator", "tools#archives", "tools#processes", "tools#applications"]) {
       assert.ok(programs.has(target), target);
     }
@@ -136,7 +136,7 @@ test("both editions render a stable project list and the language page links bac
       assert.ok(introductions.includes("&amp;lang=" + lang + key + '"'), key);
     }
     const catalog = tools.split('id="md-applications"')[1].split("</ul>")[0];
-    for (const key of ["#shared-replace", "#lens", "#pages", "#player", "#archives", "#calculator", "#processes"]) {
+    for (const key of ["#shared-replace", "#lens", "#pages", "#player", "#keyboard", "#archives", "#calculator", "#processes"]) {
       assert.ok(catalog.includes(key + '"'), key);
     }
     for (const app of apps) {
@@ -144,7 +144,7 @@ test("both editions render a stable project list and the language page links bac
       assert.ok(tools.includes(link), link);
       assert.ok(commander.includes(link), link);
     }
-    for (const section of ["applications", "calculator", "player", "notes", "archives", "processes"]) {
+    for (const section of ["applications", "calculator", "player", "keyboard", "notes", "archives", "processes"]) {
       assert.ok(commander.includes('href="read.html?doc=tools&amp;lang=' + lang + '#' + section + '"'), section);
       assert.ok(tools.includes('id="md-' + section + '"'), section);
     }
@@ -289,7 +289,7 @@ test("Commander and LMX Tools open full-size figures in both languages", () => {
         assert.deepEqual(names.slice(-2), ["lmx-commander.png", "lmx-commander-vertical.png"]);
         assert.ok(pictures.at(-2).index > article.indexOf('<a id="document">'));
       }
-      for (const tool of ["tools", "apps", "calculator", "player"]) {
+      for (const tool of ["tools", "apps", "calculator", "player", "keyboard", "keyboard-pt", "keyboard-fn"]) {
         assert.equal(names.includes("lmx-commander-" + tool + ".png"), page === "tools");
       }
       for (const [, path] of pictures) {

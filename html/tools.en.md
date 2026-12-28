@@ -3,7 +3,7 @@
 <a id="tools"></a>
 Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and press **Alt+Y** or click **Tools** on the top row. Choose a program and press **Enter**. To open a second program alongside it, press **Tab** to switch panels and **Alt+Y** to open the menu again.
 
-[Applications](#applications) · [Calculator](#calculator) · [MP3 player](#player) · [Notepad](#notes) · [ZIP archives](#archives) · [Processes](#processes)
+[Applications](#applications) · [Calculator](#calculator) · [MP3 player](#player) · [Klava](#keyboard) · [Notepad](#notes) · [ZIP archives](#archives) · [Processes](#processes)
 
 <a id="applications"></a>
 ## Applications in the full edition
@@ -21,6 +21,7 @@ Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and pre
 - [LMX Math](read.html?doc=math&lang=en) — change the coefficients of an equation and watch the graph update.
 - [Calculator](#calculator) keeps a history of calculations. Select an earlier expression to edit it or use its result in a new calculation.
 - [MP3 player](#player) plays tracks from a directory in the background. Press **Esc** to free both panels. Choose the player again from the **Alt+Y** menu to see the current track and playback position.
+- [Klava](#keyboard) is an on-screen keyboard that occupies one panel. Type in the other panel, switch layouts and enter shortcuts with one finger.
 - [ZIP archives](#archives) — browse the contents of an archive without extracting it.
 - [Processes and terminals](#processes) — run commands, review their history and return to a running program’s terminal.
 - [LMX IDE from version 230](read.html?doc=ide&lang=en) — step through a program and edit its variables as it runs.
@@ -60,6 +61,41 @@ Press **Space** to pause or resume. Click the timeline to jump to a position or 
 Press **Esc** to hide the player. Playback continues even if you change directories in both panels. Choose **Alt+Y → MP3 player** again to see the current track and elapsed time. If you paused playback, the player reopens at the same position and waits for you to press **Space**. Press **Ctrl+X** to stop playback.
 
 Press **Alt+A** to open [agent chat](read.html?doc=chat&lang=en#player). Give the agent the track lengths and ask which tracks you have time to hear in full.
+
+<a id="keyboard"></a>
+## Klava
+
+Klava is the on-screen keyboard in the graphical edition of [LMX Commander](read.html?doc=commander&lang=en#portrait). Open a file with **F4**, then tap the yellow **⌨** button in the other panel’s title bar or press **Alt+K**. The cursor stays in the text. Tap **⇄** to swap the panels or **×** to restore the panel that Klava occupied.
+
+The keys are round and all the same size. A tap in a gap types nothing. Even if you miss a key after pressing **Shift**, the next letter will still be uppercase.
+
+[![The editor above Klava, with the Russian keyboard layout selected.](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
+
+**Typing São Paulo.** The top row always includes the US English **US** and Greek **EL** layouts. Klava picks up to two more from your system. Here they are Russian **RU** and Brazilian Portuguese **PT**.
+
+Select **PT**. To type **ã**, tap the tilde **~** and then **a**. In the screenshot the tilde is already selected. To type the tilde itself, follow it with a space. To type the **ó** in *Florianópolis*, tap **´** and then **o**.
+
+[![Brazilian Portuguese layout. The highlighted tilde to the right of ç is waiting for a letter.](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-pt.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-pt.png)
+
+Tap **#+=** for symbols. The digits stay in place, with their usual shifted symbols directly below. Tap **…** to cycle through the symbol pages.
+
+**Á** works like **AltGr** on a physical keyboard, revealing extra characters in the current layout. For example, on the Russian layout **Á** followed by **8** gives **₽**. Tap **⇧** for a single **Shift** or **⇪** for Caps Lock.
+
+**Where are Home and End?** Tap **Fn**. The **←** and **→** keys become **Hom** and **End**, while **↑** and **↓** become **PgU** and **PgD** for paging. The arrows return after one keystroke. If your system assigns different navigation actions to these keys, Klava shows those instead.
+
+[![The bottom row with Fn active. Hom and End are to the left of Space, PgU and PgD to the right of Fn.](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-fn.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-fn.png)
+
+You can enter shortcuts with one finger. For **Ctrl+Home**, tap **Ctrl**, **Fn** and **Hom** in sequence.
+
+**Typos.** Klava offers no suggestions or word completion. Correction is off by default. Once you have configured an agent, tap **AI** to enable correction and **AI+** to turn it off.
+
+After a space, Klava sends a single word to the selected agent for checking. The agent may run on an external server. It receives no surrounding words, filename or chat history.
+
+The agent checks words of 5–32 lowercase letters, either Latin or Cyrillic, with at least one vowel. Klava accepts only a swap of two adjacent letters inside a word (`freind` → `friend`) or the removal of an accidental duplicate (`keybooard` → `keyboard`). While you continue typing, **Ctrl+Z** undoes the last correction and keeps the text you entered afterwards.
+
+Correction works in notes, chat drafts and local `.txt`, `.text` and `.md` files. It skips commands, search queries and source code in the IDE. To use a separate agent, set `LMX_KEYBOARD_URL` to the service address and `LMX_KEYBOARD_MODEL` to the model name. If neither is set, Klava uses the [chat settings](read.html?doc=chat&lang=en#profile).
+
+These screenshots show the graphical edition of Commander [built from source](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui). The **229-r2** downloads do not include Klava.
 
 <a id="notes"></a>
 ## Notepad

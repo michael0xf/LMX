@@ -35,6 +35,6 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - Full graphical edition — [Windows x64 · 229-r2 · ZIP 16.14 MB](downloads/229-r2/LMX-Commander-Window-229-r2-windows-x64.zip) · 48.90 MB unpacked
     - [File manager](read.html?doc=commander&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [Microservice builder](read.html?doc=microservice&lang=en) · [Notepad](read.html?doc=tools&lang=en#notes) · [Shared editing](read.html?doc=commander&lang=en#wwm)
     - [AI chat](read.html?doc=chat&lang=en) · [Local API](read.html?doc=agents&lang=en) · [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) · [LMX interpreter](read.html?doc=language&lang=en#interpreter)
-    - [LMX Paint](read.html?doc=paint&lang=en) · [SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [MP3 player](read.html?doc=tools&lang=en#player)
+    - [LMX Paint](read.html?doc=paint&lang=en) · [SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [MP3 player](read.html?doc=tools&lang=en#player) · [Klava](read.html?doc=tools&lang=en#keyboard)
     - [Calculator](read.html?doc=tools&lang=en#calculator) · [ZIP archives](read.html?doc=tools&lang=en#archives) · [Processes](read.html?doc=tools&lang=en#processes) · [LMX Tools](read.html?doc=tools&lang=en#applications)
 14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

@@ -35,6 +35,6 @@
     - Полная графическая версия — [Windows x64 · 229-r2 · ZIP 16,14 МБ](downloads/229-r2/LMX-Commander-Window-229-r2-windows-x64.zip) · после распаковки 48,90 МБ
     - [Файловый менеджер](read.html?doc=commander&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Построитель микросервисов](read.html?doc=microservice&lang=ru) · [Блокнот](read.html?doc=tools&lang=ru#notes) · [Совместная правка](read.html?doc=commander&lang=ru#wwm)
     - [ИИ-чат](read.html?doc=chat&lang=ru) · [Локальный API](read.html?doc=agents&lang=ru) · [MCP-сервер по HTTP](read.html?doc=agents&lang=ru#mcp) · [Интерпретатор LMX](read.html?doc=language&lang=ru#interpreter)
-    - [LMX Paint](read.html?doc=paint&lang=ru) · [Терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [MP3-плеер](read.html?doc=tools&lang=ru#player)
+    - [LMX Paint](read.html?doc=paint&lang=ru) · [Терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [MP3-плеер](read.html?doc=tools&lang=ru#player) · [Клава](read.html?doc=tools&lang=ru#keyboard)
     - [Калькулятор](read.html?doc=tools&lang=ru#calculator) · [Архивы ZIP](read.html?doc=tools&lang=ru#archives) · [Процессы](read.html?doc=tools&lang=ru#processes) · [LMX Tools](read.html?doc=tools&lang=ru#applications)
 14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

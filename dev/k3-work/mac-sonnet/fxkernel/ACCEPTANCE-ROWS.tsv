@@ -1,0 +1,4 @@
+fxk_signature	fxk_signature.lm2	Probe\run	7	a name without a body throws FxKernelFailure
+fxk_raise	fxk_raise.lm2	Probe\run	8	a name without a result
+fxk_frameslot	fxk_frameslot.lm2	Probe\run	9	three inputs by name
+fxk_accepts	fxk_accepts.lm2	Probe\run	11	a default input left out

@@ -1,0 +1,161 @@
+# The bridge `FxKernel` of the library of receivers (docs/spec/patterns/LMX_Fn_Receivers): the nineteen signatures of src/kernel_contracts.lmx, as they are written
+# there. The contract gives `FxKernelFailure` to what is not resolved: a name whose body is not written yet throws it and answers no made-up value. The bodies come by
+# the slices of dev/k3-work/texts/fxkernel/SLICES.md. No public name of `sys`: the library is the caller.
+# A two-level call `FxKernel\name(...)` takes its inputs and its `return:` from the group it reaches, so each name has its group in `FxKernelBody` (the header and the
+# method `of`) and the face `FxKernel` holds the address of that method, as the library's own face does (`splice :@ @(FxSeqSplice\splice)`); the form found by mac-numbers.
+immutable:
+    FxKernelBody:
+        import: @layout
+        signature:
+            subject :@
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        normalizeType:
+            token :@
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        signatureData:
+            @: inputs result labels
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        callable:
+            @: contract labels bodyGraph state failures policy
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        attempt:
+            @: operation args failures
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        raise:
+            name :[]char
+            payload :@
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        fieldNames:
+            source :@
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        renameFields:
+            @: target indices labels
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        acceptsRequirement:
+            @: candidate requirement consumer := 0
+            return: int
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        currentCall:
+            owner :@
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        frameSlot:
+            frame :@
+            int: index demand
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        prepare:
+            @: operation entries
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        enter:
+            @: frame failures
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        releaseCall:
+            frame :@
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        operandDepthContext:
+            @: frame arguments
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        arrayInfo:
+            source :@
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        arrayRead:
+            source :@
+            index :int
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        arrayAdmit:
+            @: target value
+            return: @
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+        ---
+        arrayWrite:
+            target :@
+            index :int
+            value :@
+            of:
+                throws: FxKernelFailure
+                throw: FxKernelFailure()
+    FxKernel:
+        signature :@ @(FxKernelBody\signature\of)
+        normalizeType :@ @(FxKernelBody\normalizeType\of)
+        signatureData :@ @(FxKernelBody\signatureData\of)
+        callable :@ @(FxKernelBody\callable\of)
+        attempt :@ @(FxKernelBody\attempt\of)
+        raise :@ @(FxKernelBody\raise\of)
+        fieldNames :@ @(FxKernelBody\fieldNames\of)
+        renameFields :@ @(FxKernelBody\renameFields\of)
+        acceptsRequirement :@ @(FxKernelBody\acceptsRequirement\of)
+        currentCall :@ @(FxKernelBody\currentCall\of)
+        frameSlot :@ @(FxKernelBody\frameSlot\of)
+        prepare :@ @(FxKernelBody\prepare\of)
+        enter :@ @(FxKernelBody\enter\of)
+        releaseCall :@ @(FxKernelBody\releaseCall\of)
+        operandDepthContext :@ @(FxKernelBody\operandDepthContext\of)
+        arrayInfo :@ @(FxKernelBody\arrayInfo\of)
+        arrayRead :@ @(FxKernelBody\arrayRead\of)
+        arrayAdmit :@ @(FxKernelBody\arrayAdmit\of)
+        arrayWrite :@ @(FxKernelBody\arrayWrite\of)

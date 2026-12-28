@@ -1,0 +1,14 @@
+# type_local_3 (mac-haiku, 28 December 2026; mac-numbers's judge; expected 3): a method that returns a pointer to its local array after sys.resize, the caller reads length (judge 3).
+Local:
+    arrayType :lmx
+    return: @
+    run:
+        out :arrayType []
+        sys.resize(@out 3)
+        return: @out
+Probe:
+    return: int
+    run:
+        a :[]int [1 2]
+        p :@ Local\run(type(a))
+        return: (cast: (int) length(p))

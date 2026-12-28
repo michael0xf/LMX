@@ -1,0 +1,15 @@
+# two_call (mac-haiku, 28 December 2026; mac-sonnet's order: a call that can fail is the value of a member of a group; here the two member, the group written as int(...); expected 4).
+May:
+    n :int
+    return: int
+    throws: Bad
+    fail:
+        if: n < 0
+            throw: Bad()
+        return: n
+Probe:
+    return: int
+    run:
+        throws: Bad
+        int(a := 2 x := May\fail(a) y := May\fail(a))
+        return: x + y

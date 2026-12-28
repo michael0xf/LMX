@@ -1,0 +1,12 @@
+# to_ref_char_check (mac-haiku, 28 December 2026; the shape of Names\to_ref_char\bare_letter() in the letter part): a group that describes @char holds a method that returns its text; the call by path gives the text, not 0. Expected 6.
+Probe:
+    return: int
+    to_ref_char:
+        return: @char
+        bare_letter:
+            return: "a text"
+    run:
+        text :@char Probe\to_ref_char\bare_letter()
+        if: text = 0
+            return: 1
+        return: 6

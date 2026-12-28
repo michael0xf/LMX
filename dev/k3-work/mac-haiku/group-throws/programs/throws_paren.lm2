@@ -1,0 +1,27 @@
+# throws_paren (mac-haiku, 28 December 2026; mac-numbers's form: the caller Body\run() declares throws: Bad, the root calls it under catch: Bad; the group int: is written in parentheses; expected 2).
+May:
+    n :int
+    return: int
+    fail:
+        throws: Bad
+        if: n < 0
+            throw: Bad()
+        return: n
+
+Body:
+    return: int
+    run:
+        throws: Bad
+        int: (a := 2) (x := May\fail(a))
+        return: x
+
+
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := Body\run()
+        catch:
+            Bad:
+                r := 100
+        return: r

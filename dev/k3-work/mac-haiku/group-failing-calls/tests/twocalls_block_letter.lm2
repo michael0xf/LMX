@@ -1,0 +1,39 @@
+# twocalls_block (mac-haiku, 28 December 2026; mac-sonnet's order: two calls that can fail in one group; the group as a block with one line; expected 4).
+May:
+    n :int
+    return: int
+    throws: Bad
+    fail:
+        if: n < 0
+            throw: Bad()
+        return: n
+Probe:
+    return: int
+    run:
+        throws: Bad
+        int:
+            a := 2 x := May\fail(a) y := May\fail(a)
+        return: x + y
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

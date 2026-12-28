@@ -1,0 +1,20 @@
+first_str_letter	../tests/first_str_letter.lm2	Probe\run	2	the first member of the group, the group written in a line; the interpreter road
+first_call_letter	../tests/first_call_letter.lm2	Probe\run	2	the first member of the group, the group written as int(...); the interpreter road
+first_block_letter	../tests/first_block_letter.lm2	Probe\run	2	the first member of the group, the group as a block with one line; the interpreter road
+first_col_letter	../tests/first_col_letter.lm2	Probe\run	2	the first member of the group, the group as a column, one member a line; the interpreter road
+second_str_letter	../tests/second_str_letter.lm2	Probe\run	2	the second member of the group, the group written in a line; the interpreter road
+second_call_letter	../tests/second_call_letter.lm2	Probe\run	2	the second member of the group, the group written as int(...); the interpreter road
+second_block_letter	../tests/second_block_letter.lm2	Probe\run	2	the second member of the group, the group as a block with one line; the interpreter road
+second_col_letter	../tests/second_col_letter.lm2	Probe\run	2	the second member of the group, the group as a column, one member a line; the interpreter road
+last_str_letter	../tests/last_str_letter.lm2	Probe\run	2	the last member of the group, the group written in a line; the interpreter road
+last_call_letter	../tests/last_call_letter.lm2	Probe\run	2	the last member of the group, the group written as int(...); the interpreter road
+last_block_letter	../tests/last_block_letter.lm2	Probe\run	2	the last member of the group, the group as a block with one line; the interpreter road
+last_col_letter	../tests/last_col_letter.lm2	Probe\run	2	the last member of the group, the group as a column, one member a line; the interpreter road
+two_str_letter	../tests/two_str_letter.lm2	Probe\run	4	the two member of the group, the group written in a line; the interpreter road
+two_call_letter	../tests/two_call_letter.lm2	Probe\run	4	the two member of the group, the group written as int(...); the interpreter road
+two_block_letter	../tests/two_block_letter.lm2	Probe\run	4	the two member of the group, the group as a block with one line; the interpreter road
+two_col_letter	../tests/two_col_letter.lm2	Probe\run	4	the two member of the group, the group as a column, one member a line; the interpreter road
+twocalls_str_letter	../tests/twocalls_str_letter.lm2	Probe\run	4	two calls that can fail in one group, the group written in a line; the interpreter road
+twocalls_call_letter	../tests/twocalls_call_letter.lm2	Probe\run	4	two calls that can fail in one group, the group written as int(...); the interpreter road
+twocalls_block_letter	../tests/twocalls_block_letter.lm2	Probe\run	4	two calls that can fail in one group, the group as a block with one line; the interpreter road
+twocalls_col_letter	../tests/twocalls_col_letter.lm2	Probe\run	4	two calls that can fail in one group, the group as a column, one member a line; the interpreter road

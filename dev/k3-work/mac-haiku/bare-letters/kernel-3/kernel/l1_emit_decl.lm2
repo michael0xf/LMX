@@ -46,7 +46,7 @@ immutable:
                 return: "an identifier is a reserved word of C99"
             ---
             bare_letter:
-                return: Names\bare_letter_words()
+                return: Names\to_ref_char\bare_letter()
             ---
             alias:
                 return: "a type alias has no name, or a part that is no type word"

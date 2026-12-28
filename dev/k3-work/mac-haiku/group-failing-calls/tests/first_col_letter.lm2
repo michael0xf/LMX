@@ -1,0 +1,41 @@
+# first_col (mac-haiku, 28 December 2026; mac-sonnet's order: a call that can fail is the value of a member of a group; here the first member, the group as a column, one member a line; expected 2).
+May:
+    n :int
+    return: int
+    throws: Bad
+    fail:
+        if: n < 0
+            throw: Bad()
+        return: n
+Probe:
+    return: int
+    run:
+        throws: Bad
+        int:
+            x := May\fail(2)
+            a := 3
+            b := 4
+        return: x
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

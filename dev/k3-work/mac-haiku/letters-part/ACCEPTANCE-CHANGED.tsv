@@ -1,0 +1,17 @@
+L04_russian_entry	REFUSED, the general words of the translator	REFUSED, our words at the method	the method name is refused by the rule (unit.lm2)
+L06_input_by_name	REFUSED, the old input form	PASS 6	the program in the form of control C06v2
+L07_input_by_path	REFUSED, the old input form	PASS 6	the program in the form of control C07v2
+L10_pi_double	FAIL exit 58, expected 314	PASS 58	expected corrected to the exit code 58
+L12_const_letters	REFUSED, path modifier	PASS 6	the constant at the root, as const_read_int.lm2
+P1_cena_bare_call	REFUSED, the general words of the translator	REFUSED, our words	the method called by its path is refused by the rule
+alpha_local	new	REFUSED, our words	capital Alpha CE 91
+alpha_method	new	REFUSED, our words	method named by capital Alpha, called from run
+omicron_local	new	REFUSED, our words	small omicron CE BF
+L06_letter	exit 126, expected 6	PASS 6	interpreter road, the new program form
+L07_letter	exit 126, expected 6	PASS 6	interpreter road, the new program form
+L10_letter	FAIL exit 58, expected 314	PASS 58	interpreter road, expected corrected to 58
+L02_letter	exit 126, expected 6	exit 126 with our words, expected REFUSED	expectation changed to REFUSED
+L08_letter	exit 126, expected 10	exit 126 with our words, expected REFUSED	expectation changed to REFUSED
+alpha_local_letter	new	REFUSED, our words	interpreter road
+alpha_method_letter	new	REFUSED, our words	interpreter road
+omicron_local_letter	new	REFUSED, our words	interpreter road

@@ -2231,7 +2231,7 @@ immutable:
                 frame :@InterpreterFrame state\frame
                 # a bare name of executed code (a local or an input) takes only the letters of grammar 1.2: a letter outside the list is refused by the words of the translator's rule
                 if: name != 0 && Printer\arena_name\composite(arena name) = 0 && Names\bytes_count_to_int\bare((cast: (@char) name\storage) length(name)) = 0
-                    return: Interpreter\state_rule_to_int\refuse(state Names\bare_letter_words())
+                    return: Interpreter\state_rule_to_int\refuse(state Names\to_ref_char\bare_letter())
                 if: state\declare_into != 0 && frame = state\declare_from
                     frame := state\declare_into
                 old :@@ (cast: (@@) frame\places\storage)
@@ -11154,7 +11154,7 @@ immutable:
                 if: head\name_checked = 0
                     method_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) method))
                     if: method_name != 0 && Printer\arena_name\composite(arena method_name) = 0 && Names\bytes_count_to_int\bare((cast: (@char) method_name\storage) length(method_name)) = 0
-                        return: Interpreter\state_rule_to_int\refuse(state Names\bare_letter_words())
+                        return: Interpreter\state_rule_to_int\refuse(state Names\to_ref_char\bare_letter())
                     head\name_checked := 1
                 if: head\open_count != 0U
                     stands :int Interpreter\state_group_head_to_int\opened(state group head)

@@ -1,0 +1,16 @@
+# last_block (mac-haiku, 28 December 2026; mac-sonnet's order: a call that can fail is the value of a member of a group; here the last member, the group as a block with one line; expected 2).
+May:
+    n :int
+    return: int
+    throws: Bad
+    fail:
+        if: n < 0
+            throw: Bad()
+        return: n
+Probe:
+    return: int
+    run:
+        throws: Bad
+        int:
+            a := 3 b := 4 x := May\fail(2)
+        return: x

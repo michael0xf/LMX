@@ -1,0 +1,3 @@
+type_local_1	../programs/type_local_1.lm2	Probe\run	0	a local of the type given by the input, empty, its length (mac-numbers's judge 1); the compiled road
+type_local_2	../programs/type_local_2.lm2	Probe\run	3	the same, sys.resize(@out 3) before the length (judge 2); the compiled road
+type_local_3	../programs/type_local_3.lm2	Probe\run	3	a method that returns a pointer to its local array after sys.resize, the caller reads length (judge 3); the compiled road

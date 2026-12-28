@@ -1,0 +1,18 @@
+# twocalls_col (mac-haiku, 28 December 2026; mac-sonnet's order: two calls that can fail in one group; the group as a column, one member a line; expected 4).
+May:
+    n :int
+    return: int
+    throws: Bad
+    fail:
+        if: n < 0
+            throw: Bad()
+        return: n
+Probe:
+    return: int
+    run:
+        throws: Bad
+        int:
+            a := 2
+            x := May\fail(a)
+            y := May\fail(a)
+        return: x + y

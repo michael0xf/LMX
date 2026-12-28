@@ -1,0 +1,20 @@
+first_str	../tests/first_str.lm2	Probe\run	2	the first member of the group, the group written in a line; the compiled road
+first_call	../tests/first_call.lm2	Probe\run	2	the first member of the group, the group written as int(...); the compiled road
+first_block	../tests/first_block.lm2	Probe\run	2	the first member of the group, the group as a block with one line; the compiled road
+first_col	../tests/first_col.lm2	Probe\run	2	the first member of the group, the group as a column, one member a line; the compiled road
+second_str	../tests/second_str.lm2	Probe\run	2	the second member of the group, the group written in a line; the compiled road
+second_call	../tests/second_call.lm2	Probe\run	2	the second member of the group, the group written as int(...); the compiled road
+second_block	../tests/second_block.lm2	Probe\run	2	the second member of the group, the group as a block with one line; the compiled road
+second_col	../tests/second_col.lm2	Probe\run	2	the second member of the group, the group as a column, one member a line; the compiled road
+last_str	../tests/last_str.lm2	Probe\run	2	the last member of the group, the group written in a line; the compiled road
+last_call	../tests/last_call.lm2	Probe\run	2	the last member of the group, the group written as int(...); the compiled road
+last_block	../tests/last_block.lm2	Probe\run	2	the last member of the group, the group as a block with one line; the compiled road
+last_col	../tests/last_col.lm2	Probe\run	2	the last member of the group, the group as a column, one member a line; the compiled road
+two_str	../tests/two_str.lm2	Probe\run	4	the two member of the group, the group written in a line; the compiled road
+two_call	../tests/two_call.lm2	Probe\run	4	the two member of the group, the group written as int(...); the compiled road
+two_block	../tests/two_block.lm2	Probe\run	4	the two member of the group, the group as a block with one line; the compiled road
+two_col	../tests/two_col.lm2	Probe\run	4	the two member of the group, the group as a column, one member a line; the compiled road
+twocalls_str	../tests/twocalls_str.lm2	Probe\run	4	two calls that can fail in one group, the group written in a line; the compiled road
+twocalls_call	../tests/twocalls_call.lm2	Probe\run	4	two calls that can fail in one group, the group written as int(...); the compiled road
+twocalls_block	../tests/twocalls_block.lm2	Probe\run	4	two calls that can fail in one group, the group as a block with one line; the compiled road
+twocalls_col	../tests/twocalls_col.lm2	Probe\run	4	two calls that can fail in one group, the group as a column, one member a line; the compiled road

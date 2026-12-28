@@ -1228,7 +1228,7 @@ immutable:
                     # a method whose name is a bare name of executed code with a letter outside grammar 1.2 is refused here, by the words of the rule
                     method_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
                     if: method_name != 0 && Printer\arena_name\composite(arena method_name) = 0 && Names\bytes_count_to_int\bare((cast: (@char) method_name\storage) length(method_name)) = 0
-                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) Names\bare_letter_words() node)
+                        Unit\arena_refused_word_node_to_int\note(state\arena @(state\refused) Names\to_ref_char\bare_letter() node)
                         return: 1
                     # a method under `os:` is walked with the names of its own branch, and the methods of the same path under the other
                     # branches are written too: one C text for every platform, one C name of several bodies

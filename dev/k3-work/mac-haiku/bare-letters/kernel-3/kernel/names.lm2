@@ -143,9 +143,11 @@ immutable:
                 (roots\names_index)@ := (cast: (@) table)
                 return: 0
         ---
-        bare_letter_words:
-            # the one text of the refusal for a bare name of executed code: the translator's rule and both refusals of the interpreter take it from here
-            return: "a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes"
+        to_ref_char:
+            return: @char
+            # the one text of the refusal for a bare name of executed code: the translator's rule, both refusals of the interpreter and the call in unit.lm2 take it from here
+            bare_letter:
+                return: "a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes"
         ---
         bytes_count_to_int:
             # the check of a bare name of executed code, by its bytes and their count (grammar 1.2; docs/DECISIONS.md#greek-letters-in-code-names):

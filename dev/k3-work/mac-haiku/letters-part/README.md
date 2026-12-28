@@ -1,32 +1,29 @@
-# letters-part: проверка букв 231 поверх чистого 230 (mac-haiku, 28 декабря 2026)
+# letters-part: the letter check of 231 over the clean 230 (mac-haiku, 28 December 2026)
 
-## Что меняет часть
-Файлы `lmx-dev/kernel-3/kernel` от `be5e0b91d`, всё — вставками по точному тексту:
-- `names.lm2`: метод `Names\bare_letter_words()` — единственное место слов отказа; группа `bytes_count_to_int` (`bare`, `letters`) — проверка по байтам имени.
-- `l1_emit_decl.lm2`: правило `bare_letter` берёт слова из `Names`; проверка перед печатью локального имени, входа или данных — до комментария `if: name = 0`.
-- `interpreter.lm2`: проверка в `state_slot_name_record_to_int\declare`; проверка вызываемого метода в `state_group_method_to_int\started` по полю `name_checked`; сброс поля в `state_group_method_to_ref_InterpreterHead\found`; оба отказа берут слова из `Names`.
-- `layout.lm2`: поле `name_checked :int` в `InterpreterHead` (отдельное от `letters` в `WalkState` чужой части).
-- `unit.lm2`: проверка имени метода сразу после `node := state\reach[number_now - 1U]` (цикл, где каждый метод берётся на перевод один раз); отказ в список `state\refused` (правило, код 11), `return: 1`.
+## What the part changes
+Files lmx-dev/kernel-3/kernel at be5e0b91d, as exact-text insertions (apply.py):
+- names.lm2: group to_ref_char with method bare_letter, the one place of the words of the refusal; group bytes_count_to_int (bare, letters): the check by the bytes of a name.
+- l1_emit_decl.lm2: the rule bare_letter takes its words from Names\to_ref_char\bare_letter(); the check of a local name, an input or a data field before it is printed, above the comment of if: name = 0.
+- interpreter.lm2: the check in state_slot_name_record_to_int\declare; the check of the called method in state_group_method_to_int\started by the field name_checked; the reset of the field in state_group_method_to_ref_InterpreterHead\found; both refusals take their words from Names\to_ref_char\bare_letter().
+- layout.lm2: the field name_checked :int in InterpreterHead (apart from letters in WalkState).
+- unit.lm2: the check of the method name right after node := state\reach[number_now - 1U]; the refusal goes to the list state\refused (the rule, code 11), return: 1.
 
-## Применить
-    python3 apply.py <папка kernel из lmx-dev/kernel-3 at be5e0b91d>
+## Apply
+    python3 apply.py <folder kernel of lmx-dev/kernel-3 at be5e0b91d>
+Checked: on git archive be5e0b91d lmx-dev/kernel-3/kernel the first run gives files equal byte for byte to the overlays in dev/k3-work/mac-haiku/bare-letters/kernel-3/kernel; the second run changes nothing. The generation with these overlays: build/mac-haiku/letters-gen-overlay2, GENERATIONS EQUAL.
 
-Проверено: на `git archive be5e0b91d lmx-dev/kernel-3/kernel` первый запуск даёт файлы, побайтно равные оверлеям `dev/k3-work/mac-haiku/bare-letters/kernel-3/kernel`; второй запуск ничего не меняет. Скрипт сам проверяет, что каждый якорь встречается в файле ровно один раз.
+## The words of the refusal
+"a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes"
+- translator: refusal at code 11 (state\refused); the diagnostic does not print the words with "at the name"; the method name is named by the list itself (checked on P1 and alpha_method).
+- interpreter: state_rule_to_int\refuse with this text; the answer 126 "a call of a post was not made: ..." carries the same words (checked on L02_letter and L08_letter).
 
-## Слова отказа (одно место: `Names\bare_letter_words`)
-«a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes»
-- переводчик: отказ уровня 11, список `state\refused` (unit.lm2), правило `bare_letter` (l1_emit_decl);
-- интерпретатор: `state_rule_to_int\refuse` с этим текстом (declare и started).
-Имя в отказе: переводчик печатает «at the name <имя>» при печати диагностики (`tool.lm2:1493`); слова правила сами имени не несут. Что печатает интерпретатор, — см. ответы прогона ниже.
+## Results (generation overlay2, both roads)
+Compiled road, 16 rows: PASS 9 (L01, L03, L05, L06, L07, L09, L10, L11, L12); refused 7: L02, L04, alpha_local, alpha_method, omicron_local by the words of the rule; L08 refused by the general words of the translator "the native rows and thunks of the unit are not written" (not the words of the rule; expected REFUSED); L13 refused "the name is not declared Arena".
+Pairs, 2 rows: P1 cena_bare_call refused by the words of the rule; P2 cena_backquoted_call PASS.
+Interpreter road, 11 rows: PASS 6 (L01, L06, L07, L10, L11, L13); refused 5: L02_letter and L08_letter (126 with our words), alpha_local_letter, alpha_method_letter, omicron_local_letter (the translator's refusal by the words of the rule).
 
-## Таблицы и ожидания
-- `ACCEPTANCE-ROWS.tsv` (длинный путь, 16 строк), `ACCEPTANCE-PAIR-ROWS.tsv` (2), `ACCEPTANCE-LETTER-ROWS.tsv` (интерпретатор, 11), `programs/` — программы всех трёх таблиц.
-- Отказ словами (`REFUSED`): L02 russian_name, L04 russian_entry, L08 field_letter (поле группы, где стоит `run`; его вход — имя кода), alpha_local (`Α`, CE 91), alpha_method (метод `Α`), omicron_local (`ο`, CE BF). Тот же отказ на интерпретаторе.
-- L10 pi_double: 58 (exit = 314 mod 256).
-- L06 и L07: 6, программы в форме контроля C06v2/C07v2 (вход — поле данных группы над `return:`).
-- L12 const_letters: 6, константа в корне, как `const_read_int.lm2`, группа `Ω`, вход `Ω\run`.
-- L13 sys_names_roundtrip: 0; причина отказа «the name is not declared Arena» в компилируемом пути не выяснена (у проходящих `graph_copy_make.lm2` и `shared_ref_3.lm2` то же объявление).
-- P1 cena_bare_call: `REFUSED` словами правила; P2 cena_backquoted_call: 11 (работает).
+Open:
+- L13 (sys_names_roundtrip) on the compiled road: "the name is not declared Arena", while the interpreter road passes L13. A run with the program placed beside the tests (where import: @layout of the passing examples resolves) is queued; its result comes separately.
+- The name of a method is not printed by the interpreter's refusal; the words of the rule do not carry the name (recorded; does not hold the release).
 
-## Результаты
-Поколение с оверлеями этой части: `build/mac-haiku/letters-gen-overlay2` — ждёт место в окне; после него — строки, и результаты появятся здесь и в `ACCEPTANCE-CHANGED.tsv` (строки, чей ответ изменился относительно первого прогона). Хеш поколения: будет.
+Changes against the first run: ACCEPTANCE-CHANGED.tsv (18 rows, the rows whose answer changed and the new ones).

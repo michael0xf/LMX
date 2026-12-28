@@ -1,0 +1,35 @@
+# type_local_1 (mac-haiku, 28 December 2026; mac-numbers's judge; expected 0): a local of the type given by the input, empty, its length (mac-numbers's judge 1).
+Local:
+    arrayType :lmx
+    return: int
+    run:
+        out :arrayType []
+        return: (cast: (int) length(out))
+Probe:
+    return: int
+    run:
+        a :[]int [1 2]
+        return: Local\run(type(a))
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,50 @@
+# throws_paren (mac-haiku, 28 December 2026; mac-numbers's form: the caller Body\run() declares throws: Bad, the root calls it under catch: Bad; the group int: is written in parentheses; expected 2).
+May:
+    n :int
+    return: int
+    fail:
+        throws: Bad
+        if: n < 0
+            throw: Bad()
+        return: n
+
+Body:
+    return: int
+    run:
+        throws: Bad
+        int: (a := 2) (x := May\fail(a))
+        return: x
+
+
+Probe:
+    return: int
+    run:
+        r :int 0
+        r := Body\run()
+        catch:
+            Bad:
+                r := 100
+        return: r
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -32,12 +32,14 @@ Two distinct cells can hold the same number. Two references can point to the sam
 ### 1.1 Single declarations and variable groups
 
 ```lmx
-λ :int 5
+x :int 5
 int:
     α := 1, β := 2
 ```
 
-The first record declares one place λ. The second keeps two variables in an int type group. In the graph, λ is a direct named field, while int is a dense `[2]int` whose α and β names come from the arena's `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
+The first record declares one place x. The second keeps two variables in an int type group. In the graph, x is a direct named field, while int is a dense `[2]int` whose α and β names come from the arena's `address → name` table. During execution, the group names are visible to the frame under the ordinary rules.
+
+The Greek letters here are ordinary names: code admits those that have no Latin look-alike ([grammar, 1.2](LMX_grammar.en.md#identifiers)).
 
 ```lmx
 Counter:

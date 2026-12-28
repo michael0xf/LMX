@@ -1,0 +1,216 @@
+# Pause, step, the calls with their names, a write by the owner: the interpreter (fable_pc, 27 December 2026; for 230)
+
+D, mine; asked by Opus for plan item 43 and the LMX IDE (`docs/tasks/LMX_IDE.ru.md`). No code. I ran nothing.
+Read: the book, semantics 15.15 whole (:3310-3420), 15.10–15.11.3, 17.5–17.8, 10.3.2; the task; `kernel/layout.lm2`
+:875-1010 (`InterpreterState`, `InterpreterFrame`), :488-515 (`ThreadFields`); `kernel/interpreter.lm2` :1-60 and the
+loop over statements :8285-8330; `kernel/exchange.lm2` :1-100; `kernel/thread.lm2` :578-585; the first comments of
+`turn`, `running_lane`, `schedule`; my page SUSPENSION-20261226.md. Not read: how a letter is put into a box
+(`post.lm2`, `deliver.lm2`), how `Exchange\call\run` chooses machine code or the interpreter, the Writer on a frame's
+places.
+
+Everything that is not a quoted sentence is mine. What is new as a NAME is marked «name, mine» and listed at the end.
+
+## The book's sentences this stands on
+
+- 15.15.4: «The target is a particular Thread or continuation. `debug` and `next` are operation values. A step reaches
+  a supported observation point, not necessarily the next text line. Native calls may be indivisible; debugging
+  neither clears native nor silently changes the mode of a Thread. Other Threads are not automatically paused.
+  Longer scenarios can be ordinary LMX programs using this operation.»
+- «The result is an ordinary Structure containing the actual target, outcome, available position/continuation,
+  produced value or diagnostic where present, and requested graph observation. Absence is not replaced by zero. It
+  uses the same `toLmx`, not a second debugger-state language.»
+- «Control requests are serviced by the owner or its driver without concurrent adapter writes into the active
+  arena. An observation pause does not publish outgoing mail or set success, and is not endturn. A timeout cannot
+  interrupt arbitrary native instructions.»
+- 15.15.2: «A node key is valid only within its authorized owner view and snapshot; live operations resolve actual
+  references or places.» 15.15.1: «Mutation requires a real PLACE and its owner, not a global object ID or a
+  portable interpretation of a raw RAM address.»
+- 17.5: «Write to an established frame place | Changes that place and its actual aliases.» 17.6: «Neither DATA nor
+  CODE frame values are automatically published into the graph.»
+- 15.15.1: «`insert` and `interpreter` are application operations expressed through ordinary LMX methods.»
+
+## 1. The observation point
+
+**It stands before each statement of a list, where the interpreter takes it.** The place exists: the loop over the
+statements of a list asks there whether its Thread still runs (interpreter.lm2 :8315, «between the operations of the
+program the interpreter reads for itself whether its Thread still runs»). The same place asks one cell more: whether
+a control call waits. A position is what `yield` already uses: the list and the number of the statement in it
+(`yield_list`, `yield_at`).
+
+What `next` means follows from it, with no case of its own:
+- **A statement that holds lists has no further point of its own; its lists have theirs.** At `if: c` the point is
+  before the `if`. `next` asks `c` and stops before the first statement of the list taken, or before the statement
+  after the `if` where none is taken. At a loop the point is before the loop; then before each statement of the
+  body, in each turn of the loop; the condition asked between two turns has no point.
+- **A call of an interpreted method: the next point is the first statement of the callee.** `next` goes in. «A step
+  reaches a supported observation point, not necessarily the next text line».
+- **A call of machine code is indivisible.** The next point is the one after it. An interpreted method called from
+  inside that machine code has its points, and the list of calls says where machine code lies between (section 3).
+- No point inside an expression.
+- Over a call and out of a call are not kernel actions in the first slice: «Longer scenarios can be ordinary LMX
+  programs using this operation». The client repeats `next` and reads the numbers of the calls.
+
+Cost where nobody debugs: one load of a flag a statement, beside the load of `running` that stands there.
+
+## 2. How the Thread stands
+
+**It stands where it is, inside its turn, on its own stack, and serves control calls from its box.** It cannot be
+unwound and led back as a `yield` is: machine code may lie under the interpreted calls, and it is indivisible.
+
+- **What is a control call.** A call carried by a letter whose target is the kernel's operation `interpreter` and
+  whose `target` is this Thread. It is an ordinary call of 15.11: found, checked and executed by the recipient on its
+  own lane. The one thing that differs is WHEN: the recipient serves it at an observation point of the turn that
+  runs, or in a turn of its own where no turn runs.
+- **How the running interpreter learns of it.** The delivery that puts such a letter into the box counts it in a
+  cell of the recipient's Thread record, of the kind `running` is (`ThreadFields`, read by `Memory\flag\load`). The
+  box and that cell are what another lane may write; the arena is not touched («without concurrent adapter writes
+  into the active arena»).
+- **The stand.** At a point where the cell is not 0, or where the Thread bears the mark of a `pause` or a `next`
+  that the owner has taken, the interpreter stands:
+  it takes the control calls of its box one after another and serves each. Every other letter stays in the box, in
+  its order, and is served after the turn, as it would be after any long turn («Manual and protocol processing
+  cannot consume one letter independently twice»). Where no control call lies there, the Thread waits on the bell
+  of its box. It leaves the stand by an action that says so, or when `running` becomes 0; then the run ends as that
+  of a stopped Thread does today (`flows\ended`).
+- **What leaves and what does not.** The reply of a control call is that call's own and leaves when the call is
+  served. Nothing the standing turn has laid leaves; `success` is not set; the collector does not run; it is no
+  `endturn`. The waits of the standing turn's own posts are not judged while it stands: their handlers are the
+  sender's serial turns, and this turn has not ended.
+- **Other Threads go on.** Nothing is global: the cell, the stand and the bell are the Thread's own.
+- **A stand has no time limit of its own.** It ends by a control call or by the Thread being stopped. A client that
+  detaches sends `continue` first; the parent of the Thread can always stop it.
+- **A Thread that runs machine code** has no point until interpreted code is reached. The control call waits in the
+  box and the client's own wait may run out: «A timeout cannot interrupt arbitrary native instructions». Nothing
+  makes the Thread interpreted: «debugging neither clears native nor silently changes the mode of a Thread».
+
+## 3. What is shown
+
+**The frames of the run as they are; no table is made for the client.**
+- An activation is `InterpreterFrame`: its group, and `places`, «an ordinary Structure, each slot a {type value}
+  record named in the table» (layout.lm2 :968). So the names of a call with their TYPEs and values are the print
+  of that Structure by the Writer that `toLmx` uses: `rate :double 0.75`, a line a place. The first probe of the
+  slice shows that the Writer prints a frame's places so; I have not read it.
+- **Absent is not zero.** The frame knows it: `unmade` at the number of a place says 0 «it holds its value», 3 «it
+  was declared with none», 4 «left out and not read». A place with no value is printed with its TYPE and no value.
+  A place of a block that was left (`level` 0) is not printed.
+- **The active calls** are the chain `state\frame`, then `caller`, to the first activation of the run. Where the run
+  «was begun by machine code that another run called» (`within`), the chain ends there, and the list says so by an
+  entry of its own: machine code lies here, and the calls below it are not shown in this slice. «Truncation does not
+  establish absence».
+- **For each call:** its method by its path in the graph; the statement it stands at, as the numbers of the cells
+  from the method's Structure down to the statement; its places.
+  The frame needs two facts it does not hold today, and both are facts of the activation and not a second table:
+  1. **where it stands:** the list and the number of the statement that runs in it. The innermost has them at the
+     point; a caller's is the statement whose call is in progress, stored when the call is made;
+  2. **its number:** each activation of a Thread gets the next number of a counter of that Thread, never given
+     twice. Two calls of one method with the same local name are two numbers; a call that ended and is made again
+     has a new one. An address does not do this: a later frame may take it.
+- The text is the client's matter. The numbers of the cells are exact, since `length` counts every cell, comments
+  included; the client has the text it launched, or asks `toLmx` of the method for the edition that runs.
+- Fields of a Structure and elements of an Array are printed to the depth the request names; a deeper part is asked
+  by a further request. «A summary, ellipsis, or hidden depth limit is not a complete result»: where the print is
+  cut, it says so.
+- Nothing is called to show a value. A place whose declared value is not computed yet (`unmade` 1) is shown as not
+  computed.
+
+## 4. A write
+
+**It is an assignment that the owner executes at a stand, into a place of a live call.** The book has the
+operation: «Write to an established frame place: changes that place and its actual aliases». It publishes nothing
+into the graph.
+
+The request names: the stand it was observed at; the number of the call; the place (a name of the call, then steps
+by a written field or a literal index; no call and no computed step); the value it saw; the new value. The owner
+checks, in this order, and at the first that fails answers by words and changes nothing:
+1. **The stand.** Each stand of a Thread has the next number of a counter. A request that names another stand than
+   the present one is refused: its keys are of an earlier view. This is the book's «A node key is valid only within
+   its authorized owner view and snapshot». The client keeps its own rows across stands and matches them to a new
+   observation by the number of the call.
+2. **The call lives:** a frame of that number is in the chain.
+3. **The place is there and holds a value.** A place with no value is not written by this request.
+4. **The version:** the place holds the value the request says it saw. Where it differs, the answer carries the
+   present value. The task's «версию значения» and its Ctrl+Z are this one comparison: an undo is a write whose
+   «seen» is what the edit wrote.
+5. **The right:** a `const`, an `immutable`, a protected branch are refused by the checks an assignment in the
+   program meets there.
+6. **The TYPE:** the new value is admitted as the written value of a declaration of that TYPE is (`name :T value`),
+   through the owner's own conversion table, which is the actor's and may have changed. A value the TYPE does not
+   admit is refused: 300 for a `char`, a fraction for an `int`, a text for a number. No low bits are kept.
+The answer of a write that was made carries the former and the new value.
+
+Left to the slice of the task's acceptance 3, and named here so that nobody settles it in passing: how the client
+learns that an OBJECT reached through a reference is another one than at an earlier stand («удалить массив и создать
+другой под тем же именем»). What is certain: a key never outlives its stand, so a write by the old key is refused
+already; and within one turn nothing is collected, so the owner can tell one record from another during it.
+
+## 5. What the client sends and gets
+
+An ordinary `post` with `ask` and `answer`; across processes the same letter over the transport. The call is the
+book's:
+
+```text
+interpreter:
+. target: worker
+. mode: debug
+. action: next
+end: interpreter
+```
+
+Actions (`next` is the book's; the rest are names, mine):
+
+| action | what the owner does | when its reply leaves |
+| --- | --- | --- |
+| `pause` | stands at the nearest point | when it stands; at once where it stands already |
+| `next` | goes on to the next point | when it stands again, or when the run ends |
+| `continue` | goes on with no stand until a `pause` | at once |
+| `observe` | nothing; answers the observation | at once, at a stand |
+| `write` | section 4 | at once, at a stand |
+
+`pause` served by a Thread that runs nothing leaves its mark on the Thread: the next run stands at its first
+statement. That is how a program is started stopped: `pause`, then the call of its entry.
+A `pause` or a `next` whose reply waits for a stand is the one call the Thread keeps for that; a second one sent
+meanwhile is refused by words. It is a cell of the Thread, not a list.
+
+The reply is one Structure, printed by `toLmx` (field names, mine; the book lists their meaning):
+`target`; `outcome` — `standing`, `running`, `finished`, `failed`, `refused`; `stand` and `position` where it
+stands; `value` where the run ended with one; `diagnostic` where it failed or the request was refused; `calls`,
+the observation of section 3. A field that has nothing to say is absent, not zero.
+
+## 6. The first slice: the author's example
+
+A program reads 0.75 from a file into `rate :double` and returns `rate * 100.0`.
+
+In the slice: the point and its cell; the stand with `pause`, `next`, `continue`, `observe`; the list of calls with
+the number, the method, the position and the places of each; a write into a numeric place of a live call with the
+six checks. Not in it: the depth of an observation beyond scalars; objects reached through references; several
+executions of one Thread and a continuation as a target; over and out; machine code between two runs shown as more
+than its entry.
+
+**No IDE is needed to judge it.** The judge is an ordinary LMX program: a parent that starts the child interpreted,
+posts the control calls and reads the replies.
+
+Rows:
+1. The example. `pause`; the call of the entry; `next` until the position is the `return`; the observation shows
+   `rate :double 0.75`; `write` 0.8 with 0.75 seen; `observe` shows 0.8; `continue`; the child answers 80. The data
+   file and the source are byte for byte what they were.
+2. A write that names an earlier stand: refused; the value stands.
+3. A write whose «seen» differs: refused, with the present value.
+4. 300 into a `char`, a fraction into an `int`, a text into a number: refused by words; the value stands.
+5. A write into a `const` and into an `immutable`: refused.
+6. Recursion with one local name: two numbers; a write into one leaves the other; after the inner call ended, a
+   write by its number is refused, and the same method called again has a new number.
+7. A place declared with no value is printed with no value.
+8. `next` over a call of a compiled method is one step.
+9. A letter the child laid before the stand has not arrived while it stands and arrives after its turn; `success`
+   is not set at a stand.
+10. The parent stops the child while it stands: the run ends as a stopped Thread's.
+11. An ordinary letter posted to the child while it stands is served after the standing turn.
+12. Nobody debugs: speed's count of instructions of an interpreted row before and after.
+
+## Names that are mine, told to the author
+
+The book gives `interpreter`, `target`, `mode: debug`, `action: next`, and the meaning of the result's parts. Mine,
+for him to turn: the actions `pause`, `continue`, `observe`, `write`; the inputs of a write (`stand`, `call`,
+`place`, `seen`, `value`); the fields `outcome`, `stand`, `position`, `value`, `diagnostic`, `calls` and the five
+outcomes; that a write is an action of `interpreter` and not an operation of its own. And two rules: a key is of
+one stand; a written value is admitted as a declaration's written value, with no low bits kept.

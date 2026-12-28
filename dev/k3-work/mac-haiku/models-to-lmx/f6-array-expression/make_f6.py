@@ -8,6 +8,7 @@
 #   python3 -B dev/k3-work/mac-haiku/models-to-lmx/f6-array-expression/make_f6.py
 import pathlib
 from design_cases import DESIGN_CASES
+from cover_cases import COVER_CASES
 
 M = pathlib.Path('dev/k3-work/mac-haiku/models-to-lmx/f6-array-expression')
 P, TW = M / 'programs', M / 'twins'
@@ -83,8 +84,8 @@ DISPOSITION = [
     ('test_depth_slice_broadcast_keeps_the_prepared_full_map', 'host-only: depth with slices (file 3: slices not written)'),
     ('test_broadcast_one_to_zero_but_not_zero_to_positive', 'cross-reference: file 3 f3_15b (a length-1 right side repeats)'),
     ('test_assignment_and_depth_frames_snapshot_before_any_write', 'acceptance group_arrays (every source is held first, then each place takes its elements)'),
-    ('test_whole_array_assignment_copies_elements_without_rebinding', 'acceptance array_assign (an assignment copies the elements)'),
-    ('test_fixed_has_no_capacity_but_equal_length_dynamic_remains_dynamic', 'acceptance sys_array_fixed (no capacity); array_resized (the length of the source)'),
+    ('test_whole_array_assignment_copies_elements_without_rebinding', 'owed (form): programs f6_c234a (the alias: the destination keeps its instance; the translator gives 15, the interpreter answers in kernel words), f6_c234b (length 4), f6_c234d (capacity refused on the fixed destination), f6_c234e (the source stays its own instance); owed: the parent equality of host 235-236 (no LMX equality form for references is stated) and the descriptor snapshot of host 239-244 (the result type of sys.descriptor is not stated); the storage identity of host 239 and 243 is written in no working program (sys.storage; f6_c234c dropped)'),
+    ('test_fixed_has_no_capacity_but_equal_length_dynamic_remains_dynamic', 'program: f6_c248a (refusal of the capacity query on a fixed Array, host 253), f6_c248b (the capacity query answered on the dynamic instance and capacity >= length, host 255-256); host-only: line 254 (a constructor capacity argument), line 257 (capacity_entry, a host attribute); the exact 2 of line 256 is not contract-stated (ARRAY_STORAGE.en.md:228, :807-808), so f6_t248 (expected 2) is a host default and is not counted as a cover'),
     ('test_admission_failure_does_not_write_prefix', 'cross-reference: file 5 f5_04 (a written shape contradiction is refused before any store)'),
     ('test_duplicate_write_map_is_rejected', 'host-only: duplicate write maps (model objects)'),
     ('test_readonly_transpose_cannot_amplify_write_rights', 'host-only: transposed views and write rights (model objects; transposition is not written)'),
@@ -99,14 +100,20 @@ DISPOSITION = [
 
 
 CASES.extend(DESIGN_CASES)
+CASES.extend(COVER_CASES)
 
+
+# WALK-NOTES 74 (opus, 27 Dec): one result description per group; the shared rule is in one_return.py
+import sys as _sys
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+from one_return import one_return
 
 def main():
     expected = ['program\texpected']
     manifest = ['program\thost_test\tcontract\texpected\troad']
     for name, test, source, value, text in CASES:
         header = f'# {name}; array_expression tests: {test}\n# contract: {source}\n'
-        body = header + text
+        body = header + one_return(text)
         (P / f'{name}.lm2').write_text(body, encoding='utf-8', newline='\n')
         twin = '\n'.join(line for line in body.split('\n') if not line.startswith('end: '))
         (TW / f'{name}.lm3').write_text(twin, encoding='utf-8', newline='\n')

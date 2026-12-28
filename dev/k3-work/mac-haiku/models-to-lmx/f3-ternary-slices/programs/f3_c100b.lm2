@@ -1,0 +1,21 @@
+# f3_c100b; ternary_slices_reference_test.py: test_nested_conditional_and_failure_propagation
+# contract: Host line 109 selects the yes arm (condition r(1) = 1); its failure part is f3_t100. Here the claim is that the other arms make no calls when the yes arm is selected (docs/spec/TERNARY_AND_SLICES.en.md:10). Selection (1 0) gives 10 (docs/spec/examples/expression_slices/README.md:19). Return = 1 * 100 + 10 = 110.
+NestedCountB:
+    calls :int 0
+    return: int
+    yes:
+        NestedCountB\calls := NestedCountB\calls + 1
+        return: 10
+    middle:
+        NestedCountB\calls := NestedCountB\calls + 1
+        return: 20
+    no:
+        NestedCountB\calls := NestedCountB\calls + 1
+        return: 30
+    inner:
+        return: 0 ? NestedCountB\middle() : NestedCountB\no()
+    run:
+        first :int 1
+        chosen :int (first ? NestedCountB\yes() : NestedCountB\inner())
+        return: NestedCountB\calls * 100 + chosen
+end: NestedCountB

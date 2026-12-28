@@ -1,0 +1,8 @@
+# f6_c248a; array_expression tests: test_fixed_has_no_capacity_but_equal_length_dynamic_remains_dynamic
+# contract: Host line 253 (the capacity query of a fixed Array is refused) with the premise of lines 251-252 (a fixed instance): docs/spec/ARRAY_STORAGE.en.md:243 (the implicit sys.capacity arena names a fixed Array as an error); docs/spec/LMX_grammar.en.md:1616 (a fixed-size array has no separate capacity). The form is that of f5_c032b.
+F6_C248A:
+    return: int
+    run:
+        fx :[2]int [1 2]
+        return: (cast: (int) sys.capacity(fx))
+end: F6_C248A

@@ -1,0 +1,10 @@
+# f6_c234a; array_expression tests: test_whole_array_assignment_copies_elements_without_rebinding
+# contract: Host lines 238 (alias = target), 241 (the destination is the instance the alias addresses) and 242 (assertEqual(alias.values(), [5, 6, 7, 8])): docs/spec/ARRAY_STORAGE.en.md:347-349 (the assignment preserves destination identity; the source remains its own instance). After target := source the four comparisons are true: 1 + 2 + 4 + 8 = 15. Each comparison is wrapped in (cast: (int) ...) as in f5_c384a and f5_c394c.
+F6_C234A:
+    return: int
+    run:
+        target :[2][2]int [[1 2] [3 4]]
+        source :[2][2]int [[5 6] [7 8]]
+        alias :@[]int @target
+        target := source
+        return: (cast: (int) (alias[0] = 5)) + (cast: (int) (alias[1] = 6)) * 2 + (cast: (int) (alias[2] = 7)) * 4 + (cast: (int) (alias[3] = 8)) * 8

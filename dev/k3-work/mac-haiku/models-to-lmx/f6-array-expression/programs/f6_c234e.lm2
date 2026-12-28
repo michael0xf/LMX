@@ -1,0 +1,11 @@
+# f6_c234e; array_expression tests: test_whole_array_assignment_copies_elements_without_rebinding
+# contract: Host lines 237 (source), 245 (the write source[0][0] := 99 after the assignment) and 246 (assertEqual(target.values(), [5, 6, 7, 8])): docs/spec/ARRAY_STORAGE.en.md:347-349 (the assignment copies the elements; the source remains its own instance). The write does not reach the destination; all four comparisons are true: 1 + 2 + 4 + 8 = 15.
+F6_C234E:
+    return: int
+    run:
+        target :[2][2]int [[1 2] [3 4]]
+        source :[2][2]int [[5 6] [7 8]]
+        target := source
+        source[0][0] := 99
+        return: (cast: (int) (target[0][0] = 5)) + (cast: (int) (target[0][1] = 6)) * 2 + (cast: (int) (target[1][0] = 7)) * 4 + (cast: (int) (target[1][1] = 8)) * 8
+end: F6_C234E

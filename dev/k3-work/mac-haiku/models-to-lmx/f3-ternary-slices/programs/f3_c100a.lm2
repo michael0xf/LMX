@@ -1,0 +1,21 @@
+# f3_c100a; ternary_slices_reference_test.py: test_nested_conditional_and_failure_propagation
+# contract: Host line 106: called == ['inner'] (the innermost arm runs once; docs/spec/TERNARY_AND_SLICES.en.md:10: the selected branch once, the other branch no calls). Host line 105: the nested value on the (0 0) selection is 30 (docs/spec/examples/expression_slices/README.md:19). Return = calls * 100 + chosen = 1 * 100 + 30 = 130.
+NestedCountA:
+    calls :int 0
+    return: int
+    yes:
+        NestedCountA\calls := NestedCountA\calls + 1
+        return: 10
+    middle:
+        NestedCountA\calls := NestedCountA\calls + 1
+        return: 20
+    no:
+        NestedCountA\calls := NestedCountA\calls + 1
+        return: 30
+    inner:
+        return: 0 ? NestedCountA\middle() : NestedCountA\no()
+    run:
+        first :int 0
+        chosen :int (first ? NestedCountA\yes() : NestedCountA\inner())
+        return: NestedCountA\calls * 100 + chosen
+end: NestedCountA

@@ -168,12 +168,8 @@
   "note": "slice write form: depth in slice assignment .(N).: with the snapshot of all frames before writes, pending by fable_pc"
  },
  "M6:234": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
- },
- "M6:248": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
+  "kind": "form",
+  "note": "interpreter: kernel words for the alias place of a rank-two array; parent and descriptor not stated; sys.storage not written"
  },
  "M6:259": {
   "kind": "program",
@@ -230,10 +226,6 @@
  "M3:85": {
   "kind": "form",
   "note": "form: canonical operator call `?:`(0, a, b), the exact-name call of the conditional (the same gap as `+`(1, 2) in f4_12, which the same catalogue refuses). Also owed by the interpreter: f3_03 answers 42 where the translator refuses (silent divergence, interpreter 229). The dispositions cite docs/spe"
- },
- "M3:100": {
-  "kind": "program",
-  "note": "coverage check 27 Dec (wh3e0wn7i, refuted): program owed; see the reason in the table"
  },
  "M3:111": {
   "kind": "form",

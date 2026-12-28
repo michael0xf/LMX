@@ -1,0 +1,10 @@
+# f6_c234d; array_expression tests: test_whole_array_assignment_copies_elements_without_rebinding
+# contract: Host lines 240 and 244 (target.capacity): the destination is fixed, so a capacity query on it is refused before and after the assignment (docs/spec/ARRAY_STORAGE.en.md:243; docs/spec/LMX_grammar.en.md:1616: a fixed-size array has no separate capacity). The form is that of f5_c032b.
+F6_C234D:
+    return: int
+    run:
+        target :[2][2]int [[1 2] [3 4]]
+        source :[2][2]int [[5 6] [7 8]]
+        target := source
+        return: (cast: (int) sys.capacity(target))
+end: F6_C234D

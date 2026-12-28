@@ -136,7 +136,7 @@ covering the compiled road for indexes.
 ## File 3: `docs/spec/tools/ternary_slices_reference.py` (host tests `docs/spec/validation/ternary_slices_reference_test.py`, 13 methods)
 
 Contract: `docs/spec/TERNARY_AND_SLICES.ru.md` and the examples `docs/spec/examples/expression_slices/001`–`010`.
-Programs: `f3-ternary-slices/programs/` (32 programs), expectations `EXPECTED.tsv`, the mapping `MANIFEST.tsv` (32 programs and 12 host-only
+Programs: `f3-ternary-slices/programs/` (35 programs after the 27 December cover run), expectations `EXPECTED.tsv`, the mapping `MANIFEST.tsv` (32 programs and 12 host-only
 cases with reasons), `SKIP.txt` (the six programs that index, step or bound out of range: interpreter road only), generator `make_f3.py`.
 Results: `build/mac-haiku/models-to-lmx-f3-v2.tsv` (226, 27 December, after the method-type fix; the four programs of the catching callers, f3_03 and f3_04 with f3_03b and f3_04b, in `models-to-lmx-f3-catch.tsv`, 18:19) and `build/mac-haiku/slices-227-m.tsv`
 (227, three programs; see «227»). An Array result is shown as the checksum of its digits (`[6 5 4 ...]` is 654). The out-of-range checks of
@@ -187,6 +187,12 @@ the contract does not, so it is not checked), the length read after effects (nee
 admission hook, the Python generator on the right-hand side, the Python split helpers (the LMX form is f3_09), the empty-target read and the
 growing list in the overlap test, the Python float step and max_length, the helper `scalar_index_offset`, the failure propagation of the
 nested conditional, and an empty Array literal with step -1.
+
+### 27 December: the cover run for line 100 (test_nested_conditional_and_failure_propagation)
+
+The uncovered parts were the counted arms (host 106: the selected innermost arm runs exactly once; the other arms make no calls) and the failure of the selected yes arm (host 109). The workflow `wf_bc806ae5-ccc` designed two counted programs: `f3_c100a` (130) and `f3_c100b` (110). The refutation rewrote their nested conditionals as a deferred method `inner` with a literal condition, because a conditional nested in a conditional with method-call arms, inside a parenthesized initializer, appears in no working program. Both give the expected value on both roads (`f3_c100a`: 1 * 100 + 30; `f3_c100b`: 1 * 100 + 10). The failure of host 109 is `f3_t100` (7 on both roads). Host-only: lines 101-104 (the host list, the lambda helper, the RawOccurrence wrappers), 107-108 (the SliceFailure class) and the assertRaises helper of 109. The constant 3 of host 105 is not a contract value; the contract value 30 is in `docs/spec/examples/expression_slices/README.md:19`.
+
+Correction: the MANIFEST row of this test said the exception comes from the unselected branch. Host 109 selects the yes arm (r(1) = 1), so the failing arm is the selected one, as `f3_t100` uses it. The wording is corrected in `make_f3.py`, and the host-only line that repeated it is removed (the failure is covered by `f3_t100`).
 
 ## File 4: `docs/spec/tools/expression_grouping_reference.py` (428 lines; host tests `docs/spec/validation/expression_grouping_reference_test.py`, 38 methods)
 
@@ -289,7 +295,7 @@ Opus's rule (point 19): a test with several assertions is not covered by a progr
 ## File 6: `docs/spec/tools/test_array_expression_reference.py` (45 host tests)
 
 Contract: `docs/spec/ARRAY_EXPRESSIONS.ru.md` (section 2: componentwise `A * B`, :46; section 3: depth; section 4.1: the matrix product `[*]`, :48; trace 5, :151) and `docs/spec/FUSION.ru.md` (fuse, the minimum; not written on 226).
-Programs: `f6-array-expression/programs/` (5), `EXPECTED.tsv`, `MANIFEST.tsv` (**all 45 host tests**: 2 programs, 7 waiting for fable_pc (depth), 4 acceptance-row citations, 2 cross-references, 30 host-only with reasons), generator `make_f6.py`. Results: `build/mac-haiku/models-to-lmx-f6-v1.tsv` (226, 27 December, 18:19).
+Programs: `f6-array-expression/programs/` (13 programs after the 27 December cover run: the first five, then six cover programs), `EXPECTED.tsv`, `MANIFEST.tsv` (**all 45 host tests**: 2 programs, 7 waiting for fable_pc (depth), 4 acceptance-row citations, 2 cross-references, 30 host-only with reasons), generator `make_f6.py`. Results: `build/mac-haiku/models-to-lmx-f6-v1.tsv` (226, 27 December, 18:19).
 
 | program | host test / contract (expected) | T: translator 226 | I: interpreter 226 | verdict T / I | class |
 |---|---|---|---|---|---|
@@ -301,6 +307,12 @@ Programs: `f6-array-expression/programs/` (5), `EXPECTED.tsv`, `MANIFEST.tsv` (*
 
 Summary for file 6: the two whole-array operators (componentwise and `[*]`) are refused by both roads owed, with depth: both roads refuse them in words, not written on 226; the
 depth programs wait for fable_pc. No silent divergence.
+
+### 27 December: the cover run for lines 234 and 248
+
+Line 248 (`test_fixed_has_no_capacity_but_equal_length_dynamic_remains_dynamic`) is covered on both roads: `f6_c248a` refuses the capacity query of a fixed Array (host 253; `docs/spec/ARRAY_STORAGE.en.md:243`), and `f6_c248b` answers the capacity query of a dynamic instance and checks capacity >= length (host 255-256; `docs/spec/ARRAY_STORAGE.en.md:230`). Host-only: line 254 (a constructor capacity argument; LMX has no such argument) and line 257 (`capacity_entry`, a host attribute). The exact 2 of line 256 is not contract-stated (`ARRAY_STORAGE.en.md:228` and `:807-808`): the existing `f6_t248` (expected 2) is a host default and is not counted as its cover.
+
+Line 234 (`test_whole_array_assignment_copies_elements_without_rebinding`) stays owed for form. `f6_c234b` (length 4), `f6_c234d` (capacity refused on the fixed destination) and `f6_c234e` (the source stays its own instance; 15) agree on both roads. `f6_c234a` (the alias reads 5 6 7 8, so the destination keeps its instance; 15) gives 15 on the translator, but the interpreter answers in kernel words ("a place of this TYPE is not interpreted yet"): a limit, not the contract's diagnosis. Owed: the parent equality of lines 235-236 (no LMX equality form for references is stated), the descriptor snapshot of lines 239-244 (the result type of `sys.descriptor` is not stated), and the storage identity of lines 239 and 243 (`sys.storage` is written in no working program; `f6_c234c` was dropped by the refutation).
 
 ## What is left
 

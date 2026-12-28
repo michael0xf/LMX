@@ -1,0 +1,10 @@
+# f6_c234b; array_expression tests: test_whole_array_assignment_copies_elements_without_rebinding
+# contract: Host line 236 (rank-two construction with shape (2, 2)) and lines 240 and 244 (target.length in the snapshot, equal before and after): docs/spec/ARRAY_STORAGE.ru.md:224 (fixed storage for the product of the lengths, 2 * 2). The length after the assignment is 4.
+F6_C234B:
+    return: int
+    run:
+        target :[2][2]int [[1 2] [3 4]]
+        source :[2][2]int [[5 6] [7 8]]
+        target := source
+        return: (cast: (int) length(target))
+end: F6_C234B

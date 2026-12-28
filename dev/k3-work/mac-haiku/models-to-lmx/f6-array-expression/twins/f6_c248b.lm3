@@ -1,0 +1,9 @@
+# f6_c248b; array_expression tests: test_fixed_has_no_capacity_but_equal_length_dynamic_remains_dynamic
+# contract: Host line 255 (the capacity query of the dynamic instance is answered) and the inequality clause of line 256: docs/spec/ARRAY_STORAGE.en.md:230 (for a dynamic Array, capacity >= length). The exact value 2 of line 256 is not contract-stated (docs/spec/ARRAY_STORAGE.en.md:228; :807-808: a new dynamic instance may choose capacity equal to length) and is not programmed. The program returns 1 when the capacity is at least the length.
+F6_C248B:
+    return: int
+    run:
+        d :[]int [1 2]
+        if: sys.capacity(d) >= length(d)
+            return: 1
+        return: 0

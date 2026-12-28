@@ -386,6 +386,76 @@ immutable:
                     Platform\text\abort("\n")
                 return: slot_of
         ---
+        # A VALUE STORED INTO A FIELD FOUND BY NAME: `spelled` is the TYPE of the value at `value`, `0` a written zero. The field takes it by the route of the table of the arena that runs, from
+        # that TYPE to the TYPE of the field, never by its bytes: 9 into a double is 9.0. No route: the program stops by words. `kept_type` keeps the TYPE of the field where it is that of the value
+        slot_bytes_count_spelled_value_kept_to_int:
+            slot_of :@@
+            bytes :@char
+            count :size_t
+            spelled :@char
+            value :@
+            kept_type :@@
+            inside :@@
+            kept_free :@@
+            return: int
+            # `inside` holds the Structure the field was found in, `kept_free` the one that was asked last whether it stands under `immutable`
+            stored:
+                if: inside@ = 0 || kept_free@ != inside@
+                    if: inside@ != 0 && Modifiers\arena_node_to_int\frozen(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) (cast: (@KernelLmx) inside@)) != 0
+                        c.fputs("the place is immutable: nothing writes it (LMX_semantics :1548): " c.stderr)
+                        c.fwrite(bytes 1U count c.stderr)
+                        Platform\text\abort("\n")
+                    kept_free@ := inside@
+                into :@KernelLmx 0
+                if: slot_of@ != 0
+                    into := Records\value\type_of((cast: (@byte) slot_of@))
+                if: into != 0 && kept_type@ = (cast: (@) into)
+                    Memory\destination_source_count\copy((cast: (@byte) slot_of@) (cast: (@byte) value) Types\item\bytes(into))
+                    return: 0
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: into != 0
+                    fields :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\bigint_cell(arena into) = 0
+                        # a place of an address: 0, an address where it is bare, else an address of its own TYPE
+                        if: spelled[0] = '0'
+                            ((cast: (@@) slot_of@))@ := 0
+                            return: 0
+                        if: spelled[0] = '@'
+                            fits :int (cast: (int) (into = Types\arena_to_ref_lmx\pointer(arena)))
+                            if: fits = 0 && spelled[1] != '\0'
+                                aims :@KernelLmx Types\arena_spelled_description\get(arena spelled + 1)
+                                fits := (cast: (int) (aims != 0 && aims = (cast: (@KernelLmx) (fields\target)@)))
+                            if: fits != 0
+                                ((cast: (@@) slot_of@))@ := ((cast: (@@) value))@
+                                return: 0
+                    else:
+                        if: spelled[0] != '@'
+                            named :@char spelled
+                            if: spelled[0] = '0'
+                                named := "int"
+                            from :@KernelLmx Types\arena_spelled_description\get(arena named)
+                            if: from != 0 && from = into && Types\arena_type_to_int\scalar(arena into) != 0
+                                kept_type@ := (cast: (@) into)
+                                Memory\destination_source_count\copy((cast: (@byte) slot_of@) (cast: (@byte) value) Types\item\bytes(into))
+                                return: 0
+                            if: from != 0 && ConversionTable\admits\allowed(arena from into) != 0
+                                if: Names\arena_from_value_into_place\converted(arena from value into slot_of@) = 0
+                                    return: 0
+                c.fputs("the conversion table has no route from the TYPE of the value to the TYPE of the field: " c.stderr)
+                c.fwrite(bytes 1U count c.stderr)
+                c.fputs(", from " c.stderr)
+                c.fputs(spelled c.stderr)
+                c.fputs(" to " c.stderr)
+                into_name :@KernelLmx 0
+                if: into != 0
+                    into_name := Types\arena_type_to_ref_lmx\system_name(arena into)
+                if: into_name != 0
+                    c.fwrite((cast: (@char) into_name\storage) 1U length(into_name) c.stderr)
+                else:
+                    c.fputs("a TYPE of the program" c.stderr)
+                Platform\text\abort("\n")
+                return: 1
+        ---
         # THE VALUE OF A FIELD FOUND BY NAME (LMX_semantics 9.1.4, «A value read through a step by name»): `spelled` is the TYPE that the position of the read states, `place` a local of that TYPE.
         # The TYPE of the record is the stated one: the address of the field's own value. Another: the value converted by the route of the table of the arena that runs, in `place`. No route fails here
         # `slot_of` is the slot that the find before it gave; `kept_type` keeps the TYPE of the field where it is the stated one: then the read is a load and one comparison

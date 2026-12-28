@@ -1,0 +1,19 @@
+# a method that only a field names takes the address of one that reads the graph
+AsData:
+    v :int 5
+AsRead:
+    return: int
+    reads:
+        return: AsData\v
+AsTake:
+    return: int
+    takes:
+        p :@ @(AsRead\reads)
+        return: p != 0
+AsF:
+    g :@ @(AsTake\takes)
+As1:
+    return: int
+    run:
+        return: 7
+end: As1

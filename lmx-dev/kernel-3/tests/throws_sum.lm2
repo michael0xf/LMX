@@ -1,0 +1,9 @@
+# the last root line holds a call of a method with throws: the line is written twice, and its value is the exit value
+Shared:
+Probe:
+    return: int
+    give:
+        throws: copy(@Shared)
+        return: 4
+end: Probe
+Probe\give() + 1

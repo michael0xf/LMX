@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+CondPRealInt:
+    return: int
+    run:
+        n :int 3
+        flag :int 1
+        value :real flag ? 1.5 : n
+        return: 0

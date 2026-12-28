@@ -1,0 +1,24 @@
+# only the input of the callee does
+k :int 5
+NkLow:
+    n :int
+    return: int
+    met:
+        j :int 0
+        while: j < 2 && NkLower\left(n j) != 0
+            j := j + 1
+        return: j
+NkLower:
+    n :int
+    k :int
+    return: int
+    left:
+        return: n - k
+Nk2:
+    return: int
+    run:
+        target :@ (cast: (@) @(NkLow\met))
+        if: target = 0
+            return: 1
+        return: 0
+end: Nk2

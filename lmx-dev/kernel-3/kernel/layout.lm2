@@ -272,6 +272,8 @@ immutable:
             inputs :@KernelLmx
             # a handler of the post itself, in the graph of the program: called in place of a path
             handler :@KernelLmx
+            # the method of an answer of a translated Structure, which stands in no tree of the Thread: by its own address
+            node :@KernelLmx
             named :size_t, given :size_t
             failed :int
             # 1 for a call of `undelivered:`
@@ -325,6 +327,12 @@ immutable:
             aimed_methods :@
             # the records that the Builder made for an address it computed (`A :@ @X`): a chain of two words {record, next}, apart from a written number
             aimed_addresses :@
+            # the cells that still wait for a name (kernel/builder.lm2 arena_root_from): `structure, next, index, word`: word the one name an `owed` cell waits for, 0 where it is asked at every continuation
+            waiting_cells :@
+            # 1 after a collection dropped that list (kernel/collection.lm2): the next continuation walks the old cells and lists them again (one flag an arena: an arena has one continued root)
+            waiting_lost :int
+            # the collections of this arena so far: a memo keyed by addresses of its nodes is good only while this stands
+            collections :size_t
             # THE METHODS OF FIELDS THAT ARE NOT WRITTEN: a method that nothing but a field names, `f :@ @(Other\go)`, and that the walk refuses, or that calls one it refuses, is no fault of the program: it
             # has no machine code, its field keeps the node, and the interpreter calls it. A chain of two words {method, next}, found by one walk of the unit and left out by the next; aimed_again 1 where a
             # walk found more of them; aimed_none 1 where none of the methods of fields is written, since the walk could not say which one stops it (kernel/unit.lm2)
@@ -506,6 +514,10 @@ immutable:
             # the landing of the innermost guard of a covered call (kernel/thread.lm2 catching_to_ref; semantics :1818), 0 where none is linked; and whether
             # the guard that returned last was reached by a leap
             catching :@@, raised :@int
+            # the words of the implicit failure that leaps now and whether it aborts: a scope with `finally:` it passes raises it again after its action
+            leap_words :@@, leap_aborts :@int
+            # the innermost record of an active place of an owner (OwnerPlace, in the C frame of the entry that made the place), 0 where none is linked
+            owners :@@
             # the launch record of the first build (ExecutorSettingsFields: the arguments and the environment), which the stub sets
             # before it calls R0 and R0 reads. It is a runtime value, not an argument of the program and not a field of its graph:
             # when mail exists the same record comes as an ordinary Message and the field goes. The Thread may keep it to its end:
@@ -625,7 +637,10 @@ immutable:
             # not 0 where the product written starts by its own text: the tool keeps none of the kernel's items in the text beside it
             own :@KernelLmx
         ExecutorSettingsFields:
-            mainArgs :@KernelLmx, environment :@KernelLmx
+            # text, and parameters or refused: the words of the command line after the program's name are one LMX document (kernel/stub.lm2)
+            mainArgs :@KernelLmx, environment :@KernelLmx, text :@KernelLmx, parameters :@KernelLmx, refused :@KernelLmx
+        ExecutorRefusedFields:
+            line :@int, column :@int, words :@KernelLmx
         ExecutorEnvironmentFields:
             workingDirectory :@KernelLmx
         ExecutorExitFields:
@@ -911,6 +926,9 @@ immutable:
             joining :@InterpreterFrame
             declare_into :@InterpreterFrame
             supplied :@StaticValue
+            # the cell of the root's own statement that runs now (helper, 27 December; the mark that the statement form asks before it copies a call's answer as
+            # the root's exit value); 0 when no root statement runs; set by the statements loop only
+            root_statement :@@
             # a `throw:` written in a piece that the receiver does not take: the frame the piece is written in, past whose handlers the failure leaves
             skip_to :@InterpreterFrame
             # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system
@@ -919,6 +937,8 @@ immutable:
             began :@KernelLmx
             # 1 where this run was begun by machine code that another run called: the caller of its first activation is not known to it
             within :int
+            # 1 where the method entered last is a procedure of the root: the words of a value taken from it say so
+            root_procedure :int
             # how many links the frames of the run hold now
             linked :size_t
             heads :@InterpreterHead
@@ -950,6 +970,8 @@ immutable:
             # for throws: the method whose statements run, and the calls already asked about, triples of block, callee and answer
             running_method :@KernelLmx
             asked_calls :@@
+            # the collections of the arena when the table was last cleared
+            asked_at :size_t
             # the block whose statements run, 0 outside one: a name asked of the walk is looked for from here
             running_block :@KernelLmx
             # the translator's walk, opened where a name is first asked of it: a name means one thing to both (Walk state_name_to_ref_lmx, the imports with it)
@@ -1200,6 +1222,10 @@ immutable:
         # the binding of the actuals of ONE call as it is written: a local of the method that writes the call, given by address, so that a call among the actuals has its own (WALK-STATE-IN-THE-FRAME, A).
         # The names and the cells of the inputs of the actual parent of the method in the order of their declaration, the cell of the actual that each took (0 where none), whether each is `required`
         # (and 2 more where it is `context`): four buffers of count entries; the group of the call
+        # AN ACTIVE PLACE OF AN OWNER, a local of the entry that made the place (kernel/thread.lm2 owner_index_made_record_to_ref): the record linked before it, the path of the
+        # owner as the program writes it, `A/B`, the number of the place in it, and the address of the place
+        OwnerPlace:
+            before :@, owner :@char, index :size_t, place :@
         # THE ANSWER OF ONE LOOKUP OF A NAME, a local of the method that asks (Walk state_into_to_int find; WALK-STATE-IN-THE-FRAME, D): the first declaration met at the nearest level that has one: its TYPE (0 where
         # the walk knows none), where it stands (1 in a list of the CODE of the method, a local; 2 in the DATA of a group), the Structure that holds it, its slot there (the slot the name denotes), and whether it is one
         # of the names of a block that declares (`int: a b`). A lookup made while another is in use has a record of its own
@@ -1327,6 +1353,8 @@ immutable:
             # the inputs that a call leaves out and that are read from the graph: lines «number<TAB>the words»
             left_out :@LowerText
             call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t
+            # which method put which on the list, told for those that only a field names: twice the number of the asker, and 1 more where the head of its group asks; read where a refused one is left out
+            enter_from :@size_t, enter_to :@size_t, enter_count :size_t, enter_room :size_t
             # THE CHECKS OF THE BUILD (LMX_semantics :1428): where the asker wants them, each `test:` met in the DATA of a method that is written is listed instead of refused,
             # once, in the order met: a Structure of the check, its group, its method and its arguments
             tests_wanted :int
@@ -1665,6 +1693,16 @@ immutable:
             # the guards of covered calls: the method whose next written name is its guard's; 1 where the call just written was guarded, so that the statement
             # asks whether it raised; the methods guarded, whose guards the unit writes after the methods
             guard_callee :@KernelLmx, fault_guarded :int
+            # the records of the entry being written: their lines, and 1 while the hidden places of an entry are written
+            record_lines :@LowerText, record_making :int
+            # the methods that link places of their own, called directly: each has a function around it that unlinks them, written as a guard is; the one whose name is written next; 1 while such a function is
+            # written; and 1 where an owner with a doubtful call was met, so that a guard gives the records back too
+            owned :@@, owned_count :size_t, owned_room :size_t
+            owned_callee :@KernelLmx, owned_making :int, owner_found :int
+            # the methods of an owner that a stranger calls directly, each with a function that makes the places of the owner (<group>_lm_called); 1 while such a function is written, 2 while its name is
+            directs :@@, direct_count :size_t, direct_room :size_t, direct_making :int
+            # the methods whose address the program takes, read once (Walk state_node_to_int_referred)
+            referred :@@, referred_count :size_t, referred_room :size_t, referred_built :int
             guarded :@@, guarded_count :size_t, guarded_room :size_t
             held_slots :@@, held_serials :@size_t
             held_count :size_t, held_room :size_t, held_serial :size_t
@@ -1672,6 +1710,9 @@ immutable:
             absorbing :@KernelLmx
             # the cell of a written number that a `decimal` place takes: it is written as a C string of its own spelling (Walk state_into_value_text_to_int opening)
             quoted :@@
+            # a conditional at a place of a library TYPE (`bigint`, `decimal`, `real`) while it is written, so that each branch is written into the place (Walk
+            # state_into_value_text_to_int opening, chosen)
+            branch_into :@KernelLmx
             # the written literals given to Array inputs in the statement now written: their declarations, which go before it, and its indent plus one (0 outside a statement)
             literal_text :@LowerText, literal_indent :size_t
             # whether the input found by want_at stands under `required:` (want_required), and while a modifier block is being read, whether it is the one (mod_required)
@@ -1704,6 +1745,9 @@ immutable:
             fin_count :size_t
             fin_lists :@@
             fin_actions :@@
+            fin_texts :@@
+            fin_plain :@@
+            fin_returns :size_t
             done_list :@KernelLmx
             done_after :size_t
             # the loop whose Arrays have the addresses of their elements in locals (lm_base1 ...), those Arrays by their names, and the numbers of the locals: one loop at a time, the outermost
@@ -1716,6 +1760,9 @@ immutable:
             # the answers of Walk arena_state_named_to_ref_ref kept, 128 triples `body, name, slot`
             named_kept :@@
             still_slot :@@, still_names :@@
+            # the answers of `what type does this failure carry out of this method` (kernel/walk.lm2 carried): quadruples, their count, the cycles cut
+            carried_rows :@@
+            carried_count :size_t, carried_cuts :size_t
             still_count :size_t, still_room :size_t, still_from :size_t, still_serial :size_t
             # the value of the root (R0): 1 while the last cell of the root is waiting to be written as `return: <expression>` (the root's last evaluated expression is the exit value, html 17.1), and 1 in ret_done once a
             # return of the root has been written

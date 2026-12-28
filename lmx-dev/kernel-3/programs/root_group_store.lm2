@@ -1,0 +1,11 @@
+# a method stores into its field and reads both
+RsQ :@ (
+    field :int 10
+    other :int 20
+)
+Rs5:
+    return: int
+    run:
+        RsQ\field := 3
+        return: RsQ\field * 10 + RsQ\other
+end: Rs5

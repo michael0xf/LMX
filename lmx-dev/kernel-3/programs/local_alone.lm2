@@ -1,0 +1,13 @@
+# a local that bears the name of the owner's place, declared in a group of its TYPE: it is the method's own
+LBox:
+    base :int 40
+    outer:
+        return: int
+        own:
+            int: base := 3
+            return: base
+LocalAlone:
+    return: int
+    run:
+        return: LBox\outer\own()
+end: LocalAlone

@@ -1,0 +1,10 @@
+Two:
+    return: int
+    run:
+        return: 2
+Three:
+    return: int
+    run:
+        return: 3
+Two\run()
+Three\run()

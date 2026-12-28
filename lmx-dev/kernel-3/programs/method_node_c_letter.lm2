@@ -1,0 +1,32 @@
+# given to C by the interpreter: words, no signal
+include: "<string.h>"
+MethodNodeCG:
+    return: int
+    f:
+        return: 1
+MethodNodeC:
+    return: int
+    run:
+        return: c.memcmp(@(MethodNodeCG\f) @(MethodNodeCG\f) 0U)
+MethodNodeCDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            MethodNodeCDriver\result := value
+    ---
+    return: int
+    start:
+        MethodNodeCDriver\turns += 1
+        if: MethodNodeCDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\MethodNodeC\run()
+                answer:
+                    MethodNodeCDriver\receive\put
+        if: MethodNodeCDriver\turns < 20 && MethodNodeCDriver\result = 126
+            sys.endturn()
+        return: MethodNodeCDriver\result
+MethodNodeCDriver\start()

@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+
+# an Array input of an open extent has the TYPE its declaration writes, not the actual's; 0, or the number of the check that failed
+Echo:
+    return: int
+    v :[]int
+    ofFormal :lmx
+    ofActual :lmx
+    take:
+        inside :lmx type(v)
+        if: inside = ofActual
+            return: 1
+        if: inside != ofFormal
+            return: 2
+        return: 0
+
+ArrayInputType:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        f :[]int [1]
+        x :lmx type(f)
+        y :lmx type(a)
+        if: x = y
+            return: 9
+        return: Echo\take(a x y)

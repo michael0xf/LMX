@@ -1,0 +1,18 @@
+# the twin of mac-haiku: the address of a method is not 0
+# control: the same join with the separator " " (passed before the mend; must still pass)
+MethodNodeFxStdJoin:
+    @: parts separator
+    return: @[]char
+    join:
+        return: parts
+MethodNodeFxTextJoin:
+    parts :@
+    separator :[]char " "
+    return: []char
+    join:
+        return: (MethodNodeFxStdJoin\join(parts separator))@
+MethodNodeAstraKernelStatus:
+    return: int
+    run:
+        method :@ @(MethodNodeFxTextJoin\join)
+        return: method != 0

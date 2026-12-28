@@ -160,6 +160,28 @@ immutable:
                     i := i + 1U
                 return: 0
         ---
+        text_from_to_to_size_t:
+            text :@char
+            from :size_t
+            to :size_t
+            return: size_t
+            # the place of the first escape C99 does not define between from and to (the closing quote); `to` where there is none. `\{` stays (2.8.3)
+            bad_escape:
+                at :size_t from
+                while: at < to
+                    if: text[at] != '\\'
+                        at := at + 1U
+                        continue
+                    past :size_t at
+                    wide_name :int 0
+                    value :long Literal\text_end_index_universal\escape(text to @past @wide_name)
+                    if: value = -1 && (at + 1U >= to || text[at + 1U] != '{')
+                        return: at
+                    if: past <= at
+                        past := at + 2U
+                    at := past
+                return: to
+        ---
         state_code_at_message:
             state :@ReadState
             code :int
@@ -2556,6 +2578,20 @@ immutable:
                 went :int Reader\state_at_stop_past_spelled_to_int\operand(state at closing_stop after Names\arena_bytes_count\intern(state\arena whole token))
                 if: went != 2
                     return: went
+                broken :size_t Reader\text_from_to_to_size_t\bad_escape(whole open - at + 1U token - 1U)
+                if: broken < token - 1U
+                    # where the backslash stands in the source, the splices passed over
+                    counted :size_t 0U
+                    place :size_t at
+                    while: counted < broken
+                        if: text[place] = '\\' && place + 1U < limit
+                            spliced_here :size_t Text\source_byte_count_index\line_break_width_at(text state\end place + 1U)
+                            if: spliced_here != 0U
+                                place := place + 1U + spliced_here
+                                continue
+                        counted := counted + 1U
+                        place := place + 1U
+                    return: Reader\state_code_at_message\refuse(state 35 place "an escape that C99 does not define (a backslash itself is written twice, or the text in three quotes)")
                 end :size_t state\end
                 state\text := whole
                 state\end := token
@@ -2663,6 +2699,9 @@ immutable:
                     past := Scan\text_end_index_quote_index\scan_c_quoted_token(text stop open)
                     if: past <= open + 1U
                         return: continued()
+                    unknown :size_t Reader\text_from_to_to_size_t\bad_escape(text open + 1U past - 1U)
+                    if: unknown < past - 1U
+                        return: Reader\state_code_at_message\refuse(state 35 unknown "an escape that C99 does not define (a backslash itself is written twice, or the text in three quotes)")
                 i :size_t open + 1U
                 while: i < past
                     if: text[i] = 0

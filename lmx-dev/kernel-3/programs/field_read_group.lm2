@@ -10,6 +10,6 @@ FieldReadGroup:
     return: int
     run:
         b :@Body @Body
-        b\b := b\b + b\a
-        return: b\b + Body\int\b
+        b\int\b := b\int\b + b\int\a
+        return: b\int\b + Body\int\b
 end: FieldReadGroup

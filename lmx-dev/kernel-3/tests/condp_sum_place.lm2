@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+CondPSumPlace:
+    return: int
+    run:
+        n :int 3
+        flag :int 0
+        d :decimal 1.5
+        value :decimal (flag ? d : n) + d
+        x :decimal 4.5
+        return: (cast: (int) (value = x))

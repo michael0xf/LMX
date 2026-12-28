@@ -1,0 +1,13 @@
+Fails:
+    return: int
+    run:
+        throws: Stop
+        if: 2 > 1
+            throw: Stop()
+        return: 3
+Two:
+    return: int
+    run:
+        return: 2
+Two\run()
+Fails\run()

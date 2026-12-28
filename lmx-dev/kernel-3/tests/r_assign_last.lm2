@@ -1,0 +1,7 @@
+Two:
+    return: int
+    run:
+        return: 2
+Two\run()
+x :int 5
+x := 6

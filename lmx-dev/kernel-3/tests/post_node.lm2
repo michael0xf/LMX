@@ -1,0 +1,70 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# post_node.lm2 (coder, 27 December 2026): `answer:` under sys.translate. The translated Structure stands in no tree of the Thread, so the ask keeps the node of the answer's method by its address,
+# and the collector takes that node for a root while the ask stands. A node that nothing keeps is the control: the walk does not reach it
+PostNode:
+    import: @layout
+    seen:
+        arena :@KernelArena
+        value :@
+        return: int
+        by_the_walk:
+            scratch :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 8192U)
+            none :@ 0
+            state :@KernelLmx Collection\arena_handed_count_scratch\reach(arena @none 0U scratch)
+            if: state = 0
+                return: -1
+            context :@CollectionFields (cast: (@CollectionFields) state\storage)
+            held :int Collection\set_value\contains((cast: (@KernelSet) (context\visited)@) value)
+            Ownership\arena\release(scratch)
+            return: held
+    carried:
+        text :@KernelLmx
+        word :@char
+        return: int
+        inside:
+            size_t: long := Memory\text\measure(word), at := 0U
+            while: at + long <= length(text)
+                if: Memory\left_right_count\compare((cast: (@char) text\storage) + at word long) = 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Calc:\n    return: int\n    seven:\n        return: 7\nTake:\n    value :int\n    got :int 0\n    add:\n        Take\\got += value\nProbe:\n    return: int\n    run:\n        me :@ Thread.ref_lmx\\current()\n        post:\n            ask:\n                me\\Calc\\seven()\n            answer:\n                Take\\add\n        return: 0\nProbe\\run()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 2
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U
+            errors :@@ (cast: (@@) answer\errors\storage)
+            first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
+            if: first\rule != 0
+                c.fwrite((cast: (@char) first\rule\storage) 1U length(first\rule) c.stdout)
+                c.puts("")
+            return: 3
+        if: answer\l1 = 0 || PostNode\carried\inside(answer\l1 "ask_node") = 0
+            return: 4
+        node :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        loose :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+        wait :@ExchangeWait Exchange\post_wait\begun()
+        ask :@ExchangeAsk Exchange\post_names_actuals\formed(0U 0U)
+        if: node = 0 || loose = 0 || wait = 0 || ask = 0
+            return: 5
+        if: Exchange\ask_node\kept(ask node) != 0 || Exchange\wait_ask\answer(wait ask) != 0
+            return: 6
+        if: PostNode\seen\by_the_walk(arena (cast: (@) node)) != 1
+            return: 7
+        if: PostNode\seen\by_the_walk(arena (cast: (@) loose)) != 0
+            return: 8
+        arena\waits := (cast: (@) wait\next)
+        Exchange\wait_to_int\released(wait)
+        return: 0
+end: PostNode

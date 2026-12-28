@@ -1,12 +1,15 @@
 # a bare call of a name that stands outside only: the words of the block, not of a form not written
+IndSt:
+    seen :int 0
 indBareGive:
-    return: int
-    return: 5
+    IndSt\seen := 5
 independent: IndBarePart:
     return: int
     read:
-        return: indBareGive()
+        indBareGive()
+        return: 5
 IndBare:
     return: int
     run:
         return: IndBarePart\read()
+end: IndBare

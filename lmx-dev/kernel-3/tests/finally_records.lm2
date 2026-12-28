@@ -1,0 +1,51 @@
+# a method of the program leaves by a leaping failure past a record it linked for its owner; the action of the scope above reads the owner's place by a
+# stranger's call: the record of the dead frame is no more, so the value is that of the graph (40). 0 = so
+include: "<stddef.h>"
+
+FinallyRecordsBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        broken:
+            base := base + 100
+            y :int FinallyRecordsAside\pass\on(by)
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: y + target[0]
+FinallyRecordsAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: FinallyRecordsBox\inner\raise(x)
+FinallyRecords:
+    St:
+        seen :int 0
+    Calls:
+        return: int
+        guarded:
+            finally:
+                FinallyRecords\St\seen := FinallyRecordsAside\pass\on(0)
+            x :int FinallyRecordsBox\outer\broken(1)
+            return: x
+    return: int
+    run:
+        x :int 0
+        ---
+            x := FinallyRecords\Calls\guarded()
+            catch:
+                interpreter:
+                    x := 7
+        ---
+        if: x != 7
+            return: 1
+        return: FinallyRecords\St\seen - 40
+end: FinallyRecords

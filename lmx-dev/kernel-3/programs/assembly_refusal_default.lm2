@@ -1,0 +1,19 @@
+# an input of it has the call of such a method for its written value
+AsData:
+    v :int 5
+AsRead:
+    return: int
+    reads:
+        return: AsData\v
+AsD:
+    k :int AsRead\reads()
+    return: int
+    takes:
+        return: k
+AsF:
+    g :@ @(AsD\takes)
+At1:
+    return: int
+    run:
+        return: 7
+end: At1

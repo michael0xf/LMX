@@ -1,0 +1,7 @@
+include: "<stdio.h>"
+Two:
+    return: int
+    run:
+        return: 2
+Two\run()
+c.puts("after")

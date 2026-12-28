@@ -1,0 +1,14 @@
+# the same input at a plain call: it was refused
+IaM:
+    v :int 4
+IaG:
+    xs :@[]@IaM
+    return: int
+    counts:
+        return: length(xs)
+Ia1:
+    return: int
+    run:
+        ys :[]@IaM [@IaM @IaM]
+        return: IaG\counts(@ys)
+end: Ia1

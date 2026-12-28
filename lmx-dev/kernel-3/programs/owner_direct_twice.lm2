@@ -1,0 +1,48 @@
+# three landings in turn
+FrBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        broken:
+            base := base + 100
+            y :int FrAside\pass\on(by)
+            target :[2]int [1 2]
+            source :[]int [7 8 9]
+            target := source
+            return: y + target[0]
+FrAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: FrBox\inner\raise(x)
+OwnerDirectTwice:
+    Calls:
+        by :int
+        return: int
+        guarded:
+            x :int FrBox\outer\broken(by)
+            return: x
+    return: int
+    run:
+        x :int 0
+        i :int 0
+        s :int 0
+        while: i < 3
+            ---
+                x := OwnerDirectTwice\Calls\guarded(1)
+                catch:
+                    interpreter:
+                        x := 7
+            ---
+            s := s + x + FrAside\pass\on(i)
+            i := i + 1
+        return: s
+end: OwnerDirectTwice

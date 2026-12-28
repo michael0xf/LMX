@@ -1,0 +1,10 @@
+# a method reads a field of the unnamed Structure given to a declaration of the root
+Rs :@ (
+    field :int 10
+    other :int 20
+)
+Rs1:
+    return: int
+    run:
+        return: Rs\field
+end: Rs1

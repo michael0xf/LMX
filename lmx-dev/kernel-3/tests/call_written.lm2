@@ -1,0 +1,39 @@
+include: "<stddef.h>"
+
+# call_written.lm2 (coder, 27 December 2026): `call` of a written target on the translator road (LMX_semantics 7.2.2): by value, named, with a supplied Structure, and as a statement
+CallWritten:
+    Arguments:
+        x := 6
+    Named:
+        y := 8
+    Step:
+        x :int 3
+        y :int 4
+        return: int
+        join:
+            return: 10 * x + y
+    Count:
+        n :int 0
+        bump:
+            \n += 1
+    ---
+    return: int
+    run:
+        a :int call(args := @Arguments, code := @(Step\join))
+        b :int call(@(Step\join))
+        c :int call(@Named @(Step\join))
+        p :@ @(Step\join)
+        d :int call(p)
+        call(@(Count\bump))
+        if: a != 64
+            return: 1
+        if: b != 34
+            return: 2
+        if: c != 38
+            return: 3
+        if: d != 34
+            return: 5
+        if: Count\n != 1
+            return: 4
+        return: call(args := @Arguments, code := @(Step\join)) - 64
+end: CallWritten

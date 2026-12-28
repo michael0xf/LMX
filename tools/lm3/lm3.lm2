@@ -46,6 +46,21 @@ lm3:
             fgot := c.fwrite(fbytes 1U fcount fstream)
             c.fclose(fstream)
             return: 0
+        # formats: the printf family with any shape (kernel/native_rows.lm2, c_formatted). A line with an Array `[]lmx` last declares that the argument
+        # before the Array is a printf format, and promises nothing else: a function with another meaning of its `...` is not written so (L2 specification 20.1)
+        formats:
+            vformat :@char (cast: (@char) "%s")
+            vargs :[]lmx
+            vstream :@ 0
+            vbuffer :@char 0
+            vsize :size_t 16U
+            c.printf(vformat vargs)
+            c.fprintf(c.stdout vformat vargs)
+            c.fprintf(c.stderr vformat vargs)
+            c.fprintf(vstream vformat vargs)
+            c.sprintf(vbuffer vformat vargs)
+            c.snprintf(vbuffer vsize vformat vargs)
+            return: 0
         # memory: the allocation and release of a script's buffers, and the copy and comparison of bytes
         memory:
             mdigest :@char c.malloc(32U)
@@ -252,7 +267,7 @@ lm3:
             if: a = 0
                 return: 2
             # Keep each door body and its C rows by taking the method address; keep does the same for the path doors of the platform.
-            if: @(lm3\doors\files) = 0 || @(lm3\doors\memory) = 0 || @(lm3\doors\text) = 0 || @(lm3\doors\hash) = 0 || @(lm3\doors\json) = 0 || lm3\keep\run() != 0
+            if: @(lm3\doors\formats) = 0 || @(lm3\doors\files) = 0 || @(lm3\doors\memory) = 0 || @(lm3\doors\text) = 0 || @(lm3\doors\hash) = 0 || @(lm3\doors\json) = 0 || lm3\keep\run() != 0
                 c.free(a)
                 return: 4
             if: c.scanf("%8192s" a) != 1

@@ -1,0 +1,40 @@
+# the same on the interpreter
+# control: the same join with the separator " " (passed before the mend; must still pass)
+MethodNodeLetterFxStdJoin:
+    @: parts separator
+    return: @[]char
+    join:
+        return: parts
+MethodNodeLetterFxTextJoin:
+    parts :@
+    separator :[]char " "
+    return: []char
+    join:
+        return: (MethodNodeLetterFxStdJoin\join(parts separator))@
+MethodNodeLetterAstraKernelStatus:
+    return: int
+    run:
+        method :@ @(MethodNodeLetterFxTextJoin\join)
+        return: method != 0
+MethodNodeDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            MethodNodeDriver\result := value
+    ---
+    return: int
+    start:
+        MethodNodeDriver\turns += 1
+        if: MethodNodeDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\MethodNodeLetterAstraKernelStatus\run()
+                answer:
+                    MethodNodeDriver\receive\put
+        if: MethodNodeDriver\turns < 20 && MethodNodeDriver\result = 126
+            sys.endturn()
+        return: MethodNodeDriver\result
+MethodNodeDriver\start()

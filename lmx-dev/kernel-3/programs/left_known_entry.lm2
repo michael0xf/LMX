@@ -1,0 +1,21 @@
+# two methods named only by fields: one is refused, the other takes its address in the group that owns a place
+LkPlain:
+    a :int
+LkOwn:
+    place :int 3
+    LkIn:
+        return: int
+        bad:
+            place := place + 1
+            return: LkPlain\a
+        takes:
+            p :@ @(LkIn\bad)
+            return: p != 0
+LkF:
+    f :@ @(LkOwn\LkIn\bad)
+    g :@ @(LkOwn\LkIn\takes)
+Lkn1:
+    return: int
+    run:
+        return: 7
+end: Lkn1

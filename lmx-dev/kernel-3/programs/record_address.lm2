@@ -1,0 +1,29 @@
+# the owner gives the address of its method to a stranger, who calls it twice: 45, then 50. Due 55
+Raised :: (x :int; return: int)
+AddressBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        twice:
+            first :int AddressAside\pass\on(@(AddressBox\inner\raise) by)
+            second :int AddressAside\pass\on(@(AddressBox\inner\raise) by)
+            return: (second - first) * 10 + first - 40
+AddressAside:
+    pass:
+        way :@Raised
+        x :int
+        return: int
+        on:
+            return: way(x)
+RecordAddress:
+    return: int
+    run:
+        return: AddressBox\outer\twice(5)
+end: RecordAddress

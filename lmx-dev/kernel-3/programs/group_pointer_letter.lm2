@@ -1,0 +1,30 @@
+# the same on the interpreter
+GroupPointerLetterBox:
+    int: a := 5, b := 7
+GroupPointerLetter:
+    return: int
+    run:
+        p :@GroupPointerLetterBox @GroupPointerLetterBox
+        return: p\b
+GroupPointerDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            GroupPointerDriver\result := value
+    ---
+    return: int
+    start:
+        GroupPointerDriver\turns += 1
+        if: GroupPointerDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\GroupPointerLetter\run()
+                answer:
+                    GroupPointerDriver\receive\put
+        if: GroupPointerDriver\turns < 20 && GroupPointerDriver\result = 126
+            sys.endturn()
+        return: GroupPointerDriver\result
+GroupPointerDriver\start()

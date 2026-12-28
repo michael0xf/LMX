@@ -1,0 +1,8 @@
+Two:
+    return: int
+    run:
+        return: 2
+Two\run()
+k :int 0
+while: k < 3
+    k := k + 1

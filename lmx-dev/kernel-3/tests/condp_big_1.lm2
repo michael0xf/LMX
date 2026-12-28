@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+CondPBig1:
+    return: int
+    run:
+        n :int 3
+        flag :int 1
+        value :bigint flag ? 5 : n
+        x :bigint 5
+        return: (cast: (int) (value = x))

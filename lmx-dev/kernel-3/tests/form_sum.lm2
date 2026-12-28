@@ -1,0 +1,6 @@
+Two:
+    return: int
+    run:
+        return: 2
+Two\run()
+2 + 3

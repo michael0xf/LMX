@@ -1,0 +1,33 @@
+# no failure: the stranger below finds the working place, 40 and 100 and 2
+FrBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        by :int
+        return: int
+        broken:
+            base := base + 100
+            y :int FrAside\pass\on(by)
+            return: y
+FrAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: FrBox\inner\raise(x)
+OwnerDirectAnswer:
+    Calls:
+        by :int
+        return: int
+        guarded:
+            x :int FrBox\outer\broken(by)
+            return: x
+    return: int
+    run:
+        return: OwnerDirectAnswer\Calls\guarded(2)
+end: OwnerDirectAnswer

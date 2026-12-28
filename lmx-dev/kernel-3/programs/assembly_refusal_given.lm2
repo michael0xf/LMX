@@ -1,0 +1,23 @@
+# it gives that address to another method
+AsData:
+    v :int 5
+AsRead:
+    return: int
+    reads:
+        return: AsData\v
+AsGive:
+    f :@
+    return: int
+    gives:
+        return: f != 0
+AsTake:
+    return: int
+    takes:
+        return: AsGive\gives(@(AsRead\reads))
+AsF:
+    g :@ @(AsTake\takes)
+As6:
+    return: int
+    run:
+        return: 7
+end: As6

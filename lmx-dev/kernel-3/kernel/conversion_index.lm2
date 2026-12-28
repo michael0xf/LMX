@@ -124,11 +124,3 @@ immutable:
                     row := (cast: (@KernelLmx) (fields\next)@)
                 index@ := buckets
         ---
-        head_index:
-            @@: head index
-        ---
-        arena_head_index_row:
-            arena :@KernelArena
-            @@: head index
-            row :@KernelLmx
-        ---

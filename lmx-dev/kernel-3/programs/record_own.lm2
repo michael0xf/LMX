@@ -1,0 +1,25 @@
+# the method of the owner itself is active and does not read the place: 45, then 50. Due 55
+OwnBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    return: int
+    twice:
+        first :int OwnAside\pass\on(5)
+        second :int OwnAside\pass\on(5)
+        return: (second - first) * 10 + first - 40
+OwnAside:
+    pass:
+        x :int
+        return: int
+        on:
+            return: OwnBox\inner\raise(x)
+RecordOwn:
+    return: int
+    run:
+        return: OwnBox\twice()
+end: RecordOwn

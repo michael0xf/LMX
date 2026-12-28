@@ -1,0 +1,15 @@
+# a method that only a field names, its input is the address of an Array of pointers to a Structure: the C did not compile
+IaM:
+    v :int 4
+IaG:
+    xs :@[]@IaM
+    return: int
+    counts:
+        return: length(xs)
+IaF:
+    f :@ @(IaG\counts)
+Ib1:
+    return: int
+    run:
+        return: 7
+end: Ib1

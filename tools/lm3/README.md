@@ -84,6 +84,10 @@ to hex (`hash`), cJSON (`json`), and the POSIX path tests (`paths`: `realpath` a
 group is empty, see Windows below). Each group is a method. The entry takes the method addresses to keep their C rows, and `start` checks the
 path doors of its platform through `keep`.
 
+A door whose last actual is an Array `[]lmx` (the group `formats`) declares that the actual before the Array is a `printf` format: a script may then call
+that function with any format and arguments. Each conversion takes its argument as a place of its C TYPE; `%n`, a numbered conversion, a zero byte by `%c`,
+and a count of arguments other than the format's are refused by words.
+
 ## How a door is added
 
 Write the call in the group it belongs to, with the same argument and

@@ -43,6 +43,46 @@ immutable:
                 steps[0]\declares := 0
                 count :size_t 1U
                 failed :int 0
+                # the cells that stood before `from` and wait: the four steps over each, where its Structure still stands under this root
+                # after a collection the list is gone: this pass walks the old cells, as before the list, and lists them
+                lost :int arena\waiting_lost
+                if: from != 0U && lost = 0
+                    kept :@@ (cast: (@@) arena\waiting_cells)
+                    root_cells :@@ (cast: (@@) root\storage)
+                    while: kept != 0 && failed = 0
+                        holder :@KernelLmx (cast: (@KernelLmx) kept[0])
+                        index :size_t (cast: (size_t) (cast: (uintptr_t) kept[2]))
+                        # an owed cell is completed only by a new root name that is its word; a text brings few names, so that is asked first
+                        word :@KernelLmx (cast: (@KernelLmx) kept[3])
+                        named :int (cast: (int) (word = 0))
+                        fresh :size_t from
+                        while: named = 0 && fresh < length(root)
+                            if: Names\arena_slot\lookup(arena root_cells + fresh) = word
+                                named := 1
+                            fresh := fresh + 1U
+                        top :@KernelLmx 0
+                        if: named != 0
+                            top := holder
+                        while: top != 0 && top\parent != 0 && top\parent != root
+                            top := top\parent
+                        stands :int 0
+                        found :size_t 0U
+                        while: top != 0 && top\parent = root && stands = 0 && found < from
+                            if: root_cells[found] = (cast: (@) top)
+                                stands := 1
+                            found := found + 1U
+                        if: stands != 0 && index < length(holder)
+                            was :@ ((cast: (@@) holder\storage) + index)@
+                            failed := Builder\arena_structure_at_to_int\owed(arena holder index)
+                            if: failed = 0
+                                failed := Builder\arena_structure_at_to_int\aimed(arena holder index)
+                            if: failed = 0
+                                failed := Builder\arena_structure_at_to_int\blocked(arena holder index)
+                            if: failed = 0
+                                failed := Builder\arena_level_index_to_int\typed(arena holder index)
+                            if: ((cast: (@@) holder\storage) + index)@ != was
+                                settled_out@ := settled_out@ + 1U
+                        kept := (cast: (@@) kept[1])
                 while: count != 0U && failed = 0
                     step :@BuilderStep (steps + (count - 1U))
                     at :@KernelLmx step\structure
@@ -85,7 +125,7 @@ immutable:
                         # a cell this pass does not build may declare: it is not asked here
                         if: built != 0
                             steps[parent]\declares := 1
-                        if: Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@) name) != slot@
+                        if: Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@) name) != slot@ && (built = 0 || count != 1U || lost != 0)
                             steps[count]\structure := (cast: (@KernelLmx) slot@)
                             steps[count]\next := 0U
                             steps[count]\declares := 0
@@ -117,8 +157,26 @@ immutable:
                             failed := Builder\arena_level_index_to_int\typed(arena at declared_at)
                         if: old != 0 && ((cast: (@@) at\storage) + declared_at)@ != before
                             settled_out@ := settled_out@ + 1U
+                        if: failed = 0 && (old = 0 || (lost != 0 && from != 0U)) && at != root && Builder\arena_structure_at_to_int\waits(arena at declared_at) != 0
+                            waiting :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 4U * sizeof(@) sys.alignof(@)))
+                            if: waiting = 0
+                                failed := 1
+                            else:
+                                waiting[0] := (cast: (@) at)
+                                waiting[1] := arena\waiting_cells
+                                waiting[2] := (cast: (@) (cast: (uintptr_t) declared_at))
+                                waiting[3] := 0
+                                waited :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) at\storage) + declared_at)@)
+                                waited_head :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) at\storage) + declared_at)
+                                if: length(waited) = 3U && (waited_head = 0 || Printer\arena_name_word\equals(arena waited_head "@") = 0)
+                                    if: Printer\arena_place\field(arena (cast: (@@) waited\storage) + 2U) != Printer\field\frame
+                                        word_marks :size_t 0U
+                                        waiting[3] := (cast: (@) Builder\arena_slot_depth_to_ref_lmx\pointed(arena (cast: (@@) waited\storage) + 1U @word_marks))
+                                arena\waiting_cells := (cast: (@) waiting)
                         declared_at := declared_at + 1U
                 Memory\address\free(steps)
+                if: failed = 0 && from != 0U
+                    arena\waiting_lost := 0
                 return: failed
         ---
         arena_root_bytes_count_refusal:
@@ -426,6 +484,30 @@ immutable:
             # «For every assignment, initializer and supplied argument the graph builder stores all fully determined primitives in `{type value}` records», «the builder … creates the destination's value record»
             # (LMX_semantics :179, :197): a declaration `name :@Model 0` whose Model is a Structure of this graph, found by the lexical levels of the declaration, becomes the record `{@Model 0}`, a null
             # pointer of that TYPE. Any other cell stays. 0, or 1 where memory is short
+            # 1 where the cell still has the shape of one that waits for a name: a head `@` over a block, or a declaration of three cells whose last is a `0` or a
+            # Frame `@`. More than wait is harmless: the four steps ask again and change nothing
+            waits:
+                slot :@@ (cast: (@@) structure\storage) + at
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                head :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: head != 0 && Printer\arena_name_word\equals(arena head "@") != 0
+                    return: 1
+                if: length(body) != 3U
+                    return: 0
+                last :@@ (cast: (@@) body\storage) + 2U
+                said :@KernelLmx Names\arena_slot\lookup(arena last)
+                if: said = 0
+                    return: 0
+                if: Printer\arena_place\field(arena last) = Printer\field\frame
+                    return: Printer\arena_name_word\equals(arena said "@")
+                if: Printer\arena_name\composite(arena said) != 0 || length(said) != 1U || ((cast: (@char) said\storage))[0] != '0'
+                    return: 0
+                # `n :int 0` in the code of a method waits for nothing: owed asks only a TYPE with a mark
+                marks :size_t 0U
+                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena (cast: (@@) body\storage) + 1U @marks)
+                return: (cast: (int) (word != 0 && marks != 0U))
             owed:
                 slot :@@ (cast: (@@) structure\storage) + at
                 if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
@@ -2209,53 +2291,6 @@ immutable:
         # operation is undefined, E20 for a floating token), -1 where the
         # memory is short or the head is invalid (the status says which). The parts after the last one are the
         # base; the walk reads them right to left, the pass reads them left to right, one classification
-        ---
-        # a character, a word or a number in decimal written into a text at used: the length written, or 255 where it does
-        # not fit in the 255 characters the text holds - nothing is written then, so that a text never fills past its last byte
-        text_char_used_to_size_t:
-            text :@char
-            c :char
-            used :size_t
-            return: size_t
-            put:
-                if: used >= 255U
-                    return: 255U
-                text[used] := c
-                return: used + 1U
-        ---
-        text_word_used_to_size_t:
-            text :@char
-            word :@KernelLmx
-            used :size_t
-            return: size_t
-            write:
-                if: used + length(word) >= 255U
-                    return: 255U
-                bytes :@char (cast: (@char) word\storage)
-                w :size_t 0U
-                while: w < length(word)
-                    text[used] := bytes[w]
-                    used := used + 1U
-                    w := w + 1U
-                return: used
-        ---
-        text_number_used_to_size_t:
-            text :@char
-            size_t: number used
-            return: size_t
-            write:
-                size_t: digits := 1U, scale := number
-                while: scale >= 10U
-                    scale := scale / 10U
-                    digits := digits + 1U
-                if: used + digits >= 255U
-                    return: 255U
-                size_t: pos := used + digits, v := number
-                while: pos > used
-                    pos := pos - 1U
-                    text[pos] := (cast: (char) (48 + (cast: (int) (v % 10U))))
-                    v := v / 10U
-                return: used + digits
         ---
         # Keep the complete written type expression. Never rename counters n0/e0,
         # intern an expression by spelling, or evaluate it in the builder's scope.

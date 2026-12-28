@@ -1,0 +1,12 @@
+Model:
+    x :int
+Use:
+    item :@Model
+    return: int
+    store:
+        item\x := 5
+        return: 1
+Probe:
+    return: int
+    run:
+        return: Use\store(@Model)

@@ -1,0 +1,17 @@
+# a call inside the activation of an owner shares its places (LMX_semantics 17.2): the same method again adds to the same base. Due 50
+SharedBox:
+    base :int 40
+    outer:
+        by :int
+        deep :int
+        return: int
+        step:
+            if: deep = 0
+                return: base
+            base := base + by
+            return: SharedBox\outer\step(by deep - 1)
+RecordShared:
+    return: int
+    run:
+        return: SharedBox\outer\step(5 2)
+end: RecordShared

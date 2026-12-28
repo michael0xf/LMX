@@ -234,3 +234,45 @@ The Writer (`sys.toLmx` of `state\frame\places`) prints a place as section 3 say
 **Not this slice, noted as the natural end:** an unmade place of a frame holding the absence record of 2.2 (the
 TypeRef of an absent `int` and no value bytes) in place of a record with zero bytes and a mark; then the Writer
 prints a frame right by itself, and one mark of the frame goes.
+
+## Section 5 completed: what letter the client's `post:` makes, and to whom (mac's question, 28 December; D, mine; read, nothing run)
+
+Read for it: the book 15.15.1, 15.15.4, 15.15.5, 15.11; mac's dev/k3-work/mac/control/DESIGN.md (its border with
+fifth: `Control\letter\take`, `wait`, `Control\letter_answer\reply`, the cell `ThreadFields\control`).
+
+**Two layers, which the page had left as one.**
+- The book's block `interpreter: . target: … . mode: debug . action: next end: interpreter` is a command DOCUMENT of
+  the application («`insert` and `interpreter` are application operations expressed through ordinary LMX methods»;
+  «the command method parses and prepares it … and the interpreter driver controls a real continuation»). It is text
+  for `sys.fromLmx`; an application's own LMX program turns it into the call below. Nothing of the kernel reads it.
+- What the kernel serves is one operation of its own, called by a letter.
+
+**The letter.** An ordinary `post` of 15.11 whose ask is addressed to the Thread that is to stand:
+
+```lmx
+post:
+    ask:
+        worker\sys.interpreter(mode := "debug", action := "next")
+    answer:
+        Client\result\take
+```
+1. **To whom:** the Thread the ask names. The `target` of the book's document is the addressee of the letter, and the
+   box is that Thread's own («Control requests are serviced by the owner or its driver»; here the owner). `target` is
+   no actual of the call; the reply says it.
+2. **The path:** the one step `sys.interpreter`, the kernel's operation by its dotted name. Mine, and told to the
+   author: a new operation of the kernel goes into `sys` (his rule of 7 December; `sys.thread`, `sys.endturn`), and
+   a name with the dot can never be a method of a program, so recognising the letter takes no name from programs: a
+   worker may have a method of its own called `interpreter`. mac's «a path that begins with `interpreter`» becomes
+   «the path is the one name `sys.interpreter`», compared by the address of the interned name.
+3. **The actuals** are named and are the fields fifth takes: `mode`, `action`, and for a write `stand`, `call`,
+   `place`, `seen`, `value`. `mode` and `action` are written as texts in a program and as bare words in the
+   document (mine).
+4. **The reply** goes by the ask's ordinary `answer` route and is the Structure of section 5; it leaves when the call
+   is served, not at the end of the standing turn (mac's `reply`).
+**The translator's side, and it is small:** the writer of `post` in the walk and the `post` of the interpreter take
+an ask whose step after the recipient is `sys.interpreter`: no method is looked for in the recipient's graph; the
+actuals are admitted by the operation's own inputs, which are declared once in the kernel as an ordinary group; the
+letter is formed as for any call. Who writes it is Opus's to say. Until it is in, the rows of the slice cannot be an
+ordinary LMX program, so it belongs to the first slice.
+**Not in this slice:** who may send a control call (15.15.5, «Inspection and mutation obey the same access/export
+rules»); a driver that is another Thread than the target.

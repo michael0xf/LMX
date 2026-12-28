@@ -1,0 +1,10 @@
+# input_by_name (mac-haiku, 28 December 2026; the form of control C06v2/C07v2, the input is a data field above return:)
+Twice:
+    ε :int
+    return: int
+    run:
+        return: ε * 2
+Probe:
+    return: int
+    run:
+        return: Twice\run(ε := 3)

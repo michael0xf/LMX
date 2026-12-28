@@ -1,0 +1,12 @@
+# m_then_x (mac-haiku, 28 December 2026; the legal write through m for 01b): x is read through m: 5.
+Original:
+    x :int 5
+    y :int 8
+
+Replacement:
+    y :int 9
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Original @Replacement))
+        return: m\x

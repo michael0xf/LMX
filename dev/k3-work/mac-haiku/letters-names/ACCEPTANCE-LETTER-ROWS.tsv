@@ -1,8 +1,11 @@
 L01_letter	../programs/greek_name_letter.lm2	-	6	the probe, its run asked by post from the BookDriver tail (interpreter road)
-L02_letter	../programs/russian_name_letter.lm2	-	6	the probe with a Russian word, its run asked by post (interpreter road)
+L02_letter	../programs/russian_name_letter.lm2	-	REFUSED	the probe with a Russian word, its run asked by post (interpreter road); expected REFUSED (see ACCEPTANCE-ROWS)
 L06_letter	../programs/input_by_name_letter.lm2	-	6	a Greek input called by name, asked by post (interpreter road)
 L07_letter	../programs/input_by_path_letter.lm2	-	6	a Greek input called by path, asked by post (interpreter road)
-L08_letter	../programs/field_letter_letter.lm2	-	10	a Russian field read by path, asked by post (interpreter road)
-L10_letter	../programs/pi_double_letter.lm2	-	314	π as a double field, asked by post (interpreter road)
+L08_letter	../programs/field_letter_letter.lm2	-	REFUSED	a Russian field read by path, asked by post (interpreter road); expected REFUSED (see ACCEPTANCE-ROWS)
+L10_letter	../programs/pi_double_letter.lm2	-	58	π as a double field, asked by post (interpreter road); the exit code is 314 mod 256
 L11_letter	../programs/loop_label_letters_letter.lm2	-	0	a label named by a Russian word, asked by post (interpreter road)
 L13_letter	../programs/sys_names_roundtrip_letter.lm2	-	0	sys.toLmx and sys.fromLmx with Russian and Greek names, asked by post (interpreter road)
+alpha_local_letter	../programs/alpha_local_letter.lm2	Probe\run	REFUSED	interpreter road: a local named by the capital Alpha: refused by words
+omicron_local_letter	../programs/omicron_local_letter.lm2	Probe\run	REFUSED	interpreter road: a local named by the small omicron: refused by words
+alpha_method_letter	../programs/alpha_method_letter.lm2	Probe\run	REFUSED	interpreter road: a method named by the capital Alpha, called from run: refused by words

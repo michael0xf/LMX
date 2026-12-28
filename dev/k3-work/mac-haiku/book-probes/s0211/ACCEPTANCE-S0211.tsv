@@ -1,0 +1,7 @@
+s0211_base	../programs/s0211_base.lm2	Probe\run	0	the book program as it is: the translator says declared more than once
+v1_numbers_7	../programs/v1_numbers_7.lm2	Probe\run	0	Numbers: 7
+v2_named_field	../programs/v2_named_field.lm2	Probe\run	0	Numbers: a :int 7
+v3_no_throws	../programs/v3_no_throws.lm2	Probe\run	0	without the throws line
+v4_no_index	../programs/v4_no_index.lm2	Probe\run	0	without [0]
+v5_names_line	../programs/v5_names_line.lm2	Probe\run	0	graph.names(@Numbers) on its own line first
+v6_return_only	../programs/v6_return_only.lm2	Probe\run	0	only throws and return: 0 (no label)

@@ -1,0 +1,8 @@
+Numbers: 0x7
+Probe:
+    return: int
+    run:
+        graph.names(@Numbers)
+        throws: copy(@(graph.names\throws))
+        label :[]char graph.names(@Numbers)[0]
+        return: (cast: (int) length(label))

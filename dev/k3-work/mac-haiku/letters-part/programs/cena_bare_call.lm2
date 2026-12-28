@@ -1,0 +1,9 @@
+# cena_bare_call (mac-haiku, 28 December 2026; mac-opus's pair, bare form): a method named by a Russian word without quotes, declared and called by its path D\цена() in executed code. Expected REFUSED by words.
+D:
+    return: int
+    цена:
+        return: 11
+Probe:
+    return: int
+    run:
+        return: D\цена()

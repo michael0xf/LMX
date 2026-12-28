@@ -1,0 +1,12 @@
+# m_then_y (mac-haiku, 28 December 2026; mac-opus's merge task, the legal write through m): the merged frame is taken into m, then y is read: 9.
+Original:
+    x :int 5
+    y :int 8
+
+Replacement:
+    y :int 9
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Original @Replacement))
+        return: m\y

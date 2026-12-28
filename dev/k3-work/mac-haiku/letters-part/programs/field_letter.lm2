@@ -1,0 +1,6 @@
+# field_letter (mac-haiku, 28 December 2026; a Russian-word field of a group read by path): 5 * 2 gives 10.
+Probe:
+    return: int
+    цена :int 5
+    run:
+        return: Probe\цена * 2

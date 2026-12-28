@@ -1,0 +1,9 @@
+# cena_backquoted_call (mac-haiku, 28 December 2026; mac-opus's pair, twin in backquotes): the same method with the name in backquotes. Expected 11.
+D:
+    return: int
+    `цена`:
+        return: 11
+Probe:
+    return: int
+    run:
+        return: D\`цена`()

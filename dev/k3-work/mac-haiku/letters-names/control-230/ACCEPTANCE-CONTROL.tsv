@@ -1,0 +1,12 @@
+C06_greek	../programs/input_by_name.lm2	Probe\run	6	control: the Greek program as it is (230)
+C06_latin	../programs/input_by_name_latin.lm2	Probe\run	6	control: the same program with e for ε
+C07_greek	../programs/input_by_path.lm2	Probe\run	6	control: the Greek program as it is (230)
+C07_latin	../programs/input_by_path_latin.lm2	Probe\run	6	control: the same program with e for ε
+C09_greek	../programs/throws_letter.lm2	-	6	control: the Greek throws as it is (230)
+C09_latin	../programs/throws_letter_latin.lm2	-	6	control: the same throws with W for Ω
+C12_greek	../programs/const_letters.lm2	Ω\run	6	control: the Greek const as it is (230)
+C12_latin	../programs/const_letters_latin.lm2	W\run	6	control: the same const with W for Ω and p for π
+C06v2_greek	../programs/twice_named_greek.lm2	Probe\run	6	piece_call form: the named actual ε := 3 for a data field of the group (230)
+C06v2_latin	../programs/twice_named_latin.lm2	Probe\run	6	the same with e for ε
+C07v2_greek	../programs/twice_path_greek.lm2	Probe\run	6	piece_call form: a positional actual 3 for a data field of the group (230)
+C07v2_latin	../programs/twice_path_latin.lm2	Probe\run	6	the same with e for ε

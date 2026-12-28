@@ -1,0 +1,8 @@
+# input_by_path (mac-haiku, 28 December 2026; a Greek-letter input called by path): twice(3) gives 6.
+Probe:
+    return: int
+    twice:
+        int: ε
+        return: ε * 2
+    run:
+        return: Probe\twice(3)

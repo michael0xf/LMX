@@ -1,0 +1,210 @@
+#!/bin/sh
+# Build one distributable executable from the seed Tool and the Mix documents.
+set -eu
+. /Users/mtk0xf/nyahska_planet/git/LMX/docs/com.mtk.map/lmx_commander/native/build_options.sh
+[ "$#" = 2 ] || { echo "usage: build.sh [--no-graphics] [--no-audio] TOOL OUT" >&2; exit 2; }
+if command -v realpath >/dev/null; then
+    tool=$(realpath "$1")
+else
+    # Older macOS releases have no realpath utility.
+    tool=$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")
+fi
+root=/Users/mtk0xf/nyahska_planet/git/LMX
+here=$root/docs/com.mtk.map/lmx_commander/native
+docs=$here/..
+mkdir -p "$2"
+out=$(cd "$2" && pwd)
+dir="$out/commander"; mkdir -p "$dir"
+trap 'exit 1' INT TERM HUP
+mkdir -p "$dir/src/modules" "$dir/product"
+for name in document syntax tools playlist list shell terminal viewer; do
+    cp "$docs/$name.lm2" "$dir/src/modules/"
+done
+cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
+# The local compact comparison omits the interpreter and network MCP.
+start=${LMX_START:-full}
+case "$start" in
+    full)
+        cp "$here/script.lm2" "$dir/src/modules/"
+        generator=$root/lmx-dev/libraries/service/generator
+        cp "$generator/model.lm2" "$dir/src/modules/service_model.lm2"
+        cp "$generator/emit.lm2" "$dir/src/modules/service_emit.lm2" ;;
+    compact) cp "$here/script_compact.lm2" "$dir/src/modules/script.lm2" ;;
+    *) echo 'LMX_START must be full or compact' >&2; exit 2 ;;
+esac
+for name in window ide database db_editor agent directory console embedded sessions switcher marks tools_ui operations api actions_ui text find archive shared tree shared_file shared_search images live recovery documents revisions machine machine_term machine_batch; do
+    cp "$here/$name.lm2" "$dir/src/modules/"
+done
+if [ "${NC_SDL:-0}" = 1 ]; then
+    for name in keyboard correction typo; do cp "$here/$name.lm2" "$dir/src/modules/"; done
+else
+    cp "$here/keyboard_off.lm2" "$dir/src/modules/keyboard.lm2"
+fi
+# Select the playback port before translating. No miniaudio header,
+# device code or dynamic sound driver lookup in the terminal package.
+sound=disabled
+if [ "${LMX_NO_AUDIO:-0}" != 1 ] && { [ "${NC_SDL:-0}" = 1 ] || [ "${LMX_TEST_AUDIO:-0}" = 1 ]; }; then
+    sound=enabled
+fi
+cat "$here/audio/$sound.lm2" >> "$dir/src/modules/tools_ui.lm2"
+case $(uname -s) in
+    MINGW*|MSYS*|CYGWIN*) host=win ;;
+    Darwin) host=mac ;;
+    *) host=linux ;;
+esac
+target=${TARGET:-$host}
+if [ "$target" = mac ]; then CC=${CC:-clang}; fi
+suffix=
+port=$here
+case $target in
+    win)
+        sh "$here/win/assemble.sh" "$dir/src/modules"
+        suffix=.exe
+        port=$here/win ;;
+    "$host") ;;
+    *) echo "unsupported target $target on $host" >&2; exit 2 ;;
+esac
+if [ "${NC_SDL:-0}" = 1 ]; then sh "$here/gui/assemble.sh" "$dir/src/modules"; fi
+# Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
+for name in layout menus example; do
+    printf 'static unsigned char nc_%s_doc[] = {\n' "$name"
+    asset="$docs/$name.lmx"
+    if [ "$name" = menus ] && [ "${NC_SDL:-0}" != 1 ]; then
+        # A terminal has no pixel surface. Omit the whole window-only item.
+        awk '
+            /^            item:$/ { if (row && !skip) printf "%s", row; row=$0 ORS; skip=0; next }
+            /^                key: "(PAINT|MATH|TERMPANE)"$/ { skip=1 }
+            /^    item:$/ { if (row && !skip) printf "%s", row; row=""; skip=0 }
+            { if (row) row=row $0 ORS; else print }
+            END { if (row && !skip) printf "%s", row }
+        ' "$asset" > "$dir/menus.lmx"
+        asset="$dir/menus.lmx"
+    fi
+    od -An -v -tu1 "$asset" | awk '{for(i=1;i<=NF;i++)printf "%s,",$i;print ""}'
+    echo '0};'
+done >"$dir/assets.h"
+sh "$root/tools/lmx_dev/about.sh" "$dir/lmx_about.h"
+lib=$root/lmx-dev/libraries
+app=$root/docs/com.mtk.map/http/app
+sh "$lib/mcp/actions/stage.sh" "$dir/src/modules"
+cp "$app/http.lm2" "$dir/src/modules/"
+for pkg in door mcp db crypto; do
+    mkdir "$dir/src/$pkg"
+    cp "$lib/$pkg/$pkg.lm2" "$dir/src/$pkg/"
+done
+mkdir "$dir/src/install"
+# Tool 225 records a secondary package include under a synthetic file name.
+# Stage a single package input so the catalogue can verify every source path.
+{
+    cat "$lib/install/transport.lm2"
+    sed -e '/^include: "transport.lm2"$/d' -e 's/transport\.transport\\fetch/transport\\fetch/g' "$lib/install/install.lm2"
+} >"$dir/src/install/install.lm2"
+python3 -I /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-haiku/commander-run/fix_session.py "$dir/src/install/install.lm2" || exit 2
+sh "$lib/install/embed.sh" "$dir/install_list.h" "${INSTALL_LIST:-$lib/install/modules.lmx}" "${INSTALL_PUB:-$lib/install/modules.pub}"
+LMX_CHAT=1 CC="${CC:-tcc}" TARGET="$target" sh "$lib/install/https/build.sh" "$dir/https"
+case $target in
+    linux|mac) with_db=${LMX_DB_CLIENTS:-1} ;;
+    *) with_db=${LMX_DB_CLIENTS:-0} ;;
+esac
+case $with_db in
+    1)
+        if [ "$target" = win ]; then
+            export LMX_DB_TARGET=win
+        fi
+        cp "$lib/db/clients/check.lm2" "$here/db_command.lm2" "$dir/src/modules/"
+        printf '%s\n' 'NcDbCommand.app\run()' > "$dir/src/program.lm2" ;;
+    0) printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2" ;;
+    *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
+esac
+printf '%s\n' 'recipe:' "    start: $start" '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
+    '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
+"$tool" "$dir/src/recipe.lm2" "$dir/src" "$dir/src/program.lm2" "$dir/product"
+exit 0  # mac-haiku: the raw translation is the product to compare; nothing after it is needed
+. "$root/tools/lmx_dev/target_row.sh"
+if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
+    export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
+fi
+row=$(dirname "$tool")/lmx.build
+if [ "$target" = win ] && [ "$host" != win ]; then
+    # The shared selector looks at uname. Give it only the win row when
+    # compiling a PE target with a Linux or macOS host Tool.
+    grep -q '^win\.switches=' "$row" || { echo "missing win row in $row" >&2; exit 2; }
+    sed -n 's/^win\./default./p' "$row" > "$dir/cross.build"
+    row=$dir/cross.build
+fi
+lmx_target "$row" "${ATOMIC:-}"
+case $target in
+    mac) CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE -I$here/mac" ;;
+    linux) if [ "$sound" = enabled ]; then LIBS="-ldl $LIBS"; fi ;;
+    # TinyCC's Windows assert.h has a single inclusion guard. Select
+    # SQLite's release assertions before the HTTP headers include it.
+    win) CFLAGS="$CFLAGS -DNDEBUG" ;;
+esac
+if [ "${LMX_COMPARE_FRAME:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_COMPARE"; fi
+vendor=$root/third_party/lmx_c99_compact/vendor
+. "$root/tools/lmx_dev/packages.sh"
+LMX_LIBRARIES=$vendor
+packages_machine() { printf '%s' "$target"; }
+packages_write "$app" http "$dir/rows" || exit 2
+for pkg in db crypto install; do
+    packages_write "$lib/$pkg" "$pkg" "$dir/rows" || exit 2
+done
+CFLAGS="$CFLAGS -I$lib/db"
+if [ "$with_db" = 1 ]; then CFLAGS="$CFLAGS -DLMX_NAV_SERVERS"; fi
+LMX_CSOURCES=
+sh "$app/prepare.sh" "$LMX_LIBRARIES" "$dir/prepared/dyad" "$dir/rows" || exit 2
+packages_apply "$dir/rows" "$dir/product/lmx.c" || exit 2
+# The navigator calls SQLite from C even if no interpreted db.sqlite
+# method survived the compact start. Use the same bundled implementation.
+if [ "$start" = compact ] && ! grep -Fq '#include <lmx_sqlite3.c>' "$dir/product/lmx.c"; then
+    LMX_CSOURCES="$LMX_CSOURCES $vendor/sqlite3/lmx_sqlite3.c"
+fi
+# Keep vendor warnings separate from the generated product's strict flags.
+vf=
+for flag in $CFLAGS; do [ "$flag" = -Werror ] || vf="$vf $flag"; done
+objects=
+i=0
+for source in $LMX_CSOURCES "$lib/db/page.c" "$lib/db/navigator.c" "$lib/db/rows.c" "$lib/db/transfer.c"; do
+    # Names such as utils.c need not be unique across packages.
+    i=$((i+1))
+    obj=$dir/$i.o
+    ${CC:-tcc} $vf -std=c99 -c -o "$obj" "$source"
+    objects="$objects $obj"
+done
+vt=$vendor/libvterm
+vt_sources="$vt/src/*.c"
+if [ "$target" = win ] && "${CC:-tcc}" -dM -E -x c - </dev/null 2>/dev/null | grep -q '^#define __MINGW64__ '; then
+    # The vendor's ELF visibility attributes have no effect on PE.
+    for source in $vt_sources; do
+        i=$((i+1))
+        obj=$dir/$i.o
+        "${CC:-tcc}" $vf -Wno-attributes -std=c99 -I"$vt/include" -c -o "$obj" "$source"
+        objects="$objects $obj"
+    done
+    vt_sources=
+fi
+set --
+if [ "${NC_SDL:-0}" = 1 ]; then
+    . "$here/gui/link.sh"
+elif [ -n "${NC_MIRROR_RUNTIME:-}" ]; then
+    [ "$target" = linux ] || { echo 'the SDL mirror test requires Linux' >&2; exit 2; }
+    runtime=$(cd "$NC_MIRROR_RUNTIME" && pwd)
+    CFLAGS="$CFLAGS -DNC_COMPARE -DNC_MIRROR -I$vendor/sdl3/include"
+    set -- "$here/tests/sdl_mirror.c" "-L$runtime" -lSDL3 -lncfont -lnc_image "-Wl,-rpath=$runtime"
+fi
+if [ "${LMX_NO_AUDIO:-0}" = 1 ]; then CFLAGS="$CFLAGS -DNC_NO_AUDIO"; fi
+if [ "$sound" = enabled ]; then CFLAGS="$CFLAGS -I$vendor/miniaudio -DNC_AUDIO"; fi
+if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then CFLAGS="$CFLAGS -DLMX_TEST_AUDIO"; fi
+${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 -DDECNUMDIGITS=34 \
+    -I"$vendor/decnumber" \
+    -I"$vendor/cjson" "$vendor/cjson/cJSON.c" \
+    -I"$vendor/miniz" \
+    -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
+    "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
+    "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
+    -I"$dir" -I"$dir/https" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/product/lmx.c" $objects $vt_sources "$@" $(cat "$dir/https/libs") $LIBS
+lmx_catalogue "$root" "$tool" "$dir/product"
+mv -f "$dir/build.sqlite" "$out/lmx_commander.sqlite"
+mv -f "$dir/product/lmx.lmx" "$out/lmx_commander.lmx"
+mv -f "$dir/lmx_commander$suffix" "$out/lmx_commander$suffix"
+echo "built $out/lmx_commander$suffix"

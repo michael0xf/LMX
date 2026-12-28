@@ -1,0 +1,7 @@
+# russian_name.lm2 (fable_pc, 28 December 2026; a probe of the reader only): a Russian word as a bare name, written in UTF-8
+# (each letter is two bytes, D0 or D1 and one more). For comparison with greek_name.lm2.
+Probe:
+    return: int
+    run:
+        число :int 2
+        return: число * 3

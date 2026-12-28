@@ -1,8 +1,10 @@
-# input_by_path (mac-haiku, 28 December 2026; a Greek-letter input called by path): twice(3) gives 6.
+# input_by_path (mac-haiku, 28 December 2026; the form of control C06v2/C07v2, the input is a data field above return:)
+Twice:
+    ε :int
+    return: int
+    run:
+        return: ε * 2
 Probe:
     return: int
-    twice:
-        int: ε
-        return: ε * 2
     run:
-        return: Probe\twice(3)
+        return: Twice\run(3)

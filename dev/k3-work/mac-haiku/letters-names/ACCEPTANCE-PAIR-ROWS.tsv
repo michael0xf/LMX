@@ -1,0 +1,2 @@
+P1_cena_bare_call	../programs/cena_bare_call.lm2	Probe\run	REFUSED	a method named by a bare Russian word, declared and called by its path D\цена(): refused by words
+P2_cena_backquoted_call	../programs/cena_backquoted_call.lm2	Probe\run	11	the same method with the name in backquotes: works

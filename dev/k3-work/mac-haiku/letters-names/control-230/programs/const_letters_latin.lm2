@@ -1,0 +1,7 @@
+# const_letters (mac-haiku, 28 December 2026; a constant in a group named by a Greek capital letter, opus's row 2): const: holds the field p and a method that reads it; 3 * 2 gives 6.
+W:
+    const:
+        p :int 3
+        return: int
+        run:
+            return: p * 2

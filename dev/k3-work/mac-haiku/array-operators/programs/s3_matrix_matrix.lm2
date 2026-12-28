@@ -1,0 +1,9 @@
+# s3_matrix_matrix (mac-haiku, 28 December 2026; slice 3, `[*]` of two matrices): [[19 22] [43 50]], the sum is 134.
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        p :[2][2]int (a [*] b)
+        return: p[0][0] + p[0][1] + p[1][0] + p[1][1]

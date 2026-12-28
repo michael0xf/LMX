@@ -1,0 +1,2 @@
+inline_array_chains	../programs/inline_array_chains.lm3	InlineChain\run	0	bare source, entry as declared in the file (cases.json), translator road, no driver
+inline_singleton_mismatch	../programs/inline_singleton_mismatch.lm3	InlineSingletonMismatch\run	0	bare source, entry as declared in the file (cases.json), translator road, no driver

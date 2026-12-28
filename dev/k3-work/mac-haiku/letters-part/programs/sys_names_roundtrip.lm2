@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+# sys_names_roundtrip (mac-haiku, 28 December 2026; opus's row 4): a group with Russian and Greek names is read by sys.fromLmx, written by sys.toLmx, read again and written again: the same bytes, so the names are kept. Expected 0. The pattern is that of shared_ref_1 (the team's test on 229), without its lookups.
+SysNamesRoundtrip:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        source :@char "Корень:\n    Ω:\n        число :int 7\n"
+        bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        if: bytes = 0
+            return: 2
+        root :@KernelLmx sys.fromLmx(arena bytes)
+        if: root = 0
+            return: 3
+        text :@KernelLmx sys.toLmx(arena root)
+        if: text = 0
+            return: 4
+        again :@KernelLmx sys.fromLmx(arena text)
+        if: again = 0
+            return: 6
+        text2 :@KernelLmx sys.toLmx(arena again)
+        if: text2 = 0 || length(text2) != length(text) || Memory\left_right_count\compare((cast: (@char) text2\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 7
+        return: 0

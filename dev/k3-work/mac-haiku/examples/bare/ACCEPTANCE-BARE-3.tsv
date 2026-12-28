@@ -1,0 +1,2 @@
+integer_matrix_power	../programs/integer_matrix_power.lm3	MatrixPowerValues\run	0	bare source, entry as declared in the file (cases.json), translator road, no driver
+matrix_and_elementwise	../programs/matrix_and_elementwise.lm3	MatrixExpression\run	0	bare source, entry as declared in the file (cases.json), translator road, no driver

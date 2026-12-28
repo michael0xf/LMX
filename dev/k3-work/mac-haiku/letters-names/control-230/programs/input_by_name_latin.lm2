@@ -1,0 +1,8 @@
+# input_by_name (mac-haiku, 28 December 2026; a Greek-letter input called by name): twice(e := 3) gives 6.
+Probe:
+    return: int
+    twice:
+        int: e
+        return: e * 2
+    run:
+        return: Probe\twice(e := 3)

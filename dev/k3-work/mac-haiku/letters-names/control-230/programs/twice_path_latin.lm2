@@ -1,0 +1,10 @@
+# twice_path_greek (mac-haiku, 28 December 2026; the form of piece_call.lm2:266-272): the input e is a data field of the group above return:, called by path with a positional actual: 3. Expected 6.
+Twice:
+    e :int
+    return: int
+    run:
+        return: e * 2
+Probe:
+    return: int
+    run:
+        return: Twice\run(3)

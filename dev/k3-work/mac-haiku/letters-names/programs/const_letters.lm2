@@ -1,7 +1,7 @@
-# const_letters (mac-haiku, 28 December 2026; a constant in a group named by a Greek capital letter, opus's row 2): const: holds the field π and a method that reads it; 3 * 2 gives 6.
+# mac-haiku, 28 December 2026 (opus, the letter check of 231): a constant of the root read by name in the run of the group named by a Greek capital letter (the form of const_read_int.lm2).
+const: π :int 3
 Ω:
-    const:
-        π :int 3
-        return: int
-        run:
-            return: π * 2
+    import: @layout
+    return: int
+    run:
+        return: π * 2

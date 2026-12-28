@@ -1,0 +1,16 @@
+# own_method_y (mac-haiku, 28 December 2026; the method of the merged group itself reads y): 9.
+Original:
+    x :int 5
+    y :int 8
+
+Replacement:
+    y :int 9
+Combined:
+    merge(@Original @Replacement)
+    return: int
+    value:
+        return: y
+Probe:
+    return: int
+    run:
+        return: Combined\value()

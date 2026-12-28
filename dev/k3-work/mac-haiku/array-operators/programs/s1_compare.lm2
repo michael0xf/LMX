@@ -1,0 +1,8 @@
+# s1_compare (mac-haiku, 28 December 2026; slice 1, a == b as a comparison of the cells): no cell is equal, so the count of true cells is 0.
+Probe:
+    return: int
+    run:
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        f :[2][2]bool (a == b)
+        return: (cast: (int) f[0][0]) + (cast: (int) f[0][1]) + (cast: (int) f[1][0]) + (cast: (int) f[1][1])

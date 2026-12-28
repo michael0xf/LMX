@@ -1,0 +1,73 @@
+# bl_group.lm2 (mac-haiku, 28 December 2026): mac-opus's twelve cases, the group form changed: Names\bytes_count_to_int\bare, with the same letters method.
+Names:
+    bytes_count_to_int:
+        # the check of a bare name of executed code, by its bytes and their count (grammar 1.2; docs/DECISIONS.md#greek-letters-in-code-names):
+        # 1 where it may stand bare, 0 where it is refused; the same answer on both roads. Method bare is the whole check, letters is the list.
+        bytes :@char
+        count :size_t
+        return: int
+        bare:
+            i :size_t 0U
+            if: count = 0U || bytes = 0
+                return: 1
+            if: (cast: (int) bytes[0]) = 96
+                return: 1
+            while: i < count
+                if: ((cast: (int) bytes[i]) & 128) != 0
+                    return: Names\bytes_count_to_int\letters(bytes count)
+                i += 1
+            return: 1
+        letters:
+            i :size_t 0U
+            lead :int 0
+            next :int 0
+            found :int 0
+            while: i < count
+                lead := (cast: (int) bytes[i]) & 255
+                if: lead < 128
+                    i += 1
+                if: lead >= 128
+                    if: i + 1U >= count
+                        return: 0
+                    next := (cast: (int) bytes[i + 1U]) & 255
+                    found := 0
+                    if: lead = 206 && next >= 177 && next <= 190
+                        found := 1
+                    if: lead = 207 && next >= 128 && next <= 137
+                        found := 1
+                    if: lead = 206 && (next = 147 || next = 148 || next = 152 || next = 155 || next = 158 || next = 160 || next = 163 || next = 166 || next = 168 || next = 169)
+                        found := 1
+                    if: found = 0
+                        return: 0
+                    i += 2U
+            return: 1
+    ---
+Probe:
+    return: int
+    run:
+        if: Names\bytes_count_to_int\bare("abc" 3U) != 1
+            return: 1
+        if: Names\bytes_count_to_int\bare("" 0U) != 1
+            return: 2
+        if: Names\bytes_count_to_int\bare("\316\261" 2U) != 1
+            return: 3
+        if: Names\bytes_count_to_int\bare("x\317\211y" 4U) != 1
+            return: 4
+        if: Names\bytes_count_to_int\bare("\316\251" 2U) != 1
+            return: 5
+        if: Names\bytes_count_to_int\bare("\316\221" 2U) != 0
+            return: 6
+        if: Names\bytes_count_to_int\bare("\316\277" 2U) != 0
+            return: 7
+        if: Names\bytes_count_to_int\bare("\321\207" 2U) != 0
+            return: 8
+        if: Names\bytes_count_to_int\bare("a\316" 2U) != 0
+            return: 9
+        if: Names\bytes_count_to_int\bare("`\321\207`" 4U) != 1
+            return: 10
+        if: Names\bytes_count_to_int\bare("\317\212" 2U) != 0
+            return: 11
+        if: Names\bytes_count_to_int\bare("\316\222" 2U) != 0
+            return: 12
+        return: 0
+end: Probe

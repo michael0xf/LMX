@@ -1,0 +1,10 @@
+# twice_named_greek (mac-haiku, 28 December 2026; the form of piece_call.lm2:266-272): the input ε is a data field of the group above return:, its method run reads it; the call names it: ε := 3. Expected 6.
+Twice:
+    ε :int
+    return: int
+    run:
+        return: ε * 2
+Probe:
+    return: int
+    run:
+        return: Twice\run(ε := 3)

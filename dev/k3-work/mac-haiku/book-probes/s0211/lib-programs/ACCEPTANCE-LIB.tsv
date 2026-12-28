@@ -1,0 +1,2 @@
+s0211_numbers_lib	../programs/s0211_numbers_lib.lm2	Probe\run	0	the book program with the library connected, as it is
+s0211_digits_lib	../programs/s0211_digits_lib.lm2	Probe\run	0	the same with Digits: 0x7 in place of Numbers

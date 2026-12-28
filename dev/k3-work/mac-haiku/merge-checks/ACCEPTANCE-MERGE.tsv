@@ -1,0 +1,10 @@
+M01a_as_is	../programs/s2542_01a_as_is.lm2	Probe\run	REFUSED	as written: Combined\y from outside, refused by words (compiled)
+M01b_as_is	../programs/s2542_01b_as_is.lm2	Probe\run	REFUSED	as written: Combined\x from outside, refused by words (compiled)
+M_m_y	../programs/m_then_y.lm2	Probe\run	9	the legal write through m: m\y is 9
+M_m_x	../programs/m_then_x.lm2	Probe\run	5	the legal write through m: m\x is 5
+M_own_y	../programs/own_method_y.lm2	Probe\run	9	the method of the merged group returns y: 9
+M01a_as_is_letter	../programs/s2542_01a_as_is_letter.lm2	-	REFUSED	as written, interpreter road
+M01b_as_is_letter	../programs/s2542_01b_as_is_letter.lm2	-	REFUSED	as written, interpreter road
+M_m_y_letter	../programs/m_then_y_letter.lm2	-	9	legal write through m, interpreter road
+M_m_x_letter	../programs/m_then_x_letter.lm2	-	5	legal write through m, interpreter road
+M_own_y_letter	../programs/own_method_y_letter.lm2	-	9	method of the merged group, interpreter road

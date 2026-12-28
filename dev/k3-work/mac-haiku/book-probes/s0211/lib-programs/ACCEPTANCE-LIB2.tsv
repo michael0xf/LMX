@@ -1,0 +1,3 @@
+s0211_numbers_lib	../programs/s0211_numbers_lib.lm2	Probe\run	0	library: docs/spec/patterns/LMX_Fn_Receivers/src; the book program as it is
+s0211_digits_lib	../programs/s0211_digits_lib.lm2	Probe\run	0	library: docs/spec/patterns/LMX_Fn_Receivers/src; the same with Digits
+library_path_slice	../programs/library_path_slice.lm2	Probe\run	2	library: docs/spec/patterns/LMX_Fn_Receivers/src; the list of the library's `slice` through two copies and a bracket slice, no call of the library

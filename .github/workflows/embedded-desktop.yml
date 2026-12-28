@@ -1,0 +1,129 @@
+name: LMX Embedded desktop SDK
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/embedded-desktop.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  macos-arm64:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      LMX_VERSION: 228-abi1-preview1
+      LMX_PRODUCT: embedded
+      INSTALL: lmx-dev/libraries/install
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      CXX: g++-15
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Compile the host Tool from this revision's seed with GNU GCC
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          gcc-15 --version
+          gcc-15 -dumpmachine
+          "$CXX" --version
+          python3 -c 'import sys; print(sys.version); assert sys.version_info >= (3, 11)'
+          cmake --version
+          # The build scripts expect a single executable in CC and HOSTCC.
+          # Use the project dialect for the host and honour each client's -std.
+          cc="$RUNNER_TEMP/lmx-gcc"
+          cat >"$cc" <<'CC'
+          #!/bin/sh
+          exec gcc-15 -std=gnu11 -D_DARWIN_C_SOURCE -static-libgcc "$@"
+          CC
+          chmod +x "$cc"
+          . docs/com.mtk.map/http/network/kit/release-gcc.sh
+          require_release_gcc "$cc"
+          # First stage of tools/build_from_seed.sh. The Tool needs its three
+          # matching files, including lmx.build for the SDK target settings.
+          tool="$RUNNER_TEMP/tool"
+          mkdir "$tool"
+          cp seed/linux/lmx.{c,lmx,build} "$tool/"
+          sh tools/lmx_dev/about.sh "$tool/lmx_about.h"
+          . tools/lmx_dev/target_row.sh
+          lmx_target "$tool/lmx.build" ""
+          "$cc" $CFLAGS -I"$tool" -o "$tool/lmx" tools/lmx_dev/tool_main.c $LIBS
+          "$tool/lmx" about | cmp LICENSE -
+          echo "CC=$cc" >>"$GITHUB_ENV"
+          echo "HOSTCC=$cc" >>"$GITHUB_ENV"
+
+      - name: Package the embedded library with the signed module catalogue
+        run: |
+          set -euo pipefail
+          export INSTALL_LIST="$PWD/$INSTALL/modules.lmx" INSTALL_PUB="$PWD/$INSTALL/modules.pub"
+          dist="$RUNNER_TEMP/dist"
+          # Optimise the shipped library and check executable, not the host Tool.
+          cat >"$RUNNER_TEMP/sdk-gcc" <<'CC'
+          #!/bin/sh
+          exec "$HOSTCC" -Os "$@"
+          CC
+          chmod +x "$RUNNER_TEMP/sdk-gcc"
+          CC="$RUNNER_TEMP/sdk-gcc" sh "$INSTALL/compact/release.sh" "$RUNNER_TEMP/tool/lmx" "$dist"
+          cd "$dist"
+          archive="LMX-Embedded-$LMX_VERSION-macos-arm64.zip"
+          shasum -a 256 -c SHA256SUMS
+          shasum -a 256 "$archive" | cmp SHA256SUMS -
+          unzip -q "$archive" -d "$RUNNER_TEMP/unpacked"
+          test ! -e "$RUNNER_TEMP/unpacked/LMX-Embedded/TEST-ONLY.txt"
+
+      - name: Verify both Mach-O files and run the unpacked SDK in an empty environment
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/unpacked/LMX-Embedded"
+          for binary in liblmx.dylib check; do
+            test "$(lipo -archs "$binary")" = arm64
+            otool -L "$binary" | tee "$RUNNER_TEMP/$binary.deps"
+            awk '
+              NR == 1 { next }
+              $1 == "@loader_path/liblmx.dylib" { local_lib++; next }
+              $1 ~ /^\/(usr\/lib|System\/Library)\// { next }
+              { print "Unexpected library:", $0; bad = 1 }
+              END { if (bad || local_lib != 1) exit 1 }
+            ' "$RUNNER_TEMP/$binary.deps"
+          done
+          mkdir "$RUNNER_TEMP/empty-home"
+          env -i HOME="$RUNNER_TEMP/empty-home" PATH='' ./check about | cmp "$GITHUB_WORKSPACE/LICENSE" -
+          env -i HOME="$RUNNER_TEMP/empty-home" PATH='' DYLD_PRINT_LIBRARIES=1 ./check \
+            2>"$RUNNER_TEMP/loaded" || { cat "$RUNNER_TEMP/loaded" >&2; exit 1; }
+          grep -F 'liblmx.dylib' "$RUNNER_TEMP/loaded"
+          if grep -E '/opt/homebrew/|/usr/local/|/Cellar/' "$RUNNER_TEMP/loaded"; then
+            echo "A non-system runtime was loaded" >&2
+            exit 1
+          fi
+
+      - name: Test ABI 1, C and C++ clients, Python bindings, tables and actors
+        run: |
+          set -euo pipefail
+          sdk="$RUNNER_TEMP/unpacked/LMX-Embedded"
+          api="$GITHUB_WORKSPACE/lmx-dev/libraries/api"
+          sh "$INSTALL/compact/check_sdk.sh" "$sdk"
+          cd "$sdk"
+          cmp table.c "$api/tests/table.c"
+          for test in table lifetime; do
+            "$CC" -std=c90 -pedantic-errors -I. "$api/tests/$test.c" -L. -llmx -o "$test"
+            PATH='' "./$test"
+          done
+          export PYTHONPATH="$sdk" LMX_TEST_LIBRARY="$sdk/liblmx.dylib"
+          python3 -m unittest discover -s "$api/python/tests" -v
+          python3 "$api/tests/parallel.py" "$LMX_TEST_LIBRARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LMX-Embedded-${{ env.LMX_VERSION }}-macos-arm64
+          path: |
+            ${{ runner.temp }}/dist/LMX-Embedded-${{ env.LMX_VERSION }}-macos-arm64.zip
+            ${{ runner.temp }}/dist/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0

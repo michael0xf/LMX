@@ -8,34 +8,22 @@ Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and pre
 <a id="applications"></a>
 ## Applications in the full edition
 
-- [LMX Commander file manager](read.html?doc=commander&lang=en)
-  - [Selecting a group of files](read.html?doc=commander&lang=en#selection)
-  - [Viewing and editing files](read.html?doc=commander&lang=en#view)
-  - [Another computer in the opposite panel](read.html?doc=commander&lang=en#remote)
-- [Database navigator](read.html?doc=db-navigator&lang=en)
-  - [Copying and moving rows and cells](read.html?doc=db-navigator&lang=en#records)
-- [Microservice builder](read.html?doc=microservice&lang=en)
-  - [Building a service from service.lmx](read.html?doc=microservice&lang=en#service)
-- [Notepad](#notes)
-  - [Shared Mix documents](read.html?doc=commander&lang=en#wwm)
-  - [Remote bulk editing](read.html?doc=commander&lang=en#shared-replace)
-- [Agent chat](read.html?doc=chat&lang=en)
-- [Local API for agents](read.html?doc=agents&lang=en)
-- [MCP server over HTTP](read.html?doc=agents&lang=en#mcp)
-- [LMX interpreter](read.html?doc=language&lang=en#interpreter)
-- [LMX Paint](read.html?doc=paint&lang=en)
-  - [Resizing an image](read.html?doc=paint&lang=en#size)
-  - [Resizing the canvas](read.html?doc=paint&lang=en#canvas)
-  - [Editing under a magnifier](read.html?doc=paint&lang=en#lens)
-  - [Converting image formats](read.html?doc=paint&lang=en#save)
-  - [PDF and TIFF pages](read.html?doc=paint&lang=en#pages)
-- [SSH terminal for Linux and macOS](read.html?doc=ssh&lang=en)
-- [LMX Math](read.html?doc=math&lang=en)
-- [Calculator](#calculator)
-- [MP3 player](#player)
-- [ZIP archives](#archives)
-- [Processes and terminals](#processes)
-- [LMX IDE from version 230](read.html?doc=ide&lang=en)
+- [LMX Commander file manager](read.html?doc=commander&lang=en) — [select files across directories](read.html?doc=commander&lang=en#selection) as a group, [view and edit them](read.html?doc=commander&lang=en#view) or copy them to [another computer](read.html?doc=commander&lang=en#remote).
+- [Database navigator](read.html?doc=db-navigator&lang=en) — [copy or move rows and individual cells](read.html?doc=db-navigator&lang=en#records) between SQLite, MySQL and PostgreSQL tables and MongoDB collections.
+- [Microservice builder](read.html?doc=microservice&lang=en) — generate a service from a [`service.lmx` description](read.html?doc=microservice&lang=en#service).
+- [Notepad](#notes) with [remote bulk editing](read.html?doc=commander&lang=en#shared-replace). Each contributor to a [shared Mix document](read.html?doc=commander&lang=en#wwm) has a separate cursor and draft. **Ctrl+Z** undoes your edits and preserves your colleagues’ changes.
+- [Agent chat](read.html?doc=chat&lang=en) — ask about an open file or selected rows in a table.
+- [Local API for agents](read.html?doc=agents&lang=en) — inspect the current document and selection.
+- [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) — connect an agent to a running application over the network.
+- [LMX interpreter](read.html?doc=language&lang=en#interpreter) — run programs without an external compiler and save their state in the source text.
+- [LMX Paint](read.html?doc=paint&lang=en). Resize the [image](read.html?doc=paint&lang=en#size) and [canvas](read.html?doc=paint&lang=en#canvas) independently. Edit pixels [under a magnifier](read.html?doc=paint&lang=en#lens) in one pane and see the result at actual size in the other. Press **F2** to [convert between formats](read.html?doc=paint&lang=en#save) or [put a JPEG into a PDF and extract it again](read.html?doc=paint&lang=en#pages) without recompression.
+- [SSH terminal for Linux and macOS](read.html?doc=ssh&lang=en) — leave a program running on a remote computer and return to its terminal later.
+- [LMX Math](read.html?doc=math&lang=en) — change the coefficients of an equation and watch the graph update.
+- [Calculator](#calculator) keeps a history of calculations. Select an earlier expression to edit it or use its result in a new calculation.
+- [MP3 player](#player) plays tracks from a directory in the background. Press **Esc** to free both panels. Choose the player again from the **Alt+Y** menu to see the current track and playback position.
+- [ZIP archives](#archives) — browse the contents of an archive without extracting it.
+- [Processes and terminals](#processes) — run commands, review their history and return to a running program’s terminal.
+- [LMX IDE from version 230](read.html?doc=ide&lang=en) — step through a program and edit its variables as it runs.
 
 [![Tools is open on the left. The LMX directory remains visible on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
 
@@ -59,8 +47,6 @@ Choose **Continue with result** to use the total in the next calculation. To cor
 <a id="player"></a>
 ## MP3 player
 
-The built-in MP3 player plays the tracks in the selected directory in the background. Both Commander panels remain available for other work.
-
 [Start Commander in a window](commander-download.en.md) with `./mix` on Linux or macOS, or `.\mix.exe` in Windows PowerShell. The player uses one of the panels in the Commander window.
 
 Open a directory of recordings and choose **Alt+Y → MP3 player**. The list shows MP3 files from that directory, skipping subfolders. Leave the cursor on the first track or select another, then press **Enter** to start playback. The player continues in filename order.
@@ -77,8 +63,6 @@ Press **Alt+A** to open [agent chat](read.html?doc=chat&lang=en#player). Give th
 
 <a id="notes"></a>
 ## Notepad
-
-**Notepad with [remote bulk editing](read.html?doc=commander&lang=en#shared-replace).** Each contributor to a [shared Mix document](read.html?doc=commander&lang=en#wwm) has a separate cursor and draft. **Ctrl+Z** undoes your edits and preserves your colleagues’ changes.
 
 Press **Alt+N**, choose a shared document and press **F4** to edit it.
 

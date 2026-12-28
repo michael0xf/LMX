@@ -100,7 +100,7 @@ test("both editions render a stable project list and the language page links bac
     assert.ok(sections.includes('<li><span id="md-downloads">'));
     const download = index.split('id="md-downloads"')[1].split("</ol>")[0];
     // After the builds only links to the corresponding application pages
-    // belong here. Their descriptions live on those pages.
+    // belong here. Introduce the applications in Contents and LMX Tools.
     const release = download.split("</ul>")[0];
     const builds = [...release.matchAll(/<li>[^<]*<a href="downloads\/[^"]*LMX-Commander-Window-[^"]+\.zip"[^>]*>.*?<\/li>/g)];
     assert.ok(builds.some(([li]) => li.includes("-linux-x86_64.zip")));
@@ -131,6 +131,14 @@ test("both editions render a stable project list and the language page links bac
     assert.ok(!contents.some(link => route(link) === "paint"));
     const tools = render("tools", lang);
     const commander = render("commander", lang);
+    const introductions = sections.split('id="md-downloads"')[0];
+    for (const key of ["#selection", "#records", "#service", "#experiments", "#sessions", "#proposals"]) {
+      assert.ok(introductions.includes("&amp;lang=" + lang + key + '"'), key);
+    }
+    const catalog = tools.split('id="md-applications"')[1].split("</ul>")[0];
+    for (const key of ["#shared-replace", "#lens", "#pages", "#player", "#archives", "#calculator", "#processes"]) {
+      assert.ok(catalog.includes(key + '"'), key);
+    }
     for (const app of apps) {
       const link = 'href="read.html?doc=' + app + '&amp;lang=' + lang + '"';
       assert.ok(tools.includes(link), link);

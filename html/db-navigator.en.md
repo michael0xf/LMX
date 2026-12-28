@@ -1,7 +1,5 @@
 # Database navigator
 
-**The LMX two-pane database navigator** moves selected cells or entire rows from one database to another with a single press of **F6**. Open SQLite, MySQL, PostgreSQL or MongoDB in either pane. Commander matches columns by name.
-
 A customer ordered two books. How many did the warehouse ship? Open the MySQL orders table on the left and the MongoDB collection of shipments on the right. Copy the order number from the left panel into a filter on the right. Now you can compare the two records side by side.
 
 [Connections](#connections) · [Run a query](#query) · [Rows and cells](#records) · [Orders and shipments](#order) · [Filters](#filter) · [Agent](#agent)

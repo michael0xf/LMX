@@ -1,7 +1,5 @@
 # LMX IDE
 
-**Starting with version 230**, LMX IDE lets you [step through a program](#step) and [edit variable values](#values) as it runs.
-
 You want to change a coefficient from 0.75 to 0.8. The cursor is already on the variable name. Where did 0.75 come from? A file? An earlier calculation? If all you want to know for the moment is what a different coefficient would do, the question can wait.
 
 LMX IDE is a development environment where you can change data in a running [LMX program](language.en.md). Turn the mouse wheel over the value of the variable.

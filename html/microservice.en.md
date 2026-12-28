@@ -1,7 +1,5 @@
 # Building a microservice
 
-**The LMX microservice builder** turns a single `service.lmx` file into the source code for a service, including database queries and HTTP handlers.
-
 You order two books. The shop never confirms the purchase. Should you try again and risk getting four?
 
 The shop gives the order a number of its own, say `A17`. It can send the request again under that number. The order service keeps just one record, and the shop can pass a link to the warehouse.

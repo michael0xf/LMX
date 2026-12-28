@@ -1,10 +1,6 @@
 # LMX Commander
 
-LMX Commander is a standalone application with windowed and terminal modes. The same **F5** key copies a directory tree to [another computer](read.html?doc=commander&lang=en#remote) or a single cell from MySQL to MongoDB.
-
-**A two-pane file manager** with a [distinctive way to select groups of files](#selection). Select files from different directories as a group. For example, select an entire project, exclude the build directory, then add back just the latest build log.
-
-The command line is at the bottom of the window. To copy a file, open the source directory in one panel and the destination directory in the other. Move the cursor to the filename in the source directory and press **F5**. Both paths are already available to Commander. Check the destination and confirm the copy.
+LMX Commander is a two-panel file manager with a command line. To copy a file, open the source directory in one panel and the destination directory in the other. Move the cursor to the filename in the source directory and press **F5**. Both paths are already available to Commander. Check the destination and confirm the copy.
 
 The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 

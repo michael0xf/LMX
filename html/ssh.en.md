@@ -1,6 +1,6 @@
 # SSH terminal
 
-The **SSH terminal** lets you start a program on another computer, return to your files and switch back to the [running session](#sessions) at any time. Commander uses the system OpenSSH client on Linux and macOS.
+On a remote computer, change to the directory containing a program, fix a mistake in the editor and start the program. While it runs you can work on local files. When you return to the terminal, the result will be on its screen.
 
 [Connecting](#connect) · [Command line](#shell) · [Keyboard](#keys) · [Sessions](#sessions) · [Agent](#agent)
 

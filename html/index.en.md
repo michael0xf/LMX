@@ -18,16 +18,16 @@ For example, in a folder of drawings it helps to see the price of each part alon
 
 <a id="project-documents"></a>**Contents**
 
-1. [The LMX language](read.html?doc=language&lang=en) — how data is represented and how programs run.
-2. [LMX Commander](read.html?doc=commander&lang=en) — a two-pane file manager whose workspace is itself an LMX document.
-3. [API for agents](read.html?doc=agents&lang=en) — connect an agent to an application and request a change.
-4. [Building a microservice](read.html?doc=microservice&lang=en) — from an order structure to a running HTTP service backed by a database.
-5. [LMX Tools](read.html?doc=tools&lang=en) — touch up a picture under a magnifying glass, play a recording or look inside an archive.
-6. [Database navigator](read.html?doc=db-navigator&lang=en) — compare a MySQL table with a MongoDB collection side by side.
-7. [SSH terminal](read.html?doc=ssh&lang=en) — use a remote shell and full-screen programs.
-8. [LMX Math](read.html?doc=math&lang=en) — from a parabola to the Lorenz attractor. Change a parameter and see the plot update.
-9. [LMX IDE](read.html?doc=ide&lang=en) (from version 230) — inspect a running program and change the values of its variables.
-10. [Agent chat](read.html?doc=chat&lang=en) — ask about the document, selection or recording in the current pane.
+1. [The LMX language](read.html?doc=language&lang=en) — how data is represented and how programs run. The live [LMX interpreter](read.html?doc=language&lang=en#interpreter) runs programs without an external compiler. A running program can modify its own code and save its state directly in its source text.
+2. [LMX Commander](read.html?doc=commander&lang=en) — a standalone two-pane file manager with a [distinctive way to select files](read.html?doc=commander&lang=en#selection) across directories. Select an entire project, exclude the build directory, then add back just the latest build log. In a window or a terminal, the same **F5** key copies a directory tree to [another computer](read.html?doc=commander&lang=en#remote) or a single cell from MySQL to MongoDB.
+3. [API for agents](read.html?doc=agents&lang=en) — a [local API](read.html?doc=commander&lang=en#agents) and an [MCP server over HTTP](read.html?doc=agents&lang=en#mcp). The application tells an agent what it can do, what data to send and how to check the result.
+4. [Building a microservice](read.html?doc=microservice&lang=en). The [microservice builder](read.html?doc=microservice&lang=en#service) turns a single `service.lmx` file into the source code for a service, including database queries and HTTP handlers.
+5. [LMX Tools](read.html?doc=tools&lang=en) — Commander’s built-in applications. Edit a picture under a magnifier, start a playlist, open a shared document or look inside an archive.
+6. [Database navigator](read.html?doc=db-navigator&lang=en) — [move selected cells or entire rows](read.html?doc=db-navigator&lang=en#records) from one database to another with a single press of **F6**. Open SQLite, MySQL, PostgreSQL or MongoDB in either pane. Commander matches columns by name even if their order differs.
+7. [SSH terminal](read.html?doc=ssh&lang=en) — start a program on another computer, return to your files and switch back to the [running session](read.html?doc=ssh&lang=en#sessions) at any time.
+8. [LMX Math](read.html?doc=math&lang=en) — change parameters and watch the plot update. Set the angle between successive seeds in the [sunflower model](read.html?doc=math&lang=en#sunflower) to 135° and the spirals turn into eight rays. [Ideas for your own programs](read.html?doc=math&lang=en#experiments) range from plotting a signal’s spectrum to tracing a satellite’s orbit.
+9. [LMX IDE](read.html?doc=ide&lang=en) (from version 230) — [step through a program](read.html?doc=ide&lang=en#step) and [edit variable values](read.html?doc=ide&lang=en#values) as it runs.
+10. [Agent chat](read.html?doc=chat&lang=en). Ask the agent to compare two panes, locate a file and [propose a copy](read.html?doc=chat&lang=en#proposals). You confirm the operation.
 11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
 13. <a id="downloads"></a>**Download LMX Commander** · [Signatures and checksums](verify-downloads.en.md)

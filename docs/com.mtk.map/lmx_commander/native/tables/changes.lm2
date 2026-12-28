@@ -147,7 +147,15 @@ NcChange:
                     text += 1
                 else:
                     kind := field\kind(text d\decimal)
-                pair[1] := append\store(d text kind d\decimal)
+                old :int d\slots[slot]
+                if: d\bytes[old] = kind && c.strcmp(d\bytes + old + 1 text) = 0
+                    return: 1
+                # A caller may pass a borrowed value from this same book.
+                safe :@char c.strdup(text)
+                if: safe = 0
+                    return: 0
+                pair[1] := append\store(d safe kind d\decimal)
+                c.free(safe)
                 if: pair[1] < 0
                     return: 0
             commit\apply(d @pair[0] 1 0)
@@ -208,6 +216,48 @@ NcChange:
             if: token != 0
                 commit\apply(a from count token)
             return: 1
+    fill:
+        a :@Book
+        slot :int
+        dst :@View
+        return: int
+        # One immutable value, including only one copy across books.
+        # Fail before changing anything if the target has hidden marks.
+        apply:
+            b :@Book source\get(dst)
+            count :int dst\selected
+            if: slot < 0 || count <= 0 || space\ensure(b count) = 0
+                return: 0
+            pairs :@int index\larger(0 (count * 2))
+            if: pairs = 0
+                return: 0
+            n :int 0
+            r :int 0
+            while: r < dst\visible
+                id :int dst\order[r]
+                i :int b\first[id]
+                while: i < b\first[id + 1]
+                    if: bit\marked(dst i)
+                        pairs[n * 2] := i
+                        n += 1
+                    i += 1
+                r += 1
+            if: n != count
+                c.free(pairs)
+                return: -2
+            off :int a\slots[slot]
+            if: a != b
+                off := append\store(b (a\bytes + off + 1) a\bytes[off] a\decimal)
+                if: off < 0
+                    c.free(pairs)
+                    return: 0
+            j :int 0
+            while: j < count
+                pairs[j * 2 + 1] := off
+                j += 1
+            commit\apply(b pairs count 0)
+            c.free(pairs)
+            return: 1
     transfer:
         src :@View
         dst :@View
@@ -247,9 +297,14 @@ NcChange:
                     return: -2
             if: src\selected = 0 && place\slot(a src\order[row0] col0) < 0
                 return: -3
+            if: dst\selected > 0 && count = 1 && move = 0
+                return: fill\apply(a place\slot(a src\order[row0] col0) dst)
             if: dst\selected > 0 || count > 67108863
                 return: -3
-            pairs :@int (cast: (@int) c.calloc((cast: (size_t) count) (4U * sizeof(int))))
+            words :int count * 2
+            if: move
+                words *= 2
+            pairs :@int (cast: (@int) c.calloc((cast: (size_t) words) sizeof(int)))
             if: pairs = 0
                 return: 0
             n :int 0
@@ -271,7 +326,8 @@ NcChange:
                             return: -3
                         pairs[n * 2] := dest
                         pairs[n * 2 + 1] := a\slots[slot]
-                        pairs[(count + n) * 2] := slot
+                        if: move
+                            pairs[(count + n) * 2] := slot
                         n += 1
                     c0 += 1
                 row += 1

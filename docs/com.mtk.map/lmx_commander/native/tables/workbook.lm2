@@ -1,4 +1,7 @@
 include: "<port_xlsx.h>"
+include: "<decNumber.h>"
+include: "<decContext.h>"
+include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
 
@@ -6,6 +9,7 @@ include: "<string.h>"
 # the chosen name before closing it. The caller may present names in turn.
 NcWorkbook:
     import: @NcSheet
+    import: @NcGrid
     tab:
         reader :@
         indexOfSheet :int
@@ -94,6 +98,38 @@ NcWorkbook:
                     return: -1
                 budget -= 1
             return: 0
+    # Match the bundled writer's %.32G. A decimal which would acquire
+    # extra digits (for instance 0.1) requires explicit text export.
+    floating:
+        text :@char
+        decimal :int
+        result :@double
+        return: int
+        exact:
+            raw :[64]char
+            out :[64]char
+            if: c.strlen(text) >= 64U
+                return: 0
+            c.strcpy(@raw[0] text)
+            point :@char c.strchr(@raw[0] decimal)
+            if: point != 0
+                point[0] := 46
+            tail :@char 0
+            result[0] := c.strtod(@raw[0] @tail)
+            if: tail[0] != 0
+                return: 0
+            n :int c.snprintf(@out[0] 64U "%.32G" result[0])
+            if: n <= 0 || n >= 64 || field\kind(@out[0] 46) != 2
+                return: 0
+            ctx :c.decContext sys.c\zero(c.decContext)
+            a :c.decNumber sys.c\zero(c.decNumber)
+            b :c.decNumber sys.c\zero(c.decNumber)
+            delta :c.decNumber sys.c\zero(c.decNumber)
+            c.decContextDefault(@ctx c.DEC_INIT_DECIMAL128)
+            c.decNumberFromString(@a @raw[0] @ctx)
+            c.decNumberFromString(@b @out[0] @ctx)
+            c.decNumberCompare(@delta @a @b @ctx)
+            return: c.decContextTestStatus(@ctx c.DEC_Errors) = 0 && c.decNumberToInt32(@delta @ctx) = 0
     # The writer receives only a new private file owned by the caller.
     # Unknown caches and errors never become numeric zero. Confirmation
     # is required before dropping a formula or exporting a number as text.
@@ -107,6 +143,7 @@ NcWorkbook:
                 return: 0
             if: d\warnings && allowLoss = 0
                 return: -1
+            numeric :double 0.0
             i :int 0
             while: i < d\cells
                 off :int d\slots[i]
@@ -114,7 +151,7 @@ NcWorkbook:
                 p :@char d\bytes + off + 1
                 if: kind >= 3 && allowLoss = 0
                     return: -1
-                if: kind = 2 && c.strchr(p d\decimal) != 0 && allowLoss = 0
+                if: kind = 2 && c.strchr(p d\decimal) != 0 && allowLoss = 0 && floating\exact(p d\decimal @numeric) = 0
                     return: -1
                 i += 1
             row :int 0
@@ -130,7 +167,10 @@ NcWorkbook:
                         if: tag = 2 && c.strchr(data d\decimal) = 0
                             c.xlsxiowrite_add_cell_int(writer c.strtoll(data 0 10))
                         else:
-                            c.xlsxiowrite_add_cell_string(writer data)
+                            if: tag = 2 && floating\exact(data d\decimal @numeric)
+                                c.xlsxiowrite_add_cell_float(writer numeric)
+                            else:
+                                c.xlsxiowrite_add_cell_string(writer data)
                     j += 1
                 c.xlsxiowrite_next_row(writer)
                 row += 1

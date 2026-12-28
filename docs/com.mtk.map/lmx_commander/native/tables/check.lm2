@@ -36,6 +36,16 @@ SheetCheck:
                 return: 50
             if: history\change(b a 1) != 1 || c.strcmp(value\read(b 0 0) "A") || place\offset(a 0 0)
                 return: 51
+            if: history\change(a b 0) != 1 || area\mark(x 2 2 0 0 0) = 0 || area\mark(y 0 2 0 0 1) = 0
+                return: 52
+            if: filter\narrow(y 0 "y" -1 0 0) = 0 || transfer\paste(x y 0) != -2 || c.strcmp(value\read(b 1 0) "y")
+                return: 53
+            reset\all(y)
+            if: transfer\paste(x y 0) != 1 || c.strcmp(value\read(b 1 0) "A") || b\slots[0] != b\slots[2]
+                return: 54
+            if: entry\edit(b 1 0 "different") = 0 || c.strcmp(value\read(b 0 0) "A") || history\change(b a 0) != 1 || history\change(b a 0) != 1 || c.strcmp(value\read(b 1 0) "y")
+                return: 55
+            c.puts("PASS one-to-many fill, hidden marks, independent edits after fill")
             c.puts("PASS sparse copy, overlapping move, paired undo, conflict, redo")
             return: 0
     viewsTest:

@@ -355,6 +355,13 @@ NcSheet:
         write:
             if: d\ready = 0 || d\failure || file = 0
                 return: 0
+            # CSV has no marker for a formula without a cached result.
+            # Decline before writing instead of silently emitting empty text.
+            testAt :int 0
+            while: testAt < d\cells
+                if: d\bytes[d\slots[testAt]] = 3
+                    return: 0
+                testAt += 1
             if: d\bom
                 if: c.fputc(239 file) < 0 || c.fputc(187 file) < 0 || c.fputc(191 file) < 0
                     return: 0

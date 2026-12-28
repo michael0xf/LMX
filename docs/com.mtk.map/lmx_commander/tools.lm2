@@ -46,6 +46,8 @@ MixaTools:
                 return: 4
             if: MixaData\word\same(op "archive")
                 return: 5
+            if: MixaData\word\same(op "duplicates")
+                return: 14
             if: MixaData\word\same(op "gps_tracks")
                 return: 13
             if: MixaData\word\same(op "sound_edit")

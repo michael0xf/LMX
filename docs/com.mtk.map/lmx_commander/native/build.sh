@@ -46,7 +46,7 @@ for name in qr link; do
     cp "$here/qr/$name.lm2" "$dir/src/modules/qr_$name.lm2"
 done
 cp "$here/panels/rename.lm2" "$here/panels/pages.lm2" "$here/panels/spectrum.lm2" "$here/panels/track.lm2" "$dir/src/modules/"
-for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2 "$here"/pdf_*.lm2 "$here"/audio_*.lm2 "$here"/gps_*.lm2; do
+for source in "$here"/qr_*.lm2 "$here"/rename_*.lm2 "$here"/pdf_*.lm2 "$here"/audio_*.lm2 "$here"/gps_*.lm2 "$here"/extra_*.lm2; do
     if [ -f "$source" ]; then cp "$source" "$dir/src/modules/"; fi
 done
 if [ "${NC_SDL:-0}" = 1 ]; then
@@ -208,6 +208,8 @@ earth=$vendor/geodesic/src
 CFLAGS="$CFLAGS -I$here/panels -I$earth -I$vendor/expat/lib -DXML_STATIC"
 "${CC:-tcc}" $vf -std=c99 -c "$earth/geodesic.c" -o "$dir/geodesic.o"
 objects="$objects $dir/geodesic.o"
+CFLAGS="$CFLAGS -I$vendor/xxhash"
+LMX_CSOURCES="$LMX_CSOURCES $vendor/xxhash/xxhash.c"
 qr=$vendor/qrcodegen/c
 scan=$vendor/quirc/lib
 CFLAGS="$CFLAGS -I$qr -I$scan"

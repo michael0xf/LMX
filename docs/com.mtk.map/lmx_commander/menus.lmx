@@ -252,6 +252,10 @@ document:
                 action: "menu"
                 caption: "Процессы"
             item:
+                key: "DUPLICATES"
+                action: "duplicates"
+                caption: "Дубликаты"
+            item:
                 key: "TRACK_GPS"
                 action: "gps_tracks"
                 caption: "GPS-треки"
@@ -347,6 +351,9 @@ document:
             item:
                 key: "CHAT"
                 caption: "Чат"
+            item:
+                key: "DUPLICATES"
+                caption: "Дубликаты"
             item:
                 key: "DEVICE"
                 caption: "📱  Устройство"

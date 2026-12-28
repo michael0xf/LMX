@@ -1,0 +1,226 @@
+include: "<port_duplicates.h>"
+
+# A read-only snapshot of two local file panels. Either side's marks
+# restrict the entire search. Compare distinct inodes, including empty files.
+NcDuplicates:
+    State:
+        data :@c.NcDx 0
+        phase :int 0
+        marked :int 0
+        side :int 0
+        index :int 0
+        against :int 0
+        errors :int 0
+        groups :int 0
+        rows :int 0
+        cursor :int 0
+        top :int 0
+    ---
+    session:
+        return: int
+        release:
+            c.nc_dx_free(State\data)
+            State\data := 0
+            State\phase := 0
+            return: 1
+        open:
+            session\release()
+            State\data := c.nc_dx_new()
+            if: State\data = 0
+                return: 0
+            State\phase := 1
+            State\marked := CmdMarks.list\count(0) + CmdMarks.list\count(1)
+            State\side := 0
+            State\index := 0
+            State\errors := 0
+            State\groups := 0
+            State\rows := 0
+            State\cursor := 0
+            State\top := 0
+            return: 1
+        busy:
+            return: State\phase > 0
+        collect:
+            p :@NcWindow.Page NcWindow.side\get(State\side)
+            i :int State\index
+            path :@char 0
+            State\index += 1
+            if: State\marked
+                m :@CmdMarks.Book CmdMarks.panel\get(State\side)
+                if: i < m\used
+                    entry :@char m\rows[i]
+                    if: entry[0] != '+'
+                        return: 0
+                    path := entry + 1
+            else:
+                if: p\mode = 0 && p\folder != 0 && i < NcDirectory\count\size(p\folder)
+                    if: NcDirectory\info\folder(p\folder i)
+                        return: 0
+                    path := NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder i))
+            if: path != 0
+                if: NcDirectory\check\safe(path) = 0 || c.nc_dx_add(State\data path) != 1
+                    State\errors += 1
+                return: 0
+            State\index := 0
+            State\side += 1
+            if: State\side = 2
+                c.nc_dx_sort(State\data 1)
+                State\phase := 2
+                return: 1
+            return: 0
+        tick:
+            if: State\phase = 0
+                return: 0
+            d :@c.NcDx State\data
+            if: State\phase = 1
+                n :int 0
+                while: n < 32
+                    if: session\collect()
+                        return: 1
+                    n += 1
+                return: (State\index % 512) = 0
+            i :int State\index
+            if: i >= d\n
+                if: State\phase = 2
+                    c.nc_dx_sort(d 2)
+                    State\phase := 3
+                    State\index := 0
+                    State\against := 1
+                else:
+                    State\rows := c.nc_dx_sort(d 3)
+                    State\phase := 0
+                return: 1
+            a :@c.NcDxRow c.nc_dx_row(d i)
+            if: State\phase = 2
+                prev :@c.NcDxRow c.nc_dx_row(d (i - 1))
+                next :@c.NcDxRow c.nc_dx_row(d (i + 1))
+                if: (prev != 0 && prev\size = a\size) || (next != 0 && next\size = a\size)
+                    result :int c.nc_dx_chunk(d i -1)
+                    if: result = 0
+                        return: 0
+                    if: result < 0
+                        a\group := -1
+                        State\errors += 1
+                State\index += 1
+                return: (i % 256) = 0
+            j :int State\against
+            b :@c.NcDxRow c.nc_dx_row(d j)
+            if: a\group < 0 || a\anchor >= 0 || b = 0 || a\size != b\size || a\hash != b\hash
+                State\index += 1
+                State\against := i + 2
+                return: (i % 256) = 0
+            if: b\group = 0
+                equal :int c.nc_dx_chunk(d i j)
+                if: equal = 0
+                    return: 0
+                if: equal < 0
+                    State\errors += 1
+                if: equal = 1
+                    if: a\group = 0
+                        State\groups += 1
+                        a\group := State\groups
+                    b\group := a\group
+                    b\anchor := i
+            State\against += 1
+            return: 0
+    key:
+        k :int
+        return: int
+        press:
+            p :@NcWindow.Page NcPair.page\current()
+            if: k = 27
+                if: NcWindow\State\full
+                    NcWindow\State\full := 0
+                    return: 1
+                return: NcPair.session\close()
+            if: k = 1005
+                if: session\open() = 0
+                    return: NcPair.session\close()
+                return: 1
+            if: k = 1202
+                y :int NcConsole\device\mouseY()
+                if: y = NcConsole\device\height() - 1
+                    if: NcConsole\device\mouseX() < 13
+                        return: NcPair.event\press(1003)
+                    if: NcConsole\device\mouseX() < 29
+                        return: key\press(1005)
+                    if: NcConsole\device\mouseX() < 43
+                        return: NcPair.event\press(9)
+                    return: key\press(27)
+                at :int State\top + y - p\y - 1
+                if: p = NcPair.page\main() && at >= 0 && at < State\rows
+                    State\cursor := at
+                return: 1
+            if: State\rows
+                State\cursor := NcCells.motion\row(State\cursor State\rows (p\h - 2) k)
+            return: 1
+    surface:
+        p :@NcWindow.Page
+        selected :int
+        return: int
+        paint:
+            i :int 0
+            while: i < p\h
+                NcConsole\line\put(p\y + i p\x p\w 0 "")
+                i += 1
+            if: p\h < 4
+                return: 1
+            d :@c.NcDx State\data
+            main :int p = NcPair.page\main()
+            title :@char "Дубликаты · Совпадения"
+            if: main = 0
+                title := "Дубликаты · Группа"
+            NcConsole\line\put(p\y p\x p\w selected title)
+            line :[8448]char
+            if: State\phase
+                progress :@char "Чтение каталогов"
+                if: State\phase = 2
+                    progress := "Хеширование"
+                if: State\phase = 3
+                    progress := "Побайтная проверка"
+                c.snprintf(@line[0] sizeof(line) "%s · %d / %d" progress State\index d\n)
+                NcConsole\line\put(p\y + 1 p\x p\w 6 @line[0])
+                return: 1
+            if: State\rows = 0
+                NcConsole\line\put(p\y + 1 p\x p\w 6 "Совпадений нет")
+            else:
+                cur :@c.NcDxRow c.nc_dx_row(d State\cursor)
+                State\top := NcCells.track\follow(State\cursor State\top (p\h - 2))
+                i := State\top
+                if: main = 0
+                    i := State\cursor
+                    while: i > 0 && State\cursor - i < p\h - 3
+                        prior :@c.NcDxRow c.nc_dx_row(d (i - 1))
+                        if: prior\group != cur\group
+                            break
+                        i -= 1
+                y :int 1
+                while: i < State\rows && y < p\h - 1
+                    r :@c.NcDxRow c.nc_dx_row(d i)
+                    name :@char c.strrchr(r\path 47)
+                    c.snprintf(@line[0] sizeof(line) "#%d  %s" (State\groups - r\group + 1) (name + 1))
+                    if: main = 0
+                        if: r\group != cur\group
+                            break
+                        c.snprintf(@line[0] sizeof(line) "%s" r\path)
+                    NcConsole\line\put(p\y + y p\x p\w (40 + (i = State\cursor)) @line[0])
+                    i += 1
+                    y += 1
+            c.snprintf(@line[0] sizeof(line) "Групп %d · файлов %d · пропущено %d" State\groups State\rows State\errors)
+            if: main = 0 && State\rows
+                chosen :@c.NcDxRow c.nc_dx_row(d State\cursor)
+                c.snprintf(@line[0] sizeof(line) "%llu байт · проверено побайтно" (cast: (ulonglong) chosen\size))
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 @line[0])
+            return: 1
+    bar:
+        w :int
+        y :int
+        return: int
+        paint:
+            hint :@char "Оба каталога · без вложенных папок"
+            if: State\marked
+                hint := "Отмеченные файлы с обеих панелей"
+            NcConsole\line\put(y 0 w 6 hint)
+            NcConsole\line\put(NcConsole\device\height() - 1 0 w 46 "F3 Размер    F5 Повторить    Tab Панель    Esc Выход")
+            NcConsole\cursor\finish(-1 0)
+            return: 1

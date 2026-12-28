@@ -42,6 +42,8 @@ NcPair:
                 NcPdfUi.session\release()
             if: State\kind = 11
                 NcAudioUi.session\release()
+            if: State\kind = 13
+                NcDuplicates.session\release()
             if: State\kind = 12
                 NcGpsUi.session\release()
             if: State\kind = 9
@@ -73,6 +75,8 @@ NcPair:
                 return: 1
             if: kind = 11 && NcAudioUi.session\open()
                 return: 1
+            if: kind = 13 && NcDuplicates.session\open()
+                return: 1
             if: kind = 12 && NcGpsUi.session\open()
                 return: 1
             if: kind = 9 && NcRenameUi.session\open()
@@ -93,6 +97,8 @@ NcPair:
                 return: NcPdfUi.surface\paint(p selected)
             if: State\kind = 11
                 return: NcAudioUi.surface\paint(p selected)
+            if: State\kind = 13
+                return: NcDuplicates.surface\paint(p selected)
             if: State\kind = 12
                 return: NcGpsUi.surface\paint(p selected)
             if: State\kind = 9
@@ -109,6 +115,8 @@ NcPair:
                 return: NcPdfUi.bar\paint(w y)
             if: State\kind = 11
                 return: NcAudioUi.bar\paint(w y)
+            if: State\kind = 13
+                return: NcDuplicates.bar\paint(w y)
             if: State\kind = 12
                 return: NcGpsUi.bar\paint(w y)
             if: State\kind = 9
@@ -167,6 +175,8 @@ NcPair:
                 return: NcPdfUi.key\press(k)
             if: State\kind = 11
                 return: NcAudioUi.key\press(k)
+            if: State\kind = 13
+                return: NcDuplicates.key\press(k)
             if: State\kind = 12
                 return: NcGpsUi.key\press(k)
             if: State\kind = 9

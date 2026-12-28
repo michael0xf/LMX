@@ -97,6 +97,7 @@ jobs:
             third_party/lmx_c99_compact/vendor/quirc
             third_party/lmx_c99_compact/vendor/sqlite3
             third_party/lmx_c99_compact/vendor/stb
+            third_party/lmx_c99_compact/vendor/xxhash
             third_party/lmx_c99_compact/vendor/xlsxio
             third_party/lmx_c99_compact/vendor/zlib
       - name: Build Commander once and exercise the tools in both panels
@@ -117,4 +118,4 @@ jobs:
           "$out/audio_check" "$out/waves"
           CC=gcc sh "$n/tests/rename_journal.sh" "$out/tool/lmx"
           CC=gcc LMX_START=compact LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
-          CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" terminal table_panels qr_panels rename_panels pdf_panels audio_panels gps_panels
+          CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" terminal table_panels qr_panels rename_panels pdf_panels audio_panels gps_panels extras

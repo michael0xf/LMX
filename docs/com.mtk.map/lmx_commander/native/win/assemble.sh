@@ -34,7 +34,7 @@ else
         sed -n '/^    view:$/,$p' shared.lm2
     } > "$modules/shared.lm2"
     set -- agent api archive console directory operations shared text tools_ui tree shared_file shared_search images live recovery documents revisions window machine machine_term machine_batch
-    for source in "$modules"/table_*.lm2 "$modules"/qr_*.lm2 "$modules"/rename_*.lm2 "$modules"/pdf_*.lm2 "$modules"/audio_*.lm2 "$modules"/gps_*.lm2; do
+    for source in "$modules"/table_*.lm2 "$modules"/qr_*.lm2 "$modules"/rename_*.lm2 "$modules"/pdf_*.lm2 "$modules"/audio_*.lm2 "$modules"/gps_*.lm2 "$modules"/extra_*.lm2; do
         [ -f "$source" ] || continue
         unit=${source##*/}
         set -- "$@" "${unit%.lm2}"

@@ -1,0 +1,40 @@
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+ExtraChecks:
+    tools:
+        up :int
+        caption :@char
+        open:
+            check.screen\step("\033y\033[F" "Чат")
+            i :int 0
+            while: i < up
+                check.screen\step("\033[A" "Чат")
+                i += 1
+            check.screen\step("\r" caption)
+    cases:
+        return: int
+        duplicates:
+            if: Panels.folder\prepare("duplicates") = 0
+                return: 1
+            if: Panels.file\put("Left/first" "abc") = 0 || Panels.file\put("Right/copy" "abc") = 0 || Panels.file\put("Left/other" "abd") = 0
+                return: 1
+            if: Panels.file\put("Left/zero" "") = 0 || Panels.file\put("Right/empty" "") = 0
+                return: 1
+            if: c.link("Left/first" "Left/hardlink") || c.symlink("first" "Left/symlink") || Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("" "first")
+            tools\open(9 "Групп 2 · файлов 4")
+            check.line\has(0 "проверено побайтно")
+            check.line\lacks(0 "other")
+            check.screen\step("\033[15~" "Групп 2 · файлов 4")
+            check.screen\step("\033" "other")
+            return: check.terminal\close()
+    start:
+        return: int
+        run:
+            if: cases\duplicates()
+                return: 1
+            c.puts("PASS Extra panels PTY")
+            return: 0

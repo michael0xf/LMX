@@ -53,3 +53,11 @@ level; a line of Mix marks alone at column zero changes no level; the lines insi
 - Negative tests, apart: 7 (tests/parser/current/group_shallow_line_refused.lmx:3,4; tests/parser/current/resume_nested.lmx:5,6;
   tests/parser/imported/01-old-worked/tests/test4.lmx:18,22,28).
 - Files with a structure line mixing tabs and spaces: 0. Run copies (dev/k3-work/helper/run): 8 lines, not sources.
+
+## Summary after fable_pc's last decisions (28 December 2026)
+
+Of the 149 samples three still differ from the book: double_equals and off_path (the reader refuses, the book accepts: debts of the
+reader), tabs (the reader accepts, the book refuses: the rule for an indent that cannot be compared, tabs against spaces, goes into the
+reader after the fences). Everything else agrees with the book, or the book decides for the reader: group_nested is accepted (the
+bracket continuation of grammar :484 and the reader's answer agree; no new refusal). The table classes2.tsv is the state before this
+summary: its group_nested row still says differs.

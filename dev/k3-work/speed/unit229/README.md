@@ -11,3 +11,7 @@ The translator grew (same text), ten largest, G: `Builder arena_asker_to_int sys
 `Arena arena_address_count_to_ref_KernelC…` +0.46.
 The text grew (same tool), ten largest, G: `Printer arena_place field` +1.82; `Walk … container_limit_into` +0.66; `container_to_ref_index_get` +0.58; `holder_name_to_size_t occurrence` +0.54;
 `name_index_text find` +0.50; `into_to_int find` +0.40; `Types bytes_description get` +0.38; `lookup` +0.38; `root_from_graph` +0.34; `record_bind` +0.34.
+
+## First mend (`apply.py`, over 96304a03b; `mend.sh`)
+`asker_to_int\systems` is read by one rare condition of `level_name_told … lexical` and was asked at every resolution; it is asked there now, after the cheap questions; and `kernel_cell` of the root's-order edge
+only where `inside = 0` (both readers of `below` want it). The unit of 229: 171.66 → 162.15 G, its `lmx.c` and `lmx.lmx` byte for byte, generations equal, 4 rows of 4. Mix, Commander and astra_mcp not measured.

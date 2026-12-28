@@ -1,0 +1,43 @@
+# CHECKED: the 41 kernel-3 tests and programs in origin/main that contain sys.thread(; for each, the made Structure (the name in sys.thread(@G)) and the names at indent 0 (root of the file) used in the lines of G's block. # NOT CHECKED: names inside G's inputs or called methods; names declared at a deeper indent; the 'not in file' rows are comment text matching the pattern, not makings (sys_thread.lm2 S, post_made_inside.lm2 S, two_threads.lm2 Counter, thread_of_read_graph.lm2 branch). 36 files have no root name used by G.
+file	made Structure(s): root names their methods use (name@line(kind))
+lmx-dev/kernel-3/programs/interpreter_bigint.lm2	Square: no root name
+lmx-dev/kernel-3/programs/interpreter_decimal.lm2	Quarter: no root name
+lmx-dev/kernel-3/programs/root_worker_array.lm2	Taker: m@3(value), xs@2(Array)
+lmx-dev/kernel-3/programs/root_worker_independent.lm2	Taker: k@2(value)
+lmx-dev/kernel-3/programs/root_worker_read.lm2	Taker: k@2(value)
+lmx-dev/kernel-3/programs/root_worker_write.lm2	Taker: k@2(value)
+lmx-dev/kernel-3/programs/sqlite_two_threads.lm2	Clerk: no root name
+lmx-dev/kernel-3/programs/thread_bare.lm2	Counter: no root name
+lmx-dev/kernel-3/programs/thread_names.lm2	Counter: no root name
+lmx-dev/kernel-3/tests/copy_path_block.lm2	Shared: no root name
+lmx-dev/kernel-3/tests/copy_path_inside.lm2	Shared: no root name
+lmx-dev/kernel-3/tests/copy_path_outside.lm2	Shared: no root name
+lmx-dev/kernel-3/tests/copy_path_stored.lm2	Shared: no root name
+lmx-dev/kernel-3/tests/made_reach.lm2	MadeCounter: no root name
+lmx-dev/kernel-3/tests/model_input.lm2	ModelTaker: no root name
+lmx-dev/kernel-3/tests/post_actual_fails.lm2	FailMaker: no root name
+lmx-dev/kernel-3/tests/post_address_refused.lm2	AddressTaker: no root name
+lmx-dev/kernel-3/tests/post_catch.lm2	CatchWorker: no root name
+lmx-dev/kernel-3/tests/post_catch_values.lm2	ThrowWorker: no root name
+lmx-dev/kernel-3/tests/post_ends_native.lm2	EndsMade: no root name
+lmx-dev/kernel-3/tests/post_ends_turn.lm2	EndsMade: no root name
+lmx-dev/kernel-3/tests/post_graphs.lm2	GraphicTaker: no root name
+lmx-dev/kernel-3/tests/post_interpreted.lm2	AskerWorker: no root name
+lmx-dev/kernel-3/tests/post_made_inside.lm2	Inner: no root name | MadeWorker: no root name | S:(not in file)
+lmx-dev/kernel-3/tests/post_main.lm2	MainCounter: no root name
+lmx-dev/kernel-3/tests/post_main_fails.lm2	MainCounter: no root name
+lmx-dev/kernel-3/tests/post_named.lm2	NamedCounter: no root name
+lmx-dev/kernel-3/tests/post_native_made.lm2	NativeMade: no root name
+lmx-dev/kernel-3/tests/post_nine.lm2	NineCamera: no root name
+lmx-dev/kernel-3/tests/post_open_wait.lm2	OpenWorker: no root name
+lmx-dev/kernel-3/tests/post_refused.lm2	RefusedCounter: no root name
+lmx-dev/kernel-3/tests/post_result.lm2	ResultMaker: no root name
+lmx-dev/kernel-3/tests/post_several.lm2	SeveralWorker: no root name
+lmx-dev/kernel-3/tests/post_timeout.lm2	TimeWorker: no root name
+lmx-dev/kernel-3/tests/post_undelivered.lm2	LostCounter: no root name
+lmx-dev/kernel-3/tests/post_values.lm2	ValueTaker: no root name
+lmx-dev/kernel-3/tests/sys_thread.lm2	S:(not in file) | SysThreadCounter: no root name
+lmx-dev/kernel-3/tests/sys_thread_two.lm2	SysThreadTwoCounter: no root name
+lmx-dev/kernel-3/tests/thread_of_read_graph.lm2	branch:(not in file)
+lmx-dev/kernel-3/tests/translate_answer.lm2	Heard: no root name
+lmx-dev/kernel-3/tests/two_threads.lm2	Counter:(not in file) | TwoCounter: no root name

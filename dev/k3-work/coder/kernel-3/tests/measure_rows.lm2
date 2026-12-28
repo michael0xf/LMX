@@ -1,0 +1,86 @@
+# measure_rows.lm2 (coder, 28 December 2026): how many rows each of the arena's chained tables holds at the start of a small program, and how many bytes of the
+# chunks are used (for fable_pc's list of the tables that are a Structure a row). Prints, and exits 0
+include: "<stdio.h>"
+MeasureRows:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+        c.printf("start\n")
+        c.fflush(c.stdout)
+        names :size_t 0U
+        row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+        while: row != 0
+            names += 1U
+            assoc :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+            row := (cast: (@KernelLmx) (assoc\next)@)
+        native :size_t 0U
+        row := (cast: (@KernelLmx) (roots\native)@)
+        while: row != 0
+            native += 1U
+            assoc_n :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+            row := (cast: (@KernelLmx) (assoc_n\next)@)
+        types :size_t 0U
+        row := (cast: (@KernelLmx) (roots\type_rows)@)
+        while: row != 0
+            types += 1U
+            link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+            row := (cast: (@KernelLmx) (link\next)@)
+        conversions :size_t 0U
+        row := (cast: (@KernelLmx) (roots\conversion_head)@)
+        while: row != 0
+            conversions += 1U
+            conv :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+            row := (cast: (@KernelLmx) (conv\next)@)
+        common :size_t 0U
+        row := (cast: (@KernelLmx) (roots\common_rows)@)
+        while: row != 0
+            common += 1U
+            pair :@KernelCommonFields (cast: (@KernelCommonFields) row\storage)
+            row := pair\next
+        reserves :size_t 0U
+        row := (cast: (@KernelLmx) (roots\reserves)@)
+        while: row != 0
+            reserves += 1U
+            held :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
+            row := (cast: (@KernelLmx) (held\next)@)
+        used :size_t 0U
+        capacity :size_t 0U
+        chunk :@KernelChunk arena\first
+        while: chunk != 0
+            used += chunk\used
+            capacity += chunk\capacity
+            chunk := chunk\next
+        sealed_used :size_t 0U
+        chunk := arena\eternal_first
+        while: chunk != 0
+            sealed_used += chunk\used
+            chunk := chunk\next
+        c.printf("names %zu\n" names)
+        c.fflush(c.stdout)
+        c.printf("native %zu\n" native)
+        c.fflush(c.stdout)
+        c.printf("type_rows %zu\n" types)
+        c.fflush(c.stdout)
+        c.printf("conversions %zu\n" conversions)
+        c.fflush(c.stdout)
+        c.printf("common %zu\n" common)
+        c.fflush(c.stdout)
+        c.printf("reserves %zu\n" reserves)
+        c.fflush(c.stdout)
+        c.printf("chunks used %zu capacity %zu sealed used %zu\n" used capacity sealed_used)
+        c.fflush(c.stdout)
+        index :@KernelNameIndex (cast: (@KernelNameIndex) (roots\names_index)@)
+        if: index != 0
+            c.printf("names index slots %zu held %zu\n" index\mask + 1U index\count)
+        native_index :@KernelNameIndex (cast: (@KernelNameIndex) (roots\native_index)@)
+        if: native_index != 0
+            c.printf("native index slots %zu held %zu\n" native_index\mask + 1U native_index\count)
+        c.fflush(c.stdout)
+        # never run: a method that reads the graph makes the start whole
+        if: names = 0U
+            made :@KernelLmx sys.translate(@MeasureRows)
+            if: made = 0
+                return: 2
+        return: 0

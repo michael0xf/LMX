@@ -135,9 +135,9 @@ NcDatabase:
         return: int
         select:
             row :int y - p\y - 2 + p\dbTop
-            if: row >= p\dbTop && row < panel\rows(p) && y < p\y + p\h - 1
+            if: row >= p\dbTop && row < NcDatabase\panel\rows(p) && y < p\y + p\h - 1
                 p\dbRow := row
-                col :int (x - p\x - 2) / panel\width(p) + p\dbLeft
+                col :int (x - p\x - 2) / NcDatabase\panel\width(p) + p\dbLeft
                 if: col >= 0 && col < c.lmnav_cols(p\database)
                     p\dbColumn := col
             return: 1
@@ -154,7 +154,7 @@ NcDatabase:
             if: selected
                 color := 4
             NcConsole\line\put(p\y p\x p\w color c.lmnav_title(db))
-            rows :int panel\rows(p)
+            rows :int NcDatabase\panel\rows(p)
             if: p\dbRow >= rows
                 p\dbRow := rows - 1
             if: p\dbRow < 0
@@ -184,7 +184,7 @@ NcDatabase:
                     p\dbDetail := 0
                 NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Ins Mark cell   F5 Copy   F6 Move   Esc Back")
                 return: 1
-            size :int panel\width(p)
+            size :int NcDatabase\panel\width(p)
             visible :int (p\w - 2) / size
             if: p\dbColumn < p\dbLeft
                 p\dbLeft := p\dbColumn
@@ -270,7 +270,7 @@ NcDatabase:
                     NcConsole\line\put(y 0 w 5 "Forget connection profile? Database files stay intact.")
             else:
                 if: mode = 0 || mode = 4
-                    if: c.lmnav_level(db) = 2 && panel\rows(p) > 0
+                    if: c.lmnav_level(db) = 2 && NcDatabase\panel\rows(p) > 0
                         note :@char c.lmnav_notice(db)
                         if: note[0] != 0
                             NcConsole\line\put(y 0 w 3 note)
@@ -369,7 +369,7 @@ NcDatabase:
                     p\dbName := c.lmdb_dup(str)
                     if: p\dbName = 0
                         return: 1
-                    entry\begin(p 8)
+                    NcDatabase\entry\begin(p 8)
                     if: p\dbProfile >= 0 && p\dbProfile < Book\count
                         c.strcpy(str Book\addresses[p\dbProfile])
                     return: 1
@@ -400,7 +400,7 @@ NcDatabase:
                 return: 1
             if: k = 21
                 c.lmnav_clear(db)
-                return: entry\begin(p mode)
+                return: NcDatabase\entry\begin(p mode)
             if: k = 22 && Book\copied != 0 && (mode = 2 || mode = 5)
                 if: c.strlen(Book\copied) < 4096U
                     c.strcpy(str Book\copied)
@@ -420,7 +420,7 @@ NcDatabase:
         press:
             db :@ p\database
             level :int c.lmnav_level(db)
-            rows :int panel\rows(p)
+            rows :int NcDatabase\panel\rows(p)
             if: p\dbMode != 0 && p\dbMode != 4
                 return: form\press(p k)
             if: k = 1010 && State\reader != 0
@@ -489,9 +489,9 @@ NcDatabase:
             if: k = 27
                 if: State\reader != 0
                     State\side := 1 - State\side
-                return: panel\close(p)
+                return: NcDatabase\panel\close(p)
             if: k = 1002
-                return: entry\begin(p 1)
+                return: NcDatabase\entry\begin(p 1)
             if: k = 8
                 c.lmnav_up(db)
                 p\dbColumn := 0
@@ -510,7 +510,7 @@ NcDatabase:
                         c.lmnav_open(db Book\addresses[p\dbRow - 4])
                         return: 1
                     if: p\dbRow > 0 || NcDirectory\info\folder(p\folder p\focus)
-                        entry\begin(p 1)
+                        NcDatabase\entry\begin(p 1)
                         if: p\dbRow = 1
                             c.strcpy(c.lmnav_input(db) "postgresql://")
                         if: p\dbRow = 2
@@ -523,15 +523,15 @@ NcDatabase:
             if: level = 0
                 if: k = 1109
                     p\dbProfile := -1
-                    return: entry\begin(p 6)
+                    return: NcDatabase\entry\begin(p 6)
                 if: p\dbRow >= 4 && p\dbRow - 4 < Book\count
                     p\dbProfile := p\dbRow - 4
                     if: k = 1004
-                        entry\begin(p 6)
+                        NcDatabase\entry\begin(p 6)
                         c.strcpy(c.lmnav_input(db) Book\names[p\dbProfile])
                         return: 1
                     if: k = 1008
-                        return: entry\begin(p 7)
+                        return: NcDatabase\entry\begin(p 7)
             if: k = 1009 && level > 0
                 return: NcDbEditor.show\open(p)
             if: level = 2
@@ -540,7 +540,7 @@ NcDatabase:
                 if: k = 1108 && p\dbColumn + 1 < c.lmnav_cols(db)
                     p\dbColumn += 1
                 if: k = 6
-                    return: entry\begin(p 5)
+                    return: NcDatabase\entry\begin(p 5)
                 if: k = 12
                     c.lmnav_filter(db p\dbRow p\dbColumn 0)
                 if: k = 19
@@ -552,7 +552,7 @@ NcDatabase:
                 if: k = 1004
                     prepared :int c.lmnav_edit(db p\dbRow p\dbColumn)
                     if: prepared
-                        entry\begin(p 2)
+                        NcDatabase\entry\begin(p 2)
                         p\dbNull := prepared = 2
                     return: 1
             if: k = 1105

@@ -91,6 +91,16 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=language&amp;lang=ru" />
   </url>
   <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=c-api&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=c-api&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=c-api&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=c-api&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=c-api&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=c-api&amp;lang=ru" />
+  </url>
+  <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=commander&amp;lang=en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=commander&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=commander&amp;lang=ru" />
@@ -119,6 +129,76 @@
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=microservice&amp;lang=ru</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=microservice&amp;lang=en" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=microservice&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=tools&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=tools&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=tools&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=tools&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=tools&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=tools&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=calculator&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=calculator&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=calculator&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=calculator&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=calculator&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=calculator&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=player&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=player&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=player&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=player&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=player&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=player&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=keyboard&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=notes&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=notes&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=notes&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=notes&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=notes&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=notes&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=archives&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=archives&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=archives&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=archives&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=archives&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=archives&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=processes&amp;lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=processes&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=processes&amp;lang=ru" />
+  </url>
+  <url>
+    <loc>https://michael0xf.github.io/LMX/html/read.html?doc=processes&amp;lang=ru</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michael0xf.github.io/LMX/html/read.html?doc=processes&amp;lang=en" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://michael0xf.github.io/LMX/html/read.html?doc=processes&amp;lang=ru" />
   </url>
   <url>
     <loc>https://michael0xf.github.io/LMX/html/read.html?doc=paint&amp;lang=en</loc>

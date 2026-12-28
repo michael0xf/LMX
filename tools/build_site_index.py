@@ -118,7 +118,8 @@ def html_document_names(directory):
 
 
 PROJECT_PAGES = ("language", "c-api", "commander", "agents", "microservice",
-                 "tools", "paint", "db-navigator", "ssh", "ide", "math", "chat")
+                 "tools", "calculator", "player", "keyboard", "notes", "archives", "processes",
+                 "paint", "db-navigator", "ssh", "ide", "math", "chat")
 
 
 def reader_document(doc, base, lang="en"):

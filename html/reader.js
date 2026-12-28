@@ -26,6 +26,20 @@
   const address = new URL(location.href);
   const page = document.body.dataset.page;
   // Keep existing reader bookmarks usable. A pinned path belongs to its own revision.
+  function migrateToolLink(url) {
+    if (url.searchParams.has("ref") || url.searchParams.get("doc") !== "tools") return false;
+    let section = url.hash.slice(1).replace(/^md-/, "");
+    if (!section || /^page-\d+(-line-\d+)?$/.test(section)) {
+      const saved = /^v2:[^;]*;=(?:md-)?(\w+)$/.exec(url.searchParams.get("arrival") || "");
+      if (saved) section = saved[1];
+    }
+    if (!["calculator", "player", "keyboard", "notes", "archives", "processes"].includes(section)) return false;
+    url.searchParams.set("doc", section);
+    url.searchParams.delete("arrival");
+    url.hash = "";
+    return true;
+  }
+  if (page === "reader" && migrateToolLink(address)) history.replaceState(history.state, "", address);
   const originalDoc = address.searchParams.get("doc") || "";
   const requested = address.searchParams.has("ref") ? originalDoc :
     originalDoc.replace(/^(?:\.\.\/)?docs\/spec\/patterns\/examples\//, "docs/spec/comparision/");
@@ -38,6 +52,12 @@
     agents: ["html/read.html", "html/agents", "API for agents", "API для агентов"],
     microservice: ["html/read.html", "html/microservice", "Building a microservice", "Создание микросервиса"],
     tools: ["html/read.html", "html/tools", "LMX Tools", "LMX Tools"],
+    calculator: ["html/read.html", "html/calculator", "Calculator", "Калькулятор"],
+    player: ["html/read.html", "html/player", "MP3 player", "MP3-плеер"],
+    keyboard: ["html/read.html", "html/keyboard", "Klava", "Клава"],
+    notes: ["html/read.html", "html/notes", "Notepad", "Блокнот"],
+    archives: ["html/read.html", "html/archives", "ZIP archives", "Архивы ZIP"],
+    processes: ["html/read.html", "html/processes", "Processes and terminals", "Процессы и терминалы"],
     "paint": ["html/read.html", "html/paint", "LMX Paint", "LMX Paint"],
     "db-navigator": ["html/read.html", "html/db-navigator", "Database navigator", "Навигатор по базам данных"],
     "ssh": ["html/read.html", "html/ssh", "SSH terminal", "Терминал SSH"],
@@ -76,7 +96,7 @@
 
   const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v66</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v67</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -174,7 +194,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=66", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=67", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -370,7 +390,7 @@
     // README files. Keep the explicit old html-relative routes working too.
     const pinned = address.searchParams.has("ref");
     const explicit = /^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc);
-    const legacyName = /^(index|introduction|catalog|language|c-api|agents|microservice|tools|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const legacyName = /^(index|introduction|catalog|language|c-api|agents|microservice|tools|calculator|player|keyboard|notes|archives|processes|paint|db-navigator|ssh|ide|math|chat|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
     const url = new URL(doc, explicit || !pinned && (doc.startsWith("operators/") || legacyName) ? htmlDir : site);
     if (!pinned && url.href.startsWith(htmlDir.href)) {
       const retired = /^(?:catalog|introduction)\.(en|ru)\.md$/.exec(url.pathname.slice(htmlDir.pathname.length));
@@ -461,6 +481,12 @@
       "LMX Tools — applications in the two panes of LMX Commander.",
       "LMX Tools — встроенные приложения LMX Commander."
     ],
+    calculator: ["Edit a previous calculation or continue from its result.", "Как исправить выражение и продолжить вычисления с его результата."],
+    player: ["Play a folder of MP3 files while using Commander.", "Как слушать музыку и работать с файлами в Commander."],
+    keyboard: ["Use the on-screen keyboard in a Commander editor or terminal.", "Как печатать в редакторе и терминале с экранной клавиатуры Commander."],
+    notes: ["Keep temporary notes in both panels and open a shared document.", "Как вести заметки в двух панелях и открыть общий документ."],
+    archives: ["Check filenames in a ZIP archive without extracting it.", "Как проверить содержимое ZIP-архива без распаковки."],
+    processes: ["Run a command and return to its terminal session.", "Как запустить команду и вернуться к работающему процессу."],
     "paint": [
       "LMX Paint — edit a picture at actual size and under a magnifying glass.",
       "LMX Paint — работа над рисунком в натуральную величину и под лупой."
@@ -592,7 +618,7 @@
       }
       return textReaderUrl(url, lang).href;
     }
-    if (/\/(?:commander|tools)\.(?:ru|en)\.md$/.test(source.pathname) && /\.png$/i.test(url.pathname)) return url.href;
+    if (isCommanderFigure(url)) return url.href;
     if (url.href.startsWith(htmlDir.href) || url.pathname === new URL("index.html", site).pathname) return url.href;
     // Other project files retain their canonical repository links.
     return "https://github.com/michael0xf/LMX/blob/main/" + url.href.slice(site.href.length);
@@ -628,6 +654,10 @@
     link.textContent = copy;
     note.append(link);
     section.before(note);
+  }
+
+  function isCommanderFigure(url) {
+    return /\/docs\/com\.mtk\.map\/lmx_commander\/lmx-commander[^/]*\.png$/i.test(url.pathname);
   }
 
   let sourceLinks, sourceLinksRequest;
@@ -951,7 +981,8 @@
       }
       for (const image of section.querySelectorAll("img")) {
         const url = new URL(image.getAttribute("src"), source);
-        if (key === "commander" || key === "tools") image.classList.add("commander-figure");
+        if (isCommanderFigure(url))
+          image.classList.add("commander-figure");
         if (/\/(?:reading\/images|figures)\/[^/]+\.svg$/i.test(url.pathname)) {
           // Cancel the relative src from innerHTML before the first paint can
           // commit a 0-height box, then restore after the size is known.

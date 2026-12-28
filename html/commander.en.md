@@ -96,11 +96,11 @@ tree > a > tree > Left > Tools > Выделения      /demo/Right
 
 Move the cursor to a filename and press **F3**. The file appears in the opposite panel. The cursor in the original list stays on the filename.
 
-For example, select `reply.lmx` on the right. After opening the file, press **Ctrl+G** on the left, type `revision` and press **Enter**. The viewer highlights the match on line 9. Press **Enter** again for the next match.
+For example, select `reply.lmx` on the right. In the left panel, click the search box, type `revision` and press **Enter**. The cursor moves to the start of the word on line 9. Press **Enter** again for the next match.
 
-[![The viewer highlights revision on the left. The file cursor remains on reply.lmx on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-preview.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-preview.png)
+[![The cursor is on revision on the left. The file cursor remains on reply.lmx on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-preview.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-preview.png)
 
-The **Expand** button in the viewer extends the text across both panels. Press **Esc** to restore the previous size at the same position in the text. Press **Esc** again to close the viewer and return to the original list.
+Press **F3** in the viewer to expand the text across both panels. Press **Esc** to restore the previous size at the same position in the text. Press **Esc** again to close the viewer and return to the original list.
 
 In the terminal, press **Ctrl+G**, type the text and press **Tab** to list matches in files viewed on either panel. Select a line and press **Enter**. Save any edits before switching to a different file. The graphical window uses the **all** button to search the history.
 
@@ -210,15 +210,15 @@ If the owner permits you to [run programs](https://github.com/michael0xf/LMX/blo
 
 **In the graphical Commander built from source**, choose **Left → Терминал** or **Right → Терминал**, or press **Ctrl+O** in the panel you want. The command log opens there. The other panel can keep showing files, an editor or another running program.
 
-Type `pty cat -n` and press **Enter**. Press **Ctrl+Tab** to switch panels and run `pty cat` there. Input goes to the terminal with the cursor. Press **F3** or **Alt+Enter** to expand it across both panels and again to restore it. **Ctrl+U** swaps the panels. **Alt+K** splits just the current panel between the terminal and [Klava](read.html?doc=tools&lang=en#keyboard).
+Type `pty cat -n` and press **Enter**. Press **Ctrl+Tab** to switch panels and run `pty cat` there. Input goes to the terminal with the cursor. Press **F3** or **Alt+Enter** to expand it across both panels and again to restore it. **Ctrl+U** swaps the panels. **Alt+K** splits just the current panel between the terminal and [Klava](read.html?doc=keyboard&lang=en).
 
 [![Two terminals. Klava occupies the lower half of the right panel while cat -n runs on the left.](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)
 
-[Terminal and Klava in portrait orientation](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)
+[![Terminal and Klava in portrait orientation](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)
 
 **In the text edition**, a single [terminal](reading/terminal.en.md#reading-content) line appears below the top menu. Press **Ctrl+O** to hide both panels. The line and cursor return to their position in the command log. Press **Ctrl+O** again to restore the panels.
 
-Type `echo LMX` and hide the panels before pressing **Enter**. Compare the position of the input line in the two views. The second shows the output of the preceding `ls` command above that line.
+Type `echo LMX` and hide the panels before pressing **Enter**. You can now review the previous command’s output without losing what you typed.
 
 [![The echo LMX input line immediately below the menu.](../docs/com.mtk.map/lmx_commander/lmx-commander-command-line.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-command-line.png)
 
@@ -252,7 +252,7 @@ Press **Ctrl+O**, then **Alt+T**. Select `cat -n` from the [sessions list](https
 Choose **Sort** from the panel menu to sort the list by name. The first two entries stay in place. **Original order** restores the previous sequence.
 
 <a id="tools"></a>
-[LMX Tools](read.html?doc=tools&lang=en) (**Alt+Y**) — [Calculator](read.html?doc=tools&lang=en#calculator) · [MP3 player](read.html?doc=tools&lang=en#player) · [Notepad](read.html?doc=tools&lang=en#notes) · [ZIP archives](read.html?doc=tools&lang=en#archives) · [Processes](read.html?doc=tools&lang=en#processes). [Applications in the full edition](read.html?doc=tools&lang=en#applications) — [LMX Paint](read.html?doc=paint&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [LMX IDE](read.html?doc=ide&lang=en) (from version 230) · [Agent chat](read.html?doc=chat&lang=en) · [Klava](read.html?doc=tools&lang=en#keyboard).
+[LMX Tools](read.html?doc=tools&lang=en) (**Alt+Y**) — [Calculator](read.html?doc=calculator&lang=en) · [MP3 player](read.html?doc=player&lang=en) · [Notepad](read.html?doc=notes&lang=en) · [ZIP archives](read.html?doc=archives&lang=en) · [Processes](read.html?doc=processes&lang=en). [Applications in the full edition](read.html?doc=tools&lang=en#applications) — [LMX Paint](read.html?doc=paint&lang=en) · [Database navigator](read.html?doc=db-navigator&lang=en) · [SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [LMX IDE](read.html?doc=ide&lang=en) (from version 230) · [Agent chat](read.html?doc=chat&lang=en) · [Klava](read.html?doc=keyboard&lang=en).
 
 <a id="portrait"></a>
 ## Panels in portrait orientation

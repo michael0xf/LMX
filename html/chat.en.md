@@ -49,7 +49,7 @@ Suppose you want an eight-pixel transparent margin around a 16 × 16 icon. The a
 <a id="player"></a>
 ## How many tracks fit into 21 minutes?
 
-Check the track durations in the [MP3 player](read.html?doc=tools&lang=en#player). Include those times in your question.
+Check the track durations in the [MP3 player](read.html?doc=player&lang=en). Include those times in your question.
 
 > My train leaves in 23 minutes. Leave me two minutes to pack. The tracks last 6:30, 8:15, 7:00 and 5:45. Which three can I listen to in full?
 

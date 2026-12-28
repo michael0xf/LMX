@@ -51,11 +51,12 @@ class SitemapTests(unittest.TestCase):
         self.assertNotIn(b"catalog.html", content)
         self.assertEqual(len(locations), len(set(locations)))
         self.assertNotIn(b"introduction.html", content)
-        self.assertEqual(len(tree), 46)
-        self.assertEqual(len(docs), 36)
+        self.assertEqual(len(tree), 58)
+        self.assertEqual(len(docs), 48)
         for lang in ("en", "ru"):
             for page in ("language", "c-api", "commander", "agents", "microservice",
-                         "tools", "paint", "db-navigator", "ssh", "ide", "math", "chat"):
+                         "tools", "calculator", "player", "keyboard", "notes", "archives", "processes",
+                         "paint", "db-navigator", "ssh", "ide", "math", "chat"):
                 self.assertIn(f"https://example.test/LMX/html/read.html?doc={page}&lang={lang}", locations)
                 self.assertIn(f"html/{page}.{lang}.md", docs)
         for node in tree:

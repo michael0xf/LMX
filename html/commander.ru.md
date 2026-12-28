@@ -96,11 +96,11 @@ tree > a > tree > Left > Tools > Выделения      /demo/Right
 
 Установите курсор на имя файла и нажмите **F3**. Содержимое файла появится в противоположной панели. Курсор исходного списка останется на имени файла.
 
-Например, выберите справа `reply.lmx`. После открытия файла нажмите в левой панели **Ctrl+G**, введите `revision` и нажмите **Enter**. Совпадение выделено в девятой строке. Для перехода к следующему совпадению нажмите **Enter** ещё раз.
+Например, выберите справа `reply.lmx`. В левой панели щёлкните по полю поиска, введите `revision` и нажмите **Enter**. Курсор перейдёт к началу слова в девятой строке. Для перехода к следующему совпадению нажмите **Enter** ещё раз.
 
 [![Слева найдено поле revision, справа курсор остался на reply.lmx.](../docs/com.mtk.map/lmx_commander/lmx-commander-preview.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-preview.png)
 
-Кнопка **Расширить** доступна в панели просмотра. При нажатии текст занимает обе панели. **Esc** возвращает прежний размер с сохранением места в тексте. Ещё одно нажатие **Esc** закрывает просмотр и возвращает управление исходному списку.
+Нажмите **F3** в панели просмотра, чтобы развернуть текст на обе панели. **Esc** возвращает прежний размер с сохранением места в тексте. Ещё одно нажатие **Esc** закрывает просмотр и возвращает управление исходному списку.
 
 В терминале нажмите **Ctrl+G**, наберите искомый текст и нажмите **Tab**. В списке появятся совпадения из файлов, которые вы просматривали на обеих панелях. Выберите строку и нажмите **Enter**. Если открытый файл изменён, перед переходом в другой документ сохраните правки. В графическом окне для поиска по истории служит кнопка **all**.
 
@@ -210,15 +210,15 @@ tree > a > tree > Left > Tools > Выделения      /demo/Right
 
 **В графическом Commander из исходников** выберите **Left → Терминал** или **Right → Терминал**. Можно просто нажать **Ctrl+O** в нужной панели. Здесь откроется журнал команд, а в соседней панели останутся файлы, редактор или другая работающая программа.
 
-Наберите `pty cat -n` и нажмите **Enter**. Перейдите в соседнюю панель по **Ctrl+Tab** и запустите в ней `pty cat`. Ввод получает тот терминал, в котором стоит курсор. **F3** или **Alt+Enter** разворачивает его на обе панели и возвращает обратно. **Ctrl+U** меняет панели местами. **Alt+K** делит только текущую панель между терминалом и [Клавой](read.html?doc=tools&lang=ru#keyboard).
+Наберите `pty cat -n` и нажмите **Enter**. Перейдите в соседнюю панель по **Ctrl+Tab** и запустите в ней `pty cat`. Ввод получает тот терминал, в котором стоит курсор. **F3** или **Alt+Enter** разворачивает его на обе панели и возвращает обратно. **Ctrl+U** меняет панели местами. **Alt+K** делит только текущую панель между терминалом и [Клавой](read.html?doc=keyboard&lang=ru).
 
 [![Два терминала. Клава открыта в нижней половине правого, слева работает cat -n.](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)
 
-[Терминал и Клава на вертикальном экране](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)
+[![Терминал и Клава на вертикальном экране](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)
 
 **В текстовой версии** под верхним меню видна строка [терминала](reading/terminal.ru.md#reading-content). Нажмите **Ctrl+O**, и обе панели исчезнут. Строка вместе с курсором займёт своё место в журнале команд. Ещё одно нажатие **Ctrl+O** вернёт панели.
 
-Наберите `echo LMX` и, не нажимая **Enter**, скройте панели. Сравните положение строки ввода на двух снимках. Во втором случае над ней виден результат предыдущей команды `ls`.
+Наберите `echo LMX` и, не нажимая **Enter**, скройте панели. Теперь можно просмотреть вывод предыдущей команды, не потеряв набранный текст.
 
 [![Строка echo LMX под верхним меню.](../docs/com.mtk.map/lmx_commander/lmx-commander-command-line.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-command-line.png)
 
@@ -252,7 +252,7 @@ A17
 Для сортировки по имени выберите **Сортировка** в меню соответствующей панели. Первые две строки останутся на месте. Пункт **Исходный порядок** отменяет сортировку.
 
 <a id="tools"></a>
-[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=tools&lang=ru#calculator) · [MP3-плеер](read.html?doc=tools&lang=ru#player) · [Блокнот](read.html?doc=tools&lang=ru#notes) · [Архивы ZIP](read.html?doc=tools&lang=ru#archives) · [Процессы](read.html?doc=tools&lang=ru#processes). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) (с версии 230) · [Чат с агентом](read.html?doc=chat&lang=ru) · [Клава](read.html?doc=tools&lang=ru#keyboard).
+[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=calculator&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) (с версии 230) · [Чат с агентом](read.html?doc=chat&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru).
 
 <a id="portrait"></a>
 ## Вертикальное расположение панелей

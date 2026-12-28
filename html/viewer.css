@@ -167,6 +167,13 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .doc-page img.commander-figure {
   display: block; margin: .4em auto; width: auto; max-height: 78vh; cursor: zoom-in;
 }
+/* A pair of screenshots shares a row only when both fit. */
+.doc-page .line-content:has(> a + a > img.commander-figure) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1em;
+}
+.doc-page .line-content:has(> a + a > img.commander-figure) > a {
+  flex: 1 1 340px; min-width: 0;
+}
 /* Illustration size changes must not drag the viewport; width/height attrs
    from reader.js reserve the box before decode. */
 .doc-page .reading-figure,

@@ -83,6 +83,28 @@ function documentRenderer() {
     new URL(`../../html/${name}.${lang}.md`, import.meta.url), "utf8"));
 }
 
+const toolPages = ["calculator", "player", "keyboard", "notes", "archives", "processes"];
+
+test("old LMX Tools bookmarks open the corresponding guide and keep their trail", () => {
+  const migrate = runInNewContext(between("  function migrateToolLink(", '  if (page === "reader" && migrateToolLink')
+    + "\nmigrateToolLink");
+  const { htmlDir } = routing();
+  for (const key of toolPages) {
+    for (const suffix of ["#" + key, "#md-" + key, "&arrival=v2:tools.ru;=" + key + "#page-1-line-51"]) {
+      const url = new URL("read.html?doc=tools&lang=ru&trail=v2:intro.ru;p1l1" + suffix, htmlDir);
+      assert.ok(migrate(url));
+      assert.equal(url.searchParams.get("doc"), key);
+      assert.equal(url.searchParams.get("lang"), "ru");
+      assert.equal(url.searchParams.get("trail"), "v2:intro.ru;p1l1");
+      assert.equal(url.hash, "");
+      assert.ok(!url.searchParams.has("arrival"));
+    }
+  }
+  for (const link of ["tools#applications", "tools&ref=abc#keyboard", "commander#keyboard"]) {
+    assert.equal(migrate(new URL("read.html?doc=" + link, htmlDir)), false);
+  }
+});
+
 test("both editions render a stable project list and the language page links back to its anchor", () => {
   const { htmlDir } = routing();
   const render = documentRenderer();
@@ -117,9 +139,9 @@ test("both editions render a stable project list and the language page links bac
       if (target.hash) assert.ok(page.includes('id="md-' + target.hash.slice(1) + '"'), href);
       programs.add(doc + target.hash);
     }
-    for (const target of ["commander", "db-navigator", "microservice", "tools#notes", "commander#wwm",
-      "chat", "agents", "agents#mcp", "language#interpreter", "paint", "ssh", "math", "tools#player", "tools#keyboard",
-      "tools#calculator", "tools#archives", "tools#processes", "tools#applications"]) {
+    for (const target of ["commander", "db-navigator", "microservice", "notes", "commander#wwm",
+      "chat", "agents", "agents#mcp", "language#interpreter", "paint", "ssh", "math", "player", "keyboard",
+      "calculator", "archives", "processes", "tools#applications"]) {
       assert.ok(programs.has(target), target);
     }
     const contents = links(sections);
@@ -136,17 +158,23 @@ test("both editions render a stable project list and the language page links bac
       assert.ok(introductions.includes("&amp;lang=" + lang + key + '"'), key);
     }
     const catalog = tools.split('id="md-applications"')[1].split("</ul>")[0];
-    for (const key of ["#shared-replace", "#lens", "#pages", "#player", "#keyboard", "#archives", "#calculator", "#processes"]) {
+    for (const key of ["#lens", "#pages"]) {
       assert.ok(catalog.includes(key + '"'), key);
     }
-    for (const app of apps) {
+    assert.ok(render("notes", lang).includes("#shared-replace"));
+    for (const app of [...apps, ...toolPages]) {
       const link = 'href="read.html?doc=' + app + '&amp;lang=' + lang + '"';
       assert.ok(tools.includes(link), link);
       assert.ok(commander.includes(link), link);
     }
-    for (const section of ["applications", "calculator", "player", "keyboard", "notes", "archives", "processes"]) {
-      assert.ok(commander.includes('href="read.html?doc=tools&amp;lang=' + lang + '#' + section + '"'), section);
-      assert.ok(tools.includes('id="md-' + section + '"'), section);
+    assert.ok(commander.includes('href="read.html?doc=tools&amp;lang=' + lang + '#applications"'));
+    for (const app of toolPages) {
+      assert.ok(catalog.includes('href="read.html?doc=' + app + '&amp;lang=' + lang + '"'), app);
+      const title = render(app, lang).match(/<h1>([^<]+)<\/h1>/)[1];
+      const trail = [["html/read.html?doc=" + app + "&lang=" + lang, "line-9", title]];
+      const encoded = encodeTrailTuples(trail);
+      assert.equal(encoded, "v2:" + app + "." + lang + ";l9");
+      assert.deepEqual(decodeTrailTuples(encoded), trail);
     }
     assert.ok(!contents.some(link => route(link) === "c-api"));
     const page = render("language", lang);
@@ -279,7 +307,7 @@ test("relative source links use the reader but HTML navigation and external repo
 test("Commander and LMX Tools open full-size figures in both languages", () => {
   const api = routing();
   for (const lang of ["en", "ru"]) {
-    for (const page of ["commander", "tools"]) {
+    for (const page of ["commander", "tools", ...toolPages]) {
       const source = new URL('html/' + page + '.' + lang + '.md', api.site);
       const article = readFileSync(new URL("../../html/" + page + "." + lang + ".md", import.meta.url), "utf8");
       const pictures = [...article.matchAll(/\[!\[[^\]]*\]\(\.\.\/([^)]*\.png)\)\]\(\.\.\/\1\)/g)];
@@ -289,12 +317,21 @@ test("Commander and LMX Tools open full-size figures in both languages", () => {
         assert.deepEqual(names.slice(-2), ["lmx-commander.png", "lmx-commander-vertical.png"]);
         assert.ok(pictures.at(-2).index > article.indexOf('<a id="document">'));
       }
-      for (const tool of ["tools", "apps", "calculator", "player", "keyboard", "keyboard-pt", "keyboard-fn"]) {
-        assert.equal(names.includes("lmx-commander-" + tool + ".png"), page === "tools");
+      if (page === "tools") assert.deepEqual(names, ["lmx-commander-tools.png", "lmx-commander-apps.png"]);
+      if (toolPages.includes(page)) {
+        const figure = page === "processes" ? "child" : page;
+        assert.ok(names.includes("lmx-commander-" + figure + ".png"));
+      }
+      if (page === "keyboard") {
+        assert.ok(new Set(names).size >= 17);
+        for (const layout of ["keyboard-pt", "keyboard-fn", "terminal-full", "terminal-flip"]) {
+          assert.ok(names.includes("lmx-commander-" + layout + ".png"));
+        }
       }
       for (const [, path] of pictures) {
         const file = readFileSync(new URL("../../" + path, import.meta.url));
         assert.equal(file.readUInt32BE(0), 0x89504e47);
+        if (page === "keyboard") assert.ok(file.readUInt32BE(16) >= 540 && file.readUInt32BE(20) >= 720);
         assert.equal(api.linkUrl("../" + path, source), new URL(path, api.site).href);
       }
     }

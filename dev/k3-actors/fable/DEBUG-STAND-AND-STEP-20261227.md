@@ -214,3 +214,23 @@ for him to turn: the actions `pause`, `continue`, `observe`, `write`; the inputs
 `place`, `seen`, `value`); the fields `outcome`, `stand`, `position`, `value`, `diagnostic`, `calls` and the five
 outcomes; that a write is an action of `interpreter` and not an operation of its own. And two rules: a key is of
 one stand; a written value is admitted as a declaration's written value, with no low bits kept.
+
+## The first probe of section 3 (fifth, on the released 228, by letter, 28 December; his run, not mine)
+
+The Writer (`sys.toLmx` of `state\frame\places`) prints a place as section 3 says: `rate :double 0.75`,
+`name :[]char "abc"`. By itself it does not do two things, both of which section 3 asks:
+1. a place the run has not reached yet is printed as an empty cell (a `,` line for each);
+2. a place declared with no value is printed with 0 (`unused :int` gives `unused :int 0`): the frame keeps absence
+   in its marks (`unmade` 3), not in the record, so the Writer cannot see it.
+**So `observe` writes the places one by one, and that is within the design**, on three conditions:
+- each place is written by the Writer's own method for a field, not by a second formatter: one spelling of a value
+  for `toLmx` and for the debugger («by the same `toLmx`», 15.15.4);
+- a place with `unmade` 3 or 4 is written as its declaration with no value (`unused :int`), which the Reader reads
+  back as typed absence («Absence is not replaced by zero»); a cell not yet declared and a place of a block that was
+  left are not written at all;
+- the whole answer for a call is still one text of LMX: `sys.fromLmx` of it gives a Structure with exactly those
+  fields in the order of their declarations. That is a row of the slice: print, read back, compare the names, the
+  TYPEs and the values, with one place unmade and one not reached.
+**Not this slice, noted as the natural end:** an unmade place of a frame holding the absence record of 2.2 (the
+TypeRef of an absent `int` and no value bytes) in place of a record with zero bytes and a mark; then the Writer
+prints a frame right by itself, and one mark of the frame goes.

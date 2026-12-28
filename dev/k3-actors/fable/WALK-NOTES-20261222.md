@@ -3418,3 +3418,43 @@ to any Structure … a checked initialization of the pointer, not a general cast
 - `length(D\field)` and `type(D\field)`: neither executes anything; they take what the path gave. What they answer
   for the record of a computed declaration I have not judged: the Builder's form of that record is to be shown by a
   row first.
+
+## 80. `dispatch(methods, code, args)`: how a variant is selected (28 Dec; mac-opus, given the form for 230 by Opus; D, mine; read, nothing run)
+
+Read: the book, 13.1 (:2286-2321, `case`, `choose`, `switch`, `dispatch`), 7.2.2 (:953-966, `call`), :1852, :1854;
+the grammar :1134; DECISIONS («`case` действует только на прямых детей своей группы», «`choose` выбирает ветвь по
+последовательности полных типов»); modifiers.lm2 `arena_owner_types_count_found_to_int` (how `choose` goes through
+the branches today); Astra's g1081/02a. The book on the form itself: «For repeated `case` groups with same-name method
+`code`, `dispatch` selects a variant using the supplied data, invokes it and returns the call result. `code` is passed
+as the selected method name and `args` in the DATA role. A `dispatch` result is not a transition index and is not
+inserted in a path to obtain a variant pointer». How the data is compared it does not say; the sentences beside it do.
+
+**The rule, from them.** `dispatch` is a selection and then `call(args := args, code := the selected method)`.
+1. **Order.** The `case` groups that stand directly in `methods`, in the order of writing, and the direct children
+   of each in order: the going-through `choose` has (grammar :1134; DECISIONS). The first match is taken.
+2. **A candidate** is a branch that has a method named `code`.
+3. **A match:** `args` is admitted as that branch's actual material «in the ordinary way» (7.2.2: «args supplies
+   only the material used to fill them. Named elements of that material are matched to the target's inputs in the
+   ordinary way»), with the admission `choose` names: «`satisfies` for Structures, base-type agreement for
+   primitives». So: each element of the material finds an input, a named one by its name, an unnamed one by its
+   position; a primitive agrees by its base TYPE, with no route of the conversion table (else an `int` would fit a
+   `double` branch and the order alone would decide); a Structure by `satisfies`; an input that has a value of its
+   own may be left out.
+   **Corrected in mac-opus's proposal:** an element of `args` that the branch has no input for is NOT passed over:
+   that branch is no match. In an ordinary call an actual given to no input is refused, and here it is what tells
+   a branch of `x` from a branch of `x` and `y`.
+4. **The branch's own name takes no part** (his point 2; mine, the author may turn it). «Using the supplied data»,
+   «`args` in the DATA role»: the data is compared with the DATA of the variant. `choose` is the other operation:
+   it is given a TYPE and reads the head of a branch as a TYPE.
+5. **No branch matches.** Known at translation: refused by words (:1854). Found while running: the implicit failure
+   `interpreter` (:1852), as with the other forms of the language (sections 71, 72).
+6. **The call.** The inputs are the selected branch's own; `args` only fills them. The result is the call's; it is
+   no index and no pointer for a path. With the selection made at translation the caller owes the chosen method's
+   `throws` as at a direct call of it.
+**First slice, his, agreed:** `methods` and `args` named in the text, `code` written as a text, the selection at
+translation, the interpreter the same when the call is reached; pointers known only while running are refused by
+words until the next slice.
+**Rows.** g1081/02a 11 and 02b 13; the `case` groups written twice and once; a branch with no method of that name is
+passed; an input with a value of its own left out of `args`; branches of `x` and of `x`, `y`: data `x` takes the
+first, data `x`, `y` the second; `int` data before an owner with a `double` branch only: refused at translation; the
+same found while running in the interpreter: `interpreter`, caught by the caller.

@@ -1,0 +1,45 @@
+program	expected	translator kind	translator value	interpreter kind	interpreter value	verdict translator	verdict interpreter
+f5_01	5	answer	5	answer	5	ok	ok
+f5_02	79	answer	79	answer	79	ok	ok
+f5_03	5	answer	5	answer	5	ok	ok
+f5_04	refusal	refusal	the Array does not take that shape: its written extents and the source's differ q | in F5_04\run | L1Unit prints the unit as the walk left it, without the methods the walk refused | tool: exit 11 | 	words	a failure that no caller handles left the method that was started	ok	ok
+f5_05	refusal	refusal	A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ | in F5_05\run | tool: exit 15 | 	words	the Array does not take that shape: its written extents and the source's differ	ok	ok
+f5_06	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	the Array does not take that shape: its written extents and the source's differ	not run	ok
+f5_07	1	answer	1	answer	1	ok	ok
+f5_07a	4	answer	4	answer	4	ok	ok
+f5_07b	3	answer	3	answer	3	ok	ok
+f5_08	2	answer	2	answer	2	ok	ok
+f5_09	6	answer	6	answer	6	ok	ok
+f5_10	22	answer	22	answer	22	ok	ok
+f5_t022	30	answer	30	answer	30	ok	ok
+f5_t032	1010	answer	242	answer	1010	ok (exit code mod 256)	ok
+f5_t043	0	answer	0	answer	0	ok	ok
+f5_t104	17	error	incompatible integer to pointer conversion assigning to 'int *' from 'int' [-Wint-conversion]	words	the conversion table has no route from the TYPE of the value to the TYPE of the result	C не собрался	no answer (words)
+f5_t115	81	answer	81	answer	81	ok	ok
+f5_t139	64	answer	64	answer	64	ok	ok
+f5_t150	7	answer	7	answer	7	ok	ok
+f5_t166	5	refusal	an operation whose operands only a conversion joins \ | in F5_t166\run | tool: exit 15 | 	answer	5	no answer (words)	ok
+f5_t180	9	answer	9	answer	9	ok	ok
+f5_t188	5	refusal	an operation whose operands only a conversion joins \ | in F5_t188\run | tool: exit 15 | 	words	an assignment between Arrays of different TYPEs is not interpreted yet	no answer (words)	no answer (words)
+f5_t214	3	answer	3	answer	3	ok	ok
+f5_t221a	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a failure that no caller handles left the method that was started	not run	ok
+f5_t221b	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a failure that no caller handles left the method that was started	not run	ok
+f5_t221c	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	an index of this form is not interpreted yet	not run	ok
+f5_t249	66	answer	66	answer	66	ok	ok
+f5_t259	943	answer	175	answer	943	ok (exit code mod 256)	ok
+f5_t313	21	refusal	A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ | in F5_t313\run | tool: exit 15 | 	words	an index of this form is not interpreted yet	no answer (words)	no answer (words)
+f5_t370	66	answer	66	answer	66	ok	ok
+f5_t384	34	answer	34	answer	34	ok	ok
+f5_t394	4	answer	4	answer	4	ok	ok
+f5_t405	0	answer	0	answer	0	ok	ok
+f5_t435	refusal	not run	compiled road not run: out of range by the book, LMX_semantics.en.md:3574	words	a list of lists as the value of an Array is not interpreted yet	not run	ok
+f5_t441	12	answer	12	answer	12	ok	ok
+f5_t449	423	answer	167	answer	423	ok (exit code mod 256)	ok
+f5_t469a	4	answer	4	answer	4	ok	ok
+f5_t469b	3	answer	3	answer	3	ok	ok
+f5_t469c	refusal	refusal	A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [ | in F5_t469c\run | tool: exit 15 | 	words	the Array does not take that shape: its written extents and the source's differ	ok	ok
+f5_t475	9	refusal	an operation whose operands only a conversion joins \ | in F5_t475\run | tool: exit 15 | 	answer	9	no answer (words)	ok
+f5_t488	1	refusal	the conversion table has no route from the TYPE of the initial value to the declared TYPE raw | in F5_t488\run | the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice | at the name cast | tool: exit 11 | 	words	a value that is no Array where an Array is wanted is not interpreted yet	no answer (words)	no answer (words)
+f5_t508	21	answer	20	crash	no output, exit -10	WRONG	CRASH
+f5_t522	13	answer	13	answer	13	ok	ok
+f5_t538	358	answer	102	answer	358	ok (exit code mod 256)	ok

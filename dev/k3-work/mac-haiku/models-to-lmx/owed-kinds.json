@@ -425,7 +425,7 @@
  },
  "M5:104": {
   "kind": "program",
-  "note": "rule: LMX_semantics.en.md:1983 (any assignment obtains its right side once; the order of destination and right side is undefined, so the program counts calls only, as the test does). This answers the disposition's 'no pointer right-side line located'. Target: new program: a pointer place assigned fr"
+  "note": "finding: program written; both roads fail (defect), see the reason in the table"
  },
  "M5:115": {
   "kind": "program",
@@ -440,16 +440,16 @@
   "note": "rule: LMX_semantics.en.md:1987 (a pointer place stores the admitted address); ARRAY_STORAGE.ru.md section 1 declares a depth-2 place ptr_to_ptr :@(2)int. Target: new program: a :@(2)int place assigned a depth-1 pointer value (refused in words, target unchanged) and a numeric address candidate (store"
  },
  "M5:166": {
-  "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:436-439 (an lmx value points to the existing structure; it is not a copy of its header). Target: new program: a pointer place of the Structure's TYPE takes link.address() (accepted); a link value assigned to the same pointer place (refused in words). That refusal is not in "
+  "kind": "form",
+  "note": "translator form note (walk.lm2:32103); interpreter gives 5"
  },
  "M5:180": {
   "kind": "program",
   "note": "rule: LMX_semantics.en.md:2279 and :1987 (the address of a pointer place is a pointer one level deeper). Target: new program: q :@(2)int taking `@p` for a pointer p, read through to the target. Citation fix: the array_pointer header cites :1920, a blank line."
  },
  "M5:188": {
-  "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:436-439 (the lmx slot contract). Target: new program: a pointer place assigned from a link writes the structure's existing slots, and the name still reaches the same slot. rule_s2451_01a covers only the held-address change."
+  "kind": "form",
+  "note": "both roads refuse in form words"
  },
  "M5:214": {
   "kind": "interpreter",
@@ -457,7 +457,7 @@
  },
  "M5:221": {
   "kind": "interpreter",
-  "note": "flat -1 and 8 refusals: the compiled road writes past the Array; partial coordinate programs to be written (mac-haiku)"
+  "note": "interpreter only by design; a and b contract refusal (implicit failure); c form"
  },
  "M5:232": {
   "kind": "form",
@@ -488,8 +488,8 @@
   "note": "form: the named depth argument (`depth := val` in the book; the Python test writes depth=3), pending by fable_pc, together with the canonical operator call apply('+', ...), which the kernel does not write on 226 (f4_12 is refused on both roads). Not a program until fable_pc writes the form."
  },
  "M5:313": {
-  "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:674-675 and :691-692 (a ready Array keeps its reference identity and is not turned into a stream). Target: new program: an outer []@[]int whose element is the address of a ready Array; a write through the Array shows through the element; the outer length 1 is not flattened."
+  "kind": "form",
+  "note": "both roads refuse in form words"
  },
  "M5:327": {
   "kind": "program",
@@ -528,8 +528,8 @@
   "note": "form: unequal rows of a typed initializer at rank two (the row-count diagnostic, as M5:267); the rank-one stream is already shown. Source conflict to note: dispositions lists f5_05 for this test, MANIFEST.tsv says host-only, and README File 5 names f5_05 only for tests 267 and 458."
  },
  "M5:435": {
-  "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:688-689 (explicit structural boundaries are checked even when the total count fits). Target: new program: `[][5]int` with four rows of three, and `[][2]int` with two rows of four; both refused in words with no leaf effect. Caveat: f5_05 (M5:267) shows the translator's words"
+  "kind": "form",
+  "note": "interpreter refuses in form words; the translator road is not run by design"
  },
  "M5:441": {
   "kind": "program",
@@ -544,16 +544,16 @@
   "note": "form: unequal local counts of adjacent Structures in a typed rank-three initializer (the row-count diagnostic of M5:267). f5_05 is the program README File 5 names for this test ('test_partial_subarrays...'), and its translator refusal is the same unequal-rows refusal."
  },
  "M5:475": {
-  "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:804-805 (an explicitly copied lmx value keeps the same descriptor and parent). Target: new program: an lmx copy of a link to a Structure; a field written through the Structure is read through the copy."
+  "kind": "form",
+  "note": "translator form note (walk.lm2:32103); interpreter gives 9"
  },
  "M5:488": {
-  "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:439-440 (lmx widens to []@ under the ordinary admission). Target: new program: a link of a Structure given to a []@ place keeps the structure's slots; the reverse (an implicit lmx from []@) is refused in words, as the test's TypeError requires."
+  "kind": "form",
+  "note": "both roads refuse in form words"
  },
  "M5:508": {
   "kind": "program",
-  "note": "rule: ARRAY_STORAGE.ru.md:436-439 (the lmx slot contract). Target: new program: a slot of a Structure replaced through a []@ view keeps its name, which still reaches the slot. The new record's parent is probably model-only unless LMX exposes parents."
+  "note": "finding: program written; translator 20 (silent), interpreter crash exit -10; see the reason in the table"
  },
  "M5:522": {
   "kind": "program",

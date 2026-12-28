@@ -1,0 +1,8 @@
+# f5_c370a; array_storage_reference_test.py: test_one_unknown_extent_is_derived_from_type_and_length
+# contract: Implicit index failure of the interpreter. docs/spec/ARRAY_STORAGE.ru.md:712: '[][3]int: [1 2 3 4 5 6]' gives shape [2,3] from TYPE and length 6. ARRAY_STORAGE.ru.md:537-538: a full scalar chain computes one row-major index and checks only the final element; here k = 2*3 + 0 = 6. html/LMX_semantics.en.md:2187: the final index is checked once against 0 <= k < length(array), and 'index 6 fails with the implicit interpreter failure' for a [2,3] shape. ARRAY_STORAGE.ru.md:494: arr[k] runs from 0 to length-1 (the dispositions line 493 is the table separator). Host line 373: self.assertEqual(a.shape
+F5_C370A:
+    return: int
+    run:
+        m :[][3]int [1 2 3 4 5 6]
+        return: m[2][0]
+end: F5_C370A

@@ -1,0 +1,9 @@
+# f5_c043d; array_storage_reference_test.py: test_fixed_zero_extent_still_has_a_descriptor_and_no_capacity
+# contract: Host line 47 (the shape claim). ARRAY_STORAGE.ru.md:342 (assignment to an existing Array checks the exact match of shape); ARRAY_STORAGE.ru.md:340 (table row: [3][2]int into [2][3]int is a refusal, the order and the axis limits differ). Precedent: f5_04, the same refusal class, refused in words on both roads (rows-227-27dec.tsv). Applied to zero extents by the same exact-match rule.
+F5_C043D:
+    return: int
+    run:
+        z :[2][0][3]int
+        v :[3][0][2]int
+        z := v
+        return: 1

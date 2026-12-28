@@ -1,0 +1,12 @@
+# f5_c150b; array_storage_reference_test.py: test_repeated_pointer_depth_preserves_rhs_type_dispatch
+# contract: Host L161-L162: with assertRaises(ProfileError): outer.assign_obtained(PointerValue(inner.type, target)). Contract: html/LMX_semantics_guide.en.md:1085 (an ordinary pointer on the right supplies its stored address); :1093 (for a typed pointer, satisfies checks the address and the type of the value at it: here an int, not a pointer to int); :1095 (if satisfies rejects the address, the assignment fails); docs/spec/ARRAY_STORAGE.ru.md:482 (repeated depth keeps the full requirement of the receiving pointer); html/LMX_semantics.en.md:2437 (a failed assignment creates no field and changes no pointer
+F5_C150B:
+    import: @layout
+    return: int
+    run:
+        x :int 7
+        inner :@int @x
+        outer :@@int 0
+        outer := inner
+        return: 1
+end: F5_C150B

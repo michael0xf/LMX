@@ -1,0 +1,14 @@
+# f5_c115a; array_storage_reference_test.py: test_numeric_rhs_uses_address_admission_without_target_write_fallback
+# contract: Host L130: with assertRaises(ProfileError) around pointer.assign_obtained(24576). Contract: html/LMX_semantics_guide.en.md:1093 (for a typed pointer, satisfies checks the address and the type of the value at it); :1095 (if satisfies rejects the address, the assignment fails and nothing is written through it); docs/spec/ARRAY_STORAGE.ru.md:478 (refusal of address admission does not switch the operation to writing the number into the pointee); html/LMX_semantics.en.md:227 (converting 1.5 to i32 needs an explicit rule, so a double is not admitted as int). Kind interpreter: html/LMX_semantics.en.m
+F5_C115A:
+    import: @layout
+    return: int
+    run:
+        y :int 11
+        d :double 1.5
+        dp :@double @d
+        p :@int @y
+        a :size_t (cast: (size_t) dp)
+        p := a
+        return: p@
+end: F5_C115A

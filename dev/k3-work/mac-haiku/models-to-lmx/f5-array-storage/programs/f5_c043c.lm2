@@ -1,0 +1,10 @@
+# f5_c043c; array_storage_reference_test.py: test_fixed_zero_extent_still_has_a_descriptor_and_no_capacity
+# contract: Host line 47 self.assertEqual(record.value.shape, (2, 0, 3)). ARRAY_STORAGE.ru.md:342 (assignment to an existing Array checks the ordinary exact match of shape before it copies); ARRAY_STORAGE.ru.md:646-648 (an explicit left type such as [2][0][3]int keeps the form of the empty value). Equal shapes are admitted, so the program reaches return: 1.
+F5_C043C:
+    return: int
+    run:
+        z :[2][0][3]int
+        w :[2][0][3]int
+        z := w
+        return: 1
+end: F5_C043C

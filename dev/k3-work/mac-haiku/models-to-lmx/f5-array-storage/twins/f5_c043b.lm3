@@ -1,0 +1,7 @@
+# f5_c043b; array_storage_reference_test.py: test_fixed_zero_extent_still_has_a_descriptor_and_no_capacity
+# contract: Host line 48 with self.assertRaises(ShapeDiagnostic): record.value.capacity_value(). ARRAY_STORAGE.ru.md:224 (fixed zero-volume value: capacity and capacity record absent); ARRAY_STORAGE.ru.md:237 (sys.capacity on a fixed Array is an error); html/LMX_semantics.en.md:2168 (zero extents included; no capacity).
+F5_C043B:
+    return: int
+    run:
+        z :[2][0][3]int
+        return: (cast: (int) sys.capacity(z))

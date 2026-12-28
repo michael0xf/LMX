@@ -1,0 +1,15 @@
+# f5_c150a; array_storage_reference_test.py: test_repeated_pointer_depth_preserves_rhs_type_dispatch
+# contract: Host L158 (outer.assign_obtained(address), which resolves to the place of inner) and L160 (assertIs(outer.value, inner)). Contract: html/LMX_semantics.en.md:1970 (a pointer to a pointer has depth two); :1948 (@ptr is the address of that pointer's own place); :1962 (@ptr passes the place address, @ptr@ returns the value stored there); :1987 (the admitted address is stored in the pointer place); :2279 (postfix @ dereferences). outer@ is inner's current value, so outer@@ reads the current target of inner: y = 9 after inner := @y (y :int 9 by declaration).
+F5_C150A:
+    import: @layout
+    return: int
+    run:
+        x :int 7
+        y :int 9
+        inner :@int @x
+        outer :@@int 0
+        place :@@int @inner
+        n :size_t (cast: (size_t) place)
+        outer := n
+        inner := @y
+        return: outer@@

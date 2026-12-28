@@ -1,0 +1,8 @@
+# f5_c214a; array_storage_reference_test.py: test_existing_final_element_policy_does_not_gain_axis_checks
+# contract: Host lines 219-220: with self.assertRaises(ShapeDiagnostic): and scalar_offset(source, (2, 0)). ARRAY_STORAGE.ru.md:493 (arr[k] is one linear index from 0 to length-1); ARRAY_STORAGE.ru.md:537-539 (one row-major index is computed and only the final element is checked); html/LMX_semantics.en.md:2187 (index 6 of shape [2,3] fails with the implicit interpreter failure); html/LMX_semantics.en.md:3579 (the interpreter checks access; native L2 adds no check). Flat index 2 x 3 + 0 = 6, outside 0..5.
+F5_C214A:
+    return: int
+    run:
+        m :[2][3]int [[0 1 2] [3 4 5]]
+        return: m[2][0]
+end: F5_C214A

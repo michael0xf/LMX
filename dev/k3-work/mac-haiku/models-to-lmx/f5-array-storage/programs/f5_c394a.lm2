@@ -1,0 +1,13 @@
+# f5_c394a; array_storage_reference_test.py: test_dynamic_resize_is_separate_from_element_assignment
+# contract: docs/spec/L2_spec_en.md:145: 'For dynamic Arrays, sys.resize(S, n) changes length'. ARRAY_STORAGE.en.md:240 and ARRAY_STORAGE.ru.md:236: dynamic resize respects all specified axis constraints. ARRAY_STORAGE.ru.md:785-787: a multidimensional operation takes its dimensions from TYPE and length, so [][2]int with length 4 is 2 by 2. ARRAY_STORAGE.ru.md:237-238: element writes are allowed for both kinds. docs/spec/FABLE_CLARIFICATIONS.md:114 and docs/spec/TYPE_DECLARATION_FORMS.md:118: resize invents no numeric zero, so new elements are written before they are read. Values: length 4 gives 40; a[1][
+F5_C394A:
+    return: int
+    run:
+        a :[][2]int [1 2]
+        sys.resize(a, 4)
+        a[1][0] := 3
+        a[1][1] := 4
+        if: a[1][0] != 3
+            return: 1
+        return: (cast: (int) length(a)) * 10 + a[1][1]
+end: F5_C394A

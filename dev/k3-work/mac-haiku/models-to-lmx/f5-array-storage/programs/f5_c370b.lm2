@@ -1,0 +1,10 @@
+# f5_c370b; array_storage_reference_test.py: test_one_unknown_extent_is_derived_from_type_and_length
+# contract: docs/spec/ARRAY_STORAGE.ru.md:743-746: 'destination := source' copies the elements of the source storage into the destination storage; the destination descriptor, parent and TypeRef are kept. ARRAY_STORAGE.ru.md:342-343: assignment checks the ordinary exact shape and element admission; both sides are [][3]int with shape (2,3). ARRAY_STORAGE.ru.md:754: elements always go in memory order. ARRAY_STORAGE.ru.md:712: shape [2,3] from TYPE and length 6. Element [1][2] is the sixth element of the copied storage: 6. Host line 376: self.assertIs(a.type_descriptor, b.type_descriptor). The identity itself
+F5_C370B:
+    return: int
+    run:
+        m :[][3]int [1 2 3 4 5 6]
+        n :[][3]int [[7 7 7] [7 7 7]]
+        n := m
+        return: n[1][2]
+end: F5_C370B

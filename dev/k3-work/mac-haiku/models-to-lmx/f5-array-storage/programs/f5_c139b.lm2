@@ -1,0 +1,10 @@
+# f5_c139b; array_storage_reference_test.py: test_void_pointer_accepts_numeric_addresses_and_zero_by_same_admission
+# contract: Host L143: pointer.assign_obtained(-8) with no refusal. Contract: docs/spec/ARRAY_STORAGE.ru.md:476 (bare @ accepts all numeric addresses); html/LMX_semantics_guide.en.md:1093 (bare @ also accepts numeric addresses); html/LMX_semantics.en.md:1178 (bare @ is the universal pointer type). The earlier disposition and journal said the contract is silent on -8; these lines state admission for bare @. The value 7 is this program's own pass code, reached only if the admission completes.
+F5_C139B:
+    import: @layout
+    return: int
+    run:
+        p :@ 0
+        p := -8
+        return: 7
+end: F5_C139B

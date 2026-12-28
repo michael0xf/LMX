@@ -1,0 +1,9 @@
+# f5_c441b; array_storage_reference_test.py: test_flat_multiline_data_has_no_structure_boundaries
+# contract: Host 446 positions 4-7 are 2, 3, 1, 2. Same contract as f5_c441a: ARRAY_STORAGE.ru.md:105-106, :712; ARRAY_STORAGE.en.md:20 (flat index 3r+c). Digits: 2 + 3*4 + 1*16 + 2*64 = 158.
+F5_C441B:
+    return: int
+    run:
+        m :[][3]int [1 2
+            3 1 2 3 1 2
+            3 1 2 3]
+        return: m[1][1] + m[1][2] * 4 + m[2][0] * 16 + m[2][1] * 64

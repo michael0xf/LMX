@@ -1,0 +1,7 @@
+# f5_c538b; array_storage_reference_test.py: test_dense_int_and_lmx_array_store_declared_elements_directly
+# contract: Host 544: dense.storage == [3, 5, 8] has exactly three elements. ARRAY_STORAGE.ru.md:338: '[]int с length=3' gives [3]int ('Не ошибка: длина совпала'); ARRAY_STORAGE.ru.md:494 (flat indices 0..length-1); ARRAY_STORAGE.ru.md:429-430 ('[]int storage содержит последовательность int'). Expected 3.
+F5_C538B:
+    return: int
+    run:
+        a :[]int [3 5 8]
+        return: (cast: (int) length(a))

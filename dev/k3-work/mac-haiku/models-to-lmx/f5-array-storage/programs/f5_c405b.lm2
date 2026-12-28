@@ -1,0 +1,10 @@
+# f5_c405b; array_storage_reference_test.py: test_zero_constraints_do_not_invent_unknown_extent
+# contract: ARRAY_STORAGE.ru.md:720: '[2][0]int: []' keeps the full shape of the empty value. ARRAY_STORAGE.ru.md:224: all extents explicit gives a fixed value with storage for the product, zero volume included. ARRAY_STORAGE.ru.md:779: a zero size gives no elements, so length 0. ARRAY_STORAGE.ru.md:342-343: assignment checks the exact shape; equal shapes are admitted. Value 0 + 7 = 7. Host line 411.
+F5_C405B:
+    return: int
+    run:
+        b :[2][0]int []
+        c :[2][0]int []
+        b := c
+        return: (cast: (int) length(b)) + 7
+end: F5_C405B

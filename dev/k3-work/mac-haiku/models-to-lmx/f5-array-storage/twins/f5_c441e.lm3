@@ -1,0 +1,9 @@
+# f5_c441e; array_storage_reference_test.py: test_flat_multiline_data_has_no_structure_boundaries
+# contract: m[4][0] has final index 4*3+0 = 12 = length. html/LMX_semantics.en.md:2187: the final index is checked 'once against 0 <= k < length(array)' and 'index 6 fails with the implicit `interpreter` failure' (shape [2,3]). ARRAY_STORAGE.ru.md:494 (one linear index 0..length-1). Index failure is an implicit interpreter failure, so kind interpreter.
+F5_C441E:
+    return: int
+    run:
+        m :[][3]int [1 2
+            3 1 2 3 1 2
+            3 1 2 3]
+        return: m[4][0]

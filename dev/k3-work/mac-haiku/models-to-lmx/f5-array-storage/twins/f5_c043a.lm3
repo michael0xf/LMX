@@ -1,0 +1,8 @@
+# f5_c043a; array_storage_reference_test.py: test_fixed_zero_extent_still_has_a_descriptor_and_no_capacity
+# contract: Host line 46 self.assertTrue(record.value.fixed) for the declaration of host line 44. ARRAY_STORAGE.ru.md:224 (all axes explicit: fixed, and a zero-volume value still has a descriptor); ARRAY_STORAGE.ru.md:230-231 (fixedness is decided by the full TYPE; [2][0][3]int is fully specified, see ARRAY_STORAGE.ru.md:646-648); ARRAY_STORAGE.ru.md:236-237 (the length of a fixed Array cannot change by resize); html/LMX_semantics.en.md:2168 (zero extents included; the length is immutable).
+F5_C043A:
+    return: int
+    run:
+        z :[2][0][3]int
+        sys.resize(z, 1)
+        return: 1

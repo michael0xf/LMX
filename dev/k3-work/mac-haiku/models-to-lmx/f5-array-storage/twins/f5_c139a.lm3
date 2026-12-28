@@ -1,0 +1,12 @@
+# f5_c139a; array_storage_reference_test.py: test_void_pointer_accepts_numeric_addresses_and_zero_by_same_admission
+# contract: Host L141-L142: pointer.assign_obtained(16384); assertEqual(pointer.value, NumericAddress(16384)). Contract: html/LMX_semantics_guide.en.md:1093 (the number denotes an address, not an int value to store); docs/spec/ARRAY_STORAGE.ru.md:476 (a numeric RHS is an address candidate, and bare @ accepts numeric addresses); html/LMX_semantics.en.md:1987 (the admitted address is stored in the pointer place). So the readback is exactly 16384. The expected 2 is this program's own pass code (it returns 1 when a differs), not a contract value.
+F5_C139A:
+    import: @layout
+    return: int
+    run:
+        p :@ 0
+        p := 16384
+        a :int (cast: (int) (cast: (uintptr_t) p))
+        if: a != 16384
+            return: 1
+        return: 2

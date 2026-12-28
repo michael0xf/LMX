@@ -1,0 +1,8 @@
+# f5_c405e; array_storage_reference_test.py: test_zero_constraints_do_not_invent_unknown_extent
+# contract: ARRAY_STORAGE.ru.md:789-791 and ARRAY_STORAGE.en.md:786-788: 'For [][3]int, the new length must respect width 3.' ARRAY_STORAGE.ru.md:236: dynamic resize respects every written axis constraint. ARRAY_STORAGE.ru.md:719: the empty [][3]int has the derivable shape [0,3]. ARRAY_STORAGE.ru.md:767: five elements are refused for [][3]int in the admission table, the same width rule applied to a count. Host line 413.
+F5_C405E:
+    return: int
+    run:
+        c :[][3]int []
+        sys.resize(c, 4)
+        return: (cast: (int) length(c))

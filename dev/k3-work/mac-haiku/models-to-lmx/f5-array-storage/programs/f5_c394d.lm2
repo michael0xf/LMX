@@ -1,0 +1,10 @@
+# f5_c394d; array_storage_reference_test.py: test_dynamic_resize_is_separate_from_element_assignment
+# contract: ARRAY_STORAGE.ru.md:227 and ARRAY_STORAGE.en.md:230: for a dynamic Array capacity >= length. ARRAY_STORAGE.ru.md:236: resize respects the axis constraints. The invariant holds after reserve 6 and resize 4, so the comparison is true: 1. Host line 402 (only the invariant part).
+F5_C394D:
+    return: int
+    run:
+        a :[][2]int [1 2]
+        sys.reserve(a, 6)
+        sys.resize(a, 4)
+        return: (cast: (int) (sys.capacity(a) >= length(a)))
+end: F5_C394D

@@ -1,0 +1,9 @@
+# f5_c384a; array_storage_reference_test.py: test_reserve_entry_is_independent_of_canonical_type
+# contract: docs/spec/ARRAY_STORAGE.en.md:232-233: 'When reserve exceeds length, the existing compact arena association stores it.' ARRAY_STORAGE.en.md:237-239: 'The capacity query reads the reserve association or, only for a dynamic instance with no entry, returns length.' docs/spec/LMX_semantics.en.md:2973: 'When capacity is greater, the association stores only that capacity entry.' docs/spec/LMX_semantics.en.md:2975: sys.reserve changes dynamic reserve without changing logical length or TYPE. ARRAY_STORAGE.ru.md:233-234: same rule in Russian. Values: capacity(b) = 8 gives 80; capacity(a) = its length 2
+F5_C384A:
+    return: int
+    run:
+        a :[]int [1 2]
+        b :[]int [3 4]
+        sys.reserve(b, 8)
+        return: (cast: (int) (sys.capacity(b) >= 8)) * 10 + (cast: (int) (sys.capacity(a) >= 2))

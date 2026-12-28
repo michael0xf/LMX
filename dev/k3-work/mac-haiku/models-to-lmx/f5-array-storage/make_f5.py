@@ -11,6 +11,7 @@ import pathlib
 from t469_cases import T469_CASES
 from design_cases import DESIGN_CASES
 from opus_cases import OPUS_CASES
+from cover_cases import COVER_CASES, COVER_INTERP
 
 M = pathlib.Path('dev/k3-work/mac-haiku/models-to-lmx/f5-array-storage')
 P, TW = M / 'programs', M / 'twins'
@@ -96,8 +97,9 @@ CASES.extend(DESIGN_CASES)
 # f5_t104 and f5_t508 are written again in opus_cases.py (27 Dec: take in its own group; the rows field_slot_replaced and interpreter_field_slot)
 CASES = [c for c in CASES if c[0] not in ('f5_t104', 'f5_t508')]
 CASES.extend(OPUS_CASES)
+CASES.extend(COVER_CASES)
 
-INTERPRETER_ONLY = {'f5_06', 'f5_t221a', 'f5_t221b', 'f5_t221c', 'f5_t435'}
+INTERPRETER_ONLY = {'f5_06', 'f5_t221a', 'f5_t221b', 'f5_t221c', 'f5_t435'} | COVER_INTERP
 
 # every host test with its disposition: ('program' | 'acceptance' | 'host-only', text)
 DISPOSITION = [

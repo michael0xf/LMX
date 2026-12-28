@@ -1,0 +1,8 @@
+# f5_c441f; array_storage_reference_test.py: test_flat_multiline_data_has_no_structure_boundaries
+# contract: ARRAY_STORAGE.ru.md:717: '[][3]int: [1 2 3 4 5]' is 'Неверное число элементов: пять не делится на записанную ширину 3' (the same wrong count: 12 is not divisible by 5). ARRAY_STORAGE.ru.md:686-687: 'точная делимость при наличии неизвестных' (the leading [] axis is unknown, so 12 must divide by 5). ARRAY_STORAGE.ru.md:735-736: known contradictions are diagnosed by the translator. Host 447-448 expects the refusal.
+F5_C441F:
+    return: int
+    run:
+        m :[][5]int [1 2 3 1 2 3 1 2 3 1 2 3]
+        return: m[0][0]
+end: F5_C441F

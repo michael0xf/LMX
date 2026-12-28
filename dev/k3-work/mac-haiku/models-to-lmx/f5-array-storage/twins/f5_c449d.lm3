@@ -1,0 +1,7 @@
+# f5_c449d; array_storage_reference_test.py: test_rank_three_complete_and_partial_structure_nesting
+# contract: Host 457 graph a, row 3 holds 1, 2, 3, 4. Same contract as f5_c449a. Digits: 228.
+F5_C449D:
+    return: int
+    run:
+        a :[][2][2]int [[[1 2] [3 4]] [[1 2] [3 4]] [[1 2] [3 4]] [[1 2] [3 4]]]
+        return: a[3][0][0] * 64 + a[3][0][1] * 16 + a[3][1][0] * 4 + a[3][1][1]

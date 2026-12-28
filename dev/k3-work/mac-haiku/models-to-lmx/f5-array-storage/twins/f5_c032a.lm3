@@ -1,0 +1,8 @@
+# f5_c032a; array_storage_reference_test.py: test_fixed_declaration_allocates_slots_without_invented_zero_fill
+# contract: Host line 35 self.assertEqual((record.value.length, record.value.shape), (6, (2, 3))). Length: ARRAY_STORAGE.ru.md:224 (fixed storage for the product of the lengths, 2 x 3 = 6). Shape: html/LMX_semantics.en.md:2187 (in shape [2,3], coordinate [0,3] has index 3 and selects the same element as [1,0]); html/LMX_semantics.en.md:2056 (row-major, last index varies fastest). The value written at [1][0] is read back at [0][3]. Expected: 6 x 10 + 7 = 67. The write-before-read follows the convention of src/tests/array_two_axes_index.lm2 (each check writes its cells first), so no unwritten slot is read.
+F5_C032A:
+    return: int
+    run:
+        m :[2][3]int
+        m[1][0] := 7
+        return: (cast: (int) length(m)) * 10 + m[0][3]

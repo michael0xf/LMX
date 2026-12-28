@@ -1,0 +1,7 @@
+# f5_c449m; array_storage_reference_test.py: test_rank_three_complete_and_partial_structure_nesting
+# contract: Host 456: 4*2*2 = 16 places. ARRAY_STORAGE.ru.md:494 (one linear index 0..length-1 at any rank); ARRAY_STORAGE.ru.md:712 (length fixes the shape from the TYPE). Expected 16.
+F5_C449M:
+    return: int
+    run:
+        a :[][2][2]int [[[1 2] [3 4]] [[1 2] [3 4]] [[1 2] [3 4]] [[1 2] [3 4]]]
+        return: (cast: (int) length(a))

@@ -1,0 +1,12 @@
+# f5_c115b; array_storage_reference_test.py: test_numeric_rhs_uses_address_admission_without_target_write_fallback
+# contract: Host L134-L136: pointer.assign_obtained(0); assertIsNone(pointer.value); assertEqual(accepted.value, 11). Contract: html/LMX_semantics.en.md:1994 (zero is admitted as null through the same mechanism, so p := 0 needs no special rule; a number does not store into the pointed-to cell); docs/spec/ARRAY_STORAGE.ru.md:478 (zero is admitted by the same address contract and resets the pointer); html/LMX_semantics.en.md:2031 (p := 0 sets null); html/LMX_semantics_guide.en.md:1087-1091 (the same form: p :@int, then p := 0). Null is the admitted address zero (1994), so its integer readback is 0. y keeps 
+F5_C115B:
+    import: @layout
+    return: int
+    run:
+        y :int 11
+        p :@int @y
+        p := 0
+        z :int (cast: (int) (cast: (size_t) p))
+        return: y + z
+end: F5_C115B

@@ -1,0 +1,8 @@
+# f5_c022a; array_storage_reference_test.py: test_array_declaration_without_initializer_has_an_instance_value
+# contract: ARRAY_STORAGE.ru.md:227 (dynamic Array: capacity >= length) and html/LMX_semantics.en.md:2169 (capacity is at least length; sys.capacity returns its current value); ARRAY_STORAGE.ru.md:233-234 (sys.capacity applies to a dynamic Array; without a separate reserve record it reads the length). Host line 30 self.assertEqual(first.value.capacity_value(), 0) is not programmed: the contract gives only >=, and the exact 0 is the host default. Length 0 comes from host line 28 and f5_t022. Expected 1: 0 >= 0 holds, so the cast gives 1.
+F5_C022A:
+    return: int
+    run:
+        v :[]int
+        return: sys.capacity(v) >= length(v)
+end: F5_C022A

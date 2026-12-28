@@ -1,0 +1,16 @@
+# f5_c139c; array_storage_reference_test.py: test_void_pointer_accepts_numeric_addresses_and_zero_by_same_admission
+# contract: Host L147-L148: pointer.assign_obtained(PointerValue(pointer_type('int'), ArenaValue('int', 5))); assertEqual(pointer.value.value, 5). Contract: html/LMX_semantics_guide.en.md:1085 (an ordinary pointer on the right supplies its stored address); html/LMX_semantics.en.md:1178 (bare @ is the universal pointer type, distinct from a pointer to nothing); :1987 (the admitted address is stored in the pointer place); :1962 (a pointer value is the address stored; @ptr@ returns the stored pointer). The address stored in p equals q's address, and the target value is q@ = 5 (v :int 5 by declaration). The p
+F5_C139C:
+    import: @layout
+    return: int
+    run:
+        v :int 5
+        q :@int @v
+        p :@ 0
+        p := q
+        a :int (cast: (int) (cast: (uintptr_t) p))
+        b :int (cast: (int) (cast: (size_t) q))
+        if: a != b
+            return: 1
+        return: q@
+end: F5_C139C

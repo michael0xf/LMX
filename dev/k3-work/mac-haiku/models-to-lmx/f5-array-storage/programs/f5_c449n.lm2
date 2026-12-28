@@ -1,0 +1,8 @@
+# f5_c449n; array_storage_reference_test.py: test_rank_three_complete_and_partial_structure_nesting
+# contract: Host 456 for graph b: 16 places. Same contract as f5_c449m (ARRAY_STORAGE.ru.md:494, :712).
+F5_C449N:
+    return: int
+    run:
+        b :[][2][2]int [[1 2 3 4] [1 2 3 4] [1 2 3 4] [1 2 3 4]]
+        return: (cast: (int) length(b))
+end: F5_C449N

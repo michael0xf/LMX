@@ -1,0 +1,8 @@
+# f5_c449i; array_storage_reference_test.py: test_rank_three_complete_and_partial_structure_nesting
+# contract: Host 457 for graph c = (flat, block) * 2 (the f5_t449 line 8 form). Row 0 is the flat row: 1, 2, 3, 4. Same contract as f5_c449a (ARRAY_STORAGE.ru.md:682-684 source-order stream; ARRAY_STORAGE.en.md:20). Digits: 228.
+F5_C449I:
+    return: int
+    run:
+        c :[][2][2]int [[1 2 3 4] [[1 2] [3 4]] [1 2 3 4] [[1 2] [3 4]]]
+        return: c[0][0][0] * 64 + c[0][0][1] * 16 + c[0][1][0] * 4 + c[0][1][1]
+end: F5_C449I

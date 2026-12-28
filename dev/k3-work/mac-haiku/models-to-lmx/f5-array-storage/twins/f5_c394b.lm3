@@ -1,0 +1,9 @@
+# f5_c394b; array_storage_reference_test.py: test_dynamic_resize_is_separate_from_element_assignment
+# contract: ARRAY_STORAGE.ru.md:236 and ARRAY_STORAGE.en.md:240: dynamic resize respects all specified axis constraints. ARRAY_STORAGE.ru.md:789-791 and ARRAY_STORAGE.en.md:786-788: 'For [][3]int, the new length must respect width 3'; the same rule for width 2 makes length 5 invalid. ARRAY_STORAGE.ru.md:735-736 and ARRAY_STORAGE.en.md:731-732: known contradictions are translator diagnostics, dynamic ones interpreter diagnostics. The contract states the constraint, not refusal words. Host line 403.
+F5_C394B:
+    return: int
+    run:
+        a :[][2]int [1 2]
+        sys.resize(a, 4)
+        sys.resize(a, 5)
+        return: (cast: (int) length(a))

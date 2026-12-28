@@ -1,0 +1,8 @@
+# f5_c032c; array_storage_reference_test.py: test_fixed_declaration_allocates_slots_without_invented_zero_fill
+# contract: Host line 40 with self.assertRaises(ShapeDiagnostic): record.value.reserve(12). ARRAY_STORAGE.ru.md:237 (a fixed Array in sys.reserve is an error); ARRAY_STORAGE.ru.md:233 (sys.capacity and sys.reserve apply to dynamic Arrays); html/LMX_semantics.en.md:2168 (sys.capacity and sys.reserve do not apply to a fixed instance).
+F5_C032C:
+    return: int
+    run:
+        m :[2][3]int
+        sys.reserve(m, 12)
+        return: 1

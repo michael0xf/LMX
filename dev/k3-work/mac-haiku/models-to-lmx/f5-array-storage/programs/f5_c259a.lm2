@@ -1,0 +1,8 @@
+# f5_c259a; array_storage_reference_test.py: test_author_final_forms_have_equal_shape_and_values
+# contract: Refusal (diagnosed missing geometry), not a value. docs/spec/ARRAY_STORAGE.en.md:723-725: for an [][]int value 'even a former rectangular initializer does not prove which pair of extents it had. Missing necessary information is diagnosed at that consuming operation, while flat reads/writes/traversals remain available.' docs/spec/ARRAY_STORAGE.ru.md:524-527: a multidimensional access takes its sizes from TYPE and length; rank alone does not give unknown strides; initializer rows are not runtime evidence; flat arr[k] stays available. ARRAY_STORAGE.ru.md:715: TYPE stays [][]int with unspecified d
+F5_C259A:
+    return: int
+    run:
+        x :[][]int [1 2 3; 1 2 4; 1 2 3]
+        return: x[1][2]
+end: F5_C259A

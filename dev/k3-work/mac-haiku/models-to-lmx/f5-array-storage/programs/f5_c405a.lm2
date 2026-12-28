@@ -1,0 +1,8 @@
+# f5_c405a; array_storage_reference_test.py: test_zero_constraints_do_not_invent_unknown_extent
+# contract: ARRAY_STORAGE.ru.md:225: an unspecified axis gives a dynamic Array. ARRAY_STORAGE.ru.md:721: '[0][]int: []' is a valid empty value and its second axis stays unspecified. ARRAY_STORAGE.ru.md:700-701: a written zero size needs zero elements, other unknown axes stay unknown. ARRAY_STORAGE.ru.md:233-234: for a dynamic instance without a reserve entry sys.capacity returns length, here 0. html/LMX_semantics.en.md:2168: a fixed zero-extent instance has no capacity query (so a [0][0]int would be refused). Value 0 + 7 = 7. Host line 408.
+F5_C405A:
+    return: int
+    run:
+        z :[0][]int []
+        return: (cast: (int) sys.capacity(z)) + 7
+end: F5_C405A

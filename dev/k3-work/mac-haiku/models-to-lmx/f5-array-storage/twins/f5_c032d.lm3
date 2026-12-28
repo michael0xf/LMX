@@ -1,0 +1,8 @@
+# f5_c032d; array_storage_reference_test.py: test_fixed_declaration_allocates_slots_without_invented_zero_fill
+# contract: Host line 41 with self.assertRaises(ShapeDiagnostic): record.value.resize(12); host line 34 self.assertTrue(record.value.fixed) is shown only by this refusal. ARRAY_STORAGE.ru.md:236-237 (the length of a fixed Array cannot be changed by resize); ARRAY_STORAGE.ru.md:230-231 (fixedness is decided by the full TYPE); html/LMX_semantics.en.md:2171 (resize does not turn fixed storage into dynamic storage).
+F5_C032D:
+    return: int
+    run:
+        m :[2][3]int
+        sys.resize(m, 12)
+        return: 1

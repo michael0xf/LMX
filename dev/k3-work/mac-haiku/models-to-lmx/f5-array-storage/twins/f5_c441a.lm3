@@ -1,0 +1,9 @@
+# f5_c441a; array_storage_reference_test.py: test_flat_multiline_data_has_no_structure_boundaries
+# contract: Host 446 gives [1, 2, 3] * 4, so flat positions 0-3 are 1, 2, 3, 1. ARRAY_STORAGE.ru.md:105-106: 'Перенос строки только разделяет элементы внутри уже ограниченного инициализатора: отступ не задаёт размер оси или границу строки массива' (physical breaks set no boundary). ARRAY_STORAGE.ru.md:712: '[][3]int ... форма [2,3] выводится из этого TYPE и length=6' (flat stream, rank 2). ARRAY_STORAGE.en.md:20: 'the last coordinate varying fastest' gives m[r][c] = flat 3r+c; html/LMX_semantics.en.md:2187 (shape [2,3]: coordinate [1,0] has index 3). Base-4 digits (each value <= 3): 1 + 2*4 + 3*16 + 1*64 
+F5_C441A:
+    return: int
+    run:
+        m :[][3]int [1 2
+            3 1 2 3 1 2
+            3 1 2 3]
+        return: m[0][0] + m[0][1] * 4 + m[0][2] * 16 + m[1][0] * 64

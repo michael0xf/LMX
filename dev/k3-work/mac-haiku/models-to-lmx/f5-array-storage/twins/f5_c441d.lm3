@@ -1,0 +1,9 @@
+# f5_c441d; array_storage_reference_test.py: test_flat_multiline_data_has_no_structure_boundaries
+# contract: ARRAY_STORAGE.ru.md:494: 'Один линейный индекс от 0 до length−1, в том числе при rank>1' (length is the flat count at any rank); ARRAY_STORAGE.ru.md:712: length=6 gives shape [2,3] (here length 12 gives [4,3]). Host 446 holds 12 values, so expected 12.
+F5_C441D:
+    return: int
+    run:
+        m :[][3]int [1 2
+            3 1 2 3 1 2
+            3 1 2 3]
+        return: (cast: (int) length(m))

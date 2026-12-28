@@ -1,0 +1,14 @@
+# f5_c522a; array_storage_reference_test.py: test_copy_moves_stored_addresses_not_slot_addresses_or_records
+# contract: Host 535 (copied[1] is second, record with value 8 at 529): the copy shares the record, so a write through dst[1] is read through src[1]. ARRAY_STORAGE.ru.md:807-808: 'Копирование полей Structure переносит хранимые адреса записей в слоты назначения, не размножая записи и не меняя их parent'; ARRAY_STORAGE.ru.md:455-458 (the copy moves the addresses held in the source slots, not the records). Expected: the value written, 9.
+F5_C522A:
+    import: @layout
+    x :int 5
+    y :int 8
+    return: int
+    run:
+        src :[]@ [@x @y]
+        dst :[]@ src
+        q :@int dst[1]
+        q@ := 9
+        r :@int src[1]
+        return: r@

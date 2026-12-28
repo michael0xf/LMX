@@ -1,0 +1,7 @@
+# f5_c032b; array_storage_reference_test.py: test_fixed_declaration_allocates_slots_without_invented_zero_fill
+# contract: Host line 39 with self.assertRaises(ShapeDiagnostic): record.value.capacity_value(). ARRAY_STORAGE.ru.md:233-235 (no capacity query on a fixed Array); ARRAY_STORAGE.ru.md:237 (sys.capacity on a fixed Array is an error); ARRAY_STORAGE.ru.md:224 (fixed: capacity and capacity record absent, host lines 37-38); html/LMX_semantics.en.md:2368 (fixed Arrays have no capacity).
+F5_C032B:
+    return: int
+    run:
+        m :[2][3]int
+        return: (cast: (int) sys.capacity(m))

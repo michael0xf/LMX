@@ -1,0 +1,7 @@
+# f5_c259b; array_storage_reference_test.py: test_author_final_forms_have_equal_shape_and_values
+# contract: Same diagnosis for the rectangular form. docs/spec/ARRAY_STORAGE.en.md:723-724: 'even a former rectangular initializer does not prove which pair of extents it had'. docs/spec/ARRAY_STORAGE.ru.md:726-728 says the same in Russian (the [][]int sentence). ARRAY_STORAGE.ru.md:715: TYPE stays [][]int with unspecified dimensions for rectangular rows. Host line 266: assertEqual((first.shape, first.values()), (second.shape, second.values())).
+F5_C259B:
+    return: int
+    run:
+        y :[][]int [[1 2 3] [1 2 4] [1 2 3]]
+        return: y[1][2]

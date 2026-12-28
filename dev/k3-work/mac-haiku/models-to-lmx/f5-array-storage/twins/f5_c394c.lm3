@@ -1,0 +1,8 @@
+# f5_c394c; array_storage_reference_test.py: test_dynamic_resize_is_separate_from_element_assignment
+# contract: docs/spec/LMX_semantics.en.md:2973: 'When capacity is greater, the association stores only that capacity entry.' docs/spec/LMX_semantics.en.md:2975: sys.reserve(S,n) changes dynamic reserve without changing logical length. ARRAY_STORAGE.en.md:232-233 and :237-238: the capacity query reads the stored reserve. Host line 402.
+F5_C394C:
+    return: int
+    run:
+        a :[][2]int [1 2]
+        sys.reserve(a, 6)
+        return: (cast: (int) (sys.capacity(a) >= 6))

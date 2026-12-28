@@ -1,0 +1,8 @@
+# f5_c449p; array_storage_reference_test.py: test_rank_three_complete_and_partial_structure_nesting
+# contract: a[4][0][0] has final index 4*4+0+0 = 16 = length. html/LMX_semantics.en.md:2187 (final index checked 'once against 0 <= k < length(array)'; out of range is the implicit interpreter failure); ARRAY_STORAGE.ru.md:494-495 (one linear index; full coordinate access to the same storage). Kind interpreter.
+F5_C449P:
+    return: int
+    run:
+        a :[][2][2]int [[[1 2] [3 4]] [[1 2] [3 4]] [[1 2] [3 4]] [[1 2] [3 4]]]
+        return: a[4][0][0]
+end: F5_C449P

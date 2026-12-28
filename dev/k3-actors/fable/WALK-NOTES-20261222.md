@@ -3942,3 +3942,17 @@ thirty distinct in src; the 63rd match, `FxPartial\partial(@(…), [5])`, is a l
 method of the library that makes a new Array. It goes together with the declaration by a descriptor held in a variable
 (`out :arrayType []`, 5.5), which is the book's form for the draft's one line `(arrayType: [])`. Rows: a method with `t :lmx`
 given `[]int`, `[]@`, `type(a)`; an actual TYPE to an input that expects none is refused by words. Opus names the executor.
+
+## 93. The interpreter's mask of supplied inputs is one 64-bit word (28 Dec; sonnet, for Opus; D, mine)
+
+sonnet, by reading: `frame\supplied` is 64 bits; interpreter.lm2 :9743, :9823, :9886 set `1 << used` with no check; :8182,
+:9653, :9666 read it. So for a method of more than 64 inputs the 65th is marked as the first — silently wrong on x86 — and
+:9666 refuses by other words («does not supply a required input»). No program of 65 inputs was run. I did not open the source.
+- **At once:** where the bit is set, at 64 and more the interpreter refuses by its own words — «a method with more than 64
+  inputs is not interpreted yet», with the method's name. Never a silent wrong mark.
+- **The end state has no limit:** the book bounds the number of inputs nowhere; the mask takes its width from the method's
+  number of inputs, one word up to 64 as today. After a count (finder): methods of more than 64 inputs in our sources and
+  libraries — any that exist are wrong on the interpreter's road today.
+- Rows: 64 inputs on both roads, one answer; 65 — the compiled road answers, the interpreter refuses by those words. Asked of
+  sonnet: whether the machine code of `sys.translate` has a mask of its own.
+The same family as the fixed 32 that left `yield`: a fixed size silently wrong beyond itself.

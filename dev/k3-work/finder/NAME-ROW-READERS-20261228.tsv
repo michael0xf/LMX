@@ -1,0 +1,37 @@
+# NAME-ROW-READERS-20261228.tsv (finder, по приказу автора «таблица имён без строки-Structure», через opus; дерево main lmx-dev/kernel-3/kernel; замороженное 231 на диске не сверял построчно — см. ниже)
+# Итог: читающие строки таблицы имён ВНЕ names.lm2 — 84 строки (по grep: Names-строки, KernelAssociationFields, roots\names, head_key, names_index, kernel_names, rows_sealed/rows_older и т.п.).
+# По файлам: collection 19; tables 15; types 11; stub 9; ownership 5; modifiers 5; layout 5; records 4; interpreter 4; arena 3; checkpoint 2; walk 1; native_rows 1.
+# Вызовы Names в reader/builder/walk/graph_put/fold: строки, которые возвращают ИМЯ (arena_slot\lookup, arena_address\lookup), а не строку таблицы; возвращающих строку (arena_address_row, name_index_*, chain_spelling) вне names.lm2 в этих пяти файлах не найдено.
+#
+# столбец file | line | method | что берёт из строки (key / value / next / строка)
+#
+# A. Строка таблицы (KernelAssociationFields / head_key / roots\names) — 84 места, основные:
+collection.lm2	190–254 (ветки rows_sealed/rows_older), 198–321	arena_thread	next (fields\next), key (fields\key); строка (passed/fields)
+collection.lm2	378, 398	arena_thread	корень имён целиком (roots\names → state_head)
+checkpoint.lm2	26, 81	(saved\names / roots\names)	корень имён (строка-голова), без чтения key/next
+tables.lm2	19, 36, 70, 83, 115, 121, 141	arena_key / head_key / …	key (fields\key), next (fields\next), строка (row)
+tables.lm2	67, 103	arena_key_value / arena_key	put_address (запись адреса в строку)
+tables.lm2	74–80, 113	head_key	Tables\head_key\find — поиск строки по ключу
+modifiers.lm2	54, 64	head_key	строка (row) — только наличие
+modifiers.lm2	66–85	(строка описания)	создание строки с key/next (записи, не чтение)
+native_rows.lm2	245	…	fields (KernelAssociationFields строки нативной таблицы)
+ownership.lm2	18, 21, 234, 238	…	строка (row), roots\names (head)
+ownership.lm2	65	(chain_attach\rewrite)	цепочка имён: слияние
+records.lm2	127, 137, 165	arena_association	создание строки ассоциации (запись)
+types.lm2	102–110, 1400–1404	roots\names, roots\names_index, roots\spellings_index	корни таблиц (записи)
+types.lm2	733	name_index_text\find	поиск по тексту (строка таблицы)
+stub.lm2	284–309	(roots\names, arena\rows_sealed / rows_older / kernel_names)	корень, старые списки, kernel_names (запись указателей)
+layout.lm2	90, 123, 321, 322, 348	(поля)	объявления: names_index, KernelAssociationFields, rows_sealed, rows_older, kernel_names
+arena.lm2	47, 48, 63	(сброс)	обнуление списков строк
+interpreter.lm2	540, 2721, 5356, 5358	state_name_index_to_ref_ref	occurrence / imported (индекс имён интерпретатора)
+walk.lm2	5329	(строка-текст "owner_name_index_to_ref")	не чтение строки (имя метода в строке)
+native_rows.lm2	245	bound\storage (KernelAssociationFields)	строка нативной таблицы
+#
+# B. Имя (не строка) — вызовы Names в пяти файлах (число вызовов по функции):
+reader.lm2	—	Names\arena_bytes_count\intern 41; Names\arena_address_record\bind 13; Names\arena_address\lookup 8	имя (intern) и запись связи, lookup возвращает имя
+builder.lm2	—	Names\arena_slot\lookup 76; Names\arena_bytes_count\intern 13; Names\arena_address\lookup 11; Names\arena_slot_record\rename 8; Names\arena_address_record\bind 7; Names\address_to_size_t\hash 4; Names\arena\own_spellings 1	имя; rename/bind — запись
+walk.lm2	—	Names\arena_slot\lookup 912; Names\arena_bytes_count\intern 158; Names\arena_address\lookup 110; Names\arena_address_record\bind 6; Names\arena_structure_name_index\field 1; Names\arena_slot\held 1; Names\arena_bytes_count\find 1	имя (lookup возвращает имя); строка не берётся
+graph_put.lm2	—	Names\arena_bytes_count\intern 4; Names\arena_address_record\bind 4	имя и запись связи
+fold.lm2	—	Names\arena_address\lookup 10; Names\arena_address_record\bind 3; Names\arena_bytes_count\intern 2	имя
+#
+# Оговорка: «читает строку» здесь — по префиксу вызова и по полям KernelAssociationFields; lookup/intern возвращают имя, а не строку (их я не отнёс к читателям строки). Замороженное дерево 231 (855982031723) не сверял построчно; сверка с main — по тем же именам файлов.

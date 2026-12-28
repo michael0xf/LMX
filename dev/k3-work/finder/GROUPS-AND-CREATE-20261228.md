@@ -1119,3 +1119,17 @@
 Файлы ядра, где ведётся разбор групп и присваиваний (по словам «assign»/«group» в коде; число строк со словом — не доказательство, что это читатель `:=` в группе):
 - walk.lm2 (транслятор), interpreter.lm2 и interpreter_post.lm2 (интерпретатор), writer.lm2 (sys.toLmx), reader.lm2 и builder.lm2 (построитель/читатель), l1_emit_stmt.lm2, l1_emit_expr.lm2, l1_emit_decl.lm2 (sys.translate, эмиттер C), translator.lm2, sys.lm2, operations.lm2.
 Строки-читатели по `:=` внутри `int:`-групп не выделены: это следующий проход.
+
+## Б-3a. Читатели членов группы (по вызовам Builder\arena_member_to_ref_ref\value и Builder\arena_slot_to_int\dense_group) — ПРОХОД ПЕРВЫЙ, модуль builder/interpreter/walk/unit
+
+- kernel/builder.lm2:2863 `arena_member_to_ref_ref:` — читатель члена группы (блок `block`, `at`, `name`, `held`); строка 2917 — комментарий «the members are read by arena_member_to_ref_ref».
+- kernel/builder.lm2:2918 `dense_group:` — читатель плотной группы записи (`record`, `storage`).
+- kernel/interpreter.lm2:7625 — `valued :@@ Builder\arena_member_to_ref_ref\value(arena holder at @member_name @member_held)`; метод `state_slot_to_int` (группа с 5103).
+- kernel/interpreter.lm2:7670 — `valued :@@ Builder\arena_member_to_ref_ref\value(arena body at @member_name @member_held)`; метод `state_slot_to_int` (5103). Комментарий 7667: «no `:=` cell and no element of a dense record is looked into here».
+- kernel/interpreter.lm2:6048 — `if: Builder\arena_slot_to_int\dense_group(arena slot) != 0`; метод `state_slot_to_int` (5103).
+- kernel/unit.lm2:2864 — `member_value :@@ Builder\arena_member_to_ref_ref\value(state\arena block at @member_name @member_held)`.
+- kernel/walk.lm2:13733 — `Builder\arena_member_to_ref_ref\value(state\arena block at @name 0)`; метод `state_member_to_ref_lmx` (группа с 13725); комментарий 13730 — «as Builder arena_member_to_ref_ref tells it».
+- kernel/writer.lm2 — вызовов arena_member_to_ref_ref / dense_group не найдено; писатель опирается на `Writer\arena_slot_to_int\colon_headed` (363) и роли (`role = Writer\role\declaration || role = Writer\role\assigned`, 367).
+- tests/sljit_emit.lm2 — вызовов не найдено (эмиттер не читает эти функции по имени).
+
+Что не сделано: по строкам внутри `int: a := 1, b` (кто берёт значение `:=` у каждого члена) — только места вызова; проход по остальным модулям — следующий.

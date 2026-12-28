@@ -26,4 +26,4 @@ Open:
 - L13 (sys_names_roundtrip) on the compiled road: "the name is not declared Arena", while the interpreter road passes L13. A run with the program placed beside the tests (where import: @layout of the passing examples resolves) is queued; its result comes separately.
 - The name of a method is not printed by the interpreter's refusal; the words of the rule do not carry the name (recorded; does not hold the release).
 
-Changes against the first run: ACCEPTANCE-CHANGED.tsv (18 rows, the rows whose answer changed and the new ones).
+Changes against the first run: ACCEPTANCE-CHANGED.tsv (17 rows, the rows whose answer changed and the new ones).

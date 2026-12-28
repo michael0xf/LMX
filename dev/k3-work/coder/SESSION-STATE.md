@@ -346,3 +346,6 @@ opus: 08fcc70b1 taken for 229; bare field Holder\code() first, then A2. apply_fi
 
 ## 27 December, 22:40
 76537cf15: bare field call 23/23; told opus. Now A2: move the run-time conversions out of the interpreter into a module without state (one place everybody asks - compiled code at run time too), with the rows of all the numbers. opus: a separate share by itself.
+
+## 27 December, 22:41
+opus: field taken; piece-in-a-field owed after A2 (README). One run slot until midnight (the whole table of 228 runs). A2 begins.

@@ -4,6 +4,9 @@
 which something writes is refused by words at a call by a record (takes bit 2): its row's `entry` expects the place as a hidden
 formal. mac-opus's owner records (`dev/k3-work/texts/owner-record`, an entry that finds the active place itself) would carry it.
 A computed input of the target and a `required:` left out are refused by words too.
+Also owed (opus, 27 December, after A2): a piece supplied to an input, written into a field and called (`Holder\code()`):
+a supplied Structure is a Structure wherever it lies; today the call through that field refuses by words (the record of a piece
+is no method). Main `08fcc70b1`/`76537cf15` hold `code()` by a place, an input, a field with an address.
 
 **Coder, 22 December, 09:30: the window out; `p0_right_tail` stays, mended.**
 `patches/window-out.patch` (`git apply`; 25 files): `permit`, `close-window`, `configure-w3`, `closures.py`,

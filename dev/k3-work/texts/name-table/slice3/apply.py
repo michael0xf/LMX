@@ -409,7 +409,8 @@ wr('../tests/sljit_places.lm2',s)
 # tests/ownership.lm2 counts the refusals of a joining while the room grows. The previous parent's row of the reserves stands in its table since the child was added, so
 # a move and an adoption write into it and allocate nothing there: with no room at all they complete
 ed('../tests/ownership.lm2',[('''                if: result = 0 || refused < 8U
-''','''                # in the arena of the previous parent (2, 4) nothing is allocated: its row of the reserves is there since the child was added
+''','''                # a gain, not a hole: in the arena of the previous parent (2, 4) the operation has nothing left to refuse. Its row of the reserves stands there since
+                # the child was added, so nothing is allocated, and with no room at all the operation completes
                 least :size_t 8U
                 if: scenario = 2 || scenario = 4
                     least := 0U

@@ -1,0 +1,106 @@
+# dead_names.lm2 (coder, 28 December 2026): at a whole start, how many rows of the name relation name a record that no cell of the program's graph holds, by the kind
+# of the record. For opus's question which records have no sentence in the books. Prints and exits 0
+include: "<stdio.h>"
+include: "<stdlib.h>"
+DeadNames:
+    import: @layout
+    slots :@@ 0
+    mask :size_t 0U
+    cells_seen :size_t 0U
+    structures_seen :size_t 0U
+    set:
+        key :@
+        return: int
+        put:
+            table :@@ DeadNames\slots
+            at :size_t (((cast: (size_t) (cast: (uintptr_t) key)) >> 3) * 0x9E3779B97F4A7C15U >> 17) & DeadNames\mask
+            while: table[at] != 0
+                if: table[at] = key
+                    return: 0
+                at := (at + 1U) & DeadNames\mask
+            table[at] := key
+            return: 1
+        has:
+            table :@@ DeadNames\slots
+            at :size_t (((cast: (size_t) (cast: (uintptr_t) key)) >> 3) * 0x9E3779B97F4A7C15U >> 17) & DeadNames\mask
+            while: table[at] != 0
+                if: table[at] = key
+                    return: 1
+                at := (at + 1U) & DeadNames\mask
+            return: 0
+    graph:
+        arena :@KernelArena
+        node :@KernelLmx
+        depth :int
+        return: int
+        walk:
+            cells :@@ (cast: (@@) node\storage)
+            i :size_t 0U
+            while: i < length(node) && depth < 256
+                value :@byte (cast: (@byte) cells[i])
+                DeadNames\cells_seen := DeadNames\cells_seen + 1U
+                if: value != 0
+                    if: DeadNames\set\put((cast: (@) value)) != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)
+                        inner :@KernelLmx (cast: (@KernelLmx) value)
+                        if: inner\parent = node
+                            DeadNames\structures_seen := DeadNames\structures_seen + 1U
+                            DeadNames\graph\walk(arena inner depth + 1)
+                i := i + 1U
+            return: 0
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+        room :size_t 8388608U
+        DeadNames\slots := (cast: (@@) c.calloc(room sizeof(@)))
+        DeadNames\mask := room - 1U
+        if: DeadNames\slots = 0
+            return: 2
+        top :@KernelLmx arena\program_graph
+        if: top = 0
+            return: 3
+        DeadNames\set\put((cast: (@) top))
+        DeadNames\graph\walk(arena top 0)
+        total :size_t 0U
+        held :size_t 0U
+        spellings :size_t 0U
+        frames :size_t 0U
+        characters :size_t 0U
+        words :size_t 0U
+        values :size_t 0U
+        row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+        while: row != 0
+            assoc :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+            row := (cast: (@KernelLmx) (assoc\next)@)
+            total += 1U
+            key :@byte (cast: (@byte) (assoc\key)@)
+            if: key = 0
+                continue
+            if: DeadNames\set\has((cast: (@) key)) != 0
+                held += 1U
+                continue
+            if: (cast: (@) key) = assoc\value
+                spellings += 1U
+                continue
+            type :@KernelLmx Records\value\type_of(key)
+            if: type = Types\arena_to_ref_lmx\structure(arena)
+                frames += 1U
+                continue
+            if: type = Types\arena_to_ref_lmx\characters(arena)
+                characters += 1U
+                continue
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: (fields\bytes)@ = 0U
+                words += 1U
+                continue
+            values += 1U
+        c.printf("cells walked %zu, Structures %zu\n" DeadNames\cells_seen DeadNames\structures_seen)
+        c.printf("name rows %zu: held by a cell %zu; the spelling itself %zu\n" total held spellings)
+        c.printf("not held: Structures %zu, words with no value %zu, values %zu, character Arrays %zu\n" frames words values characters)
+        c.fflush(c.stdout)
+        # never run: a method that reads the graph makes the start whole
+        if: total = 0U
+            made :@KernelLmx sys.translate(@DeadNames)
+            if: made = 0
+                return: 4
+        return: 0

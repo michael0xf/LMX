@@ -1,0 +1,125 @@
+# builder_records.lm2 (coder, 28 December 2026): what the Reader and the Builder make for three short texts, cell by cell: the form of the cell, its name, the TYPE of
+# its record, and the bytes of the arena's chunks the reading took. For opus's question which records have no sentence in the books. Prints and exits 0
+include: "<stdio.h>"
+include: "<string.h>"
+BuilderRecords:
+    import: @layout
+    word:
+        arena :@KernelArena
+        word :@KernelLmx
+        return: int
+        say:
+            if: word = 0
+                c.printf("-")
+                return: 0
+            if: Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
+                c.printf("?")
+                return: 0
+            c.printf("%.*s" (cast: (int) length(word)) (cast: (@char) word\storage))
+            return: 0
+    node:
+        arena :@KernelArena
+        node :@KernelLmx
+        depth :int
+        return: int
+        dump:
+            cells :@@ (cast: (@@) node\storage)
+            i :size_t 0U
+            while: i < length(node) && depth < 8
+                value :@byte (cast: (@byte) cells[i])
+                k :int 0
+                while: k < depth
+                    c.printf("  ")
+                    k := k + 1
+                c.printf("[%zu] form %d name " i Printer\arena_place\field(arena cells + i))
+                BuilderRecords\word\say(arena Names\arena_slot\lookup(arena cells + i))
+                if: value = 0
+                    c.printf(" value 0\n")
+                if: value != 0
+                    BuilderRecords\record\say(arena node value depth)
+                i := i + 1U
+            return: 0
+    record:
+        arena :@KernelArena
+        node :@KernelLmx
+        value :@byte
+        depth :int
+        return: int
+        say:
+            type :@KernelLmx Records\value\type_of(value)
+            if: type = 0
+                c.printf(" no type\n")
+                return: 0
+            if: type = Types\arena_to_ref_lmx\structure(arena)
+                inner :@KernelLmx (cast: (@KernelLmx) value)
+                c.printf(" Structure of %zu cells, head " length(inner))
+                BuilderRecords\word\say(arena Names\arena_address\lookup(arena (cast: (@) inner)))
+                c.printf("\n")
+                if: inner\parent = node
+                    BuilderRecords\node\dump(arena inner depth + 1)
+                return: 0
+            c.printf(" type ")
+            BuilderRecords\word\say(arena Names\arena_address\lookup(arena (cast: (@) type)))
+            if: type = Types\arena_to_ref_lmx\characters(arena)
+                c.printf(" chars ")
+                BuilderRecords\word\say(arena (cast: (@KernelLmx) value))
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            c.printf(" bytes %zu\n" (fields\bytes)@)
+            return: 0
+    used:
+        arena :@KernelArena
+        return: size_t
+        now:
+            total :size_t 0U
+            chunk :@KernelChunk arena\first
+            while: chunk != 0
+                total += chunk\used
+                chunk := chunk\next
+            return: total
+    one:
+        text :@char
+        return: int
+        shown:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            newest :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+            before :size_t BuilderRecords\used\now(arena)
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            after :size_t BuilderRecords\used\now(arena)
+            c.printf("== %s== chunk bytes taken %zu\n" text after - before)
+            rows :size_t 0U
+            row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+            while: row != 0 && row != newest
+                assoc :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                named :@byte (cast: (@byte) (assoc\key)@)
+                c.printf("  name row: ")
+                BuilderRecords\word\say(arena (cast: (@KernelLmx) assoc\value))
+                if: named != 0 && Records\value\type_of(named) = Types\arena_to_ref_lmx\structure(arena)
+                    held :@KernelLmx (cast: (@KernelLmx) named)
+                    c.printf(" -> Structure of %zu cells\n" length(held))
+                else:
+                    if: named != 0
+                        type :@KernelLmx Records\value\type_of(named)
+                        fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                        c.printf(" -> value of %zu bytes\n" (fields\bytes)@)
+                    else:
+                        c.printf(" -> 0\n")
+                rows += 1U
+                row := (cast: (@KernelLmx) (assoc\next)@)
+            c.printf("  name rows %zu\n" rows)
+            if: graph = 0
+                c.printf("refused\n")
+                return: 1
+            BuilderRecords\node\dump(arena graph 0)
+            c.fflush(c.stdout)
+            return: 0
+    return: int
+    run:
+        BuilderRecords\one\shown("x :int 5\n")
+        BuilderRecords\one\shown("x :int 5\n")
+        BuilderRecords\one\shown("x 5\n")
+        BuilderRecords\one\shown("x\n")
+        BuilderRecords\one\shown("S:\n    a :int 1\n")
+        BuilderRecords\one\shown("S:\n    a :int 1\n    b :int a + 1\n")
+        return: 0

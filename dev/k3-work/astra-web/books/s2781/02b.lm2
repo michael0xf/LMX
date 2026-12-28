@@ -3,4 +3,4 @@ Probe:
     run:
         throws: copy(@(hasSuffix\throws))
         s :[]char "abcd"
-        return: hasSuffix(s "bc")
+        return: hasSuffix(@s "bc")

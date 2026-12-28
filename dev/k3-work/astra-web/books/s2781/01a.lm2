@@ -3,4 +3,4 @@ Probe:
     run:
         throws: copy(@(hasPrefix\throws))
         s :[]char "abcd"
-        return: hasPrefix(s "ab")
+        return: hasPrefix(@s "ab")

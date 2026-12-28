@@ -3636,3 +3636,18 @@ graph, and the graph holds only the own `panel` (a composition lives in the fram
 the build of Mix and of the Commander by the new tool before 231 is released, any new «ambiguous name» as a list to me; a line
 for Astra-2. One sentence for semantics :383, both editions, sent to Opus: an own declaration of the same level does not shadow
 an imported one. Told to the author.
+
+## 86. An Array handed to a pointer input without `@`: twelve programs of Astra's books change, no page of the books (28 Dec; Opus)
+
+The rule is the author's of 25 December («адрес это адрес»; DECISIONS «array-address-is-written»; semantics 12.1.3 :2139). mac-finder's
+list: dev/k3-work/mac-finder/BARE-ARRAY-ACTUALS.md (b4562533b); his grep of html/ and docs/ finds none of these calls on a page.
+D, mine; I read his page and opened three programs; nothing run. Each place is judged by the DECLARED input, not by the call.
+- **Changed** (the input is `@` in the library, src/sequences_mutation.lmx :8, :10, :71, :73 and regex/operations.lmx :149-157):
+  s2772/01a, 01b, s2790/03a `replaceRange(a 1 2 v)` → `replaceRange(@a 1 2 @v)`; s2772/02a, 02b, 03b, s2790/03b
+  `splice(a 1 2 v)` → `splice(@a 1 2 @v)`; s2772/03a `splice(a 1 1 v)` → `splice(@a 1 1 @v)`; s2781/01a, 01b
+  `hasPrefix(s …)` → `hasPrefix(@s …)`; s2781/02a, 02b `hasSuffix(s …)` → `hasSuffix(@s …)`. A text literal stays: a literal
+  is a node of the graph, only a named Array is a place whose bare name is its value.
+- **Not changed:** `linear\norm(a)` and the like (`A :T`, a value); the `sys.*` forms (they take the Array's name by their own
+  contracts); and his section C, which read «the method declares no inputs» — the inputs stand in the group's DATA and are
+  values (`Copy: data :[]int`, `Reservation: prefix :[]int, address :[]int`, `Local: uri :[]char, bytes :[]char`).
+No sentence for the books: 12.1.3 says it. Sent to Opus (the edit is mechanical) and to mac-finder (the correction of C).

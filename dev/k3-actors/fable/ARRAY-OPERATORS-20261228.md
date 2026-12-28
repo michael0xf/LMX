@@ -174,3 +174,37 @@ operations.lm2 and reader.lm2), yet probes/square_signs.lm2 passes the syntax ch
 operation; the check of the table's part is the printed graph. The book names `[=]` and `[!=]` at 6.4.2 (ru :798). (2) Slice 1
 begins with «an Array as the value of an expression received by a place» (declaration, assignment, actual, `return:`), then
 the loop: s0710/02a stops at the declaration, not at the operation.
+
+## The November draft is connected, not rewritten (28 December, evening; the author's reminder; D, mine)
+
+The author, my chat (slips corrected): «Там черновик же был, можно его было пробросить и всё, что там сложного? Есть какие-то
+нюансы? Срезы [1:2:3] вы тоже не делали?» **My slip:** this page named the draft as «not read» and left it to the executor.
+Read now, whole: `docs/spec/patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx` (377 lines, «tensor contract v0.4,
+2026-11-27») and the table of TENSOR_OPERATIONS_IMPLEMENTATION.md. Nothing run.
+
+**What it holds:** the executors FxArrayElementwise, FxArrayDepth, FxArrayIndexed (one for every `[op rules]`), FxArrayProduct
+(whole `[*]` = the indexed executor with automatic axes; profiles `*`/`+`, min-plus, boolean, GF(2)), FxMatrixPower (`[**]`),
+FxArrayAssignPrepared (`:=` and the slice `.:`), FxFusePrepared, and the one output loop FxArrayExpressionFill.
+
+**Why it could not simply be routed** (its header: «These are source algorithms over checked contexts, not an implemented host
+binder or C import. Production parser/translator/runtime execution: NOT_RUN»):
+1. every executor takes a PREPARED context (layout, count, allocate, read, write, kernel, inputs with `iterate`, singleResult,
+   term, reduce, start …); the preparation is the kernel's part and does not exist — it is what refuses today;
+2. the draft has never been translated by the kernel;
+3. each element passes through `FxApply\apply` with a `record(i)`: a call for an element — right for a library TYPE or a
+   registered operator, wrong for `int` under `+`;
+4. the backends of `[**]` and of the solvers are «provider obligations, not declarations that backend bridges already exist».
+
+**The ruling.** The kernel's new part is the preparation only, one for both roads; the table «Prepared information» of
+TENSOR_OPERATIONS_IMPLEMENTATION.md is the interface. Slice 1 stays (machine TYPEs, written shapes: the translator writes the
+loop itself) as the fast case of the same plan, with the answers of FxArrayElementwise. Slices 3, 4, 6 and the items of
+section 6 (the lists of axes, `reduce`, `fuse`) go through the draft's executors: no second implementation in the kernel.
+First step: translate the draft by the tool of 230 and list what refuses.
+
+**Slices `[a:b:step]` on released 230** (from the rows of the table, green on 230 by Opus's whole table, and the kernel's words;
+not run by me): reading with a step, a negative step, clipped bounds, the step of zero as a failure (copy_step 62, copy_reverse,
+copy_negative, slice_clipped, slice_negative, copy_zero_step) and the store (slice_store: fill, `.:`, an Array of the same
+count by a step, overlap), both roads (interpreter_slice, slice_store_letter) — for an Array of one axis of a system TYPE. Not
+written: a slice or an index row of an Array of several axes (slice_row; walk.lm2 :11325), an Array that owns its instances
+(interpreter.lm2 :4366, :4486), a written list or another slice as the source of a store (walk.lm2 :6785, :6793), a slice
+given to an Array of a written extent (walk.lm2 :11670). Asked into the plan beside the operators.

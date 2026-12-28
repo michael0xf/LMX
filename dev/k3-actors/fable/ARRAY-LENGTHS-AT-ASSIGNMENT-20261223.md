@@ -238,3 +238,54 @@ kernel marks an unwritten axis inside its record is its own business and is seen
 
 **If the author wants a program to read the description by names,** those names are words of the book and he gives
 them; nothing of today needs it. He is told, not asked.
+
+## A matrix handed by value that keeps its shape: `math.linear\slogdet(A)` (27 December, late; Opus, by mac-numbers; D, mine; read, nothing run)
+
+Asked: does an input `A :[][]double` take the extents of its axes from the actual, «as the count of `[]int` is»,
+held where the strides read them at run. **No. The way the book gives is the automatic TYPE input: `T :lmx`,
+`A :T`.** Read: semantics 12.1.2, 12.2, :440-448, :642-644, :1598, :2139; TENSOR_EXPRESSIONS 7.6 and 7.42 (:757-766,
+:1311-1326); the section above and the algorithm of 23 December.
+- **An open extent of a declared Array TYPE is not filled into the place.** 12.1.2: the rows of a `[][]int` «neither
+  become persistent shape metadata nor specialize the type … To retain both extents, write `[2][3]int`»; «Multiple
+  missing extents remain unknown»; 12.2: «Unspecified axes stay unspecified; observing initializer rows does not
+  create per-object type metadata». The algorithm of 23 December, step 7, which the author took («да всё так потому
+  что это общее правило»): «The receiver's TYPE does not change … One open extent is derived by the division; several
+  stay unknown»; and an input of a call is one of its four places. The count of a `[]int` is no counter-example: it
+  is the LENGTH of the instance, which every Array has in its header; an extent is of the TYPE. Extents «held where
+  the strides read them» beside a `[][]` instance would be the per-object metadata the book refuses.
+- **The book's own way to take «whatever TYPE the actual has».** :642: «Suppose it has an input `T :lmx`. If another
+  input in the same DATA uses `T` as its type, as in `left :T` … the method receives the type descriptor
+  automatically. This also works for an ordinary call. An automatic input takes no argument position»; :448: «T's
+  value describes the type of arg and the result». So `slogdet` writes `T :lmx`, `A :T`, and the call stays as the
+  contract writes it, `math.linear\slogdet(A)`: `A` has the actual's whole TYPE, `[2][2]double`, rank and both
+  extents. TENSOR 7.6: «Форма и адресация поступают через обычный договор Array … Все требуемые размеры должны быть
+  доступны до использования соответствующих координат».
+- **Inside it, what is owed** (Opus: «nothing can be asked of it inside»): `A[i][j]` takes its strides from the
+  description `T` when the method runs, once for the activation, since `T` is an input and does not change — the
+  road mac-numbers wrote for a pointer's target (807bb39c6), with `T` in the place of `type@`; a missing extent is
+  the ordinary diagnostic at that access. And the shape is ASKED by the receivers over the description, point (b)
+  above: `ArrayRank\get`, `ArrayAxis\get`, `ArrayExtent\get`. A matrix that is not square is the method's own
+  failure, after it has read the two extents.
+- **Native L2 too.** 15.1: «These operations support runtime-constructed requirements … Native execution implements
+  the same dynamic contract». Where the actual's TYPE is constant at the call, the translator may write a variant
+  with the strides as numbers («The number of C functions made from one LMX method is not limited»); that is a
+  matter of speed, with the same answer.
+- **Copied.** :1598: «An Array formal receives copied elements; a pointer formal retains a shared target». With `A :T`
+  and `T` an Array TYPE the formal is an Array: a copy. A method that wants the caller's own Array takes a pointer,
+  and the caller writes `@A` («адрес это адрес», the author, 25 December).
+- **`m :[][3]double` and an actual of another second extent: refused, by the algorithm of 23 December, step 3**
+  («sizes written on both sides that differ»; his «А вот [3][2] уже не принимает [2][3]»): at translation where both
+  are constant; once at the call, in compiled L2 as well, where the actual's extent is known only then.
+- **`A :[][]double` itself is no diagnostic.** 12.1.2: «A flat `[][]int: [1 2 3 4 5 6]` is valid without guessing a
+  rectangle. Flat operations remain available; only an operation needing unknown axes diagnoses missing shape». The
+  declaration, the call, `length(A)` and `A[k]` are right; `A[i][j]` is the diagnostic. If the kernel refuses the
+  formal or the call, that is to mend.
+
+**Rows, both roads.** (1) `T :lmx`, `A :T` called with a `[2][3]double`: `A[1][2]` is the element; `type(A)` inside
+equals `type(a)` outside; a store into `A` leaves the caller's Array. (2) The same method with a `[3][2]double`:
+`A[2][1]`. (3) `m :[][3]double` given `[2][3]`: taken; given `[3][2]`: refused at translation; given a `[][]double`
+of 6: taken, of 7: the implicit `interpreter` at the call. (4) `m :[][]double` given `[2][3]`: `length(m)` 6, `m[4]`
+the fifth element, `m[1][2]` the diagnostic. (5) The contract's own: `A :[2][2]double [2 0; 0 -3]`,
+`math.linear\slogdet(A)`: `sign` -1, `logAbsDet` ln 6; and the `0×0` case.
+
+**Not asked of the author.** Every sentence is the book's or his of 23 December.

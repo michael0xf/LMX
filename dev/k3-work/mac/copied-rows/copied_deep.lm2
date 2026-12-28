@@ -1,0 +1,53 @@
+include: "<stddef.h>"
+
+# A LETTER'S CALL IN A MADE THREAD READS what its method stands among (COPIED-METHOD-ROW-20261227.md, sections 4 and 6): a place of its own group, of
+# another Structure of the module and of the program's own Structure, by the interpreter today and by its row when the copy has one: the same values
+CopiedFar:
+    f :int 5
+CopiedShared:
+    k :int 7
+    sum:
+        return: int
+        state:
+            return: CopiedShared\k + CopiedFar\f
+CopiedWorker:
+    Box:
+        here :int 30
+    ask:
+        return: int
+        state:
+            return: CopiedShared\sum\state()
+CopiedSeen:
+    said :int 0
+    take:
+        value :int
+        state:
+            CopiedSeen\said := value
+CopiedReads:
+    import: @layout
+    s :int 2
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        CopiedReads\turns := CopiedReads\turns + 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: CopiedReads\turns > 200
+            return: 9
+        if: CopiedReads\turns = 1
+            CopiedReads\worker := sys.thread(@CopiedWorker)
+        if: arena\waits != 0
+            sys.endturn()
+        if: CopiedSeen\said != 0
+            if: CopiedSeen\said = 12
+                return: 0
+            return: 1
+        asked :@ CopiedReads\worker
+        post:
+            ask:
+                asked\ask\state()
+            answer:
+                CopiedSeen\take\state
+        sys.endturn()
+        return: 0
+end: CopiedReads

@@ -97,7 +97,7 @@ immutable:
                     return: 0
                 if: Names\arena_slot_record\bind(arena cells + count to_name) != 0 || Names\arena_slot_record\bind(arena cells + (count + 1U) wait_name) != 0
                     return: 0
-                return: Message\arena_graph\plain(arena made)
+                return: made
         ---
         letter:
             thread :@KernelLmx

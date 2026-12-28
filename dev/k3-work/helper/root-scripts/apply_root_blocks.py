@@ -116,7 +116,29 @@ for l in rule_lines:
     assert t != '' and t.startswith(' ' * 16), repr(t[:40])
     moved.append(t)
 
+# one method says whether a head is a loop or a control word that gives no value (book, the table of control words: `for`, `each`, `while`, `until`
+# give none; opus, 28 December, 229: the same question asked by every list in these rules). The two lists of the moved rules are replaced by its call.
+OLD_RULE_1 = 'Walk\\lmx_text_to_int\\among(last_name "return if while else break continue until include end import os throws throw catch") = 0'
+NEW_RULE_1 = 'Walk\\state_loop_head_to_int\\gives_none(last_name) = 0'
+OLD_RULE_2 = 'Walk\\lmx_text_to_int\\among(bare_word "return if while else break continue until include end import os throws throw catch redo retry") = 0'
+NEW_RULE_2 = 'Walk\\state_loop_head_to_int\\gives_none(bare_word) = 0'
+joined_moved = '\n'.join(moved)
+assert joined_moved.count(OLD_RULE_1) == 1, joined_moved.count(OLD_RULE_1)
+assert joined_moved.count(OLD_RULE_2) == 1, joined_moved.count(OLD_RULE_2)
+moved = [m.replace(OLD_RULE_1, NEW_RULE_1).replace(OLD_RULE_2, NEW_RULE_2) for m in moved]
+
 HELPER = [
+    '        state_loop_head_to_int:',
+    '            name :@KernelLmx',
+    '            return: int',
+    '            # a head that is a loop or a control word gives no value: a loop that ends the root leaves the exit value to the fallback return: 0 (book, the table of control words; opus, 28 December, 229)',
+    '            gives_none:',
+    '                if: name = 0',
+    '                    return: 0',
+    '                if: Walk\\lmx_text_to_int\\among(name "return if while else break continue until include end import os throws throw catch redo retry for each") != 0',
+    '                    return: 1',
+    '                return: 0',
+    '        ---',
     '        state_last_ret_to_int:',
     '            state :@WalkState',
     '            inner :@@',
@@ -194,6 +216,8 @@ w_e[i_piece:i_piece + 1] = [w_e[i_piece], w_e[i_piece], w_e[i_piece], w_e[i_piec
 # ---- checks before writing: the counts below are the ones the design requires
 joined = '\n'.join(w_c)
 assert joined.count('        state_last_ret_to_int:') == 1
+assert joined.count('        state_loop_head_to_int:') == 1
+assert joined.count('Walk\\state_loop_head_to_int\\gives_none(') == 2, joined.count('Walk\\state_loop_head_to_int\\gives_none(')
 assert joined.count('Walk\\state_last_ret_to_int\\mark(') == 2, joined.count('Walk\\state_last_ret_to_int\\mark(')  # the root loop and the if/while body loop
 assert joined.count('ret_inside :int state\\ret_block') == 1
 assert joined.count('kept_block :int state\\ret_block') == 1

@@ -1,0 +1,13 @@
+block_call_if	block_call_if.lm2	85
+block_call_if_false	block_call_if_false.lm2	0
+block_if_else_true	block_if_else_true.lm2	85
+block_if_else_false	block_if_else_false.lm2	6
+block_call_while	block_call_while.lm2	0
+block_sum_if	block_sum_if.lm2	7
+return3_alone	return3_alone.lm2	3
+throws_int	throws_int.lm2	7
+throws_sum	throws_sum.lm2	5
+throws_nested	throws_nested.lm2	8
+throws_short	throws_short.lm2	7
+for_call_last	for_call_last.lm2	0
+each_call_last	each_call_last.lm2	0

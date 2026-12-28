@@ -1,0 +1,41 @@
+== version
+tcc version 0.9.28rc 2025-10-17 mob@01d1b7b (x86_64 Linux)
+== system files
+lrwxrwxrwx 1 root root   42 Dec 21 12:51 /lib64/ld-linux-x86-64.so.2 -> /lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+-rw-r--r-- 1 root root 4286 Dec 21 12:51 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+-rw-r--r-- 1 root root 1792 Dec 21 12:51 /usr/lib/x86_64-linux-gnu/crt1.o
+-rw-r--r-- 1 root root 1192 Dec 21 12:51 /usr/lib/x86_64-linux-gnu/crti.o
+-rw-r--r-- 1 root root  760 Dec 21 12:51 /usr/lib/x86_64-linux-gnu/crtn.o
+-rw-r--r-- 1 root root  283 Dec 21 12:51 /usr/lib/x86_64-linux-gnu/libc.so
+== the wheel's own lib folder
+/tmp/k3-install-test/tcc-hand/unpacked/tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/lib/tcc/include/stddef.h
+/tmp/k3-install-test/tcc-hand/unpacked/tccbox-2025.10.27.data/purelib/tccbox/tcc_dist/lib/tcc/libtcc1.a
+== the pinned tcc
+tcc version 0.9.27 (x86_64 Linux)
+total 116
+-rw-r--r-- 1 <user> <group> 79808 Aug 14  2020 bcheck.o
+-rw-r--r-- 1 <user> <group>  9976 Aug 14  2020 bt-exe.o
+== e0: exit 1
+tcc: error: file 'crt1.o' not found
+tcc: error: file 'crti.o' not found
+In file included from hello.c:1:
+/usr/include/stdio.h:27: error: include file 'bits/libc-header-start.h' not found
+   no binary
+== e1: exit 1
+In file included from hello.c:1:
+/usr/include/stdio.h:33: error: include file 'stddef.h' not found
+   no binary
+== e2: exit 0
+   run: exit 0, first line: 42
+== p0: exit 1
+In file included from hello.c:1:
+In file included from /usr/include/stdio.h:33:
+/usr/include/stdio.h:33: error: include file 'stddef.h' not found
+   no binary
+== p1: exit 0
+   run: exit 0, first line: 42
+== done
+queued in room: 0
+17:19:15
+
+[exited with code 0]

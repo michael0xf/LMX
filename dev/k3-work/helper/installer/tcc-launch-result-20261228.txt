@@ -1,0 +1,27 @@
+== 1 hello.c with no flags
+exit 0
+42
+run exit 0
+== 2 rich.c with no flags (expected: 6 3.00 6148914691236517205 1)
+exit 0
+6 3.00 6148914691236517205 1
+run exit 0
+== 3 compile only: tcc -c hello.c -o hello.o
+exit 0
+-rw-r--r-- 1 <user> <group> 1257 Dec 28 17:21 hello.o
+== 4 from another folder (cd /), the source given by its full path
+exit 0
+42
+run exit 0
+== 5 a program with a syntax error (expected: refusal, exit not 0)
+exit 1
+bad.c:5: error: ',' expected (got 'return')
+== 6 through a symlink named tcc in another folder (the installer may link it onto the PATH)
+exit 0
+42
+run exit 0
+== done
+queued in room: 0
+17:21:44
+
+[exited with code 0]

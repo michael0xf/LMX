@@ -11,6 +11,8 @@
 
 [![Русская раскладка при развёрнутом редакторе](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
+Если справа хватает места для трёх столбцов, цифры из ряда над буквами переезжают на отдельную панель. Внизу цифровой панели расположены `0`, `-` и `=`. Сузьте панель редактора, и цифры вернутся в ряд над буквами.
+
 Поверните экран горизонтально. Если руки закрывают последнюю строку, нажмите **⇄**, чтобы перенести клавиши наверх. Повторное нажатие вернёт их вниз.
 
 [![Клавиши под текстом](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png) [![Клавиши над текстом после нажатия ⇄](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)

@@ -1,8 +1,21 @@
-# SSH terminal
+# Cross-platform, self-contained SSH terminal
 
 On a remote computer, change to the directory containing a program, fix a mistake in the editor and start the program. While it runs you can work on local files. When you return to the terminal, the result will be on its screen.
 
-[Connecting](#connect) · [Command line](#shell) · [Keyboard](#keys) · [Sessions](#sessions) · [Agent](#agent)
+[Platform support](#platforms) · [Connecting](#connect) · [Command line](#shell) · [Keyboard](#keys) · [Sessions](#sessions) · [Agent](#agent)
+
+<a id="platforms"></a>
+## What comes with Commander
+
+Built from source, Commander opens the SSH connection and displays the remote screen using the bundled libssh2, mbedTLS and libvterm libraries. You can connect without installing or configuring a separate SSH client.
+
+- **Linux** — Commander **does not launch** the system OpenSSH client (`/usr/bin/ssh`) or a local `/bin/sh` to connect.
+- **macOS** — Commander **does not use** the system `/usr/bin/ssh`, Terminal.app or Keychain.
+- **Windows** — Commander **does not use** `ssh.exe`, PuTTY, Plink or ConPTY. Connecting requires neither `cmd.exe` nor PowerShell.
+
+On all three platforms, the remote host provides the shell and pseudoterminal. Commander does not contact `ssh-agent` or read `~/.ssh/config` or `~/.ssh/known_hosts`. When you first connect, enter the host address instead of an OpenSSH alias. Commander stores profiles and host key fingerprints in `.lmx-ssh.sqlite3` in your home directory.
+
+The published **229-r2** build still uses system OpenSSH on Linux and macOS. Its Windows edition provides the [local terminal](read.html?doc=commander&lang=en#terminal) only.
 
 <a id="connect"></a>
 ## Connecting
@@ -14,8 +27,6 @@ Press **Enter** to connect once. To save a profile, press **Tab**, enter a name 
 Leave **PEM key** empty for password login. For key authentication, enter the full path to a PEM private key (RSA or ECDSA). Keep the public key beside it with `.pub` appended to the filename. This mbedTLS backend does not support Ed25519. Commander asks for a password or passphrase after verifying the server and keeps it out of the profile.
 
 On first connection, verify the address, key type and full SHA256 fingerprint with the host administrator. **Esc** cancels, **F2** trusts the host once and **F4** saves the key for this host and port. A changed key stops login and displays both fingerprints. Investigate the change before removing an entry. Press **F6** in the connections list to manage trusted hosts. **Del** followed by **F8** removes an entry.
-
-The current source embeds libssh2 on Linux, Windows and macOS. Commander stores profiles and fingerprints in `.lmx-ssh.sqlite3` in your home directory and does not read `~/.ssh/config`. The published **229-r2** build still uses system OpenSSH on Linux and macOS. Its Windows edition provides the [local terminal](read.html?doc=commander&lang=en#terminal) only.
 
 <a id="shell"></a>
 ## One shell for the whole session

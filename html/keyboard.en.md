@@ -11,6 +11,8 @@ Hold your phone upright and press **F3** to expand the editor across both panels
 
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
+When three more columns fit on the right, the number row moves there to form a keypad. Its bottom row holds `0`, `-` and `=`. Narrow the editor panel and the numbers return to the row above the letters.
+
 Turn the device sideways. If your hands cover the last line, tap **⇄** to move the keys above the document. Tap it again to move them back.
 
 [![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png) [![Keys above the document after tapping ⇄](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)

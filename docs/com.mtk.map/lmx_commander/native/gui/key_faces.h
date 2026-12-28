@@ -39,7 +39,8 @@ typedef struct {
     char label[16];
 } NcFace;
 static struct {
-    int x,y,w,h,dx,dy,r,n;
+    int x,y,w,h,r,n,numeric;
+    double gap_x,gap_y;
     NcFace face[82];
 } pad;
 
@@ -63,14 +64,25 @@ int nc_keyboard_begin(int *x,int *y,int *w,int *h,int flipped) {
         else pad.x+=*w*ui.cw-pad.w;
         *w/=2;
     } else return 0;
-    int step=pad.w/13;
-    if (step>pad.h/7) step=pad.h/7;
-    pad.dx=pad.w/13;
-    if (pad.dx>step*5/4) pad.dx=step*5/4;
-    pad.dy=pad.h/7;
-    if (pad.dy>step*5/4) pad.dy=step*5/4;
-    pad.r=(step-1)/2-step/24;
-    if (pad.r>256) pad.r=256;
+    /* Allow one gap per eleven pixels of key diameter. Try the extra
+       three columns at the original key size, then grow into the row
+       they free up. The separator counts as two gaps instead of one.
+       Vertical gap weights: half at the top, three doubled between
+       groups, two at the bottom, singles elsewhere. */
+    int diameter=SDL_min(pad.w*11/(13*12),pad.h*22/(7*22+23));
+    diameter=SDL_min(diameter,513);
+    if (diameter<3) return 0;
+    if (!(diameter&1)) --diameter;
+    pad.numeric=pad.w*11>=diameter*(16*11+17);
+    if (pad.numeric) {
+        diameter=SDL_min(pad.w*11/(16*11+17),pad.h*22/(6*22+21));
+        diameter=SDL_min(diameter,513);
+        if (!(diameter&1)) --diameter;
+    }
+    pad.r=diameter/2;
+    int columns=pad.numeric?16:13, rows=pad.numeric?6:7;
+    pad.gap_x=(pad.w-columns*diameter)/(double)(columns+pad.numeric);
+    pad.gap_y=(pad.h-rows*diameter)/(rows+4.5);
     return pad.r>=1;
 }
 void nc_keycap(int row,int col,int role,const char *label) {
@@ -91,13 +103,19 @@ void nc_keycap(int row,int col,int role,const char *label) {
     } else if (row==6) offset=bottom[col];
     NcFace *b=&pad.face[pad.n++];
     b->row=row; b->col=col; b->role=role;
-    b->x=pad.x+(pad.w+offset*pad.dx)/2;
-    /* Keep the letter block intact. Share the two outer margins
-       between the gaps above and below F1...F10 and above Ctrl. */
-    int spare=pad.h-6*pad.dy-(2*pad.r+1);
-    int gap=SDL_max(0,(spare-2*SDL_max(1,pad.r/4))/3);
-    int band=row==0?-3:row==1?-1:row==6?3:1;
-    b->y=pad.y+(pad.h+(2*row-6)*pad.dy+band*gap)/2;
+    /* Keep logical row/column IDs for hit testing and shifted labels.
+       Round absolute positions once so fractional gaps never accumulate. */
+    int d=2*pad.r+1, line=row;
+    double slot=6+offset*0.5;
+    if (pad.numeric && row==2) {
+        /* Calculator order: 789, 456, 123, 0-=. Align with the last four rows. */
+        slot=13+col%3;
+        line=col<9?4-col/3:5;
+    } else if (pad.numeric && row>2) --line;
+    double x=slot*d+(slot+0.5+(slot>=13))*pad.gap_x;
+    double y=line*d+(line+0.5+(line>=1)+(line>=2)+(line==6-pad.numeric))*pad.gap_y;
+    b->x=pad.x+pad.r+(int)(x+0.5);
+    b->y=pad.y+pad.r+(int)(y+0.5);
     snprintf(b->label,sizeof b->label,"%s",label);
 }
 static int nc_key_hit(float x,float y) {

@@ -252,7 +252,7 @@ A17
 Для сортировки по имени выберите **Сортировка** в меню соответствующей панели. Первые две строки останутся на месте. Пункт **Исходный порядок** отменяет сортировку.
 
 <a id="tools"></a>
-[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=calculator&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) (с версии 230) · [Чат с агентом](read.html?doc=chat&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru).
+[LMX Tools](read.html?doc=tools&lang=ru) (**Alt+Y**) — [Калькулятор](read.html?doc=calculator&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Блокнот](read.html?doc=notes&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru). [Приложения полной сборки](read.html?doc=tools&lang=ru#applications) — [LMX Paint](read.html?doc=paint&lang=ru) · [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) · [Кроссплатформенный независимый терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [LMX IDE](read.html?doc=ide&lang=ru) (с версии 230) · [Чат с агентом](read.html?doc=chat&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru).
 
 <a id="portrait"></a>
 ## Вертикальное расположение панелей

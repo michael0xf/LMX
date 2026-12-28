@@ -60,7 +60,7 @@ def tap(ui, label):
             return
 
 
-def check_grid(ui, extra):
+def check_grid(ui, extra, numeric=False):
     caps = keycaps(ui)
     assert len(caps) == 80 + extra
     rows = [[k for k in caps if k.row == i] for i in range(7)]
@@ -70,16 +70,43 @@ def check_grid(ui, extra):
     assert [k.label for k in rows[1]] == [
         'Esc', *(f'F{i}' for i in range(1, 11)), 'Ins', 'Del']
     assert [k.label for k in rows[6]] == ['Ctrl', 'Alt', '←', '→', '␣', 'Fn', '↑', '↓', '↵']
-    # Full and half steps share one origin. A half pixel rounds down.
+    ui.event('keybounds')
+    x, y, width, height, *_ = map(int, (ui.tmp / 'sdl.bounds').read_text().split())
+    r = caps[0].radius
+    d = 2*r + 1
+    assert all(k.radius == r and x+r <= k.x < x+width-r and
+               y+r <= k.y < y+height-r for k in caps)
+    main = [row for i, row in enumerate(rows) if not numeric or i != 2]
+    columns = 16 if numeric else 13
+    gap = (width - columns*d) / (17 if numeric else 13)
+    step = d + gap
+    assert abs(rows[1][0].x - r - x - gap/2) <= 0.51
     center = rows[1][6].x
-    step = rows[1][1].x - rows[1][0].x
     assert rows[6][4].x == center
-    assert rows[6][4].x - rows[6][3].x == (3*step + 1)//2
-    assert rows[6][5].x - rows[6][4].x == 3*step//2
-    for row in rows:
-        halves = [round(2*(cap.x - center)/step) for cap in row]
-        assert all(k.x == center + h*step//2 for k, h in zip(row, halves))
+    for row in main:
+        assert all(k.y == row[0].y for k in row)
+        halves = [round(2*(k.x - center)/step) for k in row]
+        assert all(abs(k.x - center - h*step/2) <= 1.01 for k, h in zip(row, halves))
         assert all(b - a in (2, 3) for a, b in zip(halves, halves[1:])), halves
+
+    # Check the visible gaps between disks, including both outside edges.
+    tops = [row[0].y - r for row in main]
+    unit = (height - len(main)*d) / (len(main) + 4.5)
+    assert abs(tops[0] - y - unit/2) <= 0.51
+    for i, (a, b) in enumerate(zip(tops, tops[1:])):
+        weight = 2 if i in (0, 1, len(main)-2) else 1
+        assert abs(b - a - d - weight*unit) <= 1.01
+    assert abs(y + height - tops[-1] - d - 2*unit) <= 0.51
+    right = rows[1][-1].x
+    if numeric:
+        block = sorted(rows[2], key=lambda k: (k.y, k.x))
+        assert ''.join(k.label for k in block) == '7894561230-='
+        assert abs(block[0].x - right - d - 2*gap) <= 1.01
+        for i, k in enumerate(block):
+            assert k.y == main[2+i//3][0].y
+            assert abs(k.x - block[0].x - (i%3)*step) <= 1.01
+        right = block[-1].x
+    assert abs(x + width - right - r - 1 - gap/2) <= 0.51
     return caps
 
 
@@ -90,10 +117,6 @@ def check_circles(ui):
     a, s = key(ui, 'a'), key(ui, 's')
     assert a.radius > 3 and all(cap.radius == a.radius for cap in caps)
     assert s.y == a.y and s.x > a.x
-    centers = [next(k.y for k in caps if k.row == row) for row in range(7)]
-    gaps = [b - a for a, b in zip(centers, centers[1:])]
-    assert gaps[2] == gaps[3] == gaps[4]
-    assert min(gaps[0], gaps[1], gaps[5]) > gaps[3], gaps
     assert key(ui, 'Á').row == 0
     space = key(ui, '␣')
     gap = ((a.x + s.x) // 2, a.y)
@@ -224,6 +247,17 @@ def compose(ui):
 def layouts(ui):
     press(ui, 'US')
     check_circles(ui)
+    press(ui, 'F3')
+    wide = check_grid(ui, 2, numeric=True)
+    block = sorted((k for k in wide if k.row == 2), key=lambda k: (k.y, k.x))
+    for k in block:
+        ui.event(f'pixel {k.x} {k.y}')
+    ui.wait('a7894561230-=хвост', 5)
+    press(ui, '⇧', '!', 'RU', 'Á', '₽')
+    ui.wait('a7894561230-=!₽хвост', 5)
+    press(ui, 'US', *(['⌫'] * 14), 'F3')
+    ui.wait('aхвост', 5)
+    check_grid(ui, 2)
     compose(ui)
     ui.event('text !')
     ui.wait('a!хвост', 5)
@@ -231,7 +265,7 @@ def layouts(ui):
     ui.wait('aB яхвост', 5)
     ui.event('portrait')
     ui.wait('Bottom', 5)
-    small = check_grid(ui, 2)
+    small = check_grid(ui, 2, numeric=True)
     press(ui, 'F3')
     large = check_grid(ui, 2)
     assert large[0].radius > small[0].radius

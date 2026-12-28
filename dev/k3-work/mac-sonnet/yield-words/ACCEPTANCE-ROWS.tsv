@@ -1,0 +1,1 @@
+yield_one_size	yield_one_size.lm2	YieldOneSize\run	0	two `yield` of one method at other depths of loops, ten million calls: the words are not made anew

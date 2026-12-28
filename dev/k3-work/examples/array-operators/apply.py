@@ -239,8 +239,9 @@ GROUPS = r'''        state_array_axis_to_size_t:
                 if: Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena slot) "= != < <= > >=") != 0
                     operand_element := Walk\state_mapped_operand_to_ref_lmx\element(state slot)
                     if: word = 0 || Walk\lmx_text_to_int\among(word "bool") = 0
+                        # a rule, not a form left for later (LMX_semantics :2001: an assignment to a typed Array checks the TYPE and the written sizes)
                         state\form := 0
-                        return: Walk\state_form_to_int\note(state "array_form" "An Array of other elements than bool does not receive a comparison of Arrays.")
+                        return: Walk\state_rule_to_int\refuse(state "a comparison of Arrays gives an Array of bool, which an Array of other elements does not receive")
                     word := Types\arena_type_to_ref_lmx\system_name(arena operand_element)
                     if: word = 0
                         state\form := 0

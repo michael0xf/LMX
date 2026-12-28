@@ -1,7 +1,7 @@
 # Arrays: the signs over whole Arrays of machine TYPEs and `[*]` (examples, 28 December 2026); programs in rows-232-arrays/programs. A row of the translator and its pair by a letter (the interpreter)
 array_op_own_assign_square	../programs/array_op_own_assign_square.lm2	Probe\run	25	a := a * a writes into a
 array_op_own_assign_square_letter	../programs/array_op_own_assign_square_letter.lm2	-	25	a := a * a writes into a (the interpreter, by a letter)
-array_op_own_compare_int_refused	../programs/array_op_own_compare_int_refused.lm2	Probe\run	refused:15 An Array of other elements than bool does not receive a comparison of Arrays.	a comparison does not go into an int Array
+array_op_own_compare_int_refused	../programs/array_op_own_compare_int_refused.lm2	Probe\run	refused:11 a comparison of Arrays gives an Array of bool, which an Array of other elements does not receive	a comparison does not go into an int Array
 array_op_own_compare_int_refused_letter	../programs/array_op_own_compare_int_refused_letter.lm2	-	126	a comparison does not go into an int Array (the interpreter, by a letter)
 array_op_own_vector_matrix	../programs/array_op_own_vector_matrix.lm2	Probe\run	130	vector [*] matrix
 array_op_own_vector_matrix_letter	../programs/array_op_own_vector_matrix_letter.lm2	-	130	vector [*] matrix (the interpreter, by a letter)

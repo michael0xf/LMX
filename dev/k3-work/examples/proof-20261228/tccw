@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /Users/mtk0xf/.local/opt/lmx-tcc-mac/bin/tcc -pthread -D_GNU_SOURCE -include /Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac/mac_shim.h "$@"

@@ -1,0 +1,47 @@
+names	names.lm2	NamesCheck\run	0	
+refused_type_names_nothing	refused_type_names_nothing.lm2	RefusedType\run	refused:11 the TYPE of the place names nothing in RefusedType\run	a TYPE that nothing declares is refused
+nested_same_name	nested_same_name.lm2	NestedSameName\run	0	a path call of an outer group's method of the caller's own name
+type_of_name	type_of_name.lm2	TypeOfName\run	0	type(name) as the TYPE head of an input, of a pointer and of a result
+call_result_more	call_result_more.lm2	CallResultMore\run	0	more calls with a result of a generic TYPE: identity, a pointer, a sum and a doubled value
+zero_last_declared	zero_last_declared.lm2	LimZeroLast\run	0	zero extent last: zero elements
+post_named	post_named.lm2	PostNamed\turn	0	actuals by name in post: and in its answers
+platform_names	platform_names_linux.lm2	PlatformNames\run	0	words that the headers of a platform define as macros (max, far, near, interface) as names of a program
+catalogue_calls_start	catalogue_calls_start.lm2	CatalogueCallsStart\run	0	the program behind the calls of the catalogue is translated and starts
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
+control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	0	until: the body of a method is the loop
+sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	packages: db; one case for each method of the package on ":memory:"
+include_file	include_file.lm2	IncFile\run	refused:9 tool: an include names a file that is not there:	REPLACES the row of include_file: the include of a source is written, and math.lm2 is not there
+c_call_fflush	c_call_fflush.lm2	CCallFflush\run	0	mac: the interpreter calls C through the row of the program (fflush)
+c_call_taken_returned	c_call_taken_returned.lm2	CCallTakenReturned\run	0	mac: the interpreter calls C through the row of the program (taken_returned)
+c_call_platforms	c_call_platforms.lm2	CForeignCheck\run	0	mac: the rows of the calls of C stand under the os: of their methods (win, mac, default), the rows after them are found
+refused_dot_package_value	../programs/refused_dot_package_value.lm2	DotPackageValue\run	refused:11 the package has no such member: toy.nothing in DotPackageValue\run	packages: toy; a value the package does not hold
+named_blocks	named_blocks.lm2	NamedBlocks\run	0	an expression made of named blocks, 3.7 of the grammar: 85
+refused_named_block_place	refused_named_block_place.lm2	RefusedBlockPlace\run	refused:15 a named block with a name that is seen otherwise from the method R5 in RefusedBlockPlace\run	a block that names a variable of the root: not written yet (this row stands INSTEAD of the one of named-blocks)
+callback_graph	callback_graph.lm2	CallbackGraph\run	0	own: (a row already in the table: this note) a handler by address called back by C reads its graph; the entry takes it
+c_nested_call	c_nested_call.lm2	CNestedCall\run	0	mac: a call of C that is an actual of a call of C, and a call of C in a bit expression, compiled and by the interpreter
+package_file_text	package_file_text.lm2	PackageFileText\run	0	packages: parts; a fenced text with an empty line in a package file
+sys_name_written	sys_name_written.lm2	SYS_NAME_WRITTEN\run	3	examples: sys.name of a written identifier (13.8), an undeclared word
+named_graph_struct	named_graph_struct.lm2	NamedGraphStruct\run	0	own: a method named graph returns a Structure of the program
+import_at_above	import_at_above.lm2	ImportAtAbove\run	0	an import written above on the same level supplies the source
+import_at_outer_type	import_at_outer_type.lm2	ImportAtOuterType\run	0	a TYPE through such an import hides the root's Structure of the name
+include_input	include_input.lm2	IncludeInput\run	0	an input named as the included file hides nothing
+include_two	include_two.lm2	IncludeTwo\run	refused:9 tool: two included files of one name:	two files of one name are refused
+name_quoted_local_quoted	name_quoted_local_quoted.lm2	Probe\run	19	s0273/02b: the back-quoted `x` reads its own value (interpreter 19)
+sljit_named	sljit_named.lm2	SljitNamed\run	0	packages: sljit; SLJIT: a kernel method the program names itself is carried and called
+field_call_author	field_call_author.lm2	FieldCallAuthor\run	31	the book, math.en.md:34-60, less its block L2: 3.0, and the declared failure is caught by the caller
+field_call_empty	field_call_empty.lm2	FieldCallEmpty\run	abort	a field that holds no method when it is called: the program stops by words
+l2_block_root_include	l2_block_root_include.lm2	L2BlockProbe\run	5	a root L2 with an include
+deferred_other_name	deferred_other_name.lm2	DEFERRED_OTHER_NAME\run	refused:11 The call of read hands a declaration of other	examples: 7.7 form 3, the receiver reads item, the call declares other; the refusal names the call
+view_call_own	view_call_own.lm2	ViewCallOwn\run	8	the method reads a place of the Structure behind the pointer
+block_own_call	block_own_call.lm2	BlockOwnCall\run	66	a store of the method itself stays in its call
+admit_package_none	admit_package_none.lm2	Probe\run	refused:11 the call leaves out an input	packages: process;
+root_method_bare	../programs/root_method_bare.lm2	RootMethodBare\run	0	`:@ @X` at the root read by a method of a program, the target above and below
+cname_data_before	../programs/cname_data_before.lm2	Probe\run	49	before the local the bare name is the DATA value; (1)name the local
+label_declared_refused	../programs/label_declared_refused.lm2	LabelDeclaredRefused\run	refused:11 the call gives more actuals than the method has inputs outer in LabelDeclaredRefused\run	a declared name keeps its meaning: the record over the loop is the call of the method and is refused as that call
+method_ref_book	method_ref_book.lm2	MethodRefBook\run	0	s0983/02a: the pointer call of a named block gives 7
+cname_self_level	../programs/cname_self_level.lm2	Probe\run	5	a second place of the same level, its value from the first
+at_declare_undeclared	at_declare_undeclared.lm2	AtDeclareUndeclared\run	refused:11 the name is not declared	the same in a declaration
+same_name	../programs/same_name.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in Probe\run L1Unit prints the unit as the walk left it, without the methods the walk refused	one name declared twice at one level: refused by words on both roads
+assign_named_part	../programs/assign_named_part.lm2	ASSIGN_NAMED_PART\run	32	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
+storage_name_given_another	../programs/storage_name_given_another.lm2	StorageNameGivenAnother\run	31	a place for an Array is given another one inside the loop: 1, then 10 and 20
+c225_n2_caller_catch	c225_n2_caller_catch.lm2	C225N2\check	0	the catch of an implicit failure in the caller (item 7 v5 and group v4); interpreter

@@ -1,0 +1,4 @@
+# the rows of the table that turn with array-operators (examples, 28 December 2026): the rows of the same names replace the old ones
+# array_group_operation and array_group_scalar do NOT turn: the translator still refuses them (operands declared `[]int` by a list: no written shape); the interpreter answers 56 and 192 by the book
+array_group_compared	../programs/array_group_compared.lm2	ArrayGroupCompared\run	refused:11 a comparison of Arrays gives an Array of bool, which an Array of other elements does not receive	`c :[3]int (a = b)`: a rule, the elements of a comparison are bool (LMX_semantics :2001)
+group_value	../programs/group_value.lm2	GROUP_VALUE\run	32	examples: an Array declared from a value in parentheses: 32 by the book

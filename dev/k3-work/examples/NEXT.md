@@ -1,3 +1,17 @@
+# examples: handoff (28 December 2026: stopped by the author's order, the graph is brought to the specification first; 231 is frozen)
+
+- Delivered and proven: `eb5b200ec` (inner-declaration-231, type-path, actual-assign-interp), `33f1c0acf` (array-operators: signs over whole Arrays of machine
+  TYPEs and `[*]`, both roads; 36 rows 36/0, neighbours 47/0, rows of 230/231 84/0, 60 rows of the table).
+- SAVED, NOT PROVEN: `array-operators/apply.py` — a comparison into an Array that is not bool is a rule's refusal (code 11, fable_pc, LMX_semantics :2001);
+  only array_group_compared was asked (both roads), the 36 rows were not run after it. `ACCEPTANCE-CHANGED-ARRAYS.tsv`: the two rows that turn.
+- Open: the translator refuses Arrays declared `[]T` by a list (array_group_operation, array_group_scalar; the interpreter answers 56 and 192); an Array as an
+  actual and by `return:`, array inputs, sizes known at run; the scalar `a [*] b` of two vectors; `[**]` only through the draft (FxMatrixPower); the bridge
+  `FxKernel\operandDepthContext` (mine, after mac-numbers; kernel_contracts.lmx, PD01); s1140/01b (ADAPTER_IMPLEMENTATION.md :8 :20, mac-finder's
+  DRAFTS-FOR-232-20261228.tsv). FxThrows is coder's.
+- Speed: `[*]` 100x100 is 1.2 times faster than the same loops written in LMX (0.79 s and 0.94 s for 300 products, TinyCC, a loaded machine).
+- The proof scripts of the day: `proof-20261228/` (gen1b.sh, cases228.sh, both_roads_slow.py, rows_lib.tsv, s241.sh the whole proof, tccw); they name the
+  scratchpad of that session: change S= and $S.
+
 # examples: handoff (25 December 2026, before the history rewrite)
 
 ## Where things stand

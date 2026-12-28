@@ -2589,7 +2589,7 @@ This replaces the model's y within one composition. Repeated named fields may co
 
 Existing destination fields are never an implicit source or model. Two separate merges remain two operations. Source arity and output field count are independent: one empty Structure is still one source for copy; no source or several sources violate copy's arity.
 
-The receiving operation incorporates the supplied fields into its sequence or namespace. As an Expression, the result follows the [common grouping rule](#expression-structural-grouping); as DATA, it follows the data contract. The source graph is preserved. Pass a complete result as `@Combined`. A group of pointers can also be one argument if the operation accepts such a group.
+The receiving operation incorporates the supplied fields into its sequence or namespace. As an Expression, the result follows the [common grouping rule](#expression-structural-grouping); as DATA, it follows the data contract. The source graph is preserved. Pass a complete result as `@Combined`. A group of pointers can also be one argument if the operation accepts such a group. A path from outside, such as `Combined\y`, reads what is written and does not see the result of the merge; to read a field of the result, take it into the frame: `m :@ (merge(@Original @Replacement))`, then `m\y`.
 
 <a id="merge-graph-copy"></a>
 #### 14.3.3. Deep copying with one map

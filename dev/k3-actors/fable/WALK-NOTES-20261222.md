@@ -3651,3 +3651,24 @@ D, mine; I read his page and opened three programs; nothing run. Each place is j
   contracts); and his section C, which read «the method declares no inputs» — the inputs stand in the group's DATA and are
   values (`Copy: data :[]int`, `Reservation: prefix :[]int, address :[]int`, `Local: uri :[]char, bytes :[]char`).
 No sentence for the books: 12.1.3 says it. Sent to Opus (the edit is mechanical) and to mac-finder (the correction of C).
+
+## 87. A path from outside into a Structure written as a `merge` (`Combined\y`): the refusal is right (28 Dec; mac-opus, for 232)
+
+The book program dev/k3-work/astra-web/books/s2542/01a (from 14.3.2): `Original: x :int 5, y :int 8`; `Replacement: y :int 9`;
+`Combined: merge(@Original @Replacement)`; `return: Combined\y`, due 9 by Astra. Released 230 refuses on both roads: «a path into
+a Structure written as a `merge`: take it into the frame first, `m :@ merge(..)`» (walk.lm2 :30316; interpreter.lm2 :2106).
+mac-opus's readings: (a) the written merge is part of the Structure's namespace and the path gives 9; (b) the refusal is right.
+
+D, mine; opened my note of the author's words, 14.3.2 and 17.3.11; nothing run. **(b).**
+- The author, 24 December (section 24 above; DECISIONS «Кадр и граф; copy, merge, import, include»): «Разумеется это только
+  кадр! Граф лежит как написан только без форматирования!! И все остальные: merge, import это только кадр!»
+- Semantics 17.3.11 (en :3971): «Explicit paths inspect the written record … `D\S` for `S: merge: A B` reads the written
+  Structure without performing merge».
+- 14.3.2's «Принимающая операция включает полученные поля в свою последовательность или пространство имён … Готовый результат
+  целиком передаётся как `@Combined`» speaks of the receiving operation — a method of `Combined`, or whoever is handed
+  `@Combined` — not of a path from outside.
+The program is mended, not the kernel: 9 by `m :@ (merge(@Original @Replacement))` then `m\y`, or by a method of `Combined` (as
+row copy_merge_frame has it); the text as written is a row of the refusal. One sentence for 14.3.2, both editions, sent to Opus.
+Asked of mac-opus, to bring and not to change: what the kernel does today for a path from outside into a Structure written as
+`copy(@A)` (he says it finds the name among A's fields), and how many programs lean on it — the author's answer of 24 December
+was given on exactly `Copied\x`.

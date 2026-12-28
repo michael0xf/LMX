@@ -168,8 +168,8 @@
   "note": "slice write form: depth in slice assignment .(N).: with the snapshot of all frames before writes, pending by fable_pc"
  },
  "M6:234": {
-  "kind": "form",
-  "note": "interpreter: kernel words for the alias place of a rank-two array; parent and descriptor not stated; sys.storage not written"
+  "kind": "interpreter",
+  "note": "alias of a rank-two array: the interpreter debt goes to mac-numbers (opus, 27 Dec); sys.storage and sys.descriptor to re-examine after 229"
  },
  "M6:259": {
   "kind": "program",

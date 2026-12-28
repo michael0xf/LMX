@@ -64,14 +64,17 @@ def run(args, cwd, timeout, stdin=None):
         result = subprocess.run(args, cwd=cwd, input=stdin or '', text=True,
                                 encoding='utf-8', errors='replace',
                                 capture_output=True, timeout=timeout)
-    except subprocess.TimeoutExpired:
-        return 'timeout', f'{timeout}s elapsed'
+    except subprocess.TimeoutExpired as late:
+        parts = [x.decode('utf-8', 'replace') if isinstance(x, bytes) else (x or '') for x in (late.stdout, late.stderr)]
+        tail = [line.strip() for line in ''.join(parts).splitlines() if line.strip()][-3:]
+        return 'timeout', f'{timeout}s elapsed; last lines: ' + ' | '.join(tail)
     output = (result.stdout + result.stderr).splitlines()
     return str(result.returncode), '\n'.join(output)
 
 
 def first_refusal(log):
-    lines = [line.strip() for line in log.splitlines() if line.strip()]
+    # a `warning:` line is a diagnostic of a method that translates; the refusal is the first line that is not one
+    lines = [line.strip() for line in log.splitlines() if line.strip() and 'warning:' not in line]
     if len(lines) >= 2 and lines[1].startswith('in '):
         return f'{lines[0]} [{lines[1]}]'
     return lines[0] if lines else ''
@@ -148,7 +151,7 @@ def main():
     cli.add_argument('tool', type=Path)
     cli.add_argument('runner', type=Path)
     cli.add_argument('--jobs', type=int, default=1)
-    cli.add_argument('--timeout', type=int, default=20)
+    cli.add_argument('--timeout', type=int, default=600)
     cli.add_argument('--match', default='.', help='regular expression on the public name')
     cli.add_argument('--body-only', action='store_true', help='omit other top-level declarations')
     cli.add_argument('--page', type=Path, help='write the Markdown page from these rows (the page is written anew each time)')
@@ -185,7 +188,29 @@ def main():
             sys.stdout.flush()
             rows.append(row)
     if args.page:
-        write_page(args.page, rows, args.kernel, args.date, args.tool_id, args.runner_id)
+        write_page(args.page, rows, args.kernel, args.date, args.tool_id or identity(tool), args.runner_id or identity(runner))
+
+
+def identity(file):
+    """The commit beside a binary (its COMMIT file, if any) and the first 12 hex digits of its sha256."""
+    import hashlib
+    digest = hashlib.sha256(file.read_bytes()).hexdigest()[:12]
+    commit = file.parent / 'COMMIT'
+    return (commit.read_text(encoding='utf-8').strip() if commit.exists() else 'no COMMIT beside it') + ' sha256 ' + digest
+
+
+def words_table(rows):
+    """The words of refusal by count, one table per road: the compiled road (Tool) and the interpreter (LM3)."""
+    from collections import Counter
+    def key(words):
+        return words.split(' [')[0].strip()
+    compiled = Counter('timeout' if row[6] == 'timeout' else key(row[7]) for row in rows if row[6] != '0' or row[7] != 'C')
+    interp = Counter('timeout' if row[8] == 'timeout' else key(row[9]) for row in rows if row[8] != '0' and row[9] != '')
+    out = ['## Слова отказа по путям', '', '### Компилируемый путь (Tool)', '', '| слова | вариантов |', '|---|---|']
+    out += ['| ' + w.replace('|', '\\|') + ' | ' + str(n) + ' |' for w, n in compiled.most_common()]
+    out += ['', '### Интерпретатор (LM3)', '', '| слова | вариантов |', '|---|---|']
+    out += ['| ' + w.replace('|', '\\|') + ' | ' + str(n) + ' |' for w, n in interp.most_common()]
+    return out + ['']
 
 
 def write_page(path, rows, kernel, date, tool_id, runner_id):
@@ -205,6 +230,7 @@ def write_page(path, rows, kernel, date, tool_id, runner_id):
         '| имя | семейство | путь | Tool | LM3 |',
         '|---|---|---|---|---|',
     ]
+    lines[7:7] = words_table(rows)
     for row in rows:
         name, family, api = row[0], row[1], row[2]
         tool_cell = row[7] if row[6] == '0' else f'{row[6]}: {row[7]}'

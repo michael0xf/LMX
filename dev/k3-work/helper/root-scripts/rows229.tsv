@@ -9,5 +9,6 @@ throws_int	throws_int.lm2	7
 throws_sum	throws_sum.lm2	5
 throws_nested	throws_nested.lm2	8
 throws_short	throws_short.lm2	7
-for_call_last	for_call_last.lm2	0
+for_assign_last	for_assign_last.lm2	0
+for_decl_last	for_call_last.lm2	0
 each_call_last	each_call_last.lm2	0

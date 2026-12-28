@@ -1,0 +1,11 @@
+Probe:
+    return: int
+    run:
+        return: 85
+    six:
+        return: 6
+Probe\run()
+if: 1
+    Probe\run()
+else:
+    Probe\six()

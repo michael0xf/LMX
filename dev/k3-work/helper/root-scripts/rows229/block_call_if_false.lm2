@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        return: 85
+Probe\run()
+if: 0
+    Probe\run()

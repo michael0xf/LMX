@@ -605,7 +605,7 @@ Parentheses around one expression do not change it: `f((v := e))` is `f(v := e)`
 
 For f with first input x and another declared place v, `f(1 + (v := 2) + 3)` supplies one positional actual, 6, and sets that call's v to 2. A caller's separate v is unchanged. The necessary receiving places exist before these expressions need them.
 
-A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its assigned value. A declaration **supplied as the actual form** is instead retained as DATA, as explained in [declaration arguments](#declaration-arguments). An ordinary `Producer()` actual remains a call.
+A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its assigned value. The place is declared where the declaration is written, that is, in the caller: `f(1 + (v :int 2))` passes 3, and `v` with the value 2 remains the caller's and is visible after the call; a place `v` of the receiving call, if there is one, is not touched. A declaration **supplied as the actual form** is instead retained as DATA, as explained in [declaration arguments](#declaration-arguments). An ordinary `Producer()` actual remains a call.
 
 `while` uses the surrounding activation. In `while ((c := getchar()) != EOF)`, each condition check calls getchar once, stores its result in c and compares that same result. With A, B, EOF there are three reads and two body executions, ending with c equal to EOF. `while(c := getchar() != EOF)` has a Boolean RHS: `c` receives the comparison's result, not the character; it is not the same expression.
 

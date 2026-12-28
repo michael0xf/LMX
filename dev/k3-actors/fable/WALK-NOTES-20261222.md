@@ -3559,3 +3559,18 @@ A call through such a field (section 79, find 2) is a slice of its own: written 
 with `T` filled from the actuals; at run a word inside the rows' entries is called through, the written method's node goes to the
 variant chosen at translation, any other node is refused by words on the compiled road; the interpreter calls what the place
 holds. Owed with it: the cost of the comparison, rows (two actual TYPEs; another method stored; a node with no variant).
+
+## 83. Whose place is `v` in `f(1 + (v :int 2))`: the caller's (28 Dec; Opus, from the examples)
+
+D, mine; opened 6.1.3 (ru :600-612), 5.5.3 (:526), 7.7 (:1242-1257) in the Russian edition; nothing run. Opus's reading confirmed.
+- 6.1.3: an ASSIGNMENT inside a longer actual expression «записывает значение в `v` принимающего вызова … Отдельная v вызывающего
+  не меняется»; «Объявление, выполненное внутри выражения, следует обычным правилам объявления и проверки типов и даёт присвоенное
+  значение».
+- 5.5.3: «`x :int 5` инициализирует неизвестный `x`, `x := 5` меняет уже разрешённое место». The assignment names a place that
+  exists, and the receiving call's places are nearest to an actual expression; the declaration makes a place where it is written.
+- 7.7: «Внутреннее имя объявления никогда не ищется среди входов принимающего».
+So `f(1 + (v :int 2))` gives f the value 3 and leaves the caller a `v` of 2, seen after the call; a place `v` of the receiving
+call is not touched. A second `v` on the caller's level is the ordinary refusal of a repeated declaration; an actual left
+unevaluated leaves `v` declared with no value (9.1.4). One sentence with the example for 6.1.3, both editions, sent to Opus (the
+author's standing order on clarifications); I read it in place when published. A row: the two forms one letter apart with an f
+that has its own `v`.

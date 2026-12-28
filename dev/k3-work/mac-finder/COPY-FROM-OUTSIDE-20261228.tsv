@@ -1,0 +1,41 @@
+# Места, где поле структуры copy(@A) читают/пишут/берут адрес/вызывают извне структуры. Внутренних ссылок вида Copied\… внутри самой структуры в коде не найдено (0). Строки throws: copy(...) и m :@ copy(...) не считаны. Markdown (html, docs/spec/*.md) не включён. Комментарии помечены.
+путь:строка	структура (copy)	источник A	что делают	поле	поле есть в A	строка кода	строка приёмки и ожидаемый ответ
+lmx-dev/kernel-3/tests/copy_merge_frame.lm2:37	Copied	Original	вызов	sum	нет	if: Copied\sum() != 508	copy_merge_frame ожид. 0
+lmx-dev/kernel-3/tests/copy_merge_frame.lm2:41	Copied	Original	вызов	around	нет	if: Copied\around() != 508608	copy_merge_frame ожид. 0
+lmx-dev/kernel-3/tests/copy_merge_frame.lm2:43	Copied	Original	вызов	sum	нет	if: Copied\sum() != 608	copy_merge_frame ожид. 0
+lmx-dev/kernel-3/programs/copy_path_other.lm2:12	Copied	Original	чтение	y	да	return: Copied\y	copy_path_other ожид. 8
+lmx-dev/kernel-3/programs/copy_path_store.lm2:10	Copied	Original	запись	y	да	Copied\y := 3	copy_path_store ожид. 33
+lmx-dev/kernel-3/programs/copy_path_store.lm2:11	Copied	Original	чтение	y	да	return: Original\y * 10 + Copied\y	copy_path_store ожид. 33
+lmx-dev/kernel-3/programs/copy_path_shared.lm2:12	Copied	Original	чтение	x	да	return: Copied\x	copy_path_shared ожид. 7
+lmx-dev/kernel-3/kernel/walk.lm2:30298	Copied	Original	комментарий (не код)	x	да	# `Copied\x` where Copied is written `copy(@A)`: the field is that of the source, whose records the copy shares (LMX_semantics 14.3.1)	-
+lmx-dev/kernel-3/kernel/interpreter.lm2:2101	Copied	Original	комментарий (не код)	x	да	# `Copied\x` where the Structure is written `copy(@A)`: the field of the source (LMX_semantics 14.3.1)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:7361	FxFindField	FxFieldArguments	вызов	findField	нет	found :@FxMaybe FxFindField\findField(source label occurrence)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:7369	FxFindField	FxFieldArguments	вызов	findField	нет	found :@FxMaybe FxFindField\findField(source label occurrence)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:8437	FxFindField	FxFieldArguments	адрес	findField	нет	findField :@ FxAsOperand\asOperand(@(FxFindField\findField), @(FxOperatorTemplates\binary))	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:9344	FxFindField	FxFieldArguments	адрес	findField	нет	call :@ @(FxFindField\findField)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:9812	FxFindField	FxFieldArguments	адрес	findField	нет	findField :@ @(FxFindField\findField)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10033	FxFindField	FxFieldArguments	адрес	findField	нет	seq.findField :@ @(FxFindField\findField)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:8438	FxHasField	FxFieldArguments	адрес	hasField	нет	hasField :@ FxAsOperand\asOperand(@(FxHasField\hasField), @(FxOperatorTemplates\binary))	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:9349	FxHasField	FxFieldArguments	адрес	hasField	нет	call :@ @(FxHasField\hasField)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:9813	FxHasField	FxFieldArguments	адрес	hasField	нет	hasField :@ @(FxHasField\hasField)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10034	FxHasField	FxFieldArguments	адрес	hasField	нет	seq.hasField :@ @(FxHasField\hasField)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:8439	FxGetField	FxFieldArguments	адрес	getField	нет	getField :@ FxAsOperand\asOperand(@(FxGetField\getField), @(FxOperatorTemplates\binary))	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:9354	FxGetField	FxFieldArguments	адрес	getField	нет	call :@ @(FxGetField\getField)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:9814	FxGetField	FxFieldArguments	адрес	getField	нет	getField :@ @(FxGetField\getField)	-
+docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx:10035	FxGetField	FxFieldArguments	адрес	getField	нет	seq.getField :@ @(FxGetField\getField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public_families.lmx:851	FxFindField	FxFieldArguments	адрес	findField	нет	call :@ @(FxFindField\findField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public_families.lmx:856	FxHasField	FxFieldArguments	адрес	hasField	нет	call :@ @(FxHasField\hasField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public_families.lmx:861	FxGetField	FxFieldArguments	адрес	getField	нет	call :@ @(FxGetField\getField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx:197	FxFindField	FxFieldArguments	вызов	findField	нет	found :@FxMaybe FxFindField\findField(source label occurrence)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx:205	FxFindField	FxFieldArguments	вызов	findField	нет	found :@FxMaybe FxFindField\findField(source label occurrence)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx:171	FxFindField	FxFieldArguments	адрес	findField	нет	findField :@ @(FxFindField\findField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx:392	FxFindField	FxFieldArguments	адрес	findField	нет	seq.findField :@ @(FxFindField\findField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx:172	FxHasField	FxFieldArguments	адрес	hasField	нет	hasField :@ @(FxHasField\hasField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx:393	FxHasField	FxFieldArguments	адрес	hasField	нет	seq.hasField :@ @(FxHasField\hasField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx:173	FxGetField	FxFieldArguments	адрес	getField	нет	getField :@ @(FxGetField\getField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public.lmx:394	FxGetField	FxFieldArguments	адрес	getField	нет	seq.getField :@ @(FxGetField\getField)	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public_operands.lmx:160	FxFindField	FxFieldArguments	адрес	findField	нет	findField :@ FxAsOperand\asOperand(@(FxFindField\findField), @(FxOperatorTemplates\binary))	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public_operands.lmx:161	FxHasField	FxFieldArguments	адрес	hasField	нет	hasField :@ FxAsOperand\asOperand(@(FxHasField\hasField), @(FxOperatorTemplates\binary))	-
+docs/spec/patterns/LMX_Fn_Receivers/src/public_operands.lmx:162	FxGetField	FxFieldArguments	адрес	getField	нет	getField :@ FxAsOperand\asOperand(@(FxGetField\getField), @(FxOperatorTemplates\binary))	-
+dev/k3-work/astra-web/books/s2499/02a.lm2:11	Copied	Original	чтение	x	да	return: Copied\x	-
+dev/k3-work/astra-web/books/s2499/02b.lm2:11	Copied	Original	чтение	y	да	return: Copied\y	-

@@ -1,0 +1,84 @@
+tools/layout_src.sh:22:        types) echo "types common_table conversion_index conversion_table" ;;
+lmx-dev/kernel-3/tests/conversion_table.lm2:27:        from_row :@KernelLmx ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index int_type)
+lmx-dev/kernel-3/tests/conversion_table.lm2:30:        from_fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) from_row\storage)
+lmx-dev/kernel-3/tests/conversion_table.lm2:32:        newest_fields :@KernelConversionFields (cast: (@KernelConversionFields) newest\storage)
+lmx-dev/kernel-3/tests/conversion_table.lm2:37:        if: ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index long_type) != 0
+lmx-dev/kernel-3/tests/memory.lm2:172:            listed :@ (canonical_roots\type_rows)@
+lmx-dev/kernel-3/tests/memory.lm2:173:            (canonical_roots\type_rows)@ := 0
+lmx-dev/kernel-3/tests/memory.lm2:175:            (canonical_roots\type_rows)@ := listed
+lmx-dev/kernel-3/tests/physical.lm2:56:                types_before := (cast: (@KernelLmx) (roots\type_rows)@)
+lmx-dev/kernel-3/tests/physical.lm2:59:            if: a = 0 || b = 0 || length(a) != 7U || length(b) != 51U || (roots\type_rows)@ != types_before
+lmx-dev/kernel-3/tests/sljit_places.lm2:123:            wrong += asked\differs(lowered "KernelRootFields" "type_rows" (cast: (size_t) ((cast: (@byte) @(one\type_rows)) - 
+lmx-dev/kernel-3/tests/sljit_places.lm2:132:            wrong += asked\differs(lowered "KernelRootFields" "conversion_head" (cast: (size_t) ((cast: (@byte) @(one\conversi
+lmx-dev/kernel-3/tests/sljit_places.lm2:133:            wrong += asked\differs(lowered "KernelRootFields" "conversion_index" (cast: (size_t) ((cast: (@byte) @(one\convers
+lmx-dev/kernel-3/tests/sljit_places.lm2:149:            wrong += asked\differs(lowered "KernelRootFields" "common_rows" (cast: (size_t) ((cast: (@byte) @(one\common_rows)
+lmx-dev/kernel-3/tests/sljit_places.lm2:175:            one :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) Memory\count_size\allocate(1U sizeof
+lmx-dev/kernel-3/tests/sljit_places.lm2:179:            wrong :int asked\differs(lowered "KernelIndexedAssociationFields" 0 sizeof(KernelIndexedAssociationFields))
+lmx-dev/kernel-3/tests/sljit_places.lm2:180:            wrong += asked\differs(lowered "KernelIndexedAssociationFields" "key" (cast: (size_t) ((cast: (@byte) @(one\key)) 
+lmx-dev/kernel-3/tests/sljit_places.lm2:181:            wrong += asked\differs(lowered "KernelIndexedAssociationFields" "value" (cast: (size_t) ((cast: (@byte) @(one\valu
+lmx-dev/kernel-3/tests/sljit_places.lm2:182:            wrong += asked\differs(lowered "KernelIndexedAssociationFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)
+lmx-dev/kernel-3/tests/sljit_places.lm2:183:            wrong += asked\differs(lowered "KernelIndexedAssociationFields" "chain" (cast: (size_t) ((cast: (@byte) @(one\chai
+lmx-dev/kernel-3/tests/sljit_places.lm2:187:            one :@KernelConversionFields (cast: (@KernelConversionFields) Memory\count_size\allocate(1U sizeof(KernelConversio
+lmx-dev/kernel-3/tests/sljit_places.lm2:191:            wrong :int asked\differs(lowered "KernelConversionFields" 0 sizeof(KernelConversionFields))
+lmx-dev/kernel-3/tests/sljit_places.lm2:192:            wrong += asked\differs(lowered "KernelConversionFields" "from" (cast: (size_t) ((cast: (@byte) @(one\from)) - base
+lmx-dev/kernel-3/tests/sljit_places.lm2:193:            wrong += asked\differs(lowered "KernelConversionFields" "to" (cast: (size_t) ((cast: (@byte) @(one\to)) - base)))
+lmx-dev/kernel-3/tests/sljit_places.lm2:194:            wrong += asked\differs(lowered "KernelConversionFields" "receiver" (cast: (size_t) ((cast: (@byte) @(one\receiver)
+lmx-dev/kernel-3/tests/sljit_places.lm2:195:            wrong += asked\differs(lowered "KernelConversionFields" "forbidden" (cast: (size_t) ((cast: (@byte) @(one\forbidde
+lmx-dev/kernel-3/tests/sljit_places.lm2:196:            wrong += asked\differs(lowered "KernelConversionFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base
+lmx-dev/kernel-3/tests/sljit_places.lm2:200:            one :@KernelCommonFields (cast: (@KernelCommonFields) Memory\count_size\allocate(1U sizeof(KernelCommonFields)))
+lmx-dev/kernel-3/tests/sljit_places.lm2:204:            wrong :int asked\differs(lowered "KernelCommonFields" 0 sizeof(KernelCommonFields))
+lmx-dev/kernel-3/tests/sljit_places.lm2:205:            wrong += asked\differs(lowered "KernelCommonFields" "left" (cast: (size_t) ((cast: (@byte) @(one\left)) - base)))
+lmx-dev/kernel-3/tests/sljit_places.lm2:206:            wrong += asked\differs(lowered "KernelCommonFields" "right" (cast: (size_t) ((cast: (@byte) @(one\right)) - base))
+lmx-dev/kernel-3/tests/sljit_places.lm2:207:            wrong += asked\differs(lowered "KernelCommonFields" "common" (cast: (size_t) ((cast: (@byte) @(one\common)) - base
+lmx-dev/kernel-3/tests/sljit_places.lm2:208:            wrong += asked\differs(lowered "KernelCommonFields" "next" (cast: (size_t) ((cast: (@byte) @(one\next)) - base)))
+lmx-dev/kernel-3/tests/sljit_places.lm2:2342:        source :@char "Probe:\n    import: @layout\n    all:\n        return: int\n        spelled:\n            r0 :@KernelL
+lmx-dev/kernel-3/tests/types_arenas.lm2:359:            row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+docs/core_catalog/bindings/math.lm2:40384:                wt_wcoeffs_level_type_rows_cols_to_ref_double:
+docs/core_catalog/bindings/math.lm2:40815:        wavelib_mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int_wt_219477730776 :: math.transform\wavelib\case\mixed_wt
+docs/core_catalog/bindings/math.lm2:40855:        getWT2Coeffs :@wavelib_mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int_wt_219477730776 @(math.transform\wavelib
+docs/core_catalog/bindings/math.lm2:40912:    getWT2Coeffs :@math.transform\wavelib\wavelib_mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int_wt_219477730776 @(mat
+docs/core_catalog/signatures/components/base_wavelib.lmx:64:        getWT2Coeffs :: math.transform\wavelib\case\mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int\w
+docs/core_catalog/signatures/components/base_wavelib.lmx:126:        getWT2Coeffs :: math.transform\wavelib\case\mixed_wt2_object_ref_double_int_ref_char_ref_int_ref_int\
+lmx-dev/redesign/astra/03-KERNEL-3-ARCHITECTURE.ru.md:58:Индекс конвертаций примитивов сохранён: [`conversion_index.lm2`](../../kernel-
+lmx-dev/redesign/astra/03-KERNEL-3-ARCHITECTURE.ru.md:121:В черновике `FrameTypes` создаёт описание в арене вызова и через `Typ
+lmx-dev/redesign/astra/04-MIGRATION-STATUS.ru.md:42:- Старый индекс конвертации примитивов сохранён отдельно как `conv
+src/kernel/arena/ownership.lm2:167:                if: (roots\type_rows)@ = 0
+src/kernel/arena/ownership.lm2:314:                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+src/kernel/arena/ownership.lm2:325:                row := (cast: (@KernelLmx) (roots\type_rows)@)
+src/kernel/arena/ownership.lm2:351:                row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+src/kernel/arena/ownership.lm2:374:                    tail :@KernelLmx (cast: (@KernelLmx) (into\type_rows)@)
+src/kernel/arena/ownership.lm2:376:                        (into\type_rows)@ := head
+src/kernel/arena/ownership.lm2:383:                (roots\type_rows)@ := 0
+src/kernel/cdoor/layout.lm2:73:            type_rows :@@
+src/kernel/cdoor/layout.lm2:84:            conversion_head :@@, conversion_index :@@
+src/kernel/cdoor/layout.lm2:116:            common_rows :@@
+src/kernel/cdoor/layout.lm2:128:        KernelIndexedAssociationFields:
+src/kernel/cdoor/layout.lm2:134:        KernelConversionFields:
+src/kernel/cdoor/layout.lm2:140:        KernelCommonFields:
+src/kernel/thread/collection.lm2:142:                    row_of_type :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+src/kernel/types/common_table.lm2:23:                record :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\
+src/kernel/types/common_table.lm2:26:                fields :@KernelCommonFields (cast: (@KernelCommonFields) record\storage)
+src/kernel/types/common_table.lm2:31:                fields\next := (cast: (@KernelLmx) (roots\common_rows)@)
+src/kernel/types/common_table.lm2:32:                (roots\common_rows)@ := record
+src/kernel/types/common_table.lm2:44:                row :@KernelLmx (cast: (@KernelLmx) (roots\common_rows)@)
+src/kernel/types/common_table.lm2:46:                    fields :@KernelCommonFields (cast: (@KernelCommonFields) row\storage)
+src/kernel/types/conversion_index.lm2:5:    ConversionIndex:
+src/kernel/types/conversion_index.lm2:18:                row :@KernelLmx Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), are
+src/kernel/types/conversion_index.lm2:21:                fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+src/kernel/types/conversion_index.lm2:28:                    ConversionIndex\arena_head_index_count\fill(arena head index 64U)
+src/kernel/types/conversion_index.lm2:31:                    if: ConversionIndex\buckets_row\put(buckets row) > 8U
+src/kernel/types/conversion_index.lm2:32:                        ConversionIndex\arena_head_index_count\fill(arena head index 2U * length(buckets))
+src/kernel/types/conversion_index.lm2:46:                    row := (cast: (@KernelLmx) slots[ConversionIndex\address_count\bucket(key, length(buckets))])
+src/kernel/types/conversion_index.lm2:48:                    fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+src/kernel/types/conversion_index.lm2:76:                fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+src/kernel/types/conversion_index.lm2:79:                    return: ConversionIndex\text_count\hash((cast: (@char) spelling\storage) length(spelling)) & (count - 1U)
+src/kernel/types/conversion_index.lm2:80:                return: ConversionIndex\address_count\bucket((fields\key)@ count)
+src/kernel/types/conversion_index.lm2:96:                fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+src/kernel/types/conversion_index.lm2:98:                at :size_t ConversionIndex\row_count\bucket(row length(buckets))
+src/kernel/types/conversion_index.lm2:105:                    walked :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) other\storage)
+src/kernel/types/conversion_index.lm2:122:                    ConversionIndex\buckets_row\put(buckets row)
+src/kernel/types/conversion_index.lm2:123:                    fields :@KernelIndexedAssociationFields (cast: (@KernelIndexedAssociationFields) row\storage)
+src/kernel/types/conversion_table.lm2:48:                record :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) ar
+src/kernel/types/conversion_table.lm2:51:                fields :@KernelConversionFields (cast: (@KernelConversionFields) record\storage)
+src/kernel/types/conversion_table.lm2:58:                older :@KernelLmx ConversionIndex\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) sou
+src/kernel/types/conversion_table.lm2:65:                    if: ConversionIndex\arena_head_index_key_value\add(arena roots\conversion_head roots\conversion_index key_cel

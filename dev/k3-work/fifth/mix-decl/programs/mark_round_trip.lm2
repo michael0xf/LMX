@@ -1,0 +1,22 @@
+# the text of a record with marks, read back and written again, is the same text
+Record:
+    {color: red} value :int 7 {end: red}
+    other :int 7 {m} 8
+    third :int 1 {m} + 2
+MarkTrip:
+    import: @layout
+    return: int
+    run:
+        first :@KernelLmx sys.toLmx(@Record)
+        again :@KernelLmx sys.fromLmx(first)
+        second :@KernelLmx sys.toLmx(again)
+        if: length(first) != length(second)
+            return: 1
+        a :@char (cast: (@char) first\storage)
+        b :@char (cast: (@char) second\storage)
+        i :size_t 0U
+        while: i < length(first)
+            if: a[i] != b[i]
+                return: 2
+            i := i + 1U
+        return: 0

@@ -1,0 +1,7 @@
+# a mark before a sign stays in the expression
+Record:
+    value :int 7 {m} + 1
+MarkProbe:
+    return: int
+    run:
+        return: Record\value

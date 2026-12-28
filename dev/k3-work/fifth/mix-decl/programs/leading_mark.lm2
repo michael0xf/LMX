@@ -1,0 +1,6 @@
+Record:
+    value :int {red} 7
+MarkProbe:
+    return: int
+    run:
+        return: Record\value

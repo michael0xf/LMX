@@ -1,0 +1,1 @@
+operator_thread_table	../programs/operator_thread_table.lm2	-	0	a made Thread takes a copy of its maker sys.operators; what either adds after is its own

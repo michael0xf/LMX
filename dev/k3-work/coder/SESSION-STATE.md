@@ -455,3 +455,12 @@ Author, 28 December (via fable_pc): «Смысл регистрации — оп
 
 ## 28 December, 13:23
 231 from me is done and told to opus: apply_generic + apply_bigintletter (main 8e5e1a6ca). Open finding (not mended): throws: copy(@list of the root) in a made Thread's method -> post refused "no catch" (direct name passes). Operators = 232 (store, fromLmx build reads it, both executors) - opus places; do not start before.
+
+## 28 December, 14:15
+copy(@list) finding closed: copy-frames (mac) heals it; rows cbb540aec (copied-throws-rows.tsv) told opus. Product kernel comes from the sources TREE (tool = translator only). Library failure: probe's fault (helper recounts). Now item 48(a): sys.operators store; haiku probes []lmx arrays (dev/k3-work/haiku/probe-refarray).
+
+## 28 December, 16:00 (item 48 (a), operators)
+Built over be5e0b91d + generic + bigintletter + mac copy-frames: apply_operatorstore.py (`sys.operators`, per actor, root cell) and apply_operatorread.py (Reader
+takes the table at the start of a reading; a registered path between two operands is an operator; walk + interpreter call by the head path). 30/30, generations
+equal: operator_store, operator_read_interp (interpreter road). apply_operatorcopy.py (sys.thread copies the table, fable_pc) written, being run (g615).
+Not done: sys.translate road (with sonnet), unary backquoted forms, aliases (matched by the method's path, not by resolving written names).

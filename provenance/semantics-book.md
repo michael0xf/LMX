@@ -1329,7 +1329,7 @@ Holder:
 <a id="receiver-args-only"></a>
 ### Одиночное объявление и группа типа
 
-Одиночная форма `a :int 5` объявляет именованное место с требованием `int` и значением `5`. Двоеточие примыкает к типу; пробелы отделяют имя и значение. `a :T b` использует ранее полученный дескриптор T. В обычном потоке `a T b` остаются тремя значениями. Операторы объявления допустимы в DATA и CODE; в CODE они создают локальные места текущего вызова.
+Одиночная форма `a :int 5` объявляет именованное место с требованием `int` и значением `5`. Двоеточие примыкает к типу; пробелы отделяют имя и значение. `a :T b` использует ранее полученный дескриптор T. В обычном потоке `a T b` остаются тремя значениями. Объявление берёт одно значение: в `x :int 1 2` место `x` получает 1, а `2` остаётся следующим значением того же списка: в DATA это ещё одно поле, в CODE выражение, значение которого никто не взял. Операторы объявления допустимы в DATA и CODE; в CODE они создают локальные места текущего вызова.
 
 ```lmx
 count :int 1
@@ -2128,7 +2128,7 @@ Input places and defaults belong to `parent(C)`; `args` in `call` is supplied ar
 <a id="receiver-args-only"></a>
 ### Single declarations and type groups
 
-The single form `a :int 5` declares a named place requiring `int` with value `5`. The colon adjoins the type; spaces separate the name and value. `a :T b` uses a previously obtained descriptor T. In an ordinary stream, `a T b` remain three values. Declaration operators are valid in DATA and CODE; in CODE they create local places of the current call.
+The single form `a :int 5` declares a named place requiring `int` with value `5`. The colon adjoins the type; spaces separate the name and value. `a :T b` uses a previously obtained descriptor T. In an ordinary stream, `a T b` remain three values. A declaration takes one value: in `x :int 1 2` the place `x` receives 1, and `2` remains the next value of the same list: one more field in DATA, an expression whose value nobody takes in CODE. Declaration operators are valid in DATA and CODE; in CODE they create local places of the current call.
 
 ```lmx
 count :int 1

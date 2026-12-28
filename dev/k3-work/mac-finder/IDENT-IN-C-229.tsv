@@ -1,0 +1,26 @@
+# Таблица для mac-haiku/opus: места, где имя из исходника попадает в C-текст. Только чтение, kernel-3 на main (96304a03b, ядро 229). Без повторов.
+# ОБЩИЕ МЕТОДЫ (определения): spelled_prefix l1_text.lm2:34 (одна запись имени: платформа и C99), quoted_prefix l1_text.lm2:57 (lmq_q / lmq_x / lmw_, никогда не 0), identifier l1_text.lm2:93, name_piece/hex l1_text.lm2:69-92, ident l1_text.lm2:422 (пишет через ident_job l1_text.lm2:494/497), ident_put l1_emit_decl.lm2:165 (write, write_function), ident_operand l1_emit_expr.lm2:378 (write).
+# ИМЯ С ОБРАТНЫМИ КАВЫЧКАМИ: в ident_put (l1_emit_decl.lm2:173-178), в ident_operand (l1_emit_expr.lm2:416-421), в ident (l1_text.lm2:428-436): кавычки снимаются, имя идёт через quoted_prefix. Имя с пробелом внутри кавычек (`x y`) не является C-идентификатором: identifier\name = 0, quoted_prefix даёт lmq_x, и байты пишутся шестнадцатеричными парами. Голое имя с пробелом не может попасть в C.
+# ПРЯМАЯ ЗАПИСЬ В C (вне общих методов): (1) l1_emit_expr.lm2:421 — `c.x` (внешний символ C): bytes\add(word_text word_size) пишет имя как есть после spelled_prefix (door_prefix), без правила кавычек; (2) l1_emit_decl.lm2:838 — text_put\add(guard): имя охраны #if пишется сырым текстом из Target\guard_name_count\condition; (3) builder.lm2:1138 — LowerOut: `lmx_file_` + имя файла пишется сырым в lowered-текст (не C-выход напрямую, но имя попадает в C-имя корня).
+# ident в l1_text.lm2:422 существует; в вызовах C-писца напрямую его нет, он идёт только через ident_job.
+файл	строка	метод (ближайшая группа)	общий писец	через общий метод?	код (фрагмент)
+l1_emit_decl.lm2	393	write	через общий идентификатор	да	if: ident_put\write(printed printed_size) != 0
+l1_emit_decl.lm2	396	else	через общий идентификатор	да	if: ident_put\write_function(printed printed_size) != 0
+l1_emit_decl.lm2	446	write	через общий идентификатор	да	return: ident_put\write((cast: (@char) name\storage) length(name))
+l1_emit_decl.lm2	514	write	через общий идентификатор	да	if: text_put\add(" (*") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(")(") != 0
+l1_emit_decl.lm2	549	write	через общий идентификатор	да	if: text_put\add(" ") != 0 || ident_put\write((cast: (@char) alias\storage) length(alias)) != 0
+l1_emit_decl.lm2	626	write	через общий идентификатор	да	if: text_put\add("typedef enum ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(" {\n") != 0
+l1_emit_decl.lm2	640	write	через общий идентификатор	да	if: text_put\add("    ") != 0 || ident_put\write((cast: (@char) item\storage) length(item)) != 0 || text_put\add(" = ") != 0
+l1_emit_decl.lm2	648	write	через общий идентификатор	да	if: text_put\add("\n} ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
+l1_emit_decl.lm2	720	write	через общий идентификатор	да	if: ret_cell = 0 && (text_put\add("void ") != 0 || ident_put\write_function((cast: (@char) name\storage) length(name)) != 0)
+l1_emit_decl.lm2	788	write	через общий идентификатор	да	if: ret_cell = 0 && (text_put\add("void ") != 0 || ident_put\write_function((cast: (@char) name\storage) length(name)) != 0)
+l1_emit_decl.lm2	838	write	прямая запись текста (аргумент не литерал)	нет	if: guard != 0 && (text_put\add("#if ") != 0 || text_put\add(guard) != 0 || text_put\add("\n") != 0)
+l1_emit_expr.lm2	994	classify	через общий идентификатор	да	glued :int ident_operand\write(chars + lead n - lead - trail was_deref)
+l1_emit_expr.lm2	1010	classify	через общий идентификатор	да	return: ident_operand\write(chars + 1U n - 1U was_deref)
+l1_emit_expr.lm2	1060	classify	через общий идентификатор	да	return: ident_operand\write(chars n was_deref)
+l1_emit_expr.lm2	1326	step	через общий идентификатор	да	return: ident_operand\write(bare_chars length(bare_name) 0)
+l1_text.lm2	494	sink	через общий идентификатор	да	ident_job:
+l1_text.lm2	497	ident_job	через общий идентификатор	да	if: ident\write(data count) != 0
+l1_emit_expr.lm2	418-421	ident_operand: write	прямая запись c.x	нет	bytes\add(word_text word_size) — имя C-символа как есть
+l1_emit_decl.lm2	838	(писец охраны #if)	прямая запись текста	нет	text_put\add(guard)
+builder.lm2	1138	made (lmx_file_)	прямая запись в LowerOut	нет	LowerOut\text_bytes_count_to_int\add(built name)

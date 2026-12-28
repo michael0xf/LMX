@@ -50,3 +50,22 @@ edit('runtime.lm2', [
     (315, '            return: 0', '            SljitState\\cells_sizes\\closed(s n)\n            return: 0'),
 ])
 print('part 1 done: runtime.lm2 (links.lm2 and the closed calls are not in this file yet)')
+
+edit('links.lm2', [
+    # init: the hook is the emitter's own link emitter type
+    (29, '            hook :@Emitter @(RuntimeLinks\\dispatch\\emit)',
+         '            hook :@SljitEmit\\LinkEmitter @(RuntimeLinks\\dispatch\\emit)'),
+    # bind: the local array and its counters become the emitter's cells and sizes; the calls read them as they are
+    (110, '            local :[212]@', '            local :@@ SljitState\\to_cells\\new()'),
+    (111, '            counters :[10]size_t', '            counters :@size_t SljitState\\to_sizes\\new()'),
+    (112, '            if: RuntimeSljit\\shape\\inspect(@local[0] @counters[0] group body 0) != 0',
+          '            if: RuntimeSljit\\shape\\inspect(local counters group body 0) != 0'),
+    (113, '                return: 15', '                SljitState\\cells_sizes\\closed(local counters)\n                return: 15'),
+    (116, '                return: 16', '                SljitState\\cells_sizes\\closed(local counters)\n                return: 16'),
+    (126, '                row[5U + i] := local[135U + i]', '                row[5U + i] := SljitState\\place\\type(local i)'),
+    (134, '                return: 0', '                SljitState\\cells_sizes\\closed(local counters)\n                return: 0'),
+    (138, '                return: 16', '                SljitState\\cells_sizes\\closed(local counters)\n                return: 16'),
+    (143, '                return: outcome', '                SljitState\\cells_sizes\\closed(local counters)\n                return: outcome'),
+    (145, '            return: 0', '            SljitState\\cells_sizes\\closed(local counters)\n            return: 0'),
+])
+print('links.lm2 part: init hook, bind pair, place type, closed before the returns of bind')

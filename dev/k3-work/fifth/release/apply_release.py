@@ -195,7 +195,7 @@ if os.path.isdir(tests) and os.path.exists(case):
     io.open(os.path.join(tests, "names_checkpoint.lm2"), "wb").write(io.open(case, "rb").read())
     table = os.path.join(kernel, "..", "..", "..", "tools", "lmx_dev", "acceptance_cases.tsv")
     if os.path.exists(table):
-        row = "names_checkpoint\tnames_checkpoint.lm2\tNamesCheckpoint\\run\t0\n"
+        row = "names_checkpoint\tnames_checkpoint.lm2\tNamesCheckpoint\\run\t0\ta table of names grows inside an open checkpoint and returns, and inside a kept one\n"
         text = io.open(table, encoding="utf-8", newline="").read()
         if "\nnames_checkpoint\t" not in text:
             io.open(table, "w", encoding="utf-8", newline="").write(text + ("" if text.endswith("\n") else "\n") + row)

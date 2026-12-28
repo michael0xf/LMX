@@ -1,0 +1,65 @@
+# LETTERS WITH A LIBRARY'S NUMBERS TO A MADE THREAD (coder, 28 December): a `decimal`, a `bigint` and a `real` go as inputs, each comes back doubled. 0, or 1 where
+# one of the three did not come back right
+Numbers:
+    dec:
+        d :decimal
+        return: decimal
+        made:
+            return: d * 2
+    big:
+        b :bigint
+        return: bigint
+        made:
+            return: b * 2
+    rea:
+        r :real
+        return: real
+        made:
+            return: r * 2
+Got:
+    good :int 0
+    dec:
+        d :decimal
+        put:
+            if: d = 1.0
+                Got\good := Got\good + 1
+    big:
+        b :bigint
+        put:
+            if: b = 14
+                Got\good := Got\good + 10
+    rea:
+        r :real
+        put:
+            if: r = 1.5
+                Got\good := Got\good + 100
+Counted:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            Counted\worker := sys.thread(@Numbers)
+            other :@ Counted\worker
+            post:
+                ask:
+                    other\dec\made(0.5)
+                answer:
+                    Got\dec\put
+            post:
+                ask:
+                    other\big\made(7)
+                answer:
+                    Got\big\put
+            post:
+                ask:
+                    other\rea\made(0.75)
+                answer:
+                    Got\rea\put
+        if: Counted\n < 400 && Got\good != 111
+            sys.endturn()
+        sys.platform\text_code\line("good", Got\good)
+        return: (cast: (int) (Got\good != 111))
+Counted\go()

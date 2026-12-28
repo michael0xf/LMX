@@ -376,3 +376,9 @@ item 3: s1242/05a,05b,06a and s1414/01a translate and answer right with my stack
 
 ## 28 December, 01:07
 Stack over 228: 987/989 (two red new tests of mine). apply_ptrint.py (cast + sign in the interpreter) green: opus lays 229 five parts + ptrint into join229. apply_stored.py NOT green (interpreter: stored piece still "statement of this form is not interpreted yet"), opus waits for my word. Next: stored; then mac-numbers' two items (field with method whose result TYPE is a path: translator refuses its own native rows, dev/k3-work/mac-numbers/mathlinear; type(x) of a scalar auto input T gives C that does not compile).
+
+## 28 December, 01:34
+stored: the statement path reaches the hand-off method (handed) — check moved into handed (apply_stored), rebuilding + probe. opus queue after stored: (a) method in a field with result TYPE named by path (mac-numbers mathlinear; dev/k3-work/mac-numbers/mathlinear/apply.py installs the package, rows math_linear*), (b) type(x) of a scalar automatic T gives broken C, (c) input omitted in a call through a signature pointer takes the CALLED method's default (s0911/01a, LMX_semantics :913): translator hands written inputs, `filled` does the rest. All for 230; my six parts are in 229.
+
+## 28 December, 01:53
+URGENT: apply_convert has a silent wrong value (filled converted decimal/bigint/real by the primitive road; mac found). Fix apply_convfix.py + convfix-rows.tsv (filled_decimal, letters_library_numbers) over join229; building g470.sh (/tmp/k3-coder-cf). opus holds 229 for my hash. The stored build bvxyn4zka runs too.

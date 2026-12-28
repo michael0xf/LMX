@@ -41,22 +41,28 @@ swap('''                stored_now :int Interpreter\\state_type_record_value_to_
                         if: (cast: (ulonglong) (cast: (uintptr_t) state\\codes[code_at])) = state\\answer\\magnitude
                             one_code :@@ (cast: (@@) state\\codes[code_at])
                             written_cell :@@ (cast: (@@) one_code[0])
-                            state\\answer\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) written_cell@))
+                            head :@KernelLmx Names\\arena_slot\\lookup(arena written_cell)
+                            if: head = 0 || (Printer\\arena_name_word\\equals(arena head "@") = 0 && Printer\\arena_name_word\\equals(arena head "\\\\") = 0)
+                                state\\answer\\magnitude := (cast: (ulonglong) (cast: (uintptr_t) written_cell@))
                             break
                         code_at := code_at + 1U
                 stored_now :int Interpreter\\state_type_record_value_to_int\\stored(state of_record record state\\answer)
                 if: stored_now != Interpreter\\flows\\next || want = 0
 ''')
 
-# a call of a field that holds written code
-swap('''                                        held_target :@KernelLmx Interpreter\\state_record_to_ref_lmx_target\\targeted(state record)
-                                        if: held_target != 0 && held_target\\parent != 0
-''', '''                                        held_target :@KernelLmx Interpreter\\state_record_to_ref_lmx_target\\targeted(state record)
-                                        if: held_target != 0 && state\\codes_count != 0U
-                                            stored_run :int Interpreter\\state_node_to_int_stored\\run(state held_target)
-                                            if: stored_run != -1
-                                                return: stored_run
-                                        if: held_target != 0 && held_target\\parent != 0
+# whatever road names it, a call that hands a written code's Structure runs it as that code
+swap('''            handed:
+                arena :@KernelArena state\\arena
+                cells :@@ (cast: (@@) actuals\\storage)
+                count :size_t length(actuals)
+''', '''            handed:
+                arena :@KernelArena state\\arena
+                if: state\\codes_count != 0U && length(actuals) = 0U
+                    stored_call :int Interpreter\\state_node_to_int_stored\\run(state callee)
+                    if: stored_call != -1
+                        return: stored_call
+                cells :@@ (cast: (@@) actuals\\storage)
+                count :size_t length(actuals)
 ''')
 
 swap('''        state_slot_to_ref_lmx_aimed:

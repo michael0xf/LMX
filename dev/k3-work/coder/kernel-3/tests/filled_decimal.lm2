@@ -1,0 +1,34 @@
+# filled_decimal.lm2 (coder, 28 December 2026): a library's number takes no primitive conversion at a call by a record: refused, never a wrong value
+include: "<stddef.h>"
+include: "<string.h>"
+FillNumber:
+    d :decimal
+FilledDecimal:
+    import: @layout
+    named:
+        text :@char
+        return: @KernelLmx
+        read:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            return: L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        target :@KernelLmx (cast: (@KernelLmx) @FillNumber)
+        places :@@ (cast: (@@) Memory\count_size\allocate(8U sizeof(@)))
+        words :@char 0
+        if: places = 0
+            return: 1
+        part :@KernelLmx FilledDecimal\named\read("d :double 0.5\n")
+        if: part = 0
+            return: 2
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target part places @words) != 1
+            return: 3
+        whole :@KernelLmx FilledDecimal\named\read("d :int 5\n")
+        if: whole = 0
+            return: 4
+        words := 0
+        if: Calls\arena_group_actuals_places_words_to_int\filled(arena target whole places @words) != 1 || words = 0
+            return: 5
+        return: 0

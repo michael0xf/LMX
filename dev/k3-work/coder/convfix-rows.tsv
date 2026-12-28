@@ -1,0 +1,2 @@
+filled_decimal	filled_decimal.lm2	FilledDecimal\run	0	packages: number; a decimal input takes no primitive conversion at a call by a record: refused, not a wrong value
+letters_library_numbers	../programs/letters_library_numbers.lm2	-	0	packages: number; a decimal, a bigint and a real input by letters to a made Thread, each answer read back right

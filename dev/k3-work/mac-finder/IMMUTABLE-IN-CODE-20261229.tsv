@@ -1,0 +1,58 @@
+# immutable в CODE (локальное объявление и merge в теле метода). Для mac-sonnet, по запросу mac-opus. Только чтение. Тела методов в приёмке с immutable: не найдены (см. последний раздел); строки ниже — книга, спека, слова автора, решения, черновики.
+источник	файл:строка	цитата_дословно	чьё_слово	на_какой_вопрос_отвечает
+книга ru	html/LMX_semantics.ru.md:1642-1647	`immutable` | Защищает значение через все ссылки на него	книга (авторский текст)	что такое модификатор в целом
+книга ru	html/LMX_semantics.ru.md:1658-1664	`immutable` применяется к примитиву, выбранному дереву Structure или Array с его дескриптором и элементами. Защита охватывает всё построенное значение...	книга	что защищено: место, цель, ветвь
+книга ru	html/LMX_semantics.ru.md:1660	Все ссылки на полученное значение видят одну неизменяемую цель. Передача, возврат и сохранение сохраняют её идентичность...	книга	что защищено через другие имена и передачу
+книга ru	html/LMX_semantics.ru.md:1662	Новое значение получает отметку immutable до публикации, после обычной предварительной проверки.	книга	когда проверяется «ссылается только на неизменяемое»
+книга ru	html/LMX_semantics.ru.md:1664-1671	Перед публикацией проверяется всё создаваемое immutable-дерево. ... Сохранённая ссылка на внешний объект | Проверить, что цель уже immutable; по ссылке дальше не идти	книга	когда и как проверяется ссылка
+книга ru	html/LMX_semantics.ru.md:1677	Проверка завершается до публикации всего immutable-результата. При отказе частичный результат не публикуется; ранее выполненные эффекты и записи не откатываются.	книга	что бывает при отказе
+книга ru	html/LMX_semantics.ru.md:1679	Интерпретатор отклоняет запись в immutable до изменения значения. Скомпилированный L3 отклоняет её один раз, при компиляции. ... В скомпилированном L2 автоматической проверки нет.	книга	запись по указателю, через другое имя
+спека ru	docs/spec/LMX_semantics.ru.md:1427-1441	`const` защищает место... У указателя `const` запрещает замену самого указателя; защиту его цели задаёт `immutable`.	спека (по книге 9.3.1)	что защищено: привязка, указатель, цель
+спека ru	docs/spec/LMX_semantics.ru.md:1441	Сам парсер сохраняет const, immutable, independent и их аргументы в графе: он не исполняет их...Семантический анализ при компиляции может заранее отвергнуть доказанно недопустимое употребление.	спека	когда проверяется (парсер / компиляция)
+спека ru	docs/spec/LMX_semantics.ru.md:801	В CODE объявление действует при достижении своей строки. Модификаторы context, required, const, immutable и independent применяют свои контракты через тот же механизм	спека	модификатор в CODE: действует с его строки
+спека ru	docs/spec/LMX_semantics.ru.md:1476-1480	Запись в защищённое значение: Сам вызов метода не снимает защиты его цели. Запись в защищённое место интерпретатор отклоняет до изменения... Изменение локальной копии аргумента или перепривязка локальной ссылки не меняют защищённую цель.	спека	запись через локальную ссылку, вызов
+спека ru	docs/spec/LMX_semantics.ru.md:1479	Построение нового значения, в том числе через merge, не снимает защиту исходного, а локальные кадры не публикуются в граф автоматически.	спека	merge и выход из блока (кадр)
+спека ru	docs/spec/LMX_semantics.ru.md:2331, 2370	R06: При записи в привязку исполнения действует её const, при изменении значения — его immutable. B18: Через ссылку пытаются ... изменить само immutable-значение | Запись отвергается	спека (контракт исполнения)	запись через ссылку
+спека ru	docs/spec/LMX_semantics.ru.md:3244	Merge встречает квалифицированную independent immutable ветвь... сохраняется исходный физический ... (14.3.3)	спека	merge: что с ветвью
+книга ru	html/LMX_semantics.ru.md:2617	Ветвь с обоими квалификаторами independent и immutable сохраняет исходную физическую ссылку после предварительной проверки неизменяемости.	книга (14.3.3)	merge: что с ветвью
+книга ru	html/LMX_semantics.ru.md:3125,3132	Вечная ветвь — запечатанная ветвь с обоими квалификаторами independent и immutable... Владелец удерживает каждое созданное вхождение до уничтожения всей своей арены... Объявление допустимо и внутри обычного тела.	книга (§23 eternal)	время жизни (выход из блока): только для вечной ветви
+книга ru	html/LMX_semantics.ru.md:1414	Модификаторы const, immutable и independent разобраны в §9.3.	книга	ссылка
+автор	build/texts/journal/2026-10-13.md:23	«а если бы это p было внутри метода? Что тогда? Действовать надо абсолютно однотипно. Метод при объявлении не выполняется — очевидно.»	автор (ответ на вопрос о p в методе)	local immutable declaration в методе: отказ при построении, как у метода
+автор	build/texts/journal/2026-10-13.md:23	«создание immutable F с Mutable должно отказать»	автор	local immutable declaration в методе
+автор	build/texts/journal/2026-10-12.md:25	«independent: const: immutable: должен лежать в старой арене, всё остальное --нет; неизменяемость касается вообще всего такого графа, если неименяемость обеспечит нельзя то это ошибка построения должна быть»	автор (через Codex/текущий чат)	что защищено (весь граф) и отказ при построении
+автор	build/texts/journal/2026-10-12.md:33	«…реализуйте проверку на предка как я выше описал и возможность объявлять это все отнюдь не в корне message»	автор	проверка предка; можно ли объявлять не в корне
+автор	build/texts/journal/2026-10-10.md:10	«При построении корневой Structure immutable обнаруживает уже сохранённую ссылку на изменяемый объект» — ответ: «Как immutable может вдруг содержать ссылку на изменяемый объект?… Сделай обыкновенный throws для интерпретатора»	автор	когда отказ: throw / построение
+автор	dev/k3-work/texts/book-sources/quotes.tsv:495-499 (2026-12-06-no-locks-in-arenas.md:13)	«У нас межу аренами читаются только неизменяемые independent: immutable!»	автор	что читает другой поток (не CODE-локал)
+черновик	dev/k3-actors/fable/MODIFIER-TABLES-20261229.md (раздел «A write through a pointer…»)	запись через указатель на элемент immutable: адрес берётся, запись в интерпретаторе молча	фабл (черновик, не слово автора)	запись через указатель (интерпретатор, L2/L3)
+черновик	dev/k3-actors/fable/MODIFIER-TABLES-20261229.md («Not ruled»)	Whether a copy of an INNER part of an immutable tree is immutable when the word lies outside the copy: the book speaks of the original only.	фабл	копия внутренней части
+черновик	dev/k3-actors/fable/WALK-NOTES-20261222.md:408-425	## 17. A path reads the place; the number through a path is immutables,книга	документы: кто, когда, что проверяется «ссылается только на неизменяемое» — книга говорит: перед публикацией, при построении	—	—
+
+# Книга молчит (список)
+molchit	1	выход из блока (кадра) для локального immutable: книга не говорит, что с ним при выходе; есть только вечная ветвь (3125, 3132) и «локальные кадры не публикуются в граф» (спека 1479).		
+molchit	2	чтение через другой путь и через копию внутренней части immutable (фабл, «Not ruled»).		
+molchit	3	запись через указатель, полученный из C или арифметики: книга не говорит; фабл — не ловится, та же граница, что в компилированном L2.		
+molchit	4	что такое «ссылается только на неизменяемое» для локального объявления в методе: книга говорит про DATA и построение; авторский ответ 13 октября — «однотипно с объявлением метода» (отказ при создании), в книге этого нет.		
+molchit	5	local immutable в CODE: конкретного отказа на уровне строки кода книга не описывает; только «действует при достижении своей строки» (801).		
+
+# Приёмка: immutable в CODE (тела методов)
+строка	программа	ожидание	что проверяет (из примечания)
+в CODE нет	—	—	грепом по lmx-dev/kernel-3/tests и programs с отступом ≥8 пробелов: имя immutable стоит в тексте строк (tests/immutable_interp.lm2, tests/interpreter_check.lm2:223) и в прототипах (tests/header-p0-input.txt:167–221, tests/l1_emit_decl.lm2:174,185). Отдельного local immutable в теле метода нет.
+строка	immutable_read	immutable_read.lm2	0
+строка	immutable_frame_copy	immutable_frame_copy.lm2	83
+строка	store_name_immutable	../programs/store_name_immutable.lm2	abort
+строка	group_by_name_immutable	../programs/group_by_name_immutable.lm2	abort
+строка	compound_name_immutable	../programs/compound_name_immutable.lm2	abort
+строка	step_under_immutable	../programs/step_under_immutable.lm2	refused:11 a step of a path takes a physical field
+строка	merge_held_link	../programs/merge_held_link.lm2	1
+строка	merge_held_one_only	../programs/merge_held_one_only.lm2	10
+строка	merge_held_mutable	../programs/merge_held_mutable.lm2	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable
+строка	merge_held_immutable_target	../programs/merge_held_immutable_target.lm2	2
+строка	immutable_build_plain	../programs/immutable_build_plain.lm2	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable
+строка	immutable_build_path	../programs/immutable_build_path.lm2	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable
+строка	immutable_build_nested	../programs/immutable_build_nested.lm2	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable
+строка	immutable_build_one_line	../programs/immutable_build_one_line.lm2	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable
+строка	immutable_build_inside	../programs/immutable_build_inside.lm2	3
+строка	immutable_build_method	../programs/immutable_build_method.lm2	9
+строка	immutable_build_const	../programs/immutable_build_const.lm2	5
+строка	immutable_interp	immutable_interp.lm2	0
+строка	kw_bare	../programs/kw_bare.lm2	refused:11 the place is immutable: nothing writes it

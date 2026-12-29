@@ -21,7 +21,16 @@ def change(name, pairs):
     path.write_bytes(text.replace("\n", newline).encode("utf-8"))
 
 
+change("layout.lm2", [(
+    "            first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk\n",
+    "            first :@KernelChunk, last :@KernelChunk, eternal_first :@KernelChunk, eternal_last :@KernelChunk\n"
+    "            # the bytes of the chunk that holds the kernel's graph, the base of its places (0: none), set once where the graph is built\n"
+    "            graph_base :@byte\n",
+    1,
+)])
+
 change("arena.lm2", [
+    ("                arena\\eternal_last := 0\n", "                arena\\eternal_last := 0\n                arena\\graph_base := 0\n", 2),
     (
         """        ---
         arena_count_alignment_owner_behind:
@@ -164,6 +173,8 @@ change("stub.lm2", [
                     # the kernel's graph in one chunk, and what is made beside it in this run (the tables of names, the native rows): an upper bound by the
                     # text's length, taken before anything is allocated in the run, its unused tail given back below (a short bound means more chunks)
                     reserved :int Arena\\arena_bytes_to_int\\reserve(arena 8U * split + Arena\\chunks\\system)
+                    if: reserved = 0
+                        arena\\graph_base := arena\\eternal_last\\bytes
                     roots :@KernelRootFields""",
         1,
     ),

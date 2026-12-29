@@ -23,6 +23,7 @@ the size. At success the chunk goes to the graph's arena and the new spellings a
 chunk with every record and every Structure's cells, and the same 12 chunks of their own for what is over 64 KiB (17.2 MB, the grown tables' storages; none of it is a record of the graph).
 Start 13 208 → 13 222 M instructions; peak 101 076 → 101 488 KiB; resident at `arena_launch` 47 436 → 47 904 KiB. Not run: the whole table, Windows, macOS.
 
-**Where it is found.** The chunk of the graph is the sealed chain's LAST one (`arena\eternal_last` at the end of the start): large objects' chunks are linked before the others.
+**Where it is found.** `arena\graph_base` holds the bytes of the graph's chunk (0 where the reserve failed or there was none), set once at the start (speed asked for a field). The chunk is
+the sealed chain's last one; `eternal_first` is a large object's chunk, not the graph's.
 
 **A first attempt that failed:** with the large objects taken into the reserve too, memory at rest rose by 16 MiB: the former storage of a grown table cannot go back from inside a chunk.

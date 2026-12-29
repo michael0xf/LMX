@@ -1,0 +1,11 @@
+file	line	call	how_the_number_is_read	note
+lmx-dev/kernel-3/tests/callback.lm2	74	Collection\arena_thread\collect(arena owner) != 0 || Arena\arena_address\held_value(arena, packet) = 0	result 0 = collected ok; liveness shown by held_value of the packet, not by a byte count	compiled-or-letter not read here
+lmx-dev/kernel-3/tests/callback.lm2	144	Collection\arena_thread\collect(first outer_owner) != 0 || Collection\arena_thread\collect(second inner_owner) != 0	status only (0 ok)	two arenas, packets alive
+lmx-dev/kernel-3/tests/memory.lm2	174-176	collected :int Collection\arena_thread\collect(arena 0); if: collected != 0	status, not a byte count	-
+lmx-dev/kernel-3/tests/memory.lm2	166	Retention\scratch_owner_branch\collect(scratch arena graph) = 0	status of the branch collection	-
+lmx-dev/kernel-3/tests/collect_current.lm2	25	Collection\arena_thread\collect(root_arena 0) != 0	status	the current Thread is a root
+lmx-dev/kernel-3/tests/executor_mail.lm2	184	Collection\arena_thread\collect(parent_arena parent) != 0	status	-
+lmx-dev/kernel-3/tests/interpreter_check.lm2	857-861	while: own\collected = 0U && waited < 10000U; while: own\collected != own\allocated + 1U && waited < 10000U (Platform\ms\milliseconds(1U) per turn)	the arena counters own\collected and own\allocated are compared: a sweep is awaited, not a byte count	polls 1 ms, limit 10000 ms; the lane's turn must end in a collection
+lmx-dev/kernel-3/tests/interpreter_standing.lm2	16	Collection\arena_thread\collect(arena item) != 0 || arena\collected != arena\allocated + 1U	status plus the same counter comparison	the interpreter's run arena is not collected under it
+lmx-dev/kernel-3/tests/bell.lm2	(loop)	while-loop of letters (1000 range, not read in body)	not read	candidate for the many-letters question
+lmx-dev/kernel-3/tests/answer_add.lm2	25	sys.endturn() inside a method	ends the turn; the reading of the count is not in this line	example of endturn use

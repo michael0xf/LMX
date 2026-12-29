@@ -1,0 +1,15 @@
+# a fixed Array field: its elements are copied into its own storage
+Model:
+    flat :int 3
+    row :[3]int [4 5 6]
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        p :@Model @xs[0]
+        q :@Model @xs[1]
+        p\row[1] := 9
+        xs[1] := xs[0]
+        p\row[1] := 1
+        return: q\row[1] * 10 + p\row[1] + q\row[2] + Model\row[1]
+end: Probe

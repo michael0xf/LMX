@@ -1,0 +1,19 @@
+# an open Array field with no elements, as Page of Mix has: the assignment, and a growth of one side afterwards
+Two:
+    A:
+        used :int 4
+        slots :@@ 0
+        anchors :[]@ []
+    B:
+        used :int 1
+        slots :@@ 0
+        anchors :[]@ []
+Probe:
+    return: int
+    run:
+        Two\B := Two\A
+        n :int 5
+        sys.resize(Two\B\anchors 2)
+        Two\B\anchors[1] := @n
+        return: Two\B\used * 10 + (cast: (int) length(Two\B\anchors)) + (cast: (int) length(Two\A\anchors)) * 100
+end: Probe

@@ -1,0 +1,18 @@
+# a field that is an Array of Structures: the elements take the fields, the instances stay apart
+Item:
+    n :int 7
+Two:
+    A:
+        flat :int 3
+        list :[2]Item
+    B:
+        flat :int 4
+        list :[2]Item
+Probe:
+    return: int
+    run:
+        Two\A\list[1]\n := 9
+        Two\B := Two\A
+        Two\A\list[1]\n := 1
+        return: Two\B\list[1]\n * 10 + Two\A\list[1]\n + Two\B\flat
+end: Probe

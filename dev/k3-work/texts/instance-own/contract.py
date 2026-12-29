@@ -43,8 +43,8 @@ An Array of Structures held by value has two debts, neither a rule of the langua
 - the translator takes one step from an element, `arr[i]\\n`; a longer path (`arr[i]\\detail\\n`, `arr[i]\\row[1]`) and a call of a method by such a path are refused:
   take the address of the element into a place first, `p :@Model @arr[i]`, and go on from `p` (a field of a block that holds another block is refused
   there too). The interpreter reads and writes the fields by the longer path;
-- an assignment of one Structure to another, `arr[0] := Other`, stops the program where Model holds a nested Structure or an Array:
-  «a nested Structure in an assignment of a Structure is not written yet», «an Array in an assignment of a Structure is not written yet».
+- an assignment of one Structure to another, `arr[0] := Other`, stops the program where Model holds a nested Structure:
+  «a nested Structure in an assignment of a Structure is not written yet». An Array field is assigned as any Array is.
 """)
 open(p,'w',encoding='utf-8',newline='').write(s.replace('\n',nl))
 print('the contract of an Array of Structures lies')

@@ -1,4 +1,4 @@
-# no address of a primitive inside an immutable value is taken: a write through it would change the value
+# a value inside an immutable one is read through a pointer to it
 Top:
     immutable:
         Data:
@@ -8,6 +8,6 @@ Probe:
     return: int
     run:
         p :@int @(Top\immutable\Data\n)
-        p@ := 9
-        return: Top\immutable\Data\n
+        q :@int @(Top\immutable\Data\row[1])
+        return: p@ * 10 + q@
 end: Probe

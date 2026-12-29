@@ -1,4 +1,4 @@
-# nor of an element of its Array
+# the same through a pointer to an element of an Array
 Top:
     immutable:
         Data:

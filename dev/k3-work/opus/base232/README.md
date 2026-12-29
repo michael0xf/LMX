@@ -1,0 +1,7 @@
+# The joined tree of kernel 232 (opus), 29 December 2026
+
+`232.patch` lies over `c2409cf9d` (kernel 231): `git apply --index dev/k3-work/opus/base232/232.patch` on a clean export of that commit.
+`acceptance_cases-232.tsv` is its table (the table of tools/ is renewed at the release).
+Not a release: the trials run. The parts, in their order: the five slices, block-faults, the dense TYPE tables, a written TYPE as an actual,
+the chunks, the nested list of failures, the quick look of a name, import-inside, copy-empty, the arrays' chain, cachefix, the operators,
+the field step, the package fx, one refusal, the six parts of SLJIT, group-literal.

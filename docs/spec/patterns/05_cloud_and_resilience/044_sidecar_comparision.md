@@ -30,7 +30,7 @@ LogSidecarMessage:
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
 
-sink.write(int): void — поставленный append-only sink. sendLocal/post создаёт письмо, декодируемое sidecar. В LMX sidecar является Message другого процесса и адресуется локальным HTTP endpoint. В Go channel и C# enumerable здесь адаптеры декодированного IPC-входа, а не доказательство отдельного процесса.
+sink\write(int): void — поставленный append-only sink. sendLocal/post создаёт письмо, декодируемое sidecar. В LMX sidecar является Message другого процесса и адресуется локальным HTTP endpoint. В Go channel и C# enumerable здесь адаптеры декодированного IPC-входа, а не доказательство отдельного процесса.
 
 [Отдельный листинг](examples/lmx/044_sidecar.lm3)
 

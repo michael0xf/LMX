@@ -33,7 +33,7 @@ WorkerMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer.write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
+The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer\write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
 
 [Standalone listing](examples/lmx/071_half_sync_half_async.lm3)
 
@@ -52,7 +52,7 @@ func HalfSync(frames <-chan int, write func(int)) {
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer.write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
+Go excerpt; imports are listed where needed; the package/harness is omitted. The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer\write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
 
 [Standalone listing](examples/go/071_half_sync_half_async.go)
 
@@ -71,7 +71,7 @@ sync_worker(Write, Parent) ->
     end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer.write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
+Erlang functions for a single module; -module/-export and the launching test are omitted. The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer\write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
 
 [Standalone listing](examples/erlang/071_half_sync_half_async.erl)
 

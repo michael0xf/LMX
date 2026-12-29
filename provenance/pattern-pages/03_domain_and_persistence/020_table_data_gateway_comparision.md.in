@@ -14,7 +14,7 @@
 
 {{listing:LMX}}
 
-db.scalar(sql,id) и db.execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.
+db\scalar(sql,id) и db\execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.
 
 [Отдельный листинг](examples/lmx/020_table_data_gateway.lm3)
 

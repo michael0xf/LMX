@@ -38,7 +38,7 @@ ReducerMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier.accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement. ReducerMessage reuses its read after changing count; the mapper, separate owners, and barrier acknowledgments remain the same.
+The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier\accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement. ReducerMessage reuses its read after changing count; the mapper, separate owners, and barrier acknowledgments remain the same.
 
 [Standalone listing](examples/lmx/090_map_reduce.lm3)
 
@@ -63,7 +63,7 @@ func MapReduce(parts [][]int) map[int]int {
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier.accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement.
+Go excerpt; imports are listed where needed; the package/harness is omitted. The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier\accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement.
 
 [Standalone listing](examples/go/090_map_reduce.go)
 
@@ -79,7 +79,7 @@ reduce(N, Totals) ->
     receive {key,K} -> reduce(N-1, maps:update_with(K,fun(V)->V+1 end,1,Totals)) end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier.accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement.
+Erlang functions for a single module; -module/-export and the launching test are omitted. The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier\accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement.
 
 [Standalone listing](examples/erlang/090_map_reduce.erl)
 

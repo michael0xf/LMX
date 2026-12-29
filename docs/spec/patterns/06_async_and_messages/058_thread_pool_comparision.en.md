@@ -36,7 +36,7 @@ WorkerMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
+The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector\accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
 
 [Standalone listing](examples/lmx/058_thread_pool.lm3)
 
@@ -56,7 +56,7 @@ func Pool(input []int) []int {
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
+Go excerpt; imports are listed where needed; the package/harness is omitted. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector\accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
 
 [Standalone listing](examples/go/058_thread_pool.go)
 
@@ -79,7 +79,7 @@ worker(Parent) ->
     end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
+Erlang functions for a single module; -module/-export and the launching test are omitted. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector\accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
 
 [Standalone listing](examples/erlang/058_thread_pool.erl)
 

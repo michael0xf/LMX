@@ -35,7 +35,7 @@ ReadyMessage:
 
 In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.
 
-waiters.push(int)/pop():int/size():int is an owner-local FIFO of logical request IDs. replies.send(id:int,value:int):void provides supplied reliable delivery to a specific live waiting Message. The ID is an application identifier for this explicitly chosen deferred protocol, not a replacement for standard post correlation. The owner must not block on its own queue. The shared reply is shown and counted in full: a ready request passes requestId explicitly, while publish passes the next ID from the FIFO positionally. This adds no waiting and does not change the rule for repeated publication.
+waiters\push(int)/pop():int/size():int is an owner-local FIFO of logical request IDs. replies\send(id:int,value:int):void provides supplied reliable delivery to a specific live waiting Message. The ID is an application identifier for this explicitly chosen deferred protocol, not a replacement for standard post correlation. The owner must not block on its own queue. The shared reply is shown and counted in full: a ready request passes requestId explicitly, while publish passes the next ID from the FIFO positionally. This adds no waiting and does not change the rule for repeated publication.
 
 [Standalone listing](examples/lmx/067_guarded_suspension.lm3)
 

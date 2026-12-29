@@ -17,10 +17,10 @@ OutboxMessage:
     db :@
     int: accountId cents eventId
     write:
-        db.updateAccount(accountId cents)
-        db.insertOutbox(eventId accountId cents)
+        db\updateAccount(accountId cents)
+        db\insertOutbox(eventId accountId cents)
     execute:
-        db.atomic(@write)
+        db\atomic(@write)
 
 RelayMessage:
     db :@, transport :@
@@ -34,7 +34,7 @@ RelayMessage:
             i += 1
 ```
 
-OutboxMessage and RelayMessage are separate owners. db.atomic(write) calls write synchronously; the business row and outbox reside in the same transactional database. transport.publish is an adapter to Message/post or the HTTP profile; its successful return signifies the agreed broker acknowledgment, not execution by the consumer. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
+OutboxMessage and RelayMessage are separate owners. db\atomic(write) calls write synchronously; the business row and outbox reside in the same transactional database. transport\publish is an adapter to Message/post or the HTTP profile; its successful return signifies the agreed broker acknowledgment, not execution by the consumer. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 [Standalone listing](examples/lmx/048_transactional_outbox.lm3)
 
@@ -53,12 +53,12 @@ interface OutboxDb {
 interface Publisher { void publish(Event event); }
 final class Outbox {
     static void execute(OutboxDb db,int id,int cents,int eventId) {
-        db.atomic(() -> { db.updateAccount(id,cents); db.insertOutbox(eventId,id,cents); });
+        db\atomic(() -> { db\updateAccount(id,cents); db\insertOutbox(eventId,id,cents); });
     }
     static void relay(OutboxDb db,Publisher publisher) {
-        for (Event event:db.pending()) {
+        for (Event event:db\pending()) {
             publisher.publish(event);
-            db.markSent(event.id());
+            db\markSent(event.id());
         }
     }
 }

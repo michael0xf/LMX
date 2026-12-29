@@ -17,16 +17,16 @@ ReactorMessage:
     fd :int
     @: io sink
     ready:
-        n :int io.readReady(fd)
+        n :int io\readReady(fd)
         if: n > 0
             sink\write(n)
         if: n < 0
-            io.unregister(fd)
+            io\unregister(fd)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-io.readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink.write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
+io\readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink\write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
 
 [Standalone listing](examples/lmx/062_reactor.lm3)
 
@@ -43,7 +43,7 @@ func Reactor(ready <-chan int, readReady func(int) int,
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. io.readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink.write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
+Go excerpt; imports are listed where needed; the package/harness is omitted. io\readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink\write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
 
 [Standalone listing](examples/go/062_reactor.go)
 
@@ -60,7 +60,7 @@ reactor(ReadReady, Unregister, Write) ->
     end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. io.readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink.write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
+Erlang functions for a single module; -module/-export and the launching test are omitted. io\readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink\write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
 
 [Standalone listing](examples/erlang/062_reactor.erl)
 

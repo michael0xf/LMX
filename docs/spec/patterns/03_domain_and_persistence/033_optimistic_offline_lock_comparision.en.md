@@ -18,11 +18,11 @@ Save:
     int: id version cents
     execute:
         throws: Conflict
-        if: db.compareAndSet(id version cents) != 1
+        if: db\compareAndSet(id version cents) != 1
             throw: Conflict()
 ```
 
-db.compareAndSet(id,expected,cents) is a single atomic UPDATE with WHERE id/version and version=version+1; it returns the row count. It is not separate read/check/write operations.
+db\compareAndSet(id,expected,cents) is a single atomic UPDATE with WHERE id/version and version=version+1; it returns the row count. It is not separate read/check/write operations.
 
 [Standalone listing](examples/lmx/033_optimistic_offline_lock.lm3)
 
@@ -30,7 +30,7 @@ db.compareAndSet(id,expected,cents) is a single atomic UPDATE with WHERE id/vers
 
 ```python
 def save(db, id, version, cents):
-    if db.compare_and_set(id, version, cents) != 1:
+    if db\compare_and_set(id, version, cents) != 1:
         raise RuntimeError('conflict')
 ```
 

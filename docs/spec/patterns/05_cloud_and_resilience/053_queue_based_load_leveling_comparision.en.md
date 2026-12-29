@@ -26,7 +26,7 @@ BufferMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-queue.push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial.
+queue\push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial.
 
 [Standalone listing](examples/lmx/053_queue_based_load_leveling.lm3)
 
@@ -41,7 +41,7 @@ func (b *Buffer) Tick(process func(int)) {
 }
 ```
 
-queue.push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+queue\push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
 
 [Standalone listing](examples/go/053_queue_based_load_leveling.go)
 
@@ -57,7 +57,7 @@ sealed class Buffer {
 }
 ```
 
-queue.push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+queue\push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
 
 [Standalone listing](examples/csharp/053_queue_based_load_leveling.cs)
 

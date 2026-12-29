@@ -28,7 +28,7 @@ WebBffMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-backend.price(): int and backend.shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar.
+backend\price(): int and backend\shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar.
 
 [Standalone listing](examples/lmx/043_backends_for_frontends.lm3)
 
@@ -40,7 +40,7 @@ func Mobile(c Catalog) int { return c.Price() }
 func Web(c Catalog) int { return c.Price() + c.Shipping() }
 ```
 
-backend.price(): int and backend.shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+backend\price(): int and backend\shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
 
 [Standalone listing](examples/go/043_backends_for_frontends.go)
 
@@ -52,7 +52,7 @@ static int Mobile(ICatalog c) => c.Price();
 static int Web(ICatalog c) => c.Price() + c.Shipping();
 ```
 
-backend.price(): int and backend.shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+backend\price(): int and backend\shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
 
 [Standalone listing](examples/csharp/043_backends_for_frontends.cs)
 

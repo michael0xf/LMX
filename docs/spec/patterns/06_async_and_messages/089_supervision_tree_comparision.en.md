@@ -28,7 +28,7 @@ SupervisorMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-lifecycle.startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
+lifecycle\startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
 
 [Standalone listing](examples/lmx/089_supervision_tree.lm3)
 
@@ -47,7 +47,7 @@ func Supervise(run func() error) error {
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. lifecycle.startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
+Go excerpt; imports are listed where needed; the package/harness is omitted. lifecycle\startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
 
 [Standalone listing](examples/go/089_supervision_tree.go)
 
@@ -62,7 +62,7 @@ init(WorkerModule) ->
     {ok,{Flags,[Child]}}.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. lifecycle.startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
+Erlang functions for a single module; -module/-export and the launching test are omitted. lifecycle\startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
 
 [Standalone listing](examples/erlang/089_supervision_tree.erl)
 

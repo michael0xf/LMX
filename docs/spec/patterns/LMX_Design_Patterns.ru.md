@@ -97,10 +97,10 @@ Python-функции twice, thrice, apply и demo стали методами �
 ```lmx
 strategy:
     value :int
-    selected :@ @twice
     return: int
     twice:
         return: value * 2
+    selected :@ @twice
     thrice:
         return: value * 3
     apply:

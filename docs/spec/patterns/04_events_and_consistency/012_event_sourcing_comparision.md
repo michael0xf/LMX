@@ -31,7 +31,7 @@ EventMessage:
         return: balance()
 ```
 
-EventMessage владеет обработкой команд. store.read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.
+EventMessage владеет обработкой команд. store\read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.
 
 [Отдельный листинг](examples/lmx/012_event_sourcing.lm3)
 

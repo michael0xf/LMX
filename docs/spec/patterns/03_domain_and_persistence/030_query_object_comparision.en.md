@@ -21,10 +21,10 @@ RangeQuery:
         throws: Range
         if: minimum > maximum
             throw: Range()
-        return: db.query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
+        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
 ```
 
-The query fields are ordinary data; execute interprets them. db.query(sql,min,max) is an explicit adapter; the result is an array of rows.
+The query fields are ordinary data; execute interprets them. db\query(sql,min,max) is an explicit adapter; the result is an array of rows.
 
 [Standalone listing](examples/lmx/030_query_object.lm3)
 
@@ -38,7 +38,7 @@ class RangeQuery:
     maximum: int
     def execute(self, db):
         if self.minimum > self.maximum: raise ValueError('range')
-        return db.query('SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?', self.minimum, self.maximum)
+        return db\query('SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?', self.minimum, self.maximum)
 ```
 
 [Standalone listing](examples/python/030_query_object.py)

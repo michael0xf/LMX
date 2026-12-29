@@ -17,7 +17,7 @@ ProactorMessage:
     int: token bytes
     @: io completionTarget sink
     begin:
-        io.submitRead(3 7 completionTarget)
+        io\submitRead(3 7 completionTarget)
     completed:
         if: token = 7
             sink\write(bytes)
@@ -25,7 +25,7 @@ ProactorMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-io.submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink.write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
+io\submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink\write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
 
 [Standalone listing](examples/lmx/063_proactor.lm3)
 
@@ -42,7 +42,7 @@ func Proactor(submit func(int, int, chan<- Completion), write func(int)) {
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. io.submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink.write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
+Go excerpt; imports are listed where needed; the package/harness is omitted. io\submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink\write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
 
 [Standalone listing](examples/go/063_proactor.go)
 
@@ -54,7 +54,7 @@ proactor(Submit, Write) ->
     receive {completed, Ref, Bytes} -> Write(Bytes) end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. io.submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink.write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
+Erlang functions for a single module; -module/-export and the launching test are omitted. io\submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink\write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
 
 [Standalone listing](examples/erlang/063_proactor.erl)
 

@@ -37,7 +37,7 @@ FutureMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current \value.
+waiters is a supplied owner-local FIFO of IDs; replies\send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current \value.
 
 [Standalone listing](examples/lmx/064_future_promise.lm3)
 
@@ -53,7 +53,7 @@ func (f *Future) Resolve(value int) {
 func (f *Future) Get() int { <-f.done; return f.value }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions.
+Go excerpt; imports are listed where needed; the package/harness is omitted. waiters is a supplied owner-local FIFO of IDs; replies\send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions.
 
 [Standalone listing](examples/go/064_future_promise.go)
 
@@ -73,7 +73,7 @@ future({ready,Value}, []) ->
     end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions.
+Erlang functions for a single module; -module/-export and the launching test are omitted. waiters is a supplied owner-local FIFO of IDs; replies\send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions.
 
 [Standalone listing](examples/erlang/064_future_promise.erl)
 

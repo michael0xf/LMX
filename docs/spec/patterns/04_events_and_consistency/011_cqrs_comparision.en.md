@@ -35,7 +35,7 @@ ReadMessage:
         return: \visible
 ```
 
-WriteMessage and ReadMessage are templates of two separate executable Messages. transport.publish(snapshot) is an explicit adapter to post/Message with a single projection recipient. It can use HTTP §32 with application/lmx and correlation; this is not a capability missing from LMX.
+WriteMessage and ReadMessage are templates of two separate executable Messages. transport\publish(snapshot) is an explicit adapter to post/Message with a single projection recipient. It can use HTTP §32 with application/lmx and correlation; this is not a capability missing from LMX.
 
 [Standalone listing](examples/lmx/011_cqrs.lm3)
 

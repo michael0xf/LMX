@@ -17,7 +17,7 @@ ProactorMessage:
     int: token bytes
     @: io completionTarget sink
     begin:
-        io.submitRead(3 7 completionTarget)
+        io\submitRead(3 7 completionTarget)
     completed:
         if: token = 7
             sink\write(bytes)
@@ -25,7 +25,7 @@ ProactorMessage:
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
 
-io.submitRead(fd:int,token:int,target:MessageAddress):void — supplied completion I/O provider, выполняющий чтение до отправки completed(token,bytes). Он удерживает буфер до завершения, а completionTarget — живой адрес именно ProactorMessage. sink.write(int):void получает byte count, −1 означает выбранную ошибку. Erlang Ref — тот же корреляционный token.
+io\submitRead(fd:int,token:int,target:MessageAddress):void — supplied completion I/O provider, выполняющий чтение до отправки completed(token,bytes). Он удерживает буфер до завершения, а completionTarget — живой адрес именно ProactorMessage. sink\write(int):void получает byte count, −1 означает выбранную ошибку. Erlang Ref — тот же корреляционный token.
 
 [Отдельный листинг](examples/lmx/063_proactor.lm3)
 

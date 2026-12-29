@@ -35,7 +35,7 @@ ReadMessage:
         return: \visible
 ```
 
-WriteMessage и ReadMessage — шаблоны двух отдельных исполняемых Message. transport.publish(snapshot) — явный адаптер к post/Message, с единственным получателем проекции. Он может использовать HTTP §32 с application/lmx и корреляцией; это не отсутствующая в LMX возможность.
+WriteMessage и ReadMessage — шаблоны двух отдельных исполняемых Message. transport\publish(snapshot) — явный адаптер к post/Message, с единственным получателем проекции. Он может использовать HTTP §32 с application/lmx и корреляцией; это не отсутствующая в LMX возможность.
 
 [Отдельный листинг](examples/lmx/011_cqrs.lm3)
 

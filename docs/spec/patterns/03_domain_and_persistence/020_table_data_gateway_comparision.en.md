@@ -18,12 +18,12 @@ Accounts:
     int: id cents
     return: int
     balance:
-        return: db.scalar("SELECT cents FROM account WHERE id = ?" id)
+        return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
     update:
-        return: db.execute("UPDATE account SET cents = ? WHERE id = ?" cents id)
+        return: db\execute("UPDATE account SET cents = ? WHERE id = ?" cents id)
 ```
 
-db.scalar(sql,id) and db.execute(sql,cents,id) are an explicitly supplied driver for parameterized queries. The SQL text is identical in all three variants.
+db\scalar(sql,id) and db\execute(sql,cents,id) are an explicitly supplied driver for parameterized queries. The SQL text is identical in all three variants.
 
 [Standalone listing](examples/lmx/020_table_data_gateway.lm3)
 
@@ -33,9 +33,9 @@ db.scalar(sql,id) and db.execute(sql,cents,id) are an explicitly supplied driver
 class Accounts:
     def __init__(self, db): self.db = db
     def balance(self, id):
-        return self.db.scalar('SELECT cents FROM account WHERE id = ?', id)
+        return self.db\scalar('SELECT cents FROM account WHERE id = ?', id)
     def update(self, id, cents):
-        return self.db.execute('UPDATE account SET cents = ? WHERE id = ?', cents, id)
+        return self.db\execute('UPDATE account SET cents = ? WHERE id = ?', cents, id)
 ```
 
 [Standalone listing](examples/python/020_table_data_gateway.py)

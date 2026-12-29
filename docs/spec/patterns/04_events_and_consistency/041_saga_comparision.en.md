@@ -41,7 +41,7 @@ SagaMessage:
             \transport\publish(action)
 ```
 
-SagaMessage is a separate owner. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport.publish(action) sends an ordinary Message with a saga-id and a command to the participant. Action numbers are described in the shared fixture: 1 reserve,2 charge,3 release,4 failed,5 done.
+SagaMessage is a separate owner. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport\publish(action) sends an ordinary Message with a saga-id and a command to the participant. Action numbers are described in the shared fixture: 1 reserve,2 charge,3 release,4 failed,5 done.
 
 [Standalone listing](examples/lmx/041_saga.lm3)
 

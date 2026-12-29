@@ -21,10 +21,10 @@ RangeQuery:
         throws: Range
         if: minimum > maximum
             throw: Range()
-        return: db.query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
+        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
 ```
 
-Поля query обычные данные; execute выполняет их интерпретацию. db.query(sql,min,max) — явный адаптер, результат — массив строк.
+Поля query обычные данные; execute выполняет их интерпретацию. db\query(sql,min,max) — явный адаптер, результат — массив строк.
 
 [Отдельный листинг](examples/lmx/030_query_object.lm3)
 

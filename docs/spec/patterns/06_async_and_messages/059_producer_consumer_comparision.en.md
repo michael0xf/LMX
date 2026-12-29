@@ -34,7 +34,7 @@ ConsumerMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-sink.write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
+sink\write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
 
 [Standalone listing](examples/lmx/059_producer_consumer.lm3)
 
@@ -50,7 +50,7 @@ func ProducerConsumer() int {
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. sink.write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
+Go excerpt; imports are listed where needed; the package/harness is omitted. sink\write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
 
 [Standalone listing](examples/go/059_producer_consumer.go)
 
@@ -70,7 +70,7 @@ consume(Total, Parent) ->
     end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. sink.write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
+Erlang functions for a single module; -module/-export and the launching test are omitted. sink\write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
 
 [Standalone listing](examples/erlang/059_producer_consumer.erl)
 

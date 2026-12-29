@@ -17,16 +17,16 @@ ReactorMessage:
     fd :int
     @: io sink
     ready:
-        n :int io.readReady(fd)
+        n :int io\readReady(fd)
         if: n > 0
             sink\write(n)
         if: n < 0
-            io.unregister(fd)
+            io\unregister(fd)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
 
-io.readReady(fd:int):int — supplied nonblocking adapter: >0 количество байт, 0 would-block, −1 закрытие; unregister(fd):void отключает readiness. sink.write(int):void фиксирует число байт. Readiness demultiplexer принадлежит I/O-провайдеру и публикует письма owner, не запускает второй turn.
+io\readReady(fd:int):int — supplied nonblocking adapter: >0 количество байт, 0 would-block, −1 закрытие; unregister(fd):void отключает readiness. sink\write(int):void фиксирует число байт. Readiness demultiplexer принадлежит I/O-провайдеру и публикует письма owner, не запускает второй turn.
 
 [Отдельный листинг](examples/lmx/062_reactor.lm3)
 

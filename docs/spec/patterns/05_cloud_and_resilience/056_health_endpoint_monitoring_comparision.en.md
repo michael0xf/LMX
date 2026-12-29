@@ -26,7 +26,7 @@ HealthMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-database.probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer.
+database\probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer.
 
 [Standalone listing](examples/lmx/056_health_endpoint_monitoring.lm3)
 
@@ -40,7 +40,7 @@ func Ready(probe func() bool) int {
 }
 ```
 
-database.probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+database\probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
 
 [Standalone listing](examples/go/056_health_endpoint_monitoring.go)
 
@@ -51,7 +51,7 @@ static int Live() => 200;
 static int Ready(System.Func<bool> probe) => probe() ? 200 : 503;
 ```
 
-database.probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+database\probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
 
 [Standalone listing](examples/csharp/056_health_endpoint_monitoring.cs)
 

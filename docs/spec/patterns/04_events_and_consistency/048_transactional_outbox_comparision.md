@@ -17,10 +17,10 @@ OutboxMessage:
     db :@
     int: accountId cents eventId
     write:
-        db.updateAccount(accountId cents)
-        db.insertOutbox(eventId accountId cents)
+        db\updateAccount(accountId cents)
+        db\insertOutbox(eventId accountId cents)
     execute:
-        db.atomic(@write)
+        db\atomic(@write)
 
 RelayMessage:
     db :@, transport :@
@@ -34,7 +34,7 @@ RelayMessage:
             i += 1
 ```
 
-OutboxMessage и RelayMessage — отдельные владельцы. db.atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport.publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
+OutboxMessage и RelayMessage — отдельные владельцы. db\atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport\publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
 
 [Отдельный листинг](examples/lmx/048_transactional_outbox.lm3)
 

@@ -93,10 +93,10 @@ Strategy lets the caller choose how a value will be computed.
 ```lmx
 strategy:
     value :int
-    selected :@ @twice
     return: int
     twice:
         return: value * 2
+    selected :@ @twice
     thrice:
         return: value * 3
     apply:

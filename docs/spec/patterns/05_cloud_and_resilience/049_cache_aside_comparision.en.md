@@ -32,7 +32,7 @@ CacheMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-store.read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero.
+store\read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero.
 
 [Standalone listing](examples/lmx/049_cache_aside.lm3)
 
@@ -48,7 +48,7 @@ func (c *Cache) Get() int {
 func (c *Cache) Put(v int) int { c.store.Write(v); c.ready = false; return v }
 ```
 
-store.read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+store\read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
 
 [Standalone listing](examples/go/049_cache_aside.go)
 
@@ -66,7 +66,7 @@ sealed class Cache(IStore store) {
 }
 ```
 
-store.read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+store\read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
 
 [Standalone listing](examples/csharp/049_cache_aside.cs)
 

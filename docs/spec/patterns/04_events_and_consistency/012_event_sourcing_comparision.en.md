@@ -31,7 +31,7 @@ EventMessage:
         return: balance()
 ```
 
-EventMessage owns command handling. store.read() returns an ordered array of int values; append(expected,delta) atomically checks the version and durably appends the event. This is an explicit event-store port, not a property of the arena.
+EventMessage owns command handling. store\read() returns an ordered array of int values; append(expected,delta) atomically checks the version and durably appends the event. This is an explicit event-store port, not a property of the arena.
 
 [Standalone listing](examples/lmx/012_event_sourcing.lm3)
 
@@ -47,11 +47,11 @@ final class EventAccount {
     EventAccount(EventStore store) { this.store=store; }
     int balance() {
         int result=0;
-        for (int delta:store.read()) result+=delta;
+        for (int delta:store\read()) result+=delta;
         return result;
     }
     int append(int expected,int delta) {
-        if (!store.append(expected,delta)) throw new IllegalStateException("conflict");
+        if (!store\append(expected,delta)) throw new IllegalStateException("conflict");
         return balance();
     }
 }

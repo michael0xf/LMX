@@ -14,7 +14,7 @@
 
 {{listing:LMX}}
 
-RouterMessage владеет таблицей targets и получает запросы. transport.get(target,id) — синхронный профиль документированного HTTP транспорта: target содержит endpoint+route, результат получен после Message intake/исполнения на шарде. Это отдельный явно переданный адаптер, не builtin HTTP singleton.
+RouterMessage владеет таблицей targets и получает запросы. transport\get(target,id) — синхронный профиль документированного HTTP транспорта: target содержит endpoint+route, результат получен после Message intake/исполнения на шарде. Это отдельный явно переданный адаптер, не builtin HTTP singleton.
 
 [Отдельный листинг](examples/lmx/051_sharding.lm3)
 

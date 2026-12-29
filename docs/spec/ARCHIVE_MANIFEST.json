@@ -5339,12 +5339,12 @@
     {
       "path": "patterns/03_domain_and_persistence/020_table_data_gateway_comparision.en.md",
       "bytes": 2481,
-      "sha256": "151b25b8d7dace5c2974768bf6764d2dff800cc1629e45351251b7daaa2366e4"
+      "sha256": "2408f9b663d7796222a8cbb8c57b2f703863ae6383ff81021487ed6b0c49d6a2"
     },
     {
       "path": "patterns/03_domain_and_persistence/020_table_data_gateway_comparision.md",
       "bytes": 3108,
-      "sha256": "c28d45521cca684d8ba315383c0c5c039cfd54e0e4c0afd1355b26b70636a8e3"
+      "sha256": "3f6b73668fcb7e0b19f75676845f6c9620867c2c0c0b8f3738a6bcc1d9c0c236"
     },
     {
       "path": "patterns/03_domain_and_persistence/021_row_data_gateway_comparision.en.md",
@@ -5364,7 +5364,7 @@
     {
       "path": "patterns/03_domain_and_persistence/022_dao_comparision.md",
       "bytes": 3386,
-      "sha256": "b6e81982ac21e46f55d2aaaa1f6f7855c4d38a7ff2780fd249fae0c226e0ad89"
+      "sha256": "2ded04dc3a5578cf1da6a08d68c00b2fdffda20f0ef6c9ce07d4682b3f4c6a97"
     },
     {
       "path": "patterns/03_domain_and_persistence/023_dto_comparision.en.md",
@@ -5394,7 +5394,7 @@
     {
       "path": "patterns/03_domain_and_persistence/025_transaction_script_comparision.md",
       "bytes": 3839,
-      "sha256": "ee75b58c597f451c97f7c79ec1be1633bf2442977370c698f0cd6a94628490f3"
+      "sha256": "b45998151f2d8678fffc9d2bc11253e1ee3043caac55a40742f6b4efb7b94c97"
     },
     {
       "path": "patterns/03_domain_and_persistence/026_table_module_comparision.en.md",
@@ -5414,7 +5414,7 @@
     {
       "path": "patterns/03_domain_and_persistence/027_service_layer_comparision.md",
       "bytes": 3668,
-      "sha256": "bd62ad74211dd25a42e045a1728adc420387e4a4930c945d1a87fb5d65f220d5"
+      "sha256": "1c03762a2e6cf1b4686fcf99be45883954fd8f65f8d4eb49ec5a72fd73cf8fc4"
     },
     {
       "path": "patterns/03_domain_and_persistence/028_identity_map_comparision.en.md",
@@ -5439,12 +5439,12 @@
     {
       "path": "patterns/03_domain_and_persistence/030_query_object_comparision.en.md",
       "bytes": 2479,
-      "sha256": "274d101226128d908853a8aadfc1eb88ec0f1860a1e932f6e09dd36a6c718be2"
+      "sha256": "7e7f3e8aa938053e2cafde9af4bfcc3b3599b8373fa54c738ca35b9acd9c1f82"
     },
     {
       "path": "patterns/03_domain_and_persistence/030_query_object_comparision.md",
       "bytes": 3252,
-      "sha256": "b1e826c06e77266633aeba290e3a35367437915db21339a2d7f1a75ed5fb0180"
+      "sha256": "7ef1a7551449ef36d5877ab892ccf0b2c34a63c59a1b06b9d24a116decbeb097"
     },
     {
       "path": "patterns/03_domain_and_persistence/031_specification_comparision.en.md",
@@ -5469,12 +5469,12 @@
     {
       "path": "patterns/03_domain_and_persistence/033_optimistic_offline_lock_comparision.en.md",
       "bytes": 2290,
-      "sha256": "992cfdfa46df4ef801b923c6e7d33e60e41263ce091dcb8cb645167026d6cc9b"
+      "sha256": "812164e3b76c95732e6b962637e67a0bca62898f9c27b2181c70f338ae9b65e7"
     },
     {
       "path": "patterns/03_domain_and_persistence/033_optimistic_offline_lock_comparision.md",
       "bytes": 3067,
-      "sha256": "ad49b91444919a6641694bdb085803c4d4e19839e6c582d3868c2f608faa96fa"
+      "sha256": "f30cf2f35c68c5ea83c2523c8b6114e49876baea7f6ca319a7a003880fe0f779"
     },
     {
       "path": "patterns/03_domain_and_persistence/034_pessimistic_offline_lock_comparision.en.md",
@@ -5484,7 +5484,7 @@
     {
       "path": "patterns/03_domain_and_persistence/034_pessimistic_offline_lock_comparision.md",
       "bytes": 3850,
-      "sha256": "b2b9d7608942ac8bc1e74a5986a5a344266f3e1719ccc1dae503bf82f122327b"
+      "sha256": "d7d3d9a28f33432abfa473e54e5a53784c519441fc1534e6e785ebfb6fc4e3d0"
     },
     {
       "path": "patterns/03_domain_and_persistence/094_find_by_id_implementation_comparision.en.md",
@@ -6004,42 +6004,42 @@
     {
       "path": "patterns/04_events_and_consistency/011_cqrs_comparision.en.md",
       "bytes": 3232,
-      "sha256": "c0987e9b7f75b3cb881b2dacf384c202ae044bd4a4f74f24ee649a3c2f4fd4c4"
+      "sha256": "6303cbe7fdf0bf496acb6b7ee890ee106c42814cbe1a5453644e530c767d383b"
     },
     {
       "path": "patterns/04_events_and_consistency/011_cqrs_comparision.md",
       "bytes": 4218,
-      "sha256": "0f6757a5f45efed0c8803d2cc049712a70e104a21e624990ec608a11b3bb472a"
+      "sha256": "4499a57287061e33b815708d9a33ab2c653f53eb809640fa1b509825e3b558f1"
     },
     {
       "path": "patterns/04_events_and_consistency/012_event_sourcing_comparision.en.md",
       "bytes": 3097,
-      "sha256": "7e7f146ea48b1d3d0059e837256a9623ae0555fd62b05ff8930e5979db4aa46f"
+      "sha256": "8fe963fd5368a29203a3e3ab700089277dcf1229b8130de58ec81a97be1451d4"
     },
     {
       "path": "patterns/04_events_and_consistency/012_event_sourcing_comparision.md",
       "bytes": 3942,
-      "sha256": "db506d86d3abf6262b365fbaa2775f9b61207f48400d6913179f6ed7d0d46377"
+      "sha256": "cd1853573031fa73e0a87ee75a038ff2ff151a89dc84cb1e1144a7de1ac85b5a"
     },
     {
       "path": "patterns/04_events_and_consistency/041_saga_comparision.en.md",
       "bytes": 3722,
-      "sha256": "4034f39a7087f4cd4fe12970442d44e74727464df1fb6353799854ad19d627c9"
+      "sha256": "7cc4e5b9da3413483de40aef6e971e7b941878161a71046896b9c3fe34655937"
     },
     {
       "path": "patterns/04_events_and_consistency/041_saga_comparision.md",
       "bytes": 4736,
-      "sha256": "3307547860fcbb62088e84c68c27a40432c5130366222277e86ac28d9f7456d3"
+      "sha256": "2a7009bc31347ebc5cb23b1446541022efc40a1a745eafa924d25aa3872f1a01"
     },
     {
       "path": "patterns/04_events_and_consistency/048_transactional_outbox_comparision.en.md",
       "bytes": 4417,
-      "sha256": "5237a14ca12c1da859a6711e9e453de6aee5c415500537b003381a5635fe6817"
+      "sha256": "31b8c743930cf9dff094a324fc8c29eb7845d24c3b5842ad73c9e17a63434b26"
     },
     {
       "path": "patterns/04_events_and_consistency/048_transactional_outbox_comparision.md",
       "bytes": 5438,
-      "sha256": "9b3cd0bd7cb71fec50d64650ea10eb6072019da3d8b004766784aa9af0922b41"
+      "sha256": "a4352ff934afcd4c31d16291ad9ddf0305c6b284a106a108207ed44def6df43b"
     },
     {
       "path": "patterns/04_events_and_consistency/050_materialized_view_comparision.en.md",
@@ -6054,22 +6054,22 @@
     {
       "path": "patterns/04_events_and_consistency/051_sharding_comparision.en.md",
       "bytes": 2742,
-      "sha256": "17148a74bcf20a93e6a023808e2a104f52ab0291a8f2d4fb27ec2c478bdb4281"
+      "sha256": "3e46eb78e081e7459635f1efe41d0c8780ea4c2db60e03109b706f924fd43946"
     },
     {
       "path": "patterns/04_events_and_consistency/051_sharding_comparision.md",
       "bytes": 3634,
-      "sha256": "9e47d95d08c21cd48a81ea58c112f56ad9e06b70b47c3f43e83b9b4d7d473181"
+      "sha256": "3fceb1350c01faa3fe7a06ff43fdc9b9a80959d202822173fda871eedcab00aa"
     },
     {
       "path": "patterns/04_events_and_consistency/055_leader_election_comparision.en.md",
       "bytes": 3416,
-      "sha256": "1a5aa56b6c2fd835012ec9bd19cb391800c0877d235810bc79be6211ba21666e"
+      "sha256": "14ec3e53b1927f929558e2def5cbbed75e0345989f5d67141db3dfd5c6da5ae3"
     },
     {
       "path": "patterns/04_events_and_consistency/055_leader_election_comparision.md",
       "bytes": 4412,
-      "sha256": "f781ea2a2a55b471be731abe7986ea9327baf56a8ffb0f5597a22a7479c7194d"
+      "sha256": "db2e36238a1c14277e7a3620057a52489b726d4788a242e66b5e82b0d1035fef"
     },
     {
       "path": "patterns/04_events_and_consistency/057_claim_check_comparision.en.md",
@@ -6089,7 +6089,7 @@
     {
       "path": "patterns/04_events_and_consistency/086_idempotent_consumer_inbox_comparision.md",
       "bytes": 4754,
-      "sha256": "c31fb89423f46bfd61cf81b8b8174609ad1c98917e8a24d14ed3266192de9be2"
+      "sha256": "faa182b999fe4a9d24b70dcb6c440faad84d71c728ba00d75c5268457ef2b7bc"
     },
     {
       "path": "patterns/04_events_and_consistency/LMX_Comparison_04_events_and_consistency.csv",
@@ -6324,22 +6324,22 @@
     {
       "path": "patterns/05_cloud_and_resilience/043_backends_for_frontends_comparision.en.md",
       "bytes": 3295,
-      "sha256": "fd403b9136b7dba624e573d01bd721bdc51e57c8ebb1c72fd78c0b8e140878e7"
+      "sha256": "cda2af9a8983e56373f15f4ea6f02e58504fce561a707d22492dc577eedf90d7"
     },
     {
       "path": "patterns/05_cloud_and_resilience/043_backends_for_frontends_comparision.md",
       "bytes": 3548,
-      "sha256": "67bc5119925993452f8ffe918f5f0234b35af62cf7fcd6131904f0cb51cbcda3"
+      "sha256": "84fe2a7480bf6817bdcd412713f7c7ba1a78ffb179ce91d2d880977c31370cc3"
     },
     {
       "path": "patterns/05_cloud_and_resilience/044_sidecar_comparision.en.md",
       "bytes": 3571,
-      "sha256": "aa84e3efd2f886ad1cfc5ff1c240b2d41b1de6d22f724a4ab2be658705129402"
+      "sha256": "c4b1686dd00a43825f54c51701c6d2a95b1873a6c8593b52669a838904fb3159"
     },
     {
       "path": "patterns/05_cloud_and_resilience/044_sidecar_comparision.md",
       "bytes": 3717,
-      "sha256": "8a27d6143871efeb32e345c5cbad78476a3e942d28af0749571a7f8fb55a8bfa"
+      "sha256": "c6a676d7ce8440fff3243a8c19b5785e7aeac83e98ef49e1877fc2aab1c487b5"
     },
     {
       "path": "patterns/05_cloud_and_resilience/045_ambassador_comparision.en.md",
@@ -6354,12 +6354,12 @@
     {
       "path": "patterns/05_cloud_and_resilience/049_cache_aside_comparision.en.md",
       "bytes": 3415,
-      "sha256": "80ed97bf54ea6927feb5ec9fa9e259566645d068141b5c77e4559103605e087b"
+      "sha256": "6a1c2bcdefe808c1fc79766a0c5fe7c0374acbf075bfc284883451c4b29203cb"
     },
     {
       "path": "patterns/05_cloud_and_resilience/049_cache_aside_comparision.md",
       "bytes": 3790,
-      "sha256": "54c78b22401b9c017bf5b3cf158ffcf611d528a3d979d24e49baaf7fbcb27387"
+      "sha256": "e022bcd92617ab6bd5287f0bece62f0a0f20dbeabfc8c30134ae6f277476d3f8"
     },
     {
       "path": "patterns/05_cloud_and_resilience/052_throttling_comparision.en.md",
@@ -6374,12 +6374,12 @@
     {
       "path": "patterns/05_cloud_and_resilience/053_queue_based_load_leveling_comparision.en.md",
       "bytes": 3488,
-      "sha256": "a377532bd49333a41aef4aa857b160f1d73f71164c90da1c47092231679c59ae"
+      "sha256": "fd8c7a69fd74b5410a248e655cdbda77d0e90d38d725d1ff4a76f46dfc78eef0"
     },
     {
       "path": "patterns/05_cloud_and_resilience/053_queue_based_load_leveling_comparision.md",
       "bytes": 3660,
-      "sha256": "59b9a5a9837488b7e05a6b4e81a1b7835a66649dc03121c2e3251b10df026e54"
+      "sha256": "0120dede8d2d1991acfff66b5c59a90287804512726e24edb1c46568dd353eaf"
     },
     {
       "path": "patterns/05_cloud_and_resilience/054_competing_consumers_comparision.en.md",
@@ -6394,12 +6394,12 @@
     {
       "path": "patterns/05_cloud_and_resilience/056_health_endpoint_monitoring_comparision.en.md",
       "bytes": 3095,
-      "sha256": "4bf1673bb7838c74c924abaf13403130c04b76bbad9048ec62c8b5b9557ff113"
+      "sha256": "92c4f5784fda86e6b856a156b30c95d63bba6802d077d14943c1f4d2074bd936"
     },
     {
       "path": "patterns/05_cloud_and_resilience/056_health_endpoint_monitoring_comparision.md",
       "bytes": 3298,
-      "sha256": "7bfb37e2b73189506d4fe3fcdc90684a428e0381acce0565011f98fb8b52bce0"
+      "sha256": "62369024b4e352dbceca4ca10c037094b6344c5e43c89a98444032138d208f7e"
     },
     {
       "path": "patterns/05_cloud_and_resilience/087_backpressure_comparision.en.md",
@@ -6744,32 +6744,32 @@
     {
       "path": "patterns/05_observer_comparison.en.md",
       "bytes": 7528,
-      "sha256": "447b16d559e630a88b3567e3c51d245e0973e4623d8f5ce1ddbe79cf6a6c17d1"
+      "sha256": "81c59e2a4eb7cbef7ebc8ac7146cf2843ee9911d85fd612aed3884f4fee73606"
     },
     {
       "path": "patterns/05_observer_comparison.md",
       "bytes": 8340,
-      "sha256": "400437c5cfd8048f6d780b8fe0e4c2ab1f82125961cb6e5427e936ee31304e3c"
+      "sha256": "53b2913d52d3bc903dbe90decf48bd1ce1f081024e3c97770fbc2424fb159b62"
     },
     {
       "path": "patterns/06_async_and_messages/058_thread_pool_comparision.en.md",
       "bytes": 4250,
-      "sha256": "343f66affe395848202bbeb127cf3b511bdfdb83f784fab6795a723b1e0685be"
+      "sha256": "024d9d6d7e7bfbbd207dea9f424b9c60522ca877ad96f74b114eae6066cd3e69"
     },
     {
       "path": "patterns/06_async_and_messages/058_thread_pool_comparision.md",
       "bytes": 4491,
-      "sha256": "0a5c84e169d6a3be914d4aa04b15c05ae22ceb0cd5a00c376d61a1f905224b6d"
+      "sha256": "27bf200acf0eb6bc78849da95b070910056c1c31c1e3e7e6caee194528b68b2c"
     },
     {
       "path": "patterns/06_async_and_messages/059_producer_consumer_comparision.en.md",
       "bytes": 3904,
-      "sha256": "e83e697d5eace0133628f42687402a94de4c188bee16474caa8e68c5636b5350"
+      "sha256": "93763421f7b6f483aadccb168739ecd5cffa1085e1d1bf3585dfb187c82abf52"
     },
     {
       "path": "patterns/06_async_and_messages/059_producer_consumer_comparision.md",
       "bytes": 4203,
-      "sha256": "71b8d556db0c1a4b23ad17d63f9e1cfcd338817059daf29e208602d55b8146b4"
+      "sha256": "7f3fc8d700744291de2c85e81c682acfd90acd65eceb163c6a6b5acd2e9908bd"
     },
     {
       "path": "patterns/06_async_and_messages/060_actor_model_comparision.en.md",
@@ -6784,52 +6784,52 @@
     {
       "path": "patterns/06_async_and_messages/061_active_object_comparision.en.md",
       "bytes": 3961,
-      "sha256": "1e2f55fb899bd1d8a549c4228ff580bc205bec5f28e4ce344f1c9af0c2e849b3"
+      "sha256": "254c2a657e1c8951ed501573ee2be4b41e7165de271d3cb3b95b7660fa9ced77"
     },
     {
       "path": "patterns/06_async_and_messages/061_active_object_comparision.md",
       "bytes": 4122,
-      "sha256": "3ef1872f7bf0711c682c52f85e04c9a3b7aeb986a43c1abb202b639c21a68b65"
+      "sha256": "336131699cf21d0fabd59edd760b24854cd596e35d368bdd0fca9255cdfa8864"
     },
     {
       "path": "patterns/06_async_and_messages/062_reactor_comparision.en.md",
       "bytes": 3554,
-      "sha256": "0da618c2ec60dec846d306db5d8a1671810335b58a866a16b9bac7d244daa71d"
+      "sha256": "f83e73ce45f8eef34923227d1f40eec4dae85cfe86c73c160c939b1e8a942ffe"
     },
     {
       "path": "patterns/06_async_and_messages/062_reactor_comparision.md",
       "bytes": 3597,
-      "sha256": "63c762b3bda74f9a8e4caa8f4a175930d29b4269ea22e816568ff55048ed2d3b"
+      "sha256": "c9118faa769cea77c362557c860f13465f51e65df2e6de3e5b2efabc411c640b"
     },
     {
       "path": "patterns/06_async_and_messages/063_proactor_comparision.en.md",
       "bytes": 3696,
-      "sha256": "0aa515ca712f79b08b51656d72c809053098b3b1dc88256ba4e60cd5906cc93f"
+      "sha256": "ff27f9b89512614e36952ba79bdde6a54570608bdbc1621cf817de5bbce6be2c"
     },
     {
       "path": "patterns/06_async_and_messages/063_proactor_comparision.md",
       "bytes": 3622,
-      "sha256": "9264b5886833049f158882d216e1e282f91559701e304dfa0124375cbe5860f7"
+      "sha256": "54210a2a85d5184d58521c7d20dd8df1ad026230a5348c29f0bd6038016b59df"
     },
     {
       "path": "patterns/06_async_and_messages/064_future_promise_comparision.en.md",
       "bytes": 4306,
-      "sha256": "4b9a7f68b84ed276d04cd47c8bd59b860bf18b078f7c1a51d5118eee95bbf7ca"
+      "sha256": "a3bffe16d9811c3bc40598267981e160d279e5c1c7075c36d0c33f0cc160d477"
     },
     {
       "path": "patterns/06_async_and_messages/064_future_promise_comparision.md",
       "bytes": 4627,
-      "sha256": "9924ed4abe33924e9b6d74ac1bbe732a6e924f677fb5011ec220ff1226e97310"
+      "sha256": "5487461bd166ad58a86749b3223226c72e28cb0975c600330b465924f51b7aaf"
     },
     {
       "path": "patterns/06_async_and_messages/071_half_sync_half_async_comparision.en.md",
       "bytes": 3908,
-      "sha256": "16e78add3c7030c3966e8aa93cdae502192c8d108635a9a6c7dc1c4afd1598fa"
+      "sha256": "276b75ff9b1ac27590fe96ae8f29ab880dcae1f103db65f71d5efee2648db856"
     },
     {
       "path": "patterns/06_async_and_messages/071_half_sync_half_async_comparision.md",
       "bytes": 3979,
-      "sha256": "04f02b58ffca0d71ca0f56476f33481244642e8e9466eab7d5acfe465d56655c"
+      "sha256": "f9c514b395a56f07e899fc452b951bfb3e72309e487edceffc4e7aa81537413d"
     },
     {
       "path": "patterns/06_async_and_messages/088_structured_concurrency_comparision.en.md",
@@ -6844,22 +6844,22 @@
     {
       "path": "patterns/06_async_and_messages/089_supervision_tree_comparision.en.md",
       "bytes": 4520,
-      "sha256": "27a1044262958fce196644d49d4bfb1f9f694670a1146bc90cd6d252833d23b3"
+      "sha256": "49a4b274800c085ec3051300cb5d82d31bc2c056986432af6c469b3d6b7f1210"
     },
     {
       "path": "patterns/06_async_and_messages/089_supervision_tree_comparision.md",
       "bytes": 4341,
-      "sha256": "5331c1ae13f07bf03c6bc7b10e02e8039f9da85e3e3b0212c195f36a00c4da14"
+      "sha256": "b09e5ee1223f4c96e2878f30859f3ca2b2d81545a85ba7d2700d13a45d252ee2"
     },
     {
       "path": "patterns/06_async_and_messages/090_map_reduce_comparision.en.md",
       "bytes": 4573,
-      "sha256": "72b5bc18cfe742cab44b01864861b6cbae7e6f80a07b74dd1a5067fc3fbbddef"
+      "sha256": "ce26fc61e5b7bcc515b29fdef1a53dbc2f2429da8d6b305547422502dbe81069"
     },
     {
       "path": "patterns/06_async_and_messages/090_map_reduce_comparision.md",
       "bytes": 4897,
-      "sha256": "c6912d28259eca723392d8df0fa4ff66fe6871ed13bdcc57524b8374a594068d"
+      "sha256": "8c67a7499053ee3d2c779d6ae830292ee5b3f9c9843b9280b4e8eea3a0d25269"
     },
     {
       "path": "patterns/06_async_and_messages/109_request_response_ask_comparision.en.md",
@@ -7229,12 +7229,12 @@
     {
       "path": "patterns/07_state_coordination/067_guarded_suspension_comparision.en.md",
       "bytes": 3747,
-      "sha256": "1e8cffd8e07c85c744a7c056ba0d882e8b0ff4e473ac857610a55bf2b5692847"
+      "sha256": "041e027340ab3f6a9508e0ee21cbf6d5ab8eb722f7795507d4cb86702c381f60"
     },
     {
       "path": "patterns/07_state_coordination/067_guarded_suspension_comparision.md",
       "bytes": 4882,
-      "sha256": "838d13c04c7a550220de819ad789fc7d9e40f88b8da4ee1fc8be3d713fcc65b2"
+      "sha256": "ed41c23b3ff01bf2aab729d197bfbc42ea344008378b1d9e90d4aba8d8da64d3"
     },
     {
       "path": "patterns/07_state_coordination/068_balking_comparision.en.md",
@@ -8904,12 +8904,12 @@
     {
       "path": "patterns/LMX_Design_Patterns.en.md",
       "bytes": 21251,
-      "sha256": "ac0d098ac3e0203cc352771f789c11ba40c7496a98e1b131a2d1896df05db50e"
+      "sha256": "5f089524d398f3bc9c29f51dfbd24947b5d4330dd65de67b2896c0550b9af438"
     },
     {
       "path": "patterns/LMX_Design_Patterns.ru.md",
       "bytes": 35748,
-      "sha256": "f9b823289407e643841f0556363ab4d31cf18891d3872610c1b95d8cc8a4b418"
+      "sha256": "32989a6ef004c5826d588b251708a97042136bf39f0ad8b2fbe405728556dc97"
     },
     {
       "path": "patterns/LMX_Design_Patterns10-18.en.md",

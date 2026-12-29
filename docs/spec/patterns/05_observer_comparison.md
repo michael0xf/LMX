@@ -16,13 +16,13 @@ observer:
     return: int
     events:
         value :int
-        @:
-            first := @remember
-            second := @accumulate
         remember:
             last := value
         accumulate:
             total += value
+        @:
+            first := @remember
+            second := @accumulate
         notify:
             first(value)
             second(value)

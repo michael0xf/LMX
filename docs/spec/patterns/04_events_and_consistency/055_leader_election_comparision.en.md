@@ -26,7 +26,7 @@ CandidateMessage:
         return: result
 ```
 
-CandidateMessage is a participant. coordinator.acquire(id) and resource.writeIfCurrent(token,id) are explicit distributed-coordination ports. The service atomically verifies current ownership and fencing when writing; a single local Message or an HTTP timeout does not prove that the previous leader has stopped.
+CandidateMessage is a participant. coordinator\acquire(id) and resource\writeIfCurrent(token,id) are explicit distributed-coordination ports. The service atomically verifies current ownership and fencing when writing; a single local Message or an HTTP timeout does not prove that the previous leader has stopped.
 
 [Standalone listing](examples/lmx/055_leader_election.lm3)
 

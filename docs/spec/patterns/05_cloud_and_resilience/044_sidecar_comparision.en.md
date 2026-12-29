@@ -30,7 +30,7 @@ LogSidecarMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-sink.write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process.
+sink\write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process.
 
 [Standalone listing](examples/lmx/044_sidecar.lm3)
 
@@ -43,7 +43,7 @@ func Sidecar(in <-chan int, write func(int)) {
 }
 ```
 
-sink.write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+sink\write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
 
 [Standalone listing](examples/go/044_sidecar.go)
 
@@ -57,7 +57,7 @@ static void Sidecar(System.Collections.Generic.IEnumerable<int> input,
 }
 ```
 
-sink.write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+sink\write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
 
 [Standalone listing](examples/csharp/044_sidecar.cs)
 

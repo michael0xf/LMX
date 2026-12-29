@@ -26,7 +26,7 @@ RouterMessage:
         return: transport\get(targets[index], id)
 ```
 
-RouterMessage owns the targets table and receives requests. transport.get(target,id) is a synchronous profile of the documented HTTP transport: target contains endpoint+route, and the result is obtained after Message intake/execution on the shard. This is a separate explicitly supplied adapter, not a built-in HTTP singleton.
+RouterMessage owns the targets table and receives requests. transport\get(target,id) is a synchronous profile of the documented HTTP transport: target contains endpoint+route, and the result is obtained after Message intake/execution on the shard. This is a separate explicitly supplied adapter, not a built-in HTTP singleton.
 
 [Standalone listing](examples/lmx/051_sharding.lm3)
 
@@ -39,7 +39,7 @@ final class Router {
     static Object get(List<String> targets,Transport transport,int id) {
         if (id<0 || targets.isEmpty()) throw new IllegalArgumentException("shard");
         int index=id%targets.size();
-        return transport.get(targets.get(index),id);
+        return transport\get(targets.get(index),id);
     }
 }
 ```

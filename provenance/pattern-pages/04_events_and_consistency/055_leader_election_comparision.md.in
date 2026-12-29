@@ -14,7 +14,7 @@ A получает lease/token=10, B временно не получает. П�
 
 {{listing:LMX}}
 
-CandidateMessage — участник. coordinator.acquire(id) и resource.writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.
+CandidateMessage — участник. coordinator\acquire(id) и resource\writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.
 
 [Отдельный листинг](examples/lmx/055_leader_election.lm3)
 

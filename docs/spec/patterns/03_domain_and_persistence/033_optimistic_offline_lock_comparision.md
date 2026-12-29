@@ -18,11 +18,11 @@ Save:
     int: id version cents
     execute:
         throws: Conflict
-        if: db.compareAndSet(id version cents) != 1
+        if: db\compareAndSet(id version cents) != 1
             throw: Conflict()
 ```
 
-db.compareAndSet(id,expected,cents) — один атомарный UPDATE с WHERE id/version и version=version+1; возвращает число строк. Не раздельные read/check/write.
+db\compareAndSet(id,expected,cents) — один атомарный UPDATE с WHERE id/version и version=version+1; возвращает число строк. Не раздельные read/check/write.
 
 [Отдельный листинг](examples/lmx/033_optimistic_offline_lock.lm3)
 

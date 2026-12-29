@@ -31,7 +31,7 @@ ServiceMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-sink.accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
+sink\accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
 
 [Standalone listing](examples/lmx/061_active_object.lm3)
 
@@ -51,7 +51,7 @@ func (a Active) Submit(value int) <-chan int {
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. sink.accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
+Go excerpt; imports are listed where needed; the package/harness is omitted. sink\accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
 
 [Standalone listing](examples/go/061_active_object.go)
 
@@ -69,7 +69,7 @@ submit(Pid, Value) ->
 result(Ref) -> receive {Ref, Value} -> Value end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. sink.accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
+Erlang functions for a single module; -module/-export and the launching test are omitted. sink\accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
 
 [Standalone listing](examples/erlang/061_active_object.erl)
 

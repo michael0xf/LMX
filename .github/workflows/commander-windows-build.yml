@@ -91,7 +91,9 @@ jobs:
             x86_64-w64-mingw32-objdump -f "$runtime/$dll.dll" | grep -F 'file format pei-x86-64'
           done
           x86_64-w64-mingw32-objdump -p "$runtime/nc_image.dll" > "$RUNNER_TEMP/image.txt"
-          grep -F 'nc_pdf_' "$RUNNER_TEMP/image.txt"
+          for entry in nc_pdf_preview nc_gif_read nc_gif_write; do
+            grep -Fw "$entry" "$RUNNER_TEMP/image.txt"
+          done
       - name: Build and inspect the Windows x64 release with both interfaces and all database clients
         shell: bash
         run: |
@@ -100,7 +102,30 @@ jobs:
           sh "$K/release.sh" "$RUNNER_TEMP/tool/lmx" "$RUNNER_TEMP/dist"
           cd "$RUNNER_TEMP/dist"
           sha256sum -c SHA256SUMS
-          unzip -tq "LMX-Commander-Window-$LMX_VERSION-windows-x64.zip"
+          zip="LMX-Commander-Window-$LMX_VERSION-windows-x64.zip"
+          unzip -tq "$zip"
+          python3 - "$zip" <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import sys, os
+          kernel = Path(os.environ['GITHUB_WORKSPACE'], 'seed/linux/lmx.lmx').read_bytes()
+          kernel = kernel[:kernel.rindex(b'# The PROGRAM FILE of the build tool')]
+          with ZipFile(sys.argv[1]) as z:
+              for mode in ('window','terminal'):
+                  base = f'LMX-Commander/{mode}/lmx_commander'
+                  exe = z.read(base + '.exe')
+                  graph = z.read(base + '.lmx')
+                  if not graph.startswith(kernel):
+                      raise SystemExit(f'Missing full kernel graph in {mode}')
+                  for key in ('TABLES','QR','RENAME_GROUP','MAKE_PDF','EDIT_AUDIO','TRACK_GPS',
+                              'DUPLICATES','MARKDOWN','JSON_TREE','PHOTO_BATCH','SSH','DATABASES','CHAT'):
+                      if exe.count(f'key: "{key}"'.encode()) < 2:
+                          raise SystemExit(f'{mode} is missing {key} in one of the menus')
+                  for key in ('PAINT', 'MATH'):
+                      if exe.count(f'key: "{key}"'.encode()) != (2 if mode=='window' else 0):
+                          raise SystemExit(f'{mode} has the wrong menu entries for {key}')
+                  print(mode, len(graph), 'graph bytes, both menus OK')
+          PY
       - uses: actions/cache/save@v4
         if: always() && hashFiles('seed/linux/lmx.build') != ''
         with:

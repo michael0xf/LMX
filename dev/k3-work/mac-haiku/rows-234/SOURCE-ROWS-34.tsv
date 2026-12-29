@@ -1,0 +1,34 @@
+array_to_c	array_to_c.lm2	ArrayToC\run	refused:15	an array handed bare to a C function (c.strcmp(text ...)), refused by the translator	mac-haiku	10
+call_result_by_position	call_result_by_position.lm2	CallResultByPosition\run	refused:11	an extra argument would give T by position: refused into errors	mac-haiku	14
+call_result_no_argument	call_result_no_argument.lm2	CallResultNoArgument\run	refused:11	no argument fills the input of the TYPE T and the call does not name T: identity() is refused into errors	mac-haiku	16
+group_bare_name	group_bare_name.lm2	GroupTypeBareName\run	refused:11	a bare name of a member of a type group: refused at translation	mac-haiku	20
+group_bool	group_bool.lm2	GroupTypeBool\run	0	dense group of bool: two members read, one written and read back, a second group of bool, length 2	mac-haiku	21
+group_char	group_char.lm2	GroupTypeChar\run	0	dense group of char: two members read, one written and read back, a second group of char, length 2	mac-haiku	22
+group_contiguous	group_contiguous.lm2	GroupTypeContiguous\run	0	dense group of int: the address of a, indexed by 1, is b (8): the members are contiguous	mac-haiku	23
+group_double	group_double.lm2	GroupTypeDouble\run	0	dense group of double: two members read, one written and read back, a second group of double, length 2	mac-haiku	24
+group_float	group_float.lm2	GroupTypeFloat\run	0	dense group of float: two members read, one written and read back, a second group of float, length 2	mac-haiku	25
+group_int	group_int.lm2	GroupTypeInt\run	0	dense group of int: two members read, one written and read back, a second group of int, length 2	mac-haiku	26
+group_int64_t	group_int64_t.lm2	GroupTypeInt64T\run	0	dense group of int64_t: two members read, one written and read back, a second group of int64_t, length 2	mac-haiku	27
+group_local_char_string	group_local_char_string.lm2	GroupLocalCharString\run	0	a local @char string group in a method: its members are read by index	mac-haiku	28
+group_local_int	group_local_int.lm2	GroupLocalInt\run	0	a local dense group of int in a method: two members read, one written and read back	mac-haiku	29
+group_local_size_t_while	group_local_size_t_while.lm2	GroupLocalSizeTWhile\run	0	a size_t group inside while: it starts again on each pass of the loop	mac-haiku	30
+group_local_two_groups	group_local_two_groups.lm2	GroupLocalTwoGroups\run	0	two local groups in one method: an int group and a size_t group	mac-haiku	31
+group_members	group_members.lm2	GroupMembers\run	0	dense group of int, hand-built: Array record of int [2] = 7, 8 from Arrays create; names a and b bound to the element addresses (Names bind and lookup); held 7 and 8, length 2, step sizeof(int); Builder value not called	mac-haiku	32
+group_mixed	group_mixed.lm2	GroupTypeMixed\run	0	dense group of int with one value: a and b have no value and are not read; S\int\c is 1	mac-haiku	33
+group_predicate	group_predicate.lm2	GroupPredicate\run	0	dense group gate Builder arena_slot_to_int dense_group: four checks (no names, both element names, the record as a whole, a second dense Array with no names); needs the examples uncommitted dense_group	mac-haiku	34
+group_size_t	group_size_t.lm2	GroupTypeSizeT\run	0	dense group of size_t: two members read, one written and read back, a second group of size_t, length 2	mac-haiku	36
+group_uint8_t	group_uint8_t.lm2	GroupTypeUint8T\run	0	dense group of uint8_t: two members read, one written and read back, a second group of uint8_t, length 2	mac-haiku	37
+signature_root_call	signature_root_call.lm2	SignatureRootCall\run	refused:15	a call through a variable of the root (e085 as written): not written yet, said by the translator	mac-haiku	49
+book_guide792_sumptr	../programs/book_guide792_sumptr.lm2	BOOK_GUIDE792_SUMPTR\run	55	examples: the block of the book, the answer its text tells	mac-haiku	399
+big_numeral_is_bigint	../programs/big_numeral_is_bigint.lm2	BigNumeral\run	0	packages: number; a whole number past 2^64 with no place is a bigint	mac-haiku	643
+o69a	o69a.lm2	Probe\run	1	book o-types0069/01a	mac-haiku	880
+o69b	o69b.lm2	Probe\run	0	book o-types0069/01b	mac-haiku	881
+s56d	s56d.lm2	Probe\run	99	book s0056/01d	mac-haiku	882
+s56a	s56a.lm2	Probe\run	1	book s0056/03a	mac-haiku	883
+s56b	s56b.lm2	Probe\run	99	book s0056/03b	mac-haiku	884
+s2148	s2148.lm2	Probe\run	99	book s2148/01b	mac-haiku	885
+s3020a	s3020a.lm2	Probe\run	11	book s3020/01a	mac-haiku	886
+s3020b	s3020b.lm2	Probe\run	10	book s3020/01b	mac-haiku	887
+import_sys_star	import_sys_star.lm2	ImportSysStar\run	0	import: sys.platform.* puts the members of sys\platform under their bare names	mac-haiku	965
+ww_type	ww_type.lm2	WwType\run	0	p	mac-haiku	976
+ww_late	ww_late.lm2	WwTypeC\run	0	p	mac-haiku	977

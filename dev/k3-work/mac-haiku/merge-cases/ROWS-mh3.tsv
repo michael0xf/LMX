@@ -1,0 +1,5 @@
+# case	test file	entry	expected exit	note
+mh3_merge_imm_t	../programs/mh3_merge_imm.lm2	Probe\run	refused	two sources, one immutable: refused (3519)
+mh3_merge_imm_l	../programs/mh3_merge_imm_letter.lm2	-	refused	two sources, one immutable: refused (3519) (letter road: a refusal at run time is 126)
+mh3_merge_free_t	../programs/mh3_merge_free.lm2	Probe\run	8	control: two free sources: the write reaches the merged value
+mh3_merge_free_l	../programs/mh3_merge_free_letter.lm2	-	8	control: two free sources: the write reaches the merged value (letter road: a refusal at run time is 126)

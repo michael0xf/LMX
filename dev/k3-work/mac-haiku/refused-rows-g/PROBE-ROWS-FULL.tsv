@@ -1,0 +1,11 @@
+# case	test file	entry	expected exit	note
+array_other_axes	array_other_axes.lm2	ArrayOtherAxes\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+array_shape_contradicts	array_shape_contradicts.lm2	ArrayShapeContradicts\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+refused_array_declared_shorter	refused_array_declared_shorter.lm2	RefusedArrayDeclaredShorter\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+refused_array_input_shorter	refused_array_input_shorter.lm2	RefusedArrayInputShorter\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+refused_unset_void	refused_unset_void.lm2	RefusedUnsetVoid\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+refused_unset_locals_65	refused_unset_locals_65.lm2	RefusedUnsetLocals65\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+refused_valueless_path	refused_valueless_path.lm2	RefusedValuelessPath\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+refused_valueless_path_declared	refused_valueless_path_declared.lm2	RefusedValuelessPathDeclared\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+route_scalar_into_array	route_scalar_into_array.lm2	RouteScalarIntoArray\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out
+route_array_as_pointer	route_array_as_pointer.lm2	RouteArrayAsPointer\run	refused:11 zzqx-no-match-probe	full text kept: a FAIL keeps tool.out

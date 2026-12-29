@@ -1,0 +1,12 @@
+# merge of two sources, one an immutable branch (mac-haiku, 30 December 2026): the protection of the branch follows it through merge (book 3519; the frame form of 9.3.4)
+Holder:
+    immutable:
+        n :int 7
+Extra:
+    y :int 9
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\n := 8
+        return: m\n

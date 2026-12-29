@@ -1,0 +1,8 @@
+# the root twin of rc_key_nul_run (the same statement at root). Expected: a refusal by words, not an abort.
+r :int sys.priority("A\0B")
+RcPick:
+    x :int
+    return: int
+    of:
+        return: x
+RcPick\of(r)

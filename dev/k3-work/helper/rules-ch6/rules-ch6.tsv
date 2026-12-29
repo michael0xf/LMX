@@ -1,6 +1,7 @@
 # rules-ch6 (helper, 29 December 2026; opus's request, for fable_pc): acceptance rows for the book sentences that have no row. Expected answers come from the
-# sentences, never from the kernel. Test file: ../programs/ beside tests/ (copy programs/ into kernel-3/programs/ of the probe tree). Entry: RcProbe\run
-# (compiled) or - (root twin). Expected exit: refused where the sentence gives a refusal (no code from the book).
+# sentences, never from the kernel. Test file: ../programs/ beside tests/ (copy programs/ into kernel-3/programs/ of the probe tree). Entry: RcProbe\run, RcKeys\run,
+# RcNameRoundTrip\run (compiled) or - (root twin). Expected exit: refused where the sentence gives a refusal (no code from the book); for the 3.4 keys the words
+# are recorded, not fixed (fable_pc).
 rc_map_depth_above_k_run	../programs/rc_map_depth_above_k_run.lm2	RcProbe\run	refused	Map rejects d > K (LMX_semantics 721): K = 2, d = 3
 rc_map_depth_above_k_root	../programs/rc_map_depth_above_k_root.lm2	-	refused	root twin of rc_map_depth_above_k_run
 rc_map_negative_depth_run	../programs/rc_map_negative_depth_run.lm2	RcProbe\run	refused	Map rejects a negative depth (721): d = -1
@@ -11,5 +12,13 @@ rc_map_depth_rank_control_run	../programs/rc_map_depth_rank_control_run.lm2	RcPr
 rc_map_depth_rank_control_root	../programs/rc_map_depth_rank_control_root.lm2	-	12	root twin of the control
 rc_map_axes_equal_control_run	../programs/rc_map_axes_equal_control_run.lm2	RcProbe\run	12	control: equal extents [2][3] and [2][3] at depth 2 (727): r[1][2] = 6 + 6
 rc_map_axes_equal_control_root	../programs/rc_map_axes_equal_control_root.lm2	-	12	root twin of the control
-rc_name_two_backticks_round_trip_run	../programs/rc_name_two_backticks_round_trip_run.lm2	RcNameRoundTrip\run	0	LMX_semantics 3034 (15.3.3): the name of two backticks stays apart through sys.toLmx and sys.fromLmx: 4 and 7 read back
+rc_name_two_backticks_round_trip_run	../programs/rc_name_two_backticks_round_trip_run.lm2	RcNameRoundTrip\run	0	LMX_semantics 15.3.3 (3034): the name of two backticks stays apart through sys.toLmx and sys.fromLmx: 4 and 7 read back
 rc_name_two_backticks_round_trip_root	../programs/rc_name_two_backticks_round_trip_root.lm2	-	0	root twin of the round trip
+rc_key_zero_length_run	../programs/rc_key_zero_length_run.lm2	RcKeys\run	refused	LMX_semantics 3.4 (293): the zero-length name is its own key; sys.priority("") is unknown (6.3): refused by words
+rc_key_zero_length_root	../programs/rc_key_zero_length_root.lm2	-	refused	root twin of rc_key_zero_length_run
+rc_key_two_backticks_run	../programs/rc_key_two_backticks_run.lm2	RcKeys\run	refused	3.4 (293): the name of two backticks is its own key; sys.priority("``") is unknown (6.3): refused by words
+rc_key_two_backticks_root	../programs/rc_key_two_backticks_root.lm2	-	refused	root twin of rc_key_two_backticks_run
+rc_key_absent_run	../programs/rc_key_absent_run.lm2	RcKeys\run	refused	3.4 (293): absence of a name is its own representation; sys.priority() has no required input: refused by words (12.1.1, as fable_pc reads it)
+rc_key_absent_root	../programs/rc_key_absent_root.lm2	-	refused	root twin of rc_key_absent_run
+rc_key_nul_run	../programs/rc_key_nul_run.lm2	RcKeys\run	refused	3.4 (293): a byte 0 in the key is rejected before lookup: a refusal by words, not an abort (mac-opus: rule_s0293_01a)
+rc_key_nul_root	../programs/rc_key_nul_root.lm2	-	refused	root twin of rc_key_nul_run

@@ -1,0 +1,6 @@
+# rules-ch6 row (helper, 29 December 2026; fable_pc's answer): LMX_semantics 3.4 (line 293): absence of a name is a representation of its own. sys.priority()
+# gives no required input: a missing required value source is a filling error (LMX_semantics 12.1.1, as fable_pc reads it). Expected: refused; the words recorded.
+RcKeys:
+    return: int
+    run:
+        return: sys.priority()

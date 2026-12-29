@@ -1,0 +1,7 @@
+# rules-ch6 row (helper, 29 December 2026; fable_pc's answer): LMX_semantics 3.4 (String keys, line 293): a zero-length name is a key of its own.
+# sys.priority("") asks for an operation whose key has length 0: no such operation, so ordinary diagnostics refuse the call (the sys.priority contract, 6.3).
+# Expected: refused; the words are recorded, not fixed (fable_pc: the three keys differ in their words, not in a value).
+RcKeys:
+    return: int
+    run:
+        return: sys.priority("")

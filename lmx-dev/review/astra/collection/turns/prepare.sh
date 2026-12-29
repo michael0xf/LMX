@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Recreate the checked 234 overlay and its inputs outside the checkout.
+set -euo pipefail
+if [[ $# != 1 ]]; then echo "Usage: bash $0 NEW_DIRECTORY" >&2; exit 2; fi
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(git -C "$here" rev-parse --show-toplevel)
+out=$(realpath -m "$1")
+mkdir "$out"
+cd "$out"
+mkdir repo tree
+k=lmx-dev/kernel-3
+base=1eeffc1bf416a07657a4b973612b1793408f5b1f
+w=dev/k3-work
+m=lmx-dev/review/astra/mail
+git -C "$root" archive 7a222fa51 "$k" | tar -xf - -C tree
+git -C "$root" archive "$base" "$w/opus/base233/233J-over-7a222fa51.patch" \
+    "$m" "$w/texts/modifier-tables/apply.py" "$w/mac-sonnet/modifier-readers/apply.py" \
+    "$w/texts/immutable-address/apply.py" "$w/finder/ROOT-ENDTURN-20261229.tsv" \
+    tools/lmx_dev/acceptance_cases.tsv | tar -xf - -C repo
+cd tree
+m="$out/repo/$m"
+w="$out/repo/$w"
+git apply "$w/opus/base233/233J-over-7a222fa51.patch"
+git apply "$m/base233/mail.patch"
+git apply "$m/repeat.patch"
+python3 "$w/texts/modifier-tables/apply.py" "$k"
+git apply "$m/modifiers.patch"
+python3 "$w/mac-sonnet/modifier-readers/apply.py" "$k/kernel"
+python3 "$w/texts/immutable-address/apply.py" "$k"
+cases="$out/repo/tools/lmx_dev/acceptance_cases.tsv"
+perl "$m/base233/prepare.pl" "$PWD" "$w/finder/ROOT-ENDTURN-20261229.tsv" "$cases" "$out/ports"
+cp -R "$out/ports/$k/." "$k/"
+cmp <(cut -f1,2,4- "$cases") <(cut -f1,2,4- "$out/ports/cases.tsv")
+mkdir -p "$out/before/$k"
+cp -R "$k"/{kernel,recipe.lm2,tool-program.lm2} "$out/before/$k/"
+git apply "$here/turns.patch" "$here/diagnostics.patch"
+python3 "$m/check-boundary.py" "$k/kernel"
+sed 's/the arena of a run of the interpreter is not collected under it/an active interpreter keeps its places through a collection/' "$out/ports/cases.tsv" > "$out/cases.tsv"
+for t in nested scalar pending; do
+    cp "$here/$t.lm2" "$k/tests/turn_$t.lm2"
+    printf 'interpreter_%s_turn\tturn_%s.lm2\tTest\\run\t0\tInterpreter roots across nested turns (%s)\n' "$t" "$t" "$t" >> "$out/cases.tsv"
+done
+echo "Prepared $out/tree and $out/cases.tsv"

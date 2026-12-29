@@ -1,0 +1,64 @@
+include: "<stddef.h>"
+
+# A native call from the interpreter enters it again, then returns to the first frame.
+Sample:
+    number :int 41
+    data :[8192]int
+Inside:
+    import: @layout
+    return: int
+    run:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+        if: arena\interpreted != 2
+            return: 11
+        if: Turn\item_now_body_status\finish(thread Clock\ulong\now() 0) != 0
+            return: 12
+        return: 1
+Enter:
+    import: @layout
+    group :@KernelLmx
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        value :c.StaticValue sys.c\zero(c.StaticValue)
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 0)
+        if: flow != Interpreter\flows\returned || value\state != Static\states\known
+            if: rule != 0
+                Platform\text\line(rule)
+            return: -1
+        return: (cast: (int) value\magnitude)
+Bounce:
+    import: @layout
+    return: int
+    nested:
+        return: Enter\run((cast: (@KernelLmx) @Inside))
+Read:
+    original :@Sample
+    add :int
+    return: int
+    sum:
+        return: original\number + original\data[0] + original\data[8191] + add
+Outside:
+    return: int
+    run:
+        kept :@Sample merge(@Sample ())
+        kept\data[8191] := 7
+        items :[3]int [2 Bounce\nested() 4]
+        return: Read\sum(merge(@Sample ()) Bounce\nested()) + kept\data[8191] + items[0] + items[1] + items[2]
+Test:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        before :size_t arena\collections
+        result :int Enter\run((cast: (@KernelLmx) @Outside))
+        if: result != 56
+            return: 1
+        if: arena\collections != before + 2U
+            return: 2
+        if: arena\interpreting != 0 || arena\interpreted != 0
+            return: 3
+        return: 0

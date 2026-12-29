@@ -1,0 +1,194 @@
+include: "<string.h>"
+include: "<stddef.h>"
+
+# A native call from the interpreter enters it again, then returns to the first frame.
+Sample:
+    number :int 41
+    data :[8192]int
+Inside:
+    import: @layout
+    return: int
+    run:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+        if: arena\interpreted != 2
+            return: 11
+        if: Turn\item_now_body_status\finish(thread Clock\ulong\now() 0) != 0
+            return: 12
+        return: 1
+Enter:
+    import: @layout
+    group :@KernelLmx
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        value :c.StaticValue sys.c\zero(c.StaticValue)
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 0)
+        if: flow != Interpreter\flows\returned || value\state != Static\states\known
+            if: rule != 0
+                Platform\text\line(rule)
+            return: -1
+        return: (cast: (int) value\magnitude)
+Bounce:
+    import: @layout
+    return: int
+    nested:
+        return: Enter\run((cast: (@KernelLmx) @Inside))
+# The only reference to this copy during the next call is in the pending source list.
+First:
+    return: @Sample
+    make:
+        fresh :@Sample merge(@Sample ())
+        fresh\data[8191] := 31
+        return: fresh
+Bundle:
+    return: @
+    make:
+        return: (13 Bounce\nested() 17)
+Dimensions:
+    return: int
+    run:
+        # The second axis runs the collector with the first extent already stored.
+        axes :[2][Bounce\nested()]int [3 5]
+        if: length(axes) != 2U || axes[1][0] != 5
+            return: 10
+        sizes :[]([2 Bounce\nested()])int [7 9]
+        if: length(sizes) != 2U || sizes[1][0] != 9
+            return: 11
+        # The returned group has a filled prefix and an unfilled suffix at the boundary.
+        a :int 0
+        b :int 0
+        c :int 0
+        (a b c) := Bundle\make()
+        if: a != 13 || b != 1 || c != 17
+            return: 12
+        # Computing a replacement field must leave the other fields of the first source intact.
+        made :@Sample merge(First\make() (number :int Bounce\nested()))
+        if: made\number != 1 || made\data[8191] != 31 || Sample\data[8191] != 0
+            return: 13
+        return: 42
+Fresh:
+    return: @Sample
+    next:
+        if: Bounce\nested() != 1
+            return: @Sample
+        return: merge(@Sample ())
+Stages:
+    return: int
+    run:
+        pair :[2]@Sample
+        pair[0:2] := [merge(@Sample ()) Fresh\next()]
+        first :@Sample pair[0]
+        second :@Sample pair[1]
+        if: first\number != 41 || first\data[8191] != 0 || second\number != 41
+            return: 11
+        first\data[8191] := 9
+        some :@Sample 0
+        n :int 0
+        (some n) := (merge(@Sample ()) Bounce\nested())
+        if: some\number != 41 || some\data[8191] != 0 || n != 1
+            return: 12
+        n := Bounce\nested()
+        if: first\data[8191] != 9 || n != 1
+            return: 13
+        return: 77
+Borrow:
+    original :@Sample
+    return: @int
+    address:
+        original\data[8191] := 42
+        return: @(original\data[8191])
+Native:
+    return: int
+    run:
+        expected :int 42
+        comparison :int c.memcmp(Borrow\address(merge(@Sample ())) @expected ((cast: (size_t) Bounce\nested()) * sizeof(int)))
+        if: comparison != 0
+            return: 2
+        return: 77
+Read:
+    original :@Sample
+    add :int
+    return: int
+    sum:
+        return: original\number + original\data[0] + original\data[8191] + add
+# Each method is the entry to an interpreter run. A collection during the second
+# argument of Bad must retain its first argument. The next collection runs while
+# finally has set aside both values. A third one precedes a normal return.
+Raise:
+    return: int
+    run:
+        throws: Bad
+        finally:
+            Bounce\nested()
+        throw: Bad(merge(@Sample ()) Bounce\nested())
+Answer:
+    return: @Sample
+    run:
+        finally:
+            Bounce\nested()
+        return: merge(@Sample ())
+Unwind:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        # Give Enter a native row and check that a single entry does not collect.
+        if: Enter\run((cast: (@KernelLmx) @Inside)) != 11
+            return: 7
+        before :size_t arena\collections
+        group :@KernelLmx (cast: (@KernelLmx) @Raise)
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        value :c.StaticValue sys.c\zero(c.StaticValue)
+        rule :@char 0
+        payload :@KernelLmx 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 @payload)
+        if: flow != Interpreter\flows\uncaught || payload = 0 || length(payload) != 2U
+            if: rule != 0
+                Platform\text\line(rule)
+            return: 1
+        if: value\rule = 0 || Memory\left_right_count\compare(value\rule "Bad" 4U) != 0
+            return: 2
+        Memory\address\free(value\rule)
+        cells :@@ (cast: (@@) payload\storage)
+        held :@Sample (cast: (@Sample) ((cast: (@@) cells[0]))@)
+        if: arena\collections != before + 2U || Read\sum(held ((cast: (@int) cells[1]))@) != 42
+            return: 3
+        group := (cast: (@KernelLmx) @Answer)
+        method := (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        flow := Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 0)
+        if: flow != Interpreter\flows\returned || value\state != Static\states\known
+            if: rule != 0
+                Platform\text\line(rule)
+            return: 4
+        if: Read\sum((cast: (@Sample) (cast: (uintptr_t) value\magnitude)) 0) != 41
+            return: 5
+        if: arena\collections != before + 3U || arena\interpreting != 0 || arena\interpreted != 0
+            return: 6
+        return: 0
+Test:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        # Supply the native row used by Native when called from the interpreter.
+        a :int 42
+        b :int 42
+        same :int c.memcmp(@a @b (cast: (size_t) sizeof(int)))
+        if: same != 0
+            return: 1
+        before :size_t arena\collections
+        if: Enter\run((cast: (@KernelLmx) @Dimensions)) != 42 || arena\collections != before + 4U
+            return: 2
+        if: Enter\run((cast: (@KernelLmx) @Stages)) != 77 || arena\collections != before + 7U
+            return: 3
+        if: Enter\run((cast: (@KernelLmx) @Native)) != 77 || arena\collections != before + 8U
+            return: 4
+        failed :int Unwind\run()
+        if: failed != 0
+            return: 10 + failed
+        if: arena\collections != before + 11U || arena\interpreting != 0 || arena\interpreted != 0
+            return: 5
+        return: 0

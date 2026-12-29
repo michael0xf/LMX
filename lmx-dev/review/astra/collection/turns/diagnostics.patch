@@ -1,0 +1,29 @@
+--- a/lmx-dev/kernel-3/tests/interpreter_books.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_books.lm2
+@@ -38,11 +38,11 @@
+     run:
+         failed :int 0
+         # 1: a store by a path under immutable (books/s2408/03a)
+-        if: InterpreterBooks\text_expected\gives("immutable:\n    Box:\n        x :int 1\nProbe:\n    return: int\n    run:\n        Box\\x := 8\n        return: Box\\x\n" 0 "the place is immutable: nothing writes it (LMX_semantics :1548)") = 0
++        if: InterpreterBooks\text_expected\gives("immutable:\n    Box:\n        x :int 1\nProbe:\n    return: int\n    run:\n        Box\\x := 8\n        return: Box\\x\n" 0 "the place is immutable: nothing writes it (LMX_semantics 9.3.2)") = 0
+             c.printf("case 1\n")
+             failed := 1
+         # 2: a step of a place under immutable
+-        if: InterpreterBooks\text_expected\gives("immutable:\n    Box:\n        x :int 1\nProbe:\n    return: int\n    run:\n        Box\\x++\n        return: Box\\x\n" 0 "the place is immutable: nothing writes it (LMX_semantics :1548)") = 0
++        if: InterpreterBooks\text_expected\gives("immutable:\n    Box:\n        x :int 1\nProbe:\n    return: int\n    run:\n        Box\\x++\n        return: Box\\x\n" 0 "the place is immutable: nothing writes it (LMX_semantics 9.3.2)") = 0
+             c.printf("case 2\n")
+             failed := 2
+         # 3: a read under immutable
+--- a/lmx-dev/kernel-3/tests/interpreter_whole.lm2
++++ b/lmx-dev/kernel-3/tests/interpreter_whole.lm2
+@@ -39,8 +39,8 @@
+     run:
+         if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n    y :int 8\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: A\\x * 10 + A\\y\n" 78 0) = 0
+             return: 1
+-        if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the two Structures have different numbers of fields") = 0
++        if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the two sides of a group assignment have different numbers of places (html #group-assign: count is checked before the first store)") = 0
+             return: 2
+-        if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n    y :double 8.0\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "a Structure assigned whole by a path") = 0
++        if: InterpreterWhole\text_expected\gives("A:\n    x :int 1\n    y :int 2\nB:\n    x :int 7\n    y :double 8.0\n---\nmain:\n    return: int\n    run:\n        A := B\n        return: 0\n" 0 "the conversion table has no route from double to int (LMX_semantics 2.6: a loss is written, cast:)") = 0
+             return: 3
+         return: 0

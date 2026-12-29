@@ -1,0 +1,102 @@
+include: "<stdio.h>"
+# Each call merges a fresh record. One Array fits the arena's shared chunks,
+# the other takes a separate mapping. Only the number comes back.
+Model:
+    x :int 17
+    small :[256]int
+    large :[16384]int
+Cell:
+    import: @layout
+    made :@Model
+    return: int
+    check:
+        if: Platform\name\environment("LMX_COLLECTION_ACTIVE") != 0
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            if: arena\interpreted = 0
+                return: 18
+            if: Turn\item_now_body_status\finish(me Clock\ulong\now() 0) != 0
+                return: 19
+        return: made\x + made\small[0] + made\small[255] + made\large[0] + made\large[16383]
+Branch:
+    return: int
+    run:
+        return: Cell\check(merge(@Model ()))
+Audit:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        # Run precisely the same Branch.run against the same loaded graph.
+        group :@KernelLmx (cast: (@KernelLmx) @Branch)
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        text :@char Platform\name\environment("LMX_COLLECTION_INTERPRETED")
+        if: Platform\name\environment("LMX_COLLECTION_LAUNCH") != 0
+            if: Branch\run() != 17 || arena\exchange != 0 || arena\collections != 0U
+                return: 20
+            if: Platform\name\environment("LMX_COLLECTION_RETURN") != 0
+                return: 0
+            sys.endturn()
+            return: 21
+        if: Platform\name\environment("LMX_COLLECTION_IDLE") != 0
+            if: Turn\item_now_body_status\finish(me Clock\ulong\now() 0) != 0
+                return: 22
+            mark :size_t arena\collections
+            count :size_t arena\allocated
+            if: Turn\item_now_body_status\finish(me Clock\ulong\now() 0) != 0
+                return: 23
+            c.printf("idle allocations %zu collections %zu\n" (arena\allocated - count) (arena\collections - mark))
+            if: arena\allocated != count || arena\collections != mark + 1U
+                return: 24
+            return: 0
+        active :@char Platform\name\environment("LMX_COLLECTION_ACTIVE")
+        i :int 0
+        base :size_t arena\collections
+        peak :size_t 0U
+        peak_used :size_t 0U
+        limit :int 10000
+        if: Platform\name\environment("LMX_COLLECTION_SHORT") != 0
+            limit := 32
+        while: i < limit
+            before :size_t arena\allocated
+            if: text != 0
+                value :c.StaticValue sys.c\zero(c.StaticValue)
+                rule :@char 0
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 0)
+                if: flow != Interpreter\flows\returned || value\state != Static\states\known || value\magnitude != 17ULL
+                    if: rule != 0
+                        Platform\text\line(rule)
+                    return: 12
+            else:
+                if: Branch\run() != 17
+                    return: 13
+            if: arena\allocated = before
+                return: 14
+            if: active = 0
+                if: Turn\item_now_body_status\finish(me Clock\ulong\now() 0) != 0
+                    return: 15
+            i += 1
+            # Measure the mutable chain after each boundary. Used bytes can include
+            # dead objects sharing a chunk with a live one.
+            chunk :@KernelChunk arena\first
+            held :size_t 0U
+            used :size_t 0U
+            while: chunk != 0
+                held += chunk\capacity
+                used += chunk\used
+                chunk := chunk\next
+            if: held = 0U || used = 0U || used > held
+                return: 25
+            if: i > 100 && (held > peak || used > peak_used)
+                c.printf("growth at turn %d held %zu peak %zu used %zu peak %zu\n" i held peak used peak_used)
+                return: 26
+            if: peak < held
+                peak := held
+            if: peak_used < used
+                peak_used := used
+            if: i = 1 || i = 100 || i = 1000 || i = limit
+                c.printf("turns %d collections %zu peak_held %zu peak_used %zu held %zu used %zu\n" i (arena\collections - base) peak peak_used held used)
+            if: arena\collections - base != (cast: (size_t) i)
+                return: 16
+        return: 0

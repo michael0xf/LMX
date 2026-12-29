@@ -1,0 +1,25 @@
+# inst_inner_in: place inner, kind in; A = Outer\arr[0], B = Outer\arr[1]; 107 goes to A; answers 1..4 name the first failed check, 100 when all hold
+Model:
+    flat :int 2
+    link :@int @(\flat)
+Outer:
+    arr :[2]Model
+Probe:
+    return: int
+    run:
+        Outer\arr[0]\link@ := 107
+        ys :[1]Model
+        c1 :int (cast: (int) Outer\arr[0]\link@)
+        if: c1 != 107
+            return: 1
+        c2 :int (cast: (int) Model\link@)
+        if: c2 != 2
+            return: 2
+        c3 :int (cast: (int) Outer\arr[1]\link@)
+        if: c3 != 2
+            return: 3
+        c4 :int (cast: (int) ys[0]\link@)
+        if: c4 != 2
+            return: 4
+        return: 100
+end: Probe

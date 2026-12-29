@@ -1,0 +1,27 @@
+# inst_grow_out: place grow, kind out; A = xs[0], B = xs[1]; 107 goes to A; answers 1..4 name the first failed check, 100 when all hold
+Other:
+    flat :int 13
+Model:
+    flat :int 2
+    out :@Other @Other
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 2)
+        xs[0]\out\flat := 107
+        ys :[1]Model
+        c1 :int (cast: (int) xs[0]\out\flat)
+        if: c1 != 107
+            return: 1
+        c2 :int (cast: (int) Model\out\flat)
+        if: c2 != 107
+            return: 2
+        c3 :int (cast: (int) xs[1]\out\flat)
+        if: c3 != 107
+            return: 3
+        c4 :int (cast: (int) ys[0]\out\flat)
+        if: c4 != 107
+            return: 4
+        return: 100
+end: Probe

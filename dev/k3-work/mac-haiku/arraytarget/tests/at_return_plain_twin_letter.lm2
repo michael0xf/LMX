@@ -1,0 +1,36 @@
+# arraytarget, letter road of at_return_plain_twin: the same Probe group without end:, the BookDriver block at the end (as group-literal/programs/literal_merge_char_letter.lm2); the ordinary [2]int returned into the [3]int result is refused by the interpreter (book 10.3, ru 1856): expected refused
+Give:
+    v :[2]int
+    return: [3]int
+    of:
+        return: v
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        c :[2]int [1 2]
+        p :[3]int
+        p := Give\of(c)
+        return: p[0]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

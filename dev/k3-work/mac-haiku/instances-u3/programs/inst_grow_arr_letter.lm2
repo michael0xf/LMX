@@ -1,0 +1,51 @@
+# inst_grow_arr: place grow, kind arr; A = xs[0], B = xs[1]; 107 goes to A; answers 1..5 name the first failed check, 100 when all hold; the letter road: no end line, the BookDriver below
+Model:
+    flat :int 2
+    detail:
+        n :int 3
+    row :[2]int [5 7]
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 2)
+        xs[0]\row[1] := 107
+        ys :[1]Model
+        c1 :int (cast: (int) xs[0]\row[1])
+        if: c1 != 107
+            return: 1
+        c2 :int (cast: (int) Model\row[1])
+        if: c2 != 7
+            return: 2
+        c3 :int (cast: (int) xs[1]\row[1])
+        if: c3 != 7
+            return: 3
+        c4 :int (cast: (int) ys[0]\row[1])
+        if: c4 != 7
+            return: 4
+        c5 :int (cast: (int) xs[0]\flat)
+        if: c5 != 2
+            return: 5
+        return: 100
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

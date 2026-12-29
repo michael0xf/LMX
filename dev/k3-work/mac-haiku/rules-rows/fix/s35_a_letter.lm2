@@ -1,0 +1,43 @@
+# s35 12.1 html/LMX_semantics.en.md:2144: to keep an existing Array's identity pass a compatible pointer @b to an @[]int input: the callee's write shows in the caller's Array, inside a Structure and outside it
+# fix (haiku): the declaration `x :Model` is not a language form (fable_pc); written as a pointer to a merged instance, the same meaning
+Model:
+    flat :int 4
+    detail:
+        n :int 7
+        buf :[]int [11 12 13]
+Take:
+    return: int
+    p :@[]int
+    put:
+        p[0] := p[2]
+        return: p[1]
+Probe:
+    return: int
+    run:
+        m :@Model (merge(@Model, ()))
+        outside :[]int [41 42 43]
+        r :int Take\put(@m\detail\buf)
+        s :int Take\put(@outside)
+        return: m\detail\buf[0] + outside[0] + r + s
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,11 @@
+# arraytarget, translator road, twin on length of `p[0:3] := u@`: u points to the [2]int c; the slice is a fixed-length View of 3 (book 6.4, ru 759; 11.3, ru 2001); doubt: ru 745 names slice writes with the operator .: ; expected abort
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        c :[2]int [1 2]
+        u :@[]int @c
+        p :[3]int
+        p[0:3] := u@
+        return: p[0]
+end: Probe

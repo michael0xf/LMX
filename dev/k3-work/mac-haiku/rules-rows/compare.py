@@ -5,6 +5,12 @@ ROOT = pathlib.Path(__file__).resolve().parent
 LIST = pathlib.Path('/Users/mtk0xf/nyahska_planet/git/LMX/dev/k3-work/mac-finder/SEMANTICS-BEHAVIOUR-12-14.md')
 RESULTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 NONE = 'книга не говорит'
+# expectations are full values; the exit status is the value modulo 256; ADJUST lists the programs re-encoded with + 1
+ADJUST = {'s71_a': 1, 's71_a_letter': 1}
+def exit_expect(v, name):
+    if re.fullmatch(r'\d+', v or ''):
+        return str((int(v) + ADJUST.get(name, 0)) % 256)
+    return v
 
 def norm(v):
     v = (v or '').strip()
@@ -35,11 +41,17 @@ def results(path):
         res[key] = (result, r[3] if len(r) > 3 else '')
     return res
 
+FORM_WORDS = ('not written yet', 'no C header form', 'splits the head', 'declares no variables of its own TYPE', 'rules of the operations refuse', 'names its element')
 def verdict(w, d, k):
     if k is None: return 'нет ответа (нет прогона)'
     kres, words = k
     if kres == 'no answer': return 'нет ответа'
+    if kres == '126': return 'нет ответа (126: программа не выдала результат; слов отказа не получено)'
+    if kres == '134': return 'abort (134)'
+    if kres == '139': return 'сбой (139)'
     if kres == 'refused':
+        if any(x in words for x in FORM_WORDS):
+            return 'отказ по форме программы (не по смыслу; переписать) — ожидалось ' + w
         if w == 'refused': return 'отказ словами (верно)'
         if w == NONE: return 'отказ словами (книга не говорит)'
         return 'отказ словами (ожидалось ' + w + ')'
@@ -49,6 +61,8 @@ def verdict(w, d, k):
     return 'МОЛЧА НЕВЕРНО (ожидалось ' + w + ', ядро ' + kres + ')'
 
 def main():
+    global FIX
+    FIX = results(RESULTS / 'fix.tsv') if RESULTS and (RESULTS / 'fix.tsv').exists() else {}
     sent = sentences()
     out_rows = []
     for batch in ('A', 'B', 'C', 'D1', 'D2'):
@@ -63,8 +77,12 @@ def main():
             road = 'letter' if n.endswith('_letter') else 'translator'
             num = re.match(r's(\d+)', n).group(1)
             k = K.get(n)
+            if n in FIX: k = FIX[n]
             div = '' if w == d else 'РАСХОЖДЕНИЕ выводов: ' + w + ' / ' + d
-            out_rows.append([batch, num, sent.get(num, ('', '', ''))[2], road, n, w, d, (k[0] if k else 'нет'), verdict(w, d, k) if k else 'нет прогона', div])
+            wx, dx = exit_expect(w, n), exit_expect(d, n)
+            if re.fullmatch(r'\d+', wx) and wx in ('0', '126', '134', '139'):
+                div = (div + '; ' if div else '') + 'ожидание ' + wx + ' совпадает с sentinel/abort: переписать программу'
+            out_rows.append([batch, num, sent.get(num, ('', '', ''))[2], road, n, w, d, (k[0] if k else 'нет'), verdict(wx, dx, k) if k else 'нет прогона', div])
     header = ['batch', 'sentence', 'sentence text', 'road', 'program', 'writer', 'deriver', 'kernel', 'verdict', 'divergence']
     with open(ROOT / 'VERDICTS.tsv', 'w', encoding='utf-8') as f:
         f.write('\t'.join(header) + '\n')

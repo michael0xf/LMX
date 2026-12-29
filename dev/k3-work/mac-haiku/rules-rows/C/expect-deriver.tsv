@@ -1,0 +1,37 @@
+name	file	road	expected	sentence_no	reason
+s66_a	s66_a.lm2	translator	78	66	copy(@Src) переносит адреса слотов (стр. 2544, 2555); Src\x := 7 меняет значение в общей записи, а замена адреса слота - нет (стр. 2439, 2456); c\x=7, c\y=8: 7*10+8=78. Код выхода 78.
+s66_a_letter	s66_a_letter.lm2	letter	78	66	То же, что translator: BookDriver получает 78 через receive/put.
+s66_b	s66_b.lm2	translator	refused	66	copy(@Src @Other): два источника нарушают арность copy (стр. 2598; стр. 2532 и 1223 - copy берёт один источник). Программа не должна выполниться.
+s66_b_letter	s66_b_letter.lm2	letter	refused	66	То же: отказ при выполнении copy; BookDriver остаётся с 126 (sentinel, не число).
+s67_a	s67_a.lm2	translator	3897	67	copy(@Source): x=3, row[1]=8 (индексы с нуля, стр. 217 и 2029), deep m=9, n=7: 3*1000+8*100+9*10+7=3897. Больше 255: код выхода (mod 256) = 57.
+s67_a_letter	s67_a_letter.lm2	letter	3897	67	То же, что translator: 3897 через BookDriver. Больше 255: mod 256 = 57.
+s67_b	s67_b.lm2	translator	396	67	merge(@Model @Values): модель x=3, y=4; y=9 из Values заменяет слот модели, z=6 дописывается (стр. 2587): 3*100+9*10+6=396. Больше 255: mod 256 = 140.
+s67_b_letter	s67_b_letter.lm2	letter	396	67	То же, что translator: 396 через BookDriver. Больше 255: mod 256 = 140.
+s68_a	s68_a.lm2	translator	3152	68	copy переносит адреса слотов (стр. 2544): outer ведёт к Outside, Outside\cell := 31 видно через c\outer; into ведёт к Src\detail, Src\detail\n := 52 видно через c\into: 31*100+52=3152. Больше 255: mod 256 = 80.
+s68_a_letter	s68_a_letter.lm2	letter	3152	68	То же, что translator: 3152 через BookDriver. Больше 255: mod 256 = 80.
+s69_a	s69_a.lm2	translator	2727	69	copy не копирует запись, на которую указывает слот (стр. 2544); copied\left\value := 27 меняет общий SharedValue, оба пути читают 27: 27*100+27=2727. Больше 255: mod 256 = 167.
+s69_a_letter	s69_a_letter.lm2	letter	2727	69	То же, что translator: 2727 через BookDriver. Больше 255: mod 256 = 167.
+s70_a	s70_a.lm2	translator	443	70	Новый слот имеет свою идентичность, имя читается по общему адресу (стр. 2544); c\detail\deep\m := 44 пишет в общую запись, Src\detail\deep\m = 44: 44*10+3=443. Больше 255: mod 256 = 187.
+s70_a_letter	s70_a_letter.lm2	letter	443	70	То же, что translator: 443 через BookDriver. Больше 255: mod 256 = 187.
+s71_a	s71_a.lm2	translator	638	71	Копия ссылки не создаёт отдельной привязки имени (стр. 2544); SharedPair\left\value := 58 видно через copied\left и copied\right: 58*10+58=638. Больше 255: mod 256 = 126, совпадает с sentinel 126 (неоднозначно для кодов выхода).
+s71_a_letter	s71_a_letter.lm2	letter	638	71	То же, что translator: 638 через BookDriver. Больше 255: mod 256 = 126 (совпадает с sentinel).
+s72_a	s72_a.lm2	translator	58297	72	merge(@SharedValue, ()) даёт отдельную копию (стр. 2605); запятая между актуалами допустима (стр. 1212), пустая группа - один источник (стр. 2598). spare\value := 58 не трогает SharedValue; copied\left := spare меняет только слот copied (стр. 2544); copied\right\value := 27 пишет в общий SharedValue: 58*1000+27*10+27=58297. Больше 255: mod 256 = 185.
+s72_a_letter	s72_a_letter.lm2	letter	58297	72	То же, что translator: 58297 через BookDriver. Больше 255: mod 256 = 185.
+s73_a	s73_a.lm2	translator	525	73	Копия получает слоты с адресами Original (стр. 2555); Original\row[1] := 52 пишет в общий массив, c\row[1]=52, c\x=5: 52*10+5=525. Больше 255: mod 256 = 13. Если копию массива считать actual Array copy (стр. 2146), c\row[1]=8 и результат 85.
+s73_a_letter	s73_a_letter.lm2	letter	525	73	То же, что translator: 525 через BookDriver. Больше 255: mod 256 = 13.
+s74_a	s74_a.lm2	translator	85	74	Copied: copy(@Original) остаётся в графе и не читается (стр. 2555); c=copy(@Original): c\y*10+c\x=8*10+5=85. Слабая проверка: результат не зависит от Copied.
+s74_a_letter	s74_a_letter.lm2	letter	85	74	То же, что translator: 85 через BookDriver. Слабая проверка, как в translator.
+s75_a	s75_a.lm2	translator	68	75	Unused: copy(@Src @Other) не выполняется: разбор и осмотр не выполняют операцию (стр. 2555); Src\x := 6: 6*10+8=68. Допущение: нарушение арности (стр. 2598) проявляется только при выполнении copy.
+s75_a_letter	s75_a_letter.lm2	letter	68	75	То же, что translator: 68 через BookDriver. Допущение о невыполненном copy то же.
+s76_a	s76_a.lm2	translator	69	76	c :@ (copy(@Original)) - путь в кадре (стр. 2555); Original\x := 6 пишет в общую запись, c\x=6, c\y=9: 6*10+9=69.
+s76_a_letter	s76_a_letter.lm2	letter	69	76	То же, что translator: 69 через BookDriver.
+s76_b	s76_b.lm2	translator	none	76	Путь извне Copied\x читает только записанное (стр. 2555); в Copied записано только copy(@Original), поля x нет. Книга не задаёт число для такого чтения и не говорит прямо об отказе, поэтому численного ожидания нет. Если харнесс считает неразрешённое имя отказом, поставить refused.
+s76_b_letter	s76_b_letter.lm2	letter	none	76	То же, что translator: поле x в Copied не записано, числа по книге нет. Если BookDriver не получит ответа, он вернёт sentinel 126, это не число.
+s77_a	s77_a.lm2	translator	7	77	type(Target) - lmx-значение, Target сам себе тип (стр. 2216); g := h сохраняет адрес цели (стр. 2063, 2557); h != g даёт 0 (равенство lmx явно не описано); cast: (int) в книге не описан, принято как 0 -> 0: 0*100+7=7.
+s77_a_letter	s77_a_letter.lm2	letter	7	77	То же, что translator: 7 через BookDriver. Неоднозначны cast: и равенство lmx.
+s78_a	s78_a.lm2	translator	4343	78	Пример стр. 2577 с другими числами: copied\left\value := 43 меняет общий SharedValue; copied\right\value*100+SharedValue\value=43*100+43=4343. Больше 255: mod 256 = 247.
+s78_a_letter	s78_a_letter.lm2	letter	4343	78	То же, что translator: 4343 через BookDriver. Больше 255: mod 256 = 247.
+s79_a	s79_a.lm2	translator	5858	79	copied держит те же адреса (стр. 2580); SharedValue\value := 58 видно через copied\left и copied\right: 58*100+58=5858. Больше 255: mod 256 = 226.
+s79_a_letter	s79_a_letter.lm2	letter	5858	79	То же, что translator: 5858 через BookDriver. Больше 255: mod 256 = 226.
+s80_a	s80_a.lm2	translator	3636	80	Запись через copied\left := 36 меняет SharedValue\value (стр. 2580): SharedValue\value*100+copied\right\value=36*100+36=3636. Больше 255: mod 256 = 52.
+s80_a_letter	s80_a_letter.lm2	letter	3636	80	То же, что translator: 3636 через BookDriver. Больше 255: mod 256 = 52.

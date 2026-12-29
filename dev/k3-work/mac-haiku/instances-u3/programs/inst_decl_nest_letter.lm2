@@ -1,0 +1,51 @@
+# inst_decl_nest: place decl, kind nest; A = xs[0], B = xs[1]; 107 goes to A; answers 1..5 name the first failed check, 100 when all hold; the letter road: no end line, the BookDriver below
+Model:
+    flat :int 2
+    detail:
+        n :int 3
+    deep:
+        m :int 5
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\deep\m := 107
+        ys :[1]Model
+        c1 :int (cast: (int) xs[0]\deep\m)
+        if: c1 != 107
+            return: 1
+        c2 :int (cast: (int) Model\deep\m)
+        if: c2 != 5
+            return: 2
+        c3 :int (cast: (int) xs[1]\deep\m)
+        if: c3 != 5
+            return: 3
+        c4 :int (cast: (int) ys[0]\deep\m)
+        if: c4 != 5
+            return: 4
+        c5 :int (cast: (int) xs[0]\flat)
+        if: c5 != 2
+            return: 5
+        return: 100
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

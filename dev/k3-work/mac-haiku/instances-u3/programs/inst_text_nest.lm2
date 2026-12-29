@@ -1,0 +1,31 @@
+# inst_text_nest: place text, kind nest; A = a, B = b; 107 goes to A; answers 1..5 name the first failed check, 100 when all hold
+Model:
+    flat :int 2
+    detail:
+        n :int 3
+    deep:
+        m :int 5
+Probe:
+    return: int
+    run:
+        a :@Model sys.fromLmx(sys.toLmx(@Model))
+        b :@Model sys.fromLmx(sys.toLmx(@Model))
+        a\deep\m := 107
+        ys :[1]Model
+        c1 :int (cast: (int) a\deep\m)
+        if: c1 != 107
+            return: 1
+        c2 :int (cast: (int) Model\deep\m)
+        if: c2 != 5
+            return: 2
+        c3 :int (cast: (int) b\deep\m)
+        if: c3 != 5
+            return: 3
+        c4 :int (cast: (int) ys[0]\deep\m)
+        if: c4 != 5
+            return: 4
+        c5 :int (cast: (int) a\flat)
+        if: c5 != 2
+            return: 5
+        return: 100
+end: Probe

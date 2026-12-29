@@ -1,0 +1,12 @@
+# arraytarget, translator road of `p[0:3] := u@`: a slice is a View Array (book 6.4, ru 759), and assignment copies into an established Array (book 12.1.3, ru 2136); expected 12. Doubt: ru 745 names a slice write with the operator .: and does not name :=
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        p :[3]int
+        p[0:3] := u@
+        a[0] := 9
+        return: p[0] * 10 + p[1]
+end: Probe

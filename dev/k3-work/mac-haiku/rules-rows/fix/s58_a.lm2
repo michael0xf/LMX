@@ -1,0 +1,23 @@
+# s58 12.1 html/LMX_semantics.en.md:2208: a raw storage-address write replaces the address in destination slot 0; a named lookup afterwards reads the record of the new address
+# fix (haiku): the declaration `x :Model` is not a language form (fable_pc); written as a pointer to a merged instance, the same meaning
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Donor:
+    gamma :int 11
+    delta :int 13
+Probe:
+    return: int
+    run:
+        box :@Model (merge(@Model, ()))
+        donor :Donor
+        @[]@:
+            destination := @box, source := @donor
+        destination[0] := source[0]
+        c0 :int (cast: (int) box\gamma)
+        n0 :int (cast: (int) box\detail\n)
+        return: c0 + n0
+end: Probe

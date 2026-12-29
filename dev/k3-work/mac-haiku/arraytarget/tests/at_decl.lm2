@@ -1,0 +1,11 @@
+# arraytarget, translator road of `q :[3]int u@`: the declaration fills the place of q by the general rules, so q is a copy of the Array u points to (book 11.3, ru 2005; 12.1.3, ru 2146); expected 12
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        q :[3]int u@
+        a[0] := 9
+        return: q[0] * 10 + q[1]
+end: Probe

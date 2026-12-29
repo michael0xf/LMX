@@ -1,4 +1,5 @@
 # s71 14.3 2544: copying the reference creates no separate name binding for the receiving slot
+# encoding: + 1 keeps the exit code (638 + 1 = 639, exit 127) off the BookDriver sentinel 126 (638 is 126 modulo 256)
 SharedValue:
     value :int 9
 SharedPair:
@@ -9,5 +10,5 @@ Probe:
     run:
         copied :@ (copy(@SharedPair))
         SharedPair\left\value := 58
-        return: copied\left\value * 10 + copied\right\value
+        return: copied\left\value * 10 + copied\right\value + 1
 end: Probe

@@ -1,0 +1,60 @@
+# inst_regrow_meth: place regrow, kind meth; A = xs[0], B = xs[1]; 107 goes to A; answers 1..6 name the first failed check, 100 when all hold; the letter road: no end line, the BookDriver below
+Model:
+    flat :int 2
+    detail:
+        n :int 3
+        return: int
+        set:
+            n := 107
+            return: n
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 2)
+        c1 :int (cast: (int) xs[1]\detail\n)
+        if: c1 != 3
+            return: 1
+        xs[1]\detail\n := 101
+        sys.resize(xs 1)
+        sys.resize(xs 2)
+        xs[0]\detail\set()
+        ys :[1]Model
+        c2 :int (cast: (int) xs[0]\detail\n)
+        if: c2 != 107
+            return: 2
+        c3 :int (cast: (int) Model\detail\n)
+        if: c3 != 3
+            return: 3
+        c4 :int (cast: (int) xs[1]\detail\n)
+        if: c4 != 3
+            return: 4
+        c5 :int (cast: (int) ys[0]\detail\n)
+        if: c5 != 3
+            return: 5
+        c6 :int (cast: (int) xs[0]\flat)
+        if: c6 != 2
+            return: 6
+        return: 100
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

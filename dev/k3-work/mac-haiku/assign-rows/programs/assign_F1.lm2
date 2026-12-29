@@ -1,0 +1,42 @@
+# assign_F1 (mac-haiku, 29 December 2026): the form xs[0] := Model with xs :[2]Model; the translator road (end: Probe)
+# exit value = the sum of the bits that hold; 63 = all six hold: 1 scalars of xs[0] after the form; 2 its row and its out target; 4 xs[0] kept after writes into the source Model; 8 out target shared by xs[0], xs[1] and Model; 16 Model unchanged; 32 xs[1] unchanged
+# book: docs/spec/LMX_semantics.en.md lines 173, 182, 187, 1434-1446, 1448-1452; out :@Other @Other is the pointer declaration of 1105; draft: lmx-dev/kernel-3/tests/element_copy.lm2 (lines 18-23: xs[0] := Model keeps the element's identity); lmx-dev/kernel-3/tests/array_of_structures.lm2
+Other:
+    flat :int 13
+Model:
+    flat :int 2
+    detail:
+        n :int 3
+    deep:
+        m :int 5
+    row :[2]int [7 11]
+    out :@Other @Other
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\flat := 17
+        xs[0]\detail\n := 19
+        xs[0]\deep\m := 23
+        xs[0]\row[0] := 29
+        xs[0]\row[1] := 31
+        xs[1]\flat := 37
+        xs[1]\detail\n := 41
+        xs[1]\deep\m := 43
+        xs[1]\row[0] := 47
+        xs[1]\row[1] := 53
+        xs[0] := Model
+        scalars_ok :int (cast: (int) (xs[0]\flat = 2 && xs[0]\detail\n = 3 && xs[0]\deep\m = 5))
+        rows_ok :int (cast: (int) (xs[0]\row[0] = 7 && xs[0]\row[1] = 11 && xs[0]\out\flat = 13))
+        model_ok :int (cast: (int) (Model\flat = 2 && Model\detail\n = 3 && Model\deep\m = 5 && Model\row[0] = 7 && Model\row[1] = 11))
+        other_ok :int (cast: (int) (xs[1]\flat = 37 && xs[1]\detail\n = 41 && xs[1]\deep\m = 43 && xs[1]\row[0] = 47 && xs[1]\row[1] = 53))
+        Model\flat := 103
+        Model\detail\n := 107
+        Model\deep\m := 109
+        Model\row[0] := 113
+        Model\row[1] := 131
+        kept_ok :int (cast: (int) (xs[0]\flat = 2 && xs[0]\detail\n = 3 && xs[0]\deep\m = 5 && xs[0]\row[0] = 7 && xs[0]\row[1] = 11))
+        xs[0]\out\flat := 137
+        shared_ok :int (cast: (int) (xs[1]\out\flat = 137 && Model\out\flat = 137))
+        return: scalars_ok + rows_ok * 2 + kept_ok * 4 + shared_ok * 8 + model_ok * 16 + other_ok * 32
+end: Probe

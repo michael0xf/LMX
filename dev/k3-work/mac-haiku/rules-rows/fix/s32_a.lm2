@@ -1,0 +1,15 @@
+# s32 12.1 html/LMX_semantics.en.md:2136: assignment to a typed Array copies the admitted elements into the destination storage, two levels down in a Structure
+# fix (haiku): the declaration `x :Model` is not a language form (fable_pc); written as a pointer to a merged instance, the same meaning
+Model:
+    flat :int 4
+    detail:
+        n :int 7
+        buf :[3]int [11 12 13]
+Probe:
+    return: int
+    run:
+        m :@Model (merge(@Model, ()))
+        src :[3]int [21 22 23]
+        m\detail\buf := src
+        return: m\detail\buf[0] + m\detail\buf[1] * 2 + m\detail\buf[2] * 4 + m\flat
+end: Probe

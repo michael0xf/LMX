@@ -1,0 +1,53 @@
+# assign_F4 (mac-haiku, 29 December 2026): the form (xs ys) := (ys xs) with xs, ys :[2]Model; the translator road (end: Probe)
+# exit value = the sum of the bits that hold; 63 = all six hold: 1 xs (both elements) = old ys; 2 ys (both elements) = old xs; 4 xs[0] kept after writes into ys[0]; 8 out target shared by xs[1], ys[0] and Model; 16 Model unchanged; 32 out targets of all four elements still Other
+# book: docs/spec/LMX_semantics.en.md lines 185, 1448-1452; draft: lmx-dev/kernel-3/tests/group_arrays.lm2 (int Arrays only)
+Other:
+    flat :int 13
+Model:
+    flat :int 2
+    detail:
+        n :int 3
+    deep:
+        m :int 5
+    row :[2]int [7 11]
+    out :@Other @Other
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        ys :[2]Model
+        xs[0]\flat := 17
+        xs[0]\detail\n := 19
+        xs[0]\deep\m := 23
+        xs[0]\row[0] := 29
+        xs[0]\row[1] := 31
+        xs[1]\flat := 37
+        xs[1]\detail\n := 41
+        xs[1]\deep\m := 43
+        xs[1]\row[0] := 47
+        xs[1]\row[1] := 53
+        ys[0]\flat := 59
+        ys[0]\detail\n := 61
+        ys[0]\deep\m := 67
+        ys[0]\row[0] := 71
+        ys[0]\row[1] := 73
+        ys[1]\flat := 79
+        ys[1]\detail\n := 83
+        ys[1]\deep\m := 89
+        ys[1]\row[0] := 97
+        ys[1]\row[1] := 101
+        (xs ys) := (ys xs)
+        xs_ok :int (cast: (int) (xs[0]\flat = 59 && xs[0]\detail\n = 61 && xs[0]\deep\m = 67 && xs[0]\row[0] = 71 && xs[0]\row[1] = 73 && xs[1]\flat = 79 && xs[1]\detail\n = 83 && xs[1]\deep\m = 89 && xs[1]\row[0] = 97 && xs[1]\row[1] = 101))
+        ys_ok :int (cast: (int) (ys[0]\flat = 17 && ys[0]\detail\n = 19 && ys[0]\deep\m = 23 && ys[0]\row[0] = 29 && ys[0]\row[1] = 31 && ys[1]\flat = 37 && ys[1]\detail\n = 41 && ys[1]\deep\m = 43 && ys[1]\row[0] = 47 && ys[1]\row[1] = 53))
+        outs_ok :int (cast: (int) (xs[0]\out\flat = 13 && xs[1]\out\flat = 13 && ys[0]\out\flat = 13 && ys[1]\out\flat = 13))
+        model_ok :int (cast: (int) (Model\flat = 2 && Model\detail\n = 3 && Model\deep\m = 5 && Model\row[0] = 7 && Model\row[1] = 11))
+        ys[0]\flat := 103
+        ys[0]\detail\n := 107
+        ys[0]\deep\m := 109
+        ys[0]\row[0] := 113
+        ys[0]\row[1] := 131
+        kept_ok :int (cast: (int) (xs[0]\flat = 59 && xs[0]\detail\n = 61 && xs[0]\deep\m = 67 && xs[0]\row[0] = 71 && xs[0]\row[1] = 73))
+        xs[1]\out\flat := 137
+        shared_ok :int (cast: (int) (ys[0]\out\flat = 137 && Model\out\flat = 137))
+        return: xs_ok + ys_ok * 2 + kept_ok * 4 + shared_ok * 8 + model_ok * 16 + outs_ok * 32
+end: Probe

@@ -1,0 +1,35 @@
+# arraytarget, letter road of at_call: the same Probe group without end:, the BookDriver block at the end (as group-literal/programs/literal_merge_char_letter.lm2); expected 12
+Take:
+    v :[3]int
+    return: int
+    of:
+        return: v[0] * 10 + v[1]
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        a :[3]int [1 2 3]
+        u :@[]int @a
+        return: Take\of(u@)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

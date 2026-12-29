@@ -1,0 +1,40 @@
+# name	file	entry	expected	note
+at_assign	tests/at_assign.lm2	Probe\run	12	book 11.3 example (ru 2012-2031) and 12.1.3 (ru 2136, 2146): p keeps 1 and 2 after a[0] := 9; 1*10+2
+at_assign_letter	tests/at_assign_letter.lm2	-	12	the same program by the letter road (BookDriver), no end:
+i_assign	tests/i_assign.lm2	ArrayTargetInterp\run	0	the same text through the gives wrapper (array_address_interp pattern); exit 0 when the text gives 12
+at_decl	tests/at_decl.lm2	Probe\run	12	q :[3]int u@ fills the place of q with a copy (book 11.3 ru 2005; 12.1.3 ru 2146); doubt: ru 2144 separates the call construction from assignment, not a declaration
+at_decl_letter	tests/at_decl_letter.lm2	-	12	the same by the letter road; doubt as at_decl
+i_decl	tests/i_decl.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12; doubt as at_decl
+at_call	tests/at_call.lm2	Probe\run	12	the call gets its own input place (ru 2001); the callee reads 1 and 2
+at_call_letter	tests/at_call_letter.lm2	-	12	the same by the letter road
+i_call	tests/i_call.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12
+at_return	tests/at_return.lm2	Probe\run	12	return of u@ is a copy (ru 2146); p := copy keeps 1 and 2 after a[0] := 9
+at_return_letter	tests/at_return_letter.lm2	-	12	the same by the letter road
+i_return	tests/i_return.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12
+at_slice	tests/at_slice.lm2	Probe\run	12	p[0:3] := u@ copies into a View Array (ru 759, 2136); doubt: ru 745 names slice writes with the operator .: and not :=
+at_slice_letter	tests/at_slice_letter.lm2	-	12	the same by the letter road; doubt as at_slice
+i_slice	tests/i_slice.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12; doubt as at_slice
+at_group	tests/at_group.lm2	Probe\run	12	(p q) := (u@ u@): each place copies its Array (ru 2136, 2146); p[0] = 1, q[1] = 2
+at_group_letter	tests/at_group_letter.lm2	-	12	the same by the letter road
+i_group	tests/i_group.lm2	ArrayTargetInterp\run	0	exit 0 when the text gives 12
+at_assign_twin	tests/at_assign_twin.lm2	Probe\run	abort	[2]int source into a [3]int place: a fixed length takes only the same length (ru 2001); implicit interpreter failure (ru 2142)
+at_assign_twin_letter	tests/at_assign_twin_letter.lm2	-	refused	the same by the letter road: the interpreter implicit failure (ru 1856)
+i_assign_twin	tests/i_assign_twin.lm2	ArrayTargetInterp\run	refused	gives with placeholder words ?: the helper prints the real refusal words (as probes/i_short.lm2); exit 1 until they are written; the book names no words
+at_decl_twin	tests/at_decl_twin.lm2	Probe\run	abort	initialization has the extent requirements of assignment (ru 2136): [2]int into [3]int
+at_decl_twin_letter	tests/at_decl_twin_letter.lm2	-	refused	the same by the letter road (ru 1856)
+i_decl_twin	tests/i_decl_twin.lm2	ArrayTargetInterp\run	refused	placeholder words ?; exit 1 until the words are written
+at_call_twin	tests/at_call_twin.lm2	Probe\run	abort	the length is compared once when an Array is passed (ru 1532) and the input is a fixed-length place (ru 2001)
+at_call_twin_letter	tests/at_call_twin_letter.lm2	-	refused	the same by the letter road
+i_call_twin	tests/i_call_twin.lm2	ArrayTargetInterp\run	refused	placeholder words ?; exit 1 until the words are written
+at_return_twin	tests/at_return_twin.lm2	Probe\run	abort	return u@ of a [2]int into a [3]int result: the satisfies type mismatch is the implicit interpreter failure (ru 1856); the book names no return rule by name
+at_return_twin_letter	tests/at_return_twin_letter.lm2	-	refused	the same by the letter road (ru 1856)
+i_return_twin	tests/i_return_twin.lm2	ArrayTargetInterp\run	refused	placeholder words ?; exit 1 until the words are written
+at_return_plain_twin	tests/at_return_plain_twin.lm2	Probe\run	abort	ordinary [2]int returned into [3]int (no u@): static lengths may be refused at compile time (an answer); otherwise implicit failure (ru 1856)
+at_return_plain_twin_letter	tests/at_return_plain_twin_letter.lm2	-	refused	the same by the letter road (ru 1856)
+i_return_plain_twin	tests/i_return_plain_twin.lm2	ArrayTargetInterp\run	refused	placeholder words ?; exit 1 until the words are written
+at_slice_twin	tests/at_slice_twin.lm2	Probe\run	abort	slice of 3 from a [2]int: fixed-length View (ru 759, 2001); doubt: ru 745 names slice writes with the operator .:
+at_slice_twin_letter	tests/at_slice_twin_letter.lm2	-	refused	the same by the letter road; doubt as at_slice_twin
+i_slice_twin	tests/i_slice_twin.lm2	ArrayTargetInterp\run	refused	placeholder words ?; exit 1 until the words are written; doubt as at_slice_twin
+at_group_twin	tests/at_group_twin.lm2	Probe\run	abort	both places [3]int, both sources [2]int (ru 2001, 2142)
+at_group_twin_letter	tests/at_group_twin_letter.lm2	-	refused	the same by the letter road
+i_group_twin	tests/i_group_twin.lm2	ArrayTargetInterp\run	refused	placeholder words ?; exit 1 until the words are written

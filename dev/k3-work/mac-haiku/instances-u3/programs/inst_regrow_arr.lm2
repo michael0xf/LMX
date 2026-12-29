@@ -1,0 +1,36 @@
+# inst_regrow_arr: place regrow, kind arr; A = xs[0], B = xs[1]; 107 goes to A; answers 1..6 name the first failed check, 100 when all hold
+Model:
+    flat :int 2
+    detail:
+        n :int 3
+    row :[2]int [5 7]
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 2)
+        c1 :int (cast: (int) xs[1]\row[1])
+        if: c1 != 7
+            return: 1
+        xs[1]\row[1] := 101
+        sys.resize(xs 1)
+        sys.resize(xs 2)
+        xs[0]\row[1] := 107
+        ys :[1]Model
+        c2 :int (cast: (int) xs[0]\row[1])
+        if: c2 != 107
+            return: 2
+        c3 :int (cast: (int) Model\row[1])
+        if: c3 != 7
+            return: 3
+        c4 :int (cast: (int) xs[1]\row[1])
+        if: c4 != 7
+            return: 4
+        c5 :int (cast: (int) ys[0]\row[1])
+        if: c5 != 7
+            return: 5
+        c6 :int (cast: (int) xs[0]\flat)
+        if: c6 != 2
+            return: 6
+        return: 100
+end: Probe

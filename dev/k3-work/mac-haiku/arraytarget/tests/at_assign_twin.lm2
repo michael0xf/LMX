@@ -1,0 +1,11 @@
+# arraytarget, translator road, twin on length of `p := u@`: u points to the [2]int c, the place p is [3]int; a fixed-length place takes only an Array of the same length (book 11.3, ru 2001); the length mismatch is the implicit interpreter failure (ru 2142): expected abort
+Probe:
+    return: int
+    run:
+        throws: copy(@`:=`\throws)
+        c :[2]int [1 2]
+        u :@[]int @c
+        p :[3]int
+        p := u@
+        return: p[0]
+end: Probe

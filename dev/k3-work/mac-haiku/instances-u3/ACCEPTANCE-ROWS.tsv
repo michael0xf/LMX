@@ -1,0 +1,72 @@
+# name	file	entry	expected	note
+# expected 100 by the rule: a new instance is a merge of the group; its internal pointer leads inside it; an external pointer stays shared (docs/DECISIONS.md#structure-type-makes-new-instances)
+inst_decl_nest	../programs/inst_decl_nest.lm2	Probe\run	100	decl, nest
+inst_decl_nest_letter	../programs/inst_decl_nest_letter.lm2	-	100	decl, nest; the same program by the letter road
+inst_decl_arr	../programs/inst_decl_arr.lm2	Probe\run	100	decl, arr
+inst_decl_arr_letter	../programs/inst_decl_arr_letter.lm2	-	100	decl, arr; the same program by the letter road
+inst_decl_in	../programs/inst_decl_in.lm2	Probe\run	100	decl, in
+inst_decl_in_letter	../programs/inst_decl_in_letter.lm2	-	100	decl, in; the same program by the letter road
+inst_decl_out	../programs/inst_decl_out.lm2	Probe\run	100	decl, out
+inst_decl_out_letter	../programs/inst_decl_out_letter.lm2	-	100	decl, out; the same program by the letter road
+inst_decl_meth	../programs/inst_decl_meth.lm2	Probe\run	100	decl, meth
+inst_decl_meth_letter	../programs/inst_decl_meth_letter.lm2	-	100	decl, meth; the same program by the letter road
+inst_grow_nest	../programs/inst_grow_nest.lm2	Probe\run	100	grow, nest
+inst_grow_nest_letter	../programs/inst_grow_nest_letter.lm2	-	100	grow, nest; the same program by the letter road
+inst_grow_arr	../programs/inst_grow_arr.lm2	Probe\run	100	grow, arr
+inst_grow_arr_letter	../programs/inst_grow_arr_letter.lm2	-	100	grow, arr; the same program by the letter road
+inst_grow_in	../programs/inst_grow_in.lm2	Probe\run	100	grow, in
+inst_grow_in_letter	../programs/inst_grow_in_letter.lm2	-	100	grow, in; the same program by the letter road
+inst_grow_out	../programs/inst_grow_out.lm2	Probe\run	100	grow, out
+inst_grow_out_letter	../programs/inst_grow_out_letter.lm2	-	100	grow, out; the same program by the letter road
+inst_grow_meth	../programs/inst_grow_meth.lm2	Probe\run	100	grow, meth
+inst_grow_meth_letter	../programs/inst_grow_meth_letter.lm2	-	100	grow, meth; the same program by the letter road
+inst_regrow_nest	../programs/inst_regrow_nest.lm2	Probe\run	100	regrow, nest
+inst_regrow_nest_letter	../programs/inst_regrow_nest_letter.lm2	-	100	regrow, nest; the same program by the letter road
+inst_regrow_arr	../programs/inst_regrow_arr.lm2	Probe\run	100	regrow, arr
+inst_regrow_arr_letter	../programs/inst_regrow_arr_letter.lm2	-	100	regrow, arr; the same program by the letter road
+inst_regrow_in	../programs/inst_regrow_in.lm2	Probe\run	100	regrow, in
+inst_regrow_in_letter	../programs/inst_regrow_in_letter.lm2	-	100	regrow, in; the same program by the letter road
+inst_regrow_out	../programs/inst_regrow_out.lm2	Probe\run	100	regrow, out
+inst_regrow_out_letter	../programs/inst_regrow_out_letter.lm2	-	100	regrow, out; the same program by the letter road
+inst_regrow_meth	../programs/inst_regrow_meth.lm2	Probe\run	100	regrow, meth
+inst_regrow_meth_letter	../programs/inst_regrow_meth_letter.lm2	-	100	regrow, meth; the same program by the letter road
+inst_inner_nest	../programs/inst_inner_nest.lm2	Probe\run	100	inner, nest
+inst_inner_nest_letter	../programs/inst_inner_nest_letter.lm2	-	100	inner, nest; the same program by the letter road
+inst_inner_arr	../programs/inst_inner_arr.lm2	Probe\run	100	inner, arr
+inst_inner_arr_letter	../programs/inst_inner_arr_letter.lm2	-	100	inner, arr; the same program by the letter road
+inst_inner_in	../programs/inst_inner_in.lm2	Probe\run	100	inner, in
+inst_inner_in_letter	../programs/inst_inner_in_letter.lm2	-	100	inner, in; the same program by the letter road
+inst_inner_out	../programs/inst_inner_out.lm2	Probe\run	100	inner, out
+inst_inner_out_letter	../programs/inst_inner_out_letter.lm2	-	100	inner, out; the same program by the letter road
+inst_inner_meth	../programs/inst_inner_meth.lm2	Probe\run	100	inner, meth
+inst_inner_meth_letter	../programs/inst_inner_meth_letter.lm2	-	100	inner, meth; the same program by the letter road
+inst_text_nest	../programs/inst_text_nest.lm2	Probe\run	100	text, nest
+inst_text_nest_letter	../programs/inst_text_nest_letter.lm2	-	100	text, nest; the same program by the letter road
+inst_text_arr	../programs/inst_text_arr.lm2	Probe\run	100	text, arr
+inst_text_arr_letter	../programs/inst_text_arr_letter.lm2	-	100	text, arr; the same program by the letter road
+inst_text_in	../programs/inst_text_in.lm2	Probe\run	100	text, in
+inst_text_in_letter	../programs/inst_text_in_letter.lm2	-	100	text, in; the same program by the letter road
+inst_text_out	../programs/inst_text_out.lm2	Probe\run	100	text, out
+inst_text_out_letter	../programs/inst_text_out_letter.lm2	-	100	text, out; the same program by the letter road
+inst_text_meth	../programs/inst_text_meth.lm2	Probe\run	100	text, meth
+inst_text_meth_letter	../programs/inst_text_meth_letter.lm2	-	100	text, meth; the same program by the letter road
+inst_listbare_nest	../programs/inst_listbare_nest.lm2	Probe\run	100	listbare, nest
+inst_listbare_nest_letter	../programs/inst_listbare_nest_letter.lm2	-	100	listbare, nest; the same program by the letter road
+inst_listbare_arr	../programs/inst_listbare_arr.lm2	Probe\run	100	listbare, arr
+inst_listbare_arr_letter	../programs/inst_listbare_arr_letter.lm2	-	100	listbare, arr; the same program by the letter road
+inst_listbare_in	../programs/inst_listbare_in.lm2	Probe\run	100	listbare, in
+inst_listbare_in_letter	../programs/inst_listbare_in_letter.lm2	-	100	listbare, in; the same program by the letter road
+inst_listbare_out	../programs/inst_listbare_out.lm2	Probe\run	100	listbare, out
+inst_listbare_out_letter	../programs/inst_listbare_out_letter.lm2	-	100	listbare, out; the same program by the letter road
+inst_listbare_meth	../programs/inst_listbare_meth.lm2	Probe\run	100	listbare, meth
+inst_listbare_meth_letter	../programs/inst_listbare_meth_letter.lm2	-	100	listbare, meth; the same program by the letter road
+inst_listptr_nest	../programs/inst_listptr_nest.lm2	Probe\run	100	listptr, nest
+inst_listptr_nest_letter	../programs/inst_listptr_nest_letter.lm2	-	100	listptr, nest; the same program by the letter road
+inst_listptr_arr	../programs/inst_listptr_arr.lm2	Probe\run	100	listptr, arr
+inst_listptr_arr_letter	../programs/inst_listptr_arr_letter.lm2	-	100	listptr, arr; the same program by the letter road
+inst_listptr_in	../programs/inst_listptr_in.lm2	Probe\run	100	listptr, in
+inst_listptr_in_letter	../programs/inst_listptr_in_letter.lm2	-	100	listptr, in; the same program by the letter road
+inst_listptr_out	../programs/inst_listptr_out.lm2	Probe\run	100	listptr, out
+inst_listptr_out_letter	../programs/inst_listptr_out_letter.lm2	-	100	listptr, out; the same program by the letter road
+inst_listptr_meth	../programs/inst_listptr_meth.lm2	Probe\run	100	listptr, meth
+inst_listptr_meth_letter	../programs/inst_listptr_meth_letter.lm2	-	100	listptr, meth; the same program by the letter road

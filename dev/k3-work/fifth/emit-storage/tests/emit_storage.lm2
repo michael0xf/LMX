@@ -1,0 +1,42 @@
+# A character Array larger than the arena chunk has storage in its own chunk.
+# The only paths to the Array are pointers to bytes 0 and 1 and just past its end.
+include: "<stdio.h>"
+EmitStorage:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        from :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 4096U)
+        if: from = 0
+            return: 1
+        model :@KernelLmx Graph\arena_parent_count\create(from 0 3U)
+        size :size_t from\chunk_size + 32U
+        text :@KernelLmx Records\arena_description_parent_count\create(from Types\arena_to_ref_lmx\characters(from) 0 size)
+        if: text = 0 || model = 0
+            return: 2
+        start :@byte (cast: (@byte) text\storage)
+        second :@byte start + 1U
+        end :@byte start + size
+        start[0] := 65
+        start[1] := 66
+        cells :@@ (cast: (@@) model\storage)
+        cells[0] := Records\arena_description_source\write(from Types\arena_to_ref_lmx\pointer(from) @start)
+        cells[1] := Records\arena_description_source\write(from Types\arena_to_ref_lmx\pointer(from) @second)
+        cells[2] := Records\arena_description_source\write(from Types\arena_to_ref_lmx\pointer(from) @end)
+        copy :@KernelLmx Emit\from_to_root_to_ref_lmx\graph(from arena model)
+        if: copy = 0
+            return: 3
+        slots :@@ (cast: (@@) copy\storage)
+        a :@@ (cast: (@@) slots[0])
+        b :@@ (cast: (@@) slots[1])
+        z :@@ (cast: (@@) slots[2])
+        data :@byte (cast: (@byte) a@)
+        if: data = start || Arena\arena_address\in_array(arena data) = 0
+            return: 4
+        if: b@ != (cast: (@) (data + 1U)) || z@ != (cast: (@) (data + size))
+            return: 5
+        Arena\arena\release(from)
+        if: data[0] != 65 || data[1] != 66
+            return: 6
+        c.puts("Emit preserves the first two bytes and the end of Array storage")
+        return: 0

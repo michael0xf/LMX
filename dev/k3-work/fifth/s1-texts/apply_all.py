@@ -7,6 +7,8 @@ import pathlib, subprocess, sys
 tree = pathlib.Path(sys.argv[1]).resolve()
 work = pathlib.Path(__file__).resolve().parents[2]
 steps = [("sonnet/emit/apply_s1.py", tree), ("fifth/texts/apply_texts.py", tree)]
+# Astra's mend of Emit (the storage of an Array at offset 1 of a chunk), with its row
+steps.append(("fifth/emit-storage/apply_emit_storage.py", tree))
 # a base that holds the chunks already (refs/opus/232g and after) takes them no second time
 given = "chunk_bytes_capacity" in (tree / "lmx-dev" / "kernel-3" / "kernel" / "arena.lm2").read_text(encoding="utf-8")
 if "--no-chunks" not in sys.argv and not given:

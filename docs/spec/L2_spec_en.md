@@ -344,7 +344,7 @@ representation adds per-element TYPE prefixes to dense storage.
 <a id="message"></a>
 ## 7. Message record
 
-The closed `LmxMsg` record has exactly `running`, `success`, `handoff_ready`, and `graph`. Its local identity is the record address. Mail, scheduling, and Thread parent are not its fields. `running = 0` during a turn requests stopping; user code sets `success = 1`, which suffices to stop a Thread at the turn boundary; the system sets it for a Thread that ends because its main algorithm came to its end without a failure, and never resets it to zero. `handoff_ready` permits storage handoff. `graph` refers to the language root.
+The closed `LmxMsg` record has exactly `running`, `success`, `handoff_ready`, and `graph`. Its local identity is the record address. Mail, scheduling, and Thread parent are not its fields. `running = 0` during a turn requests stopping; only user code sets `success = 1`, which suffices to stop a Thread at the turn boundary; the system never resets it to zero and sets it only for a plain letter, at its delivery. `handoff_ready` permits storage handoff. `graph` refers to the language root.
 
 <a id="thread"></a>
 ## 8. L3 Thread
@@ -357,8 +357,9 @@ variable-sized Array storage mechanism. This is Thread state, not a `message.gra
 <a id="root-close"></a>
 ### 8.1. R0 and shutdown
 
-Program startup always starts R0 as an ordinary child L3 Thread of the top stub
-parent and executes its CODE from the beginning. Its executable entry is an
+The top stub parent starts an actor that runs the launched text. The text is no actor: it is a
+Message to the interpreter, and its root, R0, executes once as CODE from the beginning; the same
+holds when the text is translated. Its executable entry is an
 ordinary C method with a local pointer to the R0 graph, including for interpreter
 execution. This creates no persistent global root pointer or hidden graph-data
 repository. R0 has no DATA and no user actuals: no artificial `data = code`, empty
@@ -372,8 +373,8 @@ dispatch, cleanup, and exits. Reached forms follow their ordinary contracts,
 including DATA-consuming arguments of ordinary calls ([norm](LMX_semantics.en.md#root-entry)).
 No root-specific parser, registry, synthetic DATA, `Main` discovery, or selected
 service function replaces root startup. A named test invocation is an ordinary
-call after startup. The stub starts the root as any
-other actor and sends it the first Message with the parameters of the launch as an LMX
+call after startup. The stub starts the actor that
+runs the text as any other actor and sends it the first Message with the parameters of the launch as an LMX
 graph; a program that has something to report answers with a final Message
 ([launch and exit](kernel-implementation.en.md#launch-and-exit)). The stub does not invoke R0 with user actuals.
 See the [common activation sketch](kernel-implementation.en.md#root-activation).

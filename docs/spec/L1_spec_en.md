@@ -128,8 +128,9 @@ Lmx with fixed or dynamic typed storage according to their complete TYPE; separa
 <a id="root-close"></a>
 ### 9.1. R0
 
-Program startup always starts R0 as an ordinary L3 Thread beneath the stub parent
-and executes its CODE from the beginning. R0 has no DATA or user actuals; there
+The stub parent starts an actor that runs the launched text. The text is no actor: it
+is a Message to the interpreter, and its root, R0, executes once as CODE from the
+beginning; the same holds when the text is translated. R0 has no DATA or user actuals; there
 is no artificial `data = code`, empty service DATA Structure, or field `data`.
 Internal Thread launch parameters are not user actuals or hidden source fields,
 and the Thread's stub parent does not become a source-graph DATA parent.

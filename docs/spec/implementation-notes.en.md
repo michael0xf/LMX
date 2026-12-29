@@ -39,8 +39,9 @@ no old “current”, “PASS”, “OPEN”, or commit/push statement below is 
 This revision records documentation reconciliation and the evidence Fable will need when applying
 it to code. Historical examples below retain the spellings of their revisions, including earlier typed declarations. They do not prescribe the current single declaration `name :TYPE` or carry obsolete allocation behavior into the current norm. Preserving a receipt does not rerun it. The [current forms](TYPE_DECLARATION_FORMS.md) govern new sources.
 The latest author clarification also supersedes any historical selected-entry or
-DATA-load startup interpretation: startup always executes R0 as an ordinary L3
-Thread without DATA or user actuals. Named cases are ordinary later calls; the
+DATA-load startup interpretation: a launched text is a Message
+to the interpreter and no actor, and its root, R0, executes once from the beginning,
+without DATA or user actuals. Named cases are ordinary later calls; the
 current [root control case](#root-role-control) and
 [implementation sketch](kernel-implementation.en.md#root-activation) govern.
 
@@ -424,8 +425,9 @@ In the [control example](LMX_semantics.en.md#inline-declaration-control), the ne
 <a id="root-role-control"></a>
 ### 5.2. Source records at a unit root
 
-Startup always starts R0 as an ordinary L3 Thread beneath the stub parent and
-executes its CODE from the beginning. It has no DATA, user actuals, artificial
+The stub parent starts an actor that runs the launched text. The text is no actor: it
+is a Message to the interpreter, and its root, R0, executes once as CODE from the
+beginning; the same holds when the text is translated. It has no DATA, user actuals, artificial
 self binding, or empty DATA object. The [R0 entry rule](LMX_semantics.en.md#root-entry)
 retains ordinary local declarations, references, arbitrary calls, dispatch, and
 exits. The common activation accepts an optional real DATA parent; its absence

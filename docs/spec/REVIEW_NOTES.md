@@ -172,8 +172,9 @@ The [negative control](LMX_semantics.en.md#inline-declaration-control) has no av
 
 ### D2. Classification of unit-root source forms
 
-The [R0 entry rule](LMX_semantics.en.md#root-entry) starts the root as an ordinary
-L3 Thread beneath the stub parent and executes its CODE from the beginning.
+The [R0 entry rule](LMX_semantics.en.md#root-entry) has the stub parent start
+an actor that runs the launched text. The text is a Message to the interpreter and no actor; its
+root executes once as CODE from the beginning.
 R0 has no DATA or user actuals. The common activation skips only the absent input
 pass and retains CODE-local declarations, ordinary references, arbitrary calls,
 dispatch, and exits. Reached records follow their ordinary CODE head contracts;

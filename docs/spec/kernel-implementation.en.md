@@ -56,9 +56,9 @@ completed production runtime run.
 
 A callable is an ordinary selected executable Structure C. Its actual parent performs the DATA
 role. `call(code)` and `call(args code)`, as well as ordinary `C()` and `C(args)`, use the common
-selection, reception, binding, execution, and result mechanism. Program startup always starts
-R0 as an ordinary L3 Thread beneath the stub parent, without DATA or user actuals, and executes
-its CODE from the beginning. `name :: data` declares a named positional signature, not an executable
+selection, reception, binding, execution, and result mechanism. A launched text is a Message to the
+interpreter and no actor: the stub parent starts an actor that runs it, and its root, R0, executes once as CODE
+from the beginning, without DATA or user actuals. `name :: data` declares a named positional signature, not an executable
 implementation. The special data name, separate data call parameter, `fncall`, and `sub` are
 removed; `\` remains lexical.
 
@@ -144,7 +144,7 @@ The number of C functions made from one LMX method is not limited: the translato
 
 A table is ordinary LMX. The common parser reads it, and code walks the finished graph; there is no parser for tables.
 
-The builder computes a static address and stores it as an ordinary pointer record, under four conditions. Every step of the reference is static: a name backward or upward, the leading `\`, a literal index. Names are resolved by the one method that the translator asks too. A target declared later in the text is completed at the end of the construction, before any code runs; a target that is not found is refused by words. The result is an ordinary pointer record, so copying, `merge`, transfer between arenas and `sys.toLmx` treat it as one written at run time. A reference with a step that depends on a runtime value stays as written and is computed in the frame.
+The builder computes a static address and stores it as an ordinary pointer record, under four conditions. Every step of the reference is static: a name backward or upward, the leading `\`, a literal index. Names are resolved by the one method that the translator asks too. A target declared later in the text is completed at the end of the construction, before any code runs; a target that is not found is refused by words. Such a target is reached by an explicit path, as in `@(\cell)`: a path through `\` is lawful in either direction (the author, 2026-12-29). A bare name declared later is not found: an unresolved word does not become a reference because a matching declaration appears later (7.1). The result is an ordinary pointer record, so copying, `merge`, transfer between arenas and `sys.toLmx` treat it as one written at run time. A reference with a step that depends on a runtime value stays as written and is computed in the frame.
 
 The builder links records to type descriptions and fills the finished primitive values. The translator and interpreter receive one graph. During a build the interpreter runs mandatory `test` checks after L1/C preparation and before machine compilation. [Type preparation and folding](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete).
 
@@ -966,8 +966,9 @@ all single-field groups or flatten nested scopes.
 The interpreter→interpreter, interpreter→native and native→native call directions transport lexical owners, explicit supply and per-invocation places. Repeat binding and admission for every call. A global lookup keyed by source DATA would conflate distinct activations. Leave inactive intermediate descriptions untouched. A reference to CODE alone does not capture an ended activation ([norm](LMX_semantics.en.md#retained-data-frame)).
 
 <a id="root-activation"></a>
-Program startup always starts R0 as an ordinary L3 Thread beneath the stub parent
-and executes its CODE from the beginning. R0 has no DATA or user actuals and is
+The stub parent starts an actor that runs the launched text. The text is no actor: it
+is a Message to the interpreter, and its root, R0, executes once as CODE from the
+beginning; the same holds when the text is translated. R0 has no DATA or user actuals and is
 never launched over itself as artificial DATA. `Thread.parent` records the stub
 relationship; it does not create a source-graph parent for R0. Internal Thread
 launch parameters and the native method's local graph pointer are runtime
@@ -994,12 +995,12 @@ Neither `Main` discovery, a selected service function, a DATA-load profile, nor
 an automatic call to every declared Structure replaces startup. A named example
 or test case is called normally after the root has started. There is
 no root call with user actuals or synthetic DATA: the parameters of the launch
-come to the root in its first Message, as described [below](#launch-and-exit). The
+come in the first Message to the actor that runs the text, as described [below](#launch-and-exit). The
 [notes](implementation-notes.en.md#root-role-control) record the same boundary.
 
 <a id="launch-and-exit"></a>
-**The launch and the exit are two Messages.** The stub starts the root as it would
-any other actor and sends it the first Message, which carries the parameters as an
+**The launch and the exit are two Messages.** The stub starts the actor that runs the
+text, as it would any other actor, and sends it the first Message, which carries the parameters as an
 LMX graph. The words of the command line after the program's name form one LMX
 document. The common parser reads it at once, and the program takes the parameters
 as fields of that graph. The way back is the same: a program that has something to
@@ -1020,8 +1021,27 @@ Git Bash, Windows PowerShell 5.1 and cmd all hand this form over unchanged.
 text, and the environment into the launch record of the Thread, `{mainArgs,
 environment}`, and does not read them as LMX. A program cannot take the first
 Message, because `receive` is not yet written as a form of a program, and it cannot
-send the final one. The system does not yet set `success` when the main algorithm
-comes to its end. The exit code is today the root's exit value.
+send the final one. The exit code is today the root's exit value.
+
+**The graph and the compiled code.** The author's words, 29 December 2026: «Компилируемый нативный код строится от статичной структуры. То есть он знает смещения и адрес этой структуры. Всё. У нас обговорено что мутаций он не видит до новой компиляции. То же самое sljit.» «В КАДРЕ МОЖЕТ создаваться только другой граф!!!! И экземпляр бинарника должен вычислять адреса по старым смещениям в точности как в си при экземпляре структуры!!» «На каком себе он компилируется??? На endturn его уже нет нигде. Транслятор там потребляет какой-то граф!!!» «Это просто форма выражаться. В реальности у нас только большая си структура и куча обвязок вокруг нее описанных такими же структурами. ВСЕ!!!!!»
+(In English: «The compiled native code is built from the static structure. That is, it knows the offsets and the address
+of this structure. That is all. We have agreed that it does not see mutations until a new compilation. The same for
+sljit.» «Only another graph CAN be created IN THE FRAME! And an instance of the binary must compute addresses by the old
+offsets exactly as in C with an instance of a structure!» «On what itself is it compiled? At endturn it is nowhere any
+more. The translator there consumes some graph!» «It is only a manner of speaking. In reality we have only one large C
+structure and a heap of bindings around it, described by structures of the same kind. That is all!») The decisions:
+[the graph holds addresses](../DECISIONS.md#graph-holds-addresses-not-names),
+[no second working graph](../DECISIONS.md#no-second-working-graph).
+What the kernels 232 and 233 do otherwise, the debts of the kernel:
+
+- the steps of a written path hold names, and the interpreter finds a step by its name; by
+  [the semantics](LMX_semantics.en.md#path-steps) an ordinary step holds a ready pointer;
+- the translator writes code as if the address of a Structure were not known: it hands the pointer of the graph from call
+  to call and climbs the ancestors;
+- SLJIT reads the text of L1 back into a second graph;
+- the graph that the tool compiles on is not the graph that the product runs on. The main algorithm
+of an actor that a program created with `sys.thread` is not started again after it has returned: by the norm it is
+started at every turn until its own code sets `success := 1` ([norm](../../html/LMX_semantics.en.md#lifecycle)).
 
 If/else, while, for, until, and the ordinary nearest/named control transfers retain their language
 contracts. Inline loop conditions and bodies use the appropriate enclosing places. A while

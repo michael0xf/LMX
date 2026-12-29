@@ -548,8 +548,9 @@ calling. Merely placing a reference under a new container does not reparent it.
 The call site, native implementation address, or service dispatcher does not
 replace the selected occurrence's lexical context.
 
-Startup always starts R0 as an ordinary L3 Thread beneath the stub parent and
-executes its CODE from the beginning. R0 has no DATA and no user actual arguments.
+The stub parent starts an actor that runs the launched text. The text is no actor: it
+is a Message to the interpreter, and its root, R0, executes once as CODE from the
+beginning; the same holds when the text is translated. R0 has no DATA and no user actual arguments.
 Do not synthesize self-DATA, an empty DATA Structure, or an artificial data field.
 Internal Thread/runtime launch parameters are not user signature arguments. Its
 native C method holds the R0 graph pointer locally, including when the invoked

@@ -580,7 +580,7 @@ empty service Structure, or special field data. Its executable declarations and 
 remain available; runtime launch parameters are not user actuals.
 See [R0](LMX_semantics.en.md#root-entry).
 
-Startup always executes the root as an ordinary L3 Thread, without DATA or user actuals. CODE locals and calls use the common execution mechanism. A parent stub with values to deliver may send the root an ordinary Message. There is no alternate host-selected Main or library-body entry. A published test invocation such as `Example\run()` is an ordinary later call by already running root code or a reached message handler; DATA fragments and dependencies are not replacement entries.
+A launched program is not an actor: its text is a Message to the interpreter, which runs it once from the beginning, without DATA or user actuals. CODE locals and calls use the common execution mechanism. A parent stub with values to deliver may send an ordinary Message to the actor that runs it. There is no alternate host-selected Main or library-body entry. A published test invocation such as `Example\run()` is an ordinary later call by already running root code or a reached message handler; DATA fragments and dependencies are not replacement entries.
 
 See [root startup and observations](LMX_semantics.en.md#source-entry-profiles). If `child` holds a reference to an immediate child of the root, `parent(child)` returns a reference to the root. Without such a reference the norm defines no universal source-level R0 self-name; zero-argument DATA queries and service root `\` do not supply one ([root reference boundary](LMX_semantics.en.md#root-reference-boundary)).
 
@@ -1018,7 +1018,7 @@ Endturn alone compiles nothing and publishes no locals.
 
 `sys.toLmx(@Thread)` saves the selected Thread and serializable contents of its arena tables, including native/call
 tables. After a same-platform restart, module/entry identifiers allow ready binaries to be reused without
-retranslation. Tables are not silently added to arbitrary S; R0 is one particular Thread, not the only persistent
+retranslation. Tables are not silently added to arbitrary S; the actor that runs a launched text is one particular Thread, not the only persistent
 root.
 
 <a id="field-streams"></a>

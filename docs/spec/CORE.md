@@ -63,7 +63,7 @@ The kernel builds itself, with generations 2 and 3 equal; this alone does not pr
 | 6 | **The Lmx header is flat:** `parent`, `length`, `storage`. Native descriptors and the reserve of a dynamic Array live in arena tables found by address. The compiler adds nothing to a compiled Structure. | §2.3 · [Lmx](kernel-implementation.en.md#lmx) · [native](kernel-implementation.en.md#native) |
 | 7 | **Sizes come from counts.** Fields, formals, methods, paths and depths have no fixed limit. The number of axes of an Array is [bounded by `size_t`](ARRAY_STORAGE.en.md#array-limits). | [obligation K09 of the plan reference](../../work_plan.md#clean-gate) |
 | 8 | **The sources are L2 and L3.** L1 and C are generated. C declarations are printed by receivers from records written in LMX. | [L2 machine contract](L2_spec_en.md#lowlevel-abi) · [§0.5](#c-declarations) |
-| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root method of an L3 Thread under the supervising stub: it has no DATA and no user arguments, the parameters of the launch come to it in [the first Message](kernel-implementation.en.md#launch-and-exit), and the pointer to the graph is its local. R0 is an actor like any other; only the stub that starts it is different. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
+| 9 | **One owner of memory and one root.** One logical arena belongs to a Message. R0 is the root of the launched text, which an actor under the supervising stub runs once: it has no DATA and no user arguments, the parameters of the launch come in [the first Message](kernel-implementation.en.md#launch-and-exit) to the actor that runs it, and the pointer to the graph is its local. The text is a Message to the interpreter and no actor; the actor that runs it is an actor like any other, only the stub that starts it is different. The first build has this owner and this root in their smallest form; mail, scheduling, saving of a Thread and collection extend them and replace nothing. | §7 · [program entry](../../html/LMX_semantics.en.md#root-entry) · [arena](kernel-implementation.en.md#arena) |
 
 The [first build](#first-build) must demonstrate the author's five conditions of 18 November 2026.
 Parse once. Build one clean graph. Each Lmx node is an array of void pointers with source-defined `parent`
@@ -486,8 +486,9 @@ a semantic role and may be an ordinary user name.
 
 ### 3.2 R0 and return
 
-Program startup always starts R0 as an ordinary L3 Thread beneath the stub parent
-and executes its CODE from the beginning. R0 has no DATA and no user actual
+The stub parent starts an actor that runs the launched text. The text is no actor: it
+is a Message to the interpreter, and its root, R0, executes once as CODE from the
+beginning; the same holds when the text is translated. R0 has no DATA and no user actual
 arguments. It receives no artificial `D = C`, empty DATA Structure, or synthetic
 `data` field. Internal Thread launch parameters and access to the graph remain
 runtime details, not user signature inputs. The Thread's parent relation does not
@@ -500,8 +501,8 @@ receivers use their common contracts; a form passed to a DATA-consuming argument
 uses that argument's ordinary receiving contract. No `Main` discovery, selected
 service function, alternate source profile, or automatic invocation of every
 declared Structure replaces startup. A named test case is an ordinary call made
-after R0 has started. The stub starts the root as any
-other actor and sends it the first Message with the parameters of the launch as an LMX
+after R0 has started. The stub starts the actor that
+runs the text as any other actor and sends it the first Message with the parameters of the launch as an LMX
 graph; a program that has something to report answers with a final Message.
 The parameters are not actuals of a root call. The [kernel contract](kernel-implementation.en.md#launch-and-exit)
 states both Messages and what the kernel does not do yet. See the
@@ -736,11 +737,14 @@ the successful publication boundary remain distinct from the inbox monitor.
 <a id="mail-only-synchronization"></a>
 **Mail is the only synchronization.** No lock exists anywhere in the kernel except in the mail. Kernel code
 does not use C multithreading: it is written directly with Message, the layer over the chosen C
-implementations. Threads share data only for reading: several Threads may read the same arrays, and none
+implementations. The kernel's Threads share data only for reading: several Threads may read the same arrays, and none
 writes them. Mail costs little against the work it carries, because asynchrony is appropriate only for
 fairly large Structures that are actors themselves. When mail seems to slow execution down, the cause is
 investigated; a lock or a C thread primitive is never a substitute
 ([the author's words, 16 December 2026](../DECISIONS.md#mail-is-the-only-synchronisation)).
+This is how the kernel and our libraries are written. The language itself has synchronization tools: the mail is
+built with them on L2, and a program may use them; a program that shares data between its Threads and writes it
+does so at its own risk, and the kernel neither tracks nor forbids it.
 
 <a id="post-between-threads"></a>
 **Another L3 Thread is reached only by post; system operators are of two kinds.** Communication with another L3

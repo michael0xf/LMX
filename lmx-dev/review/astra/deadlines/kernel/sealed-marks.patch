@@ -1,0 +1,11 @@
+--- a/lmx-dev/kernel-3/kernel/splice.lm2
++++ b/lmx-dev/kernel-3/kernel/splice.lm2
+@@ -352,6 +352,8 @@
+                 if: reserved = 0
+                     Arena\arena\trim(arena)
+                 Retention\arena_to_int\close(arena)
++                arena\marks_behind := (roots\marked)@
++                (roots\marked)@ := 0
+                 if: sealed_native != 0
+                     arena\natives_sealed := (cast: (@) sealed_native)
+                     (roots\native)@ := (cast: (@) RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root sealed_native 2U 16U))

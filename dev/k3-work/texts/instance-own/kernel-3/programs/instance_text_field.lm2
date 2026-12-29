@@ -1,0 +1,13 @@
+# an instance of a Model with a written text: its own text, filled, and the other instance's and the Model's as they were
+Model:
+    size :int 3
+    name :[]char "abc"
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        a :@Model @xs[0]
+        b :@Model @xs[1]
+        a\name[1] := 'x'
+        return: (cast: (int) (a\name[1] = 'x')) * 100 + (cast: (int) (b\name[1] = 'b')) * 20 + (cast: (int) (Model\name[1] = 'b')) * 5 + (cast: (int) (a\name[2] = 'c')) * 2
+end: Probe

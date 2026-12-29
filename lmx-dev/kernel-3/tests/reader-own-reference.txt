@@ -1199,11 +1199,11 @@ structure fields=1
 == raw_in_block 28 86 0
 x:
     a
-***
+###
 c
 
 d
-***
+###
     b
 structure fields=1
   frame head="x" body=structure fields=2
@@ -1212,23 +1212,23 @@ structure fields=1
 == raw_in_block_kept 30 106 1
 x:
     a
-***
-**** c
-***
+###
+#### c
+###
     b
 structure fields=1
   frame head="x" body=structure fields=3
     atom "a"
-    comment "*** c"
+    comment "### c"
     atom "b"
 == raw_after_block_marks 27 117 0
 x:
 ===
 t
 ===
-***
+###
 c
-***
+###
 {m}
 structure fields=1
   frame head="x" body=structure fields=2

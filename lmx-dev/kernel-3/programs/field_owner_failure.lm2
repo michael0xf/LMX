@@ -1,0 +1,26 @@
+# a method that takes a place of an owner above it and declares a failure, called through a field: 36, and the failure is caught
+Owner:
+    k :int 6
+    group:
+        a :int
+        return: int
+        of:
+            throws: Bad
+            if: a < 0
+                throw: Bad()
+            return: a * 10 + k
+Box:
+    f :@ @(Owner\group\of)
+Asked:
+    x :int
+    return: int
+    go:
+        return: Box\f(x)
+        catch:
+            Bad:
+                return: 1
+Probe:
+    return: int
+    run:
+        return: Asked\go(3) + Asked\go(-1)
+end: Probe

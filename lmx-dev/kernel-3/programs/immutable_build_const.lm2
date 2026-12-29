@@ -1,0 +1,14 @@
+# const (not immutable) with the same reference: accepted, the read through the link gives 5
+Probe:
+    import: @layout
+    Mutable:
+        n :int 5
+    ---
+    const:
+        Holder:
+            link :@ @Mutable
+    return: int
+    run:
+        l :@Mutable Holder\link
+        return: l\n
+end: Probe

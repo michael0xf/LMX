@@ -1,0 +1,13 @@
+# throws_letter (mac-haiku, 28 December 2026; a failure named by a Greek capital letter in throws:): the root catch gives 6.
+Probe:
+    return: int
+    six:
+        return: 6
+    fail:
+        throws: Ω
+        throw: Ω()
+---
+Probe\fail()
+catch:
+    Ω:
+        Probe\six()

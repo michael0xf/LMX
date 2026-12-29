@@ -1,0 +1,7 @@
+# a mark before a sign in the value: 8, the mark before the declaration
+Record:
+    value :int 7 {m} + 1
+MarkProbe:
+    return: int
+    run:
+        return: Record\value * 10 + (cast: (int) length(@Record))

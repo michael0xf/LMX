@@ -1,0 +1,7 @@
+# nested_bq.lm2 (mac-haiku, 28 December 2026): the nested group written in backquotes everywhere (declaration and path): expected 5.
+Probe:
+    return: int
+    `Вложенная`:
+        a :int 5
+    run:
+        return: Probe\`Вложенная`\a

@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        e2 :decimal (d :decimal 7) + 1
+        if: e2 = 8 && d = 7
+            return: 1
+        return: 0

@@ -1,0 +1,11 @@
+# a path to a value reads what is written in the Structure, though its `import:` line gives the name too
+A:
+    const: k :int 6
+Own:
+    import: @A
+    k :int 2
+Probe:
+    return: int
+    run:
+        return: Own\k
+end: Probe

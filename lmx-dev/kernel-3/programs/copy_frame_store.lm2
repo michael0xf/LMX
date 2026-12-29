@@ -1,0 +1,11 @@
+# a store through a copy in the frame goes into the shared record
+Original:
+    x :int 5
+    y :int 8
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        c\y := 3
+        return: Original\y * 10 + c\y
+end: Probe

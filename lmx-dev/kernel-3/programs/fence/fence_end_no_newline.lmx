@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        return: 0
+###
+body of the last fence
+###

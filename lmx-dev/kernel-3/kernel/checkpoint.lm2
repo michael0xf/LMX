@@ -30,8 +30,53 @@ immutable:
                 saved\thread := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\thread)@)
                 saved\execution_roots := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\execution_roots)@)
                 saved\opened := RuntimeRecords\arena_value_to_ref_int\make(scratch, (roots\opened)@)
+                table :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                spelt :@KernelLmx (cast: (@KernelLmx) (roots\spellings_index)@)
+                @: held_rows := 0, spelt_rows := 0
+                size_t: held_count := 0U, spelt_count := 0U, mark_at := 0U
+                if: table != 0
+                    cells :@@ (cast: (@@) table\storage)
+                    held_rows := cells[0]
+                    counted :@size_t (cast: (@size_t) cells[1])
+                    held_count := counted@
+                if: spelt != 0
+                    spelt_cells :@@ (cast: (@@) spelt\storage)
+                    spelt_rows := spelt_cells[0]
+                    spelt_counted :@size_t (cast: (@size_t) spelt_cells[1])
+                    spelt_count := spelt_counted@
+                bodies :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                kept :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)
+                @: bodies_rows := 0, kept_rows := 0
+                size_t: bodies_count := 0U, kept_count := 0U
+                if: bodies != 0
+                    bodies_cells :@@ (cast: (@@) bodies\storage)
+                    bodies_rows := bodies_cells[0]
+                    bodies_count := RowTable\table_to_size_t\counted(bodies)
+                if: kept != 0
+                    kept_cells :@@ (cast: (@@) kept\storage)
+                    kept_rows := kept_cells[0]
+                    kept_count := RowTable\table_to_size_t\counted(kept)
+                saved\native_rows := RuntimeRecords\arena_value_to_ref_ref\make(scratch bodies_rows)
+                saved\native_count := RuntimeRecords\arena_value_to_ref_size_t\make(scratch bodies_count)
+                saved\reserves_rows := RuntimeRecords\arena_value_to_ref_ref\make(scratch kept_rows)
+                saved\reserves_count := RuntimeRecords\arena_value_to_ref_size_t\make(scratch kept_count)
+                journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
+                if: journal != 0
+                    mark_at := journal\count
+                saved\names_rows := RuntimeRecords\arena_value_to_ref_ref\make(scratch held_rows)
+                saved\names_count := RuntimeRecords\arena_value_to_ref_size_t\make(scratch held_count)
+                saved\spellings := RuntimeRecords\arena_value_to_ref_ref\make(scratch, (roots\spellings_index)@)
+                saved\spellings_rows := RuntimeRecords\arena_value_to_ref_ref\make(scratch spelt_rows)
+                saved\spellings_count := RuntimeRecords\arena_value_to_ref_size_t\make(scratch spelt_count)
+                saved\journal_mark := RuntimeRecords\arena_value_to_ref_size_t\make(scratch mark_at)
                 if: RuntimeRecords\item\complete(point) = 0
                     return: 0
+                if: journal = 0
+                    journal := (cast: (@KernelTableJournal) Memory\count_size\allocate(1U sizeof(KernelTableJournal)))
+                    if: journal = 0
+                        return: 0
+                    arena\journal := (cast: (@) journal)
+                journal\depth := journal\depth + 1U
                 return: point
             ---
         arena_point:
@@ -60,6 +105,36 @@ immutable:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 if: (roots\execution_roots)@ != (saved\execution_roots)@
                     return: 1
+                # the headers of the tables of names first, then what was written into their rows after the point, and only then the chunks of the trial leave
+                back :@KernelLmx (cast: (@KernelLmx) (saved\names)@)
+                if: back != 0
+                    cells :@@ (cast: (@@) back\storage)
+                    cells[0] := (saved\names_rows)@
+                    counted :@size_t (cast: (@size_t) cells[1])
+                    counted@ := (saved\names_count)@
+                spelt :@KernelLmx (cast: (@KernelLmx) (saved\spellings)@)
+                if: spelt != 0
+                    spelt_cells :@@ (cast: (@@) spelt\storage)
+                    spelt_cells[0] := (saved\spellings_rows)@
+                    spelt_counted :@size_t (cast: (@size_t) spelt_cells[1])
+                    spelt_counted@ := (saved\spellings_count)@
+                bodies :@KernelLmx (cast: (@KernelLmx) (saved\native)@)
+                if: bodies != 0
+                    bodies_cells :@@ (cast: (@@) bodies\storage)
+                    bodies_cells[0] := (saved\native_rows)@
+                    bodies_counted :@size_t (cast: (@size_t) bodies_cells[1])
+                    bodies_counted@ := (saved\native_count)@
+                reserved :@KernelLmx (cast: (@KernelLmx) (saved\reserves)@)
+                if: reserved != 0
+                    reserved_cells :@@ (cast: (@@) reserved\storage)
+                    reserved_cells[0] := (saved\reserves_rows)@
+                    reserved_counted :@size_t (cast: (@size_t) reserved_cells[1])
+                    reserved_counted@ := (saved\reserves_count)@
+                # the descriptor that the context of the Thread keeps for its graph may be of the trial: it is asked again
+                if: arena\context != 0
+                    arena\context\descriptor_stale := 1
+                RowTable\arena_size_t_to_int\undone(arena (saved\journal_mark)@)
+                keep()
                 chunk :@KernelChunk last\next
                 Memory\cell_value\release(@(last\next) 0)
                 arena\last := last
@@ -79,13 +154,35 @@ immutable:
                 arena\root := (cast: (@KernelLmx) (saved\root)@)
                 arena\ready := (saved\ready)@,
                 (roots\names)@ := (saved\names)@,
+                (roots\spellings_index)@ := (saved\spellings)@,
                 (roots\native)@ := (saved\native)@,
                 (roots\reserves)@ := (saved\reserves)@,
                 (roots\owner)@ := (saved\owner)@,
                 (roots\thread)@ := (saved\thread)@,
                 (roots\opened)@ := (saved\opened)@
-                # the tables of the names relation were made from rows that may have left with the chunks: they are made again from the rows that remain
+                # the index of `native` and what the interpreter keeps were made from a graph that may have left with the chunks
                 Names\arena_to_int\forget(arena)
                 (roots\type_index)@ := 0
-                # the saved indexes predate the point; their buckets are made again from the rows that remain
+                return: 0
+            # a point that is not returned to: the journal of the tables closes with the last open point
+            keep:
+                if: arena = 0 || arena\journal = 0
+                    return: 0
+                journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
+                if: journal\depth > 1U
+                    journal\depth := journal\depth - 1U
+                    return: 0
+                # the storages that waited for the last point go back now
+                arena\journal := 0
+                at :size_t 0U
+                while: at < journal\count
+                    entry :@@ journal\entries + 4U * at
+                    if: entry[0] = 0
+                        old :@KernelLmx (cast: (@KernelLmx) entry[1])
+                        if: Arena\arena_storage\released(arena (cast: (@byte) old\storage)) = 0
+                            old\storage := 0
+                            old\length := 0U
+                    at := at + 1U
+                Memory\address\free(journal\entries)
+                Memory\address\free(journal)
                 return: 0

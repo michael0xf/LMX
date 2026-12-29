@@ -1,4 +1,4 @@
-# the places of the method are nearer than what is imported
+# the numbers go in the order written: the two sources of the `import:` line first, then the own declarations
 A:
     const: k :int 6
 B:

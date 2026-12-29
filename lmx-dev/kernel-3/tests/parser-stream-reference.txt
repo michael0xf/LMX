@@ -351,27 +351,27 @@ structure fields=1
     atom ""a === b""
 == raw 17 41 0
 a
-***
+###
 note
-***
+###
 b
 structure fields=2
   atom "a"
   atom "b"
 == raw_stars 22 41 0
 a
-***
-****
+###
+####
 ** x
-***
+###
 b
 structure fields=2
   atom "a"
   atom "b"
 == raw_at_end 9 30 0
 a
-***
-***structure fields=1
+###
+###structure fields=1
   atom "a"
 == column_jump 19 111 0
 a:
@@ -480,16 +480,16 @@ REFUSED 26 1:1 dash delimiter line must contain only the dash fence, whitespace,
 REFUSED 25 1:1 dash delimiter fence length exceeds 80 characters
 == refused_raw_open 11 46 0
 a
-***
+###
 note
 REFUSED 24 2:1 unterminated raw comment block
-== refused_raw_text 10 86 0
-*** x
-***
-REFUSED 27 1:1 raw comment fence line must contain only the star fence and whitespace
-== refused_raw_long 82 62 0
-*********************************************************************************
-REFUSED 23 1:1 raw comment fence length exceeds 80 characters
+== refused_raw_text 10 49 0
+### x
+###
+REFUSED 6 1:1 unexpected character in field list
+== refused_raw_long 82 49 0
+#################################################################################
+REFUSED 6 1:1 unexpected character in field list
 == refused_block_open 9 49 0
 ===
 text
@@ -630,9 +630,9 @@ REFUSED 30 1:5 NUL byte outside raw text and comments
 c\0
 ===
 d # \0
-***
+###
 \0
-***
+###
 structure fields=3
   atom ""a\0b""
   atom ""c\0""
@@ -1156,19 +1156,19 @@ f:
     comment " last"
 == comment_raw 31 74 1
 a
-***
+###
 note one
 
 note two
-***
+###
 b
 structure fields=3
   atom "a"
   comment "note one\n\nnote two"
   atom "b"
 == comment_raw_empty 8 32 1
-***
-***
+###
+###
 structure fields=1
   comment ""
 == comment_dashes 22 102 1

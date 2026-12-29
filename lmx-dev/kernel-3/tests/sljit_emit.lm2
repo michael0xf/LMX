@@ -1817,7 +1817,9 @@ SljitEmit:
             layers :int 0
             while: Printer\arena_place\field(arena slot) = Printer\field\group
                 @@: inside := 0, spare := 0
-                if: layers >= 32 || SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @inside @spare) != 1U
+                if: layers >= 32
+                    return: SljitRefusal\reason\told(s n "a name in 32 or more brackets")
+                if: SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @inside @spare) != 1U
                     return: 15
                 layers += 1
                 slot := inside
@@ -2332,12 +2334,17 @@ SljitEmit:
             result_type :@KernelLmx SljitEmit\signature\read(n group (cast: (@@) s[135U]) (cast: (@@) s[3U]) @count lowered_of)
             SljitIndirect\marked\written(s group lowered_of)
             if: result_type = 0
+                # the reader gives 0 at 32 inputs or more (count is what it read): the words are said here, where s and n are in scope
+                if: count >= 32U
+                    return: SljitRefusal\reason\told(s n "a method of 32 or more inputs")
                 return: 15
             # a result held by its address goes where the caller gives: a hidden last input, an address, which no name finds
             n[10] := 0U
             if: SljitEmit\kind\held(result_type) = 14
-                if: n[4] != 2U || count >= 31U
+                if: n[4] != 2U
                     return: 15
+                if: count >= 31U
+                    return: SljitRefusal\reason\told(s n "a result held by its address with 31 or more inputs before it")
                 ((cast: (@@) s[135U]))[count] := (cast: (@) Literal\arena_spelled\system(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) "size_t"))
                 ((cast: (@@) s[3U]))[count] := 0
                 count := count + 1U
@@ -2509,6 +2516,7 @@ SljitBlocks:
         return: long
         offset:
             if: n[10] >= 32U
+                SljitRefusal\reason\told(s n "more than 32 values held by their address in a method, 16 bytes each")
                 return: 0L - 1L
             at :long 2048L + 16L * (cast: (long) n[10])
             n[10] := n[10] + 1U
@@ -2631,6 +2639,8 @@ SljitBlocks:
             size :size_t NativeRows\state_word_to_size_t\c_sized(0 text)
             Memory\address\free(text)
             if: size = 0U || size > 512U
+                if: size > 512U
+                    SljitRefusal\reason\told(s n "a C value of more than 512 bytes")
                 return: -1
             cells :size_t (size + 15U) / 16U
             if: n[10] + cells > 32U
@@ -3176,8 +3186,10 @@ SljitStructures:
         element :@@KernelLmx
         return: int
         address:
-            if: n[4] != 1U || chain = 0 || length(chain) < 2U || length(chain) > 33U
+            if: n[4] != 1U || chain = 0 || length(chain) < 2U
                 return: 15
+            if: length(chain) > 33U
+                return: SljitRefusal\reason\told(s n "a path of more than 33 steps")
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             steps :@@ (cast: (@@) chain\storage)
             under :@KernelLmx 0
@@ -3528,8 +3540,10 @@ SljitValues:
             return: 0
 end: SljitValues
 
-# TYPE [N]Model describes a value. Arrays\structure_instances... stores
-# [N]@Model behind the header. A slot carries that header, never Model bytes.
+# TYPE [N]Model describes a value: the record of an Array of instances names the
+# Model with no pointer level, and its storage holds the addresses of the
+# instances (Arrays\structure_instances...). A slot carries the header, never
+# Model bytes.
 SljitArrays:
     import: @layout
     # Dense arrays keep the canonical scalar TYPE as their storage target.
@@ -3663,11 +3677,7 @@ SljitArrays:
             fields :@KernelTypeFields (cast: (@KernelTypeFields) array\storage)
             axes :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
             element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
-            physical :@KernelLmx element
-            if: Walk\arena_type_to_int\structure(arena element) != 0
-                physical := Types\arena_item\pointer(arena element)
-                if: physical = 0
-                    return: 0
+            instances :int Walk\arena_type_to_int\structure(arena element)
             size_t: count := 0U, missing := 0U
             if: Arrays\arena_description_product_unknown\read(arena array @count @missing) != 0
                 return: 0
@@ -3687,7 +3697,7 @@ SljitArrays:
                 if: stored = 0
                     return: 0
                 meta :@KernelTypeFields (cast: (@KernelTypeFields) stored\storage)
-                if: meta\family != Types\arena_to_ref_lmx\characters(arena) || (meta\target)@ != physical
+                if: meta\family != Types\arena_to_ref_lmx\characters(arena) || (meta\target)@ != element
                     return: 0
                 shape :@KernelLmx (cast: (@KernelLmx) (meta\axes)@)
                 if: shape = 0 || length(shape) = 0U || (length(actual) != 0U && actual\storage = 0)
@@ -3709,7 +3719,7 @@ SljitArrays:
             if: status[3] <= 0 || reserve >= (cast: (size_t) status[3])
                 return: 0
             status[3] := status[3] - 1 - (cast: (int) reserve)
-            if: physical = element
+            if: instances = 0
                 if: formal != array
                     return: actual
                 # Use the kernel's own dense constructor. Keep source axes
@@ -3733,7 +3743,7 @@ SljitArrays:
                     return: actual
             # Duplicate full nested fields. A flat copy of the backing store
             # would leave aliases of the original instances.
-            made :@KernelLmx Arrays\structure_levels_axes_count_to_ref_lmx\array(model 1U axes count)
+            made :@KernelLmx Arrays\structure_levels_axes_count_to_ref_lmx\array(model 0U axes count)
             if: made = 0
                 return: 0
             dest :@@ (cast: (@@) made\storage)
@@ -3869,6 +3879,21 @@ SljitArrays:
     ---
     # Negative signed operands become large unsigned indices. The check is
     # against the current instance length, including the zero-length case.
+    # the element TYPE an Array's record names: a number's or a pointer's as the kernel's dense view gives it, the Model of an Array of instances, else 0
+    stored:
+        arena :@KernelArena
+        description :@KernelLmx
+        return: @KernelLmx
+        element:
+            item :@KernelLmx Arrays\arena_description\dense(arena description)
+            if: item != 0
+                return: item
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+            target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+            if: target = 0 || Walk\arena_type_to_int\structure(arena target) = 0
+                return: 0
+            return: target
+    ---
     item:
         index :size_t
         array :@KernelLmx
@@ -3877,7 +3902,7 @@ SljitArrays:
             if: array = 0 || index >= length(array) || array\storage = 0
                 return: 0
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            item :@KernelLmx Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) array)))
+            item :@KernelLmx SljitArrays\stored\element(arena Records\value\type_of((cast: (@byte) array)))
             if: item = 0
                 return: 0
             if: Types\arena_type_to_int\scalar(arena item) != 0
@@ -3962,7 +3987,9 @@ SljitArrays:
                 if: head@ = 0 || frame = 0 || Printer\arena_name_word\equals(arena frame "var[]") = 0
                     return: -1
                 @@: base := 0, last := 0
-                if: rank >= 63U || SljitEmit\node_cells\carried((cast: (@KernelLmx) head@) @base @last) != 2U
+                if: rank >= 63U
+                    return: SljitRefusal\reason\told(s n "an array of 63 or more indices")
+                if: SljitEmit\node_cells\carried((cast: (@KernelLmx) head@) @base @last) != 2U
                     return: 15
                 indices[rank - 1U] := last
                 rank := rank + 1U
@@ -4053,8 +4080,8 @@ SljitArrays:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             previous :size_t length(dest)
             stored :@KernelLmx Records\value\type_of((cast: (@byte) dest))
-            item :@KernelLmx Arrays\arena_description\dense(arena stored)
-            if: item = 0 || item != Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) source)))
+            item :@KernelLmx SljitArrays\stored\element(arena stored)
+            if: item = 0 || item != SljitArrays\stored\element(arena Records\value\type_of((cast: (@byte) source)))
                 return: 0
             if: SljitArrays\shape\takes(arena stored source) = 0
                 return: 0

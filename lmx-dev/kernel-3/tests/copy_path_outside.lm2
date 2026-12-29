@@ -1,8 +1,6 @@
-# (b) THE TARGET OUTSIDE (helper, for fifth and fable_pc, 24 December 2026; base origin/main; not in the table). `p :@int @(Outside\cell)` is a pointer
-# place written as a path, and its target `Outside` is NOT in the part the made Thread copies (`sys.thread(@Shared)` copies `Shared` only). The
-# ruling: the copy has no such cell, so the read must be refused by words (a path whose Structure is not found), never read an absent cell, and
-# nothing of the maker is read. The copy then never answers: `Heard\done` stays 0 and the maker returns 2 (exit 2 = not answered, the words are
-# what the run printed). A read that gives a value (6) would be the copier's own copy of the target (exit 0): that is what today's tool does, if so.
+# THE TARGET OUTSIDE (COPIED-METHOD-ROW section 11, fable_pc; book 15.8.1): `p :@int @(Outside\cell)` names `Outside`, so a made Thread that
+# copies `Shared` carries `Outside` too, by the one map. It reads 6 through its own `p`, writes 60 into its copy, and answers what it read: 6.
+# The maker's `Outside\cell` stays 6: nothing of the maker is written. Exit 0 = both held.
 Outside:
     cell :int 6
 Shared:
@@ -10,11 +8,16 @@ Shared:
     read:
         return: int
         one:
-            return: p@
+            was :int p@
+            Outside\cell := 60
+            return: was
 Heard:
     done :int 0
+    got :int 0
     a:
+        value :int
         note:
+            Heard\got := value
             Heard\done := Heard\done + 1
 PostCopyOutside:
     import: @layout
@@ -37,5 +40,9 @@ PostCopyOutside:
             sys.endturn()
         if: Heard\done != 1
             return: 2
+        if: Heard\got != 6
+            return: 3
+        if: Outside\cell != 6
+            return: 4
         return: (cast: (int) (arena\waits != 0))
 end: PostCopyOutside

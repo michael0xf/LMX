@@ -1,0 +1,10 @@
+# a mark before a text value of the other writing of a declaration; marks inside a string stay
+Record:
+    text :@char {m} "ab"
+    held :@char "a{}b"
+MarkProbe:
+    return: int
+    run:
+        s :@char {n} "cd"
+        t :@char "x{}y"
+        return: (cast: (int) length(@Record)) * 10 + (cast: (int) s[1]) - 98 + (cast: (int) t[1]) - 119

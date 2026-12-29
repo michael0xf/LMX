@@ -165,7 +165,7 @@ immutable:
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
                 if: fields = 0 || (fields\mail)@ = 0
                     return: 0
-                Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 10U)
+                Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) Schedule\item_arena_now_to_uint\pause(Thread\item_to_ref_lmx\schedule(thread) 0 Clock\ulong\now()))
                 return: 0
         ---
         thread_letter_to_ref_char:

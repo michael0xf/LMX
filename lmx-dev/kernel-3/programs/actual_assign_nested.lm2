@@ -1,0 +1,16 @@
+F:
+    x :int
+    v :int 5
+    return: int
+    value:
+        return: x * 10 + v
+G:
+    y :int
+    v :int 1
+    return: int
+    value:
+        return: y + v
+Probe:
+    return: int
+    run:
+        return: F\value(G\value(1 + (v := 2)) + (v := 3))

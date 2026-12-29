@@ -1,0 +1,7 @@
+# mac-haiku, 28 December 2026 (opus, the letter check of 231): a method named by the capital Alpha, called from run: refused by the words of the rule.
+Probe:
+    return: int
+    Α:
+        return: 2 * 3
+    run:
+        return: Probe\Α()

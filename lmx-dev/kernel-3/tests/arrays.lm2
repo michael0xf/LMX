@@ -64,7 +64,8 @@ ArrayCheck:
         if: values[0] != 1 || values[5] != 6 || Arrays\arena_item_result\read(arena d @answer) != 0 || answer < 9U || answer % 3U != 0U
             return: 13
         reserve :@size_t Arrays\arena_item\find(arena d)
-        if: reserve = 0 || Records\value\type_of((cast: (@byte) reserve)) != Types\arena_to_ref_lmx\size(arena) || Arena\arena_address\owns_address(arena, (cast: (@byte) reserve)) = 0
+        # a cell of the dense table of the reserves: it lies in the arena, and has no TypeRef of its own
+        if: reserve = 0 || Arena\arena_address\owns_address(arena, (cast: (@byte) reserve)) = 0
             return: 14
         resized_storage :@ d\storage
         if: Arrays\arena_item_count\resize(arena d 3U) != 0 || length(d) != 3U || d\storage != resized_storage || Arrays\arena_item_axis_result\read(arena d 0U @answer) != 0 || answer != 1U
@@ -182,12 +183,16 @@ ArrayCheck:
         reserve_cell:
             # the capacity cell of item's row, read from roots\reserves itself and not through the kernel's lookup
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            row :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)
-            while: row != 0
-                fields :@KernelReserveFields (cast: (@KernelReserveFields) row\storage)
-                if: (fields\key)@ = item
-                    return: fields\capacity
-                row := (cast: (@KernelLmx) (fields\next)@)
+            table :@KernelLmx (cast: (@KernelLmx) (roots\reserves)@)
+            if: table = 0
+                return: 0
+            rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+            cells :@@ (cast: (@@) rows\storage)
+            at :size_t 0U
+            while: at < length(rows)
+                if: cells[at] = (cast: (@) item)
+                    return: (cast: (@size_t) (cells + at + 1U))
+                at := at + 2U
             return: 0
     ---
     arena_first_known_first_second_known_second:

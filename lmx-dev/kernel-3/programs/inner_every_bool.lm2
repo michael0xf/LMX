@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        b2 :bool (b :bool 1)
+        if: b2 && b
+            return: 5
+        return: 2

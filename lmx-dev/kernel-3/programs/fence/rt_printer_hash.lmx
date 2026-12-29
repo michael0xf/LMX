@@ -1,0 +1,64 @@
+Doc:
+    x :int 0
+    y :int 0
+EmptyCheck:
+    import: @layout
+    text_needle:
+        text :@KernelLmx
+        needle :@char
+        n :size_t
+        return: int
+        has:
+            tbytes :@char (cast: (@char) text\storage)
+            at :size_t 0U
+            k :size_t 0U
+            while: at + n <= length(text)
+                k := 0U
+                while: k < n && tbytes[at + k] = needle[k]
+                    k += 1U
+                if: k = n
+                    return: 1
+                at += 1U
+            return: 0
+    same:
+        left :@KernelLmx
+        right :@KernelLmx
+        return: int
+        equal:
+            if: length(left) != length(right)
+                return: 0
+            lbytes :@char (cast: (@char) left\storage)
+            rbytes :@char (cast: (@char) right\storage)
+            at :size_t 0U
+            while: at < length(left)
+                if: lbytes[at] != rbytes[at]
+                    return: 0
+                at += 1U
+            return: 1
+Probe:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :[]char "Doc:\n    x :int 1\n###\nbody ### and ##### and ################################################################################ and #################################################################################\n    ####\n#####\n###\n    y :int 2\n"
+        doc :@ sys.fromLmx(source)
+        if: doc = 0
+            return: 1
+        first :@KernelLmx sys.toLmx(arena doc)
+        if: first = 0
+            return: 2
+        fence_text :@char "\n###\n"
+        if: EmptyCheck\text_needle\has(first fence_text 5U) = 0
+            return: 3
+        long_text :@char "######"
+        if: EmptyCheck\text_needle\has(first long_text 6U) = 0
+            return: 4
+        again :@KernelLmx sys.fromLmx(arena first)
+        if: again = 0
+            return: 5
+        second :@KernelLmx sys.toLmx(arena again)
+        if: second = 0
+            return: 6
+        if: EmptyCheck\same\equal(first second) = 0
+            return: 7
+        return: 0

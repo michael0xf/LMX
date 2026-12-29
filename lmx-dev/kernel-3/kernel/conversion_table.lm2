@@ -188,7 +188,7 @@ immutable:
                 if: type = 0
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
-                return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\bigint_cell(arena type) = 0))
+                return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\held_array(arena type) = 0))
         ---
         arena_type_value_to_ref_byte:
             arena :@KernelArena

@@ -1,0 +1,39 @@
+# A `bigint` of several words goes to a made Thread and comes back doubled, is kept, and read again turns later: its Array goes with the letter (coder, 28 December)
+Numbers:
+    big:
+        b :bigint
+        return: bigint
+        made:
+            return: b * 2
+Got:
+    good :int 0
+    kept :bigint 0
+    big:
+        b :bigint
+        put:
+            Got\kept := b
+            Got\good := Got\good + 1
+Counted:
+    n :int 0
+    worker :@ 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            Counted\worker := sys.thread(@Numbers)
+            other :@ Counted\worker
+            big :bigint 123456789012345678901234567890
+            post:
+                ask:
+                    other\big\made(big)
+                answer:
+                    Got\big\put
+        if: Counted\n < 400 && Got\good = 0
+            sys.endturn()
+        if: Counted\n < 420
+            sys.endturn()
+        want :bigint 246913578024691357802469135780
+        sys.platform\text_code\line("good", Got\good)
+        return: (cast: (int) (Got\good != 1 || Got\kept != want))
+Counted\go()

@@ -1,0 +1,11 @@
+# boundary_input.lm2 (mac-haiku, 28 December 2026; the boundary of the rule, for mac-opus): an input of a method has a Russian name
+# in backquotes, declared and read. Expected 6.
+Twice:
+    `цена` :int
+    return: int
+    run:
+        return: `цена` * 2
+Probe:
+    return: int
+    run:
+        return: Twice\run(3)

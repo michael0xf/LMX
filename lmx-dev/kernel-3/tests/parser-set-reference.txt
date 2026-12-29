@@ -6324,12 +6324,12 @@ tests/parser/imported/01-old-worked/tests/invalid_python_string_missing_separato
 tests/parser/imported/01-old-worked/tests/invalid_python_string_unclosed_double.lmxREFUSED 4 1:7
 == 870 83 14 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/invalid_python_string_unclosed_single.lmxREFUSED 4 1:7
-== 871 80 15 0 0 0 0 0 0
-tests/parser/imported/01-old-worked/tests/invalid_raw_comment_fence_too_long.lmxREFUSED 23 1:1
-== 872 70 15 0 0 0 0 0 0
-tests/parser/imported/01-old-worked/tests/invalid_raw_comment_hash.lmxREFUSED 27 1:1
-== 873 79 15 0 0 0 0 0 0
-tests/parser/imported/01-old-worked/tests/invalid_raw_comment_trailing_text.lmxREFUSED 27 1:1
+== 871 80 14 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_raw_comment_fence_too_long.lmxREFUSED 6 1:1
+== 872 70 14 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_raw_comment_hash.lmxREFUSED 6 1:1
+== 873 79 14 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_raw_comment_trailing_text.lmxREFUSED 6 1:1
 == 874 74 15 0 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/invalid_raw_comment_unclosed.lmxREFUSED 24 1:1
 == 875 68 16 0 0 0 0 0 0

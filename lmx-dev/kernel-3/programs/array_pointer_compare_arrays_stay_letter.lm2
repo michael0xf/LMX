@@ -1,0 +1,43 @@
+# the reverse: names of the Arrays themselves stay Arrays (elementwise `=`, `!=`, `+`, `*`), and an input `@[]int` is used as an Array by index and length. Expected: 115
+Sum:
+    a :@[]int
+    return: int
+    of:
+        return: a[0] + a[1] + (cast: (int) length(a))
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[3]int [1 2 3]
+        b :[3]int [1 5 3]
+        c :[3]bool (a = b)
+        d :[3]bool (a != b)
+        s :[3]int (a + b)
+        a := a * 2
+        n :int (cast: (int) c[0]) + (cast: (int) c[1]) * 2 + (cast: (int) c[2]) * 4
+        m :int (cast: (int) d[1]) * 8
+        u :@[]int @b
+        t :int Sum\of(@a)
+        return: t * 10 + n + m + s[1] + u[1]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

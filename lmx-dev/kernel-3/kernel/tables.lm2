@@ -12,29 +12,25 @@ immutable:
                 body@ := 0
                 if: arena = 0 || arena\root = 0 || key = 0
                     return: 1
-                row :@KernelLmx Tables\arena_key\native_row(arena key)
-                if: row = 0
+                held :@KernelLmx Tables\arena_key\native(arena key)
+                if: held = 0
                     return: 0
                 # a `{row N}` of the table of native code (kernel/native_rows.lm2) stands under the same key and is no body: nothing to carry here
-                association :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                held :@KernelLmx (cast: (@KernelLmx) association\value)
-                if: held != 0 && length(held) = 1U && held\storage != 0
+                if: length(held) = 1U && held\storage != 0
                     held_name :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) held\storage))
                     if: held_name != 0 && length(held_name) = 3U && Memory\left_right_count\compare((cast: (@char) held_name\storage) "row" 3U) = 0
                         return: 0
                     # `{address N}`: the address of the method alone, its calls being left to the interpreter (kernel/interpreter.lm2 coded)
                     if: held_name != 0 && length(held_name) = 7U && Memory\left_right_count\compare((cast: (@char) held_name\storage) "address" 7U) = 0
                         return: 0
-                return: Tables\row_body\read(row body)
+                return: Tables\descriptor_body\read(held body)
             ---
-        row_body:
-            row :@KernelLmx
+        descriptor_body:
+            native :@KernelLmx
             body :@@
             return: int
             read:
-                # the body of the native entry a row of the table holds
-                association :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                native :@KernelLmx (cast: (@KernelLmx) association\value)
+                # the body of a native entry
                 if: native = 0 || length(native) != sizeof(NativeEntryFields) / sizeof(@) || native\storage = 0
                     return: 1
                 fields :@NativeEntryFields (cast: (@NativeEntryFields) native\storage)
@@ -47,101 +43,52 @@ immutable:
             arena :@KernelArena
             key :@
             return: @KernelLmx
+            # the native descriptor of the Structure key, 0 where it has none: the word of its pair in the table of the root. What is kept across calls is the descriptor, never the
+            # place of the pair, which moves when the table grows
             native:
-                if: arena = 0 || arena\root = 0
+                if: arena = 0 || arena\root = 0 || key = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                return: head\lookup(roots\native)
-            native_row:
-                if: arena = 0 || arena\root = 0
+                found :@@ RowTable\table_width_key_to_ref_ref\find((cast: (@KernelLmx) (roots\native)@) 2U key)
+                if: found = 0
                     return: 0
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                # by the index of the addresses, as a name is found by its address (kernel/names.lm2): made from the rows where its cell is 0; the walk of the rows
-                # where no table could be made
-                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\native_index)@)
-                if: table = 0 && (roots\native)@ != 0 && key != 0
-                    table := Names\arena_slots_to_ref_name_index\create_pairs(arena Names\size_t_to_size_t\room(Names\head_to_size_t\rows(roots\native)))
-                    if: table != 0
-                        row :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
-                        while: row != 0 && table != 0
-                            if: Names\name_index_row\put_address(arena table row) != 0
-                                table := 0
-                            else:
-                                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                                row := (cast: (@KernelLmx) (fields\next)@)
-                        (roots\native_index)@ := (cast: (@) table)
-                if: table = 0 || key = 0
-                    return: Tables\head_key\find(roots\native key)
-                return: Names\name_index_address\find(table key)
-            head:
-                head :@@
-                return: @KernelLmx
-                lookup:
-                    row :@KernelLmx Tables\head_key\find(head key)
-                    if: row = 0
-                        return: 0
-                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                    return: (cast: (@KernelLmx) fields\value)
-                ---
-            ---
+                return: (cast: (@KernelLmx) found@)
         arena_key_value:
             arena :@KernelArena
             key :@
             value :@KernelLmx
             return: int
+            # binds the descriptor value to the Structure key, in place of the one it had. 0, or 1 where memory is short
             native:
-                if: arena = 0 || arena\root = 0
+                if: arena = 0 || arena\root = 0 || key = 0 || value = 0
                     return: 1
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                first :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
-                if: head\install(roots\native) != 0
+                table :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
+                if: table = 0
+                    table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 2U 16U)
+                    if: table = 0
+                        return: 1
+                    (roots\native)@ := (cast: (@) table)
+                if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U key (cast: (@) value)) != 0
                     return: 1
-                # a new row enters the index where one is made and has room, else the index is dropped; a row whose value was written over is the same row
-                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\native_index)@)
-                added :@KernelLmx (cast: (@KernelLmx) (roots\native)@)
-                if: table != 0 && added != first
-                    if: (table\count + 1U) * 4U > (table\mask + 1U) * 3U || Names\name_index_row\put_address(arena table added) != 0
-                        (roots\native_index)@ := 0
-                    ---
+                # the descriptor that the context of the Thread keeps for its graph is asked again (kernel/thread.lm2 body_row)
+                if: arena\context != 0
+                    arena\context\descriptor_stale := 1
                 return: 0
-            head:
-                head :@@
-                return: int
-                install:
-                    if: key = 0 || value = 0 || head = 0
-                        return: 1
-                    row :@KernelLmx Tables\head_key\find(head key)
-                    if: row != 0
-                        fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                        fields\value := value
-                        return: 0
-                    row := Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelAssociationFields) / sizeof(@))
-                    if: row = 0
-                        return: 1
-                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                    previous :@ head@
-                    fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @key))
-                    fields\value := value
-                    fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
-                    if: fields\key = 0 || fields\next = 0
-                        return: 1
-                    head@ := row
+        arena_donor_to_int:
+            arena :@KernelArena
+            donor :@KernelLmx
+            return: int
+            # the native descriptors of a donor arena, bound in the arena's own table; the donor's table is left to the collection. 0, or 1 where memory is short
+            joined:
+                if: donor = 0
                     return: 0
-                ---
-            ---
-        head_key:
-            head :@@
-            key :@
-            return: @KernelLmx
-            find:
-                if: head = 0 || key = 0
-                    return: 0
-                row :@KernelLmx (cast: (@KernelLmx) head@)
-                while: row != 0
-                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                    if: (fields\key)@ = key
-                        return: row
-                    row := (cast: (@KernelLmx) (fields\next)@)
+                size_t: at := 0U, places := RowTable\table_width_to_size_t\capacity(donor 2U)
+                while: at < places
+                    pair :@@ RowTable\table_width_row_column_to_ref_ref\cell(donor 2U at 0U)
+                    if: pair[0] != 0 && Tables\arena_key_value\native(arena pair[0] (cast: (@KernelLmx) pair[1])) != 0
+                        return: 1
+                    at := at + 1U
                 return: 0
         # the native row of a method: the code that a reference to the method stands for (the address of its bridge) in the table of the arena, as the row of a graph
         # holds the body that runs it (Calls arena_graph_body install); 0 where the row is put

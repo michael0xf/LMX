@@ -1,0 +1,12 @@
+# one-line immutable form: a reference to a mutable Structure is refused
+Probe:
+    import: @layout
+    Mutable:
+        n :int 4
+    ---
+    immutable: Holder: link :@ @Mutable
+    return: int
+    run:
+        h :@Holder @Holder
+        return: 0
+end: Probe

@@ -1,0 +1,14 @@
+# the same by a Structure written as a copy, whose own method reads it
+Original:
+    x :int 5
+    y :int 8
+Copied:
+    copy(@Original)
+    return: int
+    sum:
+        return: x + y
+Probe:
+    return: int
+    run:
+        return: Copied\sum()
+end: Probe

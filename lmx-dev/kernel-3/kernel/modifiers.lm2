@@ -51,7 +51,9 @@ immutable:
             address :@
             return: int
             contains:
-                return: Tables\head_key\find(head address) != 0
+                if: head = 0 || address = 0
+                    return: 0
+                return: RowTable\table_width_key_to_ref_ref\find((cast: (@KernelLmx) head@) 1U address) != 0
         ---
         arena_head_address:
             arena :@KernelArena
@@ -61,33 +63,17 @@ immutable:
             add:
                 if: arena = 0 || head = 0 || address = 0
                     return: 1
-                if: Tables\head_key\find(head address) != 0
-                    return: 0
-                row :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelAssociationFields) / sizeof(@))
-                if: row = 0
-                    return: 1
-                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                previous :@ head@
-                fields\key := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @address))
-                # The member's own address is the present marker, never a boolean.
-                fields\value := address
-                fields\next := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @previous))
-                if: fields\key = 0 || fields\next = 0
-                    return: 1
-                head@ := row
-                return: 0
+                table :@KernelLmx (cast: (@KernelLmx) head@)
+                if: table = 0
+                    table := RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena Types\arena_to_ref_lmx\pointer_array(arena) arena\root 0 1U 8U)
+                    if: table = 0
+                        return: 1
+                    head@ := (cast: (@) table)
+                return: RowTable\arena_table_width_key_word_to_int\put(arena table 1U address 0)
             remove:
                 if: head = 0 || address = 0
                     return: 1
-                link :@@ head
-                while: link@ != 0
-                    row :@KernelLmx (cast: (@KernelLmx) link@)
-                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                    if: (fields\key)@ = address
-                        link@ := (fields\next)@
-                        return: 0
-                    link := fields\next
-                return: 0
+                return: RowTable\arena_table_width_key_to_int\remove(arena (cast: (@KernelLmx) head@) 1U address)
         ---
         arena_node_to_int:
             arena :@KernelArena

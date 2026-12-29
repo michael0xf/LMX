@@ -1,0 +1,31 @@
+# s1_declared_place (mac-haiku, 28 December 2026; slice 1, the result declared in its own place): c[1][1] is 4 * 8 = 32.
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[2][2]int [1 2 3 4]
+        b :[2][2]int [5 6 7 8]
+        c :[2][2]int (a * b)
+        return: c[1][1]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

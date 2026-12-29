@@ -1,0 +1,17 @@
+# a method address stored in a field of an immutable Holder: the call through the field gives 9
+Probe:
+    import: @layout
+    M:
+        a :int
+        return: int
+        go:
+            return: a
+    ---
+    immutable:
+        Holder:
+            f :@ @(M\go)
+    return: int
+    run:
+        h :@Holder @Holder
+        return: h\f(9)
+end: Probe

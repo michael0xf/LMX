@@ -657,6 +657,9 @@ immutable:
                     return: status\invalid
                 point :@c.jmp_buf (cast: (@c.jmp_buf) (fields\landing)@)
                 (fields\leap_stop)@ := 1
+                ending :@KernelArena item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                if: ending != 0
+                    ending\turn_ended := 1
                 c.longjmp(point@, 1)
                 return: status\ok
         work_to_int:
@@ -816,6 +819,7 @@ immutable:
                 fields :@ThreadFields item_to_ref_ThreadFields\fields(item)
                 if: fields = 0
                     return: status\invalid
+                ran :int Memory\flag\load(fields\running)
                 Memory\flag_value\store(fields\running 0)
                 if: (fields\stopped)@ = 0U
                     (fields\stopped)@ := now
@@ -823,6 +827,12 @@ immutable:
                         (fields\stopped)@ := 1U
                     ---
                 item_deadline\publish(item deadline)
+                if: ran != 0 && (fields\mail)@ != 0
+                    box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+                    if: Post\box_to_int\enter(box) = Post\status\ok
+                        Post\box_to_int\ring(box)
+                        Post\box_to_int\leave(box)
+                    ---
                 return: status\ok
             children:
                 owner :@KernelLmx item
@@ -1049,13 +1059,12 @@ immutable:
                 # A Thread reads only the table of its own arena; a graph of another arena brought its body at the binding.
                 # The row is searched once, for a new graph or, while there is no row, once the table changes.
                 context :@KernelContext arena\context
-                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-                if: context\graph = graph && (context\row != 0 || context\table = (roots\native)@)
-                    return: context\row
+                if: context\graph = graph && context\descriptor_stale = 0
+                    return: context\descriptor
+                context\descriptor_stale := 0
                 context\graph := graph
-                context\row := Tables\arena_key\native_row(arena graph)
-                context\table := (roots\native)@
-                return: context\row
+                context\descriptor := Tables\arena_key\native(arena graph)
+                return: context\descriptor
             ---
         item_entry:
             item :@KernelLmx
@@ -1121,7 +1130,7 @@ immutable:
                     return: status\invalid
                 int:
                     value := 0
-                    outcome := Calls\arena_graph_row_result\call(arena graph arena_graph\body_row(arena graph) @value)
+                    outcome := Calls\arena_graph_descriptor_result\call(arena graph arena_graph\body_row(arena graph) @value)
                 if: outcome != 0
                     Memory\flag_value\store(fields\running 0)
                 return: outcome

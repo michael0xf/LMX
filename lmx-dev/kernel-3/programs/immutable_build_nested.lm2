@@ -1,0 +1,16 @@
+# the reference is stored in a nested Structure of the immutable branch and points to a mutable one: refused
+Probe:
+    import: @layout
+    Mutable:
+        n :int 4
+    ---
+    immutable:
+        Branch:
+            n :int 2
+            Nested:
+                link :@ @Mutable
+    return: int
+    run:
+        b :@Branch @Branch
+        return: 0
+end: Probe

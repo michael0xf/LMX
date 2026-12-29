@@ -1,0 +1,140 @@
+include: "<stddef.h>"
+# rowtable_judge.lm2 (helper, 28 December 2026; the judge for the name-table module, asked by mac-opus through fifth). A table of room 8 (capacity 16) with
+# six old keys. Its header saved by hand (cells[0], the Array, and the count that cells[1] points to), and a copy of the old Array's cells taken. The journal
+# of a checkpoint opened as a block of the four words of KernelTableJournal (entries, count, room, depth), all zero. Inside the checkpoint: the word of key
+# 100 replaced 70 times, before any growth, so the old Array takes every write and the journal grows a second time, with a copy; then thirteen new keys,
+# each put and then its word replaced (the capacity grows to 32 at the seventh new key). Then the header put back by hand, RowTable undone to mark 0, and
+# checked: every old key found with its word; no new key found; the journal empty; the old Array's cells equal to the copy taken before the checkpoint;
+# and the grown Array, which the table no longer uses, still holds the new keys with their replaced words. A return of N names the first check that
+# fails; 0 = every check holds.
+#    1 the arena of the thread            2 made gives a table (room 8)        3 the six old keys answer 0
+#    4 each old key is found with its word (500 + k)                          5 the capacity is 16   6 the count is 6
+#    7 the journal block and the copy are got                                  8 the 70 replacements of key 100 answer 0
+#    9 each new key's put answers 0      10 each replaced word's put answers 0
+#   11 the capacity is 16 after the sixth new key (k = 5)   12 the capacity is 32 after the seventh new key (k = 6)
+#   13 the capacity is 32 at the end     14 the header changed: cells[0] is a new Array     15 the count is 19
+#   16 each new key is found with its replaced word (800 + k), before the return
+#   17 undone to mark 0 answers 0       18 the journal count is 0 after the undone        19 the capacity is 16 again
+#   20 the count is 6 again              21 each old key is found with its word (500 + k)   22 no new key is found
+#   23 the grown Array still holds the 13 new keys with their replaced words (800 + k)
+#   24 the old Array's cells equal the copy taken before the checkpoint, cell by cell
+RowTableJudgeCheck:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: 1
+        kind :@KernelLmx Types\arena_to_ref_lmx\pointer_array(arena)
+        table :@KernelLmx RowTable\arena_kind_parent_next_width_room_to_ref_lmx\made(arena kind arena\root 0 2U 8U)
+        if: table = 0
+            return: 2
+        found :@@ 0
+        k :size_t 0U
+        while: k < 6U
+            if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U (cast: (@) (100U + k)) (cast: (@) (500U + k))) != 0
+                return: 3
+            k := k + 1U
+        k := 0U
+        while: k < 6U
+            found := RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) (100U + k)))
+            if: found = 0 || found@ != (cast: (@) (500U + k))
+                return: 4
+            k := k + 1U
+        if: RowTable\table_width_to_size_t\capacity(table 2U) != 16U
+            return: 5
+        if: RowTable\table_to_size_t\counted(table) != 6U
+            return: 6
+        # the header by hand: cells[0] (the Array) and the count that cells[1] points to
+        held :@@ (cast: (@@) table\storage)
+        saved_rows :@ held[0]
+        countcell :@size_t (cast: (@size_t) held[1])
+        saved_count :size_t countcell@
+        # the old Array, and a copy of its cells taken before the checkpoint
+        old :@KernelLmx (cast: (@KernelLmx) saved_rows)
+        oldcells :@@ (cast: (@@) old\storage)
+        snapshot :@@ (cast: (@@) Memory\count_size\allocate(length(old) sizeof(@)))
+        journal :@@ (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
+        if: snapshot = 0 || journal = 0
+            return: 7
+        Memory\destination_source_count\copy(snapshot oldcells length(old) * sizeof(@))
+        # the journal of a checkpoint: a block of the four words of KernelTableJournal, all zero
+        Memory\destination_value_count\fill(journal 0 4U * sizeof(@))
+        arena\journal := (cast: (@) journal)
+        # 70 replacements of the word of key 100, before any growth: the old Array takes every write
+        k := 0U
+        while: k < 70U
+            if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U (cast: (@) 100U) (cast: (@) (900U + k))) != 0
+                return: 8
+            k := k + 1U
+        # thirteen new keys, each put and then its word replaced
+        k := 0U
+        while: k < 13U
+            if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U (cast: (@) (200U + k)) (cast: (@) (700U + k))) != 0
+                return: 9
+            if: k = 5U && RowTable\table_width_to_size_t\capacity(table 2U) != 16U
+                return: 11
+            if: k = 6U && RowTable\table_width_to_size_t\capacity(table 2U) != 32U
+                return: 12
+            k := k + 1U
+        k := 0U
+        while: k < 13U
+            if: RowTable\arena_table_width_key_word_to_int\put(arena table 2U (cast: (@) (200U + k)) (cast: (@) (800U + k))) != 0
+                return: 10
+            k := k + 1U
+        if: RowTable\table_width_to_size_t\capacity(table 2U) != 32U
+            return: 13
+        if: held[0] = saved_rows
+            return: 14
+        if: RowTable\table_to_size_t\counted(table) != 19U
+            return: 15
+        k := 0U
+        while: k < 13U
+            found := RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) (200U + k)))
+            if: found = 0 || found@ != (cast: (@) (800U + k))
+                return: 16
+            k := k + 1U
+        # the grown Array this trial made, kept for the check after the return
+        trial :@ held[0]
+        # the header put back by hand, then the trial undone to mark 0
+        held[0] := saved_rows
+        countcell@ := saved_count
+        if: RowTable\arena_size_t_to_int\undone(arena 0U) != 0
+            return: 17
+        jcount :@size_t (cast: (@size_t) (journal + 1U))
+        if: jcount@ != 0U
+            return: 18
+        if: RowTable\table_width_to_size_t\capacity(table 2U) != 16U
+            return: 19
+        if: RowTable\table_to_size_t\counted(table) != 6U
+            return: 20
+        k := 0U
+        while: k < 6U
+            found := RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) (100U + k)))
+            if: found = 0 || found@ != (cast: (@) (500U + k))
+                return: 21
+            k := k + 1U
+        k := 0U
+        while: k < 13U
+            if: RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) (200U + k))) != 0
+                return: 22
+            k := k + 1U
+        # the Array the table no longer uses: undone must leave the new keys in it as the trial wrote them
+        held[0] := trial
+        k := 0U
+        while: k < 13U
+            found := RowTable\table_width_key_to_ref_ref\find(table 2U (cast: (@) (200U + k)))
+            if: found = 0 || found@ != (cast: (@) (800U + k))
+                return: 23
+            k := k + 1U
+        held[0] := saved_rows
+        # the old Array cell by cell, against the copy taken before the checkpoint
+        i :size_t 0U
+        while: i < length(old)
+            if: oldcells[i] != snapshot[i]
+                return: 24
+            i := i + 1U
+        Platform\text\line("row table judge: PASS")
+        return: 0
+    ---
+end: RowTableJudgeCheck

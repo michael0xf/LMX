@@ -1,0 +1,30 @@
+# own copy of the semantics of an assignment: `a := a * a` writes into a, so the Array that b names sees the new elements on both roads
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[2]int [3 4]
+        a := a * a
+        return: a[0] + a[1]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

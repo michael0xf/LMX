@@ -28,7 +28,7 @@ L1TwoRoutes:
         thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 3600000U)
         if: thread = 0
             return: 4
-        if: ParserService\arena_thread\start(arena thread) != 0
+        if: ParserService\arena_thread\start(arena thread) = 0
             return: 5
         Thread\item\make_current(thread)
         result :int L1TwoRoutes\arena_to_int\cases(arena)

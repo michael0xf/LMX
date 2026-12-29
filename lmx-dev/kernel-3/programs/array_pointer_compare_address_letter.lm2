@@ -1,0 +1,51 @@
+# pointers to Arrays through the address of a Structure field: `=` and `!=` compare addresses, not elements. Expected: 63
+Box:
+    xs :[]int [1 2 3]
+    ys :[]int [1 2 3]
+Probe:
+    return: int
+    run:
+        u :@[]int 0
+        u := @(Box\xs)
+        c1 :int (cast: (int) (u = @(Box\xs)))
+        c2 :int (cast: (int) (@(Box\xs) != u))
+        c3 :int (cast: (int) (u = @(Box\ys)))
+        c4 :int (cast: (int) (@(Box\ys) != u))
+        c5 :int (cast: (int) (@(Box\xs) != 0))
+        c6 :int (cast: (int) (0 = @(Box\xs)))
+        n :int 0
+        if: c1 = 1
+            n += 1
+        if: c2 = 0
+            n += 2
+        if: c3 = 0
+            n += 4
+        if: c4 = 1
+            n += 8
+        if: c5 = 1
+            n += 16
+        if: c6 = 0
+            n += 32
+        return: n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

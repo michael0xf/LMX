@@ -1,0 +1,79 @@
+include: "<stddef.h>"
+
+# parser_twice.lm2 (haiku, 28 December 2026; sonnet, for 231: two parsers in one context, the test of apply_231_parser.py). The opener makes the child
+# Thread of parser_service.lm2 (its default parser is the first, made by the opener). In the child: the first parser answers sys.fromLmx (the source is read,
+# a graph is given); then a second parser is started with ParserService\arena_thread\start(arena of the current Thread, the Thread); the second answers
+# asked_of by its own address (kind reading: a reply of length 3 whose graph is in its slot); then the first answers sys.fromLmx again.
+# Each failure leaves its own exit code: 40 the first reading, 41 the start, 42 the second is the default, 43 no reply, 44 the reply is not of length 3,
+# 45 the reply has no graph, 46 the first answers no more. 0 with the line PASS.
+immutable:
+    ParserTwiceCheck:
+        import: @layout
+        Host :: @(ParserTwiceCheck\lexical)
+        bindings:
+            asking :@Host @(ParserTwiceCheck\lexical\asking)
+        return: int
+        run:
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 10000U 10000U)
+            if: launch = 0
+                return: 1
+            fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
+            arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
+            item :@KernelLmx (cast: (@KernelLmx) (fields\thread)@)
+            roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+            service :@KernelLmx (cast: (@KernelLmx) (roots\parser)@)
+            if: service = 0 || Thread\item_to_size_t\count(item) != 1U || Thread\item_index\at(item 0U) != service || Thread\item_to_int\lane_ended(service) != 0
+                return: 2
+            # the collection that ends R0's turn takes the arenas of the replies as R0's own
+            if: Executor\item_entry\run(launch ParserTwiceCheck\bindings\asking) != Executor\status\ok
+                return: 3
+            # the close is repeated while it answers 1 (deferred), as the executor test does
+            close_result :int Executor\item_to_int\close(launch)
+            close_tries :int 0
+            while: close_result = 1 && close_tries < 5000
+                Platform\ms\milliseconds(1U)
+                close_result := Executor\item_to_int\close(launch)
+                close_tries := close_tries + 1
+            if: close_result != 0
+                return: 4
+            Platform\text\line("two parsers of one context: PASS")
+            return: 0
+        lexical:
+            lexical :@KernelLmx
+            return: int
+            asking:
+                item :@KernelLmx Thread\ref_lmx\current()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+                source :@char "x :int 5\n"
+                count :size_t Memory\text\measure(source)
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                default :@KernelLmx (cast: (@KernelLmx) (roots\parser)@)
+                # 1: the first parser (the default) answers: the source is read
+                first :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source count)))
+                if: first = 0
+                    Platform\code\exit(40)
+                # 2: a second parser of this context, started by the Thread (its address comes back, 0 where it is not made)
+                second :@KernelLmx ParserService\arena_thread\start(arena item)
+                if: second = 0
+                    Platform\code\exit(41)
+                if: second = default
+                    Platform\code\exit(42)
+                # 3: the second parser answers by its own address: a reading, a reply of length 3 with the graph in its slot
+                reply :@KernelLmx ParserService\arena_service_text_graph_count_kind\asked_of(arena second source 0 count ParserService\kinds\reading)
+                if: reply = 0
+                    Platform\code\exit(43)
+                if: length(reply) != 3U
+                    Platform\code\exit(44)
+                slots :@@ (cast: (@@) reply\storage)
+                graph :@KernelLmx (cast: (@KernelLmx) slots[ParserService\reply_fields\graph])
+                if: graph = 0
+                    Platform\code\exit(45)
+                # 4: the first parser answers again after the second one has answered
+                again :@KernelLmx sys.fromLmx(arena (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source count)))
+                if: again = 0
+                    Platform\code\exit(46)
+                # the thread is done: without this every turn enters here again and adds one parser more
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+                Memory\flag_value\store(fields\success 1)
+                return: 0
+            ---

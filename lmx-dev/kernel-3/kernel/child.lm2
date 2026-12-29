@@ -25,6 +25,8 @@ immutable:
                     child := Thread\arena_graph_limit_view\create(child_arena copied limit source_arena)
                 if: child = 0
                     Checkpoint\arena_point\revert(child_arena checkpoint)
+                else:
+                    Checkpoint\arena_point\keep(child_arena checkpoint)
                 Ownership\arena\release(scratch)
                 return: child
             ---

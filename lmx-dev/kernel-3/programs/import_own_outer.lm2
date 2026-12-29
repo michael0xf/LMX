@@ -1,0 +1,14 @@
+# the imported name of the method hides the own one of an outer group
+A:
+    const: k :int 6
+    return: int
+    read:
+        return: 8
+Outer:
+    k :int 4
+    Probe:
+        return: int
+        run:
+            import: @A
+            return: k
+end: Outer

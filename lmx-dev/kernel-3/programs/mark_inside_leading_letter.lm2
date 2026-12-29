@@ -1,0 +1,29 @@
+# a mark between the TYPE and the value stays: refused by words until the value is taken past it, by a letter
+Record:
+    value :int {red} 7
+MarkProbe:
+    return: int
+    run:
+        return: Record\value
+MarkDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            MarkDriver\result := value
+    ---
+    return: int
+    start:
+        MarkDriver\turns += 1
+        if: MarkDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\MarkProbe\run()
+                answer:
+                    MarkDriver\receive\put
+        if: MarkDriver\turns < 20 && MarkDriver\result = 126
+            sys.endturn()
+        return: MarkDriver\result
+MarkDriver\start()

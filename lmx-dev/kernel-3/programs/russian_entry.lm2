@@ -1,0 +1,5 @@
+# russian_entry (mac-haiku, 28 December 2026; entry by a letter): the entry is the method named by a Russian word. Expected 6.
+Probe:
+    return: int
+    число:
+        return: 2 * 3

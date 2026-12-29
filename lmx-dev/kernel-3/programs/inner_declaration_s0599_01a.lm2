@@ -1,0 +1,9 @@
+Read:
+    x :int
+    return: int
+    value:
+        return: x
+Probe:
+    return: int
+    run:
+        return: Read\value(1 + (v :int 2) + 3)

@@ -1,0 +1,68 @@
+include: "<stddef.h>"
+
+# the same by a letter; 77, or the number of the check
+Made:
+    n :int
+    return: []int
+    of:
+        out :[2]int [n n]
+        return: out
+
+Box:
+    items :[]int [4 5]
+
+Body:
+    return: int
+    run:
+        a :[]int [1 2]
+        v :[]int [3 4 5]
+        f :int 0
+        # a branch of two Arrays: the one taken, with its length
+        b :[]int f ? a : v
+        if: b[2] != 5 || length(b) != 3U
+            return: 1
+        f := 1
+        c :[]int (f ? a : v)
+        if: c[1] != 2 || length(c) != 2U
+            return: 2
+        # the Array is its own: a store into it leaves the source
+        c[0] := 9
+        if: a[0] != 1
+            return: 3
+        # a method's result and a path stand on the right as a name does
+        d :[]int Made\of(7)
+        e :[]int Box\items
+        if: d[1] != 7 || length(d) != 2U || e[1] != 5
+            return: 4
+        return: 0
+
+Probe:
+    return: int
+    run:
+        r :int Body\run()
+        if: r != 0
+            return: r
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

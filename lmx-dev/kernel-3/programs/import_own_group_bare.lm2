@@ -1,0 +1,26 @@
+# the first name of a path is looked up from within: a group of the level and one of its `import:` line
+A:
+    const: k :int 6
+    return: int
+    read:
+        return: 8
+    ---
+    tool:
+        return: int
+        go:
+            return: 7
+Own:
+    import: @A
+    tool:
+        return: int
+        go:
+            return: 5
+    asked:
+        return: int
+        run:
+            return: tool\go()
+Probe:
+    return: int
+    run:
+        return: Own\asked\run()
+end: Probe

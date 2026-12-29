@@ -1,0 +1,16 @@
+# finally_catch_fails (mac-haiku, 28 December 2026): the root finally writes Probe\seen := 100 once; the call throws Missed; the catch gives 6. Expected 6.
+Probe:
+    return: int
+    seen :int 0
+    six:
+        return: 6
+    fail:
+        throws: Missed
+        throw: Missed()
+---
+finally:
+    Probe\seen := 100
+Probe\fail()
+catch:
+    Missed:
+        Probe\six()

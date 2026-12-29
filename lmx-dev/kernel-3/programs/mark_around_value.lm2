@@ -1,0 +1,21 @@
+# marks around a value alone read back as written before the declaration, twice the same; length counts them
+Record:
+    value :int {color: red} 7 {end: red}
+    other :int 7 {m} + 1
+MarkTrip:
+    import: @layout
+    return: int
+    run:
+        first :@KernelLmx sys.toLmx(@Record)
+        again :@KernelLmx sys.fromLmx(first)
+        second :@KernelLmx sys.toLmx(again)
+        if: length(first) != length(second)
+            return: 1
+        a :@char (cast: (@char) first\storage)
+        b :@char (cast: (@char) second\storage)
+        i :size_t 0U
+        while: i < length(first)
+            if: a[i] != b[i]
+                return: 2
+            i := i + 1U
+        return: (cast: (int) length(@Record)) + 100

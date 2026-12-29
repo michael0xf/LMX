@@ -103,18 +103,8 @@ immutable:
                     if: roots\names = 0
                         return: 0
                     # the cells of the derived indexes of the names relation, empty: Names makes the tables when it first needs them
-                    roots\names_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
-                    if: roots\names_index = 0
-                        return: 0
                     roots\spellings_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\spellings_index = 0
-                        return: 0
-                    roots\native_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
-                    if: roots\native_index = 0
-                        return: 0
-                    # the cell of the marks of the prepared roots, empty
-                    roots\root_marks := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
-                    if: roots\root_marks = 0
                         return: 0
                     roots\signs_cache := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                     if: roots\signs_cache = 0
@@ -331,10 +321,9 @@ immutable:
                 (bigint_fields\target)@ := roots\bigint_limbs
                 # the word `bigint` was met here by the kernel itself: the mark is of the program's text
                 roots\bigint_written := 0
-                # this arena is complete here, and the arenas that are derived from it read it (the descriptors and their names) and never write it (CORE 7 #post-between-threads: «An `independent: immutable`
-                # operator cannot change its graph, and every L3 Thread may use it at the same time»): its two name indexes and its index of the TYPE rows by target are made now, by its own Thread,
-                # so that no read of it makes one
-                if: Names\arena_to_ref_name_index\addresses(arena) = 0 || Names\arena_to_ref_name_index\spellings(arena) = 0
+                # this arena is complete here, and the arenas that are derived from it read it (the descriptors and their names) and never write it (CORE 7 #post-between-threads):
+                # its tables of names stand already, and its index of the chunks and of the TYPE rows by target are made now, by its own Thread, so that no read of it makes one
+                if: Arena\arena_to_ref_KernelPages\index(arena) = 0
                     return: 1
                 if: Types\arena_type_index\ready(arena roots) = 0
                     return: 1
@@ -727,10 +716,10 @@ immutable:
                 # its names, the names of the system TYPEs among them: a spelling it does not hold names no system TYPE, so the 33 names are
                 # not searched for it. Where the arena has no table of spellings yet, the search below decides: no table and no such text
                 # are two different answers
-                spellings :@KernelNameIndex Names\arena_spellings\held(canonical)
+                spellings :@KernelLmx Names\arena_spellings\held(canonical)
                 found :@KernelLmx 0
                 if: spellings != 0
-                    found := Names\name_index_text\find(spellings spelled count)
+                    found := Names\name_table_text\find(spellings spelled count)
                     if: found = 0
                         return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
@@ -1064,6 +1053,13 @@ immutable:
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                 return: (cast: (int) (type = roots\bigint_type))
+            # whether the value of the TYPE is a reference to an Array of the graph that the language does not see as a pointer: a number held so (the family
+            # pointer with a numeric class), `bigint` the first of the kind; whoever moves a value out of its arena moves the Array with it
+            held_array:
+                if: type = 0
+                    return: 0
+                holding :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                return: (cast: (int) (holding\family = Types\arena_to_ref_lmx\pointer(arena) && Types\item_to_ref_lmx\numeric(type) != 0))
             # a scalar holds its value in its bytes: a primary of its own family, neither a Structure family nor a pointer;
             # name, void and the literal families have no bytes
             scalar:
@@ -1397,17 +1393,8 @@ immutable:
                 if: into\names = 0
                     return: 1
                 # the roots were copied: the cells of the indexes are the arena's own, as the cell of the names is
-                into\names_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
-                if: into\names_index = 0
-                    return: 1
                 into\spellings_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
                 if: into\spellings_index = 0
-                    return: 1
-                into\native_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
-                if: into\native_index = 0
-                    return: 1
-                into\root_marks := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
-                if: into\root_marks = 0
                     return: 1
                 into\signs_cache := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
                 if: into\signs_cache = 0

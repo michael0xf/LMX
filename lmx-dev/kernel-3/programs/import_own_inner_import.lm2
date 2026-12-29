@@ -1,0 +1,15 @@
+# the imported name of a nested block hides the own one of the method
+A:
+    const: k :int 6
+    return: int
+    read:
+        return: 8
+Probe:
+    return: int
+    run:
+        k :int 2
+        if: 1
+            import: @A
+            return: k
+        return: 0
+end: Probe

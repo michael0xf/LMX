@@ -44,11 +44,10 @@ immutable:
                 arena\own_product := 0
                 arena\own_candidate := 0
                 arena\start_mode := 0
-                arena\rows_sealed := 0
-                arena\rows_older := 0
                 arena\natives_sealed := 0
                 arena\aimed_methods := 0
                 arena\aimed_addresses := 0
+                arena\packages_found := 0
                 arena\waiting_cells := 0
                 arena\waiting_lost := 0
                 arena\collections := 0U
@@ -59,9 +58,7 @@ immutable:
                 arena\code_to := 0U
                 arena\code_hidden := 0
                 arena\lent := 0
-                arena\natives_older := 0
-                arena\kernel_names := 0
-                arena\kernel_spellings := 0
+                arena\journal := 0
                 return: arena
         ---
         # the most a chunk grows to by doubling: a chain of a few hundred MiB, as a translation holds, then has some dozens of chunks; what stands unused at the end of
@@ -103,7 +100,7 @@ immutable:
                 tail :@KernelChunk arena\last
                 if: arena\run != 0
                     tail := arena\eternal_last
-                if: tail != 0 && large = 0
+                if: tail != 0 && large = 0 && tail\own = 0
                     available :@byte Arena\arena_count_alignment_owner_behind\chunk\take(tail)
                     if: available != 0
                         return: available
@@ -111,7 +108,9 @@ immutable:
                     while: arena\run = 0 && tail\next != 0
                         tail := tail\next
                         arena\last := tail
-                        available := Arena\arena_count_alignment_owner_behind\chunk\take(tail)
+                        available := 0
+                        if: tail\own = 0
+                            available := Arena\arena_count_alignment_owner_behind\chunk\take(tail)
                         if: available != 0
                             return: available
                         ---
@@ -146,6 +145,7 @@ immutable:
                 chunk\used := 0U
                 chunk\bytes := bytes
                 chunk\sealed := (cast: (int) (arena\run != 0))
+                chunk\own := large
                 chunk\owned := 0U
                 result :@byte Arena\arena_count_alignment_owner_behind\chunk\take(chunk)
                 if: result = 0
@@ -305,6 +305,48 @@ immutable:
                     chunk := chunk\next
                     chunk\used := 0U
                     chunk\owned := 0U
+                return: 0
+        ---
+        # THE CHUNK OF ONE LARGE OBJECT goes back at once when its only holder lets the object go. A chunk that a rewind's mark holds stays for the collection. 0 released
+        arena_storage:
+            arena :@KernelArena
+            storage :@byte
+            return: int
+            released:
+                if: arena = 0 || storage = 0
+                    return: 1
+                chunk :@KernelChunk Arena\arena_address_count_to_ref_KernelChunk\probe(arena storage 1U)
+                if: chunk = 0 || chunk\own = 0 || chunk = arena\mark || chunk = arena\mark_first
+                    return: 1
+                previous :@KernelChunk 0
+                at :@KernelChunk arena\first
+                eternal :int 0
+                while: at != 0 && at != chunk
+                    previous := at
+                    at := at\next
+                if: at = 0
+                    eternal := 1
+                    previous := 0
+                    at := arena\eternal_first
+                    while: at != 0 && at != chunk
+                        previous := at
+                        at := at\next
+                if: at = 0
+                    return: 1
+                if: previous != 0
+                    Memory\cell_value\release(@(previous\next) chunk\next)
+                else:
+                    if: eternal = 0
+                        Memory\cell_value\release(@(arena\first) chunk\next)
+                    else:
+                        Memory\cell_value\release(@(arena\eternal_first) chunk\next)
+                if: arena\last = chunk
+                    arena\last := previous
+                if: arena\eternal_last = chunk
+                    arena\eternal_last := previous
+                Memory\address\free(chunk\bytes)
+                Memory\address\free(chunk)
+                Arena\arena\reindex(arena)
                 return: 0
         ---
         chunk:

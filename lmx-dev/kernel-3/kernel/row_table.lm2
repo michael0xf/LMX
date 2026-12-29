@@ -1,0 +1,437 @@
+include: "<stddef.h>"
+
+# THE DENSE TABLES OF THE GRAPH (the author, 28 December: «address → name это таблица»; dev/k3-actors/fable/NAME-TABLE-FORM-20261228.md; the contract 5.1). A table is an
+# ordinary Structure of the arena: cells[0] the dense Array of its rows (flat, width cells a row), cells[1] the count of its rows (`size_t`), cells[2] the table asked
+# next, only where there is one (the kernel's, built once and never written by an actor). A row is cells of that Array and nothing else: no Structure, header, TypeRef or
+# link. The dense TYPE is `@` where every cell of a row is an address, `size_t` otherwise, and it is the caller's to give. Width 1 to 4, the first cell the key.
+# TWO USES: found by hashing the first cell (put, find, remove, settle; a free row has the key 0; open addressing, linear probing, never more than three rows of four
+# taken; the capacity a power of two), or appended in order (append, prepend). While a checkpoint is open (arena journal) every write into a row is recorded with what
+# stood, so that a return undoes the trial's own writes and not the whole table. A table that actors of other threads read (the canonical arena's) is made with room for all
+# it will hold: a growth replaces its Array, and the old one is the collector's. The canonical arena's tables of names are complete at its start and are never written after.
+# A new Array is filled before the table is given it, and a row's words are written before its key
+immutable:
+    RowTable:
+        import: @layout
+        # a new empty table of width cells a row and room rows at least; next is the table asked after it, 0 for none
+        arena_kind_parent_next_width_room_to_ref_lmx:
+            arena :@KernelArena
+            kind :@KernelLmx
+            parent :@KernelLmx
+            next :@KernelLmx
+            width :size_t
+            room :size_t
+            return: @KernelLmx
+            made:
+                capacity :size_t 16U
+                while: capacity < 2U * room
+                    capacity := capacity * 2U
+                fields :size_t 2U
+                if: next != 0
+                    fields := 3U
+                table :@KernelLmx Graph\arena_parent_count\create(arena parent fields)
+                if: table = 0
+                    return: 0
+                rows :@KernelLmx Arrays\arena_description_parent_count_source\create(arena kind table capacity * width 0)
+                counted :@size_t RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                if: rows = 0 || counted = 0
+                    return: 0
+                Memory\destination_value_count\fill(rows\storage 0 capacity * width * sizeof(@))
+                cells :@@ (cast: (@@) table\storage)
+                cells[0] := (cast: (@) rows)
+                cells[1] := (cast: (@) counted)
+                if: next != 0
+                    cells[2] := (cast: (@) next)
+                return: table
+        ---
+        table_to_size_t:
+            table :@KernelLmx
+            return: size_t
+            counted:
+                if: table = 0
+                    return: 0U
+                return: ((cast: (@size_t) ((cast: (@@) table\storage))[1]))@
+        ---
+        # the rows the Array of the table holds
+        table_width_to_size_t:
+            table :@KernelLmx
+            width :size_t
+            return: size_t
+            capacity:
+                rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                return: length(rows) / width
+        ---
+        # the address of the cell column of the row, for reading; a word is written by written, so that a checkpoint keeps what stood
+        table_width_row_column_to_ref_ref:
+            table :@KernelLmx
+            width :size_t
+            row :size_t
+            column :size_t
+            return: @@
+            cell:
+                rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                return: (cast: (@@) rows\storage) + (row * width + column)
+        ---
+        # the row of a hashed table that holds the key, or the free row where it goes
+        table_width_key_to_size_t:
+            table :@KernelLmx
+            width :size_t
+            key :@
+            return: size_t
+            placed:
+                rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                slots :@@ (cast: (@@) rows\storage)
+                mask :size_t length(rows) / width - 1U
+                at :size_t (Names\address_to_size_t\hash(key) & mask)
+                while: slots[at * width] != 0 && slots[at * width] != key
+                    at := (at + 1U) & mask
+                return: at
+        ---
+        # the address of the cell after the key in the row of key (of a table of width 1, the key's own cell: it says the key is there), asking the next tables too; 0 where
+        # no table holds the key.
+        # THE ADDRESS IS FOR READING ALONE, and only until the next put, remove or settle (the row moves). A word is replaced by put: a write through this address would
+        # pass the checkpoint's journal by, and could change the kernel's table, which every actor shares
+        table_width_key_to_ref_ref:
+            table :@KernelLmx
+            width :size_t
+            key :@
+            return: @@
+            find:
+                if: key = 0
+                    return: 0
+                hashed :size_t Names\address_to_size_t\hash(key)
+                one :@KernelLmx table
+                while: one != 0
+                    held :@@ (cast: (@@) one\storage)
+                    rows :@KernelLmx (cast: (@KernelLmx) held[0])
+                    slots :@@ (cast: (@@) rows\storage)
+                    mask :size_t length(rows) / width - 1U
+                    at :size_t (hashed & mask)
+                    while: slots[at * width] != 0
+                        if: slots[at * width] = key
+                            if: width = 1U
+                                return: slots + at
+                            return: slots + (at * width + 1U)
+                        at := (at + 1U) & mask
+                    after :@KernelLmx 0
+                    if: length(one) > 2U
+                        after := (cast: (@KernelLmx) held[2])
+                    one := after
+                return: 0
+        ---
+        # a word written into a row of the table: what stood goes into the open journal first. 0, or 1 where memory is short
+        arena_table_cell_word_to_int:
+            arena :@KernelArena
+            table :@KernelLmx
+            cell :@@
+            word :@
+            return: int
+            written:
+                if: arena\journal != 0
+                    journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
+                    if: journal\count = journal\room
+                        wider :size_t 2U * journal\room + 64U
+                        grown :@@ (cast: (@@) Memory\count_size\allocate(wider * 4U sizeof(@)))
+                        if: grown = 0
+                            return: 1
+                        if: journal\count != 0U
+                            Memory\destination_source_count\copy(grown journal\entries journal\count * 4U * sizeof(@))
+                        Memory\address\free(journal\entries)
+                        journal\entries := grown
+                        journal\room := wider
+                    rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                    entry :@@ journal\entries + 4U * journal\count
+                    entry[0] := (cast: (@) table)
+                    entry[1] := (cast: (@) rows\storage)
+                    entry[2] := (cast: (@) cell)
+                    entry[3] := cell@
+                    journal\count := journal\count + 1U
+                cell@ := word
+                return: 0
+        ---
+        # THE OLD ARRAY OF A GROWN TABLE: nothing else holds it. Its chunk goes back at once, or at the end of the last open point, which may still return to it (the
+        # entry of the journal with no table). 0, or 1 where memory is short
+        arena_array_to_int:
+            arena :@KernelArena
+            old :@KernelLmx
+            return: int
+            given_back:
+                if: Types\arena_to_ref_KernelArena\canonical(arena) = arena
+                    return: 0
+                if: arena\journal != 0
+                    return: noted()
+                return: freed()
+            freed:
+                if: Arena\arena_storage\released(arena (cast: (@byte) old\storage)) = 0
+                    old\storage := 0
+                    old\length := 0U
+                return: 0
+            noted:
+                journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
+                if: journal\count = journal\room
+                    wider :size_t 2U * journal\room + 64U
+                    grown :@@ (cast: (@@) Memory\count_size\allocate(wider * 4U sizeof(@)))
+                    if: grown = 0
+                        return: 1
+                    if: journal\count != 0U
+                        Memory\destination_source_count\copy(grown journal\entries journal\count * 4U * sizeof(@))
+                    Memory\address\free(journal\entries)
+                    journal\entries := grown
+                    journal\room := wider
+                entry :@@ journal\entries + 4U * journal\count
+                entry[0] := 0
+                entry[1] := (cast: (@) old)
+                entry[2] := 0
+                entry[3] := 0
+                journal\count := journal\count + 1U
+                return: 0
+        ---
+        # a hashed table: a new row of key and word, or the word of the key replaced (the width 2 of names and native; width 1 is a set of keys, the word is not used; the
+        # next tables are not written). 0, or 1
+        arena_table_width_key_word_to_int:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            key :@
+            word :@
+            return: int
+            put:
+                if: table = 0 || key = 0
+                    return: 1
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                if: (counted@ + 1U) * 4U > RowTable\table_width_to_size_t\capacity(table width) * 3U && RowTable\arena_table_width_to_int\grow(arena table width) != 0
+                    return: 1
+                at :size_t RowTable\table_width_key_to_size_t\placed(table width key)
+                first :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width at 0U)
+                if: width > 1U
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table first + 1U word) != 0
+                        return: 1
+                if: first@ = 0
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table first key) != 0
+                        return: 1
+                    counted@ := counted@ + 1U
+                return: 0
+        ---
+        arena_table_width_key_to_int:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            key :@
+            return: int
+            # the row of the key goes; the rows behind it in its run move back, so that no free row cuts a run. 0, or 1 where memory is short (the journal)
+            remove:
+                if: table = 0 || key = 0
+                    return: 0
+                at :size_t RowTable\table_width_key_to_size_t\placed(table width key)
+                here :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width at 0U)
+                if: here@ = 0
+                    return: 0
+                mask :size_t RowTable\table_width_to_size_t\capacity(table width) - 1U
+                next :size_t at
+                column :size_t 0U
+                while: 1
+                    next := (next + 1U) & mask
+                    moved :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width next 0U)
+                    if: moved@ = 0
+                        break
+                    home :size_t (Names\address_to_size_t\hash(moved@) & mask)
+                    if: ((next - home) & mask) >= ((next - at) & mask)
+                        column := 0U
+                        while: column < width
+                            if: RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table width at column) moved[column]) != 0
+                                return: 1
+                            column := column + 1U
+                        at := next
+                column := 0U
+                while: column < width
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table width at column) 0) != 0
+                        return: 1
+                    column := column + 1U
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                counted@ := counted@ - 1U
+                return: 0
+        ---
+        arena_table_width_to_int:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            return: int
+            # a hashed table gets an Array twice as long and its rows are put into it; the old Array is garbage of the arena (make the table with room for what is known)
+            grow:
+                held :@@ (cast: (@@) table\storage)
+                old :@KernelLmx (cast: (@KernelLmx) held[0])
+                capacity :size_t length(old) / width
+                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table 2U * capacity * width 0)
+                if: grown = 0
+                    return: 1
+                Memory\destination_value_count\fill(grown\storage 0 2U * capacity * width * sizeof(@))
+                from :@@ (cast: (@@) old\storage)
+                into :@@ (cast: (@@) grown\storage)
+                mask :size_t 2U * capacity - 1U
+                at :size_t 0U
+                while: at < capacity
+                    if: from[at * width] != 0
+                        to :size_t (Names\address_to_size_t\hash(from[at * width]) & mask)
+                        while: into[to * width] != 0
+                            to := (to + 1U) & mask
+                        Memory\destination_source_count\copy(into + to * width from + at * width width * sizeof(@))
+                    at := at + 1U
+                held[0] := (cast: (@) grown)
+                return: RowTable\arena_array_to_int\given_back(arena old)
+            # after an owner set the keys of dead rows to 0 (not journalled: a collection runs at the end of a turn, a trial ends inside it), the others are put again
+            settle:
+                rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                total :size_t length(rows)
+                kept :@@ (cast: (@@) Memory\count_size\allocate(total sizeof(@)))
+                if: kept = 0
+                    return: 1
+                Memory\destination_source_count\copy(kept rows\storage total * sizeof(@))
+                Memory\destination_value_count\fill(rows\storage 0 total * sizeof(@))
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                counted@ := 0U
+                at :size_t 0U
+                while: at < total / width
+                    if: kept[at * width] != 0
+                        to :size_t RowTable\table_width_key_to_size_t\placed(table width kept[at * width])
+                        Memory\destination_source_count\copy((cast: (@@) rows\storage) + to * width kept + at * width width * sizeof(@))
+                        counted@ := counted@ + 1U
+                    at := at + 1U
+                Memory\address\free(kept)
+                return: 0
+        ---
+        # an appended table: the row (width words) behind the last, the Array twice as long where it is full. The number of the row, or -1 where memory is short
+        arena_table_width_row_to_long:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            row :@@
+            return: long
+            append:
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                number :size_t counted@
+                capacity :size_t RowTable\table_width_to_size_t\capacity(table width)
+                if: number = capacity
+                    held :@@ (cast: (@@) table\storage)
+                    old :@KernelLmx (cast: (@KernelLmx) held[0])
+                    grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table 2U * capacity * width 0)
+                    if: grown = 0
+                        return: -1L
+                    Memory\destination_value_count\fill(grown\storage 0 2U * capacity * width * sizeof(@))
+                    Memory\destination_source_count\copy(grown\storage old\storage capacity * width * sizeof(@))
+                    held[0] := (cast: (@) grown)
+                    if: RowTable\arena_array_to_int\given_back(arena old) != 0
+                        return: -1L
+                column :size_t 0U
+                while: column < width
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table width number column) row[column]) != 0
+                        return: -1L
+                    column := column + 1U
+                counted@ := number + 1U
+                return: (cast: (long) number)
+        ---
+        # room in an appended table for extra rows beyond those it holds, so that a later write phase of a join allocates nothing. 0, or 1
+        arena_table_width_extra_to_int:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            extra :size_t
+            return: int
+            reserve:
+                needed :size_t RowTable\table_to_size_t\counted(table) + extra
+                capacity :size_t RowTable\table_width_to_size_t\capacity(table width)
+                if: needed <= capacity
+                    return: 0
+                while: capacity < needed
+                    capacity := capacity * 2U
+                held :@@ (cast: (@@) table\storage)
+                old :@KernelLmx (cast: (@KernelLmx) held[0])
+                grown :@KernelLmx Arrays\arena_description_parent_count_source\create(arena Records\value\type_of((cast: (@byte) old)) table capacity * width 0)
+                if: grown = 0
+                    return: 1
+                Memory\destination_value_count\fill(grown\storage 0 capacity * width * sizeof(@))
+                Memory\destination_source_count\copy(grown\storage old\storage length(old) * sizeof(@))
+                held[0] := (cast: (@) grown)
+                return: RowTable\arena_array_to_int\given_back(arena old)
+        ---
+        # a new row of zeros at the end of an appended table, for a caller that cannot keep the words of a row in a local Array (at the start of the TYPEs a method has no arena
+        # of a Thread for one): it writes the cells itself. The number of the row, -1 where memory is short
+        arena_table_width_to_long:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            return: long
+            opened:
+                if: RowTable\arena_table_width_extra_to_int\reserve(arena table width 1U) != 0
+                    return: -1L
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                number :size_t counted@
+                column :size_t 0U
+                while: column < width
+                    if: RowTable\arena_table_cell_word_to_int\written(arena table RowTable\table_width_row_column_to_ref_ref\cell(table width number column) 0) != 0
+                        return: -1L
+                    column := column + 1U
+                counted@ := number + 1U
+                return: (cast: (long) number)
+        ---
+        # a join of appended tables: the donor's rows stand before those of the table; with the room made (reserve) nothing is allocated. 0, or 1
+        arena_table_width_donor_to_int:
+            arena :@KernelArena
+            table :@KernelLmx
+            width :size_t
+            donor :@KernelLmx
+            return: int
+            prepend:
+                before :size_t RowTable\table_to_size_t\counted(donor)
+                if: before = 0U
+                    return: 0
+                if: RowTable\arena_table_width_extra_to_int\reserve(arena table width before) != 0
+                    return: 1
+                counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+                number :size_t counted@
+                column :size_t 0U
+                # the rows of the table move back from the last one, then the donor's stand before them
+                while: number > 0U
+                    number := number - 1U
+                    column := 0U
+                    while: column < width
+                        cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width number + before column)
+                        source :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width number column)
+                        word :@ source@
+                        if: RowTable\arena_table_cell_word_to_int\written(arena table cell word) != 0
+                            return: 1
+                        column := column + 1U
+                while: number < before
+                    column := 0U
+                    while: column < width
+                        cell :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width number column)
+                        source :@@ RowTable\table_width_row_column_to_ref_ref\cell(donor width number column)
+                        word :@ source@
+                        if: RowTable\arena_table_cell_word_to_int\written(arena table cell word) != 0
+                            return: 1
+                        column := column + 1U
+                    number := number + 1U
+                counted@ := counted@ + before
+                return: 0
+        ---
+        # a return to a checkpoint: the journal above mark, newest first, puts back what stood. The order of a return: the headers (the Array and the count of each table)
+        # are put back, then this, and only THEN are the trial's chunks freed, for an entry may name a table made inside the trial. A word written into an Array made
+        # after the point is left alone
+        arena_size_t_to_int:
+            arena :@KernelArena
+            mark :size_t
+            return: int
+            undone:
+                journal :@KernelTableJournal (cast: (@KernelTableJournal) arena\journal)
+                if: journal = 0
+                    return: 0
+                while: journal\count > mark
+                    journal\count := journal\count - 1U
+                    entry :@@ journal\entries + 4U * journal\count
+                    table :@KernelLmx (cast: (@KernelLmx) entry[0])
+                    # a storage that waited: the header is back and it is the table's again
+                    if: table = 0
+                        continue
+                    rows :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) table\storage))[0])
+                    if: (cast: (@) rows\storage) = entry[1]
+                        cell :@@ (cast: (@@) entry[2])
+                        cell@ := entry[3]
+                return: 0

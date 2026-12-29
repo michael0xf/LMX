@@ -1,0 +1,8 @@
+# boundary_nested_import.lm2 (mac-haiku, 28 December 2026; boundary_nested with import: @layout, in tests/): expected 5.
+Probe:
+    import: @layout
+    return: int
+    Вложенная:
+        a :int 5
+    run:
+        return: Probe\`Вложенная`\a

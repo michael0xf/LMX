@@ -1,0 +1,25 @@
+# A group assignment and then a group returned in one method name their temporaries apart (place_rotation: `lm_g1` was declared twice)
+Probe:
+    kept:
+        return: @
+        turned:
+            int:
+                a := 1
+                b := 2
+                c := 3
+            (a b c) := (b c a)
+            return: (a b c)
+    twice:
+        return: int
+        turned:
+            int:
+                a := 1
+                b := 2
+            (a b) := (b a)
+            (a b) := (b a)
+            (a b) := (b a)
+            return: a * 10 + b
+    return: int
+    run:
+        Probe\kept\turned()
+        return: Probe\twice\turned()

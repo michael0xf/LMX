@@ -1,0 +1,29 @@
+# x is 7; the mark and 8 are the next two cells, by a letter
+Record:
+    x :int 7 {m} 8
+MarkProbe:
+    return: int
+    run:
+        return: Record\x * 10 + (cast: (int) length(@Record))
+MarkDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            MarkDriver\result := value
+    ---
+    return: int
+    start:
+        MarkDriver\turns += 1
+        if: MarkDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\MarkProbe\run()
+                answer:
+                    MarkDriver\receive\put
+        if: MarkDriver\turns < 20 && MarkDriver\result = 126
+            sys.endturn()
+        return: MarkDriver\result
+MarkDriver\start()

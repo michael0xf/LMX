@@ -1,0 +1,47 @@
+# local pointers to Arrays: `=` and `!=` compare addresses; against 0 on either side, against @a, against another pointer. Expected: 63
+Probe:
+    return: int
+    run:
+        a :[]int [4 5 6]
+        b :[]int [4 5 6]
+        u :@[]int 0
+        v :@[]int 0
+        n :int 0
+        if: u = 0 && 0 = u
+            n += 1
+        u := @a
+        v := @a
+        if: u = @a && @a = u
+            n += 2
+        if: u != 0 && 0 != u
+            n += 4
+        if: u = v
+            n += 8
+        v := @b
+        if: u != v
+            n += 16
+        if: v != @a && v = @b
+            n += 32
+        return: n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

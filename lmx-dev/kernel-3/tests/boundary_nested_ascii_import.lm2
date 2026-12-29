@@ -1,0 +1,8 @@
+# boundary_nested_ascii_import.lm2 (mac-haiku, 28 December 2026; the control with import: @layout, in tests/): expected 5.
+Probe:
+    import: @layout
+    return: int
+    Inner:
+        a :int 5
+    run:
+        return: Probe\Inner\a

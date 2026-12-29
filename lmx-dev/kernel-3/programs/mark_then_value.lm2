@@ -1,0 +1,7 @@
+# x is 7; the mark and 8 are the next two cells
+Record:
+    x :int 7 {m} 8
+MarkProbe:
+    return: int
+    run:
+        return: Record\x * 10 + (cast: (int) length(@Record))

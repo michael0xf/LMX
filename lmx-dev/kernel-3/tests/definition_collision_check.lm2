@@ -18,7 +18,7 @@ DefinitionCollisionCheck:
             Ownership\arena\release(arena)
             Ownership\arena\release(canonical)
             return: 103
-        if: ParserService\arena_thread\start(arena thread) != 0
+        if: ParserService\arena_thread\start(arena thread) = 0
             ThreadMail\arena_item\close(arena thread)
             Ownership\arena\release(arena)
             Ownership\arena\release(canonical)

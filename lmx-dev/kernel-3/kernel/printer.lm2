@@ -145,7 +145,7 @@ immutable:
                     Printer\state_bytes_count\append(state " " 1U)
                     i := i + 1U
         ---
-        # a comment, which ends its line: # and its text where # may take it, else the *** block that gives that text
+        # a comment, which ends its line: # and its text where # may take it, else the ### block that gives that text
         state_place_column:
             state :@PrinterState
             place :@@
@@ -167,28 +167,28 @@ immutable:
                     stars :size_t 3U
                     while: stars < 80U && Printer\bytes_count_stars\written(bytes count stars) != 0
                         stars := stars + 1U
-                    # the fence stands at column zero (LMX_grammar 2.7: «A pure column-zero line of N asterisks»)
+                    # the fence stands at column zero (LMX_grammar 2.7: «A pure column-zero line of N signs `#`»)
                     Printer\state_column\margin(state 0U)
-                    Printer\state_char_count\repeat(state '*' stars)
+                    Printer\state_char_count\repeat(state '#' stars)
                     Printer\state_word\write(state "\n")
-                    # a word of asterisks longer than the fence is written with one more, which reading takes away again (2.7: «A word of M asterisks, where M > N, loses one
+                    # a word of `#` longer than the fence is written with one more, which reading takes away again (2.7: «A word of M signs `#`, where M > N, loses one
                     # character»)
                     size_t: from := 0U, k := 0U
                     while: k < count
-                        if: bytes[k] = '*' && (k = 0U || bytes[k - 1U] = ' ' || bytes[k - 1U] = '\t' || bytes[k - 1U] = '\n')
+                        if: bytes[k] = '#' && (k = 0U || bytes[k - 1U] = ' ' || bytes[k - 1U] = '\t' || bytes[k - 1U] = '\n')
                             run :size_t 0U
-                            while: k + run < count && bytes[k + run] = '*'
+                            while: k + run < count && bytes[k + run] = '#'
                                 run := run + 1U
                             if: run > stars && (k + run = count || bytes[k + run] = ' ' || bytes[k + run] = '\t' || bytes[k + run] = '\n')
                                 Printer\state_bytes_count\write(state bytes + from k - from)
-                                Printer\state_word\write(state "*")
+                                Printer\state_word\write(state "#")
                                 from := k
                             k := k + run
                             continue
                         k := k + 1U
                     Printer\state_bytes_count\write(state bytes + from count - from)
                     Printer\state_word\write(state "\n")
-                    Printer\state_char_count\repeat(state '*' stars)
+                    Printer\state_char_count\repeat(state '#' stars)
                 # the comment ends its line: the next token starts a new line at column, so the column of the line is that one now,
                 # before the line break is written (a body or a name that starts after the comment is indented from it)
                 state\broken := 1
@@ -199,12 +199,12 @@ immutable:
             bytes :@char
             size_t: count stars
             return: int
-            # whether a line of the text is stars asterisks and spaces, which would close a fence of that many
+            # whether a line of the text is `stars` signs `#` and spaces, which would close a fence of that many
             written:
                 i :size_t 0U
                 while: i < count
                     run :size_t 0U
-                    while: i < count && bytes[i] = '*'
+                    while: i < count && bytes[i] = '#'
                         run := run + 1U
                         i := i + 1U
                     while: i < count && (bytes[i] = ' ' || bytes[i] = '\t')
@@ -1042,10 +1042,15 @@ immutable:
             word :@char
             return: int
             equals:
-                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                if: name = 0
+                    return: 0
+                # most names differ from the word at the first letter, asked before the TYPE, which only a match needs
+                if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                letters :@char (cast: (@char) name\storage)
+                if: length(name) != 0U && letters[0] != word[0]
                     return: 0
                 # one pass over the letters of the name: equal where the word ends where the name does and no letter differs
-                letters :@char (cast: (@char) name\storage)
                 i :size_t 0U
                 while: i < length(name)
                     if: word[i] = '\0' || letters[i] != word[i]

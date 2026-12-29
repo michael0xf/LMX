@@ -25,6 +25,7 @@ immutable:
             blank :int 1
             ended :int 2
             comment :int 3
+            raw_comment :int 4
         ---
         arena_source_count:
             arena :@KernelArena
@@ -223,9 +224,9 @@ immutable:
             line:
                 size_t: began := state\at, first := 0U, indent := 0U, stop := 0U, end := 0U
                 seen :int Reader\shape\comment
-                while: seen = Reader\shape\comment
+                while: seen = Reader\shape\comment || seen = Reader\shape\raw_comment
                     seen := Reader\state_at_first_indent_stop_end_to_int\look(state state\at @first @indent @stop @end)
-                    if: seen = Reader\shape\comment
+                    if: seen = Reader\shape\comment || seen = Reader\shape\raw_comment
                         # a raw comment ends at its closing fence, lines below the one it starts on (look): they are counted here
                         state\line := state\line + Scan\text_end_index_start_to_size_t\count_line_breaks(state\text end state\at)
                         state\at := Reader\state_end_to_size_t\next(state end)
@@ -459,6 +460,24 @@ immutable:
                     return: Scan\text_start_end_index_count_to_int\match_block_string_fence_line(state\text start end count)
                 return: Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(state\text start end count)
         ---
+        state_first_to_int:
+            state :@ReadState
+            first :size_t
+            return: int
+            # a raw comment fence of `#` (LMX_grammar 2.7, the order of 28 December): a pure line of N signs `#`, 3 <= N <= 80, in
+            # column zero, spaces or tabs after them. Nothing else asks whether a line is a raw block: an ordinary `#` comment is not one
+            raw_fence_at:
+                text :@char state\text
+                if: first >= state\end || text[first] != '#'
+                    return: 0
+                if: first > 0U && text[first - 1U] != '\n' && text[first - 1U] != '\r'
+                    return: 0
+                count :size_t Scan\text_end_index_start_to_size_t\quote_run(text state\end first)
+                own :size_t Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end first)
+                if: Reader\state_start_end_count_to_int\fence_line(state first own count '#') != 0
+                    return: 1
+                return: 0
+        ---
         state_first_to_size_t:
             state :@ReadState
             first :size_t
@@ -485,11 +504,11 @@ immutable:
             # not nest); `first` itself where it is no closing fence line
             opening_fence:
                 text :@char state\text
-                if: first >= state\end || text[first] != '*'
+                if: first >= state\end || Reader\state_first_to_int\raw_fence_at(state first) = 0
                     return: first
                 count :size_t Scan\text_end_index_start_to_size_t\quote_run(text state\end first)
                 own :size_t Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end first)
-                if: Reader\state_start_end_count_to_int\fence_line(state first own count '*') = 0
+                if: Reader\state_start_end_count_to_int\fence_line(state first own count '#') = 0
                     return: first
                 at :size_t first
                 while: at > 0U
@@ -497,7 +516,7 @@ immutable:
                     while: line_start > 0U && text[line_start - 1U] != '\n'
                         line_start := line_start - 1U
                     line_end :size_t Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end line_start)
-                    if: Reader\state_start_end_count_to_int\fence_line(state line_start line_end count '*') != 0
+                    if: Reader\state_start_end_count_to_int\fence_line(state line_start line_end count '#') != 0
                         return: line_start
                     at := line_start
                 return: first
@@ -557,22 +576,19 @@ immutable:
             state :@ReadState
             size_t: run first
             return: int
-            # A line at column zero that begins with a run of three or more = or * (a closed raw comment is no such line: look passed it as a comment), `run` the first of the comment
+            # A line at column zero that begins with a run of three or more = or # (a closed raw comment is no such line: look passed it as a comment), `run` the first of the comment
             # lines before it. A block text (LMX_grammar 1.4.3) is one field of the innermost open head (holder), or of the root: an atom with its value, and its marks as a string's
             # (2.8.3). A fence that is not pure, or is not closed, is refused with the old reader's code
             fenced_line:
                 text :@char state\text
                 sign :char text[first]
                 count :size_t Scan\text_end_index_start_to_size_t\quote_run(text state\end first)
-                if: count > 80U
-                    if: sign = '='
-                        return: Reader\state_code_at_message\refuse(state 23 first "block string fence length exceeds 80 characters")
-                    return: Reader\state_code_at_message\refuse(state 23 first "raw comment fence length exceeds 80 characters")
+                if: count > 80U && sign = '='
+                    return: Reader\state_code_at_message\refuse(state 23 first "block string fence length exceeds 80 characters")
                 line_end :size_t Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end first)
-                if: Reader\state_start_end_count_to_int\fence_line(state first line_end count sign) = 0
-                    if: sign = '='
-                        return: Reader\state_code_at_message\refuse(state 29 first "block string fence line must contain only the equals fence and whitespace")
-                    return: Reader\state_code_at_message\refuse(state 27 first "raw comment fence line must contain only the star fence and whitespace")
+                # a raw `#` line reaches here only as a pure fence of 3 to 80 signs (raw_fence_at asks the same predicate of the same line; LMX_grammar 2.7: a line of more than 80 is no fence), so the length refusal 23 and the refusal 27 have no path for `#`; the block string keeps its refusals 23 and 29
+                if: Reader\state_start_end_count_to_int\fence_line(state first line_end count sign) = 0 && sign = '='
+                    return: Reader\state_code_at_message\refuse(state 29 first "block string fence line must contain only the equals fence and whitespace")
                 closer :size_t Reader\state_first_to_size_t\closing_fence(state first)
                 if: closer >= state\end
                     if: sign = '='
@@ -805,6 +821,79 @@ immutable:
                 ops\root_room := count + 1U
                 return: 0
         ---
+        # a Mix mark inside a declaration of one value has no cell to stand in: a ready declaration is one record of name, TYPE and value, and marks stand between cells. It
+        # takes the place before the declaration, which keeps its order against every other cell (fable_pc, 28 December; LMX_grammar 2.8.1). 0, or 1 where memory is short
+        state_list_to_int_out:
+            state :@ReadState
+            list :@ReadList
+            return: int
+            marks:
+                arena :@KernelArena state\arena
+                ops :@OperationList list\ops
+                below :@ReadList list\below
+                if: list\kind != Reader\kind\body || list\pholder != 0 || list\mark_count != 0U || below = 0 || below\ops = 0
+                    return: 0
+                values :size_t 0U
+                noted :size_t 0U
+                at :size_t 0U
+                while: at < ops\root_count
+                    seen :int Printer\arena_place\field(arena ops\roots + at)
+                    if: seen = Printer\field\mark
+                        noted := noted + 1U
+                    else:
+                        # the marks inside a string belong to the string and stay where they are
+                        if: seen != Printer\field\comment && seen != Printer\field\string_mark
+                            if: seen != Printer\field\literal && seen != Printer\field\record && seen != Printer\field\square && seen != Printer\field\atom && seen != Printer\field\group
+                                # an operation is one expression too; a Frame headed by a word is a field of a body and keeps its marks
+                                headed :@KernelLmx Names\arena_slot\lookup(arena ops\roots + at)
+                                if: seen != Printer\field\frame || headed = 0 || length(headed) = 0U
+                                    return: 0
+                                if: Text\value\is_sign(((cast: (@char) headed\storage))[0]) = 0
+                                    return: 0
+                            values := values + 1U
+                    at := at + 1U
+                if: noted = 0U || values > 1U
+                    return: 0
+                parent :@OperationList below\ops
+                # the name of the declaration is the cell before it (`name :T value` is the name and the TYPE's Structure): the marks go before the name
+                before :size_t list\pindex
+                if: before > 0U
+                    named :int Printer\arena_place\field(arena parent\roots + before - 1U)
+                    if: named = Printer\field\atom || named = Printer\field\composite
+                        before := before - 1U
+                kept :size_t 0U
+                at := 0U
+                while: at < ops\root_count
+                    field :int Printer\arena_place\field(arena ops\roots + at)
+                    if: field != Printer\field\mark
+                        ops\roots[kept] := ops\roots[at]
+                        kept := kept + 1U
+                    else:
+                        if: Operations\list_to_int\room(parent) != 0
+                            return: 1
+                        j :size_t parent\root_count
+                        while: j > before
+                            parent\roots[j] := parent\roots[j - 1U]
+                            j := j - 1U
+                        parent\roots[before] := ops\roots[at]
+                        parent\root_count := parent\root_count + 1U
+                        # what the list below keeps by the number of a root moves with its roots
+                        if: parent\holder = 0 && parent\index >= before
+                            parent\index := parent\index + 1U
+                        if: parent\root_index >= before
+                            parent\root_index := parent\root_index + 1U
+                        e :size_t 0U
+                        while: e < below\mark_count
+                            event :size_t below\marks[e]
+                            if: (event % 2U = 1U && event / 2U >= before) || (event % 2U = 0U && event / 2U > before)
+                                below\marks[e] := event + 2U
+                            e := e + 1U
+                        list\pindex := list\pindex + 1U
+                        before := before + 1U
+                    at := at + 1U
+                ops\root_count := kept
+                return: 0
+        ---
         state_list_to_ref_lmx:
             state :@ReadState
             list :@ReadList
@@ -822,6 +911,9 @@ immutable:
                 # the fold (kernel/fold.lm2; CORE 2.1: the graph builder folds every subexpression whose operands are known and whose built-in operations give a defined result): each operation of the
                 # roots whose operands are integers that are known is the finished record of its value, from the leaves, before the roots are parted by their semicolons
                 if: Fold\list_to_int\run(ops) != 0
+                    Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
+                    return: 0
+                if: list\declared != 0 && Reader\state_list_to_int_out\marks(state list) != 0
                     Reader\state_code_at_message\refuse(state 1 0U "out of memory while building the graph")
                     return: 0
                 if: list\mark_count != 0U
@@ -975,7 +1067,7 @@ immutable:
                 while: at < state\end
                     size_t: nfirst := 0U, nindent := 0U, nstop := 0U, nend := 0U
                     seen :int Reader\state_at_first_indent_stop_end_to_int\look(state at @nfirst @nindent @nstop @nend)
-                    if: seen = Reader\shape\comment
+                    if: seen = Reader\shape\comment || seen = Reader\shape\raw_comment
                         at := Reader\state_end_to_size_t\next(state nend)
                         continue
                     if: seen = Reader\shape\item && nfirst < nstop && Reader\state_marks_alone_to_int\line(state nfirst nstop) != 0
@@ -1100,7 +1192,7 @@ immutable:
                 while: at < state\end
                     size_t: nfirst := 0U, nindent := 0U, nstop := 0U, nend := 0U
                     seen :int Reader\state_at_first_indent_stop_end_to_int\look(state at @nfirst @nindent @nstop @nend)
-                    if: seen = Reader\shape\comment
+                    if: seen = Reader\shape\comment || seen = Reader\shape\raw_comment
                         at := Reader\state_end_to_size_t\next(state nend)
                         continue
                     if: seen = Reader\shape\item && nfirst < nstop && Reader\state_marks_alone_to_int\line(state nfirst nstop) != 0
@@ -1147,7 +1239,7 @@ immutable:
                 while: at < state\end
                     size_t: nfirst := 0U, nindent := 0U, nstop := 0U, nend := 0U
                     seen :int Reader\state_at_first_indent_stop_end_to_int\look(state at @nfirst @nindent @nstop @nend)
-                    if: seen = Reader\shape\comment
+                    if: seen = Reader\shape\comment || seen = Reader\shape\raw_comment
                         at := Reader\state_end_to_size_t\next(state nend)
                         continue
                     if: seen = Reader\shape\item && nfirst < nstop && Reader\state_marks_alone_to_int\line(state nfirst nstop) != 0
@@ -1179,7 +1271,7 @@ immutable:
                         continue
                     size_t: pf := 0U, pi := 0U, ps := 0U, pe := 0U
                     seen :int Reader\state_at_first_indent_stop_end_to_int\look(state pstart @pf @pi @ps @pe)
-                    if: seen = Reader\shape\comment || (seen = Reader\shape\item && pf < ps && Reader\state_marks_alone_to_int\line(state pf ps) != 0)
+                    if: seen = Reader\shape\comment || seen = Reader\shape\raw_comment || (seen = Reader\shape\item && pf < ps && Reader\state_marks_alone_to_int\line(state pf ps) != 0)
                         start := pstart
                         continue
                     if: seen = Reader\shape\item && pf < ps
@@ -1222,15 +1314,15 @@ immutable:
                     if: last = state\end
                         return: Reader\shape\ended
                     return: Reader\shape\blank
-                if: Scan\text_end_index_start_to_int\comment_at(text content p) != 0
+                if: Scan\text_end_index_start_to_int\comment_at(text content p) != 0 && Reader\state_first_to_int\raw_fence_at(state p) = 0
                     return: Reader\shape\comment
-                # a raw file comment (LMX_grammar 2.7: «A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it») is
+                # a raw file comment (LMX_grammar 2.7: «A pure column-zero line of N signs `#`, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it») is
                 # one comment line over its fences, so what stands between them, a blank line too, is no line of its own; a fence that does not close or is not pure is an item (refused there)
-                if: width = 0U && text[p] = '*'
+                if: Reader\state_first_to_int\raw_fence_at(state p) != 0
                     closer :size_t Reader\state_first_to_size_t\closing_fence(state p)
                     if: closer < state\end
                         end@ := Scan\text_end_index_start_to_size_t\find_physical_line_end(text state\end closer)
-                        return: Reader\shape\comment
+                        return: Reader\shape\raw_comment
                 return: Reader\shape\item
         ---
         state_indent_to_size_t:
@@ -1259,7 +1351,7 @@ immutable:
             place:
                 size_t: at := run, cfirst := 0U, cindent := 0U, cstop := 0U, cend := 0U
                 while: at < limit
-                    Reader\state_at_first_indent_stop_end_to_int\look(state at @cfirst @cindent @cstop @cend)
+                    seen :int Reader\state_at_first_indent_stop_end_to_int\look(state at @cfirst @cindent @cstop @cend)
                     own :size_t Reader\state_indent_to_size_t\level_at(state cindent)
                     if: own > level
                         # a list deeper than the line after the comment closes with that line: one that is anonymous and still empty gets no field, so it closes first
@@ -1277,7 +1369,7 @@ immutable:
                             else:
                                 if: Reader\state_level_first_to_int\enter(state level first) != 0
                                     return: 1
-                    if: state\text[cfirst] = '*'
+                    if: seen = Reader\shape\raw_comment
                         content_size :size_t 0U
                         content :@char Reader\state_at_closer_to_ref_char\block_value(state cfirst Reader\state_first_to_size_t\closing_fence(state cfirst) @content_size)
                         if: content = 0 || Reader\state_list_text_count_to_int\comment(state state\open content content_size) != 0
@@ -1495,9 +1587,9 @@ immutable:
                             return: Reader\state_code_at_message\refuse(state 26 first "dash delimiter line must contain only the dash fence, whitespace, or a line comment")
                         if: first >= stop || Scan\text_end_index_start_to_int\comment_at(state\text stop first) != 0
                             fenced := 1
-                # a run of three or more = or * that begins a line: at column zero (elsewhere it is read by the signs) a block text (LMX_grammar 1.4.3: «Both fences start at column zero») or a raw comment that does
+                # a run of three or more = or # that begins a line: at column zero (elsewhere it is read by the signs) a block text (LMX_grammar 1.4.3: «Both fences start at column zero») or a raw comment that does
                 # not close; a semicolon that begins a line goes on with the line above it
-                if: first + 2U < stop && (state\text[first] = '=' || state\text[first] = '*') && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
+                if: first + 2U < stop && (state\text[first] = '=' || (state\text[first] = '#' && Reader\state_first_to_int\raw_fence_at(state first) != 0)) && state\text[first + 1U] = state\text[first] && state\text[first + 2U] = state\text[first]
                     if: dotted = 0U && indent = 0U
                         return: Reader\state_run_first_to_int\fenced_line(state run first)
                 # a line of Mix marks alone is queued to the next ordinary item (grammar 2.8.1: "Marks on separate, unindented lines belong to the next ordinary item. If a blank
@@ -1724,19 +1816,34 @@ immutable:
                 # (the value may be an operation, `x :int 1 + a 5`: complete where no sign of it waits)
                 if: list\kind != Reader\kind\body || list\declared = 0 || list\line != state\line || at = 0U || list\ops\last = 0 || list\ops\waiting != 0
                     return: 0
-                if: Text\value\is_horizontal_space(state\text[at - 1U]) = 0
-                    return: 0
-                c :char state\text[at]
+                # a Mix mark is no value: what stands behind the marks says whether the declaration has ended. With nothing after them on the line, or with another value,
+                # it has: they go beside it; before a sign of an operation they stay where they are
+                next :size_t at
+                if: state\text[at] = '{'
+                    while: next < stop && (Text\value\is_horizontal_space(state\text[next]) != 0 || state\text[next] = '{')
+                        if: state\text[next] = '{'
+                            closed :size_t Scan\text_end_index_start_to_size_t\mark_end(state\text stop next)
+                            if: closed = 0U
+                                return: 1
+                            next := closed
+                        else:
+                            next := next + 1U
+                    if: next >= stop || Text\value\is_line_break(state\text[next]) != 0 || Scan\text_end_index_start_to_int\comment_at(state\text stop next) != 0
+                        return: 1
+                else:
+                    if: Text\value\is_horizontal_space(state\text[at - 1U]) = 0
+                        return: 0
+                c :char state\text[next]
                 if: Text\value\is_decimal_digit(c) != 0 || c = '"' || c = '\'' || c = '`' || c = '(' || c = '[' || c = '@'
                     return: 1
-                if: c = '-' && at + 1U < stop && Text\value\is_decimal_digit(state\text[at + 1U]) != 0
+                if: c = '-' && next + 1U < stop && Text\value\is_decimal_digit(state\text[next + 1U]) != 0
                     return: 1
                 if: Scan\character\is_word_start_byte(c) = 0
                     return: 0
-                past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(state\text stop at)
-                if: past <= at
+                past :size_t Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(state\text stop next)
+                if: past <= next
                     return: 0
-                key :@KernelLmx Names\arena_bytes_count\intern(state\arena state\text + at past - at)
+                key :@KernelLmx Names\arena_bytes_count\intern(state\arena state\text + next past - next)
                 return: (cast: (int) (key != 0 && Operations\list_name_to_ref_sign\row(list\ops key) = 0))
             # 1 where a colon at `at` stands in a square with no head on its left (LMX_grammar 5.5.1: «a colon with no head on its left, after a number, after another colon or at the start of
             # the region, is an atom»), so it declares nothing

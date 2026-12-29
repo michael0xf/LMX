@@ -1,0 +1,13 @@
+# the own declarations behind an `import:` line of two sources bear the numbers 2 and 3
+A:
+    const: k :int 6
+B:
+    const: k :int 9
+Probe:
+    return: int
+    run:
+        import: @A @B
+        k :int 1
+        k :int 2
+        return: (3)k * 10 + (2)k
+end: Probe

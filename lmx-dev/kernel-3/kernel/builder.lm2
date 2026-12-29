@@ -1184,7 +1184,25 @@ immutable:
                 top :@KernelLmx from
                 while: top\parent != 0
                     top := top\parent
-                slot :@@ Walk\arena_named_to_ref_ref\found(arena top name)
+                if: arena\packages_found = 0
+                    made_table :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena 64U * sizeof(@) sys.alignof(@)))
+                    if: made_table != 0
+                        Memory\destination_value_count\fill(made_table 0 64U * sizeof(@))
+                        arena\packages_found := made_table
+                kept :@@ arena\packages_found
+                entry :size_t (((cast: (size_t) (cast: (uintptr_t) name)) >> 4) % 16U)
+                stamp :size_t length(top) + arena\collections * 1000003U
+                slot :@@ 0
+                if: 1
+                    if: kept != 0 && kept[4U * entry] = (cast: (@) top) && kept[4U * entry + 1U] = (cast: (@) name) && kept[4U * entry + 2U] = (cast: (@) (cast: (uintptr_t) stamp))
+                        slot := (cast: (@@) kept[4U * entry + 3U])
+                    else:
+                        slot := Walk\arena_named_to_ref_ref\found(arena top name)
+                    if: kept != 0 && slot != 0
+                        kept[4U * entry] := (cast: (@) top)
+                        kept[4U * entry + 1U] := (cast: (@) name)
+                        kept[4U * entry + 2U] := (cast: (@) (cast: (uintptr_t) stamp))
+                        kept[4U * entry + 3U] := (cast: (@) slot)
                 if: slot != 0 && Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
                     module :@KernelLmx (cast: (@KernelLmx) slot@)
                     if: arena\system_end = 0U
@@ -2946,7 +2964,11 @@ immutable:
             return: int
             # the word of a statement that a head is, 0 (Builder cells value) where it is none
             statement:
-                if: name = 0
+                if: name = 0 || length(name) = 0U
+                    return: 0
+                # the statements' words begin with one of these; any other name is none of them without a comparison
+                first :char ((cast: (@char) name\storage))@
+                if: first != 'r' && first != 'i' && first != 'e' && first != 'w' && first != 'u' && first != 'b' && first != 'c' && first != 'o' && first != 'd' && first != 'L'
                     return: 0
                 if: Printer\arena_name_word\equals(arena name "return") != 0
                     return: Builder\cells\word_return

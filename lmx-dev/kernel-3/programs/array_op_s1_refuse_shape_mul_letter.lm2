@@ -1,0 +1,31 @@
+# s1_refuse_shape_mul (mac-haiku, 28 December 2026; slice 1, two different shapes [2] and [3] on the traversed axis): refused at translation by the words of s0710/02b. Expected REFUSED.
+Probe:
+    return: int
+    run:
+        throws: copy(@`*`\throws)
+        a :[2][2]int [1 2 3 4]
+        b :[3][2]int [1 2 3 4 5 6]
+        p :[2][2]int (a * b)
+        return: p[0][0]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

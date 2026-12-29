@@ -1,0 +1,31 @@
+# pointers to Arrays returned by a method: `=` and `!=` compare the returned address with the same address, with another Array of equal content, and with 0. Expected: 63
+Box:
+    xs :[]int [1 2 3]
+    ys :[]int [1 2 3]
+Give:
+    return: @[]int
+    it:
+        return: @(Box\xs)
+Probe:
+    return: int
+    run:
+        c1 :int (cast: (int) (Give\it() = @(Box\xs)))
+        c2 :int (cast: (int) (Give\it() != @(Box\xs)))
+        c3 :int (cast: (int) (Give\it() = @(Box\ys)))
+        c4 :int (cast: (int) (Give\it() != @(Box\ys)))
+        c5 :int (cast: (int) (Give\it() != 0))
+        c6 :int (cast: (int) (Give\it() = 0))
+        n :int 0
+        if: c1 = 1
+            n += 1
+        if: c2 = 0
+            n += 2
+        if: c3 = 0
+            n += 4
+        if: c4 = 1
+            n += 8
+        if: c5 = 1
+            n += 16
+        if: c6 = 0
+            n += 32
+        return: n

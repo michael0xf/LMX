@@ -1,0 +1,19 @@
+# a path reads what is written in the Structure: its own method, though an `import:` of the caller gives the name too
+A:
+    const: k :int 6
+    return: int
+    read:
+        return: 8
+    ---
+    tool:
+        return: int
+        go:
+            return: 7
+Probe:
+    return: int
+    read:
+        return: 3
+    run:
+        import: @A
+        return: Probe\read()
+end: Probe

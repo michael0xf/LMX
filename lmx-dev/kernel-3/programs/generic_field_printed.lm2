@@ -1,0 +1,26 @@
+# the address of a method of an automatic TYPE in a field is printed back by sys.toLmx as its path, from a Structure that holds both (a reference out of what is printed is refused by words)
+include: "<stddef.h>"
+Box:
+    Percent:
+        T :lmx
+        T: left right
+        return: T
+        addPercent:
+            return: left + left * right / 100
+    holder:
+        op :@ @(Percent\addPercent)
+GenericFieldPrinted:
+    import: @layout
+    return: int
+    run:
+        text :[]char sys.toLmx(@Box)
+        want :@char "Percent\\addPercent"
+        i :size_t 0U
+        while: i + 18U <= length(text)
+            j :size_t 0U
+            while: j < 18U && text[i + j] = want[j]
+                j += 1U
+            if: j = 18U
+                return: 0
+            i += 1U
+        return: 1

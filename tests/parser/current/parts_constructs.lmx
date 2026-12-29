@@ -12,11 +12,11 @@ alpha {m: 1} beta
 ===
 end: doc
 a: 1
-****
+####
 text
 
 more
-****
+####
 b: "q{d}e"
 ---
 after: 2

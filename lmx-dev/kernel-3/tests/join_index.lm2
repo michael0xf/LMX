@@ -36,7 +36,7 @@ JoinIndexCheck:
             graph :@KernelLmx L1Graph\arena_bytes_count\read(donor text Memory\text\measure(text))
             if: graph = 0
                 return: 5
-            before_names :@ (roots\names_index)@
+            before_names :@ (roots\names)@
             if: Ownership\destination_source_to_int\attach(arena donor) != 0 || Ownership\arena\release(donor) != 0
                 return: 6
             # the joined graph is read by the accepting arena, its names among its own
@@ -46,7 +46,7 @@ JoinIndexCheck:
             if: Names\arena_slot\lookup(arena @cells[1]) = 0
                 return: 8
             # the table was added to, or widened in place: it is the one that stood (a widening keeps the record and gives it a larger array)
-            if: before_names != 0 && (roots\names_index)@ = before_names
+            if: before_names != 0 && (roots\names)@ = before_names
                 kept := kept + 1
             if: Names\arena_stride_to_int\verify(arena 1U) != 0
                 return: 9

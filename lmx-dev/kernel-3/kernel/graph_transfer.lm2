@@ -132,6 +132,7 @@ immutable:
                 fields\error := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
                 fields\external := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
                 fields\materialize := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
+                fields\lexical := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
                 fields\keeps := RuntimeRecords\arena_value_to_ref_int\make(scratch 0)
                 if: RuntimeRecords\item\complete(item) = 0
                     Memory\address\free(table)
@@ -572,6 +573,16 @@ immutable:
                             return: 1
                         above := above\parent
                     ---
+                # a tree of its own begins here: the names its code reads from above are its own lexical ones (the parent is not copied, or is only a link)
+                if: (fields\lexical)@ != 0 && old\parent != 0
+                    held_above :@KernelLmx GraphTransfer\context_row\exact(context (cast: (@byte) old\parent))
+                    begins :int (cast: (int) (held_above = 0))
+                    if: held_above != 0
+                        of_above :@TransferPairFields (cast: (@TransferPairFields) held_above\storage)
+                        begins := (of_above\linked)@
+                    if: begins != 0 && GraphTransfer\free_carry\carried(context (cast: (@KernelArena) (fields\source)@) old) != 0
+                        (fields\error)@ := 1
+                        return: 1
                 return: 0
             # the cells of an ancestor copied as a link: what the copy holds already, at its place and under its name, and every other cell absent, the
             # cell the Reader makes for `a,,c` (html/LMX_semantics :2422 «Required copied ancestors do not become extra visible result fields»)
@@ -894,6 +905,38 @@ immutable:
                     above := holder
                 return: 0
         ---
+        arena_node_from_to_ref_lmx_immutable:
+            arena :@KernelArena
+            node :@KernelLmx
+            from :size_t
+            return: @KernelLmx
+            # THE FIRST BRANCH under an `immutable:` of the tree of node, from its cell number from, that refers to what is not immutable; 0 where there is none. CODE is not entered: what it makes is asked when
+            # it is made
+            broken:
+                if: node = 0
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t from
+                while: at < length(node)
+                    slot :@@ cells + at
+                    at := at + 1U
+                    if: slot@ = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame || Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    child :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: child\parent != node || length(child) = 0U
+                        continue
+                    label :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    if: label != 0 && Printer\arena_name\composite(arena label) = 0 && Printer\arena_name_word\equals(arena label "immutable") != 0
+                        if: GraphTransfer\arena_node_branch_to_int_retained\sound(arena child child) = 0
+                            return: child
+                        continue
+                    if: UnitDeclarations\arena_slot_to_int\is_method(arena slot) != 0 && Builder\arena_level_to_int\holds_method(arena child) = 0
+                        continue
+                    within :@KernelLmx broken(arena child 0U)
+                    if: within != 0
+                        return: within
+                return: 0
+        ---
         arena_node_branch_to_int_retained:
             arena :@KernelArena
             node :@KernelLmx
@@ -1166,7 +1209,7 @@ immutable:
                         cell :size_t 0U
                         while: cell < length(above) && taken = 0 && failed = 0
                             form :int Printer\arena_place\field(arena fields + cell)
-                            if: form = Printer\field\record || form = Printer\field\declaration
+                            if: form = Printer\field\record || form = Printer\field\declaration || form = Printer\field\frame
                                 its :@KernelLmx Names\arena_slot\lookup(arena fields + cell)
                                 if: form = Printer\field\declaration
                                     its := 0
@@ -1216,6 +1259,8 @@ immutable:
                     ---
                 if: result = 0 && checkpoint != 0
                     Checkpoint\arena_point\revert(destination checkpoint)
+                if: result != 0 && checkpoint != 0
+                    Checkpoint\arena_point\keep(destination checkpoint)
                 GraphTransfer\context_map\close(context)
                 Ownership\arena\release(scratch)
                 return: result
@@ -1247,6 +1292,8 @@ immutable:
                     ---
                 if: result = 0 && checkpoint != 0
                     Checkpoint\arena_point\revert(destination checkpoint)
+                if: result != 0 && checkpoint != 0
+                    Checkpoint\arena_point\keep(destination checkpoint)
                 GraphTransfer\context_map\close(context)
                 Ownership\arena\release(scratch)
                 return: result
@@ -1267,12 +1314,17 @@ immutable:
                 result :@KernelLmx
                 result := 0
                 if: owner != 0 && checkpoint != 0 && context != 0
+                    # a made Thread: the copy takes what its code names, wherever it stands (book 15.8.1)
+                    of_thread :@TransferFields (cast: (@TransferFields) context\storage)
+                    (of_thread\lexical)@ := 1
                     result := (cast: (@KernelLmx) context_value\copy(context, (cast: (@byte) graph) 0))
-                    if: result = 0 || GraphTransfer\free_carry\carried(context source graph) != 0 || GraphTransfer\env\pointers(context) != 0
+                    if: result = 0 || GraphTransfer\env\pointers(context) != 0
                         result := 0
                     ---
                 if: result = 0 && checkpoint != 0
                     Checkpoint\arena_point\revert(destination checkpoint)
+                if: result != 0 && checkpoint != 0
+                    Checkpoint\arena_point\keep(destination checkpoint)
                 GraphTransfer\context_map\close(context)
                 Ownership\arena\release(scratch)
                 return: result

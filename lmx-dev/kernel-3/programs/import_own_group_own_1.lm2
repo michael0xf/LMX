@@ -1,0 +1,13 @@
+# own in the DATA of the group, `import:` in the method: the number 1
+A:
+    const: k :int 6
+    return: int
+    read:
+        return: 8
+Probe:
+    k :int 1
+    return: int
+    run:
+        import: @A
+        return: (1)k
+end: Probe

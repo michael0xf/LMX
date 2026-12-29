@@ -1,0 +1,7 @@
+# a call of C written in a method, compiled
+include: "<string.h>"
+CKeyProbe:
+    return: int
+    run:
+        s :[]char "ab"
+        return: (cast: (int) c.strlen(@s[0]))

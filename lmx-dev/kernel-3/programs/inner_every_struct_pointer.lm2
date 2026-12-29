@@ -1,0 +1,7 @@
+Point:
+    x :int 3
+Probe:
+    return: int
+    run:
+        q :@Point (p :@Point @Point)
+        return: q\x + p\x

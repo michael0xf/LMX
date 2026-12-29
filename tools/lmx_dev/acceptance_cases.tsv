@@ -598,7 +598,7 @@ decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: number;
 root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int in RootBlockLength\run	length of a declaring block is not written yet
 interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled
 iterate_named	iterate_named.lm2	IterBookNamed\run	0	the book's named form `iteration := (item :int ...), body := (...)`: the same two arguments
-post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made Thread: native where the method takes no graph
+post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made Thread: native where the method takes no graph; `through` writes and reads its copy of the Structure of the maker (9), the maker keeps its own
 type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: number; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position
 interpreter_pointers	interpreter_pointers.lm2	InterpreterPointers\run	0	p[i], p + n, p - q, p += n, p++ and p < q in the interpreter; memory no arena holds is followed by the program's own text only
 root_list_call	root_list_call.lm2	RootList\run	0	a call among the elements of a written list, computed once before the statement
@@ -688,7 +688,7 @@ bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	packages: number; a mac
 path_written_head	path_written_head.lm2	PathWrittenHead\run	0	a graph path follows the written head: (n)int counts single declarations and groups under int, the name after it is read and written there (LMX_semantics, «A graph path follows the written head»)
 interpreter_context	interpreter_context.lm2	InterpreterContext\run	0	context: in the interpreter: the caller's place read, taken over, written, and refused where its declaration does not permit it
 copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	(a) a pointer place written as a path into the copied part: the copy's own target; the maker's cell stays 6
-copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	2	(b) a pointer place to a target outside the copied part: refused by words, the copy never answers (exit 2)
+copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	0	(b) a pointer place to a target outside the copied Structure: the target is copied too, read as 6 and written in the copy, the maker keeps 6
 copy_path_block	copy_path_block.lm2	PostCopyBlock\turn	0	a written pointer place first named in a block is the activation s
 c_call_strcmp	c_call_strcmp.lm2	CCallStrcmp\run	0	mac: a call of C from a text read at run time stays refused
 c_call_strstr	c_call_strstr.lm2	CCallStrstr\run	0	mac: the interpreter calls C through the row of the program (strstr)
@@ -1109,7 +1109,7 @@ ac_stale_block_control	ac13c_control.lm2	RootBlockLength\run	refused:15 a block 
 ac_first_note_first	ac08b_first_note_first.lm2	RootBlockLength\run	refused:15 a block of a TYPE as a value int	an unwritten form (code 15) above a bad array: the note stays first
 label_vertical	label_vertical.lm2	LABEL_VERTICAL\run	1	examples: the label, a vertical list
 label_brackets	label_brackets.lm2	LABEL_BRACKETS\run	1	examples: the label, brackets
-label_line	label_line.lm2	LABEL_LINE\run	refused:15 A declaration written as a value in this position is not written yet.	examples: the label, a line of its own
+label_line	label_line.lm2	LABEL_LINE\run	4	examples: the label, a line of its own: the value of the declaration in an expression (6.1.3)
 interpreter_label	interpreter_label.lm2	InterpreterLabel\run	0	examples: the same texts asked of the interpreter
 include_dot	include_dot.lm2	IncludeDot\run	0	a root variable, a const place and a method of an included file by the dot
 include_input	include_input.lm2	IncludeInput\run	0	an input named as the included file hides nothing
@@ -1266,7 +1266,7 @@ view_call_own	view_call_own.lm2	ViewCallOwn\run	8	the method reads a place of th
 view_call_scope	view_call_scope.lm2	ViewCallScope\run	8	the method reads its Structure by a leading backslash
 view_call_sibling	view_call_sibling.lm2	ViewCallSibling\run	31	the method calls another method of its Structure
 view_group_place	view_group_place.lm2	ViewGroupPlace\run	refused:15 a place of a group of methods behind a pointer to its Structure	an input of a group behind the pointer is no place to read
-view_method_named	view_method_named.lm2	ViewMethodNamed\run	refused:15 a place of a group of methods behind a pointer to its Structure	the address of a method behind the pointer
+view_method_named	view_method_named.lm2	ViewMethodNamed\run	refused:15 a method behind a pointer to its Structure that is named and not called	the address of a method behind the pointer
 view_own_store	view_own_store.lm2	ViewOwnStore\run	65	a write of the method into a field of its Structure is seen in the call only, as for a direct call from outside
 view_own_deep	view_own_deep.lm2	ViewOwnDeep\run	135	places of two owners, from a group inside a group
 view_own_nested	view_own_nested.lm2	ViewOwnNested\run	16	calls behind a pointer among the actuals of one another
@@ -1911,7 +1911,7 @@ array_group_text	../programs/array_group_text.lm2	ArrayGroupText\run	102	`c :[]c
 array_group_loop	../programs/array_group_loop.lm2	ArrayGroupLoop\run	9	a declaration in a loop takes the elements anew each time
 array_group_operation	../programs/array_group_operation.lm2	ArrayGroupOperation\run	refused:15 An operator applied to a whole Array is not written yet.	`c :[3]int (a * b)`: refused by words, not zeros
 array_group_scalar	../programs/array_group_scalar.lm2	ArrayGroupScalar\run	refused:15 An operator applied to a whole Array is not written yet.	`c :[]int (a + 1)`: the same
-array_group_compared	../programs/array_group_compared.lm2	ArrayGroupCompared\run	refused:15 An operator applied to a whole Array is not written yet.	`c :[3]int (a = b)`: the same
+array_group_compared	../programs/array_group_compared.lm2	ArrayGroupCompared\run	refused:11 a comparison of Arrays gives an Array of bool, which an Array of other elements does not receive	`c :[3]int (a = b)`: a rule, the elements of a comparison are bool (LMX_semantics :2001)
 interpreter_array_group	interpreter_array_group.lm2	InterpreterArrayGroup\run	0	the seven that run, in the interpreter
 hostile_texts	hostile_texts.lm2	HostileTexts\run	0	broken texts: the code of the refusal of each, its place and words; the number of the first one that answers otherwise
 hostile_texts_mended	hostile_texts_mended.lm2	HostileTextsMended\run	0	finds 1 and 4 of cloud-opus-3: [*][] is refused, [+][7] loses no value, heads glued forty levels deep are read; on 222 it falls
@@ -2173,7 +2173,7 @@ assign_whole	../programs/assign_whole.lm2	ASSIGN_WHOLE\run	62	examples: an assig
 assign_twice	../programs/assign_twice.lm2	ASSIGN_TWICE\run	refused:11 the call gives one input twice	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
 assign_guarded	../programs/assign_guarded.lm2	ASSIGN_GUARDED\run	refused:15 a named input assigned where C decides whether it is computed	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)
 char_group_text	char_group_text.lm2	CharGroupText\run	0	a written text as the value of a member of a group under []char: or [5]char:
-group_value	../programs/group_value.lm2	GROUP_VALUE\run	refused:15 An operator applied to a whole Array is not written yet	examples: an Array declared from a value in parentheses is refused by words, never left zeros
+group_value	../programs/group_value.lm2	GROUP_VALUE\run	32	examples: an Array declared from a value in parentheses: 32 by the book
 empty_named_list	../programs/empty_named_list.lm2	EMPTY_NAMED_LIST\run	7	examples: an empty list of failures: the root calls it as any other
 empty_operator_list	../programs/empty_operator_list.lm2	EMPTY_OPERATOR_LIST\run	42	examples: an empty list of failures: the root calls it as any other
 sibling_field_call	../programs/sibling_field_call.lm2	SiblingFieldCall\run	5	a method called by its sibling hands on a field it does not name
@@ -2295,8 +2295,8 @@ written_fraction_declared	written_fraction_declared.lm2	WrittenFractionDeclared\
 written_no_number	written_no_number.lm2	WrittenNoNumber\run	refused:11 a written number is no number	the sister of s0056/01d: the value is read
 written_no_number_operand	written_no_number_operand.lm2	WrittenNoNumberOperand\run	refused:11 a written number is no number	x := 12abc
 written_whole_numbers	written_whole_numbers.lm2	WrittenWholeNumbers\run	0	what stays: whole numbers, floating places, cast:, free numbers in data
-broadcast_times	../programs/broadcast_times.lm2	BROADCAST_TIMES\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
-broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:15 an Array declared from a value that is no written list and no Array name	examples: the value of a declaration is taken whole or refused by words
+broadcast_times	../programs/broadcast_times.lm2	BROADCAST_TIMES\run	32	examples: `a .(0)* b` elementwise, 32 by the book
+broadcast_matrix	../programs/broadcast_matrix.lm2	BROADCAST_MATRIX\run	refused:15 `[*]` with a depth is not written yet	examples: `a .(0)[*] b` is refused by words
 scalar_broadcast	../programs/scalar_broadcast.lm2	SCALAR_BROADCAST\run	6	examples: `a .(0)* b` of two numbers into a scalar place is 6 (refused by words before 229)
 list_extra	../programs/list_extra.lm2	LIST_EXTRA\run	1	a number written after a declaration on its line is the next field of the body, as on a line of its own: a literal as a statement, without effect (since 230; refused by words before)
 plain_group	../programs/plain_group.lm2	PLAIN_GROUP\run	6	examples: the value of a declaration is taken whole or refused by words
@@ -2431,10 +2431,10 @@ cast_named_beside	../programs/cast_named_beside.lm2	CastNamedBeside\run	6	the ca
 cast_named_grouped	../programs/cast_named_grouped.lm2	CastNamedGrouped\run	7	brackets about the field change nothing
 cast_named_loop	../programs/cast_named_loop.lm2	CastNamedLoop\run	35	the same read many times, the TYPE of the field kept
 cast_named_sum	../programs/cast_named_sum.lm2	CastNamedSum\run	refused:15 nothing states the TYPE	what stands under a cast as an operation is named by nothing: refused by words
-copy_path_shared	../programs/copy_path_shared.lm2	Probe\run	7	s2499/02a: a copy shares the records of its source, a write into the source is seen by the path of the copy
-copy_path_other	../programs/copy_path_other.lm2	Probe\run	8	s2499/02b: the other field
-merge_path_last	../programs/merge_path_last.lm2	Probe\run	refused:15 a path into a Structure written as a `merge`	s2542/01a, due 9: the result of a merge is composed once a frame and shared by its uses, which is not written yet; a read of the source would change after a store
-copy_path_store	../programs/copy_path_store.lm2	Cps\run	33	a store by the path of a copy goes into the shared record
+copy_path_shared	../programs/copy_path_shared.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` x in Probe\run	s2499/02a: a copy shares the records of its source, a write into the source is seen by the path of the copy
+copy_path_other	../programs/copy_path_other.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	s2499/02b: the other field
+merge_path_last	../programs/merge_path_last.lm2	Probe\run	refused:11 a path into a Structure written as a `merge`: take it into the frame first, `m :@ (merge(..))` y in Probe\run	s2542/01a, due 9: the result of a merge is composed once a frame and shared by its uses, which is not written yet; a read of the source would change after a store
+copy_path_store	../programs/copy_path_store.lm2	Cps\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Cps\run	a store by the path of a copy goes into the shared record
 found_plus_literal	../programs/found_plus_literal.lm2	FoundPlusLiteral\run	8	an int field and a number at an int place
 found_plus_found	../programs/found_plus_found.lm2	FoundPlusFound\run	72	two found values under the place that states the TYPE
 found_divided	../programs/found_divided.lm2	FoundDivided\run	9	a division, a remainder, a shift, a sign: -3 + (3 << 2)
@@ -2478,9 +2478,9 @@ entry_kind_2	../programs/entry_kind_2.lm2	Ek2\run	abort	the same over a scalar o
 entry_kind_3	../programs/entry_kind_3.lm2	Ek3\run	4	over `[]@`: the address is stored
 entry_kind_4	../programs/entry_kind_4.lm2	Ek4\run	6	a written 0 is the null address
 entry_kind_6	../programs/entry_kind_6.lm2	Ek6\run	abort	a read over `[]char`
-probe_write_int	../programs/probe_write_int.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number has no route to an entry
-probe_write_double	../programs/probe_write_double.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	the same, `[]double`
-probe_read_int	../programs/probe_read_int.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the result	the value of an entry is an address
+probe_write_int	../programs/probe_write_int.lm2	Probe\run	40	a number is written into the element of the Array that a bare @ holds
+probe_write_double	../programs/probe_write_double.lm2	Probe\run	2	the same into a []double: the value goes by the table
+probe_read_int	../programs/probe_read_int.lm2	Probe\run	6	source[index] through a bare @, read in the TYPE of its place
 probe_read_pointer	../programs/probe_read_pointer.lm2	Probe\run	9	the stored address of `[]@`
 probe_read_structure	../programs/probe_read_structure.lm2	Probe\run	3	the second field of a Structure
 sys_indexof_book	../programs/sys_indexof_book.lm2	IdxBook\run	0	sys.indexof: the book's examples, 5, 2 and 1
@@ -2498,7 +2498,7 @@ entry_lmx_link_number	../programs/entry_lmx_link_number.lm2	ElLinkNumber\run	ref
 entry_lmx_link_text	../programs/entry_lmx_link_text.lm2	ElLinkText\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text into an entry through `:lmx`
 entry_lmx_link_address	../programs/entry_lmx_link_address.lm2	ElLinkAddress\run	9	the address of a Structure into an entry through `:lmx`: it stands there
 entry_lmx_link_array	../programs/entry_lmx_link_array.lm2	ElLinkArray\run	7	the address of a declared Array through `:lmx`: stored
-entry_lmx_bare_number	../programs/entry_lmx_bare_number.lm2	ElBareNumber\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a number into an entry through `:@`
+entry_lmx_bare_number	../programs/entry_lmx_bare_number.lm2	ElBareNumber\run	abort	a bare @ is no proof of what it holds: the number is refused as the program runs
 entry_lmx_bare_text	../programs/entry_lmx_bare_text.lm2	ElBareText\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	a text into an entry through `:@`
 entry_lmx_bare_address	../programs/entry_lmx_bare_address.lm2	ElBareAddress\run	9	the address of a Structure into an entry through `:@`: it stands there
 entry_lmx_bare_array	../programs/entry_lmx_bare_array.lm2	ElBareArray\run	7	the address of a declared Array through `:@`: stored
@@ -3062,8 +3062,8 @@ merge_held_own_link	../programs/merge_held_own_link.lm2	Mh3\run	14	a branch with
 merge_held_one_only	../programs/merge_held_one_only.lm2	Mh4\run	10	what is `immutable` alone is copied
 merge_held_read	../programs/merge_held_read.lm2	Mh5\run	85	the branch is read through the copy; the rest of the copy is its own
 merge_held_twice	../programs/merge_held_twice.lm2	Mh6\run	11	two references to one branch stay one
-merge_held_mutable	../programs/merge_held_mutable.lm2	Probe\run	abort	the branch refers to a Structure that is not immutable: refused, not hidden by copying (LMX_semantics 14.3.3, 9.3.2)
-merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	Probe\run	abort	the same by a path
+merge_held_mutable	../programs/merge_held_mutable.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before
+merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	refused when the graph is taken; at the merge before
 merge_held_immutable_target	../programs/merge_held_immutable_target.lm2	Probe\run	2	it refers to another immutable Structure: kept
 dispatch_int	../programs/dispatch_int.lm2	Di1\run	14	the branch `int:` takes an int; a second `case` stands beside
 dispatch_double	../programs/dispatch_double.lm2	Di2\run	13	the branch of the second `case` takes a double
@@ -3101,7 +3101,7 @@ numbered_const_one_line	../programs/numbered_const_one_line.lm2	Probe\run	96	`(1
 numbered_const_two_lines	../programs/numbered_const_two_lines.lm2	Probe\run	3	two `import:` lines of the group
 numbered_const_none	../programs/numbered_const_none.lm2	Probe\run	refused:11 the occurrence selects no field of that name k in Probe\run	a number that no source gives
 numbered_const_bare	../programs/numbered_const_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	the bare name of two sources
-numbered_const_own_first	../programs/numbered_const_own_first.lm2	Probe\run	21	the places of the method are nearer than what is imported
+numbered_const_own_first	../programs/numbered_const_own_first.lm2	Probe\run	96	the numbers go in the order written: the two sources of the `import:` line, then the own ones; was 21, by the reading that own places are nearer
 dispatch_structure_second	../programs/dispatch_structure_second.lm2	Probe\run	15	`p :@S @S` passes a branch of another Structure and fits the one whose fields S has
 dispatch_structure_order	../programs/dispatch_structure_order.lm2	Probe\run	25	the first branch that S satisfies, before the one of its own TYPE
 dispatch_structure_none	../programs/dispatch_structure_none.lm2	Probe\run	refused:11 dispatch: no branch of the case has this method and takes this material (LMX_semantics :2321) Args in Probe\run	a field of another TYPE, a field that is not there
@@ -3169,3 +3169,303 @@ import_outside	import_outside.lm2	Root\run	refused:15 A name that is not declare
 import_inner_wins	import_inner_wins.lm2	Root\run	3	an inner `import:` shadows an outer one of the same name: 3 wins over 8
 sizes_vector	sizes_vector.lm2	Probe\run	0	[](sizes) with a written list, []([2 3]), taken once
 sizes_vector_letter	sizes_vector_letter.lm2	-	77	the same by a letter
+operators_registry_generic	../programs/operators_registry_generic.lm2	Probe\run	84	s0618/01b: a registry with a method of an automatic TYPE, called by name
+generic_field_printed	../programs/generic_field_printed.lm2	GenericFieldPrinted\run	0	the address of a method of an automatic TYPE in a field is printed as its path from a Structure that holds both
+letters_bigint_reply	../programs/letters_bigint_reply.lm2	-	0	packages: number; a bigint of several words over a letter and back, kept and read turns later
+parser_twice	parser_twice.lm2	ParserTwiceCheck\run	0	two parsers of one context
+array_from_value	array_from_value.lm2	Probe\run	0	an Array from `?:` of Arrays, from a method result and from a path
+array_from_value_letter	array_from_value_letter.lm2	-	77	the same by a letter
+finally_catch_fails	finally_catch_fails.lm2	-	6	a root with a `finally:` whose last call fails under a `catch:` of the root: the handler gives the root's value
+finally_catch_ok	finally_catch_ok.lm2	-	6	the same where the call does not fail: its value is the root's
+finally_catch_group_fails	finally_catch_group_fails.lm2	-	6	the call and the `catch:` in a group after `---`: the handler's value
+finally_catch_group_ok	finally_catch_group_ok.lm2	-	6	the same group where the call does not fail
+finally_catch_once	finally_catch_once.lm2	-	6	the action runs once: a turn ends in the handler, the next turn reads one run
+immutable_build_plain	../programs/immutable_build_plain.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	a reference to an ordinary Structure
+immutable_build_path	../programs/immutable_build_path.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	the same by a path
+immutable_build_nested	../programs/immutable_build_nested.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	in a Structure inside the branch
+immutable_build_one_line	../programs/immutable_build_one_line.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in Probe\immutable	`immutable: Holder: link :@ @Mutable` on one line
+immutable_build_inside	../programs/immutable_build_inside.lm2	Probe\run	3	a reference into the branch
+immutable_build_method	../programs/immutable_build_method.lm2	Probe\run	9	the address of a method, called through the field
+immutable_build_const	../programs/immutable_build_const.lm2	Probe\run	5	`const:` is not named by the rule
+immutable_interp	immutable_interp.lm2	ImmutableInterp\run	0	the same rule asked of the interpreter: four texts refused by its words, five accepted
+copied_reads	copied_reads.lm2	CopiedReads\turn	0	a made Thread reads from its copy: its own group (30), a Structure of the module (7), a place of the program's Structure as it stood when the Thread was made (2) (book 15.8.1)
+copy_path_read_refused	../programs/copy_path_read_refused.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	a path from outside into a Structure written as a copy (LMX_semantics 14.3, 17.3.11)
+copy_frame_shared	../programs/copy_frame_shared.lm2	Probe\run	7	a write into the source is seen through its copy in the frame
+copy_frame_other	../programs/copy_frame_other.lm2	Probe\run	8	the other field of the copy in the frame
+copy_frame_store	../programs/copy_frame_store.lm2	Probe\run	33	a store through the copy in the frame goes into the shared record
+copy_own_method	../programs/copy_own_method.lm2	Probe\run	13	the own method of a Structure written as a copy reads the fields of the source
+type_path_taken	../programs/type_path_taken.lm2	Probe\run	3	a TYPE written as a path, `p :@D\const\Inner`, is taken and read
+type_path_taken_letter	../programs/type_path_taken_letter.lm2	-	3	a TYPE written as a path, `p :@D\const\Inner`, is taken and read (the interpreter, by a letter)
+type_path_bare	../programs/type_path_bare.lm2	Probe\run	3	the same without a value
+type_path_bare_letter	../programs/type_path_bare_letter.lm2	-	3	the same without a value (the interpreter, by a letter)
+type_path_through	../programs/type_path_through.lm2	Probe\run	refused:11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name	a path in a TYPE passes over no modifier block: the words of a step
+type_path_through_letter	../programs/type_path_through_letter.lm2	-	126	a path in a TYPE passes over no modifier block: the words of a step (the interpreter, by a letter)
+type_path_bare_through	../programs/type_path_bare_through.lm2	Probe\run	refused:11 a step of a path takes a physical field: the field stands under a modifier, which the path has to name	the same without a value
+type_path_bare_through_letter	../programs/type_path_bare_through_letter.lm2	-	126	the same without a value (the interpreter, by a letter)
+inner_every_assign	../programs/inner_every_assign.lm2	Probe\run	8	the value of an assignment
+inner_every_assign_letter	../programs/inner_every_assign_letter.lm2	-	8	the value of an assignment (the interpreter, by a letter)
+inner_every_bool	../programs/inner_every_bool.lm2	Probe\run	5	a bool
+inner_every_bool_letter	../programs/inner_every_bool_letter.lm2	-	5	a bool (the interpreter, by a letter)
+inner_every_call_declaration	../programs/inner_every_call_declaration.lm2	Probe\run	96	in an operand of an actual the declaration belongs to the caller: 352 as an exit
+inner_every_call_declaration_letter	../programs/inner_every_call_declaration_letter.lm2	-	96	in an operand of an actual the declaration belongs to the caller: 352 as an exit (the interpreter, by a letter)
+inner_every_call_named	../programs/inner_every_call_named.lm2	Probe\run	96	in an operand of a named actual `x := 1 + (w :int 2)`: 352 as an exit
+inner_every_call_named_letter	../programs/inner_every_call_named_letter.lm2	-	96	in an operand of a named actual `x := 1 + (w :int 2)`: 352 as an exit (the interpreter, by a letter)
+inner_every_cast	../programs/inner_every_cast.lm2	Probe\run	6	under a cast
+inner_every_cast_letter	../programs/inner_every_cast_letter.lm2	-	6	under a cast (the interpreter, by a letter)
+inner_every_char	../programs/inner_every_char.lm2	Probe\run	131	a char
+inner_every_char_letter	../programs/inner_every_char_letter.lm2	-	131	a char (the interpreter, by a letter)
+inner_every_condition	../programs/inner_every_condition.lm2	Probe\run	9	in an `if:` condition
+inner_every_condition_letter	../programs/inner_every_condition_letter.lm2	-	9	in an `if:` condition (the interpreter, by a letter)
+inner_every_float	../programs/inner_every_float.lm2	Probe\run	4	a float
+inner_every_float_letter	../programs/inner_every_float_letter.lm2	-	4	a float (the interpreter, by a letter)
+inner_every_nested	../programs/inner_every_nested.lm2	Probe\run	140	a declaration in a declaration in an operand: 652 as an exit
+inner_every_nested_letter	../programs/inner_every_nested_letter.lm2	-	140	a declaration in a declaration in an operand: 652 as an exit (the interpreter, by a letter)
+inner_every_pointer	../programs/inner_every_pointer.lm2	Probe\run	14	a pointer
+inner_every_pointer_letter	../programs/inner_every_pointer_letter.lm2	-	14	a pointer (the interpreter, by a letter)
+inner_every_return	../programs/inner_every_return.lm2	Probe\run	7	the value of `return:`
+inner_every_return_letter	../programs/inner_every_return_letter.lm2	-	7	the value of `return:` (the interpreter, by a letter)
+inner_every_struct_pointer	../programs/inner_every_struct_pointer.lm2	Probe\run	6	a pointer to a Structure
+inner_every_struct_pointer_letter	../programs/inner_every_struct_pointer_letter.lm2	-	6	a pointer to a Structure (the interpreter, by a letter)
+inner_every_while_literal	../programs/inner_every_while_literal.lm2	Probe\run	6	a literal declaration in a `while:` condition is assigned at every check
+inner_every_while_literal_letter	../programs/inner_every_while_literal_letter.lm2	-	6	a literal declaration in a `while:` condition is assigned at every check (the interpreter, by a letter)
+inner_every_widths	../programs/inner_every_widths.lm2	Probe\run	143	short, size_t and long: 655 as an exit
+inner_every_widths_letter	../programs/inner_every_widths_letter.lm2	-	143	short, size_t and long: 655 as an exit (the interpreter, by a letter)
+inner_every_bigint	../programs/inner_every_bigint.lm2	Probe\run	1	packages: number; a bigint declared inside an expression
+inner_every_decimal	../programs/inner_every_decimal.lm2	Probe\run	1	packages: number; a decimal declared inside an expression
+actual_assign_pair_assign	../programs/actual_assign_pair_assign.lm2	Probe\run	71	`F(1 + (v := 2))` writes the input of the receiving call: the caller's v is unchanged (327 as an exit)
+actual_assign_pair_assign_letter	../programs/actual_assign_pair_assign_letter.lm2	-	71	`F(1 + (v := 2))` writes the input of the receiving call: the caller's v is unchanged (327 as an exit) (the interpreter, by a letter)
+actual_assign_pair_declare	../programs/actual_assign_pair_declare.lm2	Probe\run	96	`F(1 + (v :int 2))`, one letter apart: the caller declares v (352 as an exit)
+actual_assign_pair_declare_letter	../programs/actual_assign_pair_declare_letter.lm2	-	96	`F(1 + (v :int 2))`, one letter apart: the caller declares v (352 as an exit) (the interpreter, by a letter)
+actual_assign_assign_alone	../programs/actual_assign_assign_alone.lm2	Probe\run	32	the input v of the receiving call takes the assigned value
+actual_assign_assign_alone_letter	../programs/actual_assign_assign_alone_letter.lm2	-	32	the input v of the receiving call takes the assigned value (the interpreter, by a letter)
+actual_assign_nested	../programs/actual_assign_nested.lm2	Probe\run	83	each call takes the assignments of its own actuals
+actual_assign_nested_letter	../programs/actual_assign_nested_letter.lm2	-	83	each call takes the assignments of its own actuals (the interpreter, by a letter)
+actual_assign_given_twice	../programs/actual_assign_given_twice.lm2	Probe\run	refused:11 the call gives one input twice	an input given by name and by an assignment inside its own actual
+actual_assign_given_twice_letter	../programs/actual_assign_given_twice_letter.lm2	-	126	an input given by name and by an assignment inside its own actual (the interpreter, by a letter)
+actual_assign_guarded	../programs/actual_assign_guarded.lm2	Probe\run	refused:15 a named input assigned where C decides whether it is computed	an assignment C may skip gives no input
+actual_assign_guarded_letter	../programs/actual_assign_guarded_letter.lm2	-	126	an assignment C may skip gives no input (the interpreter, by a letter)
+inner_declaration_s0599_01a	../programs/inner_declaration_s0599_01a.lm2	Probe\run	6	s0599/01a: a declaration inside an expression gives the value assigned
+inner_declaration_s0599_01a_letter	../programs/inner_declaration_s0599_01a_letter.lm2	-	6	s0599/01a: a declaration inside an expression gives the value assigned (the interpreter, by a letter)
+inner_declaration_s0599_01b	../programs/inner_declaration_s0599_01b.lm2	Probe\run	9	s0599/01b
+inner_declaration_s0599_01b_letter	../programs/inner_declaration_s0599_01b_letter.lm2	-	9	s0599/01b (the interpreter, by a letter)
+inner_declaration_read_after	../programs/inner_declaration_read_after.lm2	Probe\run	8	the declared name is seen after the expression
+inner_declaration_read_after_letter	../programs/inner_declaration_read_after_letter.lm2	-	8	the declared name is seen after the expression (the interpreter, by a letter)
+inner_declaration_while	../programs/inner_declaration_while.lm2	Probe\run	34	a declaration in the condition of `while:` is assigned at every check
+inner_declaration_while_letter	../programs/inner_declaration_while_letter.lm2	-	34	a declaration in the condition of `while:` is assigned at every check (the interpreter, by a letter)
+inner_declaration_double	../programs/inner_declaration_double.lm2	Probe\run	5	the value is converted as in a declaration
+inner_declaration_double_letter	../programs/inner_declaration_double_letter.lm2	-	5	the value is converted as in a declaration (the interpreter, by a letter)
+inner_declaration_two	../programs/inner_declaration_two.lm2	Probe\run	11	two declarations in one expression
+inner_declaration_two_letter	../programs/inner_declaration_two_letter.lm2	-	11	two declarations in one expression (the interpreter, by a letter)
+inner_declaration_if	../programs/inner_declaration_if.lm2	Probe\run	14	a declaration in the condition of `if:`
+inner_declaration_if_letter	../programs/inner_declaration_if_letter.lm2	-	14	a declaration in the condition of `if:` (the interpreter, by a letter)
+model_block_read	model_block_read.lm2	Probe\run	7	a field of a block of the Model behind a pointer (s1430/05a)
+model_block_store	model_block_store.lm2	Probe\run	10	stored through the pointer into the block of the value, 5 + 5
+model_block_deep	model_block_deep.lm2	Probe\run	32	two blocks deep, then a field of the Model itself
+stored_test_data	stored_test_data.lm2	Probe\run	0	a stored test: is data: @ of it by a path is its address and the check does not run (s1548/03a, 9.1.5)
+c_moved_near	../programs/c_moved_near.lm2	CKeyProbe\run	22	s3527/01a: an overlapping c.memmove of the program
+c_moved_far	../programs/c_moved_far.lm2	CKeyProbe\run	11	s3527/01b: c.memmove behind the source
+c_measured	../programs/c_measured.lm2	CKeyProbe\run	2	a value taken from c.strlen
+block_step	block_step.lm2	Probe\run	0	a step by name through a bare place declared by a `@:` block
+block_step_letter	block_step_letter.lm2	-	77	the same by a letter
+bare_index	bare_index.lm2	Probe\run	0	an element through a bare pointer, read and written in the TYPE of its place
+bare_index_letter	bare_index_letter.lm2	-	77	the same by a letter
+failure_payload_c_probe	../programs/failure_payload_c_probe.lm2	-	0	packages: number; a failure reaches an ordinary catch with a bigint place in the written text: the C builds (red on 230: TCC)
+letters_bigint_failure	../programs/letters_bigint_failure.lm2	-	0	packages: number; a made Thread throws a declared failure with a bigint over a letter
+field_owner_failure	../programs/field_owner_failure.lm2	Probe\run	37	a method that takes a place of an owner above it and declares a failure, called through a field: 36, and the failure is caught
+field_owner_failure_other	../programs/field_owner_failure_other.lm2	Probe\run	78	another method stored into the field: it is called by its address, with the inputs and the place of the failure: 72 + 5 + 1
+field_owner_failure_value	../programs/field_owner_failure_value.lm2	Probe\run	44	the failure carries a value: 36 + 8
+field_owner_failure_none	../programs/field_owner_failure_none.lm2	Probe\run	6	no input at all: the place of the failure alone is handed by the address
+group_names_apart	group_names_apart.lm2	Probe\run	21	a group assignment and a returned group in one method: the temporaries named apart; three swaps of (1 2) give 21
+mark_after_value	../programs/mark_after_value.lm2	MarkProbe\run	7	s3215/01a: the mark after the value goes beside the declaration
+mark_after_value_letter	../programs/mark_after_value_letter.lm2	-	7	the same by a letter
+mark_cells_counted	../programs/mark_cells_counted.lm2	MarkProbe\run	3	the mark, the declaration, the mark
+mark_cells_counted_letter	../programs/mark_cells_counted_letter.lm2	-	3	the same by a letter
+mark_then_value	../programs/mark_then_value.lm2	MarkProbe\run	73	x is 7; the mark and 8 are the next two cells
+mark_then_value_letter	../programs/mark_then_value_letter.lm2	-	73	the same by a letter
+mark_inside_leading	../programs/mark_inside_leading.lm2	MarkProbe\run	7	a mark between the TYPE and the value: read, the mark standing before (was refused by words)
+mark_inside_leading_letter	../programs/mark_inside_leading_letter.lm2	-	7	a mark between the TYPE and the value: read, the mark standing before (was refused by words)
+mark_inside_before_sign	../programs/mark_inside_before_sign.lm2	MarkProbe\run	8	a mark before a sign in the value: 8 (was refused by words)
+mark_inside_before_sign_letter	../programs/mark_inside_before_sign_letter.lm2	-	8	a mark before a sign in the value: 8 (was refused by words)
+mark_round_trip	../programs/mark_round_trip.lm2	MarkTrip\run	0	toLmx, fromLmx, toLmx: the same text
+thread_copied_throws	thread_copied_throws.lm2	CopiedThrows\turn	0	a made Thread holds the failure list its method names; a post catch takes it, copied list or name, compiled and read
+thread_copied_throws_program	../programs/thread_copied_throws_program.lm2	-	0	a made Thread holds the failure list its method names (copied or written): a post catch takes the failure; compiled
+fence3_ok	../programs/fence/fence3_ok.lmx	Probe\run	0	a pure line of 3 hashes opens and closes a raw comment; the body is text
+fence80_ok	../programs/fence/fence80_ok.lmx	Probe\run	0	80 hashes: the longest fence
+hash81_comment	../programs/fence/hash81_comment.lmx	Probe\run	refused:9 unexpected character	as today: the released reader refuses it too (`#` glued to the next sign is no comment)
+hash_text_comment	../programs/fence/hash_text_comment.lmx	Probe\run	refused:9 unexpected character	as today: the released reader refuses it too (`#` glued to the next sign is no comment)
+hash_two_comment	../programs/fence/hash_two_comment.lmx	Probe\run	refused:9 unexpected character	as today: the released reader refuses it too (`#` glued to the next sign is no comment)
+hash_indented_comment	../programs/fence/hash_indented_comment.lmx	Probe\run	refused:9 unexpected character	as today: the released reader refuses it too (`#` glued to the next sign is no comment)
+hash3_unclosed	../programs/fence/hash3_unclosed.lmx	-	refused:9 unterminated raw comment	an unclosed hash fence: refused by words
+rt_printer_hash	../programs/fence/rt_printer_hash.lmx	Probe\run	0	round trip of a raw comment inside a group: the text written, read and written again is the same; the fence is longer than every pure line inside
+memory_many_comments	../programs/fence/memory_many_comments.lmx	Probe\run	0	4000 ordinary comments and no fence: the memory of before (674 MB), no growth per comment
+fence_end_no_newline	../programs/fence/fence_end_no_newline.lmx	Probe\run	0	a fence at the very end of the file, without a newline
+hash_space_comment	../programs/fence/hash_space_comment.lmx	Probe\run	0	a line comment with a space after the sign and `###` words inside: accepted, as today
+import_own_group_own_bare	../programs/import_own_group_own_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	own in the DATA of the group, `import:` in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_group_own_0	../programs/import_own_group_own_0.lm2	Probe\run	1	own in the DATA of the group, `import:` in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_group_own_1	../programs/import_own_group_own_1.lm2	Probe\run	6	own in the DATA of the group, `import:` in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_bare	../programs/import_own_method_own_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	`import:` and then an own one, both in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_0	../programs/import_own_method_own_0.lm2	Probe\run	6	`import:` and then an own one, both in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_method_own_1	../programs/import_own_method_own_1.lm2	Probe\run	2	`import:` and then an own one, both in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_called_bare	../programs/import_own_called_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name read in Probe\run	a method of the group and one of an `import:` in the method: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_called_0	../programs/import_own_called_0.lm2	Probe\run	3	a method of the group and one of an `import:` in the method: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_called_1	../programs/import_own_called_1.lm2	Probe\run	8	a method of the group and one of an `import:` in the method: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_bare	../programs/import_own_group_both_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	`import:` and then an own one, both in the DATA of the group: the bare name is ambiguous (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_0	../programs/import_own_group_both_0.lm2	Probe\run	6	`import:` and then an own one, both in the DATA of the group: the number 0 (LMX_semantics 5.4.1, 7.1)
+import_own_group_both_1	../programs/import_own_group_both_1.lm2	Probe\run	1	`import:` and then an own one, both in the DATA of the group: the number 1 (LMX_semantics 5.4.1, 7.1)
+import_own_inner_own	../programs/import_own_inner_own.lm2	Probe\run	2	an own name of a nested block hides the imported one of the method (LMX_semantics 5.4.1, 7.1)
+import_own_inner_import	../programs/import_own_inner_import.lm2	Probe\run	6	the imported name of a nested block hides the own one of the method (LMX_semantics 5.4.1, 7.1)
+import_own_outer	../programs/import_own_outer.lm2	Outer\Probe\run	6	the imported name of the method hides the own one of an outer group (LMX_semantics 5.4.1, 7.1)
+import_own_same_twice	../programs/import_own_same_twice.lm2	Probe\run	6	one source named by two lines gives one name (LMX_semantics 5.4.1, 7.1)
+numbered_const_own_last	../programs/numbered_const_own_last.lm2	Probe\run	21	the own declarations behind an `import:` line of two sources bear the numbers 2 and 3 (LMX_semantics 5.4.1, 7.1)
+import_own_path_method	../programs/import_own_path_method.lm2	Probe\run	3	a path reads what is written in the Structure: its own method, though an `import:` of the caller gives the name too (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_path_group	../programs/import_own_path_group.lm2	Probe\run	5	a step of a path takes the group written in the Structure; what its `import:` line gives is of a frame (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_group_bare	../programs/import_own_group_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name tool in Own\asked\run	the first name of a path is looked up from within: a group of the level and one of its `import:` line (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_group_inside	../programs/import_own_group_inside.lm2	Probe\run	5	the same by its full path, as the Commander writes it (LMX_semantics 5.4.1, 7.1, 17.3.11)
+import_own_path_value	../programs/import_own_path_value.lm2	Probe\run	2	a path to a value reads what is written in the Structure, though its `import:` line gives the name too (LMX_semantics 5.4.1, 7.1, 17.3.11)
+array_op_own_assign_square	../programs/array_op_own_assign_square.lm2	Probe\run	25	a := a * a writes into a
+array_op_own_assign_square_letter	../programs/array_op_own_assign_square_letter.lm2	-	25	a := a * a writes into a (the interpreter, by a letter)
+array_op_own_compare_int_refused	../programs/array_op_own_compare_int_refused.lm2	Probe\run	refused:11 a comparison of Arrays gives an Array of bool, which an Array of other elements does not receive	a comparison does not go into an int Array
+array_op_own_compare_int_refused_letter	../programs/array_op_own_compare_int_refused_letter.lm2	-	126	a comparison does not go into an int Array (the interpreter, by a letter)
+array_op_own_vector_matrix	../programs/array_op_own_vector_matrix.lm2	Probe\run	130	vector [*] matrix
+array_op_own_vector_matrix_letter	../programs/array_op_own_vector_matrix_letter.lm2	-	130	vector [*] matrix (the interpreter, by a letter)
+array_op_s0710_01a	../programs/array_op_s0710_01a.lm2	Probe\run	19	the book: a [*] b
+array_op_s0710_01a_letter	../programs/array_op_s0710_01a_letter.lm2	-	19	the book: a [*] b (the interpreter, by a letter)
+array_op_s0710_02a	../programs/array_op_s0710_02a.lm2	Probe\run	32	the book: a .(0)* b
+array_op_s0710_02a_letter	../programs/array_op_s0710_02a_letter.lm2	-	32	the book: a .(0)* b (the interpreter, by a letter)
+array_op_s1_add	../programs/array_op_s1_add.lm2	Probe\run	36	elementwise +
+array_op_s1_add_letter	../programs/array_op_s1_add_letter.lm2	-	36	elementwise + (the interpreter, by a letter)
+array_op_s1_assign_back	../programs/array_op_s1_assign_back.lm2	Probe\run	70	a := a * b
+array_op_s1_assign_back_letter	../programs/array_op_s1_assign_back_letter.lm2	-	70	a := a * b (the interpreter, by a letter)
+array_op_s1_compare	../programs/array_op_s1_compare.lm2	Probe\run	0	elementwise comparison into bool
+array_op_s1_compare_letter	../programs/array_op_s1_compare_letter.lm2	-	0	elementwise comparison into bool (the interpreter, by a letter)
+array_op_s1_declared_place	../programs/array_op_s1_declared_place.lm2	Probe\run	32	the result declared in its place
+array_op_s1_declared_place_letter	../programs/array_op_s1_declared_place_letter.lm2	-	32	the result declared in its place (the interpreter, by a letter)
+array_op_s1_depth0	../programs/array_op_s1_depth0.lm2	Probe\run	70	.(0) selects all axes
+array_op_s1_depth0_letter	../programs/array_op_s1_depth0_letter.lm2	-	70	.(0) selects all axes (the interpreter, by a letter)
+array_op_s1_depth2	../programs/array_op_s1_depth2.lm2	Probe\run	70	.(2) on rank 2
+array_op_s1_depth2_letter	../programs/array_op_s1_depth2_letter.lm2	-	70	.(2) on rank 2 (the interpreter, by a letter)
+array_op_s1_mul	../programs/array_op_s1_mul.lm2	Probe\run	70	elementwise *
+array_op_s1_mul_letter	../programs/array_op_s1_mul_letter.lm2	-	70	elementwise * (the interpreter, by a letter)
+array_op_s1_scalar	../programs/array_op_s1_scalar.lm2	Probe\run	20	a scalar operand
+array_op_s1_scalar_letter	../programs/array_op_s1_scalar_letter.lm2	-	20	a scalar operand (the interpreter, by a letter)
+array_op_s1_refuse_shape_depth	../programs/array_op_s1_refuse_shape_depth.lm2	Probe\run	refused:11 the sizes of the axes of the traversal do not agree	other shapes under .(0)*
+array_op_s1_refuse_shape_depth_letter	../programs/array_op_s1_refuse_shape_depth_letter.lm2	-	126	other shapes under .(0)* (the interpreter, by a letter)
+array_op_s1_refuse_shape_mul	../programs/array_op_s1_refuse_shape_mul.lm2	Probe\run	refused:11 the sizes of the axes of the traversal do not agree	other shapes
+array_op_s1_refuse_shape_mul_letter	../programs/array_op_s1_refuse_shape_mul_letter.lm2	-	126	other shapes (the interpreter, by a letter)
+array_op_s3_assign_matrix	../programs/array_op_s3_assign_matrix.lm2	Probe\run	134	a := a [*] b
+array_op_s3_assign_matrix_letter	../programs/array_op_s3_assign_matrix_letter.lm2	-	134	a := a [*] b (the interpreter, by a letter)
+array_op_s3_matrix_matrix	../programs/array_op_s3_matrix_matrix.lm2	Probe\run	134	matrix [*] matrix
+array_op_s3_matrix_matrix_letter	../programs/array_op_s3_matrix_matrix_letter.lm2	-	134	matrix [*] matrix (the interpreter, by a letter)
+array_op_s3_matrix_vector	../programs/array_op_s3_matrix_vector.lm2	Probe\run	56	matrix [*] vector
+array_op_s3_matrix_vector_letter	../programs/array_op_s3_matrix_vector_letter.lm2	-	56	matrix [*] vector (the interpreter, by a letter)
+L01_greek_name	../programs/greek_name.lm2	Probe\run	6	Greek letters as bare names, the probe as it is
+L02_russian_name	../programs/russian_name.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a Russian word as a bare name, the probe as it is; the rule refuses it by design (opus, fable_pc, author): expected REFUSED
+L03_greek_entry	../programs/greek_entry.lm2	Probe\α	6	entry: the method named by a Greek letter
+L04_russian_entry	../programs/russian_entry.lm2	Probe\число	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	entry: the method named by a Russian word; refused by the words of the rule at the method (opus): expected REFUSED
+L05_group_psi	../programs/group_psi.lm2	Ψ\run	6	the group named by a Greek capital letter
+L06_input_by_name	../programs/input_by_name.lm2	Probe\run	6	a Greek input called by name (ε := 3)
+L07_input_by_path	../programs/input_by_path.lm2	Probe\run	6	a Greek input called by path (twice(3))
+L08_field_letter	../programs/field_letter.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a Russian field of a group read by path; a DATA field of the group that holds the method run, the input of run (opus): expected REFUSED
+L09_throws_letter	../programs/throws_letter.lm2	-	6	a failure named by a Greek capital letter in throws:, caught at the root
+L10_pi_double	../programs/pi_double.lm2	Probe\run	58	π as a double field, arithmetic without bigint; the exit code is 314 mod 256 (opus): expected 58
+L11_loop_label	../programs/loop_label_letters.lm2	LoopLabel\run	0	a label named by a Russian word: continue and break select the outer loop
+L12_const_letters	../programs/const_letters.lm2	Ω\run	6	a constant field π in a group named by a Greek capital letter
+L13_sys_names_roundtrip	sys_names_roundtrip.lm2	SysNamesRoundtrip\run	0	sys.toLmx and sys.fromLmx keep Russian and Greek names: the same bytes on the second write
+alpha_local	../programs/alpha_local.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a local named by the capital Alpha, CE 91 (opus): refused by words
+omicron_local	../programs/omicron_local.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a local named by the small omicron, CE BF (opus): refused by words
+alpha_method	../programs/alpha_method.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a method named by the capital Alpha, called from run (opus): refused by words
+P1_cena_bare_call	../programs/cena_bare_call.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	a method named by a bare Russian word, declared and called by its path D\цена(): refused by words
+P2_cena_backquoted_call	../programs/cena_backquoted_call.lm2	Probe\run	11	the same method with the name in backquotes: works
+L01_letter	../programs/greek_name_letter.lm2	-	6	the probe, its run asked by post from the BookDriver tail (interpreter road)
+L02_letter	../programs/russian_name_letter.lm2	-	126	a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes
+L06_letter	../programs/input_by_name_letter.lm2	-	6	a Greek input called by name, asked by post (interpreter road)
+L07_letter	../programs/input_by_path_letter.lm2	-	6	a Greek input called by path, asked by post (interpreter road)
+L08_letter	../programs/field_letter_letter.lm2	-	126	a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes
+L10_letter	../programs/pi_double_letter.lm2	-	58	π as a double field, asked by post (interpreter road); the exit code is 314 mod 256
+L11_letter	../programs/loop_label_letters_letter.lm2	-	0	a label named by a Russian word, asked by post (interpreter road)
+L13_letter	sys_names_roundtrip_letter.lm2	-	0	sys.toLmx and sys.fromLmx with Russian and Greek names, asked by post (interpreter road)
+alpha_local_letter	../programs/alpha_local_letter.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	interpreter road: a local named by the capital Alpha: refused by words
+omicron_local_letter	../programs/omicron_local_letter.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	interpreter road: a local named by the small omicron: refused by words
+alpha_method_letter	../programs/alpha_method_letter.lm2	Probe\run	refused:11 a bare name of executed code has a letter outside the Greek letters of grammar 1.2: write the name in backquotes	interpreter road: a method named by the capital Alpha, called from run: refused by words
+boundary_nested	../programs/boundary_nested.lm2	Probe\run	5	the boundary: a nested group with a Russian name, declared bare and read by a path with the name bare (the name in a path is data; rule_g0146_01a has D\цена) (compiled road)
+boundary_input	../programs/boundary_input.lm2	Probe\run	6	the boundary: an input of a method named in backquotes, declared and read (compiled road)
+boundary_nested_v2	../programs/boundary_nested_v2.lm2	Probe\run	6	the boundary: a bare Russian nested group declared in a group with a method, not read; the method reads the ASCII field b (compiled road)
+boundary_nested_letter	../programs/boundary_nested_letter.lm2	-	5	the same, the interpreter road (the program asked from the BookDriver tail)
+boundary_input_letter	../programs/boundary_input_letter.lm2	-	6	the same, the interpreter road
+boundary_nested_v2_letter	../programs/boundary_nested_v2_letter.lm2	-	6	the same, the interpreter road
+slice_list_store_letter	slice_list_store_letter.lm2	-	126	a written list into a slice is refused in words, not written as its address
+slice_list_fill_letter	slice_list_fill_letter.lm2	-	126	the same by `.:`
+mark_leading_value	../programs/mark_leading_value.lm2	MarkProbe\run	72	a mark between the TYPE and the value stands before the declaration: the mark, then the record
+mark_leading_value_letter	../programs/mark_leading_value_letter.lm2	-	72	the same by a letter
+mark_in_sum	../programs/mark_in_sum.lm2	MarkProbe\run	82	a mark before a sign in the value: 8, the mark before the declaration
+mark_in_sum_letter	../programs/mark_in_sum_letter.lm2	-	82	the same by a letter
+mark_in_code	../programs/mark_in_code.lm2	MarkProbe\run	8	the same in the code of a method
+mark_in_code_letter	../programs/mark_in_code_letter.lm2	-	8	the same by a letter
+mark_around_value	../programs/mark_around_value.lm2	MarkTrip\run	105	toLmx, fromLmx, toLmx; three marks and two records
+mark_leading_text	../programs/mark_leading_text.lm2	MarkProbe\run	36	a mark before a text value; marks inside a string stay
+mark_leading_text_letter	../programs/mark_leading_text_letter.lm2	-	36	the same by a letter
+mark_line_in_method	../programs/mark_line_in_method.lm2	MarkProbe\run	5	marks on their own lines in a method (230: the program did not start)
+mark_line_in_method_letter	../programs/mark_line_in_method_letter.lm2	-	5	the same by a letter
+rowtable_hashed	rowtable_hashed.lm2	RowTableHashedCheck\run	0	name table, hashed road, width 2: 300 puts with the growth, every key found, a replaced word, the even keys removed, settle after zeroing a third of the rest
+rowtable_width1	rowtable_width1.lm2	RowTableWidth1Check\run	0	name table, width 1: 100 keys with the growth, a duplicate, the first half removed, absent keys and key 0
+rowtable_width3	rowtable_width3.lm2	RowTableWidth3Check\run	0	name table, width 3: 40 appends with the growth, the cells read back, a donor prepended
+rowtable_judge	rowtable_judge.lm2	RowTableJudgeCheck\run	0	name table judge (mac-opus): room 8, header saved by hand, a zeroed journal, 13 new keys with the growth and replaced words, header restored, undone to 0, the old keys found, no new key found
+array_pointer_compare_local	../programs/array_pointer_compare_local.lm2	Probe\run	63	local pointers to Arrays: `=` and `!=` compare addresses, with 0 and with @a on either side
+array_pointer_compare_local_letter	../programs/array_pointer_compare_local_letter.lm2	-	63	local pointers to Arrays: `=` and `!=` compare addresses, with 0 and with @a on either side (the interpreter, by a letter)
+array_pointer_compare_input	../programs/array_pointer_compare_input.lm2	Probe\run	59	pointers to Arrays as inputs of a method compare addresses
+array_pointer_compare_input_letter	../programs/array_pointer_compare_input_letter.lm2	-	59	pointers to Arrays as inputs of a method compare addresses (the interpreter, by a letter)
+array_pointer_compare_field	../programs/array_pointer_compare_field.lm2	Probe\run	63	pointers to Arrays as fields of a Structure compare addresses
+array_pointer_compare_field_letter	../programs/array_pointer_compare_field_letter.lm2	-	63	pointers to Arrays as fields of a Structure compare addresses (the interpreter, by a letter)
+array_pointer_compare_address	../programs/array_pointer_compare_address.lm2	Probe\run	63	the address of an Array field, `@(Box\xs)`, compares as an address
+array_pointer_compare_address_letter	../programs/array_pointer_compare_address_letter.lm2	-	63	the address of an Array field, `@(Box\xs)`, compares as an address (the interpreter, by a letter)
+array_pointer_compare_result	../programs/array_pointer_compare_result.lm2	Probe\run	63	a method result of TYPE `@[]int` compares as an address
+array_pointer_compare_result_letter	../programs/array_pointer_compare_result_letter.lm2	-	63	a method result of TYPE `@[]int` compares as an address (the interpreter, by a letter)
+array_pointer_compare_arrays_stay	../programs/array_pointer_compare_arrays_stay.lm2	Probe\run	115	the names of Arrays stay Arrays under a sign; an input `@[]int` indexed and measured
+array_pointer_compare_arrays_stay_letter	../programs/array_pointer_compare_arrays_stay_letter.lm2	-	115	the names of Arrays stay Arrays under a sign; an input `@[]int` indexed and measured (the interpreter, by a letter)
+names_checkpoint	names_checkpoint.lm2	NamesCheckpoint\run	0	a table of names that grows inside a checkpoint: after the return the old names answer and the new ones are gone; after a kept one all answer
+array_depth_assign_mul	../programs/array_depth_assign_mul.lm2	Probe\run	12	`p := a .(0)* b`
+array_depth_assign_mul_letter	../programs/array_depth_assign_mul_letter.lm2	-	12	`p := a .(0)* b` (the interpreter, by a letter)
+array_depth_assign_mul_axes	../programs/array_depth_assign_mul_axes.lm2	Probe\run	32	`p := a .(2)* b`
+array_depth_assign_mul_axes_letter	../programs/array_depth_assign_mul_axes_letter.lm2	-	32	`p := a .(2)* b` (the interpreter, by a letter)
+array_depth_assign_add	../programs/array_depth_assign_add.lm2	Probe\run	12	`p := a .(0)+ b`
+array_depth_assign_add_letter	../programs/array_depth_assign_add_letter.lm2	-	12	`p := a .(0)+ b` (the interpreter, by a letter)
+array_depth_assign_compare	../programs/array_depth_assign_compare.lm2	Probe\run	10	`p := a .(0)= b` into bool
+array_depth_assign_compare_letter	../programs/array_depth_assign_compare_letter.lm2	-	10	`p := a .(0)= b` into bool (the interpreter, by a letter)
+array_depth_assign_cells_whole	../programs/array_depth_assign_cells_whole.lm2	Probe\run	refused:15 A depth that leaves cells of the Arrays whole is not written yet.	`p := a .(1)* b` leaves cells whole
+array_depth_assign_cells_whole_letter	../programs/array_depth_assign_cells_whole_letter.lm2	-	126	`p := a .(1)* b` leaves cells whole (the interpreter, by a letter)
+array_depth_assign_no_depth	../programs/array_depth_assign_no_depth.lm2	Probe\run	12	`p := a * b`
+array_depth_assign_no_depth_letter	../programs/array_depth_assign_no_depth_letter.lm2	-	12	`p := a * b` (the interpreter, by a letter)
+array_depth_assign_product	../programs/array_depth_assign_product.lm2	Probe\run	22	`p := a [*] b`
+array_depth_assign_product_letter	../programs/array_depth_assign_product_letter.lm2	-	22	`p := a [*] b` (the interpreter, by a letter)
+array_depth_assign_grouped	../programs/array_depth_assign_grouped.lm2	Probe\run	refused:15 An operator applied to a whole Array is not written yet.	`p := (a * b)`
+array_depth_assign_grouped_letter	../programs/array_depth_assign_grouped_letter.lm2	-	12	`p := (a * b)` (the interpreter, by a letter)
+array_depth_assign_field	../programs/array_depth_assign_field.lm2	Probe\run	98	`p := Box\xs`
+array_depth_assign_field_letter	../programs/array_depth_assign_field_letter.lm2	-	98	`p := Box\xs` (the interpreter, by a letter)
+array_depth_assign_slice	../programs/array_depth_assign_slice.lm2	Probe\run	refused:15 A name that is not declared here is not written yet.	`p := a[0:2]`
+array_depth_assign_slice_letter	../programs/array_depth_assign_slice_letter.lm2	-	56	`p := a[0:2]` (the interpreter, by a letter)
+array_depth_assign_filled	../programs/array_depth_assign_filled.lm2	Probe\run	77	`p := 7` fills
+array_depth_assign_filled_letter	../programs/array_depth_assign_filled_letter.lm2	-	77	`p := 7` fills (the interpreter, by a letter)
+array_depth_assign_deref	../programs/array_depth_assign_deref.lm2	Probe\run	refused:15 A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet.	`p := u@` of a pointer to an Array
+array_depth_assign_deref_letter	../programs/array_depth_assign_deref_letter.lm2	-	34	`p := u@` of a pointer to an Array (the interpreter, by a letter)
+array_depth_assign_field_depth	../programs/array_depth_assign_field_depth.lm2	Probe\run	refused:15 An operation over Arrays assigned to what is no local Array is not written yet.	into a field
+array_depth_assign_field_depth_letter	../programs/array_depth_assign_field_depth_letter.lm2	-	126	into a field (the interpreter, by a letter)
+array_depth_assign_field_plus	../programs/array_depth_assign_field_plus.lm2	Probe\run	refused:15 An operation over Arrays assigned to what is no local Array is not written yet.	`+` into a field
+array_depth_assign_field_plus_letter	../programs/array_depth_assign_field_plus_letter.lm2	-	126	`+` into a field (the interpreter, by a letter)
+array_depth_assign_input_depth	../programs/array_depth_assign_input_depth.lm2	Probe\run	12	into an input
+array_depth_assign_input_depth_letter	../programs/array_depth_assign_input_depth_letter.lm2	-	12	into an input (the interpreter, by a letter)
+array_depth_assign_input_plus	../programs/array_depth_assign_input_plus.lm2	Probe\run	8	`+` into an input
+array_depth_assign_input_plus_letter	../programs/array_depth_assign_input_plus_letter.lm2	-	8	`+` into an input (the interpreter, by a letter)
+array_depth_assign_plus	../programs/array_depth_assign_plus.lm2	Probe\run	8	`p := a + b`
+array_depth_assign_plus_letter	../programs/array_depth_assign_plus_letter.lm2	-	8	`p := a + b` (the interpreter, by a letter)
+array_depth_assign_add_whole	../programs/array_depth_assign_add_whole.lm2	Probe\run	refused:15 A depth that leaves cells of the Arrays whole is not written yet.	`p := a .(1)+ b` leaves cells whole
+array_depth_assign_add_whole_letter	../programs/array_depth_assign_add_whole_letter.lm2	-	126	`p := a .(1)+ b` leaves cells whole (the interpreter, by a letter)
+array_depth_assign_from_result	../programs/array_depth_assign_from_result.lm2	Probe\run	98	a pointer a method answers
+array_depth_assign_from_result_letter	../programs/array_depth_assign_from_result_letter.lm2	-	98	a pointer a method answers (the interpreter, by a letter)
+array_depth_assign_address	../programs/array_depth_assign_address.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	an address into an int Array
+array_depth_assign_address_letter	../programs/array_depth_assign_address_letter.lm2	-	126	an address into an int Array (the interpreter, by a letter)
+array_depth_assign_group_address	../programs/array_depth_assign_group_address.lm2	Probe\run	refused:11 the conversion table has no route from the TYPE of the value to the TYPE of the place	`(p y) := (@x 1)`: an address into the elements by a group is refused by words
+array_depth_assign_group_address_letter	../programs/array_depth_assign_group_address_letter.lm2	-	126	`(p y) := (@x 1)`: an address into the elements by a group is refused by words (the interpreter, by a letter)
+array_depth_assign_group_value	../programs/array_depth_assign_group_value.lm2	Probe\run	78	`(p y) := (7 1)`: one value of a group fills the elements, 78
+array_depth_assign_group_value_letter	../programs/array_depth_assign_group_value_letter.lm2	-	78	`(p y) := (7 1)`: one value of a group fills the elements, 78 (the interpreter, by a letter)
+array_depth_assign_group_array	../programs/array_depth_assign_group_array.lm2	Probe\run	35	`(p y) := (a 1)`: an Array of a group is copied, 35
+array_depth_assign_group_array_letter	../programs/array_depth_assign_group_array_letter.lm2	-	35	`(p y) := (a 1)`: an Array of a group is copied, 35 (the interpreter, by a letter)

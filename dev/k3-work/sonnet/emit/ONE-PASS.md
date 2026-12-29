@@ -45,5 +45,13 @@ the builder's arena in one chunk); making a Structure (0.45 G in `Graph\arena_pa
 Other large self costs of the same profile, not yet looked at (of the whole start, Reader and Builder included, so places to look, not savings): `Names\arena_slot_lookup` 0.80 G;
 `Records\value\type_of` 0.49; the arena's two allocation forms 0.74; the hash of a spelling 0.37; `Types\arena_to_ref_lmx\structure` and `\characters` 0.53; `memset` 0.25.
 
+**A third way, offered to fable_pc and opus (29 December, night).** A removes `Emit`'s walk but keeps the reader's tree beside the graph until the end: still two copies, and only 0.4 to
+0.7 G. **R: the Reader writes the graph itself**, and only what is going to be replaced is written into scratch: the reader's own temporaries (lists that grow, the operators'
+operands), a `:` Frame the builder will settle, a literal left as written (its TYPE is the builder's to choose). The builder settles in the graph and writes a replacement there once; what
+stays from scratch it copies. No `Emit`, no second tree, no tables in a builder's arena. Grounds: of a sample of the records that lie dead when all is written into the graph, about
+90 % are the Reader's and the operators' (words replaced 23 %, negative literals' TYPEs 22 %, infix operands 20 %, lists replaced 25 %), 10 % the builder's (a sample from the first
+chunks, `WRITE-ONCE.md`); `ReadState` already carries a scratch arena. **Estimate:** about −2 G (all of `Emit` but what moves into the builder), the start near 11 G, and a lower peak.
+**Risk:** every maker of a temporary must be found; one missed is a dead record, which the judge of 0 dead rows catches. Refusal: the reader writes into a neighbour arena (fifth).
+
 **To measure before code (finder, haiku):** how many records the settle rewrites in place, by kind; how many Structures end with another length than the input node has; how many cells are
 forward. If the second is large, A's first step (deciding the cells) costs more, and the estimate moves.

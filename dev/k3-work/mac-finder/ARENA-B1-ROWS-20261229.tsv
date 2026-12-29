@@ -1,0 +1,7 @@
+layout	file_line	place	insertion	note	resolved
+KernelLinkFields	build/texts/mc/f33/kernel/execution_roots.lm2:14,19,22	roots\execution_roots (голова списка)	head	new token fields\next := old head (:19); (roots\execution_roots)@ := token (:22)	да
+DoorDocument	build/texts/mc/f33/kernel/door.lm2:213 (комментарий очереди); :158–163 (снятие с головы)	хвост очереди: last cell .next	tail	документ ставится за последний, опубликован через next предыдущего; голова input\first только снимается	да
+ExchangeLeaving	build/texts/mc/f33/kernel/exchange.lm2:1420,1429,1431,1432	arena\leaving_last (хвост)	tail	если пусто — arena\leaving := made (:1429); иначе last\next := made (:1431); arena\leaving_last := made (:1432)	да
+GraphWalkState	build/texts/mc/f33/kernel/graph_walk.lm2:24	нет (локальный walk)	none	выделяется и заполняется; в список не вставляется	да
+AdmissionRow	build/texts/mc/f33/kernel/admission.lm2:232,393	walk\stack (массив строк)	none	массив, рост копированием (:393 wider), не вставка в голову	да
+BuilderStep	build/texts/mc/f33/kernel/builder.lm2:37,96	steps / grown (массив)	none	массив, рост копированием (:96), не вставка в голову	да

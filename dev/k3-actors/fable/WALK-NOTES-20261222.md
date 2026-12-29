@@ -4455,3 +4455,10 @@ at the making of a Thread. The book, 14.3.3 (ru :2606): «Merge копирует
 поля результата.» So the kernel is shallower than the book, and today `independent` would change almost nothing in
 the price of an instance. Put to the author as a fact with the choice (the kernel climbs, or the book is narrowed);
 nobody changes merge meanwhile.
+
+**Section 107, one more correction (29 Dec ~06:15; the author, my chat):** I asked him whether `independent` stands at
+the Array's declaration («the one that makes the instances»). His answer: «Каким образом independent у массива
+повлияет на merge?» It stands in the declaration of the MODEL: merge copies the Model and climbs the Model's lexical
+chain, so only the Model's own parent = 0 stops the climb. My reading by ru :260 («создаваемого значения») was wrong
+and should not have been asked: the mechanism answers it. For the price measure: `Model:` plain against
+`independent: Model: …`, the Array the same in both.

@@ -32,4 +32,6 @@ What is NOT made: a partial replacement (`x + B` keeps `B`), constants of other 
 # Owed beside it (29 December): `Xs\row[0]\n`
 
 `Xs: row :[2]Box`, the path `Xs\row[0]\n`: the translator writes `Xs->row[0]->n`, C that does not compile, on 233D and on 233M alike. With brackets, `(Xs\row[0])\n`, it refuses: «the place has no value to be read: it is
-declared without one». Which answer is right, that refusal or the field of an instance, is to be asked of the book first (an Array of Structures declared in DATA with no value); the raw C is wrong in either case.
+declared without one». The right answer is 5: a fixed Array of a Structure's TYPE
+holds new instances, each filled as by `merge(@Model, ())` (LMX_semantics, Arrays of Structures, `arr :[2]Model`: two new instances; mac-finder, ARRAY-OF-STRUCTURES-20261229.tsv). So the refusal in brackets is wrong too.
+mac-haiku shortens it (dev/k3-work/mac-haiku/named-row).

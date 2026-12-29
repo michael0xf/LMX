@@ -1,0 +1,27 @@
+# name	file	entry	expected	note
+xs_semicolon_rows_translator	programs/xs_semicolon_rows.lm2	Probe\run	26	by 12.1.2: written row boundaries flatten a rectangle
+xs_semicolon_rows_letter	programs/xs_semicolon_rows_letter.lm2	-	26	by 12.1.2: written row boundaries flatten a rectangle; the letter road
+xs_paren_rows_translator	programs/xs_paren_rows.lm2	Probe\run	26	(1 2 3) is a row-group like [1 2 3] (examples, 29 December): 26 on both roads
+xs_paren_rows_letter	programs/xs_paren_rows_letter.lm2	-	26	(1 2 3) is a row-group like [1 2 3] (examples, 29 December): 26 on both roads; the letter road
+xs_nested_brackets_translator	programs/xs_nested_brackets.lm2	Probe\run	26	by 12.1.2 (the nested form of its own examples)
+xs_nested_brackets_letter	programs/xs_nested_brackets_letter.lm2	-	26	by 12.1.2 (the nested form of its own examples); the letter road
+xs_structs_translator	programs/xs_structs.lm2	Probe\run	26	decided by examples: a structural element gives its own fields as one group (it fills a row)
+xs_structs_letter	programs/xs_structs_letter.lm2	-	26	decided by examples: a structural element gives its own fields as one group (it fills a row); the letter road
+xs_mixed_structs_flat_translator	programs/xs_mixed_structs_flat.lm2	Probe\run	26	decided by examples: a structural element gives its own fields as one group (it fills a row)
+xs_mixed_structs_flat_letter	programs/xs_mixed_structs_flat_letter.lm2	-	26	decided by examples: a structural element gives its own fields as one group (it fills a row); the letter road
+xs_flat_six_translator	programs/xs_flat_six.lm2	Probe\run	26	by 12.1.2: six elements fill both rows
+xs_flat_six_letter	programs/xs_flat_six_letter.lm2	-	26	by 12.1.2: six elements fill both rows; the letter road
+ys_four_structs_translator	programs/ys_four_structs.lm2	Probe\run	61	decided by examples: a structural element gives its own fields as one group (it fills a row)
+ys_four_structs_letter	programs/ys_four_structs_letter.lm2	-	61	decided by examples: a structural element gives its own fields as one group (it fills a row); the letter road
+ys_nested_structs_translator	programs/ys_nested_structs.lm2	Probe\run	61	decided by examples: a structural element gives its own fields as one group (it fills a row)
+ys_nested_structs_letter	programs/ys_nested_structs_letter.lm2	-	61	decided by examples: a structural element gives its own fields as one group (it fills a row); the letter road
+xs_ragged_rows_translator	programs/xs_ragged_rows.lm2	Probe\run	refused:11	by 12.1.2: contradictory rows are invalid
+xs_ragged_rows_letter	programs/xs_ragged_rows_letter.lm2	-	126	by 12.1.2: contradictory rows are invalid; the letter road
+xs_structs_wrong_shape_translator	programs/xs_structs_wrong_shape.lm2	Probe\run	refused:11	by 12.1.2: a list must hold exactly the extents
+xs_structs_wrong_shape_letter	programs/xs_structs_wrong_shape_letter.lm2	-	126	by 12.1.2: a list must hold exactly the extents; the letter road
+xs_struct_with_array_field_translator	programs/xs_struct_with_array_field.lm2	Probe\run	refused:11	decided by examples: a structure with an array field is a refusal
+xs_struct_with_array_field_letter	programs/xs_struct_with_array_field_letter.lm2	-	126	decided by examples: a structure with an array field is a refusal; the letter road
+xs_assign_structs_translator	programs/xs_assign_structs.lm2	Probe\run	26	decided by examples: a structural element gives its own fields as one group (it fills a row); the assignment compares the TYPEs (12.1.3)
+xs_assign_structs_letter	programs/xs_assign_structs_letter.lm2	-	26	decided by examples: a structural element gives its own fields as one group (it fills a row); the assignment compares the TYPEs (12.1.3); the letter road
+xs_call_sum_translator	programs/xs_call_sum.lm2	Probe\run	26	examples' form: Sum\of([Row1 Row2]), input [2][3]int, not [6]int; decided by examples: a structural element gives its own fields as one group (it fills a row)
+xs_call_sum_letter	programs/xs_call_sum_letter.lm2	-	26	examples' form: Sum\of([Row1 Row2]), input [2][3]int, not [6]int; decided by examples: a structural element gives its own fields as one group (it fills a row); the letter road

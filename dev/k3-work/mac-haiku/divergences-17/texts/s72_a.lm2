@@ -1,0 +1,14 @@
+# s72 14.3 2544: replacing that slot affects only it (smallest text for the divergence)
+SharedValue:
+    value :int 9
+SharedPair:
+    left :@ @SharedValue
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPair))
+        spare :@SharedValue (merge(@SharedValue, ()))
+        spare\value := 58
+        copied\left := spare
+        return: copied\left\value * 1000 + SharedPair\left\value
+end: Probe

@@ -1,0 +1,35 @@
+# s88 minimal (cut from rules-rows/D1/s88_a_letter.lm2, not run): two sources; m\bump() is called, then m\x is returned
+Original:
+    x :int 2
+    bump:
+        x := x + 1
+Replacement:
+    y :int 9
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Original @Replacement))
+        m\bump()
+        return: m\x
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

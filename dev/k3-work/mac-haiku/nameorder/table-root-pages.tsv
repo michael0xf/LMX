@@ -1,0 +1,5 @@
+file	unit	naming_line	naming_text	decl_line	decl_text	dangerous	by_index	outer_binding	note	data_body	class
+docs/spec/patterns/05_observer_comparison.md	block	19	        @:	22,24	        remember: ||         accumulate:	no	no	no	the group @: below remember: and accumulate: (opus, 29 December; model html/language.en.md)	data	agreed
+docs/spec/patterns/05_observer_comparison.en.md	block	19	        @:	22,24	        remember: ||         accumulate:	no	no	no	the same group move (opus, 29 December)	data	agreed
+docs/spec/patterns/LMX_Design_Patterns.ru.md	line	100	    selected :@ @twice	102	    twice:	no	no	no	same level: below the twice: block	data	agreed
+docs/spec/patterns/LMX_Design_Patterns.en.md	line	96	    selected :@ @twice	98	    twice:	no	no	no	same level: below the twice: block	data	agreed

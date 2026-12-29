@@ -1,0 +1,40 @@
+# s94 14.3.3 2607, smallest text: the copied reference is the one established copy, with no third copy; book value 10
+include: "<stddef.h>"
+
+Model:
+    x :int 3
+    me :@ 0
+    bump:
+        x := x + 1
+Holder:
+    me :@ @Model
+Probe:
+    return: int
+    run:
+        res :@ (merge(@Model @Holder))
+        seen :@Model (cast: (@Model) res\me)
+        seen\x := 9
+        seen\bump()
+        return: res\x
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

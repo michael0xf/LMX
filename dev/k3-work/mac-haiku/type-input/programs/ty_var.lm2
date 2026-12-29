@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+Probe:
+    return: int
+    run:
+        x :int 41
+        t :lmx type(x)
+        got :int Identity\identity(t x)
+        return: got + 1
+end: Probe

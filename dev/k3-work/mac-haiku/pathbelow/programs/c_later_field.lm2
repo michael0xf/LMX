@@ -1,0 +1,8 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        return: later
+    later :int 5
+end: Probe

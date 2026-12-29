@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+Row1:
+    x :int 1
+    y :int 2
+    z :int 3
+Row2:
+    x :int 4
+    y :int 5
+    z :int 6
+Holder:
+    arr :[3]int [1 2 3]
+Probe:
+    return: int
+    run:
+        xs :[2][3]int [1 2 3 4 5 6]
+        xs := [Row1 Row2]
+        return: xs[0][1] * 10 + xs[1][2]
+end: Probe

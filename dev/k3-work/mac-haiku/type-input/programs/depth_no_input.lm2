@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+Plain:
+    a :int
+    b :int
+    return: int
+    of:
+        return: a * 10 + b
+
+Probe:
+    return: int
+    run:
+        return: Plain\of(1 2 depth := 1)
+end: Probe

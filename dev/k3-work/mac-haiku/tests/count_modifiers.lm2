@@ -1,0 +1,167 @@
+# count_modifiers.lm2 (mac-haiku, 29 December 2026): the counts for mac-opus's table of the modifier words of the graph (request «modifier-count»).
+#
+# The walk starts at the top ancestor of the probe's graph (climbing by parent) and visits every Structure once. A child is taken only when its
+# parent is the node visited, so a link out of the graph does not lead the walk away. No recursion: the walk climbs by parent links, so its
+# depth is not limited by a stack.
+#
+# Printed per word (const, uninit, context, required, immutable, independent, case):
+#   nodes     Structures whose own name is the word;
+#   children  the direct children (all cells) of those Structures;
+#   cells     cells of any Structure whose slot name is the word.
+# Also: structures (every Structure visited, the top included); under (Structures with an immutable ancestor at any depth);
+# depth_sum and depth_max (steps from such a Structure up to its nearest immutable ancestor; a direct child is one step).
+include: "<stdio.h>"
+Probe:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        top :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        above :@KernelLmx top\parent
+        while: above != 0
+            top := above
+            above := top\parent
+        nodes :[7]int [0 0 0 0 0 0 0]
+        children :[7]int [0 0 0 0 0 0 0]
+        cellnamed :[7]int [0 0 0 0 0 0 0]
+        structures :int 0
+        under :int 0
+        depth_sum :int 0
+        depth_max :int 0
+        cur :@KernelLmx top
+        mark :int 1
+        running :int 1
+        while: running != 0
+            slots :@@ (cast: (@@) cur\storage)
+            n :int (cast: (int) cur\length)
+            if: mark != 0
+                structures := structures + 1
+                own :@KernelLmx Names\arena_address\lookup(arena (cast: (@) cur))
+                k :int 7
+                if: own != 0
+                    if: Printer\arena_name_word\equals(arena own "const") != 0
+                        k := 0
+                    if: Printer\arena_name_word\equals(arena own "uninit") != 0
+                        k := 1
+                    if: Printer\arena_name_word\equals(arena own "context") != 0
+                        k := 2
+                    if: Printer\arena_name_word\equals(arena own "required") != 0
+                        k := 3
+                    if: Printer\arena_name_word\equals(arena own "immutable") != 0
+                        k := 4
+                    if: Printer\arena_name_word\equals(arena own "independent") != 0
+                        k := 5
+                    if: Printer\arena_name_word\equals(arena own "case") != 0
+                        k := 6
+                if: k < 7
+                    nodes[k] := nodes[k] + 1
+                    children[k] := children[k] + n
+                i :int 0
+                while: i < n
+                    if: slots[i] != 0
+                        slot_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) slots[i]))
+                        if: slot_name != 0
+                            w :int 7
+                            if: Printer\arena_name_word\equals(arena slot_name "const") != 0
+                                w := 0
+                            if: Printer\arena_name_word\equals(arena slot_name "uninit") != 0
+                                w := 1
+                            if: Printer\arena_name_word\equals(arena slot_name "context") != 0
+                                w := 2
+                            if: Printer\arena_name_word\equals(arena slot_name "required") != 0
+                                w := 3
+                            if: Printer\arena_name_word\equals(arena slot_name "immutable") != 0
+                                w := 4
+                            if: Printer\arena_name_word\equals(arena slot_name "independent") != 0
+                                w := 5
+                            if: Printer\arena_name_word\equals(arena slot_name "case") != 0
+                                w := 6
+                            if: w < 7
+                                cellnamed[w] := cellnamed[w] + 1
+                    i := i + 1
+                steps :int 1
+                depth :int 0
+                found_up :int 0
+                up :@KernelLmx cur\parent
+                while: up != 0 && found_up = 0
+                    upname :@KernelLmx Names\arena_address\lookup(arena (cast: (@) up))
+                    if: upname != 0
+                        if: Printer\arena_name_word\equals(arena upname "immutable") != 0
+                            depth := steps
+                            found_up := 1
+                    if: found_up = 0
+                        up := up\parent
+                        steps := steps + 1
+                if: found_up != 0
+                    under := under + 1
+                    depth_sum := depth_sum + depth
+                    if: depth > depth_max
+                        depth_max := depth
+                mark := 0
+            nxt :@KernelLmx 0
+            j :int 0
+            while: j < n && nxt = 0
+                if: slots[j] != 0
+                    if: Records\value\type_of((cast: (@byte) slots[j])) = Types\arena_to_ref_lmx\structure(arena)
+                        kid :@KernelLmx (cast: (@KernelLmx) slots[j])
+                        if: kid\parent = cur
+                            nxt := kid
+                j := j + 1
+            if: nxt != 0
+                cur := nxt
+                mark := 1
+            if: nxt = 0
+                finished :int 0
+                found :int 0
+                while: found = 0 && finished = 0
+                    if: cur = top
+                        finished := 1
+                    if: finished = 0
+                        p :@KernelLmx cur\parent
+                        pslots :@@ (cast: (@@) p\storage)
+                        pn :int (cast: (int) p\length)
+                        q :int 0
+                        while: q < pn && (cast: (@) pslots[q]) != (cast: (@) cur)
+                            q := q + 1
+                        q := q + 1
+                        sib :@KernelLmx 0
+                        while: q < pn && sib = 0
+                            if: pslots[q] != 0
+                                if: Records\value\type_of((cast: (@byte) pslots[q])) = Types\arena_to_ref_lmx\structure(arena)
+                                    s :@KernelLmx (cast: (@KernelLmx) pslots[q])
+                                    if: s\parent = p
+                                        sib := s
+                            q := q + 1
+                        if: sib != 0
+                            cur := sib
+                            mark := 1
+                            found := 1
+                        if: sib = 0
+                            cur := p
+                if: finished != 0
+                    running := 0
+        c.printf("structures %d\n" structures)
+        c.fflush(c.stdout)
+        c.printf("under immutable %d depth sum %d depth max %d\n" under depth_sum depth_max)
+        c.fflush(c.stdout)
+        c.printf("const nodes %d children %d cells %d\n" nodes[0] children[0] cellnamed[0])
+        c.fflush(c.stdout)
+        c.printf("uninit nodes %d children %d cells %d\n" nodes[1] children[1] cellnamed[1])
+        c.fflush(c.stdout)
+        c.printf("context nodes %d children %d cells %d\n" nodes[2] children[2] cellnamed[2])
+        c.fflush(c.stdout)
+        c.printf("required nodes %d children %d cells %d\n" nodes[3] children[3] cellnamed[3])
+        c.fflush(c.stdout)
+        c.printf("immutable nodes %d children %d cells %d\n" nodes[4] children[4] cellnamed[4])
+        c.fflush(c.stdout)
+        c.printf("independent nodes %d children %d cells %d\n" nodes[5] children[5] cellnamed[5])
+        c.fflush(c.stdout)
+        c.printf("case nodes %d children %d cells %d\n" nodes[6] children[6] cellnamed[6])
+        c.fflush(c.stdout)
+        # never run: a method that reads the graph makes the start whole
+        if: structures = 0
+            made :@KernelLmx sys.translate(@Probe)
+            if: made = 0
+                return: 2
+        return: 0
+end: Probe

@@ -1,0 +1,181 @@
+include: "<stdio.h>"
+
+Big:
+    f0 :int 1000
+    f1 :int 1001
+    f2 :int 1002
+    f3 :int 1003
+    f4 :int 1004
+    f5 :int 1005
+    f6 :int 1006
+    f7 :int 1007
+    f8 :int 1008
+    f9 :int 1009
+    f10 :int 1010
+    f11 :int 1011
+    f12 :int 1012
+    f13 :int 1013
+    f14 :int 1014
+    f15 :int 1015
+    f16 :int 1016
+    f17 :int 1017
+    f18 :int 1018
+    f19 :int 1019
+    f20 :int 1020
+    f21 :int 1021
+    f22 :int 1022
+    f23 :int 1023
+    f24 :int 1024
+    f25 :int 1025
+    f26 :int 1026
+    f27 :int 1027
+    f28 :int 1028
+    f29 :int 1029
+    f30 :int 1030
+    f31 :int 1031
+    f32 :int 1032
+    f33 :int 1033
+    f34 :int 1034
+    f35 :int 1035
+    f36 :int 1036
+    f37 :int 1037
+    f38 :int 1038
+    f39 :int 1039
+    f40 :int 1040
+    f41 :int 1041
+    f42 :int 1042
+    f43 :int 1043
+    f44 :int 1044
+    f45 :int 1045
+    f46 :int 1046
+    f47 :int 1047
+    f48 :int 1048
+    f49 :int 1049
+    f50 :int 1050
+    f51 :int 1051
+    f52 :int 1052
+    f53 :int 1053
+    f54 :int 1054
+    f55 :int 1055
+    f56 :int 1056
+    f57 :int 1057
+    f58 :int 1058
+    f59 :int 1059
+    f60 :int 1060
+    f61 :int 1061
+    f62 :int 1062
+    f63 :int 1063
+    f64 :int 1064
+    f65 :int 1065
+    f66 :int 1066
+    f67 :int 1067
+    f68 :int 1068
+    f69 :int 1069
+    f70 :int 1070
+    f71 :int 1071
+    f72 :int 1072
+    f73 :int 1073
+    f74 :int 1074
+    Worker:
+        mark :int 0
+        read:
+            return: int
+            of:
+                return: f7
+    Quiet:
+        mark :int 0
+        idle:
+            return: int
+            of:
+                return: 0
+
+Probe:
+    import: @layout
+    return: int
+    Report:
+        worker :@KernelLmx
+        return: int
+        tell:
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(worker)
+            if: graph = 0
+                return: 1
+            ancestor :@KernelLmx graph\parent
+            if: ancestor = 0
+                return: 2
+            thread_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(worker)
+            slots :@@ (cast: (@@) ancestor\storage)
+            count :size_t length(ancestor)
+            nonzero :int 0
+            zero :int 0
+            absent :int 0
+            named :int 0
+            at :size_t 0U
+            while: at < count
+                cell :@@ slots + at
+                at := at + 1U
+                if: cell@ = 0
+                    zero := zero + 1
+                else:
+                    nonzero := nonzero + 1
+                    if: Records\value\type_of((cast: (@byte) cell@)) = Types\arena_to_ref_lmx\absent_pointer(thread_arena)
+                        absent := absent + 1
+                    if: Names\arena_slot\lookup(thread_arena cell) != 0
+                        named := named + 1
+            seven :@@ slots + 7
+            name_seven :@KernelLmx Names\arena_slot\lookup(thread_arena seven)
+            value_seven :int (cast: (@int) seven@)@
+            bytes :size_t usage\bytes(thread_arena)
+            c.printf("length %d, non-zero %d, zero %d, absent %d, named %d\n" (cast: (int) count) nonzero zero absent named)
+            c.printf("f7 name ")
+            if: name_seven != 0
+                c.printf("%.*s" (cast: (int) length(name_seven)) (cast: (@char) name_seven\storage))
+            else:
+                c.printf("-")
+            c.printf(" value %d, arena bytes %zu\n" value_seven bytes)
+            c.fflush(c.stdout)
+            return: 0
+        usage:
+            arena :@KernelArena
+            return: size_t
+            bytes:
+                total :size_t 0U
+                chunk :@KernelChunk arena\first
+                while: chunk != 0
+                    total += chunk\used
+                    chunk := chunk\next
+                return: total
+    run:
+        reader :@KernelLmx sys.thread(@Big\Worker)
+        quiet :@KernelLmx sys.thread(@Big\Quiet)
+        if: reader = 0 || quiet = 0
+            return: 3
+        c.printf("reader\n")
+        c.fflush(c.stdout)
+        Report\tell(reader)
+        c.printf("quiet\n")
+        c.fflush(c.stdout)
+        Report\tell(quiet)
+        return: 0
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,44 @@
+# s96_raw_slot (mac-haiku, 29 December 2026; mac's second program): the same merge as s96_min2, but the SLOT of m is replaced in raw form.
+# cells is a raw view of m's storage (`[]@` stores raw void-pointer addresses, book 12.1.1; raw slot write, book 13.7 at html/LMX_semantics.en.md:2419).
+# cells[0] := @Other writes the address into the slot. By the slot the expectation is 4 (peek still reaches Nest); if the kernel gives 8, that is a real error (mac).
+Nest:
+    v :int 4
+Other:
+    v :int 8
+Owner:
+    link :@ @Nest
+    return: int
+    peek:
+        return: link\v
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Owner @Extra))
+        cells :[]@ (cast: (@@) m\storage)
+        cells[0] := @Other
+        return: m\peek()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

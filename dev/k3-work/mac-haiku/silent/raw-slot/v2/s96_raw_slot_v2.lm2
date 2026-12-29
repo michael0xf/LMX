@@ -1,0 +1,23 @@
+# s96_raw_slot v2 (mac-haiku, 29 December 2026; mac's form, as in the kernel's tests, tests/interpreter_admit_type.lm2):
+# cells :@@ (cast: (@@) m\storage), cells[0] := (cast: (@) @Other), import: @layout in the group. Expectation 4 by the slot.
+# The letter road may not write this form: that is «not written», not an error (mac).
+Nest:
+    v :int 4
+Other:
+    v :int 8
+Owner:
+    link :@ @Nest
+    return: int
+    peek:
+        return: link\v
+Extra:
+    z :int 1
+Probe:
+    import: @layout
+    return: int
+    run:
+        m :@ (merge(@Owner @Extra))
+        cells :@@ (cast: (@@) m\storage)
+        cells[0] := (cast: (@) @Other)
+        return: m\peek()
+end: Probe

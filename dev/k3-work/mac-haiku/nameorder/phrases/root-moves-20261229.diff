@@ -1,0 +1,66 @@
+--- docs/spec/patterns/05_observer_comparison.en.md
++++ docs/spec/patterns/05_observer_comparison.en.md
+@@ -16,13 +16,13 @@
+     return: int
+     events:
+         value :int
+-        @:
+-            first := @remember
+-            second := @accumulate
+         remember:
+             last := value
+         accumulate:
+             total += value
++        @:
++            first := @remember
++            second := @accumulate
+         notify:
+             first(value)
+             second(value)
+--- docs/spec/patterns/05_observer_comparison.md
++++ docs/spec/patterns/05_observer_comparison.md
+@@ -16,13 +16,13 @@
+     return: int
+     events:
+         value :int
+-        @:
+-            first := @remember
+-            second := @accumulate
+         remember:
+             last := value
+         accumulate:
+             total += value
++        @:
++            first := @remember
++            second := @accumulate
+         notify:
+             first(value)
+             second(value)
+--- docs/spec/patterns/LMX_Design_Patterns.en.md
++++ docs/spec/patterns/LMX_Design_Patterns.en.md
+@@ -93,10 +93,10 @@
+ ```lmx
+ strategy:
+     value :int
+-    selected :@ @twice
+     return: int
+     twice:
+         return: value * 2
++    selected :@ @twice
+     thrice:
+         return: value * 3
+     apply:
+--- docs/spec/patterns/LMX_Design_Patterns.ru.md
++++ docs/spec/patterns/LMX_Design_Patterns.ru.md
+@@ -97,10 +97,10 @@
+ ```lmx
+ strategy:
+     value :int
+-    selected :@ @twice
+     return: int
+     twice:
+         return: value * 2
++    selected :@ @twice
+     thrice:
+         return: value * 3
+     apply:

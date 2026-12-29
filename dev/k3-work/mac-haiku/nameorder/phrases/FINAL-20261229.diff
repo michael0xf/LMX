@@ -1,0 +1,1350 @@
+--- repo: provenance/pattern-pages/03_domain_and_persistence/020_table_data_gateway_comparision.md.in
++++ scratch: provenance/pattern-pages/03_domain_and_persistence/020_table_data_gateway_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-db.scalar(sql,id) и db.execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.
++db\scalar(sql,id) и db\execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.
+ 
+ [Отдельный листинг](examples/lmx/020_table_data_gateway.lm3)
+ 
+--- repo: provenance/pattern-pages/03_domain_and_persistence/030_query_object_comparision.md.in
++++ scratch: provenance/pattern-pages/03_domain_and_persistence/030_query_object_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-Поля query обычные данные; execute выполняет их интерпретацию. db.query(sql,min,max) — явный адаптер, результат — массив строк.
++Поля query обычные данные; execute выполняет их интерпретацию. db\query(sql,min,max) — явный адаптер, результат — массив строк.
+ 
+ [Отдельный листинг](examples/lmx/030_query_object.lm3)
+ 
+--- repo: provenance/pattern-pages/03_domain_and_persistence/033_optimistic_offline_lock_comparision.md.in
++++ scratch: provenance/pattern-pages/03_domain_and_persistence/033_optimistic_offline_lock_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-db.compareAndSet(id,expected,cents) — один атомарный UPDATE с WHERE id/version и version=version+1; возвращает число строк. Не раздельные read/check/write.
++db\compareAndSet(id,expected,cents) — один атомарный UPDATE с WHERE id/version и version=version+1; возвращает число строк. Не раздельные read/check/write.
+ 
+ [Отдельный листинг](examples/lmx/033_optimistic_offline_lock.lm3)
+ 
+--- repo: provenance/pattern-pages/04_events_and_consistency/011_cqrs_comparision.md.in
++++ scratch: provenance/pattern-pages/04_events_and_consistency/011_cqrs_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-WriteMessage и ReadMessage — шаблоны двух отдельных исполняемых Message. transport.publish(snapshot) — явный адаптер к post/Message, с единственным получателем проекции. Он может использовать HTTP §32 с application/lmx и корреляцией; это не отсутствующая в LMX возможность.
++WriteMessage и ReadMessage — шаблоны двух отдельных исполняемых Message. transport\publish(snapshot) — явный адаптер к post/Message, с единственным получателем проекции. Он может использовать HTTP §32 с application/lmx и корреляцией; это не отсутствующая в LMX возможность.
+ 
+ [Отдельный листинг](examples/lmx/011_cqrs.lm3)
+ 
+--- repo: provenance/pattern-pages/04_events_and_consistency/012_event_sourcing_comparision.md.in
++++ scratch: provenance/pattern-pages/04_events_and_consistency/012_event_sourcing_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-EventMessage владеет обработкой команд. store.read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.
++EventMessage владеет обработкой команд. store\read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.
+ 
+ [Отдельный листинг](examples/lmx/012_event_sourcing.lm3)
+ 
+--- repo: provenance/pattern-pages/04_events_and_consistency/041_saga_comparision.md.in
++++ scratch: provenance/pattern-pages/04_events_and_consistency/041_saga_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport.publish(action) посылает обычный Message с saga-id и командой участнику. Номера действий описаны в общей фикстуре: 1 reserve,2 charge,3 release,4 failed,5 done.
++SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport\publish(action) посылает обычный Message с saga-id и командой участнику. Номера действий описаны в общей фикстуре: 1 reserve,2 charge,3 release,4 failed,5 done.
+ 
+ [Отдельный листинг](examples/lmx/041_saga.lm3)
+ 
+--- repo: provenance/pattern-pages/04_events_and_consistency/048_transactional_outbox_comparision.md.in
++++ scratch: provenance/pattern-pages/04_events_and_consistency/048_transactional_outbox_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-OutboxMessage и RelayMessage — отдельные владельцы. db.atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport.publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
++OutboxMessage и RelayMessage — отдельные владельцы. db\atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport\publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
+ 
+ [Отдельный листинг](examples/lmx/048_transactional_outbox.lm3)
+ 
+--- repo: provenance/pattern-pages/04_events_and_consistency/051_sharding_comparision.md.in
++++ scratch: provenance/pattern-pages/04_events_and_consistency/051_sharding_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-RouterMessage владеет таблицей targets и получает запросы. transport.get(target,id) — синхронный профиль документированного HTTP транспорта: target содержит endpoint+route, результат получен после Message intake/исполнения на шарде. Это отдельный явно переданный адаптер, не builtin HTTP singleton.
++RouterMessage владеет таблицей targets и получает запросы. transport\get(target,id) — синхронный профиль документированного HTTP транспорта: target содержит endpoint+route, результат получен после Message intake/исполнения на шарде. Это отдельный явно переданный адаптер, не builtin HTTP singleton.
+ 
+ [Отдельный листинг](examples/lmx/051_sharding.lm3)
+ 
+--- repo: provenance/pattern-pages/04_events_and_consistency/055_leader_election_comparision.md.in
++++ scratch: provenance/pattern-pages/04_events_and_consistency/055_leader_election_comparision.md.in
+@@ -14,7 +14,7 @@
+ 
+ {{listing:LMX}}
+ 
+-CandidateMessage — участник. coordinator.acquire(id) и resource.writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.
++CandidateMessage — участник. coordinator\acquire(id) и resource\writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.
+ 
+ [Отдельный листинг](examples/lmx/055_leader_election.lm3)
+ 
+--- repo: provenance/pattern-pages/05_cloud_and_resilience/043_backends_for_frontends_comparision.md.in
++++ scratch: provenance/pattern-pages/05_cloud_and_resilience/043_backends_for_frontends_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-backend.price(): int и backend.shipping(): int — поставленный клиент общего сервиса; HTTP-профиль завершает семантический ответ перед возвратом. Хост публикует разные frontend routes и развёртывает два BFF Message; схема ответа здесь скалярная.
++backend\price(): int и backend\shipping(): int — поставленный клиент общего сервиса; HTTP-профиль завершает семантический ответ перед возвратом. Хост публикует разные frontend routes и развёртывает два BFF Message; схема ответа здесь скалярная.
+ 
+ [Отдельный листинг](examples/lmx/043_backends_for_frontends.lm3)
+ 
+--- repo: provenance/pattern-pages/05_cloud_and_resilience/044_sidecar_comparision.md.in
++++ scratch: provenance/pattern-pages/05_cloud_and_resilience/044_sidecar_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-sink.write(int): void — поставленный append-only sink. sendLocal/post создаёт письмо, декодируемое sidecar. В LMX sidecar является Message другого процесса и адресуется локальным HTTP endpoint. В Go channel и C# enumerable здесь адаптеры декодированного IPC-входа, а не доказательство отдельного процесса.
++sink\write(int): void — поставленный append-only sink. sendLocal/post создаёт письмо, декодируемое sidecar. В LMX sidecar является Message другого процесса и адресуется локальным HTTP endpoint. В Go channel и C# enumerable здесь адаптеры декодированного IPC-входа, а не доказательство отдельного процесса.
+ 
+ [Отдельный листинг](examples/lmx/044_sidecar.lm3)
+ 
+--- repo: provenance/pattern-pages/05_cloud_and_resilience/049_cache_aside_comparision.md.in
++++ scratch: provenance/pattern-pages/05_cloud_and_resilience/049_cache_aside_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-store.read(): int / write(int): void — предоставленное хранилище одного ключа с завершёнными операциями. Все get/put данного кэша идут последовательно; отдельный ready отличает отсутствие от числового нуля.
++store\read(): int / write(int): void — предоставленное хранилище одного ключа с завершёнными операциями. Все get/put данного кэша идут последовательно; отдельный ready отличает отсутствие от числового нуля.
+ 
+ [Отдельный листинг](examples/lmx/049_cache_aside.lm3)
+ 
+--- repo: provenance/pattern-pages/05_cloud_and_resilience/053_queue_based_load_leveling_comparision.md.in
++++ scratch: provenance/pattern-pages/05_cloud_and_resilience/053_queue_based_load_leveling_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-queue.push(int), size():int, pop():int — поставленная owner-local FIFO, pop требует непустую очередь; process(int):void — завершённая обработка. Хост посылает accept и tick владельцу; tick не запускается автоматически почтой. В Go/C# вызовы экземпляра также serial.
++queue\push(int), size():int, pop():int — поставленная owner-local FIFO, pop требует непустую очередь; process(int):void — завершённая обработка. Хост посылает accept и tick владельцу; tick не запускается автоматически почтой. В Go/C# вызовы экземпляра также serial.
+ 
+ [Отдельный листинг](examples/lmx/053_queue_based_load_leveling.lm3)
+ 
+--- repo: provenance/pattern-pages/05_cloud_and_resilience/056_health_endpoint_monitoring_comparision.md.in
++++ scratch: provenance/pattern-pages/05_cloud_and_resilience/056_health_endpoint_monitoring_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-database.probe():int возвращает 1/0 и имеет ограниченный deadline у провайдера. HTTP route Table связывает /live и /ready с этими методами, а scalar result отображает в HTTP status. Проверяющий монитор — внешний потребитель.
++database\probe():int возвращает 1/0 и имеет ограниченный deadline у провайдера. HTTP route Table связывает /live и /ready с этими методами, а scalar result отображает в HTTP status. Проверяющий монитор — внешний потребитель.
+ 
+ [Отдельный листинг](examples/lmx/056_health_endpoint_monitoring.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/058_thread_pool_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/058_thread_pool_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-Хост создаёт ровно два WorkerMessage и один PoolMessage, явно передавая ссылки worker0/worker1/collector. collector.accept(int):void собирает четыре результата и используется как barrier. Pool хранит только прикладные адресаты; runtime membership остаётся Thread.children. Завершение работников после drain выполняет lifecycle harness.
++Хост создаёт ровно два WorkerMessage и один PoolMessage, явно передавая ссылки worker0/worker1/collector. collector\accept(int):void собирает четыре результата и используется как barrier. Pool хранит только прикладные адресаты; runtime membership остаётся Thread.children. Завершение работников после drain выполняет lifecycle harness.
+ 
+ [Отдельный листинг](examples/lmx/058_thread_pool.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/059_producer_consumer_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/059_producer_consumer_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-sink.write(int):void — supplied result sink. Хост запускает два Message и связывает consumer. Все четыре письма идут от одного отправителя к одному получателю; публикация и admission сохраняют их порядок. Между разными отправителями finish требует явного barrier.
++sink\write(int):void — supplied result sink. Хост запускает два Message и связывает consumer. Все четыре письма идут от одного отправителя к одному получателю; публикация и admission сохраняют их порядок. Между разными отправителями finish требует явного barrier.
+ 
+ [Отдельный листинг](examples/lmx/059_producer_consumer.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/061_active_object_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/061_active_object_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-sink.accept(int):void — supplied destination, заранее привязанный в answer. service — отдельно созданный Message. post дерево выведено из нормативного ask/answer контракта; буквального parser fixture в исходной документации нет. В Go Submit может ждать admission в unbuffered queue, но не завершения compute.
++sink\accept(int):void — supplied destination, заранее привязанный в answer. service — отдельно созданный Message. post дерево выведено из нормативного ask/answer контракта; буквального parser fixture в исходной документации нет. В Go Submit может ждать admission в unbuffered queue, но не завершения compute.
+ 
+ [Отдельный листинг](examples/lmx/061_active_object.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/062_reactor_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/062_reactor_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-io.readReady(fd:int):int — supplied nonblocking adapter: >0 количество байт, 0 would-block, −1 закрытие; unregister(fd):void отключает readiness. sink.write(int):void фиксирует число байт. Readiness demultiplexer принадлежит I/O-провайдеру и публикует письма owner, не запускает второй turn.
++io\readReady(fd:int):int — supplied nonblocking adapter: >0 количество байт, 0 would-block, −1 закрытие; unregister(fd):void отключает readiness. sink\write(int):void фиксирует число байт. Readiness demultiplexer принадлежит I/O-провайдеру и публикует письма owner, не запускает второй turn.
+ 
+ [Отдельный листинг](examples/lmx/062_reactor.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/063_proactor_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/063_proactor_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-io.submitRead(fd:int,token:int,target:MessageAddress):void — supplied completion I/O provider, выполняющий чтение до отправки completed(token,bytes). Он удерживает буфер до завершения, а completionTarget — живой адрес именно ProactorMessage. sink.write(int):void получает byte count, −1 означает выбранную ошибку. Erlang Ref — тот же корреляционный token.
++io\submitRead(fd:int,token:int,target:MessageAddress):void — supplied completion I/O provider, выполняющий чтение до отправки completed(token,bytes). Он удерживает буфер до завершения, а completionTarget — живой адрес именно ProactorMessage. sink\write(int):void получает byte count, −1 означает выбранную ошибку. Erlang Ref — тот же корреляционный token.
+ 
+ [Отдельный листинг](examples/lmx/063_proactor.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/064_future_promise_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/064_future_promise_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-waiters — supplied owner-local FIFO ID; replies.send(id,value):void доставляет ответ живому клиентскому Message. Это явно выбранный future protocol, не встроенный тип Future LMX; callback не ссылается на завершённый кадр. Повтор resolve игнорируется без изменения результата во всех трёх версиях. Общий reply полностью включён в листинг и подсчёт. reply() получает requestId явно, а reply(waiters\pop()) получает очередной ID позиционно; оба читают текущее \value.
++waiters — supplied owner-local FIFO ID; replies\send(id,value):void доставляет ответ живому клиентскому Message. Это явно выбранный future protocol, не встроенный тип Future LMX; callback не ссылается на завершённый кадр. Повтор resolve игнорируется без изменения результата во всех трёх версиях. Общий reply полностью включён в листинг и подсчёт. reply() получает requestId явно, а reply(waiters\pop()) получает очередной ID позиционно; оба читают текущее \value.
+ 
+ [Отдельный листинг](examples/lmx/064_future_promise.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/071_half_sync_half_async_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/071_half_sync_half_async_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-Входной I/O adapter посылает уже выделенный frame:int в IngressMessage и не выполняет process на I/O callback. writer.write(int):void — поставленный выходной adapter; в LMX это отдельный Message. Хост явно запускает ingress,worker,writer. Контрольные версии получают decoded frames и Write.
++Входной I/O adapter посылает уже выделенный frame:int в IngressMessage и не выполняет process на I/O callback. writer\write(int):void — поставленный выходной adapter; в LMX это отдельный Message. Хост явно запускает ingress,worker,writer. Контрольные версии получают decoded frames и Write.
+ 
+ [Отдельный листинг](examples/lmx/071_half_sync_half_async.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/089_supervision_tree_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/089_supervision_tree_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-lifecycle.startChild(template):MessageAddress явно создаёт нового прямого ребёнка с копией шаблона/своей ареной; reportExhausted():void сообщает отказ родителю. Lifecycle-провайдер передаёт stopped однократно, только для текущего child и после его полной остановки; события прежних поколений не поступают в этот handler. child — прикладная ссылка, не альтернативный membership registry. Erlang фрагмент — callbacks модуля -behaviour(supervisor), WorkerModule поставляет start_link/0.
++lifecycle\startChild(template):MessageAddress явно создаёт нового прямого ребёнка с копией шаблона/своей ареной; reportExhausted():void сообщает отказ родителю. Lifecycle-провайдер передаёт stopped однократно, только для текущего child и после его полной остановки; события прежних поколений не поступают в этот handler. child — прикладная ссылка, не альтернативный membership registry. Erlang фрагмент — callbacks модуля -behaviour(supervisor), WorkerModule поставляет start_link/0.
+ 
+ [Отдельный листинг](examples/lmx/089_supervision_tree.lm3)
+ 
+--- repo: provenance/pattern-pages/06_async_and_messages/090_map_reduce_comparision.md.in
++++ scratch: provenance/pattern-pages/06_async_and_messages/090_map_reduce_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-Хост запускает два MapperMessage и два ReducerMessage. Каждый элемент partition посылается своему mapper. barrier.accepted(int):void считает четыре семантических ответа add; только затем хост запрашивает read у обоих reducers. Barrier не выводится из группировки post автоматически. Go/Erlang используют один reducer для двух ключей — та же агрегация с иным размещением. ReducerMessage повторно использует свой read после изменения count; mapper, отдельные владельцы и подтверждения барьера остаются прежними.
++Хост запускает два MapperMessage и два ReducerMessage. Каждый элемент partition посылается своему mapper. barrier\accepted(int):void считает четыре семантических ответа add; только затем хост запрашивает read у обоих reducers. Barrier не выводится из группировки post автоматически. Go/Erlang используют один reducer для двух ключей — та же агрегация с иным размещением. ReducerMessage повторно использует свой read после изменения count; mapper, отдельные владельцы и подтверждения барьера остаются прежними.
+ 
+ [Отдельный листинг](examples/lmx/090_map_reduce.lm3)
+ 
+--- repo: provenance/pattern-pages/07_state_coordination/067_guarded_suspension_comparision.md.in
++++ scratch: provenance/pattern-pages/07_state_coordination/067_guarded_suspension_comparision.md.in
+@@ -16,7 +16,7 @@
+ 
+ В LMX изменять данные может только их владелец. Он принимает [сообщения](../MESSAGE_HTTP_PROFILE.md) с запросами и обрабатывает их по очереди.
+ 
+-waiters.push(int)/pop():int/size():int — owner-local FIFO логических ID запросов. replies.send(id:int,value:int):void — supplied reliable delivery конкретному живому ожидающему Message. ID — прикладной идентификатор этого явно выбранного deferred protocol, не замена корреляции штатного post. Нельзя блокировать owner на собственной очереди. Общий reply целиком показан и учтён: готовый запрос явно передаёт requestId, а publish передаёт очередной ID из FIFO позиционно. Это не добавляет ожидания и не меняет правило повторной публикации.
++waiters\push(int)/pop():int/size():int — owner-local FIFO логических ID запросов. replies\send(id:int,value:int):void — supplied reliable delivery конкретному живому ожидающему Message. ID — прикладной идентификатор этого явно выбранного deferred protocol, не замена корреляции штатного post. Нельзя блокировать owner на собственной очереди. Общий reply целиком показан и учтён: готовый запрос явно передаёт requestId, а publish передаёт очередной ID из FIFO позиционно. Это не добавляет ожидания и не меняет правило повторной публикации.
+ 
+ [Отдельный листинг](examples/lmx/067_guarded_suspension.lm3)
+ 
+--- repo: docs/spec/patterns/03_domain_and_persistence/020_table_data_gateway_comparision.en.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/020_table_data_gateway_comparision.en.md
+@@ -18,12 +18,12 @@
+     int: id cents
+     return: int
+     balance:
+-        return: db.scalar("SELECT cents FROM account WHERE id = ?" id)
++        return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
+     update:
+-        return: db.execute("UPDATE account SET cents = ? WHERE id = ?" cents id)
++        return: db\execute("UPDATE account SET cents = ? WHERE id = ?" cents id)
+ ```
+ 
+-db.scalar(sql,id) and db.execute(sql,cents,id) are an explicitly supplied driver for parameterized queries. The SQL text is identical in all three variants.
++db\scalar(sql,id) and db\execute(sql,cents,id) are an explicitly supplied driver for parameterized queries. The SQL text is identical in all three variants.
+ 
+ [Standalone listing](examples/lmx/020_table_data_gateway.lm3)
+ 
+@@ -33,9 +33,9 @@
+ class Accounts:
+     def __init__(self, db): self.db = db
+     def balance(self, id):
+-        return self.db.scalar('SELECT cents FROM account WHERE id = ?', id)
++        return self.db\scalar('SELECT cents FROM account WHERE id = ?', id)
+     def update(self, id, cents):
+-        return self.db.execute('UPDATE account SET cents = ? WHERE id = ?', cents, id)
++        return self.db\execute('UPDATE account SET cents = ? WHERE id = ?', cents, id)
+ ```
+ 
+ [Standalone listing](examples/python/020_table_data_gateway.py)
+--- repo: docs/spec/patterns/03_domain_and_persistence/020_table_data_gateway_comparision.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/020_table_data_gateway_comparision.md
+@@ -18,12 +18,12 @@
+     int: id cents
+     return: int
+     balance:
+-        return: db.scalar("SELECT cents FROM account WHERE id = ?" id)
++        return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
+     update:
+-        return: db.execute("UPDATE account SET cents = ? WHERE id = ?" cents id)
++        return: db\execute("UPDATE account SET cents = ? WHERE id = ?" cents id)
+ ```
+ 
+-db.scalar(sql,id) и db.execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.
++db\scalar(sql,id) и db\execute(sql,cents,id) — явно переданный драйвер параметризованных запросов. Текст SQL одинаков для всех трёх вариантов.
+ 
+ [Отдельный листинг](examples/lmx/020_table_data_gateway.lm3)
+ 
+--- repo: docs/spec/patterns/03_domain_and_persistence/022_dao_comparision.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/022_dao_comparision.md
+@@ -18,7 +18,7 @@
+     id :int
+     return: int
+     readBalance:
+-        return: db.scalar("SELECT cents FROM account WHERE id = ?" id)
++        return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
+ 
+ FixedDao:
+     id :int
+--- repo: docs/spec/patterns/03_domain_and_persistence/025_transaction_script_comparision.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/025_transaction_script_comparision.md
+@@ -18,14 +18,14 @@
+     int: fromId toId amount
+     body:
+         throws: Funds
+-        int: a := db.readLocked(fromId), b := db.readLocked(toId)
++        int: a := db\readLocked(fromId), b := db\readLocked(toId)
+         if: amount < 0 || fromId = toId || a < amount
+             throw: Funds()
+-        db.write(fromId, a - amount)
+-        db.write(toId, b + amount)
++        db\write(fromId, a - amount)
++        db\write(toId, b + amount)
+     execute:
+         throws: Funds
+-        db.atomic(@body)
++        db\atomic(@body)
+ ```
+ 
+ `atomic` синхронно вызывает `body()`. Пропущенные входы получают значения из активного кадра `execute` с той же шапкой. `readLocked` удерживает блокировки до конца транзакции. Здесь `fromId < toId`, для произвольной пары нужен согласованный порядок блокировок.
+--- repo: docs/spec/patterns/03_domain_and_persistence/027_service_layer_comparision.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/027_service_layer_comparision.md
+@@ -21,7 +21,7 @@
+         account\debit(amount := amount)
+         repository\save(account := account)
+     execute:
+-        db.atomic(@body)
++        db\atomic(@body)
+ ```
+ 
+ `atomic` принимает адрес `body` и вызывает метод до возврата из `execute`. Входы общей шапки заполняются значениями активного вызова. `load` даёт свежую копию счёта. `debit` проверяет сумму, затем `save` сохраняет результат.
+--- repo: docs/spec/patterns/03_domain_and_persistence/030_query_object_comparision.en.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/030_query_object_comparision.en.md
+@@ -21,10 +21,10 @@
+         throws: Range
+         if: minimum > maximum
+             throw: Range()
+-        return: db.query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
++        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
+ ```
+ 
+-The query fields are ordinary data; execute interprets them. db.query(sql,min,max) is an explicit adapter; the result is an array of rows.
++The query fields are ordinary data; execute interprets them. db\query(sql,min,max) is an explicit adapter; the result is an array of rows.
+ 
+ [Standalone listing](examples/lmx/030_query_object.lm3)
+ 
+@@ -38,7 +38,7 @@
+     maximum: int
+     def execute(self, db):
+         if self.minimum > self.maximum: raise ValueError('range')
+-        return db.query('SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?', self.minimum, self.maximum)
++        return db\query('SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?', self.minimum, self.maximum)
+ ```
+ 
+ [Standalone listing](examples/python/030_query_object.py)
+--- repo: docs/spec/patterns/03_domain_and_persistence/030_query_object_comparision.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/030_query_object_comparision.md
+@@ -21,10 +21,10 @@
+         throws: Range
+         if: minimum > maximum
+             throw: Range()
+-        return: db.query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
++        return: db\query("SELECT id,cents FROM account WHERE cents BETWEEN ? AND ?" minimum maximum)
+ ```
+ 
+-Поля query обычные данные; execute выполняет их интерпретацию. db.query(sql,min,max) — явный адаптер, результат — массив строк.
++Поля query обычные данные; execute выполняет их интерпретацию. db\query(sql,min,max) — явный адаптер, результат — массив строк.
+ 
+ [Отдельный листинг](examples/lmx/030_query_object.lm3)
+ 
+--- repo: docs/spec/patterns/03_domain_and_persistence/033_optimistic_offline_lock_comparision.en.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/033_optimistic_offline_lock_comparision.en.md
+@@ -18,11 +18,11 @@
+     int: id version cents
+     execute:
+         throws: Conflict
+-        if: db.compareAndSet(id version cents) != 1
++        if: db\compareAndSet(id version cents) != 1
+             throw: Conflict()
+ ```
+ 
+-db.compareAndSet(id,expected,cents) is a single atomic UPDATE with WHERE id/version and version=version+1; it returns the row count. It is not separate read/check/write operations.
++db\compareAndSet(id,expected,cents) is a single atomic UPDATE with WHERE id/version and version=version+1; it returns the row count. It is not separate read/check/write operations.
+ 
+ [Standalone listing](examples/lmx/033_optimistic_offline_lock.lm3)
+ 
+@@ -30,7 +30,7 @@
+ 
+ ```python
+ def save(db, id, version, cents):
+-    if db.compare_and_set(id, version, cents) != 1:
++    if db\compare_and_set(id, version, cents) != 1:
+         raise RuntimeError('conflict')
+ ```
+ 
+--- repo: docs/spec/patterns/03_domain_and_persistence/033_optimistic_offline_lock_comparision.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/033_optimistic_offline_lock_comparision.md
+@@ -18,11 +18,11 @@
+     int: id version cents
+     execute:
+         throws: Conflict
+-        if: db.compareAndSet(id version cents) != 1
++        if: db\compareAndSet(id version cents) != 1
+             throw: Conflict()
+ ```
+ 
+-db.compareAndSet(id,expected,cents) — один атомарный UPDATE с WHERE id/version и version=version+1; возвращает число строк. Не раздельные read/check/write.
++db\compareAndSet(id,expected,cents) — один атомарный UPDATE с WHERE id/version и version=version+1; возвращает число строк. Не раздельные read/check/write.
+ 
+ [Отдельный листинг](examples/lmx/033_optimistic_offline_lock.lm3)
+ 
+--- repo: docs/spec/patterns/03_domain_and_persistence/034_pessimistic_offline_lock_comparision.md
++++ scratch: docs/spec/patterns/03_domain_and_persistence/034_pessimistic_offline_lock_comparision.md
+@@ -20,7 +20,7 @@
+     acquire:
+         return: locks\reserve(id session)
+     save:
+-        return: db.writeWithLease(id session token cents)
++        return: db\writeWithLease(id session token cents)
+     release:
+         return: locks\release(id session token)
+ ```
+--- repo: docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.en.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.en.md
+@@ -35,7 +35,7 @@
+         return: \visible
+ ```
+ 
+-WriteMessage and ReadMessage are templates of two separate executable Messages. transport.publish(snapshot) is an explicit adapter to post/Message with a single projection recipient. It can use HTTP §32 with application/lmx and correlation; this is not a capability missing from LMX.
++WriteMessage and ReadMessage are templates of two separate executable Messages. transport\publish(snapshot) is an explicit adapter to post/Message with a single projection recipient. It can use HTTP §32 with application/lmx and correlation; this is not a capability missing from LMX.
+ 
+ [Standalone listing](examples/lmx/011_cqrs.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.md
+@@ -35,7 +35,7 @@
+         return: \visible
+ ```
+ 
+-WriteMessage и ReadMessage — шаблоны двух отдельных исполняемых Message. transport.publish(snapshot) — явный адаптер к post/Message, с единственным получателем проекции. Он может использовать HTTP §32 с application/lmx и корреляцией; это не отсутствующая в LMX возможность.
++WriteMessage и ReadMessage — шаблоны двух отдельных исполняемых Message. transport\publish(snapshot) — явный адаптер к post/Message, с единственным получателем проекции. Он может использовать HTTP §32 с application/lmx и корреляцией; это не отсутствующая в LMX возможность.
+ 
+ [Отдельный листинг](examples/lmx/011_cqrs.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/012_event_sourcing_comparision.en.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/012_event_sourcing_comparision.en.md
+@@ -31,7 +31,7 @@
+         return: balance()
+ ```
+ 
+-EventMessage owns command handling. store.read() returns an ordered array of int values; append(expected,delta) atomically checks the version and durably appends the event. This is an explicit event-store port, not a property of the arena.
++EventMessage owns command handling. store\read() returns an ordered array of int values; append(expected,delta) atomically checks the version and durably appends the event. This is an explicit event-store port, not a property of the arena.
+ 
+ [Standalone listing](examples/lmx/012_event_sourcing.lm3)
+ 
+@@ -47,11 +47,11 @@
+     EventAccount(EventStore store) { this.store=store; }
+     int balance() {
+         int result=0;
+-        for (int delta:store.read()) result+=delta;
++        for (int delta:store\read()) result+=delta;
+         return result;
+     }
+     int append(int expected,int delta) {
+-        if (!store.append(expected,delta)) throw new IllegalStateException("conflict");
++        if (!store\append(expected,delta)) throw new IllegalStateException("conflict");
+         return balance();
+     }
+ }
+--- repo: docs/spec/patterns/04_events_and_consistency/012_event_sourcing_comparision.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/012_event_sourcing_comparision.md
+@@ -31,7 +31,7 @@
+         return: balance()
+ ```
+ 
+-EventMessage владеет обработкой команд. store.read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.
++EventMessage владеет обработкой команд. store\read() возвращает упорядоченный массив int; append(expected,delta) атомарно проверяет версию и надёжно добавляет событие. Это явный event-store порт, не свойство арены.
+ 
+ [Отдельный листинг](examples/lmx/012_event_sourcing.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/041_saga_comparision.en.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/041_saga_comparision.en.md
+@@ -41,7 +41,7 @@
+             \transport\publish(action)
+ ```
+ 
+-SagaMessage is a separate owner. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport.publish(action) sends an ordinary Message with a saga-id and a command to the participant. Action numbers are described in the shared fixture: 1 reserve,2 charge,3 release,4 failed,5 done.
++SagaMessage is a separate owner. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport\publish(action) sends an ordinary Message with a saga-id and a command to the participant. Action numbers are described in the shared fixture: 1 reserve,2 charge,3 release,4 failed,5 done.
+ 
+ [Standalone listing](examples/lmx/041_saga.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/041_saga_comparision.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/041_saga_comparision.md
+@@ -41,7 +41,7 @@
+             \transport\publish(action)
+ ```
+ 
+-SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport.publish(action) посылает обычный Message с saga-id и командой участнику. Номера действий описаны в общей фикстуре: 1 reserve,2 charge,3 release,4 failed,5 done.
++SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport\publish(action) посылает обычный Message с saga-id и командой участнику. Номера действий описаны в общей фикстуре: 1 reserve,2 charge,3 release,4 failed,5 done.
+ 
+ [Отдельный листинг](examples/lmx/041_saga.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/048_transactional_outbox_comparision.en.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/048_transactional_outbox_comparision.en.md
+@@ -17,10 +17,10 @@
+     db :@
+     int: accountId cents eventId
+     write:
+-        db.updateAccount(accountId cents)
+-        db.insertOutbox(eventId accountId cents)
++        db\updateAccount(accountId cents)
++        db\insertOutbox(eventId accountId cents)
+     execute:
+-        db.atomic(@write)
++        db\atomic(@write)
+ 
+ RelayMessage:
+     db :@, transport :@
+@@ -34,7 +34,7 @@
+             i += 1
+ ```
+ 
+-OutboxMessage and RelayMessage are separate owners. db.atomic(write) calls write synchronously; the business row and outbox reside in the same transactional database. transport.publish is an adapter to Message/post or the HTTP profile; its successful return signifies the agreed broker acknowledgment, not execution by the consumer. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
++OutboxMessage and RelayMessage are separate owners. db\atomic(write) calls write synchronously; the business row and outbox reside in the same transactional database. transport\publish is an adapter to Message/post or the HTTP profile; its successful return signifies the agreed broker acknowledgment, not execution by the consumer. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
+ 
+ [Standalone listing](examples/lmx/048_transactional_outbox.lm3)
+ 
+@@ -53,12 +53,12 @@
+ interface Publisher { void publish(Event event); }
+ final class Outbox {
+     static void execute(OutboxDb db,int id,int cents,int eventId) {
+-        db.atomic(() -> { db.updateAccount(id,cents); db.insertOutbox(eventId,id,cents); });
++        db\atomic(() -> { db\updateAccount(id,cents); db\insertOutbox(eventId,id,cents); });
+     }
+     static void relay(OutboxDb db,Publisher publisher) {
+-        for (Event event:db.pending()) {
++        for (Event event:db\pending()) {
+             publisher.publish(event);
+-            db.markSent(event.id());
++            db\markSent(event.id());
+         }
+     }
+ }
+--- repo: docs/spec/patterns/04_events_and_consistency/048_transactional_outbox_comparision.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/048_transactional_outbox_comparision.md
+@@ -17,10 +17,10 @@
+     db :@
+     int: accountId cents eventId
+     write:
+-        db.updateAccount(accountId cents)
+-        db.insertOutbox(eventId accountId cents)
++        db\updateAccount(accountId cents)
++        db\insertOutbox(eventId accountId cents)
+     execute:
+-        db.atomic(@write)
++        db\atomic(@write)
+ 
+ RelayMessage:
+     db :@, transport :@
+@@ -34,7 +34,7 @@
+             i += 1
+ ```
+ 
+-OutboxMessage и RelayMessage — отдельные владельцы. db.atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport.publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
++OutboxMessage и RelayMessage — отдельные владельцы. db\atomic(write) синхронно вызывает write; бизнес-строка и outbox находятся в одной транзакционной БД. transport\publish — адаптер к Message/post либо HTTP-профилю; его успешный возврат означает оговорённое подтверждение брокера, а не исполнение потребителем. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
+ 
+ [Отдельный листинг](examples/lmx/048_transactional_outbox.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/051_sharding_comparision.en.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/051_sharding_comparision.en.md
+@@ -26,7 +26,7 @@
+         return: transport\get(targets[index], id)
+ ```
+ 
+-RouterMessage owns the targets table and receives requests. transport.get(target,id) is a synchronous profile of the documented HTTP transport: target contains endpoint+route, and the result is obtained after Message intake/execution on the shard. This is a separate explicitly supplied adapter, not a built-in HTTP singleton.
++RouterMessage owns the targets table and receives requests. transport\get(target,id) is a synchronous profile of the documented HTTP transport: target contains endpoint+route, and the result is obtained after Message intake/execution on the shard. This is a separate explicitly supplied adapter, not a built-in HTTP singleton.
+ 
+ [Standalone listing](examples/lmx/051_sharding.lm3)
+ 
+@@ -39,7 +39,7 @@
+     static Object get(List<String> targets,Transport transport,int id) {
+         if (id<0 || targets.isEmpty()) throw new IllegalArgumentException("shard");
+         int index=id%targets.size();
+-        return transport.get(targets.get(index),id);
++        return transport\get(targets.get(index),id);
+     }
+ }
+ ```
+--- repo: docs/spec/patterns/04_events_and_consistency/051_sharding_comparision.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/051_sharding_comparision.md
+@@ -26,7 +26,7 @@
+         return: transport\get(targets[index], id)
+ ```
+ 
+-RouterMessage владеет таблицей targets и получает запросы. transport.get(target,id) — синхронный профиль документированного HTTP транспорта: target содержит endpoint+route, результат получен после Message intake/исполнения на шарде. Это отдельный явно переданный адаптер, не builtin HTTP singleton.
++RouterMessage владеет таблицей targets и получает запросы. transport\get(target,id) — синхронный профиль документированного HTTP транспорта: target содержит endpoint+route, результат получен после Message intake/исполнения на шарде. Это отдельный явно переданный адаптер, не builtin HTTP singleton.
+ 
+ [Отдельный листинг](examples/lmx/051_sharding.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/055_leader_election_comparision.en.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/055_leader_election_comparision.en.md
+@@ -26,7 +26,7 @@
+         return: result
+ ```
+ 
+-CandidateMessage is a participant. coordinator.acquire(id) and resource.writeIfCurrent(token,id) are explicit distributed-coordination ports. The service atomically verifies current ownership and fencing when writing; a single local Message or an HTTP timeout does not prove that the previous leader has stopped.
++CandidateMessage is a participant. coordinator\acquire(id) and resource\writeIfCurrent(token,id) are explicit distributed-coordination ports. The service atomically verifies current ownership and fencing when writing; a single local Message or an HTTP timeout does not prove that the previous leader has stopped.
+ 
+ [Standalone listing](examples/lmx/055_leader_election.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/055_leader_election_comparision.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/055_leader_election_comparision.md
+@@ -26,7 +26,7 @@
+         return: result
+ ```
+ 
+-CandidateMessage — участник. coordinator.acquire(id) и resource.writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.
++CandidateMessage — участник. coordinator\acquire(id) и resource\writeIfCurrent(token,id) — явные порты распределённой координации. Сервис атомарно проверяет актуальное владение и fencing при записи; один локальный Message или HTTP timeout не доказывает остановку прежнего лидера.
+ 
+ [Отдельный листинг](examples/lmx/055_leader_election.lm3)
+ 
+--- repo: docs/spec/patterns/04_events_and_consistency/086_idempotent_consumer_inbox_comparision.md
++++ scratch: docs/spec/patterns/04_events_and_consistency/086_idempotent_consumer_inbox_comparision.md
+@@ -17,11 +17,11 @@
+     @: db broker
+     int: subscriber eventId delta
+     apply:
+-        if: db.tryInsert(subscriber eventId)
+-            db.addBalance(delta)
++        if: db\tryInsert(subscriber eventId)
++            db\addBalance(delta)
+     ---
+     receiveEvent:
+-        db.atomic(@apply)
++        db\atomic(@apply)
+         broker\ack(eventId)
+ ```
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/043_backends_for_frontends_comparision.en.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/043_backends_for_frontends_comparision.en.md
+@@ -28,7 +28,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-backend.price(): int and backend.shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar.
++backend\price(): int and backend\shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar.
+ 
+ [Standalone listing](examples/lmx/043_backends_for_frontends.lm3)
+ 
+@@ -40,7 +40,7 @@
+ func Web(c Catalog) int { return c.Price() + c.Shipping() }
+ ```
+ 
+-backend.price(): int and backend.shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
++backend\price(): int and backend\shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/go/043_backends_for_frontends.go)
+ 
+@@ -52,7 +52,7 @@
+ static int Web(ICatalog c) => c.Price() + c.Shipping();
+ ```
+ 
+-backend.price(): int and backend.shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
++backend\price(): int and backend\shipping(): int are a supplied client for the shared service; the HTTP profile completes the semantic reply before returning. The host publishes distinct frontend routes and deploys two BFF Messages; the response schema here is scalar. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/csharp/043_backends_for_frontends.cs)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/043_backends_for_frontends_comparision.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/043_backends_for_frontends_comparision.md
+@@ -28,7 +28,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-backend.price(): int и backend.shipping(): int — поставленный клиент общего сервиса; HTTP-профиль завершает семантический ответ перед возвратом. Хост публикует разные frontend routes и развёртывает два BFF Message; схема ответа здесь скалярная.
++backend\price(): int и backend\shipping(): int — поставленный клиент общего сервиса; HTTP-профиль завершает семантический ответ перед возвратом. Хост публикует разные frontend routes и развёртывает два BFF Message; схема ответа здесь скалярная.
+ 
+ [Отдельный листинг](examples/lmx/043_backends_for_frontends.lm3)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/044_sidecar_comparision.en.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/044_sidecar_comparision.en.md
+@@ -30,7 +30,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-sink.write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process.
++sink\write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process.
+ 
+ [Standalone listing](examples/lmx/044_sidecar.lm3)
+ 
+@@ -43,7 +43,7 @@
+ }
+ ```
+ 
+-sink.write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
++sink\write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/go/044_sidecar.go)
+ 
+@@ -57,7 +57,7 @@
+ }
+ ```
+ 
+-sink.write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
++sink\write(int): void is a supplied append-only sink. sendLocal/post creates a message decoded by the sidecar. In LMX, the sidecar is a Message in another process and is addressed through a local HTTP endpoint. The Go channel and C# enumerable here are adapters for decoded IPC input, not proof of a separate process. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/csharp/044_sidecar.cs)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/044_sidecar_comparision.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/044_sidecar_comparision.md
+@@ -30,7 +30,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-sink.write(int): void — поставленный append-only sink. sendLocal/post создаёт письмо, декодируемое sidecar. В LMX sidecar является Message другого процесса и адресуется локальным HTTP endpoint. В Go channel и C# enumerable здесь адаптеры декодированного IPC-входа, а не доказательство отдельного процесса.
++sink\write(int): void — поставленный append-only sink. sendLocal/post создаёт письмо, декодируемое sidecar. В LMX sidecar является Message другого процесса и адресуется локальным HTTP endpoint. В Go channel и C# enumerable здесь адаптеры декодированного IPC-входа, а не доказательство отдельного процесса.
+ 
+ [Отдельный листинг](examples/lmx/044_sidecar.lm3)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/049_cache_aside_comparision.en.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/049_cache_aside_comparision.en.md
+@@ -32,7 +32,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-store.read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero.
++store\read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero.
+ 
+ [Standalone listing](examples/lmx/049_cache_aside.lm3)
+ 
+@@ -48,7 +48,7 @@
+ func (c *Cache) Put(v int) int { c.store.Write(v); c.ready = false; return v }
+ ```
+ 
+-store.read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
++store\read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/go/049_cache_aside.go)
+ 
+@@ -66,7 +66,7 @@
+ }
+ ```
+ 
+-store.read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
++store\read(): int / write(int): void is a supplied single-key store with completed operations. All get/put operations on this cache run sequentially; a separate ready distinguishes absence from numeric zero. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/csharp/049_cache_aside.cs)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/049_cache_aside_comparision.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/049_cache_aside_comparision.md
+@@ -32,7 +32,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-store.read(): int / write(int): void — предоставленное хранилище одного ключа с завершёнными операциями. Все get/put данного кэша идут последовательно; отдельный ready отличает отсутствие от числового нуля.
++store\read(): int / write(int): void — предоставленное хранилище одного ключа с завершёнными операциями. Все get/put данного кэша идут последовательно; отдельный ready отличает отсутствие от числового нуля.
+ 
+ [Отдельный листинг](examples/lmx/049_cache_aside.lm3)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/053_queue_based_load_leveling_comparision.en.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/053_queue_based_load_leveling_comparision.en.md
+@@ -26,7 +26,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-queue.push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial.
++queue\push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial.
+ 
+ [Standalone listing](examples/lmx/053_queue_based_load_leveling.lm3)
+ 
+@@ -41,7 +41,7 @@
+ }
+ ```
+ 
+-queue.push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
++queue\push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/go/053_queue_based_load_leveling.go)
+ 
+@@ -57,7 +57,7 @@
+ }
+ ```
+ 
+-queue.push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
++queue\push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires a nonempty queue; process(int):void is completed processing. The host sends accept and tick to the owner; the mailbox does not start tick automatically. In Go/C#, calls on the instance are also serial. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/csharp/053_queue_based_load_leveling.cs)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/053_queue_based_load_leveling_comparision.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/053_queue_based_load_leveling_comparision.md
+@@ -26,7 +26,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-queue.push(int), size():int, pop():int — поставленная owner-local FIFO, pop требует непустую очередь; process(int):void — завершённая обработка. Хост посылает accept и tick владельцу; tick не запускается автоматически почтой. В Go/C# вызовы экземпляра также serial.
++queue\push(int), size():int, pop():int — поставленная owner-local FIFO, pop требует непустую очередь; process(int):void — завершённая обработка. Хост посылает accept и tick владельцу; tick не запускается автоматически почтой. В Go/C# вызовы экземпляра также serial.
+ 
+ [Отдельный листинг](examples/lmx/053_queue_based_load_leveling.lm3)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/056_health_endpoint_monitoring_comparision.en.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/056_health_endpoint_monitoring_comparision.en.md
+@@ -26,7 +26,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-database.probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer.
++database\probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer.
+ 
+ [Standalone listing](examples/lmx/056_health_endpoint_monitoring.lm3)
+ 
+@@ -40,7 +40,7 @@
+ }
+ ```
+ 
+-database.probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
++database\probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/go/056_health_endpoint_monitoring.go)
+ 
+@@ -51,7 +51,7 @@
+ static int Ready(System.Func<bool> probe) => probe() ? 200 : 503;
+ ```
+ 
+-database.probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
++database\probe():int returns 1/0 and has a bounded deadline enforced by the provider. The HTTP route Table maps /live and /ready to these methods and maps the scalar result to an HTTP status. The probing monitor is an external consumer. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding.
+ 
+ [Standalone listing](examples/csharp/056_health_endpoint_monitoring.cs)
+ 
+--- repo: docs/spec/patterns/05_cloud_and_resilience/056_health_endpoint_monitoring_comparision.md
++++ scratch: docs/spec/patterns/05_cloud_and_resilience/056_health_endpoint_monitoring_comparision.md
+@@ -26,7 +26,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-database.probe():int возвращает 1/0 и имеет ограниченный deadline у провайдера. HTTP route Table связывает /live и /ready с этими методами, а scalar result отображает в HTTP status. Проверяющий монитор — внешний потребитель.
++database\probe():int возвращает 1/0 и имеет ограниченный deadline у провайдера. HTTP route Table связывает /live и /ready с этими методами, а scalar result отображает в HTTP status. Проверяющий монитор — внешний потребитель.
+ 
+ [Отдельный листинг](examples/lmx/056_health_endpoint_monitoring.lm3)
+ 
+--- repo: docs/spec/patterns/05_observer_comparison.en.md
++++ scratch: docs/spec/patterns/05_observer_comparison.en.md
+@@ -16,13 +16,13 @@
+     return: int
+     events:
+         value :int
+-        @:
+-            first := @remember
+-            second := @accumulate
+         remember:
+             last := value
+         accumulate:
+             total += value
++        @:
++            first := @remember
++            second := @accumulate
+         notify:
+             first(value)
+             second(value)
+--- repo: docs/spec/patterns/05_observer_comparison.md
++++ scratch: docs/spec/patterns/05_observer_comparison.md
+@@ -16,13 +16,13 @@
+     return: int
+     events:
+         value :int
+-        @:
+-            first := @remember
+-            second := @accumulate
+         remember:
+             last := value
+         accumulate:
+             total += value
++        @:
++            first := @remember
++            second := @accumulate
+         notify:
+             first(value)
+             second(value)
+--- repo: docs/spec/patterns/06_async_and_messages/058_thread_pool_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/058_thread_pool_comparision.en.md
+@@ -36,7 +36,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
++The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector\accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
+ 
+ [Standalone listing](examples/lmx/058_thread_pool.lm3)
+ 
+@@ -56,7 +56,7 @@
+ }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
++Go excerpt; imports are listed where needed; the package/harness is omitted. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector\accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
+ 
+ [Standalone listing](examples/go/058_thread_pool.go)
+ 
+@@ -79,7 +79,7 @@
+     end.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector.accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
++Erlang functions for a single module; -module/-export and the launching test are omitted. The host creates exactly two WorkerMessage instances and one PoolMessage, explicitly passing worker0/worker1/collector references. collector\accept(int):void collects four results and serves as a barrier. Pool stores only application destinations; runtime membership remains Thread.children. The lifecycle harness terminates the workers after draining.
+ 
+ [Standalone listing](examples/erlang/058_thread_pool.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/058_thread_pool_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/058_thread_pool_comparision.md
+@@ -36,7 +36,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-Хост создаёт ровно два WorkerMessage и один PoolMessage, явно передавая ссылки worker0/worker1/collector. collector.accept(int):void собирает четыре результата и используется как barrier. Pool хранит только прикладные адресаты; runtime membership остаётся Thread.children. Завершение работников после drain выполняет lifecycle harness.
++Хост создаёт ровно два WorkerMessage и один PoolMessage, явно передавая ссылки worker0/worker1/collector. collector\accept(int):void собирает четыре результата и используется как barrier. Pool хранит только прикладные адресаты; runtime membership остаётся Thread.children. Завершение работников после drain выполняет lifecycle harness.
+ 
+ [Отдельный листинг](examples/lmx/058_thread_pool.lm3)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/059_producer_consumer_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/059_producer_consumer_comparision.en.md
+@@ -34,7 +34,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-sink.write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
++sink\write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
+ 
+ [Standalone listing](examples/lmx/059_producer_consumer.lm3)
+ 
+@@ -50,7 +50,7 @@
+ }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. sink.write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
++Go excerpt; imports are listed where needed; the package/harness is omitted. sink\write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
+ 
+ [Standalone listing](examples/go/059_producer_consumer.go)
+ 
+@@ -70,7 +70,7 @@
+     end.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. sink.write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
++Erlang functions for a single module; -module/-export and the launching test are omitted. sink\write(int):void is a supplied result sink. The host launches two Message instances and binds consumer. All four messages travel from a single sender to a single receiver; publication and admission preserve their order. Across different senders, finish requires an explicit barrier.
+ 
+ [Standalone listing](examples/erlang/059_producer_consumer.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/059_producer_consumer_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/059_producer_consumer_comparision.md
+@@ -34,7 +34,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-sink.write(int):void — supplied result sink. Хост запускает два Message и связывает consumer. Все четыре письма идут от одного отправителя к одному получателю; публикация и admission сохраняют их порядок. Между разными отправителями finish требует явного barrier.
++sink\write(int):void — supplied result sink. Хост запускает два Message и связывает consumer. Все четыре письма идут от одного отправителя к одному получателю; публикация и admission сохраняют их порядок. Между разными отправителями finish требует явного barrier.
+ 
+ [Отдельный листинг](examples/lmx/059_producer_consumer.lm3)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/061_active_object_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/061_active_object_comparision.en.md
+@@ -31,7 +31,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-sink.accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
++sink\accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
+ 
+ [Standalone listing](examples/lmx/061_active_object.lm3)
+ 
+@@ -51,7 +51,7 @@
+ }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. sink.accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
++Go excerpt; imports are listed where needed; the package/harness is omitted. sink\accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
+ 
+ [Standalone listing](examples/go/061_active_object.go)
+ 
+@@ -69,7 +69,7 @@
+ result(Ref) -> receive {Ref, Value} -> Value end.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. sink.accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
++Erlang functions for a single module; -module/-export and the launching test are omitted. sink\accept(int):void is a supplied destination, pre-bound in answer. service is a separately created Message. The post tree is derived from the normative ask/answer contract; the original documentation contains no literal parser fixture. In Go, Submit may wait for admission to an unbuffered queue, but not for compute to finish.
+ 
+ [Standalone listing](examples/erlang/061_active_object.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/061_active_object_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/061_active_object_comparision.md
+@@ -31,7 +31,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-sink.accept(int):void — supplied destination, заранее привязанный в answer. service — отдельно созданный Message. post дерево выведено из нормативного ask/answer контракта; буквального parser fixture в исходной документации нет. В Go Submit может ждать admission в unbuffered queue, но не завершения compute.
++sink\accept(int):void — supplied destination, заранее привязанный в answer. service — отдельно созданный Message. post дерево выведено из нормативного ask/answer контракта; буквального parser fixture в исходной документации нет. В Go Submit может ждать admission в unbuffered queue, но не завершения compute.
+ 
+ [Отдельный листинг](examples/lmx/061_active_object.lm3)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/062_reactor_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/062_reactor_comparision.en.md
+@@ -17,16 +17,16 @@
+     fd :int
+     @: io sink
+     ready:
+-        n :int io.readReady(fd)
++        n :int io\readReady(fd)
+         if: n > 0
+             sink\write(n)
+         if: n < 0
+-            io.unregister(fd)
++            io\unregister(fd)
+ ```
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-io.readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink.write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
++io\readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink\write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
+ 
+ [Standalone listing](examples/lmx/062_reactor.lm3)
+ 
+@@ -43,7 +43,7 @@
+ }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. io.readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink.write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
++Go excerpt; imports are listed where needed; the package/harness is omitted. io\readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink\write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
+ 
+ [Standalone listing](examples/go/062_reactor.go)
+ 
+@@ -60,7 +60,7 @@
+     end.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. io.readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink.write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
++Erlang functions for a single module; -module/-export and the launching test are omitted. io\readReady(fd:int):int is a supplied nonblocking adapter: >0 is the byte count, 0 means would-block, and −1 means closure; unregister(fd):void disables readiness. sink\write(int):void records the byte count. The readiness demultiplexer belongs to the I/O provider and publishes messages to the owner; it does not start a second turn.
+ 
+ [Standalone listing](examples/erlang/062_reactor.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/062_reactor_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/062_reactor_comparision.md
+@@ -17,16 +17,16 @@
+     fd :int
+     @: io sink
+     ready:
+-        n :int io.readReady(fd)
++        n :int io\readReady(fd)
+         if: n > 0
+             sink\write(n)
+         if: n < 0
+-            io.unregister(fd)
++            io\unregister(fd)
+ ```
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-io.readReady(fd:int):int — supplied nonblocking adapter: >0 количество байт, 0 would-block, −1 закрытие; unregister(fd):void отключает readiness. sink.write(int):void фиксирует число байт. Readiness demultiplexer принадлежит I/O-провайдеру и публикует письма owner, не запускает второй turn.
++io\readReady(fd:int):int — supplied nonblocking adapter: >0 количество байт, 0 would-block, −1 закрытие; unregister(fd):void отключает readiness. sink\write(int):void фиксирует число байт. Readiness demultiplexer принадлежит I/O-провайдеру и публикует письма owner, не запускает второй turn.
+ 
+ [Отдельный листинг](examples/lmx/062_reactor.lm3)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/063_proactor_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/063_proactor_comparision.en.md
+@@ -17,7 +17,7 @@
+     int: token bytes
+     @: io completionTarget sink
+     begin:
+-        io.submitRead(3 7 completionTarget)
++        io\submitRead(3 7 completionTarget)
+     completed:
+         if: token = 7
+             sink\write(bytes)
+@@ -25,7 +25,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-io.submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink.write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
++io\submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink\write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
+ 
+ [Standalone listing](examples/lmx/063_proactor.lm3)
+ 
+@@ -42,7 +42,7 @@
+ }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. io.submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink.write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
++Go excerpt; imports are listed where needed; the package/harness is omitted. io\submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink\write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
+ 
+ [Standalone listing](examples/go/063_proactor.go)
+ 
+@@ -54,7 +54,7 @@
+     receive {completed, Ref, Bytes} -> Write(Bytes) end.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. io.submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink.write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
++Erlang functions for a single module; -module/-export and the launching test are omitted. io\submitRead(fd:int,token:int,target:MessageAddress):void is a supplied completion I/O provider that performs the read before sending completed(token,bytes). It retains the buffer until completion, and completionTarget is a live address specifically of ProactorMessage. sink\write(int):void receives the byte count; −1 denotes the selected error. Erlang Ref is the same correlation token.
+ 
+ [Standalone listing](examples/erlang/063_proactor.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/063_proactor_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/063_proactor_comparision.md
+@@ -17,7 +17,7 @@
+     int: token bytes
+     @: io completionTarget sink
+     begin:
+-        io.submitRead(3 7 completionTarget)
++        io\submitRead(3 7 completionTarget)
+     completed:
+         if: token = 7
+             sink\write(bytes)
+@@ -25,7 +25,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-io.submitRead(fd:int,token:int,target:MessageAddress):void — supplied completion I/O provider, выполняющий чтение до отправки completed(token,bytes). Он удерживает буфер до завершения, а completionTarget — живой адрес именно ProactorMessage. sink.write(int):void получает byte count, −1 означает выбранную ошибку. Erlang Ref — тот же корреляционный token.
++io\submitRead(fd:int,token:int,target:MessageAddress):void — supplied completion I/O provider, выполняющий чтение до отправки completed(token,bytes). Он удерживает буфер до завершения, а completionTarget — живой адрес именно ProactorMessage. sink\write(int):void получает byte count, −1 означает выбранную ошибку. Erlang Ref — тот же корреляционный token.
+ 
+ [Отдельный листинг](examples/lmx/063_proactor.lm3)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/064_future_promise_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/064_future_promise_comparision.en.md
+@@ -37,7 +37,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current \value.
++waiters is a supplied owner-local FIFO of IDs; replies\send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current \value.
+ 
+ [Standalone listing](examples/lmx/064_future_promise.lm3)
+ 
+@@ -53,7 +53,7 @@
+ func (f *Future) Get() int { <-f.done; return f.value }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions.
++Go excerpt; imports are listed where needed; the package/harness is omitted. waiters is a supplied owner-local FIFO of IDs; replies\send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions.
+ 
+ [Standalone listing](examples/go/064_future_promise.go)
+ 
+@@ -73,7 +73,7 @@
+     end.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions.
++Erlang functions for a single module; -module/-export and the launching test are omitted. waiters is a supplied owner-local FIFO of IDs; replies\send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions.
+ 
+ [Standalone listing](examples/erlang/064_future_promise.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/064_future_promise_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/064_future_promise_comparision.md
+@@ -37,7 +37,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-waiters — supplied owner-local FIFO ID; replies.send(id,value):void доставляет ответ живому клиентскому Message. Это явно выбранный future protocol, не встроенный тип Future LMX; callback не ссылается на завершённый кадр. Повтор resolve игнорируется без изменения результата во всех трёх версиях. Общий reply полностью включён в листинг и подсчёт. reply() получает requestId явно, а reply(waiters\pop()) получает очередной ID позиционно; оба читают текущее \value.
++waiters — supplied owner-local FIFO ID; replies\send(id,value):void доставляет ответ живому клиентскому Message. Это явно выбранный future protocol, не встроенный тип Future LMX; callback не ссылается на завершённый кадр. Повтор resolve игнорируется без изменения результата во всех трёх версиях. Общий reply полностью включён в листинг и подсчёт. reply() получает requestId явно, а reply(waiters\pop()) получает очередной ID позиционно; оба читают текущее \value.
+ 
+ [Отдельный листинг](examples/lmx/064_future_promise.lm3)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/071_half_sync_half_async_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/071_half_sync_half_async_comparision.en.md
+@@ -33,7 +33,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer.write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
++The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer\write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
+ 
+ [Standalone listing](examples/lmx/071_half_sync_half_async.lm3)
+ 
+@@ -52,7 +52,7 @@
+ }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer.write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
++Go excerpt; imports are listed where needed; the package/harness is omitted. The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer\write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
+ 
+ [Standalone listing](examples/go/071_half_sync_half_async.go)
+ 
+@@ -71,7 +71,7 @@
+     end.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer.write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
++Erlang functions for a single module; -module/-export and the launching test are omitted. The input I/O adapter sends an already extracted frame:int to IngressMessage and does not execute process in the I/O callback. writer\write(int):void is a supplied output adapter; in LMX, it is a separate Message. The host explicitly launches ingress,worker,writer. The reference versions receive decoded frames and Write.
+ 
+ [Standalone listing](examples/erlang/071_half_sync_half_async.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/071_half_sync_half_async_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/071_half_sync_half_async_comparision.md
+@@ -33,7 +33,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-Входной I/O adapter посылает уже выделенный frame:int в IngressMessage и не выполняет process на I/O callback. writer.write(int):void — поставленный выходной adapter; в LMX это отдельный Message. Хост явно запускает ingress,worker,writer. Контрольные версии получают decoded frames и Write.
++Входной I/O adapter посылает уже выделенный frame:int в IngressMessage и не выполняет process на I/O callback. writer\write(int):void — поставленный выходной adapter; в LMX это отдельный Message. Хост явно запускает ingress,worker,writer. Контрольные версии получают decoded frames и Write.
+ 
+ [Отдельный листинг](examples/lmx/071_half_sync_half_async.lm3)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.en.md
+@@ -28,7 +28,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-lifecycle.startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
++lifecycle\startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
+ 
+ [Standalone listing](examples/lmx/089_supervision_tree.lm3)
+ 
+@@ -47,7 +47,7 @@
+ }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. lifecycle.startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
++Go excerpt; imports are listed where needed; the package/harness is omitted. lifecycle\startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
+ 
+ [Standalone listing](examples/go/089_supervision_tree.go)
+ 
+@@ -62,7 +62,7 @@
+     {ok,{Flags,[Child]}}.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. lifecycle.startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
++Erlang functions for a single module; -module/-export and the launching test are omitted. lifecycle\startChild(template):MessageAddress explicitly creates a new direct child with a copy of the template and its own arena; reportExhausted():void reports failure to the parent. The lifecycle provider delivers stopped once, only for the current child and after its complete termination; events from earlier generations do not reach this handler. child is an application reference, not an alternative membership registry. The Erlang excerpt consists of callbacks for a -behaviour(supervisor) module; WorkerModule supplies start_link/0.
+ 
+ [Standalone listing](examples/erlang/089_supervision_tree.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/089_supervision_tree_comparision.md
+@@ -28,7 +28,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-lifecycle.startChild(template):MessageAddress явно создаёт нового прямого ребёнка с копией шаблона/своей ареной; reportExhausted():void сообщает отказ родителю. Lifecycle-провайдер передаёт stopped однократно, только для текущего child и после его полной остановки; события прежних поколений не поступают в этот handler. child — прикладная ссылка, не альтернативный membership registry. Erlang фрагмент — callbacks модуля -behaviour(supervisor), WorkerModule поставляет start_link/0.
++lifecycle\startChild(template):MessageAddress явно создаёт нового прямого ребёнка с копией шаблона/своей ареной; reportExhausted():void сообщает отказ родителю. Lifecycle-провайдер передаёт stopped однократно, только для текущего child и после его полной остановки; события прежних поколений не поступают в этот handler. child — прикладная ссылка, не альтернативный membership registry. Erlang фрагмент — callbacks модуля -behaviour(supervisor), WorkerModule поставляет start_link/0.
+ 
+ [Отдельный листинг](examples/lmx/089_supervision_tree.lm3)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/090_map_reduce_comparision.en.md
++++ scratch: docs/spec/patterns/06_async_and_messages/090_map_reduce_comparision.en.md
+@@ -38,7 +38,7 @@
+ 
+ Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
+ 
+-The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier.accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement. ReducerMessage reuses its read after changing count; the mapper, separate owners, and barrier acknowledgments remain the same.
++The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier\accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement. ReducerMessage reuses its read after changing count; the mapper, separate owners, and barrier acknowledgments remain the same.
+ 
+ [Standalone listing](examples/lmx/090_map_reduce.lm3)
+ 
+@@ -63,7 +63,7 @@
+ }
+ ```
+ 
+-Go excerpt; imports are listed where needed; the package/harness is omitted. The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier.accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement.
++Go excerpt; imports are listed where needed; the package/harness is omitted. The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier\accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement.
+ 
+ [Standalone listing](examples/go/090_map_reduce.go)
+ 
+@@ -79,7 +79,7 @@
+     receive {key,K} -> reduce(N-1, maps:update_with(K,fun(V)->V+1 end,1,Totals)) end.
+ ```
+ 
+-Erlang functions for a single module; -module/-export and the launching test are omitted. The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier.accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement.
++Erlang functions for a single module; -module/-export and the launching test are omitted. The host launches two MapperMessage and two ReducerMessage instances. Each partition item is sent to its mapper. barrier\accepted(int):void counts four semantic add responses; only then does the host request read from both reducers. A barrier is not inferred automatically from post grouping. Go/Erlang use one reducer for two keys: the same aggregation with a different placement.
+ 
+ [Standalone listing](examples/erlang/090_map_reduce.erl)
+ 
+--- repo: docs/spec/patterns/06_async_and_messages/090_map_reduce_comparision.md
++++ scratch: docs/spec/patterns/06_async_and_messages/090_map_reduce_comparision.md
+@@ -38,7 +38,7 @@
+ 
+ У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
+ 
+-Хост запускает два MapperMessage и два ReducerMessage. Каждый элемент partition посылается своему mapper. barrier.accepted(int):void считает четыре семантических ответа add; только затем хост запрашивает read у обоих reducers. Barrier не выводится из группировки post автоматически. Go/Erlang используют один reducer для двух ключей — та же агрегация с иным размещением. ReducerMessage повторно использует свой read после изменения count; mapper, отдельные владельцы и подтверждения барьера остаются прежними.
++Хост запускает два MapperMessage и два ReducerMessage. Каждый элемент partition посылается своему mapper. barrier\accepted(int):void считает четыре семантических ответа add; только затем хост запрашивает read у обоих reducers. Barrier не выводится из группировки post автоматически. Go/Erlang используют один reducer для двух ключей — та же агрегация с иным размещением. ReducerMessage повторно использует свой read после изменения count; mapper, отдельные владельцы и подтверждения барьера остаются прежними.
+ 
+ [Отдельный листинг](examples/lmx/090_map_reduce.lm3)
+ 
+--- repo: docs/spec/patterns/07_state_coordination/067_guarded_suspension_comparision.en.md
++++ scratch: docs/spec/patterns/07_state_coordination/067_guarded_suspension_comparision.en.md
+@@ -35,7 +35,7 @@
+ 
+ In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.
+ 
+-waiters.push(int)/pop():int/size():int is an owner-local FIFO of logical request IDs. replies.send(id:int,value:int):void provides supplied reliable delivery to a specific live waiting Message. The ID is an application identifier for this explicitly chosen deferred protocol, not a replacement for standard post correlation. The owner must not block on its own queue. The shared reply is shown and counted in full: a ready request passes requestId explicitly, while publish passes the next ID from the FIFO positionally. This adds no waiting and does not change the rule for repeated publication.
++waiters\push(int)/pop():int/size():int is an owner-local FIFO of logical request IDs. replies\send(id:int,value:int):void provides supplied reliable delivery to a specific live waiting Message. The ID is an application identifier for this explicitly chosen deferred protocol, not a replacement for standard post correlation. The owner must not block on its own queue. The shared reply is shown and counted in full: a ready request passes requestId explicitly, while publish passes the next ID from the FIFO positionally. This adds no waiting and does not change the rule for repeated publication.
+ 
+ [Standalone listing](examples/lmx/067_guarded_suspension.lm3)
+ 
+--- repo: docs/spec/patterns/07_state_coordination/067_guarded_suspension_comparision.md
++++ scratch: docs/spec/patterns/07_state_coordination/067_guarded_suspension_comparision.md
+@@ -35,7 +35,7 @@
+ 
+ В LMX изменять данные может только их владелец. Он принимает [сообщения](../MESSAGE_HTTP_PROFILE.md) с запросами и обрабатывает их по очереди.
+ 
+-waiters.push(int)/pop():int/size():int — owner-local FIFO логических ID запросов. replies.send(id:int,value:int):void — supplied reliable delivery конкретному живому ожидающему Message. ID — прикладной идентификатор этого явно выбранного deferred protocol, не замена корреляции штатного post. Нельзя блокировать owner на собственной очереди. Общий reply целиком показан и учтён: готовый запрос явно передаёт requestId, а publish передаёт очередной ID из FIFO позиционно. Это не добавляет ожидания и не меняет правило повторной публикации.
++waiters\push(int)/pop():int/size():int — owner-local FIFO логических ID запросов. replies\send(id:int,value:int):void — supplied reliable delivery конкретному живому ожидающему Message. ID — прикладной идентификатор этого явно выбранного deferred protocol, не замена корреляции штатного post. Нельзя блокировать owner на собственной очереди. Общий reply целиком показан и учтён: готовый запрос явно передаёт requestId, а publish передаёт очередной ID из FIFO позиционно. Это не добавляет ожидания и не меняет правило повторной публикации.
+ 
+ [Отдельный листинг](examples/lmx/067_guarded_suspension.lm3)
+ 
+--- repo: docs/spec/patterns/LMX_Design_Patterns.en.md
++++ scratch: docs/spec/patterns/LMX_Design_Patterns.en.md
+@@ -93,10 +93,10 @@
+ ```lmx
+ strategy:
+     value :int
+-    selected :@ @twice
+     return: int
+     twice:
+         return: value * 2
++    selected :@ @twice
+     thrice:
+         return: value * 3
+     apply:
+--- repo: docs/spec/patterns/LMX_Design_Patterns.ru.md
++++ scratch: docs/spec/patterns/LMX_Design_Patterns.ru.md
+@@ -97,10 +97,10 @@
+ ```lmx
+ strategy:
+     value :int
+-    selected :@ @twice
+     return: int
+     twice:
+         return: value * 2
++    selected :@ @twice
+     thrice:
+         return: value * 3
+     apply:

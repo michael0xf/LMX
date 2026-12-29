@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+
+Painter:
+    c.printf("the actor prints a line\n")
+    c.fflush(c.stdout)
+Probe:
+    return: int
+    run:
+        worker :@Thread sys.thread(@Painter)
+        if: worker = 0
+            return: 1
+        return: 0
+end: Probe

@@ -1,0 +1,11 @@
+name	file	entry	expected	note
+ptr_read_translator	programs/ptr_read.lm2	Probe\run	1	an array of pointers with its initial literal: t[1][0] is @D; the translator refuses with 15 today (debt)
+ptr_read_letter	programs/ptr_read_letter.lm2	-	1	an array of pointers with its initial literal: t[1][0] is @D; the translator refuses with 15 today (debt); the letter road
+ptr_write_translator	programs/ptr_write.lm2	Probe\run	1	a whole row of pointers written: t[1][:] := [@A @B @C], then t[1][2] is @C; the translator refuses with 15 today (debt)
+ptr_write_letter	programs/ptr_write_letter.lm2	-	1	a whole row of pointers written: t[1][:] := [@A @B @C], then t[1][2] is @C; the translator refuses with 15 today (debt); the letter road
+int_write_translator	programs/int_write.lm2	Probe\run	789	the same row written with numbers: m[1][:] := [7 8 9]; the translator refuses with 15 today (debt)
+int_write_letter	programs/int_write_letter.lm2	-	789	the same row written with numbers: m[1][:] := [7 8 9]; the translator refuses with 15 today (debt); the letter road
+ptr_row_bare_translator	programs/ptr_row_bare.lm2	Probe\run	refused:11	the row written with one index, t[1] := [@A @B @C]: the words must name t[1][:]; the exact words are read from the run
+ptr_row_bare_letter	programs/ptr_row_bare_letter.lm2	-	refused:11	the row written with one index, t[1] := [@A @B @C]: the words must name t[1][:]; the exact words are read from the run; the letter road
+int_row_bare_translator	programs/int_row_bare.lm2	Probe\run	refused:11	the number row written with one index, m[1] := [7 8 9]: the words must name m[1][:]; the exact words are read from the run
+int_row_bare_letter	programs/int_row_bare_letter.lm2	-	refused:11	the number row written with one index, m[1] := [7 8 9]: the words must name m[1][:]; the exact words are read from the run; the letter road

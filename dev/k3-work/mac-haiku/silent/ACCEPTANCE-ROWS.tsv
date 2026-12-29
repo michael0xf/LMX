@@ -1,0 +1,7 @@
+# ACCEPTANCE-ROWS.tsv (mac-haiku, 29 December 2026): the s96 rows for the 233 table, as mac asked: 8 minimal, 104 full, by the slot 4.
+# Columns: name, road, program (path in this tree), expected, seen on 232K and 231, note.
+name	road	program	expected	seen	note
+s96_min2_letter	letter	dev/k3-work/mac-haiku/silent/s96_min2_letter.lm2	8	8 on 232K and 231	two sources; m\link := @Other, then peek(); by 13.7 the assignment by name writes the record, so peek() reads Other
+s96_min2	translator	dev/k3-work/mac-haiku/silent/s96_min2.lm2	refused	refused on 232K and 231: "This kind of path step is not written yet"	the translator does not write the call through the path yet; see FORMS-OWED
+s96_a_letter	letter	dev/k3-work/mac-haiku/rules-rows/D1/s96_a_letter.lm2	104	104 on 231 and 232K	the full program: 80 + 8 + 1 + 6 + 9
+# pending, not run yet: the raw slot (cells :[]@ above m, cells[0] := @Other): expected 4 by the slot, both roads, once its syntax is known

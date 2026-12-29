@@ -1,0 +1,7 @@
+# s56 12.1 html/LMX_semantics.en.md:2192: index computation must not wrap: coordinate [2][0] of shape [2][3] gives k = 6, outside length 6, and fails with the implicit interpreter failure
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        return: m[2][0]
+end: Probe

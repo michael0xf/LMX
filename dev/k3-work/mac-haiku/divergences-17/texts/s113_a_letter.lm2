@@ -1,0 +1,37 @@
+# s113 14.3 2634: replacing a container slot differs from changing the shared target reached through it
+Shared:
+    value :int 7
+Other:
+    value :int 9
+Pair:
+    left :@ @Shared
+    right :@ @Shared
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Pair))
+        c\left := @Other
+        c\right\value := 3
+        return: Pair\left\value
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

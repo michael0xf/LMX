@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+Pick:
+    a :int
+    b :int
+    depth :int 5
+    return: int
+    of:
+        return: a * 10 + b + depth
+
+Probe:
+    return: int
+    run:
+        return: Pick\of(1 2)
+end: Probe

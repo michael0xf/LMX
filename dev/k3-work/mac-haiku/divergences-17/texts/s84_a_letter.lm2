@@ -1,0 +1,37 @@
+# s84 minimal (cut from rules-rows/D1/s84_a_letter.lm2, not run): three sources; res\bump() is called, then res\a is returned
+Model:
+    a :int 1
+    bump:
+        a := a + 1
+Extra:
+    c :int 3
+More:
+    d :int 9
+Probe:
+    return: int
+    run:
+        res :@ (merge(@Model @Extra @More))
+        res\bump()
+        return: res\a
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

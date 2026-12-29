@@ -17,8 +17,8 @@ group_expand_elem_elem	programs/group_expand_elem_elem.lm2	Probe\run	23	agrees w
 group_expand_elem_elem_letter	programs/group_expand_elem_elem_letter.lm2	-	23	agrees with the blind derivation; the letter road
 group_expand_elem_swap	programs/group_expand_elem_swap.lm2	Probe\run	21	agrees with the blind derivation
 group_expand_elem_swap_letter	programs/group_expand_elem_swap_letter.lm2	-	21	agrees with the blind derivation; the letter road
-group_expand_pointer	programs/group_expand_pointer.lm2	Probe\run	92	agrees with the blind derivation
-group_expand_pointer_letter	programs/group_expand_pointer_letter.lm2	-	92	agrees with the blind derivation; the letter road
+group_expand_pointer	programs/group_expand_pointer.lm2	Probe\run	refused:15	corrected by examples: the translator refuses the structure pointer field (refused:15), no groups needed
+group_expand_pointer_letter	programs/group_expand_pointer_letter.lm2	-	92	corrected by examples: the letter road gives 92
 group_expand_array_field	programs/group_expand_array_field.lm2	Probe\run	41	agrees with the blind derivation [examples: entry Probe\run is the row's column]
 group_expand_array_field_letter	programs/group_expand_array_field_letter.lm2	-	41	agrees with the blind derivation [examples: entry Probe\run is the row's column]; the letter road
 group_expand_copy_call	programs/group_expand_copy_call.lm2	Probe\run	78	agrees with the blind derivation

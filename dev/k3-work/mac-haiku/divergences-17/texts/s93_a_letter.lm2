@@ -1,0 +1,40 @@
+# s93 14.3.3 2607, smallest text: the copied reference reaches the established copy of Model; book value 5
+include: "<stddef.h>"
+
+Model:
+    x :int 3
+    me :@ 0
+    bump:
+        x := x + 1
+Holder:
+    me :@ @Model
+Probe:
+    return: int
+    run:
+        res :@ (merge(@Model @Holder))
+        res\x := 4
+        res\bump()
+        seen :@Model (cast: (@Model) res\me)
+        return: seen\x
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

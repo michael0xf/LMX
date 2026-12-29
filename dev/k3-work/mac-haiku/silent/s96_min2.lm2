@@ -1,0 +1,21 @@
+# s96_min2 (two sources, as the original): a merged copy whose method peek reads the link of its copied lexical owner; the path
+# write m\link := @Other changes the result's link only. Book 14.3.3 (lines 2605-2611, sentence 96): peek still reaches Nest, so 4.
+# The original s96_a_letter gives 104 on 231 and on 232K (the value 100 of the derivation).
+Nest:
+    v :int 4
+Other:
+    v :int 8
+Owner:
+    link :@ @Nest
+    return: int
+    peek:
+        return: link\v
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Owner @Extra))
+        m\link := @Other
+        return: m\peek()
+end: Probe

@@ -1,0 +1,11 @@
+# name	file	entry	expected	note
+a_initial_translator	programs/a_initial.lm2	Probe\run	5	class D: a path (\b) names a field declared below, legal
+a_initial_letter	programs/a_initial_letter.lm2	-	5	class D: a path (\b) names a field declared below, legal; the letter road
+c_pointer_translator	programs/c_pointer.lm2	Probe\run	5	class D: a pointer whose path (\b) names a field declared below, legal
+c_pointer_letter	programs/c_pointer_letter.lm2	-	5	class D: a pointer whose path (\b) names a field declared below, legal; the letter road
+c_later_field_translator	programs/c_later_field.lm2	Probe\run	5	class C: the code of run names by its bare name the field declared below run:
+c_later_field_letter	programs/c_later_field_letter.lm2	-	5	class C: the code of run names by its bare name the field declared below run:; the letter road
+c_later_method_translator	programs/c_later_method.lm2	Probe\run	2	class C: the code of run calls by its bare name the method declared below run:
+c_later_method_letter	programs/c_later_method_letter.lm2	-	2	class C: the code of run calls by its bare name the method declared below run:; the letter road
+c_later_sum_translator	programs/c_later_sum.lm2	Probe\run	7	class C: the sum of the field and the method, both declared below run:
+c_later_sum_letter	programs/c_later_sum_letter.lm2	-	7	class C: the sum of the field and the method, both declared below run:; the letter road

@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+Row1:
+    x :int 1
+    y :int 2
+    z :int 3
+Row2:
+    x :int 4
+    y :int 5
+    z :int 6
+Holder:
+    arr :[3]int [1 2 3]
+Sum:
+    x :[2][3]int
+    return: int
+    of:
+        return: x[0][1] * 10 + x[1][2]
+Probe:
+    return: int
+    run:
+        return: Sum\of([Row1 Row2])
+end: Probe

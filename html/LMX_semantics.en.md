@@ -3089,7 +3089,7 @@ Application data, management, scheduling and service state are changed sequentia
 
 A parent manages its immediate children, listed in the reference Array `Thread.children`. Its scheduling policy determines their service order. Each child manages its own children in the same way.
 
-There is no global language scheduler, shared mutable Message registry, or global management lock. A router is another Message with its own state. R0 participates through the same Thread mechanism and has no extra built-in powers or special child Array.
+There is no global language scheduler, shared mutable Message registry, or global management lock. A router is another Message with its own state. The actor that runs a launched text participates through the same Thread mechanism and has no extra built-in powers or special child Array.
 
 R0’s supervising parent represents the upper element of the WorldWideMix hierarchy. This is a supervision relationship, separate from the method’s lexical link. The top object of the supervision tree has no supervising parent and gains no extra functions from that position. An external host watchdog enforces the overall subtree-close deadline and can terminate the OS process if the ordinary cascade cannot reach a safe boundary.
 
@@ -3176,7 +3176,7 @@ Outgoing letters remain staged during a turn. A successful boundary publishes th
 <a id="lifecycle"></a>
 ### 15.9. Completion and supervision
 
-For an executing Message, only user code sets `success`. The system neither sets it to 1 nor resets it to 0, including on failure. `success = 1` is sufficient to stop the Thread at the end of the turn, and the main algorithm receives no further turn. Local child maintenance may finish according to the implementation. A plain letter is the separate case: delivery sets its `success = 1`.
+For an executing Message, only user code sets `success`. The system neither sets it to 1 nor resets it to 0, including on failure. `success = 1` is sufficient to stop the Thread at the end of the turn, and the main algorithm receives no further turn. Until then the main algorithm of an actor is started again at every turn, from its ordinary entry: the end of its code ends the turn, not the actor. Local child maintenance may finish according to the implementation. A plain letter is the separate case: delivery sets its `success = 1`.
 
 An empty inbox is not success. During execution, `running = 0` may be a stop request; one flag does not prove that storage is safe to hand off.
 
@@ -3635,9 +3635,9 @@ During a call, DATA supplies inputs while CODE executes the body and holds local
 **R0** is the program entry method. In both native and interpreted execution, it starts as a procedure without DATA or user arguments.
 
 <a id="source-entry-profiles"></a>
-At startup, the root becomes an L3 Thread under the existing supervising object, the parent stub, and runs from its beginning as CODE. Main remains an ordinary name. A method description stored in DATA does not by itself become an entry point. For example, `Example\run()` is an ordinary call that must be reached by running root code or a message handler once its dependencies are available.
+A launched text is not an actor. It is a Message to the interpreter, which runs the text once, from its beginning, as CODE. The same holds when the text is translated. An actor appears only where the program creates one explicitly. Main remains an ordinary name. A method description stored in DATA does not by itself become an entry point. For example, `Example\run()` is an ordinary call that must be reached by running root code or a message handler once its dependencies are available.
 
-The root still has CODE locals, normal declarations, calls, control bodies and failure handling. Its lack of DATA removes only the DATA input-preparation pass. The supervising stub starts the root as it would any other actor and sends it the first Message. That Message carries the parameters of the launch as an LMX graph: the words of the command line form one LMX document, and the parser reads it at once. The program takes the parameters as fields of the received graph. This does not create launch arguments for R0. The root result and exit rules follow below.
+The root still has CODE locals, normal declarations, calls, control bodies and failure handling. Its lack of DATA removes only the DATA input-preparation pass. The supervising stub starts the actor that runs the text, as it would start any other actor, and sends it the first Message. That Message carries the parameters of the launch as an LMX graph: the words of the command line form one LMX document, and the parser reads it at once. The program takes the parameters as fields of the received graph. This does not create launch arguments for R0. The root result and exit rules follow below.
 
 <a id="null-parent"></a>
 A parent equal to 0 is an ordinary Structure state. It occurs at every Thread's R0, at an independent constructed root and at any other Structure without a parent. The Structure still has its own fields, internal tree and CODE namespace. Null parent is permitted and is not checked as an error on entry. Reading that value differs from traversing through it.

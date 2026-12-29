@@ -1680,7 +1680,7 @@ So far methods have worked with data available to them. How can data pass to ano
 
 A Message with its own execution is an **actor** (Thread or L3Thread). An actor receives letters and handles them in sequence. Receiving a letter does not create another actor.
 
-One step of an actor’s work is a **turn**. Its next turn begins when the previous one finishes. Turns of different actors can run in parallel. See [how work is scheduled](LMX_semantics.en.md#one-owner-one-active-turn).
+One step of an actor’s work is a **turn**. Its next turn begins when the previous one finishes. An actor does not end when its code comes to its end: the next turn starts the code again. It ends when its own code sets `success := 1`. Turns of different actors can run in parallel. See [how work is scheduled](LMX_semantics.en.md#one-owner-one-active-turn).
 
 The sender can wait for a reply while the recipient processes the request. Follow both sides [from dispatch to delivery of the result](#post-transport).
 
@@ -1691,9 +1691,9 @@ In [the drawing lesson (in Russian)](textbook/textbook.ru.md#paint-once), a wind
 <a id="root-entry"></a>
 ### 8.1 Starting the program
 
-The program root, denoted R0, starts as an ordinary L3Thread. Its entry is a procedure without DATA or user arguments. Local variables and calls inside root CODE follow the rules already described.
+A launched program is not an actor: its text is a Message to the interpreter, which runs it once from the beginning. The root of the text, denoted R0, is a procedure without DATA or user arguments. Local variables and calls inside root CODE follow the rules already described. A program that needs an actor creates one.
 
-Launch parameters configure the runtime. To pass values to a running root, a supervising parent sends it an ordinary Message. This supervision relationship is separate from a Structure's lexical parent.
+Launch parameters configure the runtime. To pass values to a running program, a supervising parent sends an ordinary Message to the actor that runs it. This supervision relationship is separate from a Structure's lexical parent.
 
 Running root code or a handler can call `Example\run()`; that method's DATA remains its actual parent, Example.
 

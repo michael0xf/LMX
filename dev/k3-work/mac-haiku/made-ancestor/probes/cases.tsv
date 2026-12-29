@@ -1,0 +1,4 @@
+# case	test file	entry	expected exit	note
+probe_call_alone	probe_call_alone.lm2	Probe\run	0	packages: test; probe A: the call alone, no name graph of its own
+probe_call_field_graph	probe_call_field_graph.lm2	Probe\run	0	packages: test; probe B: the same call, with a field graph in Other
+made_ancestor_n1	made_ancestor_n1.lm2	Probe\run	0	packages: test; made-ancestor N=1 on the translator road, as in the refused run

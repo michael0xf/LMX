@@ -1,0 +1,14 @@
+# made-ancestor probe A (mac-haiku, 30 December 2026; opus's request): the call Thread\item_to_ref_lmx\graph(worker) alone,
+# in a program with no name graph of its own. The guard returns before the call at run time; the translator still reads the call.
+Probe:
+    import: @layout
+    return: int
+    worker :@KernelLmx
+    run:
+        if: worker = 0
+            return: 0
+        found :@KernelLmx Thread\item_to_ref_lmx\graph(worker)
+        if: found = 0
+            return: 1
+        return: 0
+end: Probe

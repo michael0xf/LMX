@@ -1,0 +1,9 @@
+NoMap:
+    return: int
+    run:
+        n :int 0
+        total :int 0
+        while: n < 100
+            total += n
+            n += 1
+        return: total - 4950

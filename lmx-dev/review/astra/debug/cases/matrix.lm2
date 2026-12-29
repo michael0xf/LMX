@@ -1,0 +1,242 @@
+AcceptanceRelay:
+    repeat :int 0
+    return: int
+    wait:
+        AcceptanceRelay\repeat := 1
+        return: 0
+
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Exercise the actual control mailbox and observe the next interpreted return.
+Worker:
+    zero :int 0
+    calc:
+        return: int
+        main:
+            matrix :[2][3]int [[1 2 3] [4 5 6]]
+            empty :[]int []
+            large :[100000]int
+            const: locked :[2]int [33 44]
+            return: matrix[1][2] + matrix[1][1] + matrix[0][2] + locked[1] + Worker\zero
+# The native client supplies typed values with Exchange, as NcScript does.
+Request:
+    import: @layout
+    stand :int
+    slot :int
+    path :@char
+    first :int
+    last :int
+    editing :int
+    return: int
+    send:
+        call :int 1
+        wait :@ExchangeWait Exchange\post_wait\begun()
+        back :@ExchangeAsk Exchange\post_names_actuals\formed(3U 0U)
+        Exchange\ask_text\name(back "Seen")
+        Exchange\ask_text\name(back "reply")
+        Exchange\ask_text\name(back "show")
+        Exchange\wait_ask\answer(wait back)
+        q :@ExchangeAsk Exchange\post_to_names_actuals\formed(Client\worker 1U 8U)
+        Exchange\ask_text\name(q "sys.interpreter")
+        Exchange\ask_text_count\given(q "debug" 5U)
+        Exchange\ask_label\named(q "mode")
+        if: editing = 0
+            Exchange\ask_text_count\given(q "elements" 8U)
+        else:
+            Exchange\ask_text_count\given(q "writeElement" 12U)
+        Exchange\ask_label\named(q "action")
+        Exchange\ask_type_place\given(q "int" @stand)
+        Exchange\ask_label\named(q "stand")
+        Exchange\ask_type_place\given(q "int" @call)
+        Exchange\ask_label\named(q "call")
+        Exchange\ask_type_place\given(q "int" @slot)
+        Exchange\ask_label\named(q "slot")
+        Exchange\ask_text_count\given(q path c.strlen(path))
+        Exchange\ask_label\named(q "path")
+        Exchange\ask_type_place\given(q "int" @first)
+        if: editing = 0
+            Exchange\ask_label\named(q "start")
+            Exchange\ask_type_place\given(q "int" @last)
+            Exchange\ask_label\named(q "count")
+        else:
+            Exchange\ask_label\named(q "seen")
+            if: editing = 2
+                Exchange\ask_text_count\given(q "six" 3U)
+            else:
+                Exchange\ask_type_place\given(q "int" @last)
+            Exchange\ask_label\named(q "value")
+        Exchange\post_ask_wait\sent(q wait)
+        return: 0
+Seen:
+    import: @layout
+    step :int 0
+    bad :int 0
+    value :int 0
+    done :int 0
+    reply:
+        @KernelLmx: got
+        show:
+            Seen\step := Seen\step + 1
+            text :@KernelLmx sys.toLmx(got)
+            # the reply as a string of C: its bytes copied here, a zero after them
+            size :int (cast: (int) length(text))
+            held :[8192]char
+            bytes :@char (cast: (@char) text\storage)
+            i :int 0
+            while: i < size && i < 8191
+                held[i] := bytes[i]
+                i := i + 1
+            held[i] := 0
+            said :@char @held[0]
+            c.printf("%d: %s\n", Seen\step, said)
+            ok :int 0
+            if: Seen\step = 1
+                ok := (cast: (int) (c.strstr(said, "stand: 1") != 0))
+            if: Seen\step = 2
+                ok := (cast: (int) (c.strstr(said, "stand: 2") != 0))
+            if: Seen\step = 3
+                ok := (cast: (int) (c.strstr(said, "stand: 3") != 0))
+            if: Seen\step = 4
+                ok := (cast: (int) (c.strstr(said, "stand: 4") != 0))
+            if: Seen\step = 5
+                ok := (cast: (int) (c.strstr(said, "stand: 5") != 0))
+            if: Seen\step = 6
+                ok := (cast: (int) (c.strstr(said, "stand: 6") != 0))
+            if: Seen\step = 7
+                ok := (cast: (int) (c.strstr(said, "axes") != 0 && c.strstr(said, "next: 2") != 0))
+            if: Seen\step = 8
+                ok := (cast: (int) (c.strstr(said, "next: 3") != 0 && c.strstr(said, "value, 5") != 0 && c.strstr(said, "value, 6") != 0))
+            if: Seen\step = 9
+                ok := (cast: (int) (c.strstr(said, "next: 3") != 0))
+            if: Seen\step = 10
+                ok := (cast: (int) (c.strstr(said, "outcome: refused") != 0))
+            if: Seen\step = 11
+                ok := (cast: (int) (c.strstr(said, "length: 0") != 0 && c.strstr(said, "next: 0") != 0))
+            if: Seen\step = 12
+                ok := (cast: (int) (c.strstr(said, "length: 100000") != 0 && c.strstr(said, "next: 100000") != 0))
+            if: Seen\step = 13
+                ok := (cast: (int) (c.strstr(said, "outcome: refused") != 0))
+            if: Seen\step = 14
+                ok := (cast: (int) (c.strstr(said, "outcome: refused") != 0))
+            if: Seen\step = 15
+                ok := (cast: (int) (c.strstr(said, "another stand") != 0))
+            if: Seen\step = 16
+                ok := (cast: (int) (c.strstr(said, "const") != 0))
+            if: Seen\step = 17
+                ok := (cast: (int) (c.strstr(said, "outcome: refused") != 0))
+            if: Seen\step = 18
+                ok := (cast: (int) (c.strstr(said, "former: 6") != 0 && c.strstr(said, "value: 42") != 0))
+            if: Seen\step = 19
+                ok := (cast: (int) (c.strstr(said, "holds another value") != 0 && c.strstr(said, "value: 42") != 0))
+            if: Seen\step = 20
+                ok := (cast: (int) (c.strstr(said, "value, 4") != 0 && c.strstr(said, "value, 5") != 0 && c.strstr(said, "value, 42") != 0))
+            if: Seen\step = 21
+                ok := (cast: (int) (c.strstr(said, "axes 2 3") != 0 && c.strstr(said, "read 1 write 0") != 0 && c.strstr(said, "100000") != 0))
+            if: Seen\step = 22
+                ok := (cast: (int) (c.strstr(said, "outcome: running") != 0))
+            if: ok = 0 && Seen\bad = 0
+                Seen\bad := Seen\step
+            other :@ Client\worker
+            if: Seen\step = 1
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "next")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 2
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "next")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 3
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "next")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 4
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "next")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 5
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "next")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 6
+                Request\send(6 0 "" 0 2 0)
+            if: Seen\step = 7
+                Request\send(6 0 "1" 1 9 0)
+            if: Seen\step = 8
+                Request\send(6 0 "1" 3 3 0)
+            if: Seen\step = 9
+                Request\send(6 0 "1" 4 2 0)
+            if: Seen\step = 10
+                Request\send(6 1 "" 0 3 0)
+            if: Seen\step = 11
+                Request\send(6 2 "" 99999 13 0)
+            if: Seen\step = 12
+                Request\send(6 0 "1" 6 7 1)
+            if: Seen\step = 13
+                Request\send(6 0 "0,3" 4 7 1)
+            if: Seen\step = 14
+                Request\send(5 0 "1,2" 6 7 1)
+            if: Seen\step = 15
+                Request\send(6 3 "1" 44 45 1)
+            if: Seen\step = 16
+                Request\send(6 0 "1,2" 6 0 2)
+            if: Seen\step = 17
+                Request\send(6 0 "1,2" 6 42 1)
+            if: Seen\step = 18
+                Request\send(6 0 "1,2" 6 7 1)
+            if: Seen\step = 19
+                Request\send(6 0 "1" 0 3 0)
+            if: Seen\step = 20
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "observe")
+                    answer:
+                        Seen\reply\show
+            if: Seen\step = 21
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "continue")
+                    answer:
+                        Seen\reply\show
+    result:
+        number :int
+        take:
+            Seen\value := number
+            Seen\done := 1
+Client:
+    turns :int 0
+    worker :@ 0
+    return: int
+    go:
+        Client\turns := Client\turns + 1
+        if: Client\turns = 1
+            Client\worker := sys.thread(@Worker)
+            other :@ Client\worker
+            post:
+                ask:
+                    other\sys.interpreter(mode := "debug", action := "pause")
+                answer:
+                    Seen\reply\show
+            post:
+                ask:
+                    other\calc\main()
+                answer:
+                    Seen\result\take
+        if: (Seen\done = 0 || Seen\step < 22) && Client\turns < 400
+            return: AcceptanceRelay\wait()
+        c.printf("answers %d, value %d, first wrong %d\n", Seen\step, Seen\value, Seen\bad)
+        if: Seen\bad != 0
+            return: Seen\bad
+        if: Seen\step != 22 || Seen\value != 94
+            return: 99
+        return: 0

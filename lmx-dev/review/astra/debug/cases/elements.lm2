@@ -1,0 +1,135 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<stddef.h>"
+# This in-process probe runs the API at a native call in two live
+# interpreted frames. The integration probe uses the actual control mailbox.
+Active:
+    return: int
+    run:
+        matrix :[2][3]int [[1 2 3] [4 5 6]]
+        first :[1]int [9]
+        const: locked :[2]int [33 44]
+        empty :[]int []
+        big :[100000]int
+        row1 :[]int [5 7]
+        row2 :[]int [7 8 9 10]
+        rows :[3]@[]int [@row1 @row2 0]
+        if: Inner\run() != 77
+            return: 17
+        return: matrix[1][2] + row2[3]
+Inner:
+    return: int
+    run:
+        matrix :[2][3]int [[11 12 13] [14 15 16]]
+        if: Inspect\run() != 0
+            return: 18
+        return: matrix[1][2]
+Inspect:
+    import: @layout
+    return: int
+    run:
+        item :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+        state :@InterpreterState arena\interpreting
+        fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+        if: state = 0 || fields = 0 || fields\stands = 0
+            return: 1
+        (fields\stands)@ := 1U
+        letter :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena "stand: 1\ncall: 1\nslot: 0\npath: \"1,2\"\nseen: 6\nvalue: 42\n")
+        path :@KernelLmx InterpreterDebug\arena_letter_name_to_ref_lmx\quoted(arena letter "path")
+        if: path = 0
+            return: 2
+        c.printf("path = %.*s, stand=%zu, call=%zu\n", (cast: (int) length(path)) (cast: (@char) path\storage) InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "stand") InterpreterDebug\arena_letter_name_to_size_t\exact(arena letter "call"))
+        shown :@KernelLmx InterpreterDebug\state_to_ref_lmx\observed(state)
+        if: shown = 0
+            return: 3
+        text :@KernelLmx sys.toLmx(shown)
+        c.printf("report: %.*s\n", (cast: (int) length(text)) (cast: (@char) text\storage))
+        page :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena "stand: 1\ncall: 1\nslot: 0\npath: \"1\"\nstart: 0\ncount: 5\n")
+        response :@KernelLmx InterpreterDebug\state_letter_array_to_ref_lmx\elements(state page 0)
+        if: response = 0
+            return: 4
+        text := sys.toLmx(response)
+        c.printf("page: %.*s\n", (cast: (int) length(text)) (cast: (@char) text\storage))
+        response := InterpreterDebug\state_letter_array_to_ref_lmx\elements(state letter 1)
+        if: response = 0
+            return: 5
+        text := sys.toLmx(response)
+        c.printf("write: %.*s\n", (cast: (int) length(text)) (cast: (@char) text\storage))
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"\"\nstart: 0\ncount: 2\n" 0 "axes") != 0
+            return: 7
+        if: Check\run("stand: 1\ncall: 1\nslot: 3\npath: \"\"\nstart: 0\ncount: 2\n" 0 "length: 0") != 0
+            return: 8
+        if: Check\run("stand: 1\ncall: 1\nslot: 4\npath: \"\"\nstart: 99999\ncount: 5\n" 0 "next: 100000") != 0
+            return: 9
+        if: Check\run("stand: 1\ncall: 1\nslot: 7\npath: \"\"\nstart: 0\ncount: 5\n" 0 "axes, 4") != 0
+            return: 10
+        if: Check\run("stand: 1\ncall: 1\nslot: 7\npath: \"1\"\nstart: 0\ncount: 5\n" 0 "next: 4") != 0
+            return: 11
+        if: Check\run("stand: 1\ncall: 1\nslot: 7\npath: \"1,3\"\nseen: 10\nvalue: 15\n" 1 "value: 15") != 0
+            return: 12
+        if: Check\run("stand: 1\ncall: 2\nslot: 0\npath: \"1,2\"\nseen: 16\nvalue: 77\n" 1 "value: 77") != 0
+            return: 19
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1\"\nstart: 2\ncount: 1\n" 0 "value, 42") != 0
+            return: 20
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"18446744073709551616,1\"\nseen: 2\nvalue: 911\n" 1 "refused") != 0
+            return: 21
+        if: Check\run("stand: 1\ncall: 1\nslot: 7\npath: \"\"\nstart: 2\ncount: 5\n" 0 "element(2, absent)") != 0
+            return: 22
+        if: Check\run("stand: 1\ncall: 1\nslot: 7\npath: \"2,0\"\nseen: 0\nvalue: 9\n" 1 "refused") != 0
+            return: 23
+        if: Check\run("stand: 1\ncall: 1\nslot: 4\npath: \"\"\nstart: 0\ncount: 99999\n" 0 "next: 64") != 0
+            return: 24
+        if: Check\run("stand: 1\ncall: 1\nslot: 2\npath: \"0\"\nseen: 33\nvalue: 9\n" 1 "const") != 0
+            return: 25
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1,2\"\nseen: 6\nvalue: 7\n" 1 "holds another value") != 0
+            return: 26
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"0,3\"\nseen: 4\nvalue: 9\n" 1 "refused") != 0
+            return: 27
+        if: Check\run("stand: 1\ncall: 1\nslot: 0\npath: \"1,2\"\nseen: 42\nvalue: \"abc\"\n" 1 "refused") != 0
+            return: 28
+        first :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) state\frame\caller\caller\places\storage))[1])
+        if: ModifierMarks\address_to_ref\given(first\storage) = 0
+            return: 13
+        if: Check\run("stand: 1\ncall: 1\nslot: 1\npath: \"0\"\nseen: 9\nvalue: 15\n" 1 "immutable") != 0
+            return: 14
+        return: 0
+Check:
+    import: @layout
+    msg :@char
+    editing :int
+    expected :@char
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        letter :@KernelLmx InterpreterDebug\arena_word_to_ref_lmx\outcome(arena msg)
+        response :@KernelLmx InterpreterDebug\state_letter_array_to_ref_lmx\elements(arena\interpreting letter editing)
+        if: response = 0
+            return: 1
+        text :@KernelLmx sys.toLmx(response)
+        c.printf("answer: %.*s\n", (cast: (int) length(text)) (cast: (@char) text\storage))
+        buf :[8192]char
+        if: length(text) >= 8192U
+            return: 2
+        Memory\destination_source_count\copy(@buf[0] text\storage length(text))
+        buf[length(text)] := 0
+        return: (cast: (int) (c.strstr(@buf[0] expected) = 0))
+Test:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0
+            return: Inspect\run()
+        group :@KernelLmx (cast: (@KernelLmx) @Active)
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+        value :c.StaticValue sys.c\zero(c.StaticValue)
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @value @rule 0 0)
+        if: flow != Interpreter\flows\returned || value\state != Static\states\known
+            if: rule != 0
+                Platform\text\line(rule)
+            return: 18
+        if: value\magnitude != 57ULL
+            return: 19
+        return: 0

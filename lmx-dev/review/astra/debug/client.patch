@@ -1,0 +1,1425 @@
+diff --git a/docs/com.mtk.map/lmx_commander/native/README.md b/docs/com.mtk.map/lmx_commander/native/README.md
+index 4ea73e4..7f609da 100644
+--- a/docs/com.mtk.map/lmx_commander/native/README.md
++++ b/docs/com.mtk.map/lmx_commander/native/README.md
+@@ -167,11 +167,14 @@ Commander передаёт путь отдельному экземпляру с
+ - **F6** показывает вывод, причину отказа и код завершения. Закрытие редактора не останавливает программу. **F8** запрашивает подтверждение остановки. Повторный **F9** предлагает остановить прежний экземпляр и запустить новый.
+ - **Ctrl+R** открывает запущенную редакцию для чтения, **F4** возвращает к прежнему месту в редакторе. Пометка `modified since run` означает, что текст изменился. Она исчезает, если вернуть прежний текст. Пометка `other file` означает, что запущен другой файл.
+ - **Ctrl+D** открывает [отладчик](../../../../html/ide.ru.md#step). **F9** на этой панели запускает текущий текст с остановкой перед первой командой. **S** или **F5** выполняет шаг, **C** или **F3** продолжает выполнение, **P** или **F2** запрашивает паузу. **O** или **F7** обновляет список вызовов и переменных.
+-- В остановленном вызове выберите число стрелками. **Enter** открывает ввод, **I** задаёт шаг, **+**, **−** и колёсико над числом меняют его на этот шаг. **Ctrl+Z** отменяет последнюю запись в этой точке остановки, если значение сохранилось. Для команды с однозначной привязкой к строке **Ctrl+R** открывает запущенный текст на ней.
++- **Ctrl+B** ставит или снимает точку на текущей строке редактора, **Ctrl+K** снимает все точки. До отладки они принадлежат вкладке. На паузе эти клавиши работают и в запущенном снимке по **Ctrl+R**. Если редактор уже изменён, его отметки относятся к следующему запуску. Вкладка и снимок вмещают до 96 отметок каждый. Строка комментария или пустая строка без исполнимой позиции получает пометку об этом в отладчике.
++- **U** продолжает до точки или завершения программы. **P** запрашивает ручную паузу и во время такого ожидания. При наличии отметок **C** тоже ждёт ближайшую остановку. Каждый проход цикла снова проверяет те же точки.
++- Выберите массив стрелками и нажмите **Enter**. Ещё одно нажатие на строке открывает следующую ось. Индексы начинаются с нуля. **PgUp** и **PgDn** переключают страницы по 32 элемента, **Backspace** поднимает на уровень выше. **O** возвращает обновлённый список вызовов. У числового элемента действуют те же клавиши изменения, что у обычного числа.
++- В остановленном вызове выберите число стрелками. **Enter** открывает ввод, **I** задаёт шаг, **+**, **−** и колёсико над числом меняют его на этот шаг. **Ctrl+Z** отменяет последнюю запись в этой точке остановки, если значение сохранилось. Для текущей команды **Ctrl+R** открывает исходную строку в запущенном снимке по диапазону байтов, который вернул исполнитель.
+
+ Внутренний вызов `--run -N` читает из канала ровно N байтов исходного текста до конца ввода. При обрыве канала или лишних байтах программа не запускается. Для обычного запуска из командной строки используйте имя файла.
+
+-При отладке отдельный процесс Commander принимает текст через стандартный ввод. Команды и ответы идут по локальному каналу этого запуска. Поток управления передаёт их интерпретатору через `post`. Запись проверяется по номеру остановки, вызову, имени, типу и прочитанному значению. Код завершения возвращается с ответом на вызов программы. [Проверка панели](tests/ide.lm2) охватывает отладку в терминале, [проверка двух потоков](tests/ide-thread/check.sh) отдельно проверяет локальный канал и передачу графа.
++При отладке отдельный процесс Commander принимает текст через стандартный ввод. Команды и ответы идут по локальному каналу этого запуска. Поток управления передаёт их интерпретатору через `post`. При записи проверяются номер остановки, вызов, тип и прочитанное значение. Для отдельного числа дополнительно проверяется имя, для элемента массива проверяются номер места и все индексы. Код завершения возвращается с ответом на вызов программы. [Проверка панели](tests/ide.lm2) охватывает отладку в терминале, [проверка канала отладки](tests/ide-breaks.sh) сверяет точки, чтение и запись матрицы, исход и код выхода, [проверка двух потоков](tests/ide-thread/check.sh) отдельно проверяет локальный канал и передачу графа.
+
+ ## Сборка без графики и звука
+
+diff --git a/docs/com.mtk.map/lmx_commander/native/ide.lm2 b/docs/com.mtk.map/lmx_commander/native/ide.lm2
+index cb073fc..57ced9f 100644
+--- a/docs/com.mtk.map/lmx_commander/native/ide.lm2
++++ b/docs/com.mtk.map/lmx_commander/native/ide.lm2
+@@ -17,6 +17,7 @@ NcIde:
+         line :size_t 0U
+         column :size_t 0U
+         message :@char 0
++        marks :@ 0
+     State:
+         owner :@ 0
+         files :@ 0
+@@ -38,6 +39,8 @@ NcIde:
+         scroll :int 0
+         debugging :int 0
+         busy :int 0
++        moving :int 0
++        pauseQueued :int 0
+         stopped :int 0
+         topCall :int 0
+         fault :@char 0
+@@ -71,6 +74,8 @@ NcIde:
+         release:
+             c.free(tab\name)
+             c.free(tab\message)
++            c.free(tab\marks)
++            tab\marks := 0
+             tab\name := 0
+             tab\message := 0
+             tab\top := 0
+@@ -349,6 +354,8 @@ NcIde:
+             c.nc_dbg_close()
+             c.nc_view_reset()
+             State\debugging := 0
++            State\moving := 0
++            State\pauseQueued := 0
+             State\busy := 0
+             State\stopped := 0
+             State\topCall := 0
+@@ -375,16 +382,28 @@ NcIde:
+                 return: 0
+             State\busy := 0
+             if: ready < 0
++                State\moving := 0
++                State\pauseQueued := 0
++                c.nc_dbg_changed(0)
+                 c.nc_view_accept(0)
+                 State\fault := (cast: (@char) c.nc_dbg_error())
+                 return: 1
+             outcome :int c.nc_view_accept(c.nc_dbg_reply())
+             if: outcome = 0
+-                control\command("current")
++                if: State\pauseQueued = 1
++                    State\pauseQueued := 2
++                    control\command("pause")
++                else:
++                    control\command("current")
+                 return: 0
++            State\moving := 0
++            State\pauseQueued := 0
++            c.nc_dbg_changed(outcome = 1)
+             if: outcome = 3
+                 # A write reply contains only the old and new value.
+                 # Observe again so every displayed place comes from its owner.
++                if: c.nc_view_paged()
++                    return: control\send(c.nc_view_refresh())
+                 return: control\command("observe")
+             if: outcome > 0
+                 debugger\clear()
+@@ -401,6 +420,7 @@ NcIde:
+                 State\fault := 0
+                 State\busy := c.nc_dbg_send(word)
+                 if: State\busy = 0
++                    c.nc_dbg_changed(0)
+                     c.nc_view_accept(0)
+                     State\fault := (cast: (@char) c.nc_dbg_error())
+             return: 1
+@@ -408,6 +428,39 @@ NcIde:
+             data :[128]char
+             c.snprintf(@data[0] 128U "message:\n    op: \"debug\"\n    action: \"%s\"\n\n" word)
+             return: control\send(@data[0])
++    # Editor marks belong to a tab. A live replacement is always computed
++    # from the line table of the immutable snapshot. Applying a change is
++    # transactional, so a refused request leaves the old marks in force.
++    point:
++        tab :@Tab
++        row :int
++        return: int
++        change:
++            if: State\debugging && (State\view = 5 || revision\compare() = 0)
++                if: State\busy || State\stopped = 0
++                    NcWindow\State\note := "Pause before changing breakpoints"
++                    return: 1
++                msg :@char c.nc_dbg_change(row c.nc_view_stand() c.nc_view_run())
++                if: msg = 0
++                    NcWindow\State\note := "No source range or too many breakpoints"
++                    return: 1
++                revision\leave()
++                State\view := 6
++                return: control\send(msg)
++            if: State\view = 5
++                NcWindow\State\note := "No active debug snapshot"
++                return: 1
++            if: tab\marks = 0
++                tab\marks := c.nc_dbg_marks()
++            mark :int c.nc_dbg_toggle(tab\marks row)
++            NcWindow\State\note := "Breakpoint removed"
++            if: mark < 0
++                NcWindow\State\note := "Cannot set breakpoint (limit 96)"
++            if: mark > 0
++                NcWindow\State\note := "Breakpoint set for next debug run"
++            if: row < 0
++                NcWindow\State\note := "Breakpoints cleared"
++            return: 1
+     # A position is a path of cell indices inside a particular method.
+     # Read only the saved snapshot. No evaluation of the expression or
+     # access to the program's live storage is needed to show the statement.
+@@ -500,14 +553,22 @@ NcIde:
+             line :[2048]char
+             if: State\busy
+                 heading := "Waiting for the interpreter..."
++                if: State\moving
++                    heading := "Running until breakpoint   P Pause"
+             else:
+                 if: State\stopped
+                     frame :int c.nc_view_frame()
+                     if: frame >= 0 && frame != State\activeCall
+                         debugger\clear()
+                         State\activeCall := frame
+-                        State\statement := instruction\read(c.nc_view_method(frame) c.nc_view_position(frame))
+-                        State\sourceRow := c.nc_view_source(State\source State\statement)
++                        if: c.nc_view_run()
++                            if: frame = 0
++                                State\sourceRow := c.nc_dbg_line(c.nc_view_run() c.nc_view_from() c.nc_view_to())
++                                if: State\sourceRow >= 0
++                                    State\statement := c.nc_view_extract(State\source State\size)
++                        else:
++                            State\statement := instruction\read(c.nc_view_method(frame) c.nc_view_position(frame))
++                            State\sourceRow := c.nc_view_source(State\source State\statement)
+                     if: frame > 0
+                         heading := "Selected call"
+                     if: State\statement != 0
+@@ -541,11 +602,15 @@ NcIde:
+         k :int
+         return: int
+         press:
+-            if: State\debugging = 0 || State\busy
++            if: State\debugging = 0
+                 return: 1
+             text :@char 0
+             if: k = 2000
+                 text := NcConsole\text\key()
++            if: State\busy
++                if: State\moving && State\pauseQueued = 0 && (k = 1002 || (text != 0 && (text[0] = 'p' || text[0] = 'P')))
++                    State\pauseQueued := 1
++                return: 1
+             if: c.nc_view_editing()
+                 return: control\send(c.nc_view_key(k text))
+             if: State\fault != 0
+@@ -567,6 +632,9 @@ NcIde:
+                 return: 1
+             if: k = 1005
+                 return: control\command("next")
++            if: (text != 0 && (text[0] = 'u' || text[0] = 'U')) || (k = 1003 && c.nc_dbg_count() > 0)
++                State\moving := 1
++                return: control\command("untilBreak")
+             if: k = 1003
+                 return: control\command("continue")
+             if: k = 1101
+@@ -612,17 +680,26 @@ NcIde:
+             NcEmbed\scope\swap(v)
+             job :@NcSessions.Job NcSessions\slots\find(0)
+             if: job != 0 && job\input >= 0
+-                left :size_t State\size - State\sent
++                total :size_t State\size + c.nc_dbg_extra()
++                part :@char State\source
++                at :size_t State\sent
++                left :size_t 0U
++                if: at < State\size
++                    left := State\size - at
++                else:
++                    part := c.nc_dbg_tail()
++                    at := at - State\size
++                    left := total - State\sent
+                 if: left > 65536U
+                     left := 65536U
+                 wrote :int 0
+                 if: left > 0U
+-                    wrote := NcSessions\transfer\write(job\input State\source + State\sent (cast: (int) left))
++                    wrote := NcSessions\transfer\write(job\input part + at (cast: (int) left))
+                 if: wrote > 0
+                     State\sent += (cast: (size_t) wrote)
+-                if: wrote < 0 || State\sent = State\size
++                if: wrote < 0 || State\sent = total
+                     NcSessions\pipe\eof(job)
+-                    State\sent := State\size
++                    State\sent := total
+             changed :int NcSessions\tick\pump()
+             NcEmbed\scope\swap(v)
+             if: debugger\pump()
+@@ -664,7 +741,8 @@ NcIde:
+             c.snprintf(@token[0] 32U "-%llu" (cast: (ulonglong) n))
+             argument :@char @token[0]
+             if: debugging
+-                argument := c.nc_dbg_prepare(n)
++                tab :@Tab tabs\current()
++                argument := c.nc_dbg_prepare(text n tab\marks)
+                 if: argument = 0
+                     c.free(path)
+                     return: 0
+@@ -692,6 +770,8 @@ NcIde:
+                 c.nc_dbg_commit()
+                 c.nc_view_reset()
+                 State\debugging := 1
++                State\moving := 0
++                State\pauseQueued := 0
+                 State\busy := 0
+                 State\stopped := 0
+                 State\topCall := 0
+@@ -804,13 +884,17 @@ NcIde:
+             if: State\view = 5
+                 title := "IDE Snapshot"
+                 hint := "Read only   F4 Edit"
++                if: State\debugging
++                    hint := "^B Set breakpoint   ^K Clear all   ^D Debug"
++                    if: c.nc_dbg_here(CmdText\view\line())
++                        hint := "^B Remove breakpoint   ^K Clear all   ^D Debug"
+             if: State\view = 6
+                 title := "IDE Debug"
+                 hint := "F9 Debug   F4 Edit   F6 Output"
+                 if: State\debugging
+                     hint := "P Pause   F6 Output   F8 Stop"
+                     if: State\stopped
+-                        hint := "S Step   C Continue   O Refresh   F4 Edit"
++                        hint := "S Step   C Continue   U Until break   ^R Snapshot"
+                 debugPane\draw(p)
+             if: State\view = 0
+                 title := "IDE Edit"
+@@ -826,6 +910,10 @@ NcIde:
+                         title := "IDE Edit * other file"
+                 c.snprintf(buf 8704U "%d:%d  F2 Save  ^R Snapshot  ^D Debug  ^T Next  Tab Panel" (CmdText\view\line() + 1) (CmdText\view\column() + 1))
+                 hint := buf
++                if: (State\debugging && State\different = 0 && c.nc_dbg_here(CmdText\view\line())) || ((State\debugging = 0 || State\different != 0) && c.nc_dbg_marked(tab\marks CmdText\view\line()))
++                    c.strcat(buf "   [Breakpoint]")
++                else:
++                    c.strcat(buf "   ^B Break")
+             else:
+                 if: selected
+                     NcWindow\State\caretY := -1
+@@ -938,6 +1026,11 @@ NcIde:
+                                 return: files\choose(p)
+                             State\choice := at
+                     return: 1
++            if: (State\view = 0 || State\view = 5) && tab != 0
++                if: k = 2
++                    return: point\change(tab CmdText\view\line())
++                if: k = 11
++                    return: point\change(tab -1)
+             if: State\view = 6
+                 if: c.nc_view_editing()
+                     if: k < 1000 || k >= 1100
+@@ -945,7 +1038,7 @@ NcIde:
+                     c.nc_view_key(27 0)
+                 if: k = 1009
+                     return: check\source(2)
+-                if: k = 1002 || k = 1003 || k = 1005 || k = 1007 || k = 13 || k = 26 || k = 2000 || k = 1101 || k = 1102 || k = 1203 || k = 1204
++                if: k = 1002 || k = 1003 || k = 1005 || k = 1007 || k = 13 || k = 26 || k = 8 || k = 1107 || k = 1108 || k = 2000 || k = 1101 || k = 1102 || k = 1203 || k = 1204
+                     return: debugKey\press(p k)
+             if: k = 9
+                 NcWindow\State\full := 0
+diff --git a/docs/com.mtk.map/lmx_commander/native/port_ide_debug.h b/docs/com.mtk.map/lmx_commander/native/port_ide_debug.h
+index 583a68e..f8e1842 100644
+--- a/docs/com.mtk.map/lmx_commander/native/port_ide_debug.h
++++ b/docs/com.mtk.map/lmx_commander/native/port_ide_debug.h
+@@ -6,6 +6,7 @@
+ #include <stdio.h>
+ #include <string.h>
+ #include <stdint.h>
++#include <limits.h>
+ #ifdef _WIN32
+ #include <windows.h>
+ static int nc_win_random16(void *bytes);
+@@ -16,7 +17,7 @@ static int nc_win_random16(void *bytes);
+
+ static int nc_dbg_token(const char *s) {
+     size_t n;
+-    if (!s || s[0] != '-' || s[1] != 'd') return 0;
++    if (!s || s[0] != '-' || (s[1] != 'd' && s[1] != 'm')) return 0;
+     n = strspn(s + 2, "0123456789");
+     if (!n || n > 20 || s[2+n] != ':') return 0;
+     s += 3+n;
+@@ -28,7 +29,54 @@ static int nc_dbg_token(const char *s) {
+ #endif
+ }
+
++/* -d remains the plain debug pipe. -m sends one counted byte string:
++   source, a NUL separator, the positive run number, a space and ranges.
++   Neither source bytes nor breakpoint data enter the command line. */
++static int nc_dbg_unpack(char *bytes, size_t n, size_t *source, char **ranges) {
++    char *p = memchr(bytes,0,n);
++    int run = 0;
++    if (!p) return 0;
++    *source = (size_t)(p++ - bytes);
++    bytes[n] = 0;
++    if (*p < '1' || *p > '9') return 0;
++    while (*p >= '0' && *p <= '9') {
++        int digit = *p++ - '0';
++        if (run > (INT_MAX-digit)/10) return 0;
++        run = run*10 + digit;
++    }
++    if (*p++ != ' ' || (size_t)(bytes+n-p)>4095 ||
++        strspn(p,"0123456789 ") != (size_t)(bytes+n-p)) return 0;
++    *ranges = p;
++    return run;
++}
++
++/* Each pair of decimal size_t offsets plus separators takes at most 42
++   bytes. Fit the complete replacement in one 4095-byte NcApi string. */
++typedef struct { int count, row[96]; } NcDbgMarks;
++static void *nc_dbg_marks(void) { return calloc(1,sizeof(NcDbgMarks)); }
++static int nc_dbg_marked(const NcDbgMarks *m, int row) {
++    int i;
++    if (m) for (i=0;i<m->count;++i) if (m->row[i]==row) return 1;
++    return 0;
++}
++static int nc_dbg_toggle(NcDbgMarks *m, int row) {
++    int i;
++    if (!m) return -1;
++    if (row<0) { m->count=0; return 0; }
++    for (i=0;i<m->count;++i) if (m->row[i]==row) {
++        m->row[i]=m->row[--m->count];
++        return 0;
++    }
++    if (m->count>=96) return -1;
++    m->row[m->count++]=row;
++    return 1;
++}
+ typedef struct {
++    int run, lines, replacing;
++    size_t *starts;
++    NcDbgMarks marks, proposed;
++    char suffix[4112];
++    size_t extra;
+     char token[64], path[80];
+ #ifndef _WIN32
+     char dir[48];
+@@ -81,6 +129,7 @@ static void nc_dbg_release(NcDbgRun *run) {
+         rmdir(run->dir);
+     }
+ #endif
++    free(run->starts);
+     memset(run, 0, sizeof(*run));
+ }
+ static void nc_dbg_cancel(void) { nc_dbg_release(&nc_dbg_pending); }
+@@ -100,19 +149,65 @@ static void nc_dbg_commit(void) {
+     nc_dbg_active = nc_dbg_pending;
+     memset(&nc_dbg_pending, 0, sizeof(nc_dbg_pending));
+ }
+-static char *nc_dbg_prepare(size_t n) {
++static int nc_dbg_ranges(NcDbgRun *run, const NcDbgMarks *m, char *out) {
++    int i;
++    size_t used=0;
++    *out=0;
++    for (i=0;i<m->count;++i) {
++        int row=m->row[i];
++        if (row<0 || row>=run->lines || run->starts[row]>=run->starts[row+1]) return 0;
++        int n=snprintf(out+used,4096-used,"%s%llu %llu",i ? " " : "",
++                       (unsigned long long)run->starts[row],(unsigned long long)run->starts[row+1]);
++        if (n<0 || (size_t)n>=4096-used) return 0;
++        used+=(size_t)n;
++    }
++    return 1;
++}
++static int nc_dbg_line(int run, size_t from, size_t to) {
++    NcDbgRun *d=&nc_dbg_active;
++    int lo=0, hi=d->lines;
++    if (!run || run!=d->run || from>=to || to>d->starts[hi]) return -1;
++    while (lo+1<hi) {
++        int mid=lo+(hi-lo)/2;
++        if (d->starts[mid]<=from) lo=mid; else hi=mid;
++    }
++    return lo;
++}
++static char *nc_dbg_change(int row, unsigned long long stand, int run) {
++    static char command[4352];
++    NcDbgRun *d=&nc_dbg_active;
++    char ranges[4096];
++    d->proposed=d->marks;
++    if (!run || run!=d->run || !stand || nc_dbg_toggle(&d->proposed,row)<0 ||
++        !nc_dbg_ranges(d,&d->proposed,ranges)) return NULL;
++    snprintf(command,sizeof(command),
++        "message:\n    op: \"debug\"\n    action: \"breaks\"\n    stand: %llu\n"
++        "    run: %d\n    ranges: \"%s\"\n\n",stand,run,ranges);
++    d->replacing=1;
++    return command;
++}
++static void nc_dbg_changed(int ok) {
++    NcDbgRun *d=&nc_dbg_active;
++    if (d->replacing && ok) d->marks=d->proposed;
++    d->replacing=0;
++}
++static int nc_dbg_here(int row) { return nc_dbg_marked(&nc_dbg_active.marks,row); }
++static int nc_dbg_count(void) { return nc_dbg_active.marks.count; }
++static char *nc_dbg_tail(void) { return nc_dbg_active.suffix; }
++static size_t nc_dbg_extra(void) { return nc_dbg_active.extra; }
++static char *nc_dbg_prepare(const char *text, size_t n, const NcDbgMarks *marks) {
+     NcDbgRun *run = &nc_dbg_pending;
+     const char *id;
+     nc_dbg_cancel();
+ #ifdef _WIN32
+     unsigned char bytes[16];
+     char hex[33];
+-    int i;
++    int index;
+     if (!nc_win_random16(bytes)) {
+         nc_dbg_reason = "Cannot create a private debugger pipe name";
+         return NULL;
+     }
+-    for (i = 0; i < 16; ++i) sprintf(hex + 2*i, "%02x", (unsigned)bytes[i]);
++    for (index = 0; index < 16; ++index) sprintf(hex + 2*index, "%02x", (unsigned)bytes[index]);
+     id = hex;
+     snprintf(run->path, sizeof(run->path), "\\\\.\\pipe\\LMX-ide-%s", id);
+ #else
+@@ -137,7 +232,29 @@ static char *nc_dbg_prepare(size_t n) {
+     id = label;
+     snprintf(run->path, sizeof(run->path), "%s/api", run->dir);
+ #endif
+-    snprintf(run->token, sizeof(run->token), "-d%llu:%s", (unsigned long long)n, id);
++    static int serial;
++    size_t i, lines=1;
++    for (i=0;i<n;++i) if (text[i]=='\n') ++lines;
++    if (lines>INT_MAX || lines>=SIZE_MAX/sizeof(size_t) ||
++        !(run->starts=malloc((lines+1)*sizeof(size_t)))) {
++        nc_dbg_cancel();
++        return NULL;
++    }
++    run->starts[run->lines++]=0;
++    for (i=0;i<n;++i) if (text[i]=='\n') run->starts[run->lines++]=i+1;
++    run->starts[run->lines]=n;
++    if (marks) run->marks=*marks;
++    serial = serial==INT_MAX ? 1 : serial+1;
++    run->run=serial;
++    size_t width=1+(size_t)snprintf(run->suffix+1,15,"%d ",serial);
++    if (!nc_dbg_ranges(run,&run->marks,run->suffix+width)) {
++        nc_dbg_cancel();
++        return NULL;
++    }
++    run->extra=width+strlen(run->suffix+width);
++    if (n>SIZE_MAX-run->extra) { nc_dbg_cancel(); return NULL; }
++    int written=snprintf(run->token, sizeof(run->token), "-m%llu:%s", (unsigned long long)(n+run->extra), id);
++    if (written<0 || (size_t)written>=sizeof(run->token)) { nc_dbg_cancel(); return NULL; }
+     return run->token;
+ }
+
+diff --git a/docs/com.mtk.map/lmx_commander/native/port_ide_view.h b/docs/com.mtk.map/lmx_commander/native/port_ide_view.h
+index c6da259..54bac44 100644
+--- a/docs/com.mtk.map/lmx_commander/native/port_ide_view.h
++++ b/docs/com.mtk.map/lmx_commander/native/port_ide_view.h
+@@ -15,9 +15,17 @@ typedef struct {
+     unsigned long long call;
+     char *name, *type, *raw, *step;
+     /* A call header has no type. A place with no value has an empty raw. */
+-    int editable;
++    int editable, array, slot, readable, writable;
+ } NcViewRow;
+ typedef struct {
++    unsigned long long call;
++    int slot, start, next, length, writable;
++    char path[4096];
++} NcViewPage;
++typedef struct {
++    int run;
++    size_t from, to;
++    NcViewPage page;
+     char *text;
+     NcViewRow *rows;
+     int count, capacity;
+@@ -25,6 +33,7 @@ typedef struct {
+ } NcViewReport;
+ static struct {
+     NcViewReport report;
++    NcViewPage asked;
+     int selected, editing, replace, keep_note;
+     int pending, undo, undoing; /* one-based row references; zero is absent */
+     char input[128], proposed[128], former[128], written[128];
+@@ -42,6 +51,20 @@ static void nc_view_reset(void) {
+     nc_view_free(&nc_view.report);
+     memset(&nc_view,0,sizeof(nc_view));
+ }
++static unsigned long long nc_view_stand(void) { return nc_view.report.stand; }
++static int nc_view_run(void) { return nc_view.report.run; }
++static size_t nc_view_from(void) { return nc_view.report.from; }
++static size_t nc_view_to(void) { return nc_view.report.to; }
++static int nc_view_paged(void) { return nc_view.report.page.call!=0; }
++static char *nc_view_extract(const char *source, size_t size) {
++    size_t from=nc_view_from(), to=nc_view_to();
++    if (!source || from>=to || to>size) return NULL;
++    size_t length=0;
++    while (from+length<to && source[from+length]!='\n' && source[from+length]!='\r') ++length;
++    char *line=malloc(length+1);
++    if (line) { memcpy(line,source+from,length); line[length]=0; }
++    return line;
++}
+ static int nc_view_count(void) { return nc_view.report.count; }
+ static int nc_view_selected(void) { return nc_view.selected; }
+ static int nc_view_editing(void) { return nc_view.editing != 0; }
+@@ -52,7 +75,10 @@ static NcViewRow *nc_view_row(int i) {
+ static char *nc_view_line(int i) {
+     NcViewRow *r = nc_view_row(i);
+     if (!r) return "";
+-    if (!r->type) {
++    if (r->array) {
++        snprintf(nc_view.line,sizeof(nc_view.line),"  %s :%s  %s   %s",r->name,r->type,
++                 r->raw,r->readable ? r->writable ? "[Enter]" : "[Enter, read only]" : "[unavailable]");
++    } else if (!r->type) {
+         snprintf(nc_view.line,sizeof(nc_view.line),"#%llu  %s  [%s]",
+                  r->call,*r->name ? r->name : "R0",r->raw);
+     } else {
+@@ -103,7 +129,11 @@ static char *nc_view_note(void) {
+                  nc_view.editing == 1 ? "Value" : "Step",nc_view.replace ? "[" : "",
+                  nc_view.input,nc_view.replace ? "]" : "_");
+     }
++    if (!*nc_view.note && nc_view_paged())
++        return r && r->editable ? "Enter Value   +/- Wheel   PgUp/PgDn   Backspace Up" :
++               r && r->array ? "Enter Open   PgUp/PgDn   Backspace Up" : "Read only   PgUp/PgDn   Backspace Up";
+     if (!*nc_view.note && r) {
++        if (r->array) return r->readable ? "Enter Open array" : "Array unavailable";
+         if (r->editable)
+             snprintf(nc_view.note,sizeof(nc_view.note),"+/- Wheel   I Step %s   Enter Value   ^Z Undo",
+                      r->step ? r->step : "1");
+@@ -213,6 +243,43 @@ static NcViewRow *nc_view_append(NcViewReport *r, unsigned long long call) {
+     row->call = call;
+     return row;
+ }
++/* Writer may quote a type name, e.g. the keyword 'int'. */
++static char *nc_view_type(char *s) {
++    if (!s) return NULL;
++    size_t n=strlen(s);
++    if (n>1 && s[0]=='\x60' && s[n-1]=='\x60') { s[n-1]=0; ++s; }
++    return s;
++}
++static int nc_view_index(const char *s, int *value) {
++    unsigned long long n;
++    if (!s || !*s || !nc_num_digits(s,s+strlen(s),10,&n) || n>INT_MAX) return 0;
++    *value=(int)n;
++    return 1;
++}
++/* Array metadata immediately follows its place, including when the
++   value was too large to display. The slot, not the name, is its key. */
++static int nc_view_array(NcViewReport *r, unsigned long long id, char *s) {
++    NcViewRow *row=r->count ? &r->rows[r->count-1] : NULL;
++    if (!row || !row->type || row->call!=id || row->array || strncmp(s,"slot ",5)) return 0;
++    char *slot=s+5, *name=strstr(slot," name ");
++    if (!name) return 0;
++    *name=0;
++    name+=6;
++    char *type=strstr(name," type ");
++    if (!type) return 0;
++    *type=0;
++    char *axes=strstr(type+6," axes");
++    char *read=axes ? strstr(axes+5," read ") : NULL;
++    char *write=read ? strstr(read+6," write ") : NULL;
++    if (!read || !write || strcmp(row->name,name) || !nc_view_index(slot,&row->slot)) return 0;
++    *read=*write=0;
++    row->array=1;
++    row->readable=!strcmp(read+6,"1");
++    row->writable=!strcmp(write+7,"1");
++    if (!*row->raw) row->raw=axes+1;
++    row->editable=0;
++    return 1;
++}
+ static int nc_view_places(NcViewReport *r, unsigned long long id, char *s) {
+     while (*s) {
+         char *end = nc_view_until(s,',');
+@@ -221,6 +288,11 @@ static int nc_view_places(NcViewReport *r, unsigned long long id, char *s) {
+         char *colon = strchr(s,':');
+         if (!colon) return 0;
+         *colon = 0;
++        if (!strcmp(nc_view_trim(s),"array") && !strncmp(nc_view_trim(colon+1),"slot ",5)) {
++            if (!nc_view_array(r,id,nc_view_trim(colon+1))) return 0;
++            s=end;
++            continue;
++        }
+         NcViewRow *row = nc_view_append(r,id);
+         if (!row) return 0;
+         row->name = nc_view_trim(s);
+@@ -298,7 +370,7 @@ static void nc_view_observe(NcViewReport *fresh) {
+         (fresh->count && nc_view.report.count && fresh->rows[0].call != nc_view.report.rows[0].call)) {
+         chosen = 0;
+         for (i=1; i<fresh->count && fresh->rows[i].type; ++i)
+-            if (fresh->rows[i].editable) { chosen=i; break; }
++            if (fresh->rows[i].editable || fresh->rows[i].readable) { chosen=i; break; }
+     }
+     nc_view_free(&nc_view.report);
+     nc_view.report = *fresh;
+@@ -329,6 +401,75 @@ static int nc_view_ack(unsigned long long stand, char *former, char *value) {
+     return 3;
+ }
+
++/* Each page is an observation of one activation and one array slot.
++   Keep its full prefix even if it is empty. Only expose values belonging
++   to this request, with contiguous indices and a checked next cursor. */
++static int nc_view_page(NcViewReport *fresh, char *p, unsigned long long call) {
++    NcViewPage *q=&nc_view.asked, *page=&fresh->page;
++    int slot;
++    char *number=nc_view_field(&p,"slot");
++    char *path=nc_view_field(&p,"path");
++    char *type=nc_view_type(nc_view_field(&p,"type"));
++    if (!q->call || q->call!=call || fresh->stand!=nc_view_stand() ||
++        !nc_view_index(number,&slot) || q->slot!=slot ||
++        !path || !nc_view_unquote(path) || strcmp(path,q->path) || !type || !*type) return 0;
++    *page=*q;
++    fresh->run=nc_view_run();
++    fresh->from=nc_view_from();
++    fresh->to=nc_view_to();
++    if (!nc_view_index(nc_view_field(&p,"length"),&page->length) ||
++        !nc_view_index(nc_view_field(&p,"next"),&page->next) ||
++        page->next<page->start || page->next>page->length ||
++        (page->next==page->start && page->start!=page->length) ||
++        page->next-page->start>32 || !p) return 0;
++    p=nc_view_trim(p);
++    if (strncmp(p,"elements:",9)) return 0;
++    p=nc_view_trim(p+9);
++    if (!strcmp(p,"()")) p+=2;
++    int at=page->start;
++    while (*p) {
++        char *group=nc_view_group(&p,"element");
++        if (!group || at>=page->next) return 0;
++        char *kind=strchr(group,',');
++        if (!kind) return 0;
++        *kind++=0;
++        char *raw=strchr(kind,',');
++        if (raw) *raw++=0;
++        else if (!strcmp(nc_view_trim(kind),"absent")) raw=kind;
++        else return 0;
++        int index;
++        if (!nc_view_index(nc_view_trim(group),&index) || index!=at++) return 0;
++        NcViewRow *row=nc_view_append(fresh,call);
++        if (!row) return 0;
++        row->name=group; row->slot=slot; row->writable=page->writable;
++        row->raw=nc_view_trim(raw);
++        kind=nc_view_trim(kind);
++        if (!strcmp(kind,"axes")) {
++            row->type=kind;
++            row->array=row->readable=1;
++        } else if (!strcmp(kind,"absent")) {
++            row->type=type;
++            row->writable=0;
++        } else if (!strcmp(kind,"value")) {
++            NcEditNumber n;
++            row->type=type;
++            row->editable=page->writable && nc_num_parse(type,row->raw,&n);
++        } else return 0;
++        p+=strspn(p," \t\r\n,");
++    }
++    if (at!=page->next) return 0;
++    NcViewPage *old=&nc_view.report.page;
++    if (!old->call || old->call!=call || old->slot!=slot || strcmp(old->path,page->path)) {
++        nc_view.undo=0;
++        nc_view_free(&nc_view.report);
++    }
++    nc_view_observe(fresh);
++    if (!nc_view_count()) nc_view.selected=0;
++    snprintf(nc_view.title,sizeof(nc_view.title),"#%llu  slot %d [%s]   %d..%d of %d",
++             call,slot,path,page->start,page->next,page->length);
++    q->call=0;
++    return 1;
++}
+ static int nc_view_accept(const char *reply) {
+     if (!reply || !*reply || strlen(reply) >= 262144)
+         return nc_view_error("Invalid debugger reply");
+@@ -356,6 +497,27 @@ static int nc_view_accept(const char *reply) {
+             free(fresh.text);
+             return result;
+         }
++        char *call=nc_view_field(&p,"call");
++        if (call) {
++            if (!nc_view_page(&fresh,p,nc_view_id(call))) goto finish;
++            return 1;
++        }
++        char *run=nc_view_field(&p,"run"), *reason=NULL;
++        int none=0, points=0;
++        if (run) {
++            if (!nc_view_index(run,&fresh.run) || !fresh.run) goto finish;
++            if (nc_view_field(&p,"spot")) {
++                fresh.from=(size_t)nc_view_id(nc_view_field(&p,"from"));
++                fresh.to=(size_t)nc_view_id(nc_view_field(&p,"to"));
++                if (fresh.to<=fresh.from) goto finish;
++            }
++            reason=nc_view_field(&p,"reason");
++            char *mark;
++            while ((mark=nc_view_field(&p,"breakpoint"))) {
++                ++points;
++                if (strstr(mark," none")) ++none;
++            }
++        }
+         char *position = nc_view_field(&p,"position");
+         if (!p) goto finish;
+         p += strspn(p," \t\r\n");
+@@ -363,7 +525,19 @@ static int nc_view_accept(const char *reply) {
+         if (!nc_view_calls(&fresh,nc_view_trim(p+6))) goto finish;
+         snprintf(nc_view.title,sizeof(nc_view.title),"Paused #%llu%s%s",fresh.stand,
+                  position ? "  Position " : "",position ? position : "");
++        if (run) {
++            snprintf(nc_view.title,sizeof(nc_view.title),"Paused #%llu  %s",fresh.stand,reason ? reason : "");
++            if (points) {
++                size_t n=strlen(nc_view.title);
++                snprintf(nc_view.title+n,sizeof(nc_view.title)-n,"  Breaks %d",points-none);
++            }
++        }
++        if (nc_view_paged()) {
++            nc_view.undo=0;
++            nc_view_free(&nc_view.report);
++        }
+         nc_view_observe(&fresh);
++        if (none) snprintf(nc_view.note,sizeof(nc_view.note),"No executable position for %d marked line(s)",none);
+         return 1;
+     }
+     char *why = nc_view_field(&p,"diagnostic");
+@@ -386,6 +560,27 @@ finish:
+     return result;
+ }
+
++static char *nc_view_route(NcViewPage page, int first) {
++    if (!page.call || first<0) return NULL;
++    page.start=first;
++    int size=snprintf(nc_view.request,sizeof(nc_view.request),
++        "message:\n    op: \"debug\"\n    action: \"elements\"\n    stand: %llu\n"
++        "    call: %llu\n    slot: %d\n    path: \"%s\"\n    start: %d\n    count: 32\n\n",
++        nc_view_stand(),page.call,page.slot,page.path,first);
++    if (size<0 || (size_t)size>=sizeof(nc_view.request)) return NULL;
++    nc_view.asked=page;
++    return nc_view.request;
++}
++static char *nc_view_refresh(void) {
++    return nc_view_route(nc_view.report.page,nc_view.report.page.start);
++}
++static int nc_view_descend(NcViewPage *page, const char *child) {
++    size_t n=strlen(page->path), m=strlen(child);
++    if (n+m+2>sizeof(page->path)) return 0;
++    if (n) page->path[n++]=',';
++    strcpy(page->path+n,child);
++    return 1;
++}
+ static char *nc_view_write(int index, const char *seen, const char *value, int undo) {
+     NcViewRow *r = nc_view_row(index);
+     NcEditNumber n;
+@@ -397,7 +592,16 @@ static char *nc_view_write(int index, const char *seen, const char *value, int u
+     nc_num_show(NULL,value,plain,sizeof(plain));
+     char *comma = strchr(plain,',');
+     if (comma) *comma='.';
+-    int size = snprintf(nc_view.request,sizeof(nc_view.request),
++    int size;
++    if (nc_view_paged()) {
++        NcViewPage page=nc_view.report.page;
++        if (!nc_view_descend(&page,r->name)) return NULL;
++        size=snprintf(nc_view.request,sizeof(nc_view.request),
++            "message:\n    op: \"debug\"\n    action: \"writeElement\"\n    stand: %llu\n"
++            "    call: %llu\n    slot: %d\n    path: \"%s\"\n    type: \"%s\"\n"
++            "    seen: \"%s\"\n    value: \"%s\"\n\n",
++            nc_view_stand(),r->call,r->slot,page.path,r->type,seen,plain);
++    } else size = snprintf(nc_view.request,sizeof(nc_view.request),
+         "message:\n    op: \"debug\"\n    action: \"write\"\n    stand: %llu\n"
+         "    call: %llu\n    place: \"%s\"\n    type: \"%s\"\n"
+         "    seen: \"%s\"\n    value: \"%s\"\n\n",
+@@ -427,6 +631,23 @@ static char *nc_view_key(int k, const char *text) {
+         if (!nc_view.undo) { nc_view_error("No current value to undo"); return NULL; }
+         return nc_view_write(nc_view.undo-1,nc_view.written,nc_view.former,1);
+     }
++    if (!nc_view.editing && nc_view_paged()) {
++        NcViewPage page=nc_view.report.page;
++        if (k==8) {
++            if (!*page.path) return "message:\n    op: \"debug\"\n    action: \"observe\"\n\n";
++            char *end=strrchr(page.path,',');
++            if (end) *end=0; else *page.path=0;
++            return nc_view_route(page,0);
++        }
++        if (k==1107 && page.start) return nc_view_route(page,page.start>32 ? page.start-32 : 0);
++        if (k==1108 && page.next<page.length) return nc_view_route(page,page.next);
++    }
++    if (r && !nc_view.editing && r->array && r->readable && k==13) {
++        NcViewPage page=nc_view.report.page;
++        if (page.call && !nc_view_descend(&page,r->name)) return NULL;
++        page.call=r->call; page.slot=r->slot; page.writable=r->writable;
++        return nc_view_route(page,0);
++    }
+     if (!r || !r->editable) return NULL;
+     char seen[128], next[128];
+     nc_num_show(r->type,r->raw,seen,sizeof(seen));
+@@ -475,6 +696,7 @@ static char *nc_view_key(int k, const char *text) {
+ /* A place belongs to the nearest preceding call. Only jump to a source
+    line when the spelling of the statement identifies it unambiguously. */
+ static int nc_view_frame(void) {
++    if (nc_view_paged()) return -1;
+     int i = nc_view_selected();
+     while (i > 0 && nc_view.report.rows[i].type) --i;
+     return nc_view_count() ? i : -1;
+diff --git a/docs/com.mtk.map/lmx_commander/native/script.lm2 b/docs/com.mtk.map/lmx_commander/native/script.lm2
+index 99924f6..5361bf9 100644
+--- a/docs/com.mtk.map/lmx_commander/native/script.lm2
++++ b/docs/com.mtk.map/lmx_commander/native/script.lm2
+@@ -56,7 +56,15 @@ NcScript:
+                             Memory\address\free(bytes)
+                             c.fputs("IDE: cannot open debugger channel\n" c.stderr)
+                             return: 2
+-                        return: NcDebug.source\run(bytes count)
++                        stamp :int 0
++                        ranges :@char ""
++                        if: path[1] = 'm'
++                            stamp := c.nc_dbg_unpack(bytes count @count @ranges)
++                            if: stamp = 0
++                                Memory\address\free(bytes)
++                                c.fputs("IDE: invalid debug snapshot\n" c.stderr)
++                                return: 2
++                        return: NcDebug.source\run(bytes count stamp ranges)
+                     return: program\execute("IDE" bytes count)
+                 if: got <= 0LL
+                     break
+@@ -136,6 +144,8 @@ NcScript:
+                 return: 0
+             NcApi\Wire\worker := child
+             return: child
++    owner:
++        closed :int 0
+     control:
+         return: int
+         pump:
+@@ -146,6 +156,7 @@ NcScript:
+             if: NcApi\Wire\worker = 0
+                 return: 0
+             NcApi\Wire\worker := 0
++            NcScript\owner\closed := 1
+             return: NcApi\tick\close()
+     entry:
+         return: int
+@@ -185,6 +196,11 @@ NcScript:
+             c.memcpy(path arg\storage length(arg))
+             path[length(arg)] := 0
+             status :int source\read(path)
++            # The last answer has arrived and the owner has closed its
++            # private channel. A 234 root would otherwise keep supervising
++            # the idle child even after returning its numeric exit status.
++            if: NcScript\owner\closed && NcApi\Wire\worker = 0
++                success := 1
+             Memory\address\free(path)
+             return: status & 255
+
+@@ -208,6 +224,9 @@ NcDebug:
+     State:
+         opened :int 0
+         waiting :int 0
++        moving :int 0
++        interrupt :int 0
++        deliver :int 0
+         standing :int 0
+         last :@char 0
+         done :int 0
+@@ -215,8 +234,13 @@ NcDebug:
+     ---
+     reply:
+         got :@KernelLmx
++        # A pause during untilBreak owns a second response. It refers to
++        # the same stop. Never let it replace a movement's terminal result.
++        paused:
++            State\interrupt := 0
+         show:
+             State\waiting := 0
++            State\moving := 0
+             text :@KernelLmx sys.toLmx(got)
+             c.free(State\last)
+             State\last := 0
+@@ -243,63 +267,135 @@ NcDebug:
+     request:
+         msg :@c.cJSON
+         return: int
+-        write:
+-            stand :int NcApi\integer\read(msg "stand")
+-            frame :int NcApi\integer\read(msg "call")
+-            place :@char NcApi\scalar\text(msg "place")
+-            kind :@char NcApi\scalar\text(msg "type")
+-            before :@char NcApi\scalar\text(msg "seen")
+-            after :@char NcApi\scalar\text(msg "value")
+-            if: stand < 1 || frame < 1 || place = 0 || kind = 0 || before = 0 || after = 0
++        breaks:
++            stand :int NcDebug\field\index(msg "stand")
++            stamp :int NcDebug\field\index(msg "run")
++            ranges :@char AgentTools.field\text(msg "ranges")
++            if: stand < 1 || stamp < 1 || ranges = 0 || c.strlen(ranges) > 4095U
++                return: -1
++            q :@ExchangeAsk letter\begin("breaks" stand 5U)
++            Exchange\ask_type_place\given(q "int" @stamp)
++            Exchange\ask_label\named(q "run")
++            Exchange\ask_text_count\given(q ranges c.strlen(ranges))
++            Exchange\ask_label\named(q "ranges")
++            return: sender\postit(q)
++        edit:
++            action :@char NcApi\scalar\text(msg "action")
++            stand :int NcDebug\field\index(msg "stand")
++            frame :int NcDebug\field\index(msg "call")
++            if: stand < 1 || frame < 1
+                 return: -1
++            array :int c.strcmp(action "write") != 0
++            page :int c.strcmp(action "elements") = 0
++            slot :int NcDebug\field\index(msg "slot")
++            path :@char AgentTools.field\text(msg "path")
++            start :int NcDebug\field\index(msg "start")
++            count :int NcDebug\field\index(msg "count")
++            place :@char NcApi\scalar\text(msg "place")
++            if: array
++                if: slot < 0 || path = 0 || c.strlen(path) > 4095U || (page && (start < 0 || count < 1))
++                    return: -1
++            else:
++                if: place = 0
++                    return: -1
+             seen :c.NcEditNumber sys.c\zero(c.NcEditNumber)
+             value :c.NcEditNumber sys.c\zero(c.NcEditNumber)
+-            if: c.nc_num_parse(kind before @seen) = 0 || c.nc_num_parse(0 after @value) = 0
+-                return: -1
+-            w :@ExchangeWait Exchange\post_wait\begun()
+-            back :@ExchangeAsk Exchange\post_names_actuals\formed(3U 0U)
+-            Exchange\ask_text\name(back "NcDebug")
+-            Exchange\ask_text\name(back "reply")
+-            Exchange\ask_text\name(back "show")
+-            Exchange\wait_ask\answer(w back)
+-            q :@ExchangeAsk Exchange\post_to_names_actuals\formed(NcApi\Wire\worker 1U 7U)
+-            Exchange\ask_text\name(q "sys.interpreter")
+-            Exchange\ask_text_count\given(q "debug" 5U)
+-            Exchange\ask_label\named(q "mode")
+-            Exchange\ask_text_count\given(q "write" 5U)
+-            Exchange\ask_label\named(q "action")
+-            Exchange\ask_type_place\given(q "int" @stand)
+-            Exchange\ask_label\named(q "stand")
++            if: page = 0
++                kind :@char NcApi\scalar\text(msg "type")
++                before :@char NcApi\scalar\text(msg "seen")
++                after :@char NcApi\scalar\text(msg "value")
++                if: kind = 0 || before = 0 || after = 0 || c.nc_num_parse(kind before @seen) = 0 || c.nc_num_parse(0 after @value) = 0
++                    return: -1
++            q :@ExchangeAsk letter\begin(action stand (cast: (size_t) (7 + array)))
+             Exchange\ask_type_place\given(q "int" @frame)
+             Exchange\ask_label\named(q "call")
+-            Exchange\ask_text_count\given(q place c.strlen(place))
+-            Exchange\ask_label\named(q "place")
+-            Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@seen)) c.nc_num_data(@seen))
+-            Exchange\ask_label\named(q "seen")
+-            Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@value)) c.nc_num_data(@value))
+-            Exchange\ask_label\named(q "value")
+-            Exchange\post_ask_wait\sent(q w)
+-            return: 0
++            if: array
++                Exchange\ask_type_place\given(q "int" @slot)
++                Exchange\ask_label\named(q "slot")
++                Exchange\ask_text_count\given(q path c.strlen(path))
++                Exchange\ask_label\named(q "path")
++            else:
++                Exchange\ask_text_count\given(q place c.strlen(place))
++                Exchange\ask_label\named(q "place")
++            if: page
++                Exchange\ask_type_place\given(q "int" @start)
++                Exchange\ask_label\named(q "start")
++                Exchange\ask_type_place\given(q "int" @count)
++                Exchange\ask_label\named(q "count")
++            else:
++                Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@seen)) c.nc_num_data(@seen))
++                Exchange\ask_label\named(q "seen")
++                Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@value)) c.nc_num_data(@value))
++                Exchange\ask_label\named(q "value")
++            return: sender\postit(q)
+         dispatch:
+             action :@char NcApi\scalar\text(msg "action")
+             if: action = 0 || State\opened = 0
+                 return: -1
+             if: c.strcmp(action "current") = 0
+-                if: State\waiting
++                if: State\waiting || State\interrupt
+                     NcApi\output\status("pending")
+                 else:
++                    State\deliver := 0
+                     if: State\last = 0
+                         NcApi\output\status("tooLarge")
+                     else:
+                         NcApi\output\status("ok")
+                         NcApi\field\text("report" State\last)
+                 return: 0
+-            if: State\waiting || State\done
++            if: State\moving && State\interrupt = 0 && State\done = 0 && c.strcmp(action "pause") = 0
++                other :@ NcApi\Wire\worker
++                State\interrupt := 1
++                post:
++                    ask:
++                        other\sys.interpreter(mode := "debug", action := "pause")
++                    answer:
++                        NcDebug\reply\paused
++                Exchange\item_end\turned(Thread\ref_lmx\current() 1)
++                NcApi\output\status("pending")
++                return: 0
++            if: State\waiting || State\interrupt || State\done
+                 return: -2
+             if: command\send(action msg) != 0
+                 return: -1
+             NcApi\output\status("pending")
+             return: 0
++    field:
++        msg :@c.cJSON
++        key :@char
++        return: int
++        index:
++            num :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(msg key)
++            if: c.cJSON_IsNumber(num) = 0 || num\valueint < 0 || num\valuedouble != (cast: (double) num\valueint)
++                return: -1
++            return: num\valueint
++    letter:
++        action :@char
++        stand :int
++        count :size_t
++        return: @ExchangeAsk
++        begin:
++            q :@ExchangeAsk Exchange\post_to_names_actuals\formed(NcApi\Wire\worker 1U count)
++            Exchange\ask_text\name(q "sys.interpreter")
++            Exchange\ask_text_count\given(q "debug" 5U)
++            Exchange\ask_label\named(q "mode")
++            Exchange\ask_text_count\given(q action c.strlen(action))
++            Exchange\ask_label\named(q "action")
++            Exchange\ask_type_place\given(q "int" @stand)
++            Exchange\ask_label\named(q "stand")
++            return: q
++    sender:
++        q :@ExchangeAsk
++        return: int
++        postit:
++            w :@ExchangeWait Exchange\post_wait\begun()
++            back :@ExchangeAsk Exchange\post_names_actuals\formed(3U 0U)
++            Exchange\ask_text\name(back "NcDebug")
++            Exchange\ask_text\name(back "reply")
++            Exchange\ask_text\name(back "show")
++            Exchange\wait_ask\answer(w back)
++            Exchange\post_ask_wait\sent(q w)
++            return: 0
+     command:
+         action :@char
+         msg :@c.cJSON
+@@ -313,50 +409,66 @@ NcDebug:
+                     answer:
+                         NcDebug\reply\show
+             else:
+-                if: State\standing = 0
++                if: State\standing = 0 || command\stopped(action msg) != 0
+                     return: -1
+-                if: c.strcmp(action "next") = 0
+-                    post:
+-                        ask:
+-                            other\sys.interpreter(mode := "debug", action := "next")
+-                        answer:
+-                            NcDebug\reply\show
+-                else:
+-                    if: c.strcmp(action "continue") = 0
+-                        post:
+-                            ask:
+-                                other\sys.interpreter(mode := "debug", action := "continue")
+-                            answer:
+-                                NcDebug\reply\show
+-                    else:
+-                        if: c.strcmp(action "observe") = 0
+-                            post:
+-                                ask:
+-                                    other\sys.interpreter(mode := "debug", action := "observe")
+-                                answer:
+-                                    NcDebug\reply\show
+-                        else:
+-                            if: c.strcmp(action "write") != 0 || request\write(msg) != 0
+-                                return: -1
+             State\waiting := 1
+             # At launch publish the initial pause and execute together.
+             if: msg != 0
+                 Exchange\item_end\turned(Thread\ref_lmx\current() 1)
+             return: 0
++        stopped:
++            other :@ NcApi\Wire\worker
++            if: c.strcmp(action "untilBreak") = 0
++                State\moving := 1
++                State\deliver := 1
++                post:
++                    ask:
++                        other\sys.interpreter(mode := "debug", action := "untilBreak")
++                    answer:
++                        NcDebug\reply\show
++                return: 0
++            if: c.strcmp(action "next") = 0
++                State\deliver := 1
++                post:
++                    ask:
++                        other\sys.interpreter(mode := "debug", action := "next")
++                    answer:
++                        NcDebug\reply\show
++                return: 0
++            if: c.strcmp(action "continue") = 0
++                State\deliver := 1
++                post:
++                    ask:
++                        other\sys.interpreter(mode := "debug", action := "continue")
++                    answer:
++                        NcDebug\reply\show
++                return: 0
++            if: c.strcmp(action "observe") = 0
++                post:
++                    ask:
++                        other\sys.interpreter(mode := "debug", action := "observe")
++                    answer:
++                        NcDebug\reply\show
++                return: 0
++            if: c.strcmp(action "breaks") = 0
++                return: request\breaks(msg)
++            if: c.strcmp(action "write") = 0 || c.strcmp(action "elements") = 0 || c.strcmp(action "writeElement") = 0
++                return: request\edit(msg)
++            return: -1
+     source:
+         bytes :@char
+         count :size_t
++        stamp :int
++        ranges :@char
+         return: int
+         run:
+             c.setbuf(c.stdout 0)
+             me :@KernelLmx Thread\ref_lmx\current()
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+             text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena bytes count))
++            points :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena ranges c.strlen(ranges)))
+             Memory\address\free(bytes)
+-            if: text = 0
+-                return: 2
+-            graph :@KernelLmx sys.fromLmx(arena text)
+-            if: graph = 0 || NcApi\tick\open() != 1
++            if: text = 0 || points = 0 || NcApi\tick\open() != 1
+                 c.fputs("IDE: cannot load source or open debug channel\n" c.stderr)
+                 return: 2
+             other :@ sys.thread(@NcDebugTarget)
+@@ -371,7 +483,7 @@ NcDebug:
+             command\send("pause" 0)
+             post:
+                 ask:
+-                    other\program\execute(graph)
++                    other\program\execute(text stamp points)
+                 answer:
+                     NcDebug\result\take
+             Exchange\item_end\turned(me 1)
+@@ -382,6 +494,13 @@ NcDebug:
+                 Exchange\item_end\turned(me 0)
+                 NcScript\control\pump()
+                 Platform\ms\milliseconds(4U)
++            # Give the already posted movement result to current, including
++            # partial socket writes. Do not strand a detached process.
++            began :uint32_t c.nc_dbg_clock()
++            while: (State\deliver || NcApi\Wire\lengthOfReply > 0) && c.nc_dbg_clock() - began < 1500U
++                Exchange\item_end\turned(me 0)
++                NcScript\control\pump()
++                Platform\ms\milliseconds(4U)
+             State\opened := 0
+             NcScript\control\close()
+             c.free(State\last)
+@@ -392,13 +511,24 @@ NcDebug:
+ NcDebugTarget:
+     import: @layout
+     program:
+-        graph :lmx
++        text :lmx
++        stamp :int
++        points :lmx
+         return: int
+         execute:
+             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+             result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+             if: result = 0
+                 return: 2
++            graph :@KernelLmx 0
++            if: stamp
++                graph := InterpreterDebug\source\open(arena (cast: (@KernelLmx) text) stamp (cast: (@KernelLmx) points))
++            else:
++                graph := sys.fromLmx(arena text)
++            if: graph = 0
++                Memory\address\free(result)
++                c.fputs("IDE: cannot load debug source or breakpoints\n" c.stderr)
++                return: 2
+             rule :@char 0
+             # The interpreter resolves native methods from the active graph.
+             # Limit the temporary parent to this call, in the target's arena.
+@@ -407,6 +537,8 @@ NcDebugTarget:
+             sys.changeParent(target graph)
+             flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) graph) (cast: (@KernelLmx) graph) 0 result @rule 0 0 0)
+             sys.changeParent(target saved)
++            if: stamp
++                InterpreterDebug\completion\finish(Thread\ref_lmx\current() result flow)
+             status :int 0
+             if: flow = Interpreter\flows\returned
+                 status := (cast: (int) (result\magnitude & 255ULL))
+diff --git a/docs/com.mtk.map/lmx_commander/native/tests/debug_view.c b/docs/com.mtk.map/lmx_commander/native/tests/debug_view.c
+index 5b367f2..9fd1bf3 100644
+--- a/docs/com.mtk.map/lmx_commander/native/tests/debug_view.c
++++ b/docs/com.mtk.map/lmx_commander/native/tests/debug_view.c
+@@ -106,6 +106,47 @@ int main(void) {
+     }
+     assert(!nc_view_hit(3,9) && nc_view_hit(3,10) && !nc_view_hit(3,11));
+     nc_view_reset();
++    assert(accept_text("outcome: standing\nstand: 3\nrun: 4\nspot: 2\nfrom: 8\nto: 11\n"
++                       "reason: step breakpoint\nbreakpoint: 8 13 spots 2 3\nbreakpoint: 0 3 none\n"
++                       "position: 1\ncalls: call(number(7), method(Matrix), at(1), places("
++                       "matrix :[2][3]int [[1 2 3] [4 5 6]], "
++                       "array: slot 0 name matrix type `int` axes 2 3 read 1 write 1, "
++                       "large :[100000]int, array: slot 1 name large type `int` axes 100000 read 1 write 1, "
++                       "locked :[1]int [9], array: slot 2 name locked type `int` axes 1 read 1 write 0))")==1);
++    assert(nc_view_count()==4 && nc_view_selected()==1 && nc_view_stand()==3 && nc_view_run()==4);
++    assert(strstr(nc_view_headline(),"step breakpoint") && strstr(nc_view_note(),"No executable position"));
++    char *fragment=nc_view_extract("a\r\nabc\r\nabc\r\n",13);
++    assert(fragment && !strcmp(fragment,"abc"));
++    free(fragment);
++    assert(strstr(nc_view_line(2),"axes 100000") && strstr(nc_view_line(3),"read only"));
++    req=nc_view_key(13,NULL);
++    assert(req && strstr(req,"slot: 0") && strstr(req,"path: \"\"") && strstr(req,"call: 7"));
++    assert(accept_text("outcome: standing\nstand: 3\ncall: 7\nslot: 0\npath: \"\"\ntype: `int`\n"
++                       "length: 2\nnext: 2\nelements: element(0, axes, 3) element(1, axes, 3)")==1);
++    assert(nc_view_count()==2 && nc_view_paged());
++    nc_view_select(1);
++    req=nc_view_key(13,NULL);
++    assert(req && strstr(req,"path: \"1\""));
++#define PAGE(number) "outcome: standing\nstand: 3\ncall: 7\nslot: 0\npath: \"1\"\ntype: `int`\n" \
++                     "length: 3\nnext: 3\nelements: element(0, value, 4) element(1, value, 5) element(2, value, " number ")"
++    assert(accept_text(PAGE("6"))==1 && nc_view_count()==3);
++    nc_view_select(2);
++    nc_view_key(13,NULL);
++    type_text("42");
++    req=nc_view_key(13,NULL);
++    assert(req && strstr(req,"writeElement") && strstr(req,"path: \"1,2\""));
++    assert(strstr(req,"seen: \"6\"") && strstr(req,"value: \"42\"") && strstr(req,"type: \"int\""));
++    assert(accept_text("outcome: standing\nstand: 3\nformer: 6\nvalue: 42")==3);
++    assert(strstr(nc_view_refresh(),"path: \"1\""));
++    assert(accept_text(PAGE("42"))==1 && strstr(nc_view_line(2),"42"));
++    assert(nc_view_selected()==2 && strstr(nc_view_key(26,NULL),"seen: \"42\""));
++    assert(accept_text("outcome: refused\ndiagnostic: \"stale\"")==-1);
++    assert(strstr(nc_view_key(8,NULL),"path: \"\""));
++    assert(accept_text(PAGE("42"))==-1 && nc_view_count()==3);
++    assert(accept_text("outcome: standing\nstand: 3\ncall: 7\nslot: 0\npath: \"\"\ntype: `int`\n"
++                       "length: 0\nnext: 0\nelements: ()")==1);
++    assert(!nc_view_count() && strstr(nc_view_key(8,NULL),"observe"));
++    nc_view_reset();
+     puts("PASS IDE view, calls, exact value, step, wheel, refusal, undo and stale value");
+     return 0;
+ }
+diff --git a/docs/com.mtk.map/lmx_commander/native/tests/ide-breaks.sh b/docs/com.mtk.map/lmx_commander/native/tests/ide-breaks.sh
+new file mode 100755
+index 0000000..4e76650
+--- /dev/null
++++ b/docs/com.mtk.map/lmx_commander/native/tests/ide-breaks.sh
+@@ -0,0 +1,108 @@
++#!/bin/sh
++# Linux, full Commander. Exercise the debug child and its private NcApi FIFO.
++set -eu
++[ "$#" = 1 ] || { echo "usage: sh ide-breaks.sh COMMANDER" >&2; exit 2; }
++app=$(realpath "$1")
++work=$(mktemp -d /tmp/lmx-ide-XXXXXX)
++pid=
++cleanup() {
++    if [ -n "$pid" ]; then kill "$pid" 2>/dev/null || :; wait "$pid" || :; fi
++    rm -rf "$work"
++}
++trap cleanup EXIT
++trap 'exit 1' HUP INT TERM
++cd "$work"
++fail() { cat err out response 2>/dev/null || :; echo "FAIL $*" >&2; exit 1; }
++request() {
++    action=$1
++    shift
++    {
++        printf 'message:\n    op: "debug"\n    action: "%s"\n' "$action"
++        for field do printf '    %s\n' "$field"; done
++        printf '\n'
++    } >message
++    for attempt in $(seq 1 200); do
++        timeout 10 sh -c 'cat message >api/request && cat api/reply >response' || fail "$action transport"
++        if grep -Fxq '    status: "ok"' response; then return 0; fi
++        grep -Fxq '    status: "pending"' response || fail "$action"
++        printf 'message:\n    op: "debug"\n    action: "current"\n\n' >message
++        sleep .02
++    done
++    fail "$action timeout"
++}
++has() { grep -Fq "$1" response || fail "$1"; }
++
++printf '# привет\r\n' >snapshot
++comment=$(wc -c <snapshot)
++printf 'Worker:\r\n    return: int\r\n    calc:\r\n        matrix :[2][3]int [[1 2 3] [4 5 6]]\r\n        x :int 0\r\n        x += 1\r\n' >>snapshot
++first=$(wc -c <snapshot)
++printf '        x += 1\r\n' >>snapshot
++last=$(wc -c <snapshot)
++printf '        return: matrix[1][2] + x\r\nreturn: Worker\\calc()\r\n' >>snapshot
++cp snapshot source
++printf '\0004 0 %s %s %s' "$comment" "$first" "$last" >>snapshot
++count=$(wc -c <snapshot)
++id=$(basename "$work" | cut -c9-)
++timeout 120 "$app" --run "-m$count:p$id" <snapshot >out 2>err &
++pid=$!
++while [ ! -p api/reply ]; do kill -0 "$pid" 2>/dev/null || fail "no channel"; sleep .05; done
++request current
++has 'outcome: standing'
++has 'stand: 1'
++has 'run: 4'
++has "breakpoint: 0 $comment none"
++has "breakpoint: $first $last spots "
++request untilBreak
++has 'stand: 2'
++has "from: $((first + 8))"
++has 'reason: breakpoint'
++has 'x :int 1'
++has 'array: slot 0 name matrix'
++call=$(sed -n 's/.*calls: call(number(\([0-9][0-9]*\)),.*/\1/p' response)
++[ -n "$call" ] || fail "missing activation"
++inspect() { request elements 'stand: 2' "call: $call" 'slot: 0' "path: \"$1\"" 'start: 0' 'count: 32'; }
++inspect ''
++has 'element(1, axes, 3)'
++inspect 1
++has 'element(2, value, 6)'
++write() { request writeElement 'stand: 2' "call: $call" 'slot: 0' 'path: "1,2"' 'type: "int"' 'seen: "6"' 'value: "42"'; }
++write
++has 'former: 6'
++has 'value: 42'
++write
++has 'outcome: refused'
++inspect 1
++has 'element(0, value, 4) element(1, value, 5) element(2, value, 42)'
++request breaks 'stand: 2' 'run: 5' 'ranges: ""'
++has 'outcome: refused'
++request observe
++has "breakpoint: $first $last spots "
++request breaks 'stand: 2' 'run: 4' 'ranges: ""'
++has 'outcome: standing'
++if grep -Fq 'breakpoint:' response; then fail "marks not cleared"; fi
++request untilBreak
++has 'outcome: finished'
++has 'value: 44'
++rc=0
++wait "$pid" || rc=$?
++pid=
++[ "$rc" = 44 ] && [ "$(cat out)" = 44 ] && [ ! -s err ] || fail "expected exit 44, got $rc"
++echo 'PASS IDE UTF-8 breaks, matrix, stale write, clear, finish 44 and exit 44'
++
++# The old unmarked launch still supports pause, step and immediate continue.
++count=$(wc -c <source)
++timeout 120 "$app" --run "-d$count:p$id" <source >out 2>err &
++pid=$!
++while [ ! -p api/reply ]; do kill -0 "$pid" 2>/dev/null || fail "no plain channel"; sleep .05; done
++request current
++has 'stand: 1'
++if grep -Fq 'run: ' response; then fail "unexpected source map"; fi
++request next
++has 'stand: 2'
++request continue
++has 'outcome: running'
++rc=0
++wait "$pid" || rc=$?
++pid=
++[ "$rc" = 8 ] && [ "$(cat out)" = 8 ] && [ ! -s err ] || fail "expected exit 8, got $rc"
++echo 'PASS IDE plain debug startup, next, continue and exit 8'
+diff --git a/docs/com.mtk.map/lmx_commander/native/tests/ide.lm2 b/docs/com.mtk.map/lmx_commander/native/tests/ide.lm2
+index 3487421..7a0759a 100644
+--- a/docs/com.mtk.map/lmx_commander/native/tests/ide.lm2
++++ b/docs/com.mtk.map/lmx_commander/native/tests/ide.lm2
+@@ -124,6 +124,8 @@ IdeCheck:
+             check.screen\step("c" "P Pause")
+             check.screen\step("p" "Paused #2")
+             check.screen\step("s" "Paused #3")
++            check.screen\step("u" "Running until breakpoint")
++            check.screen\step("p" "Paused #4")
+             check.screen\step("\033[19~" "Stop program?")
+             check.screen\step("y" "[exit 137]")
+             PseudoTerminal.timed\wait("\033[20~" "loop-ready" 1 60000U)
+@@ -157,4 +159,30 @@ IdeCheck:
+             check.screen\step("\033" "DISCARD CHANGES")
+             check.screen\step("y" "zero.lmx")
+             Panels.expect\that(Panels.file\same(name fixed) "An edit during execution reached disk" name)
++            # Stop at the second of two equal UTF-8/CRLF lines. The code
++            # following the stop reads the changed element, not a display copy.
++            matrix :@char "# привет\r\nWorker:\r\n    return: int\r\n    calc:\r\n        matrix :[2][3]int [[1 2 3] [4 5 6]]\r\n        x :int 0\r\n        x += 1\r\n        x += 1\r\n        return: matrix[1][2] + x\r\nreturn: Worker\\calc()\r\n"
++            if: Panels.file\put("Left/zzz.lmx" matrix) = 0
++                return: 1
++            check.screen\step("\033[F\033y\033[F\033[A\033[A\033[A\r" "matrix[1][2]")
++            check.screen\step("\033[B\033[B\033[B\033[B\033[B\033[B\033[B\002" "[Breakpoint]")
++            PseudoTerminal.timed\wait("\004\033[20~" "Paused #1" 1 60000U)
++            check.screen\step("u" "L8  x += 1")
++            check.line\has(0 "x :int  1")
++            check.screen\step("\r" "slot 0 []")
++            check.screen\step("\033[B\r" "slot 0 [1]")
++            check.line\has(0 "2 :int  6")
++            check.screen\step("\033[B\033[B\r42\r" "6 -> 42 -> 42")
++            check.line\has(0 "0 :int  4")
++            check.line\has(0 "1 :int  5")
++            check.line\has(0 "2 :int  42")
++            check.screen\step("o" "L8  x += 1")
++            check.screen\step("\033OSX" "modified since run")
++            check.screen\step("\004\022" "Remove breakpoint")
++            check.screen\step("\013" "Paused #2")
++            check.line\lacks(0 "Breaks 1")
++            PseudoTerminal.timed\wait("u" "[exit 44]" 1 60000U)
++            Panels.expect\that(Panels.file\same("Left/zzz.lmx" matrix) "An array write changed the file" name)
++            check.screen\step("\033OS\033" "DISCARD CHANGES")
++            check.screen\step("y" "zzz.lmx")
+             return: check.terminal\close()

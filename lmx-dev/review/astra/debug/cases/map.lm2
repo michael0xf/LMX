@@ -1,0 +1,82 @@
+# Identical statements, a multiline assignment, a collapsed declaration,
+# a UTF-8 comment and CRLF. Indices below refer to the final executable graph.
+CheckMap:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :@char "Probe:\r\n    return: int\r\n    run:\r\n        # привет\r\n        value :int 0\r\n        while: value < 3\r\n            value += 1\r\n        value := (value +\r\n            7)\r\n        value += 1, value += 1\r\n        return: value\r\n"
+        map :c.ReadMap sys.c\zero(c.ReadMap)
+        graph :@KernelLmx Builder\arena_bytes_count_map\read(arena text Memory\text\measure(text) @map)
+        if: graph = 0
+            return: 1
+        if: map\bytes != 229U || map\count = 0U
+            return: 2
+        source :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena text map\bytes))
+        plain :@KernelLmx sys.fromLmx(arena source)
+        if: plain = 0
+            return: 3
+        left :@KernelLmx sys.toLmx(arena plain)
+        right :@KernelLmx sys.toLmx(arena graph)
+        if: left = 0 || right = 0 || length(left) != length(right) || Memory\left_right_count\compare(left\storage right\storage length(left)) != 0
+            return: 4
+        if: length(graph) != 1U
+            return: 5
+        group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+        if: length(group) != 2U
+            return: 5
+        method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[1])
+        if: length(method) != 7U
+            return: 5
+        loop :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) method\storage))[2])
+        if: length(loop) < 2U
+            return: 5
+        body :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) loop\storage))[1])
+        size_t: at := 0U, found := 0U
+        while: at < map\count
+            row :@ReadRange map\entries + at
+            if: row\list = 0 || row\index >= length(row\list) || row\start >= row\end || row\end > map\bytes || Arena\arena_address\held_value(arena (cast: (@byte) row\list)) = 0
+                return: 5
+            if: row\start < 57U && row\end > 43U
+                return: 6
+            if: row\list = method && row\index = 1U && row\start = 67U && row\end = 79U
+                found += 1U
+            if: row\list = method && row\index = 2U && row\start = 89U && row\end = 105U
+                found += 1U
+            if: row\list = body && row\index = 0U && row\start = 119U && row\end = 129U
+                found += 1U
+            if: row\list = method && row\index = 3U && row\start = 139U && row\end = 172U
+                found += 1U
+            if: row\list = method && row\index = 4U && row\start = 182U && row\end = 192U
+                found += 1U
+            if: row\list = method && row\index = 5U && row\start = 194U && row\end = 204U
+                found += 1U
+            if: row\list = method && row\index = 6U && row\start = 214U && row\end = 227U
+                found += 1U
+            at += 1U
+        if: found != 7U
+            return: 7
+        answer :c.StaticValue sys.c\zero(c.StaticValue)
+        rule :@char 0
+        flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 @answer @rule 0 0)
+        if: flow != Interpreter\flows\returned || answer\state != Static\states\known || answer\magnitude != 12U
+            return: 9
+        extra :@char "x :int {mix} 5\ny := x +\n    7\n"
+        more :@KernelLmx Builder\arena_bytes_count_map\read(arena extra Memory\text\measure(extra) @map)
+        if: more = 0
+            return: 10
+        at := 0U
+        found := 0U
+        while: at < map\count
+            row :@ReadRange map\entries + at
+            if: row\list = more && row\index = 1U && row\start = 0U && row\end = 14U
+                found += 1U
+            if: row\list = more && row\index = 2U && row\start = 15U && row\end = 29U
+                found += 1U
+            at += 1U
+        if: found != 2U
+            return: 11
+        if: Builder\arena_bytes_count_map\read(arena "a 1\n(\n" 6U @map) != 0 || map\count != 0U || map\entries != 0
+            return: 8
+        Reader\map\close(@map)
+        return: 0

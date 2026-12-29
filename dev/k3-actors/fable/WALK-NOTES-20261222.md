@@ -4512,3 +4512,18 @@ their own read 0 0 instead of 41 42 and the write lands in the model — the ste
 is his choice. Until he answers: nothing built or refused; 232's release text names it. The same answer decides the
 formal `f(xs :[2]Model)`. Her note: seven declarations of Arrays of instances remain in Mix, Commander and the library
 checks, all with flat Models declared `independent`.
+
+**Section 112, mac-opus's three parts green together; my judge's line corrected; the price (29 Dec ~07:20; Opus's
+report; nothing run by me).** Three generations equal; merge climbs (the outer Structure: 27; two merges — two copies;
+two methods of one copy share one), the instances go through it, a nested group assignment is refused by words; an
+`independent` Model right; both roads; the whole table runs at mac.
+**My judge said «a reference field to something outside must stay shared» — wrong.** :2606 «весь используемый граф,
+включая необходимые ссылки», «one source target becomes one copied target»: each instance has its own copy of what
+its reference fields point to. The only sharing the book allows is :2614, a branch with both `independent` and
+`immutable` (the original physical reference is kept). The judge now: inside → into the instance; outside → the
+instance's own copy; an `independent: immutable` branch → the same address in every instance.
+**Price at -O0 per instance:** flat 4 665 → 214 600 instructions (385 → 401 bytes); nested 307 900; with a method
+518 700. This is the deep merge the author named; his answer is `independent` at the Model — the same three Models
+declared `independent` asked as a column before the numbers go to him. For 233 (Opus's form, accepted): one walk of
+the used graph, a plan, n copies by it; the plan lives for ONE making (one declaration's n elements or one
+`sys.resize`), not across executions, since the graph may be changed between them.

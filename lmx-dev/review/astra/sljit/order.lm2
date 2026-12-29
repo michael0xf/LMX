@@ -1,0 +1,14 @@
+Points:
+    Point:
+        x :int 1
+        y :int 2
+        z :int 3
+
+Order:
+    import: @Points
+    return: int
+    run:
+        a :@Point (cast: (@Point) @(Points\Point))
+        b :@Point (cast: (@Point) @(Points\Point))
+        ((a\x a\y) a\z) := (b\x b\y b\z)
+        return: 0

@@ -1,4 +1,4 @@
-include: "ww_type.inc/dir.lm2"
+include: "ww_late.inc/dir.lm2"
 
 # ww_late.lm2 (rows-234, mac-haiku). Row note: "p" (the row gives no sentence). Expected 0.
 # Book sentence followed: docs/spec/LMX_semantics.en.md:3357, "An imported name belongs to the level of its `import` line on a par with

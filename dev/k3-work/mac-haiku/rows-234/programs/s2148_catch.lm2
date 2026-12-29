@@ -1,0 +1,19 @@
+# s2148_catch (a second row, opus): the program with the handler `catch: interpreter: got := 99`; expected 99 (LMX_semantics.en.md:2192, :1886-1901)
+# s2148.lm2 (rows-234, mac-haiku). Row note: book s2148/01b. Expected 99.
+# Book sentence followed: html/LMX_semantics.en.md:2192, "index 6 fails with the implicit `interpreter` failure. Index computation must
+# not wrap an invalid mathematical result into a valid element." Row 2^63 times the step 2 is 2^64: a 64-bit wrap would read a[0][0] = 19,
+# which the book forbids. The access must fail instead, so the implicit `interpreter` failure is taken by the handler under `catch:`,
+# shaped as html/LMX_semantics.en.md:1886-1901 (handler, then `---`, then the guarded statement). The handler sets 99; a wrapped read
+# would leave 19 in got.
+Probe:
+    return: int
+    run:
+        a :[1][2]int [19 23]
+        row :uint64_t 9223372036854775808ULL
+        got :int 0
+        catch:
+            interpreter:
+                got := 99
+        ---
+        got := a[row][0]
+        return: got

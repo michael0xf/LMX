@@ -1,4 +1,4 @@
-# o69a.lm2 (rows-234, mac-haiku): the book probe o-types0069/01a, unchanged. The 233 row expects 1; under the current type rule (html/operators/types.en.md:71, :77) the probe returns 0, so the row is stale: opus decides (the probe is not changed to fit the row).
+# o69a (rows-234; opus): the book probe o-types0069/01a, unchanged. The sentence LMX bool maps to _Bool (html/operators/types.en.md:71, :77) gives sizeof(bool) = 1; the probe compares it with sizeof(int) = 4, so the answer is 0
 Probe:
     return: int
     run:

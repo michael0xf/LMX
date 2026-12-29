@@ -1,18 +1,7 @@
-# s2148.lm2 (rows-234, mac-haiku). Row note: book s2148/01b. Expected 99.
-# Book sentence followed: html/LMX_semantics.en.md:2192, "index 6 fails with the implicit `interpreter` failure. Index computation must
-# not wrap an invalid mathematical result into a valid element." Row 2^63 times the step 2 is 2^64: a 64-bit wrap would read a[0][0] = 19,
-# which the book forbids. The access must fail instead, so the implicit `interpreter` failure is taken by the handler under `catch:`,
-# shaped as html/LMX_semantics.en.md:1886-1901 (handler, then `---`, then the guarded statement). The handler sets 99; a wrapped read
-# would leave 19 in got.
+# s2148 (rows-234, mac-haiku; opus): the book probe s2148/01b as the book has it, without a handler. The book names the refusal: index 6 fails with the implicit interpreter failure (html/LMX_semantics.en.md:2192); the expectation is that refusal, its code and words are read from the run
 Probe:
     return: int
     run:
         a :[1][2]int [19 23]
         row :uint64_t 9223372036854775808ULL
-        got :int 0
-        catch:
-            interpreter:
-                got := 99
-        ---
-        got := a[row][0]
-        return: got
+        return: a[row][0]

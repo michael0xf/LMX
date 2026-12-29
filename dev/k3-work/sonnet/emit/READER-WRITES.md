@@ -22,4 +22,24 @@ arena; what remains is what is open and waiting. A number needs the finder's lis
 at a time that the builder never changes, `Emit` keeping what already stands in the owner (as it does for `behind`), measured after each; `Emit` goes when nothing is left for it.
 Which class first is decided by the count of which records the builder replaces (not measured).
 
+**Decided: R** (fable_pc, 29 December), with the author's form for what is temporary. **What is temporary today and how it goes** (read in 233M's sources, which 234 is built on):
+the Reader's `ReadState\scratch` is `document\scratch`, a plain arena of its own (`source_document.lm2:14`), freed whole by `Document\document\close` (`:38-40`); the builder's arena
+(S1) is `Message\canonical_chunk_size\open`, a plain arena with no Thread, freed whole after `Emit` (`builder.lm2`, `Arena\arena\release(builder)`; `l1_graph.lm2` the same);
+`Emit`'s tables and the steps are C heap, freed by hand. **All three are the rejected mechanism, and 233 has it.** The builder cannot lean on the ordinary collector today because
+it has no Thread: «the graph of a program is built before any Thread» (`builder.lm2:8-10`).
+
+**How it goes in R.** The builder works on a Thread of its own, made before the first text is read; its temporaries are ordinary records of that arena; a text is a turn, and the
+ordinary collection at the turn's end frees them (they are reached by nothing by then, so it returns chunks; its price is near that of the release, not measured). The estimate of
+about −2 G stands; the unknown is making that Thread at the start before the kernel's graph exists (it needs the common TYPEs and native code only; to be checked).
+
+**Steps, each green and measured** (generations equal; the graph printed as `lmx.lmx` byte for byte as 233's; the whole table both roads; start, peak, rest):
+0. The judge: a count of records in the graph's arena that nothing reaches from its root, in a debug build, on the kernel and every program of the table (fable_pc).
+1. The list of every maker of a record in the Reader and the operators, by kind: stays / will be replaced / temporary (finder, haiku counts, fifth reads).
+2. The builder on its own Thread, temporaries collected at the turn's end; no arena freed by a rule of its own. No change of what is built.
+3. A refusal leaves the root and the graph's arena byte for byte (fifth's neighbour arena).
+4. The Reader writes the spellings into the owner; then the records the builder never changes; `Emit` keeps what already stands there.
+5. The `:` Frames and literals: temporaries of the builder, the final record written at settle; `Emit` goes when nothing is left for it.
+Agreed before code with speed (one chunk: the Reader writes as a stream; the bound of 4 bytes of live memory a byte of source, tail returned) and fifth (72.1: one method for the
+tool and the start).
+
 **Against A** (`ONE-PASS.md`): A keeps the Reader's tree until the end and saves 0.4 to 0.7 G; R saves about 2 G (all of `Emit` that does not move into the builder; an estimate).

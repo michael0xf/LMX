@@ -56,7 +56,7 @@ def exercise(exe, root):
         ui.wait('Неверный JSON', 6)
         src.write_bytes(b'{"ok":1}')
         ui.send(F5)
-        ui.wait('Сохранено' if False else 'Результат', 6)
+        ui.wait('Результат', 6)
         src.write_bytes(b'changed')
         ui.send(F2)
         ui.wait('Файл изменён', 6)

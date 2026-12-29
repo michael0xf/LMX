@@ -1,0 +1,2 @@
+name	file	entry	expected	note
+t2_operator_percent	program.lm2	Probe\run	1	registry as in lmx-dev/kernel-3/programs/operators_registry_generic.lm2 and operators_registry_call.lm2 (Plain\addPercent, Binary left/right); reading and translation as in lmx-dev/kernel-3/tests/translate_asked.lm2 lines 14-21; infix form as in lmx-dev/kernel-3/programs/book/p_g042_call.lm2 line 15; expected 1 is the success value by hand reasoning, not a kernel result

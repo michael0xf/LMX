@@ -1,0 +1,20 @@
+# Book 13.1 (LMX_semantics.ru.md lines 2270, 2276, 2310): a computed step in a path picks the first suitable case branch; pixel is int, so the int branch answers white()
+Probe:
+    return: int
+    light:
+        case:
+            double:
+                return: double
+                white:
+                    return: 2.5
+            ---
+            int:
+                return: int
+                white:
+                    return: 11
+            ---
+        ---
+    ---
+    run:
+        pixel :int 5
+        return: light\(choose(type(pixel)))\white()

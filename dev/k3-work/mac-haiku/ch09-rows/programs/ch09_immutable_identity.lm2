@@ -1,0 +1,17 @@
+# ch09_immutable_identity (book 9.3.2, line 1660): every reference keeps the identity of an immutable Structure. Its address taken through
+# the root and through a pointer is the same, so the comparison finds no difference and the answer is 0 (expectation from the phrase).
+Holder:
+    immutable:
+        inner:
+            n :int 2
+Probe:
+    return: int
+    run:
+        p :@ 0
+        p := @Holder
+        a :@ @Holder\immutable\inner
+        b :@ @p\immutable\inner
+        if: a != b
+            return: 1
+        return: 0
+end: Probe

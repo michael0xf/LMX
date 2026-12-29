@@ -1,0 +1,44 @@
+# ch13_dispatch_by_data (book 13.1, line 2326): dispatch(methods, code, args) chooses a variant by the data. The book does not name the rule of that choice:
+# the expectation is "не написано" (no number is written until the book names the rule).
+Probe:
+    return: int
+    variants:
+        case:
+            int:
+                return: int
+                size:
+                    return: 10
+            ---
+            long:
+                return: int
+                size:
+                    return: 30
+            ---
+        ---
+    ---
+    run:
+        item :int 3
+        return: dispatch(variants\case, size, item)
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

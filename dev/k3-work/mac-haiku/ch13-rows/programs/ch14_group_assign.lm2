@@ -1,0 +1,12 @@
+# ru :2491 (chapter 14, group assignment): `(a b c) := (c d a)` obtains and saves all right-hand values before the first write;
+# the mapping is positional. By the phrase: a := old c = 3, b := old d = 4, c := old a = 1, so the sum a*100 + b*10 + c is 341.
+Probe:
+    return: int
+    run:
+        a :int 1
+        b :int 2
+        c :int 3
+        d :int 4
+        (a b c) := (c d a)
+        return: a * 100 + b * 10 + c
+

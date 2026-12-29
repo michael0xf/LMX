@@ -1,0 +1,35 @@
+# ch09_immutable_array_write, the letter road: the same body as the translator form, entered by BookDriver (see the translator's book line)
+# ch09_immutable_array_write (book 9.3.2, line 1660): `immutable` covers a Structure's Array with its descriptor and elements,
+# so the write H\immutable\cells[0] := 9 is refused. The refusal words are not written yet: the expectation is отказ until a run says them.
+H:
+    immutable:
+        cells :[3]int [1 2 3]
+Probe:
+    return: int
+    run:
+        H\immutable\cells[0] := 9
+        return: 0
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

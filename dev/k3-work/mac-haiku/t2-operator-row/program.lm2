@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+# T2 operator draft (mac-haiku, 29 December 2026; mac-sonnet's request): the operator Plain\addPercent is registered at the root;
+# the run reads a text that uses it between two values (sys.fromLmx), translates that text (sys.translate) and returns 1 when both pass without error, else 0.
+# The text does not define Plain: a method does not serve as an operator in the text where it itself is defined (LMX_semantics 6.2).
+Plain:
+    T :lmx
+    T: left right
+    return: T
+    addPercent:
+        return: left + left * right / 100
+Binary:
+    left :int 1
+    right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Plain\addPercent)
+        template :lmx @Binary
+Probe:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Reading:\n    return: int\n    run:\n        return: 80 Plain\\addPercent 5\nReading\\run()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 0
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0 || graph\parent != 0
+            return: 0
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 0
+        return: 1

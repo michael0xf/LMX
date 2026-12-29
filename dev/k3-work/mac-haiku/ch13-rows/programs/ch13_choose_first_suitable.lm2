@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+Probe:
+    return: int
+    pick:
+        case:
+            int:
+                x :int
+                return: int
+                of:
+                    return: x + 10
+            ---
+            int:
+                x :int
+                return: int
+                of:
+                    return: x + 20
+            ---
+        ---
+    ---
+    run:
+        value :int 1
+        return: pick\(choose(type(value)))\of(value)
+end: Probe

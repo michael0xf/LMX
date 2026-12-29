@@ -1,0 +1,36 @@
+# ch09_immutable_existing, the letter road: the same body as the translator form, entered by BookDriver (see the translator's book line)
+# ch09_immutable_existing (book 9.3.2, line 1662): `immutable: Existing` does not turn a published mutable Structure into an immutable one
+# by a change of mark, so the write Existing\x := 5 passes and reads 5 (expectation from the phrase).
+Existing:
+    x :int 1
+Holder:
+    immutable: Existing
+Probe:
+    return: int
+    run:
+        Existing\x := 5
+        return: Existing\x
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

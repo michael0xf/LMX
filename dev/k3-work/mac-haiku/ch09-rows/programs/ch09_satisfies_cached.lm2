@@ -1,0 +1,19 @@
+# ch09_satisfies_cached (book 9.1.2, line 1434; 9.1.3, line 1513; line 4012): a finished satisfies result is kept in the cache.
+# The same pair (candidate, requirement) checked twice runs the test once, so the counter is 1 (expectation from the phrase).
+Counter:
+    n :int 0
+    return: int
+    mark:
+        Counter\n := Counter\n + 1
+        return: 1
+Sample:
+    n :int 4
+Use:
+    op :@
+    test: op @(Counter\mark)
+Probe:
+    return: int
+    run:
+        first :int satisfies(@Sample, @Sample, @Use)
+        second :int satisfies(@Sample, @Sample, @Use)
+        return: Counter\n

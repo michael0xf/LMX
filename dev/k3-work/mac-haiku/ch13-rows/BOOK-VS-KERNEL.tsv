@@ -1,0 +1,13 @@
+row	book line	the book says	expectation	kernel
+ch13_descriptor_order_t/_l	ru 2384-2388	sys.descriptor(S) gives the header of S; its length field reads the real length, 3 fields	3 (hand count)	not run
+ch13_descriptor_length_write_t/_l	ru 2386	(d\length)@ := 2U changes the real length	2	not run
+ch13_descriptor_pointer_only_t/_l	ru 2386	d\length := p changes only the pointer in d; the real length stays	3	not run
+ch13_exp_name_kept_whole_t/_l	ru 2344 (2282)	S\(i)field with i = 1 is the second field named field	20	not run
+ch13_dispatch_by_data_t/_l	ru 2326	dispatch chooses a variant by the data; the book does not name the rule of the choice	не написано	not run
+ch14_group_assign_t/_l	ru 2491	(a b c) := (c d a): all right-hand values are taken before the first write, positionally	341	not run
+ch14_later_refusal_t/_l	ru 2626	a later refusal does not roll back the effects made before it	117	not run
+existing: move_field_01, move_field_05	ru 2402	moveField index is checked by the rules of the current level	0, 0 (already in the table)	table, last run not re-checked
+existing: move_field_10, move_field_11	ru 2402	an index past the length, or negative, is refused	16, 16 (already in the table)	table, last run not re-checked
+existing: sys_name_written, sys_name_declared, sys_name_cyrillic	ru 2418-2423	sys.name returns all token bytes of the identifier	3, 5, 6 (already in the table)	table, last run not re-checked
+existing: choose_type, choose_uint_or_ulong	ru 2310-2318	choose takes the first suitable case branch	0, 0 (already in the table)	table, last run not re-checked
+existing: f04_k2_s2113_04a, f04_k2_s2207_01a	ru 2384-2388 (partial)	sys.descriptor and the length header (partial coverage of 13.4)	3, 2 (already in the table)	table, last run not re-checked

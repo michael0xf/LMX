@@ -1,0 +1,12 @@
+# ch09_immutable_existing (book 9.3.2, line 1662): `immutable: Existing` does not turn a published mutable Structure into an immutable one
+# by a change of mark, so the write Existing\x := 5 passes and reads 5 (expectation from the phrase).
+Existing:
+    x :int 1
+Holder:
+    immutable: Existing
+Probe:
+    return: int
+    run:
+        Existing\x := 5
+        return: Existing\x
+end: Probe

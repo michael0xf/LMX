@@ -41,7 +41,7 @@ MixOffers:
         doc :@Doc
         out :@c.cJSON
         show:
-            items :@c.cJSON list\get(doc)
+            items :@c.cJSON MixOffers\list\get(doc)
             head :@c.cJSON items\child
             if: head != 0
                 span :[2]int
@@ -79,7 +79,7 @@ MixOffers:
                 c.cJSON_Delete(blocks)
             if: valid = 0
                 return: fields.MixWire\error\make("badPosition" doc\revision)
-            items :@c.cJSON list\get(doc)
+            items :@c.cJSON MixOffers\list\get(doc)
             meta :@c.cJSON presence.MixPresence\document\meta(doc)
             serial :int fields.MixWire\number\read(meta "serial" 0)
             if: text = 0 || c.strlen(text) > 4096U || c.cJSON_GetArraySize(items) >= 32 || serial >= 2147483647
@@ -107,7 +107,7 @@ MixOffers:
             if: fields.MixWire\number\read(args "baseRevision" -1) != doc\revision
                 return: fields.MixWire\error\make("staleRevision" doc\revision)
             id :int fields.MixWire\number\read(args "proposalId" -1)
-            items :@c.cJSON list\get(doc)
+            items :@c.cJSON MixOffers\list\get(doc)
             p :@c.cJSON items\child
             i :int 0
             while: p != 0 && fields.MixWire\number\read(p "proposalId" 0) != id

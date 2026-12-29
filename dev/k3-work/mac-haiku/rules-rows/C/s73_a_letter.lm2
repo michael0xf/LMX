@@ -1,0 +1,32 @@
+# s73 14.3 2555: copied receives new slots that initially hold Original's addresses
+Original:
+    x :int 5
+    row :[2]int [4 8]
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        Original\row[1] := 52
+        return: c\row[1] * 10 + c\x
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

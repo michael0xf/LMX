@@ -1,0 +1,19 @@
+# s89 14.3.3 2605: merge copies the complete used graph, including the required reference link to Item: the copy is written, Item is not
+Item:
+    v :int 4
+    cells :[2]int [6 8]
+Holder:
+    link :@ @Item
+    n :int 5
+    bump:
+        n := n + 1
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\link\v := 9
+        m\bump()
+        return: m\link\v * 10 + Item\v + m\n + m\link\cells[1] + m\z
+end: Probe

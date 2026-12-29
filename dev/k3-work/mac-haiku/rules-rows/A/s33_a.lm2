@@ -1,0 +1,16 @@
+# s33 12.1 html/LMX_semantics.en.md:2136: assignment keeps the destination's descriptor, parent and TypeRef: a dynamic field two levels down takes the length of each source and stays dynamic
+Model:
+    flat :int 4
+    detail:
+        n :int 7
+        buf :[]int [11 12 13]
+Probe:
+    return: int
+    run:
+        m :Model
+        three :[3]int [21 22 23]
+        five :[5]int [31 32 33 34 35]
+        m\detail\buf := three
+        m\detail\buf := five
+        return: m\detail\buf[4] + length(m\detail\buf) * 2 + m\detail\n
+end: Probe

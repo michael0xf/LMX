@@ -1,0 +1,15 @@
+# s37 12.1 html/LMX_semantics.en.md:2146: an actual Array copy has separate backing: a later write into the source does not reach the copy
+Model:
+    flat :int 4
+    detail:
+        n :int 7
+        buf :[3]int [11 12 13]
+Probe:
+    return: int
+    run:
+        m :Model
+        a :[3]int [1 2 3]
+        m\detail\buf := a
+        a[0] := 9
+        return: m\detail\buf[0] + a[0] * 10 + m\flat
+end: Probe

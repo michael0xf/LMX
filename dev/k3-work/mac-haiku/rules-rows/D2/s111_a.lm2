@@ -1,0 +1,13 @@
+# s111 14.3 2634: copy keeps the sharing of the existing records: two slots of the copy address one target, and a write through one is seen through the other
+Shared:
+    value :int 7
+Pair:
+    left :@ @Shared
+    right :@ @Shared
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Pair))
+        c\left\value := 3
+        return: c\right\value * 10 + Shared\value
+end: Probe

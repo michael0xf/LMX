@@ -1,0 +1,11 @@
+# s76 14.3 2555: a path from outside, such as Copied\x, does not see the result of the copy
+Original:
+    x :int 5
+    y :int 9
+Copied:
+    copy(@Original)
+Probe:
+    return: int
+    run:
+        return: Copied\x
+end: Probe

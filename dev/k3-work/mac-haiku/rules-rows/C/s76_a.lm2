@@ -1,0 +1,11 @@
+# s76 14.3 2555: to work with the fields of the result, take it into the frame
+Original:
+    x :int 5
+    y :int 9
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        Original\x := 6
+        return: c\x * 10 + c\y
+end: Probe

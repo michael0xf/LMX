@@ -1,0 +1,9 @@
+# s30 12.1 html/LMX_semantics.en.md:2130: an untyped [] is byte storage into which arbitrary flat data can be copied bytewise
+Probe:
+    return: int
+    run:
+        src :[3]char [7 20 31]
+        raw :[] []
+        raw := src
+        return: (cast: (int) raw[1]) * 10 + length(raw)
+end: Probe

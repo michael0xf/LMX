@@ -1,0 +1,13 @@
+# s78 14.3 2577: return line of the shared-target example, with other numbers
+SharedValue:
+    value :int 9
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPair))
+        copied\left\value := 43
+        return: copied\right\value * 100 + SharedValue\value
+end: Probe

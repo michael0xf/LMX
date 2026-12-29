@@ -1,0 +1,11 @@
+# s66 14.3 2532: copy takes one structural source
+Src:
+    x :int 5
+    y :int 8
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Src))
+        Src\x := 7
+        return: c\x * 10 + c\y
+end: Probe

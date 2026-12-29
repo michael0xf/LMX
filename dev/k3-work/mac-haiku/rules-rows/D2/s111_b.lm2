@@ -1,0 +1,11 @@
+# s111 14.3 2634: copy keeps the cycle of the existing record: the copy's link returns to the original, so a write through the copy reaches it
+Ring:
+    v :int 4
+    next :@ @Ring
+Probe:
+    return: int
+    run:
+        r :@ (copy(@Ring))
+        r\v := 6
+        return: Ring\next\v * 10 + r\next\next\v
+end: Probe

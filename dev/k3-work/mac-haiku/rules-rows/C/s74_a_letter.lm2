@@ -1,0 +1,33 @@
+# s74 14.3 2555: the copy syntax stays in the source graph; the namespace consumes the result when its role requires it
+Original:
+    x :int 5
+    y :int 8
+Copied:
+    copy(@Original)
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        return: c\y * 10 + c\x
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

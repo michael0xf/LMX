@@ -1,0 +1,13 @@
+# s67 14.3 2532: a named Structure is passed whole as a pointer to merge
+Model:
+    x :int 3
+    y :int 4
+Values:
+    y :int 9
+    z :int 6
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Model @Values))
+        return: m\x * 100 + m\y * 10 + m\z
+end: Probe

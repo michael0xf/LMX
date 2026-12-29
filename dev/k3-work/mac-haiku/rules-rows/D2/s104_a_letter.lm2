@@ -1,0 +1,39 @@
+# s104 14.3 2620: merge assigns parents to the new copies through its one map; the source parents are not modified
+Owner:
+    k :int 6
+    Part:
+        return: int
+        read:
+            return: k
+Holder:
+    link :@ @Owner
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\link\k := 4
+        return: Owner\Part\read() * 10 + m\link\Part\read()
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

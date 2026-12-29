@@ -1,0 +1,22 @@
+# s91 14.3.3 2605: parent links and internal references use the same map: r reaches the copy of in, and the copy of in writes and reads its copied parent n
+Holder:
+    n :int 5
+    cells :[2]int [2 3]
+    in:
+        k :int 4
+        put:
+            n := 6
+        return: int
+        get:
+            return: k + n
+    r :@ @in
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\in\put()
+        m\r\k := 9
+        return: m\in\get() * 10 + Holder\in\k + m\z + m\cells[1]
+end: Probe

@@ -1,0 +1,35 @@
+# s67 14.3 2532: a named Structure is passed whole as a pointer to copy
+Source:
+    x :int 3
+    row :[2]int [4 8]
+    detail:
+        n :int 7
+        deep:
+            m :int 9
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Source))
+        return: c\x * 1000 + c\row[1] * 100 + c\detail\deep\m * 10 + c\detail\n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

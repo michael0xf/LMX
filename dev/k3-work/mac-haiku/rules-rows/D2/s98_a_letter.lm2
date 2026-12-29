@@ -1,0 +1,37 @@
+# s98 14.3 2609: receiving the fields into another DATA namespace preserves the method's parent and lexical scope
+Source:
+    k :int 21
+    vals :[2]int
+    twice:
+        return: int
+        of:
+            return: k * 2 + vals[1]
+Probe:
+    return: int
+    run:
+        Source\vals[1] := 4
+        k :int 99
+        r :@ (copy(@Source))
+        return: r\twice\of()
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

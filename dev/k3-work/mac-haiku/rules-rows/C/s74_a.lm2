@@ -1,0 +1,12 @@
+# s74 14.3 2555: the copy syntax stays in the source graph; the namespace consumes the result when its role requires it
+Original:
+    x :int 5
+    y :int 8
+Copied:
+    copy(@Original)
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        return: c\y * 10 + c\x
+end: Probe

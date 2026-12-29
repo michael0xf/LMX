@@ -1,0 +1,9 @@
+# s36 12.1 html/LMX_semantics.en.md:2144: five flat elements do not fill a [2][3]int destination, so the shape check refuses the assignment
+Probe:
+    return: int
+    run:
+        grid :[2][3]int [0 0 0 0 0 0]
+        flat :[]int [1 2 3 4 5]
+        grid := flat
+        return: grid[1][2]
+end: Probe

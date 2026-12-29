@@ -1,0 +1,21 @@
+# s94 14.3.3 2607: the copied reference neither retains the original mutable Model nor creates a third independent copy
+include: "<stddef.h>"
+
+Model:
+    x :int 3
+    cells :[2]int [6 8]
+    me :@ 0
+    bump:
+        x := x + 1
+Holder:
+    me :@ @Model
+    k :int 2
+Probe:
+    return: int
+    run:
+        res :@ (merge(@Model @Holder))
+        seen :@Model (cast: (@Model) res\me)
+        seen\x := 9
+        seen\bump()
+        return: res\x * 10 + Model\x + res\cells[0] + res\k
+end: Probe

@@ -1,0 +1,37 @@
+# s49 12.1 html/LMX_semantics.en.md:2176: sys.resize does not turn fixed storage into dynamic storage; a method asks a [3]int field for length 5
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+    fixed :[3]int [2 4 6]
+    grow:
+        sys.resize(Model\fixed, 5)
+Probe:
+    return: int
+    run:
+        Model\grow()
+        return: length(Model\fixed)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,17 @@
+# s92 14.3.3 2605: required copied ancestors do not become extra visible result fields: Outer is copied for the method read of inner, but base is not a field of the result
+Outer:
+    base :int 3
+    cells :[2]int [4 6]
+    inner:
+        k :int 8
+        return: int
+        read:
+            return: k + base
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Outer\inner @Extra))
+        return: m\read() * 10 + m\k + m\z
+end: Probe

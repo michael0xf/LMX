@@ -1,0 +1,12 @@
+# s14 12.1 html/LMX_semantics.en.md:2084: the complete requirement fixes the TypeRef: a [2][3]int input admits a [2][3]int argument
+Take:
+    return: int
+    m :[2][3]int
+    take:
+        return: m[1][2] * 10 + m[0][0]
+Probe:
+    return: int
+    run:
+        a :[2][3]int [1 2 3 4 5 6]
+        return: Take\take(a)
+end: Probe

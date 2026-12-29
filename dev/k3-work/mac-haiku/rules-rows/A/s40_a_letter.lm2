@@ -1,0 +1,29 @@
+# s40 12.1 html/LMX_semantics.en.md:2153: a computed type keeps its source head and the structure of its expressions (a description form, no value named)
+Probe:
+    return: int
+    run:
+        n :int 4
+        arr :[n + 1]int [1 2 3 4 5]
+        return: length(arr)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

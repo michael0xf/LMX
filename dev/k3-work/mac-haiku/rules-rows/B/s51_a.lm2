@@ -1,0 +1,9 @@
+# s51 12.1 html/LMX_semantics.en.md:2176: raw addresses into backing keep the ordinary relocation limits after a resize; the program reads no value through the raw address
+Probe:
+    return: int
+    run:
+        xs :[]int [1 2]
+        raw :@int @(xs[0])
+        sys.resize(xs, 40)
+        return: length(xs)
+end: Probe

@@ -1,0 +1,37 @@
+# s41 12.1 html/LMX_semantics.en.md:2153: each evaluation of a computed type runs in its own lexical context: the [n]int of each call takes the n of its own frame
+Grow:
+    return: int
+    n :int 3
+    take:
+        buf :[n]int
+        return: length(buf)
+Probe:
+    return: int
+    run:
+        n :int 4
+        c :[n]int
+        a :int Grow\take(2)
+        b :int Grow\take(5)
+        return: a * 100 + b * 10 + length(c)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

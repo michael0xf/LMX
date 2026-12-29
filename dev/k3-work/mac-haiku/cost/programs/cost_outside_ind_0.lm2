@@ -1,0 +1,20 @@
+# cost_outside_ind_0 (haiku, 29 December 2026): the instances of Model made by sys.resize, N = 0; cost measured on the tool, not checked
+independent:
+    Pair:
+        a :int 3
+        b :int 4
+    Big:
+        cells :[1000]int
+    Model:
+        flat :int 2
+        sum:
+            return: int
+            of:
+                return: Pair\a + Pair\b + Big\cells[0]
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 0)
+        return: 1
+end: Probe

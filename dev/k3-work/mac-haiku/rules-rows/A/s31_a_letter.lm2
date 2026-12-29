@@ -1,0 +1,34 @@
+# s31 12.1 html/LMX_semantics.en.md:2134: a constant requirement gives a shared description, each evaluation of a computed one a frame-local description (the kind of description is no value)
+Grow:
+    return: int
+    n :int 2
+    take:
+        buf :[n]int
+        return: length(buf)
+Probe:
+    return: int
+    run:
+        a :[3]int [4 5 6]
+        return: a[0] + Grow\take(2)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,32 @@
+# s76 14.3 2555: to work with the fields of the result, take it into the frame
+Original:
+    x :int 5
+    y :int 9
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        Original\x := 6
+        return: c\x * 10 + c\y
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

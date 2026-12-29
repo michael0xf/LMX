@@ -1,0 +1,13 @@
+# s71 14.3 2544: copying the reference creates no separate name binding for the receiving slot
+SharedValue:
+    value :int 9
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPair))
+        SharedPair\left\value := 58
+        return: copied\left\value * 10 + copied\right\value
+end: Probe

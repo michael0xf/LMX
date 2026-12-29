@@ -1,0 +1,16 @@
+# s113 14.3 2634: replacing a container slot differs from changing the shared target reached through it
+Shared:
+    value :int 7
+Other:
+    value :int 9
+Pair:
+    left :@ @Shared
+    right :@ @Shared
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Pair))
+        c\left := @Other
+        c\right\value := 3
+        return: Pair\left\value * 10 + c\left\value
+end: Probe

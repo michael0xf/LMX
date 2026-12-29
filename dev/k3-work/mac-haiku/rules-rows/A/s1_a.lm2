@@ -1,0 +1,7 @@
+# s1 12.1 html/LMX_semantics.en.md:2061: an Array has a stable instance descriptor with parent, length and storage (structure only, no result named)
+Probe:
+    return: int
+    run:
+        xs :[]int [4 5 6]
+        return: length(xs)
+end: Probe

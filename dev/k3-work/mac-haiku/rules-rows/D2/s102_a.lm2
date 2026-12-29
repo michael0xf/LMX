@@ -1,0 +1,18 @@
+# s102 14.3 2620: sys.changeParent changes the parent of an existing target, and its alias observes the change
+one:
+    value :int 5
+    read:
+        return: int
+        of:
+            return: value
+two:
+    value :int 8
+Probe:
+    return: int
+    run:
+        alias :@ @(one\read)
+        before :int 0
+        before := alias\of()
+        sys.changeParent(@(one\read) @(two))
+        return: alias\of() * 10 + before
+end: Probe

@@ -1,0 +1,13 @@
+# s114 15 2639 (the table lists 14.3; the line sits under section 15): functional methods, tables and Messages (an architecture statement; no LMX value is fixed)
+Original:
+    x :int 5
+    total:
+        return: int
+        of:
+            return: x * 2
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        return: c\total\of()
+end: Probe

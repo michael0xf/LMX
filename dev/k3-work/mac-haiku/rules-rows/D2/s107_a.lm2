@@ -1,0 +1,13 @@
+# s107 14.3 2627: a copied declaration supplies its callable's default, so the copied add() without an actual uses x = 4
+Original:
+    add:
+        return: int
+        x :int 4
+        of:
+            return: x + 10
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        return: c\add\of()
+end: Probe

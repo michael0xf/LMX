@@ -1,0 +1,43 @@
+# s84 14.3.2 2587: a later compatible named field (b) replaces its model slot; unmatched fields (c, d) append in source order; the source Model is unchanged
+Model:
+    a :int 1
+    b :int 2
+    cells :[2]int [6 8]
+    detail:
+        deep:
+            m :int 5
+    bump:
+        a := a + 1
+Extra:
+    b :int 4
+    c :int 3
+More:
+    d :int 9
+Probe:
+    return: int
+    run:
+        res :@ (merge(@Model @Extra @More))
+        res\bump()
+        return: res\b * 20 + res\c * 4 + res\d + Model\b + res\a + res\detail\deep\m + res\cells[0]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

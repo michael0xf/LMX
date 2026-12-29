@@ -1,0 +1,17 @@
+# s42 12.1 html/LMX_semantics.en.md:2165: the local description is a Structure subject to satisfies: an evaluated [n]int with n = 5 is admitted by a [5]int input
+Check:
+    return: int
+    v :[5]int
+    take:
+        return: v[4] * 10 + v[0]
+Fill:
+    return: int
+    n :int 5
+    build:
+        buf :[n]int [1 2 3 4 5]
+        return: Check\take(buf)
+Probe:
+    return: int
+    run:
+        return: Fill\build()
+end: Probe

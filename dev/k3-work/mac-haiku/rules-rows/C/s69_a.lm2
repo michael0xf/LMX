@@ -1,0 +1,13 @@
+# s69 14.3 2544: copy does not create another copy of the pointed value record
+SharedValue:
+    value :int 9
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPair))
+        copied\left\value := 27
+        return: SharedPair\left\value * 100 + SharedPair\right\value
+end: Probe

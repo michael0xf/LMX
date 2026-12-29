@@ -1,0 +1,8 @@
+# s55 12.1 html/LMX_semantics.en.md:2192: L3 and interpreted L2 check only the final index once: coordinate [0][3] of shape [2][3] selects the element that [1][0] selects
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        m[0][3] := 9
+        return: m[1][0] + m[0][2]
+end: Probe

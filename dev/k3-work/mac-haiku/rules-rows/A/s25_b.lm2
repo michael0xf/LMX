@@ -1,0 +1,7 @@
+# s25 12.1 html/LMX_semantics.en.md:2102: five flat elements for [2][3]int are invalid: the program stops by words
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5]
+        return: m[1][2] * 10 + m[0][2]
+end: Probe

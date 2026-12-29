@@ -1,0 +1,39 @@
+# s88 14.3.2 2600: a path from outside (Combined\y) reads what is written; the merge result is read in the frame: m :@ (merge(...)), then m\y
+Original:
+    x :int 2
+    y :int 3
+    cells :[2]int [4 6]
+    bump:
+        x := x + 1
+Replacement:
+    y :int 9
+Combined:
+    y :int 5
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Original @Replacement))
+        m\bump()
+        return: Combined\y * 10 + m\y + m\x + m\cells[1] + Original\x
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

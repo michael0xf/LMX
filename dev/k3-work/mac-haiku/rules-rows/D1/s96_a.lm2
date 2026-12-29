@@ -1,0 +1,23 @@
+# s96 14.3.3 2609: the output group's slots differ from those of the copied lexical owner, even when both reach the same Nest: replacing the result's link leaves the copied owner's link unchanged
+Nest:
+    v :int 4
+Other:
+    v :int 8
+Owner:
+    link :@ @Nest
+    cells :[2]int [6 2]
+    info:
+        deep:
+            tag :int 9
+    return: int
+    peek:
+        return: link\v
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Owner @Extra))
+        m\link := @Other
+        return: m\link\v * 10 + m\peek() + m\z + m\cells[0] + m\info\deep\tag
+end: Probe

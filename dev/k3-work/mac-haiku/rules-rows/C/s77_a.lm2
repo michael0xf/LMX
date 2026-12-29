@@ -1,0 +1,10 @@
+# s77 14.3 2557: copying an lmx value retains its target address
+Target:
+    x :int 5
+Probe:
+    return: int
+    run:
+        lmx: h := type(Target)
+        lmx: g := h
+        return: (cast: (int) (h != g)) * 100 + 7
+end: Probe

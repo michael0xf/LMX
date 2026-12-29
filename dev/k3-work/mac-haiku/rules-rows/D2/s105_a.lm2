@@ -1,0 +1,15 @@
+# s105 14.3 2622: after copy the method uses the original header, so a write into the original shows through the copy's method
+Original:
+    x :int 5
+    y :int 8
+    total:
+        return: int
+        of:
+            return: x + y
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        Original\x := 7
+        return: c\total\of()
+end: Probe

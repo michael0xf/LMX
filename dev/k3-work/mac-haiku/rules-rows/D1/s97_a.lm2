@@ -1,0 +1,19 @@
+# s97 14.3.3 2609: to update a copied method's state, call it on the copy (its copied DATA); replacing a slot in the output group changes that slot alone
+Holder:
+    n :int 5
+    cells :[2]int [2 3]
+    bump:
+        n := n + 1
+    return: int
+    read:
+        return: n
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\bump()
+        m\n := 9
+        return: m\n * 10 + m\read() + Holder\n + m\cells[1] + m\z
+end: Probe

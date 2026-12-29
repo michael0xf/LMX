@@ -1,0 +1,40 @@
+# s97 14.3.3 2609: to update a copied method's state, call it on the copy (its copied DATA); replacing a slot in the output group changes that slot alone
+Holder:
+    n :int 5
+    cells :[2]int [2 3]
+    bump:
+        n := n + 1
+    return: int
+    read:
+        return: n
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\bump()
+        m\n := 9
+        return: m\n * 10 + m\read() + Holder\n + m\cells[1] + m\z
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

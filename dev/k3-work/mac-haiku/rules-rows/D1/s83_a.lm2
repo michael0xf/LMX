@@ -1,0 +1,19 @@
+# s83 14.3.2 2587: the first source of one merge supplies the model layout (nested Model, array field, Extra's z appended)
+Model:
+    x :int 1
+    cells :[2]int [2 3]
+    detail:
+        n :int 7
+        deep:
+            m :int 4
+    bump:
+        x := x + 1
+Extra:
+    z :int 5
+Probe:
+    return: int
+    run:
+        res :@ (merge(@Model @Extra))
+        res\bump()
+        return: res\detail\deep\m * 40 + res\cells[1] * 10 + res\x + res\z + res\detail\n
+end: Probe

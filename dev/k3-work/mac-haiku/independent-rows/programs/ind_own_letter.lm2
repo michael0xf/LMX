@@ -1,0 +1,39 @@
+# ind_own (haiku, 29 December 2026): under independent the instance method sees its own n (9): 9 * 2 = 18, not the group n 7 * 2 = 14
+independent:
+    Model:
+        n :int 7
+        twice:
+            return: int
+            of:
+                k :int 2
+                return: n * k
+Probe:
+    return: int
+    run:
+        xs :[1]Model
+        xs[0]\n := 9
+        v :int (cast: (int) xs[0]\twice\of())
+        return: v
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

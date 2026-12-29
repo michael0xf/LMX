@@ -1,0 +1,11 @@
+# s73 14.3 2555: copied receives new slots that initially hold Original's addresses
+Original:
+    x :int 5
+    row :[2]int [4 8]
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        Original\row[1] := 52
+        return: c\row[1] * 10 + c\x
+end: Probe

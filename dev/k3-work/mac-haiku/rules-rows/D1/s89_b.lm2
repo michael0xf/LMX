@@ -1,0 +1,19 @@
+# s89 14.3.3 2605: merge copies the lexical chain to a zero parent: a method of the nested inner writes the copied base, the source Owner keeps its base
+Owner:
+    base :int 3
+    inner:
+        k :int 8
+        put:
+            base := 9
+        return: int
+        read:
+            return: k + base
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Owner @Extra))
+        m\inner\put()
+        return: m\inner\read() * 10 + Owner\base + m\z
+end: Probe

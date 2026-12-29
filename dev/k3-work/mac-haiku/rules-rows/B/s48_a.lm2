@@ -1,0 +1,18 @@
+# s48 12.1 html/LMX_semantics.en.md:2176: an admitted sys.resize(S,n) changes the length of a dynamic field and keeps the Array; a method does the resize and the writes
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+    row :[]int [2 4]
+    grow:
+        sys.resize(Model\row, 6)
+        Model\row[0] := 9
+        Model\row[5] := 8
+Probe:
+    return: int
+    run:
+        Model\grow()
+        return: length(Model\row) + Model\row[0] + Model\row[5]
+end: Probe

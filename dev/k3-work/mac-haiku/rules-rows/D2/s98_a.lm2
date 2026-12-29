@@ -1,0 +1,16 @@
+# s98 14.3 2609: receiving the fields into another DATA namespace preserves the method's parent and lexical scope
+Source:
+    k :int 21
+    vals :[2]int
+    twice:
+        return: int
+        of:
+            return: k * 2 + vals[1]
+Probe:
+    return: int
+    run:
+        Source\vals[1] := 4
+        k :int 99
+        r :@ (copy(@Source))
+        return: r\twice\of()
+end: Probe

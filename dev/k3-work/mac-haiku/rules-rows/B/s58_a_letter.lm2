@@ -1,0 +1,43 @@
+# s58 12.1 html/LMX_semantics.en.md:2208: a raw storage-address write replaces the address in destination slot 0; a named lookup afterwards reads the record of the new address
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Donor:
+    gamma :int 11
+    delta :int 13
+Probe:
+    return: int
+    run:
+        box :Model
+        donor :Donor
+        @[]@:
+            destination := @box, source := @donor
+        destination[0] := source[0]
+        c0 :int (cast: (int) box\gamma)
+        n0 :int (cast: (int) box\detail\n)
+        return: c0 + n0
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

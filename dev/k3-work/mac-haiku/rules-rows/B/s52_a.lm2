@@ -1,0 +1,7 @@
+# s52 12.1 html/LMX_semantics.en.md:2178: a View keeps its validated access context in its system parent, apart from TYPE and reserve; the book gives no View form here, so the row holds a plain Array
+Probe:
+    return: int
+    run:
+        xs :[]int [1 2 3]
+        return: length(xs)
+end: Probe

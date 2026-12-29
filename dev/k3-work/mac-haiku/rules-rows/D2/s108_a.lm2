@@ -1,0 +1,16 @@
+# s108 14.3 2629: copy and merge do not compile native variants, register machine entries or extend stack lifetimes (no LMX value is fixed)
+Original:
+    x :int 5
+    add:
+        return: int
+        of:
+            return: x + 3
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        m :@ (merge(@Original @Extra))
+        return: c\add\of() + m\add\of()
+end: Probe

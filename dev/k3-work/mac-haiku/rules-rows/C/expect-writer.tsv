@@ -1,0 +1,37 @@
+name	file	road	expected	sentence_no	reason
+s66_a	s66_a.lm2	translator	78	66	2532: copy берёт один структурный источник. Src\x := 7 виден через c\x (2544): 7*10+8 = 78
+s66_a_letter	s66_a_letter.lm2	letter	78	66	то же ожидание 78 на буквенной дороге
+s66_b	s66_b.lm2	translator	refused	66	2532 и 2598: «several sources violate copy arity»: два источника нарушают арность copy, отказ
+s66_b_letter	s66_b_letter.lm2	letter	refused	66	то же ожидание refused; вид отказа на буквенной дороге не проверен
+s67_a	s67_a.lm2	translator	3897	67	2532: Source целиком передаётся указателем в copy; переносятся x, row[1], detail\deep\m и detail\n: 3*1000+8*100+9*10+7 = 3897
+s67_a_letter	s67_a_letter.lm2	letter	3897	67	то же ожидание 3897
+s67_b	s67_b.lm2	translator	396	67	2532 и 2587: merge(@Model @Values): x из Model (3), y заменено значением Values (9), z дописано (6): 3*100+9*10+6 = 396
+s67_b_letter	s67_b_letter.lm2	letter	396	67	то же ожидание 396
+s68_a	s68_a.lm2	translator	3152	68	2544: copy переносит адрес, который держит слот: Outside\cell := 31 видно через c\outer\cell, Src\detail\n := 52 через c\into\n: 31*100+52 = 3152
+s68_a_letter	s68_a_letter.lm2	letter	3152	68	то же ожидание 3152
+s69_a	s69_a.lm2	translator	2727	69	2544: копия не создаёт вторую запись: запись через copied\left (27) видна через SharedPair\left и SharedPair\right: 27*100+27 = 2727. Адрес собственного слота здесь не проверен, см. 72
+s69_a_letter	s69_a_letter.lm2	letter	2727	69	то же ожидание 2727
+s70_a	s70_a.lm2	translator	443	70	2544: имя deep\m читается из общего адреса: c\detail\deep\m := 44 видно через Src: 44*10+3 = 443
+s70_a_letter	s70_a_letter.lm2	letter	443	70	то же ожидание 443
+s71_a	s71_a.lm2	translator	638	71	2544: нет отдельного связывания имени: запись SharedPair\left\value := 58 читается через copied: 58*10+58 = 638
+s71_a_letter	s71_a_letter.lm2	letter	638	71	то же ожидание 638
+s72_a	s72_a.lm2	translator	58297	72	2544: замена copied\left := spare (58) меняет только этот слот; запись copied\right\value := 27 видна через SharedPair\left и SharedValue: 58*1000+27*10+27 = 58297
+s72_a_letter	s72_a_letter.lm2	letter	58297	72	то же ожидание 58297
+s73_a	s73_a.lm2	translator	525	73	2555: новые слоты исходно держат адреса Original: запись Original\row[1] := 52 видна через c\row[1]: 52*10+5 = 525. Родители (structural parents) не проверены
+s73_a_letter	s73_a_letter.lm2	letter	525	73	то же ожидание 525
+s74_a	s74_a.lm2	translator	none	74	2555: синтаксис copy остаётся в графе, неиспользованный Copied не выполняется. Книга не задаёт для этой программы ни числа, ни отказа; проверяемая часть в 75 и 76
+s74_a_letter	s74_a_letter.lm2	letter	none	74	то же: none, см. s74_a
+s75_a	s75_a.lm2	translator	68	75	2555: разбор и осмотр не выполняют операцию; неиспользованная copy с двумя источниками не даёт отказа (вывод из «does not perform the operation», не прямая формулировка). Src\x := 6: 6*10+8 = 68
+s75_a_letter	s75_a_letter.lm2	letter	68	75	то же ожидание 68
+s76_a	s76_a.lm2	translator	69	76	2555: путь через рамку c :@ (copy(@Original)) видит результат: Original\x := 6 видно через c\x: 6*10+9 = 69
+s76_a_letter	s76_a_letter.lm2	letter	69	76	то же ожидание 69
+s76_b	s76_b.lm2	translator	refused	76	2555 и 17.3.11: путь снаружи Copied\x читает записанное; поля x у Copied не записано: refused (вывод, слова refused в книге нет). Конфликт: lmx-dev/kernel-3/programs/copy_path_shared.lm2 ждёт 7 через Copied\x снаружи
+s76_b_letter	s76_b_letter.lm2	letter	refused	76	то же ожидание refused
+s77_a	s77_a.lm2	translator	7	77	2557: копия lmx-значения сохраняет адрес цели: h != g = 0, итог 0*100+7 = 7. Сравнение lmx через != взято из e103 (book_example_103), не проверено
+s77_a_letter	s77_a_letter.lm2	letter	7	77	то же ожидание 7
+s78_a	s78_a.lm2	translator	4343	78	2577 и 2580: строка примера SharingProbe с другими числами: copied пишет 43 через left, right и SharedValue читают 43: 43*100+43 = 4343
+s78_a_letter	s78_a_letter.lm2	letter	4343	78	то же ожидание 4343
+s79_a	s79_a.lm2	translator	5858	79	2580: copied имеет новые слоты, оба сохраняют адреса цели: прямая запись в SharedValue (58) читается через left и right: 58*100+58 = 5858
+s79_a_letter	s79_a_letter.lm2	letter	5858	79	то же ожидание 5858
+s80_a	s80_a.lm2	translator	3636	80	2580: запись через copied\left := 36 меняет SharedValue; SharedValue и copied\right читают одно 36: 36*100+36 = 3636
+s80_a_letter	s80_a_letter.lm2	letter	3636	80	то же ожидание 3636

@@ -1,0 +1,18 @@
+# s88 14.3.2 2600: a path from outside (Combined\y) reads what is written; the merge result is read in the frame: m :@ (merge(...)), then m\y
+Original:
+    x :int 2
+    y :int 3
+    cells :[2]int [4 6]
+    bump:
+        x := x + 1
+Replacement:
+    y :int 9
+Combined:
+    y :int 5
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Original @Replacement))
+        m\bump()
+        return: Combined\y * 10 + m\y + m\x + m\cells[1] + Original\x
+end: Probe

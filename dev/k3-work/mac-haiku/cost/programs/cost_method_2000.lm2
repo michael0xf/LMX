@@ -1,0 +1,15 @@
+# cost_method_2000 (haiku, 29 December 2026): the instances of Model made by sys.resize, N = 2000; cost measured on the tool, not checked
+Model:
+    flat :int 2
+    twice:
+        return: int
+        of:
+            k :int 2
+            return: Model\flat * k
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 2000)
+        return: 1
+end: Probe

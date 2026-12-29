@@ -1,0 +1,13 @@
+# s79 14.3 2580: copied has new slots, but both retain their original target addresses
+SharedValue:
+    value :int 9
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPair))
+        SharedValue\value := 58
+        return: copied\left\value * 100 + copied\right\value
+end: Probe

@@ -1,0 +1,11 @@
+program	tool	N	instructions_per_instance	RSS_bytes_per_instance	peak_footprint_bytes_per_instance	note
+cost_flat	t3 (f20)	2000 minus 0	3836.8	213.0	221.2	flat Model: flat :int 2
+cost_flat_ind	t3 (f20)	2000 minus 0	3870.8	155.6	163.9	the same under independent:
+cost_nested	t3 (f20)	2000 minus 0	6426.8	229.4	237.6	Model with a nested Structure, two levels
+cost_nested_ind	t3 (f20)	2000 minus 0	6379.0	213.0	204.7	the same under independent:
+cost_method	t3 (f20)	2000 minus 0	6356.7	278.5	294.9	Model with a method reading its own group field
+cost_outside	t3 (f20)	2000 minus 0	6064.4	196.6	204.8	Model whose method reads Pair and Big outside Model
+cost_outside_ind	t3 (f20)	2000 minus 0	6540.2	393.2	417.9	the same under independent: (the method is not called, so no 9.3.3 refusal is reached)
+cost_arrstruct	t3 (f20)	2000 minus 0	6235.6	229.4	237.6	array_of_structures Model (n 7, m 1)
+array_of_structures (test, 2 instances + checks)	t3 (f20)	2	-	-	-	total instructions 17240331, RSS 2457600, peak 1311680 (fixed costs dominate at N=2; per-instance from the N=2000 row)
+sys_array_moved_storage (largest sys.resize count in the tests: 4000)	t3	-	-	-	-	resizes an int array, not Structure instances; not used as the instance row

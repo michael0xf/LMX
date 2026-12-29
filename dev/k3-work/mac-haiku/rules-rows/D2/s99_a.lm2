@@ -1,0 +1,18 @@
+# s99 14.3 2611: mutable used graph material (Target, reached by a reference from the merge model) receives distinct storage
+Target:
+    n :int 5
+    vals :[2]int
+Holder:
+    link :@ @Target
+    k :int 3
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        Target\vals[0] := 2
+        m :@ (merge(@Holder @Extra))
+        m\link\n := 9
+        m\link\vals[0] := 4
+        return: Target\n * 10 + m\link\n + Target\vals[0]
+end: Probe

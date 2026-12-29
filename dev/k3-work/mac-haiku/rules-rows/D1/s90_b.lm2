@@ -1,0 +1,20 @@
+# s90 14.3.3 2605: cycles remain cycles: Ping points to Pong and Pong back to Ping; the merged copy keeps the two-step cycle
+include: "<stddef.h>"
+
+Pong:
+    w :int 6
+    back :@ 0
+Ping:
+    v :int 3
+    peer :@Pong 0
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        Pong\back := @Ping
+        Ping\peer := @Pong
+        m :@ (merge(@Ping @Extra))
+        m\peer\back\v := 9
+        return: m\peer\back\v * 10 + Ping\v + m\peer\w + m\z
+end: Probe

@@ -1,0 +1,43 @@
+# s91 14.3.3 2605: parent links and internal references use the same map: r reaches the copy of in, and the copy of in writes and reads its copied parent n
+Holder:
+    n :int 5
+    cells :[2]int [2 3]
+    in:
+        k :int 4
+        put:
+            n := 6
+        return: int
+        get:
+            return: k + n
+    r :@ @in
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\in\put()
+        m\r\k := 9
+        return: m\in\get() * 10 + Holder\in\k + m\z + m\cells[1]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

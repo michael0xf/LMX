@@ -1,0 +1,44 @@
+# s90 14.3.3 2605: one shared map covers all sources and fields: one source target S becomes one copied target, reached by r and q of two sources
+include: "<stddef.h>"
+
+S:
+    v :int 4
+    cells :[2]int [7 8]
+    deep:
+        k :int 2
+    bump:
+        v := v + 1
+MergeA:
+    r :@S @S
+    q :@S 0
+MergeB:
+    q :@S @S
+Probe:
+    return: int
+    run:
+        res :@ (merge(@MergeA @MergeB))
+        res\r\v := 5
+        res\q\bump()
+        return: res\r\v * 10 + S\v + res\q\cells[0] + res\q\cells[1] + res\q\deep\k
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

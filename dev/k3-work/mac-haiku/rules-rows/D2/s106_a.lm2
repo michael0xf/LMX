@@ -1,0 +1,16 @@
+# s106 14.3 2622: following merge a copied method uses its copied parent and lexical owner, so a write into the copy shows through the method
+Owner:
+    k :int 6
+    Part:
+        return: int
+        read:
+            return: k
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Owner @Extra))
+        m\k := 4
+        return: m\Part\read() * 10 + Owner\k
+end: Probe

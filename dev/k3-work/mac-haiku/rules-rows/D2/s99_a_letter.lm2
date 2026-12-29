@@ -1,0 +1,39 @@
+# s99 14.3 2611: mutable used graph material (Target, reached by a reference from the merge model) receives distinct storage
+Target:
+    n :int 5
+    vals :[2]int
+Holder:
+    link :@ @Target
+    k :int 3
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        Target\vals[0] := 2
+        m :@ (merge(@Holder @Extra))
+        m\link\n := 9
+        m\link\vals[0] := 4
+        return: Target\n * 10 + m\link\n + Target\vals[0]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

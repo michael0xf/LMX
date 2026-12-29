@@ -1,0 +1,15 @@
+# s100 14.3 2616: arbitrary raw pointer arrays are not assumed to be valid LMX graphs
+Item:
+    v :int 4
+Holder:
+    link :@ @Item
+    raw :[2]@
+    n :int 6
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: m\link\v * 10 + m\n
+end: Probe

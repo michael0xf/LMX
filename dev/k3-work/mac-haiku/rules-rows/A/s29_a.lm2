@@ -1,0 +1,9 @@
+# s29 12.1 html/LMX_semantics.en.md:2125: Struct[2]:= writes the existing slot as Struct[2] := does and is no Array declaration (a scalar here, not the list [a b])
+Probe:
+    return: int
+    run:
+        slots :[]int [5 6 7]
+        slots[2]:= 9
+        slots[0] := 4
+        return: slots[2] + slots[0] * 10 + length(slots) * 20
+end: Probe

@@ -1,0 +1,18 @@
+# s112 14.3 2634: merge duplicates mutable records together with their required lexical relationships
+Owner:
+    j :int 2
+    Mid:
+        k :int 6
+        Leaf:
+            return: int
+            read:
+                return: j * 10 + k
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Owner @Extra))
+        m\j := 3
+        return: Owner\Mid\Leaf\read() + m\Mid\Leaf\read()
+end: Probe

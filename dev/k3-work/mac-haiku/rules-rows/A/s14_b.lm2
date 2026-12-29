@@ -1,0 +1,12 @@
+# s14 12.1 html/LMX_semantics.en.md:2084: the same [2][3]int argument for a [3][2]int input is refused: the axis order belongs to the complete requirement (2159, satisfies 2167)
+Take:
+    return: int
+    m :[3][2]int
+    take:
+        return: m[1][0] * 10 + m[0][1]
+Probe:
+    return: int
+    run:
+        a :[2][3]int [1 2 3 4 5 6]
+        return: Take\take(a)
+end: Probe

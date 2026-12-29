@@ -1,0 +1,7 @@
+# s28 12.1 html/LMX_semantics.en.md:2121: the pointer depth must be positive: @(0)int is not a type
+Probe:
+    return: int
+    run:
+        p :@(0)int
+        return: 1
+end: Probe

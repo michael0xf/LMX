@@ -1,0 +1,17 @@
+# s99 14.3 2611, 2614: a branch qualified both independent and immutable keeps its original physical reference in a merge
+independent:
+    immutable:
+        Branch:
+            x :int 8
+            in:
+                k :int 4
+Holder:
+    link :@ @Branch
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\link = @Branch)) + 40
+end: Probe

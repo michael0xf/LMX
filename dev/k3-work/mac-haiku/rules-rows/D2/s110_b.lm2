@@ -1,0 +1,12 @@
+# s110 14.3 2629: the import root-constant filter does not remove mutable fields from a merge (the constant k stays at the root of Source)
+Source:
+    const: k :int 6
+    m :int 7
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        mg :@ (merge(@Source @Extra))
+        return: mg\m * 10 + Source\const\k
+end: Probe

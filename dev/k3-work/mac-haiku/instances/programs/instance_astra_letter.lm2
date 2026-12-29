@@ -1,0 +1,45 @@
+# instance_astra (haiku, 29 December 2026, for opus's 232, the case of Astra): a Model with a nested structure detail (n 7); xs :[2]Model, xs[0]detail.n := 9, then ys :[1]Model. Exit 0 when the four answers are as the rule gives: xs[0] 9, xs[1] 7, Model 7, ys[0] 7; otherwise 1, 2, 3 or 4 for the first answer that differs
+Model:
+    detail:
+        n :int 7
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[0]\detail\n := 9
+        ys :[1]Model
+        a0 :int (cast: (int) xs[0]\detail\n)
+        a1 :int (cast: (int) xs[1]\detail\n)
+        m0 :int (cast: (int) Model\detail\n)
+        y0 :int (cast: (int) ys[0]\detail\n)
+        if: a0 != 9
+            return: 1
+        if: a1 != 7
+            return: 2
+        if: m0 != 7
+            return: 3
+        if: y0 != 7
+            return: 4
+        return: 0
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

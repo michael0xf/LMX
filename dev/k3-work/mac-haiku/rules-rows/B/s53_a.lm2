@@ -1,0 +1,10 @@
+# s53 12.1 html/LMX_semantics.en.md:2178: a direct low-level descriptor write (13.4) keeps the invariants: the length field is set to 2 inside the capacity and the element at index 1 stays readable
+Probe:
+    return: int
+    run:
+        xs :[]int [1 2 3]
+        @:
+            d := sys.descriptor(xs)
+            (d\length)@ := 2
+        return: length(xs) * 10 + (cast: (int) xs[1])
+end: Probe

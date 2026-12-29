@@ -1,0 +1,13 @@
+# s107 14.3 2627, 1234: an explicit zero remains a supplied value, so the copied add(x := 0) uses 0 and not the default 4
+Original:
+    add:
+        return: int
+        x :int 4
+        of:
+            return: x + 10
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Original))
+        return: c\add\of(x := 0)
+end: Probe

@@ -1,0 +1,18 @@
+# s68 14.3 2544: copy transfers the address held in each source slot
+Outside:
+    cell :int 6
+Src:
+    detail:
+        n :int 7
+        deep:
+            m :int 9
+    into :@Src\detail @Src\detail
+    outer :@Outside @Outside
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Src))
+        Outside\cell := 31
+        Src\detail\n := 52
+        return: c\outer\cell * 100 + c\into\n
+end: Probe

@@ -1,0 +1,15 @@
+# name	file	entry	kind	case
+cost_flat_0	../programs/cost_flat_0.lm2	Probe\run	cost	flat
+cost_flat_2000	../programs/cost_flat_2000.lm2	Probe\run	cost	flat
+cost_flat_ind_0	../programs/cost_flat_ind_0.lm2	Probe\run	cost	flat_ind
+cost_flat_ind_2000	../programs/cost_flat_ind_2000.lm2	Probe\run	cost	flat_ind
+cost_nested_0	../programs/cost_nested_0.lm2	Probe\run	cost	nested
+cost_nested_2000	../programs/cost_nested_2000.lm2	Probe\run	cost	nested
+cost_nested_ind_0	../programs/cost_nested_ind_0.lm2	Probe\run	cost	nested_ind
+cost_nested_ind_2000	../programs/cost_nested_ind_2000.lm2	Probe\run	cost	nested_ind
+cost_method_0	../programs/cost_method_0.lm2	Probe\run	cost	method
+cost_method_2000	../programs/cost_method_2000.lm2	Probe\run	cost	method
+cost_outside_0	../programs/cost_outside_0.lm2	Probe\run	cost	outside
+cost_outside_2000	../programs/cost_outside_2000.lm2	Probe\run	cost	outside
+cost_outside_ind_0	../programs/cost_outside_ind_0.lm2	Probe\run	cost	outside_ind
+cost_outside_ind_2000	../programs/cost_outside_ind_2000.lm2	Probe\run	cost	outside_ind

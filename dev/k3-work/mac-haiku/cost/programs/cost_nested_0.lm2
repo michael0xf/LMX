@@ -1,0 +1,14 @@
+# cost_nested_0 (haiku, 29 December 2026): the instances of Model made by sys.resize, N = 0; cost measured on the tool, not checked
+Model:
+    flat :int 2
+    detail:
+        n :int 3
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 0)
+        return: 1
+end: Probe

@@ -1,0 +1,7 @@
+# s26 12.1 html/LMX_semantics.en.md:2104: the extent of [2 * 3]int is 6, so five flat elements are invalid as for [6]int
+Probe:
+    return: int
+    run:
+        a :[2 * 3]int [1 2 3 4 5]
+        return: a[0]
+end: Probe

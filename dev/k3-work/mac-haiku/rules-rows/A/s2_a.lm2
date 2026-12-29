@@ -1,0 +1,8 @@
+# s2 12.1 html/LMX_semantics.en.md:2061: a rectangular Array is one contiguous block, not a graph object per row: a write by two indices is read by one linear index
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        m[1][0] := 9
+        return: m[3] * 10 + m[5]
+end: Probe

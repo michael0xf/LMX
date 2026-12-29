@@ -1,0 +1,18 @@
+# s103 14.3 2620: moveField keeps its separate move contract (the contract is given at line 2405, outside the 14.3 window; no value is fixed here)
+Probe:
+    import: @layout
+    Item:
+        value :int 4
+    Former:
+        cell :@ 0
+    Box:
+        first :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        former :lmx @Former
+        box :lmx @Box
+        sys.changeParent(item former)
+        moveField(item box 0)
+        return: 4
+end: Probe

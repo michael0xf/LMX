@@ -1,0 +1,39 @@
+# s68 14.3 2544: copy transfers the address held in each source slot
+Outside:
+    cell :int 6
+Src:
+    detail:
+        n :int 7
+        deep:
+            m :int 9
+    into :@Src\detail @Src\detail
+    outer :@Outside @Outside
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Src))
+        Outside\cell := 31
+        Src\detail\n := 52
+        return: c\outer\cell * 100 + c\into\n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

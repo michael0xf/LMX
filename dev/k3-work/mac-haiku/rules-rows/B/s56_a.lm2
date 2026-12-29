@@ -1,0 +1,8 @@
+# s56 12.1 html/LMX_semantics.en.md:2192: index computation must not wrap an invalid result: coordinate [0][-1] of shape [2][3] gives k = -1, which must fail and not select the last element
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        m[0][-1] := 9
+        return: m[0][0]
+end: Probe

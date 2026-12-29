@@ -1,0 +1,14 @@
+# s75 14.3 2555: inspecting the source or parsing it does not perform the operation
+Src:
+    x :int 5
+    y :int 8
+Other:
+    z :int 3
+Unused:
+    copy(@Src @Other)
+Probe:
+    return: int
+    run:
+        Src\x := 6
+        return: Src\x * 10 + Src\y
+end: Probe

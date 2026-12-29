@@ -1,0 +1,21 @@
+# s35 12.1 html/LMX_semantics.en.md:2144: to keep an existing Array's identity pass a compatible pointer @b to an @[]int input: the callee's write shows in the caller's Array, inside a Structure and outside it
+Model:
+    flat :int 4
+    detail:
+        n :int 7
+        buf :[]int [11 12 13]
+Take:
+    return: int
+    p :@[]int
+    put:
+        p[0] := p[2]
+        return: p[1]
+Probe:
+    return: int
+    run:
+        m :Model
+        outside :[]int [41 42 43]
+        r :int Take\put(@m\detail\buf)
+        s :int Take\put(@outside)
+        return: m\detail\buf[0] + outside[0] + r + s
+end: Probe

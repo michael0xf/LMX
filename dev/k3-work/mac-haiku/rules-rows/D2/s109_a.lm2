@@ -1,0 +1,16 @@
+# s109 14.3 2629: each method keeps its own named failure; a later refusal does not roll back a write the method already made (the failure is not caught here, so no number is fixed)
+Owner:
+    k :int 6
+    vals :[2]int
+    Part:
+        return: int
+        bump:
+            i :int 2
+            Owner\k := 9
+            return: vals[i]
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Owner))
+        return: c\Part\bump()
+end: Probe

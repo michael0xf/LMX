@@ -1,0 +1,10 @@
+# s110 14.3 2629: the import root-constant filter does not remove mutable fields from a copy (the constant k stays at the root of Source)
+Source:
+    const: k :int 6
+    m :int 7
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Source))
+        return: c\m * 10 + Source\const\k
+end: Probe

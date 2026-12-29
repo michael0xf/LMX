@@ -1,0 +1,29 @@
+# s56 12.1 html/LMX_semantics.en.md:2192: index computation must not wrap an invalid result: coordinate [0][-1] of shape [2][3] gives k = -1, which must fail and not select the last element
+Probe:
+    return: int
+    run:
+        m :[2][3]int [1 2 3 4 5 6]
+        m[0][-1] := 9
+        return: m[0][0]
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

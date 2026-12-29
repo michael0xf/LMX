@@ -1,0 +1,33 @@
+# s14 12.1 html/LMX_semantics.en.md:2084: the complete requirement fixes the TypeRef: a [2][3]int input admits a [2][3]int argument
+Take:
+    return: int
+    m :[2][3]int
+    take:
+        return: m[1][2] * 10 + m[0][0]
+Probe:
+    return: int
+    run:
+        a :[2][3]int [1 2 3 4 5 6]
+        return: Take\take(a)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

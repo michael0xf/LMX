@@ -1,0 +1,18 @@
+# s99 14.3 2614: a branch qualified both independent and immutable whose reference reaches a mutable Structure fails the qualification: refused, not copied
+Mutable:
+    n :int 1
+independent:
+    immutable:
+        Branch:
+            k :int 4
+            link :@ @Mutable
+Holder:
+    to :@ @Branch
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        return: (cast: (int) (m\to = @Branch)) + 1
+end: Probe

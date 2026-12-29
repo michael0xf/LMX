@@ -1,0 +1,14 @@
+# s67 14.3 2532: a named Structure is passed whole as a pointer to copy
+Source:
+    x :int 3
+    row :[2]int [4 8]
+    detail:
+        n :int 7
+        deep:
+            m :int 9
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Source))
+        return: c\x * 1000 + c\row[1] * 100 + c\detail\deep\m * 10 + c\detail\n
+end: Probe

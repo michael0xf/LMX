@@ -1,0 +1,13 @@
+# s80 14.3 2580: writing through copied\left changes SharedValue\value; copied\right and SharedValue read the same
+SharedValue:
+    value :int 9
+SharedPair:
+    left :@ @SharedValue
+    right :@ @SharedValue
+Probe:
+    return: int
+    run:
+        copied :@ (copy(@SharedPair))
+        copied\left\value := 36
+        return: SharedValue\value * 100 + copied\right\value
+end: Probe

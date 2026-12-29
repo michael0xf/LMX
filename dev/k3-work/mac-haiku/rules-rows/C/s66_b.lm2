@@ -1,0 +1,12 @@
+# s66 14.3 2532: copy takes one structural source; two sources violate its arity
+Src:
+    x :int 5
+    y :int 8
+Other:
+    z :int 3
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Src @Other))
+        return: c\x * 10 + c\z
+end: Probe

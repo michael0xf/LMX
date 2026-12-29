@@ -1,0 +1,11 @@
+# cost_arrstruct_0 (haiku): the Model of array_of_structures (n 7, m 1), made by sys.resize, N = 0
+Model:
+    n :int 7
+    m :int 1
+Probe:
+    return: int
+    run:
+        xs :[]Model
+        sys.resize(xs 0)
+        return: 1
+end: Probe

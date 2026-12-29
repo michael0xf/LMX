@@ -1,0 +1,39 @@
+# s103 14.3 2620: moveField keeps its separate move contract (the contract is given at line 2405, outside the 14.3 window; no value is fixed here)
+Probe:
+    import: @layout
+    Item:
+        value :int 4
+    Former:
+        cell :@ 0
+    Box:
+        first :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        former :lmx @Former
+        box :lmx @Box
+        sys.changeParent(item former)
+        moveField(item box 0)
+        return: 4
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

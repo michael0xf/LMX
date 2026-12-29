@@ -1,0 +1,30 @@
+# s26 12.1 html/LMX_semantics.en.md:2104: [2 * 3]int obtains 6 at once and is the same type as [6]int: assignment works both ways
+Probe:
+    return: int
+    run:
+        a :[2 * 3]int [1 2 3 4 5 6]
+        b :[6]int [0 0 0 0 0 0]
+        b := a
+        return: b[5] * 10 + length(a)
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

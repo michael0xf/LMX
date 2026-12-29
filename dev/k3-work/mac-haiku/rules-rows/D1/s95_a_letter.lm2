@@ -1,0 +1,41 @@
+# s95 14.3.3 2607: an ordinary occurrence Struct1: Struct2 (partA, partB: Other) is copied as a reference relationship, so both occurrences reach one copy of Other
+Other:
+    v :int 4
+    cells :[2]int [2 3]
+Holder:
+    partA: Other
+    partB: Other
+    n :int 5
+    bump:
+        n := n + 1
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\partA\v := 9
+        m\bump()
+        return: m\partB\v * 10 + Other\v + m\partB\cells[1] + m\n + m\z
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

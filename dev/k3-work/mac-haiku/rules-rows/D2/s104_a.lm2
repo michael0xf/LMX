@@ -1,0 +1,18 @@
+# s104 14.3 2620: merge assigns parents to the new copies through its one map; the source parents are not modified
+Owner:
+    k :int 6
+    Part:
+        return: int
+        read:
+            return: k
+Holder:
+    link :@ @Owner
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        m :@ (merge(@Holder @Extra))
+        m\link\k := 4
+        return: Owner\Part\read() * 10 + m\link\Part\read()
+end: Probe

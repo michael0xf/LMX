@@ -1,0 +1,5 @@
+# name	file	entry	expected	note
+ind_own	../programs/ind_own.lm2	Probe\run	18	under independent the instance method sees its own n (9): 9 * 2 = 18, not the group n 7 * 2 = 14
+ind_own_letter	../programs/ind_own_letter.lm2	-	18	under independent the instance method sees its own n (9): 9 * 2 = 18, not the group n 7 * 2 = 14 (letter road)
+ind_outer	../programs/ind_outer.lm2	Probe\run	refused	under independent a method sees no name found only outside Structure (LMX_semantics section 10, line 1527): the write to Counter is refused by words
+ind_outer_letter	../programs/ind_outer_letter.lm2	-	refused	under independent a method sees no name found only outside Structure (LMX_semantics section 10, line 1527): the write to Counter is refused by words (letter road)

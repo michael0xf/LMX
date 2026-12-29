@@ -1,0 +1,9 @@
+# s50 12.1 html/LMX_semantics.en.md:2176: array assignment into a fixed destination changes its elements and keeps its length 3: f := u with a dynamic source of length 3
+Probe:
+    return: int
+    run:
+        f :[3]int [1 3 5]
+        u :[]int [4 2 6]
+        f := u
+        return: length(f) + f[0] + f[2]
+end: Probe

@@ -1,0 +1,16 @@
+# s101 14.3 2616: the copying map does not capture the caller frame; the copied method reads its own lexical owner
+Holder:
+    k :int 21
+    Part:
+        return: int
+        read:
+            return: k
+Extra:
+    z :int 1
+Probe:
+    return: int
+    run:
+        k :int 37
+        m :@ (merge(@Holder @Extra))
+        return: m\Part\read()
+end: Probe

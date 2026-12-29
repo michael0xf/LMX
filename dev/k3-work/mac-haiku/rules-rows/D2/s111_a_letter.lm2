@@ -1,0 +1,34 @@
+# s111 14.3 2634: copy keeps the sharing of the existing records: two slots of the copy address one target, and a write through one is seen through the other
+Shared:
+    value :int 7
+Pair:
+    left :@ @Shared
+    right :@ @Shared
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Pair))
+        c\left\value := 3
+        return: c\right\value * 10 + Shared\value
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

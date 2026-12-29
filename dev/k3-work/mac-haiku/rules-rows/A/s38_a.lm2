@@ -1,0 +1,23 @@
+# s38 12.1 html/LMX_semantics.en.md:2146: passing a reference and returning one do not hide a copy: writes through the returned references reach the inside and the outside Array
+Model:
+    flat :int 4
+    detail:
+        n :int 7
+        buf :[3]int [11 12 13]
+Pick:
+    return: @[]int
+    p :@[]int
+    take:
+        p[2] := p[0] - 5
+        return: p
+Probe:
+    return: int
+    run:
+        m :Model
+        outside :[3]int [41 42 43]
+        r :@[]int Pick\take(@m\detail\buf)
+        q :@[]int Pick\take(@outside)
+        r[1] := 8
+        q[0] := 7
+        return: m\detail\buf[1] * 10 + m\detail\buf[2] + outside[0] + m\flat
+end: Probe

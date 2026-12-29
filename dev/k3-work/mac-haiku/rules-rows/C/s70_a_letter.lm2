@@ -1,0 +1,35 @@
+# s70 14.3 2544: the new slot has its own identity; the field name is read from the shared value address
+Src:
+    x :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 9
+Probe:
+    return: int
+    run:
+        c :@ (copy(@Src))
+        c\detail\deep\m := 44
+        return: Src\detail\deep\m * 10 + c\x
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

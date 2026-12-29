@@ -1,0 +1,35 @@
+# s32 12.1 html/LMX_semantics.en.md:2136: assignment to a typed Array copies the admitted elements into the destination storage, two levels down in a Structure
+Model:
+    flat :int 4
+    detail:
+        n :int 7
+        buf :[3]int [11 12 13]
+Probe:
+    return: int
+    run:
+        m :Model
+        src :[3]int [21 22 23]
+        m\detail\buf := src
+        return: m\detail\buf[0] + m\detail\buf[1] * 2 + m\detail\buf[2] * 4 + m\flat
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

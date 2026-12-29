@@ -1,0 +1,11 @@
+# s65 12.1 html/LMX_semantics.en.md:2243: machine element types keep the C99 target-profile meaning, plain char signedness: the two UTF-8 bytes of the literal read as char
+Probe:
+    return: int
+    run:
+        t :@char "é"
+        c0 :int (cast: (int) t[0])
+        c1 :int (cast: (int) t[1])
+        if: c0 < 0 && c1 < 0
+            return: 5
+        return: 6
+end: Probe

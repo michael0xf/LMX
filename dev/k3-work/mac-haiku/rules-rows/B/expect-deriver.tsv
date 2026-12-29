@@ -1,0 +1,33 @@
+name	file	road	expected	sentence_no	reason
+s48_a	s48_a.lm2	translator	23	48	row динамический, resize до 6 допустим (книга:2176); пишутся слоты 0 и 5; 6+9+8=23
+s48_a_letter	s48_a_letter.lm2	letter	23	48	то же, что translator; BookDriver отдаёт значение Probe; 6+9+8=23
+s49_a	s49_a.lm2	translator	refused	49	fixed [3]int: длина неизменна (книга:2173); resize допустим только для динамического поля (книга:2176, 1834); resize до 5 не допускается, отказ; НЕОДНОЗНАЧНО: если недопущенный resize тихо ничего не делает, ответ 3
+s49_a_letter	s49_a_letter.lm2	letter	refused	49	то же, что translator; без ответа BookDriver остаётся на 126; НЕОДНОЗНАЧНО: при тихом no-op было бы 3
+s50_a	s50_a.lm2	translator	15	50	d динамический: d := s даёт элементы 5 6 7 и длину 3 (книга:2176); 3+5+7=15
+s50_a_letter	s50_a_letter.lm2	letter	15	50	то же, что translator; 3+5+7=15
+s50_b	s50_b.lm2	translator	13	50	f фиксированный [3]int: элементы становятся 4 2 6, длина остаётся 3 (книга:2176, 2169); 3+4+6=13
+s50_b_letter	s50_b_letter.lm2	letter	13	50	то же, что translator; 3+4+6=13
+s51_a	s51_a.lm2	translator	none	51	не проверяется: raw не читается после resize, перемещение сырого адреса (книга:2176, 1627) результатом не видно; значение length было бы 40
+s51_a_letter	s51_a_letter.lm2	letter	none	51	то же: не проверяется; значение было бы 40
+s52_a	s52_a.lm2	translator	none	52	не проверяется: View в программе нет (книга:2178); xs обычный массив; значение 3 к предложению не относится
+s52_a_letter	s52_a_letter.lm2	letter	none	52	то же: не проверяется; значение 3 к View не относится
+s53_a	s53_a.lm2	translator	22	53	прямая запись (d\length)@ := 2 внутри ёмкости (книга:2178, 2389) сохраняет инварианты; length 2, xs[1]=2; 2*10+2=22; проверена только допустимая запись
+s53_a_letter	s53_a_letter.lm2	letter	22	53	то же, что translator; 2*10+2=22
+s55_a	s55_a.lm2	translator	12	55	m[0][3] даёт k=3 внутри [0,6): координаты отдельно не проверяются (книга:2192); k=3 это m[1][0]=9, m[0][2]=3; 9+3=12
+s55_a_letter	s55_a_letter.lm2	letter	12	55	то же, что translator; 9+3=12
+s55_b	s55_b.lm2	translator	15	55	то же в поле Model: grid[0][3]:=9 пишет k=3, это grid[1][0]=9; grid[0][2]=6; 9+6=15
+s55_b_letter	s55_b_letter.lm2	letter	15	55	то же, что translator; 9+6=15
+s56_a	s56_a.lm2	translator	refused	56	k=-1 вне [0,6): итоговая проверка индекса (книга:2192) отказывает; обёртки на последний элемент нет
+s56_a_letter	s56_a_letter.lm2	letter	refused	56	то же, что translator; отказ, BookDriver остаётся на 126
+s56_b	s56_b.lm2	translator	refused	56	[2][0] даёт k=6, вне длины 6: по книге (2192) отказ implicit interpreter
+s56_b_letter	s56_b_letter.lm2	letter	refused	56	то же, что translator; отказ, BookDriver остаётся на 126
+s57_a	s57_a.lm2	translator	none	57	не проверяется: m[1][2] даёт 6 (k=5), но результат не зависит от того, создаются ли строчные дескрипторы (книга:2194); значение было бы 6
+s57_a_letter	s57_a_letter.lm2	letter	none	57	то же: не проверяется; значение было бы 6
+s58_a	s58_a.lm2	translator	18	58	адрес слота 0 box заменён адресом gamma донора (книга:2208); box\gamma читает 11 по новому адресу, box\detail\n=7; 11+7=18
+s58_a_letter	s58_a_letter.lm2	letter	18	58	то же, что translator; 11+7=18
+s59_a	s59_a.lm2	translator	28	59	box\gamma:=21 пишет в общую запись донора, не клон (книга:2208); donor\gamma=21, n=7; 21+7=28
+s59_a_letter	s59_a_letter.lm2	letter	28	59	то же, что translator; 21+7=28
+s60_a	s60_a.lm2	translator	48	60	row [3]int во вложенном deep: row[1]:=40 даёт 2 40 6 (книга:2210); 2+40+6=48
+s60_a_letter	s60_a_letter.lm2	letter	48	60	то же, что translator; 2+40+6=48
+s65_a	s65_a.lm2	translator	5	65	é в файле это C3 A9 (U+00E9, книга:280); при знаковом plain char оба байта отрицательны, 5; при беззнаковом было бы 6; НЕОДНОЗНАЧНО: знаковость задаёт цель (docs/spec/L2_spec_en.md:865), записано 5 для x86-64, Apple arm64 и Windows x64
+s65_a_letter	s65_a_letter.lm2	letter	5	65	то же, что translator; НЕОДНОЗНАЧНО по цели: 5 или 6

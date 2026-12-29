@@ -1,0 +1,14 @@
+# s60 12.1 html/LMX_semantics.en.md:2210: ordinary dense elements hold their declared T values: the int elements of the row field, two levels down, read back as written
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+            row :[3]int [2 4 6]
+Probe:
+    return: int
+    run:
+        Model\detail\deep\row[1] := 40
+        return: Model\detail\deep\row[0] + Model\detail\deep\row[1] + Model\detail\deep\row[2]
+end: Probe

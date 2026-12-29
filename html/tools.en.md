@@ -244,3 +244,10 @@ Select a text file and choose **Alt+Y → Переносы строк**. Command
 Select a file and choose **Alt+Y → URL-кодирование**. The first panel keeps the source and the second shows the percent-encoded result. Press **F4** to switch between encoding and decoding and **F5** to reload the file.
 
 **F2** saves a copy in the other panel’s directory: `.url.txt` when encoding and `.decoded.txt` when decoding. Source bytes are never changed and an existing name is not replaced. The file-size limit is 8 MiB.
+
+<a id="hex-dump"></a>
+### Hex dump
+
+Select a file and choose **Alt+Y → Hex-дамп**. Commander shows 16 bytes per row: an eight-digit offset, hexadecimal values and an ASCII representation. Non-printable bytes appear as dots.
+
+**F2** saves the full dump in the other panel’s directory with the `.hex.txt` suffix. The source is never changed and an existing name is not replaced. The source limit is 8 MiB and the dump limit is 32 MiB.

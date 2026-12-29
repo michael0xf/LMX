@@ -277,6 +277,10 @@ document:
                 action: "url_codec"
                 caption: "URL-кодирование"
             item:
+                key: "HEX_DUMP"
+                action: "hex_dump"
+                caption: "Hex-дамп"
+            item:
                 key: "IMAGE_STATS"
                 action: "image_stats"
                 caption: "Сведения об изображении"

@@ -1,0 +1,482 @@
+group	case	file	entry	expectation	reads_tree
+3	builder_pair	builder_pair.lm2	BuilderPairCheck\run	0	no
+4	parser_set	parser_set.lm2	ParserSetCheck\run	0	yes
+3	printer	printer.lm2	PrinterCheck\run	0	yes
+3	graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	no
+3	memory	memory.lm2	MemoryCheck\run	0	yes
+3	ownership	ownership.lm2	OwnershipCheck\run	0	yes
+4	kernel_lines	kernel_lines_check.lm2	KernelLinesCheck\run	0	yes
+3	graph_tool_types	graph_tool_types.lm2	GraphToolTypes\check	0	no
+1	occurrences	occurrences.lm2	Occurrences\run	0	no
+1	counted_calls	counted_calls.lm2	CountedCalls\run	0	no
+1	struct_occurrence	struct_occurrence.lm2	StructOccurrence\run	0	no
+2	copy_address	copy_address.lm2	CopyAddressCheck\run	0	yes
+3	graph_copy_bytes	graph_copy_make.lm2	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	yes
+2	arrays_growth_int_m07	single/arrays_growth_int_m07.lm2	Cell\run	0	no
+2	arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	0	no
+2	arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	0	no
+1	catch_break	catch_break.lm2	CatchBreak\run	0	no
+1	catch_break_control	catch_break_control.lm2	CatchBreak\run	0	no
+1	group_occurrence	group_occurrence.lm2	GroupOccurrence\run	0	no
+1	group_occurrence_written	group_occurrence_written.lm2	GroupOccurrenceWritten\run	0	no
+3	builder_continue	builder_continue.lm2	BuilderContinueCheck\run	0	no
+2,4	translate_asked	translate_asked.lm2	TranslateAsked\run	0	no
+1,4	sljit_int	sljit_int.lm2	SljitInt\run	0	no
+4	platforms_asked	platforms_asked.lm2	PlatformsAsked\run	0	yes
+4	refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	no
+4	refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	no
+4	refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	no
+4	refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	no
+4	refused_rows_e	refused_rows_e.lm2	RefusedRowsE\run	0	yes
+4	refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	yes
+4	refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	yes
+3	conversion_memory	conversion_memory.lm2	ConversionMemoryCheck\run	0	no
+1	keep_outer	keep_outer.lm2	KeepOuter\run	1	no
+1,4	sljit_wide	sljit_wide.lm2	SljitWide\run	0	no
+1	include_inside	include_inside.lm2	Words\run	0	no
+1	include_unreached	include_unreached.lm2	Words\run	0	no
+1	dot_call	dot_call.lm2	DotCall\run	0	no
+1	dot_import	dot_import.lm2	DotImport\run	0	no
+1	decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	no
+1	decimal_ops	../../libraries/number/tests/decimal_ops.lm2	NumbersDecimalOps\run	0	no
+1	decimal_values	../../libraries/number/tests/decimal_values.lm2	NumbersDecimalValues\run	0	no
+1	decimal_compare	../../libraries/number/tests/decimal_compare.lm2	NumbersDecimalCompare\run	0	yes
+1	power_check	../../libraries/number/tests/power_check.lm2	NumbersPowerCheck\run	0	no
+1	operator_branches	../../libraries/number/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	no
+1	decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	no
+1	decimal_beside_int	decimal_beside_int.lm2	DecimalBesideInt\run	0	no
+3	memory_returned	memory_returned.lm2	MemoryReturned\run	0	yes
+1	decimal_places	decimal_places.lm2	DecimalPlaces\run	0	no
+1	decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	no
+1	decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	no
+1	decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	no
+1	power_signs	power_signs.lm2	PowerSigns\run	0	no
+1	layout_import	../programs/layout_import.lm2	LayoutImport\run	0	no
+1	power_fold	power_fold.lm2	PowerFold\run	0	no
+1	power_real	power_real.lm2	PowerReal\run	0	no
+1	double_pow	single/double_dpow_L.lm2	Cell\run	refused:11 the library of this method is not among the components of the build (packages: number) in Cell\calc	no
+1	decimal_bare_operands	decimal_bare_operands.lm2	DecimalBareOperands\run	0	yes
+1	power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	no
+1	type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	no
+1	decimal_text	decimal_text.lm2	DecimalText\run	0	no
+1	decimal_field	decimal_field.lm2	DecimalField\run	0	no
+1	interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	yes
+1	interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	no
+1	interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	no
+1	decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	no
+1	decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	no
+1	type_of_value	type_of_value.lm2	TypeOfValue\run	0	no
+1	sqlite_purchases	../programs/sqlite_purchases.lm2	-	0	yes
+1	sqlite_examples	../programs/sqlite_examples.lm2	-	0	yes
+1	sqlite_two_threads	../programs/sqlite_two_threads.lm2	-	0	yes
+1	decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	no
+1	decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	no
+1	decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	no
+1	decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	no
+1	decimal_type_array	decimal_type_array.lm2	DecimalTypeArray\run	0	no
+1	decimal_type_keep	decimal_type_keep.lm2	DecimalTypeKeep\run	0	no
+1	sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	yes
+1	bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	no
+1	sqlite_backup_busy	../programs/backup_busy.lm2	-	0	yes
+1	bigint_signs	bigint_signs.lm2	BigintSigns\run	0	no
+1	bigint_add_sub	bigint_add_sub.lm2	BigintAddSub\run	0	no
+1	bigint_mul	bigint_mul.lm2	BigintMul\run	0	no
+1	bigint_divide	bigint_divide.lm2	BigintDivide\run	0	no
+1	bigint_compare	bigint_compare.lm2	BigintCompare\run	0	no
+1	bigint_unary_place	bigint_unary_place.lm2	BigintUnaryPlace\run	0	no
+1	bigint_int_beside	bigint_int_beside.lm2	BigintIntBeside\run	0	no
+1	bigint_methods	bigint_methods.lm2	BigintMethods\run	0	no
+1	bigint_power	bigint_power.lm2	BigintPower\run	0	no
+1	sodium_vectors	../../libraries/crypto/tests/sodium_vectors.lm2	SodiumVectors\run	0	yes
+4	owner_lent	owner_lent.lm2	OwnerLent\run	0	no
+4	owner_given	owner_given.lm2	OwnerGiven\run	0	no
+1	interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	yes
+1	include_file	include_file.lm2	IncFile\run	refused:9 tool: an include names a file that is not there:	no
+1	bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	no
+2	copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	no
+2	copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	0	no
+2	copy_path_block	copy_path_block.lm2	PostCopyBlock\turn	0	no
+4	interpreter_sys	interpreter_sys.lm2	InterpreterSys\run	0	no
+2	copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	no
+1	real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	no
+1	real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: number): number.real 0.1 in RealPlaces\run	no
+1	decimal_point_numerals	decimal_point_numerals.lm2	DecimalPoint\run	0	no
+1	real_places	real_places.lm2	RealPlaces\run	0	no
+2	copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	no
+1	interpreter_number_steps	../programs/interpreter_number_steps.lm2	-	0	no
+1	interpreter_method	interpreter_method.lm2	InterpreterMethod\run	0	no
+4	view_slots_translated	view_slots_translated.lm2	ViewSlotsTranslated\run	0	no
+4	translate_own_initial	translate_own_initial.lm2	TranslateOwnInitial\run	0	no
+1	bigint_element_read	../programs/bigint_element_read.lm2	-	134	no
+1	bigint_element_interpreted	../programs/bigint_element_interpreted.lm2	-	134	no
+4	translate_not_ready	translate_not_ready.lm2	TranslateNotReady\run	0	no
+1	dot_package	../programs/dot_package.lm2	DotPackage\run	0	no
+1	refused_dot_package_value	../programs/refused_dot_package_value.lm2	DotPackageValue\run	refused:11 the package has no such member: toy.nothing in DotPackageValue\run	no
+1	refused_dot_package_method	../programs/refused_dot_package_method.lm2	DotPackageMethod\run	refused:11 the package has no such member: toy.nothing in DotPackageMethod\run	no
+1,4	sljit_widths	sljit_widths.lm2	SljitWidths\run	0	no
+1	named_blocks_read	named_blocks_read.lm2	NamedBlocksRead\run	0	no
+1	real_signs	real_signs.lm2	RealSigns\run	0	no
+1	real_decimal_refused	real_decimal_refused.lm2	RealDecimal\run	refused:11 there is no common TYPE for these two: decimal and real in RealDecimal\run	no
+1	interpreter_power	../programs/interpreter_power.lm2	-	0	no
+1,4	sljit_calls	sljit_calls.lm2	SljitCalls\run	0	no
+1	mcp_message	../programs/mcp_message.lm2	McpMessage\run	0	yes
+1	package_dot_shadow	package_dot_shadow.lm2	PackageDotShadow\run	0	no
+1,4	sljit_pointers	sljit_pointers.lm2	SljitPointers\run	0	no
+4	from_lmx_after_refusal	from_lmx_after_refusal.lm2	FromLmxAfterRefusal\run	0	no
+3	move_field_01	mf01.lm2	MF01\run	0	no
+3	move_field_02	mf02.lm2	MF02\run	0	no
+3	move_field_03	mf03.lm2	MF03\run	0	no
+3	move_field_04	mf04.lm2	MF04\run	0	no
+3	move_field_05	mf05.lm2	MF05\run	0	no
+3	move_field_06	mf06.lm2	MF06\run	0	no
+3	move_field_07	mf07.lm2	MF07\run	16	no
+3	move_field_08	mf08.lm2	MF08\run	16	no
+3	move_field_09	mf09.lm2	MF09\run	16	no
+3	move_field_10	mf10.lm2	MF10\run	16	no
+3	move_field_11	mf11.lm2	MF11\run	16	no
+3	move_field_12	mf12.lm2	MF12\run	16	no
+3	move_field_13	mf13.lm2	MF13\run	0	no
+3	move_field_14	mf14.lm2	MF14\run	refused:11 moveField takes three arguments: the Structure, its new Parent and the index	no
+3	move_field_15	mf15.lm2	MF15\run	0	no
+3	move_field_16	mf16.lm2	MF16\run	0	no
+3	move_field_17	mf17.lm2	MF17\run	0	no
+1,4	sljit_native	sljit_native.lm2	SljitNative\run	0	no
+1	interpreter_ambiguous_input	interpreter_ambiguous_input.lm2	InterpreterAmbiguousInput\run	0	no
+1	package_file_root	package_file_root.lm2	PackageFileRoot\run	0	no
+1	package_file_bare	package_file_bare.lm2	PackageFileBare\run	refused:15 A name that is not declared here is not written yet. limit in PackageFileBare\run	no
+1	package_rows	package_rows.lm2	PackageRows\run	0	yes
+1	package_file_text	package_file_text.lm2	PackageFileText\run	0	no
+1	repeated_local	repeated_local.lm2	REPEATED_LOCAL\run	19	no
+1	repeated_local_inner	repeated_local_inner.lm2	REPEATED_LOCAL_INNER\run	28	no
+1,4	sljit_fields	sljit_fields.lm2	SljitFields\run	0	no
+1	repeated_input_bare_named	repeated_input_bare_named.lm2	REPEATED_INPUT_BARE_NAMED\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_INPUT_BARE_NAMED\run	no
+1,4	sljit_addresses	sljit_addresses.lm2	SljitAddresses\run	0	no
+1	l2_gap_run	l2_gap_run.lm2	GapRunCase\run	0	no
+1	import_at_sys	import_at_sys.lm2	ImportAtSys\run	0	no
+1	import_at_db	import_at_db.lm2	ImportAtDb\run	0	no
+1	import_at_deep	import_at_deep.lm2	ImportAtDeep\run	0	no
+1	import_at_nearer	import_at_nearer.lm2	ImportAtNearer\run	0	no
+1	import_at_root	import_at_root.lm2	ImportAtRoot\run	0	no
+1	import_at_above	import_at_above.lm2	ImportAtAbove\run	0	no
+1	import_at_below	import_at_below.lm2	ImportAtBelow\run	refused:15 the source of this import is nowhere	no
+1	import_at_beside	import_at_beside.lm2	ImportAtBeside\run	refused:15 the source of this import is nowhere	no
+1	interpreter_import_order	interpreter_import_order.lm2	InterpreterImportOrder\run	0	no
+1,4	sljit_sizes	sljit_sizes.lm2	SljitSizes\run	0	no
+1	import_at_outer	import_at_outer.lm2	ImportAtOuter\run	0	no
+1	import_at_outer_type	import_at_outer_type.lm2	ImportAtOuterType\run	0	no
+1	signature_array_result_wrapped	signature_array_result_wrapped.lm2	Lib\Probe\run	0	no
+1	type_of_places	type_of_places.lm2	Probe\run	0	no
+1	import_at_child_below	import_at_child_below.lm2	ImportAtChildBelow\run	0	no
+1	import_at_child_above	import_at_child_above.lm2	ImportAtChildAbove\run	0	no
+1	interpreter_import_child	interpreter_import_child.lm2	InterpreterImportChild\run	0	no
+1	include_dot	include_dot.lm2	IncludeDot\run	0	no
+1	include_input	include_input.lm2	IncludeInput\run	0	no
+1	include_import	include_import.lm2	IncludeImport\run	0	no
+1	include_bare	include_bare.lm2	IncludeBare\run	refused:15 A name that is not declared here is not written yet. parts	no
+1	include_third	include_third.lm2	IncludeThird\run	0	no
+1	include_ring	include_ring.lm2	IncludeRing\run	0	no
+1	include_unseen	include_unseen.lm2	IncludeUnseen\run	refused:15 A name that is not declared here is not written yet. hidden.value	no
+1	include_two	include_two.lm2	IncludeTwo\run	refused:9 tool: two included files of one name:	no
+1	include_package	include_package.lm2	IncludePackage\run	0	no
+1	include_package_unseen	include_package_unseen.lm2	IncludePackageUnseen\run	refused:15 A name that is not declared here is not written yet. right.Right	no
+1	include_package_own	include_package_own.lm2	IncludePackageOwn\run	0	no
+1	include_package_folder	include_package_folder.lm2	IncludePackageFolder\run	refused:11 the package has no such member: tinypack.Tiny	no
+1	sljit_carried	sljit_carried.lm2	SljitCarried\run	0	no
+4	refused_name_words	refused_name_words.lm2	RefusedNameWords\run	0	no
+1	bigint_block	bigint_block.lm2	BigintBlock\run	0	no
+1,4	sljit_procedures	sljit_procedures.lm2	SljitProcedures\run	0	no
+1	record_under_import	record_under_import.lm2	RecordUnderImport\run	0	no
+1,4	sljit_named	sljit_named.lm2	SljitNamed\run	0	no
+1,4	sljit_many	sljit_many.lm2	SljitMany\run	0	no
+1	satisfies_static_s1414_01a	satisfies_static_s1414_01a.lm2	Sat141401a\check	0	no
+1	satisfies_static_s1414_01b	satisfies_static_s1414_01b.lm2	Sat141401b\check	0	no
+1	satisfies_static_s1419_01a	satisfies_static_s1419_01a.lm2	Sat141901a\check	0	no
+1	satisfies_static_s1419_01b	satisfies_static_s1419_01b.lm2	Sat141901b\check	0	no
+1	satisfies_static_s1081_02a	satisfies_static_s1081_02a.lm2	Sat108102a\check	0	no
+1	satisfies_static_s1081_02b	satisfies_static_s1081_02b.lm2	Sat108102b\check	0	no
+2	copy_shared	copy_shared.lm2	SharingProbe\run	0	no
+2	merge_model	merge_model.lm2	Probe\run	56	no
+2	merge_twice	merge_twice.lm2	Probe\run	156	no
+2	copy_length	copy_length.lm2	Probe\run	2	no
+2	copy_write	copy_write.lm2	Probe\run	6	no
+2	merge_shared	merge_shared.lm2	Probe\run	251	no
+2	copy_length_bare	copy_length_bare.lm2	Probe\run	2	no
+2	f04_k2_s2113_02a	c1f04_s2113_02a.lm2	Probe\run	1	no
+1	l2_block_root_include	l2_block_root_include.lm2	L2BlockProbe\run	5	no
+2	sys_array_grow	sys_array_grow.lm2	SysArrayGrow\run	0	no
+2	sys_array_fixed	sys_array_fixed.lm2	SysArrayFixed\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	no
+2	interpreter_sys_array	interpreter_sys_array.lm2	InterpreterSysArray\run	0	no
+2	interpreter_sys_array_fixed	interpreter_sys_array_fixed.lm2	InterpreterSysArrayFixed\run	1	no
+2	sys_array_moved_storage	sys_array_moved_storage.lm2	SysArrayMovedStorage\run	0	no
+2	elem_model_assign	elem_model_assign.lm2	ElemModelAssign\run	0	no
+2	elem_pointer_grow	elem_pointer_grow.lm2	ElemPointerGrow\run	abort	no
+2	interpreter_elem_model_grow	interpreter_elem_model_grow.lm2	InterpreterElemModelGrow\run	0	no
+2	interpreter_elem_model_assign	interpreter_elem_model_assign.lm2	InterpreterElemModelAssign\run	0	no
+2	interpreter_elem_pointer_grow	interpreter_elem_pointer_grow.lm2	InterpreterElemPointerGrow\run	1	no
+4	refused_no_result	refused_no_result.lm2	RefusedNoResult\run	0	no
+1,4	sljit_number	sljit_number.lm2	SljitNumber\run	0	no
+1	package_deep_row	package_deep_row.lm2	PackageDeepRow\turn	0	no
+1,4	translate_said	translate_said.lm2	TranslateSaid\run	0	no
+1,4	translate_said_number	translate_said.lm2	TranslateSaid\run	0	no
+1	include_alias	include_alias.lm2	IncludeAlias\run	0	no
+1	include_package_system	include_package_system.lm2	IncludePackageSystem\run	0	no
+1	admit_package_order	admit_package_order.lm2	Probe\run	refused:15 a pointer place takes a target	no
+1	admit_package_type	admit_package_type.lm2	Probe\run	refused:15 a pointer place takes a target	no
+1	admit_package_none	admit_package_none.lm2	Probe\run	refused:11 the call leaves out an input	no
+2	f04_k2_s2207_01a	c1f04_s2207_01a.lm2	Probe\run	2	no
+1	typed_head_letters	typed_head_letters.lm2	TypedHeadLetters\run	0	no
+1	typed_head_group	typed_head_group.lm2	TypedHeadGroup\run	0	no
+1	group_pointer_sljit	group_pointer.lm2	GroupPointer\run	0	no
+1,4	translate_numbers	translate_numbers.lm2	TranslateNumbers\run	0	no
+1,4	translate_spelled	translate_spelled.lm2	TranslateSpelled\run	0	no
+1	sljit_said	sljit_said.lm2	SljitSaid\run	0	no
+1,4	sljit_unit_ops	sljit_unit_ops.lm2	SljitUnitOps\run	0	no
+2	merge_two	../programs/merge_two.lm2	MERGE_TWO\run	2	no
+2	merge_three	../programs/merge_three.lm2	MERGE_THREE\run	3	no
+2	merge_same	../programs/merge_same.lm2	MERGE_SAME\run	17	no
+2	merge_last	../programs/merge_last.lm2	MERGE_LAST\run	31	no
+2	merge_pointer	../programs/merge_pointer.lm2	MERGE_POINTER\run	52	no
+2	merge_one_map	../programs/merge_one_map.lm2	MERGE_ONE_MAP\run	51	no
+2	merge_to_model	../programs/merge_to_model.lm2	MERGE_TO_MODEL\run	64	no
+2	merge_other_type	../programs/merge_other_type.lm2	MERGE_OTHER_TYPE\run	abort	no
+1,4	sljit_places	sljit_places.lm2	SljitPlaces\run	0	yes
+1,4	translate_bodies	translate_bodies.lm2	TranslateBodies\run	0	yes
+4	translate_answer	translate_answer.lm2	TranslateAnswer\run	0	no
+4	translate_same_path	translate_same_path.lm2	TranslateSamePath\run	0	no
+1,4	sljit_c_calls	sljit_c_calls.lm2	SljitCCalls\run	0	yes
+1,4	sljit_loop_stop	sljit_loop_stop.lm2	SljitLoopStop\run	0	yes
+1	rule_s0119_01a	../programs/rules/s0119_01a.lm2	Probe\run	0	no
+1	rule_s1968_01a	../programs/rules/s1968_01a.lm2	Probe\run	0	no
+3	array_copy_no_memory	array_copy_no_memory.lm2	ArrayCopyNoMemory\run	abort	no
+1	rule_s0300_02b	../programs/rules/s0300_02b.lm2	Probe\run	0	no
+1	rule_s0304_01a	../programs/rules/s0304_01a.lm2	Probe\run	0	no
+1	rule_s0322_01a	../programs/rules/s0322_01a.lm2	Probe\run	0	no
+1	rule_s1184_01a	../programs/rules/s1184_01a.lm2	Probe\run	0	no
+1	rule_s1238_01b	../programs/rules/s1238_01b.lm2	Probe\run	0	no
+1	rule_s2204_01a	../programs/rules/s2204_01a.lm2	Probe\run	0	no
+1	rule_s0944_01a	../programs/rules/s0944_01a.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name x in Model\read	no
+1	rule_s0944_01b	../programs/rules/s0944_01b.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name x in Probe\run	no
+1	rule_s1184_01b	../programs/rules/s1184_01b.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name func in Probe\run	no
+1	rule_s1238_01a	../programs/rules/s1238_01a.lm2	Probe\run	refused:11 the call does not supply a required input a in Probe\run	no
+2	rule_s2168_01a	../programs/rules/s2168_01a.lm2	Probe\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	no
+2	rule_s2168_01b	../programs/rules/s2168_01b.lm2	Probe\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	no
+2	sys_fixed_capacity	sys_fixed_capacity.lm2	SysFixedCapacity\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	no
+2	sys_fixed_reserve	sys_fixed_reserve.lm2	SysFixedReserve\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	no
+2	sys_fixed_resize	sys_fixed_resize.lm2	SysFixedResize\run	refused:11 a fixed Array has no capacity and no reserve, and its length does not change (LMX_semantics :2168)	no
+2	sys_fixed_dynamic	sys_fixed_dynamic.lm2	SysFixedDynamic\run	0	no
+1	thread_bare	../programs/thread_bare.lm2	Made\one	0	no
+1	rule_g1115_01a	../programs/rules/g1115_01a.lm2	Probe\run	refused:11 return: takes one value; several are written as a group v in Probe\run	no
+1	rule_s3016_01a	../programs/rules/s3016_01a.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name limit in Use\run	no
+1	rule_g0128_01a	../programs/rules/g0128_01a.lm2	Probe\run	0	no
+1	rule_s2989_01a	../programs/rules/s2989_01a.lm2	Probe\run	0	no
+2	rule_s2171_01a	../programs/rules/s2171_01a.lm2	Probe\run	0	no
+2	rule_s2171_01a_interpreted	../programs/rules/s2171_01a_interpreted.lm2	-	0	no
+2	copy_computed	../programs/copy_computed.lm2	Probe\run	8	no
+2	copy_conditional	../programs/copy_conditional.lm2	Probe\run	5	no
+2	copy_conditional_other	../programs/copy_conditional_other.lm2	Probe\run	4	no
+2	copy_empty	../programs/copy_empty.lm2	Probe\run	5	no
+2	copy_mid	../programs/copy_mid.lm2	Probe\run	227	no
+2	copy_negative	../programs/copy_negative.lm2	Probe\run	8	no
+2	copy_outside	../programs/copy_outside.lm2	Probe\run	2	no
+2	copy_own	../programs/copy_own.lm2	Probe\run	4	no
+2	copy_reverse	../programs/copy_reverse.lm2	Probe\run	82	no
+2	copy_step	../programs/copy_step.lm2	Probe\run	62	no
+2	copy_zero_step	../programs/copy_zero_step.lm2	Probe\run	abort	no
+1	process_outputs	../programs/process_outputs.lm2	-	0	no
+1,4	sljit_c_wrappers	sljit_c_wrappers.lm2	SljitCWrappers\run	0	yes
+1,4	sljit_bool	sljit_bool.lm2	SljitBool\run	0	yes
+1	same_name_occurrence	../programs/same_name_occurrence.lm2	Probe\run	9	no
+1	same_name_occurrence0	../programs/same_name_occurrence0.lm2	Probe\run	4	no
+4	interpreter_field_slot	interpreter_field_slot.lm2	InterpreterFieldSlot\run	0	no
+2	storage_resized_inside	../programs/storage_resized_inside.lm2	StorageResizedInside\run	45	no
+1	yield_two_suspended	../programs/yield_two_suspended.lm2	YieldTwice\run	16	no
+1	interpreted_program_names	../programs/interpreted_program_names.lm2	-	56	no
+1	item10_p2_in	item10_p2_in.lm2	C10P2In\check	0	no
+1	item10_p3_in	item10_p3_in.lm2	C10P3In\check	0	no
+1	item10_p4_tr	item10_p4_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	no
+1	item10_p4_in	item10_p4_in.lm2	C10P4In\check	0	no
+1	item10_p5_tr	item10_p5_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	no
+1	item10_p5_in	item10_p5_in.lm2	C10P5In\check	0	no
+1	item10_p6_tr	item10_p6_tr.lm2	Probe\run	refused:11 the binding is const: nothing writes it by name	no
+1	item10_p6_in	item10_p6_in.lm2	C10P6In\check	0	no
+1	item10_p9_in	item10_p9_in.lm2	C10P9In\check	0	no
+1	item10_p10_in	item10_p10_in.lm2	C10P10In\check	0	no
+1	item10_p11_in	item10_p11_in.lm2	C10P11In\check	0	no
+2	merge_retain_beside	../programs/merge_retain_beside.lm2	MERGE_RETAIN_BESIDE\run	1	no
+2	merge_retain_nested	../programs/merge_retain_nested.lm2	MERGE_RETAIN_NESTED\run	1	no
+2	merge_retain_one_source	../programs/merge_retain_one_source.lm2	MERGE_RETAIN_ONE_SOURCE\run	1	no
+2	merge_copy_independent	../programs/merge_copy_independent.lm2	MERGE_COPY_INDEPENDENT\run	0	no
+2	merge_copy_one_source	../programs/merge_copy_one_source.lm2	MERGE_COPY_ONE_SOURCE\run	3	no
+2	merge_copy_one_independent	../programs/merge_copy_one_independent.lm2	MERGE_COPY_ONE_INDEPENDENT\run	0	no
+1	imported_signature	imported_signature.lm2	Probe\run	0	no
+1	imported_model	imported_model.lm2	Probe\run	0	no
+1	sys_indexof	../programs/sys_indexof.lm2	SysIndexof\run	120	no
+2	copy_path_shared	../programs/copy_path_shared.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` x in Probe\run	no
+2	copy_path_other	../programs/copy_path_other.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	no
+2	merge_path_last	../programs/merge_path_last.lm2	Probe\run	refused:11 a path into a Structure written as a `merge`: take it into the frame first, `m :@ (merge(..))` y in Probe\run	no
+2	copy_path_store	../programs/copy_path_store.lm2	Cps\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Cps\run	no
+1	cast_direct	../programs/cast_direct.lm2	Probe\run	0	no
+1	cast_place	../programs/cast_place.lm2	Probe\run	0	no
+1	root_need_directives	../programs/root_need_directives.lm2	RootNeedDirectives\run	0	no
+4	root_order_translate	root_order_translate.lm2	RootOrderTranslate\run	0	no
+1,4	sljit_decimal	sljit_decimal.lm2	SljitTime\run	0	yes
+1	sljit_call_index	sljit_call_index.lm2	SljitTime\run	0	no
+1	independent_import_outer	../programs/independent_import_outer.lm2	IndOuter\run	refused:15 the name stands outside of an independent block: give it as an input, or by context	no
+1	independent_package	../programs/independent_package.lm2	IndPack\run	3	no
+1	import_nowhere	../programs/import_nowhere.lm2	ImportNowhere\run	refused:15 the source of this import is nowhere	no
+1	import_bare_word	../programs/import_bare_word.lm2	ImportBare\run	refused:15 an import takes an address	no
+1	real_decimal_signs	real_decimal_signs.lm2	RealDecimalSigns\run	0	no
+1	real_decimal_signs_interpreted	real_decimal_signs_interpreted.lm2	-	0	no
+1	big_literal	big_literal.lm2	BigLiteral\run	0	no
+1	big_literal_interpreted	big_literal_interpreted.lm2	-	0	no
+1	pkg_running_endless	pkg_running_endless.lm2	PkgRunningEndless\run	0	no
+1	decimal_fraction_power	decimal_fraction_power.lm2	DecimalFraction\run	0	no
+1	decimal_fraction_power_interpreted	decimal_fraction_power_interpreted.lm2	-	0	no
+1	decimal_double_power	decimal_double_power.lm2	DecimalDoublePower\run	refused:15 a power of a decimal with a fractional exponent	no
+1	long_numeral_decimal	long_numeral_decimal.lm2	LongNumeral\run	0	no
+1	long_numeral_decimal_interpreted	long_numeral_decimal_interpreted.lm2	-	0	no
+1	decimal_round	decimal_round.lm2	DecimalRound\run	0	no
+1	decimal_round_interpreted	decimal_round_interpreted.lm2	-	0	no
+1	cast_bigint_int	cast_bigint_int.lm2	CastBigintInt\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_bigint_double	cast_bigint_double.lm2	CastBigintDouble\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_bigint_pointer	cast_bigint_pointer.lm2	CastBigintPointer\run	1	no
+1	cast_decimal_int	cast_decimal_int.lm2	CastDecimalInt\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_decimal_double	cast_decimal_double.lm2	CastDecimalDouble\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_decimal_pointer	cast_decimal_pointer.lm2	CastDecimalPointer\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_real_int	cast_real_int.lm2	CastRealInt\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_real_double	cast_real_double.lm2	CastRealDouble\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_real_pointer	cast_real_pointer.lm2	CastRealPointer\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_bigint_field	cast_bigint_field.lm2	CastBigintField\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_bigint_copy	cast_bigint_copy.lm2	CastBigintCopy\run	refused:15 cast: does not convert a bigint, decimal or real, which are no machine TYPE: give the value to a place of the TYPE you want	no
+1	cast_bigint_address	cast_bigint_address.lm2	CastBigintAddress\run	1	no
+1	cast_interpreted	cast_interpreted.lm2	CastInterpreted\run	0	no
+2	type_field_book	../programs/type_field_book.lm2	TYPE_FIELD_BOOK\run	1	no
+2	type_field_second	../programs/type_field_second.lm2	TYPE_FIELD_SECOND\run	1	no
+2	type_fields_differ	../programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	no
+2	type_field_same	../programs/type_field_same.lm2	TYPE_FIELD_SAME\run	1	no
+2	type_field_pointer	../programs/type_field_pointer.lm2	TYPE_FIELD_POINTER\run	1	no
+2	type_field_bare	../programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	no
+4	array_address_translate	array_address_translate.lm2	ArrayAddressTranslate\run	0	no
+1	import_named_method	../programs/import_named_method.lm2	ImportNamed\run	refused:15 A call of a callable reached by a step is not written yet in this position	no
+1	import_named_method_interpreted	../programs/import_named_method_interpreted.lm2	-	5	no
+1	root_group_occurrence	../programs/root_group_occurrence.lm2	Ow_h_path_read_book\run	20	no
+1	condp_dec_1	condp_dec_1.lm2	CondPDec1\run	1	no
+1	condp_dec_0	condp_dec_0.lm2	CondPDec0\run	1	no
+1	condp_dec_lit	condp_dec_lit.lm2	CondPDecLit\run	1	no
+1	condp_dec_n	condp_dec_n.lm2	CondPDecN\run	1	no
+1	condp_big_1	condp_big_1.lm2	CondPBig1\run	1	no
+1	condp_big_0	condp_big_0.lm2	CondPBig0\run	1	no
+1	condp_big_lit	condp_big_lit.lm2	CondPBigLit\run	1	no
+1	condp_big_n	condp_big_n.lm2	CondPBigN\run	1	no
+1	condp_assign	condp_assign.lm2	CondPAssign\run	1	no
+1	condp_sum_place	condp_sum_place.lm2	CondPSumPlace\run	1	no
+1	condp_sum_lit	condp_sum_lit.lm2	CondPSumLit\run	1	no
+1	condp_int	condp_int.lm2	CondPInt\run	5	no
+1	condp_double	condp_double.lm2	CondPDouble\run	3	no
+1	condp_double0	condp_double0.lm2	CondPDouble0\run	6	no
+1	condp_double_branch	condp_double_branch.lm2	CondPDoubleBranch\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	no
+1	condp_real_int	condp_real_int.lm2	CondPRealInt\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE	no
+1	condp_arg	condp_arg.lm2	CondPArg\run	1	no
+1	condp_ret	condp_ret.lm2	CondPRet\run	1	no
+1	condp_interpreted	condp_interpreted.lm2	CondPInterpreted\run	0	no
+4	call_translate	call_translate.lm2	CallTranslate\run	0	no
+1	lexical_parent_moved	../programs/lexical_parent_moved.lm2	Probe\run	1	no
+1	lexical_parent_step	../programs/lexical_parent_step.lm2	Probe\run	2	no
+4	post_node	post_node.lm2	PostNode\run	0	yes
+1,3,4	printf_forms	printf_forms.lm2	PrintfTime\run	0	no
+4	root_call_translate	root_call_translate.lm2	RootCallTranslate\run	0	no
+2	array_input_resize	array_input_resize.lm2	ArrayInputResize\run	0	no
+2	array_input_interpreted	array_input_interpreted.lm2	ArrayInputInterpreted\run	0	no
+1	package_alias_root	../programs/package_alias_root.lm2	Probe\run	7	no
+1	package_alias_root_letter	../programs/package_alias_root_letter.lm2	-	7	no
+4	interpreter_method_node	../tests/interpreter_method_node.lm2	InterpreterMethodNode\run	0	no
+1	math_linear	math_linear.lm2	Probe\run	0	no
+1	math_linear_letter	math_linear_letter.lm2	-	77	no
+1	math_linear_vector	math_linear_vector.lm2	Probe\run	abort	no
+1	math_linear_empty_cond	math_linear_empty_cond.lm2	Probe\run	abort	no
+1	math_linear_oblong	math_linear_oblong.lm2	Probe\run	abort	no
+1	import_slot_replaced	../programs/import_slot_replaced.lm2	-	20	no
+3	graph_field_read	../programs/graph_field_read.lm2	Gf1\run	3	no
+3	graph_field_changed	../programs/graph_field_changed.lm2	Gf2\run	35	no
+3	graph_field_store	../programs/graph_field_store.lm2	Gf3\run	9	no
+3	graph_field_twice	../programs/graph_field_twice.lm2	Gf4\run	3	no
+3	graph_field_copied	../programs/graph_field_copied.lm2	Gf5\run	35	no
+3	graph_field_typed	../programs/graph_field_typed.lm2	Gf6\run	3	no
+3	graph_field_null	../programs/graph_field_null.lm2	Gf7\run	abort	no
+3	graph_field_compared	../programs/graph_field_compared.lm2	Gf8\run	4	no
+3	graph_field_method_target	../programs/graph_field_method_target.lm2	Probe\run	3	no
+3	graph_field_foreign	../programs/graph_field_foreign.lm2	Probe\run	5	no
+3	graph_field_taken	../programs/graph_field_taken.lm2	Mnq\run	8	no
+1	filled_decimal	filled_decimal.lm2	FilledDecimal\run	0	no
+1	letters_library_numbers	../programs/letters_library_numbers.lm2	-	0	no
+2	merge_held_link	../programs/merge_held_link.lm2	Mh1\run	1	no
+2	merge_held_inside	../programs/merge_held_inside.lm2	Mh2\run	1	no
+2	merge_held_own_link	../programs/merge_held_own_link.lm2	Mh3\run	14	no
+2	merge_held_one_only	../programs/merge_held_one_only.lm2	Mh4\run	10	no
+2	merge_held_read	../programs/merge_held_read.lm2	Mh5\run	85	no
+2	merge_held_twice	../programs/merge_held_twice.lm2	Mh6\run	11	no
+2	merge_held_mutable	../programs/merge_held_mutable.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	no
+2	merge_held_mutable_path	../programs/merge_held_mutable_path.lm2	Probe\run	refused:11 a branch under `immutable:` refers to what is not immutable (LMX_semantics 9.3.2) in independent\immutable	no
+2	merge_held_immutable_target	../programs/merge_held_immutable_target.lm2	Probe\run	2	no
+1	import_code_method	../programs/import_code_method.lm2	Probe\run	7	no
+1	import_code_group	../programs/import_code_group.lm2	Probe\run	7	no
+1	import_code_inner	../programs/import_code_inner.lm2	Probe\run	3	no
+1	import_code_input	../programs/import_code_input.lm2	Probe\run	3	no
+1	import_code_const	../programs/import_code_const.lm2	Probe\run	9	no
+1	import_code_once	../programs/import_code_once.lm2	Probe\run	17	no
+1	import_code_two_users	../programs/import_code_two_users.lm2	Probe\run	9	no
+1	import_code_two_sources	../programs/import_code_two_sources.lm2	Probe\run	15	no
+1	import_code_given	../programs/import_code_given.lm2	Probe\run	2	no
+1	numbered_call_imports	../programs/numbered_call_imports.lm2	Probe\run	49	no
+1	group_address_import	../programs/group_address_import.lm2	Probe\run	9	no
+1	numbered_const_one_line	../programs/numbered_const_one_line.lm2	Probe\run	96	no
+1	numbered_const_two_lines	../programs/numbered_const_two_lines.lm2	Probe\run	3	no
+1	numbered_const_own_first	../programs/numbered_const_own_first.lm2	Probe\run	96	no
+1	catch_root_none	../programs/catch_root_none.lm2	-	4	no
+1	catch_root_thrown_six	../programs/catch_root_thrown_six.lm2	-	6	no
+1	catch_root_thrown_assign	../programs/catch_root_thrown_assign.lm2	-	0	no
+1	catch_root_thrown_return3	../programs/catch_root_thrown_return3.lm2	-	3	no
+1	catch_root_none_value	../programs/catch_root_none_value.lm2	-	5	no
+1	catch_root_noleading	../programs/catch_root_noleading.lm2	-	4	no
+1	result_by_path	result_by_path.lm2	Probe\run	5	no
+1	yield_bigint_kept	yield_bigint_kept.lm2	-	0	no
+1	import_call	import_call.lm2	Root\run	5	no
+1	import_const	import_const.lm2	Root\run	7	no
+1	import_numbered	import_numbered.lm2	Root\run	9	no
+1	import_nested	import_nested.lm2	Root\run	4	no
+1	import_outside	import_outside.lm2	Root\run	refused:15 A name that is not declared here is not written yet. x	no
+1	import_inner_wins	import_inner_wins.lm2	Root\run	3	no
+1	letters_bigint_reply	../programs/letters_bigint_reply.lm2	-	0	no
+1	copied_reads	copied_reads.lm2	CopiedReads\turn	0	no
+2	copy_path_read_refused	../programs/copy_path_read_refused.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	no
+2	copy_frame_shared	../programs/copy_frame_shared.lm2	Probe\run	7	no
+2	copy_frame_other	../programs/copy_frame_other.lm2	Probe\run	8	no
+2	copy_frame_store	../programs/copy_frame_store.lm2	Probe\run	33	no
+2	copy_own_method	../programs/copy_own_method.lm2	Probe\run	13	no
+1	inner_every_bigint	../programs/inner_every_bigint.lm2	Probe\run	1	no
+1	inner_every_decimal	../programs/inner_every_decimal.lm2	Probe\run	1	no
+1	failure_payload_c_probe	../programs/failure_payload_c_probe.lm2	-	0	no
+1	letters_bigint_failure	../programs/letters_bigint_failure.lm2	-	0	no
+3	memory_many_comments	../programs/fence/memory_many_comments.lmx	Probe\run	0	no
+1	import_own_group_own_bare	../programs/import_own_group_own_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	no
+1	import_own_group_own_0	../programs/import_own_group_own_0.lm2	Probe\run	1	no
+1	import_own_group_own_1	../programs/import_own_group_own_1.lm2	Probe\run	6	no
+1	import_own_method_own_bare	../programs/import_own_method_own_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	no
+1	import_own_method_own_0	../programs/import_own_method_own_0.lm2	Probe\run	6	no
+1	import_own_method_own_1	../programs/import_own_method_own_1.lm2	Probe\run	2	no
+1	import_own_called_bare	../programs/import_own_called_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name read in Probe\run	no
+1	import_own_called_0	../programs/import_own_called_0.lm2	Probe\run	3	no
+1	import_own_called_1	../programs/import_own_called_1.lm2	Probe\run	8	no
+1	import_own_group_both_bare	../programs/import_own_group_both_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name k in Probe\run	no
+1	import_own_group_both_0	../programs/import_own_group_both_0.lm2	Probe\run	6	no
+1	import_own_group_both_1	../programs/import_own_group_both_1.lm2	Probe\run	1	no
+1	import_own_inner_own	../programs/import_own_inner_own.lm2	Probe\run	2	no
+1	import_own_inner_import	../programs/import_own_inner_import.lm2	Probe\run	6	no
+1	import_own_outer	../programs/import_own_outer.lm2	Outer\Probe\run	6	no
+1	import_own_same_twice	../programs/import_own_same_twice.lm2	Probe\run	6	no
+1	numbered_const_own_last	../programs/numbered_const_own_last.lm2	Probe\run	21	no
+1	import_own_path_method	../programs/import_own_path_method.lm2	Probe\run	3	no
+1	import_own_path_group	../programs/import_own_path_group.lm2	Probe\run	5	no
+1	import_own_group_bare	../programs/import_own_group_bare.lm2	Probe\run	refused:11 the name is declared more than once at this level; write (i)name tool in Own\asked\run	no
+1	import_own_group_inside	../programs/import_own_group_inside.lm2	Probe\run	5	no
+1	import_own_path_value	../programs/import_own_path_value.lm2	Probe\run	2	no

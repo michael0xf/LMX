@@ -1,0 +1,86 @@
+# made-ancestor N=1, variant a (mac-haiku, 30 December 2026; mac-opus's bisection): the calls of tell are written from the root: Probe\Report\tell
+include: "<stdio.h>"
+
+Big:
+    f0 :int 1000
+    Worker:
+        mark :int 0
+        read:
+            return: int
+            of:
+                return: f0
+    Quiet:
+        mark :int 0
+        idle:
+            return: int
+            of:
+                return: 0
+
+Probe:
+    import: @layout
+    return: int
+    Report:
+        worker :@KernelLmx
+        return: int
+        tell:
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(worker)
+            if: graph = 0
+                return: 1
+            ancestor :@KernelLmx graph\parent
+            if: ancestor = 0
+                return: 2
+            thread_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(worker)
+            slots :@@ (cast: (@@) ancestor\storage)
+            count :size_t length(ancestor)
+            nonzero :int 0
+            zero :int 0
+            absent :int 0
+            named :int 0
+            at :size_t 0U
+            while: at < count
+                cell :@@ slots + at
+                at := at + 1U
+                if: cell@ = 0
+                    zero := zero + 1
+                else:
+                    nonzero := nonzero + 1
+                    if: Records\value\type_of((cast: (@byte) cell@)) = Types\arena_to_ref_lmx\absent_pointer(thread_arena)
+                        absent := absent + 1
+                    if: Names\arena_slot\lookup(thread_arena cell) != 0
+                        named := named + 1
+            seven :@@ slots + 0
+            name_seven :@KernelLmx Names\arena_slot\lookup(thread_arena seven)
+            value_seven :int (cast: (@int) seven@)@
+            bytes :size_t usage\bytes(thread_arena)
+            c.printf("length %d, non-zero %d, zero %d, absent %d, named %d\n" (cast: (int) count) nonzero zero absent named)
+            c.printf("f0 name ")
+            if: name_seven != 0
+                c.printf("%.*s" (cast: (int) length(name_seven)) (cast: (@char) name_seven\storage))
+            else:
+                c.printf("-")
+            c.printf(" value %d, arena bytes %zu\n" value_seven bytes)
+            c.fflush(c.stdout)
+            return: 0
+        usage:
+            arena :@KernelArena
+            return: size_t
+            bytes:
+                total :size_t 0U
+                chunk :@KernelChunk arena\first
+                while: chunk != 0
+                    total += chunk\used
+                    chunk := chunk\next
+                return: total
+    run:
+        reader :@KernelLmx sys.thread(@Big\Worker)
+        quiet :@KernelLmx sys.thread(@Big\Quiet)
+        if: reader = 0 || quiet = 0
+            return: 3
+        c.printf("reader\n")
+        c.fflush(c.stdout)
+        Probe\Report\tell(reader)
+        c.printf("quiet\n")
+        c.fflush(c.stdout)
+        Probe\Report\tell(quiet)
+        return: 0
+end: Probe

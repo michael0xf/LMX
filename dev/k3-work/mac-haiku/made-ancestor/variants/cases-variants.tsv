@@ -1,0 +1,5 @@
+# case	test file	entry	expected exit	note
+made_ancestor_n1_a	made_ancestor_n1_a.lm2	Probe\run	0	made-ancestor N=1 variant a (plain)
+made_ancestor_n1_b	made_ancestor_n1_b.lm2	Probe\run	0	made-ancestor N=1 variant b (plain)
+made_ancestor_n1_c	made_ancestor_n1_c.lm2	Probe\run	0	made-ancestor N=1 variant c (plain)
+made_ancestor_n1_abc	made_ancestor_n1_abc.lm2	Probe\run	0	made-ancestor N=1 variant abc (plain)

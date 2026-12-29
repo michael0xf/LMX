@@ -3,34 +3,24 @@
 <a id="tools"></a>
 Откройте каталог в [LMX Commander](read.html?doc=commander&lang=ru#tools). Нажмите **Alt+Y** или выберите **Tools** в верхней строке. Подведите курсор к приложению и нажмите **Enter**. Если оно занимает одну панель, по **Tab** можно перейти в соседнюю и открыть второе приложение.
 
-В [кандидате на выпуск 230-r1](https://github.com/michael0xf/LMX/tree/main/dev/commander/releases/230-r1) есть десять новых инструментов и редактор GIF в Paint. Эти инструменты появились после [подписанного выпуска 229-r3](verify-downloads.ru.md#commander). Для кандидата опубликованы контрольные суммы. Подписи издателя у него пока нет.
+В [Commander 233-r1](read.html?doc=keyboard&lang=ru#download) для форматирования JSON, смены переносов строк, URL-кодирования и просмотра Hex-дампа выберите файл и нажмите **Alt+Y**. Эти команды находятся прямо в меню **Tools**. Для поиска нажмите **Ctrl+G** и введите часть названия.
+
+[Приложения](#applications) · [Файловый менеджер](#commander) · [Калькулятор](#calculator) · [MP3-плеер](#player) · [Блокнот](#notes) · [Архивы ZIP](#archives) · [Процессы и терминалы](#processes)
+
+[LMX Paint](#paint) · [Терминал SSH](#ssh) · [LMX Math](#math) · [LMX IDE](#ide) · [Навигатор по базам данных](#database) · [Чат с агентом](#chat) · [Клава](#keyboard)
+
+[Построитель микросервисов](#service) · [API для агентов](#agents) · [MCP-сервер](#mcp) · [Интерпретатор LMX](#interpreter)
 
 [Таблицы](#tables) · [QR-код](#qr) · [Переименование](#rename) · [Собрать PDF](#pdf) · [Редактор звука](#audio) · [GPS-треки](#gps)
 
-[Дубликаты](#duplicates) · [Markdown](#markdown) · [Навигатор JSON](#json) · [Обработка фото](#photos) · [GIF в Paint](#gif)
+[Дубликаты](#duplicates) · [Markdown](#markdown) · [Навигатор JSON](#json) · [Пакетная обработка фото](#photos) · [GIF в LMX Paint](#gif)
 
-[Статистика текста](#text-stats) · [Навигатор XML](#xml) · [Сравнение байтов](#bytes) · [Контрольные суммы](#checksums) · [JSON Lines](#json-lines) · [Проверка ZIP](#zip-check) · [Гистограмма байтов](#histogram) · [Сведения об изображении](#image-stats) · [Base64](#base64)
+[Статистика текста](#text-stats) · [Навигатор XML](#xml) · [Сравнение байтов](#bytes) · [Контрольные суммы](#checksums) · [JSON Lines](#json-lines) · [Проверка ZIP](#zip-check) · [Гистограмма байтов](#histogram) · [Сведения об изображении](#image-stats)
+
+[Base64](#base64) · [Форматирование JSON](#json-format) · [Переносы строк](#line-endings) · [URL-кодирование](#url-codec) · [Hex-дамп](#hex-dump)
 
 <a id="applications"></a>
 ## Приложения
-
-- [Файловый менеджер LMX Commander](read.html?doc=commander&lang=ru) — [выделяйте файлы из разных каталогов](read.html?doc=commander&lang=ru#selection) одной группой, [открывайте и редактируйте их](read.html?doc=commander&lang=ru#view), копируйте на [другой компьютер](read.html?doc=commander&lang=ru#remote).
-- [Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) — [копируйте и переносите строки и отдельные ячейки](read.html?doc=db-navigator&lang=ru#records) между таблицами SQLite, MySQL, PostgreSQL и коллекциями MongoDB.
-- [Построитель микросервисов](read.html?doc=microservice&lang=ru#service) входит в полный комплект. В каталоге с описанием `service.lmx` запустите из командной строки `mix service > generated.lm2`. Построитель создаст исходники службы, включая точку входа в `program.lm2`.
-- [Блокнот](read.html?doc=notes&lang=ru) с [удалённой массовой правкой](read.html?doc=commander&lang=ru#shared-replace). У каждого участника [общего документа Mix](read.html?doc=commander&lang=ru#wwm) свой курсор и свой черновик. **Ctrl+Z** отменяет ваши правки, сохраняя изменения коллег.
-- [Чат с агентом](read.html?doc=chat&lang=ru) открывается рядом с каталогом или редактором по **Alt+A**. Включите нужные строки в вопрос. Перед отправкой нажмите **F2 → Что видит агент**.
-- [Локальный API для агентов](read.html?doc=agents&lang=ru) позволяет узнать, какой документ открыт и что в нём выделено.
-- [MCP-сервер по HTTP](read.html?doc=agents&lang=ru#mcp) в полной сборке позволяет подключить агента к работающему приложению по сети.
-- [Интерпретатор LMX](read.html?doc=language&lang=ru#interpreter) в полной сборке запускает программы без внешнего компилятора.
-- [LMX Paint](read.html?doc=paint&lang=ru) в оконной версии открывается по **F4** на изображении. Меняйте размер [рисунка](read.html?doc=paint&lang=ru#size) и [холста](read.html?doc=paint&lang=ru#canvas) по отдельности. В одной панели правьте пиксели [под лупой](read.html?doc=paint&lang=ru#lens), в другой оценивайте результат в натуральную величину. По **F2** можно [сменить формат](read.html?doc=paint&lang=ru#save) или [вложить JPEG в PDF и извлечь обратно](read.html?doc=paint&lang=ru#pages) без повторного сжатия.
-- [Встроенный терминал SSH](read.html?doc=ssh&lang=ru) доступен в окне и в терминальной версии. Выберите **Alt+Y → Приложения → SSH — Подключения**. Во время сеанса **Ctrl+O** возвращает управление Commander, **Enter** в панели сеанса передаёт его удалённой программе.
-- [LMX Math](read.html?doc=math&lang=ru) в оконной версии откройте через **Alt+Y → Приложения → LMX Math**. Выберите демонстрацию и меняйте параметры. **F2** возвращает исходные значения.
-- [Калькулятор](read.html?doc=calculator&lang=ru) хранит историю вычислений. Выберите прежнее выражение, чтобы поправить его или продолжить расчёт с полученным результатом.
-- [MP3-плеер](read.html?doc=player&lang=ru) в окне воспроизводит записи из выбранного каталога. **Esc** скрывает плеер, музыка продолжает звучать. В терминальной версии для запуска плеера нужен отдельный модуль `player`.
-- [Клава](read.html?doc=keyboard&lang=ru) в оконной версии открывается по **Alt+K**. Она занимает половину активной панели. В другой половине остаётся документ или терминал.
-- [Архивы ZIP](read.html?doc=archives&lang=ru) — загляните в архив без распаковки.
-- [Процессы и терминалы](read.html?doc=processes&lang=ru) — запустите команду и вернитесь к ней через список сеансов **Alt+T**. В оконной версии терминал можно открыть в панели рядом с документом.
-- [LMX IDE](read.html?doc=ide&lang=ru) есть уже в полной сборке 229-r3. Проверьте синтаксис по **F5**, запустите текст с несохранёнными правками по **F9** и посмотрите вывод по **F6**.
 
 [![Меню Tools в левой панели Commander](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
 
@@ -40,8 +30,93 @@
 
 [![Встроенные программы и ярлыки Linux с их значками.](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)
 
+<a id="commander"></a>
+### Файловый менеджер
+
+[Файловый менеджер LMX Commander](read.html?doc=commander&lang=ru) — [выделяйте файлы из разных каталогов](read.html?doc=commander&lang=ru#selection) одной группой, [открывайте и редактируйте их](read.html?doc=commander&lang=ru#view), копируйте на [другой компьютер](read.html?doc=commander&lang=ru#remote).
+
+<a id="calculator"></a>
+### Калькулятор
+
+Откройте **Alt+Y → Калькулятор**, введите `(120+80)*1.15` и нажмите **Enter**. [Калькулятор](read.html?doc=calculator&lang=ru) хранит историю вычислений. Выберите прежнее выражение, чтобы поправить его или продолжить расчёт с полученным результатом.
+
+<a id="player"></a>
+### MP3-плеер
+
+[MP3-плеер](read.html?doc=player&lang=ru) в окне воспроизводит записи из выбранного каталога. **Esc** скрывает плеер, музыка продолжает звучать. В терминальной версии для запуска плеера нужен отдельный модуль `player`.
+
+<a id="notes"></a>
+### Блокнот
+
+[Блокнот](read.html?doc=notes&lang=ru) с [удалённой массовой правкой](read.html?doc=commander&lang=ru#shared-replace). У каждого участника [общего документа Mix](read.html?doc=commander&lang=ru#wwm) свой курсор и свой черновик. **Ctrl+Z** отменяет ваши правки, сохраняя изменения коллег.
+
+<a id="archives"></a>
+### Архивы ZIP
+
+Выберите ZIP-файл и откройте **Alt+Y → Архивы ZIP**. Сравните [список файлов в архиве](read.html?doc=archives&lang=ru) с содержимым соседнего каталога без распаковки. Для проверки целостности откройте [Проверку ZIP](#zip-check).
+
+<a id="processes"></a>
+### Процессы и терминалы
+
+[Процессы и терминалы](read.html?doc=processes&lang=ru) — запустите команду и вернитесь к ней через список сеансов **Alt+T**. В оконной версии терминал можно открыть в панели рядом с документом.
+
+<a id="paint"></a>
+### LMX Paint
+
+[LMX Paint](read.html?doc=paint&lang=ru) в оконной версии открывается по **F4** на изображении. Меняйте размер [рисунка](read.html?doc=paint&lang=ru#size) и [холста](read.html?doc=paint&lang=ru#canvas) по отдельности. В одной панели правьте пиксели [под лупой](read.html?doc=paint&lang=ru#lens), в другой оценивайте результат в натуральную величину. По **F2** можно [сменить формат](read.html?doc=paint&lang=ru#save) или [вложить JPEG в PDF и извлечь обратно](read.html?doc=paint&lang=ru#pages) без повторного сжатия.
+
+<a id="ssh"></a>
+### Терминал SSH
+
+[Встроенный терминал SSH](read.html?doc=ssh&lang=ru) доступен в окне и в терминальной версии. Выберите **Alt+Y → Приложения → SSH — Подключения**. Во время сеанса **Ctrl+O** возвращает управление Commander, **Enter** в панели сеанса передаёт его удалённой программе.
+
+<a id="math"></a>
+### LMX Math
+
+[LMX Math](read.html?doc=math&lang=ru) в оконной версии откройте через **Alt+Y → Приложения → LMX Math**. Выберите демонстрацию и меняйте параметры. **F2** возвращает исходные значения.
+
+<a id="ide"></a>
+### LMX IDE
+
+[LMX IDE](read.html?doc=ide&lang=ru) откройте через **Alt+Y → LMX IDE**. Проверьте синтаксис по **F5**, запустите текст с несохранёнными правками по **F9** и посмотрите вывод по **F6**.
+
+<a id="database"></a>
+### Навигатор по базам данных
+
+[Навигатор по базам данных](read.html?doc=db-navigator&lang=ru) — [копируйте и переносите строки и отдельные ячейки](read.html?doc=db-navigator&lang=ru#records) между таблицами SQLite, MySQL, PostgreSQL и коллекциями MongoDB.
+
+<a id="chat"></a>
+### Чат с агентом
+
+[Чат с агентом](read.html?doc=chat&lang=ru) открывается рядом с каталогом или редактором по **Alt+A**. Включите нужные строки в вопрос. Перед отправкой нажмите **F2 → Что видит агент**.
+
+<a id="keyboard"></a>
+### Клава
+
+[Клава](read.html?doc=keyboard&lang=ru) в оконной версии открывается по **Alt+K**. Она занимает половину активной панели. В другой половине остаётся документ или терминал.
+
+<a id="service"></a>
+### Построитель микросервисов
+
+[Построитель микросервисов](read.html?doc=microservice&lang=ru#service) входит в полный комплект. В каталоге с описанием `service.lmx` запустите из командной строки `mix service > generated.lm2`. Построитель создаст исходники службы, включая точку входа в `program.lm2`.
+
+<a id="agents"></a>
+### API для агентов
+
+[Локальный API для агентов](read.html?doc=agents&lang=ru) позволяет узнать, какой документ открыт и что в нём выделено.
+
+<a id="mcp"></a>
+### MCP-сервер
+
+[MCP-сервер по HTTP](read.html?doc=agents&lang=ru#mcp) в полной сборке позволяет подключить агента к работающему приложению по сети.
+
+<a id="interpreter"></a>
+### Интерпретатор LMX
+
+[Интерпретатор LMX](read.html?doc=language&lang=ru#interpreter) в полной сборке запускает программы без внешнего компилятора.
+
 <a id="commander-230"></a>
-## Приложения в кандидате 230-r1
+## Работа в двух панелях
 
 В каталоге нажмите **Alt+Y** и выберите приложение по имени. **Tab** меняет активную панель, **Ctrl+U** переставляет панели, **F3** разворачивает и сворачивает текущую панель. **Esc** закрывает меню или возвращает на предыдущий экран.
 

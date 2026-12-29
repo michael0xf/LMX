@@ -3,34 +3,24 @@
 <a id="tools"></a>
 Open a directory in [LMX Commander](read.html?doc=commander&lang=en#tools). Press **Alt+Y** or click **Tools** on the top row. Choose an application and press **Enter**. If it occupies one panel, press **Tab** to move to the other and open another application there.
 
-The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/commander/releases/230-r1) includes ten new tools and a GIF editor in Paint. These tools were added after the [signed 229-r3 release](verify-downloads.en.md#commander). Candidate downloads include checksums and are unsigned.
+In [Commander 233-r1](read.html?doc=keyboard&lang=en#download), select a file and press **Alt+Y** to format JSON, convert line endings, encode a URL or view a hex dump. These commands are directly on the **Tools** menu. Press **Ctrl+G** and type part of a name to search.
+
+[Applications](#applications) · [File manager](#commander) · [Calculator](#calculator) · [MP3 player](#player) · [Notepad](#notes) · [ZIP archives](#archives) · [Processes and terminals](#processes)
+
+[LMX Paint](#paint) · [SSH terminal](#ssh) · [LMX Math](#math) · [LMX IDE](#ide) · [Database navigator](#database) · [Agent chat](#chat) · [Klava](#keyboard)
+
+[Microservice builder](#service) · [Local API](#agents) · [MCP server](#mcp) · [LMX interpreter](#interpreter)
 
 [Tables](#tables) · [QR code](#qr) · [Batch rename](#rename) · [Assemble PDF](#pdf) · [Audio editor](#audio) · [GPS tracks](#gps)
 
-[Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
+[Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in LMX Paint](#gif)
 
-[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check) · [Byte histogram](#histogram) · [Image information](#image-stats) · [Base64](#base64)
+[Text statistics](#text-stats) · [XML navigator](#xml) · [Byte comparison](#bytes) · [Checksums](#checksums) · [JSON Lines](#json-lines) · [ZIP verification](#zip-check) · [Byte histogram](#histogram) · [Image information](#image-stats)
+
+[Base64](#base64) · [JSON formatter](#json-format) · [Line endings](#line-endings) · [URL encoding](#url-codec) · [Hex dump](#hex-dump)
 
 <a id="applications"></a>
 ## Applications
-
-- [LMX Commander file manager](read.html?doc=commander&lang=en) — [select files across directories](read.html?doc=commander&lang=en#selection) as a group, [view and edit them](read.html?doc=commander&lang=en#view) or copy them to [another computer](read.html?doc=commander&lang=en#remote).
-- [Database navigator](read.html?doc=db-navigator&lang=en) — [copy or move rows and individual cells](read.html?doc=db-navigator&lang=en#records) between SQLite, MySQL and PostgreSQL tables and MongoDB collections.
-- The full package includes the [microservice builder](read.html?doc=microservice&lang=en#service). In the directory containing `service.lmx`, run `mix service > generated.lm2` from the command line. The builder generates the service source code and writes its entry point to `program.lm2`.
-- [Notepad](read.html?doc=notes&lang=en) with [remote bulk editing](read.html?doc=commander&lang=en#shared-replace). Each contributor to a [shared Mix document](read.html?doc=commander&lang=en#wwm) has a separate cursor and draft. **Ctrl+Z** undoes your edits and preserves your colleagues’ changes.
-- [Agent chat](read.html?doc=chat&lang=en) opens beside a directory or editor when you press **Alt+A**. Include the relevant lines in your question. Before sending it, press **F2 → Что видит агент** (What the agent sees).
-- [Local API for agents](read.html?doc=agents&lang=en) — inspect the current document and selection.
-- The [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) in the full build lets an agent connect to a running application over the network.
-- The [LMX interpreter](read.html?doc=language&lang=en#interpreter) in the full build runs programs without an external compiler.
-- [LMX Paint](read.html?doc=paint&lang=en) opens with **F4** on an image in the windowed edition. Resize the [image](read.html?doc=paint&lang=en#size) and [canvas](read.html?doc=paint&lang=en#canvas) independently. Edit pixels [under a magnifier](read.html?doc=paint&lang=en#lens) in one panel and see the result at actual size in the other. Press **F2** to [convert formats](read.html?doc=paint&lang=en#save) or [put a JPEG into a PDF and extract it again](read.html?doc=paint&lang=en#pages) without recompression.
-- The [built-in SSH terminal](read.html?doc=ssh&lang=en) is available in both editions. Choose **Alt+Y → Приложения → SSH — Подключения** (Applications → SSH connections). **Ctrl+O** gives control back to Commander. Press **Enter** in the session panel to resume typing in the remote program.
-- Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → Приложения → LMX Math**. Choose a demonstration and change its parameters. **F2** restores the initial values.
-- [Calculator](read.html?doc=calculator&lang=en) keeps a history of calculations. Select an earlier expression to edit it or use its result in a new calculation.
-- The [MP3 player](read.html?doc=player&lang=en) in the windowed edition plays tracks from the selected directory. **Esc** hides the player while the music continues. The terminal edition requires the separate `player` module.
-- [Klava](read.html?doc=keyboard&lang=en) opens with **Alt+K** in the windowed edition. It takes up half the active panel. The document or terminal stays in the other half.
-- [ZIP archives](read.html?doc=archives&lang=en) — browse the contents of an archive without extracting it.
-- [Processes and terminals](read.html?doc=processes&lang=en) let you start a command and return to its session with **Alt+T**. In the windowed edition you can open a terminal beside a document.
-- [LMX IDE](read.html?doc=ide&lang=en) is available in the full 229-r3 build. Check syntax with **F5**, run the source including unsaved edits with **F9** and see the output with **F6**.
 
 [![Tools menu in the left Commander panel](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
 
@@ -40,8 +30,93 @@ Select a program and press **Enter**. For a Linux shortcut, Commander opens the 
 
 [![Internal commands and Linux applications with their icons.](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)
 
+<a id="commander"></a>
+### File manager
+
+[LMX Commander file manager](read.html?doc=commander&lang=en) — [select files across directories](read.html?doc=commander&lang=en#selection) as a group, [view and edit them](read.html?doc=commander&lang=en#view) or copy them to [another computer](read.html?doc=commander&lang=en#remote).
+
+<a id="calculator"></a>
+### Calculator
+
+Choose **Alt+Y → Калькулятор**, enter `(120+80)*1.15` and press **Enter**. [Calculator](read.html?doc=calculator&lang=en) keeps a history of calculations. Select an earlier expression to edit it or use its result in a new calculation.
+
+<a id="player"></a>
+### MP3 player
+
+The [MP3 player](read.html?doc=player&lang=en) in the windowed edition plays tracks from the selected directory. **Esc** hides the player while the music continues. The terminal edition requires the separate `player` module.
+
+<a id="notes"></a>
+### Notepad
+
+[Notepad](read.html?doc=notes&lang=en) with [remote bulk editing](read.html?doc=commander&lang=en#shared-replace). Each contributor to a [shared Mix document](read.html?doc=commander&lang=en#wwm) has a separate cursor and draft. **Ctrl+Z** undoes your edits and preserves your colleagues’ changes.
+
+<a id="archives"></a>
+### ZIP archives
+
+Select a ZIP file and choose **Alt+Y → Архивы ZIP**. Compare the [archive listing](read.html?doc=archives&lang=en) with the other directory without extracting files. To check integrity, use [ZIP verification](#zip-check).
+
+<a id="processes"></a>
+### Processes and terminals
+
+[Processes and terminals](read.html?doc=processes&lang=en) let you start a command and return to its session with **Alt+T**. In the windowed edition you can open a terminal beside a document.
+
+<a id="paint"></a>
+### LMX Paint
+
+[LMX Paint](read.html?doc=paint&lang=en) opens with **F4** on an image in the windowed edition. Resize the [image](read.html?doc=paint&lang=en#size) and [canvas](read.html?doc=paint&lang=en#canvas) independently. Edit pixels [under a magnifier](read.html?doc=paint&lang=en#lens) in one panel and see the result at actual size in the other. Press **F2** to [convert formats](read.html?doc=paint&lang=en#save) or [put a JPEG into a PDF and extract it again](read.html?doc=paint&lang=en#pages) without recompression.
+
+<a id="ssh"></a>
+### SSH terminal
+
+The [built-in SSH terminal](read.html?doc=ssh&lang=en) is available in both editions. Choose **Alt+Y → Приложения → SSH — Подключения** (Applications → SSH connections). **Ctrl+O** gives control back to Commander. Press **Enter** in the session panel to resume typing in the remote program.
+
+<a id="math"></a>
+### LMX Math
+
+Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → Приложения → LMX Math**. Choose a demonstration and change its parameters. **F2** restores the initial values.
+
+<a id="ide"></a>
+### LMX IDE
+
+[LMX IDE](read.html?doc=ide&lang=en) opens from **Alt+Y → LMX IDE**. Check syntax with **F5**, run the source including unsaved edits with **F9** and see the output with **F6**.
+
+<a id="database"></a>
+### Database navigator
+
+[Database navigator](read.html?doc=db-navigator&lang=en) — [copy or move rows and individual cells](read.html?doc=db-navigator&lang=en#records) between SQLite, MySQL and PostgreSQL tables and MongoDB collections.
+
+<a id="chat"></a>
+### Agent chat
+
+[Agent chat](read.html?doc=chat&lang=en) opens beside a directory or editor when you press **Alt+A**. Include the relevant lines in your question. Before sending it, press **F2 → Что видит агент** (What the agent sees).
+
+<a id="keyboard"></a>
+### Klava
+
+[Klava](read.html?doc=keyboard&lang=en) opens with **Alt+K** in the windowed edition. It takes up half the active panel. The document or terminal stays in the other half.
+
+<a id="service"></a>
+### Microservice builder
+
+The full package includes the [microservice builder](read.html?doc=microservice&lang=en#service). In the directory containing `service.lmx`, run `mix service > generated.lm2` from the command line. The builder generates the service source code and writes its entry point to `program.lm2`.
+
+<a id="agents"></a>
+### Local API
+
+[Local API for agents](read.html?doc=agents&lang=en) — inspect the current document and selection.
+
+<a id="mcp"></a>
+### MCP server
+
+The [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) in the full build lets an agent connect to a running application over the network.
+
+<a id="interpreter"></a>
+### LMX interpreter
+
+The [LMX interpreter](read.html?doc=language&lang=en#interpreter) in the full build runs programs without an external compiler.
+
 <a id="commander-230"></a>
-## Applications in the 230-r1 release candidate
+## Working with two panels
 
 Press **Alt+Y** in a directory and choose an application. The instructions below include the Russian menu labels displayed in Commander. **Tab** switches panels, **Ctrl+U** swaps them and **F3** expands or restores the active panel. **Esc** closes a menu or takes you back one screen.
 

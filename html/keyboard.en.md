@@ -88,6 +88,9 @@ Eligible words contain 5–32 lowercase letters from one alphabet and at least o
 
 To use a separate agent, set both environment variables. Use `LMX_KEYBOARD_URL` for the service address and `LMX_KEYBOARD_MODEL` for the model name. If only one variable is set or either is empty, correction stays off. To use the chat settings again, unset both variables and restart Commander.
 
+<a id="download"></a>
+## Download and run
+
 **Commander 233-r1 with Klava** · unsigned · [Linux x86-64 · glibc 2.38+](downloads/233-r1/LMX-Commander-233-r1-linux-x86_64.zip) · [Windows x64](downloads/233-r1/LMX-Commander-233-r1-windows-x64.zip) · [SHA-256](downloads/233-r1/SHA256SUMS)
 
 Extract the entire folder. On Linux run `./window/lmx_commander`. On Windows open `window\lmx_commander.exe`. For terminal mode run the program in `terminal`. These archives include SQLite. For external database clients and the `mix` networking kit, download the [full edition](verify-downloads.en.md#commander).

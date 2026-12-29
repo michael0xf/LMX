@@ -26,3 +26,13 @@ The times in nanoseconds were noise and are not given. No interpreted write was 
 
 Places that take an address inside an immutable value (mac-finder, dev/k3-work/mac-finder/IMMUTABLE-ADDRESSES-20261229.tsv): in the acceptance 26 of a Structure, none of a primitive or of an element (the two it lists were
 my own probes), 10 unclear; in translated code none is possible, the translator refuses them since 22 December.
+
+## Step 2 stands (29 December, macOS, over base233 = 233D)
+
+Laid in this order: modifier-tables/apply.py, lmx-dev/review/astra/mail/modifiers.patch, mac-sonnet/modifier-readers/apply.py, immutable-address/apply.py. Three generations equal, C 43ed2edc94702b3c,
+pointers clean; the answer of the tables is that of the climb on 503 286 addresses of 503 286; the 13 rows of ACCEPTANCE-ROWS.tsv, 13 right. The neighbours (346 rows) are run apart; the whole table and Linux are not run.
+
+Two things base233 brought: the builder works in an arena of its own and the Emit makes the graph again in the owner's, so the marks are set by the Emit; and a path to an immutable number was written
+as its literal, which has no address, so the operand of `@` stays a place (walk.lm2, `address_of`).
+
+**What it does not catch, by the form chosen:** an address that compiled L2 computed itself, walking the cells, or got from C, or took by `@` in compiled code, and handed to the interpreter.

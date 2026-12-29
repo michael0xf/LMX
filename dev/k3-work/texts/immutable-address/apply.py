@@ -113,6 +113,51 @@ w=w[:i]+w[w.index(e)+len(e):]
 c='&& Walk\\state_slot_text_to_int\\immutable_address(state (cast: (@@) holder\\storage) text) != 0\n                    return: 1\n'
 if w.count(c)!=1: sys.exit('walk.lm2: the call of the refused address')
 j=w.index(c); k=w.rindex('\n',0,j)+1; w=w[:k]+w[j+len(c):]
+# the operand of `@` is a place: a path to an immutable number is written as the read of the graph there, not as its literal
+def one(a,b):
+    global w
+    if w.count(a)!=1: sys.exit('walk.lm2: %d places of %r'%(w.count(a),a[:80]))
+    w=w.replace(a,b)
+one('''                if: WalkText\\arena_slot_to_int\\value_text(arena place text) != 0
+                    return: 2
+                return: 1
+            path:
+''','''                # the operand of `@` is a place, not a number
+                if: state\\address_of = slot
+                    return: 0
+                if: WalkText\\arena_slot_to_int\\value_text(arena place text) != 0
+                    return: 2
+                return: 1
+            path:
+''')
+one('''                outcome :int Walk\\state_slot_text_to_int\\node(state (cast: (@@) holder\\storage) text)
+                if: outcome != 0
+                    return: outcome
+                if: LowerOut\\text_char_to_int\\put(text \')\') != 0
+                    return: 2
+                return: 0
+            # an operation of one after its operand''','''                operand :@@ (cast: (@@) holder\\storage)
+                while: Printer\\arena_place\\field(arena operand) = Printer\\field\\group && length((cast: (@KernelLmx) operand@)) = 1U
+                    operand := (cast: (@@) ((cast: (@KernelLmx) operand@))\\storage)
+                address_before :@@ state\\address_of
+                state\\address_of := 0
+                if: Walk\\lmx_text_to_int\\among(Operations\\list_name_to_ref_lmx\\sign(state\\ops Names\\arena_slot\\lookup(arena slot)) "@") != 0
+                    state\\address_of := operand
+                outcome :int Walk\\state_slot_text_to_int\\node(state (cast: (@@) holder\\storage) text)
+                state\\address_of := address_before
+                if: outcome != 0
+                    return: outcome
+                if: LowerOut\\text_char_to_int\\put(text \')\') != 0
+                    return: 2
+                return: 0
+            # an operation of one after its operand''')
+ed('kernel/layout.lm2',[('''        WalkState:
+            arena :@KernelArena
+''','''        WalkState:
+            arena :@KernelArena
+            # the operand of the `@` being written, 0 where none is: it is a place, so a path to an immutable number is not written as its literal
+            address_of :@@
+''',1)])
 # the words name the section, never a line
 wr('kernel/walk.lm2',w)
 for f in ('kernel/walk.lm2','kernel/interpreter.lm2','kernel/names.lm2'):

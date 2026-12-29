@@ -26,3 +26,14 @@ What the number is, said plainly:
   arenas. They are not the same measure and are not to be subtracted from this one.
 - At exit everything is released (185 blocks, 31 KB by `leaks --atExit`), so the measure is taken while the graph is loaded:
   the tool with no arguments, stopped under lldb at its first write to the terminal.
+
+## The fifth return (final3 against final), measured by measure.sh (mac-haiku, 28 December 2026)
+
+`sh dev/k3-work/mac/memory/measure.sh build/mac/final/3/lmx build/mac/final3/3/lmx`, through the window (one job), M1, macOS. Three starts each.
+
+| tool | Physical footprint | heap while the graph is loaded | resident of the three starts, MB | peak footprint of the three starts, MB |
+|---|---|---|---|---|
+| final (before the fifth return) | 111.8M | 263 nodes, 102 706 752 bytes | 118.1 / 118.5 / 119.4 | 117.1 / 117.4 / 118.4 |
+| final3 (with the fifth return) | 112.3M | 253 nodes, 102 397 264 bytes | 118.8 / 118.9 / 118.8 | 117.8 / 117.9 / 117.8 |
+
+Reading: at the point where the graph is loaded, final3 holds 309 488 bytes less in the heap (about 302 KiB, 0.30 %) in 10 fewer nodes. The physical footprint and the resident size of the starts are not lower: final3 is 0.5 MB higher there. So the measure of the start shows the fifth return only as about 302 KiB of heap; it gives no saving in footprint at the start. A saving of the return on a run that frees memory is not measured here.

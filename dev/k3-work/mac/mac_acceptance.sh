@@ -18,7 +18,8 @@ mkdir -p "$OUT.work/bin" "$OUT.work/checkout/lmx-dev" || exit 2
 WORK=$(cd "$OUT.work" && pwd)
 OUT="${WORK%.work}"
 cp -R "$GEN/sources" "$WORK/checkout/lmx-dev/kernel-3" || exit 2
-ln -s "$ROOT/tests" "$WORK/checkout/tests" || exit 2
+# LMX_TESTS_DIR: the folder that stands as tests/ in the root of the run, as in the script of WSL (a release whose parser samples are not yet in the repository)
+ln -s "${LMX_TESTS_DIR:-$ROOT/tests}" "$WORK/checkout/tests" || exit 2
 ln -s "$ROOT/html" "$WORK/checkout/html" || exit 2
 ln -s "$ROOT/docs" "$WORK/checkout/docs" || exit 2
 ln -s "$ROOT/third_party" "$WORK/checkout/third_party" || exit 2

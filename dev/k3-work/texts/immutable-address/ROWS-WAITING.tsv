@@ -1,0 +1,4 @@
+# these wait for a form of the interpreter: an Array given to sys.resize by a path («a place of this TYPE is not interpreted yet»); im_resize_letter answers 126 today by these words, not by the rule
+im_resize_letter	../programs/im_resize_letter.lm2	-	126	the length of an immutable Array does not change (a case of mac-haiku) (LMX_semantics 9.3.2); the interpreter, by a letter
+im_resize_free_letter	../programs/im_resize_free_letter.lm2	-	37	a free Array beside it grows as before (LMX_semantics 9.3.2); the interpreter, by a letter
+im_resize_reserve_letter	../programs/im_resize_reserve_letter.lm2	-	212	a reserve changes neither the length nor the values: an immutable Array takes it (LMX_semantics 9.3.2); the interpreter, by a letter

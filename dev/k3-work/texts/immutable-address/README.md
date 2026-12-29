@@ -45,3 +45,8 @@ tests/im_compiled.lm2, exit 0: the write by the interpreter is refused through a
 **The rows at the start** (tests/marks_count.lm2): `const` 130 and `immutable` 227, before step 2 and after it.
 
 **What it does not catch, by the form chosen:** an address that compiled L2 computed itself, walking the cells, or got from C.
+
+## sys.resize under `immutable` (29 December, a case of mac-haiku)
+
+The translator refuses it by the words of a store where the path is written; the method itself asks the table, so a pointer is caught on both roads. sys.reserve changes neither the length nor the values and passes.
+Rows: im_resize, im_resize_pointer (both roads), im_resize_free, im_resize_reserve. By a letter an Array given to sys.resize by a PATH is not interpreted at all, whatever it stands under: ROWS-WAITING.tsv.

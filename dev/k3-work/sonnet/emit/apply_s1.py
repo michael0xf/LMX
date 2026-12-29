@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Slice S1 of the builder written anew (dev/k3-actors/fable/BUILDER-AS-ACTOR-20261228.md) over refs/opus/graph1: the one method that reads a text builds in an arena of
+# Slice S1 of the builder written anew (dev/k3-actors/fable/BUILDER-AS-ACTOR-20261228.md) over refs/opus/graph5: the one method that reads a text builds in an arena of
 # the builder, and the Emit (kernel/emit.lm2, beside this file) makes the finished graph once in the caller's arena. Usage: apply_s1.py TREE
 import pathlib
 import shutil
@@ -31,6 +31,7 @@ mend(kernel / "layout.lm2", [("""        KernelArena:
             map :@AddressTableFields
             made :@@
             names :@@
+            table :@KernelLmx
             made_room :size_t
             spellings :@AddressTableFields
             texts :@@, atoms :@@

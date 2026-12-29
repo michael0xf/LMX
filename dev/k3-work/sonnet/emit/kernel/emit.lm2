@@ -54,9 +54,11 @@ immutable:
             emit :@KernelEmit
             value :@byte
             return: int
-            # value is met: a record of the builder's arena takes its place in the order, and a Structure is opened for its cells
+            # value is met: a record of the builder's arena takes its place in the order, and a Structure is opened for its cells. What a cell, a composite name or
+            # the header of a record of the builder holds is the builder's by construction, so nobody is asked whose it is; the two places where a record of the
+            # canonical arena may stand (a TYPE's target, what a pointer holds) ask before they call
             met:
-                if: value = 0 || emit\failed != 0 || Arena\arena_address\held_value(emit\from value) = 0
+                if: value = 0 || emit\failed != 0
                     return: 0
                 if: AddressTable\table_address\find(emit\map (cast: (@) value)) >= 0
                     return: 0
@@ -115,12 +117,16 @@ immutable:
                 type :@KernelLmx Records\value\type_of(value)
                 if: type = Types\arena_to_ref_lmx\meta(from)
                     return: 0
+                # the three descriptions of almost every record are canonical: they have nothing of the builder's behind them
                 described :@KernelLmx type
+                if: type = Types\arena_to_ref_lmx\structure(from) || type = Types\arena_to_ref_lmx\name(from) || type = Types\arena_to_ref_lmx\characters(from)
+                    described := 0
                 while: described != 0 && Arena\arena_address\held_value(from (cast: (@byte) described)) != 0
                     own :@KernelTypeFields (cast: (@KernelTypeFields) described\storage)
                     target :@KernelLmx (cast: (@KernelLmx) (own\target)@)
                     if: target != 0 && own\family = Types\arena_to_ref_lmx\structure(from)
-                        Emit\emit_value_to_int\met(emit (cast: (@byte) target))
+                        if: Arena\arena_address\held_value(from (cast: (@byte) target)) != 0
+                            Emit\emit_value_to_int\met(emit (cast: (@byte) target))
                         target := 0
                     described := target
                 if: Types\item\bytes(type) = 0U
@@ -160,13 +166,14 @@ immutable:
             return: @byte
             # what stands in `to` for value: value itself where it is not the builder's, else the record made for it
             mapped:
-                if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
+                if: value = 0
                     return: value
                 at :int AddressTable\table_address\find(emit\map (cast: (@) value))
-                if: at < 0 || emit\made[at] = 0
+                if: at >= 0 && emit\made[at] != 0
+                    return: (cast: (@byte) emit\made[at])
+                if: at >= 0 || Arena\arena_address\held_value(emit\from value) != 0
                     Emit\emit_text_to_int\fail(emit "a record that the walk did not reach")
-                    return: value
-                return: (cast: (@byte) emit\made[at])
+                return: value
             # what a pointer of the builder's holds, in `to`: a record, or the same place inside the storage of the copy of its Array
             pointed:
                 if: value = 0 || Arena\arena_address\held_value(emit\from value) = 0
@@ -367,23 +374,27 @@ immutable:
                     if: type = Types\arena_to_ref_lmx\meta(from)
                         emit\made[at] := (cast: (@) Emit\emit_type_to_ref_lmx\localize(emit (cast: (@KernelLmx) value)))
                     else:
-                        local :@KernelLmx Emit\emit_type_to_ref_lmx\localize(emit type)
-                        if: local != type
-                            ref :@@ (cast: (@@) ((cast: (@byte) emit\made[at]) - sizeof(@)))
-                            ref@ := (cast: (@) local)
+                        if: type != Types\arena_to_ref_lmx\structure(from) && type != Types\arena_to_ref_lmx\name(from) && type != Types\arena_to_ref_lmx\characters(from)
+                            local :@KernelLmx Emit\emit_type_to_ref_lmx\localize(emit type)
+                            if: local != type
+                                ref :@@ (cast: (@@) ((cast: (@byte) emit\made[at]) - sizeof(@)))
+                                ref@ := (cast: (@) local)
                     at += 1U
                 return: 0
             # the owner's table of names is made once, by the number of the names the graph brings: no table that was left behind stays with the owner
             reserved:
-                named :size_t 0U
+                from :@KernelArena emit\from
+                named :size_t emit\spellings\met_count
                 at :size_t 0U
                 while: at < emit\map\met_count && emit\failed = 0
                     name :@KernelLmx (cast: (@KernelLmx) emit\names[at])
-                    if: name != 0 && name != (cast: (@KernelLmx) emit\map\met[at])
+                    if: name != 0 && name != (cast: (@KernelLmx) emit\map\met[at]) && Records\value\type_of((cast: (@byte) emit\map\met[at])) != Types\arena_to_ref_lmx\name(from)
                         named += 1U
                     at += 1U
-                if: emit\failed = 0 && named != 0U && Names\arena_names_reserve\address_table(emit\to named) != 0
-                    Emit\emit_text_to_int\fail(emit "no memory for the table of names")
+                if: emit\failed = 0 && named != 0U
+                    if: Names\arena_names_reserve\address_table(emit\to named) != 0
+                        return: Emit\emit_text_to_int\fail(emit "no memory for the table of names")
+                    emit\table := Names\arena_name_table\made(emit\to named)
                 return: 0
             filled:
                 at :size_t 0U
@@ -553,8 +564,9 @@ immutable:
                         carried := (cast: (@KernelLmx) emit\texts[k])
                     else:
                         carried := (cast: (@KernelLmx) Emit\emit_value_to_ref_byte\mapped(emit (cast: (@byte) name)))
-                    if: Names\arena_address_record\bind(to (cast: (@) made) carried) != 0
+                    if: RowTable\arena_table_width_key_word_to_int\put(to emit\table 2U (cast: (@) made) (cast: (@) carried)) != 0
                         return: Emit\emit_text_to_int\fail(emit "a name that is not bound")
+                    to\binds := to\binds + 1U
                 if: Types\item\bytes(type) = 0U
                     return: 0
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)

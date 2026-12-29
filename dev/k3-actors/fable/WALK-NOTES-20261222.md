@@ -4380,3 +4380,18 @@ method, both roads, Model and a LATER Array unchanged. **Cost:** an instance is 
 included; sharing of immutable code is a later measure (speed; mac-opus brings today's cost and merge's).
 **My lesson of the night:** I turned a ruling round twice in three hours on one sentence each time. When he asks
 «какой тут баг», the answer is the bug and the choice of semantics is his; I say what each choice costs and wait.
+
+**Section 106, corrected the same hour: `m :Model` is no form of the language (29 Dec ~05:00; D, mine).** Opus: the
+kernel refuses a single `m :Model` by words, «a Structure declares no variables of its own TYPE». That is the book:
+semantics ru :487 («наличие её головы не объявляет переменную типа Model. Для переменных со структурными значениями
+используются типизированные указатели и `lmx`»), grammar 4.1. The author's order was about the elements of an Array
+(Astra's case). I had widened it to `m :Model` in my reading, in the letters and in the book sentences, without ground;
+withdrawn: the form stays refused, sentence 3 (ru :487) is dropped, the clause is deleted from sentence 1 and from the
+contract paragraph. The row `arr :[]Model [Model Model]` returns to the contract's table as it was (two new instances,
+the same maker; 13 declarations write it, mac-finder cf0823458).
+T0 as Opus decided (mac-sonnet's measure: 32 of 73 places can take a plain `find`; a translation of a small program
+interns 35 987 spellings): accepted, judge «a running program»; condition for T2: names are compared by address, so
+an intern through `work` finds the spelling in the graph's arena first and adds only into `work` — `work` has the
+graph's arena behind it in the chain of contexts. T2's table: dev/k3-work/mac-sonnet/t2/T2-TABLE.tsv (0edaea69d), 303
+places: work 197, product 35, the interpreter's 59, to be checked 12. Instances: mac-opus's
+`instance_owner_to_ref_lmx\merged` over merge's maker; both byte makers gone; generations and rows running.

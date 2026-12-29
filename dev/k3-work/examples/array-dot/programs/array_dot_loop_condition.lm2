@@ -1,0 +1,13 @@
+# in the condition of a loop the product is taken anew on each turn: v changes inside, so 7
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        v :[3]int [1 1 1]
+        w :[3]int [1 1 1]
+        i :int 0
+        while: i < (v [*] w)
+            i += 1
+            if: i = 1
+                v[0] := 5
+        return: i

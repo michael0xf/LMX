@@ -1,0 +1,14 @@
+# open vectors of different lengths fail as the program runs
+Dot:
+    a :[]int
+    b :[]int
+    return: int
+    of:
+        return: a [*] b
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        x :[]int [1 2 3]
+        y :[]int [4 5]
+        return: Dot\of(x y)

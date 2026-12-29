@@ -1,0 +1,9 @@
+# `x :int (v [*] w)` and one more: 33
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        v :[3]int [1 2 3]
+        w :[3]int [4 5 6]
+        x :int (v [*] w)
+        return: x + 1

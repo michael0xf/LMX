@@ -1,0 +1,31 @@
+# `v [*] w` of two vectors is a number (examples, 29 December 2026, for 233): rows of the table over base232
+array_dot_return	../programs/array_dot_return.lm2	Probe\run	32	the product of two vectors returned
+array_dot_return_letter	../programs/array_dot_return_letter.lm2	-	32	the product of two vectors returned (the interpreter, by a letter)
+array_dot_declared	../programs/array_dot_declared.lm2	Probe\run	33	declared from it
+array_dot_declared_letter	../programs/array_dot_declared_letter.lm2	-	33	declared from it (the interpreter, by a letter)
+array_dot_assigned	../programs/array_dot_assigned.lm2	Probe\run	32	assigned from it
+array_dot_assigned_letter	../programs/array_dot_assigned_letter.lm2	-	32	assigned from it (the interpreter, by a letter)
+array_dot_inside	../programs/array_dot_inside.lm2	Probe\run	63	inside an expression
+array_dot_inside_letter	../programs/array_dot_inside_letter.lm2	-	63	inside an expression (the interpreter, by a letter)
+array_dot_condition	../programs/array_dot_condition.lm2	Probe\run	3	in the condition of an if and on a lazy side
+array_dot_condition_letter	../programs/array_dot_condition_letter.lm2	-	3	in the condition of an if and on a lazy side (the interpreter, by a letter)
+array_dot_beside	../programs/array_dot_beside.lm2	Probe\run	33	beside an elementwise sign
+array_dot_beside_letter	../programs/array_dot_beside_letter.lm2	-	33	beside an elementwise sign (the interpreter, by a letter)
+array_dot_open	../programs/array_dot_open.lm2	Probe\run	32	vectors whose length is not written
+array_dot_open_letter	../programs/array_dot_open_letter.lm2	-	32	vectors whose length is not written (the interpreter, by a letter)
+array_dot_open_differ	../programs/array_dot_open_differ.lm2	Probe\run	abort	open lengths that differ fail as the program runs
+array_dot_open_differ_letter	../programs/array_dot_open_differ_letter.lm2	-	126	open lengths that differ fail as the program runs (the interpreter, by a letter)
+array_dot_sizes_differ	../programs/array_dot_sizes_differ.lm2	Probe\run	refused:11 the sizes of the axes of the matrix product do not agree	written lengths that differ are refused
+array_dot_sizes_differ_letter	../programs/array_dot_sizes_differ_letter.lm2	-	126	written lengths that differ are refused (the interpreter, by a letter)
+array_dot_loop_condition	../programs/array_dot_loop_condition.lm2	Probe\run	7	in the condition of a loop, taken anew on each turn
+array_dot_loop_condition_letter	../programs/array_dot_loop_condition_letter.lm2	-	7	in the condition of a loop, taken anew on each turn (the interpreter, by a letter)
+array_dot_field	../programs/array_dot_field.lm2	Probe\run	32	a field of a Structure as a vector
+array_dot_field_letter	../programs/array_dot_field_letter.lm2	-	32	a field of a Structure as a vector (the interpreter, by a letter)
+array_dot_field_sign	../programs/array_dot_field_sign.lm2	Probe\run	95	an elementwise sign over a field Array
+array_dot_field_sign_letter	../programs/array_dot_field_sign_letter.lm2	-	95	an elementwise sign over a field Array (the interpreter, by a letter)
+array_dot_slice	../programs/array_dot_slice.lm2	Probe\run	14	slices as vectors
+array_dot_slice_letter	../programs/array_dot_slice_letter.lm2	-	14	slices as vectors (the interpreter, by a letter)
+array_dot_deref	../programs/array_dot_deref.lm2	Probe\run	32	`u@` as a vector
+array_dot_deref_letter	../programs/array_dot_deref_letter.lm2	-	32	`u@` as a vector (the interpreter, by a letter)
+array_dot_double	../programs/array_dot_double.lm2	Probe\run	7	vectors of double
+array_dot_double_letter	../programs/array_dot_double_letter.lm2	-	7	vectors of double (the interpreter, by a letter)

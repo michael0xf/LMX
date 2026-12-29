@@ -1,0 +1,14 @@
+# vectors whose length is not written, as inputs: 32
+Dot:
+    a :[]int
+    b :[]int
+    return: int
+    of:
+        return: a [*] b
+Probe:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws)
+        x :[]int [1 2 3]
+        y :[]int [4 5 6]
+        return: Dot\of(x y)

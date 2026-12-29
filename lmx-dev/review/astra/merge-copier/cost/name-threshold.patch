@@ -1,0 +1,22 @@
+--- a/lmx-dev/kernel-3/kernel/row_table.lm2
++++ b/lmx-dev/kernel-3/kernel/row_table.lm2
+@@ -200,10 +200,17 @@
+                 if: table = 0 || key = 0
+                     return: 1
+                 counted :@size_t (cast: (@size_t) ((cast: (@@) table\storage))[1])
+-                if: (counted@ + 1U) * 4U > RowTable\table_width_to_size_t\capacity(table width) * 3U && RowTable\arena_table_width_to_int\grow(arena table width) != 0
+-                    return: 1
+                 at :size_t RowTable\table_width_key_to_size_t\placed(table width key)
+                 first :@@ RowTable\table_width_row_column_to_ref_ref\cell(table width at 0U)
++                # Replacing a word does not need another row. Growth moves
++                # the backing, so both the position and the cell change.
++                if: first@ = 0 && (counted@ + 1U) * 4U > RowTable\table_width_to_size_t\capacity(table width) * 3U
++                    if: RowTable\arena_table_width_to_int\grow(arena table width) != 0
++                        return: 1
++                    at := RowTable\table_width_key_to_size_t\placed(table width key)
++                    first := RowTable\table_width_row_column_to_ref_ref\cell(table width at 0U)
++                if: first@ != 0 && (width = 1U || first[1] = word)
++                    return: 0
+                 if: width > 1U
+                     if: RowTable\arena_table_cell_word_to_int\written(arena table first + 1U word) != 0
+                         return: 1

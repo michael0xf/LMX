@@ -48,6 +48,8 @@ for label in "$@"; do
         owner)    run_probe owner letters/owner Letter.turn ;;
         kept)     run_probe kept ../29-Dec-2026/mail_kept Letter.turn ;;
         compiled) run_probe compiled compiled Compiled.run ;;
+        storage)  run_probe storage cost/instance_storage Probe.run ;;
+        threshold) run_probe threshold cost/name-threshold NameThreshold.run ;;
         meter)    run_probe meter meter/meter MeterProbe.run ;;
         *) echo "unknown test $label" >&2 ; exit 2 ;;
     esac

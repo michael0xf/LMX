@@ -1,0 +1,49 @@
+include: "<stdio.h>"
+independent:
+    Model:
+        n :int 7
+        m :int 13
+NameThreshold:
+    import: @layout
+    usage:
+        arena :@KernelArena
+        return: size_t
+        bytes:
+            total :size_t 0U
+            chunk :@KernelChunk arena\first
+            while: chunk != 0
+                total += chunk\used
+                chunk := chunk\next
+            return: total
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        xs :[]Model
+        sys.resize(xs 128)
+        array :@KernelLmx (cast: (@KernelLmx) xs)
+        first :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) array\storage))[0])
+        number :@ (cast: (@) ((cast: (@@) first\storage))[0])
+        name :@KernelLmx Names\arena_address\lookup(arena number)
+        table :@KernelLmx Names\arena_name_table\made(arena 512U)
+        if: name = 0 || table = 0
+            return: 1
+        capacity :size_t RowTable\table_width_to_size_t\capacity(table 2U)
+        while: RowTable\table_to_size_t\counted(table) < capacity / 4U * 3U
+            extra :@byte Records\arena_description_source\write(arena Types\arena_to_ref_lmx\integer(arena) number)
+            if: extra = 0 || Names\arena_address_record\bind(arena extra name) != 0
+                return: 2
+            ---
+        before :size_t usage\bytes(arena)
+        held :size_t RowTable\table_to_size_t\counted(table)
+        if: Names\arena_address_record\bind(arena number name) != 0
+            return: 3
+        after :size_t usage\bytes(arena)
+        now :size_t RowTable\table_to_size_t\counted(table)
+        room :size_t RowTable\table_width_to_size_t\capacity(table 2U)
+        c.printf("same name, rows %zu to %zu, capacity %zu to %zu, arena +%zu\n" held now capacity room (after - before))
+        if: Names\arena_address\lookup(arena number) != name || held != now
+            return: 4
+        if: capacity != room || before != after
+            return: 5
+        return: 0

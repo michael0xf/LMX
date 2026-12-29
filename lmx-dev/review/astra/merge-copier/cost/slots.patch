@@ -1,0 +1,14 @@
+--- a/lmx-dev/kernel-3/kernel/records.lm2
++++ b/lmx-dev/kernel-3/kernel/records.lm2
+@@ -131,7 +131,10 @@
+                 fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                 size_t: element_size := sizeof(@), element_alignment := sys.alignof(@)
+                 if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+-                    target :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
++                    # []Model stores pointers, as in reserve and transfer.
++                    target :@KernelLmx Arrays\arena_description\stored(arena description)
++                    if: target = 0
++                        target := (cast: (@KernelLmx) (fields\target)@)
+                     element_size := Types\item\bytes(target)
+                     element_alignment := Types\item\alignment(target)
+                     if: Types\arena_item_to_size_t\held(arena target) > element_size

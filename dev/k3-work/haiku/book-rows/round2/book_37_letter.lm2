@@ -1,0 +1,39 @@
+# book 37: Failure publishes no partial result; earlier effects and writes are not rolled back; expected 68: the write of 56 to spare stays, the refused write to held leaves held at 12, and the handler returns 56 + 12.
+Probe:
+    return: int
+    immutable:
+        held:
+            weight :int 12
+    spare:
+        weight :int 5
+    run:
+        spare\weight := 56
+        held\weight := 99
+        catch:
+            interpreter:
+                return: spare\weight + held\weight
+        return: 0
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

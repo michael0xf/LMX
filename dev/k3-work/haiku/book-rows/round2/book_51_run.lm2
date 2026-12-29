@@ -1,0 +1,7 @@
+# book 51: const(a :int 31; b :int 42) processes two declarations; expected 73: both declared names a and b are read back in Probe and added (31 + 42).
+Probe:
+    return: int
+    const(a :int 31; b :int 42)
+    run:
+        return: a + b
+end: Probe

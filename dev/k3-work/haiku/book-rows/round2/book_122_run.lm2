@@ -1,0 +1,22 @@
+# book 122: every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants; expected 11: the parent passed here is the nested descendant inner of Leaf, written as the address @(Leaf\inner) (the bare block form was refused as a named block with no value), a form the book says is refused.
+Other:
+    mark :int 61
+    cells :[3]int
+Branch:
+    weight :int 83
+Leaf:
+    count :int 47
+    inner:
+        deep :int 29
+    link :@Other @Other
+    ---
+    return: int
+    peek:
+        return: Leaf\count
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        sys.changeParent(@Leaf, @(Leaf\inner))
+        return: Leaf\count

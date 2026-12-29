@@ -1,0 +1,12 @@
+# book 39: independent constructs a root with parent = 0, retaining its fields and internal links; expected 35: the root keeps n (23) and its internal link own_link still reaches weight (12) of its own part.
+Probe:
+    return: int
+    independent:
+        Root:
+            n :int 23
+            own:
+                weight :int 12
+            own_link :@ @(Root\own)
+    run:
+        return: Root\n + Root\own_link\weight
+end: Probe

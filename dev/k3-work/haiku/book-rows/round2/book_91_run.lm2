@@ -1,0 +1,31 @@
+# book 91: It is itself a Structure checked through satisfies; equal computed extents do not require equal local-description addresses; expected 187: two Array locals of extent 4 satisfy one computed formal items :[count]int, giving 11 + 13 + 19 = 43 and 23 + 29 + 37 = 89; 43 + 89 + 41 + 7 + 7 = 187 (book 11.3, line 2009).
+Other:
+    stored :int 7
+    peek:
+        return: int
+        run:
+            return: Other\stored
+Probe:
+    mid:
+        deep :int 41
+    link :@Other @Other
+    total:
+        count :int
+        items :[count]int
+        return: int
+        run:
+            return: items[1] + items[2] + items[3]
+    return: int
+    run:
+        trio :[4]int
+        cells :[4]int
+        trio[1] := 11
+        trio[2] := 13
+        trio[3] := 19
+        cells[1] := 23
+        cells[2] := 29
+        cells[3] := 37
+        firstTotal :int Probe\total\run(4, trio)
+        secondTotal :int Probe\total\run(4, cells)
+        viaLink :int Probe\link\peek\run()
+        return: firstTotal + secondTotal + Probe\mid\deep + Probe\link\stored + viaLink

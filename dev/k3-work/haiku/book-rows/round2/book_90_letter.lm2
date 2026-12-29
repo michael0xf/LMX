@@ -1,0 +1,48 @@
+# book 90: A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the local type descriptor of the frame; expected 221: window(4) has extent 9 and gives 35 + 45 = 80, window(5) has extent 11 and gives 36 + 46 = 82; 80 + 82 + 37 + 11 + 11 = 221 (book 11.3, line 2009).
+Other:
+    stored :int 11
+    peek:
+        return: int
+        run:
+            return: Other\stored
+Probe:
+    mid:
+        deep :int 37
+    link :@Other @Other
+    window:
+        base :int
+        return: int
+        run:
+            cells :[base * 2 + 1]int
+            cells[1] := base + 31
+            cells[base] := base + 41
+            return: cells[1] + cells[base]
+    return: int
+    run:
+        fourWindow :int Probe\window\run(4)
+        fiveWindow :int Probe\window\run(5)
+        viaLink :int Probe\link\peek\run()
+        return: fourWindow + fiveWindow + Probe\mid\deep + Probe\link\stored + viaLink
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

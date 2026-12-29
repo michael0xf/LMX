@@ -1,0 +1,11 @@
+# book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back as 26.
+Probe:
+    return: int
+    immutable:
+        Box:
+            n :int 23
+            inner:
+                v :int 26
+    run:
+        return: Box\inner\v
+end: Probe

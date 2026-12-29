@@ -1,0 +1,12 @@
+# book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged, 47.
+Probe:
+    return: int
+    stored:
+        return: int
+        immutable:
+            mark :int 47
+        run:
+            return: mark
+    run:
+        return: stored\run()
+end: Probe

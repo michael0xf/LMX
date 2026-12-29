@@ -1,0 +1,21 @@
+# book 89: Ready static primitive, pointer and Array descriptions are shared across the process; expected 218: slots and cells, two locals of one [4]int description, keep separate elements (17 + 23 = 40), and the nested default 19 with the stored value 53 read three times give 218 (book 11.3, line 2007).
+Other:
+    stored :int 53
+    peek:
+        return: int
+        run:
+            return: Other\stored
+Probe:
+    mid:
+        deep :int 19
+        held :@Other @Other
+    link :@Other @Other
+    return: int
+    run:
+        slots :[4]int
+        cells :[4]int
+        slots[1] := 17
+        cells[1] := 23
+        viaHeld :int Probe\mid\held\peek\run()
+        viaLink :int Probe\link\peek\run()
+        return: slots[1] + cells[1] + Probe\mid\deep + viaHeld + Probe\link\stored + viaLink

@@ -1,0 +1,38 @@
+# book 33: A reference to an external Array does not include its storage in the parent tree; expected 63: the immutable Keep reads element 2 of the immutable external pool through its reference.
+Probe:
+    return: int
+    immutable:
+        pool :[3]int [41 52 63]
+    immutable:
+        Keep:
+            aim :@[]int @pool
+            fetch:
+                return: int
+                run:
+                    return: aim[2]
+    run:
+        return: Keep\fetch\run()
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

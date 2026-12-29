@@ -1,0 +1,25 @@
+# book 87: A computed type first receives a description in the local type descriptor of the frame; expected 181: fill(3) has extent 4 and gives 20 + 26 = 46, fill(2) has extent 3 and gives 19 + 25 = 44; 46 + 44 + 29 + 31 + 31 = 181 (book 11.3, line 2005).
+Other:
+    stored :int 31
+    peek:
+        return: int
+        run:
+            return: Other\stored
+Probe:
+    mid:
+        deep :int 29
+    link :@Other @Other
+    fill:
+        count :int
+        return: int
+        run:
+            cells :[count + 1]int
+            cells[1] := count + 17
+            cells[count] := count + 23
+            return: cells[1] + cells[count]
+    return: int
+    run:
+        filledThree :int Probe\fill\run(3)
+        filledTwo :int Probe\fill\run(2)
+        viaLink :int Probe\link\peek\run()
+        return: filledThree + filledTwo + Probe\mid\deep + Probe\link\stored + viaLink

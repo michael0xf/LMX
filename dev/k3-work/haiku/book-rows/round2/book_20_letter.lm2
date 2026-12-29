@@ -1,0 +1,41 @@
+# book 20: For a pointer, const prevents pointer replacement; expected 11: const refuses the write lock := @Other, a replacement of the const pointer lock, so the run exits 11 (9.3.1).
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: int
+        run:
+            return: cells[2] + link\tag + link\Inner\deep
+    run:
+        const: lock :@Other @Other
+        lock := @Other
+        return: lock\tag + Probe\get\run()
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

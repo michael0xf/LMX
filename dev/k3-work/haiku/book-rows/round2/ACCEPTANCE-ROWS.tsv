@@ -1,0 +1,48 @@
+# ACCEPTANCE-ROWS (haiku, 29 December 2026): the 46 rows of the second round that pass on t232H; for the table of 233, with the sentence and its line.
+# case	file	entry	expected	note
+book_118_letter	../programs/book_118_letter.lm2	-	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header.
+book_118_run	../programs/book_118_run.lm2	Probe\run	130	book 118 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, @Parent)` receives references to two named Structures and writes only Struct's parent header.
+book_119_letter	../programs/book_119_letter.lm2	-	135	book 119 (13.6 — html/LMX_semantics.en.md:2403): It changes neither parent's field storage and makes no copy.
+book_120_run	../programs/book_120_run.lm2	Probe\run	76	book 120 (13.6 — html/LMX_semantics.en.md:2403): `sys.changeParent(@Struct, 0)` removes the parent link.
+book_121_letter	../programs/book_121_letter.lm2	-	106	book 121 (13.6 — html/LMX_semantics.en.md:2403): A subsequent ordinary call of Struct takes its DATA from the resulting parent; existing frames do not change.
+book_122_letter	../programs/book_122_letter.lm2	-	126	book 122 (13.6 — html/LMX_semantics.en.md:2403): Every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants.
+book_123_letter	../programs/book_123_letter.lm2	-	76	book 123 (13.6 — html/LMX_semantics.en.md:2405): The `moveField` method moves an existing Structure to a selected element of the destination parent.
+book_124_letter	../programs/book_124_letter.lm2	-	106	book 124 (13.6 — html/LMX_semantics.en.md:2405): It stores the Structure's address in that element, changes its `parent`, and empties its former slot.
+book_125_letter	../programs/book_125_letter.lm2	-	137	book 125 (13.6 — html/LMX_semantics.en.md:2405): The operation combines an element store, `sys.changeParent`, and an occurrence lookup in the former parent.
+book_126_letter	../programs/book_126_letter.lm2	-	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor.
+book_126_run	../programs/book_126_run.lm2	Probe\run	108	book 126 (13.6 — html/LMX_semantics.en.md:2407): The body address identifies the Structure and retains its native descriptor.
+book_127_letter	../programs/book_127_letter.lm2	-	142	book 127 (13.6 — html/LMX_semantics.en.md:2407): Deep merge sets new parent links through its shared map.
+book_128_letter	../programs/book_128_letter.lm2	-	88	book 128 (13.6 — html/LMX_semantics.en.md:2409): Changing `parent` and moving a field affect different parts of that representation, so a move updates both consistently.
+book_20_letter	../programs/book_20_letter.lm2	-	126	book 20 (9.3 — html/LMX_semantics.en.md:1659): For a pointer, `const` prevents pointer replacement; `immutable` protects its target.
+book_21_letter	../programs/book_21_letter.lm2	-	126	book 21 (9.3 — html/LMX_semantics.en.md:1659): `const: immutable` combines both protections.
+book_22_letter	../programs/book_22_letter.lm2	-	102	book 22 (9.3 — html/LMX_semantics.en.md:1659): The modifier remains in the graph, for example on the path `D\const\Inner`.
+book_22_run	../programs/book_22_run.lm2	Probe\run	102	book 22 (9.3 — html/LMX_semantics.en.md:1659): The modifier remains in the graph, for example on the path `D\const\Inner`.
+book_23_letter	../programs/book_23_letter.lm2	-	210	book 23 (9.3 — html/LMX_semantics.en.md:1663): `immutable` applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements.
+book_23_run	../programs/book_23_run.lm2	Probe\run	210	book 23 (9.3 — html/LMX_semantics.en.md:1663): `immutable` applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements.
+book_24_letter	../programs/book_24_letter.lm2	-	193	book 24 (9.3 — html/LMX_semantics.en.md:1663): All references preserve its identity; qualification does not create a copy.
+book_25_letter	../programs/book_25_letter.lm2	-	219	book 25 (9.3 — html/LMX_semantics.en.md:1663): An immutable external-resource descriptor does not prevent changes to the external resource itself.
+book_25_run	../programs/book_25_run.lm2	Probe\run	219	book 25 (9.3 — html/LMX_semantics.en.md:1663): An immutable external-resource descriptor does not prevent changes to the external resource itself.
+book_28_letter	../programs/book_28_letter.lm2	-	150	book 28 (9.3 — html/LMX_semantics.en.md:1665): An existing immutable value retains protection; `immutable: Existing` does not make a published mutable Structure immutable merely by changing a mark.
+book_28_run	../programs/book_28_run.lm2	Probe\run	150	book 28 (9.3 — html/LMX_semantics.en.md:1665): An existing immutable value retains protection; `immutable: Existing` does not make a published mutable Structure immutable merely by changing a mark.
+book_31_letter	../programs/book_31_letter.lm2	-	177	book 31 (9.3 — html/LMX_semantics.en.md:1676): Primitives and methods are leaves of the parent topology.
+book_31_run	../programs/book_31_run.lm2	Probe\run	177	book 31 (9.3 — html/LMX_semantics.en.md:1676): Primitives and methods are leaves of the parent topology.
+book_32_run	../programs/book_32_run.lm2	Probe\run	47	book 32 (9.3 — html/LMX_semantics.en.md:1676): Data already stored in a method must meet the immutable requirement; inspecting CODE creates no future locals or results.
+book_34_run	../programs/book_34_run.lm2	Probe\run	36	book 34 (9.3 — html/LMX_semantics.en.md:1676): An immutable Array follows Array construction rules.
+book_35_letter	../programs/book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value.
+book_36_letter	../programs/book_36_letter.lm2	-	26	book 36 (9.3 — html/LMX_semantics.en.md:1680): Checking finishes before the entire immutable result is published.
+book_36_run	../programs/book_36_run.lm2	Probe\run	26	book 36 (9.3 — html/LMX_semantics.en.md:1680): Checking finishes before the entire immutable result is published.
+book_38_letter	../programs/book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value.
+book_40_letter	../programs/book_40_letter.lm2	-	68	book 40 (9.3 — html/LMX_semantics.en.md:1686): It does not change an existing object's parent.
+book_40_run	../programs/book_40_run.lm2	Probe\run	68	book 40 (9.3 — html/LMX_semantics.en.md:1686): It does not change an existing object's parent.
+book_51_letter	../programs/book_51_letter.lm2	-	73	book 51 (9.3 — html/LMX_semantics.en.md:1694): `const(a :int 1; b :int 2)` processes two declarations.
+book_51_run	../programs/book_51_run.lm2	Probe\run	73	book 51 (9.3 — html/LMX_semantics.en.md:1694): `const(a :int 1; b :int 2)` processes two declarations.
+book_53_letter	../programs/book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent.
+book_85_letter	../programs/book_85_letter.lm2	-	158	book 85 (11.3 — html/LMX_semantics.en.md:2005): An Array instance arises under the common place-filling rules.
+book_86_letter	../programs/book_86_letter.lm2	-	154	book 86 (11.3 — html/LMX_semantics.en.md:2005): A supplied actual replaces its own default; an unused default is not evaluated.
+book_87_letter	../programs/book_87_letter.lm2	-	181	book 87 (11.3 — html/LMX_semantics.en.md:2005): A computed type first receives a description in the frame’s local type descriptor.
+book_88_letter	../programs/book_88_letter.lm2	-	203	book 88 (11.3 — html/LMX_semantics.en.md:2007): Declaring a pointer creates its place and required type descriptions, not a target Array instance.
+book_89_letter	../programs/book_89_letter.lm2	-	218	book 89 (11.3 — html/LMX_semantics.en.md:2007): Ready static primitive, pointer and Array descriptions are shared across the process.
+book_90_letter	../programs/book_90_letter.lm2	-	221	book 90 (11.3 — html/LMX_semantics.en.md:2009): A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the frame’s local type descriptor.
+book_91_letter	../programs/book_91_letter.lm2	-	187	book 91 (11.3 — html/LMX_semantics.en.md:2009): It is itself a Structure checked through `satisfies`; equal computed extents do not require equal local-description addresses.
+mf01_moveField_compiled	mf01.lm2	MF01\run	0	the moveField test (kernel-3 tests, mf01.lm2)
+mf01_moveField_letter	../programs/mf01_letter.lm2	-	0	the moveField test (kernel-3 tests, mf01.lm2)

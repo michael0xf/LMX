@@ -1,0 +1,52 @@
+# book 86: A supplied actual replaces its own default; an unused default is not evaluated; expected 154: scale(52) takes 52, so its default bump() never runs and calls stays 5; 57 + 5 + 31 + 23 + 19 + 19 = 154 (book 11.3, line 2005).
+Other:
+    stored :int 19
+    peek:
+        return: int
+        run:
+            return: Other\stored
+Probe:
+    mid:
+        deep :int 23
+    link :@Other @Other
+    calls :int 5
+    bump:
+        return: int
+        run:
+            Probe\calls := Probe\calls + 1
+            return: 7
+    scale:
+        amount :int Probe\bump\run()
+        return: int
+        run:
+            return: amount + Probe\calls
+    return: int
+    run:
+        slots :[4]int
+        slots[1] := 31
+        scaled :int Probe\scale\run(52)
+        viaLink :int Probe\link\peek\run()
+        return: scaled + Probe\calls + slots[1] + Probe\mid\deep + Probe\link\stored + viaLink
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

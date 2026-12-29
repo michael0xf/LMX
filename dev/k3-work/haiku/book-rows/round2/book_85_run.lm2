@@ -1,0 +1,19 @@
+# book 85: An Array instance arises under the common place-filling rules; expected 158: the written elements 17, 29 and 41 give 87, the nested default 53 and the stored value 9 read twice give 71, total 158 (book 11.3, line 2005).
+Other:
+    stored :int 9
+    peek:
+        return: int
+        run:
+            return: Other\stored
+Probe:
+    mid:
+        deep :int 53
+    link :@Other @Other
+    return: int
+    run:
+        slots :[4]int
+        slots[1] := 17
+        slots[2] := 29
+        slots[3] := 41
+        viaLink :int Probe\link\peek\run()
+        return: slots[1] + slots[2] + slots[3] + Probe\mid\deep + Probe\link\stored + viaLink

@@ -1,0 +1,43 @@
+# book 28: immutable: Existing does not make a published mutable Structure immutable merely by changing a mark; expected 150: Plain stays mutable, so the write Plain\tag := 79 is accepted and the total is 79 + 71 = 150 (9.3.2).
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Plain:
+    tag :int 73
+immutable: Plain
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: int
+        run:
+            return: cells[2] + link\tag + link\Inner\deep
+    run:
+        Plain\tag := 79
+        return: Plain\tag + Probe\get\run()
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

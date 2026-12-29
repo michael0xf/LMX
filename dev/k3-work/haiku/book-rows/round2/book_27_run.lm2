@@ -1,0 +1,19 @@
+# book 27: the base TypeRef is retained and no separate immutable description is made for each base type; expected 209: two immutable ints add as 67 + 71 = 138, and the total is 138 + 71 = 209 (9.3.2).
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: int
+        run:
+            return: cells[2] + link\tag + link\Inner\deep
+    run:
+        immutable: first :int 67
+        immutable: second :int 71
+        mine :int (first + second)
+        return: mine + Probe\get\run()
+end: Probe

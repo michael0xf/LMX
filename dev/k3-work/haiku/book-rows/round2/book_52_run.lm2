@@ -1,0 +1,8 @@
+# book 52: const: (a :int 27; b :int 58) supplies one anonymous Structure as DATA; expected 85: the two fields of pack are read back and added (27 + 58).
+Probe:
+    return: int
+    pack:
+        const: (a :int 27; b :int 58)
+    run:
+        return: pack\a + pack\b
+end: Probe

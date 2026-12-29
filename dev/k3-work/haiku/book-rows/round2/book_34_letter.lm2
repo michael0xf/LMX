@@ -1,0 +1,31 @@
+# book 34: An immutable Array follows Array construction rules; expected 36: a fixed-length immutable array of three supplied values reads its element 2 back as 36.
+Probe:
+    return: int
+    immutable:
+        tab :[3]int [14 25 36]
+    run:
+        return: tab[2]
+end: Probe
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,16 @@
+# book 40: It does not change an existing object's parent; expected 68: after the independent block is built, box still has its parent Probe, so reach() reads n (23) and probe_base (45).
+Probe:
+    return: int
+    probe_base :int 45
+    box:
+        n :int 23
+        reach:
+            return: int
+            run:
+                return: n + probe_base
+    independent:
+        Root:
+            n :int 1
+    run:
+        return: box\reach\run()
+end: Probe

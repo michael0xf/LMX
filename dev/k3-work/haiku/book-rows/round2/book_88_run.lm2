@@ -1,0 +1,21 @@
+# book 88: Declaring a pointer creates its place and required type descriptions, not a target Array instance; expected 203: view is aimed at slots, view[2] := 37 writes slots[2], so slots[2] + slots[3] = 37 + 29 = 66, and with the nested default 43 and the stored value 47 read twice the sum is 203 (book 11.3, line 2007).
+Other:
+    stored :int 47
+    peek:
+        return: int
+        run:
+            return: Other\stored
+Probe:
+    mid:
+        deep :int 43
+    link :@Other @Other
+    return: int
+    run:
+        slots :[4]int
+        view :@[4]int
+        slots[2] := 23
+        slots[3] := 29
+        view := @slots
+        view[2] := 37
+        viaLink :int Probe\link\peek\run()
+        return: slots[2] + slots[3] + Probe\mid\deep + Probe\link\stored + viaLink

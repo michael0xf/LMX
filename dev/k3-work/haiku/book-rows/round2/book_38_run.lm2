@@ -1,0 +1,10 @@
+# book 38: The interpreter rejects an immutable write before changing the value; expected 11: the write to the immutable held is refused, so the run exits with the refusal code.
+Probe:
+    return: int
+    immutable:
+        held:
+            weight :int 12
+    run:
+        held\weight := 99
+        return: held\weight
+end: Probe

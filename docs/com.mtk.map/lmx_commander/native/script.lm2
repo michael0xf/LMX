@@ -1,3 +1,5 @@
+include: "<port_ide_debug.h>"
+include: "<port_ide_numbers.h>"
 include: "<stdlib.h>"
 include: "<stdio.h>"
 include: "<string.h>"
@@ -13,6 +15,8 @@ NcScript:
         read:
             # --run -N reads the IDE snapshot from the pipe. Only digits
             # after the dash select this mode. - and -1.lmx remain filenames.
+            if: c.nc_dbg_token(path)
+                return: source\snapshot(path)
             if: path[0] = '-' && path[1] != 0 && c.strspn(path + 1 "0123456789") = c.strlen(path + 1)
                 return: source\snapshot(path)
             count :size_t 0U
@@ -24,7 +28,10 @@ NcScript:
         snapshot:
             count :size_t 0U
             i :size_t 1U
-            while: path[i] != 0
+            debugging :int c.nc_dbg_token(path)
+            if: debugging
+                i := 2U
+            while: path[i] != 0 && path[i] != ':'
                 digit :size_t (cast: (size_t) (path[i] - '0'))
                 if: count > ((cast: (size_t) -1) - 1U - digit) / 10U
                     c.fputs("IDE: invalid source length\n" c.stderr)
@@ -44,6 +51,12 @@ NcScript:
                     want := 65536U
                 got :longlong Platform\bytes_count_to_longlong\input(bytes + used want)
                 if: got = 0LL && used = count
+                    if: debugging
+                        if: c.nc_dbg_child(path) = 0
+                            Memory\address\free(bytes)
+                            c.fputs("IDE: cannot open debugger channel\n" c.stderr)
+                            return: 2
+                        return: NcDebug.source\run(bytes count)
                     return: program\execute("IDE" bytes count)
                 if: got <= 0LL
                     break
@@ -103,8 +116,6 @@ NcScript:
             return: status
     # A debug run needs a live owner of the local channel while the target
     # is busy. Only the owner calls NcApi. A whole file is one worker graph.
-    # 229 does not return the worker's final result to its owner, so ordinary
-    # F9 goes through program\execute until a debugger can report completion.
     worker:
         bytes :@char
         count :size_t
@@ -189,3 +200,229 @@ NcNetwork:
             return: AppActions\changed
         close:
             return: mcp.agent\close()
+
+# Only the owner of the private endpoint talks to the IDE. It never reads
+# the target's arena. Each command is a letter, including a guarded write.
+NcDebug:
+    import: @layout
+    State:
+        opened :int 0
+        waiting :int 0
+        standing :int 0
+        last :@char 0
+        done :int 0
+        status :int 0
+    ---
+    reply:
+        got :@KernelLmx
+        show:
+            State\waiting := 0
+            text :@KernelLmx sys.toLmx(got)
+            c.free(State\last)
+            State\last := 0
+            if: text = 0 || length(text) > 250000U
+                return
+            size :size_t length(text)
+            said :@char (cast: (@char) c.malloc(size + 1U))
+            if: said = 0
+                return
+            c.memcpy(said text\storage size)
+            said[size] := 0
+            State\last := said
+            if: c.strstr(said "outcome: standing") = said
+                State\standing := 1
+            if: c.strstr(said "outcome: running") = said
+                State\standing := 0
+    result:
+        number :int
+        take:
+            State\status := number
+            State\done := 1
+    # These are Exchange's ordinary post builders. The type of each actual
+    # comes from the value supplied for this particular command.
+    request:
+        msg :@c.cJSON
+        return: int
+        write:
+            stand :int NcApi\integer\read(msg "stand")
+            frame :int NcApi\integer\read(msg "call")
+            place :@char NcApi\scalar\text(msg "place")
+            kind :@char NcApi\scalar\text(msg "type")
+            before :@char NcApi\scalar\text(msg "seen")
+            after :@char NcApi\scalar\text(msg "value")
+            if: stand < 1 || frame < 1 || place = 0 || kind = 0 || before = 0 || after = 0
+                return: -1
+            seen :c.NcEditNumber sys.c\zero(c.NcEditNumber)
+            value :c.NcEditNumber sys.c\zero(c.NcEditNumber)
+            if: c.nc_num_parse(kind before @seen) = 0 || c.nc_num_parse(0 after @value) = 0
+                return: -1
+            w :@ExchangeWait Exchange\post_wait\begun()
+            back :@ExchangeAsk Exchange\post_names_actuals\formed(3U 0U)
+            Exchange\ask_text\name(back "NcDebug")
+            Exchange\ask_text\name(back "reply")
+            Exchange\ask_text\name(back "show")
+            Exchange\wait_ask\answer(w back)
+            q :@ExchangeAsk Exchange\post_to_names_actuals\formed(NcApi\Wire\worker 1U 7U)
+            Exchange\ask_text\name(q "sys.interpreter")
+            Exchange\ask_text_count\given(q "debug" 5U)
+            Exchange\ask_label\named(q "mode")
+            Exchange\ask_text_count\given(q "write" 5U)
+            Exchange\ask_label\named(q "action")
+            Exchange\ask_type_place\given(q "int" @stand)
+            Exchange\ask_label\named(q "stand")
+            Exchange\ask_type_place\given(q "int" @frame)
+            Exchange\ask_label\named(q "call")
+            Exchange\ask_text_count\given(q place c.strlen(place))
+            Exchange\ask_label\named(q "place")
+            Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@seen)) c.nc_num_data(@seen))
+            Exchange\ask_label\named(q "seen")
+            Exchange\ask_type_place\given(q (cast: (@char) c.nc_num_kind(@value)) c.nc_num_data(@value))
+            Exchange\ask_label\named(q "value")
+            Exchange\post_ask_wait\sent(q w)
+            return: 0
+        dispatch:
+            action :@char NcApi\scalar\text(msg "action")
+            if: action = 0 || State\opened = 0
+                return: -1
+            if: c.strcmp(action "current") = 0
+                if: State\waiting
+                    NcApi\output\status("pending")
+                else:
+                    if: State\last = 0
+                        NcApi\output\status("tooLarge")
+                    else:
+                        NcApi\output\status("ok")
+                        NcApi\field\text("report" State\last)
+                return: 0
+            if: State\waiting || State\done
+                return: -2
+            if: command\send(action msg) != 0
+                return: -1
+            NcApi\output\status("pending")
+            return: 0
+    command:
+        action :@char
+        msg :@c.cJSON
+        return: int
+        send:
+            other :@ NcApi\Wire\worker
+            if: c.strcmp(action "pause") = 0 && State\standing = 0
+                post:
+                    ask:
+                        other\sys.interpreter(mode := "debug", action := "pause")
+                    answer:
+                        NcDebug\reply\show
+            else:
+                if: State\standing = 0
+                    return: -1
+                if: c.strcmp(action "next") = 0
+                    post:
+                        ask:
+                            other\sys.interpreter(mode := "debug", action := "next")
+                        answer:
+                            NcDebug\reply\show
+                else:
+                    if: c.strcmp(action "continue") = 0
+                        post:
+                            ask:
+                                other\sys.interpreter(mode := "debug", action := "continue")
+                            answer:
+                                NcDebug\reply\show
+                    else:
+                        if: c.strcmp(action "observe") = 0
+                            post:
+                                ask:
+                                    other\sys.interpreter(mode := "debug", action := "observe")
+                                answer:
+                                    NcDebug\reply\show
+                        else:
+                            if: c.strcmp(action "write") != 0 || request\write(msg) != 0
+                                return: -1
+            State\waiting := 1
+            # At launch publish the initial pause and execute together.
+            if: msg != 0
+                Exchange\item_end\turned(Thread\ref_lmx\current() 1)
+            return: 0
+    source:
+        bytes :@char
+        count :size_t
+        return: int
+        run:
+            c.setbuf(c.stdout 0)
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena bytes count))
+            Memory\address\free(bytes)
+            if: text = 0
+                return: 2
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0 || NcApi\tick\open() != 1
+                c.fputs("IDE: cannot load source or open debug channel\n" c.stderr)
+                return: 2
+            other :@ sys.thread(@NcDebugTarget)
+            if: other = 0
+                NcApi\tick\close()
+                c.fputs("IDE: cannot start the debugger\n" c.stderr)
+                return: 2
+            NcApi\Wire\worker := other
+            State\opened := 1
+            # Arm the stop before posting the file. The reply to the second
+            # letter is the script's exit code, also after a long pause.
+            command\send("pause" 0)
+            post:
+                ask:
+                    other\program\execute(graph)
+                answer:
+                    NcDebug\result\take
+            Exchange\item_end\turned(me 1)
+            # A stop inside execute is still part of one turn. During this
+            # wait service only the two mailboxes. The normal turn boundary
+            # owns child polling, including its check for a silent child.
+            while: State\done = 0
+                Exchange\item_end\turned(me 0)
+                NcScript\control\pump()
+                Platform\ms\milliseconds(4U)
+            State\opened := 0
+            NcScript\control\close()
+            c.free(State\last)
+            State\last := 0
+            return: State\status
+
+# A posted call supplies an explicit completion reply for the whole file.
+NcDebugTarget:
+    import: @layout
+    program:
+        graph :lmx
+        return: int
+        execute:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: result = 0
+                return: 2
+            rule :@char 0
+            # The interpreter resolves native methods from the active graph.
+            # Limit the temporary parent to this call, in the target's arena.
+            target :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            saved :@KernelLmx target\parent
+            sys.changeParent(target graph)
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) graph) (cast: (@KernelLmx) graph) 0 result @rule 0 0 0)
+            sys.changeParent(target saved)
+            status :int 0
+            if: flow = Interpreter\flows\returned
+                status := (cast: (int) (result\magnitude & 255ULL))
+                if: result\negative != 0
+                    status := 0 - status
+                if: result\magnitude != 0ULL
+                    if: result\negative != 0
+                        c.printf("-%llu\n" result\magnitude)
+                    else:
+                        c.printf("%llu\n" result\magnitude)
+            if: flow != Interpreter\flows\returned && flow != Interpreter\flows\ended
+                status := 1
+                if: rule != 0
+                    c.fprintf(c.stderr "IDE: %s\n" rule)
+                else:
+                    c.fputs("IDE: could not run the script\n" c.stderr)
+            Memory\address\free(result\rule)
+            Memory\address\free(result)
+            return: status

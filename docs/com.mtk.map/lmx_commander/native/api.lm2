@@ -409,6 +409,8 @@ NcApi:
         msg :@c.cJSON
         return: int
         dispatch:
+            if: NcApi\Wire\worker != 0 && action != 0 && c.strcmp(action "debug") = 0
+                return: NcDebug.request\dispatch(msg)
             op :int McpActions.local\index(action msg)
             if: op < 0
                 return: -1
@@ -416,7 +418,7 @@ NcApi:
                 NcApi\description\show()
                 return: 0
             # There are no file panes or proposals in the IDE child.
-            # Only describe is available there before kernel debug commands.
+            # Only describe and the dedicated debugger are available there.
             if: NcApi\Wire\worker != 0
                 return: -1
             if: op = 13

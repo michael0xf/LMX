@@ -1,3 +1,5 @@
+include: "<port_ide_debug.h>"
+include: "<port_ide_view.h>"
 include: "<port_operations.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
@@ -34,6 +36,14 @@ NcIde:
         sent :size_t 0U
         size :size_t 0U
         scroll :int 0
+        debugging :int 0
+        busy :int 0
+        stopped :int 0
+        topCall :int 0
+        fault :@char 0
+        statement :@char 0
+        activeCall :int -1
+        sourceRow :int -1
     ---
     tabs:
         return: @Tab
@@ -204,6 +214,9 @@ NcIde:
             if: State\different != 2
                 row := CmdText\view\line()
                 col := CmdText\view\column()
+            if: State\view = 6 && State\stopped && State\sourceRow >= 0
+                row := State\sourceRow
+                col := 0
             slot\swap(tab)
             if: CmdText\memory\open("") != 0
                 slot\swap(tab)
@@ -327,6 +340,258 @@ NcIde:
             return: 1
     # The IDE uses the same independent pipe book as a nested Commander.
     # Its transcript, process handle and input cannot reach job 0 of a shell.
+    # Debugger state belongs to the launched snapshot, independently of
+    # which tab, pane or view is currently selected.
+    debugger:
+        return: int
+        close:
+            debugger\clear()
+            c.nc_dbg_close()
+            c.nc_view_reset()
+            State\debugging := 0
+            State\busy := 0
+            State\stopped := 0
+            State\topCall := 0
+            State\fault := 0
+            return: 1
+        clear:
+            c.free(State\statement)
+            State\statement := 0
+            State\activeCall := -1
+            State\sourceRow := -1
+            return: 1
+        pump:
+            if: State\debugging = 0
+                return: 0
+            if: runner\alive() = 0
+                if: State\view = 6
+                    State\view := 2
+                State\prompt := 0
+                return: debugger\close()
+            if: State\busy = 0
+                return: 0
+            ready :int c.nc_dbg_poll()
+            if: ready = 0
+                return: 0
+            State\busy := 0
+            if: ready < 0
+                c.nc_view_accept(0)
+                State\fault := (cast: (@char) c.nc_dbg_error())
+                return: 1
+            outcome :int c.nc_view_accept(c.nc_dbg_reply())
+            if: outcome = 0
+                control\command("current")
+                return: 0
+            if: outcome = 3
+                # A write reply contains only the old and new value.
+                # Observe again so every displayed place comes from its owner.
+                return: control\command("observe")
+            if: outcome > 0
+                debugger\clear()
+            if: outcome = 1
+                State\stopped := 1
+            if: outcome = 2 || outcome = 4
+                State\stopped := 0
+            return: 1
+    control:
+        word :@char
+        return: int
+        send:
+            if: State\debugging && State\busy = 0 && word != 0
+                State\fault := 0
+                State\busy := c.nc_dbg_send(word)
+                if: State\busy = 0
+                    c.nc_view_accept(0)
+                    State\fault := (cast: (@char) c.nc_dbg_error())
+            return: 1
+        command:
+            data :[128]char
+            c.snprintf(@data[0] 128U "message:\n    op: \"debug\"\n    action: \"%s\"\n\n" word)
+            return: control\send(@data[0])
+    # A position is a path of cell indices inside a particular method.
+    # Read only the saved snapshot. No evaluation of the expression or
+    # access to the program's live storage is needed to show the statement.
+    instruction:
+        method :@char
+        position :@char
+        return: @char
+        read:
+            if: State\source = 0 || position[0] = 0
+                return: 0
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: 0
+            label :@char 0
+            if: Types\arena_to_int\start(arena) = 0
+                doc :@P0Document Reader\arena_source_count\read(arena State\source State\size)
+                if: doc != 0 && doc\code = 0
+                    label := fragment\render(arena doc\root method position)
+                Document\document\close(doc)
+            Arena\arena\release(arena)
+            return: label
+    fragment:
+        arena :@KernelArena
+        graph :@KernelLmx
+        method :@char
+        position :@char
+        return: @char
+        render:
+            node :@KernelLmx graph
+            path :@char method
+            while: path[0] != 0
+                n :size_t c.strcspn(path "\\")
+                if: n = 0U || node = 0
+                    return: 0
+                match :@KernelLmx 0
+                slots :@@ (cast: (@@) node\storage)
+                i :size_t 0U
+                while: i < length(node)
+                    if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                        name :@KernelLmx Names\arena_slot\lookup(arena slots + i)
+                        if: name != 0 && length(name) = n && c.memcmp(name\storage path n) = 0
+                            if: match != 0
+                                return: 0
+                            match := (cast: (@KernelLmx) slots[i])
+                    i += 1U
+                node := match
+                path := path + n
+                if: path[0] != 0
+                    path := path + 1U
+            digits :@char position
+            while: node != 0 && digits[0] != 0
+                if: digits[0] < '0' || digits[0] > '9'
+                    return: 0
+                tail :@char 0
+                at :size_t (cast: (size_t) c.strtoul(digits @tail 10))
+                if: at >= length(node)
+                    return: 0
+                cell :@@ (cast: (@@) node\storage) + at
+                digits := tail + c.strspn(tail ", ")
+                if: digits[0] = 0
+                    one :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                    if: one = 0
+                        return: 0
+                    top :@@ (cast: (@@) one\storage)
+                    top[0] := cell@
+                    text :@KernelLmx Writer\arena_structure\text(arena one)
+                    if: text = 0
+                        return: 0
+                    size :size_t length(text)
+                    result :@char (cast: (@char) c.malloc(size + 1U))
+                    if: result != 0
+                        c.memcpy(result text\storage size)
+                        result[size] := 0
+                    return: result
+                kind :int Printer\arena_place\field(arena cell)
+                if: kind != Printer\field\frame && kind != Printer\field\group && kind != Printer\field\square
+                    return: 0
+                node := (cast: (@KernelLmx) cell@)
+            return: 0
+    debugPane:
+        p :@NcWindow.Page
+        return: int
+        draw:
+            if: State\debugging = 0
+                NcConsole\line\put(p\y + 1 p\x p\w 4 "F9 Debug current editor text")
+                if: p\h > 4
+                    NcConsole\line\put(p\y + 2 p\x p\w 6 "Calls and variables at each pause")
+                return: 1
+            heading :@char c.nc_view_headline()
+            line :[2048]char
+            if: State\busy
+                heading := "Waiting for the interpreter..."
+            else:
+                if: State\stopped
+                    frame :int c.nc_view_frame()
+                    if: frame >= 0 && frame != State\activeCall
+                        debugger\clear()
+                        State\activeCall := frame
+                        State\statement := instruction\read(c.nc_view_method(frame) c.nc_view_position(frame))
+                        State\sourceRow := c.nc_view_source(State\source State\statement)
+                    if: frame > 0
+                        heading := "Selected call"
+                    if: State\statement != 0
+                        if: State\sourceRow >= 0
+                            c.snprintf(@line[0] 2048U "%s   L%d  %s" heading (State\sourceRow + 1) State\statement)
+                        else:
+                            c.snprintf(@line[0] 2048U "%s   %s" heading State\statement)
+                        heading := @line[0]
+            NcConsole\line\put(p\y + 1 p\x p\w 4 heading)
+            available :int p\h - 4
+            if: available < 0
+                return: 1
+            selected :int c.nc_view_selected()
+            if: selected < State\topCall
+                State\topCall := selected
+            if: selected >= State\topCall + available
+                State\topCall := selected - available + 1
+            i :int State\topCall
+            while: i < c.nc_view_count() && i < State\topCall + available
+                NcConsole\line\put(p\y + 2 + i - State\topCall p\x p\w (i = selected) c.nc_view_line(i))
+                i += 1
+            note :@char c.nc_view_note()
+            if: State\busy
+                note := ""
+            if: State\fault != 0
+                note := State\fault
+            NcConsole\line\put(p\y + p\h - 2 p\x p\w 4 note)
+            return: 1
+    debugKey:
+        p :@NcWindow.Page
+        k :int
+        return: int
+        press:
+            if: State\debugging = 0 || State\busy
+                return: 1
+            text :@char 0
+            if: k = 2000
+                text := NcConsole\text\key()
+            if: c.nc_view_editing()
+                return: control\send(c.nc_view_key(k text))
+            if: State\fault != 0
+                return: control\command("current")
+            if: k = 1007 && State\stopped
+                return: control\command("observe")
+            if: text != 0
+                if: text[0] = 'p' || text[0] = 'P'
+                    k := 1002
+                if: text[0] = 's' || text[0] = 'S'
+                    k := 1005
+                if: text[0] = 'c' || text[0] = 'C'
+                    k := 1003
+                if: (text[0] = 'o' || text[0] = 'O') && State\stopped
+                    return: control\command("observe")
+            if: State\stopped = 0
+                if: k = 1002
+                    return: control\command("pause")
+                return: 1
+            if: k = 1005
+                return: control\command("next")
+            if: k = 1003
+                return: control\command("continue")
+            if: k = 1101
+                c.nc_view_select(c.nc_view_selected() - 1)
+                return: 1
+            if: k = 1102
+                c.nc_view_select(c.nc_view_selected() + 1)
+                return: 1
+            if: k = 1202 || k = 1203 || k = 1204
+                x :int NcConsole\Screen\mouseX - p\x
+                y :int NcConsole\Screen\mouseY - p\y - 2
+                if: x < 0 || x >= p\w || y < 0 || y >= p\h - 4
+                    return: 1
+                if: k != 1202 && c.nc_view_hit(State\topCall + y x) = 0
+                    if: k = 1203
+                        c.nc_view_select(c.nc_view_selected() - 1)
+                    else:
+                        c.nc_view_select(c.nc_view_selected() + 1)
+                    return: 1
+                if: State\topCall + y >= c.nc_view_count()
+                    return: 1
+                c.nc_view_select(State\topCall + y)
+                if: k = 1202
+                    return: 1
+            return: control\send(c.nc_view_key(k text))
     runner:
         return: int
         alive:
@@ -339,7 +604,7 @@ NcIde:
             NcEmbed\scope\swap(v)
             NcSessions\job\stop(0)
             NcEmbed\scope\swap(v)
-            return: 1
+            return: debugger\close()
         pump:
             if: runner\alive() = 0
                 return: 0
@@ -360,8 +625,11 @@ NcIde:
                     State\sent := State\size
             changed :int NcSessions\tick\pump()
             NcEmbed\scope\swap(v)
+            if: debugger\pump()
+                changed := 1
             return: changed && State\owner != 0
         release:
+            debugger\close()
             NcEmbed\owner\close(State\console)
             State\console := 0
             c.free(State\source)
@@ -373,6 +641,7 @@ NcIde:
             return: 1
     launch:
         text :@char
+        debugging :int
         return: int
         start:
             v :@NcEmbed.Local (cast: (@NcEmbed.Local) State\console)
@@ -393,13 +662,20 @@ NcIde:
             n :size_t c.strlen(text)
             token :[32]char
             c.snprintf(@token[0] 32U "-%llu" (cast: (ulonglong) n))
+            argument :@char @token[0]
+            if: debugging
+                argument := c.nc_dbg_prepare(n)
+                if: argument = 0
+                    c.free(path)
+                    return: 0
             NcEmbed\scope\swap(v)
             NcSessions\tick\close()
-            status :int NcSessions\script\start(cwd @token[0])
+            status :int NcSessions\script\start(cwd argument)
             NcEmbed\scope\swap(v)
             leaf[0] := '/'
             State\console := v
             if: status < 0
+                debugger\close()
                 c.free(path)
                 return: 0
             c.free(State\source)
@@ -411,6 +687,17 @@ NcIde:
             State\sent := 0U
             State\scroll := 0
             State\view := 2
+            if: debugging
+                debugger\clear()
+                c.nc_dbg_commit()
+                c.nc_view_reset()
+                State\debugging := 1
+                State\busy := 0
+                State\stopped := 0
+                State\topCall := 0
+                State\view := 6
+                return: control\command("current")
+            debugger\close()
             return: 1
     check:
         run :int
@@ -434,8 +721,10 @@ NcIde:
                 if: run
                     if: runner\alive()
                         State\prompt := 1
+                        if: run = 2
+                            State\prompt := 3
                     else:
-                        if: launch\start(text)
+                        if: launch\start(text (run = 2))
                             return: 1
                         c.strcpy(tab\message "Cannot start the LMX interpreter")
             c.free(text)
@@ -517,13 +806,12 @@ NcIde:
                 hint := "Read only   F4 Edit"
             if: State\view = 6
                 title := "IDE Debug"
-                hint := "F4 Edit"
-                NcConsole\line\put(p\y + 1 p\x p\w 4 "Requires LMX 230+ with debugger")
-                if: p\h > 4
-                    NcConsole\line\put(p\y + 2 p\x p\w 2 "Pause   Step   Continue  (disabled)")
-                if: p\h > 5
-                    NcConsole\line\put(p\y + 3 p\x p\w 6 "Calls")
-                    NcConsole\line\put(p\y + 4 + (p\h - 6) / 2 p\x p\w 6 "Variables")
+                hint := "F9 Debug   F4 Edit   F6 Output"
+                if: State\debugging
+                    hint := "P Pause   F6 Output   F8 Stop"
+                    if: State\stopped
+                        hint := "S Step   C Continue   O Refresh   F4 Edit"
+                debugPane\draw(p)
             if: State\view = 0
                 title := "IDE Edit"
                 if: CmdText\view\dirty()
@@ -541,7 +829,7 @@ NcIde:
             else:
                 if: selected
                     NcWindow\State\caretY := -1
-            if: State\prompt = 1
+            if: State\prompt = 1 || State\prompt = 3
                 hint := "Stop and restart? Y/N"
             if: State\prompt = 2
                 hint := "Stop program? Y/N"
@@ -585,6 +873,17 @@ NcIde:
                     label := "9 Run"
                 if: i = 9
                     label := "10 Quit"
+                if: State\view = 6
+                    if: i = 1
+                        label := "2 Pause"
+                    if: i = 2
+                        label := "3 Cont"
+                    if: i = 4
+                        label := "5 Step"
+                    if: i = 6
+                        label := "7 Read"
+                    if: i = 8
+                        label := "9 Debug"
                 left :int width * i / 10
                 right :int width * (i + 1) / 10
                 if: x < 0
@@ -614,6 +913,8 @@ NcIde:
                         State\view := 2
                         if: request = 1
                             return: check\source(1)
+                        if: request = 3
+                            return: check\source(2)
                 return: 1
             if: State\view = 4
                 if: k = 27
@@ -628,6 +929,8 @@ NcIde:
                 y :int NcConsole\Screen\mouseY
                 k := bar\draw(x y)
                 if: k = 0
+                    if: State\view = 6
+                        return: debugKey\press(p 1202)
                     if: State\view = 3 && x >= p\x && x < p\x + p\w && y > p\y && y < p\y + p\h - 1
                         at :int State\first + y - p\y - 1
                         if: at < State\count
@@ -635,6 +938,15 @@ NcIde:
                                 return: files\choose(p)
                             State\choice := at
                     return: 1
+            if: State\view = 6
+                if: c.nc_view_editing()
+                    if: k < 1000 || k >= 1100
+                        return: debugKey\press(p k)
+                    c.nc_view_key(27 0)
+                if: k = 1009
+                    return: check\source(2)
+                if: k = 1002 || k = 1003 || k = 1005 || k = 1007 || k = 13 || k = 26 || k = 2000 || k = 1101 || k = 1102 || k = 1203 || k = 1204
+                    return: debugKey\press(p k)
             if: k = 9
                 NcWindow\State\full := 0
                 NcWindow\State\side := 1 - NcWindow\State\side

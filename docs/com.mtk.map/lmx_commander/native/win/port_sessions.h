@@ -205,6 +205,7 @@ done:
 }
 
 #ifndef NC_OWNER_TERMINAL
+#include "../port_ide_debug.h"
 /* As with a shell job, keep user input and the two output streams on pipes.
    The script is one argument to this executable, never a cmd.exe command. */
 static int nc_win_script(const char *cwd, const char *path) {
@@ -213,9 +214,10 @@ static int nc_win_script(const char *cwd, const char *path) {
     int slot, result = -1;
     for (slot = 1; slot <= 17 && nc_processes[slot].process; ++slot) {}
     if (slot > 17 || !n || n >= 4096 || !path || strchr(path, '"')) return -1;
-    if (path[0] == '-' && path[1] && strspn(path + 1, "0123456789") == strlen(path + 1)) {
-        WCHAR arg[32], command[4160];
-        if (!MultiByteToWideChar(CP_UTF8, 0, path, -1, arg, 32)) return -1;
+    if (nc_dbg_token(path) ||
+        (path[0] == '-' && path[1] && strspn(path + 1, "0123456789") == strlen(path + 1))) {
+        WCHAR arg[64], command[4192];
+        if (!MultiByteToWideChar(CP_UTF8, 0, path, -1, arg, 64)) return -1;
         folder = nc_win_path(cwd);
         if (!folder) return -1;
         wcscpy(command, L"\"");

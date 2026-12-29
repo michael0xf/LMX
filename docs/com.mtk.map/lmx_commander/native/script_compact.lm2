@@ -20,3 +20,10 @@ NcNetwork:
             return: 0
         close:
             return: 0
+
+NcDebug:
+    request:
+        msg :@c.cJSON
+        return: int
+        dispatch:
+            return: -1

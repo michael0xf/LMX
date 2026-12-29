@@ -37,7 +37,27 @@ Try adding an extra closing parenthesis and pressing **F9**. The new draft will 
 
 If the program is still running when the **F9** check succeeds, the IDE asks `Stop and restart?`. Press **N** to leave the program running or **Y** to stop it and run the new draft. To stop the program without restarting it, press **F8** and confirm. Closing the IDE leaves the program running in Commander.
 
-In the full **229-r3** build and the **230-r1** candidate, **Ctrl+D** opens a screen with disabled debugger controls. Stepping, inspecting the call stack and editing a running program’s variables are unavailable in these IDE versions. Press **F4** to return to the editor.
+Press **Ctrl+D** to open the debugger. Press **F9** in this pane to run the editor buffer and pause before the first instruction. Unsaved changes are included. **F9** in the editor starts an ordinary run.
+
+To try a different coefficient during a calculation, copy this example into a new file.
+
+```lmx
+Worker:
+    calc:
+        return: int
+        main:
+            rate :double 0.75
+            return: (cast: (int) (rate * 100.0))
+return: Worker\calc\main()
+```
+
+1. Press **Ctrl+D**, then **F9**. Step with **S** or **F5** until `rate :double  0.75` appears in the list below `Worker\calc\main`. The number before a method name identifies a particular call.
+2. Select `rate` with **↑** and **↓**. Press **I**, type `0.05` and press **Enter**. Roll the wheel up one notch over the number or press **+**. The value becomes `0.8`. Each variable keeps its own increment.
+3. Press **C** or **F3**. The output shows `[exit 80]`. Run the same text from the editor with **F9** and it returns `[exit 75]`. The edit affected only the paused call.
+
+Press **Enter** to type a value or **Esc** to cancel input. **Ctrl+Z** restores the previous number at the same pause if the variable still holds the value you wrote. The IDE shows the previous value, your input and the value actually stored. For a `char` you might see `65 -> 300 -> 44`. If the kernel rejects a write, the reason appears below the list. Press **O** or **F7** to refresh the values.
+
+**P** or **F2** requests a pause at the next interpreter observation point. Select a call to see its instruction. `Position` gives the location in the method graph. When the instruction matches one unique line in the running snapshot, the pane shows its line number and **Ctrl+R** opens the snapshot there. **F6** shows the output, **F4** returns to the editor and **Ctrl+D** reopens the same session.
 
 <a id="agent"></a>
 ## Ask about the program

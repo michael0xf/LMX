@@ -10,6 +10,9 @@ IdeCheck:
             fixed :@char "hello:\r\n    ж: 7\r\n"
             if: Panels.test\prepare() = 0 || Panels.file\put(name bad) = 0 || Panels.file\put("Right/other.txt" "free") = 0
                 return: 1
+            sample :@char "Worker:\n    calc:\n        return: int\n        main:\n            rate :double 0.75\n            letter :char 65\n            n :int 5\n            const: limit :int 9\n            return: (cast: (int) (rate * 100.0))\nreturn: Worker\\calc\\main()\n"
+            if: Panels.file\put("Left/rate.lmx" sample) = 0
+                return: 1
             if: Panels.file\put("Left/zero.lmx" "Div:\n    n :int\n    return: int\n    run:\n        return: 5 / n\nDiv\\run(0)\n") = 0
                 return: 1
             if: Panels.file\put("Left/zzz.lmx" "c.puts(\"loop-ready\")\nwhile: 1 = 1\n    continue\n") = 0 || Panels.test\open() = 0
@@ -66,18 +69,46 @@ IdeCheck:
             check.line\has(0 "IDE Edit *")
             Panels.frame\step("\1777" "c.exit(17)")
             check.line\lacks(0 "modified since run")
-            # The debugger is a placeholder until the kernel can drive it.
-            Panels.frame\step("\004" "Requires LMX 230+ with debugger")
+            # The debug child runs the same unsaved bytes and can call C.
+            Panels.frame\step("\004" "F9 Debug current editor text")
             check.line\has(0 "IDE Debug")
-            check.line\has(0 "Calls")
-            check.line\has(0 "Variables")
-            check.line\has(0 "Pause")
-            check.line\has(0 "Step")
-            check.line\has(0 "Continue")
-            check.line\has(0 "(disabled)")
+            PseudoTerminal.timed\wait("\033[20~" "Paused #1" 1 60000U)
+            check.line\has(0 "R0")
+            check.screen\step("\033[15~" "Paused #2")
+            check.screen\step("\033[17~" "draft-only")
+            check.screen\step("\004" "Paused #2")
+            PseudoTerminal.timed\wait("c" "[exit 17]" 1 60000U)
+            Panels.expect\that(Panels.file\same(draft "") "Debug wrote the unsaved buffer" draft)
             check.screen\step("\033OS" "2:10  F2 Save")
             check.screen\step("\033" "DISCARD CHANGES")
             check.screen\step("y" "ж: 7")
+            check.screen\step("\033" "zero.lmx")
+            # A live value can be changed, read back and undone. The step is
+            # local to rate. Narrowing and refusal are the interpreter's own.
+            check.screen\step("\033[F\033[A\033[A\033y\033[F\033[A\033[A\033[A\r" "rate :double")
+            PseudoTerminal.timed\wait("\004\033[20~" "Paused #1" 1 60000U)
+            check.screen\step("s" "Paused #2")
+            check.screen\step("s" "Paused #3")
+            check.line\has(0 "Worker\\calc\\main")
+            check.line\has(0 "L5  rate :double 0.75")
+            check.screen\step("\022" "IDE Snapshot")
+            check.screen\step("\004" "Paused #3")
+            # Human input may take longer than an actor's silence interval.
+            Platform\ms\milliseconds(1500U)
+            check.screen\step("s" "rate :double  0.75")
+            check.screen\step("i0,05\r" "I Step 0,05")
+            # SGR wheel over the value on row six.
+            check.screen\step("\033[<64;18;6M" "0.75 -> 0.8 -> 0.8")
+            check.screen\step("\032" "0.8 -> 0.75 -> 0.75")
+            check.screen\step("\r0.8\r" "rate :double  0.8")
+            check.screen\step("s" "letter :char  'A'")
+            check.screen\step("\033[B\r300\r" "65 -> 300 -> 44")
+            check.screen\step("s" "n :int  5")
+            check.screen\step("\033[B\r1.5\r" "from double to int")
+            check.line\has(0 "n :int  5")
+            PseudoTerminal.timed\wait("c" "[exit 80]" 1 60000U)
+            Panels.expect\that(Panels.file\same("Left/rate.lmx" sample) "Debug changed the source" name)
+            check.screen\step("\033OS" "rate :double")
             check.screen\step("\033" "zero.lmx")
             # Division by zero is legal syntax. Only execution can reject it.
             check.screen\step("\033[F\033[A\033y\033[F\033[A\033[A\033[A\r" "Div\\run(0)")
@@ -89,6 +120,12 @@ IdeCheck:
             # A running process belongs to the session. Closing its editor
             # and declining a restart must both leave it running.
             check.screen\step("\033[F\033y\033[F\033[A\033[A\033[A\r" "while: 1 = 1")
+            PseudoTerminal.timed\wait("\004\033[20~" "Paused #1" 1 60000U)
+            check.screen\step("c" "P Pause")
+            check.screen\step("p" "Paused #2")
+            check.screen\step("s" "Paused #3")
+            check.screen\step("\033[19~" "Stop program?")
+            check.screen\step("y" "[exit 137]")
             PseudoTerminal.timed\wait("\033[20~" "loop-ready" 1 60000U)
             check.screen\step("\033[19~" "Stop program?")
             check.screen\step("y" "[exit 137]")

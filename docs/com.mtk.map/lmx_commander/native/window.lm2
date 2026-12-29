@@ -4412,7 +4412,7 @@ NcWindow:
                     pause := 1
                 if: NcSessions\sshCount\live()
                     pause := 12
-                if: NcIde\State\sent < NcIde\State\size && NcIde\runner\alive()
+                if: (NcIde\State\sent < NcIde\State\size || NcIde\State\busy) && NcIde\runner\alive()
                     pause := 1
                 if: State\phase = 2
                     pause := 0

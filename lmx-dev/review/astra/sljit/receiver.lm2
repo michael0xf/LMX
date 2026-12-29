@@ -2,7 +2,14 @@
 # Only the current decision is borrowed. Its fields, kinds and arguments expire
 # on return. There is no replay. The caller owns slot numbers and open edges.
 # Slots 0..arity-1 hold the arguments in order. Frame numbers are not graph offsets.
+# Execution follows the decisions in order. A receiver never reorders them.
+# A form bracket carries the spelling boundary from the original walk. It
+# does not replay the child decisions or grant C permission to reorder effects.
 Delivery:
+    form:
+        native :int 0
+        inline_value :int 1
+        materialize :int 2
     kind:
         nothing :int 0
         i32 :int 1
@@ -18,6 +25,7 @@ Delivery:
         f32 :int 11
         f64 :int 12
         signed_word :int 13
+        aggregate :int 14
     operation:
         plus :int 1
         minus :int 2
@@ -30,6 +38,18 @@ Delivery:
         shift_left :int 9
         shift_right :int 10
         unequal :int 11
+        divide :int 12
+        remainder :int 13
+        negate :int 14
+        complement :int 15
+        less_equal :int 16
+        greater :int 17
+        greater_equal :int 18
+        # Address comparisons use kind.address (unsigned). Floating ordered
+        # relations are distinct. For NaN only unequal is true, never >=.
+        # Integer operations keep the low bits, including MIN / -1. Walk
+        # sends the zero predicate and fail at division BEFORE compute, at
+        # the original node. The same decision guards the remainder.
     action:
         # begin uses result kind, arity, kinds, takes, slots and method.
         begin :int 1
@@ -66,11 +86,36 @@ Delivery:
         cancel :int 18
         # convert changes x of source_kind to kind in dst.
         convert :int 19
+        # address_of takes the address of span bytes starting at slot x in
+        # the current frame. Walk reserves ceil(span/8) adjacent slots for
+        # each local or array, including its alignment, before begin.
+        address_of :int 20
+        # Copy exactly span bytes from *x to *y, allowing overlap. For a
+        # by-value argument/result, aggregate and its original method carry
+        # the ABI shape. Without that ABI refuse 15 before generating a call.
+        copy :int 21
+        # open_form / close_form surround one expression in the source.
+        # node identifies its spelling, group its lifetime and position the
+        # operand. inline_value permits emission directly at the consumer
+        # only when the original C sequence points preserve observable order
+        # or the operands are independent. materialize ends at a temporary.
+        open_form :int 22
+        close_form :int 23
+        # throw uses a fail/skip to the nearest cleanup emitted by Walk.
+        # catch binds it, finally runs on each applicable exit before the
+        # next skip/give. leave is a resolved nonreturning call (endturn)
+        # AFTER cleanup. Never convert it to a normal give. Refuse until the
+        # entry unwinds guards/owners through the kernel's landing protocol.
+        leave :int 24
     # Use the fields named by the current action only. method denotes the original
     # method in the graph. kinds and arguments point at arity entries, in order.
     # The caller passes the resolved native takes flags and explicit ABI arguments.
     # Neither an implicit base nor a pointer to a private offsets table is added.
+    # node is the original graph address for names, IDE positions and errors.
     Decision:
+        node :@ 0
+        group :int 0, position :int 0, form :int 0
+        span :size_t 0
         dst :int 0, x :int 0, y :int 0
         kind :int 0, source_kind :int 0, op :int 0
         offset :size_t 0, stride :size_t 0, bits :ulonglong 0

@@ -47,6 +47,12 @@ Bundle:
     return: @
     make:
         return: (13 Bounce\nested() 17)
+PairA:
+    left :int 0
+    right :int 0
+PairB:
+    left :int 21
+    right :int 27
 Dimensions:
     return: int
     run:
@@ -57,6 +63,15 @@ Dimensions:
         sizes :[]([2 Bounce\nested()])int [7 9]
         if: length(sizes) != 2U || sizes[1][0] != 9
             return: 11
+        # Walk flattens the two rows into a temporary list before the middle call.
+        flat :[2][2]int [[6 Bounce\nested()] [8 9]]
+        if: flat[0][0] != 6 || flat[0][1] != 1 || flat[1][0] != 8 || flat[1][1] != 9
+            return: 14
+        # Both sets of generated field paths must survive the first expression on the right.
+        x :int 0
+        (x PairA) := (Bounce\nested() PairB)
+        if: x != 1 || PairA\left != 21 || PairA\right != 27
+            return: 15
         # The returned group has a filled prefix and an unfilled suffix at the boundary.
         a :int 0
         b :int 0
@@ -180,15 +195,15 @@ Test:
         if: same != 0
             return: 1
         before :size_t arena\collections
-        if: Enter\run((cast: (@KernelLmx) @Dimensions)) != 42 || arena\collections != before + 4U
+        if: Enter\run((cast: (@KernelLmx) @Dimensions)) != 42 || arena\collections != before + 6U
             return: 2
-        if: Enter\run((cast: (@KernelLmx) @Stages)) != 77 || arena\collections != before + 7U
+        if: Enter\run((cast: (@KernelLmx) @Stages)) != 77 || arena\collections != before + 9U
             return: 3
-        if: Enter\run((cast: (@KernelLmx) @Native)) != 77 || arena\collections != before + 8U
+        if: Enter\run((cast: (@KernelLmx) @Native)) != 77 || arena\collections != before + 10U
             return: 4
         failed :int Unwind\run()
         if: failed != 0
             return: 10 + failed
-        if: arena\collections != before + 11U || arena\interpreting != 0 || arena\interpreted != 0
+        if: arena\collections != before + 13U || arena\interpreting != 0 || arena\interpreted != 0
             return: 5
         return: 0

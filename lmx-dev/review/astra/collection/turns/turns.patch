@@ -26,7 +26,7 @@
                  scratch :@KernelArena Collection\arena_canonical\scratch(arena canonical)
                  if: scratch = 0
                      return: 1
-@@ -588,6 +584,177 @@
+@@ -588,6 +584,194 @@
                      ---
                  return: arena_set_value\add((cast: (@KernelArena) (fields\scratch)@), (cast: (@KernelSet) (fields\queue)@), held)
              ---
@@ -127,6 +127,23 @@
 +                        return: 1
 +                    if: state_arena_target_to_int\hold(state arena span\target) != 0
 +                        return: 1
++                    paths :@InterpreterPaths span\paths
++                    if: paths != 0
++                        # A synthesized path is a child of the Structure holding its slot.
++                        # Only the child carries a TYPE. Original cells stay in the input.
++                        i :size_t 0U
++                        while: i < paths\count
++                            if: paths\left_flags[i] != 0
++                                left :@@ (cast: (@@) paths\left[i])
++                                if: state_value_ref_to_int\push(state left@) != 0
++                                    return: 1
++                                ---
++                            if: paths\right != 0 && paths\right_flags[i] != 0
++                                right :@@ (cast: (@@) paths\right[i])
++                                if: state_value_ref_to_int\push(state right@) != 0
++                                    return: 1
++                                ---
++                            i := i + 1U
 +                    index :size_t 0U
 +                    while: span\records != 0 && index < span\count
 +                        actual :@ span\records[index]
@@ -204,7 +221,7 @@
          state_value_ref_byte_to_int:
              state :@KernelLmx
              value :@byte
-@@ -685,25 +852,7 @@
+@@ -685,25 +869,7 @@
                  family :@KernelLmx shape\family
                  if: family = Types\arena_to_ref_lmx\pointer(arena)
                      pointer :@@ (cast: (@@) value)
@@ -341,18 +358,43 @@
                  state\target := (cast: (@byte) ((cast: (@@) whole\storage) + (cast: (size_t) answer\magnitude)))
                  state\entered_at := state\target
                  state\aimed_type := Types\arena_to_ref_lmx\pointer(arena)
-@@ -4218,7 +4262,10 @@
+@@ -4215,16 +4259,29 @@
+                 width :size_t Types\item\bytes(element)
+                 cells :@@ (cast: (@@) holder\storage)
+                 at :size_t 0U
++                # flat can have created a new Structure to hold the leaf cells. Its parent
++                # keeps the slot for the list. Hold both the list and the partly written Array.
++                pending :c.InterpreterSpan sys.c\zero(c.InterpreterSpan)
++                pending\outer := state\pending
++                pending\owner := (cast: (@) made)
++                if: laid != slot
++                    pending\subject := (cast: (@) holder)
++                state\pending := @pending
++                flow :int Interpreter\flows\next
                  while: at < count
                      if: Interpreter\state_type_slot_to_int\written(state type cells + at) != 0
-                         return: Interpreter\state_rule_to_int\refuse(state "a list of lists as the value of an Array is not interpreted yet")
-+                    if: Interpreter\state_node_to_int_keep\save(state made) != 0
-+                        return: Interpreter\flows\memory
-                     flow :int Interpreter\state_slot_to_int\computed(state cells + at)
-+                    state\top := state\top - 1U
+-                        return: Interpreter\state_rule_to_int\refuse(state "a list of lists as the value of an Array is not interpreted yet")
+-                    flow :int Interpreter\state_slot_to_int\computed(state cells + at)
++                        flow := Interpreter\state_rule_to_int\refuse(state "a list of lists as the value of an Array is not interpreted yet")
++                        break
++                    flow := Interpreter\state_slot_to_int\computed(state cells + at)
                      if: flow != Interpreter\flows\next
-                         return: flow
-                     put :int Interpreter\state_type_record_value_to_int\stored(state element base + at * width state\answer)
-@@ -4254,7 +4301,10 @@
+-                        return: flow
+-                    put :int Interpreter\state_type_record_value_to_int\stored(state element base + at * width state\answer)
+-                    if: put != Interpreter\flows\next
+-                        return: put
++                        break
++                    flow := Interpreter\state_type_record_value_to_int\stored(state element base + at * width state\answer)
++                    if: flow != Interpreter\flows\next
++                        break
+                     at := at + 1U
++                state\pending := pending\outer
++                if: flow != Interpreter\flows\next
++                    return: flow
+                 state\target := made
+                 state\aimed_type := 0
+                 return: Interpreter\flows\next
+@@ -4254,7 +4311,10 @@
                      item :@KernelLmx 0
                      addressed :int (cast: (int) (Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "@") != 0))
                      if: addressed != 0
@@ -363,7 +405,7 @@
                          if: flow != Interpreter\flows\next
                              return: flow
                          if: Interpreter\state_type_to_int\pointered(state state\answer\type) != 0
-@@ -4322,7 +4372,10 @@
+@@ -4322,7 +4382,10 @@
                              literal_cells :@@ (cast: (@@) literal_list\storage)
                              while: one_at < length(literal_list) && (Printer\arena_place\field(arena literal_cells + one_at) = Printer\field\string_mark || Printer\arena_place\field(arena literal_cells + one_at) = Printer\field\comment)
                                  one_at := one_at + 1U
@@ -374,7 +416,7 @@
                              if: said != Interpreter\flows\next
                                  return: said
                              answered :@StaticValue state\answer
-@@ -4377,7 +4430,10 @@
+@@ -4377,7 +4440,10 @@
                  while: at < length(head)
                      if: Builder\arena_slot_to_size_t\type_square(arena parts + at) != 0U
                          written :@KernelLmx (cast: (@KernelLmx) parts[at])
@@ -385,7 +427,7 @@
                          if: flow != Interpreter\flows\next
                              return: flow
                          answer :@StaticValue state\answer
-@@ -4508,7 +4564,10 @@
+@@ -4508,7 +4574,10 @@
                  if: flow != Interpreter\flows\next
                      return: flow
                  methods :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) state\answer\magnitude))
@@ -396,7 +438,7 @@
                  if: flow != Interpreter\flows\next
                      return: flow
                  given :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) state\answer\magnitude))
-@@ -4582,7 +4641,10 @@
+@@ -4582,7 +4651,10 @@
                      return: Interpreter\state_rule_to_int\refuse(state "a call of what is not one method of the program is not interpreted yet")
                  material_of :@KernelLmx 0
                  if: args_cell != 0
@@ -407,7 +449,7 @@
                      if: flow != Interpreter\flows\next
                          return: flow
                      material_of := (cast: (@KernelLmx) (cast: (uintptr_t) state\answer\magnitude))
-@@ -4972,6 +5034,14 @@
+@@ -4972,6 +5044,14 @@
                  if: held = 0 || staged = 0
                      return: Interpreter\flows\memory
                  flow :int Interpreter\flows\next
@@ -422,7 +464,7 @@
                  made :size_t 0U
                  at_cell := 0U
                  while: at_cell < length(holder) && flow = Interpreter\flows\next
-@@ -4984,6 +5054,7 @@
+@@ -4984,6 +5064,7 @@
                              Memory\destination_source_count\copy((cast: (@byte) staged) (cast: (@byte) state\answer) sizeof(StaticValue))
                              flow := Interpreter\state_type_record_value_to_int\stored(state element held + made * width staged)
                              made := made + 1U
@@ -430,7 +472,7 @@
                      at_cell := at_cell + 1U
                  if: flow = Interpreter\flows\next
                      base :@byte (cast: (@byte) record\storage)
-@@ -4997,6 +5068,7 @@
+@@ -4997,6 +5078,7 @@
                          k := k + 1U
                          if: k < count
                              at := at + step
@@ -438,7 +480,7 @@
                  Memory\address\free(held)
                  Memory\address\free(staged)
                  return: flow
-@@ -5645,11 +5717,16 @@
+@@ -5645,11 +5727,16 @@
                  if: made = 0
                      return: Interpreter\flows\memory
                  made\length := length(group)
@@ -455,7 +497,7 @@
                      if: flow != Interpreter\flows\next
                          return: flow
                      answer :@StaticValue state\answer
-@@ -6044,7 +6121,10 @@
+@@ -6044,7 +6131,10 @@
                  moved :@KernelLmx (cast: (@KernelLmx) state\target)
                  if: moved = 0
                      return: Interpreter\state_failure_to_int\raised(state "a dereference of a null pointer")
@@ -466,7 +508,7 @@
                  if: second != Interpreter\flows\next
                      return: second
                  proposed :@KernelLmx (cast: (@KernelLmx) state\target)
-@@ -6071,13 +6151,22 @@
+@@ -6071,13 +6161,22 @@
                  moved :@KernelLmx (cast: (@KernelLmx) state\target)
                  if: moved = 0
                      return: Interpreter\state_failure_to_int\raised(state "a dereference of a null pointer")
@@ -489,7 +531,7 @@
                  if: third != Interpreter\flows\next
                      return: third
                  answer :@StaticValue state\answer
-@@ -6206,7 +6295,10 @@
+@@ -6206,7 +6305,10 @@
                          type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Builder\arena_place_declared_to_ref_lmx\head(arena cells + at @called))
                          if: type = 0 || length(holder) != 3U
                              return: Interpreter\state_rule_to_int\refuse(state "a field of a written group of this TYPE is not interpreted yet")
@@ -500,7 +542,7 @@
                          if: came != Interpreter\flows\next
                              return: came
                          zero :ldouble 0
-@@ -6243,7 +6335,11 @@
+@@ -6243,7 +6345,11 @@
                  over := 0U
                  while: over < length(holder)
                      if: Printer\arena_place\empty_group(arena cells + over) = 0
@@ -512,7 +554,7 @@
                          if: came != Interpreter\flows\next
                              Memory\address\free(first)
                              return: came
-@@ -6305,7 +6401,12 @@
+@@ -6305,7 +6411,12 @@
                      return: Interpreter\state_rule_to_int\refuse(state "an index of an expression that gives no pointer is not interpreted yet")
                  if: stands_at = 0ULL
                      return: Interpreter\state_failure_to_int\raised(state "a dereference of a null pointer")
@@ -525,7 +567,7 @@
                  if: second != Interpreter\flows\next
                      return: second
                  if: state\answer\floating != 0 || Interpreter\state_type_to_int\pointered(state state\answer\type) != 0
-@@ -6384,7 +6485,10 @@
+@@ -6384,7 +6495,10 @@
                      # `Box[k]` by the name of a Structure
                      model :@KernelLmx Interpreter\state_name_to_ref_lmx\modeled(state named)
                      if: model != 0
@@ -536,7 +578,7 @@
                          if: by_name != Interpreter\flows\next
                              return: by_name
                          return: Interpreter\state_whole_to_int\slot(state model)
-@@ -6418,7 +6522,10 @@
+@@ -6418,7 +6532,10 @@
                      seen_place :int Interpreter\state_from_found_to_int\needed(state state\frame found)
                      if: seen_place != Interpreter\flows\next
                          return: seen_place
@@ -547,7 +589,7 @@
                      if: numbered_at != Interpreter\flows\next
                          return: numbered_at
                      whole :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) record))[0])
-@@ -6433,7 +6540,10 @@
+@@ -6433,7 +6550,10 @@
                      pointing :int Interpreter\state_from_found_to_int\needed(state state\frame found)
                      if: pointing != Interpreter\flows\next
                          return: pointing
@@ -558,7 +600,7 @@
                      if: counted != Interpreter\flows\next
                          return: counted
                      if: Interpreter\state_type_to_int\pointered(state state\answer\type) != 0
-@@ -6510,7 +6620,10 @@
+@@ -6510,7 +6630,10 @@
                              extent := 0U
                              if: inner != 0U
                                  extent := length(items) / inner
@@ -569,7 +611,7 @@
                      if: flow != Interpreter\flows\next
                          return: flow
                      answer :@StaticValue state\answer
-@@ -6656,14 +6769,21 @@
+@@ -6656,14 +6779,21 @@
                          carried := (cast: (@StaticValue) Memory\count_size\allocate(length(given) sizeof(StaticValue)))
                          if: carried = 0
                              return: Interpreter\flows\memory
@@ -591,7 +633,7 @@
                      Memory\address\free(state\payload)
                      state\payload := carried
                      state\payload_count := length(given)
-@@ -7183,6 +7303,8 @@
+@@ -7183,6 +7313,8 @@
                  if: Interpreter\state_to_int\widened(state) != 0
                      return: Interpreter\flows\memory
                  at :size_t state\top
@@ -600,19 +642,30 @@
                  state\top := at + 2U
                  flow :int Interpreter\flows\next
                  if: code = Static\operators\logical_and || code = Static\operators\logical_or
-@@ -8767,6 +8889,11 @@
-                 held :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(places sizeof(StaticValue)))
-                 if: left_slots = 0 || left_flags = 0 || right_slots = 0 || right_flags = 0 || held = 0
-                     flow := Interpreter\flows\memory
+@@ -8773,6 +8905,22 @@
+                 if: flow = Interpreter\flows\next && given = 0
+                     told := 0U
+                     flow := Interpreter\state_leaves_slot_to_int\flattened(state right right_slots right_flags (@told) (@form))
++                # Flattening can synthesize paths for *both* sides. Only a fully
++                # produced side can be visited. The values have their own growing count.
++                paths :c.InterpreterPaths sys.c\zero(c.InterpreterPaths)
 +                pending :c.InterpreterSpan sys.c\zero(c.InterpreterSpan)
 +                pending\outer := state\pending
-+                pending\values := held
-+                pending\owner := (cast: (@) given)
-+                state\pending := @pending
-                 size_t: at := 0U, told := 0U, form := 0U
-                 if: flow = Interpreter\flows\next
-                     flow := Interpreter\state_leaves_slot_to_int\flattened(state cells left_slots left_flags (@told) (@form))
-@@ -8811,6 +8938,7 @@
++                if: flow = Interpreter\flows\next
++                    paths\left := left_slots
++                    paths\left_flags := left_flags
++                    if: given = 0
++                        paths\right := right_slots
++                        paths\right_flags := right_flags
++                    paths\count := places
++                    pending\paths := @paths
++                    pending\values := held
++                    pending\owner := (cast: (@) given)
++                    state\pending := @pending
+                 # every value is got and kept before the first store
+                 given_cells :@@ 0
+                 if: given != 0
+@@ -8811,6 +8959,7 @@
                                  ---
                          ---
                      at := at + 1U
@@ -620,7 +673,7 @@
                  # the members of a Structure: admission of every one before the first store (their places ask nothing but names)
                  at := 0U
                  while: flow = Interpreter\flows\next && at < places
-@@ -8865,6 +8993,7 @@
+@@ -8865,6 +9014,7 @@
                                  flow := Interpreter\state_type_record_value_to_int\stored(state of_record record held + at)
                          ---
                      at := at + 1U
@@ -628,7 +681,7 @@
                  Memory\address\free(left_slots)
                  Memory\address\free(left_flags)
                  Memory\address\free(right_slots)
-@@ -8932,6 +9061,31 @@
+@@ -8932,6 +9082,31 @@
                      return: aimed
                  if: Interpreter\state_to_int_target\protected(state) != 0
                      return: Interpreter\state_rule_to_int\refuse(state "the place is immutable: nothing writes it (LMX_semantics 9.3.2)")
@@ -660,7 +713,7 @@
                  record :@byte state\target
                  named :@@ state\aimed_at
                  of_record :@KernelLmx state\aimed_type
-@@ -8950,6 +9104,7 @@
+@@ -8950,6 +9125,7 @@
                      if: named != 0
                          Interpreter\state_from_found_to_int\written(state state\frame named)
                      into_array :@byte (cast: (@byte) ((cast: (@@) record))[0])
@@ -668,7 +721,7 @@
                      if: Interpreter\state_type_slot_to_int\written(state placed_to cells + 1U) != 0
                          if: into_array = 0
                              return: Interpreter\state_failure_to_int\raised(state "a dereference of a null pointer")
-@@ -9279,8 +9434,10 @@
+@@ -9279,8 +9455,10 @@
                  kept_running :@KernelLmx state\running_block
                  state\running_block := holder
                  back :int resumed
@@ -680,7 +733,7 @@
                      if: back = 0
                          flow := Interpreter\state_slot_to_int\statement(state element_at)
                          if: flow != Interpreter\flows\next
-@@ -10025,8 +10182,11 @@
+@@ -10025,8 +10203,11 @@
                  frame\caller := reading
                  flow :int Interpreter\flows\memory
                  if: frame\places != 0 && frame\declarers != 0 && frame\unmade != 0 && frame\level != 0 && frame\opened != 0
@@ -692,7 +745,7 @@
                      state\frame := reading
                  Memory\address\free(frame\declarers)
                  Memory\address\free(frame\unmade)
-@@ -10277,7 +10437,9 @@
+@@ -10277,7 +10458,9 @@
                  Memory\address\free(frame\opened)
                  caller :@InterpreterFrame frame\caller
                  owner :@InterpreterFrame frame\parent
@@ -702,7 +755,7 @@
                  frame\caller := caller
                  frame\parent := owner
                  frame\places := places
-@@ -13134,6 +13296,8 @@
+@@ -13134,6 +13317,8 @@
                  same :@InterpreterFrame Interpreter\state_group_to_ref_InterpreterFrame\active(state group)
                  caller :@InterpreterFrame state\frame
                  frame\caller := caller
@@ -711,7 +764,7 @@
                  state\frame := frame
                  flow :int Interpreter\flows\memory
                  if: frame\places != 0 && frame\declarers != 0 && frame\unmade != 0 && frame\level != 0 && frame\opened != 0
-@@ -13193,6 +13357,7 @@
+@@ -13193,6 +13378,7 @@
                              flow := Interpreter\state_rule_to_int\refuse(state "retry requires a retryable block around it (LMX_semantics :1744)")
                          if: flow != Interpreter\flows\returned && flow != Interpreter\flows\refused && flow != Interpreter\flows\memory && flow != Interpreter\flows\thrown && flow != Interpreter\flows\supplied && flow != Interpreter\flows\leaving && flow != Interpreter\flows\ended
                              flow := Interpreter\state_rule_to_int\refuse(state "a break or a continue that stands in no loop")
@@ -719,7 +772,7 @@
                  state\frame := caller
                  Memory\address\free(frame\declarers)
                  Memory\address\free(frame\unmade)
-@@ -13256,6 +13421,9 @@
+@@ -13256,6 +13442,9 @@
                  state\asked_calls := 0
                  state\holding := 0
                  state\running_block := 0
@@ -729,7 +782,7 @@
                  arena\interpreted := arena\interpreted + 1
                  # the outer run takes the boundary of the system for itself, as the `main` of a running program does (kernel/stub.lm2): a text that the run reads into
                  # the graph has no system cells
-@@ -13417,6 +13585,7 @@
+@@ -13417,6 +13606,7 @@
                  Memory\address\free(state\supplied)
                  # the table of asked calls (made lazily by a call with faults, `state\asked_calls`, 768 pointers, zeroed when made): one per run, never freed before
                  Memory\address\free(state\asked_calls)
@@ -760,13 +813,20 @@
              # the root whose `immutable:` branches the interpreter asked last (kernel/interpreter.lm2 run)
              immutable_asked :@KernelLmx
              # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `door.answered()`
-@@ -978,7 +978,25 @@
+@@ -978,7 +978,32 @@
          InitialPlace:
              cell :@@
              outer :@InitialPlace
 +        # Borrowed buffers across a nested computation. Only the filled prefix is walked.
++        InterpreterPaths:
++            left :@@
++            right :@@
++            left_flags :@char
++            right_flags :@char
++            count :size_t
 +        InterpreterSpan:
 +            outer :@InterpreterSpan
++            paths :@InterpreterPaths
 +            values :@StaticValue
 +            records :@@
 +            indirect :@@
@@ -786,7 +846,7 @@
              # 1 where the first method of the run is that of a letter
              lettered :int
              # the declarations whose first values are being computed, and 1 once two of them need each other
-@@ -1094,6 +1112,8 @@
+@@ -1094,6 +1119,8 @@
          # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
          # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
          InterpreterFrame:

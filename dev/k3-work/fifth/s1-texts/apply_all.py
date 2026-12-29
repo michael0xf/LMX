@@ -1,0 +1,15 @@
+# apply_all.py TREE [--no-chunks]: one version of the memory of the start for 232 (opus, 28 December): sonnet's S1 (the builder's arena and the Emit), fifth's reading of
+# one text at a time, mac-sonnet's chunks taken from the system. TREE holds lmx-dev/kernel-3 and tools of the base; each script belongs to the one named and only they
+# change it
+import pathlib, subprocess, sys
+
+tree = pathlib.Path(sys.argv[1]).resolve()
+work = pathlib.Path(__file__).resolve().parents[2]
+steps = [("sonnet/emit/apply_s1.py", tree), ("fifth/texts/apply_texts.py", tree)]
+if "--no-chunks" not in sys.argv:
+    steps.append(("mac-sonnet/chunks/apply.py", tree / "lmx-dev" / "kernel-3" / "kernel"))
+for script, argument in steps:
+    done = subprocess.run([sys.executable, "-I", str(work / script), str(argument)])
+    if done.returncode != 0:
+        sys.exit("apply_all.py: %s did not apply (status %d)" % (script, done.returncode))
+print("apply_all.py: applied " + ", ".join(script for script, _ in steps))

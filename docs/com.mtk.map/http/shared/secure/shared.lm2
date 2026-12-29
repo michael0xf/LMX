@@ -143,7 +143,7 @@ MixShared:
                 return: 1 - MixVault.log\append(MixPins\State\fingerprint)
             if: c.strcmp(mode "owner") != 0 || restore\load(keys data) = 0
                 return: 3
-            return: server\serve(ip port)
+            return: MixShared\server\serve(ip port)
     start:
         return: int
         run:

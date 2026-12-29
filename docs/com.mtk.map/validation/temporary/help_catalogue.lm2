@@ -38,20 +38,20 @@ HelpCatalogue:
     graphs:
         verify:
             db :@c.sqlite3 database\download("/mcp/catalogue" "download.sqlite")
-            token :@char query\run(db "SELECT value_text FROM lmx_catalogue WHERE record_key='@snapshot'" 0)
+            token :@char HelpCatalogue\query\run(db "SELECT value_text FROM lmx_catalogue WHERE record_key='@snapshot'" 0)
             key :[256]char
             if: c.snprintf(@key[0] 256U "publication: \"%s\"" token) >= 256 || HelpHttp\State\listing = 0 || c.strstr(HelpHttp\State\listing @key[0]) = 0
                 HostInput.problem\fail("Different snapshot in listing and SQLite")
-            query\run(db HostInput.file\read("00_validate.sql") 1)
+            HelpCatalogue\query\run(db HostInput.file\read("00_validate.sql") 1)
             c.sqlite3_close(db)
             db := database\download("/mcp/build" "download-build.sqlite")
-            if: c.strcmp(query\run(db "PRAGMA integrity_check" 0) "ok")
+            if: c.strcmp(HelpCatalogue\query\run(db "PRAGMA integrity_check" 0) "ok")
                 HostInput.problem\fail("Invalid build catalogue")
             caller :@char "HelpMcp\\request\\serve"
             if: HelpHttp\State\native
                 caller := "mcp_server\\request\\handle"
             sql :[512]char
             c.snprintf(@sql[0] 512U "SELECT DISTINCT b.path FROM call c JOIN method a ON a.number=c.caller JOIN method b ON b.number=c.callee WHERE a.path='%s' AND b.path='door.message\\send'" caller)
-            query\run(db @sql[0] 0)
-            query\run(db "SELECT * FROM node WHERE parent <> 0 OR kind <> 'frame'" 1)
+            HelpCatalogue\query\run(db @sql[0] 0)
+            HelpCatalogue\query\run(db "SELECT * FROM node WHERE parent <> 0 OR kind <> 'frame'" 1)
             c.sqlite3_close(db)

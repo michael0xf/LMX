@@ -19,7 +19,7 @@ MixRoster:
         current:
             if: subject < 1 || subject > 5
                 return: 0
-            rows :@@ (cast: (@@) State\first)
+            rows :@@ (cast: (@@) MixRoster\State\first)
             return: (cast: (@Ticket) rows[subject])
     user:
         actor :int
@@ -61,7 +61,7 @@ MixRoster:
             ticket\ancestor := parent
             if: parent != 0 && MixAuthority.grant\narrow(chain parent actor ticket) = 0
                 return: 0
-            rows :@@ (cast: (@@) State\first)
+            rows :@@ (cast: (@@) MixRoster\State\first)
             rows[subject] := ticket
             chain\count += 1
             return: 1
@@ -72,8 +72,8 @@ MixRoster:
             chain\owner := 1
             chain\epoch := 1
             chain\count := 0
-            State\first := c.calloc(6U sizeof(@))
-            if: State\first = 0
+            MixRoster\State\first := c.calloc(6U sizeof(@))
+            if: MixRoster\State\first = 0
                 return: 0
             return: issue\create(1 1 7)
     withdraw:

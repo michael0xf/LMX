@@ -177,7 +177,7 @@ MachinePair:
             State\secret := block
             State\rx := block + 32U
             State\tx := block + 64U
-            ok :int session\run()
+            ok :int MachinePair\session\run()
             c.sodium_free(block)
             PairFiles.finish\close()
             if: ok = 0

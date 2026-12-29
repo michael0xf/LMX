@@ -69,15 +69,15 @@ TreeChannel:
                 return: 0
             op :@char fields.MixWire\string\read(args "op")
             textOnly :int 1
-            if: State\role = 'd' && op != 0 && c.strcmp(op "edit") = 0
+            if: TreeChannel\State\role = 'd' && op != 0 && c.strcmp(op "edit") = 0
                 textOnly := fields.MixWire\field\get(args "beginByte") != 0 && fields.MixWire\field\get(args "endByte") != 0
-            if: textOnly && fields.MixWire\field\get(args "_via") = 0 && fields.MixWire\field\get(args "_route") = 0 && fields.MixWire\field\get(args "_base") = 0 && allowed\check(State\role op)
-                run :@Apply (cast: (@Apply) State\apply)
-                State\output := run((cast: (@) s) id args State\input)
+            if: textOnly && fields.MixWire\field\get(args "_via") = 0 && fields.MixWire\field\get(args "_route") = 0 && fields.MixWire\field\get(args "_base") = 0 && allowed\check(TreeChannel\State\role op)
+                run :@Apply (cast: (@Apply) TreeChannel\State\apply)
+                TreeChannel\State\output := run((cast: (@) s) id args TreeChannel\State\input)
             else:
-                State\output := fields.MixWire\failure\reply(id "denied")
+                TreeChannel\State\output := fields.MixWire\failure\reply(id "denied")
             c.cJSON_Delete(args)
-            return: State\output != 0
+            return: TreeChannel\State\output != 0
     forward:
         actor :int
         s :@Service
@@ -96,8 +96,8 @@ TreeChannel:
             if: keys = 0
                 return: 0
             stop[0] := '<'
-            State\deferred := TreeTransit.begin\start(State\stream link keys stop actor)
-            if: State\deferred = 0
+            TreeChannel\State\deferred := TreeTransit.begin\start(TreeChannel\State\stream link keys stop actor)
+            if: TreeChannel\State\deferred = 0
                 c.sodium_free(keys)
             return: 0
     inbound:
@@ -106,22 +106,22 @@ TreeChannel:
         return: @char
         run:
             s :@Service @(directory.MixDirectory\Service)
-            if: actor < 1 || actor > 5 || State\input != 0
+            if: actor < 1 || actor > 5 || TreeChannel\State\input != 0
                 return: 0
             roles :@char MixPins\State\roles
             role :char roles[actor - 1]
             if: role = 'f'
-                if: State\nested || request[0] != '<' || (request[1] != 'H' && request[1] != 'Q')
+                if: TreeChannel\State\nested || request[0] != '<' || (request[1] != 'H' && request[1] != 'Q')
                     return: 0
-                State\nested := 1
+                TreeChannel\State\nested := 1
                 reply :@char MixLink.request\handle(request + 1U)
-                State\nested := 0
+                TreeChannel\State\nested := 0
                 return: reply
             if: request[0] = '>'
-                if: State\nested
+                if: TreeChannel\State\nested
                     return: 0
                 return: forward\send(actor s request + 1U)
-            if: c.strlen(request) > State\bound
+            if: c.strlen(request) > TreeChannel\State\bound
                 return: 0
             s\peer := s\name
             if: actor != 1
@@ -129,16 +129,16 @@ TreeChannel:
                 if: c.strcmp(s\name s\peer) = 0
                     s\peer := 0
                     return: 0
-            State\actor := actor
-            State\role := role
-            State\input := request
-            State\output := 0
+            TreeChannel\State\actor := actor
+            TreeChannel\State\role := role
+            TreeChannel\State\input := request
+            TreeChannel\State\output := 0
             rc :int door.message\send(request c.strlen(request) (cast: (@) s) @(TreeChannel.message\handle))
-            State\actor := 0
-            State\input := 0
+            TreeChannel\State\actor := 0
+            TreeChannel\State\input := 0
             s\peer := 0
-            out :@char State\output
-            State\output := 0
+            out :@char TreeChannel\State\output
+            TreeChannel\State\output := 0
             return: out
     site:
         raw :@
@@ -151,11 +151,11 @@ TreeChannel:
             media :@char http.header\get(req "Content-Type")
             if: media = 0 || c.strcasecmp(media "application/lmx") != 0 || req\size > 131072U || req\body = 0 || c.strlen(req\body) != req\size
                 return: http.reply\text(req 403 "denied")
-            State\stream := (cast: (@c.dyad_Stream) req\stream)
-            State\deferred := 0
+            TreeChannel\State\stream := (cast: (@c.dyad_Stream) req\stream)
+            TreeChannel\State\deferred := 0
             reply :@char MixLink.request\handle(req\body)
-            State\stream := 0
-            if: State\deferred
+            TreeChannel\State\stream := 0
+            if: TreeChannel\State\deferred
                 # The borrowed request and parser buffer can be reused now.
                 req\sent := 1
                 return: 1
@@ -188,8 +188,8 @@ TreeChannel:
                 return: 0
             documents.MixDocuments\Contacts\names := MixPins\State\names
             documents.MixDocuments\Contacts\roles := roles
-            State\apply := (cast: (@) callback)
-            State\bound := bound
+            TreeChannel\State\apply := (cast: (@) callback)
+            TreeChannel\State\bound := bound
             MixLink\State\handler := (cast: (@) @(TreeChannel.inbound\run))
             exchange.MixExchange\Channel\handler := (cast: (@) @(TreeChannel.site\handle))
             directory.MixDirectory\Service\secured := 1

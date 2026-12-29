@@ -156,7 +156,7 @@ MixPins:
         server :int
         return: @byte
         open:
-            return: pair\load(keys server "1.pub")
+            return: MixPins\pair\load(keys server "1.pub")
     destination:
         keys :@char
         target :@char
@@ -166,7 +166,7 @@ MixPins:
                 return: 0
             name :[40]char
             c.snprintf(@name[0] 40U "to-%s.pub" target)
-            return: pair\load(keys 0 @name[0])
+            return: MixPins\pair\load(keys 0 @name[0])
     pair:
         keys :@char
         server :int

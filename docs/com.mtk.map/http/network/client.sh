@@ -47,7 +47,7 @@ if [ "${TARGET:-}" = win ]; then
         cat "$network/win/parts.lm2"
         sed -n '/^    registry:$/,/^# Local operator/ { /^# Local operator/!p; }' "$secure/keys.lm2" |
             sed -e 's/dir :int$/dir :@/' \
-                -e 's/dir :int MixPins\\trust\\directory(keys)/if: start\\ready() = 0\n                return: 0\n            dir :@ c.lmx_pins_open(keys 0)/' \
+                -e 's/dir :int MixPins\\trust\\directory(keys)/if: MixPins\\start\\ready() = 0\n                return: 0\n            dir :@ c.lmx_pins_open(keys 0)/' \
                 -e 's/if: dir < 0/if: dir = 0/' \
                 -e 's/c.close(dir)/c.lmx_pins_close(dir)/'
     } >"$modules/keys.lm2"

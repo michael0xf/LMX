@@ -31,12 +31,12 @@ MixGuard:
         init:
             s :@Service @(directory.MixDirectory\Service)
             s\owner := 1
-            State\service := s
+            MixGuard\State\service := s
             if: receipts.MixReceipts\storage\open(s) = 0 || wwm.MapDocumentMessage\action\run(s 0) = 0
                 return: 0
             # At most one new revision per committed receipt (4096 slots).
-            State\history := (cast: (@@char) c.calloc(4097U sizeof(@)))
-            return: State\history != 0 && MixRoster.start\init()
+            MixGuard\State\history := (cast: (@@char) c.calloc(4097U sizeof(@)))
+            return: MixGuard\State\history != 0 && MixRoster.start\init()
     # Check field names as whole words, including duplicate keys. Only grant
     # has a mask: it describes the recipient's proposed rights, never the actor.
     grammar:
@@ -111,7 +111,7 @@ MixGuard:
         out :@c.cJSON
         return: int
         save:
-            rows :@@char State\history
+            rows :@@char MixGuard\State\history
             if: revision < 1 || revision > 4096 || rows[revision] != 0
                 return: 0
             cells :@c.cJSON fields.MixWire\field\get(out "cells")
@@ -132,7 +132,7 @@ MixGuard:
                 return: fields.MixWire\error\make("unknownRevision" current)
             if: revision = 0
                 return: version\make(0 1 c.cJSON_CreateArray())
-            rows :@@char State\history
+            rows :@@char MixGuard\State\history
             if: rows[revision] = 0
                 return: 0
             return: c.cJSON_Parse(rows[revision])
@@ -171,7 +171,7 @@ MixGuard:
                 handle := cursor.MixCursor\lookup\find(peer key)
                 if: handle = 0
                     return: fields.MixWire\error\make("unknownCursor" 0)
-            s :@Service (cast: (@Service) State\service)
+            s :@Service (cast: (@Service) MixGuard\State\service)
             doc :@Doc (cast: (@Doc) s\root)
             if: c.strcmp(op "history") = 0
                 return: historical\read(fields.MixWire\number\read(args "revision" -1) doc\revision)
@@ -216,7 +216,7 @@ MixGuard:
             peer :[64]char
             c.snprintf(@identity[0] 16U "%d" actor)
             width :int c.snprintf(@peer[0] 64U "%d_%d:" actor ticket\slot)
-            s :@Service (cast: (@Service) State\service)
+            s :@Service (cast: (@Service) MixGuard\State\service)
             old :@char receipts.MixReceipts\request\lookup(s @identity[0] id text)
             if: old != 0
                 answer :@char 0
@@ -303,29 +303,29 @@ MixGuard:
         n :int
         return: int
         apply:
-            if: n != State\sequence || State\text = 0
+            if: n != MixGuard\State\sequence || MixGuard\State\text = 0
                 return: 0
-            State\reply := owner\apply(State\actor State\text 0)
-            if: State\reply != 0
+            MixGuard\State\reply := owner\apply(MixGuard\State\actor MixGuard\State\text 0)
+            if: MixGuard\State\reply != 0
                 return: n
             return: 0
     answer:
         n :int
         accepted:
-            State\done := n
+            MixGuard\State\done := n
     request:
         actor :int
         text :@char
         return: @char
         dispatch:
             me :@KernelLmx Thread\ref_lmx\current()
-            if: State\text != 0 || State\sequence = 2147483647
+            if: MixGuard\State\text != 0 || MixGuard\State\sequence = 2147483647
                 return: 0
-            State\sequence += 1
-            n :int State\sequence
-            State\done := 0
-            State\actor := actor
-            State\text := text
+            MixGuard\State\sequence += 1
+            n :int MixGuard\State\sequence
+            MixGuard\State\done := 0
+            MixGuard\State\actor := actor
+            MixGuard\State\text := text
             post:
                 ask:
                     me\MixGuard\turn\apply(n)
@@ -334,10 +334,10 @@ MixGuard:
             Exchange\item_end\turned(me 1)
             sent :int Exchange\item_end\turned(me 0)
             received :int Exchange\item_end\turned(me 0)
-            State\text := 0
-            reply :@char State\reply
-            State\reply := 0
-            if: sent != 1 || received != 1 || State\done != n
+            MixGuard\State\text := 0
+            reply :@char MixGuard\State\reply
+            MixGuard\State\reply := 0
+            if: sent != 1 || received != 1 || MixGuard\State\done != n
                 c.free(reply)
                 return: 0
             return: reply

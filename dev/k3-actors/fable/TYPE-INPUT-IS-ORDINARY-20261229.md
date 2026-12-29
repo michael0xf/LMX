@@ -1,81 +1,80 @@
-# `T :lmx` is an ordinary input; the grouper supplies the type only in an operator application (fable_pc, 29 December 2026)
+# A declared `T :lmx` (and `depth`) not passed explicitly is supplied by the translator; passing it explicitly is never hindered (fable_pc, 29 December 2026)
+
+**This page was written twice on one evening. The first version («in an ordinary call nothing is supplied») was WRONG in
+the other direction and went into the book for an hour (3ddfedd0d, T1 and T2). The rule below is the author's second,
+fuller answer; T3 and T4 replace T2 and complete T1.**
 
 My ruling B of 16 December (dev/k3-frames/fable/RULINGS-1216.md, «The automatic input takes no position in an ordinary
-call») is WITHDRAWN. Opened in this pass: html/LMX_semantics.en.md :245, :640-646, :2707 and their Russian twins; the
-same places before e8e8707a8 (16 Dec) and in c2ae59ed5 (14 Dec, «redisign 4»); docs/spec/EXPRESSION_ALGORITHM.md
-:160-176, :288-296; docs/spec/patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md :41, :168, :183-184, :373-384, CATALOG.md
-:21, :240, src/generic_combinators.lmx :38-43. Nothing run.
+call») stays WITHDRAWN: it hid the argument. Opened in this pass: html/LMX_semantics.en.md :245, :640-646, :2705 and the
+Russian twins, as they stand after 3ddfedd0d and as they stood before it and before e8e8707a8; c2ae59ed5 (14 Dec);
+docs/spec/EXPRESSION_ALGORITHM.md :160-176, :288-296; LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md :41, :168, :183-184,
+:373-384, CATALOG.md :21, :240, src/generic_combinators.lmx :38-43. Nothing run.
 
 ## The author's words (29 December 2026, my chat, word for word)
 
-To my «a `T :lmx` input that another input uses as its type (`arg :T`) receives the type itself and takes no position in
-the call»: «откуда вы взяли этот костыль? Кто вам разрешил скрывать аргумент? Было описано поведение группировщика
-который может подставлять именованные аргументы в зарегистрированные операторы и даже depth в обычные так как он явно
-задается, но обычные аргументы в обычном методе причем тут?»
+1. To my «a `T :lmx` input that another input uses as its type receives the type itself and takes no position in the
+   call»: «откуда вы взяли этот костыль? Кто вам разрешил скрывать аргумент? Было описано поведение группировщика
+   который может подставлять именованные аргументы в зарегистрированные операторы и даже depth в обычные так как он
+   явно задается, но обычные аргументы в обычном методе причем тут?»
+2. Later, of the catalogue's «identity receives the type automatically by ordinary call rules»: «я вспомнил что это
+   было. Как всегда криво написали. Имелось в виду что транслятор подставит T _тому у кого он объявлен_ и если не
+   передается явно. Всё, это только про этап трансляции. Ничем явная передача не мешает. То же самое с depth. И да, это
+   для обычных методов».
 
-## Where it came from
+3. And at once: «Это вообще не костыль а просто пространство имён. T и depth в любом случае группировщик найдёт».
 
-- c2ae59ed5 (14 December, the redaction «redisign 4»), the paragraph of the grouper: «Its descriptor is automatically
-  substituted into the corresponding generic-method input **for ordinary call notation as well**». The same redaction
-  wrote into the library's catalogue: `identity(arg)`, «the descriptor input is supplied automatically by ordinary call
-  rules», roles AUTOMATIC_TYPE, VALUE. Neither is a word of his.
-- 16 December, mine: the row of the book said «The first input supplies the type, as in `identity(type(x) x)`»; I found
-  the two in conflict and chose the redaction's sentence («it is not a question: the later rule decides»). The row
-  became `identity(x)`; the kernel was built on it (rows call_result, call_result_more, automatic_common,
-  array_automatic, field_automatic, refused_automatic_operation).
-- 24 December, Astra's patch restated my ruling: «When does a method receive a type automatically?… This also works for
-  an ordinary call. An automatic input takes no argument position.»
+## The rule
 
-## The rule (his words above, and the description he points to)
+- **It is the namespace and nothing else:** `T` and `depth` are names the method declares; the grouper finds them in any
+  case. No separate mechanism, no «automatic input» as a kind.
+- A method that declares `T :lmx` may be called without it: **where the call does not pass `T` explicitly, the translator
+  supplies it to the method that declares it.** This is done at translation. It holds for ordinary methods.
+- **Explicit passing is never hindered**: by position, `identity(type(x) x)`, or by name, `identity(T := type(x), x)`.
+  What was wrong in our text was only «An automatic input takes no argument position»: it forbade the explicit form.
+- **The same for `depth`.**
+- In an application of a registered operator the grouper determines the common type of the supplied sides and passes it
+  first; the sides follow under the ordinary call rules (docs/spec/EXPRESSION_ALGORITHM.md :171, :294).
 
-docs/spec/EXPRESSION_ALGORITHM.md, the registered operator forms and «Подготовка и исполнение востребованной операции»:
-«общий тип определяют по обычным правилам операции с учётом поданных сторон… Его дескриптор подставляют в этот первый
-вход… Далее подставляют имеющиеся стороны с обычным приведением. Только явный модификатор добавляет последним
-именованный `depth := val`… у обычного метода без автоматического входа типа регистрация не создаёт `T` и не сдвигает
-операндные позиции»; «определить общий тип операции, подставить его первым и связать стороны по обычным правилам вызова».
+## Replacements in the book (both editions), over the text of 3ddfedd0d
 
-- **An application of a registered operator:** the grouper determines the common type of the supplied sides and puts its
-  descriptor into the method's first input `T :lmx`, then binds the sides by the ordinary rules of a call. What the
-  grouper builds is an ordinary call with the type first.
-- **`depth`:** written explicitly by name, `depth := val`, last; in an ordinary call too, because it is written.
-- **An ordinary call of an ordinary method:** nothing is supplied for the program and nothing is hidden. `T :lmx` is an
-  ordinary input in its position (the book :245: «`T :lmx` declares an ordinary call input… Each call supplies its own
-  `T`»); the call writes the type: `identity(type(x) x)`.
+**T3. Semantics 6.x, the paragraph «Where the grouper supplies the type.» is replaced by two:**
+- «**When does the translator supply the type?** Suppose a method declares an input `T :lmx`. Where a call does not pass
+  `T` explicitly, the translator supplies it to that method. This is done at translation and holds for ordinary methods
+  as well. It is no separate mechanism: `T` is a name of the method's namespace, and the grouper finds it. Passing the
+  type explicitly is always possible, by position or by name: `identity(type(x) x)`, `identity(T := type(x), x)`. The
+  same holds for `depth`. In an application of a registered operator form the grouper determines the common type of the
+  supplied sides and passes it first; the sides follow under the ordinary call rules.»
+- «Only arguments supplied to inputs of type `T`, such as `left :T`, `T: left right`, `items :[]T` or `p :@T`, determine
+  `T`. An input of a separate type converts its argument to that type and takes no part. An omitted argument supplies
+  no type information. If no argument fills an input of type `T`, the call writes the type itself.»
+- «**Когда тип подставляет транслятор?** Пусть метод объявляет вход `T :lmx`. Если вызов не передаёт `T` явно,
+  транслятор подставляет его этому методу. Это происходит при трансляции и относится и к обычным методам. Передать тип
+  явно можно всегда, по позиции или по имени: `identity(type(x) x)`, `identity(T := type(x), x)`. То же верно для
+  `depth`. В применении зарегистрированной формы оператора группировщик определяет общий тип поданных сторон и передаёт
+  его первым; стороны следуют по обычным правилам вызова.»
+- «Тип `T` определяют только аргументы, переданные во входы этого типа, например `left :T`, `T: left right`,
+  `items :[]T` или `p :@T`. Вход со своим типом приводит аргумент к нему и в определении `T` не участвует. Пропущенный
+  аргумент сведений о типе не даёт. Если ни один аргумент не занимает вход типа `T`, тип пишет сам вызов.»
+- The paragraph that follows («Pass an explicit operation depth as the last ordinary argument `depth := val`…») stays.
 
-## Replacements in the book (both editions)
+**T4. Semantics 15.1.3, the row `identity(T arg)`: both forms.**
+- Now (3ddfedd0d): «Return `arg` with declared type `T`. The first input supplies the type, as in `identity(type(x) x)`.»
+- New: «Return `arg` with declared type `T`. The type may be passed first, as in `identity(type(x) x)`; where the call
+  does not pass it, the translator supplies it, as in `identity(x)`.»
+- Сейчас: «Вернуть `arg` объявленного типа `T`. Тип передаётся первым аргументом, как в `identity(type(x) x)`.»
+- Стало: «Вернуть `arg` объявленного типа `T`. Тип можно передать первым аргументом, как в `identity(type(x) x)`; если
+  вызов его не передаёт, транслятор подставляет его сам, как в `identity(x)`.»
 
-**T1. Semantics 15.1.3, the row `identity(T arg)`: his book's text of before 16 December returns.**
-- Now: «Return `arg` with declared type `T`. `T` is supplied automatically from `arg`, as in `identity(x)`; a call may name
-  it: `identity(T := type(x), x)`.»
-- Back: «Return `arg` with declared type `T`. The first input supplies the type, as in `identity(type(x) x)`.»
-- Сейчас: «Вернуть `arg` объявленного типа `T`. `T` подаётся автоматически по `arg`, как в `identity(x)`; вызов может
-  назвать его явно: `identity(T := type(x), x)`.»
-- Вернуть: «Вернуть `arg` объявленного типа `T`. Тип передаётся первым аргументом, как в `identity(type(x) x)`.»
+## The kernel (D, mine; to be designed with rows, nothing changed yet)
 
-**T2. Semantics 6.x, the two paragraphs** that begin «**When does a method receive a type automatically?**» and «Only
-arguments supplied to inputs of type `T` determine `T`…» (en :642, :644; ru :642 and the next) **are replaced by one:**
-- «**Where the grouper supplies the type.** In an application of a registered operator form the grouper determines the
-  common type of the supplied sides by the ordinary rules and puts its descriptor into the first input of a generic
-  method, `T :lmx`; the sides then fill their inputs under the ordinary call rules. An omitted side supplies no type,
-  and a method without such an input receives only its sides. In an ordinary call nothing is supplied for the program:
-  `T :lmx` is an ordinary input in its position, and the call writes the type itself, as in `identity(type(x) x)`.»
-- «**Где тип подставляет группировщик.** В применении зарегистрированной формы оператора группировщик определяет общий
-  тип поданных сторон по обычным правилам и подставляет его дескриптор в первый вход обобщённого метода, `T :lmx`;
-  затем стороны занимают свои входы по обычным правилам вызова. Пропущенная сторона типа не даёт, а метод без такого
-  входа получает только свои стороны. В обычном вызове за программу ничего не подставляется: `T :lmx` — обычный вход на
-  своём месте, и тип пишет сам вызов, как в `identity(type(x) x)`.»
-- «registered operator form» links to the registration paragraph of 6.2. The paragraph that follows («Pass an explicit
-  operation depth as the last ordinary argument `depth := val`…») stays as it is.
-
-## Owed, in this order
-
-1. **A search (finder, mac-finder), to me as a table:** every other sentence and example of html, docs/spec and the
-   receivers library that says or shows a type supplied in an ordinary call without being written (`identity(x)`,
-   «AUTOMATIC_TYPE», «supplied automatically», «takes no position», `T := type(x)` as the only way); and every ORDINARY
-   call in the kernel's tests, the acceptance, the libraries, Astra's programs and the books' programs to a method whose
-   first input is `T :lmx` used as a TYPE by another input, where the call does not write the type. The second count is
-   the size of the change and goes to the author before the kernel moves.
-2. **The kernel:** the automatic filling of `T` stays in the application of a registered operator and leaves the ordinary
-   call; the rows named above are rewritten with the type written. Version and hands: Opus.
-3. **The receivers library** (its CATALOG's role AUTOMATIC_TYPE for an ordinary call, its own calls): a task for Astra
-   after the count.
+- The supply of an omitted `T` stays as it is on both roads: the rows call_result, call_result_more, automatic_common,
+  array_automatic, field_automatic are RIGHT and are not rewritten. The count of «ordinary calls that do not write the
+  type» ordered an hour ago is cancelled: it is no list of faults.
+- What may be missing is the explicit form by position, `identity(type(x) x)`: by my ruling of 16 December `T` «took no
+  position». A probe on both roads: `identity(x)`, `identity(type(x) x)`, `identity(T := type(x), x)`; the same three
+  for a method that declares `depth`.
+- How the translator tells an explicit `T` by position from an omitted one is a design point of mine, owed before code:
+  the actuals either fit every input (the first is `T`) or fit the inputs without `T`; a call that fits both ways is
+  refused by words, not guessed.
+- The receivers library's CATALOG («supplied automatically by ordinary call rules», role AUTOMATIC_TYPE) says the rule
+  crookedly, in his word; its wording is mended, its calls are right.

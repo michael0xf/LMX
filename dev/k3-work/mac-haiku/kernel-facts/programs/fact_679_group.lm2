@@ -1,0 +1,19 @@
+# fact_679_group.lm2 (mac-haiku, the 233 fact check, for mac-opus). Expected 12. DECISIONS.md:679: a group written in code is made anew on each execution (LMX_semantics.en.md:2603): the first call gives 1, the second 2; a group made once would give 11
+Counter:
+    calls :int 0
+Step:
+    return: int
+    run:
+        Counter\calls += 1
+        a :int 0
+        b :int 0
+        (a b) := (Counter\calls 9)
+        return: a
+Probe:
+    return: int
+    run:
+        first :int 0
+        second :int 0
+        first := Stepun()
+        second := Stepun()
+        return: first * 10 + second

@@ -1,0 +1,14 @@
+# fact_698_pos.lm2 (mac-haiku, the 233 fact check, for mac-opus). Expected 7. DECISIONS.md:698: the explicit type passed by position, identity(type(x) x) (LMX_semantics.en.md:643). 232 refused it on both roads per DECISIONS
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+Probe:
+    return: int
+    run:
+        x :int 7
+        got :int 0
+        got := Identity\identity(type(x) x)
+        return: got

@@ -1,0 +1,37 @@
+# fact_698_name.lm2 (mac-haiku, the 233 fact check, for mac-opus). Expected 7. DECISIONS.md:698: the explicit type passed by name, identity(T := type(x), x) (LMX_semantics.en.md:643); the translator did not take it by name per DECISIONS
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+Probe:
+    return: int
+    run:
+        x :int 7
+        got :int 0
+        got := Identity\identity(T := type(x), x)
+        return: got
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

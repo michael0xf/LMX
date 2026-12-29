@@ -47,8 +47,13 @@ Step 0 is helper's (the count of records of the graph's arena that nothing reach
 discard that donor», `graph_transfer.lm2:1676`); this stands instead of the checkpoint in the owner's arena that decision D named. Success is the ordinary join of the donor into the
 owner (`ownership.lm2`: names bound into the owner's table, chunks linked, no record copied); a refusal discards it: the owner's arena is byte for byte as before and no spelling of the
 refused text is in its table. The donor reads with the owner's names behind it; the records of the graph lie in chunks of their own, spellings and growing tables in ordinary ones.
-**With one chunk** (speed, 72.2): the kernel at the start writes straight into its reserved chunk (a refusal there ends the start, nothing to keep); an appended text's donor has its
-own graph chunk and its own base, and a joined chunk stands before the owner's (`ownership.lm2:55`), so the owner's chunks keep their places.
+**One rule** (fable_pc): a text is always built apart from the one it will go to and handed over on success; for the first text of a graph «apart» is the future graph's arena itself
+(its reserved chunk, the kernel's pieces being one text), for an appended text a donor that joins. One method reads in both (72.1). The finished graph goes to its customer **with its
+chunks, no record copied** (opus). Names and unchanged values the owner already has are taken at the owner from the first (step 4), so nothing is joined at the handing over.
+**Bases** (for speed): each joined donor brings a chunk of its own, standing before the owner's (`ownership.lm2:55`). Donors joined: at the kernel's start none; at a program's start
+one (the program's text, `stub.lm2:352`); the tool, reading a program, one for each text it appends (`tool.lm2:578`, `:863`, `:1459`, `:1467`: the head and each needed module);
+a `sys.fromLmx` call one. A small text must not leave a nearly empty chunk at the owner: the donor's first chunk is sized by the text's length; the bytes a one-line text takes,
+today and with the donor, are being measured (helper).
 
 **Queue (opus).** Steps 0 and 1 now. `builder.lm2` is fifth's until the places of compilation and start coincide (72.1), then mine to the end of R; step 3 is fifth's, over my tree; 72.3
 does not begin while R runs. Steps 2 to 5 on the released 234. After each step, against one base: generations equal, the graph printed byte for byte as the step before, start, peak,

@@ -1,0 +1,32 @@
+# name-below probe (haiku, for fifth, 30 December 2026): (3) q :@ @x\y, x written below with member y = 4; return q@; expected 4; letter road
+Probe:
+    q :@ @x\y
+    ---
+    return: int
+    run:
+        return: q@
+x:
+    y :int 4
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

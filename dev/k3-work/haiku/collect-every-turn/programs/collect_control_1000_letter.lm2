@@ -1,0 +1,21 @@
+# collect-every-turn (haiku, 30 December 2026): no merge (control) each turn, 1000 turns, the letter road; S nested in the driver as in array_view_merged.lm2
+BookDriver:
+    import: @layout
+    turns :int 0
+    S:
+        a :int 1
+        b :int 2
+        inner:
+            c :int 3
+        ---
+        return: int
+        get:
+            return: a
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns < 1000
+            sys.endturn()
+        return: 0
+BookDriver\start()

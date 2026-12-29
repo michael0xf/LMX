@@ -1,0 +1,10 @@
+nb1_run	nb1_run.lm2	Probe\run	5	(1) a :int b, b written below in DATA (b = 5); expected 5 | run road
+nb1_letter	nb1_letter.lm2	-	5	(1) a :int b, b written below in DATA (b = 5); expected 5 | letter road
+nb2a_run	nb2a_run.lm2	Probe\run	2	(2) open :@ReadList 0, ReadList written below; expected 2 | run road
+nb2a_letter	nb2a_letter.lm2	-	2	(2) open :@ReadList 0, ReadList written below; expected 2 | letter road
+nb2b_run	nb2b_run.lm2	Probe\run	2	(2) open :@ReadList @x, ReadList and x written below; expected 2 | run road
+nb2b_letter	nb2b_letter.lm2	-	2	(2) open :@ReadList @x, ReadList and x written below; expected 2 | letter road
+nb3a_run	nb3a_run.lm2	Probe\run	4	(3) p :@ @x, x written below with member y = 4; return p\y; expected 4 | run road
+nb3a_letter	nb3a_letter.lm2	-	4	(3) p :@ @x, x written below with member y = 4; return p\y; expected 4 | letter road
+nb3b_run	nb3b_run.lm2	Probe\run	4	(3) q :@ @x\y, x written below with member y = 4; return q@; expected 4 | run road
+nb3b_letter	nb3b_letter.lm2	-	4	(3) q :@ @x\y, x written below with member y = 4; return q@; expected 4 | letter road

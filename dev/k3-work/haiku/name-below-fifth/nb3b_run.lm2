@@ -1,0 +1,10 @@
+# name-below probe (haiku, for fifth, 30 December 2026): (3) q :@ @x\y, x written below with member y = 4; return q@; expected 4; run road
+Probe:
+    q :@ @x\y
+    ---
+    return: int
+    run:
+        return: q@
+x:
+    y :int 4
+end: Probe

@@ -1,0 +1,9 @@
+# name-below probe (haiku, for fifth, 30 December 2026): (1) a :int b, b written below in DATA (b = 5); expected 5; run road
+Probe:
+    a :int b
+    b :int 5
+    ---
+    return: int
+    run:
+        return: a
+end: Probe

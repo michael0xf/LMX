@@ -1,0 +1,71 @@
+# probe_literal.lm2 (haiku, 30 December 2026; for fifth, the question of the literal types through sys.toLmx and sys.fromLmx): the group Lit holds the
+# literals 48U, 5 (int), '0' (char) and the constant expression 48U + 5U. Lit is printed by sys.toLmx; the text is read back by sys.fromLmx and printed again.
+# The result is first * 1000 + second, where first and second are the bit codes of the printed forms in the text and in the second print:
+# bit 1 "48U", 2 "48" + newline, 4 "5U", 8 "5" + newline, 16 "'0'", 32 "53U", 64 "48U + 5U" (weights 1, 2, 4, ... in this order).
+# The needle test is the one of empty_value.lm2 (text_needle).
+include: "<stddef.h>"
+Lit:
+    count :size_t 48U
+    short :int 5
+    letter :char '0'
+    total :size_t 48U + 5U
+NeedleProbe:
+    import: @layout
+    text_needle:
+        text :@KernelLmx
+        needle :@char
+        return: int
+        has:
+            count :size_t Memory\text\measure(needle)
+            bytes :@char (cast: (@char) text\storage)
+            at :size_t 0U
+            while: at + count <= length(text)
+                if: Memory\left_right_count\compare(bytes + at needle count) = 0
+                    return: 1
+                at += 1U
+            return: 0
+Codes:
+    import: @layout
+    of:
+        text :@KernelLmx
+        return: int
+        bits :int 0
+        w :int 1
+        if: NeedleProbe\text_needle\has(text "48U") != 0
+            bits := bits + w
+        w := w * 2
+        if: NeedleProbe\text_needle\has(text "48\n") != 0
+            bits := bits + w
+        w := w * 2
+        if: NeedleProbe\text_needle\has(text "5U") != 0
+            bits := bits + w
+        w := w * 2
+        if: NeedleProbe\text_needle\has(text "5\n") != 0
+            bits := bits + w
+        w := w * 2
+        if: NeedleProbe\text_needle\has(text "'0'") != 0
+            bits := bits + w
+        w := w * 2
+        if: NeedleProbe\text_needle\has(text "53U") != 0
+            bits := bits + w
+        w := w * 2
+        if: NeedleProbe\text_needle\has(text "48U + 5U") != 0
+            bits := bits + w
+        return: bits
+Probe:
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :@KernelLmx sys.toLmx(arena @Lit)
+        if: text = 0
+            return: 1
+        read :@KernelLmx sys.fromLmx(arena text)
+        if: read = 0
+            return: 2
+        again :@KernelLmx sys.toLmx(arena read)
+        if: again = 0
+            return: 3
+        first :int Codes\of(text)
+        second :int Codes\of(again)
+        return: first * 1000 + second

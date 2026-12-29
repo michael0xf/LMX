@@ -1,0 +1,6 @@
+collect_merge_100_letter	collect_merge_100_letter.lm2	-	0	collect-every-turn (haiku, 30 December): merge into a local, 100 turns, letter road
+collect_control_100_letter	collect_control_100_letter.lm2	-	0	collect-every-turn (haiku, 30 December): control without merge, 100 turns, letter road
+collect_merge_1000_letter	collect_merge_1000_letter.lm2	-	0	collect-every-turn (haiku, 30 December): merge into a local, 1000 turns, letter road
+collect_control_1000_letter	collect_control_1000_letter.lm2	-	0	collect-every-turn (haiku, 30 December): control without merge, 1000 turns, letter road
+collect_merge_10000_letter	collect_merge_10000_letter.lm2	-	0	collect-every-turn (haiku, 30 December): merge into a local, 10000 turns, letter road
+collect_control_10000_letter	collect_control_10000_letter.lm2	-	0	collect-every-turn (haiku, 30 December): control without merge, 10000 turns, letter road

@@ -1,0 +1,20 @@
+# an element of an Array field two steps from an element held by value, stored into and added to
+Out:
+    k :int 2
+    cells :[2]int [6 8]
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+    outer :@Out @Out
+    detail:
+        n :int 7
+        cells :[3]int [1 2 3]
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        i :size_t 1U
+        xs[i]\detail\cells[2] += 4
+        xs[i]\outer\cells[1] := 9
+        return: xs[i]\detail\cells[2] * 10 + xs[0]\detail\cells[2] + xs[i]\outer\cells[1] + Out\cells[1]
+end: Probe

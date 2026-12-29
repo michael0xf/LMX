@@ -1,0 +1,6 @@
+emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk
+conversions_actor	conversions_actor.lm2	ConversionsActor\run	0	an actor's own table of conversions: copied at its first naming, seen by a child made after, by no other
+aimed_method_in_field_run	aimed_method_in_field_run.lm2	Probe\run	2	aimed table: run
+aimed_method_in_field_letter	aimed_method_in_field_letter.lm2	BookDriver\start	2	aimed table: letter
+aimed_computed_address_run	aimed_computed_address_run.lm2	Probe\run	refused:15 the address of a method whose input has a computed declared value	aimed table: run
+aimed_computed_address_letter	aimed_computed_address_letter.lm2	BookDriver\start	0	aimed table: letter

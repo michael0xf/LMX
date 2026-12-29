@@ -1,0 +1,14 @@
+rc_key_zero_length_run	rc_key_zero_length_run.lm2	RcKeys\run	abort	LMX_semantics 3.4 (293): the zero-length name is its own key; sys.priority("") is unknown (6.3): refused by words; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_zero_length_root	rc_key_zero_length_root.lm2	-	abort	root twin of rc_key_zero_length_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_two_backticks_run	rc_key_two_backticks_run.lm2	RcKeys\run	abort	3.4 (293): the name of two backticks is its own key; sys.priority("``") is unknown (6.3): refused by words; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_two_backticks_root	rc_key_two_backticks_root.lm2	-	abort	root twin of rc_key_two_backticks_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_nul_run	rc_key_nul_run.lm2	RcKeys\run	abort	3.4 (293): a byte 0 in the key is rejected before lookup: a refusal by words, not an abort (mac-opus: rule_s0293_01a); abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_nul_root	rc_key_nul_root.lm2	-	abort	root twin of rc_key_nul_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+element_nest	element_nest.lm2	Probe\run	117	own: a nested step from an element held by value is read, stored into and added to, two levels; the other element and the Model keep theirs
+element_row	element_row.lm2	Probe\run	100	own: an element of an Array field of an element
+element_outer	element_outer.lm2	Probe\run	92	own: a step through a pointer field of an element leads to the copy that merge made for it
+element_call	element_call.lm2	Probe\run	32	own: a method of an element is called by a path; it works on the instance's own Out
+element_once	element_once.lm2	Probe\run	91	own: the index of a path is computed once, in a compound assignment too
+element_row_deep	element_row_deep.lm2	Probe\run	refused:15	known: an index on an Array inside a nested block, plan 65; mac-opus' expectation 90 if fix_index_view.py makes it green. own: an element of an Array field two steps away, through a block and through a pointer field
+element_row_pointer	element_row_pointer.lm2	Probe\run	refused:15	known: an index on an Array inside a nested block, plan 65; mac-opus' expectation 64 if fix_index_view.py makes it green. own: the same steps from a pointer and from an address in brackets
+element_of_pointers	element_of_pointers.lm2	Probe\run	110	own: in an Array of pointers the same paths go to what the element points at

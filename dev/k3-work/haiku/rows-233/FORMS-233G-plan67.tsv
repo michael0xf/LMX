@@ -1,0 +1,10 @@
+form	letters	letters_of_the_form	words (interpreter, run.out of the 233G run)
+F1	1	book_122_letter	a call of a post was not made: a change of the parent that would make a Structure its own ancestor
+F2	5	book_123_letter book_124_letter book_125_letter book_127_letter book_128_letter	a call of a post was not made: a call of what is not one method of the program is not interpreted yet
+F3	12	book_20_letter book_21_letter book_22_letter book_23_letter book_24_letter book_25_letter book_28_letter book_31_letter book_86_letter book_87_letter book_90_letter book_91_letter	a call of a post was not made: a group describes its result once: a second return: stands in its DATA
+F4	9	book_35_letter book_37_letter book_38_letter book_40_letter book_51_letter book_53_letter book_85_letter book_88_letter book_89_letter	a call of a post was not made: a place of this TYPE is not interpreted yet
+F5	1	book_36_letter	a call of a post was not made: a path whose Structure is not found is not interpreted yet
+F6	3	conv_child_at_creation_letter conv_later_change_letter conv_remove_int_double_letter	a call of a post was not made: a place of this TYPE is not interpreted yet: @KernelLmx
+F7	1	probe1_field_path_letter	a call of a post was not made: a path that names no one value is not interpreted yet
+F8	1	probe3_local_path_letter	a call of a post was not made: a statement of this form is not interpreted yet
+# letters that answered 126 with no words in run.out: book_118, book_119, book_121, book_126 (run.err and run.out are empty; see letters232 on tool 232)

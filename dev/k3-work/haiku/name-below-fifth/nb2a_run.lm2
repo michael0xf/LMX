@@ -1,0 +1,10 @@
+# name-below probe (haiku, for fifth, 30 December 2026): (2) open :@ReadList 0, ReadList written below; expected 2; run road
+Probe:
+    open :@ReadList 0
+    ---
+    return: int
+    run:
+        return: 2
+ReadList:
+    n :int 1
+end: Probe

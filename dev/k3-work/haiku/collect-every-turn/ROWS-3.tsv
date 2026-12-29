@@ -1,0 +1,4 @@
+collect_c_merge_100_run	collect_c_merge_100_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): merge(@S ()) in start, 100 turns
+collect_c_merge_1000_run	collect_c_merge_1000_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): merge(@S ()) in start, 1000 turns
+collect_c_merge_10000_run	collect_c_merge_10000_run.lm2	BookDriver\start	0	collect-every-turn, compiled road (haiku, 30 December): merge(@S ()) in start, 10000 turns
+collect_control_100_letter	collect_control_100_letter.lm2	-	0	collect-every-turn, the small driver (haiku, 30 December): control without merge, 100 turns; kept for massif

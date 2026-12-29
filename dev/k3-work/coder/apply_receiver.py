@@ -110,6 +110,13 @@ Old:
     return: double
     run:
         return: 3.0
+Later:
+    ---
+    return: int
+    run:
+        n :int 7
+        v :double n
+        return: 0
 ConversionReceiver:
     import: @layout
     text_expected:
@@ -166,6 +173,14 @@ ConversionReceiver:
         if: ConversionReceiver\text_expected\gives("P:\n    return: int\n    run:\n        n :int 7\n        u :double 1.0\n        w :double u + n\n        if: w = 4.0\n            return: 30\n        return: 70\n", (cast: (ulonglong) 30)) = 0
             c.printf("case 6\n")
             wrong := wrong + 1
+        # a text translated now takes the receiver into account: compiled code does not call it yet, so the translator says so
+        translated :@KernelLmx sys.translate(@Later)
+        if: translated = 0
+            return: 100
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) translated\storage)
+        if: length(answer\errors) = 0U
+            c.printf("a text with a receiver was translated\n")
+            wrong := wrong + 1
         return: wrong
 '''
 io.open(os.path.join(tree, "lmx-dev", "kernel-3", "tests", "conversion_receiver.lm2"), "w", encoding="utf-8", newline="").write(TEST)
@@ -204,4 +219,43 @@ swap(r'''        arithmetic_class:
             arena :@KernelArena
 ''')
 io.open(table_path, "w", encoding="utf-8", newline="").write(s)
-print("ok the receiver of a row is called in the interpreter")
+walk_path = os.path.join(tree, "lmx-dev", "kernel-3", "kernel", "walk.lm2")
+s = io.open(walk_path, "r", encoding="utf-8", newline="").read().replace("\r\n", "\n")
+# compiled code is not yet written to call a receiver: a text translated while the actor's table holds one for the pair is refused in words, never given C's conversion
+swap(r'''            opening:
+                arena :@KernelArena state\arena
+                if: into = 0
+                    return: 0
+                if: Walk\state_into_value_text_to_int\c_taken(state into value text place_name place_number) != 0
+                    return: -1
+''', r'''            opening:
+                arena :@KernelArena state\arena
+                if: into = 0
+                    return: 0
+                # the table is that of the actor that translates, not that of the arena the text is built in
+                actor :@KernelArena arena
+                running :@KernelLmx Thread\ref_lmx\current()
+                if: running != 0
+                    mine :@KernelArena Thread\item_to_ref_KernelArena\arena(running)
+                    if: mine != 0 && mine\root != 0
+                        actor := mine
+                roots :@KernelRootFields (cast: (@KernelRootFields) actor\root\storage)
+                if: roots\conversions_built != 0 && (roots\conversions)@ != (roots\conversions_built)@
+                    given :@WalkType Walk\state_to_ref_type\cell(state)
+                    if: given = 0
+                        return: 0
+                    before_callee :@KernelLmx state\callee
+                    before_wanted :@KernelLmx state\wanted
+                    read :int Walk\state_slot_out_to_int\type(state value given)
+                    state\top := state\top - 1U
+                    state\callee := before_callee
+                    state\wanted := before_wanted
+                    if: read = 0 && given\type != 0 && ConversionTable\arena_from_to_to_ref\receiver(actor given\type into) != 0
+                        state\wanted := place_name
+                        Walk\state_rule_to_int\refuse(state "the receiver of the conversion table is not written in compiled code yet")
+                        return: 0
+                if: Walk\state_into_value_text_to_int\c_taken(state into value text place_name place_number) != 0
+                    return: -1
+''')
+io.open(walk_path, "w", encoding="utf-8", newline="").write(s)
+print("ok the receiver of a row is called in the interpreter; compiled code refuses it in words")

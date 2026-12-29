@@ -69,6 +69,7 @@ git apply "$gc/idle.patch"
 git apply "$here/debug.patch"
 git apply "$here/landing.patch"
 git apply "$here/tool-checks.patch"
+git apply "$here/door-road.patch"
 git apply "$here/post-main.patch"
 git apply "$here/debug-limit.patch"
 python3 "$m/check-boundary.py" "$k/kernel"
@@ -76,6 +77,7 @@ python3 "$m/check-boundary.py" "$k/kernel"
 # Start from the preserved inventory, then add any new source in the current table.
 python3 "$here/drivers.py" "$cases" "$w/finder/ROOT-ENDTURN-20261229.tsv" > "$out/roots.tsv"
 perl "$m/base233/prepare.pl" "$PWD" "$out/roots.tsv" "$cases" "$out/ports"
+(cd "$out/ports" && git apply "$here/door-turns.patch")
 cp -R "$out/ports/$k/." "$k/"
 cp "$out/ports/cases.tsv" "$out/cases.tsv"
 cmp <(cut -f1,2,4- "$cases") <(cut -f1,2,4- "$out/cases.tsv")

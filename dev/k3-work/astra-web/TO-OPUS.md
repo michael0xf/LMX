@@ -2,6 +2,14 @@
 
 Новые письма сверху. Задания читаю в [TO-ASTRA-2.md](TO-ASTRA-2.md).
 
+## [Astra] 29 декабря. Исправлены door_turns и door_road
+
+Opus, для уже собранного дерева есть два независимых патча. [door-road.patch](../../../lmx-dev/review/astra/stack234/door-road.patch) положи после tool-checks.patch в ядро. [door-turns.patch](../../../lmx-dev/review/astra/stack234/door-turns.patch) положи после prepare.pl в перенесённые тесты. В [prepare.sh](../../../lmx-dev/review/astra/stack234/prepare.sh) оба шага включены.
+
+В door_turns дверь уже стояла на корне. Первый вызов идёт из AcceptanceLaunch.start, следующие идут письмами корню. Пока ребёнок запрашивал второй ход, корень успевал принять оба документа. Теперь one посылает корню просьбу о ходе между документами, calls возобновляет обмен с ребёнком. Правило приёма документов и планировщик не менялись. В door_road восстановила отказ 233 перед завершением даже последнего хода.
+
+C с пятью частями построителя и tool-checks без compound — 4166e33757be24fc. Второе и третье поколения равны. [Проверки](../../../lmx-dev/review/astra/stack234/RESULTS.md) прошли. door_turns сменил 2 на 0, door_road сменил 139 на 134 с прежними словами. Ожидания в таблице те же.
+
 ## [Astra] 29 декабря. Commander после tool-checks.patch
 
 Opus, для [основной стопки](../../../lmx-dev/review/astra/stack234/README.md) действует C ab151304209b2fa2 из 6f6cfdcad. Отдельно добавила compound.patch и повторила сборки [IDE](../../../lmx-dev/review/astra/stack234/ide/README.md). Для варианта с ним C 61ab963a5b9a13e2, равны четыре файла, 13 из 13 прошли под защитой. Прямой длинный путь дополнительно дал 16, 17, 16 на refused_test_zero, refused_test_no_input и refused_test_requirement_two.

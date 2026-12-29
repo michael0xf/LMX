@@ -1,0 +1,41 @@
+--- a/lmx-dev/kernel-3/tests/door_turns.lm2
++++ b/lmx-dev/kernel-3/tests/door_turns.lm2
+@@ -21,6 +21,11 @@
+             DoorTurns\Box\served := DoorTurns\Box\served + x
+             return: DoorTurns\Box\served
+     program:
++        next:
++            me :@KernelLmx Thread\ref_lmx\current()
++            post:
++                ask:
++                    me\AcceptanceLaunch\advance()
+         posts:
+             me :@KernelLmx Thread\ref_lmx\current()
+             post:
+@@ -57,7 +62,7 @@
+         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+         DoorTurns\Box\turns := DoorTurns\Box\turns + 1
+         if: DoorTurns\Box\turns = 1
+-            if: DoorTurns\prepared\queue(arena "one:\n    run:\n        DoorTurns\\Box\\first := DoorTurns\\Box\\turns\nend: one\ntwo:\n    run:\n        DoorTurns\\Box\\second := DoorTurns\\Box\\turns\nend: two\nasks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\DoorTurns\\ask\\of(7)\n            answer:\n                door.tell\nend: asks\ncalls:\n    run:\n        DoorTurns\\program\\posts()\nend: calls\n") != 0
++            if: DoorTurns\prepared\queue(arena "one:\n    run:\n        DoorTurns\\Box\\first := DoorTurns\\Box\\turns\n        DoorTurns\\program\\next()\nend: one\ntwo:\n    run:\n        DoorTurns\\Box\\second := DoorTurns\\Box\\turns\nend: two\nasks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\DoorTurns\\ask\\of(7)\n            answer:\n                door.tell\nend: asks\ncalls:\n    run:\n        DoorTurns\\program\\posts()\n        DoorTurns\\program\\next()\nend: calls\n") != 0
+                 return: 1
+         if: DoorTurns\Box\turns < 40
+             return: AcceptanceRelay\wait()
+@@ -113,10 +118,13 @@
+     advance:
+         AcceptanceRelay\repeat := 0
+         result :int DoorTurns\turn()
+-        to :@ AcceptanceLaunch\worker
+-        post:
+-            ask:
+-                to\receive\put(result, AcceptanceRelay\repeat)
++        # one posts the turn between the first two documents. calls resumes the rest of the relay.
++        # A child waking on its own clock cannot order two documents already queued at the root.
++        if: AcceptanceRelay\repeat = 0 || DoorTurns\Box\turns >= 3
++            to :@ AcceptanceLaunch\worker
++            post:
++                ask:
++                    to\receive\put(result, AcceptanceRelay\repeat)
+     finish:
+         value :int
+         report:

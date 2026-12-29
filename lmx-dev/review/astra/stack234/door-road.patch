@@ -1,0 +1,12 @@
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -99,6 +99,9 @@
+                 box :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
+                 schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(thread)
+                 while: 1
++                    # An own product has no kernel graph. Reject a door even at the very last boundary.
++                    if: arena\door != 0 && arena\kernel_end = 0U
++                        Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
+                     # Publish the text or the last callback, acknowledge the children and collect at the boundary.
+                     if: Turn\item_now_body_status\finish(thread Clock\ulong\now() (fields\body_status)@) != 0
+                         return: 1

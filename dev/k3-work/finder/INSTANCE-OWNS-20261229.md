@@ -24,3 +24,20 @@
 - Книги семантики и DECISIONS не говорят «deep vs shallow» для экземпляра при создании (`:[2]Model`); глубокая/поверхностная копия упомянута только для copy/merge и для Thread.
 
 Часть 2 (вложенная структура при создании экземпляра/кадра, слова про прототип в guide, ARRAY_STORAGE, kernel-implementation, L2_spec, LMX_blog, provenance) — будет вторым коммитом.
+
+## Часть 2 — остальное (guide, ARRAY_STORAGE, kernel-implementation, L2_spec, LMX_blog, provenance)
+
+- **html/LMX_semantics_guide.en.md:673** (о вызове и экземплярах): «A reader who knows classes will recognise the work with instances here: every call gets places of its own, as an instance gets fields of its own. The difference is that LMX has no separate class. The description is itself an object in the graph, a `prototype`, the object that others are made after: the written Structure `Shared` exists and keeps its `x :int 1`. A call makes a temporary frame after it, and the prototype itself changes only through an explicit path into the graph…» (ru: html/LMX_semantics_guide.ru.md:673 — то же по смыслу).
+- **html/LMX_semantics_guide.en.md:1590** (пример `Demo\run`): «Demo\run returns 30: first reads its own 10, and second its own 20. The later source write of 99 changes neither result. A shallow copy would retain the shared source records.» — здесь прямо названо «поверхностная копия» (shallow copy) для копируемых записей DATA.
+- **html/LMX_semantics_guide.en.md:1592**: «In each result, the copied read uses its own copied DATA owner, whose payload is 10 or 20. The outer result group only holds references in its own cells. It neither repeats the deep copy nor becomes those…»
+- **docs/spec/ARRAY_STORAGE.ru.md:5** (спецификация хранения, дата в файле не указана): «При создании значения массива создаётся **дескриптор** — запись с параметрами этого экземпляра. Даже у явно пустого массива есть дескриптор.»
+- **docs/spec/ARRAY_STORAGE.ru.md:215**: «Несколько допустимых указателей могут адресовать один экземпляр.»
+- **LMX_blog/2026-12-25-write-into-the-graph-leading-backslash.md:29** (25 декабря 2026): «Это похоже на работу с экземплярами класса, только у нас "класс" это статический объект-прототип.»
+- **docs/spec/kernel-implementation** и **L2_spec_{ru,en}** — по словам «экземпляр/вложенная/глубокая/поверхностная/прототип» отдельных фраз о владении элементами массива структур не найдено (проверены совпадения с «экземпляр» — только дескрипторы массивов и заголовки).
+- **provenance/semantics-sources/l1.txt** — «prototype» в значении прототипа записи (слово `prototype`) встречается как термин L1-прототипа, не как образец структуры для экземпляров массива; не брал как ответ.
+
+## Что не найдено (часть 2)
+
+- Прямой фразы о том, что элемент `[]Model` (массив структур) владеет своими записями `detail` собственно, или что у каждого элемента — собственная копия `detail` при создании экземпляра `:[2]Model`, в книгах, спецификации, журнале и provenance не найдено.
+- «Глубокая или поверхностная» копия при создании экземпляра (не при copy/merge и не при Thread) — не найдено.
+- Для кадра вызова с вложенной структурой в DATA прямой фразы о владении вложенными записями нет; есть общее правило «каждый вызов получает собственные места» (guide:673).

@@ -4880,6 +4880,39 @@ index 6b7aaac02..3c09fe28d 100644
 +                            cell :@@ (cast: (@@) entry[2])
 +                            cell@ := entry[3]
                  return: 0
+diff --git a/lmx-dev/kernel-3/kernel/stub.lm2 b/lmx-dev/kernel-3/kernel/stub.lm2
+index 32d5bfe71..add4b1b07 100644
+--- a/lmx-dev/kernel-3/kernel/stub.lm2
++++ b/lmx-dev/kernel-3/kernel/stub.lm2
+@@ -196,8 +196,8 @@ immutable:
+             run:
+                 # the arena of the Thread and the canonical arena start opened; the Thread stands in the first, so both are released
+                 # here and nowhere before
+-                # the Thread is not the current one from here: its arena is released below, and no current Thread may be read whose
+-                # arena is gone
++                # Settling a child can call Exchange by address. Its entry reads the current Thread's program graph.
++                # Keep the root current until its children have settled, then leave before releasing its arena.
+                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                 # a root that returns has ended its last turn well: what it laid leaves before the program ends
+                 if: arena != 0
+@@ -206,14 +206,16 @@ immutable:
+                     if: arena\exchange != 0
+                         turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
+                         turned(thread, 2)
+-                Thread\item_to_int\leave(thread)
+                 if: arena = 0
++                    Thread\item_to_int\leave(thread)
+                     return: result
+                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+                 # the Threads the root still holds are stopped and settled before the arenas they stand in go
+                 if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0
++                    Thread\item_to_int\leave(thread)
+                     Platform\text\line("the program ends with a Thread of its own still at work: its memory is not given back")
+                     return: result
++                Thread\item_to_int\leave(thread)
+                 Ownership\arena\release(arena)
+                 if: canonical != 0
+                     Ownership\arena\release(canonical)
 diff --git a/lmx-dev/kernel-3/kernel/sys.lm2 b/lmx-dev/kernel-3/kernel/sys.lm2
 index aeb0c7aa7..e16fea229 100644
 --- a/lmx-dev/kernel-3/kernel/sys.lm2
@@ -5274,7 +5307,7 @@ index b8e707fab..8ea2484aa 100644
              intern:
                  if: arena = 0 || arena\ready = 0
 diff --git a/lmx-dev/kernel-3/kernel/walk.lm2 b/lmx-dev/kernel-3/kernel/walk.lm2
-index aa69dcaf2..06548461f 100644
+index aa69dcaf2..6f18346f7 100644
 --- a/lmx-dev/kernel-3/kernel/walk.lm2
 +++ b/lmx-dev/kernel-3/kernel/walk.lm2
 @@ -62,6 +62,7 @@ immutable:
@@ -7109,7 +7142,7 @@ index aa69dcaf2..06548461f 100644
                          # a place declared without a value holds nothing to read, as it takes no write (LMX_semantics :3522, :3644)
                          if: Walk\arena_place_to_int\unwritable(state\arena graph_cell\path_cell) != 0
                              return: Walk\state_rule_to_int\refuse(state "the place has no value to be read: it is declared without one (LMX_semantics :3522)")
-@@ -38725,6 +39708,70 @@ immutable:
+@@ -38725,6 +39708,75 @@ immutable:
                      return: 2
                  return: 0
          ---
@@ -7164,6 +7197,11 @@ index aa69dcaf2..06548461f 100644
 +                    state\wanted := kept_wanted
 +                    state\found := kept_found
 +                    return: named
++                # `@X\…` begins at the address of a place of the graph, not at a place that holds a reference
++                if: Printer\arena_place\field(arena operands) = Printer\field\frame
++                    head :@KernelLmx Names\arena_slot\lookup(arena operands)
++                    if: head != 0 && Printer\arena_name_word\equals(arena head "@") != 0
++                        return: 0
 +                cell :@WalkType Walk\state_to_ref_type\cell(state)
 +                if: cell = 0
 +                    return: 0
@@ -7180,7 +7218,7 @@ index aa69dcaf2..06548461f 100644
          state_model_path_to_ref_lmx:
              state :@WalkState
              model :@KernelLmx
-@@ -38744,9 +39791,14 @@ immutable:
+@@ -38744,9 +39796,14 @@ immutable:
                      met :c.NameHit sys.c\zero(c.NameHit)
                      met\level := 2
                      Walk\state_container_limit_into_to_int\scan(state reached (cast: (size_t) -1) @met)
@@ -7195,7 +7233,7 @@ index aa69dcaf2..06548461f 100644
                      step := step + 1U
                  return: reached
          ---
-@@ -39741,7 +40793,12 @@ immutable:
+@@ -39741,7 +40798,12 @@ immutable:
                          return: 0
                      return: Builder\arena_type_count\pointers(arena described 1U 0)
                  if: Walk\lmx_text_to_int\among(word "copy merge") != 0
@@ -7209,7 +7247,7 @@ index aa69dcaf2..06548461f 100644
                  if: Walk\lmx_text_to_int\among(word "sys.descriptor") != 0 && length(node) = 1U && (Walk\state_array_of_to_ref_lmx\of(state cells) != 0 || Walk\state_slot_type_to_int_instance\described(state cells 0) != 0)
                      heading :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Arrays" "value_header_to_ref_lmx" "made")
                      if: heading != 0
-@@ -40571,6 +41628,154 @@ immutable:
+@@ -40571,6 +41633,154 @@ immutable:
                      at := at + 1U
                  return: 0
          ---
@@ -7364,7 +7402,7 @@ index aa69dcaf2..06548461f 100644
          state_slot_serial_to_int:
              state :@WalkState
              slot :@@
-@@ -40931,8 +42136,34 @@ immutable:
+@@ -40931,8 +42141,34 @@ immutable:
                      told := Builder\arena_head_status_to_ref_lmx\classify(arena head @reading 0 0 Walk\state_head_to_ref_lmx\base(state head))
                      if: reading != 0 || told = 0
                          told := Walk\state_head_to_ref_lmx\pointed(state head)
@@ -7400,7 +7438,7 @@ index aa69dcaf2..06548461f 100644
                      return: -1
                  roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
                  size_t: pointers := 0U, rank := 0U, first := 0U, second := 0U, levels := 0U, offset := 0U
-@@ -41731,7 +42962,7 @@ immutable:
+@@ -41731,7 +42967,7 @@ immutable:
              target :@@
              guarded :int
              return: int
@@ -7409,7 +7447,7 @@ index aa69dcaf2..06548461f 100644
              # 1 it does, 0 it does not, -1 it is not under root
              within:
                  arena :@KernelArena state\arena
-@@ -41749,7 +42980,7 @@ immutable:
+@@ -41749,7 +42985,7 @@ immutable:
                  while: at < length(holder)
                      deeper :int guarded
                      if: field = Printer\field\frame && head != 0
@@ -20945,7 +20983,7 @@ index 000000000..9bcf47c72
 +    arrayAdmit :@ @(FxKernelBody\arrayAdmit\of)
 +    arrayWrite :@ @(FxKernelBody\arrayWrite\of)
 diff --git a/tools/lmx_dev/acceptance_by_tool_wsl.sh b/tools/lmx_dev/acceptance_by_tool_wsl.sh
-index 7ec21ce28..25466f110 100644
+index 7ec21ce28..e3033890e 100644
 --- a/tools/lmx_dev/acceptance_by_tool_wsl.sh
 +++ b/tools/lmx_dev/acceptance_by_tool_wsl.sh
 @@ -43,8 +43,10 @@ ENVLAUNCH=0
@@ -20977,7 +21015,16 @@ index 7ec21ce28..25466f110 100644
  case "$LMX_CASE_LIBRARY" in ""|/*) ;; *) LMX_CASE_LIBRARY="$CHECKOUT/$LMX_CASE_LIBRARY" ;; esac
  export LMX_CASE_LIBRARY
  # the preparation of a case: prepare_case.sh with LMX_PREPARE set to the table's program (26 December: the one way)
-@@ -461,6 +464,25 @@ for prod_c in "$OUT"/*/product/lmx.c; do
+@@ -161,6 +164,8 @@ mkdir -p "$folder/sources" "$folder/product" || exit 2
+ result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
+ # LMX_KEEP=0, the default (the usage above): what a green case does not keep goes when the case ends, however it ends
+ drop_green() {
++    # c.sha: the C of the product without the lines that hold the lengths and hashes of its texts: two tables compared by it say which rows a new tool writes otherwise
++    [ ! -f "$folder/product/lmx.c" ] || grep -a -v '^/\* text ' "$folder/product/lmx.c" | sha256sum | cut -c1-64 > "$folder/c.sha"
+     [ "${LMX_KEEP:-0}" = 0 ] || return 0
+     # the C of these is read once more after the table, by win32_check.sh below
+     case "$name" in callback|executor_mail|held_bytes|deadline_expiry) return 0 ;; esac
+@@ -461,6 +466,25 @@ for prod_c in "$OUT"/*/product/lmx.c; do
      if grep -a -q '(arena->kernel_end) = [1-9][0-9]*U' "$prod_c"; then prod_whole=$((prod_whole + 1)); else prod_compact=$((prod_compact + 1)); fi
  done
  echo "=== products of the table: $prod_whole start whole, $prod_compact start compact ($((prod_whole + prod_compact)) products)"

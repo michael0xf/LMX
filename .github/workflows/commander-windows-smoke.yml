@@ -1,0 +1,42 @@
+name: LMX Commander Windows package smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/commander-windows-smoke.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52417290537
+          name: LMX-Commander-Window-230-r1-windows-x64
+          path: ${{ runner.temp }}/bundle
+      - name: Check a clean install and confirm the self-test removes its scratch tree
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'bundle/LMX-Commander-Window-230-r1-windows-x64.zip'
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash -ne '7715b6536f5e322e7897c9b53134293d45fadd6232b270013874fae7bc30b480') {
+            throw 'Unexpected Windows package'
+          }
+          $out = Join-Path $env:RUNNER_TEMP 'unpacked'
+          Expand-Archive -LiteralPath $zip -DestinationPath $out
+          Set-Location (Join-Path $out 'LMX-Commander')
+          $env:LMX_KIT_HOME = Join-Path $env:RUNNER_TEMP 'profile'
+          $env:TEMP = (New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'test-temp')).FullName
+          $env:TMP = $env:TEMP
+          & .\mix.exe check
+          $status = $LASTEXITCODE
+          $left = @(Get-ChildItem -LiteralPath $env:TEMP -Force -Directory -Filter 'mix-check-*')
+          foreach ($dir in $left) {
+            Get-ChildItem -Force -LiteralPath $dir.FullName -Recurse |
+              ForEach-Object { Write-Host $_.FullName.Substring($dir.FullName.Length) $_.Attributes }
+          }
+          if ($status -ne 0 -or $left.Count -ne 0) { throw "mix check returned $status and left $($left.Count) directories" }

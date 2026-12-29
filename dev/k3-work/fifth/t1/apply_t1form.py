@@ -156,15 +156,12 @@ mend("unit.lm2", [("""                while: root != 0 && root\\parent != 0
                     root := root\\parent
                 # the text of the kernel is left out""", """                root := Walk\\arena_cell_to_ref_lmx\\unit_root(arena root)
                 # the text of the kernel is left out""")])
-mend("builder.lm2", [("""                while: top\\parent != 0 && top\\parent != root
-                    top := top\\parent
-                k :size_t 0U
-                while: k < arena\\system_end && k < length(root)
-""", """                while: top\\parent != 0 && top\\parent != root && Walk\\arena_cell_to_int\\top_level(arena top) = 0
-                    top := top\\parent
-                k :size_t 0U
-                while: k < arena\\system_end && k < length(root)
-""")])
+# the look of a package from the top: S1 (233) added the shadow to the condition, so the climb is found by either form
+_builder_text = io.open(os.path.join(kernel, "builder.lm2"), encoding="utf-8", newline="").read()
+_climb = "                while: top\\parent != 0 && top\\parent != root && (root != arena\\shadow || top\\parent != arena\\shadow_of)\n" \
+    if "top\\parent != arena\\shadow_of" in _builder_text else "                while: top\\parent != 0 && top\\parent != root\n"
+_after = "                    top := top\\parent\n                k :size_t 0U\n                while: k < arena\\system_end && k < length(root)\n"
+mend("builder.lm2", [(_climb + _after, _climb[:-1] + " && Walk\\arena_cell_to_int\\top_level(arena top) = 0\n" + _after)])
 
 # a module of the kernel reached by name from the program: the climb to its root-level Structure stops at the top level (a kernel cell's parent is the tool's root,
 # never the program's: without this `Thread` was not found, and 63 letter and interpreted programs of 116 were refused)

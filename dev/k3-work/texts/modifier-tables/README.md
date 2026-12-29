@@ -49,3 +49,14 @@ addresses, the word being interned), and at the end the direct children of each 
    that record is marked. A place under `context:` or `required:` whose slot has no record at all departs from :133: two or three such cases, with what
    is in the slot, go to fable_pc.
 4. The tables are done because the specification has them, not for speed.
+
+## Step 1 (apply.py; written on 29 December, UNPROVED: not built yet)
+
+Over 232K, assign-array-field and execution-roots. A new module `modifier_marks.lm2`; the root has one field more, `marked`: a Structure of six sets, one for
+a word, each made by its first mark. A block is marked when its cells are laid: by `GraphPut\put\settle` for a ready graph, by the builder at the end of a
+Structure and when a waiting cell takes its record. The collection keeps the sets and sweeps their rows; a checkpoint returns them; a joined arena gives its
+marks; the kernel's own are sealed with its names (`arena\marks_sealed`). `required: left` marks the declaration of `left` that stands beside the block.
+Nobody reads the sets yet. To be done after it builds: three generations, the judge of mac-haiku, the memory and the time of the start.
+
+The empty word beside a Structure (mac-finder): two programs of the acceptance and no text of the books: `merge_retain_beside` and `merge_held_twice`
+(`independent:`, under it an empty `immutable:` with `Branch:` beside it).

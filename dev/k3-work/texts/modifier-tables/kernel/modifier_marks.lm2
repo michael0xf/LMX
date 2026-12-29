@@ -1,0 +1,216 @@
+include: "<stddef.h>"
+
+# THE TABLES OF THE MODIFIERS (LMX_semantics 9.3: «For each modifier the arena stores only marked addresses, meaning true; absence means false»). One dense set for each word (row_table.lm2, a row is one
+# address), six of them in one Structure of the root, `marked`; each is made by the first mark of its word. The word written in the text stays in the graph, and the marks follow from it: they are set at the
+# end of the construction of the block, by whoever lays content under the word, and never carried from another graph.
+# WHAT IS MARKED: the block itself and each thing that stands directly in it. `const`, `case`, `context` and `required` are asked by one look; `immutable` and `independent` protect a whole tree, whose top alone
+# is marked, so their question climbs by `parent`, a look at each level. The key is the address of an object or of a declaration, never of a slot. A set is weak: the collection takes the rows of what left.
+# Behind the arena's own sets stand the sealed ones of the kernel (arena\marks_sealed)
+immutable:
+    ModifierMarks:
+        import: @layout
+        # the place of each word in `marked`
+        words:
+            constant :int 0
+            immutable_word :int 1
+            independent_word :int 2
+            context_word :int 3
+            required_word :int 4
+            case_word :int 5
+            all :int 6
+        ---
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # the place of the word, or -1 for another name. The length chooses the one word it is compared with
+            word:
+                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: -1
+                count :size_t length(name)
+                if: count < 4U || count > 11U
+                    return: -1
+                if: count = 5U && Memory\left_right_count\compare(name\storage "const" count) = 0
+                    return: ModifierMarks\words\constant
+                if: count = 9U && Memory\left_right_count\compare(name\storage "immutable" count) = 0
+                    return: ModifierMarks\words\immutable_word
+                if: count = 11U && Memory\left_right_count\compare(name\storage "independent" count) = 0
+                    return: ModifierMarks\words\independent_word
+                if: count = 7U && Memory\left_right_count\compare(name\storage "context" count) = 0
+                    return: ModifierMarks\words\context_word
+                if: count = 8U && Memory\left_right_count\compare(name\storage "required" count) = 0
+                    return: ModifierMarks\words\required_word
+                if: count = 4U && Memory\left_right_count\compare(name\storage "case" count) = 0
+                    return: ModifierMarks\words\case_word
+                return: -1
+        ---
+        sets_word_to_ref_lmx:
+            sets :@KernelLmx
+            word :int
+            return: @KernelLmx
+            # the set of the word in a Structure `marked`, 0 where there is none
+            table:
+                if: sets = 0
+                    return: 0
+                return: (cast: (@KernelLmx) ((cast: (@@) sets\storage) + word)@)
+        ---
+        arena_word_address_to_int:
+            arena :@KernelArena
+            word :int
+            address :@
+            return: int
+            # 1 where the address is marked by the word
+            holds:
+                if: arena = 0 || arena\root = 0 || address = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: RowTable\table_width_key_to_ref_ref\find(ModifierMarks\sets_word_to_ref_lmx\table((cast: (@KernelLmx) (roots\marked)@) word) 1U address) != 0
+                    return: 1
+                return: (cast: (int) (RowTable\table_width_key_to_ref_ref\find(ModifierMarks\sets_word_to_ref_lmx\table((cast: (@KernelLmx) arena\marks_sealed) word) 1U address) != 0))
+            # 0, or 1 where memory is short
+            add:
+                if: arena = 0 || arena\root = 0 || address = 0
+                    return: 1
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                sets :@KernelLmx (cast: (@KernelLmx) (roots\marked)@)
+                if: sets = 0
+                    sets := RuntimeRecords\arena_parent_count\create_shape(arena arena\root (cast: (size_t) ModifierMarks\words\all))
+                    if: sets = 0
+                        return: 1
+                    (roots\marked)@ := (cast: (@) sets)
+                return: Modifiers\arena_head_address\add(arena (cast: (@@) sets\storage) + word address)
+        ---
+        arena_word_node_to_int:
+            arena :@KernelArena
+            word :int
+            node :@KernelLmx
+            return: int
+            # 1 where the node or a Structure above it is marked by the word: the question of `immutable` and `independent`
+            under:
+                above :@KernelLmx node
+                while: above != 0
+                    if: ModifierMarks\arena_word_address_to_int\holds(arena word (cast: (@) above)) != 0
+                        return: 1
+                    above := above\parent
+                return: 0
+        ---
+        arena_block_name_to_ref_ref:
+            arena :@KernelArena
+            block :@KernelLmx
+            name :@KernelLmx
+            return: @@
+            # the slot of the declaration of that name in the Structure that the block stands in, 0 where there is none
+            declared:
+                if: name = 0 || block\parent = 0
+                    return: 0
+                level :@KernelLmx block\parent
+                cells :@@ (cast: (@@) level\storage)
+                at :size_t 0U
+                while: at < length(level)
+                    slot :@@ cells + at
+                    at := at + 1U
+                    if: slot@ = 0 || Names\arena_slot\lookup(arena slot) != name
+                        continue
+                    kind :int Printer\arena_place\field(arena slot)
+                    if: kind = Printer\field\declaration || kind = Printer\field\record
+                        return: slot
+                return: 0
+        ---
+        arena_block_to_int:
+            arena :@KernelArena
+            block :@KernelLmx
+            return: int
+            # the block is laid whole: where its name is a word of a modifier, it and what stands directly in it are marked. A mark set twice is one row. 0, or 1 where memory is short
+            laid:
+                word :int ModifierMarks\arena_name_to_int\word(arena Names\arena_address\lookup(arena (cast: (@) block)))
+                if: word < 0
+                    return: 0
+                if: ModifierMarks\arena_word_address_to_int\add(arena word (cast: (@) block)) != 0
+                    return: 1
+                cells :@@ (cast: (@@) block\storage)
+                at :size_t 0U
+                while: at < length(block)
+                    slot :@@ cells + at
+                    at := at + 1U
+                    if: slot@ = 0
+                        continue
+                    kind :int Printer\arena_place\field(arena slot)
+                    # a bare name in the block (`required: left`) is the shared string of its spelling: what is marked is the declaration it means, beside the block
+                    if: kind = Printer\field\atom
+                        meant :@@ ModifierMarks\arena_block_name_to_ref_ref\declared(arena block Names\arena_slot\lookup(arena slot))
+                        if: meant != 0 && ModifierMarks\arena_word_address_to_int\add(arena word meant@) != 0
+                            return: 1
+                    if: kind != Printer\field\frame && kind != Printer\field\declaration && kind != Printer\field\record
+                        continue
+                    if: Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+                        child :@KernelLmx (cast: (@KernelLmx) slot@)
+                        # a Structure that has another parent stands elsewhere, and the cell is only a reference to it; one with none was cut by `independent`
+                        if: child\parent != block && child\parent != 0
+                            continue
+                    if: ModifierMarks\arena_word_address_to_int\add(arena word slot@) != 0
+                        return: 1
+                return: 0
+        ---
+        arena_donor_to_int:
+            arena :@KernelArena
+            donor :@KernelLmx
+            return: int
+            # the marks of a donor arena, set in the arena's own tables. 0, or 1 where memory is short
+            joined:
+                if: donor = 0
+                    return: 0
+                word :int 0
+                while: word < ModifierMarks\words\all
+                    table :@KernelLmx ModifierMarks\sets_word_to_ref_lmx\table(donor word)
+                    size_t: at := 0U, places := 0U
+                    if: table != 0
+                        places := RowTable\table_width_to_size_t\capacity(table 1U)
+                    while: at < places
+                        row :@@ RowTable\table_width_row_column_to_ref_ref\cell(table 1U at 0U)
+                        if: row@ != 0 && ModifierMarks\arena_word_address_to_int\add(arena word row@) != 0
+                            return: 1
+                        at := at + 1U
+                    word := word + 1
+                return: 0
+        ---
+        scratch_sets_to_ref_lmx:
+            scratch :@KernelArena
+            sets :@KernelLmx
+            return: @KernelLmx
+            # for a checkpoint: of each word its table, the Array of the rows and the count, three words of one Array of the scratch arena
+            noted:
+                kept :@KernelLmx RuntimeRecords\arena_parent_count\create_array(scratch 0 3U * (cast: (size_t) ModifierMarks\words\all))
+                if: kept = 0 || sets = 0
+                    return: kept
+                cells :@@ (cast: (@@) kept\storage)
+                word :int 0
+                while: word < ModifierMarks\words\all
+                    table :@KernelLmx ModifierMarks\sets_word_to_ref_lmx\table(sets word)
+                    if: table != 0
+                        cells[3 * word] := (cast: (@) table)
+                        cells[3 * word + 1] := ((cast: (@@) table\storage))[0]
+                        cells[3 * word + 2] := (cast: (@) (cast: (uintptr_t) RowTable\table_to_size_t\counted(table)))
+                    word := word + 1
+                return: kept
+        ---
+        sets_noted_to_int:
+            sets :@KernelLmx
+            noted :@KernelLmx
+            return: int
+            # the tables are again those of the checkpoint, with the Array and the count each had; the words written into the rows after it are the journal's
+            restored:
+                if: sets = 0 || noted = 0
+                    return: 0
+                own :@@ (cast: (@@) sets\storage)
+                cells :@@ (cast: (@@) noted\storage)
+                word :int 0
+                while: word < ModifierMarks\words\all
+                    table :@KernelLmx (cast: (@KernelLmx) cells[3 * word])
+                    own[word] := (cast: (@) table)
+                    if: table != 0
+                        held :@@ (cast: (@@) table\storage)
+                        held[0] := cells[3 * word + 1]
+                        counted :@size_t (cast: (@size_t) held[1])
+                        counted@ := (cast: (size_t) (cast: (uintptr_t) cells[3 * word + 2]))
+                    word := word + 1
+                return: 0

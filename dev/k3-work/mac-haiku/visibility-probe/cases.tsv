@@ -1,0 +1,7 @@
+# case	test file	entry	expected exit	note
+vis1_t	vis1_t.lm2	Probe\run	0	visibility probe 1, translator road (the expectation column is a placeholder: the answer is recorded)
+vis1_l	vis1_l.lm2	-	0	visibility probe 1, letter road (the expectation column is a placeholder: the answer is recorded)
+vis2_t	vis2_t.lm2	Probe\run	0	visibility probe 2, translator road (the expectation column is a placeholder: the answer is recorded)
+vis2_l	vis2_l.lm2	-	0	visibility probe 2, letter road (the expectation column is a placeholder: the answer is recorded)
+vis3_t	vis3_t.lm2	Probe\run	0	visibility probe 3, translator road (the expectation column is a placeholder: the answer is recorded)
+vis3_l	vis3_l.lm2	-	0	visibility probe 3, letter road (the expectation column is a placeholder: the answer is recorded)

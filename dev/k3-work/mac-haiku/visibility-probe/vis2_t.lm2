@@ -1,0 +1,9 @@
+# visibility probe 2 (mac-haiku, 29 December 2026; for fable_pc). As probe 1, but B :int 5 inside Inner stands above a :int B.
+Probe:
+    return: int
+    B :int 1
+    Inner:
+        B :int 5
+        a :int B
+    run:
+        return: Inner\a

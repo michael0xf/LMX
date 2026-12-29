@@ -1,0 +1,8 @@
+# visibility probe 3 (mac-haiku, 29 December 2026; for fable_pc). Only the outer B :int 1 exists, written below the whole Structure Inner.
+Probe:
+    return: int
+    Inner:
+        a :int B
+    B :int 1
+    run:
+        return: Inner\a

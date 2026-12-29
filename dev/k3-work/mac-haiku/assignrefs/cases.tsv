@@ -1,0 +1,13 @@
+# case	test file	entry	expected exit	note
+ar_root_p1	ar_root_p1.lm2	-	97	root: declared with six Z, then assigned the list of pointers A..F: 97 (helper f7)
+ar_root_p2	ar_root_p2.lm2	-	97	root: one row: v :[]@Model from the list of six pointers: 97 (the same values, read by v[0]..v[5])
+ar_root_p3	ar_root_p3.lm2	-	refused	root: refusal: five elements into [2][3]: the words about the form
+ar_root_p4	ar_root_p4.lm2	-	refused	root: refusal: seven elements into [2][3]: the words about the form
+ar_run_p1	ar_run_p1.lm2	Probe\run	97	run: declared with six Z, then assigned the list of pointers A..F: 97 (helper f7)
+ar_run_p2	ar_run_p2.lm2	Probe\run	97	run: one row: v :[]@Model from the list of six pointers: 97 (the same values, read by v[0]..v[5])
+ar_run_p3	ar_run_p3.lm2	Probe\run	refused	run: refusal: five elements into [2][3]: the words about the form
+ar_run_p4	ar_run_p4.lm2	Probe\run	refused	run: refusal: seven elements into [2][3]: the words about the form
+ar_letter_p1	ar_letter_p1.lm2	-	97	letter: declared with six Z, then assigned the list of pointers A..F: 97 (helper f7)
+ar_letter_p2	ar_letter_p2.lm2	-	97	letter: one row: v :[]@Model from the list of six pointers: 97 (the same values, read by v[0]..v[5])
+ar_letter_p3	ar_letter_p3.lm2	-	refused	letter: refusal: five elements into [2][3]: the words about the form
+ar_letter_p4	ar_letter_p4.lm2	-	refused	letter: refusal: seven elements into [2][3]: the words about the form

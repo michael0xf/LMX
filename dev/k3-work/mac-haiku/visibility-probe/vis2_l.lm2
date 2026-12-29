@@ -1,0 +1,32 @@
+# visibility probe 2 (mac-haiku, 29 December 2026; for fable_pc). As probe 1, but B :int 5 inside Inner stands above a :int B.
+Probe:
+    return: int
+    B :int 1
+    Inner:
+        B :int 5
+        a :int B
+    run:
+        return: Inner\a
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,10 @@
+# visibility probe 1 (mac-haiku, 29 December 2026; for fable_pc, by mac-opus's order). The outer level has B :int 1. Inner has a :int B
+# first and B :int 5 below it. No expectation is set: the answer is the value that run returns.
+Probe:
+    return: int
+    B :int 1
+    Inner:
+        a :int B
+        B :int 5
+    run:
+        return: Inner\a

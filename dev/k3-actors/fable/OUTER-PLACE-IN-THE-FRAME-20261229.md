@@ -1,0 +1,58 @@
+# The outer place of a compiled method: nothing is written into the clean graph for a copy (fable_pc, 29 December 2026; NOT a design yet)
+
+**State: the frame of the page and the author's words. The form is OWED and waits for the facts listed at the end. My
+form of the same day («the ready resolution kept in the steps of every written path of the clean graph», WALK-NOTES 122,
++2.26 MB) is WITHDRAWN; speed and fifth do not start by it.**
+
+## The author's words (29 December 2026, my chat, word for word, in order)
+
+1. To my «a compiled method finds an outer place by the number of the ancestor's cell; because of that merge and the
+   making of an actor must keep every empty position of the ancestors' copies»: «кому обязаны? Зачем?»
+2. To my explanation (the number is in the machine code, the machine code is one for all copies, so the copier makes
+   every position of the ancestor in the copy): «merge и создание актора никак не меняют чистый граф!!! Это операции
+   кадра».
+3. «И уже созданный в кадре актор уходит со своим новым чистым графом -- то есть кадр создал отдельный чистый граф. Им
+   может быть актор или message».
+
+Earlier words that stand: 24 December, of a written path: «Путь не должен никуда уходить. Путь остается как есть»; of
+copy, merge, import: «Разумеется это только кадр! Граф лежит как написан только без форматирования!! И все остальные:
+merge, import это только кадр!»; 29 December, to Opus: «Копировщик merge должен трогать только используемую в указанной
+структуре часть дерева, вы же ничего не отслеживаете вообще -- это баг»; 25 December: only the frame and the graph.
+
+## What follows from them (the frame of the design)
+
+- The clean graph a program was built from is changed by neither `merge` nor the making of an actor. Nothing is added
+  to it for their sake: no resolved step in its paths, no table beside them.
+- The result of a `merge` inside one Thread lives in the frame.
+- An actor or a message that the frame creates leaves with a NEW, separate clean graph that the frame built. It holds
+  the used part and nothing else, and from then on its owner works with that graph only.
+- So the question is asked inside the new graph and the frame: how the one machine code of a method, shared by every
+  copy, reaches its outer places in a graph that holds only the used part.
+
+## What was wrong in my form
+
+It answered a need of the copies by writing into the source: 70 437 paths of the kernel's graph would each get a
+resolved step. It rested on semantics 13.1 «An ordinary step holds a ready pointer… The graph has no parallel table of
+paths», a sentence of the redaction of 14 December (3ac52c293), not a word of his. And it called the copies' need a
+duty of `merge` («must keep the empty positions»): the duty was to our own machine code, which has the number of the
+ancestor's cell compiled in.
+
+## The fact today (plan item 66; not measured by me)
+
+A compiled method reads an outer place as «climb to the ancestor, take cell N»; N is compiled in. The copier therefore
+makes every position of the ancestor in the copy, the unused ones empty: with 750 names in a root about 12 KB a copy;
+the root of a program holds about 760 references to the kernel (T1).
+
+## Owed before the form is written
+
+1. finder: his own words on what `merge` copies (lexical chains, ancestors, the used part) and on what a step of a path
+   holds, through the history of LMX_blog, provenance/semantics-sources and DECISIONS; and where 14.3.3 «Merge copies the
+   complete used graph, including required references and lexical chains to a zero parent» and 13.1 came from.
+2. speed: the counts he already makes (the static prefix of a path, the computed steps, the paths whose first name is
+   not static), and how many distinct outer places one method uses (the mean and the largest).
+3. fifth or speed, by reading the translator: every way compiled code reaches a place outside its own Structure today
+   (the climb with a cell number, a pointer kept in the frame, a context chain), with the lines.
+4. Astra's copier for 233 as it stands: what the new graph of a made actor holds for an ancestor.
+
+**The measure the form must meet (his, 28 December):** every decision of the kernel at its cheapest in bytes and in
+instructions, the cost stated; nothing in the arena without a sentence of the books.

@@ -222,3 +222,47 @@ is taken as one row. His words: «Таблица умножения не мож�
 одного массива "а" станет заявленным типом? Если a — структура lmx, то группировщик и вычислитель выражений что-то
 вернут и станет понятно. Почему было не написать xs :[1][3][2]int a ???» So `[a]` has no shape of its own and stays
 refused, with words that name the writing `xs :[1][3][2]int a`.
+
+## Two rows of mine that the kernel follows and the author never confirmed (29 December 2026, shown to him by Opus)
+
+What 232K takes for `xs :[1][3][2]int a` (Opus's run, compiled): `[1][3][2]` and its seven forms with open axes;
+`[6]`, `[]`; and with another number of axes `[][]`, `[][][][]`, `[1][]`, `[][6]`, `[1][3][][]`, `[1][6]`,
+`[1][3][2][1]`. Refused: `[3][2]`, `[][2]`, `[3][]`, `[2][3]`, `[6][1]`, `[3][1][2]`, `[][1][2]`, `[1][2][3]`,
+`[1][1][3][2]`. By his sentence of today («Если заявленные типы точно не совпадают, то как можно принять?
+Принимаются только случаи, когда статично заданному присваивается совпавшее динамически заданное») the WHOLLY WRITTEN
+`[1][6]` and `[1][3][2][1]` do not fit. They come from step 4 of this page («where either runs out of levels») and
+its rows `[2][2][2]` ← `[2][4]` and `[2][3]` ← `[2][3][1]`, which I marked D and he never confirmed. Nothing is
+changed until he speaks; Opus told him so. If he refuses them, step 4 keeps only the source that states no grouping
+(a flat or an open one).
+
+## THE PAGE'S PREMISE WAS WRONG: two sources, two checks (29 December 2026; the author's words through Opus)
+
+**The author, 29 December, word for word:** «процитируй! Речь шла о записи [1 2 3 4 5 6] !!!которая не несёт
+типа!!!!»; «Каким образом вы могли реализовать общий вид если ТАК поняли мои слова?»; and before it: «по одному
+совпадению числа элементов нельзя судить о размерности. Если заявленные типы точно не совпадают, то как можно
+принять? Принимаются только случаи, когда статично заданному присваивается совпавшее динамически заданное, ну и
+наоборот, разумеется, уже всегда принимается».
+**My error of 23 December.** His «как раз плоский из шести он должен принять, из 7 — нет, из 5 нет» was said of the
+written LIST `[1 2 3 4 5 6]`, which carries no TYPE. I wrote in «The rule, in general form» above: «So a
+`[3][2]int` value is checked exactly as the list `[1 2; 3 4; 5 6]` is» — a premise of mine, not his — and built the
+steps on it; commit 6f79a698a carried it into the book («An assigned flat Array follows the same rule»). Opus mended
+the book and DECISIONS on 29 December (5d45266c5, 0ab340c60; #open-axes-accept-by-element-count).
+
+**The rule as he states it — two sources, two checks:**
+1. **A written list has no TYPE.** The receiver's extents part it; its own written rows must agree with each other
+   and with the receiver's extents; the count must fit (six for `[2][3]int`; five or seven refused). Steps 1, 2 and
+   the row part of 3 above are this check and stand FOR A LIST.
+2. **An Array has a declared TYPE, and the TYPEs are compared.** The same number of axes. Two written extents of one
+   axis must be equal. A written extent of the receiver against an open one of the source: asked when the program
+   runs («статично заданному присваивается совпавшее динамически заданное»). An open axis of the receiver takes any
+   length («наоборот… всегда принимается»). The count alone decides nothing.
+**What falls from the table of cases above (typed sources of another rank or parted otherwise):** `[2][3]int` ←
+`[6]int`; `[2][2][2]` ← `[2][4]`; `[2][3]` ← `[2][3][1]`; `[6]int` ← `[2][3]int`; `[][3]int` ← `[]int`/`[6]int` as
+typed Arrays. Step 4 («where either runs out of levels») does not apply to a typed source at all. The kernel takes
+these until 233: a fault, named in DECISIONS. mac-numbers counts first which of our programs hand a typed Array of
+another rank.
+**Not decided by his words, asked of him by me:** an open receiver of ONE axis from a typed Array of several,
+`u :[]int` ← `b :[2][3]int` (the kernel takes it today, length 6): is «наоборот всегда принимается» said of the same
+number of axes only?
+**The lesson:** I generalised one sentence of his about a list into a rule for every source and called it «his
+general form». A general form is his only when he states it or confirms it for the kinds of things it covers.

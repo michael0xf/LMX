@@ -1,0 +1,13 @@
+# c) a write through the pointer: p\n := 5 lands in Scrambled (n = 5), then Scrambled\n and Scrambled\k are read: 5 * 10 + 4 = 54
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        p :@Model @Scrambled
+        p\n := 5
+        return: Scrambled\n * 10 + Scrambled\k

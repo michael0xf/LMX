@@ -1,0 +1,12 @@
+# a) Scrambled has the same fields in another order: p :@Model @Scrambled, p\n holds Scrambled's n, which is 9 (not the layout of Model); expected 9
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        p :@Model @Scrambled
+        return: p\n

@@ -1,0 +1,10 @@
+# the order probes (haiku, 29 December 2026, coder's request): Model has n = 7 and k = 3; Scrambled has the same fields in another order with n = 9 and k = 4; Bad has no n (m only). Expected exits are the book's values (a 9, b 9, c 54); d is a refusal in words (11 expected).
+# format: case, test file, entry, expected exit, note (tab-separated, as tools/lmx_dev/acceptance_cases.tsv)
+order_a_run	../programs/order_a_run.lm2	Probe\run	9	a) p :@Model @Scrambled, p\n reads Scrambled's n (9); the TYPE's layout would read k (4)
+order_a_root	../programs/order_a_root.lm2	-	9	the root twin of order_a_run
+order_b_run	../programs/order_b_run.lm2	Probe\run	9	b) xs :[2]@Model [@Model @Scrambled], xs[1]\n reads Scrambled's n (9)
+order_b_root	../programs/order_b_root.lm2	-	9	the root twin of order_b_run
+order_c_run	../programs/order_c_run.lm2	Probe\run	54	c) p\n := 5 lands in Scrambled: n = 5 and k = 4 give 5 * 10 + 4
+order_c_root	../programs/order_c_root.lm2	-	54	the root twin of order_c_run
+order_d1_run	../programs/order_d1_run.lm2	Probe\run	11	d) Bad has no n: p :@Model @Bad is a refusal in words by the book
+order_d2_run	../programs/order_d2_run.lm2	Probe\run	11	d) xs :[2]@Model [@Model @Bad], xs[1]\n: a refusal in words by the book

@@ -1,0 +1,16 @@
+# the root twin of order_a_run: expected 9
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+p :@Model 0
+p := @Scrambled
+v :int p\n
+Pick:
+    x :int
+    return: int
+    of:
+        return: x
+Pick\of(v)

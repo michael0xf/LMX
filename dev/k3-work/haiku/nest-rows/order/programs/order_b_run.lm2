@@ -1,0 +1,12 @@
+# b) the same through an Array of pointers: xs :[2]@Model [@Model @Scrambled], xs[1]\n holds Scrambled's n = 9; expected 9
+Model:
+    n :int 7
+    k :int 3
+Scrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        xs :[2]@Model [@Model @Scrambled]
+        return: xs[1]\n

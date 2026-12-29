@@ -3,7 +3,7 @@
 `232.patch` lies over `c2409cf9d` (kernel 231): `git apply --index dev/k3-work/opus/base232/232.patch` on a clean export of that commit.
 `acceptance_cases-232.tsv` is its table (the table of tools/ is renewed at the release).
 
-State `232K`, the last one before the release: the whole table runs on Linux and macOS. The parts: the five slices, block-faults, the dense TYPE tables,
+State `232N` (the kernel of 232M), the last tree of 232: 232K, whose whole table was green on Linux (3773 of 3773), with an Array field of a whole assignment (mac-opus dd2431c75) and a result `@[]@` written into C (speed, arrayret). The parts of 232K: the five slices, block-faults, the dense TYPE tables,
 a written TYPE as an actual, the chunks, the nested list of failures, the quick look of a name, import-inside, copy-empty, the arrays' chain, cachefix,
 the operators, the field step, the package fx, one refusal, five parts of SLJIT, group-literal, the rule of `running`, the guards of the chunks;
 mac-opus's four parts on instances and merge; the admission of a compatible Structure (examples, with fix_232x.py); fifth's `joined`; speed's two root places;

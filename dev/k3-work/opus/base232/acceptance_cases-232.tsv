@@ -3661,7 +3661,7 @@ instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model 
 instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
 instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
 assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	abort	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
-assign_array_words	../programs/assign_array_words.lm2	Probe\run	abort	own: the same of a Model with an Array field
+assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned (abort by words up to 232K)
 swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	abort	own: the same where two instances change places
 swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	refused:15 A group assignment whose place TYPE cannot be read	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
 assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)
@@ -3776,3 +3776,8 @@ array_axes_pointer_result_refused	array_axes_pointer_result_refused.lm2	Probe\ru
 array_axes_pointer_result_refused_interp	array_axes_pointer_result_refused_interp.lm2	ArrayAxesInterp\run	0	pointer_result, refused: the same text on the interpreter road; the words come from the run
 array_axes_input_open_refused	array_axes_input_open_refused.lm2	Probe\run	refused:11 an Array of a written shape takes exactly the count of its extents	input [][2]int given [2][3]int: the written inner extent contradicts
 array_axes_input_open_refused_interp	array_axes_input_open_refused_interp.lm2	ArrayAxesInterp\run	0	the same text by the interpreter
+assign_open_empty	../programs/assign_open_empty.lm2	Probe\run	42	own: Page of Mix: an open Array field with no elements is assigned; a growth of one side leaves the other empty
+assign_open_filled	../programs/assign_open_filled.lm2	Probe\run	175	own: an open Array field takes the source's length and elements; a write into one side is not seen in the other
+assign_fixed	../programs/assign_fixed.lm2	Probe\run	102	own: the elements of a fixed Array field are copied into its own storage
+assign_swap_field	../programs/assign_swap_field.lm2	Probe\run	95	own: two Structures with an Array field change places, the right side held before the first store
+result_array_pointer	../programs/result_array_pointer.lm2	Probe\run	7	the result `@[]@` of a method whose address is taken is written into C (speed; found by Mix)

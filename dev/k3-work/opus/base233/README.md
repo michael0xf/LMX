@@ -1,5 +1,7 @@
 # base233: the joined tree of 233 (29 December, 11:10)
 
+**233J (29 December, 13:15) is what 233 will be:** `233J-over-7a222fa51.patch` over a clean `7a222fa51`. Over 233D: Emit's tables made once and the root's own waiting cells (sonnet), a method between the fields, an Array leaf without a dereference and an index inside a nested block (examples), a path from an element of an Array (mac-opus); `@` after a TYPE square (speed) is taken OUT again and goes into 234. What was laid over 233D: look whether it touches walk.lm2, builder.lm2, emit.lm2, reader.lm2.
+
 `git apply dev/k3-work/opus/base233/233D-over-7a222fa51.patch` on a clean checkout of `7a222fa51` (or of main while `lmx-dev/kernel-3` is still that of 232) gives `refs/opus/233D`.
 
 In it, in this order: the builder (sonnet S1, fifth's texts, Astra's emit-storage, native rows), three tables of the graph (coder), the execution roots as a table (mac-opus), the tables of conversions as data (coder), the leaves of a written list as cells (examples), rows of an Array as targets (mac-numbers), `@` after a TYPE square (speed), a step after two indexes of an Array of pointers (mac-numbers), the aimed table (fifth), the hidden code among the roots (coder).

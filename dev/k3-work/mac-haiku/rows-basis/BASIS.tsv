@@ -1,7 +1,9 @@
 # name	hand|run	basis
-# mac-haiku, 30 December 2026. Part 1-2: rowstore (rs_), rowrefs (rr_), groups (gr_) of rows233; sources for the rest follow.
-# Lines: LMX:N = docs/spec/LMX_semantics.en.md:N; SLICES:N = docs/spec/TERNARY_AND_SLICES.en.md:N; STORAGE:N = docs/spec/ARRAY_STORAGE.en.md:N; LMXH:N = html/LMX_semantics.en.md:N.
-# hand = derived by hand from the program and the book before any run here; run = the table value came from a run, derived again now.
+# mac-haiku, 30 December 2026. All rows of rows233 (83) and rows234 (40). Derived by hand from the program and the book before any run here.
+# Legend: LMX:N = docs/spec/LMX_semantics.en.md:N (§2 Values; §4 Names and paths; §5 Explicit value descriptions; §9 Value construction; §11 Callable expressions, Declaration visibility; §17 Arrays and backing; §20 Composition);
+#   SLICES:N = docs/spec/TERNARY_AND_SLICES.en.md:N (§3 [start:stop:step]; §4 Values, destinations and ranks; §6 Negative scalar indexes); STORAGE:N = docs/spec/ARRAY_STORAGE.en.md:N (§5 Element assignment);
+#   LMXH:N = html/LMX_semantics.en.md:N (§12: 12.1.2 Axis requirements, 12.1.5 Indexing and addresses).
+# Codes 11, 15, 126 and 0 are the tool's conventions: the book names no exit codes. hand = derived by hand now; run = the table value came from a run, derived again now.
 rs_range_assign	hand	u=[1 2 3]; m[1][0:3] := u; u[0] := 9; return m[1][2]*10+m[1][0] = 3*10+1 = 31. Срез 0:3 — три элемента: SLICES:52 «Stop is excluded». Присваивание копирует элементы: LMX:2944 («u := b copies three elements»). Таблица: 31 — сошлось.
 rs_range_assign_letter	hand	Та же программа на дороге письма: BookDriver ставит value через put, exit = значение. Вывод как у rs_range_assign: 31. Таблица: 31 — сошлось.
 rs_row_assign	hand	m[1][:] := u: [:] — вся ось (SLICES:53–60, таблица умолчаний: положительный шаг, старт 0, стоп length); SLICES:108 «`matrix[i][:]` explicitly selects a row». Длины 3 и 3 совпадают (LMX:2911). return 31. Таблица: 31 — сошлось.
@@ -69,3 +71,59 @@ gr_res_form_refused_letter	run	Выведено руками: Give возвра�
 gr_open_form_refused	hand	Выведено руками: [][4] от [3][2] — как gr_decl_open_refused: вторая ось 4 против группы из двух элементов (STORAGE:751 шаг 3; LMX:2887). Отказ при переводе (STORAGE:748: неоднозначное или несуществующее соответствие отвергается). Код 11 — соглашение инструмента; книга кодов не задаёт. Таблица: refused:11 — сошлось.
 gr_open_form_refused_letter	hand	Выведено руками: как у translator-пары; put не вызван, result 126 (BookDriver). Таблица: 126 — сошлось с текстом BookDriver.
 gr_list_count_refused_letter	hand	xs :[2][3]int [[1 2 3] [4 5 6] [7 8 9]]: три записанные строки при двух объявленных: LMX:2887 «contradictory explicit rows, violated written extents» — отказ при выполнении; put не вызван, result 126 (BookDriver). Таблица: 126 — сошлось.
+pp_pp_br_f1_at_run	hand	v :[][3]@BrModel [@BrA @BrB @BrC @BrD @BrE @BrF]: шесть указателей, открытая первая ось даёт [2][3]. return (v[0][0]\n)*1+…+(v[1][2]\n)*6 + length(v) = 1·1+2·2+3·3+4·4+5·5+6·6 + 6 = 91 + 6 = 97. Путь \n читает поле через указатель: LMX:394 (шаг с готовым указателем), LMX:402 (\ соединяет части пути). length(v) — полное число элементов: LMXH:2188. Таблица: 97 — сошлось.
+pp_pp_br_f5_at_root	hand	v :[2][3]@BrModel (корень, форма явная) и BrPick\of(та же сумма): x = 91 + length(v) = 97. Та же арифметика, что у pp_pp_br_f1_at_run; длина — LMXH:2188. Таблица: 97 — сошлось.
+pp_pp_long_path_translator	hand	return v[0][1]\inner\n: v[0][1] = @BrB, у BrB inner.n = 12. Путь из нескольких шагов — одна Structure с \ (LMX:394). Правило §4 пути. Таблица: 12 — сошлось.
+pp_pp_long_path_letter	hand	Тот же вывод: 12 (BookDriver: result := 12). Таблица: 12 — сошлось.
+pp_pp_long_path_root	hand	BrPick\of(v[0][1]\inner\n): x = 12, путь тот же (LMX:394, 402). Таблица: 12 — сошлось.
+pp_pp_write_read_translator	hand	v[1][2]\n := 9: v[1][2] = @BrF; запись в поле n записи BrF. return BrF\n = 9. Чтение явным путём код не запускает (LMX:421). Защищённого места нет (LMX:1518 относится к const/immutable). Таблица: 9 — сошлось.
+pp_pp_write_read_letter	hand	Тот же вывод: 9. Таблица: 9 — сошлось.
+pp_pp_refusal_letter	run	v :[][]@BrModel [[@BrA @BrB] [@BrC @BrD]]: обе оси открыты. return v[0][1]\n — координатный доступ, которому нужны размеры: LMXH:2194 «Missing, underdetermined dimensions produce the ordinary diagnostic when coordinate access needs them»; LMX:2884 «Only an operation requiring undetermined axes diagnoses missing shape». На дороге письма отказ при выполнении: put не вызван, result 126 (BookDriver). Код 126 — соглашение дороги письма. Таблица: 126 — сошлось.
+pb_a_initial_translator	hand	a :int \b при b :int 5, объявленном ниже: явный путь \b разрешён (LMX:692 «Such a target is reached by an explicit path»). a = 5; return 5. Таблица: 5 — сошлось. Примечание таблицы «the address of a path below a pointer» не совпадает с программой: указателей здесь нет.
+pb_a_initial_letter	hand	Тот же вывод: 5 (BookDriver: result := 5). Таблица: 5 — сошлось.
+pb_c_later_field_translator	hand	return: later при later :int 5, объявленном ниже. LMX §11: «a declaration may stand above or below the place that names it» и «`a :int b` with `b` declared below is lawful» (LMX:1553) — поле, объявленное ниже, видно. Значение 5. Таблица: 5 — сошлось. Примечание таблицы «the address of a path below a pointer» не совпадает с программой: указателей здесь нет.
+pb_c_later_field_letter	hand	Тот же вывод: 5 (result := 5), правило LMX:1553. Таблица: 5 — сошлось.
+pb_c_later_method_translator	hand	return: helper() при helper, объявленном ниже (return 2). LMX §11: метод вызывает соседний метод, объявленный ниже, когда DATA достроена (LMX:1555); в CODE K() вызывает видимое K (LMX:1559). Значение 2. Таблица: 2 — сошлось.
+pb_c_later_method_letter	hand	Тот же вывод: 2 (LMX:1555, 1559). Таблица: 2 — сошлось.
+pb_c_later_sum_translator	hand	return: later + helper() = 5 + 2 = 7: оба имени видны по LMX:1553, 1555, 1559. Таблица: 7 — сошлось.
+pb_c_later_sum_letter	hand	Тот же вывод: 7 (LMX:1553, 1555, 1559). Таблица: 7 — сошлось.
+sc_merge_one_source_t	hand	merge(@S) — один источник. LMX §20: «merge accepts at least two» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_merge_one_source_l	hand	Тот же отказ на дороге письма при выполнении: put не вызван, result 126 (BookDriver). Код 126 — соглашение дороги письма; правило LMX:3161. Таблица: 126 — сошлось.
+sc_merge_no_source_t	hand	merge() — ноль источников: LMX §20 «merge accepts at least two» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_merge_no_source_l	hand	Тот же отказ на дороге письма: 126 (соглашение дороги письма; LMX:3161). Таблица: 126 — сошлось.
+sc_merge_empty_group_t	hand	merge(@S ()): два источника — S и пустая группа. Пустая группа — присутствующее значение (LMX:350), значит источников два и merge допустим (LMX:3161). Слияние сохраняет поля S: n = 7 (§20 «deep merge»; пустой источник ничего не добавляет). return m\n = 7. Таблица: 7 — сошлось. Комментарий в шапке программы ссылается на LMX_semantics.en.md:2532; верная строка — 3161.
+sc_merge_empty_group_l	hand	Тот же вывод: 7 (result := 7; LMX:350, 3161). Таблица: 7 — сошлось.
+sc_copy_no_source_t	hand	copy() — ноль источников: LMX §20 «copy accepts one structural source» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_copy_no_source_l	hand	Тот же отказ на дороге письма: 126 (соглашение дороги письма; LMX:3161). Таблица: 126 — сошлось.
+sc_copy_two_sources_t	hand	copy(@S @T) — два источника: LMX §20 «copy accepts one structural source» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_copy_two_sources_l	hand	Тот же отказ на дороге письма: 126 (соглашение дороги письма). Таблица: 126 — сошлось.
+sc_copy_one_source_t	hand	copy(@S) — один источник принимается (LMX:3161). Копируется адрес, записанный в слоте (LMX:3181), поэтому c\n = S.n = 7. Таблица: 7 — сошлось.
+sc_copy_one_source_l	hand	Тот же вывод: 7 (LMX:3161, 3181). Таблица: 7 — сошлось.
+sc_import_no_source_t	hand	import без источника: LMX §20 «import accepts at least one» (LMX:3161) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+sc_import_no_source_l	hand	Тот же отказ на дороге письма: 126 (соглашение дороги письма). Таблица: 126 — сошлось.
+ll_ar_root_p1	hand	DATA: v :[2][3]@Model [@Z×6], затем на верхнем уровне `v := [@A…@F]` и вызов `Pick\of(…)`. Плоский источник из шести элементов делят размеры [2][3] (STORAGE:750; LMXH:2102). Pick = 1·1+2·2+…+6·6 + length(v) = 91 + 6 = 97 (length — полное число, LMXH:2188). Не подтверждено книгой: исполняются ли присваивание и вызов на верхнем уровне DATA (LMX §11 описывает видимость, LMX:1555, а не исполнение DATA). Таблица: 97 — сошлось при этом допущении.
+ll_ar_root_p2	hand	DATA: v :[]@Model [@A…@F]: открытая ось из шести элементов (LMX:2857; LMXH:2098). Pick = Σ(v[i]\n)·(i+1) + length(v) = 91 + 6 = 97; элементы — типизированные указатели (LMX:3011); LMXH:2060 о сырых адресах к ним не относится. Та же оговорка про верхний уровень DATA, что у ll_ar_root_p1. Таблица: 97 — сошлось при допущении.
+ll_ar_root_p3	hand	[2][3]@Model из пяти указателей: LMXH:2102 «A list of five or seven elements is invalid» → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+ll_ar_root_p4	hand	[2][3]@Model из семи указателей: LMXH:2102 (семь недопустимо) → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+ll_ar_run_p1	hand	CODE: v := [@A…@F] — плоский источник из шести элементов в [2][3] (STORAGE:750). return 1·1+…+6·6 + length(v) = 91 + 6 = 97 (LMXH:2188). Таблица: 97 — сошлось.
+ll_ar_run_p2	hand	CODE: открытая ось из шести указателей (LMX:2857); return Σ(v[i]\n)·(i+1) + length(v) = 91 + 6 = 97. Таблица: 97 — сошлось.
+ll_ar_run_p3	hand	CODE: [2][3]@Model из пяти указателей: LMXH:2102 → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+ll_ar_run_p4	hand	CODE: [2][3]@Model из семи указателей: LMXH:2102 → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+ll_ar_letter_p1	hand	Дорога письма для ll_ar_run_p1: BookDriver ставит 97 через put, exit 97 (LMX:2188). Таблица: 97 — сошлось.
+ll_ar_letter_p2	hand	Тот же вывод: 97. Таблица: 97 — сошлось.
+ll_ar_letter_p3	hand	Пять указателей в [2][3]: отказ (LMXH:2102); на дороге письма при выполнении put не вызван, result 126 (BookDriver). Код 126 — соглашение дороги письма. Таблица: 126 — сошлось.
+ll_ar_letter_p4	hand	Семь указателей в [2][3]: тот же отказ, 126 (соглашение дороги письма). Таблица: 126 — сошлось.
+ll_ptr_row_bare_letter	hand	t :[][3]@ [[@A @B @C] [@D @E @F]]; `t[1] := [@A @B @C]`. Одиночный индекс `t[1]` — плоский элемент, не неявная строка (SLICES:109 «Single matrix[i] is a flat element, not an implicit row Array»). Три указателя ему не соответствуют → отказ при выполнении (дорога письма): put не вызван, result 126. Код 126 — соглашение дороги письма. Таблица: 126 — сошлось.
+ll_int_row_bare_translator	hand	m :[][3]int; `m[1] := [7 8 9]`: то же правило (SLICES:109): одиночный индекс даёт плоский элемент, три значения ему не соответствуют → отказ при переводе. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось. Сравните rr_int_write: там m[1][:] — явная строка, значение 789.
+ll_int_row_bare_letter	hand	Тот же отказ на дороге письма: 126 (соглашение дороги письма; SLICES:109). Таблица: 126 — сошлось.
+os_c_pointer_translator	hand	DATA: c :@int @(\b), b :int 5 объявлен ниже; return c@. Статический адрес с целью, объявленной ниже, достигается явным путём (LMX §9, строка 692: «Such a target is reached by an explicit path, as in @(\cell)»); c@ = b = 5. Таблица: 5 — сошлось.
+os_c_pointer_letter	hand	Тот же вывод: 5 (result := 5; LMX:692). Таблица: 5 — сошлось.
+array_axes_input_refused	hand	Take\take(a): v :[3][2]int, аргумент a [2][3]int. Вход метода — та же проверка длин и осей (STORAGE:748 «an input of a method»); несоответствие — отказ. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+array_axes_assign_refused	hand	p := a: a [2][3]int в [3][2]int. Присваивание — та же проверка (STORAGE:748 «assignment»); отказ. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+array_axes_decl_refused	hand	p :[3][2]int a: объявление с инициализацией из a [2][3]int — та же проверка (STORAGE:748 «initialization»); отказ. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+array_axes_result_refused	hand	Возврат [3][2] из a [2][3]: STORAGE:748 перечисляет инициализацию, присваивание, групповое присваивание и вход метода, возврат результата не называет. Отказ здесь по аналогии, книга этого не подтверждает. Код 11 — соглашение инструмента. Таблица: refused:11 — по аналогии.
+array_axes_list_refused	hand	xs :[1][3][2]int [a]: записанный список содержит [2][3] там, где нужны [3][2]: записанные оси противоречат (LMX:2887 «violated written extents»; STORAGE:750–751, шаги 2–3) → отказ. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+array_axes_pointer_input_refused	hand	Указатель @a на [2][3]int как вход метода [3][2]: полные описания не совместимы (LMX:2963, направленное допущение; LMX:2959, различные TypeRef) → отказ. Правило для указателей книга выводит из 2963. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+array_axes_pointer_decl_refused	hand	p :@[3][2]int @a, a [2][3]int: то же (LMX:2963, 2959) → отказ. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+array_axes_pointer_assign_refused	hand	p := @a: то же (LMX:2963, 2959) → отказ. Код 11 — соглашение инструмента. Таблица: refused:11 — сошлось.
+array_axes_pointer_result_refused	hand	MakeP возвращает @[3][2]int, тело возвращает @a от [2][3]int: возврат не назван в STORAGE:748; отказ по аналогии с LMX:2963. Код 11 — соглашение инструмента. Таблица: refused:11 — по аналогии.

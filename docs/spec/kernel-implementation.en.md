@@ -1029,7 +1029,13 @@ of this structure. That is all. We have agreed that it does not see mutations un
 sljit.» «Only another graph CAN be created IN THE FRAME! And an instance of the binary must compute addresses by the old
 offsets exactly as in C with an instance of a structure!» «On what itself is it compiled? At endturn it is nowhere any
 more. The translator there consumes some graph!» «It is only a manner of speaking. In reality we have only one large C
-structure and a heap of bindings around it, described by structures of the same kind. That is all!») The decisions:
+structure and a heap of bindings around it, described by structures of the same kind. That is all!») On the
+offsets, the same day: «С каких пор код собранный для одной структуры не будет работать на другой такой же при известных ему смещениях????» «Смещения даёт таблица соответствия после satisfies !!! Всё!!!»
+(In English: «Since when will code built for one structure not work on another of the same kind, with the offsets known to
+it?» «The offsets are given by the table of correspondence after satisfies! That is all!») The contract has that table:
+[an established correspondence](L2_spec_en.md#satisfies) maps the required fields of the model to the physical fields of
+the candidate, and the result of `satisfies` is cached; his words of 12 October 2026: «мы делали таблицы соответствия адресов для каждого такого implements=true»
+(«we made tables of the correspondence of addresses for every such implements=true»). The decisions:
 [the graph holds addresses](../DECISIONS.md#graph-holds-addresses-not-names),
 [no second working graph](../DECISIONS.md#no-second-working-graph).
 What the kernels 232 and 233 do otherwise, the debts of the kernel:
@@ -1039,8 +1045,10 @@ What the kernels 232 and 233 do otherwise, the debts of the kernel:
 - the translator writes code as if the address of a Structure were not known: it hands the pointer of the graph from call
   to call and climbs the ancestors;
 - SLJIT reads the text of L1 back into a second graph;
-- the graph that the tool compiles on is not the graph that the product runs on. The main algorithm
-of an actor that a program created with `sys.thread` is not started again after it has returned: by the norm it is
+- the graph that the tool compiles on is not the graph that the product runs on;
+- the table of correspondence and the cache of `satisfies` were not found in kernel-3 by reading; no run has asked it yet.
+
+The main algorithm of an actor that a program created with `sys.thread` is not started again after it has returned: by the norm it is
 started at every turn until its own code sets `success := 1` ([norm](../../html/LMX_semantics.en.md#lifecycle)).
 
 If/else, while, for, until, and the ordinary nearest/named control transfers retain their language

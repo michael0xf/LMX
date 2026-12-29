@@ -32,8 +32,8 @@ MapDocumentModel:
     p0Source :int 0
     scope :@MapScopeModel MapNil
     root :@ MapNil
-    first :@\MapNodeModel MapNil
-    last :@\MapNodeModel MapNil
+    first :@MapNodeModel MapNil
+    last :@MapNodeModel MapNil
     count :int 0
     pageCapacity :int 32
     revision :int 0
@@ -82,7 +82,7 @@ MapCursorModel:
     bias :int 1
     released :int 0
     registered :int 0
-    scope :@\MapSpanModel MapNil
+    scope :@MapSpanModel MapNil
     parserNode :@ MapNil
     tag :@ MapNil
     attributes :@ MapNil

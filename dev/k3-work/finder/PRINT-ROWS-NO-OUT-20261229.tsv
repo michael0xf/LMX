@@ -1,0 +1,107 @@
+row_name	program_path	out_file_next_to_program	note_first_120	table_line
+fold_random_gen	lmx-dev\kernel-3\tests\fold_random_gen.lm2	no	the generator prints tests/fold_random.lm2 (seed 88172645463325252, 60 valid pairs, four forms each; the undefined famil	101
+fold_random	lmx-dev\kernel-3\tests\fold_random.lm2	no	the committed output of fold_random_gen: the valid pairs in four forms (LB, LU, EU, EB) with unary minus; bare numbers b	102
+walk_random_s1_negative_control	lmx-dev\kernel-3\tests\walk_random_s1_negative_control.lm2	no	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with 	114
+walk_random_s2_negative_control	lmx-dev\kernel-3\tests\walk_random_s2_negative_control.lm2	no	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with 	115
+walk_random_s3_negative_control	lmx-dev\kernel-3\tests\walk_random_s3_negative_control.lm2	no	control: one expected place of W3 changed by one; must FAIL and print W3 differs; needs the tool built from a tree with 	116
+walk_random_c1_negative_control	lmx-dev\kernel-3\tests\walk_random_c1_negative_control.lm2	no	control: one expected place of W3 changed by one; must FAIL and print W3 differs	117
+walk_random_c2_negative_control	lmx-dev\kernel-3\tests\walk_random_c2_negative_control.lm2	no	control: one expected place of W3 changed by one; must FAIL and print W3 differs	118
+walk_random_c3_negative_control	lmx-dev\kernel-3\tests\walk_random_c3_negative_control.lm2	no	control: one expected place of W3 changed by one; must FAIL and print W3 differs	119
+float_printer	lmx-dev\kernel-3\tests\float_printer.lm2	no	the integer printer gives the digits of printf that read back, on Linux	129
+walk_random_gen3	lmx-dev\kernel-3\tests\walk_random_gen3.lm2	no	the generator of the version 3 programs (run1 prints seed 1; the output is the committed test)	141
+losses	lmx-dev\kernel-3\tests\losses.lm2	no	what the source writes is written out or refused with a note, nothing third; PASS	164
+squares	lmx-dev\kernel-3\tests\squares.lm2	no	the extent of an Array TYPE that a head writes; PASS	166
+graph_copy_bytes	lmx-dev\kernel-3\tests\graph_copy_make.lm2	no	a graph built from its text and built by the tool's commands print the same bytes by toLmx	218
+service_text	lmx-dev\kernel-3\tests\service_text.lm2	no	the service of text writes and reads as the place does, every source of the pair and of the printer	229
+lexical_path	lmx-dev\kernel-3\tests\lexical_path.lm2	no	a leading backslash reads and writes the graph place of the lexical scope (html/LMX_semantics 13.2)	241
+group_assign	lmx-dev\kernel-3\tests\group_assign.lm2	no	a group assignment as the book writes it: both sides unfolded, every value held before the places are written	249
+unset_void_written	lmx-dev\kernel-3\tests\unset_void_written.lm2	no	a method without a result that writes before it reads	331
+orphan_print_after_adopt	lmx-dev\kernel-3\tests\orphan_print_after_adopt.lm2	no	the print after an adopt; the return is the last statement	409
+p6_address_dump	lmx-dev\kernel-3\tests\p6_address_dump.lm2	no	prints each tree of the address dump and returns 0	410
+root_write	lmx-dev\kernel-3\programs\root_write.lm2	no	a method writes a root place; the next method reads it	426
+post_form	lmx-dev\kernel-3\tests\post_form.lm2	no	post: with ask and answer as a program writes it	431
+root_slot	lmx-dev\kernel-3\programs\root_slot.lm2	no	`\k` writes the cell; a bare `k` keeps the root place	442
+shared_ref_5	lmx-dev\kernel-3\tests\shared_ref_5.lm2	no	a pointer whose target is outside what is saved: sys.toLmx writes no text and no number	446
+native_rows_call	lmx-dev\kernel-3\tests\native_rows_call.lm2	no	the row of a method found in the printed table of the unit and called through the thunk of its shape	454
+shared_ref_2	lmx-dev\kernel-3\tests\shared_ref_2.lm2	no	a cycle made at run time: A writes @(Root\B), B writes @A; the restored graph holds the cycle	460
+root_through_own	lmx-dev\kernel-3\programs\root_through_own.lm2	no	a method of the Structure itself reads and writes the path from its own name	529
+catalogue_text	lmx-dev\kernel-3\tests\catalogue_text.lm2	no	the rows of the catalogue as the tool writes them: cells, methods, calls	574
+decimal_print	lmx-dev\kernel-3\tests\decimal_print.lm2	no	a graph with decimal fields printed and read back to the same bytes, no library	588
+post_native_made	lmx-dev\kernel-3\tests\post_native_made.lm2	no	a letter to a made Thread: native where the method takes no graph; `through` writes and reads its copy of the Structure 	601
+sqlite_two_threads	lmx-dev\kernel-3\programs\sqlite_two_threads.lm2	no	packages: db; a made Thread writes by a connection of its own while the root reads by another	609
+bigint_print	lmx-dev\kernel-3\tests\bigint_print.lm2	no	bigint fields of any length printed as their digits, read back the same	623
+c_rows_forms	lmx-dev\kernel-3\tests\c_rows_forms.lm2	no	mac: a wrapper and a row for each form of a call of C that a program writes	673
+c_call_printf_int	lmx-dev\kernel-3\tests\c_call_printf_int.lm2	no	mac: the interpreter calls C through the row of the program (printf_int)	695
+c_call_printf_char	lmx-dev\kernel-3\tests\c_call_printf_char.lm2	no	mac: the interpreter calls C through the row of the program (printf_char)	696
+c_call_snprintf	lmx-dev\kernel-3\tests\c_call_snprintf.lm2	no	mac: the interpreter calls C through the row of the program (snprintf)	697
+c_call_printf_double	lmx-dev\kernel-3\tests\c_call_printf_double.lm2	no	mac: the interpreter calls C through the row of the program (printf_double)	705
+array_listed_structures	lmx-dev\kernel-3\tests\array_listed_structures.lm2	no	in `[]Model [...]` an item `@Model` is that Structure and a bare `Model` a new instance with a copy of its fields; a wri	709
+book_e120	lmx-dev\kernel-3\tests\book_e120.lm2	no	the book's example of 17.3.3: a callee writes the place of its caller declared with context:	715
+to_lmx_forward	lmx-dev\kernel-3\tests\to_lmx_forward.lm2	no	a reference to a Structure declared later in the printed one is written @(\B) and read back	764
+through_kernel	lmx-dev\kernel-3\tests\through_kernel.lm2	no	kernel code reads and writes through a pointer field of the graph	768
+to_lmx_nested_later	lmx-dev\kernel-3\tests\to_lmx_nested_later.lm2	no	a pointer from a nested Structure to a later one, stored while running, is printed by its name and read back to the Stru	781
+to_lmx_nested_refused	lmx-dev\kernel-3\tests\to_lmx_nested_refused.lm2	no	a pointer whose target stands outside the Structure that is printed is refused by words that name the cell and the targe	782
+repeated_local_inner	lmx-dev\kernel-3\tests\repeated_local_inner.lm2	no	examples: an inner block reads and writes the outer occurrences	974
+field_call_text	lmx-dev\kernel-3\tests\field_call_text.lm2	no	sys.toLmx prints the field by the path of the method it holds, before and after a store	1193
+view_graph_store	lmx-dev\kernel-3\tests\view_graph_store.lm2	no	a method writes its object for good by a leading backslash: a copy and the prototype apart; the number of the check that	1282
+block_text	lmx-dev\kernel-3\tests\block_text.lm2	no	the saved text of a block and of 18446744073709551616.0 in a block, in code and in a comparison: printed, read back, the	1310
+root_bare_printed	lmx-dev\kernel-3\tests\root_bare_printed.lm2	no	the root records hold their targets, are printed and read back the same	1364
+array_address_actual	lmx-dev\kernel-3\programs\array_address_actual.lm2	no	`@(S\xs)` as an actual for `@[]int`: the callee writes the field	1493
+interpreter_array_model	lmx-dev\kernel-3\tests\interpreter_array_model.lm2	no	`@[]Model` interpreted: the callee writes the caller's elements	1545
+rule_s1514_01a	lmx-dev\kernel-3\programs\rules\s1514_01a.lm2	no	LMX_semantics.en.md:1514: Writes keep their own rules: `S\x := value` preserves the declared field's type, `x := value` 	1819
+rule_s1653_01a	lmx-dev\kernel-3\programs\rules\s1653_01a.lm2	no	LMX_semantics.en.md:1645: `const` — Prevents writes to a binding	1880
+rule_g0130_01a	lmx-dev\kernel-3\programs\rules\g0130_01a.lm2	no	LMX_grammar.en.md:130: In `print(1 2 3)`, `print` is the head and the body contains three fields. The head is stored sep	1941
+rule_s3785_01a	lmx-dev\kernel-3\programs\rules\s3785_01a.lm2	no	LMX_semantics.en.md:3785: `@x` addresses the selected caller cell. Other aliases and nested calls observe admitted write	2082
+assign_inside	lmx-dev\kernel-3\programs\assign_inside.lm2	no	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)	2168
+assign_inside_no_local	lmx-dev\kernel-3\programs\assign_inside_no_local.lm2	no	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)	2169
+assign_named_part	lmx-dev\kernel-3\programs\assign_named_part.lm2	no	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)	2170
+assign_no_input	lmx-dev\kernel-3\programs\assign_no_input.lm2	no	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)	2171
+assign_whole	lmx-dev\kernel-3\programs\assign_whole.lm2	no	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)	2172
+assign_twice	lmx-dev\kernel-3\programs\assign_twice.lm2	no	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)	2173
+assign_guarded	lmx-dev\kernel-3\programs\assign_guarded.lm2	no	examples: an assignment inside an actual writes the input of the call (semantics 6.1.3)	2174
+yield_frame	lmx-dev\kernel-3\tests\yield_frame.lm2	no	what a suspended activation retains is frame, not graph: sys.toLmx writes the same bytes of the producer's Structure bef	2234
+writer_reads_back	lmx-dev\kernel-3\tests\writer_reads_back.lm2	no	what sys\toLmx writes reads back: signed numeral under a tighter sign, a field deeper than a declaration, a comment befo	2273
+item10_p2_in	lmx-dev\kernel-3\tests\item10_p2_in.lm2	no	interpreter road of p2_const_assign: returns no value (refused); the words are printed by the module	2308
+item10_p3_in	lmx-dev\kernel-3\tests\item10_p3_in.lm2	no	interpreter road of p3_const_incr: returns no value (refused); the words are printed by the module	2310
+item10_p4_in	lmx-dev\kernel-3\tests\item10_p4_in.lm2	no	interpreter road of p4_const_pair_incr: returns no value (refused); the words are printed by the module	2312
+item10_p5_in	lmx-dev\kernel-3\tests\item10_p5_in.lm2	no	interpreter road of p5_const_pair_decr: returns no value (refused); the words are printed by the module	2314
+item10_p6_in	lmx-dev\kernel-3\tests\item10_p6_in.lm2	no	interpreter road of p6_const_pair_plus: returns no value (refused); the words are printed by the module	2316
+item10_p9_in	lmx-dev\kernel-3\tests\item10_p9_in.lm2	no	interpreter road of p9_expr_composite: returns no value (refused); the words are printed by the module	2322
+item10_p10_in	lmx-dev\kernel-3\tests\item10_p10_in.lm2	no	interpreter road of p10_expr_bare: returns no value (refused); the words are printed by the module	2324
+item10_p11_in	lmx-dev\kernel-3\tests\item10_p11_in.lm2	no	interpreter road of p11_double_paren: returns no value (refused); the words are printed by the module	2326
+p12a_in	lmx-dev\kernel-3\tests\p12a_in.lm2	no	interpreter road: returns no value; the refusal words (const, nothing writes it by name) are printed and checked in the 	2334
+p12b_in	lmx-dev\kernel-3\tests\p12b_in.lm2	no	interpreter road: returns no value; the refusal words (const, nothing writes it by name) are printed and checked in the 	2336
+root_owner_write	lmx-dev\kernel-3\programs\root_owner_write.lm2	no	a method writes a root place and the root sees it	2362
+root_owner_nested	lmx-dev\kernel-3\programs\root_owner_nested.lm2	no	a method calls a method that writes a root place	2363
+root_owner_pointer	lmx-dev\kernel-3\programs\root_owner_pointer.lm2	no	a method writes through a root pointer	2365
+root_owner_array	lmx-dev\kernel-3\programs\root_owner_array.lm2	no	a method writes a root Array	2367
+switch_thunk	lmx-dev\kernel-3\tests\switch_thunk.lm2	no	a thunk of snprintf and getcwd in the product; the platform's cc builds it by dev/k3-work/mac/switches/check_cc.sh	2515
+printf_forms	lmx-dev\kernel-3\tests\printf_forms.lm2	no	packages: number sljit; the printf family called with any shape, compiled and by the machine code of sys.translate	2652
+record_own_reads	lmx-dev\kernel-3\programs\record_own_reads.lm2	no	the method of the owner itself writes the place, a stranger calls back, and the method reads what was written. Due 57	2684
+record_failing	lmx-dev\kernel-3\programs\record_failing.lm2	no	the method that a stranger calls back can fail, and hands a value with the failure: it writes the place of the active ow	2692
+root_cfile	lmx-dev\kernel-3\tests\root_cfile.lm2	no	item 3: a C TYPE place at the root with C calls; compiled writes x.txt; the interpreter dumps at the root (LM3), no row 	2717
+array_strides	lmx-dev\kernel-3\tests\array_strides.lm2	no	strides through a pointer whose TYPE writes no inner extent are the target's	2782
+canonical_update_element	lmx-dev\kernel-3\programs\canonical_update_element.lm2	no	`` `var++`(items[0]) `` writes the element: the Array is not made a constant table	2846
+canonical_update_element_letter	lmx-dev\kernel-3\programs\canonical_update_element_letter.lm2	no	`` `var++`(items[0]) `` writes the element: the Array is not made a constant table (the interpreter, by a letter)	2847
+canonical_statement_field	lmx-dev\kernel-3\programs\canonical_statement_field.lm2	no	a statement that writes a field	2865
+canonical_statement_field_letter	lmx-dev\kernel-3\programs\canonical_statement_field_letter.lm2	no	a statement that writes a field (the interpreter, by a letter)	2866
+unnamed_field_text	lmx-dev\kernel-3\tests\unnamed_field_text.lm2	no	printed where it stands by sys.toLmx, read back, printed again alike; the graph that was read has its own	2943
+generic_field_printed	lmx-dev\kernel-3\programs\generic_field_printed.lm2	no	the address of a method of an automatic TYPE in a field is printed as its path from a Structure that holds both	3173
+actual_assign_pair_assign	lmx-dev\kernel-3\programs\actual_assign_pair_assign.lm2	no	`F(1 + (v := 2))` writes the input of the receiving call: the caller's v is unchanged (327 as an exit)	3235
+actual_assign_pair_assign_letter	lmx-dev\kernel-3\programs\actual_assign_pair_assign_letter.lm2	no	`F(1 + (v := 2))` writes the input of the receiving call: the caller's v is unchanged (327 as an exit) (the interpreter,	3236
+import_own_group_inside	lmx-dev\kernel-3\programs\import_own_group_inside.lm2	no	the same by its full path, as the Commander writes it (LMX_semantics 5.4.1, 7.1, 17.3.11)	3323
+array_op_own_assign_square	lmx-dev\kernel-3\programs\array_op_own_assign_square.lm2	no	a := a * a writes into a	3325
+array_op_own_assign_square_letter	lmx-dev\kernel-3\programs\array_op_own_assign_square_letter.lm2	no	a := a * a writes into a (the interpreter, by a letter)	3326
+slice_list_store_letter	lmx-dev\kernel-3\tests\slice_list_store_letter.lm2	no	a written list into a slice by a letter (slicestore writes it; the row of slicelist turns)	3396
+slice_store_operation	lmx-dev\kernel-3\tests\slice_store_operation.lm2	no	an operation over Arrays stored into a slice (sliceoperand writes it; the row of slicestore turns)	3436
+structure_fixed_refused	lmx-dev\kernel-3\programs\structure_fixed_refused.lm2	no	own: sys.resize where the TYPE writes every extent stops by words	3509
+array_deref_operand_open	lmx-dev\kernel-3\programs\array_deref_operand_open.lm2	no	a pointer `@[]int` writes no extent: the translator takes written shapes alone	3515
+fxk_signature	lmx-dev\kernel-3\tests\fxk_signature.lm2	no	packages: fx; a name without a body writes its name to stderr and throws FxKernelFailure	3567
+literal_order_once	lmx-dev\kernel-3\programs\literal_order_once.lm2	no	a = 1, b = 2, Log n = 2: each field once, in the written order; 100 + 20 + 2	3639
+copy_foreign_block_beside_chunk	lmx-dev\kernel-3\tests\adjacent.lm2	no	start: full; a foreign mapping beside a chunk of the arena (ending where the chunk bytes end, or starting where they sta	3648
+merge_outer	lmx-dev\kernel-3\programs\merge_outer.lm2	no	own: a method of a merged copy writes the copy of the outer Structure that its code names (14.3.3): the written one keep	3649
+merge_outer_array	lmx-dev\kernel-3\programs\merge_outer_array.lm2	no	own: an outer Array that a method of the copy writes; the interpreter gives 92	3653
+merge_independent_own	lmx-dev\kernel-3\programs\merge_independent_own.lm2	no	own: a Model under `independent`: the method of the copy reads and writes the fields of the copy	3654
+instance_method_outer	lmx-dev\kernel-3\programs\instance_method_outer.lm2	no	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the o	3661
+instance_method_own	lmx-dev\kernel-3\programs\instance_method_own.lm2	no	own: a method called through an instance writes the field of that instance	3662
+assign_nested_words	lmx-dev\kernel-3\programs\assign_nested_words.lm2	no	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a s	3663

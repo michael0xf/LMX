@@ -1,0 +1,5 @@
+instance_nested	../programs/instance_nested.lm2	Probe\run	abort	own: an Array without a source whose Model holds a Structure of data stops the program by words (232; 233 makes no hidden copy)
+instance_grown_nested	../programs/instance_grown_nested.lm2	Probe\run	abort	own: the same where sys.resize adds the places
+instance_array_field	../programs/instance_array_field.lm2	Probe\run	abort	own: the same of a Model with an Array of its own
+instance_flat_methods	../programs/instance_flat_methods.lm2	Probe\run	118	own: a flat Model with methods, with locals and without, stays as it was
+instance_given	../programs/instance_given.lm2	Probe\run	133	own: the Structures written by the program, as the words of the refusal say: each its own

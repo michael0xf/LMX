@@ -1,0 +1,13 @@
+# an Array without a source whose Model holds a Structure of data stops the program by words (232; 233 makes no hidden copy)
+Model:
+    flat :int 3
+    detail:
+        n :int 7
+        deep:
+            m :int 5
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        return: xs[1]\flat
+end: Probe

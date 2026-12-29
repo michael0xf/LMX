@@ -18,8 +18,8 @@ length/storage while preserving its descriptor» (edit-api-placement). Draft: de
 State (29 December, 00:42, macOS, over 231, c2409cf9d, import-inside laid first): three generations equal, C 6a5c96e81fc0ca3e, 48, pointers clean; own rows 19 of 19 of both parts; the interpreter's
 twins give the same numbers, and structure_fixed_refused is refused there by other words («a place of this TYPE is not interpreted yet»). Neighbours (481 rows, mac-haiku) are being asked.
 Owed: `copy((4 5 6))`, a group with values written in code (refused by both roads); `sys.reserve` and `sys.capacity` of a Structure.
-Decided by fable_pc (28 December): storage is fixed only where the TYPE writes every extent (`[2]int`); every other Structure may be resized, one written in the program's text and an instance of a
-Model too, longer and shorter; no new stop. Rows: structure_written_resized, structure_fixed_refused.
+Decided by fable_pc (28 December): storage is fixed only where the TYPE writes every extent (`[2]int`); every other Structure may be resized, one written in the program's text and one
+admitted as a Model too, longer and shorter; no new stop. Rows: structure_written_resized, structure_fixed_refused.
 The sentence, laid in one commit with kernel 232 (html by opus, docs/spec by mac-opus):
 - RU: «`sys.resize` может менять длину и хранилище Структуры с динамическим хранилищем, сохраняя дескриптор; фиксировано хранилище только там, где в TYPE записаны все размеры. Присваивание элемента не добавляет поле.»
 - EN: “`sys.resize` can change the length and storage of a Structure whose storage is dynamic, preserving its descriptor; storage is fixed only where the TYPE writes every extent. An element assignment does not append.”

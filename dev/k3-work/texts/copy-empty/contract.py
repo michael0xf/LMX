@@ -17,8 +17,8 @@ where they are, and so do the names of the fields, which belong to the values. A
 empty slot until it is written. A field cut by a shorter length leaves the table; a length made longer
 again gives empty slots, never the earlier values. Storage is fixed only where the TYPE writes every extent (`[2]int`):
 such an Array has immutable length and no reserve/capacity contract, and `sys.resize` of it stops the
-program by words. A Structure written in the program's text and an instance of a Model may be resized.
-Whether a resized instance still fits its Model is asked by `test`; the operation does not check it.
+program by words. A Structure written in the program's text and a Structure admitted as a Model may be
+resized. Whether a resized Structure still fits the Model is asked by `test`; the operation does not check it.
 For dynamic Arrays, `sys.reserve(S,n)` ensures reserve only.
 '''),
 ('''Capacity may restore as length without changing the element and axis requirements. A diagnostic dump that loses null slots or unnamed cycles is not

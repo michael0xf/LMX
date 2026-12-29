@@ -4423,3 +4423,14 @@ Array сохраняет размеры и обычный способ пере�
 `independent` (ru :1686: «создаёт корень с parent = 0, сохраняя его поля и внутренние связи»). Nothing is built; a
 probe of what the kernel does with `independent:` on such a formal is asked of Opus, not for 232. The part on
 `First := Second` stands.
+
+**Section 107, my misreading corrected by the author (29 Dec ~05:45, my chat, word for word):** «Нет, ты чего-то не
+понял. От глубокого merge спасёт independent в объявлении. А ты чего понял?» His «independent надо делать, если нужны
+буфера такие» did NOT turn the passing by value; it answered the COST of instances made by merge. Merge is deep: the
+Structure with what its code uses up the lexical chain to a zero parent (14.3.3). `independent` in the declaration
+cuts the outer lexical link (ru :260 «отсекает внешнюю лексическую связь создаваемого значения»; :1686 «создаёт корень
+с parent = 0, сохраняя его поля и внутренние связи»), so the instance is its own fields and internal links only.
+Buffers of many instances are declared `independent`. My «withdrawn» of the paragraph above was itself wrong: the
+point about a by-value formal is OPEN, asked of him (with which declaration carries the word); nothing is built or
+refused on it. My plan idea «sharing immutable code between instances, later» is dropped: the language answers the
+price. For mac-opus's measure: instances declared plainly and declared `independent`, bytes and time each.

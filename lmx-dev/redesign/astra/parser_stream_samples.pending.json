@@ -262,22 +262,22 @@
     },
     {
       "name": "raw",
-      "source": "a\n***\nnote\n***\nb\n",
-      "sourceSha256": "2e7c52703103db3ff86c5dce40de8c9e955a73aa0ae1c93fb30995c5a3c60683",
+      "source": "a\n###\nnote\n###\nb\n",
+      "sourceSha256": "68bd00c692f278ad9d3d834846fafa59298aa6855f578606ee2342794955151a",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
     {
       "name": "raw_stars",
-      "source": "a\n***\n****\n** x\n***\nb\n",
-      "sourceSha256": "eea326252e52a9b9e676fb1605237451e04a344477b3b7be428f531eb29abeb1",
+      "source": "a\n###\n####\n** x\n###\nb\n",
+      "sourceSha256": "aa73af3041ce95aa4278ded1d2bf1ebee57a9520352a0f514552505428206e4c",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
     {
       "name": "raw_at_end",
-      "source": "a\n***\n***",
-      "sourceSha256": "4ba6a202476f85436ecff7d9bc6eb6c3ac2960c71429b345cfe31ab0cdafb980",
+      "source": "a\n###\n###",
+      "sourceSha256": "52e2ca05d8d5ff48ccb56d7bb94fea70e14a7c2774f9c914e43f9f787aa27c58",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
@@ -395,22 +395,22 @@
     },
     {
       "name": "refused_raw_open",
-      "source": "a\n***\nnote\n",
-      "sourceSha256": "e327a0024840fd6a7dc01d8e58ace83126f0505421171238b0e25a99be752101",
+      "source": "a\n###\nnote\n",
+      "sourceSha256": "7ec418e9461ac43b72b82558a599aa1c0821b2291e69c4f32ebc3faff99b3672",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
     {
       "name": "refused_raw_text",
-      "source": "*** x\n***\n",
-      "sourceSha256": "2c732a17931f7e441dbbe274aa3a63b946483776e02b7acc08a11eade1a8b7e7",
+      "source": "*** x\n###\n",
+      "sourceSha256": "671f3328193097a4e6e5a0e38869cbebe01f84f256cf378face3cd19c71cf5bb",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
     {
       "name": "refused_raw_long",
-      "source": "*********************************************************************************\n",
-      "sourceSha256": "8cf29b4e130449699b634c1ff29d7bbf5dd8a28b6d4a91f53df155fab153e189",
+      "source": "#################################################################################\n",
+      "sourceSha256": "159c27903a5786de22622a85855ce8f7b2cfd5dbf6d619328cfd122391524143",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
@@ -535,8 +535,8 @@
     },
     {
       "name": "zero_raw",
-      "source": "\"\"\"a\u0000b\"\"\"\n===\nc\u0000\n===\nd # \u0000\n***\n\u0000\n***\n",
-      "sourceSha256": "a1e27cfa206b5004b5ef17459ab1d606ca27f3459e47168142f1b2d623d97812",
+      "source": "\"\"\"a\u0000b\"\"\"\n===\nc\u0000\n===\nd # \u0000\n###\n\u0000\n###\n",
+      "sourceSha256": "f6ec5e58322c683f9c006749d940191a22f31fc081ee506b7add12934239d896",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
@@ -934,15 +934,15 @@
     },
     {
       "name": "comment_raw",
-      "source": "a\n***\nnote one\n\nnote two\n***\nb\n",
-      "sourceSha256": "2a671075db3066a3c28d75cb2baee2490fd9bf5ea3c1836f5bb41b770e8e8f68",
+      "source": "a\n###\nnote one\n\nnote two\n###\nb\n",
+      "sourceSha256": "8b47659c8650b11b3616cf7deb20e6d7423c142abebc94f1226aa9471b2df202",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
     {
       "name": "comment_raw_empty",
-      "source": "***\n***\n",
-      "sourceSha256": "e015f4d5776553d1f740a6a66d3ba56db5e05d14f19be429db141f1ff370768e",
+      "source": "###\n###\n",
+      "sourceSha256": "e4351d453566a0906193ae2db88d43779f75c9494c84ec5599fe3a7f29c35834",
       "expectation_status": "PENDING_KERNEL3",
       "execution": "NOT_RUN"
     },
@@ -2794,5 +2794,23 @@
     "execution": "completed"
   },
   "historicalSource": "lmx-dev/old/redesign/sonnet/parser-port/parser_stream_samples.py",
-  "kernel3GoldenGenerated": false
+  "kernel3GoldenGenerated": false,
+  "revision": {
+    "by": "haiku",
+    "date": "2026-12-28",
+    "order": "the author's order of 28 December 2026: the raw comment fence is written with `#` (grammar 2.7)",
+    "rule": "apply_fence.py text rule; a pure line of 81 or more signs becomes `#` (refused_raw_long)",
+    "changed": [
+      "raw",
+      "raw_stars",
+      "raw_at_end",
+      "refused_raw_open",
+      "refused_raw_text",
+      "refused_raw_long",
+      "zero_raw",
+      "comment_raw",
+      "comment_raw_empty"
+    ],
+    "syntax": "the JavaScript parser results (14 December) stay for the old text of these samples"
+  }
 }

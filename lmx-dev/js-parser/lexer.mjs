@@ -49,7 +49,7 @@ const NUMBER = /(?:0[xX](?:[0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?|\.[0-9a-fA-F]+)[pP][+
 const DOTTED_NAME = /[\p{L}_][\p{L}\p{N}_]*\.(?:\*|[\p{L}_][\p{L}\p{N}_]*)/uy;
 // Foreign door spellings keep their existing dotted and C pointer members.
 const FOREIGN_DOOR = /(?:c|py)\.(?:\*|[A-Za-z_][A-Za-z_0-9]*(?:(?:\.|->)[A-Za-z_][A-Za-z_0-9]*)*)/y;
-const RAW_FILE_COMMENT = /^\*{3,80}[ \t]*(?:\r\n|\r|\n|$)/;
+const RAW_FILE_COMMENT = /^#{3,80}[ \t]*(?:\r\n|\r|\n|$)/;
 const OPERATORS = [
   ">>>", "<<<", ">>=", "<<=", "**=", ":=", "::", ".:", "->", "++", "--", "**",
   "<=", ">=", "!=", "==", "&&", "||", "<<", ">>", "+=", "-=",
@@ -241,6 +241,18 @@ function scan(text, source, comments, display) {
       advance(piece);
       continue;
     }
+    if (ch === "#" && pos === lineStart && pureFence(text, pos, "#") !== null) {
+      const at = display ? null : new Token("op", ch, line, column, source);
+      if (!display && RAW_FILE_COMMENT.test(text.slice(pos))) {
+        throw new LMXParseError("raw file comments are outside the bootstrap subset", at);
+      }
+      const fence = pureFence(text, pos, "#");
+      const end = rawBlockEnd(text, fence.end, "#", fence.count);
+      const piece = text.slice(pos, end);
+      span(piece, "comment");
+      advance(piece);
+      continue;
+    }
     if (ch === "#") {
       let end = pos;
       while (end < text.length && text[end] !== "\r" && text[end] !== "\n"
@@ -254,18 +266,15 @@ function scan(text, source, comments, display) {
     }
     const start = pos;
     const location = display ? null : new Token("op", ch, line, column, source);
-    if (display && pos === lineStart && (ch === "*" || ch === "=")) {
+    if (display && pos === lineStart && ch === "=") {
       const fence = pureFence(text, pos, ch);
       if (fence !== null) {
         const end = rawBlockEnd(text, fence.end, ch, fence.count);
         const piece = text.slice(pos, end);
-        span(piece, ch === "*" ? "comment" : "string");
+        span(piece, "string");
         advance(piece);
         continue;
       }
-    }
-    if (!display && column === 1 && ch === "*" && RAW_FILE_COMMENT.test(text.slice(pos))) {
-      throw new LMXParseError("raw file comments are outside the bootstrap subset", location);
     }
     if (!display && ch === "%" && /^[ \t]*$/.test(text.slice(lineStart, pos))) {
       throw new LMXParseError("disabled source with % is outside the bootstrap subset", location);

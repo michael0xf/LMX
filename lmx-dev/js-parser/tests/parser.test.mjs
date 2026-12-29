@@ -116,7 +116,7 @@ test('literal boundaries and unsupported lexical forms are diagnosed', () => {
   for (const source of ['"unterminated', '"a""b"', '"a\nb"', '`unterminated', '`a\0b`', '\0']) {
     assert.throws(() => lex(source));
   }
-  rejects(() => parseSource('***\ntext\n***\n'), /raw file comments/);
+  rejects(() => parseSource('###\ntext\n###\n'), /raw file comments/);
   rejects(() => parseSource('A:\n    % int: hidden 1\n'), /disabled source/);
   rejects(() => lex('"""raw"""'), /raw quoted text/);
   assert.deepEqual(spellings(lex('x % 2')), ['x', '%', '2']);

@@ -3189,7 +3189,7 @@ Copied:
     copy(@Original)
 ```
 
-Copied has its own receiving slots. Initially those slots contain the same addresses as Original's corresponding slots. Original's value records and any structural targets keep their existing identities and parents. The `copy` record remains written in the source graph; its namespace effect does not replace source syntax.
+Copied has its own receiving slots. Initially those slots contain the same addresses as Original's corresponding slots. Original's value records and any structural targets keep their existing identities and parents. The `copy` record remains written in the source graph; its namespace effect does not replace source syntax. A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the result, take it into the frame: `c :@ (copy(@Original))`, then `c\x`.
 
 ### Model slots, matching and order
 

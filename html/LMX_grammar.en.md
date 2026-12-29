@@ -654,7 +654,7 @@ Published:
 
 The `#` applies to `Draft` together with its two nested lines. `Published` begins at the same level as `Draft`, outside the disabled fragment.
 
-A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it. Only trailing spaces or tabs are allowed on those fences. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M asterisks, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. Fences do not nest; a closing fence is required.
+A pure column-zero line of N hash signs `#`, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it. Only trailing spaces or tabs are allowed on those fences. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M hash signs, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. Fences do not nest; a closing fence is required. A line of one or two hash signs, of more than 80, an indented one, or one with text after the hash signs is no fence and is read by the general rules of the sign `#`.
 
 Within a Mix document, the closing `}` ends a line comment. Consequently `{# )}` is valid: the `)` is comment text and `}` closes the local document.
 
@@ -677,7 +677,7 @@ item: value {color: red}
 
 This only happens when word characters touch the mark on both sides. At a word boundary, after a space, before `(`, `[` or `:`, or after `.`, `\` or `@`, the mark remains among the fields.
 
-Inline and trailing marks belong to the current field sequence. A leading mark is placed before the ordinary item at that item's level. In relaxed notation its prefix width may occupy part of the indentation; in dotted notation the dots still determine the level.
+Inline and trailing marks belong to the current field sequence. A leading mark is placed before the ordinary item at that item's level. A declaration has a boundary of its own: a mark after its value becomes the next cell of the enclosing sequence, and a mark written inside a declaration is placed before it. A declaration is one cell, so a run opened inside it encloses the whole declaration. In relaxed notation its prefix width may occupy part of the indentation; in dotted notation the dots still determine the level.
 
 Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block. Indented standalone Mix lines follow the ordinary levels.
 
@@ -1287,13 +1287,13 @@ The parser retains every group. Removing single-element wrappers during [express
 
     raw_file_comment_block
                         ::= raw_comment_fence(N) trailing_horizontal_space newline
-                              raw_block_content("*", N)
+                              raw_block_content("#", N)
                             raw_comment_fence(N) trailing_horizontal_space
                               (newline | EOF)
                             where 3 <= N <= 80
 
     raw_comment_fence(N)
-                        ::= exactly N "*" characters at column 0
+                        ::= exactly N "#" characters at column 0
 
     block_string_literal
                         ::= block_string_fence(N) trailing_horizontal_space newline

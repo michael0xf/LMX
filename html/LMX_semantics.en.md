@@ -2552,7 +2552,7 @@ Copied:
     copy(@Original)
 ```
 
-Copied receives new slots that initially hold Original's addresses. The original value records and structural parents remain the same. The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it. Inspecting the source or parsing it does not perform the operation.
+Copied receives new slots that initially hold Original's addresses. The original value records and structural parents remain the same. The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it. Inspecting the source or parsing it does not perform the operation. A path from outside, such as `Copied\x`, reads what is written and does not see the result of the copy; to work with the fields of the result, take it into the frame: `c :@ (copy(@Original))`, then `c\x`.
 
 A demanded producer of a source runs once. If it returns `lmx`, the receiving method processes that grouped value under its source or field-sequence contract. Copying an lmx value retains its target address; the target's header belongs to the actual Structure. A surrounding group collects fields without adding a deep clone.
 

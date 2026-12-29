@@ -112,22 +112,22 @@ test('column-zero raw text fences preserve longer interior runs', () => {
 });
 
 test('raw file comments require a matching pure fence and shield arbitrary contents', () => {
-  const raw = '****\n***\n*****\n**** trailing\n\0 <img onerror=x> "unterminated\n****';
+  const raw = '####\n###\n#####\n#### trailing\n\0 <img onerror=x> "unterminated\n####';
   const spans = checked(raw + '\nafter: 3');
   assert.equal(kindOf(spans, raw), 'comment');
   assert.equal(kindOf(spans, 'after'), 'head');
   assert.throws(() => lex(raw), /raw file comments/);
   assert.throws(() => sourceComments(raw), /raw file comments/);
-  const incomplete = '***\n# anything\n } "';
+  const incomplete = '###\n# anything\n } "';
   assert.deepEqual(checked(incomplete).map(({ text, kind }) => [text, kind]), [[incomplete, 'comment']]);
 });
 
 test('raw fences accept exactly 3 through 80 markers without decoding their contents', () => {
-  for (const marker of ['*', '=']) {
+  for (const marker of ['#', '=']) {
     for (const count of [3, 80]) {
       const raw = marker.repeat(count) + '\nvalue: 1 # content\n' + marker.repeat(count);
       assert.deepEqual(checked(raw).map(({ text, kind }) => [text, kind]), [
-        [raw, marker === '*' ? 'comment' : 'string'],
+        [raw, marker === '#' ? 'comment' : 'string'],
       ]);
     }
     for (const count of [2, 81]) {

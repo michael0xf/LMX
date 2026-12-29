@@ -392,9 +392,11 @@ A disabled form must be grammatically valid: brackets, literals and levels follo
 
 ### A multiline comment
 
-A raw file fence is a line of N asterisks `*`, where 3 ≤ N ≤ 80, starting in column 0. Only spaces and tabs may follow them. The closing fence must have the same length; fences do not nest.
+A raw file fence is a line of N hash signs `#`, where 3 ≤ N ≤ 80, starting in column 0. Only spaces and tabs may follow them. The closing fence must have the same length; fences do not nest.
 
-Between the fences, any character, including character code 0, is content. Brackets and indentation do not affect the surrounding structure. A run of M asterisks with M > N produces M − 1 asterisks in the text without closing the comment; a shorter run remains whole. The text stays in the graph, and the closing fence is required.
+Between the fences, any character, including character code 0, is content. Brackets and indentation do not affect the surrounding structure. A run of M hash signs with M > N produces M − 1 hash signs in the text without closing the comment; a shorter run remains whole. The text stays in the graph, and the closing fence is required.
+
+A line of one or two hash signs, of more than 80, an indented one, or one with text after the hash signs is no fence and is read by the general rules of the sign `#`.
 
 Source: §4.10.
 
@@ -1660,13 +1662,13 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     raw_file_comment_block
                         ::= raw_comment_fence(N) trailing_horizontal_space newline
-                              raw_block_content("*", N)
+                              raw_block_content("#", N)
                             raw_comment_fence(N) trailing_horizontal_space
                               (newline | EOF)
                             where 3 <= N <= 80
 
     raw_comment_fence(N)
-                        ::= exactly N "*" characters at column 0
+                        ::= exactly N "#" characters at column 0
 
     block_string_literal
                         ::= block_string_fence(N) trailing_horizontal_space newline

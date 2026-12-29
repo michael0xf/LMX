@@ -1,0 +1,12 @@
+# Every way compiled code reaches a place outside its own Structure (by reading 232M; C from the generation-3 lmx.c of jm232; speed, 29 December)
+
+| way | writer (kernel/walk.lm2 unless named) | one line of the C |
+| --- | --- | --- |
+| 1. Climb and cell number: up the parents, then cell N of each step | graph place writer about :42385-42470 (`owner_step "owner_above_to_ref"`, then `owner_index_to_ref` :42525) | `owner_index_to_ref_read(owner_index_to_ref_read(owner_above_to_ref_up(owner_above_to_ref_up(lm0_graph)), N), M)` (117 lines with `index_to_ref_read`, 84 with `above_to_ref_up`) |
+| 2. The method's own graph pointer handed in (where all of 1 starts) | the call's mark `state_owner_mark_to_int written` (:42470-) and `named_path` (:37010) | `l_Door_item_to_int_turned(… lm0_graph …)` |
+| 3. Hidden formals: the places of the owners, handed by the caller as pointers | header: kernel/unit.lm2 :2254, `state_holder_up_text_to_int hidden` (:21100); call: the loop over owners (:37440) | `…targe(KernelArena * arena, KernelLmx ** lm_family, size_t * lm_bytes, …)` |
+| 4. A place of the graph held by a local at the head of the method (an owner the caller cannot give) | `graph_place` (:40018), the local `lm_hN` (:37736-37760) | `lm_h1 :@… ` then `(cast: (@T) Records\…(@lm_h1, address, sizeof(T)))` |
+| 5. The active frame of an owner (the Thread's chain of held frames) | :19086-19110 (`lm_held :@ThreadFields`, `lm_top`) | `lm_held :@ThreadFields …; lm_top :@ …(lm_held)` |
+| 6. A piece's context (a block handed to an operator) | the pieces' header `lm_piece (context :@; failure :@size_t)` (:15730 area) | `fnptr: lm_piece (context :@; failure :@size_t) int` |
+
+Calls of methods of other modules by name are not places. Not looked at: the interpreter (no compiled code), SLJIT's own loads (`sys.translate`).

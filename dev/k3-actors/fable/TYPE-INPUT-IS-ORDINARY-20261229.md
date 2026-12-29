@@ -37,6 +37,29 @@ docs/spec/EXPRESSION_ALGORITHM.md :160-176, :288-296; LMX_Fn_Receivers/KERNEL_RE
   `depth` приходит лексически; `T` даёт группировщик — системная функция, а не часть лексического окружения.»
 - And the sentence «The same holds for `depth`.» of the same paragraph is removed: T5 says it.
 
+5. And then: «Поэтому вернул ты identity(type(x) x) правильно, она законна, а вот найдёт ли группировщик тип для identity
+   -- ещё не факт. По контексту не видно же».
+
+6. Of my word «finds»: «Как группировщик может найти T? Если он сам его вычисляет». The grouper COMPUTES `T`, the common
+   type of what it groups; it looks for nothing. T6 says «computed», not «found»; in T5 «`T` comes from the grouper»
+   stands. The open question in its right words: does the grouper compute the common type for the ARGUMENTS of an
+   ordinary call as it does for the sides of an operator (the kernel does so today)?
+
+**T6 (after T5), so that the book does not promise what he calls «not a fact», both editions:**
+- The row `identity(T arg)`: back to «Return `arg` with declared type `T`. The first input supplies the type, as in
+  `identity(type(x) x)`.» / «Вернуть `arg` объявленного типа `T`. Тип передаётся первым аргументом, как в
+  `identity(type(x) x)`.» (the clause with `identity(x)` leaves).
+- The paragraph, its second sentence: «Where a call does not pass `T` explicitly, the translator supplies it to that
+  method.» → «Where a call does not pass `T` explicitly, the translator supplies it to that method where the grouper has
+  computed it; where it has not, the call writes the type.» / «Если вызов не передаёт `T` явно, транслятор подставляет его
+  этому методу.» → «Если вызов не передаёт `T` явно, транслятор подставляет его этому методу, когда группировщик его
+  вычислил; если нет, тип пишет сам вызов.»
+- The next paragraph («Only arguments supplied to inputs of type `T`… determine `T`…») is OURS of 16 December (ruling C,
+  carried from the sides of an operator to the arguments of an ordinary call) and is what the kernel does today for
+  `identity(x)`. **Asked of him, open:** in an ordinary call, is `T` taken from the argument that fills an input of
+  type `T`, only from the context where a `T` already stands, or both. Until he answers the paragraph stays and the
+  kernel's inference is not touched.
+
 ## The rule
 
 - **It is the namespace and nothing else:** `T` and `depth` are names the method declares; the grouper finds them in any

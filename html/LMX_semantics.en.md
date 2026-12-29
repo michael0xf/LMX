@@ -639,7 +639,7 @@ This is one ordinary body with the common argument and result rules. Ordinary ca
 
 The grouper selects occurrences without running them. It infers a common type from the available operands using the usual rules, including literal conversions. Which type is common to a pair is given by a table of pairs that lies beside the conversion table and is ordinary LMX data; for machine types its rows are the rules of C99. A pair without a row, such as `decimal` and `double`, has no common type, and the program writes the conversion.
 
-**When does the translator supply the type?** Suppose a method declares an input `T :lmx`. Where a call does not pass `T` explicitly, the translator supplies it to that method. This is done at translation and holds for ordinary methods as well. It is no separate mechanism: an input that a call does not pass is filled implicitly everywhere in the language. `depth` comes lexically; `T` comes from the grouper, which is a system function and no part of the lexical environment. Passing the type explicitly is always possible, by position or by name: `identity(type(x) x)`, `identity(T := type(x), x)`. In an application of a registered operator form the grouper determines the common type of the supplied sides and passes it first; the sides follow under the ordinary call rules.
+**When does the translator supply the type?** Suppose a method declares an input `T :lmx`. Where a call does not pass `T` explicitly, the translator supplies it to that method if the grouper has found it; where it has not, the call writes the type. This is done at translation and holds for ordinary methods as well. It is no separate mechanism: an input that a call does not pass is filled implicitly everywhere in the language. `depth` comes lexically; `T` comes from the grouper, which is a system function and no part of the lexical environment. Passing the type explicitly is always possible, by position or by name: `identity(type(x) x)`, `identity(T := type(x), x)`. In an application of a registered operator form the grouper determines the common type of the supplied sides and passes it first; the sides follow under the ordinary call rules.
 
 Only arguments supplied to inputs of type `T`, such as `left :T`, `T: left right`, `items :[]T` or `p :@T`, determine `T`. An input of a separate type converts its argument to that type and takes no part. An omitted argument supplies no type information. If no argument fills an input of type `T`, the call writes the type itself.
 
@@ -2704,7 +2704,7 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 | `permute` | Reorder any finite interface and its actual positions together. |
 | `compose` | Construct a callable whose inner accepts arbitrary arity and whose outer consumes its one result; preserve final R. |
 | `pipe` | Pass one whole typed value through the selected stages and return the exact final result. |
-| `identity(T arg)` | Return `arg` with declared type `T`. The type may be passed first, as in `identity(type(x) x)`; where the call does not pass it, the translator supplies it, as in `identity(x)`. |
+| `identity(T arg)` | Return `arg` with declared type `T`. The first input supplies the type, as in `identity(type(x) x)`. |
 | `fix` | Turn F(self, T0..Tn)→R into T0..Tn→R. |
 | `adapter` | Relate arbitrary external/internal arities under an explicitly supplied new exact contract. |
 | `overload` | Use explicit pure predicates to select exactly one branch under the full external signature. |

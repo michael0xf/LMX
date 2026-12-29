@@ -1,4 +1,5 @@
-# contract.py ROOT: the contract of `sys.resize` of a Structure and of an empty slot, laid with kernel 232 (fable_pc, 28 December 2026; html ab5639068 says the rule already). Then:
+# contract.py ROOT: the contract of `sys.resize` of a Structure and of an empty slot, laid with kernel 232 (read and mended by fable_pc, 29 December 2026; html ab5639068 says the rule already; whether a null slot and an omission are one is being decided by fable_pc: the sentence «a null slot is a
+# state of the Structure and no omission: an omission is a record of absence» is held back until then). Then:
 # python3 tools/docs_spec_manifest.py . fix, and the manifest in the same commit (texts)
 import sys,os
 R=sys.argv[1]
@@ -14,17 +15,18 @@ no reserve/capacity contract.
 ''','''`sys.resize(S,n)` changes the length of a dynamic Array or of a Structure and provides storage. The
 descriptor keeps its address. A Structure's table of fields moves whole where it must; the values stay
 where they are, and so do the names of the fields, which belong to the values. An added field is an
-empty slot until it is written. Storage is fixed only where the TYPE writes every extent (`[2]int`):
+empty slot until it is written. A field cut by a shorter length leaves the table; a length made longer
+again gives empty slots, never the earlier values. Storage is fixed only where the TYPE writes every extent (`[2]int`):
 such an Array has immutable length and no reserve/capacity contract, and `sys.resize` of it stops the
 program by words. A Structure written in the program's text and an instance of a Model may be resized.
+Whether a resized instance still fits its Model is asked by `test`; the operation does not check it.
 For dynamic Arrays, `sys.reserve(S,n)` ensures reserve only.
 '''),
 ('''Capacity may restore as length without changing the element and axis requirements. A diagnostic dump that loses null slots or unnamed cycles is not
 accepted as this codec merely because its text is readable.
 ''','''Capacity may restore as length without changing the element and axis requirements. A diagnostic dump that loses null slots or unnamed cycles is not
 accepted as this codec merely because its text is readable.
-A null slot is a state of the Structure and no omission: an omission is a record of absence. No written form of a null slot is decided yet; until it is,
-`sys.toLmx` of a Structure with one gives 0 and writes nothing in its place.
+No written form of a null slot is decided yet; until it is, `sys.toLmx` of a Structure that holds one answers 0 and gives no text.
 ''')])
 ed('docs/spec/L2_spec_en.md',[('''For dynamic Arrays, sys.resize(S, n) changes length and provides storage;
 sys.reserve(S, n) ensures reserve without changing length. Fixed length cannot change

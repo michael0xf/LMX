@@ -1,0 +1,10 @@
+# the example of the book, word for word (fable_pc, 29 December 2026; LMX_semantics 14.3.2, written-group-per-execution)
+Leaf:
+    value :int 1
+Probe:
+    return: int
+    run:
+        a :@ (merge(@Leaf, (value :int 2)))
+        b :@ (merge(@Leaf, (value :int 4)))
+        return: a\value * 10 + b\value + Leaf\value
+end: Probe

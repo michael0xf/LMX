@@ -18,7 +18,9 @@ Rule (fable_pc, 29 December 2026, from the author's words of 24 and 25 December,
 - `Arrays\group_source_to_ref_lmx\fresh`: the Structure of this run by the written one, no parent (a parent would make merge copy the whole method), a record of its own for each field;
   `Arrays\group_at_cell_to_int\placed`: the record of a computed field under the name of its declaration.
 - The translator writes it in lines before the statement, as an Array literal with computed elements: each value once, in the order written. The interpreter: `state_slot_to_int\source_value`.
-- Refused with words by the translator: a group where C decides whether it is computed (`a && …`, a branch of `choose`): take it into a place first; a computed field whose TYPE is no system TYPE or a
+- Refused with words by the translator: a group where C decides whether it is computed (`a && …`, a branch of `choose` or of `?:`, the condition of `while`): take it into a place first (the interpreter
+  computes it when it is reached). `?:` was unknown to the kernel's question (`state_slot_guarded_to_int\within`), so a branch not taken was computed silently: this part mends it, for an Array literal with
+  a call inside too, which 231 had by the same cause; a computed field whose TYPE is no system TYPE or a
   pointer to one; a computed field of a group inside a written group.
 - The TYPE of a merge whose first source is a written group is `lmx`.
 - Not here: a group handed to a pointer input (the rule's point 4); a bare name in a group without a field name, `copy((a b))`.
@@ -29,6 +31,8 @@ itself, which knows the TYPE of the input and the kind of the group (walk.lm2, `
 
 Judge: two runs in a loop give two addresses and two records; `sys.toLmx` of the method prints the text as it was after the run; a computed field in two Threads does not interfere; the 53 places
 green on both roads. The sentence for the book is written by fable_pc when the part is green.
+(The state below is of the first version, 117c5d8e3; the version with `?:` and the refusal of an inner computed field by the interpreter is being proven.)
+
 State (29 December, 01:40, macOS): three generations equal, C c87ecc8347e53450, 48, pointers clean. Own rows 5 of 5, with their twins in the interpreter; 43 of mac-haiku's 46 (dev/k3-work/mac-haiku/
 group-literal), 19 of 19 of import-inside and copy-empty. The three red ones are no fault of this part: literal_threads_two and its letter count 5000 turns as time (without a written group, and in 231, the
 same: about 145 answers of 400 by then), group_two_threads asks the same rightly; literal_merge_char_letter calls c.strlen of a path, which the interpreter refuses without a group too, group_text_field asks

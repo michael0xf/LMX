@@ -26,10 +26,11 @@ whose first source is a written group has the TYPE `lmx`.
 
 The rule holds for every group written in code as an expression. Four debts of the kernel remain, none of them a rule of the language:
 
-- a written group whose evaluation a condition decides (`a && merge(…)`, a branch of `choose`) is refused by the translator: «a written group as a source
-  where C decides whether it is computed: take it into a place of its own first»;
+- a written group whose evaluation a condition or a cycle decides (`a && merge(…)`, a branch of `choose` or of `c ? x : y`, the condition of `while`) is refused by
+  the translator: «a written group as a source where C decides whether it is computed: take it into a place of its own first»; the interpreter computes it,
+  and only when it is reached;
 - a computed field whose TYPE is neither a system TYPE nor a pointer to one is refused by the translator: «a field of a written group whose TYPE is no system
-  TYPE or a pointer to one, or with no one value»;
+  TYPE or a pointer to one, or with no one value»; the interpreter computes it;
 - a computed field of a group inside a written group is refused by both the translator and the interpreter: «a computed field of a group inside a written group»;
 - a written group given to a pointer input is not made anew: the input takes the address of the written Structure of the graph. This is lawful only where no
   difference can be seen: every field is constant, and the receiver neither writes through the pointer nor keeps it. The translator does not check this yet.

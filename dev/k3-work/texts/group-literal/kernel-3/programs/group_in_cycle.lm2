@@ -1,0 +1,16 @@
+# the condition of a cycle is computed at every turn: the interpreter gives 43; the translator refuses by words (a debt of the kernel)
+Leaf:
+    value :int 1
+Taken:
+    given :@Leaf
+    return: int
+    of:
+        return: given\value
+Probe:
+    return: int
+    run:
+        n :int 0
+        while: Taken\of(merge(@Leaf, (value :int n + 1))) < 4
+            n := n + 1
+        return: n + 40
+end: Probe

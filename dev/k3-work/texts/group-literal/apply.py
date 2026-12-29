@@ -117,7 +117,7 @@ source=r"""        # A GROUP WRITTEN IN CODE AS A SOURCE of `copy` or `merge`: l
                 arena :@KernelArena state\arena
                 if: Printer\arena_place\written_group(arena slot) = 0
                     return: Walk\state_slot_text_to_int\node(state slot text)
-                if: state\literal_indent = 0U || (state\statement_slot != 0 && Walk\state_slot_guarded_to_int\within(state (cast: (@@) state\statement_slot) slot 0) = 1)
+                if: state\literal_indent = 0U || Walk\state_slot_guarded_to_int\within(state state\statement_cell slot 0) != 0
                     return: Walk\state_form_to_int\note(state "a written group as a source where C decides whether it is computed: take it into a place of its own first" 0)
                 node :@KernelLmx (cast: (@KernelLmx) slot@)
                 while: length(node) = 1U && Printer\arena_place\field(arena (cast: (@@) node\storage)) = Printer\field\group
@@ -273,16 +273,6 @@ ed('walk.lm2',[('''        state_slot_serial_to_int:
                         return: 0
 ''','''                    if: shaped = length(node) || Printer\\arena_place\\written_group(arena cells + shaped) != 0
                         return: 0
-''',1),
-('''                state\\literal_indent := indent + 1U
-                outcome :int Walk\\state_slot_indent_text_to_int\\statement_told(state slot indent text)
-                state\\literal_indent := kept_indent
-''','''                state\\literal_indent := indent + 1U
-                kept_statement :@ state\\statement_slot
-                state\\statement_slot := (cast: (@) slot)
-                outcome :int Walk\\state_slot_indent_text_to_int\\statement_told(state slot indent text)
-                state\\statement_slot := kept_statement
-                state\\literal_indent := kept_indent
 ''',1)])
 ed('interpreter.lm2',[('''            # merge of several sources: each computed once in their order, one result of them all; the answer is of the TYPE of the first
 ''','''            # one source: a group written in code is the Structure of this run, each computed field once, in the order written; any other source is computed as it stands
@@ -340,9 +330,14 @@ ed('interpreter.lm2',[('''            # merge of several sources: each computed 
                     return: Interpreter\\flows\\next
                 came :int Interpreter\\state_slot_to_int\\source_value(state cells)
 ''',1)])
-ed('layout.lm2',[('''            literal_text :@LowerText, literal_indent :size_t
-''','''            literal_text :@LowerText, literal_indent :size_t
-            # the cell of the statement now written, for the question whether a part of it stands where C decides whether it is computed
-            statement_slot :@
+# a branch of `c ? x : y` is a place where C decides too: an Array literal with a call in a branch not taken was computed as well, in 231 already
+ed('walk.lm2',[('''                        if: Walk\\lmx_text_to_int\\among(head "&& || choose") != 0 && at != 0U
+                            deeper := 1
+                        if: Walk\\lmx_text_to_int\\among(head "while until") != 0 && at = 0U
+''','''                        if: Walk\\lmx_text_to_int\\among(head "&& || choose ?:") != 0 && at != 0U
+                            deeper := 1
+                        if: Walk\\lmx_text_to_int\\among(head "while until") != 0 && at = 0U
+''',1),('''            # whether target, found under root, stands where C decides whether or how often it is computed: the right of `&&` and `||`, a branch of `choose`, the test or the step of a loop;
+''','''            # whether target, found under root, stands where C decides whether or how often it is computed: the right of `&&` and `||`, a branch of `choose` and of `?:`, the test or the step of a loop;
 ''',1)])
 print('group-literal lies')

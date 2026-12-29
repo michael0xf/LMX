@@ -5,3 +5,6 @@ group_two_threads	../programs/group_two_threads.lm2	Probe\turn	40	own: two Threa
 group_text_field	../programs/group_text_field.lm2	Probe\run	127	own: a text and a computed fraction in a written group
 group_inner_computed	../programs/group_inner_computed.lm2	Probe\run	refused:15 a computed field of a group inside a written group	own: refused by words, on both roads
 group_inner_constant	../programs/group_inner_constant.lm2	Probe\run	138	own: an inner group is made anew too
+group_in_branch	../programs/group_in_branch.lm2	Probe\run	refused:15 a written group as a source where C decides whether it is computed	own: a branch not taken
+group_in_cycle	../programs/group_in_cycle.lm2	Probe\run	refused:15 a written group as a source where C decides whether it is computed	own: the condition of a cycle
+group_book_example	../programs/group_book_example.lm2	Probe\run	25	own: the example of the book

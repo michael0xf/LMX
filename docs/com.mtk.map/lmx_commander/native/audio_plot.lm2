@@ -38,22 +38,22 @@ NcAudioPlot:
         return: @View
         get:
             if: i = 0
-                return: (cast: (@View) State\one)
-            return: (cast: (@View) State\two)
+                return: (cast: (@View) NcAudioPlot\State\one)
+            return: (cast: (@View) NcAudioPlot\State\two)
     session:
         return: int
         open:
-            if: State\one = 0
-                State\one := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View))
-            if: State\two = 0
-                State\two := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View))
-            State\block := (cast: (@float) c.calloc(8192U sizeof(float)))
-            State\samples := (cast: (@double) c.calloc(8192U sizeof(double)))
-            State\db := (cast: (@double) c.calloc(2049U sizeof(double)))
-            State\spec := -1
-            State\center := -1
-            State\channel := -1
-            return: State\one != 0 && State\two != 0 && State\block != 0 && State\db != 0 && State\samples != 0
+            if: NcAudioPlot\State\one = 0
+                NcAudioPlot\State\one := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View))
+            if: NcAudioPlot\State\two = 0
+                NcAudioPlot\State\two := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @View))
+            NcAudioPlot\State\block := (cast: (@float) c.calloc(8192U sizeof(float)))
+            NcAudioPlot\State\samples := (cast: (@double) c.calloc(8192U sizeof(double)))
+            NcAudioPlot\State\db := (cast: (@double) c.calloc(2049U sizeof(double)))
+            NcAudioPlot\State\spec := -1
+            NcAudioPlot\State\center := -1
+            NcAudioPlot\State\channel := -1
+            return: NcAudioPlot\State\one != 0 && NcAudioPlot\State\two != 0 && NcAudioPlot\State\block != 0 && NcAudioPlot\State\db != 0 && NcAudioPlot\State\samples != 0
         close:
             i :int 0
             while: i < 2
@@ -72,19 +72,19 @@ NcAudioPlot:
                     v\left := 0
                     v\extent := 0
                 i += 1
-            c.free(State\block)
-            c.free(State\samples)
-            c.free(State\db)
-            State\block := 0
-            State\samples := 0
-            State\db := 0
+            c.free(NcAudioPlot\State\block)
+            c.free(NcAudioPlot\State\samples)
+            c.free(NcAudioPlot\State\db)
+            NcAudioPlot\State\block := 0
+            NcAudioPlot\State\samples := 0
+            NcAudioPlot\State\db := 0
             return: 1
         spectrum:
-            i :int State\spec
-            if: i < 0 || State\center = side\cursor(i)
+            i :int NcAudioPlot\State\spec
+            if: i < 0 || NcAudioPlot\State\center = side\cursor(i)
                 return: 0
             at :int side\cursor(i)
-            State\center := at
+            NcAudioPlot\State\center := at
             n :int side\frames(i)
             ch :int side\channels(i)
             first :int at - 2048
@@ -93,17 +93,17 @@ NcAudioPlot:
             last :int at + 2048
             if: last > n
                 last := n
-            State\bin := -2
-            if: first >= last || span\read(i first (last - first) State\block) = 0
+            NcAudioPlot\State\bin := -2
+            if: first >= last || span\read(i first (last - first) NcAudioPlot\State\block) = 0
                 return: 1
             j :int 0
             while: j < (last - first) * ch
-                State\samples[j] := State\block[j]
+                NcAudioPlot\State\samples[j] := NcAudioPlot\State\block[j]
                 j += 1
             actual :[2]int
-            State\bin := NcSpectrum.signal\peak(State\samples (last - first) ch State\channel (at - first) side\rate(i) State\db @actual[0])
-            State\a := first + actual[0]
-            State\b := first + actual[1]
+            NcAudioPlot\State\bin := NcSpectrum.signal\peak(NcAudioPlot\State\samples (last - first) ch NcAudioPlot\State\channel (at - first) side\rate(i) NcAudioPlot\State\db @actual[0])
+            NcAudioPlot\State\a := first + actual[0]
+            NcAudioPlot\State\b := first + actual[1]
             return: 1
     interval:
         x :int
@@ -130,7 +130,7 @@ NcAudioPlot:
                 frames :int v\extent - v\filled
                 if: frames > 4096
                     frames := 4096
-                if: span\read(i (v\start + v\filled) frames State\block) = 0
+                if: span\read(i (v\start + v\filled) frames NcAudioPlot\State\block) = 0
                     v\filled := v\extent
                     return: 1
                 j :int 0
@@ -139,7 +139,7 @@ NcAudioPlot:
                     cIndex :int 0
                     while: cIndex < ch
                         idx :int (col * ch + cIndex) * 2
-                        value :float State\block[j * ch + cIndex]
+                        value :float NcAudioPlot\State\block[j * ch + cIndex]
                         if: value < v\low[idx]
                             v\low[idx] := value
                         if: value > v\low[idx + 1]
@@ -195,7 +195,7 @@ NcAudioPlot:
             top :int from
             j :int from + 1
             while: j < to
-                if: State\db[j] > State\db[top]
+                if: NcAudioPlot\State\db[j] > NcAudioPlot\State\db[top]
                     top := j
                 j += 1
             return: top
@@ -211,28 +211,28 @@ NcAudioPlot:
             rate :int side\rate(i)
             c.snprintf(@line[0] 512U "Спектр · Ханн 4096 · шаг %.4f Гц" (rate / 4096.0))
             NcConsole.line\put(p\y p\x w selected @line[0])
-            if: State\center != side\cursor(i)
+            if: NcAudioPlot\State\center != side\cursor(i)
                 return: 1
             label :@char "среднее"
-            if: State\channel = 0
+            if: NcAudioPlot\State\channel = 0
                 label := "канал 1"
-            if: State\channel = 1
+            if: NcAudioPlot\State\channel = 1
                 label := "канал 2"
-            c.snprintf(@line[0] 512U "%s · [%d, %d)" label State\a State\b)
+            c.snprintf(@line[0] 512U "%s · [%d, %d)" label NcAudioPlot\State\a NcAudioPlot\State\b)
             NcConsole.line\put(p\y + 1 p\x w 6 @line[0])
-            b :int State\bin
+            b :int NcAudioPlot\State\bin
             if: b < 0
                 if: b = -1
                     NcConsole.line\put(p\y + 2 p\x w 4 "Тишина · нет пика")
                 else:
                     NcConsole.line\put(p\y + 2 p\x w 4 "Ошибка спектра")
                 return: 1
-            c.snprintf(@line[0] 512U "%.2f Гц   %.2f дБFS   бин %d" NcSpectrum.bin\hz(b rate) State\db[b] b)
+            c.snprintf(@line[0] 512U "%.2f Гц   %.2f дБFS   бин %d" NcSpectrum.bin\hz(b rate) NcAudioPlot\State\db[b] b)
             NcConsole.line\put(p\y + h - 1 p\x w 6 @line[0])
             x :int 0
             while: x < w
                 cell :int peak\best((x * 2049 / w) ((x + 1) * 2049 / w))
-                level :double State\db[cell]
+                level :double NcAudioPlot\State\db[cell]
                 if: level > 0.0
                     level := 0.0
                 if: level < (0.0 - 96.0)
@@ -253,8 +253,8 @@ NcAudioPlot:
                 j += 1
             if: h < 5 || w < 4
                 return: 1
-            if: State\spec >= 0 && State\spec != i
-                return: surface\spectrum(p State\spec selected)
+            if: NcAudioPlot\State\spec >= 0 && NcAudioPlot\State\spec != i
+                return: surface\spectrum(p NcAudioPlot\State\spec selected)
             line :[1024]char
             v :@View view\get(i)
             title :@char "Пустая дорожка"

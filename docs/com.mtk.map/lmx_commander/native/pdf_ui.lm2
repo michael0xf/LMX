@@ -30,15 +30,15 @@ NcPdfUi:
         s :@char
         return: int
         show:
-            State\note := s
+            NcPdfUi\State\note := s
             return: 1
     prompt:
         m :int
         return: int
         open:
-            State\mode := m
-            State\suffix := 0
-            State\line[0] := 0
+            NcPdfUi\State\mode := m
+            NcPdfUi\State\suffix := 0
+            NcPdfUi\State\line[0] := 0
             return: 1
     batchResult:
         rc :int
@@ -49,12 +49,12 @@ NcPdfUi:
             if: rc = 2
                 return: prompt\open(2)
             if: rc = -2
-                c.snprintf(State\msg 1024U "Нет страницы %d · проверьте диапазон" NcPdfPlan\State\bad)
-                return: say\show(State\msg)
-            State\mode := 0
-            if: State\adding
+                c.snprintf(NcPdfUi\State\msg 1024U "Нет страницы %d · проверьте диапазон" NcPdfPlan\State\bad)
+                return: say\show(NcPdfUi\State\msg)
+            NcPdfUi\State\mode := 0
+            if: NcPdfUi\State\adding
                 NcPair.focus\set(NcPair.page\main())
-                State\adding := 0
+                NcPdfUi\State\adding := 0
             if: rc < 0
                 action\cancel()
                 return: say\show("Не удалось добавить страницы")
@@ -62,9 +62,9 @@ NcPdfUi:
     picker:
         return: @NcWindow.Page
         page:
-            if: State\picker = 0
-                State\picker := NcWindow.scratchPage\make()
-            return: (cast: (@NcWindow.Page) State\picker)
+            if: NcPdfUi\State\picker = 0
+                NcPdfUi\State\picker := NcWindow.scratchPage\make()
+            return: (cast: (@NcWindow.Page) NcPdfUi\State\picker)
     folder:
         path :@char
         return: int
@@ -81,21 +81,21 @@ NcPdfUi:
             p\focus := 0
             p\top := 0
             p\count := NcDirectory.count\size(f)
-            State\mode := 8
-            State\adding := 1
+            NcPdfUi\State\mode := 8
+            NcPdfUi\State\adding := 1
             NcWindow\State\full := 0
             NcPair.focus\set(NcPair.page\other())
             return: 1
     session:
         return: int
         open:
-            State\line := (cast: (@char) c.calloc(4096U 1U))
-            State\msg := (cast: (@char) c.calloc(1024U 1U))
-            State\note := 0
-            State\mode := 0
-            State\top := 0
-            State\adding := 0
-            if: State\line = 0 || State\msg = 0
+            NcPdfUi\State\line := (cast: (@char) c.calloc(4096U 1U))
+            NcPdfUi\State\msg := (cast: (@char) c.calloc(1024U 1U))
+            NcPdfUi\State\note := 0
+            NcPdfUi\State\mode := 0
+            NcPdfUi\State\top := 0
+            NcPdfUi\State\adding := 0
+            if: NcPdfUi\State\line = 0 || NcPdfUi\State\msg = 0
                 return: 0
             p :@NcWindow.Page NcPair.page\main()
             if: CmdMarks.list\count(NcWindow\State\side) = 0 && (p\focus < 0 || NcDirectory.info\folder(p\folder p\focus))
@@ -103,124 +103,124 @@ NcPdfUi:
             return: batchResult\next(batch\start(p))
         release:
             NcPdfView.view\close()
-            if: State\writer != 0
-                NcPdfFile.write\abort(State\writer)
-            State\writer := 0
-            if: State\ready != 0
-                NcPdfFile.src\close(State\ready)
-            State\ready := 0
-            if: State\picker != 0
+            if: NcPdfUi\State\writer != 0
+                NcPdfFile.write\abort(NcPdfUi\State\writer)
+            NcPdfUi\State\writer := 0
+            if: NcPdfUi\State\ready != 0
+                NcPdfFile.src\close(NcPdfUi\State\ready)
+            NcPdfUi\State\ready := 0
+            if: NcPdfUi\State\picker != 0
                 p :@NcWindow.Page picker\page()
                 if: p\folder != 0
                     NcDirectory.handle\close(p\folder)
                 p\folder := 0
             action\close()
-            c.free(State\stamp)
-            c.free(State\output)
-            c.free(State\line)
-            c.free(State\msg)
-            State\stamp := 0
-            State\output := 0
-            State\line := 0
-            State\msg := 0
-            State\mode := 0
+            c.free(NcPdfUi\State\stamp)
+            c.free(NcPdfUi\State\output)
+            c.free(NcPdfUi\State\line)
+            c.free(NcPdfUi\State\msg)
+            NcPdfUi\State\stamp := 0
+            NcPdfUi\State\output := 0
+            NcPdfUi\State\line := 0
+            NcPdfUi\State\msg := 0
+            NcPdfUi\State\mode := 0
             return: 1
         guard:
-            if: State\mode = 12
+            if: NcPdfUi\State\mode = 12
                 return: 0
-            if: State\mode = 7
+            if: NcPdfUi\State\mode = 7
                 return: session\abort()
-            if: State\mode != 0
+            if: NcPdfUi\State\mode != 0
                 return: 1
             if: NcPdfPlan\State\dirty && NcPdfPlan\State\count
                 return: prompt\open(5)
             return: 0
         busy:
-            return: State\mode = 7
+            return: NcPdfUi\State\mode = 7
         abort:
-            if: State\writer != 0
-                NcPdfFile.write\abort(State\writer)
-            State\writer := 0
-            State\mode := 0
+            if: NcPdfUi\State\writer != 0
+                NcPdfFile.write\abort(NcPdfUi\State\writer)
+            NcPdfUi\State\writer := 0
+            NcPdfUi\State\mode := 0
             return: say\show("Сборка прервана · список сохранён")
         validate:
-            rc :int check\output(State\output)
+            rc :int check\output(NcPdfUi\State\output)
             if: rc = 1
                 return: 1
             session\abort()
             if: rc = -2
-                c.snprintf(State\msg 1024U "Изменился источник · стр. %d" NcPdfPlan\State\bad)
-                say\show(State\msg)
+                c.snprintf(NcPdfUi\State\msg 1024U "Изменился источник · стр. %d" NcPdfPlan\State\bad)
+                say\show(NcPdfUi\State\msg)
             else:
                 say\show("Нельзя заменить исходный файл")
             return: 0
         start:
             if: session\validate() = 0
                 return: 1
-            State\writer := NcPdfFile.output\begin(State\output State\stamp)
-            if: State\writer = 0
-                State\mode := 0
+            NcPdfUi\State\writer := NcPdfFile.output\begin(NcPdfUi\State\output NcPdfUi\State\stamp)
+            if: NcPdfUi\State\writer = 0
+                NcPdfUi\State\mode := 0
                 return: say\show("Не удалось создать временный PDF")
-            State\mode := 7
-            State\progress := 0
+            NcPdfUi\State\mode := 7
+            NcPdfUi\State\progress := 0
             return: 1
         save:
-            line :@char State\line
+            line :@char NcPdfUi\State\line
             if: line[0] = 0
                 line := "document.pdf"
             p :@NcWindow.Page NcPair.page\main()
             target :@char NcDirectory.child\join(p\folder line)
             if: target = 0 || NcDirectory.check\safe(target) = 0
                 return: say\show("Проверьте путь")
-            c.free(State\output)
-            State\output := c.strdup(target)
-            if: State\output = 0
+            c.free(NcPdfUi\State\output)
+            NcPdfUi\State\output := c.strdup(target)
+            if: NcPdfUi\State\output = 0
                 return: say\show("Недостаточно памяти")
             if: session\validate() = 0
                 return: 1
-            c.free(State\stamp)
-            State\stamp := NcPdfFile.path\capture(State\output)
-            if: State\stamp != 0
+            c.free(NcPdfUi\State\stamp)
+            NcPdfUi\State\stamp := NcPdfFile.path\capture(NcPdfUi\State\output)
+            if: NcPdfUi\State\stamp != 0
                 return: prompt\open(4)
             return: session\start()
         tick:
-            if: State\mode != 7
+            if: NcPdfUi\State\mode != 7
                 return: NcPdfView.view\tick()
-            i :int State\progress
+            i :int NcPdfUi\State\progress
             if: i < NcPdfPlan\State\count
                 s :@ file\src(i)
                 if: NcPdfFile.src\current(s) = 0
                     session\abort()
                     return: say\show("Изменился источник")
-                if: NcPdfFile.add\append(State\writer s row\page(i) row\turn(i) NcPdfPlan\State\paper NcPdfPlan\State\margin NcPdfPlan\State\background) != 1
+                if: NcPdfFile.add\append(NcPdfUi\State\writer s row\page(i) row\turn(i) NcPdfPlan\State\paper NcPdfPlan\State\margin NcPdfPlan\State\background) != 1
                     session\abort()
-                    c.snprintf(State\msg 1024U "Ошибка записи · стр. %d · %s" (i + 1) name\leaf(i))
-                    return: say\show(State\msg)
-                State\progress += 1
+                    c.snprintf(NcPdfUi\State\msg 1024U "Ошибка записи · стр. %d · %s" (i + 1) name\leaf(i))
+                    return: say\show(NcPdfUi\State\msg)
+                NcPdfUi\State\progress += 1
                 return: 1
             if: session\validate() = 0
                 return: 1
-            ok :int NcPdfFile.write\finish(State\writer)
-            State\writer := 0
-            State\mode := 0
+            ok :int NcPdfFile.write\finish(NcPdfUi\State\writer)
+            NcPdfUi\State\writer := 0
+            NcPdfUi\State\mode := 0
             if: ok != 1
                 return: say\show("Ошибка проверки или записи PDF · список сохранён")
             action\clean()
             p :@NcWindow.Page NcPair.page\main()
             if: p\mode = 0 && p\menu = 0
                 NcWindow.listing\refresh(p)
-            State\ready := NcPdfFile.path\source(State\output)
-            if: State\ready = 0
+            NcPdfUi\State\ready := NcPdfFile.path\source(NcPdfUi\State\output)
+            if: NcPdfUi\State\ready = 0
                 return: say\show("PDF сохранён · повторное открытие недоступно")
-            State\index := NcPdfPlan\State\cursor
+            NcPdfUi\State\index := NcPdfPlan\State\cursor
             NcWindow\State\full := 0
-            State\mode := 12
+            NcPdfUi\State\mode := 12
             return: 1
     result:
         ok :int
         return: int
         change:
-            State\mode := 0
+            NcPdfUi\State\mode := 0
             if: ok = 0
                 return: say\show("Список без изменений")
             return: 1
@@ -251,7 +251,7 @@ NcPdfUi:
         i :int
         return: int
         apply:
-            State\mode := 0
+            NcPdfUi\State\mode := 0
             if: i = 0
                 return: prompt\open(6)
             if: i = 1 || i = 2
@@ -271,8 +271,8 @@ NcPdfUi:
     field:
         return: int
         accept:
-            m :int State\mode
-            line :@char State\line
+            m :int NcPdfUi\State\mode
+            line :@char NcPdfUi\State\line
             if: m = 1
                 return: batchResult\next(pick\accept(line))
             if: m = 3
@@ -301,8 +301,8 @@ NcPdfUi:
         return: int
         press:
             p :@NcWindow.Page NcPair.page\current()
-            m :int State\mode
-            State\note := 0
+            m :int NcPdfUi\State\mode
+            NcPdfUi\State\note := 0
             n :int NcPdfPlan\State\count
             i :int NcPdfPlan\State\cursor
             if: m = 7
@@ -311,19 +311,19 @@ NcPdfUi:
                 return: 1
             if: m = 12
                 if: k = 27 || k = 13
-                    NcPdfFile.src\close(State\ready)
-                    State\ready := 0
-                    State\mode := 0
-                    move\cursor(State\index 0)
+                    NcPdfFile.src\close(NcPdfUi\State\ready)
+                    NcPdfUi\State\ready := 0
+                    NcPdfUi\State\mode := 0
+                    move\cursor(NcPdfUi\State\index 0)
                 else:
-                    State\index := NcCells.motion\row(State\index n (p\h - 3) k)
+                    NcPdfUi\State\index := NcCells.motion\row(NcPdfUi\State\index n (p\h - 3) k)
                 return: 1
             if: m != 0
                 if: k = 27
                     if: m = 1 || m = 2 || m = 8
                         action\cancel()
                         return: batchResult\next(0)
-                    State\mode := 0
+                    NcPdfUi\State\mode := 0
                     return: 1
                 if: m = 2 || m = 4 || m = 5
                     if: k = 13
@@ -336,11 +336,11 @@ NcPdfUi:
                         return: prompt\open(3)
                     return: 1
                 if: m = 9
-                    State\choice := NcCells.motion\row(State\choice 10 (p\h - 2) k)
+                    NcPdfUi\State\choice := NcCells.motion\row(NcPdfUi\State\choice 10 (p\h - 2) k)
                     if: k = 13
-                        return: menu\apply(State\choice)
+                        return: menu\apply(NcPdfUi\State\choice)
                     if: k = 1202
-                        pos :int NcConsole.device\mouseY() - p\y - 1 + NcCells.track\follow(State\choice 0 (p\h - 1))
+                        pos :int NcConsole.device\mouseY() - p\y - 1 + NcCells.track\follow(NcPdfUi\State\choice 0 (p\h - 1))
                         if: pos >= 0 && pos < 10
                             return: menu\apply(pos)
                     return: 1
@@ -369,10 +369,10 @@ NcPdfUi:
                 if: k = 4
                     return: prompt\open(m)
                 if: k = 1815 && c.nc_table_paste != 0 && c.strlen(c.nc_table_paste) <= 4090U
-                    c.strcpy(State\line c.nc_table_paste)
-                    State\suffix := 0
+                    c.strcpy(NcPdfUi\State\line c.nc_table_paste)
+                    NcPdfUi\State\suffix := 0
                     return: 1
-                State\suffix := NcCells.input\edit(State\line State\suffix k)
+                NcPdfUi\State\suffix := NcCells.input\edit(NcPdfUi\State\line NcPdfUi\State\suffix k)
                 return: 1
             if: k = 27
                 if: NcWindow\State\full
@@ -386,7 +386,7 @@ NcPdfUi:
                 if: y = NcConsole.device\height() - 1
                     return: NcPair.event\press(1002 + NcConsole.device\mouseX() * 8 / NcConsole.device\width())
                 if: p = NcPair.page\main() && y > p\y && y < p\y + p\h - 1
-                    move\cursor((y - p\y - 1 + State\top) 0)
+                    move\cursor((y - p\y - 1 + NcPdfUi\State\top) 0)
                 return: 1
             if: k = 1005
                 if: NcPair\State\chat != 0
@@ -394,7 +394,7 @@ NcPdfUi:
                 other :@NcWindow.Page NcPair.page\other()
                 return: folder\open(NcDirectory.location\base(other\folder))
             if: k = 1009 && n > 0
-                State\choice := 0
+                NcPdfUi\State\choice := 0
                 return: prompt\open(9)
             if: k = 26
                 return: result\change(action\undo())
@@ -459,25 +459,25 @@ NcPdfUi:
             if: h < 4 || w < 4
                 return: 1
             line :[1024]char
-            m :int State\mode
+            m :int NcPdfUi\State\mode
             n :int NcPdfPlan\State\count
             at :int NcPdfPlan\State\cursor
             main :int p = NcPair.page\main()
             if: m = 9 && selected
                 NcConsole.line\put(y x w 1 "Оформление и порядок")
-                first :int NcCells.track\follow(State\choice 0 (h - 1))
+                first :int NcCells.track\follow(NcPdfUi\State\choice 0 (h - 1))
                 i := first
                 while: i < 10 && i - first < h - 1
-                    NcConsole.line\put(y + 1 + i - first x w (40 + (i = State\choice)) command\title(i))
+                    NcConsole.line\put(y + 1 + i - first x w (40 + (i = NcPdfUi\State\choice)) command\title(i))
                     i += 1
                 return: 1
             if: m = 12
-                at := State\index
+                at := NcPdfUi\State\index
             if: main
                 NcConsole.line\put(y x w selected "Сборка PDF")
-                State\top := NcCells.track\follow(at State\top (h - 2))
-                i := State\top
-                while: i < n && i - State\top < h - 2
+                NcPdfUi\State\top := NcCells.track\follow(at NcPdfUi\State\top (h - 2))
+                i := NcPdfUi\State\top
+                while: i < n && i - NcPdfUi\State\top < h - 2
                     sw :int 0
                     sh :int 0
                     NcPdfView.shape\read(i @sw @sh)
@@ -492,7 +492,7 @@ NcPdfUi:
                     if: i = at && NcPdfView\State\lastId = row\id(i) && NcPdfView\State\status = -2
                         status := "изменён"
                     c.snprintf(@line[0] 1024U "%d  %s  №%d  %d°  %d×%d  %s" (i + 1) name\leaf(i) num deg sw sh status)
-                    NcCells.cell\draw((y + 1 + i - State\top) x w (40 + (i = at)) row\marked(i) @line[0])
+                    NcCells.cell\draw((y + 1 + i - NcPdfUi\State\top) x w (40 + (i = at)) row\marked(i) @line[0])
                     i += 1
                 c.snprintf(@line[0] 1024U "Страниц %d · отмечено %d · поля %d pt · #%06X" n NcPdfPlan\State\marked NcPdfPlan\State\margin NcPdfPlan\State\background)
                 NcConsole.line\put(y + h - 1 x w 6 @line[0])
@@ -516,9 +516,9 @@ NcPdfUi:
             height :int 0
             NcPdfView.shape\read(at @width @height)
             if: m = 12
-                c.snprintf(@line[0] 1024U "PDF сохранён · %d / %d · %d×%d pt" (at + 1) NcPdfFile.src\count(State\ready) NcPdfFile.page\width(State\ready (at + 1)) NcPdfFile.page\height(State\ready (at + 1)))
+                c.snprintf(@line[0] 1024U "PDF сохранён · %d / %d · %d×%d pt" (at + 1) NcPdfFile.src\count(NcPdfUi\State\ready) NcPdfFile.page\width(NcPdfUi\State\ready (at + 1)) NcPdfFile.page\height(NcPdfUi\State\ready (at + 1)))
                 NcConsole.line\put(y x w selected @line[0])
-                NcConsole.line\put(y + 1 x w 6 State\output)
+                NcConsole.line\put(y + 1 x w 6 NcPdfUi\State\output)
                 NcConsole.line\put(y + 2 x w 4 "Предпросмотр недоступен")
                 return: 1
             c.snprintf(@line[0] 1024U "%s · №%d · %d×%d pt · %d%%" name\leaf(at) row\page(at) width height NcPdfView\State\zoom)
@@ -538,7 +538,7 @@ NcPdfUi:
         y :int
         return: int
         paint:
-            m :int State\mode
+            m :int NcPdfUi\State\mode
             n :int NcPdfPlan\State\count
             hint :@char "Ins Отметить   ← Выше   → Ниже   +/− Масштаб   0 Вписать   Ctrl+Z/Y   Esc Назад"
             bottom :@char "Enter Принять   Esc Назад"
@@ -546,9 +546,9 @@ NcPdfUi:
             cy :int -1
             cx :int 0
             if: m = 1 || m = 3 || m = 6 || m = 10 || m = 11
-                hint := State\line
+                hint := NcPdfUi\State\line
                 cy := y
-                cx := NcConsole.measure\length(hint) - NcConsole.measure\length(hint + c.strlen(hint) - State\suffix)
+                cx := NcConsole.measure\length(hint) - NcConsole.measure\length(hint + c.strlen(hint) - NcPdfUi\State\suffix)
                 if: m = 1
                     c.snprintf(@line[0] 1024U "Страницы 1–%d · Enter Все или диапазон 3,1,5-7 · %s" NcPdfPlan\State\pages label\pending())
                     bottom := @line[0]
@@ -565,22 +565,22 @@ NcPdfUi:
                 hint := label\pending()
                 bottom := "Источник недоступен или не поддержан · Enter Исключить   Esc Отменить добавление"
             if: m = 4
-                hint := State\output
+                hint := NcPdfUi\State\output
                 bottom := "Заменить существующий PDF?   Enter Да   Esc Нет"
             if: m = 5
                 hint := "Закрыть без сохранения?   Enter Закрыть   F2 Сохранить   Esc Продолжить"
             if: m = 7
-                c.snprintf(@line[0] 1024U "Запись PDF · %d / %d" State\progress n)
+                c.snprintf(@line[0] 1024U "Запись PDF · %d / %d" NcPdfUi\State\progress n)
                 hint := @line[0]
                 bottom := "Esc Прервать"
             if: m = 8
                 hint := "Добавить из каталога"
                 bottom := "Ins Отметить   Ctrl+D Снять отметки   F5 Добавить   Esc Отмена"
             if: m = 12
-                hint := State\output
+                hint := NcPdfUi\State\output
                 bottom := "PDF сохранён · ↑↓ Страницы   Esc К списку"
-            if: State\note != 0
-                hint := State\note
+            if: NcPdfUi\State\note != 0
+                hint := NcPdfUi\State\note
                 cy := -1
             NcConsole.line\put(y 0 w 4 hint)
             y := NcConsole.device\height() - 1

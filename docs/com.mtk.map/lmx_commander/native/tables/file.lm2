@@ -155,14 +155,14 @@ NcTableFile:
                     if: NcSheet.input\accept(sample (buf[i] & 255))
                         return: 0
                     if: sample\rows
-                        if: compare\row(d ids count n sample 0) = 0
+                        if: NcTableFile\compare\row(d ids count n sample 0) = 0
                             return: 0
                         n += 1
                     i += 1
             if: c.ferror(file) || c.feof(file) = 0 || record\finish(sample) = 0 || sample\bom != d\bom
                 return: 0
             if: sample\rows
-                if: compare\row(d ids count n sample 0) = 0
+                if: NcTableFile\compare\row(d ids count n sample 0) = 0
                     return: 0
                 n += 1
             return: n = count
@@ -191,7 +191,7 @@ NcTableFile:
             while: result = 0
                 result := NcWorkbook.batch\next(sample sheet @flags 1)
                 if: result = 0
-                    if: compare\row(d ids count n sample 1) = 0
+                    if: NcTableFile\compare\row(d ids count n sample 1) = 0
                         break
                     n += 1
             c.xlsxioread_sheet_close(sheet)

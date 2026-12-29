@@ -34,7 +34,7 @@ NcRenameUi:
         text :@char
         return: int
         show:
-            State\note := text
+            NcRenameUi\State\note := text
             return: 1
     current:
         return: int
@@ -46,76 +46,76 @@ NcRenameUi:
     session:
         return: int
         open:
-            State\line := (cast: (@char) c.calloc(4096U 1U))
-            State\part := (cast: (@char) c.calloc(4096U 1U))
-            State\mode := 0
-            State\keep := 1
-            State\reverse := 0
-            State\descending := 0
-            State\scroll := 0
-            State\checked := 0
-            State\recovering := 0
-            State\note := 0
-            if: State\line = 0 || State\part = 0
+            NcRenameUi\State\line := (cast: (@char) c.calloc(4096U 1U))
+            NcRenameUi\State\part := (cast: (@char) c.calloc(4096U 1U))
+            NcRenameUi\State\mode := 0
+            NcRenameUi\State\keep := 1
+            NcRenameUi\State\reverse := 0
+            NcRenameUi\State\descending := 0
+            NcRenameUi\State\scroll := 0
+            NcRenameUi\State\checked := 0
+            NcRenameUi\State\recovering := 0
+            NcRenameUi\State\note := 0
+            if: NcRenameUi\State\line = 0 || NcRenameUi\State\part = 0
                 return: 0
             if: NcRenameIO.run\pending()
-                State\mode := 6
+                NcRenameUi\State\mode := 6
                 return: 1
             if: NcRenamePlan.start\open(NcPair.page\main()) = 0
                 NcWindow\State\note := "Отметьте обычные файлы или выберите файл под курсором"
                 return: 0
             d :@NcSheet.Book data\book()
             if: d = 0 || d\rows = 0
-                State\mode := 18
+                NcRenameUi\State\mode := 18
                 return: 1
             if: NcRenameIO.plan\capture(d) = 0
                 NcWindow\State\note := "Не удалось запомнить исходные файлы"
                 return: 0
             session\check()
-            State\note := 0
+            NcRenameUi\State\note := 0
             return: 1
         release:
             NcRenameIO.run\close()
             lifecycle\close()
-            c.free(State\line)
-            c.free(State\part)
-            State\line := 0
-            State\part := 0
-            State\mode := 0
+            c.free(NcRenameUi\State\line)
+            c.free(NcRenameUi\State\part)
+            NcRenameUi\State\line := 0
+            NcRenameUi\State\part := 0
+            NcRenameUi\State\mode := 0
             return: 1
         guard:
-            if: State\mode = 7
+            if: NcRenameUi\State\mode = 7
                 NcRenameIO.run\cancel()
                 return: 1
             d :@NcSheet.Book data\book()
-            if: State\mode != 0
+            if: NcRenameUi\State\mode != 0
                 return: 1
             if: d != 0 && d\position != 0
-                State\mode := 5
+                NcRenameUi\State\mode := 5
                 return: 1
             return: 0
         check:
             d :@NcSheet.Book data\book()
-            State\checked := 1
+            NcRenameUi\State\checked := 1
             ok :int NcRenameIO.plan\check(d)
-            State\count := NcRenameIO\State\count
-            State\dirs := NcRenameIO\State\folders
-            State\skipped := NcRenamePlan\State\excluded + d\rows - State\count
+            NcRenameUi\State\count := NcRenameIO\State\count
+            NcRenameUi\State\dirs := NcRenameIO\State\folders
+            NcRenameUi\State\skipped := NcRenamePlan\State\excluded + d\rows - NcRenameUi\State\count
             if: ok = 0
-                State\note := "Есть ошибки · проверьте также скрытые строки"
+                NcRenameUi\State\note := "Есть ошибки · проверьте также скрытые строки"
                 return: 0
             return: say\show("Проверено · F2 применить план")
         tick:
-            if: State\mode != 7
+            if: NcRenameUi\State\mode != 7
                 return: 0
             result :int NcRenameIO.run\tick()
             if: result = 1
                 return: 1
-            State\mode := 0
+            NcRenameUi\State\mode := 0
             if: result = -2
-                State\mode := 8
+                NcRenameUi\State\mode := 8
                 return: say\show("Проверьте журнал · файлы сохранены")
-            if: State\recovering
+            if: NcRenameUi\State\recovering
                 NcWindow.listing\refresh(NcPair.page\main())
                 p :@NcWindow.Page NcPair.page\other()
                 if: p\mode = 0 && p\menu = 0
@@ -125,15 +125,15 @@ NcRenameUi:
                 return: 1
             if: result = 2
                 updated :int lifecycle\refresh()
-                State\reverse := 1 - State\reverse
-                State\checked := 1
+                NcRenameUi\State\reverse := 1 - NcRenameUi\State\reverse
+                NcRenameUi\State\checked := 1
                 NcRenameIO.plan\check(data\book())
                 if: updated = 0
                     return: say\show("Имена изменены · обновите каталог")
-                if: State\reverse
+                if: NcRenameUi\State\reverse
                     return: say\show("Имена изменены · F2 Вернуть имена")
                 return: say\show("Имена изменены · восстановлены исходные имена")
-            State\checked := 0
+            NcRenameUi\State\checked := 0
             return: say\show("Операция прервана · изменения отменены")
     edit:
         mode :int
@@ -142,33 +142,33 @@ NcRenameUi:
         begin:
             if: text = 0 || c.strlen(text) > 4090U
                 return: say\show("Строка слишком длинная")
-            State\mode := mode
-            State\suffix := 0
-            c.strcpy(State\line text)
+            NcRenameUi\State\mode := mode
+            NcRenameUi\State\suffix := 0
+            c.strcpy(NcRenameUi\State\line text)
             return: 1
     result:
         ok :int
         return: int
         changed:
-            State\mode := 0
+            NcRenameUi\State\mode := 0
             if: ok <= 0
                 return: say\show("Изменение не выполнено · проверьте данные и выделение")
-            State\checked := 0
-            State\reverse := 0
+            NcRenameUi\State\checked := 0
+            NcRenameUi\State\reverse := 0
             return: 1
     field:
         return: int
         accept:
-            m :int State\mode
-            t :@char State\line
+            m :int NcRenameUi\State\mode
+            t :@char NcRenameUi\State\line
             if: m = 1
                 return: result\changed(change\edit(current\id() t))
             if: m = 2
-                State\mode := 0
+                NcRenameUi\State\mode := 0
                 search\filter(t)
                 return: 1
             if: m = 10 || m = 16
-                c.strcpy(State\part t)
+                c.strcpy(NcRenameUi\State\part t)
                 if: m = 16
                     if: t[0] = 0
                         return: say\show("Укажите фрагмент")
@@ -180,19 +180,19 @@ NcRenameUi:
                 if: tail = t || tail[0] != 0 || n < -2147483647 || n > 2147483647
                     return: say\show("Введите целое число")
                 if: m = 11
-                    State\start := (cast: (int) n)
+                    NcRenameUi\State\start := (cast: (int) n)
                     return: edit\begin(12 "1")
                 if: m = 12
-                    State\step := (cast: (int) n)
+                    NcRenameUi\State\step := (cast: (int) n)
                     return: edit\begin(13 "2")
                 if: n < 1 || n > 255
                     return: say\show("Ширина от 1 до 255")
-                State\width := (cast: (int) n)
-                return: result\changed(series\number(State\part State\start State\step State\width State\keep))
+                NcRenameUi\State\width := (cast: (int) n)
+                return: result\changed(series\number(NcRenameUi\State\part NcRenameUi\State\start NcRenameUi\State\step NcRenameUi\State\width NcRenameUi\State\keep))
             if: m = 14 || m = 15
-                return: result\changed(transform\apply((m - 13) t "" State\keep))
+                return: result\changed(transform\apply((m - 13) t "" NcRenameUi\State\keep))
             if: m = 17
-                return: result\changed(transform\apply(3 State\part t State\keep))
+                return: result\changed(transform\apply(3 NcRenameUi\State\part t NcRenameUi\State\keep))
             return: 1
     label:
         i :int
@@ -211,7 +211,7 @@ NcRenameUi:
             if: i = 5
                 return: "Нижний регистр"
             if: i = 6
-                if: State\keep
+                if: NcRenameUi\State\keep
                     return: "Обработать и расширение"
                 return: "Сохранять расширение"
             if: i = 7
@@ -243,24 +243,24 @@ NcRenameUi:
         i :int
         return: int
         apply:
-            State\mode := 0
+            NcRenameUi\State\mode := 0
             if: i = 0
                 return: edit\begin(10 "")
             if: i <= 3
                 return: edit\begin((i + 13) "")
             if: i <= 5
-                return: result\changed(transform\apply(i "" "" State\keep))
+                return: result\changed(transform\apply(i "" "" NcRenameUi\State\keep))
             if: i = 6
-                State\keep := 1 - State\keep
-                if: State\keep
+                NcRenameUi\State\keep := 1 - NcRenameUi\State\keep
+                if: NcRenameUi\State\keep
                     return: say\show("Расширение сохраняется")
                 return: say\show("Обрабатывается полное имя")
             if: i = 7
-                State\mode := 18
-                State\scroll := 0
+                NcRenameUi\State\mode := 18
+                NcRenameUi\State\scroll := 0
                 return: 1
             if: i = 8
-                if: State\reverse
+                if: NcRenameUi\State\reverse
                     return: key\press(1002)
                 return: say\show("Нет выполненного плана")
             search\filter("")
@@ -269,8 +269,8 @@ NcRenameUi:
         k :int
         return: int
         press:
-            m :int State\mode
-            State\note := 0
+            m :int NcRenameUi\State\mode
+            NcRenameUi\State\note := 0
             p :@NcWindow.Page NcPair.page\current()
             if: m = 7
                 if: k = 27
@@ -281,55 +281,55 @@ NcRenameUi:
                     return: NcPair.session\close()
                 if: k = 13
                     if: NcRenameIO.run\recover()
-                        State\mode := 7
-                        State\recovering := 1
+                        NcRenameUi\State\mode := 7
+                        NcRenameUi\State\recovering := 1
                     else:
-                        State\mode := 8
+                        NcRenameUi\State\mode := 8
                 return: 1
             d :@NcSheet.Book data\book()
             v :@NcGrid.View grid\view()
             if: m = 18
                 if: k = 27
-                    State\mode := 0
+                    NcRenameUi\State\mode := 0
                     if: d = 0 || d\rows = 0
                         return: NcPair.session\close()
-                State\scroll := NcCells.motion\row(State\scroll NcRenamePlan\State\excluded (p\h - 2) k)
+                NcRenameUi\State\scroll := NcCells.motion\row(NcRenameUi\State\scroll NcRenamePlan\State\excluded (p\h - 2) k)
                 return: 1
             if: m != 0
                 if: k = 27
-                    State\mode := 0
+                    NcRenameUi\State\mode := 0
                     return: 1
                 if: m = 3
-                    State\picked := NcCells.motion\row(State\picked 10 (p\h - 2) k)
+                    NcRenameUi\State\picked := NcCells.motion\row(NcRenameUi\State\picked 10 (p\h - 2) k)
                     if: k = 13
-                        return: menu\apply(State\picked)
+                        return: menu\apply(NcRenameUi\State\picked)
                     if: k = 1202
-                        pos :int NcConsole\device\mouseY() - p\y - 1 + NcCells.track\follow(State\picked 0 (p\h - 1))
+                        pos :int NcConsole\device\mouseY() - p\y - 1 + NcCells.track\follow(NcRenameUi\State\picked 0 (p\h - 1))
                         if: pos >= 0 && pos < 10
                             return: menu\apply(pos)
                     return: 1
                 if: m = 4 || m = 5 || m = 9
                     if: k = 13
-                        State\mode := 0
+                        NcRenameUi\State\mode := 0
                         if: m = 5
                             return: NcPair.session\close()
                         if: m = 4
-                            if: session\check() && State\count > 0
+                            if: session\check() && NcRenameUi\State\count > 0
                                 if: NcRenameIO.plan\begin(d)
-                                    State\mode := 7
-                                    State\note := 0
+                                    NcRenameUi\State\mode := 7
+                                    NcRenameUi\State\note := 0
                                 else:
-                                    State\note := NcRenameIO.info\detail()
+                                    NcRenameUi\State\note := NcRenameIO.info\detail()
                                     if: NcRenameIO.run\pending()
-                                        State\mode := 8
+                                        NcRenameUi\State\mode := 8
                     return: 1
                 if: k = 13
                     return: field\accept()
                 if: k = 1815 && c.nc_table_paste != 0 && c.strlen(c.nc_table_paste) <= 4090U
-                    c.strcpy(State\line c.nc_table_paste)
-                    State\suffix := 0
+                    c.strcpy(NcRenameUi\State\line c.nc_table_paste)
+                    NcRenameUi\State\suffix := 0
                     return: 1
-                State\suffix := NcCells.input\edit(State\line State\suffix k)
+                NcRenameUi\State\suffix := NcCells.input\edit(NcRenameUi\State\line NcRenameUi\State\suffix k)
                 return: 1
             if: k = 27
                 if: NcWindow\State\full
@@ -347,18 +347,18 @@ NcRenameUi:
                 if: at >= v\top && at < v\visible
                     v\cursor := at
                     if: p != NcPair.page\main()
-                        State\mode := 9
+                        NcRenameUi\State\mode := 9
                 return: 1
             if: k = 1005 || k = 1002
                 if: session\check() && k = 1002
-                    if: State\count = 0
+                    if: NcRenameUi\State\count = 0
                         return: say\show("Нет изменений")
-                    State\mode := 4
-                    State\note := 0
+                    NcRenameUi\State\mode := 4
+                    NcRenameUi\State\note := 0
                 return: 1
             if: k = 1009
-                State\mode := 3
-                State\picked := 0
+                NcRenameUi\State\mode := 3
+                NcRenameUi\State\picked := 0
                 return: 1
             if: k = 1006
                 return: edit\begin(10 "")
@@ -371,8 +371,8 @@ NcRenameUi:
                 search\filter("")
                 return: 1
             if: k = 19
-                order\sort(1 State\descending)
-                State\descending := 1 - State\descending
+                order\sort(1 NcRenameUi\State\descending)
+                NcRenameUi\State\descending := 1 - NcRenameUi\State\descending
                 return: 1
             if: k = 26
                 return: result\changed(tools\undo())
@@ -382,7 +382,7 @@ NcRenameUi:
             if: id < 0
                 return: say\show("Снимите отбор · Ctrl+L")
             if: k = 13
-                State\mode := 9
+                NcRenameUi\State\mode := 9
                 return: 1
             if: k = 1109
                 row\mark(id)
@@ -434,23 +434,23 @@ NcRenameUi:
             if: main = 0
                 title := "Переименование · Проверка"
             NcConsole\line\put(y x w selected title)
-            m :int State\mode
+            m :int NcRenameUi\State\mode
             if: m = 6 || m = 8 || m = 7
                 NcConsole\line\put(y + 1 x w 4 NcRenameIO.info\detail())
                 return: 1
             if: m = 18
-                i := State\scroll
+                i := NcRenameUi\State\scroll
                 if: NcRenamePlan\State\excluded = 0
                     NcConsole\line\put(y + 1 x w 0 "Нет исключённых объектов")
-                while: i < NcRenamePlan\State\excluded && i - State\scroll < h - 1
-                    NcConsole\line\put(y + 1 + i - State\scroll x w 0 excluded\text(i))
+                while: i < NcRenamePlan\State\excluded && i - NcRenameUi\State\scroll < h - 1
+                    NcConsole\line\put(y + 1 + i - NcRenameUi\State\scroll x w 0 excluded\text(i))
                     i += 1
                 return: 1
             if: m = 3 && selected
-                start :int NcCells.track\follow(State\picked 0 (h - 1))
+                start :int NcCells.track\follow(NcRenameUi\State\picked 0 (h - 1))
                 i := start
                 while: i < 10 && i - start < h - 1
-                    NcConsole\line\put(y + 1 + i - start x w (40 + (i = State\picked)) label\menu(i))
+                    NcConsole\line\put(y + 1 + i - start x w (40 + (i = NcRenameUi\State\picked)) label\menu(i))
                     i += 1
                 return: 1
             d :@NcSheet.Book data\book()
@@ -462,7 +462,7 @@ NcRenameUi:
                 id :int current\id()
                 NcConsole\line\put(y + 1 x w 6 NcSheet.value\read(d id 0))
                 NcConsole\line\put(y + 2 x w 0 NcSheet.value\read(d id (2 - main)))
-                if: State\checked && h > 3
+                if: NcRenameUi\State\checked && h > 3
                     NcConsole\line\put(y + 3 x w 4 NcRenameIO.label\message(id))
                     peer :int NcRenameIO.row\other(id)
                     if: peer >= 0 && peer < d\rows && h > 4
@@ -489,7 +489,7 @@ NcRenameUi:
                 if: main = 0
                     right := NcSheet.value\read(d at 0)
                     left := "К проверке"
-                    if: State\checked
+                    if: NcRenameUi\State\checked
                         status :int NcRenameIO.row\status(at)
                         left := NcRenameIO.label\message(at)
                         if: status >= 3 && status <= 5 && i != v\cursor
@@ -507,23 +507,23 @@ NcRenameUi:
         y :int
         return: int
         paint:
-            m :int State\mode
+            m :int NcRenameUi\State\mode
             hint :@char "Ins Отметить   Ctrl+S Сортировка   Ctrl+L Снять отбор   Ctrl+Z Отменить   Enter Путь   Esc Назад"
-            if: State\reverse
+            if: NcRenameUi\State\reverse
                 hint := "F2 Вернуть имена   Enter Путь   Esc Назад"
             bottom :@char "Enter Принять   Esc Назад"
             line :[512]char
             cy :int -1
             cx :int 0
             if: m = 1 || m = 2 || (m >= 10 && m <= 17)
-                hint := State\line
+                hint := NcRenameUi\State\line
                 cy := y
-                cx := NcConsole\measure\length(hint) - NcConsole\measure\length(hint + c.strlen(hint) - State\suffix)
+                cx := NcConsole\measure\length(hint) - NcConsole\measure\length(hint + c.strlen(hint) - NcRenameUi\State\suffix)
                 bottom := label\prompt(m)
             if: m = 4
                 d :@NcSheet.Book data\book()
                 v :@NcGrid.View grid\view()
-                c.snprintf(@line[0] 512U "Применить план · файлов %d · каталогов %d · пропусков %d · скрыто %d" State\count State\dirs State\skipped (d\rows - v\visible))
+                c.snprintf(@line[0] 512U "Применить план · файлов %d · каталогов %d · пропусков %d · скрыто %d" NcRenameUi\State\count NcRenameUi\State\dirs NcRenameUi\State\skipped (d\rows - v\visible))
                 hint := @line[0]
             if: m = 5
                 hint := "Отказаться от правок плана?   Enter Отказаться   Esc Продолжить"
@@ -535,8 +535,8 @@ NcRenameUi:
                 hint := "Журнал сохранён · Enter Повторить восстановление   Esc Назад"
             if: m = 18
                 hint := "Исключённые объекты · ↑↓ Список   Esc Назад"
-            if: State\note != 0
-                hint := State\note
+            if: NcRenameUi\State\note != 0
+                hint := NcRenameUi\State\note
             NcConsole\line\put(y 0 w 4 hint)
             y := NcConsole\device\height() - 1
             if: m = 0

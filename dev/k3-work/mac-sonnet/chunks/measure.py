@@ -23,23 +23,31 @@ os.environ['LMX_PREPARE'] = made.stdout.strip().splitlines()[-1]
 os.environ['LMX_LIBRARIES'] = R + '/third_party/lmx_c99_compact/vendor'
 
 
+LIMIT = int(os.environ.get('MEASURE_LIMIT', '300'))
+ONLY = os.environ.get('MEASURE_ONLY', '').split()
+
+
 def timed(args, cwd, **env):
     begun = time.time()
-    r = sp.run(['/usr/bin/time', '-l', *args], cwd=cwd, env=dict(os.environ, **env), capture_output=True, text=True, timeout=900)
+    try:
+        r = sp.run(['/usr/bin/time', '-l', *args], cwd=cwd, env=dict(os.environ, **env), capture_output=True, text=True, timeout=LIMIT)
+    except sp.TimeoutExpired:
+        # one program that does not end must not take the others with it
+        return sp.CompletedProcess(args, 'no end in %d s' % LIMIT, '', ''), time.time() - begun, 0
     rss = re.search(r'(\d+)\s+maximum resident set size', r.stderr)
     return r, time.time() - begun, int(rss.group(1)) // 1024 if rss else 0
 
 
 # the translation of the kernel by itself
-for side in ('before', 'after'):
+for side in (() if ONLY else ('before', 'after')):
     tree = TREES[side]
     w = OUT + '/self-' + side
     os.makedirs(w)
     a = TREES['before'] + '/lmx-dev/kernel-3'
     r, took, rss = timed([TOOLS[side], a + '/recipe.lm2', a, a + '/tool-program.lm2', w], w)
-    print('%s: translation of the kernel: exit %d, %.1f s, peak %d KiB' % (side, r.returncode, took, rss), flush=True)
+    print('%s: translation of the kernel: exit %s, %.1f s, peak %d KiB' % (side, r.returncode, took, rss), flush=True)
 
-for name, source, root in PROGRAMS:
+for name, source, root in [x for x in PROGRAMS if not ONLY or x[0] in ONLY]:
     for side in ('before', 'after'):
         tree = TREES[side]
         w = '%s/%s-%s' % (OUT, name, side)
@@ -60,4 +68,4 @@ for name, source, root in PROGRAMS:
             continue
         r, took, rss = timed([w + '/bin/lmx'], w + '/bin')
         last = [l for l in r.stdout.splitlines() if l.strip()][-2:]
-        print('%s %s: exit %d, %.2f s, peak %d KiB | %s' % (name, side, r.returncode, took, rss, ' / '.join(last)), flush=True)
+        print('%s %s: exit %s, %.2f s, peak %d KiB | %s' % (name, side, r.returncode, took, rss, ' / '.join(last)), flush=True)

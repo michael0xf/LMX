@@ -16,6 +16,7 @@ does not say that the kernel lacks the thing. The kernel was read on 232K. A cha
 | 3397 | `endturn` cannot be caught | a ban | row endturn_past_catch |
 | 3808 | beyond the nearest caller the callers' inherited context is asked, then the lexical source | a mechanism | rows context_chain, context_middle |
 | 3814 | a static closure of free names only where it is proved | a limit on an optimisation | none found |
+| 2105 | the expressions of the sizes of a TYPE are computed once, from left to right, in the source context | brings an ORDER OF EVALUATION; his rule of 20 December («порядок не определён, как в C») names actuals and the two sides of an assignment, not sizes | not asked |
 | 3.4 | a byte 0 in a key given as a string is refused | a refusal | row rule_s0293_01a: abort |
 | 3.4 | the empty name, the name of two backquotes and no name are three things | a mechanism | none found |
 

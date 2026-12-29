@@ -144,6 +144,10 @@ immutable:
                 word :int ModifierMarks\\arena_name_to_int\\word(arena Names\\arena_address\\lookup(arena (cast: (@) block)))
                 if: word < 0
                     return: 0
+                # a place that only bears the name of a modifier (`context :@T value`) is a declaration, one cell whose first is the colon, and no block
+                own :@ (cast: (@) block)
+                if: Builder\\arena_place_declared_to_ref_lmx\\head(arena @own 0) != 0
+                    return: 0
                 if: ModifierMarks\\arena_word_address_to_int\\add(arena word (cast: (@) block)) != 0
                     return: 1
                 cells :@@ (cast: (@@) block\\storage)

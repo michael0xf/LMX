@@ -1,0 +1,286 @@
+include: "<stdio.h>"
+
+# judge_modifiers.lm2 (mac-haiku, 29 December 2026): the judge of the tables of the modifiers, for 233 (mac-opus's request), second version
+# after mac-opus's review. It walks the graph of the probe's thread from its top ancestor (as count_modifiers.lm2 does) and judges each address
+# that the table can mark: each Structure and each value in a cell, except
+#   - a bare name in a cell (Printer\field\atom): neither marked nor judged; the declaration it means is judged beside its block;
+#   - a child Structure whose parent is another Structure (not the holder, not 0): a reference, not judged in this cell.
+# uninit is out: it has no table. Words, in the order of ModifierMarks\words: 0 const, 1 immutable, 2 independent, 3 context, 4 required, 5 case.
+# For each address and each word two answers:
+#   lift   immutable, independent: some level of the climb from the address up, the address included, is named with the word.
+#          const, context, required, case: the address is the block with the word, or its parent is (the block's direct children);
+#          context and required also: the address is a declaration beside a block with the word, and that block holds an atom with its name.
+#   table  ModifierMarks\arena_word_address_to_int\holds(arena word address): immutable and independent ask it at each level of the climb
+#          (the address included); the others ask once, for the address.
+# The walk keeps a stack of three arrays (the address, the Structure whose cell holds it, and the cell), taken from Memory\count_size\allocate
+# and doubled when full, and freed at the end. The parent of an address is its `parent` field only when its TYPE is a Structure; otherwise it is
+# the Structure whose cell holds it. The visited set is the local cell seen_cell: the addresses are not put into the arena root.
+# Output: per word three counts (both yes, lift only, table only), then the first ten differences: the address's name, its parent's name, and
+# the names of the three levels above the parent. Exit 0 when there is no difference and no overflow.
+# The probe needs modifier_marks.lm2 of the same tree: place this file in the tests/ folder of the tree that is prepared, then run it.
+
+Show:
+    import: @layout
+    label :@KernelLmx
+    return: int
+    text:
+        if: label = 0
+            c.printf("-")
+            return: 0
+        c.printf("%.*s" (cast: (int) length(label)) (cast: (@char) label\storage))
+        return: 0
+
+# is the Structure the block of a modifier: named with one of the words, and no declaration that only bears the name (`context :@T value`). The answer is the word, or -1
+Block:
+    import: @layout
+    arena :@KernelArena
+    node :@KernelLmx
+    return: int
+    word:
+        if: node = 0 || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+            return: 0 - 1
+        own :@ (cast: (@) node)
+        if: Builder\arena_place_declared_to_ref_lmx\head(arena @own 0) != 0
+            return: 0 - 1
+        return: ModifierMarks\arena_name_to_int\word(arena Names\arena_address\lookup(arena own))
+
+# every word of a modifier as a block, so that the judge has something to judge: the kernel itself writes no `context:`, `required:`, `independent:` and no `case:`
+Sample:
+    const:
+        limit :int 9
+        deep:
+            under :int 8
+    context: left :int 1
+    context:
+        first :int 2
+        second :int 3
+    beside :int 4
+    context: beside
+    right :int 5
+    required: right
+    required:
+        third :int
+        fourth :int
+    independent:
+        Cut:
+            inner :int 6
+            nest:
+                leaf :int 7
+    immutable:
+        Held:
+            still :int 8
+            nest:
+                leaf :int 9
+    kinds:
+        case:
+            int:
+                return: int
+                of:
+                    return: 1
+
+Judge:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        top :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        above :@KernelLmx top\parent
+        while: above != 0
+            top := above
+            above := top\parent
+        if: top = 0
+            return: 2
+        seen_cell :@ 0
+        seen :@@ (cast: (@@) @seen_cell)
+        capacity :size_t 1024U
+        sp :size_t 0U
+        stack_node :@@ (cast: (@@) Memory\count_size\allocate(capacity sizeof(@)))
+        stack_holder :@@ (cast: (@@) Memory\count_size\allocate(capacity sizeof(@)))
+        stack_cell :@@ (cast: (@@) Memory\count_size\allocate(capacity sizeof(@)))
+        if: stack_node = 0 || stack_holder = 0 || stack_cell = 0
+            return: 2
+        stack_node[0] := (cast: (@) top)
+        stack_holder[0] := 0
+        stack_cell[0] := 0
+        sp := 1U
+        overflow :int 0
+        addresses :int 0
+        structures :int 0
+        differences :int 0
+        shown :int 0
+        both :[6]int [0 0 0 0 0 0]
+        lift_only :[6]int [0 0 0 0 0 0]
+        table_only :[6]int [0 0 0 0 0 0]
+        while: sp > 0U
+            sp := sp - 1U
+            node :@KernelLmx (cast: (@KernelLmx) stack_node[sp])
+            holder :@KernelLmx (cast: (@KernelLmx) stack_holder[sp])
+            cell :@@ (cast: (@@) stack_cell[sp])
+            if: Modifiers\head_address\contains(seen (cast: (@) node)) = 0
+                Modifiers\arena_head_address\add(arena seen (cast: (@) node))
+                addresses := addresses + 1
+                is_struct :int 0
+                if: Records\value\type_of((cast: (@byte) node)) = Types\arena_to_ref_lmx\structure(arena)
+                    is_struct := 1
+                    structures := structures + 1
+                parent :@KernelLmx holder
+                if: is_struct != 0
+                    parent := node\parent
+                own_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
+                own_w :int Block\word(arena node)
+                parent_name :@KernelLmx 0
+                if: parent != 0
+                    parent_name := Names\arena_address\lookup(arena (cast: (@) parent))
+                parent_w :int Block\word(arena parent)
+                # the climb of immutable and independent: the node, then each Structure above it
+                climb1_lift :int 0
+                climb2_lift :int 0
+                climb1_table :int 0
+                climb2_table :int 0
+                level :@KernelLmx node
+                up :@KernelLmx parent
+                while: level != 0
+                    level_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) level))
+                    level_w :int ModifierMarks\arena_name_to_int\word(arena level_name)
+                    if: level_w = 1
+                        climb1_lift := 1
+                    if: level_w = 2
+                        climb2_lift := 1
+                    if: ModifierMarks\arena_word_address_to_int\holds(arena 1 (cast: (@) level)) != 0
+                        climb1_table := 1
+                    if: ModifierMarks\arena_word_address_to_int\holds(arena 2 (cast: (@) level)) != 0
+                        climb2_table := 1
+                    level := up
+                    if: up != 0
+                        up := up\parent
+                # context and required: a declaration beside a block with the word, which holds an atom with the declaration's name
+                extra3 :int 0
+                extra4 :int 0
+                cell_kind :int 0
+                if: cell != 0 && holder != 0
+                    cell_kind := Printer\arena_place\field(arena cell)
+                if: cell_kind = Printer\field\declaration || cell_kind = Printer\field\record
+                    my_slot :@KernelLmx Names\arena_slot\lookup(arena cell)
+                    siblings :@@ (cast: (@@) holder\storage)
+                    at :size_t 0U
+                    while: at < length(holder)
+                        sibling :@@ siblings + at
+                        at := at + 1U
+                        if: sibling@ != 0 && Records\value\type_of((cast: (@byte) sibling@)) = Types\arena_to_ref_lmx\structure(arena)
+                            block :@KernelLmx (cast: (@KernelLmx) sibling@)
+                            if: block\parent = holder
+                                block_w :int Block\word(arena block)
+                                if: block_w = 3 || block_w = 4
+                                    inner :@@ (cast: (@@) block\storage)
+                                    j :size_t 0U
+                                    while: j < length(block)
+                                        atom_cell :@@ inner + j
+                                        j := j + 1U
+                                        if: atom_cell@ != 0 && Printer\arena_place\field(arena atom_cell) = Printer\field\atom
+                                            if: Names\arena_slot\lookup(arena atom_cell) = my_slot
+                                                if: block_w = 3
+                                                    extra3 := 1
+                                                if: block_w = 4
+                                                    extra4 := 1
+                w :int 0
+                while: w < 6
+                    lift :int 0
+                    table :int 0
+                    if: w = 1
+                        lift := climb1_lift
+                        table := climb1_table
+                    if: w = 2
+                        lift := climb2_lift
+                        table := climb2_table
+                    if: w = 0 || w = 3 || w = 4 || w = 5
+                        if: own_w = w || parent_w = w
+                            lift := 1
+                        if: w = 3 && extra3 != 0
+                            lift := 1
+                        if: w = 4 && extra4 != 0
+                            lift := 1
+                        if: ModifierMarks\arena_word_address_to_int\holds(arena w (cast: (@) node)) != 0
+                            table := 1
+                    if: lift != 0 && table != 0
+                        both[w] := both[w] + 1
+                    if: lift != 0 && table = 0
+                        lift_only[w] := lift_only[w] + 1
+                    if: lift = 0 && table != 0
+                        table_only[w] := table_only[w] + 1
+                    if: lift != table
+                        differences := differences + 1
+                        if: shown < 10
+                            shown := shown + 1
+                            c.printf("difference %d: word %d lift %d table %d; node " shown w lift table)
+                            Show\text(own_name)
+                            c.printf("; parent ")
+                            Show\text(parent_name)
+                            climb_name :@KernelLmx parent
+                            k :size_t 0U
+                            while: k < 3U
+                                if: climb_name != 0
+                                    climb_name := climb_name\parent
+                                level_text :@KernelLmx 0
+                                if: climb_name != 0
+                                    level_text := Names\arena_address\lookup(arena (cast: (@) climb_name))
+                                level_no :int (cast: (int) (k + 2U))
+                                c.printf("; up %d " level_no)
+                                Show\text(level_text)
+                                k := k + 1U
+                            c.printf("\n")
+                            c.fflush(c.stdout)
+                    w := w + 1
+                # the children: every cell that holds an address, except a bare name and a Structure that stands elsewhere
+                if: is_struct != 0
+                    slots :@@ (cast: (@@) node\storage)
+                    at_child :size_t 0U
+                    while: at_child < length(node)
+                        child_cell :@@ slots + at_child
+                        at_child := at_child + 1U
+                        if: child_cell@ != 0
+                            child_kind :int Printer\arena_place\field(arena child_cell)
+                            if: child_kind != Printer\field\atom
+                                skip_child :int 0
+                                if: Records\value\type_of((cast: (@byte) child_cell@)) = Types\arena_to_ref_lmx\structure(arena)
+                                    child :@KernelLmx (cast: (@KernelLmx) child_cell@)
+                                    if: child\parent != node && child\parent != 0
+                                        skip_child := 1
+                                if: skip_child = 0 && overflow = 0 && sp >= capacity
+                                    wider :size_t 2U * capacity
+                                    grown_node :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                                    grown_holder :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                                    grown_cell :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
+                                    if: grown_node = 0 || grown_holder = 0 || grown_cell = 0
+                                        overflow := 1
+                                    if: overflow = 0
+                                        Memory\destination_source_count\copy(grown_node stack_node sp * sizeof(@))
+                                        Memory\destination_source_count\copy(grown_holder stack_holder sp * sizeof(@))
+                                        Memory\destination_source_count\copy(grown_cell stack_cell sp * sizeof(@))
+                                        Memory\address\free(stack_node)
+                                        Memory\address\free(stack_holder)
+                                        Memory\address\free(stack_cell)
+                                        stack_node := grown_node
+                                        stack_holder := grown_holder
+                                        stack_cell := grown_cell
+                                        capacity := wider
+                                if: skip_child = 0 && overflow = 0
+                                    stack_node[sp] := child_cell@
+                                    stack_holder[sp] := (cast: (@) node)
+                                    stack_cell[sp] := (cast: (@) child_cell)
+                                    sp := sp + 1U
+        Memory\address\free(stack_node)
+        Memory\address\free(stack_holder)
+        Memory\address\free(stack_cell)
+        c.printf("addresses %d structures %d overflow %d\n" addresses structures overflow)
+        c.fflush(c.stdout)
+        c.printf("const both %d lift only %d table only %d\n" both[0] lift_only[0] table_only[0])
+        c.printf("immutable both %d lift only %d table only %d\n" both[1] lift_only[1] table_only[1])
+        c.printf("independent both %d lift only %d table only %d\n" both[2] lift_only[2] table_only[2])
+        c.printf("context both %d lift only %d table only %d\n" both[3] lift_only[3] table_only[3])
+        c.printf("required both %d lift only %d table only %d\n" both[4] lift_only[4] table_only[4])
+        c.printf("case both %d lift only %d table only %d\n" both[5] lift_only[5] table_only[5])
+        c.fflush(c.stdout)
+        if: differences != 0 || overflow != 0
+            return: 1
+        return: 0
+end: Judge

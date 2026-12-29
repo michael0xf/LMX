@@ -4,7 +4,7 @@
 #   1. the index of the TYPE rows by their target (KernelTypeIndex, three raw arrays and a raw header): a hashed table of width 2 {target, row}, several rows of one target;
 #   2. the kept signs of the language (roots signs_cache): a table of numbers of width 2 {name, the four numbers and the kind packed};
 #   3. the chain of the hidden code (arena code_hidden, a raw piece of two cells a method): a hashed set of width 1.
-import io, os, sys
+import io, os, subprocess, sys
 
 tree = sys.argv[1]
 kernel = os.path.join(tree, "lmx-dev", "kernel-3", "kernel")
@@ -371,4 +371,7 @@ swap("collection.lm2", old, old + r''' || state_table_to_int\marked(state (cast:
 
 for name, body in sorted(files.items()):
     io.open(os.path.join(kernel, name), "w", encoding="utf-8", newline="").write(body)
+# the test that compares the places of the kernel's records with the lowered ones is generated from the layout: made again, so that the record that is gone leaves it
+generator = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "cloud-opus", "gen", "places.py")
+subprocess.run([sys.executable, "-I", generator, tree, os.path.join(tree, "lmx-dev", "kernel-3", "tests", "sljit_places.lm2")], check=True)
 print("ok three tables of the graph: " + " ".join(sorted(files)))

@@ -2721,4 +2721,6 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `print` | Output the supplied values under the output contract. |
 | `log`, `error` | Record an observation or diagnostic under the selected contract. |
 
+Print contract: each value is written in its own form: a number by `format(value, base=10)`, a text as its own bytes, a Structure as the text that `sys.toLmx` writes (the graph as LMX text). One space separates the values, and the line ends at the end of the call. `print` writes to stdout, the standard output stream; `log` and `error` write to stderr, the standard error stream.
+
 [All operator groups](../operators.en.md)

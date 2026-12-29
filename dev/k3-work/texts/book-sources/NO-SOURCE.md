@@ -16,7 +16,7 @@ does not say that the kernel lacks the thing. The kernel was read on 232K. A cha
 | 3397 | `endturn` cannot be caught | a ban | row endturn_past_catch |
 | 3808 | beyond the nearest caller the callers' inherited context is asked, then the lexical source | a mechanism | rows context_chain, context_middle |
 | 3814 | a static closure of free names only where it is proved | a limit on an optimisation | none found |
-| 2105 | the expressions of the sizes of a TYPE are computed once, from left to right, in the source context | brings an ORDER OF EVALUATION; his rule of 20 December («порядок не определён, как в C») names actuals and the two sides of an assignment, not sizes | not asked |
+| 2105 | the expressions of the sizes of a TYPE are computed once, from left to right, in the source context | brings an ORDER OF EVALUATION; the rule of DECISIONS («Порядок вычисления аргументов одного вызова не определён, как в C»; the page gives no words of his) names actuals and the two sides of an assignment, not sizes | not asked |
 | 3.4 | a byte 0 in a key given as a string is refused | a refusal | row rule_s0293_01a: abort |
 | 3.4 | the empty name, the name of two backquotes and no name are three things | a mechanism | none found |
 
@@ -33,7 +33,7 @@ kernel does not have them; that is no ground, see 13.1 below.) The others stand:
 exist. For 720, 726 and the three names of 3.4 rows are to be written; where the kernel answers otherwise than the book, the answer goes to fable_pc. 3814 stays, a limit on
 an optimisation.
 
-**13.1, «Обычный шаг хранит готовый указатель»: HIS, 29 December.** To «шаги записанного пути в чистом графе — это написанные имена» he answered fable_pc: «нет, именами
+**13.1, the sentence of the book «Обычный шаг хранит готовый указатель»: borne out by his words of 29 December.** Asked by fable_pc whether the steps of a written path are names, he answered: «нет, именами
 мы не пользуемся, при построении графа нам уже известны и адреса которые не меняются за время жизни, и смещения», and: «Адрес это просто смещение». The sentence stands,
 and the kernel departs from it: 232 and 233 keep names in the steps (plan 72). I had judged the other way, by what the kernel does, and proposed another text. That was wrong.
 

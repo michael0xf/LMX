@@ -11,7 +11,7 @@ The author's words of the night of 29 December: «merge и создание ак
 | 2995, 3037 | the written `import`, `copy`, `merge` stay in the graph, their results are not published | agrees |
 | 2604 | the mutable source is not retained, and no third copy is made | agrees |
 | 2613 | the map of the copy takes no frames of the caller, binds no arguments | agrees |
-| 3069–3071 | an actor gets its own copies of what its code names; values of the maker's frame do not go into the copy | agrees; «какими они записаны в графе» |
+| 3069–3071 | an actor gets its own copies of what its code names; values of the maker's frame do not go into the copy | agrees; no words of his found |
 | 3160 | a letter's root is attached by the program, if it wants it | agrees: an explicit act |
 | 2577 | after `copy` a write through `copied\left` changes the shared record, which may stand in the clean graph | an explicit assignment by a path with `\`. **Doubtful: the path begins at a name of the frame, and what changes is the graph.** To be told |
 | 2386 | `(d\length)@ := n` changes the real header of S | an explicit assignment through a pointer; the same doubt |

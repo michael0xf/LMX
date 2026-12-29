@@ -24,17 +24,19 @@ ed('kernel/modifier_marks.lm2',[('''        arena_block_name_to_ref_ref:
                     return: 0
                 owned :@KernelOwned Arena\\arena_address_to_ref_KernelOwned\\held(arena address)
                 if: owned != 0
-                    return: ModifierMarks\\arena_word_address_to_int\\add(arena ModifierMarks\\words\\immutable_word (cast: (@) owned\\owner))
+                    return: (cast: (int) (ModifierMarks\\arena_word_address_to_int\\holds(arena ModifierMarks\\words\\immutable_word (cast: (@) owned\\owner)) = 0 && ModifierMarks\\arena_word_address_to_int\\add(arena ModifierMarks\\words\\immutable_word (cast: (@) owned\\owner)) != 0))
                 if: Records\\value\\type_of(address) = Types\\arena_to_ref_lmx\\structure(arena)
                     return: 0
-                return: ModifierMarks\\arena_word_address_to_int\\add(arena ModifierMarks\\words\\immutable_word (cast: (@) address))
+                return: (cast: (int) (ModifierMarks\\arena_word_address_to_int\\holds(arena ModifierMarks\\words\\immutable_word (cast: (@) address)) = 0 && ModifierMarks\\arena_word_address_to_int\\add(arena ModifierMarks\\words\\immutable_word (cast: (@) address)) != 0))
         ---
         address_to_ref:
             address :@
             return: @
             # compiled code takes the address of a number inside an immutable value, by a written path: the translator knows that it stands there and hands the address of that `@` alone through here. The address itself; 0 where memory is short (nothing unmarked goes out)
             given:
-                if: ModifierMarks\\arena_word_address_to_int\\add(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) ModifierMarks\\words\\immutable_word address) != 0
+                # asked first: an address taken again costs the question alone
+                arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
+                if: ModifierMarks\\arena_word_address_to_int\\holds(arena ModifierMarks\\words\\immutable_word address) = 0 && ModifierMarks\\arena_word_address_to_int\\add(arena ModifierMarks\\words\\immutable_word address) != 0
                     return: 0
                 return: address
         ---

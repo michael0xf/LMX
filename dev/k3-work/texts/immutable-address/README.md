@@ -29,15 +29,16 @@ my own probes), 10 unclear; in translated code none is possible, the translator 
 
 ## Step 2 stands (29 December, macOS, over base233 = 233D)
 
-Laid in this order: modifier-tables/apply.py, lmx-dev/review/astra/mail/modifiers.patch, mac-sonnet/modifier-readers/apply.py, immutable-address/apply.py. Three generations equal, C 43ed2edc94702b3c,
-pointers clean; the answer of the tables is that of the climb on 503 286 addresses of 503 286; the 13 rows of ACCEPTANCE-ROWS.tsv, 13 right. The neighbours (346 rows) are run apart; the whole table and Linux are not run.
+Laid in this order: modifier-tables/apply.py, lmx-dev/review/astra/mail/modifiers.patch, mac-sonnet/modifier-readers/apply.py, immutable-address/apply.py. Three generations equal, C 204fc8cc677e5bb9,
+pointers clean; the answer of the tables is that of the climb on 503 507 addresses of 503 507; the 14 rows of ACCEPTANCE-ROWS.tsv, 14 right. The neighbours (346 rows) are run apart; the whole table and Linux are not run.
 
 Two things base233 brought: the builder works in an arena of its own and the Emit makes the graph again in the owner's, so the marks are set by the Emit; and a path to an immutable number was written
 as its literal, which has no address, so the operand of `@` stays a place (walk.lm2, `address_of`).
 
 **The address that compiled code takes** (fable_pc's question, 29 December): the translator knows at `@(path)` that the path ends at a number under `immutable` (walk.lm2, `marked_address`, called by `prefix` before the
 sign is written; the same walk of the path that refuses a store), and hands that address through `ModifierMarks\address_to_ref\given`, which marks it. Every other `@` is written as before. In the C of the
-kernel there are 0 such places, so the method is not even in it. One mark of an address already marked costs about 440 instructions (510.2 against 70.8 million for a million of them); the judge is
+kernel there are 0 such places, so the method is not even in it. An address taken again is asked for
+first and not put again: 97 instructions at -O2 (the question itself 29, the way of compiled code to the arena of its Thread 60), 404 at -O0; before that 148 and 439; the judge is
 tests/im_compiled.lm2, exit 0: the write by the interpreter is refused through a field and through an element, and passes for a free value.
 
 **The rows at the start** (tests/marks_count.lm2): `const` 130 and `immutable` 227, before step 2 and after it.

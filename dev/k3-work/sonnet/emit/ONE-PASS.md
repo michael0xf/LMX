@@ -34,5 +34,13 @@ the list is for the DATA declarations alone; its count is haiku's to take (rows 
 **Opus: the kernel's 7 MB against a program's 7 lines.** The kernel is read at every start: the estimate above is that start (13.19 G today). A program of seven lines builds 26, 5 and 16
 records in its three `Emit`s: its own saving is nothing; it gains the start.
 
+**Correction of the estimate (29 December, evening; from the start's profile of `apply_one_chunk`, about 13.2 G).** `Emit` 2.35 G: making the records 0.66 (407 000 Structures at about 1 100
+instructions each), the walk that meets them 0.52, filling the cells 0.46, references 0.28, spellings 0.19, reserving 0.14, the rest 0.11. In A every record is still made once in the
+graph (0.66 stays), names are still looked up and bound, and forward references are still patched. A removes the walk and the reserving, and part of filling and references: **about 0.4 to
+0.7 G, not 1.7 to 2.0.** With fifth's −0.39 G the start would be near 12.1 to 12.4 G; the judge of 11.5 G is out of reach by A alone.
+
+Cheaper wins the same profile shows, independent of A: `met` asks the page index «is this the builder's» for every record of an appended text (`held_value`, 0.19 G; a range check with
+the builder's arena in one chunk); making a Structure (0.45 G in `Graph\arena_parent_count\create`, which the Reader and the Builder pay too).
+
 **To measure before code (finder, haiku):** how many records the settle rewrites in place, by kind; how many Structures end with another length than the input node has; how many cells are
 forward. If the second is large, A's first step (deciding the cells) costs more, and the estimate moves.

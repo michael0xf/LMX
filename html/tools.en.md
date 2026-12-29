@@ -229,7 +229,7 @@ Select a file up to 8 MiB and choose **Alt+Y → Base64**. The panels show the s
 
 Select a JSON file and choose **Alt+Y → Форматирование JSON**. The first panel keeps the source text and the second shows a two-space indented result. Press **F4** for compact output and **F5** to reload the file.
 
-**F2** saves a copy in the other panel’s directory with the `.pretty.json` or `.compact.json` suffix. Number lexemes and strings are preserved, the source is never changed, and an existing name is not replaced. Invalid JSON and files larger than 8 MiB are rejected.
+**F2** saves a copy in the other panel’s directory with the `.pretty.json` or `.compact.json` suffix. Number lexemes and strings are preserved, the source is never changed, and an existing name is not replaced. Invalid JSON and files larger than 8 MiB are rejected. If indented output exceeds 16 MiB, press **F4** for compact output.
 
 <a id="line-endings"></a>
 ### Line endings
@@ -249,5 +249,7 @@ Select a file and choose **Alt+Y → URL-кодирование**. The first pan
 ### Hex dump
 
 Select a file and choose **Alt+Y → Hex-дамп**. Commander shows 16 bytes per row: an eight-digit offset, hexadecimal values and an ASCII representation. Non-printable bytes appear as dots.
+
+Use **↑** and **↓** to scroll both panels by one row or **PgUp** and **PgDn** by one page. **Home** and **End** jump to the start and end of the file. In a narrow result panel, scroll horizontally with **←** and **→** or press **F4** to jump to the ASCII column and back. **F5** reloads the file.
 
 **F2** saves the full dump in the other panel’s directory with the `.hex.txt` suffix. The source is never changed and an existing name is not replaced. The source limit is 8 MiB and the dump limit is 32 MiB.

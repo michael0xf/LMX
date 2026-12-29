@@ -106,7 +106,8 @@ static NcJt *nc_jt_parse(char *data, int bytes, int *bad) {
     jsmn_parser parser;
     NcJt *jt = NULL;
     int pos = 0, parent = -1;
-    if (!data || bytes < 1 || bytes > 4194304) goto fail;
+    /* The formatter accepts 8 MiB. Tree and JSONL views cap their own input at 4 MiB. */
+    if (!data || bytes < 1 || bytes > 8388608) goto fail;
     /* jsmn walks back up from the last token on *each* closing bracket.
      * Bound that work before token allocation, including on invalid input.
      * The tokenizer skips quoted text and bare primitives as whole units. */

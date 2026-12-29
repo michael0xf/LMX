@@ -205,10 +205,10 @@ NcKeyPanel:
                     text := "Esc"
                     code := 27
                 if: col = 8
+                    code := c.nc_key_nav(layoutId 4 shift NcKeyboard\State\altgr text)
+                if: col = 9
                     text := "Del"
                     code := 1110
-                if: col = 9
-                    code := c.nc_key_nav(layoutId 4 shift NcKeyboard\State\altgr text)
             if: row = 1
                 c.snprintf(text 12U "F%d" (col + 1))
                 code := 1001 + col

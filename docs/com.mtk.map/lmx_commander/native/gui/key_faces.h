@@ -121,7 +121,7 @@ static double nc_row_top(int line) {
 static double nc_main_slot(int row,int col) {
     if (row==0) {
         if (col==0) return 0; /* Esc lines up with Tab in both layouts. */
-        /* Align compact Backspace with Caps Lock at the right edge. */
+        /* Align compact Delete with Caps Lock at the right edge. */
         int extra=(*nc_key_title(2)!=0)+(*nc_key_title(3)!=0);
         double start=pad.side_block?0:(extra?0.5:1);
         if (col<3) return start+col;

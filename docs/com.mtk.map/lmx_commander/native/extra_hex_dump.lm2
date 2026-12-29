@@ -4,7 +4,8 @@ include: "<string.h>"
 
 NcHexDump:
     State:
-        decode :int 0
+        top :int 0
+        column :int 0
         path :@char 0
         leaf :@char 0
         mark :@ 0
@@ -34,9 +35,10 @@ NcHexDump:
             State\note := 0
             return: 1
         open:
-            State\decode := 0
             return: session\reload()
         reload:
+            State\top := 0
+            State\column := 0
             session\release()
             path :@char NcReadView.target\file()
             State\error := "Выберите локальный файл"
@@ -75,55 +77,40 @@ NcHexDump:
             State\note := 0
             State\error := "Недостаточно памяти"
             n :int State\size
-            capacity :size_t (cast: (size_t) (n * 4 + 1048576))
-            if: capacity > 33554432U
+            # 10 offset columns, 48 hex, one separator, 16 ASCII and LF.
+            length :int ((n + 15) / 16) * 76
+            if: length > 33554432
                 State\error := "Лимит дампа 32 МиБ"
                 return: 1
-            State\dst := (cast: (@byte) c.malloc(capacity))
+            State\dst := (cast: (@byte) c.malloc((cast: (size_t) length) + 1U))
             if: State\dst = 0
                 return: 1
             out :@char (cast: (@char) State\dst)
-            used :size_t 0U
+            digits :@char "0123456789ABCDEF"
+            c.memset(out 32 (cast: (size_t) length))
             i :int 0
+            pos :int 0
             while: i < n
-                row :int c.snprintf(out + used capacity - used "%08X  " i)
-                if: row < 0
-                    State\error := "Ошибка форматирования"
-                    return: 1
-                used += (cast: (size_t) row)
-                j :int 0
-                while: j < 16
-                    if: i + j < n
-                        row := c.snprintf(out + used capacity - used "%02X " (cast: (int) State\src[i + j]))
-                        if: row < 0
-                            State\error := "Ошибка форматирования"
-                            return: 1
-                        used += (cast: (size_t) row)
-                    else:
-                        row := c.snprintf(out + used capacity - used "   ")
-                        if: row < 0
-                            return: 1
-                        used += (cast: (size_t) row)
-                    j += 1
-                row := c.snprintf(out + used capacity - used " ")
-                used += (cast: (size_t) row)
+                offset :int i
+                j :int 7
+                while: j >= 0
+                    out[pos + j] := digits[offset % 16]
+                    offset := offset / 16
+                    j -= 1
                 j := 0
-                while: j < 16
-                    if: i + j < n
-                        ch :int (cast: (int) State\src[i + j])
-                        if: ch < 32 || ch > 126
-                            ch := 46
-                        out[used] := (cast: (char) ch)
-                        used += 1U
-                    else:
-                        out[used] := 32
-                        used += 1U
+                while: j < 16 && i + j < n
+                    v :int (cast: (int) State\src[i + j])
+                    out[pos + 10 + 3 * j] := digits[v / 16]
+                    out[pos + 11 + 3 * j] := digits[v % 16]
+                    if: v < 32 || v > 126
+                        v := 46
+                    out[pos + 59 + j] := (cast: (char) v)
                     j += 1
-                out[used] := 10
-                used += 1U
+                out[pos + 75] := 10
+                pos += 76
                 i += 16
-            out[used] := 0
-            State\length := (cast: (int) used)
+            out[length] := 0
+            State\length := length
             State\error := 0
             return: 1
         save:
@@ -172,13 +159,42 @@ NcHexDump:
                 return: key\press(1004)
             if: k = 1002
                 return: session\save()
-            if: k = 1004
-                State\decode := 1 - State\decode
-                if: State\src != 0 && State\mark != 0 && NcTableFile.match\current(State\mark State\path)
-                    return: session\convert()
-                return: session\reload()
             if: k = 1005
                 return: session\reload()
+            if: State\error != 0
+                return: 1
+            p :@NcWindow.Page NcPair.page\current()
+            rows :int p\h - 2
+            if: rows < 1
+                rows := 1
+            if: k = 1101 || k = 1203
+                State\top -= 1
+            if: k = 1102 || k = 1204
+                State\top += 1
+            if: k = 1103
+                State\top -= rows
+            if: k = 1104
+                State\top += rows
+            if: k = 1106
+                State\top := State\length / 76
+            if: k = 1105
+                State\top := 0
+                State\column := 0
+            if: k = 1107
+                State\column -= 3
+            if: k = 1108
+                State\column += 3
+            if: k = 1004
+                State\column := 59 * (State\column = 0)
+            if: State\column < 0
+                State\column := 0
+            if: State\column > 59
+                State\column := 59
+            if: State\top > State\length / 76 - rows
+                State\top := State\length / 76 - rows
+            if: State\top < 0
+                State\top := 0
+            State\note := 0
             return: 1
     surface:
         p :@NcWindow.Page
@@ -191,10 +207,8 @@ NcHexDump:
                 title := "Исходник"
             if: NcReadView.panel\begin(p selected title) = 0
                 return: 1
-            data :@byte State\dst
             n :int State\length
             if: source
-                data := State\src
                 n := State\size
             if: State\error != 0 && (source = 0 || State\src = 0)
                 NcConsole.line\put(p\y + 1 p\x p\w 4 State\error)
@@ -209,31 +223,28 @@ NcHexDump:
                 NcConsole.line\put(p\y p\x p\w selected buf)
             c.snprintf(buf 1200U "Байт %d" n)
             NcConsole.line\put(p\y + 1 p\x p\w 6 buf)
-            hex :int source != State\decode
-            i :int 0
+            if: State\dst = 0
+                return: 1
+            pos :int State\top * 76
             y :int 2
-            while: i < n && i < 256 && y < p\h
-                used :int 0
-                while: i < n && i < 256 && used + 3 <= p\w && used < 96
-                    v :int (cast: (int) data[i])
-                    if: hex
-                        used += c.snprintf(buf + used 8U "%02X " v)
-                    else:
-                        if: v < 32 || v > 126
-                            v := 46
-                        buf[used] := (cast: (char) v)
-                        used += 1
-                    i += 1
-                buf[used] := 0
-                NcConsole.line\put(p\y + y p\x p\w 6 buf)
+            while: pos < State\length && y < p\h
+                c.memcpy(buf (State\dst + pos) 75U)
+                buf[75] := 0
+                start :int State\column
+                if: source
+                    c.memcpy((buf + 10) (buf + 59) 16U)
+                    buf[26] := 0
+                    start := 0
+                NcConsole.line\put(p\y + y p\x p\w 6 (buf + start))
                 y += 1
+                pos += 76
             return: 1
     bar:
         w :int
         y :int
         return: int
         paint:
-            message :@char "Hex dump · Esc Назад"
+            message :@char "Hex dump · ↑↓ PgUp/PgDn Home/End · ←→ · Esc Назад"
             if: State\note != 0
                 message := State\note
             if: State\error != 0
@@ -242,7 +253,7 @@ NcHexDump:
             row :int NcConsole.device\height() - 1
             NcConsole.line\put(row 0 w / 4 46 "F2 Сохранить")
             NcConsole.line\put(row w / 4 (w / 2 - w / 4) 46 "F3 Размер")
-            NcConsole.line\put(row w / 2 (3 * w / 4 - w / 2) 46 "F4 Обновить")
+            NcConsole.line\put(row w / 2 (3 * w / 4 - w / 2) 46 "F4 ASCII/Hex")
             NcConsole.line\put(row (3 * w / 4) (w - 3 * w / 4) 46 "F5 Обновить")
             NcConsole.cursor\finish(-1 0)
             return: 1

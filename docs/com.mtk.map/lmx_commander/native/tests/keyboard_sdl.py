@@ -74,7 +74,7 @@ def check_grid(ui, extra, side_block=False):
     for row, count in enumerate((12, 12, 13, 12, 13, 9), 1):
         assert [k.index for k in rows[row]] == list(range(count)), (row, caps)
     assert [k.label for k in rows[0][:5]] == ['Esc', 'AI', '⇄', 'US', 'EL']
-    assert [k.label for k in rows[0][-3:]] == ['#+=', 'Del', '⌫']
+    assert [k.label for k in rows[0][-3:]] == ['#+=', '⌫', 'Del']
     assert [k.label for k in rows[1]] == [*(f'F{i}' for i in range(1, 11)), 'Á', '⇪']
     assert ''.join(k.label for k in rows[2]) == '1234567890-='
     assert rows[4][-1].label == 'Ins'
@@ -100,7 +100,7 @@ def check_grid(ui, extra, side_block=False):
         assert [k.x for k in rows[1][:9]] == [k.x for k in rows[3][:9]]
         assert [k.x for k in rows[1][9:]] == [k.x for k in rows[3][-3:]]
         assert abs(rows[1][9].x - rows[1][8].x - 2*step) <= 1.01
-        assert header[-1].x == rows[1][-1].x  # Backspace above Caps Lock
+        assert header[-1].x == rows[1][-1].x  # Delete above Caps Lock
     for row in main:
         assert all(k.y == row[0].y for k in row)
         halves = [round(2*(k.x - center)/step) for k in row]

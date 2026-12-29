@@ -1,0 +1,14 @@
+# visibility 1: which B a DATA value of the graph takes (outer B 1, own B 5)
+Probe:
+    return: int
+    B :int 1
+    Inner:
+        a :int B
+        B :int 5
+        return: int
+        get:
+            return: a
+    ---
+    run:
+        return: Probe\Inner\get()
+end: Probe

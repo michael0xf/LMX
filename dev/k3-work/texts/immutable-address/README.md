@@ -30,7 +30,8 @@ my own probes), 10 unclear; in translated code none is possible, the translator 
 ## Step 2 stands (29 December, macOS, over base233 = 233D)
 
 Laid in this order: modifier-tables/apply.py, lmx-dev/review/astra/mail/modifiers.patch, mac-sonnet/modifier-readers/apply.py, immutable-address/apply.py. Three generations equal, C 204fc8cc677e5bb9,
-pointers clean; the answer of the tables is that of the climb on 503 507 addresses of 503 507; the 14 rows of ACCEPTANCE-ROWS.tsv, 14 right. The neighbours (346 rows) are run apart; the whole table and Linux are not run.
+pointers clean; the answer of the tables is that of the climb on 503 507 addresses of 503 507; the 14 rows of ACCEPTANCE-ROWS.tsv, 14 right. The neighbours: 344 of 346, and the two
+others are the rows that the copier of Astra changes (merge_retain_beside, merge_held_twice): with ../modifier-tables/ACCEPTANCE-ROWS-beside.tsv and its programs 3 of 3. The whole table and Linux are not run.
 
 Two things base233 brought: the builder works in an arena of its own and the Emit makes the graph again in the owner's, so the marks are set by the Emit; and a path to an immutable number was written
 as its literal, which has no address, so the operand of `@` stays a place (walk.lm2, `address_of`).

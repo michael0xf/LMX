@@ -1,0 +1,1 @@
+array_group_operation	../programs/array_group_operation.lm2	ArrayGroupOperation\run	56	`c :[3]int (a * b)` over open `a`, `b`: computed as the interpreter does (openoperand; was refused)

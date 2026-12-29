@@ -1,0 +1,4 @@
+open_operand	open_operand.lm2	Probe\run	0	an open Array taken by name as an operand of the signs, of [*], of a comparison and of a store, and as an input of a method
+open_operand_road_letter	open_operand_road_letter.lm2	-	77	the same by the interpreter
+open_operand_short_traversed	open_operand_short_traversed.lm2	Probe\run	abort	an open Array of two and an open Array of three as operands of +: the failure as the program runs
+open_operand_short_shape	open_operand_short_shape.lm2	Probe\run	abort	an open Array of two times 2 written into an Array of three: the failure as the program runs

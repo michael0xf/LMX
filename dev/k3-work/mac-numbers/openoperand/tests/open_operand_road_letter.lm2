@@ -1,0 +1,108 @@
+include: "<stddef.h>"
+
+# open_operand, the interpreter's road (mac-numbers's request, written by mac-haiku, not run): the same checks as open_operand.lm2;
+# BookDriver posts Probe\run and writes its answer, 77 when every check passes
+Scale:
+    xs :[]int
+    return: int
+    times:
+        throws: copy(@`*`\throws)
+        p :[3]int (xs * 2)
+        return: p[0] + p[1] + p[2]
+
+Body:
+    return: int
+    square:
+        throws: copy(@`*`\throws)
+        a :[]int [1 2 3 4]
+        p :[4]int (a * a)
+        return: p[0] + p[1] + p[2] + p[3]
+    mixed:
+        throws: copy(@`+`\throws)
+        a :[]int [1 2]
+        b :[2]int [10 20]
+        p :[2]int (a + b)
+        return: p[0] + p[1]
+    vec_mat:
+        throws: copy(@`[*]`\throws)
+        a :[]int [1 2]
+        m :[2][2]int [1 2 3 4]
+        p :[2]int (a [*] m)
+        return: p[0] * 100 + p[1]
+    mat_vec:
+        throws: copy(@`[*]`\throws)
+        a :[]int [1 2]
+        m :[2][2]int [1 2 3 4]
+        p :[2]int (m [*] a)
+        return: p[0] * 100 + p[1]
+    compare:
+        throws: copy(@`=`\throws)
+        a :[]int [1 2]
+        b :[]int [1 9]
+        q :[2]bool (a = b)
+        return: (cast: (int) q[0]) * 10 + (cast: (int) q[1])
+    assign:
+        throws: copy(@`*`\throws)
+        q :[2]int [0 0]
+        a :[]int [1 2]
+        q := a * 2
+        return: q[0] * 10 + q[1]
+    store:
+        throws: copy(@`*`\throws)
+        a :[]int [1 2]
+        b :[2]int [3 4]
+        c :[4]int [0 0 0 0]
+        c[0:2] := (a * b)
+        return: c[0] * 100 + c[1]
+    reverse:
+        throws: copy(@`*`\throws)
+        a :[]int [1 2 3 4]
+        p :[4]int (a[::-1] * a)
+        return: p[0] + p[1] + p[2] + p[3]
+
+Probe:
+    return: int
+    run:
+        x :[]int [1 2 3]
+        if: Body\square() != 30
+            return: 1
+        if: Scale\times(x) != 12
+            return: 2
+        if: Body\mixed() != 33
+            return: 3
+        if: Body\vec_mat() != 710
+            return: 4
+        if: Body\mat_vec() != 511
+            return: 5
+        if: Body\compare() != 10
+            return: 6
+        if: Body\assign() != 24
+            return: 7
+        if: Body\store() != 308
+            return: 8
+        if: Body\reverse() != 20
+            return: 9
+        return: 77
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

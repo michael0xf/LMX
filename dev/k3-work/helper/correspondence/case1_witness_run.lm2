@@ -1,0 +1,21 @@
+# correspondence, case 1: the author's witness (helper, 29 December 2026; coder's forms, the book's only): m :@ (merge(@Model @Later)) takes the merged result into
+# the frame, as LMX_semantics 14.3.2 writes it («m :@ (merge(@Original @Replacement))», then m\y). The method bump of Later writes the physical field x of the
+# result. Model has x in slot 0 (3); Later has x in slot 2 (4): the later compatible named field replaces the model's x. Expected exit 45 = before * 10 + after
+# = 4 * 10 + 5. Note: the call m\bump() of a method of Later through the merged pointer is the coder's reading of the book; if the translator refuses it, the words
+# are the report.
+Model:
+    x :int 3
+    k :int 5
+Later:
+    a :int 1
+    b :int 2
+    x :int 4
+    bump:
+        x += 1
+CorrespondenceWitness:
+    return: int
+    run:
+        m :@ (merge(@Model @Later))
+        before :int m\x
+        m\bump()
+        return: before * 10 + m\x

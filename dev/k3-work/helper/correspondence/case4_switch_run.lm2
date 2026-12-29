@@ -1,0 +1,33 @@
+# correspondence, case 4 (helper, 29 December 2026; coder's request for Astra): one bound local p :@CoordinateModel is moved over the target A (the same field
+# order as the model), then B (another order with the extra field, the book's Scrambled), then A again; after each switch the fields are read and written.
+# The switch is the reassignment of the bound local (p := @Target), as slice1a's s1a_reassign rows use it. Reads, in order: 47, 97, 47, 97, 97, 47.
+# Expected exit 0: wrong stays 0 when every read is as above.
+CoordinateModel:
+    x :int
+    y :int
+Plain:
+    x :int 4
+    y :int 7
+Scrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+CorrespondenceSwitch:
+    return: int
+    run:
+        p :@CoordinateModel @Plain
+        r1 :int p\x * 10 + p\y
+        p\x := 9
+        r2 :int p\x * 10 + p\y
+        p := @Scrambled
+        r3 :int p\x * 10 + p\y
+        p\x := 9
+        r4 :int p\x * 10 + p\y
+        p := @Plain
+        r5 :int p\x * 10 + p\y
+        p\x := 4
+        r6 :int p\x * 10 + p\y
+        wrong :int 0
+        if: r1 != 47 || r2 != 97 || r3 != 47 || r4 != 97 || r5 != 97 || r6 != 47
+            wrong := 1
+        return: wrong

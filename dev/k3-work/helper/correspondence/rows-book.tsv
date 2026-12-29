@@ -1,0 +1,8 @@
+# correspondence rows in the book's forms (helper, 29 December 2026; coder's forms, replacing the drafts of rows.tsv for cases 1 and 3). Case 2 stays in rows.tsv
+# (189); case 4 is coder's request for Astra. Every file's syntax is checked (kernel-3 reader: passed); nothing is run here. case, test file, entry, expected exit, note.
+case1_witness_run	case1_witness_run.lm2	CorrespondenceWitness\run	45	merge by LMX_semantics 14.3.2 (m :@ (merge(@Model @Later)), then m\x): Later's x 4 replaces Model's x; the method bump of Later writes the physical x: before 4, after 5 = 45. The call m\bump() through the merged pointer is the coder's reading of the book
+case1_witness_root	case1_witness_root.lm2	-	45	root twin of case 1 (the same statements at root)
+case3_satisfies_run	case3_satisfies_run.lm2	CorrespondenceCount\run	1	satisfies (9.1.2, T01) and test: op @checkIncrement (9.1.5): the same pair is checked twice and the counter is 1. The name check of the method and the place of the test line follow the book's example as far as it shows them
+case3_satisfies_root	case3_satisfies_root.lm2	-	1	root twin of case 3
+case4_switch_run	case4_switch_run.lm2	CorrespondenceSwitch\run	0	one bound local p :@CoordinateModel over A (the same order), B (Scrambled), then A again; reads 47, 97, 47, 97, 97, 47; wrong stays 0 (coder, for Astra)
+case4_switch_root	case4_switch_root.lm2	-	0	root twin of case 4

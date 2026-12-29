@@ -1,0 +1,20 @@
+# the root twin of case3_satisfies_run (the same statements at root; LMX_semantics 9.1.2 and 9.1.5). Expected exit 1 (the counter after two checks of one pair).
+Model:
+    x :int 3
+Candidate:
+    x :int 4
+checkIncrement:
+    n :int 0
+    check:
+        n += 1
+        return: n
+view :@Model @Candidate
+test: op @checkIncrement
+again :@Model @Candidate
+test: op @checkIncrement
+CorrespondencePick:
+    x :int
+    return: int
+    of:
+        return: x
+CorrespondencePick\of(checkIncrement\n)

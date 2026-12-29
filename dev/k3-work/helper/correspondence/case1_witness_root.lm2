@@ -1,0 +1,19 @@
+# the root twin of case1_witness_run (the same statements at root; LMX_semantics 14.3.2 form). Expected exit 45 (4 * 10 + 5).
+Model:
+    x :int 3
+    k :int 5
+Later:
+    a :int 1
+    b :int 2
+    x :int 4
+    bump:
+        x += 1
+m :@ (merge(@Model @Later))
+before :int m\x
+m\bump()
+CorrespondencePick:
+    x :int
+    return: int
+    of:
+        return: x
+CorrespondencePick\of(before * 10 + m\x)

@@ -1,0 +1,22 @@
+# correspondence, case 3 (helper, 29 December 2026; coder's forms, the book's only): satisfies with a test that counts. The book: satisfies(candidate, requirement,
+# Consumer) at LMX_semantics.ru 9.1.2 (the example T01 at 1441-1461); the test at 9.1.5 is «test: op @checkIncrement», with op bound to the checking Structure,
+# which receives the value by its contract. The same pair (view :@Model @Candidate) is checked twice; the counter n stays 1 and the answer is the counter's value.
+# Expected exit 1 (checkIncrement\n = 1). Note: the name of the checking method (check) and the placement of the test line follow the book's example as far as
+# it shows them; if the translator refuses them, the words are the report.
+Model:
+    x :int 3
+Candidate:
+    x :int 4
+checkIncrement:
+    n :int 0
+    check:
+        n += 1
+        return: n
+CorrespondenceCount:
+    return: int
+    run:
+        view :@Model @Candidate
+        test: op @checkIncrement
+        again :@Model @Candidate
+        test: op @checkIncrement
+        return: checkIncrement\n

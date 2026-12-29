@@ -1,0 +1,7 @@
+# rules-ch6 row (helper, 29 December 2026; fable_pc's answer): LMX_semantics 3.4 (line 293): a byte with code 0 is invalid in such a key and is rejected before
+# lookup or registration. The string "A\0B" (the C99 octal escape of LMX_grammar, string literals) holds that byte between A and B. Expected: a refusal by
+# words, not an abort (an abort goes to fable_pc). mac-opus holds the same case as rule_s0293_01a.
+RcKeys:
+    return: int
+    run:
+        return: sys.priority("A\0B")

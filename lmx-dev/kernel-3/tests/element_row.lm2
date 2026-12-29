@@ -1,0 +1,30 @@
+# an element of an Array field of an element
+Out:
+    k :int 2
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+    outer :@Out @Out
+    detail:
+        n :int 7
+        deep:
+            z :int 6
+    bump:
+        return: int
+        run:
+            Out\k += 1
+            return: Out\k
+Count:
+    i :size_t 0U
+    return: size_t
+    next:
+        Count\i += 1U
+        return: Count\i
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        i :size_t 1U
+        xs[i]\row[1] := 9
+        return: xs[i]\row[1] * 10 + xs[0]\row[1] + Model\row[1]
+end: Probe

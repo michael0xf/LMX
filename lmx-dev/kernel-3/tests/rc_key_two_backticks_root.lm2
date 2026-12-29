@@ -1,0 +1,8 @@
+# the root twin of rc_key_two_backticks_run (the same statement at root). Expected: refused; the words recorded.
+r :int sys.priority("``")
+RcPick:
+    x :int
+    return: int
+    of:
+        return: x
+RcPick\of(r)

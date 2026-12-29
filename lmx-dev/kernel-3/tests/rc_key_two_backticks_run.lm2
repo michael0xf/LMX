@@ -1,0 +1,7 @@
+# rules-ch6 row (helper, 29 December 2026; fable_pc's answer): LMX_semantics 3.4 (line 293): a name consisting of two backticks is a key of its own, two
+# bytes long. sys.priority("``") asks for an operation with that key: no such operation, so the call is refused by ordinary diagnostics.
+# Expected: refused; the words are recorded, not fixed.
+RcKeys:
+    return: int
+    run:
+        return: sys.priority("``")

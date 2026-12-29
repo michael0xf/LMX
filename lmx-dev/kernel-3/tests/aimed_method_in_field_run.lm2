@@ -1,0 +1,9 @@
+# aimed_method_in_field: a method two of Probe is named by the field g :@ @(Probe\two), and g() calls it through the field; expected 2
+Probe:
+    two:
+        return: 2
+    g :@ @(Probe\two)
+    ---
+    return: int
+    run:
+        return: g()

@@ -1,0 +1,31 @@
+# a nested step from an element held by value: read, written, two levels
+Out:
+    k :int 2
+Model:
+    flat :int 3
+    row :[2]int [4 5]
+    outer :@Out @Out
+    detail:
+        n :int 7
+        deep:
+            z :int 6
+    bump:
+        return: int
+        run:
+            Out\k += 1
+            return: Out\k
+Count:
+    i :size_t 0U
+    return: size_t
+    next:
+        Count\i += 1U
+        return: Count\i
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        i :size_t 1U
+        xs[i]\detail\n := 9
+        xs[i]\detail\deep\z += 2
+        return: xs[i]\detail\n * 10 + xs[0]\detail\n + xs[i]\detail\deep\z * 100 + Model\detail\deep\z * 1000 - 6780
+end: Probe

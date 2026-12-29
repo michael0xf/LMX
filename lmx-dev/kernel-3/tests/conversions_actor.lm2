@@ -1,0 +1,68 @@
+include: "<stddef.h>"
+
+# Each actor has its own table of conversions (semantics 24; dev/k3-work/coder/CONVERSIONS-PER-ACTOR-20261229.md): the standard table is shared until the actor names it or
+# adds a row; what it takes out is refused to it and not to others; a child made after sees what its maker had, not the maker's later changes. Exit 0, else the check
+ConversionsActor:
+    import: @layout
+    return: int
+    run:
+        canonical :@KernelArena Arena\chunk_size\create(4096U)
+        if: canonical = 0 || Types\arena_to_int\start(canonical) != 0
+            return: 2
+        first :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        second :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        child :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: first = 0 || second = 0 || child = 0
+            return: 3
+        from :@KernelLmx Types\arena_spelled_description\get(first "int")
+        to :@KernelLmx Types\arena_spelled_description\get(first "double")
+        other :@KernelLmx Types\arena_spelled_description\get(first "long")
+        if: from = 0 || to = 0 || other = 0
+            return: 4
+        mine :@KernelRootFields (cast: (@KernelRootFields) first\root\storage)
+        if: (mine\conversions)@ != (mine\conversions_built)@ || ConversionTable\admits\allowed(first from to) = 0
+            return: 5
+        # the program's naming: a copy of its own, the standard one untouched
+        table :@KernelLmx sys.conversion_table(first)
+        if: table = 0 || (cast: (@) table) = (mine\conversions_built)@ || length(table) != length((cast: (@KernelLmx) (mine\conversions_built)@))
+            return: 6
+        number :long ConversionTable\row\find(first from to)
+        if: number < 0L
+            return: 7
+        slots :@@ (cast: (@@) table\storage)
+        slots[(cast: (size_t) number) * 3U] := 0
+        if: ConversionTable\admits\allowed(first from to) != 0
+            return: 8
+        if: ConversionTable\admits\allowed(second from to) = 0 || ConversionTable\admits\allowed(canonical from to) = 0
+            return: 9
+        # a child made now has what its maker had; the maker's later change it does not see
+        if: ConversionTable\arena_child_to_int\inherited(first child) != 0
+            return: 10
+        if: ConversionTable\admits\allowed(child from to) != 0 || ConversionTable\admits\allowed(child from other) = 0
+            return: 11
+        later :long ConversionTable\row\find(first from other)
+        if: later < 0L
+            return: 12
+        slots[(cast: (size_t) later) * 3U] := 0
+        if: ConversionTable\admits\allowed(first from other) != 0 || ConversionTable\admits\allowed(child from other) = 0
+            return: 13
+        # an added row
+        if: ConversionTable\add\row(first "int" "double") != 0 || ConversionTable\admits\allowed(first from to) = 0
+            return: 14
+        # a maker on the standard table gives it
+        theirs :@KernelRootFields (cast: (@KernelRootFields) second\root\storage)
+        if: ConversionTable\arena_child_to_int\inherited(second second) != 0 || (theirs\conversions)@ != (theirs\conversions_built)@
+            return: 15
+        if: Ownership\arena\release(child) != 0
+            return: 16
+        if: ConversionTable\row\find(first from to) < 0L
+            return: 17
+        # the common TYPEs by the same way
+        if: CommonTable\add\row(second "double" "int" "long") != 0 || (theirs\common_rows)@ = (theirs\common_built)@
+            return: 18
+        double_type :@KernelLmx to
+        if: CommonTable\arena_left_right_to_ref_lmx\find(second double_type from) = 0 || CommonTable\arena_left_right_to_ref_lmx\find(first double_type from) != 0
+            return: 19
+        Platform\text\line("kernel conversions of an actor: PASS")
+        return: 0
+end: ConversionsActor

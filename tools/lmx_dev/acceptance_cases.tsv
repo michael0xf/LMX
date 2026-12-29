@@ -3660,9 +3660,9 @@ instance_listed_bare	../programs/instance_listed_bare.lm2	Probe\run	refused:15 a
 instance_method	../programs/instance_method.lm2	Probe\run	118	own: a flat Model with a method: the instance is what merge gives
 instance_method_outer	../programs/instance_method_outer.lm2	Probe\run	57	own: a method called through an instance writes the copy of the outer Structure that merge made for this instance; the other instance and the written one keep theirs
 instance_method_own	../programs/instance_method_own.lm2	Probe\run	94	own: a method called through an instance writes the field of that instance
-assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	3	own: `xs[0] := Model` of a Model with a nested Structure stops by words until the grouper writes it (plan 65): never a shared storage
-assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned (abort by words up to 232K)
-swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	3	own: the same where two instances change places
+assign_nested_words	../programs/assign_nested_words.lm2	Probe\run	3	own: `xs[0] := Model` of a Model with a nested Structure is the group assignment, every member copied into its place
+assign_array_words	../programs/assign_array_words.lm2	Probe\run	3	own: a Structure with an Array field is assigned by the group assignment: the field takes the elements
+swap_nested_words	../programs/swap_nested_words.lm2	Probe\run	3	own: the same where two instances change places, all values got before the first store
 swap_arrays_words	../programs/swap_arrays_words.lm2	Probe\run	refused:15 A group assignment whose place TYPE cannot be read	own: two Arrays of Structures in one group assignment: refused by the translator, the held copy would hold the same Structures
 assign_method_between	../programs/assign_method_between.lm2	Probe\run	136	own: a method between two value fields: the fields on both sides are assigned by their positions, the method is not written over (its own write of a bare name is seen in the call alone, 17.2)
 instance_kept_branch	../programs/instance_kept_branch.lm2	Probe\run	162	own: a branch under both `independent` and `immutable` stays the original in every instance (14.3.3)
@@ -3793,3 +3793,23 @@ common_types_letter	common_types_letter.lm2	BookDriver\start	1	letter road
 book_35_letter	book_35_letter.lm2	-	126	book 35 (9.3 — html/LMX_semantics.en.md:1678): Calling a method, changing a local pointer or constructing a `merge` result does not remove protection from the original value.
 book_38_letter	book_38_letter.lm2	-	126	book 38 (9.3 — html/LMX_semantics.en.md:1682): The interpreter rejects an immutable write before changing the value.
 book_53_letter	book_53_letter.lm2	-	126	book 53 (9.3 — html/LMX_semantics.en.md:1696): `independent` also sets the new root’s parent.
+emit_storage	emit_storage.lm2	EmitStorage\run	0	Emit keeps a pointer to the first two bytes and to the end of Array storage that begins a chunk
+conversions_actor	conversions_actor.lm2	ConversionsActor\run	0	an actor's own table of conversions: copied at its first naming, seen by a child made after, by no other
+aimed_method_in_field_run	aimed_method_in_field_run.lm2	Probe\run	2	aimed table: run
+aimed_method_in_field_letter	aimed_method_in_field_letter.lm2	BookDriver\start	2	aimed table: letter
+aimed_computed_address_run	aimed_computed_address_run.lm2	Probe\run	refused:15 the address of a method whose input has a computed declared value	aimed table: run
+aimed_computed_address_letter	aimed_computed_address_letter.lm2	BookDriver\start	0	aimed table: letter
+rc_key_zero_length_run	rc_key_zero_length_run.lm2	RcKeys\run	abort	LMX_semantics 3.4 (293): the zero-length name is its own key; sys.priority("") is unknown (6.3): refused by words; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_zero_length_root	rc_key_zero_length_root.lm2	-	abort	root twin of rc_key_zero_length_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_two_backticks_run	rc_key_two_backticks_run.lm2	RcKeys\run	abort	3.4 (293): the name of two backticks is its own key; sys.priority("``") is unknown (6.3): refused by words; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_two_backticks_root	rc_key_two_backticks_root.lm2	-	abort	root twin of rc_key_two_backticks_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_nul_run	rc_key_nul_run.lm2	RcKeys\run	abort	3.4 (293): a byte 0 in the key is rejected before lookup: a refusal by words, not an abort (mac-opus: rule_s0293_01a); abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+rc_key_nul_root	rc_key_nul_root.lm2	-	abort	root twin of rc_key_nul_run; abort, not a refusal: run.err says sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority); exit 134
+element_nest	element_nest.lm2	Probe\run	117	own: a nested step from an element held by value is read, stored into and added to, two levels; the other element and the Model keep theirs
+element_row	element_row.lm2	Probe\run	100	own: an element of an Array field of an element
+element_outer	element_outer.lm2	Probe\run	92	own: a step through a pointer field of an element leads to the copy that merge made for it
+element_call	element_call.lm2	Probe\run	32	own: a method of an element is called by a path; it works on the instance's own Out
+element_once	element_once.lm2	Probe\run	91	own: the index of a path is computed once, in a compound assignment too
+element_row_deep	element_row_deep.lm2	Probe\run	refused:15	known: an index on an Array inside a nested block, plan 65; mac-opus' expectation 90 if fix_index_view.py makes it green. own: an element of an Array field two steps away, through a block and through a pointer field
+element_row_pointer	element_row_pointer.lm2	Probe\run	refused:15	known: an index on an Array inside a nested block, plan 65; mac-opus' expectation 64 if fix_index_view.py makes it green. own: the same steps from a pointer and from an address in brackets
+element_of_pointers	element_of_pointers.lm2	Probe\run	110	own: in an Array of pointers the same paths go to what the element points at

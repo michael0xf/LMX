@@ -375,3 +375,82 @@ left; the yes is not on record) to the second.
     is placed before it.
 15. e35f99dce, grammar 1.2 — the list of Greek letters «without a Latin look-alike of the same case» is my reading:
     of the small ones only `ο` is left out.
+
+## Q. The redaction of 14 December against his source words, chapter by chapter (plan item 69; mac-opus reads, I rule)
+
+Source of his words: dev/k3-work/texts/book-sources/quotes.tsv (882 quotations, the whole history of the journal).
+The tables: dev/k3-work/texts/book-sources/CH06.md, CH07.md and on.
+
+- **Chapter 6, :718** «A visible name `depth` alone does not affect traversal» fought :642 of the same chapter. Ruled:
+  the sentence is of registered operators only; an ordinary call binds `depth` lexically. His words of 29 December.
+- **Chapter 6, no source found, not changed:** the Map error at `d > K` and at a negative depth (:720); equal axes and
+  repeated scalars (:726); `nil` for an omitted side (:648) — mechanics the kernel performs. «An explicitly pure
+  expression profile» (:883) and «a deterministic profile» (:887) — modes with a ban and no way to switch them on: the
+  first candidates to go, decided over the whole book at once.
+- **Chapter 7, 7.5.1 «Public labels map to positions» — against his word, ruled OUT (29 Dec night).** His list of
+  1 December, item 11: «Сигнатуры "::" разрешаем по Си правилам и правилам to "->", в передаваемой в "::" data
+  извлекаются только типы, как будто это перечисление типов, имена полностью игнорируются (как в Си). Подструктуры
+  тоже игнорируются». The section came with the redaction (html: 3ac52c293). No later word of his on a signature's
+  names in quotes.tsv or DECISIONS. **The rule back:** only the types are taken from the description given to `::`; a
+  call through a pointer passes by position; a named argument there is refused, since the call has no name to match it
+  by (the signature gives none, the caller does not know the method; the translator cannot resolve it, so the
+  interpreter refuses too). Places: semantics 7.5.1, :1152, :1197, :2871, :2951, guide 5.2, both editions (Opus);
+  docs/spec twin and the source (mac-opus). **The kernel supports labels on both roads** (rows signature_inline,
+  interpreter_signatures, field_signed_named, interpreter_field_signed, signature_field, signature_field_changed):
+  a plan line after 233, after mac-finder's count of every named argument passed through a pointer. Told to the
+  author; if he says the labels are his, they return.
+- **Chapter 7, stands:** visibility and lexical binding (:902–929, :1018), the order of named arguments (:1192–1198),
+  `(i)name`, `required` — his words behind each. Defaults, `required`, `context`, `throws` belong to the method: follows
+  from his words. A declaration as an argument (:1253, :1263): his own TZ of 21 November.
+- **Chapter 15, 15.5–15.9 (CH15.md).** (1) 15.5.1, en :3087: «External senders… do not write the owner's application
+  memory… not arbitrary access to foreign memory» read as a ban of the language. Ruled: the three sentences stay as the
+  description of the mail and the kernel, and one is added: «This is how the kernel and the libraries are written. The
+  language neither tracks nor forbids a write into the memory of another Thread: a program that does it synchronizes it
+  itself.» His words of 29 December («это язык а не песочница…»). (2) R0 standing for an actor replaced by «the actor
+  that runs a launched text» at en :3070, :3095, :3131, :3143, :3184, and «every Thread's R0» at :3644 by «the root of
+  every Thread's graph»; R0 as the root of the text stays (:2379, :3097, :3609, :3636–3657). (3) His words stand behind
+  the inherited conversion table, the separate arena, the mutual watching of parent and child, `adopt` and
+  `independent`, `success`; «the longer of the two limits» is his of 29 December (WALK-NOTES 121; not in the journal).
+  (4) No source, not changed, to the common list: one second and 200 ms (:3184), a living child handed to another
+  parent (:3190), «endturn cannot be intercepted» (:3397).
+- **A gap of the source table:** quotes.tsv holds the journal only; his words said in the chats of 24–29 December are
+  in DECISIONS and in my pages. mac-finder searches them too before «no words found».
+- **The kernel read for his sentences on the frame (finder, WRITES-INTO-GRAPH-20261229.tsv; two places read by me):** a
+  letter's payload is made in the arena of the letter (exchange.lm2 :246); a made Thread gets an arena of its own and a
+  copy of the graph, and the maker gets one entry in `Thread.children`, the list of the book (thread.lm2 :37–50). No
+  write into the creator's clean graph found in what was read; five rows went back to finder unread or unclear (the
+  Names row of a donor, the letter after the send, the parent of an Array's instance, where an unassigned merge copy is
+  released and what `eternal_roots` keeps, the service Thread's entry).
+- **Chapters 17 and 3 (CH17.md, CH03.md): nothing against his words.** One sentence of 17.1 (en :3632) «R0 is the
+  program entry method» becomes «R0 is the root of the launched text… it runs once». Item 69 is extended by me to the
+  remaining chapters: 13 and 14 first (13.1 «a ready pointer», 14.3.3 «lexical chains» — needed for
+  OUTER-PLACE-IN-THE-FRAME), then 9, 12, 2, then 15.2–15.4, 8, 10, 11, 16, 4, 5, 1. The sentences with no word of his
+  are gathered in dev/k3-work/texts/book-sources/NO-SOURCE.md (what each brings in; whether the kernel performs it) and
+  judged over the whole book at once.
+- **The kernel reading closed (finder's two tables, 235cdef53; the doubtful places read by me):** nothing writes into
+  the creator's clean graph. A letter: its own arena, released at the taking (post.lm2 :120, :401, :650). A made
+  Thread: one entry in the maker's `Thread.children`, removed at settle.lm2 :148. A merge copy and an Array's instances:
+  in the Thread's arena, tied to nothing of the source, no list of eternal roots; an unassigned copy is swept by the
+  collection at the border of a turn (turn.lm2 :197). **Found, a fault of the base:** the collector does not run «в
+  любом случае» (his words of 21 December, quoted at stub.lm2 :82): an arena with `interpreted` set is skipped whole
+  (collection.lm2 :289–291) — the mark stands only while a run of the interpreter goes (raised at interpreter.lm2
+  :13132, lowered at its only return :13294; Opus's reading, which corrects my «for the whole life of an interpreted
+  actor»): a letter's handler that is over by the end of the turn is collected, a long run with `sys.endturn()` inside
+  it is never collected — and a root without mail takes the branch without `finish` (stub.lm2 :85–91). Sent to Opus
+  as a plan line: the collector at every endturn in every arena, after the table of execution roots (mac-opus) gives
+  the interpreter's activations their roots; the judge — the live bytes of an arena do not grow over 1 000 letters
+  whose handler makes an unassigned merge, on both roads.
+- **NO-SOURCE.md judged (chapters 3, 6, 7, 15 without 15.2–15.4, 17; mac-opus, 5d7b3fd2b).** OUT of the books: 6.5 «An
+  explicitly pure expression profile accepts only operations declared pure» (:884) and «A deterministic profile
+  excludes unspecified platform settings» (:888) — a mode with a ban, absent from the kernel, with nothing to switch
+  it on and no word of his. Stand (the kernel performs them and the acceptance has rows): `nil` for an omitted side
+  (:648), a refusal before the body where the result cannot be given (:1008), a living child handed to another parent
+  (:3190), `endturn` cannot be caught (:3397), the callers' context beyond the nearest caller (:3808), byte 0 in a key
+  (3.4). Rows ordered, judged by what the kernel answers: the Map refusals (:720), unequal axes (:726), the three
+  empty names (3.4). :3814 is a limit on an optimisation, no rule for a program. One second and 200 ms (:3185) are
+  his; the kernel still sleeps 100 ms (schedule.lm2) — a debt of the kernel.
+- **Chapter 14, the sentences on writing into the graph (CH14-WRITES.md):** the book agrees with his words — the result
+  of copy and merge lives in the frame and goes with it (:2467, :2552, :2597), an actor gets its copies «as they are
+  written in the graph» (:3069). No sentence of the book makes merge or the making of an actor change the source's
+  clean graph: only our forms did. `copied\left := …`, `(d\length)@ := n` and `sys.changeParent(@Struct, @Parent)`
+  are explicit; nothing changed.

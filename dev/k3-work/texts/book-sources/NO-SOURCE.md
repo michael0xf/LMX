@@ -27,7 +27,8 @@ Every other line was searched again on 29 December in the whole of quotes.tsv (t
 
 ## Told by fable_pc (29 December)
 
-883 and 887 go out of the book and the contracts: a mode with a ban, no way to turn it on, not in the kernel. The others stand: the kernel carries them out, and rows
+883 and 887: ASKED OF THE AUTHOR on 29 December; till he answers both stand in the book and in the contracts as they were. (They were first told to go, because the
+kernel does not have them; that is no ground, see 13.1 below.) The others stand: the kernel carries them out, and rows
 exist. For 720, 726 and the three names of 3.4 rows are to be written; where the kernel answers otherwise than the book, the answer goes to fable_pc. 3814 stays, a limit on
 an optimisation.
 

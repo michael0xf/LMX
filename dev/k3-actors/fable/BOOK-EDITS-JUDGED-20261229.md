@@ -303,6 +303,29 @@ Primary sources: the diff of each commit, opened in this pass; finder's rows; my
   stands, for an explicit path; a bare name below is not found (7.1). One sentence after it in the contract (mac-opus).
 - **Still with him:** item 16 (the head `var++`), items 1, 2, 5, 6, 8, 9 of the first list, the second list.
 
+## THE LIST IS CLOSED (29 December, night)
+
+The author, my chat, word for word, after the items above were turned or answered one by one: «Все остальное согласен.
+Если что-то пропустил -- потом поправлюсь». It is an agreement to the list as a whole, not a reading of each item: any
+of them may still be turned by him, and then his text returns as with items 3, 4, 7 and 17.
+
+- **Our sentences that stay:** 1 (the two sides of an assignment have no defined order), 2 (a computed default of a read
+  input is evaluated at the entry), 5 (`return: value` in the root gives the exit value), 6 (an actual of an input
+  declared with a value TYPE is always evaluated), 8 (the importer's own name does not shadow an imported one of the
+  same level), 16 (the head `var++`), 20 (`u16(256) → u8` gives 0), 21 (an index out of range is the implicit failure
+  `interpreter`), and the second list: 10–15, 18, 19, 22–24.
+- **Item 9 (9.1.4) was a question of wording, decided by me so that no word of his is lost:** his sentence of 23 December
+  stays («about a tenth of the cost of an average operation; it is a guide, not a bound») and his words of 29 December
+  are added after it: «The measure holds for each single operation on average and for all checks and diagnostics
+  together.» / «Мера действует и на каждую отдельную операцию в среднем, и на все проверки и диагностику вместе.»
+- **Turned by him, his text back or the rule rewritten by his words:** 3 (the common name table), 4 (`success`), 7 (a
+  name declared below; also under `@`), 17 (the type input: TYPE-INPUT-IS-ORDINARY-20261229.md, T10), and beyond the
+  list the root of a launched text (SCRIPT-IS-A-MESSAGE-20261229.md) and condition 3 of the builder (a path through `\`
+  either way).
+- **What the evening showed:** the audit had skipped the redaction of 14 December and Astra's patches as «his own text»;
+  three of the faults came from there. Plan item 69 (mac-opus, after 232) lays the redaction's rule sentences against
+  his source words; AGENT_RULES.md #a-redaction-is-a-draft.
+
 ## THE WHOLE LIST (found on 29 Dec late: finder's table holds only commits that REMOVED or CHANGED a sentence)
 
 `git log --since=2026-12-19 -- html/LMX_semantics.*.md html/LMX_grammar.*.md html/LMX_semantics_guide.*.md`, Astra's

@@ -852,23 +852,6 @@ MapTree:
     sameBunch :@ @(MapTreeSameBunch\sameBunch)
     splitBunch :@ @(MapTreeSplitBunch\splitBunch)
 
-MapStorage:
-    admitValue :@ @(MapStorageAdmitValue\admitValue)
-    admitValues :@ @(MapStorageAdmitValues\admitValues)
-    document :@ @(MapStorageDocument\document)
-    newNode :@ @(MapStorageNewNode\newNode)
-    renumber :@ @(MapStorageRenumber\renumber)
-    ensureParent :@ @(MapStorageEnsureParent\ensureParent)
-    insertChild :@ @(MapStorageInsertChild\insertChild)
-    unlinkNode :@ @(MapStorageUnlinkNode\unlinkNode)
-    locate :@ @(MapStorageLocate\locate)
-    moveAnchor :@ @(MapStorageMoveAnchor\moveAnchor)
-    splitLeaf :@ @(MapStorageSplitLeaf\splitLeaf)
-    boundary :@ @(MapStorageBoundary\boundary)
-    dropEmpty :@ @(MapStorageDropEmpty\dropEmpty)
-    beginMutation :@ @(MapStorageBeginMutation\beginMutation)
-    record :@ @(MapStorageRecord\record)
-    eraseOne :@ @(MapStorageEraseOne\eraseOne)
 
 # P0 source admission is shared by every source mutation path. Generic MIX
 # values remain references; byte-source documents retain a fresh int record.
@@ -902,3 +885,20 @@ MapStorageAdmitValues:
             MapVector\push(admitted, MapStorage\admitValue(document, values[i]))
             i += 1
         return: admitted
+MapStorage:
+    admitValue :@ @(MapStorageAdmitValue\admitValue)
+    admitValues :@ @(MapStorageAdmitValues\admitValues)
+    document :@ @(MapStorageDocument\document)
+    newNode :@ @(MapStorageNewNode\newNode)
+    renumber :@ @(MapStorageRenumber\renumber)
+    ensureParent :@ @(MapStorageEnsureParent\ensureParent)
+    insertChild :@ @(MapStorageInsertChild\insertChild)
+    unlinkNode :@ @(MapStorageUnlinkNode\unlinkNode)
+    locate :@ @(MapStorageLocate\locate)
+    moveAnchor :@ @(MapStorageMoveAnchor\moveAnchor)
+    splitLeaf :@ @(MapStorageSplitLeaf\splitLeaf)
+    boundary :@ @(MapStorageBoundary\boundary)
+    dropEmpty :@ @(MapStorageDropEmpty\dropEmpty)
+    beginMutation :@ @(MapStorageBeginMutation\beginMutation)
+    record :@ @(MapStorageRecord\record)
+    eraseOne :@ @(MapStorageEraseOne\eraseOne)

@@ -863,7 +863,7 @@ A compatible method retains its ordinary calling behavior; signature names denot
 <a id="shadowing-levels"></a>
 ### 5.4 Lexical names and nested places
 
-Without special permission, a name is resolved **lexically**, following the written nesting of declarations. A declaration is visible from its position onward in the same scope and nested scopes. An earlier bare name cannot see a later declaration. An explicit path from an already accessible Structure can still refer to a later field or form a cycle, because that path selects graph fields directly.
+Without special permission, a name is resolved **lexically**, following the written nesting of declarations. In the graph a name is seen in all directions; a local of CODE is visible from its declaration on. An explicit path from an already accessible Structure can still refer to a later field or form a cycle, because that path selects graph fields directly.
 
 A nested block can declare a variable with the same name. The inner declaration is visible inside the block. On leaving it, the outer declaration becomes visible again. This is called **shadowing**.
 
@@ -1006,7 +1006,7 @@ numbers:
 
 `while` repeats its body while its condition is true. `next` declares the Stop failure with throws, and throws it when position has reached 3. The covering Stop handler in catch ends that loop with break. These control operations consume ordinary conditions and bodies.
 
-`cycles` is declared before numbers, so its bare name is visible in demo. The call supplies two Structures positionally: `item :int numbers\next()` becomes iteration, and the following body becomes body. Sending these arguments makes no extra call to next.
+`cycles` is declared on the same level, so its bare name is visible in demo. The call supplies two Structures positionally: `item :int numbers\next()` becomes iteration, and the following body becomes body. Sending these arguments makes no extra call to next.
 
 Each execution of `iteration()` executes the retained declaration again: it calls next once and establishes or updates the working place item for that receiving execution. The following body thus receives the next value. The source CODE is retained: no graph field is added, parent is unchanged, and the initializer remains the written call to numbers\next().
 

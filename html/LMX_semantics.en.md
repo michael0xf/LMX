@@ -900,7 +900,7 @@ A **signature** describes ordered input requirements and an optional result requ
 ### 7.1. What is visible at a call
 
 <a id="declaration-visibility"></a>
-A declaration introduces a name; a use does not. DATA declarations become visible in order at their lexical level. During execution, a CODE local becomes visible when its declaring method is reached, including a const local. It remains available in its scope and to a lexically nested call while the owning frame is active. A nested call’s own same-named declaration shadows it. Preparation does not expose a future CODE local or run its initializer early.
+A declaration introduces a name; a use does not. In the graph a declaration is seen in all directions. During execution, a CODE local becomes visible when its declaring method is reached, including a const local. It remains available in its scope and to a lexically nested call while the owning frame is active. A nested call’s own same-named declaration shadows it. Preparation does not expose a future CODE local or run its initializer early.
 
 Distinct same-name declarations retain separate places in DATA and CODE. A frame reference, path step, call target or named actual uses `(i)name` when more than one declaration of that name is applicable. A nested declaration can shadow an outer one. Executing one original declaration again is ordinary repeated execution.
 
@@ -3868,7 +3868,7 @@ The lexical read contributes 10; the local declared with `context` receives the 
 <a id="inline-declaration-control"></a>
 #### 17.3.7. Declaration scope
 
-A lexical level may contain same-name declarations. An ambiguous reference uses `(i)name`. Assignment writes to the selected existing place. An inner declaration creates an own place and shadows the outer one. After leaving the inner level, the outer place is visible again. A future declaration is not hoisted before its source position.
+A lexical level may contain same-name declarations. An ambiguous reference uses `(i)name`. Assignment writes to the selected existing place. An inner declaration creates an own place and shadows the outer one. After leaving the inner level, the outer place is visible again. A future CODE local is not hoisted before its source position.
 
 Repeated execution of one source declaration—in a loop, another activation, or an accepted declaration form—is ordinary execution, not a duplicate declaration. Its initializer and DATA reuse retain their normal timing.
 

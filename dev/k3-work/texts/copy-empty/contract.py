@@ -1,5 +1,4 @@
-# contract.py ROOT: the contract of `sys.resize` of a Structure and of an empty slot, laid with kernel 232 (read and mended by fable_pc, 29 December 2026; html ab5639068 says the rule already; whether a null slot and an omission are one is being decided by fable_pc: the sentence «a null slot is a
-# state of the Structure and no omission: an omission is a record of absence» is held back until then). Then:
+# contract.py ROOT: the contract of `sys.resize` of a Structure and of an empty slot, laid with kernel 232 (read and mended by fable_pc, 29 December 2026; html ab5639068 says the rule already; the null slot by his decision of the same day: one with the skipped position of the grammar). Then:
 # python3 tools/docs_spec_manifest.py . fix, and the manifest in the same commit (texts)
 import sys,os
 R=sys.argv[1]
@@ -26,7 +25,9 @@ For dynamic Arrays, `sys.reserve(S,n)` ensures reserve only.
 accepted as this codec merely because its text is readable.
 ''','''Capacity may restore as length without changing the element and axis requirements. A diagnostic dump that loses null slots or unnamed cycles is not
 accepted as this codec merely because its text is readable.
-No written form of a null slot is decided yet; until it is, `sys.toLmx` of a Structure that holds one answers 0 and gives no text.
+A null slot is a position of the Structure that holds no field: the book's empty position, written as the skipped position of the grammar (repeated
+separators, 2.3). The kernel does not write it yet: until it does, `sys.toLmx` of a Structure that holds one answers 0 and gives no text, and the reader still
+makes a record of absence at a skipped position, which the kernel's own question `empty` treats as the same.
 ''')])
 ed('docs/spec/L2_spec_en.md',[('''For dynamic Arrays, sys.resize(S, n) changes length and provides storage;
 sys.reserve(S, n) ensures reserve without changing length. Fixed length cannot change

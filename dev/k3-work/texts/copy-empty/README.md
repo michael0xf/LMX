@@ -9,9 +9,11 @@ length/storage while preserving its descriptor» (edit-api-placement). Draft: de
 3. The TYPE of `merge((), @S)` is that of the first source that supplies something; of empty groups alone, `lmx`.
 4. `sys.resize(S, n)` of a Structure: an added field is empty; the room beyond the length is kept in the table of reserves.
 
-5. An empty slot is a kind of cell of its own, `Printer\field\empty`, and no omission: LMX_semantics :3358 («preserving order, multiplicity, empty slots»), kernel-implementation 8 («null slots … A
-   diagnostic dump that loses null slots … is not accepted as this codec»). It is what `sys.resize` adds and what a field moved to another parent leaves; a path by a name fell on it in the interpreter.
-   `sys.toLmx` of a Structure with an empty slot gives 0, in 231 too (rows null_slot_moved, null_slot_saved): the contract asks that it be saved, and no written form is decided yet (asked of fable_pc).
+5. An empty slot (a cell of 0) is a kind of cell of its own in kernel 232, `Printer\field\empty`: it is what `sys.resize` adds and what a field moved to another parent leaves; a path by a name fell on it
+   in the interpreter. `sys.toLmx` of a Structure with one answers 0, in 231 too (rows null_slot_moved, null_slot_saved).
+   By the book it is ONE with the skipped position of the grammar 2.3 (fable_pc, 29 December, after finder's EMPTY-SLOT-WORDS-20261229): that the kernel tells them apart is its debt, not the language's.
+   For 233: the reader leaves 0 at a skipped position instead of a record of absence (operations.lm2 `list_node_index_to_int\skipped`), the printer writes an empty cell as a skip, this kind and the record
+   become one, and the two rows turn into rows of the round trip `sys.fromLmx(sys.toLmx(S))`. A declaration without a value, `x :int`, is another thing and stays a record.
 
 State (29 December, 00:42, macOS, over 231, c2409cf9d, import-inside laid first): three generations equal, C 6a5c96e81fc0ca3e, 48, pointers clean; own rows 19 of 19 of both parts; the interpreter's
 twins give the same numbers, and structure_fixed_refused is refused there by other words («a place of this TYPE is not interpreted yet»). Neighbours (481 rows, mac-haiku) are being asked.

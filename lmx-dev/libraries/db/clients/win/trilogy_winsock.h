@@ -4,6 +4,18 @@
 #include <afunix.h>
 #include <limits.h>
 
+/* Windows SDK ws2ipdef.h. MinGW-w64 predating v12 omits these names.
+ * Keep the same Winsock option numbers as the bundled curl transport. */
+#ifndef TCP_KEEPIDLE
+#define TCP_KEEPIDLE 3
+#endif
+#ifndef TCP_KEEPCNT
+#define TCP_KEEPCNT 16
+#endif
+#ifndef TCP_KEEPINTVL
+#define TCP_KEEPINTVL 17
+#endif
+
 static int win_error(int error)
 {
     switch (error) {

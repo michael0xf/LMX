@@ -25,6 +25,7 @@ AppsCheck:
             check.line\has(0 "Дубликаты")
             check.line\has(0 "Markdown")
             check.line\has(0 "Навигатор JSON")
+            check.line\has(0 "Пакетная обработка фото")
             check.line\has(0 "Чат")
             check.screen\step("\033[F\r" "viewer.desktop")
             check.line\lacks(0 "touch ran")

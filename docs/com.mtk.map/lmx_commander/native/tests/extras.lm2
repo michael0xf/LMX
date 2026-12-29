@@ -1,3 +1,5 @@
+include: "<miniz.h>"
+include: "<stdlib.h>"
 include: "<stdio.h>"
 include: "<unistd.h>"
 
@@ -65,6 +67,31 @@ ExtraChecks:
             tools\open(10 "Ошибка разбора JSON")
             check.screen\step("\033" "a.json")
             return: check.terminal\close()
+        photos:
+            if: Panels.folder\prepare("photos") = 0
+                return: 1
+            n :size_t 0U
+            data :@char (cast: (@char) c.tdefl_write_image_to_png_file_in_memory("\177\000\000\200\100\050\020\377" 2 1 4 @n))
+            if: data = 0
+                return: 1
+            ok :int check.file\write("Left/A.png" data n) && check.file\write("Left/B.png" data n)
+            c.free(data)
+            if: ok = 0 || Panels.test\open() = 0
+                return: 1
+            check.window\resize(180 38)
+            check.screen\step("" "A.png")
+            check.screen\step("\033[B\033[2~\033[B\033[2~" "2 selected")
+            tools\open(12 "Фото · Исходники")
+            check.screen\step("\033OS1\r\033[17~" "A.png.lmx-1.jpg")
+            check.screen\step("\033[15~" "Проба без записи")
+            check.line\has(0 "2 × 1 → 1 × 1")
+            Panels.expect\that((c.access("Left/A.png.lmx-1.jpg" c.F_OK) != 0) "Trial published a file" "A.png")
+            check.screen\step("\033OQ\r" "записано 2 · ошибок 0")
+            Panels.expect\that((c.access("Left/A.png.lmx-1.jpg" c.F_OK) = 0 && c.access("Left/B.png.lmx-1.jpg" c.F_OK) = 0) "Missing photo copies" "A.png")
+            check.screen\step("\033OQ\r" "записано 0 · ошибок 2")
+            check.line\has(0 "Имя занято")
+            check.screen\step("\033" "A.png.lmx-1.jpg")
+            return: check.terminal\close()
     start:
         return: int
         run:
@@ -73,6 +100,8 @@ ExtraChecks:
             if: cases\markdown()
                 return: 1
             if: cases\json()
+                return: 1
+            if: cases\photos()
                 return: 1
             c.puts("PASS Extra panels PTY")
             return: 0

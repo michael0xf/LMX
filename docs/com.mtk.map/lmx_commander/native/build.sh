@@ -210,6 +210,16 @@ CFLAGS="$CFLAGS -I$here/panels -I$earth -I$vendor/expat/lib -DXML_STATIC"
 objects="$objects $dir/geodesic.o"
 CFLAGS="$CFLAGS -I$vendor/xxhash -I$vendor/md4c/src -I$vendor/jsmn"
 LMX_CSOURCES="$LMX_CSOURCES $vendor/xxhash/xxhash.c $vendor/md4c/src/md4c.c"
+photo_flags=
+if [ "${NC_SDL:-0}" != 1 ] && [ -z "${NC_MIRROR_RUNTIME:-}" ]; then
+    photo_flags=-DNC_IMAGE_TERMINAL
+else
+    CFLAGS="$CFLAGS -DNC_PHOTO_WEBP"
+fi
+for unit in port_photo port_photo_job; do
+    "${CC:-tcc}" $vf -std=c99 -I"$vendor/stb" $photo_flags -c "$here/photo/$unit.c" -o "$dir/$unit.o"
+    objects="$objects $dir/$unit.o"
+done
 qr=$vendor/qrcodegen/c
 scan=$vendor/quirc/lib
 CFLAGS="$CFLAGS -I$qr -I$scan"

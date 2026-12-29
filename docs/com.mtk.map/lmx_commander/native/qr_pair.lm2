@@ -1,3 +1,4 @@
+include: "<photo/port_photo_job.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
@@ -48,6 +49,8 @@ NcPair:
                 NcMarkdown.session\release()
             if: State\kind = 15
                 NcJsonNav.session\release()
+            if: State\kind = 16
+                NcPhotos.session\release()
             if: State\kind = 12
                 NcGpsUi.session\release()
             if: State\kind = 9
@@ -68,6 +71,9 @@ NcPair:
                 return: 1
             if: p\menu != 0
                 NcWindow.listing\close(p)
+            if: (kind = 8 || kind = 10 || kind = 16) && c.nc_ph_inflight()
+                NcWindow\State\note := "Завершается обработка фото"
+                return: 1
             State\kind := kind
             if: kind >= 10
                 c.nc_panel_zoom := kind
@@ -84,6 +90,8 @@ NcPair:
             if: kind = 14 && NcMarkdown.session\open()
                 return: 1
             if: kind = 15 && NcJsonNav.session\open()
+                return: 1
+            if: kind = 16 && NcPhotos.session\open()
                 return: 1
             if: kind = 12 && NcGpsUi.session\open()
                 return: 1
@@ -111,6 +119,8 @@ NcPair:
                 return: NcMarkdown.surface\paint(p selected)
             if: State\kind = 15
                 return: NcJsonNav.surface\paint(p selected)
+            if: State\kind = 16
+                return: NcPhotos.surface\paint(p selected)
             if: State\kind = 12
                 return: NcGpsUi.surface\paint(p selected)
             if: State\kind = 9
@@ -133,6 +143,8 @@ NcPair:
                 return: NcMarkdown.bar\paint(w y)
             if: State\kind = 15
                 return: NcJsonNav.bar\paint(w y)
+            if: State\kind = 16
+                return: NcPhotos.bar\paint(w y)
             if: State\kind = 12
                 return: NcGpsUi.bar\paint(w y)
             if: State\kind = 9
@@ -154,6 +166,8 @@ NcPair:
                     NcWindow.chat\close(other)
                     State\chat := 0
                     return: 1
+            if: State\kind = 16 && NcPhotos\State\mode != 0 && State\chat = 0
+                return: NcPhotos.key\press(k)
             if: State\kind = 10 && NcPdfUi\State\mode != 0 && State\chat = 0
                 return: NcPdfUi.key\press(k)
             if: State\kind = 11 && NcAudioUi\State\mode != 0 && State\chat = 0
@@ -197,6 +211,8 @@ NcPair:
                 return: NcMarkdown.key\press(k)
             if: State\kind = 15
                 return: NcJsonNav.key\press(k)
+            if: State\kind = 16
+                return: NcPhotos.key\press(k)
             if: State\kind = 12
                 return: NcGpsUi.key\press(k)
             if: State\kind = 9

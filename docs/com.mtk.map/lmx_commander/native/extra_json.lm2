@@ -127,6 +127,10 @@ NcJsonNav:
         k :int
         return: int
         press:
+            if: k = 2000
+                input :@char NcConsole.text\key()
+                if: input[0] = 32 || (input[0] >= 48 && input[0] <= 57)
+                    k := input[0]
             if: k = 27
                 return: NcReadView.exit\close()
             if: k = 1005

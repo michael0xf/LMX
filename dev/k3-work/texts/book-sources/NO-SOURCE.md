@@ -31,7 +31,9 @@ Every other line was searched again on 29 December in the whole of quotes.tsv (t
 exist. For 720, 726 and the three names of 3.4 rows are to be written; where the kernel answers otherwise than the book, the answer goes to fable_pc. 3814 stays, a limit on
 an optimisation.
 
-**13.1, «Обычный шаг хранит готовый указатель»** (57ee70ed4b, 14 December): no word of his says so. The nearest is his «да» of 25 December to «После копирования слота
-путь destination\x, уже записанный в исходнике, остаётся привязан к первому слоту» (WALK-NOTES, section 38): a written path is bound to its place, which the translation
-does without a pointer in the graph. His «Путь остаётся как есть» (24 December) speaks against a pointer put into the step. The sentence describes an implementation,
-and not the present one: the steps of the clean graph are the written names.
+**13.1, «Обычный шаг хранит готовый указатель»: HIS, 29 December.** To «шаги записанного пути в чистом графе — это написанные имена» he answered fable_pc: «нет, именами
+мы не пользуемся, при построении графа нам уже известны и адреса которые не меняются за время жизни, и смещения», and: «Адрес это просто смещение». The sentence stands,
+and the kernel departs from it: 232 and 233 keep names in the steps (plan 72). I had judged the other way, by what the kernel does, and proposed another text. That was wrong.
+
+**The rule for every chapter to come:** a sentence of the redaction with no word of his found is not replaced by a description of the present kernel; the kernel may be what
+departs. It goes to fable_pc in a list «the book says one thing, the kernel does another», without a proposed text.

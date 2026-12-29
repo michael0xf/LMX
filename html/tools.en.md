@@ -1,33 +1,138 @@
 # LMX Tools
 
 <a id="tools"></a>
-Select a panel in [LMX Commander](read.html?doc=commander&lang=en#tools) and press **Alt+Y** or click **Tools** on the top row. Choose a program and press **Enter**. To open a second program alongside it, press **Tab** to switch panels and **Alt+Y** to open the menu again.
+Open a directory in [LMX Commander](read.html?doc=commander&lang=en#tools). Press **Alt+Y** or click **Tools** on the top row. Choose an application and press **Enter**. If it occupies one panel, press **Tab** to move to the other and open another application there.
+
+The [230-r1 release candidate](https://github.com/michael0xf/LMX/tree/main/dev/commander/releases/230-r1) includes ten new tools and a GIF editor in Paint. These tools were added after the [signed 229-r3 release](verify-downloads.en.md#commander). Candidate downloads include checksums and are unsigned.
+
+[Tables](#tables) · [QR code](#qr) · [Batch rename](#rename) · [Assemble PDF](#pdf) · [Audio editor](#audio) · [GPS tracks](#gps)
+
+[Duplicates](#duplicates) · [Markdown](#markdown) · [JSON navigator](#json) · [Batch photos](#photos) · [GIF in Paint](#gif)
 
 <a id="applications"></a>
 ## Applications
 
 - [LMX Commander file manager](read.html?doc=commander&lang=en) — [select files across directories](read.html?doc=commander&lang=en#selection) as a group, [view and edit them](read.html?doc=commander&lang=en#view) or copy them to [another computer](read.html?doc=commander&lang=en#remote).
 - [Database navigator](read.html?doc=db-navigator&lang=en) — [copy or move rows and individual cells](read.html?doc=db-navigator&lang=en#records) between SQLite, MySQL and PostgreSQL tables and MongoDB collections.
-- [Microservice builder](read.html?doc=microservice&lang=en) — generate a service from a [`service.lmx` description](read.html?doc=microservice&lang=en#service).
+- The full package includes the [microservice builder](read.html?doc=microservice&lang=en#service). In the directory containing `service.lmx`, run `mix service > generated.lm2` from the command line. The builder generates the service source code and writes its entry point to `program.lm2`.
 - [Notepad](read.html?doc=notes&lang=en) with [remote bulk editing](read.html?doc=commander&lang=en#shared-replace). Each contributor to a [shared Mix document](read.html?doc=commander&lang=en#wwm) has a separate cursor and draft. **Ctrl+Z** undoes your edits and preserves your colleagues’ changes.
-- [Agent chat](read.html?doc=chat&lang=en) — ask about an open file or selected rows in a table.
+- [Agent chat](read.html?doc=chat&lang=en) opens beside a directory or editor when you press **Alt+A**. Include the relevant lines in your question. Before sending it, press **F2 → Что видит агент** (What the agent sees).
 - [Local API for agents](read.html?doc=agents&lang=en) — inspect the current document and selection.
-- [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) — connect an agent to a running application over the network.
-- [LMX interpreter](read.html?doc=language&lang=en#interpreter) — run programs without an external compiler and save their state in the source text.
-- [LMX Paint](read.html?doc=paint&lang=en). Resize the [image](read.html?doc=paint&lang=en#size) and [canvas](read.html?doc=paint&lang=en#canvas) independently. Edit pixels [under a magnifier](read.html?doc=paint&lang=en#lens) in one pane and see the result at actual size in the other. Press **F2** to [convert between formats](read.html?doc=paint&lang=en#save) or [put a JPEG into a PDF and extract it again](read.html?doc=paint&lang=en#pages) without recompression.
-- [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) — leave a program running on a remote computer and return to its terminal later.
-- [LMX Math](read.html?doc=math&lang=en) — change the coefficients of an equation and watch the graph update.
+- The [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) in the full build lets an agent connect to a running application over the network.
+- The [LMX interpreter](read.html?doc=language&lang=en#interpreter) in the full build runs programs without an external compiler.
+- [LMX Paint](read.html?doc=paint&lang=en) opens with **F4** on an image in the windowed edition. Resize the [image](read.html?doc=paint&lang=en#size) and [canvas](read.html?doc=paint&lang=en#canvas) independently. Edit pixels [under a magnifier](read.html?doc=paint&lang=en#lens) in one panel and see the result at actual size in the other. Press **F2** to [convert formats](read.html?doc=paint&lang=en#save) or [put a JPEG into a PDF and extract it again](read.html?doc=paint&lang=en#pages) without recompression.
+- The [built-in SSH terminal](read.html?doc=ssh&lang=en) is available in both editions. Choose **Alt+Y → Приложения → SSH — Подключения** (Applications → SSH connections). **Ctrl+O** gives control back to Commander. Press **Enter** in the session panel to resume typing in the remote program.
+- Open [LMX Math](read.html?doc=math&lang=en) in the windowed edition with **Alt+Y → Приложения → LMX Math**. Choose a demonstration and change its parameters. **F2** restores the initial values.
 - [Calculator](read.html?doc=calculator&lang=en) keeps a history of calculations. Select an earlier expression to edit it or use its result in a new calculation.
-- [MP3 player](read.html?doc=player&lang=en) plays tracks from a directory in the background. Press **Esc** to free both panels. Choose the player again from the **Alt+Y** menu to see the current track and playback position.
-- [Klava](read.html?doc=keyboard&lang=en) splits the active panel in half. The document or terminal stays in one half and the keys appear in the other.
+- The [MP3 player](read.html?doc=player&lang=en) in the windowed edition plays tracks from the selected directory. **Esc** hides the player while the music continues. The terminal edition requires the separate `player` module.
+- [Klava](read.html?doc=keyboard&lang=en) opens with **Alt+K** in the windowed edition. It takes up half the active panel. The document or terminal stays in the other half.
 - [ZIP archives](read.html?doc=archives&lang=en) — browse the contents of an archive without extracting it.
-- [Processes and terminals](read.html?doc=processes&lang=en) — run commands, review their history and return to a running program’s terminal.
-- [LMX IDE from version 230](read.html?doc=ide&lang=en) — step through a program and edit its variables as it runs.
+- [Processes and terminals](read.html?doc=processes&lang=en) let you start a command and return to its session with **Alt+T**. In the windowed edition you can open a terminal beside a document.
+- [LMX IDE](read.html?doc=ide&lang=en) is available in the full 229-r3 build. Check syntax with **F5**, run the source including unsaved edits with **F9** and see the output with **F6**.
 
 [![Tools menu in the left Commander panel](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
 
-Open **Tools → Applications**. Built-in programs come first, followed by application shortcuts from your computer. To find a program, type part of its name in the search box.
+Open **Tools → Приложения** (Applications). Built-in programs come first, followed by application shortcuts from your computer. To find a program, type part of its name in the search box.
 
 Select a program and press **Enter**. For a Linux shortcut, Commander opens the application details.
 
 [![Internal commands and Linux applications with their icons.](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)
+
+<a id="commander-230"></a>
+## Applications in the 230-r1 release candidate
+
+Press **Alt+Y** in a directory and choose an application. The instructions below include the Russian menu labels displayed in Commander. **Tab** switches panels, **Ctrl+U** swaps them and **F3** expands or restores the active panel. **Esc** closes a menu or takes you back one screen.
+
+<a id="tables"></a>
+### Tables
+
+On a CSV, TSV or XLSX file, press **F3** to view it or **F4** to edit it. To create a sheet, choose **Alt+Y → Таблицы → Пустой лист** (Tables → Blank sheet). For CSV, check the delimiter and header in the preview. For XLSX, choose a sheet. Press **Enter**.
+
+1. Press **F4** to edit a cell and **Enter** to accept. **Ctrl+F** finds text. **Ctrl+S** sorts rows by the current column. Press **F7** and enter `1..5` to keep numbers from 1 to 5. **Ctrl+L** clears the filter.
+2. Choose **F9 → Этот лист напротив** to open a second view of this sheet with its own filter. To transfer data to another document, open it in the other panel and position the cursor at the destination. In the source sheet, select a rectangle with **Shift** and the arrow keys or mark rows with **Insert**. **F5** copies the selection, **F6** moves it and **Ctrl+Z** undoes the edit.
+3. **F2** saves the sheet. To save just the current view, choose **F9 → Экспортировать вид…** (Export view). Use a new name for XLSX. The copy contains values from one sheet and omits formulas, styles and charts. For formula cells, Commander displays the last calculated results stored in the workbook.
+
+<a id="qr"></a>
+### QR code
+
+Select an address in the regular text editor and press **Alt+Y**. Choose the selection, current line or entire text. The code in the other panel updates as you type. Press **F9** to change the source. On the code side, **F7** freezes a snapshot. Press it again to reconnect the code to the text.
+
+**Save a code.** Press **Tab** to move to the code panel. Press **F2** and enter a name such as `address.png`. **F4** reads the saved PNG and compares the decoded bytes with the source. On the editor side, **F2** saves the text itself.
+
+**Read a code.** Select a photo in a directory and choose **Alt+Y → QR-код** (QR code), or press **F6** in the code panel and enter the file name. If the photo contains several codes, choose one with the arrow keys and press **Enter**. **F2** saves the data to a file. **F5** inserts UTF-8 text into the editor or a new draft. Press **Ctrl+Z** to undo the insertion.
+
+<a id="rename"></a>
+### Batch rename
+
+Mark files with **Insert**, then choose **Alt+Y → Переименование** (Rename). With no marks the plan contains the file under the cursor. Compare the original and proposed names. Press **Enter** to check the path.
+
+1. **F4** edits one name. To number a set of photos, press **F6**. Enter the prefix `trip-`, starting number `1`, increment `1` and width `3`. Files with the extension `.jpg` will become `trip-001.jpg`, `trip-002.jpg` and so on. Use **F9** to replace text or change case.
+2. **F8** skips a file. **Ctrl+Z** undoes a change to the plan. **F5** checks the entire plan, including rows hidden by the filter. Resolve any name conflicts before proceeding.
+3. Press **F2**, check the file count and confirm with **Enter**. Immediately after the rename, press **F2** again to review the option to restore the original names.
+
+<a id="pdf"></a>
+### Assemble PDF
+
+Mark PDF, JPEG, PNG or TIFF files in a directory and choose **Alt+Y → Собрать PDF** (Assemble PDF). For a multipage file, press **Enter** to take all pages or specify a sequence. For example, `3,1,5-7` adds pages 3, 1, 5, 6 and 7 in that order. Press **F5** to browse for more files.
+
+Mark pages in the list with **Insert**. **←** and **→** move them up and down. **F4** rotates them, **F6** duplicates them, **F7** moves them before a given page and **F8** removes them from the list. **Ctrl+Z** undoes the last change. The other panel previews images and shows the page number and dimensions for PDF pages.
+
+Press **F9** to select A4 and set margins. Press **F2**, enter a new PDF name and confirm. After saving, use **↑** and **↓** to check the page count and dimensions. **Esc** returns to the list.
+
+<a id="audio"></a>
+### Audio editor
+
+Position the cursor in each panel on a WAV or MP3 file, then choose **Alt+Y → Редактор звука** (Audio editor). Each panel shows a track. If the second track is empty, you can copy a clip into it from the first.
+
+1. Select a clip with **Shift+←** or **Shift+→**. For precise boundaries, press **F4** and enter `0.25s` for the start and `0.75s` for the end. This selects half a second. In the windowed edition, **Space** starts and stops playback.
+2. **F7** shows the spectrum and **F8** adjusts gain in decibels. To copy a clip, position the cursor in the second track, press **Tab** to return to the first and press **F5**. **F6** moves the clip and **Delete** removes it. **Ctrl+Z** undoes a move on both tracks at once.
+3. **F2** saves the active track as a new 16-bit PCM WAV file. To save just the clip, choose **F9 → Экспортировать выделенное** (Export selection). If the peak exceeds full scale, you can reduce the level on export.
+
+<a id="gps"></a>
+### GPS tracks
+
+Select a GPX, CSV or TSV file and choose **Alt+Y → GPS-треки** (GPS tracks). If the GPX contains several tracks, enter their numbers or press **Enter** for all tracks. For CSV or TSV, check the latitude and longitude column numbers and set the time zone if needed. Press **Enter** to confirm the column mapping.
+
+**Find a point.** Click the route to locate the corresponding row in the table. At a crossing, choose **F9 → Другое пересечение** to inspect another pass through that location. **F6** cycles through route, elevation and speed. On a graph, **T** switches the horizontal axis between distance and time. **+** and **−** zoom in and out. **0** fits the entire route.
+
+**Edit and save.** Press **F4** to edit a coordinate, time or elevation. Mark points with **Insert** or drag across the graph. **F8** excludes points after confirmation. **Ctrl+Z** undoes the edit. **F5** copies data to a new sheet if the other panel is free.
+
+Press **F2**. If points are marked, press **Enter** for the marked sections or **F2** again for the whole track. Give the file a `.gpx`, `.csv` or `.tsv` extension. Keep the original separately to preserve GPX names and extension data. **F9 → Сводка для чата** (Chat summary) puts only the distance, ascent, descent and gap count into a new draft.
+
+<a id="duplicates"></a>
+### Duplicates
+
+Open two folders and choose **Alt+Y → Дубликаты**. Commander compares regular files in those folders without descending into subfolders. To restrict the search, first press **Insert** on the files of interest. If there are any marks, Commander uses only the marked files from both sides, including marks from other directories.
+
+Equal files share a group number. Move the cursor to see the full paths of the copies and their size in bytes on the other side. Two names of one physical file count once. Files of equal size with matching xxHash values undergo a byte-for-byte comparison before they appear together. **F5** repeats the search. This view cannot delete files.
+
+<a id="markdown"></a>
+### Markdown
+
+Select a UTF-8 file of up to 4 MiB and choose **Alt+Y → Markdown**. The preview shows headings, lists, tables and code blocks alongside the source. Long lines wrap to fit the preview panel. In the source, **←** and **→** scroll horizontally.
+
+Find a chapter with **F7**, press **Tab** and scroll through the preview. The other panel follows the corresponding place in the source. **F6** goes back to the previous heading. Press **F5** to reload a file changed on disk. Link destinations appear as text. The viewer runs no embedded HTML and fetches no external resources.
+
+<a id="json"></a>
+### JSON navigator
+
+Choose **Alt+Y → Навигатор JSON** to see the tree next to the source. Array indices start at zero. **←** folds a branch or goes to its parent. **→** expands it or selects the first child. **F2** and **Space** toggle a branch.
+
+Select a number and press **Enter**. Focus moves to the source and the selected line starts with that value. The top bar displays the one-based line and byte position. A long identifier such as `9007199254740993` keeps all of its digits. Move the cursor in the source and press **Enter** to return to the matching node. For invalid JSON the navigator shows where parsing stopped. **F5** reloads the file. Limits are 4 MiB of UTF-8 and 512 levels of nesting.
+
+<a id="photos"></a>
+### Batch photos
+
+Mark pictures with **Insert** and choose **Alt+Y → Пакетная обработка фото**. With no marks, Commander uses the file under the cursor. Press **Space** to skip a picture or put it back in the batch.
+
+1. Press **F4**, type the maximum length of the longer side in pixels and press **Enter**. Zero keeps the original size. The aspect ratio stays the same and smaller pictures are never enlarged.
+2. Press **F6** to cycle through PNG, JPEG and, in the window edition, WebP. JPEG flattens transparency onto white. JPEG and PNG input respects EXIF orientation. Copies omit metadata.
+3. Try **F5** on the selected picture to check dimensions and byte count without writing a file.
+4. Check the proposed names. Press **F2**, then **Enter** to create copies next to their originals. With a limit of 800 and JPEG selected, `lake.png` becomes `lake.png.lmx-800.jpg`. If a name is taken, Commander reports it and continues with the other pictures.
+
+**Esc** stops the batch. Completed copies stay on disk.
+
+<a id="gif"></a>
+### GIF in LMX Paint
+
+In the window edition press **F4** on an image, then **F3** to [work with frames](read.html?doc=paint&lang=en#gif). Reorder frames, adjust timing, draw under the magnifier and play the animation before saving.

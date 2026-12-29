@@ -500,12 +500,12 @@
       "Терминал SSH — командная строка и полноэкранные программы другой машины."
     ],
     "ide": [
-      "LMX IDE — inspect a running program and change the values of its variables.",
-      "LMX IDE — текст программы и значения её переменных во время исполнения."
+      "LMX IDE — check a program, run a draft and return to its source.",
+      "LMX IDE — проверка программы, запуск черновика и возврат к исходнику."
     ],
     "math": [
-      "LMX Math — from a parabola to the Lorenz attractor. Change the parameters or the program itself.",
-      "LMX Math — от параболы до аттрактора Лоренца. В каждом примере можно изменить и параметры, и саму программу."
+      "LMX Math — from a parabola to the Lorenz attractor. Change the parameters and compare the results.",
+      "LMX Math — от параболы до аттрактора Лоренца. Меняйте параметры и сравнивайте результаты."
     ],
     "chat": [
       "Agent chat — ask about the document, selection or recording in the current pane.",

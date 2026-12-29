@@ -1,6 +1,6 @@
 # Klava
 
-Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=en). Open a file with **F4**, then tap **⌨** at the right end of the search field or press **Alt+K**. Klava takes half the editor panel. The cursor stays in the document so you can start typing.
+Klava is the on-screen keyboard in the graphical version of [LMX Commander](read.html?doc=commander&lang=en). Select a text file such as `notes.txt` and press **F4**. Press **Alt+K** or tap the yellow **⌨** button at the right end of the search field. In a panel too shallow for a search bar, look for the button in the title bar. Klava takes half the editor panel and leaves the cursor in the text.
 
 [Size and position](#panel) · [Terminal input](#terminal) · [Layouts](#layouts) · [Symbols](#symbols) · [Shortcuts](#shortcuts) · [Typos](#typos)
 
@@ -9,38 +9,40 @@ Klava is the on-screen keyboard in [LMX Commander](read.html?doc=commander&lang=
 
 Tap **F3 Expand** at the bottom of the editor to fill the window or **F3 Restore** to return to the previous panel size. Klava resizes with the panel. Tap **^G Find** to search the text.
 
-Hold your phone upright and press **F3** to expand the editor across both panels. Open Klava. The document and the keyboard now share the screen equally.
+In a portrait window, press **F3** to expand the editor, then open Klava. The document fills the upper half of the window and the keys fill the lower half.
 
 [![Russian layout with the editor expanded](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard.png)
 
 The numbers always stay above the letters. In a narrow panel, **F1** through **F10**, **Á** (AltGr) and **⇪** (Caps Lock) sit above the numbers. When there’s room on the right, these twelve keys move there, three to a row.
 
-Turn the device sideways. If your hands cover the last line, tap **⇄** to move the keys above the document. Tap it again to move them back.
+If your hands cover the last line, tap **⇄** to move the keys above the document. Tap it again to move them back.
 
 [![Keys below the document](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide.png) [![Keys above the document after tapping ⇄](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-wide-flip.png)
 
-To close Klava and give the editor its full area back, tap **⌨** at the right end of the search field again or press **Alt+K**.
+Tap **⌨** again or press **Alt+K** to close Klava. Switching panels also closes the keyboard. Use the same shortcut in the other panel to open it there.
 
 <a id="terminal"></a>
 ## Typing commands while watching the output
 
-In graphical Commander, press **Ctrl+O** to open a [terminal](read.html?doc=commander&lang=en#terminal). Press **Alt+K**, type `pty cat -n` and tap **↵**. The program prints each line you enter with a line number.
+On Linux, press **Ctrl+O** to open a [terminal](read.html?doc=commander&lang=en#terminal) in the current panel. Press **Alt+K**, select **US**, type `pty cat -n` and tap **↵**. Type a line and tap **↵** again. The program prints the line with a number.
 
-Press **Ctrl+Tab** to move to the other panel and run `pty cat` there. Open Klava in that panel. The first terminal stays in full view.
+Press **Ctrl+Tab** to move to the other panel. Run `pty cat` there and press **Alt+K**. Your input now goes to the second terminal. The numbered lines remain visible in the first.
 
 [![Numbered lines on the left and a new line of Russian text on the right](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-panes.png)
 
-With the screen upright, press **F3** to expand the active terminal. Press **F3** again to see both sessions.
+Press **F3** or **Alt+Enter** to expand the active terminal across both panels. Use the same shortcut to see both sessions again.
 
 [![Expanded terminal with Klava](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-full.png) [![Both sessions after leaving full screen](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-portrait.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-portrait.png)
 
-To keep an eye on the output above, tap **⇄** in the lower terminal. The input line moves to the bottom edge of the screen.
+When the terminals are stacked, open Klava in the lower one and tap **⇄**. The keyboard moves between the two sessions, leaving the input line at the bottom of the window.
 
 [![Klava between two terminal sessions](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal-flip.png)
 
-In a wide, shallow panel, Klava opens on the right. Tap **⇄** to move it to the left. The neighbouring panel keeps its size.
+In a wide, shallow panel, Klava opens on the right. Tap **⇄** to move it to the left. The neighbouring panel keeps its size. Press **Ctrl+U** to swap the two panels. Klava moves with its terminal.
 
 [![Keys to the right of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side.png) [![Keys to the left of the command log](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-side-flip.png)
+
+To finish the example, press **Ctrl+D** on an empty line in each terminal to stop `cat`.
 
 <a id="layouts"></a>
 ## Typing α and São Paulo
@@ -71,7 +73,7 @@ To jump to the start of the file, tap **Ctrl**, **Fn** and **Hom** in sequence. 
 
 [![Line and page navigation with Fn active](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-fn.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-keyboard-fn.png)
 
-Tap **⇧** for one uppercase letter or **⇪** to lock uppercase. If you tap between keys, **⇧** stays active until you press a key.
+Tap **⇧** for one uppercase letter or **⇪** to lock uppercase. Tap **⇪** again to return to lowercase. If you tap between keys, **⇧** stays active until you press a key.
 
 <a id="typos"></a>
 ## Typo correction
@@ -80,9 +82,9 @@ Correction is off by default. Once you have set up [agent chat](read.html?doc=ch
 
 Klava accepts two kinds of corrections inside a word. It can swap adjacent letters (`freind` → `friend`) or remove an accidental duplicate (`keybooard` → `keyboard`). **Ctrl+Z** undoes the last correction and keeps the text you typed afterwards.
 
-The agent checks words of 5–32 lowercase letters in a single alphabet, Latin or Cyrillic, with at least one vowel. Correction works in [Notepad](read.html?doc=notes&lang=en), chat drafts and local `.txt`, `.text` and `.md` files. It skips commands, search queries and source code in the IDE.
+Eligible words contain 5–32 lowercase letters from one alphabet and at least one vowel. Klava recognises the Russian alphabet and Latin letters including `ã`, `ç` and `é`. While Klava is open, correction works in [Notepad](read.html?doc=notes&lang=en), chat drafts and local `.txt`, `.text` and `.md` files. It skips commands, paths, searches, SQL and source code in the IDE.
 
-To use a separate agent, set `LMX_KEYBOARD_URL` to the service address and `LMX_KEYBOARD_MODEL` to the model name. If neither variable is set, Klava uses the chat settings.
+To use a separate agent, set both environment variables. Use `LMX_KEYBOARD_URL` for the service address and `LMX_KEYBOARD_MODEL` for the model name. If only one variable is set or either is empty, correction stays off. To use the chat settings again, unset both variables and restart Commander.
 
 Klava comes with [graphical Commander for Linux and Windows](verify-downloads.en.md#commander). [Source code](https://github.com/michael0xf/LMX/tree/main/docs/com.mtk.map/lmx_commander/native/gui).
 

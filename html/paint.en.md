@@ -2,7 +2,7 @@
 
 Use LMX Paint to resize an image, extend or crop its canvas, and edit individual pixels under a magnifier. The left panel shows the image at actual size. The right panel shows a magnified detail. You can draw in either panel.
 
-[Image size](#size) · [Canvas size](#canvas) · [Editing under the magnifier](#lens) · [Colour and opacity](#colour) · [Converting images](#save) · [PDF and TIFF pages](#pages) · [Asking the agent](#agent)
+[Image size](#size) · [Canvas size](#canvas) · [Editing under the magnifier](#lens) · [Colour and opacity](#colour) · [Converting images](#save) · [GIF](#gif) · [PDF and TIFF pages](#pages) · [Asking the agent](#agent)
 
 In the graphical edition of [LMX Commander](commander.en.md#view), select a local image or PDF and press **F4**. If you opened the image with **F3**, press **F4** in the viewer.
 
@@ -57,11 +57,26 @@ Paint reads and writes the following formats.
 
 - **PNG, WebP, BMP, TGA, QOI and PAM** support colour images with transparency. Paint writes lossless WebP.
 - **JPEG** loses detail when recompressed. Paint copies an unchanged JPEG as is. When converting to JPEG, transparent areas appear on a white background.
-- **GIF** uses a palette of up to 256 colours. Paint opens the first frame of animated GIF and WebP files and saves a single frame.
+- **GIF** uses a palette of up to 256 colours. In 230-r1 Paint opens and saves [all GIF frames](#gif). WebP and GIF in 229-r3 are limited to the first frame.
 - **ICO** opens at the largest available size. To save an icon, use a canvas of up to 256 × 256 pixels.
 - **PBM** stores black and white, **PGM** stores greyscale, and **PPM** and **PNM** output colour without transparency.
 - **PSD** opens and saves as a single flattened image. **HDR** uses the editor’s precision of eight bits per colour channel.
 - **SVG** can contain a single embedded JPEG, PNG, GIF, WebP or BMP. Paint extracts the image at its original size. When saving an SVG, Paint embeds the original JPEG or a PNG.
+
+<a id="gif"></a>
+## Making a GIF animation
+
+In the **230-r1** window edition select a picture and press **F4**. To start with a blank canvas, choose **Alt+Y → LMX Paint** on a directory. Inside Paint, **F3** switches between drawing and frame controls. Each frame has its own delay, displayed in milliseconds next to the frame number.
+
+1. Draw a dot. Press **F3**, then **Insert** to put a copy after the current frame.
+2. Press **F3** to draw a second dot. Both frames retain the first dot. **Ctrl+Z** undoes the last drawing operation until you switch frames.
+3. Press **F3**, then **F4** and enter `25`. That means 25 hundredths of a second, or 250 ms. Press **Enter**.
+4. **←** and **→** select a frame, **↑** and **↓** move it. **Delete** removes the current frame while at least one other frame remains. Press **Space** to play and again to pause.
+5. Press **F2**, give the copy a new name ending in `.gif` and press **Enter**. Press **Esc** twice, select the copy and reopen it with **F4** to check it.
+
+To export a single frame, select it, press **F2** and use **Tab** to change .gif to .png. Only the selected frame is saved as RGBA8. The animation edits remain pending until you save the GIF separately.
+
+All frames share the same canvas. You can resize it while there is only one frame. The limits are 512 frames, 128 MiB of uncompressed frames and a 64 MiB file. GIF uses fully transparent or opaque pixels. Export recalculates the palette and loops the animation.
 
 <a id="pages"></a>
 ## PDF and TIFF pages

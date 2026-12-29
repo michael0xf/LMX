@@ -1,6 +1,6 @@
 # LMX Math
 
-Can you draw a spiral using only the straight sides of 96 squares? Open [LMX Commander](commander.en.md#tools), press **Alt+Y** and choose **Applications → LMX Math**. Press **7** in the **Demonstrations** menu.
+Can you draw a spiral using only the straight sides of 96 squares? In the graphical version of [LMX Commander](commander.en.md#tools), press **Alt+Y**, choose **Приложения → LMX Math** and press **7**.
 
 [Spiral of squares](#spiral) · [Chladni figures](#chladni) · [Demonstrations](#demos) · [Sunflower](#sunflower) · [Parabola](#parabola) · [Program](#program) · [What else to plot](#experiments) · [Asking about a plot](#agent)
 
@@ -82,31 +82,31 @@ Reflect the grid across its diagonal and subtract the reflection from the origin
 z :double H[i][j] - H[j][i]
 ```
 
-Wherever `i = j`, a value cancels itself. The diagonal therefore stays at zero. Gold marks the places where the difference is close to zero. What will happen to the other colours if you swap `m` and `n`?
+When `i = j`, we subtract a number from itself. The difference is always zero along the diagonal. Gold marks the places where the difference is close to zero. What happens to the other colours if you swap `m` and `n`? Use a third number as an intermediate value. The two parameters must stay distinct.
 
 Look for `spiral` and `chladni` in the [LMX Math source](../docs/com.mtk.map/lmx_commander/native/gui/math.lm2). The [Commander build script](../docs/com.mtk.map/lmx_commander/native/gui/math_seed.awk) expands these two matrix expressions into loops for the bootstrap translator.
 
 <a id="demos"></a>
 ## Demonstrations
 
-In the graphical version of [LMX Commander](commander.en.md#tools), press **Alt+Y** and choose **Applications → LMX Math**. Move the cursor over a name in the **Demonstrations** menu to preview the plot. Press **Enter** or type the menu item number. The demonstrations run without an agent connection.
+The **Демонстрации** menu lists eight experiments. Move through it with **↑**, **↓** or the mouse wheel to preview each plot on the right. Press **Enter**, click a name or type a number from **1** to **8** to open an experiment. All eight work offline.
 
-The parameters appear to the left of the plot. Select one with **↑** or **↓**. Press **←** or **→** to change it by one step, or turn the mouse wheel over the number. To enter a value, press **Enter**, type the number and press **Enter** again. Either a point or a comma works as the decimal separator.
+Two parameters appear to the left of the plot. Switch between them with **Tab**, **↑** or **↓**. Press **←** or **→** to change a value by one step, or turn the mouse wheel over the number. For an exact value, click the parameter or press **Enter**, type the number and press **Enter** to apply it. Either a decimal point or a comma works. Press **Esc** to cancel the edit.
 
-**Ctrl+Z** undoes the last change. **F2** restores the original values. Press **Esc** to return to the menu and **Esc** again to return to Commander.
+**Ctrl+Z** switches between the two most recent sets of values. **F2 Сначала** resets both parameters and clears the history. Press **Esc** to return to the list, then **Esc** again to close Math. **F10** closes Math immediately.
 
 [![Across the top are a parabola, a harmonograph and the Lorenz attractor. Below are Vogel’s sunflower, the Clifford attractor and a bifurcation diagram.](math-gallery.png)](math-gallery.png)
 
-| Menu item | Experiment |
+| Number and menu label | Experiment |
 | --- | --- |
-| **Parabola** | Pass two different parabolas through the same point. When does `y = 0` have just one root? |
-| **Harmonograph** | Two damped sine waves move a pen horizontally and vertically. Set `γ = 0` and change the frequency `ω` from 2.01 to 2. Which value of `ω` makes the pen close the curve sooner? |
-| **Lorenz** | Keep `σ = 10` and reduce `ρ` from 28 to 12. Each calculation starts at (1, 1, 1). Watch how the trajectory changes in the `xz` plane. |
-| **Vogel’s sunflower** | Arrange 1,200 seeds on eight rays by changing just the angle of rotation. |
-| **Clifford** | Each point determines the position of the next. Keep `β = 1.6` and turn the wheel one notch over `α`. How far did the bright folds move when the parameter changed by 0.01? |
-| **Bifurcations** | Set the limits to `left = 3.82` and `right = 3.86`. Three distinct branches emerge among the scattered points. Find where each branch splits in two. |
-| **[Spiral of squares](#spiral)** | Change the angle from 4° to −4°. What happens if you also set `q = 1`? |
-| **[Chladni figures](#chladni)** | Find two distinct integers `m` and `n` from 1 to 16 that make both diagonals light up. |
+| **1. Парабола (Parabola)** | Pass two different parabolas through the same point. When does `y = 0` have just one root? |
+| **2. Гармониограф (Harmonograph)** | Two damped sine waves move a pen horizontally and vertically. Set `γ = 0` and change the frequency `ω` from 2.01 to 2. Which value of `ω` makes the pen close the curve sooner? |
+| **3. Лоренц (Lorenz)** | Keep `σ = 10` and reduce `ρ` from 28 to 12. Each calculation starts at (1, 1, 1). Watch how the trajectory changes in the `xz` plane. |
+| **4. Подсолнух Фогеля (Vogel’s sunflower)** | Arrange 1,200 seeds on eight rays by changing just the angle of rotation. |
+| **5. Клиффорд (Clifford)** | Each point determines the position of the next. Keep `β = 1.6` and turn the wheel one notch over `α`. How far did the bright folds move when the parameter changed by 0.01? |
+| **6. Бифуркации (Bifurcations)** | Set the limits to `left = 3.82` and `right = 3.86`. Three distinct branches emerge among the scattered points. Find where each branch splits in two. |
+| **[7. Спираль квадратов (Spiral of squares)](#spiral)** | Change the angle from 4° to −4°. What happens if you also set `q = 1`? |
+| **[8. Фигуры Хладни (Chladni figures)](#chladni)** | Find two distinct integers `m` and `n` from 1 to 16 that make both diagonals light up. |
 
 <a id="sunflower"></a>
 ## Where did the spirals go?
@@ -115,14 +115,14 @@ Choose **Vogel’s sunflower**. Each new seed lies a little further from the cen
 
 Select `α`, press **Enter**, type `135` and press **Enter** again. Eight rays appear. Eight turns of 135° add up to 1,080°, exactly three revolutions. The ninth seed lies on the same ray as the first.
 
-Now press **→** to add one tenth of a degree to the angle. After eight steps the difference is already 0.8°. Further from the centre the bend in each ray is more pronounced. Choose **F2 Start over** to return the seeds to their original positions.
+Press **→** to increase the angle by a tenth of a degree. After eight turns the difference is already 0.8°. Further from the centre the bend in each ray is more pronounced. Press **F2 Сначала** to return the seeds to their original positions.
 
 <a id="parabola"></a>
 ## Two parabolas through one point
 
-Return to **Demonstrations** and choose **Parabola**. The values of `h` and `k` beside the plot of `y = (x − h)² + k` are both zero. The point (2, 4) is already marked. Turn the wheel up one notch over `h`. The vertex moves to the right. The value of `y(2)` falls from four to one. Turn on **F3 Show previous** to see both positions of the curve.
+Press **1** in the **Демонстрации** menu. Both parameters of `y = (x − h)² + k` start at zero. The yellow marker stays at (2, 4). Press **→** on the `h` row. The vertex moves to the right and `y(2)` drops from four to one. Press **F3 Показать прежний** to see the previous curve in purple. Only the parabola has this **F3** control.
 
-How can we make the parabola pass through (2, 0)? Increase `h` by one more unit. The parabola touches the axis at the desired point. Now press **Ctrl+Z** in the variable list. Leave `h` as it is and decrease `k` by one. The parabola passes through the same point and crosses the axis again elsewhere.
+How can we make the parabola pass through (2, 0)? Press **→** again. With `h = 2`, the parabola touches the axis at that point. Press **Ctrl+Z** to restore `h = 1`, then **↓** and **←** to set `k = −1`. The parabola now passes through the same point and crosses the axis again elsewhere.
 
 <a id="program"></a>
 ## The program behind the picture
@@ -132,7 +132,7 @@ The formula appears below each plot. Look for `sunflower` in the [LMX Math sourc
 <a id="experiments"></a>
 ## What else to plot in your own program
 
-Choose a calculation from the [LMX operator reference](operators.en.md) and put the parameter you want to vary beside the plot. To compare results, keep the previous curve on screen and draw the new one in a different colour.
+The following experiments are ideas for programs you can write using the [LMX operator reference](operators.en.md). The eight built-in demonstrations let you vary two numbers in a fixed formula.
 
 - **[Bézier curve](operators/math-linear--interpolation.en.md#family-bezier).** Fix the endpoints and drag one of the two control points. Draw tangents at both ends. Which tangent turns?
 - **[Derivative of a spline](operators/math-spline.en.md#purpose-derivatives).** Mark points along the curve at equal increments of the parameter. Beside it, plot the magnitude of the derivative vector. Wider gaps between marks indicate [faster motion](reading/splines.en.md#reading-content).
@@ -147,6 +147,6 @@ Choose a calculation from the [LMX operator reference](operators.en.md) and put 
 <a id="agent"></a>
 ## Why here?
 
-Set the interval on the bifurcation diagram to `3.82` through `3.86`. Each vertical line has its own value of `r`. Why are there several points on the same line?
+In **6. Бифуркации**, set `left = 3.82` and `right = 3.86`. Each vertical line has its own value of `r`. The program starts at `x = 0.32`, skips the first 320 iterations and plots the next 160. Why do some lines show just three points?
 
-Return to Commander and press **Alt+A** to open the [chat](chat.en.md#open). Give the formula and the limits of your interval in the question. For instance, “At `r = 3.84` I keep computing `x = r × x × (1 − x)`, starting at `x = 0.32`. Why do the same three numbers keep coming back?”
+Write down the formula and parameter values. Press **Esc** twice to return to Commander, then choose **Alt+Y → Чат**. Enter the question yourself in [chat](chat.en.md#open). For example, “At `r = 3.84` I keep computing `x = r × x × (1 − x)`, starting at `x = 0.32`. Why do the same three numbers keep coming back?”

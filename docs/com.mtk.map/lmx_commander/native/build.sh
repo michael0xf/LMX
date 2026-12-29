@@ -22,9 +22,10 @@ for name in document syntax tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
-# The local compact comparison omits the interpreter and network MCP.
-start=${LMX_START:-full}
-case "$start" in
+# LMX_START selects Commander features. Both variants need the kernel
+# graph, including the local build without the interpreter and network MCP.
+profile=${LMX_START:-full}
+case "$profile" in
     full)
         cp "$here/script.lm2" "$dir/src/modules/"
         generator=$root/lmx-dev/libraries/service/generator
@@ -138,7 +139,7 @@ case $with_db in
     0) printf '%s\n' 'NcWindow.app\run()' > "$dir/src/program.lm2" ;;
     *) echo 'LMX_DB_CLIENTS must be 0 or 1' >&2; exit 2 ;;
 esac
-printf '%s\n' 'recipe:' "    start: $start" '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
+printf '%s\n' 'recipe:' '    start: full' '    packages: modules door mcp db crypto install' '    product: "lmx.c"' \
     '    catalogue: "lmx.rows"' '    checks:' > "$dir/src/recipe.lm2"
 "$tool" "$dir/src/recipe.lm2" "$dir/src" "$dir/src/program.lm2" "$dir/product"
 . "$root/tools/lmx_dev/target_row.sh"
@@ -176,8 +177,8 @@ LMX_CSOURCES=
 sh "$app/prepare.sh" "$LMX_LIBRARIES" "$dir/prepared/dyad" "$dir/rows" || exit 2
 packages_apply "$dir/rows" "$dir/product/lmx.c" || exit 2
 # The navigator calls SQLite from C even if no interpreted db.sqlite
-# method survived the compact start. Use the same bundled implementation.
-if [ "$start" = compact ] && ! grep -Fq '#include <lmx_sqlite3.c>' "$dir/product/lmx.c"; then
+# method was emitted in the reduced application. Use the same bundled implementation.
+if [ "$profile" = compact ] && ! grep -Fq '#include <lmx_sqlite3.c>' "$dir/product/lmx.c"; then
     LMX_CSOURCES="$LMX_CSOURCES $vendor/sqlite3/lmx_sqlite3.c"
 fi
 # Keep vendor warnings separate from the generated product's strict flags.

@@ -59,6 +59,11 @@ jobs:
           "$out/lmx"
 
   commander:
+    strategy:
+      matrix:
+        profile: [full, compact]
+    env:
+      LMX_START: ${{ matrix.profile }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -102,7 +107,7 @@ jobs:
             third_party/lmx_c99_compact/vendor/xxhash
             third_party/lmx_c99_compact/vendor/xlsxio
             third_party/lmx_c99_compact/vendor/zlib
-      - name: Build Commander once and exercise the tools in both panels
+      - name: Verify the kernel graph and exercise the tools in both panels
         shell: bash
         run: |
           set -eu
@@ -119,5 +124,13 @@ jobs:
           mkdir "$out/waves"
           "$out/audio_check" "$out/waves"
           CC=gcc sh "$n/tests/rename_journal.sh" "$out/tool/lmx"
-          CC=gcc LMX_START=full LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
+          CC=gcc LMX_DB_CLIENTS=0 sh "$n/build.sh" "$out/tool/lmx" "$out/bin"
+          python3 - "$out/bin/lmx_commander.lmx" <<'PY'
+          from pathlib import Path
+          import sys
+          seed = Path('seed/linux/lmx.lmx').read_bytes()
+          kernel = seed[:seed.rindex(b'# The PROGRAM FILE of the build tool')]
+          if not kernel or not Path(sys.argv[1]).read_bytes().startswith(kernel):
+              raise SystemExit('Commander must retain the complete kernel graph in both profiles')
+          PY
           CC=gcc sh "$n/tests/pty.sh" "$out/tool/lmx" "$out/bin/lmx_commander" terminal table_panels qr_panels rename_panels pdf_panels audio_panels gps_panels extras

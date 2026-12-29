@@ -1,60 +1,45 @@
 # LMX IDE
 
-You want to change a coefficient from 0.75 to 0.8. The cursor is already on the variable name. Where did 0.75 come from? A file? An earlier calculation? If all you want to know for the moment is what a different coefficient would do, the question can wait.
+The editor shows `18`, but the program returned `17`. Which version did you run? Press **Ctrl+R** to read an exact copy of the source at launch, even if you never saved that version to disk.
 
-LMX IDE is a development environment where you can change data in a running [LMX program](language.en.md). Turn the mouse wheel over the value of the variable.
-
-[Opening a program](#open) · [Stepping](#step) · [Variables](#values) · [Undo](#undo) · [Agent](#agent)
+[Open a program](#open) · [Trial run](#values) · [Return to the source](#undo) · [Control execution](#step) · [Chat](#agent)
 
 <a id="open"></a>
-## Opening a program
+## Open a program
 
-Select a `.lmx` file in [Commander](commander.en.md#tools) and choose **Alt+Y → LMX IDE**. **F1** lists the source files in the directory. Choose the first entry to create a file. Press **Ctrl+T** to switch between open files or **Tab** to move to the other pane.
+In the full build of [Commander](commander.en.md#tools), select a `.lmx` file and choose **Alt+Y → LMX IDE**. The full 229-r3 build already includes the IDE in both windowed and terminal editions. It requires the built-in [LMX interpreter](language.en.md#interpreter).
 
-**F5** checks syntax without running the program. Press **Enter** on a diagnostic to move to the error. A call to an unknown method can be syntactically correct. You will see the reason for the failure when the program runs.
-
-**F9** checks and runs the text in the editor, including unsaved changes. **F6** shows the output and exit code. **F7** brings back the syntax check result. Press **F4** to return to the source.
-
-**F2** saves the file. The running program keeps its own copy. If you change the text, the title shows `modified since run`. Press **Ctrl+R** to read the version you ran and **F4** to return to your edits.
-
-Closing the IDE leaves the program running. **F8** asks for confirmation before stopping it. Pressing **F9** again offers a choice between keeping the current instance and replacing it.
-
-<a id="step"></a>
-## Stepping through a program
-
-**Ctrl+D** opens the calls and variables pane. Execution controls require a kernel with the debugger. Select the thread performing the calculation. A call to a compiled method counts as one interpreter step.
-
-| Command | Action |
-| --- | --- |
-| Pause | Wait for the next point at which you can inspect the data. |
-| Step | Advance to the [next such point](LMX_semantics.en.md#edit-api-step-result) and display the result. A step may cover an entire call. |
-| Continue | Resume execution where it stopped. |
-
-One function may call another, which in turn calls the first. The first function will appear twice on the call stack. Select one call and inspect its variables. Then select the other. The names are the same, but the numbers may be quite different.
+Press **F1** to list source files in the directory. Choose the first entry to create a file. **Ctrl+T** switches tabs and **Tab** moves to the other panel. **F2** saves the text after confirmation.
 
 <a id="values"></a>
-## Changing a value
+## Run an unsaved draft
 
-Back to the coefficient. Suppose the next operation multiplies 100 by that coefficient. Pause before the multiplication and point to the variable name. If the name could refer to several locations, choose the one you want in the variable list.
+Press **F1**, create `trial.lmx` and type these two lines.
 
-1. Set the increment to 0.05. The default is 1.
-2. Turn the wheel up one notch over the number 0.75. Check the new value.
-3. Choose **Step** to perform the multiplication. The result changes from 75 to 80.
+```lmx
+c.puts("draft-only")
+c.exit(17)
+```
 
-The **+** and **−** keys work like the wheel. Press **Enter** to type an exact value. The [type of the variable](LMX_semantics.en.md#assign-known) stays the same. LMX assignment rules apply. If you enter 300 for a `char`, the IDE shows both the number you entered, 300, and the value stored, 44. Assigning a fraction to an `int` leaves the value unchanged and displays the reason for the refusal.
-
-The first debugger lists simple values. Structure fields and individual array elements are outside its scope.
+1. Press **F5**. The message `Syntax OK` means the syntax check passed. The program has yet to run. Errors in method names or types may surface at run time.
+2. Press **F4** to return to the text, then **F9**. The IDE checks the current draft again and runs it in a separate process. The output shows `draft-only` and `[exit 17]`. The second line of the program sets exit code 17.
+3. Press **F4**, change `17` to `18` and look at the title. The label `modified since run` means that the text differs from the version you ran. **F6** shows the output from the previous run.
 
 <a id="undo"></a>
-## What Ctrl+Z undoes
+## Return to the source you ran
 
-In the variable list **Ctrl+Z** restores the previous coefficient if nothing has written to the variable in the meantime. The product you obtained is still 80. To get a new result, perform the multiplication again.
+Press **Ctrl+R**. The snapshot still contains `c.exit(17)`. It opens read-only. Press **F4** to return to the draft containing `c.exit(18)`. Press **F9** to see the new result. To save the edited source to disk, press **F2** in the editor.
 
-When a function returns, its local variable disappears. If you call the function again, undoing an earlier edit cannot affect a variable with the same name in the new call.
+Try adding an extra closing parenthesis and pressing **F9**. The new draft will fail the syntax check. Press **Enter** on the diagnostic to move to the error. **F7** shows the diagnostic again and **F6** shows the output from the previous run.
+
+<a id="step"></a>
+## Control execution
+
+If the program is still running when the **F9** check succeeds, the IDE asks `Stop and restart?`. Press **N** to leave the program running or **Y** to stop it and run the new draft. To stop the program without restarting it, press **F8** and confirm. Closing the IDE leaves the program running in Commander.
+
+In the full **229-r3** build and the **230-r1** candidate, **Ctrl+D** opens a screen with disabled debugger controls. Stepping, inspecting the call stack and editing a running program’s variables are unavailable in these IDE versions. Press **F4** to return to the editor.
 
 <a id="agent"></a>
-## Where did the coefficient come from?
+## Ask about the program
 
-Now you can return to the original question. Select the calculation, press **Alt+A** and attach the values of both factors. Check in the [chat](chat.en.md) which lines and values will accompany your question. Ask the agent to trace the coefficient back to its last assignment before the multiplication in the selected call. You can add another extract from the program if the agent needs it.
-
-You can compare a proposed edit with the original source and check a proposed number in the value editor. The program stays at the same step throughout.
+In the editor, press **Alt+A** to open [chat](chat.en.md). Include the relevant lines and diagnostic in your question. For example, ask where exit code 17 came from. Choose **F2 → Что видит агент** (What the agent sees) to review the question before sending it. **Esc** returns to the source.

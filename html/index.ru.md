@@ -1,6 +1,6 @@
 # Документы проекта LMX
 
-**Lingvamyxa (LMX)** — [формат хранения данных](read.html?doc=grammar&lang=ru#единая-запись-данных-и-разметки), [язык программирования](read.html?doc=language&lang=ru) и среда разработки и запуска приложений. Таблица, описание её столбцов и программа обработки таблицы записываются по одним и тем же правилам и могут входить в состав одного документа.
+**Lingvamyxa (LMX)** — [формат хранения данных](read.html?doc=grammar&lang=ru#graph-records-and-execution), [язык программирования](read.html?doc=language&lang=ru) и среда разработки и запуска приложений. Таблица, описание её столбцов и программа обработки таблицы записываются по одним и тем же правилам и могут входить в состав одного документа.
 
 **Программа как частный случай данных.** Средствами самого языка программа на LMX может модифицировать в процессе выполнения как содержимое таблицы, так и собственный код (Live Programming). Одни и те же фрагменты кода могут исполняться интерпретатором или компилироваться в машинный код.
 
@@ -26,7 +26,7 @@
 6. [Оригинальный двухпанельный навигатор по базам данных](read.html?doc=db-navigator&lang=ru). Одним нажатием **F6** вы [переносите выбранные ячейки или целые строки](read.html?doc=db-navigator&lang=ru#records) из одной базы в другую. В каждой панели можно работать с SQLite, MySQL, PostgreSQL или MongoDB. Порядок столбцов в таблицах может быть разным — Commander сопоставит их по именам.
 7. [Кроссплатформенный независимый терминал SSH](read.html?doc=ssh&lang=ru) позволяет запустить программу на другом компьютере, вернуться к файлам и в любой момент переключиться обратно в [работающий сеанс](read.html?doc=ssh&lang=ru#sessions).
 8. [LMX Math](read.html?doc=math&lang=ru) — меняйте параметры на ходу и сразу наблюдайте результат на графике. Задайте в [модели подсолнуха](read.html?doc=math&lang=ru#sunflower) угол поворота 135° — спирали превратятся в восемь лучей. [Идеи для своих программ](read.html?doc=math&lang=ru#experiments) — от спектра сигнала до орбиты спутника.
-9. [LMX IDE](read.html?doc=ide&lang=ru) (с версии 230) — [пошаговое выполнение программы](read.html?doc=ide&lang=ru#step) и [правка значений переменных](read.html?doc=ide&lang=ru#values) на ходу.
+9. [LMX IDE](read.html?doc=ide&lang=ru) — проверьте исходник, [запустите черновик](read.html?doc=ide&lang=ru#values) и вернитесь к сохранённому снимку программы.
 10. [Чат с агентом](read.html?doc=chat&lang=ru). Поручите ИИ сверить содержимое двух панелей, найти нужный файл и [предложить его скопировать](read.html?doc=chat&lang=ru#proposals). Подтверждаете операцию вы.
 11. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
@@ -37,4 +37,7 @@
     - [ИИ-чат](read.html?doc=chat&lang=ru) · [Локальный API](read.html?doc=agents&lang=ru) · [MCP-сервер по HTTP](read.html?doc=agents&lang=ru#mcp) · [Интерпретатор LMX](read.html?doc=language&lang=ru#interpreter)
     - [LMX Paint](read.html?doc=paint&lang=ru) · [Кроссплатформенный независимый терминал SSH](read.html?doc=ssh&lang=ru) · [LMX Math](read.html?doc=math&lang=ru) · [MP3-плеер](read.html?doc=player&lang=ru) · [Клава](read.html?doc=keyboard&lang=ru)
     - [Калькулятор](read.html?doc=calculator&lang=ru) · [Архивы ZIP](read.html?doc=archives&lang=ru) · [Процессы](read.html?doc=processes&lang=ru) · [LMX Tools](read.html?doc=tools&lang=ru#applications)
+    - [Кандидат 230-r1 без подписи · архивы и контрольные суммы](https://github.com/michael0xf/LMX/tree/main/dev/commander/releases/230-r1)
+    - [Таблицы](read.html?doc=tools&lang=ru#tables) · [QR-код](read.html?doc=tools&lang=ru#qr) · [Переименование](read.html?doc=tools&lang=ru#rename) · [Собрать PDF](read.html?doc=tools&lang=ru#pdf) · [Редактор звука](read.html?doc=tools&lang=ru#audio) · [GPS-треки](read.html?doc=tools&lang=ru#gps)
+    - [Дубликаты](read.html?doc=tools&lang=ru#duplicates) · [Markdown](read.html?doc=tools&lang=ru#markdown) · [Навигатор JSON](read.html?doc=tools&lang=ru#json) · [Обработка фото](read.html?doc=tools&lang=ru#photos) · [GIF в Paint](read.html?doc=tools&lang=ru#gif)
 14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)

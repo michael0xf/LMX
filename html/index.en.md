@@ -1,6 +1,6 @@
 # Project documents LMX
 
-**Lingvamyxa (LMX)** is a [data storage format](read.html?doc=grammar&lang=en#one-notation-for-data-and-marks), a [programming language](read.html?doc=language&lang=en) and an environment for developing and running applications. A table, its column definitions and the program that processes it all share the same notation and can form part of a single document.
+**Lingvamyxa (LMX)** is a [data storage format](read.html?doc=grammar&lang=en#graph-records-and-execution), a [programming language](read.html?doc=language&lang=en) and an environment for developing and running applications. A table, its column definitions and the program that processes it all share the same notation and can form part of a single document.
 
 **Programs as data.** An LMX program can use the language itself to modify both the contents of the table and its own code as it runs (Live Programming). The same code can run in the interpreter or be compiled to machine code.
 
@@ -26,7 +26,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
 6. [Database navigator](read.html?doc=db-navigator&lang=en) — [move selected cells or entire rows](read.html?doc=db-navigator&lang=en#records) from one database to another with a single press of **F6**. Open SQLite, MySQL, PostgreSQL or MongoDB in either pane. Commander matches columns by name even if their order differs.
 7. [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) — start a program on another computer, return to your files and switch back to the [running session](read.html?doc=ssh&lang=en#sessions) at any time.
 8. [LMX Math](read.html?doc=math&lang=en) — change parameters and watch the plot update. Set the angle between successive seeds in the [sunflower model](read.html?doc=math&lang=en#sunflower) to 135° and the spirals turn into eight rays. [Ideas for your own programs](read.html?doc=math&lang=en#experiments) range from plotting a signal’s spectrum to tracing a satellite’s orbit.
-9. [LMX IDE](read.html?doc=ide&lang=en) (from version 230) — [step through a program](read.html?doc=ide&lang=en#step) and [edit variable values](read.html?doc=ide&lang=en#values) as it runs.
+9. [LMX IDE](read.html?doc=ide&lang=en) — check the source, [run a draft](read.html?doc=ide&lang=en#values) and return to the snapshot you ran.
 10. [Agent chat](read.html?doc=chat&lang=en). Ask the agent to compare two panes, locate a file and [propose a copy](read.html?doc=chat&lang=en#proposals). You confirm the operation.
 11. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 12. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
@@ -37,4 +37,7 @@ For example, in a folder of drawings it helps to see the price of each part alon
     - [AI chat](read.html?doc=chat&lang=en) · [Local API](read.html?doc=agents&lang=en) · [MCP server over HTTP](read.html?doc=agents&lang=en#mcp) · [LMX interpreter](read.html?doc=language&lang=en#interpreter)
     - [LMX Paint](read.html?doc=paint&lang=en) · [Cross-platform, self-contained SSH terminal](read.html?doc=ssh&lang=en) · [LMX Math](read.html?doc=math&lang=en) · [MP3 player](read.html?doc=player&lang=en) · [Klava](read.html?doc=keyboard&lang=en)
     - [Calculator](read.html?doc=calculator&lang=en) · [ZIP archives](read.html?doc=archives&lang=en) · [Processes](read.html?doc=processes&lang=en) · [LMX Tools](read.html?doc=tools&lang=en#applications)
+    - [Unsigned 230-r1 candidate · downloads and checksums](https://github.com/michael0xf/LMX/tree/main/dev/commander/releases/230-r1)
+    - [Tables](read.html?doc=tools&lang=en#tables) · [QR code](read.html?doc=tools&lang=en#qr) · [Batch rename](read.html?doc=tools&lang=en#rename) · [Assemble PDF](read.html?doc=tools&lang=en#pdf) · [Audio editor](read.html?doc=tools&lang=en#audio) · [GPS tracks](read.html?doc=tools&lang=en#gps)
+    - [Duplicates](read.html?doc=tools&lang=en#duplicates) · [Markdown](read.html?doc=tools&lang=en#markdown) · [JSON navigator](read.html?doc=tools&lang=en#json) · [Batch photos](read.html?doc=tools&lang=en#photos) · [GIF in Paint](read.html?doc=tools&lang=en#gif)
 14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

@@ -18,7 +18,7 @@ also makes places repeatable. Compilation and start agree only if both read by o
 arena; what remains is what is open and waiting. A number needs the finder's list and a count; no estimate yet. A translation reads by the same method, on less text.
 
 **4. The first slice measurable alone, before Emit goes.** The Reader interns the spellings of the text into the owner's tables (today `Emit\spelled`, 0.19 G, and part of
-`reserved`): same graph, proved by equal generations and the judge; a refused text must leave no unused spelling, so it waits on fifth's neighbour arena. Then one class of records
+`reserved`): same graph, proved by equal generations and the judge; a refused text must leave no unused spelling, so it waits on the donor (step 3). Then one class of records
 at a time that the builder never changes, `Emit` keeping what already stands in the owner (as it does for `behind`), measured after each; `Emit` goes when nothing is left for it.
 Which class first is decided by the count of which records the builder replaces (not measured).
 
@@ -33,7 +33,7 @@ temporary of that kind.
 0. The judge: a count of records in the graph's arena that nothing reaches from its root, in a debug build, on the kernel and every program of the table (fable_pc).
 1. The list of every maker of a record in the Reader and the operators, by kind: stays / will be replaced / temporary (finder, haiku counts, fifth reads).
 2. The temporaries R touches become records from the builder's root (S4's part, decision D). No change of what is built.
-3. A refusal leaves the root and the graph's arena byte for byte (fifth's neighbour arena).
+3. A refusal leaves the root and the graph's arena byte for byte (the donor below; fifth).
 4. The Reader writes the spellings into the owner; then the records the builder never changes; `Emit` keeps what already stands there.
 5. The `:` Frames and literals: temporaries of the builder, the final record written at settle; `Emit` goes when nothing is left for it.
 Agreed before code with speed (one chunk: the Reader writes as a stream; the bound of 4 bytes of live memory a byte of source, tail returned) and fifth (72.1: one method for the

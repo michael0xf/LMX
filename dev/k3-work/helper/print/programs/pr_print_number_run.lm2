@@ -1,0 +1,7 @@
+# print texts (helper, 29 December 2026; opus's request, the contract of io.en.md, Output and diagnostics): print outputs the supplied values under the
+# output contract. One number: run.out holds 42 and a line end. Expected: exit 0.
+PrPrint:
+    return: int
+    run:
+        print(42)
+        return: 0

@@ -1,0 +1,8 @@
+# the root twin of pr_log_number_run (the same statement at root). Expected: exit 0; run.err holds 42; run.out is empty.
+log(42)
+PrPick:
+    x :int
+    return: int
+    of:
+        return: x
+PrPick\of(0)

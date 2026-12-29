@@ -1,0 +1,10 @@
+# the root twin of pr_print_values_run (the same statements at root). Expected: exit 0; run.out holds 6 9.
+S1 :int 3
+S2 :int 5
+print(1 + 2 + S1 S2 + 4)
+PrPick:
+    x :int
+    return: int
+    of:
+        return: x
+PrPick\of(0)

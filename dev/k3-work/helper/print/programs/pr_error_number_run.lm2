@@ -1,0 +1,7 @@
+# error records a diagnostic under the selected contract (io.en.md, Output and diagnostics); here it goes to stderr (opus, 29 December). One number: run.err
+# holds 42, and run.out is empty. Expected: exit 0.
+PrPrint:
+    return: int
+    run:
+        error(42)
+        return: 0

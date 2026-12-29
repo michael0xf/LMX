@@ -1,0 +1,7 @@
+# print of a text (opus, 29 December: a text prints its own bytes): text :[]char "two". Expected: exit 0; run.out holds two.
+PrPrint:
+    return: int
+    run:
+        text :[]char "two"
+        print(text)
+        return: 0

@@ -1,0 +1,9 @@
+# the root twin of pr_print_text_run (the same statements at root). Expected: exit 0; run.out holds two.
+text :[]char "two"
+print(text)
+PrPick:
+    x :int
+    return: int
+    of:
+        return: x
+PrPick\of(0)

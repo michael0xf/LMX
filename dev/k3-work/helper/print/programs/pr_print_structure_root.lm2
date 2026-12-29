@@ -1,0 +1,13 @@
+# the root twin of pr_print_structure_run (the same statements at root). Expected: exit 0; the two blocks in run.out are equal.
+Row:
+    first :int 1
+    second :int 2
+print(@Row)
+text :[]char sys.toLmx(@Row)
+print(text)
+PrPick:
+    x :int
+    return: int
+    of:
+        return: x
+PrPick\of(0)

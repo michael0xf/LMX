@@ -1,0 +1,12 @@
+# print of a Structure (opus, 29 December: a Structure prints the text sys.toLmx writes, LMX_semantics 15.3.3). The Structure Row is printed, then the
+# text that sys.toLmx gives is printed; run.out holds the same text twice, one block each. Expected: exit 0; the two blocks are equal.
+Row:
+    first :int 1
+    second :int 2
+PrPrint:
+    return: int
+    run:
+        print(@Row)
+        text :[]char sys.toLmx(@Row)
+        print(text)
+        return: 0

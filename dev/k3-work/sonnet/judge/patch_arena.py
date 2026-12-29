@@ -98,6 +98,158 @@ for pattern in (r"(?m)^static int (l_Arena_arena_release_[0-9a-f]{16})\(KernelAr
     found = re.search(pattern, text)
     if found:
         text = text[:found.end()] + "    lm_end_if(%s);\n" % found.group(2) + text[found.end():]
+if "lm_meet_note" not in text:
+    # a tool with no Emit: the walker's chains find nothing
+    at = text.index("static void lm_who(uintptr_t key);\n")
+    text = text[:at] + "typedef struct { void * key; void * holder; void * from; void * made; } lm_meet_note;\nstatic lm_meet_note * lm_meets;\nstatic lm_meet_note * lm_meet_of(void * value) { (void) value; return 0; }\n" + text[at:]
+    text = text.replace("static void * lm_value_of(void * made);\n", "static void * lm_value_of(void * made) { (void) made; return 0; }\n", 1)
+gaps = """
+typedef struct { uintptr_t start; size_t used; unsigned char * map; KernelChunk * chunk; } lm_cm;
+static lm_cm * lm_cms; static size_t lm_cn;
+static int lm_cm_order(const void * x, const void * y) { uintptr_t a = ((const lm_cm *) x)->start, b = ((const lm_cm *) y)->start; return a < b ? -1 : a > b; }
+static lm_cm * lm_cm_of(uintptr_t at) {
+    size_t lo = 0, hi = lm_cn;
+    while (lo < hi) { size_t mid = (lo + hi) / 2; if (lm_cms[mid].start <= at) lo = mid + 1; else hi = mid; }
+    if (!lo) return 0;
+    lm_cm * c = &lm_cms[lo - 1];
+    return at - c->start < c->chunk->capacity ? c : 0;
+}
+typedef struct { uintptr_t p; size_t n; void * arena; void * from[8]; } lm_alloc;
+static lm_alloc * lm_allocs; static size_t lm_an, lm_acap; static int lm_noting = -1;
+static void lm_note_alloc(void * arena, void * p, size_t n) {
+    if (lm_noting < 0) lm_noting = getenv("LM_GAPS") != 0;
+    if (!lm_noting || !p) return;
+    if (lm_an == lm_acap) { lm_acap = lm_acap ? 2 * lm_acap : (1u << 20); lm_allocs = realloc(lm_allocs, lm_acap * sizeof(lm_alloc)); }
+    lm_alloc * e = &lm_allocs[lm_an++]; e->p = (uintptr_t) p; e->n = n ? n : 1; e->arena = arena;
+    void ** frame = (void **) __builtin_frame_address(0);
+    for (int i = 0; i < 8; i++) { e->from[i] = 0; if (frame) { e->from[i] = frame[1]; void ** up = (void **) frame[0]; frame = up > frame && (uintptr_t) up - (uintptr_t) frame < (1u << 24) && ((uintptr_t) up & 7) == 0 ? up : 0; } }
+}
+static void lm_from(const void * a, uintptr_t at, size_t len) {
+    for (size_t i = lm_an; i-- > 0; )
+        if (lm_allocs[i].arena == a && lm_allocs[i].p <= at && at < lm_allocs[i].p + lm_allocs[i].n) {
+            printf("GAP_FROM %zu %zu", len, lm_allocs[i].n);
+            for (int k = 0; k < 8 && lm_allocs[i].from[k]; k++) printf(" %p", lm_allocs[i].from[k]);
+            printf("\\n"); return; }
+    printf("GAP_FROM %zu 0 unknown\\n", len);
+}
+static void lm_mark(const void * at, size_t bytes) {
+    lm_cm * c = at ? lm_cm_of((uintptr_t) at) : 0;
+    if (!c) return;
+    size_t from = (uintptr_t) at - c->start;
+    for (size_t i = from; i < from + bytes && i < c->chunk->capacity; i++) c->map[i] = 1;
+}
+static void lm_mark_record(const KernelLmx * s) { if (!s) return; lm_mark((const char *) s - 8, 32); lm_mark(s->storage, 8 * s->length); }
+static void lm_gaps(KernelArena * a, KernelRootFields * r, uintptr_t * queue, size_t n, lm_set * seen, lm_set * typed, KernelLmx * fam_struct, KernelLmx * fam_chars)
+{
+    lm_cn = 0;
+    for (KernelChunk * c = a->first; c; c = c->next) lm_cn++;
+    for (KernelChunk * c = a->eternal_first; c; c = c->next) lm_cn++;
+    lm_cms = calloc(lm_cn + 1, sizeof(lm_cm));
+    size_t k = 0;
+    for (KernelChunk * c = a->first; c; c = c->next) lm_cms[k++] = (lm_cm) { (uintptr_t) c->bytes, c->used, calloc(c->capacity + 1, 1), c };
+    for (KernelChunk * c = a->eternal_first; c; c = c->next) lm_cms[k++] = (lm_cm) { (uintptr_t) c->bytes, c->used, calloc(c->capacity + 1, 1), c };
+    qsort(lm_cms, lm_cn, sizeof(lm_cm), lm_cm_order);
+    for (size_t at = 0; at < n; at++) {
+        uintptr_t v = queue[at];
+        KernelLmx * ty = ((KernelLmx **) v)[-1]; KernelTypeFields * tf = (KernelTypeFields *) ty->storage;
+        lm_mark((void *) (v - 8), 8);
+        if (tf->family == fam_struct && tf->bytes && *tf->bytes) lm_mark_record((KernelLmx *) v);
+        else if (tf->family == fam_chars) { lm_mark((void *) v, 24); lm_mark(((KernelLmx *) v)->storage, ((KernelLmx *) v)->length); }
+        else lm_mark((void *) v, tf->bytes ? *tf->bytes : 0);
+        lm_mark_record(ty);
+        for (size_t i = 0; i < ty->length; i++) { void * f = ((void **) ty->storage)[i]; if (f && lm_cm_of((uintptr_t) f)) lm_mark((char *) f - 8, 16); }
+    }
+    void ** tables[4] = { r->names, r->native, r->reserves, r->spellings_index };
+    for (int w = 0; w < 4; w++)
+        for (KernelLmx * table = tables[w] ? (KernelLmx *) *tables[w] : 0; table; table = table->length > 2 ? (KernelLmx *) ((void **) table->storage)[2] : 0) {
+            lm_mark_record(table);
+            KernelLmx * held = (KernelLmx *) ((void **) table->storage)[0];
+            lm_mark_record(held);
+            if (table->length > 1) { void * counted = ((void **) table->storage)[1]; if (counted) lm_mark((char *) counted - 8, 16); }
+            if (w == 3) for (size_t i = 0; i < held->length; i++) { KernelLmx * s = ((KernelLmx **) held->storage)[i]; if (s) { lm_mark((char *) s - 8, 32); lm_mark(s->storage, s->length); } }
+        }
+    lm_mark_record(a->root);
+    /* the arena's index of TYPEs: its arrays, and each description it holds with its values */
+    KernelTypeIndex * index = r->type_index ? (KernelTypeIndex *) *r->type_index : 0;
+    if (index) {
+        lm_mark((char *) index, sizeof *index);
+        lm_mark(index->heads, 8 * (index->mask + 1)); lm_mark(index->links, 8 * index->room); lm_mark(index->rows, 8 * index->room);
+        for (size_t i = 0; i < index->count; i++) {
+            KernelLmx * s = (KernelLmx *) index->rows[i];
+            if (!s || !lm_cm_of((uintptr_t) s)) continue;
+            lm_mark_record(s); lm_add(typed, (uintptr_t) s);
+            for (size_t q = 0; q < s->length; q++) { void * f = ((void **) s->storage)[q]; if (f && lm_cm_of((uintptr_t) f)) lm_mark((char *) f - 8, 16); }
+        }
+    }
+    size_t entries = 0, stray_bytes = 0, stray_entries = 0;
+    for (size_t c = 0; c < lm_cn; c++) {
+        KernelChunk * ch = lm_cms[c].chunk;
+        if (!ch->owned) continue;
+        KernelOwned * e = LM_OWNED_END(ch) - ch->owned;
+        for (size_t i = 0; i < ch->owned; i++, e++) {
+            entries++;
+            if (lm_has(seen, (uintptr_t) e->owner) || lm_has(typed, (uintptr_t) e->owner)) lm_mark(e->start, e->bytes);
+            else { stray_entries++; stray_bytes += e->bytes; }
+        }
+    }
+    printf("GAPS owner_entries=%zu of_unmarked_owners=%zu their_bytes=%zu\\n", entries, stray_entries, stray_bytes);
+    size_t pad = 0, pads = 0, zero = 0, zeros = 0, unreached = 0, unreacheds = 0, other = 0, others = 0, used = 0, marked = 0, former = 0, formers = 0;
+    size_t fam_bytes[4] = { 0 }, fam_count[4] = { 0 };
+    for (size_t c = 0; c < lm_cn; c++) {
+        unsigned char * m = lm_cms[c].map; const unsigned char * base = (const unsigned char *) lm_cms[c].start;
+        used += lm_cms[c].used;
+        for (size_t i = 0; i < lm_cms[c].used; ) {
+            if (m[i]) { marked++; i++; continue; }
+            size_t j = i; while (j < lm_cms[c].used && !m[j]) j++;
+            size_t len = j - i;
+            int blank = 1; for (size_t q = i; q < j; q++) if (base[q]) { blank = 0; break; }
+            size_t first = (i + 7) & ~(size_t) 7;
+            KernelLmx * ty = first + 8 <= j ? *(KernelLmx **) (base + first) : 0;
+            if (len < 8) { pad += len; pads++; }
+            else if (ty && lm_has(typed, (uintptr_t) ty)) {
+                {
+                    KernelLmx * rec = (KernelLmx *) (base + first + 8);
+                    if (unreacheds < 20) printf("GAP_RECORD len=%zu name:", len);
+                    for (KernelLmx * table = unreacheds < 20 && r->names ? (KernelLmx *) *r->names : 0; table; table = table->length > 2 ? (KernelLmx *) ((void **) table->storage)[2] : 0) {
+                        KernelLmx * held = (KernelLmx *) ((void **) table->storage)[0];
+                        for (size_t q = 0; q + 1 < held->length; q += 2) if (((void **) held->storage)[q] == (void *) rec) lm_say(r, fam_chars, (uintptr_t) rec, 0);
+                    }
+                    KernelTypeFields * rf = (KernelTypeFields *) ty->storage;
+                    if (unreacheds >= 20) ; else
+                    if (rf->family == fam_struct && rf->bytes && *rf->bytes) {
+                        printf(" structure length=%zu parent_reached=%d", rec->length, rec->parent ? lm_has(seen, (uintptr_t) rec->parent) : -1);
+                        for (size_t q = 0; q < rec->length && q < 4; q++) { uintptr_t w = ((uintptr_t *) rec->storage)[q]; printf(" cell%zu_reached=%d", q, w ? lm_has(seen, w) : -1); }
+                    } else printf(" value bytes=%zu", rf->bytes ? *rf->bytes : 0);
+                    printf("\\n");
+                }
+                lm_from(a, (uintptr_t) (base + first), len);
+                unreached += len; unreacheds++;
+                KernelTypeFields * tf = (KernelTypeFields *) ty->storage;
+                int f = tf->family == fam_struct && tf->bytes && *tf->bytes ? 0 : tf->family == fam_chars ? 1 : tf->bytes && *tf->bytes ? 2 : 3;
+                fam_bytes[f] += len; fam_count[f]++; }
+            else if (blank) { zero += len; zeros++; }
+            else {
+                /* a former storage of cells holds nothing but reached records and nulls */
+                int cells = len % 8 == 0 && first == i; size_t q;
+                for (q = i; cells && q < j; q += 8) { uintptr_t w = *(uintptr_t *) (base + q); if (w && !lm_has(seen, w)) cells = 0; }
+                if (cells) { former += len; formers++; } else { lm_from(a, (uintptr_t) (base + (first < j ? first : i)), len); other += len; others++; printf("GAP_OTHER len=%zu:", len); for (q = i; q < j && q < i + 24; q++) printf(" %02x", base[q]); printf("\\n"); } }
+            i = j;
+        }
+        free(lm_cms[c].map);
+    }
+    free(lm_cms);
+    printf("GAPS used=%zu marked=%zu padding=%zu(%zu) zero=%zu(%zu) unreached_records=%zu(%zu) other=%zu(%zu)\\n", used, marked, pad, pads, zero, zeros, unreached, unreacheds, other, others);
+    printf("GAPS former_cell_storages=%zu(%zu)\\n", former, formers);
+    printf("GAPS unreached by kind: structures=%zu(%zu) strings=%zu(%zu) values=%zu(%zu) atoms=%zu(%zu)\\n", fam_bytes[0], fam_count[0], fam_bytes[1], fam_count[1], fam_bytes[2], fam_count[2], fam_bytes[3], fam_count[3]);
+}
+"""
+ob = re.search(r"(?m)^static unsigned char \* (l_Arena_arena_count_alignment_owner_behind_[0-9a-f]{16})\(KernelArena \* arena, size_t count, size_t alignment, KernelLmx \* owner, size_t behind\)\n\{", text)
+tail = ""
+if ob:
+    name = ob.group(1)
+    text = text[:ob.start()] + "static unsigned char * lm_ob_orig(KernelArena * arena, size_t count, size_t alignment, KernelLmx * owner, size_t behind)\n{" + text[ob.end():]
+    tail = "\nstatic unsigned char * %s(KernelArena * arena, size_t count, size_t alignment, KernelLmx * owner, size_t behind)\n{\n    unsigned char * r = lm_ob_orig(arena, count, alignment, owner, behind);\n    lm_note_alloc(arena, r, count);\n    return r;\n}\n" % name
+    print("allocations noted")
 released = len(re.findall(r"\bl_Arena_arena_release_[0-9a-f]{16}\(builder\)", text))
 text = re.sub(r"\b(l_Arena_arena_release_[0-9a-f]{16})\(builder\)", r"(lm_rel(builder), \1(builder))", text)
 # where the builder reads a text in a shadow (fifth), the owner's arena is met by `owing` alone
@@ -336,6 +488,13 @@ static void lm_report(KernelArena * a, KernelLmx * root) {
       printf("STRUCTURES parent_elsewhere=%zu of_them_unreached=%zu walked=%zu\n", sp, spu, n); }
     printf("OTHER native_table=%zu reserves_table=%zu root_record=%zu\n", side[0], side[1], 32 + 8 * a->root->length);
 
+    { size_t wn = 0, wz = 0, ws = 0, wsz = 0;
+      for (void ** w = (void **) a->waiting_cells; w; w = (void **) w[1]) {
+          wn++; if (!w[3]) wz++;
+          KernelLmx * top = (KernelLmx *) w[0]; while (top && top->parent && top->parent != root) top = top->parent;
+          if (top && top->parent == root) { ws++; if (!w[3]) wsz++; } }
+      printf("WAIT nodes=%zu noword=%zu stand=%zu stand_noword=%zu\n", wn, wz, ws, wsz); }
+    if (getenv("LM_GAPS")) lm_gaps(a, r, queue, n, &seen, &typed, fam_struct, fam_chars);
     printf("BESIDE types=%zu type_bytes=%zu waiting=%zu waiting_bytes=%zu aimed=%zu owner_entry_bytes=%zu\n", types, type_bytes, waiting, 32 * waiting, aimed, 24 * owned);
     printf("OWNER chunks=%zu used=%zu owner_entries=%zu made_bytes=%zu\n", chunks, used, owned, used + owned * 24);
     printf("REACH records=%zu typeref=%zu structures=%zu slots=%zu atoms=%zu strings=%zu values_and_headers=%zu bytes=%zu\n", n, 8 * n, structures, slots, atoms, strings, values, reach);
@@ -362,6 +521,9 @@ static void lm_report(KernelArena * a, KernelLmx * root) {
     fflush(stdout);
 }
 '''
+end = re.search(r"(?m)^static [A-Za-z_]+ \* (l_Arena_chunk_to_ref_KernelOwned_end_[0-9a-f]{16})\(KernelChunk \* \w+\)$", text)
+assert wrapper.count("static void lm_report(KernelArena * a, KernelLmx * root) {") == 1
+wrapper = wrapper.replace("static void lm_report(KernelArena * a, KernelLmx * root) {", gaps.replace("LM_OWNED_END", end.group(1)) + "static void lm_report(KernelArena * a, KernelLmx * root) {")
 wrapper += """
 static KernelArena * lm_end_arena;
 static KernelLmx * lm_end_root;
@@ -389,5 +551,5 @@ static void lm_keep(KernelArena * a, KernelLmx * root)
 """
 wrapper += ("\nstatic int %s(KernelArena * arena, KernelLmx * root, size_t from, size_t * settled_out)\n{\n    int lm_r = lm_root_from(arena, root, from, settled_out);\n"
             "    if (from != 0U%s) { KernelLmx * top = root; while (top->parent) top = top->parent; fprintf(stderr, \"APPEND from=%%zu length=%%zu nested=%%d\\n\", from, root->length, top != root); lm_report(arena, top); lm_keep(arena, top); }\n    return lm_r;\n}\n") % (name, " && arena->shadow == 0" if owing else "")
-open(path, "w", encoding="utf-8").write(text + wrapper)
+open(path, "w", encoding="utf-8").write(text + wrapper + tail)
 print("patched", name, "release calls", released)

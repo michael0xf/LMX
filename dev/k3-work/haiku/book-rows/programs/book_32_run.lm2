@@ -1,0 +1,25 @@
+# book 32: Data already stored in a method must meet the immutable requirement; expected 47: the immutable mark stored inside stored() reads back unchanged.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    held :Other
+    outside :@Other @held
+    values :[4]int
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    return: int
+    stored:
+        immutable(mark :int 47)
+        return: mark
+    return: int
+    run:
+        return: stored()

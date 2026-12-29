@@ -1,0 +1,45 @@
+# book 36: Checking finishes before the entire immutable result is published; expected 26: the immutable box with its nested inner Structure is checked and published, and inner v reads back.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    immutable(held :Other)
+    outside :@Other @held
+    values :[4]int
+    Part:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    immutable(box :Part)
+    return: int
+    run:
+        return: box\inner\v
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

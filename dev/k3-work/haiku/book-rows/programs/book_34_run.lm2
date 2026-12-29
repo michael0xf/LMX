@@ -1,0 +1,22 @@
+# book 34: An immutable Array follows Array construction rules; expected 36: a fixed-length immutable array built from three supplied values reads its element 2 back as 36.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    held :Other
+    outside :@Other @held
+    values :[4]int
+    immutable(tab :[3]int (14; 25; 36))
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        total:
+            return: n + inner\v
+    return: int
+    run:
+        return: tab[2]

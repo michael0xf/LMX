@@ -1,0 +1,23 @@
+# book 53: independent also sets the new root's parent; expected 11: the root's parent is removed, so reach() cannot use probe_base and the call is refused.
+Other:
+    weight :int 12
+    return: int
+    peek:
+        return: weight
+Probe:
+    probe_base :int 45
+    held :Other
+    outside :@Other @held
+    values :[4]int
+    box:
+        n :int 23
+        inner:
+            v :int 26
+        link :@Other @held
+        return: int
+        reach:
+            return: n + probe_base
+    independent(root :box)
+    return: int
+    run:
+        return: root\reach()

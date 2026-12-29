@@ -1,0 +1,23 @@
+# book 120: sys.changeParent(@Struct, 0) removes the parent link; expected 76: after the removal Leaf still runs its own method, and its own count and nested deep field are unchanged, so both are summed.
+Other:
+    mark :int 61
+    cells :[3]int
+Branch:
+    weight :int 83
+Leaf:
+    count :int 47
+    inner:
+        deep :int 29
+    link :@Other @Other
+    ---
+    return: int
+    mine:
+        return: Leaf\count
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        sys.changeParent(@Leaf, @Branch)
+        sys.changeParent(@Leaf, 0)
+        return: Leaf\mine() + Leaf\inner\deep

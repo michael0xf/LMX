@@ -1,0 +1,41 @@
+# book 24: All references preserve its identity; qualification does not create a copy; expected 193: the book says the name and a pointer reach one object, so both reads give 61 and the total is 61 + 61 + 71 = 193.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Frozen:
+    immutable:
+        prim :int 61
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        alias :@Frozen @Frozen
+        return: alias\immutable\prim + Frozen\immutable\prim + Probe\get()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,40 @@
+# book 27: Its base TypeRef is retained; no separate immutable description is created for each base type; expected 209: the book says the base type stays, so two immutable ints of that type add to 138 and the total is 138 + 71 = 209.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        immutable: first :int 67
+        immutable: second :int 71
+        mine :int (first + second)
+        return: mine + Probe\get()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

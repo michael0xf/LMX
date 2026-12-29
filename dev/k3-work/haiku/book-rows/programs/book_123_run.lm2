@@ -1,0 +1,28 @@
+# book 123: the moveField method moves an existing Structure to a selected element of the destination parent; expected 76: the moved Structure keeps its name, so Dest\carried still reads count and nested deep, and the two are summed.
+Other:
+    mark :int 61
+    cells :[3]int
+Source:
+    weight :int 83
+    carried:
+        count :int 47
+        inner:
+            deep :int 29
+        link :@Other @Other
+        ---
+        return: int
+        peek:
+            return: weight
+Dest:
+    weight :int 59
+    spare:
+        hold :int 73
+    filler:
+        hold :int 67
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        Dest\moveField(@Source\carried, 2)
+        return: Dest\carried\count + Dest\carried\inner\deep

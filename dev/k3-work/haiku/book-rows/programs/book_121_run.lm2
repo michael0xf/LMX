@@ -1,0 +1,25 @@
+# book 121: a subsequent ordinary call of Struct takes its DATA from the resulting parent, and existing frames do not change; expected 106: after the change to Second, peek takes the weight of Second, and count is added.
+Other:
+    mark :int 61
+    cells :[7]int
+Branch:
+    weight :int 83
+Second:
+    weight :int 59
+Leaf:
+    count :int 47
+    inner:
+        deep :int 29
+    link :@Other @Other
+    ---
+    return: int
+    peek:
+        return: weight
+Probe:
+    ---
+    return: int
+    run:
+        outside :@Other @Other
+        sys.changeParent(@Leaf, @Branch)
+        sys.changeParent(@Leaf, @Second)
+        return: Leaf\peek() + Leaf\count

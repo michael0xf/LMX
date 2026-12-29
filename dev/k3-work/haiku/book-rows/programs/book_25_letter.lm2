@@ -1,0 +1,44 @@
+# book 25: An immutable external-resource descriptor does not prevent changes to the external resource itself; expected 219: the book says the resource stays changeable, so the write of 59 shows through the descriptor and the total is 53 + 59 + 107 = 219.
+Other:
+    tag :int 23
+    Inner:
+        deep :int 29
+Desc:
+    immutable:
+        extent :int 53
+        return: int
+        peek:
+            return: Other\tag
+Probe:
+    cells :[3]int [13 17 19]
+    link :@Other @Other
+    return: int
+    get:
+        return: cells[2] + link\tag + link\Inner\deep
+    return: int
+    run:
+        Other\tag := 59
+        return: Desc\immutable\extent + Desc\immutable\peek() + Probe\get()
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

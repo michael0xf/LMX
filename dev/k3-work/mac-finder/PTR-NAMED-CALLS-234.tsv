@@ -1,0 +1,43 @@
+# Вызовы с именованными аргументами `имя :=` через имя, объявленное как сигнатура (::) в дереве build/texts/mc/b234d. Только чтение. Однострочные вызовы; многострочные НЕ разобраны. Порядок входов типа НЕ снят (сигнатуры не выписаны). fxk_*: FxKernel в дереве b234d не объявлен (grep по tests, programs, kernel, всему дереву — пусто).
+файл	строка	вызов	аргументы
+tests/interpreter_control_words.lm2	61	G\g	a := 7
+tests/interpreter_control_words.lm2	62	g	a := 7
+tests/interpreter_control_words.lm2	70	G\h	n := 1
+tests/interpreter_control_words.lm2	71	h	n := 1
+tests/left_out_from_frame.lm2	17	f	a := 10
+tests/left_out_from_frame.lm2	27	Holder\f	a := 7
+tests/parser_random.lm2	1110	f	a := 1, b := 2
+tests/parser_random.lm2	1114	f	a := 1, b
+tests/parser_random.lm2	1145	f	a := 1 b := 2
+tests/parser_random.lm2	1145	f	a := 1 b
+tests/parser_random.lm2	1148	f	a := 1 b := 2
+tests/parser_random.lm2	1152	f	a := 1 b
+programs/book/p_e124_f.lm2	19	F\f	a := 7
+programs/book/e124.lm2	26	F\f	a := 7
+programs/rules/g0408_01a_interpreted.lm2	1	f	a := 1 b := 2
+programs/rules/g0408_01a_interpreted.lm2	1	f	a := 1, b := 2
+programs/rules/s1194_01a.lm2	1	f	1, a := 2
+programs/rules/s1194_01a.lm2	10	F\f	1, a := 2
+programs/rules/s1238_01b.lm2	12	F\f	a := 3
+programs/rules/s1190_01a_interpreted.lm2	1	f	b := 2, a := 1, c := 3
+programs/rules/s1190_01a_interpreted.lm2	10	F\f	b := 2, a := 1, c := 3
+programs/rules/s1190_01a_interpreted.lm2	12	F\f	a := 1, 2, 3
+programs/rules/s1190_01a_interpreted.lm2	14	F\f	1, b := 2, 3
+programs/rules/s1210_01a_interpreted.lm2	1	f	v := e
+programs/rules/s0602_01b.lm2	1	f	v := e
+programs/rules/g0408_01a.lm2	1	f	a := 1 b := 2
+programs/rules/g0408_01a.lm2	1	f	a := 1, b := 2
+programs/rules/s1190_01a.lm2	1	f	b := 2, a := 1, c := 3
+programs/rules/s1190_01a.lm2	10	F\f	b := 2, a := 1, c := 3
+programs/rules/s1190_01a.lm2	12	F\f	a := 1, 2, 3
+programs/rules/s1190_01a.lm2	14	F\f	1, b := 2, 3
+programs/rules/s1212_01a_interpreted.lm2	1	f	arg := @S
+programs/rules/s1212_01a.lm2	1	f	arg := @S
+programs/rules/s1238_01b_interpreted.lm2	12	F\f	a := 3
+programs/rules/s1210_01a.lm2	1	f	v := e
+
+# fxk_* (калл FxKernel\...): не в дереве, отказ объясняется отсутствием объявления
+tests/fxk_accepts.lm2	7	FxKernel\...	(см. файл)
+tests/fxk_accepts_model.lm2	17-18	FxKernel\...	(см. файл)
+tests/fxk_frameslot.lm2	7	FxKernel\...	(см. файл)
+tests/fxk_raise.lm2	7	FxKernel\...	(см. файл)

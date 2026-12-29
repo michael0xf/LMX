@@ -26,7 +26,8 @@ RuntimeLinks:
         group :@KernelLmx
         body :@KernelLmx
         init:
-            hook :@Emitter @(RuntimeLinks\dispatch\emit)
+            hook :@Emitter 0
+            hook := @(RuntimeLinks\dispatch\emit)
             unit[0] := (cast: (@) hook)
             unit[1] := root
             unit[2] := 0
@@ -107,9 +108,10 @@ RuntimeLinks:
                 bound := 32
             if: size >= bound && body != unit[3]
                 return: 15
-            local :[212]@
-            counters :[10]size_t
-            if: RuntimeSljit\shape\inspect(@local[0] @counters[0] group body 0) != 0
+            local :[213]@
+            counters :[17]size_t
+            formals :[137]@
+            if: RuntimeSljit\frameState\prepare(@local[0] @counters[0] @formals[0] group body 0) != 0
                 return: 15
             row := (cast: (@@) Memory\count_size\allocate(75U sizeof(@KernelLmx)))
             if: row = 0
@@ -123,7 +125,7 @@ RuntimeLinks:
             row[4] := local[1]
             i :size_t 0U
             while: i < count
-                row[5U + i] := local[135U + i]
+                row[5U + i] := formals[69U + i]
                 i := i + 1U
             row[5U + count] := 0
             row[74] := 0
@@ -330,15 +332,15 @@ RuntimeDynamic:
         body :@KernelLmx
         return: int
         accepts:
-            local :[212]@
-            counters :[10]size_t
-            if: RuntimeSljit\shape\inspect(@local[0] @counters[0] body\parent body 0) != 0
+            local :[137]@
+            arity :size_t 0U
+            if: RuntimeSljit\shape\inspect(@local[0] @arity body\parent body 0) != 0
                 return: 0
-            if: counters[0] != count || local[1] != spec[1]
+            if: arity != count || local[0] != spec[0]
                 return: 0
             i :size_t 0U
             while: i < count
-                if: local[135U + i] != spec[135U + i]
+                if: local[69U + i] != spec[69U + i]
                     return: 0
                 i := i + 1U
             return: 1
@@ -349,11 +351,11 @@ RuntimeDynamic:
         count :size_t
         return: int
         shape:
-            if: spec[1] != contract[4]
+            if: spec[0] != contract[4]
                 return: 0
             i :size_t 0U
             while: i < count
-                if: spec[135U + i] != contract[5U + i]
+                if: spec[69U + i] != contract[5U + i]
                     return: 0
                 i := i + 1U
             return: contract[5U + i] = 0
@@ -392,10 +394,10 @@ RuntimeDynamic:
             row[1] := 0
             row[2] := 0
             row[3] := model
-            row[4] := spec[1]
+            row[4] := spec[0]
             i :size_t 0U
             while: i < count
-                row[5U + i] := spec[135U + i]
+                row[5U + i] := spec[69U + i]
                 i := i + 1U
             row[5U + count] := 0
             row[74] := model
@@ -477,9 +479,9 @@ RuntimeDynamic:
                         return: 0
                     return: row + 2
                 row := (cast: (@@) row[0])
-            spec :[212]@
-            counts :[10]size_t
-            if: RuntimeSljit\shape\inspect(@spec[0] @counts[0] body\parent body 0) != 0 || RuntimeDynamic\matches\shape(contract @spec[0] counts[0]) = 0
+            spec :[137]@
+            arity :size_t 0U
+            if: RuntimeSljit\shape\inspect(@spec[0] @arity body\parent body 0) != 0 || RuntimeDynamic\matches\shape(contract @spec[0] arity) = 0
                 return: 0
             # Link against a private head. Existing rows are read-only.
             # Recursive edges may refer to an unfinished row in this prefix.
@@ -552,23 +554,23 @@ RuntimeDynamic:
                 if: literal = 0
                     return: 15
             else:
-                ref := (cast: (@KernelLmx) s[135U + (cast: (size_t) index)])
+                ref := (cast: (@KernelLmx) ((cast: (@@) s[135U]))[(cast: (size_t) index)])
             targets :@@KernelLmx (cast: (@@KernelLmx) unit[6])
             model :@KernelLmx RuntimeDynamic\signature\read(unit ref)
             if: model = 0 || n[5] >= 256U
                 return: 15
-            spec :[212]@
-            counts :[10]size_t
-            if: RuntimeSljit\shape\inspect(@spec[0] @counts[0] model 0 2) != 0
+            spec :[137]@
+            arity :size_t 0U
+            if: RuntimeSljit\shape\inspect(@spec[0] @arity model 0 2) != 0
                 return: 15
             if: targets = 0
                 if: literal != 0
-                    if: RuntimeDynamic\member\valid((cast: (@KernelLmx) unit[1]) literal) = 0 || RuntimeDynamic\candidate\accepts(@spec[0] counts[0] literal) = 0
+                    if: RuntimeDynamic\member\valid((cast: (@KernelLmx) unit[1]) literal) = 0 || RuntimeDynamic\candidate\accepts(@spec[0] arity literal) = 0
                         return: 15
                     c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (uintptr_t) literal))
                     typed@ := ref
                     return: 0
-                contract :@@ (cast: (@@) RuntimeDynamic\contract\bind(unit model @spec[0] counts[0]))
+                contract :@@ (cast: (@@) RuntimeDynamic\contract\bind(unit model @spec[0] arity))
                 if: contract = 0
                     return: 16
                 return: RuntimeDynamic\late\emit(s n index contract (cast: (@KernelLmx) slot@) depth typed)
@@ -586,7 +588,7 @@ RuntimeDynamic:
                 i := i + 1U
                 if: literal != 0 && literal != body
                     continue
-                if: RuntimeDynamic\candidate\accepts(@spec[0] counts[0] body) = 0
+                if: RuntimeDynamic\candidate\accepts(@spec[0] arity body) = 0
                     continue
                 if: literal != 0
                     c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (uintptr_t) literal))

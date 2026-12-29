@@ -1,0 +1,11 @@
+# `xs[1] := Other` with `xs :[2]Model`: assignment stores the value after admission (book 14.1, line 2445), and Other supplies the field n that Model declares (book 9.2.1, line 1574), so the element reads 1. Expected 1 on both roads.
+Model:
+    n :int 7
+Other:
+    n :int 1
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[1] := Other
+        return: xs[1]\n

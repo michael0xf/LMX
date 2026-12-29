@@ -1,0 +1,1 @@
+old (the kernel has the row under another name, mac-finder's search): signature_root_call -> root_call (programs/root_call.lm2, same text); s56d -> book_s0056_01d and book_s0056_03b (same text); s56b -> book_s0056_01d and book_s0056_03b (same text).

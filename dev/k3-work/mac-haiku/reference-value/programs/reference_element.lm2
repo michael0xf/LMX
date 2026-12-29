@@ -1,0 +1,11 @@
+# `xs[1] := xs[0]` with `xs :[2]Model`: an element of a user Structure type is a new instance with the default fields (book 12.1.1, line 2077), so xs[0] has n 7 and the element reads 7. Expected 7 on both roads.
+Model:
+    n :int 7
+Other:
+    n :int 1
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[1] := xs[0]
+        return: xs[1]\n

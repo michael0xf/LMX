@@ -1,0 +1,35 @@
+# 234 variant (mac-haiku, 30 December 2026; examples, by opus, per fable_pc): `xs[1] := @Other` with xs :[2]Model is the address of Other, not a refusal (the 233 table keeps the refusal, 15 and 126); after `xs[1]\n := 5`, Other\n is 5 (234)
+Model:
+    n :int 7
+Other:
+    n :int 1
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[1] := @Other
+        xs[1]\n := 5
+        return: Other\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

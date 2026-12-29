@@ -1,0 +1,11 @@
+# case	test file	entry	expected exit	note
+group_bool	group_bool.lm2	GroupTypeBool\run	0	234 batch 1 (opus, the 233 list): dense group of bool: two members read, one written and read back, a second group of bool, length 2 (book: LMX_grammar.en.md:108; LMX_semantics.en.md:419, 546, 274)
+group_char	group_char.lm2	GroupTypeChar\run	0	234 batch 1 (opus, the 233 list): dense group of char (book as group_bool)
+group_double	group_double.lm2	GroupTypeDouble\run	0	234 batch 1 (opus, the 233 list): dense group of double (book as group_bool)
+group_float	group_float.lm2	GroupTypeFloat\run	0	234 batch 1 (opus, the 233 list): dense group of float (book as group_bool)
+group_int	group_int.lm2	GroupTypeInt\run	0	234 batch 1 (opus, the 233 list): dense group of int (book as group_bool)
+group_int64_t	group_int64_t.lm2	GroupTypeInt64T\run	0	234 batch 1 (opus, the 233 list): dense group of int64_t (book as group_bool)
+group_size_t	group_size_t.lm2	GroupTypeSizeT\run	0	234 batch 1 (opus, the 233 list): dense group of size_t (book as group_bool)
+group_uint8_t	group_uint8_t.lm2	GroupTypeUint8T\run	0	234 batch 1 (opus, the 233 list): dense group of uint8_t (book as group_bool)
+group_contiguous	group_contiguous.lm2	GroupTypeContiguous\run	0	234 batch 1 (opus, the 233 list): the values of a dense group are contiguous: (@(S\int\a))[1] is b = 8 (LMX_semantics.en.md:419, 741; LMX_grammar.en.md:1067)
+group_bare_name	group_bare_name.lm2	GroupTypeBareName\run	refused:11	234 batch 1 (opus, the 233 list): the bare S\a is not an element path of a grouped form (LMX_grammar.en.md:108; LMX_semantics.en.md:419); the refusal at translation is not yet run

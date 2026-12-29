@@ -1,0 +1,11 @@
+# `xs[1] := copy(@Other)` with `xs :[2]Model`: copy gives the new slot the address that Other holds for field n, so the element reads 1 (book 14.3.1). Expected 1 on both roads.
+Model:
+    n :int 7
+Other:
+    n :int 1
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[1] := copy(@Other)
+        return: xs[1]\n

@@ -1,0 +1,38 @@
+# `xs[1] := Maker\make()` with `xs :[2]Model`: make is written in the book's form (return: lmx on Maker, make: return: @Model; docs/spec/LMX_semantics_guide.en.md 1264-1273) and returns a reference to Model, whose stated n is 7, so the element reads 7. Expected 7 on both roads.
+Model:
+    n :int 7
+Other:
+    n :int 1
+Maker:
+    return: lmx
+    make:
+        return: @Model
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[1] := Maker\make()
+        return: xs[1]\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

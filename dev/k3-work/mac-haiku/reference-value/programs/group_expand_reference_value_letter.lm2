@@ -1,0 +1,36 @@
+# `xs[1] := @Other` where `xs :[2]Model`: a reference is no Structure; refused on both roads (translator 15, the interpreter 126). Before fix_address_value the
+# interpreter copied the cells of Other into the element (1), never its address (5)
+Model:
+    n :int 7
+Other:
+    n :int 1
+Probe:
+    return: int
+    run:
+        xs :[2]Model
+        xs[1] := @Other
+        xs[1]\n := 5
+        return: Other\n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -6,7 +6,6 @@ ROOT=/Users/mtk0xf/nyahska_planet/git/LMX
 A=$ROOT/dev/k3-work/mac-haiku
 OUT=$ROOT/build/mac-haiku/release-233/rows
 cd "$ROOT" || exit 1
-while kill -0 19861 2>/dev/null; do sleep 60; done
 mkdir -p "$OUT"
 echo "queue started $(date '+%H:%M:%S')" >> "$OUT/queue.txt"
 run() {

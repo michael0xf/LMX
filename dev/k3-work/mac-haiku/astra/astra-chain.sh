@@ -17,14 +17,13 @@ step() {
   say "$n exit $rc"
   if [ "$rc" != 0 ]; then say "stopped at $n"; exit 1; fi
 }
-while kill -0 13036 2>/dev/null; do sleep 30; done
 say "prepare finished"
 rm -rf "$W/build" "$W/gen" "$W/rows-out"
-step build 1 40 800 bash "$A/run-build.sh"
+step build 1 40 500 bash "$A/run-build.sh"
 if cmp -s "$W/build/two/lmx" "$W/build/three/lmx" && cmp -s "$W/build/two/lmx.c" "$W/build/three/lmx.c" && cmp -s "$W/build/two/lmx.lmx" "$W/build/three/lmx.lmx" && cmp -s "$W/build/two/lmx.build" "$W/build/three/lmx.build"; then say "generations two and three equal"; else say "generations two and three DIFFER"; fi
 mkdir -p "$W/gen/3" && cp -c "$W/build/three/lmx" "$W/gen/3/lmx" && cp -c "$W/build/three/lmx.build" "$W/gen/3/lmx.build" && cp -cR "$W/work/tree/lmx-dev/kernel-3" "$W/gen/sources" || { say "gen folders failed"; exit 1; }
 python3 -B "$A/make-table.py" "$W" > "$LOG/table.txt" 2>&1
-step rows 2 90 1200 env LMX_CASE_WAY=short sh dev/k3-work/mac/mac_acceptance.sh "$W/gen" "$W/rows-out" --jobs 2 --table "$W/table.tsv"
+step rows 2 90 600 env LMX_CASE_WAY=short sh dev/k3-work/mac/mac_acceptance.sh "$W/gen" "$W/rows-out" --jobs 2 --table "$W/table.tsv"
 step turns 1 20 500 bash "$A/run-turns.sh"
 step idle-count 1 15 400 bash "$A/run-idle-count.sh"
 step judge 1 20 400 sh -c "bash $A/run-judge.sh each_over_turn each_over_turn.lm2 EachOverTurn.run; bash $A/run-judge.sh leap_over_run leap_over_run.lm2 LeapOverRun.run; bash $A/run-judge.sh idle_l11 idle_l11.lm2 IdleLarge.run"

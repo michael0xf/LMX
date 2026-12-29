@@ -5,7 +5,6 @@ ROOT=/Users/mtk0xf/nyahska_planet/git/LMX
 I=$ROOT/dev/k3-work/mac-haiku/immutable-code-rows
 OUT=$ROOT/build/mac-haiku/immutable-code-rows/rows
 cd "$ROOT" || exit 1
-while kill -0 27299 2>/dev/null; do sleep 60; done
 mkdir -p "$OUT"
 echo "immutable-code queue started $(date '+%H:%M:%S')" >> "$OUT/queue.txt"
 while read -r n e; do

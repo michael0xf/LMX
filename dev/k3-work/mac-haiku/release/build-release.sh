@@ -9,7 +9,7 @@ OUT=$ROOT/build/mac-haiku/release-233
 cd "$ROOT"
 rm -rf "$OUT"
 mkdir -p "$OUT/seed/linux"
-git archive "$C" seed/linux | tar -xf - -C "$OUT/seed"
+git archive "$C" seed/linux | tar -xf - -C "$OUT"
 git archive "$C" third_party/sljit/sljit_src tools/lmx_dev/target_row.sh | tar -xf - -C "$OUT"
 . "$OUT/tools/lmx_dev/target_row.sh"
 lmx_target "$OUT/seed/linux/lmx.build" ""

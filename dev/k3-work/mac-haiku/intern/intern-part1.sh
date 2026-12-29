@@ -9,7 +9,6 @@ T233=/private/tmp/claude-501/s/090774407979/scratchpad/t233m
 LOG=$ROOT/build/mac-haiku/intern
 mkdir -p "$LOG"
 cd "$ROOT" || exit 1
-while kill -0 25803 2>/dev/null; do sleep 60; done
 say() { echo "$1 $(date '+%H:%M:%S')" >> "$LOG/steps.txt"; }
 step() {
   n=$1; j=$2; m=$3; mb=$4; shift 4

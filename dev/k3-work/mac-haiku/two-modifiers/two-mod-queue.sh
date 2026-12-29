@@ -6,7 +6,6 @@ ROOT=/Users/mtk0xf/nyahska_planet/git/LMX
 B=$ROOT/dev/k3-work/mac-haiku/two-modifiers
 OUT=$ROOT/build/mac-haiku/two-modifiers/rows
 cd "$ROOT" || exit 1
-while kill -0 24931 2>/dev/null; do sleep 60; done
 mkdir -p "$OUT"
 echo "two-modifiers queue started $(date '+%H:%M:%S')" >> "$OUT/queue.txt"
 while read -r n e; do

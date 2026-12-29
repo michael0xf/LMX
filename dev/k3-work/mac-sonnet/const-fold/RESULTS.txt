@@ -1,0 +1,24 @@
+# the const rows by a generation of f44 with this apply.py (mac-sonnet, 29 December), short way
+field_path_const: field_path_const exit 5 
+field_path_const_letter: field_path_const_letter exit 5 
+field_path_const_method: field_path_const_method exit 5 
+field_path_const_method_letter: field_path_const_method_letter exit 5 
+field_path_const_below: field_path_const_below exit 5 
+field_path_const_below_letter: field_path_const_below_letter exit 5 
+field_path_const_sum: field_path_const_sum exit 5 
+field_path_const_sum_letter: field_path_const_sum_letter exit 5 
+field_path_const_of_const: field_path_const_of_const exit 5 
+field_path_const_of_const_letter: field_path_const_of_const_letter exit 5 
+field_path_const_two_blocks: field_path_const_two_blocks exit 5 
+field_path_const_two_blocks_letter: field_path_const_two_blocks_letter exit 5 
+field_path_const_near_variable: field_path_const_near_variable exit 7 
+field_path_const_near_variable_letter: field_path_const_near_variable_letter exit 7 
+field_path_const_double_written: the conversion table has no route from a written number with a fraction into an integer TYPE (LMX_semantics 2.6: a loss is written, cast:) 2.5 
+field_path_const_double_written_letter: a call of a post was not made: the conversion table has no route from a written number with a fraction into an integer TYPE (LMX_semantics 2.6: a loss is written, cast:) field_path_const_double_written_letter exit 126 
+field_path_const_circle: the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path) a 
+field_path_const_circle_letter: a call of a post was not made: the field is a computed declaration: a path reads its record and computes nothing (LMX_semantics, an explicit path) field_path_const_circle_letter exit 126 
+field_path_const_array_extent: field_path_const_array_extent exit 3 
+field_path_const_array_extent_letter: a call of a post was not made: a place of this TYPE is not interpreted yet field_path_const_array_extent_letter exit 126 
+field_path_const_double: the conversion table has no route from a written number with a fraction into an integer TYPE (LMX_semantics 2.6: a loss is written, cast:) 2.5 
+field_path_const_double_letter: a call of a post was not made: the conversion table has no route from a written number with a fraction into an integer TYPE (LMX_semantics 2.6: a loss is written, cast:) field_path_const_double_letter exit 126 
+field_path_const_double_same: field_path_const_double_same exit 5 

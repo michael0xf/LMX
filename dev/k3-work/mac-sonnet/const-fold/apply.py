@@ -21,9 +21,11 @@ METHOD = r'''            # «A numeric constant under `const` with a finished re
                 # a written number stays with the maker that read it: only a value that names something is looked at
                 if: Printer\arena_place\field(arena cells + 2U) = Printer\field\literal
                     return: 0
-                marks :size_t 0U
-                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)
-                if: word = 0 || marks != 0U || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
+                # the TYPE is the cell that names it: a record of a name; a pointer's `@` block is none of the numbers
+                if: Records\value\type_of((cast: (@byte) cells[1])) != Types\arena_to_ref_lmx\name(arena)
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena cells + 1U)
+                if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 type :@KernelLmx Types\arena_bytes_description\get(arena (cast: (@char) word\storage) length(word))
                 if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0
@@ -241,7 +243,8 @@ GROUPS = r'''        ---
                         return: -1
                     if: Builder\arena_list_declaration_to_int\computed(list met level position) < 0
                         return: -1
-                return: (cast: (int) (Fold\list_slot_value_to_int\known(list cells + position value) = Static\states\known))
+                # the record of a declared number bears the field's name, so the fold, which knows a number by its digits, does not: its TYPE and integer are read from the record
+                return: (cast: (int) (Static\arena_record_result_to_int\literal(arena (cast: (@byte) cells[position]) value) = Static\states\known))
         ---
         arena_list_declaration_to_int:
             list :@OperationList
@@ -262,9 +265,11 @@ GROUPS = r'''        ---
                 if: Builder\arena_place_declared_to_ref_lmx\head(arena place @named) = 0
                     return: 0
                 inner :@@ (cast: (@@) body\storage)
-                marks :size_t 0U
-                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena inner + 1U @marks)
-                if: word = 0 || marks != 0U || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
+                # the TYPE is the cell that names it: a record of a name; a pointer's `@` block is none of the numbers
+                if: Records\value\type_of((cast: (@byte) inner[1])) != Types\arena_to_ref_lmx\name(arena)
+                    return: 0
+                word :@KernelLmx Names\arena_slot\lookup(arena inner + 1U)
+                if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 type :@KernelLmx Types\arena_bytes_description\get(arena (cast: (@char) word\storage) length(word))
                 if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0
@@ -283,6 +288,69 @@ GROUPS = r'''        ---
                 Memory\address\free(held)
                 if: status < 0
                     return: -1
+                if: made = 0 && status = 0 && Printer\arena_place\field(arena inner + 2U) != Printer\field\frame && Printer\arena_place\field(arena inner + 2U) != Printer\field\group
+                    # a floating constant named alone: a copy of its record takes the cell where the TYPE is its own, and stands in the value where it is another, to be refused as a written one is
+                    other :@KernelLmx Names\arena_slot\lookup(arena inner + 2U)
+                    holder :@KernelLmx 0
+                    index :size_t 0U
+                    directly :int 0
+                    if: other = 0 || Records\value\type_of((cast: (@byte) other)) != Types\arena_to_ref_lmx\characters(arena)
+                        return: 0
+                    stands :int Builder\arena_level_constant_to_int\nearest(arena level other 0 @holder @index @directly)
+                    if: stands <= 0
+                        return: stands
+                    kept :@byte (cast: (@byte) ((cast: (@@) holder\storage))[index])
+                    source :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena kept)
+                    if: source = 0 || Types\item_to_ref_lmx\numeric(source) != Types\arena_to_ref_lmx\floating_class(arena)
+                        return: 0
+                    copy :@byte Records\arena_description_source\write(arena Records\value\type_of(kept) (cast: (@) kept))
+                    if: copy = 0
+                        return: -1
+                    if: source != type
+                        # another floating TYPE: the constant stands as a number written with a fraction does, the exact decimal that reads back to it, so that the
+                        # conversion table answers as for `a :int 2.5`
+                        number :double 0.0
+                        single :int (cast: (int) (source = Types\arena_bytes_description\get(arena "float" 5U)))
+                        if: single = 0 && source != Types\arena_bytes_description\get(arena "double" 6U)
+                            return: 0
+                        if: single != 0
+                            number := (cast: (double) (cast: (@float) kept)@)
+                        if: single = 0
+                            number := (cast: (@double) kept)@
+                        text :@char (cast: (@char) Memory\count_size\allocate(64U sizeof(char)))
+                        exact :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                        short_of :int -1
+                        if: text != 0 && exact != 0
+                            short_of := 0
+                            Memory\destination_value_count\fill(exact 0 sizeof(StaticValue))
+                            c.snprintf(text 60U "%.17g" number)
+                            used :size_t 0U
+                            form :int 0
+                            while: text[used] != '\0'
+                                if: form = 0 && (text[used] = '.' || text[used] = 'e')
+                                    form := 1
+                                if: text[used] = 'n' || text[used] = 'i'
+                                    form := 2
+                                used := used + 1U
+                            if: form = 0
+                                text[used] := '.'
+                                text[used + 1U] := '0'
+                                used := used + 2U
+                            if: form != 2 && Fold\text_count_value_to_int\floating(text used exact) = Static\states\known
+                                written :@byte Fold\arena_value_to_ref_byte\finished(arena exact)
+                                if: written != 0
+                                    inner[2] := (cast: (@) written)
+                        if: text != 0
+                            Memory\address\free(text)
+                        if: exact != 0
+                            Memory\address\free(exact)
+                        return: short_of
+                    place@ := (cast: (@) copy)
+                    if: Names\arena_slot_record\rename(arena place named) != 0
+                        return: -1
+                    if: arena\emits = 0 && ModifierMarks\arena_block_to_int\laid(arena level) != 0
+                        return: -1
+                    return: 0
                 if: made = 0
                     return: 0
                 record :@byte Builder\arena_slots_count_type\value(arena (cast: (@@) @made) 1U type)
@@ -319,6 +387,9 @@ for who in ('holder index', 'at declared_at'):
 
 ANCHOR = '            # the values of a block headed by a bare `@`, `@:` over `first := @remember`, in a Structure that is DATA\n'
 once(ANCHOR, METHOD + ANCHOR)
+# the floating constant is written as a number is, by c.snprintf
+if 'include: "<stdio.h>"' not in s:
+    once('include: "<stddef.h>"\n', 'include: "<stddef.h>"\ninclude: "<stdio.h>"\n')
 once('    end: Builder\n', GROUPS + '    end: Builder\n')
 p.write_text(s, encoding='utf-8', newline='\n')
 print('const: a named constant is ready in the graph')

@@ -1,0 +1,13 @@
+# a floating constant into a place of its own TYPE is ready in the graph
+Probe:
+    return: int
+    const:
+        B :double 2.5
+    Inner:
+        a :double B
+    ---
+    run:
+        if: Probe\Inner\a = 2.5
+            return: 5
+        return: 1
+end: Probe

@@ -11,3 +11,8 @@ the TYPE does not take the constant, its record stands in the value in place of 
 
 **Price.** A list of operations with no table is opened for each numeric declaration of DATA whose value names something; the table of the signs is built only where the value holds an
 operation. Not measured. Want of memory, at the early reading of a block too, reaches `folded` as -1 and fails the pass.
+
+**Fixed the same day** (mac-opus's run over f44: the step never fired). The TYPE is read from its cell, not by `pointed`, which answers 0 for a TYPE with no `@`; and the record of
+a constant is named by its field, not by digits, so its value is read from the record. A floating constant named alone is copied into a place of its own TYPE; into another it
+stands as the number written with a fraction, and the conversion table refuses it as `a :int 2.5`. Results: `RESULTS.txt`.
+

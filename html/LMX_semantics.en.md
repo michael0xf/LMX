@@ -2099,7 +2099,7 @@ A flat `[][]int: [1 2 3 4 5 6]` is valid without guessing a rectangle. Flat oper
 
 A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid. For example, `[][3]int: [1 2 3 4 5]` cannot be repaired by padding or truncation.
 
-When every extent is written, a flat list must hold exactly as many elements as the extents give: six for `[2][3]int`. `[2][3]int: [1 2 3 4 5 6]` fills both rows. A list of five or seven elements is invalid for `[2][3]int`. An assigned flat Array follows the same rule.
+When every extent is written, a flat list must hold exactly as many elements as the extents give: six for `[2][3]int`. `[2][3]int: [1 2 3 4 5 6]` fills both rows. A list of five or seven elements is invalid for `[2][3]int`. The list carries no TYPE of its own, so its elements are parted by the written extents. An Array has a declared TYPE, and its assignment compares the TYPEs (12.1.3).
 
 An extent written in brackets is a value expression (VALUE) within a type requirement (TYPE). In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
 
@@ -2133,7 +2133,7 @@ The same omitted-element form supports axis requirements: `[](3)` requires three
 
 Consuming a constant requirement as TYPE obtains its shared description; each evaluation of a computed requirement creates a frame-local description. An Array instance is constructed when its place is filled under the ordinary rules. When copying a flat typed representation into this byte storage, its byte size and its source element count are different quantities.
 
-For typed Arrays, assignment copies admitted elements into destination storage. It preserves descriptor, parent, and TypeRef. The same requirements on extents apply as in initialization, and required RHS values are saved before the first store. Two written extents of one axis must be equal: `[1][3][2]int` does not take a `[3][2]int`, although both hold six elements. An open axis of the source is checked at execution, an open axis of the destination takes any length. If the destination has no fixed length, its length becomes the length of the source.
+For typed Arrays, assignment copies admitted elements into destination storage. It preserves descriptor, parent, and TypeRef. The same requirements on extents apply as in initialization, and required RHS values are saved before the first store. The number of axes must be the same and two written extents of one axis must be equal: `[1][3][2]int` takes neither a `[3][2]int` nor a `[6]int`, although all of them hold six elements. An open axis of the source is checked at execution, an open axis of the destination takes any length. If the destination has no fixed length, its length becomes the length of the source.
 
 `u :[]int [1 2 3]` and `b :[3]int [0 0 0]` are separate declarations.
 
@@ -2166,7 +2166,7 @@ A computed type retains its source head and the structure of its expressions. `[
 
 **Compatibility.** Equal TypeRefs identify one type; different local-description addresses do not prove incompatibility. `satisfies` checks the complete receiving requirement. An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.
 
-Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. A flat Array of six elements has no shape of its own, but it fills a `[2][3]int` destination. One of five or seven elements does not.
+Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. A `[6]int` Array has another TYPE than `[2][3]int` and is not assigned to it, although both hold six elements.
 
 **Storage and capacity.** Once the counts are known, the storage policy depends on whether any extent was left unspecified.
 

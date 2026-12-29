@@ -1,0 +1,160 @@
+--- a/lmx-dev/kernel-3/tests/fxk_accepts.lm2
++++ b/lmx-dev/kernel-3/tests/fxk_accepts.lm2
+@@ -4,7 +4,7 @@
+     run:
+         int: got := 0, other := 0
+         ---
+-            same :int FxKernel\acceptsRequirement(candidate := 0, requirement := 0)
++            same :int FxKernel\acceptsRequirement(0 0)
+             catch:
+                 FxTypeToken:
+                     got := 11
+--- a/lmx-dev/kernel-3/tests/fxk_accepts_model.lm2
++++ b/lmx-dev/kernel-3/tests/fxk_accepts_model.lm2
+@@ -14,9 +14,9 @@
+         int: got := 0, other := 0
+         ---
+             n :int 3
+-            a :int FxKernel\acceptsRequirement(candidate := @Full, requirement := @Point)
+-            b :int FxKernel\acceptsRequirement(candidate := @Half, requirement := @Point)
+-            c :int FxKernel\acceptsRequirement(candidate := @Half, requirement := type(n))
++            a :int FxKernel\acceptsRequirement(@Full @Point)
++            b :int FxKernel\acceptsRequirement(@Half @Point)
++            c :int FxKernel\acceptsRequirement(@Half type(n))
+             got := a * 8 + b * 4 + c + 2
+             catch:
+                 FxKernelFailure:
+--- a/lmx-dev/kernel-3/tests/fxk_frameslot.lm2
++++ b/lmx-dev/kernel-3/tests/fxk_frameslot.lm2
+@@ -4,7 +4,7 @@
+     run:
+         int: got := 0, other := 0
+         ---
+-            p :@ FxKernel\frameSlot(frame := 0, index := 0, demand := 0)
++            p :@ FxKernel\frameSlot(0 0 0)
+             catch:
+                 FxKernelFailure:
+                     got := 9
+--- a/lmx-dev/kernel-3/tests/fxk_raise.lm2
++++ b/lmx-dev/kernel-3/tests/fxk_raise.lm2
+@@ -4,7 +4,7 @@
+     run:
+         int: got := 0, other := 0
+         ---
+-            FxKernel\raise(name := "X", payload := 0)
++            FxKernel\raise("X" 0)
+             catch:
+                 FxKernelFailure:
+                     got := 8
+--- a/lmx-dev/kernel-3/tests/fxk_fieldnames.lm2
++++ b/lmx-dev/kernel-3/tests/fxk_fieldnames.lm2
+@@ -7,7 +7,7 @@
+     run:
+         int: got := 0, other := 0
+         ---
+-            names :@ FxKernel\fieldNames(source := @Pair)
++            names :@ FxKernel\fieldNames(@Pair)
+             got := (cast: (int) length(names))
+             catch:
+                 FxKernelFailure:
+--- a/lmx-dev/kernel-3/tests/fxk_signature.lm2
++++ b/lmx-dev/kernel-3/tests/fxk_signature.lm2
+@@ -4,7 +4,7 @@
+     run:
+         int: got := 0, other := 0
+         ---
+-            p :@ FxKernel\signature(subject := 0)
++            p :@ FxKernel\signature(0)
+             catch:
+                 FxKernelFailure:
+                     got := 7
+--- a/lmx-dev/kernel-3/programs/fxk_not_imported.lm2
++++ b/lmx-dev/kernel-3/programs/fxk_not_imported.lm2
+@@ -3,7 +3,7 @@
+     run:
+         int: got := 0, other := 0
+         ---
+-            p :@ FxKernel\signature(subject := 0)
++            p :@ FxKernel\signature(0)
+             catch:
+                 FxKernelFailure:
+                     got := 7
+--- a/lmx-dev/kernel-3/programs/writer_view_graph_text.lm2
++++ b/lmx-dev/kernel-3/programs/writer_view_graph_text.lm2
+@@ -116,7 +116,7 @@
+     return: @
+     get:
+         throws: copy(@(WvThrows\kernel))
+-        return: FxKernel\arrayInfo(source := source)
++        return: FxKernel\arrayInfo(source)
+ 
+ Probe:
+     return: int
+--- a/tests/doc_examples/src/examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v12.lmx
++++ b/tests/doc_examples/src/examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v12.lmx
+@@ -775,12 +775,10 @@
+         if: same != 0
+             return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
+         firstArray :int FxKernel\acceptsRequirement(
+-            candidate := first,
+-            requirement := FxEqualityTypes\array[0]
++            first FxEqualityTypes\array[0]
+         )
+         secondArray :int FxKernel\acceptsRequirement(
+-            candidate := second,
+-            requirement := FxEqualityTypes\array[0]
++            second FxEqualityTypes\array[0]
+         )
+         if: firstArray != secondArray
+             return: 0
+--- a/tests/doc_examples/src/examples__julia_comparison__library_comparisons__shared_dependencies.v14.lmx
++++ b/tests/doc_examples/src/examples__julia_comparison__library_comparisons__shared_dependencies.v14.lmx
+@@ -780,12 +780,10 @@
+         if: same != 0
+             return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
+         firstArray :int FxKernel\acceptsRequirement(
+-            candidate := first,
+-            requirement := FxEqualityTypes\array[0]
++            first FxEqualityTypes\array[0]
+         )
+         secondArray :int FxKernel\acceptsRequirement(
+-            candidate := second,
+-            requirement := FxEqualityTypes\array[0]
++            second FxEqualityTypes\array[0]
+         )
+         if: firstArray != secondArray
+             return: 0
+--- a/tests/doc_examples/src/examples__perl_comparison__library_comparisons__shared_dependencies.v15.lmx
++++ b/tests/doc_examples/src/examples__perl_comparison__library_comparisons__shared_dependencies.v15.lmx
+@@ -1089,12 +1089,10 @@
+         if: same != 0
+             return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
+         firstArray :int FxKernel\acceptsRequirement(
+-            candidate := first,
+-            requirement := FxEqualityTypes\array[0]
++            first FxEqualityTypes\array[0]
+         )
+         secondArray :int FxKernel\acceptsRequirement(
+-            candidate := second,
+-            requirement := FxEqualityTypes\array[0]
++            second FxEqualityTypes\array[0]
+         )
+         if: firstArray != secondArray
+             return: 0
+--- a/tests/spec_revision_examples/src/GENERIC_EQUALITY.s7b59669e22eb9d0c.lm3
++++ b/tests/spec_revision_examples/src/GENERIC_EQUALITY.s7b59669e22eb9d0c.lm3
+@@ -10,12 +10,10 @@
+         if: same != 0
+             return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
+         firstArray :int FxKernel\acceptsRequirement(
+-            candidate := first,
+-            requirement := FxEqualityTypes\array[0]
++            first FxEqualityTypes\array[0]
+         )
+         secondArray :int FxKernel\acceptsRequirement(
+-            candidate := second,
+-            requirement := FxEqualityTypes\array[0]
++            second FxEqualityTypes\array[0]
+         )
+         if: firstArray != secondArray
+             return: 0

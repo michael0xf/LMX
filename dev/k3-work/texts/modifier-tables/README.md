@@ -55,7 +55,8 @@ addresses, the word being interned), and at the end the direct children of each 
 Over 232K, assign-array-field and execution-roots. A new module `modifier_marks.lm2`; the root has one field more, `marked`: a Structure of six sets, one for
 a word, each made by its first mark. A block is marked when its cells are laid: by `GraphPut\put\settle` for a ready graph, by the builder at the end of a
 Structure and when a waiting cell takes its record. The collection keeps the sets and sweeps their rows; a checkpoint returns them; a joined arena gives its
-marks; the kernel's own are sealed with its names (`arena\marks_sealed`). `required: left` marks the declaration of `left` that stands beside the block.
+marks. Behind the arena's own sets others are asked, as with the names: `arena\marks_behind`, the kernel's sealed sets or those of an arena behind this
+one (found by mac-sonnet: whoever sets the names behind sets this too). `required: left` marks the declaration of `left` that stands beside the block.
 Nobody reads the sets yet. To be done after it builds: three generations, the judge of mac-haiku, the memory and the time of the start.
 
 The empty word beside a Structure (mac-finder): two programs of the acceptance and no text of the books: `merge_retain_beside` and `merge_held_twice`

@@ -18,7 +18,7 @@ wr('kernel/modifier_marks.lm2','''include: "<stddef.h>"
 # end of the construction of the block, by whoever lays content under the word, and never carried from another graph.
 # WHAT IS MARKED: the block itself and each thing that stands directly in it. `const`, `case`, `context` and `required` are asked by one look; `immutable` and `independent` protect a whole tree, whose top alone
 # is marked, so their question climbs by `parent`, a look at each level. The key is the address of an object or of a declaration, never of a slot. A set is weak: the collection takes the rows of what left.
-# Behind the arena's own sets stand the sealed ones of the kernel (arena\\\\marks_sealed)
+# Behind the arena's own sets stand others, asked next, as with the names: the sealed ones of the kernel, or those of the arena behind this one (arena\\\\marks_behind; the last cell of `marked`)
 immutable:
     ModifierMarks:
         import: @layout
@@ -61,7 +61,7 @@ immutable:
             sets :@KernelLmx
             word :int
             return: @KernelLmx
-            # the set of the word in a Structure `marked`, 0 where there is none
+            # the set of the word in a Structure `marked`, 0 where there is none; at the place `all` the Structure asked next
             table:
                 if: sets = 0
                     return: 0
@@ -77,9 +77,14 @@ immutable:
                 if: arena = 0 || arena\\root = 0 || address = 0
                     return: 0
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
-                if: RowTable\\table_width_key_to_ref_ref\\find(ModifierMarks\\sets_word_to_ref_lmx\\table((cast: (@KernelLmx) (roots\\marked)@) word) 1U address) != 0
-                    return: 1
-                return: (cast: (int) (RowTable\\table_width_key_to_ref_ref\\find(ModifierMarks\\sets_word_to_ref_lmx\\table((cast: (@KernelLmx) arena\\marks_sealed) word) 1U address) != 0))
+                sets :@KernelLmx (cast: (@KernelLmx) (roots\\marked)@)
+                if: sets = 0
+                    sets := (cast: (@KernelLmx) arena\\marks_behind)
+                while: sets != 0
+                    if: RowTable\\table_width_key_to_ref_ref\\find(ModifierMarks\\sets_word_to_ref_lmx\\table(sets word) 1U address) != 0
+                        return: 1
+                    sets := ModifierMarks\\sets_word_to_ref_lmx\\table(sets ModifierMarks\\words\\all)
+                return: 0
             # 0, or 1 where memory is short
             add:
                 if: arena = 0 || arena\\root = 0 || address = 0
@@ -87,9 +92,10 @@ immutable:
                 roots :@KernelRootFields (cast: (@KernelRootFields) arena\\root\\storage)
                 sets :@KernelLmx (cast: (@KernelLmx) (roots\\marked)@)
                 if: sets = 0
-                    sets := RuntimeRecords\\arena_parent_count\\create_shape(arena arena\\root (cast: (size_t) ModifierMarks\\words\\all))
+                    sets := RuntimeRecords\\arena_parent_count\\create_shape(arena arena\\root (cast: (size_t) ModifierMarks\\words\\all) + 1U)
                     if: sets = 0
                         return: 1
+                    ((cast: (@@) sets\\storage) + ModifierMarks\\words\\all)@ := arena\\marks_behind
                     (roots\\marked)@ := (cast: (@) sets)
                 return: Modifiers\\arena_head_address\\add(arena (cast: (@@) sets\\storage) + word address)
         ---
@@ -227,12 +233,12 @@ immutable:
                         counted@ := (cast: (size_t) (cast: (uintptr_t) cells[3 * word + 2]))
                     word := word + 1
                 return: 0
-'''.replace('\\\\marks_sealed)','\\marks_sealed)'))
+'''.replace('\\\\marks_behind;','\\marks_behind;'))
 ed('kernel/layout.lm2',[
  ('            reserves :@@\n            execution_roots :@@\n','            reserves :@@\n            execution_roots :@@\n            # the sets of the addresses that the modifiers mark, one for each word (kernel/modifier_marks.lm2), 0 until the first mark\n            marked :@@\n'),
- ('            natives_sealed :@\n','            natives_sealed :@\n            # the same of the marks of the modifiers (kernel/modifier_marks.lm2)\n            marks_sealed :@\n'),
+ ('            natives_sealed :@\n','            natives_sealed :@\n            # the sets of the modifiers asked after the arena's own (kernel/modifier_marks.lm2): the kernel's sealed ones, or those of the arena behind; 0 for none\n            marks_behind :@\n'),
  ('            running_rows :@@, running_noted :@@\n','            running_rows :@@, running_noted :@@\n            # the sets of the modifiers, and of each its table, Array and count\n            marked :@@, marked_noted :@@\n')])
-ed('kernel/arena.lm2',[('                arena\\natives_sealed := 0\n','                arena\\natives_sealed := 0\n                arena\\marks_sealed := 0\n')])
+ed('kernel/arena.lm2',[('                arena\\natives_sealed := 0\n','                arena\\natives_sealed := 0\n                arena\\marks_behind := 0\n')])
 ed('kernel/types.lm2',[
  ('                    if: roots\\execution_roots = 0\n                        return: 0\n','                    if: roots\\execution_roots = 0\n                        return: 0\n                    roots\\marked := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena pointer sizeof(@) sys.alignof(@) @empty))\n                    if: roots\\marked = 0\n                        return: 0\n'),
  ('                if: into\\execution_roots = 0\n                    return: 1\n','                if: into\\execution_roots = 0\n                    return: 1\n                into\\marked := (cast: (@@) Records\\arena_description_bytes_alignment_source\\write(arena from\\pointer sizeof(@) sys.alignof(@) @empty))\n                if: into\\marked = 0\n                    return: 1\n')])
@@ -257,7 +263,7 @@ s=s.replace(a,'''                # the strings are placed by their text, every o
                 if: (cast: (@) table) != (roots\\spellings_index)@
                     return: RowTable\\arena_table_width_to_int\\settle(arena table width)
                 return: Names\\arena_table_to_int\\settled_spellings(arena table)
-            # the sets of the modifiers: table is the Structure that holds them, one for each word or 0
+            # the sets of the modifiers: table is the Structure that holds them, one for each word or 0; its last cell, the sets asked next, is not the collector's
             sets_marked:
                 if: table = 0
                     return: 0
@@ -265,7 +271,7 @@ s=s.replace(a,'''                # the strings are placed by their text, every o
                     return: 1
                 sets :@@ (cast: (@@) table\\storage)
                 each :size_t 0U
-                while: each < length(table)
+                while: each + 1U < length(table)
                     if: state_table_to_int\\marked(state (cast: (@KernelLmx) sets[each]) 1U) != 0
                         return: 1
                     each := each + 1U
@@ -275,7 +281,7 @@ s=s.replace(a,'''                # the strings are placed by their text, every o
                     return: 0
                 sets :@@ (cast: (@@) table\\storage)
                 each :size_t 0U
-                while: each < length(table)
+                while: each + 1U < length(table)
                     if: state_table_to_int\\swept(state (cast: (@KernelLmx) sets[each]) 1U) != 0
                         return: 1
                     each := each + 1U
@@ -285,7 +291,7 @@ wr('kernel/collection.lm2',s)
 ed('kernel/ownership.lm2',[('                (from\\reserves)@ := 0\n','                (from\\reserves)@ := 0\n                if: ModifierMarks\\arena_donor_to_int\\joined(destination (cast: (@KernelLmx) (from\\marked)@)) != 0\n                    return: status\\invalid\n                (from\\marked)@ := 0\n')])
 ed('kernel/stub.lm2',[
  ('                    older_native :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)\n','                    older_native :@KernelLmx (cast: (@KernelLmx) (roots\\native)@)\n                    older_marks :@KernelLmx (cast: (@KernelLmx) (roots\\marked)@)\n                    (roots\\marked)@ := 0\n                    ModifierMarks\\arena_donor_to_int\\joined(arena older_marks)\n'),
- ('                    if: sealed_native != 0\n','                    arena\\marks_sealed := (roots\\marked)@\n                    (roots\\marked)@ := 0\n                    if: sealed_native != 0\n')])
+ ('                    if: sealed_native != 0\n','                    arena\\marks_behind := (roots\\marked)@\n                    (roots\\marked)@ := 0\n                    if: sealed_native != 0\n')])
 ed('kernel/graph_put.lm2',[('''                    if: owner = 0 || slot < length(owner)
                         return: 0
                     put\\depth := put\\depth - 1U

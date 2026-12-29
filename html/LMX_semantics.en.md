@@ -3030,7 +3030,7 @@ Sources are consumed in their explicit order. `import(@A @B)` supplies two whole
 
 `sys.toLmx(@S)` receives a reference to the named Structure S and writes its current clean graph. For an [L3 Thread](#messages) it also saves that Thread arena's tables, including call tables and native descriptors. This works for any admitted L3 Thread; arbitrary Structure serialization does not silently attach external arena tables.
 
-The text preserves enough information to reconstruct the graph: field order, empty positions, shared references, cycles, names, typed values, every written method, Expressions and their square-bracket contents, comments, and group boundaries. Mix marks are placed at their defined source anchors. With no Mix marks, printing the graph completes the output.
+The text preserves enough information to reconstruct the graph: field order, empty positions (written as [skipped positions](LMX_grammar.en.md#separators)), shared references, cycles, names, typed values, every written method, Expressions and their square-bracket contents, comments, and group boundaries. Mix marks are placed at their defined source anchors. With no Mix marks, printing the graph completes the output.
 
 Formatting spaces and line breaks may differ, but literal/comment contents and mark attachments keep their meaning. Blank lines appear only at intended complete document-root boundaries.
 
@@ -3355,7 +3355,7 @@ A source reference, receiving place, execution target, and observation root can 
 <a id="edit-api-catalogue"></a>
 #### 15.15.2. Inspection and catalogues
 
-Inspection presents the requested permitted graph through `toLmx`, preserving order, multiplicity, empty slots, sharing, cycles, actual parents, and comments. Explicit chunks can carry a range and continuation. A summary, ellipsis, or hidden depth limit is not a complete result, and truncation does not establish absence. Code, graph values, and activation state remain distinct. One owner's observation is not a snapshot of all Threads.
+Inspection presents the requested permitted graph through `toLmx`, preserving order, multiplicity, empty positions, sharing, cycles, actual parents, and comments. Explicit chunks can carry a range and continuation. A summary, ellipsis, or hidden depth limit is not a complete result, and truncation does not establish absence. Code, graph values, and activation state remain distinct. One owner's observation is not a snapshot of all Threads.
 
 The catalogue can describe a selected L3Thread before translation, including a graph built at runtime. Traversal does not execute initializers, bodies, or tests. Definitions and written relations are inspectable, while a dynamic target may remain unknown. Compilation resolutions, test outcomes, and native artifacts have separate evidence. A node key is valid only within its authorized owner view and snapshot; live operations resolve actual references or places.
 

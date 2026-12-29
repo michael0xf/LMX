@@ -407,7 +407,7 @@ In both cases the parenthesized region contains two anonymous Structures, `(1)` 
 
 Named arguments follow the same rule. Both `f(a := 1 b := 2)` and `f(a := 1, b := 2)` pass values for `a` and `b`. The sign `:=` forms an assignment expression. A single colon opens a short form.
 
-Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position in every written form, on one line or over several; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position.
+Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position in every written form, on one line or over several; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position. A skipped position holds no field: in the graph the Structure has an empty position there. It is no value of any kind, an uninitialized one included.
 
 **What a comma changes.** It ends the current expression (Expression). If that expression spans several fields, they form one anonymous Structure. A single field, including an entire Frame, stays as it is.
 

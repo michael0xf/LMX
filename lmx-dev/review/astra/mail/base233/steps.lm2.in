@@ -1,0 +1,6 @@
+AcceptanceRelay:
+    repeat :int 0
+    return: int
+    wait:
+        AcceptanceRelay\repeat := 1
+        return: 0

@@ -1,0 +1,8 @@
+    worker :@ 0
+    advance:
+        AcceptanceRelay\repeat := 0
+        result :int TARGET()
+        to :@ AcceptanceLaunch\worker
+        post:
+            ask:
+                to\receive\put(result, AcceptanceRelay\repeat)

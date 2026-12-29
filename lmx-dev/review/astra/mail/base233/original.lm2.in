@@ -1,0 +1,21 @@
+ORIGINAL:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            ORIGINAL\result := value
+    ---
+    return: int
+    start:
+        ORIGINAL\turns += 1
+        if: ORIGINAL\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\TARGET()
+                answer:
+                    ORIGINAL\receive\put
+        if: ORIGINAL\turns < 20 && ORIGINAL\result = 126
+            sys.endturn()
+        return: ORIGINAL\result

@@ -1,0 +1,7 @@
+AcceptanceWake:
+    worker :@ 0
+    send:
+        to :@ AcceptanceWake\worker
+        post:
+            ask:
+                to\receive\put(0, 1)

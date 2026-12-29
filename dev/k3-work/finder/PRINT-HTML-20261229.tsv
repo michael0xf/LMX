@@ -1,0 +1,11 @@
+n	file	line	text_of_call	what_it_is	defined_anywhere	connected_to_kernel_or_library	acceptance_rows_replacing_it
+1	html/c-api.en.md	45	print(reply.dumps())	Python host code (c-api example) printing a reply	no — it is Python's own print	no (Python)	none found
+2	html/c-api.en.md	213	print(doc.dumps())	Python host code printing a document	no — Python	no	none found
+3	html/c-api.ru.md	45	print(reply.dumps())	the same example, Russian edition	no — Python	no	none found
+4	html/c-api.ru.md	213	print(doc.dumps())	the same example, Russian edition	no — Python	no	none found
+5	html/LMX_semantics_guide.en.md	417	print(1 + 2 + S + 4)	LMX example of a frame: head print, body one expression	no declaration of print as an operator or method in the kernel or libraries	no	none found
+6	html/LMX_semantics_guide.en.md	418	print(1 + 2 + S1 S2 + 4)	the same frame with two expressions in the body (space separates)	no	no	none found
+7	html/LMX_semantics_guide.ru.md	417	print(1 + 2 + S + 4)	the same example, Russian edition	no	no	none found
+8	html/LMX_semantics_guide.ru.md	418	print(1 + 2 + S1 S2 + 4)	the same example, Russian edition	no	no	none found
+note	html/LMX_grammar.en.md and .ru.md	130	In print(1 2 3), print is the head	grammar example (not a call) of a frame head	no	no	-
+note	kernel/interpreter.lm2 11881, 11885; layout.lm2 890	-	print :ulonglong (a field name for a count, not the word print as an operator)	kernel internal field	-	-	-

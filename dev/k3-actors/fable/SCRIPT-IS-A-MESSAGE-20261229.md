@@ -103,6 +103,32 @@ The four sentences below are of the redaction of 14 December (3ac52c293) and one
 **Left as they are:** 17.1 «The root still has CODE locals…», «This does not create launch arguments for R0», the
 paragraph of the exit value, «Neither step is an obligation…»; 17.1 «at every Thread's R0».
 
+## What follows for the programs we have (read on 29 December, nothing run; D, mine)
+
+**Made Threads.** finder's table (dev/k3-work/finder/MADE-THREADS-20261229.tsv, 86 places of `sys.thread(`): 81 have no
+main algorithm; the five marked for me I read whole — programs/debug_finished.lm2 (`Plain`), debug_live.lm2 (`Busy`),
+debug_slice.lm2 (`Worker`), thread_copied_throws_program.lm2 (`Worker`), review/astra/collection/pingpong.lm2
+(`Worker`). **None of the five has a main algorithm either:** each Structure holds only methods that letters call
+(`other\calc\sum()`, `other\work\state()`, `other\give\take(5)`, `to\echo\back(n)`); finder took the method's name for a
+main algorithm. So no actor made in the repository today has code of its own that would repeat, and the kernel's change
+(a returned main algorithm is due again) turns no existing program.
+
+**The roots are what changes.** The programs that wait for answers do it in the ROOT text: `Client\go()` at the root,
+inside it a counter of passes, the making of the Thread at the first pass, and `sys.endturn()` while the answers have
+not come (debug_finished.lm2 :46-70, thread_copied_throws_program.lm2 :25-45, pingpong.lm2 :19-35; finder's
+ROOT-ENDS-20261229.tsv counts 436 of 479 programs that name `endturn`, most of them one driver text). They rely on the
+root being started again from its beginning at the next turn — the root as an actor, which the author never said. By
+his rule the launched text is run once: `sys.endturn()` in it ends the turn of the actor that runs the text, and the
+text is not started again.
+- Their form by the rule: the waiting code is the main algorithm of an actor the text creates; it is started again at
+  every turn with no `sys.endturn()` written (his «Явный опрос endturn?»), and ends itself by `success := 1`.
+- The exit value of such a program comes from the actor, not from the text that has already run: the final Message to
+  the stub (17.1 «A program that has something to report sends the stub a final Message»). The kernel has neither the
+  repeating main algorithm nor that Message today; both come with Astra's mail.
+- Order: the kernel first (repeat until `success`; the launched text once; the final Message), then the driver text by a
+  script in one place, then the hand-written ones (a list by finder: root texts that call `sys.endturn()`).
+Until that kernel is out, the acceptance stays as it is: these programs are right for the kernel they run on.
+
 ## Not in this page, owed
 
 - **Examples for the book** (an actor that prints at every turn; an actor that sets `success := 1` and ends): only after

@@ -1,0 +1,41 @@
+# admit_c5_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; element of an array of copies assigned @Other, from the list [@Model @Other]
+Inner7:
+    n :int 7
+Inner1:
+    n :int 1
+InnerBad:
+    m :int 2
+Model:
+    s :Inner7
+Other:
+    s :Inner1
+Bad:
+    s :InnerBad
+Probe:
+    return: int
+    run:
+        xs :[2]Model [@Model @Other]
+        xs[1] := @Other
+        return: xs[1]\s\n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

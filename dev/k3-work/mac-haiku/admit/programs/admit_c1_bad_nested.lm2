@@ -1,0 +1,20 @@
+# admit_c1_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; p pointer, p := @Other (a pointer to a compatible group)
+Inner7:
+    n :int 7
+Inner1:
+    n :int 1
+InnerBad:
+    m :int 2
+Model:
+    s :Inner7
+Other:
+    s :Inner1
+Bad:
+    s :InnerBad
+Probe:
+    return: int
+    run:
+        p :@Model @Model
+        p := @Bad
+        return: p\s\n
+end: Probe

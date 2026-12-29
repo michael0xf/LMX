@@ -1,0 +1,41 @@
+# admit_c1_nested (haiku, for opus's 232, 29 December 2026): compatible; nested; p pointer, p := @Other (a pointer to a compatible group)
+Inner7:
+    n :int 7
+Inner1:
+    n :int 1
+InnerBad:
+    m :int 2
+Model:
+    s :Inner7
+Other:
+    s :Inner1
+Bad:
+    s :InnerBad
+Probe:
+    return: int
+    run:
+        p :@Model @Model
+        p := @Other
+        return: p\s\n
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

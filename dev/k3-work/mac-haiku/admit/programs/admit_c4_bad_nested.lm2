@@ -1,0 +1,20 @@
+# admit_c4_bad_nested (haiku, for opus's 232, 29 December 2026): not compatible; nested; element of an array of pointers assigned @Other
+Inner7:
+    n :int 7
+Inner1:
+    n :int 1
+InnerBad:
+    m :int 2
+Model:
+    s :Inner7
+Other:
+    s :Inner1
+Bad:
+    s :InnerBad
+Probe:
+    return: int
+    run:
+        xs :[2]@Model [@Model @Model]
+        xs[1] := @Bad
+        return: xs[1]\s\n
+end: Probe

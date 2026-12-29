@@ -1,0 +1,138 @@
+имя	файл	вход	ожидание	строка_файла	вид	текст
+p0_square_terminal	build/mac/final3/sources/tests/p0_square_terminal.lm2	P0SquareTerminalCheck\run	0	61	метод \type( (не запись типа)	if: mode = 1 && Builder\arena_head\type(arena old_head) != 0
+p0_square_terminal	build/mac/final3/sources/tests/p0_square_terminal.lm2	P0SquareTerminalCheck\run	0	168	метод \type( (не запись типа)	if: slots[0] != old_value || Names\arena_slot\lookup(arena @slots[0]) != old_head || Builder\arena_head\type(arena old_head) != 0 || parent((cast: (@K
+walk_check	build/mac/final3/sources/tests/walk_check.lm2	WalkCheck\run	0	184	метод \type( (не запись типа)	outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+walk_check	build/mac/final3/sources/tests/walk_check.lm2	WalkCheck\run	0	336	метод \type( (не запись типа)	outcome :int Walk\state_slot_out_to_int\type(state slot cell)
+walk_check	build/mac/final3/sources/tests/walk_check.lm2	WalkCheck\run	0	366	метод \type( (не запись типа)	Walk\state_slot_out_to_int\type(state inner + side lc)
+walk_check	build/mac/final3/sources/tests/walk_check.lm2	WalkCheck\run	0	367	метод \type( (не запись типа)	Walk\state_slot_out_to_int\type(state inner + side + 1U rc)
+choose_type	build/mac/final3/sources/tests/choose_type.lm2	ChooseType\run	0	55	type( (встроенный)	if: light\(choose(type(pixel)))\white() != 255
+choose_type	build/mac/final3/sources/tests/choose_type.lm2	ChooseType\run	0	57	type( (встроенный)	if: light\(choose(type(fine)))\white() != 1.0
+choose_type	build/mac/final3/sources/tests/choose_type.lm2	ChooseType\run	0	60	type( (встроенный)	if: light\(choose(type(letter)))\white() != 65
+choose_type	build/mac/final3/sources/tests/choose_type.lm2	ChooseType\run	0	64	type( (встроенный)	got :double math\(choose(type(x)))\half(x)
+choose_type	build/mac/final3/sources/tests/choose_type.lm2	ChooseType\run	0	67	type( (встроенный)	less :double math\(choose(type(y)))\half(y)
+choose_type	build/mac/final3/sources/tests/choose_type.lm2	ChooseType\run	0	72	type( (встроенный)	if: math\(choose(type(held\level)))\half(3.0) != 1.5
+choose_type	build/mac/final3/sources/tests/choose_type.lm2	ChooseType\run	0	75	type( (встроенный)	if: light\(choose(type(letter + letter)))\white() != 255
+type_of_name	build/mac/final3/sources/tests/type_of_name.lm2	TypeOfName\run	0	7	type( (встроенный)	arg :type(sample)
+type_of_name	build/mac/final3/sources/tests/type_of_name.lm2	TypeOfName\run	0	8	type( (встроенный)	return: type(sample)
+type_of_name	build/mac/final3/sources/tests/type_of_name.lm2	TypeOfName\run	0	13	type( (встроенный)	m :type(n)
+type_of_name	build/mac/final3/sources/tests/type_of_name.lm2	TypeOfName\run	0	14	type( (встроенный)	return: type(n)
+type_of_name	build/mac/final3/sources/tests/type_of_name.lm2	TypeOfName\run	0	19	type( (встроенный)	p :@type(v)
+choose_uint_or_ulong	build/mac/final3/sources/tests/choose_uint_or_ulong.lm2	ChooseUintOrUlong\run	0	22	type( (встроенный)	return: (cast: (int) (kinds\(choose(type(a)))\of() != 2))
+choose_operation	build/mac/final3/sources/tests/choose_operation.lm2	ChooseOperation\run	0	40	type( (встроенный)	if: kinds\(choose(type((cast: (long) (a + b)))))\of() != 3
+choose_operation	build/mac/final3/sources/tests/choose_operation.lm2	ChooseOperation\run	0	42	type( (встроенный)	if: kinds\(choose(type(i + b)))\of() != 3
+choose_operation	build/mac/final3/sources/tests/choose_operation.lm2	ChooseOperation\run	0	44	type( (встроенный)	if: kinds\(choose(type(a + i)))\of() != 2
+choose_operation	build/mac/final3/sources/tests/choose_operation.lm2	ChooseOperation\run	0	46	type( (встроенный)	if: kinds\(choose(type(a + w)))\of() != 5
+choose_operation	build/mac/final3/sources/tests/choose_operation.lm2	ChooseOperation\run	0	48	type( (встроенный)	if: kinds\(choose(type(a + b > 2)))\of() != 1
+choose_operation	build/mac/final3/sources/tests/choose_operation.lm2	ChooseOperation\run	0	51	type( (встроенный)	if: kinds\(choose(type(c + i)))\of() != 1
+refused_choose_operation	build/mac/final3/sources/tests/refused_choose_operation.lm2	RefusedChooseOperation\run	refused:11 the TYPE of the operation is one on one platform of the product and another on another in RefusedChooseOperation\run	38	type( (встроенный)	return: kinds\(choose(type(a + b)))\of()
+book_e105	build/mac/final3/sources/programs/book_e105.lm2	E105\run	0	15	type( (встроенный)	light\(choose(type(pixel)))\white()
+book_e105	build/mac/final3/sources/programs/book_e105.lm2	E105\run	0	22	type( (встроенный)	got :int light\(choose(type(pixel)))\white()
+type_of_array	build/mac/final3/sources/tests/type_of_array.lm2	TypeOfArray\run	0	12	type( (встроенный)	one :lmx type(first)
+type_of_array	build/mac/final3/sources/tests/type_of_array.lm2	TypeOfArray\run	0	13	type( (встроенный)	other :lmx type(longer)
+type_of_array	build/mac/final3/sources/tests/type_of_array.lm2	TypeOfArray\run	0	14	type( (встроенный)	third :lmx type(letters)
+type_of_array	build/mac/final3/sources/tests/type_of_array.lm2	TypeOfArray\run	0	15	type( (встроенный)	lmx: again := type(first), more := type(longer)
+choose_kept_type	build/mac/final3/sources/tests/choose_kept_type.lm2	ChooseKeptType\run	0	27	type( (встроенный)	T :lmx type(x)
+choose_kept_type	build/mac/final3/sources/tests/choose_kept_type.lm2	ChooseKeptType\run	0	28	type( (встроенный)	U :lmx type(y)
+choose_kept_type	build/mac/final3/sources/tests/choose_kept_type.lm2	ChooseKeptType\run	0	33	type( (встроенный)	if: math\(choose(T))\half(x) != math\(choose(type(x)))\half(x)
+sizeof_array	build/mac/final3/sources/tests/sizeof_array.lm2	SizeofArray\run	0	22	записанный тип в вызове	if: sizeof([64]char) != 64U || sizeof([2][3]int) != 6U * sizeof(int)
+book_example_103	build/mac/final3/sources/tests/book_example_103.lm2	E103\run	0	10	type( (встроенный)	lmx: shortType := type(short), longerType := type(longer)
+decimal_case_array	build/mac/final3/sources/tests/decimal_case_array.lm2	DecimalCaseArray\run	0	43	type( (встроенный)	h :decimal DecimalCaseArray\half\(choose(type(a)))\of(a)
+decimal_case_array	build/mac/final3/sources/tests/decimal_case_array.lm2	DecimalCaseArray\run	0	55	type( (встроенный)	k :decimal DecimalCaseArray\half\(choose(type(row[2])))\of(row[2])
+type_of_primitive	build/mac/final3/sources/tests/type_of_primitive.lm2	TypeOfPrimitive\run	0	13	type( (встроенный)	lmx: ta := type(a), tb := type(b), tc := type(c)
+type_of_primitive	build/mac/final3/sources/tests/type_of_primitive.lm2	TypeOfPrimitive\run	0	18	type( (встроенный)	if: type(held) != tc
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	12	type( (встроенный)	if: type(value) = wanted
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	37	type( (встроенный)	if: Is\same(5 type(a)) != 1
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	39	type( (встроенный)	if: Is\same(a type(b)) != 1
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	41	type( (встроенный)	if: Is\same(c type(a)) != 0
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	43	type( (встроенный)	"if: Is\same(""abc"" type(word)) != 1"
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	45	type( (встроенный)	if: Is\same(T := type(a), a, type(a)) != 1
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	47	type( (встроенный)	if: Bare\same(a type(b)) != 1
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	49	type( (встроенный)	if: Is\same(xs type(xs)) != 1
+type_of_value	build/mac/final3/sources/tests/type_of_value.lm2	TypeOfValue\run	0	51	type( (встроенный)	if: Is\same(d type(e)) != 1
+type_written	build/mac/final3/sources/tests/type_written.lm2	TypeWritten\run	0	13	type( (встроенный)	if: T != type(a)
+type_written	build/mac/final3/sources/tests/type_written.lm2	TypeWritten\run	0	15	type( (встроенный)	if: D != type(c)
+type_written	build/mac/final3/sources/tests/type_written.lm2	TypeWritten\run	0	21	type( (встроенный)	W :lmx type(a)
+type_written	build/mac/final3/sources/tests/type_written.lm2	TypeWritten\run	0	22	type( (встроенный)	W := type(c)
+block_e071	build/mac/final3/sources/programs/book/e071.lm2	E071\run	0	6	type( (встроенный)	arg :type(sample)
+block_e071	build/mac/final3/sources/programs/book/e071.lm2	E071\run	0	7	type( (встроенный)	return: type(sample)
+block_e103	build/mac/final3/sources/programs/book/e103.lm2	E103\run	0	10	type( (встроенный)	lmx: shortType := type(short), longerType := type(longer)
+block_e105	build/mac/final3/sources/programs/book/e105.lm2	E105\run	0	15	type( (встроенный)	light\(choose(type(pixel)))\white()
+block_e105	build/mac/final3/sources/programs/book/e105.lm2	E105\run	0	22	type( (встроенный)	got :int light\(choose(type(pixel)))\white()
+block_e107	build/mac/final3/sources/programs/book/e107.lm2	E107\run	0	25	type( (встроенный)	T :lmx type(x)
+block_e107	build/mac/final3/sources/programs/book/e107.lm2	E107\run	0	27	type( (встроенный)	b :double math\(choose(type(x)))\sqrt(x)
+block_p_e103_names	build/mac/final3/sources/programs/book/p_e103_names.lm2	P_E103_NAMES\run	0	10	type( (встроенный)	lmx: shortType := type(brief), longerType := type(longer)
+type_of_places	build/mac/final3/sources/tests/type_of_places.lm2	Probe\run	0	9	type( (встроенный)	if: type(numbers) != type(other)
+type_of_places	build/mac/final3/sources/tests/type_of_places.lm2	Probe\run	0	11	type( (встроенный)	if: type(a) != type(b)
+type_of_places	build/mac/final3/sources/tests/type_of_places.lm2	Probe\run	0	13	type( (встроенный)	if: type(a) = type(numbers)
+type_of_places	build/mac/final3/sources/tests/type_of_places.lm2	Probe\run	0	17	type( (встроенный)	if: type(i) = type(d)
+type_of_places	build/mac/final3/sources/tests/type_of_places.lm2	Probe\run	0	20	type( (встроенный)	if: type(i) != type(j)
+refused_type_pointer_array	build/mac/final3/sources/tests/refused_type_pointer_array.lm2	TypePointerArray\run	0	8	type( (встроенный)	return: type(p) = type(other)
+type_of_pointer	build/mac/final3/sources/tests/type_of_pointer.lm2	TypeOfPointer\run	0	20	type( (встроенный)	if: type(q) != type(q2)
+type_of_pointer	build/mac/final3/sources/tests/type_of_pointer.lm2	TypeOfPointer\run	0	22	type( (встроенный)	if: type(q) = type(p)
+type_of_pointer	build/mac/final3/sources/tests/type_of_pointer.lm2	TypeOfPointer\run	0	24	type( (встроенный)	if: type(p) = type(other)
+type_of_pointer	build/mac/final3/sources/tests/type_of_pointer.lm2	TypeOfPointer\run	0	26	type( (встроенный)	if: type(p) != type(p2)
+type_of_pointer	build/mac/final3/sources/tests/type_of_pointer.lm2	TypeOfPointer\run	0	28	type( (встроенный)	if: Same\do(type(p) type(p2)) != 1
+return_type_word	build/mac/final3/sources/tests/return_type_word.lm2	ReturnTypeWord\run	0	33	type( (встроенный)	if: Kind\run() != type(x)
+rule_s0239_02a	build/mac/final3/sources/programs/rules/s0239_02a.lm2	Probe\run	0	8	type( (встроенный)	if: type(a) != type(b)
+rule_s0239_02a_interpreted	build/mac/final3/sources/programs/rules/s0239_02a_interpreted.lm2	-	0	8	type( (встроенный)	if: type(a) != type(b)
+rule_s0239_02b	build/mac/final3/sources/programs/rules/s0239_02b.lm2	Probe\run	0	9	type( (встроенный)	if: type(a) = type(u)
+rule_s0239_02b	build/mac/final3/sources/programs/rules/s0239_02b.lm2	Probe\run	0	11	type( (встроенный)	if: type(f) = type(g)
+rule_s0239_02b_interpreted	build/mac/final3/sources/programs/rules/s0239_02b_interpreted.lm2	-	0	9	type( (встроенный)	if: type(a) = type(u)
+rule_s0239_02b_interpreted	build/mac/final3/sources/programs/rules/s0239_02b_interpreted.lm2	-	0	11	type( (встроенный)	if: type(f) = type(g)
+rule_s2026_01a	build/mac/final3/sources/programs/rules/s2026_01a.lm2	Probe\run	0	15	type( (встроенный)	if: type(destination) != type(other)
+rule_s2026_01a_interpreted	build/mac/final3/sources/programs/rules/s2026_01a_interpreted.lm2	-	0	15	type( (встроенный)	if: type(destination) != type(other)
+empty_value	build/mac/final3/sources/tests/empty_value.lm2	EmptyValue\run	0	62	type( (встроенный)	if: type(Block\middle) != type(Block\unfilled)
+rule_s2089_02a	build/mac/final3/sources/programs/rules/s2089_02a.lm2	Probe\run	0	7	type( (встроенный)	if: type(b) != type(f)
+rule_s2089_02a_interpreted	build/mac/final3/sources/programs/rules/s2089_02a_interpreted.lm2	-	0	7	type( (встроенный)	if: type(b) != type(f)
+rule_s2099_01a	build/mac/final3/sources/programs/rules/s2099_01a.lm2	Probe\run	0	7	type( (встроенный)	if: type(a) != type(b)
+rule_s2099_01a_interpreted	build/mac/final3/sources/programs/rules/s2099_01a_interpreted.lm2	-	0	7	type( (встроенный)	if: type(a) != type(b)
+rule_s2152_01a	build/mac/final3/sources/programs/rules/s2152_01a.lm2	Probe\run	0	11	type( (встроенный)	if: type(a) != type(b)
+rule_s2152_01a	build/mac/final3/sources/programs/rules/s2152_01a.lm2	Probe\run	0	13	type( (встроенный)	if: type(m) = type(n)
+rule_s2152_01a	build/mac/final3/sources/programs/rules/s2152_01a.lm2	Probe\run	0	15	type( (встроенный)	if: type(f) = type(d)
+rule_s2152_01a_interpreted	build/mac/final3/sources/programs/rules/s2152_01a_interpreted.lm2	-	0	11	type( (встроенный)	if: type(a) != type(b)
+rule_s2152_01a_interpreted	build/mac/final3/sources/programs/rules/s2152_01a_interpreted.lm2	-	0	13	type( (встроенный)	if: type(m) = type(n)
+rule_s2152_01a_interpreted	build/mac/final3/sources/programs/rules/s2152_01a_interpreted.lm2	-	0	15	type( (встроенный)	if: type(f) = type(d)
+rule_s2171_01a	build/mac/final3/sources/programs/rules/s2171_01a.lm2	Probe\run	0	6	type( (встроенный)	before :lmx type(d)
+rule_s2171_01a	build/mac/final3/sources/programs/rules/s2171_01a.lm2	Probe\run	0	15	type( (встроенный)	if: type(d) != before
+rule_s2171_01a_interpreted	build/mac/final3/sources/programs/rules/s2171_01a_interpreted.lm2	-	0	6	type( (встроенный)	before :lmx type(d)
+rule_s2171_01a_interpreted	build/mac/final3/sources/programs/rules/s2171_01a_interpreted.lm2	-	0	15	type( (встроенный)	if: type(d) != before
+sys_descriptor	build/mac/final3/sources/programs/sys_descriptor.lm2	SysDescriptor\run	110	7	type( (встроенный)	saved :lmx type(a)
+sys_descriptor	build/mac/final3/sources/programs/sys_descriptor.lm2	SysDescriptor\run	110	8	type( (встроенный)	x :@ sys.descriptor(type(a))
+sys_descriptor	build/mac/final3/sources/programs/sys_descriptor.lm2	SysDescriptor\run	110	11	type( (встроенный)	if: x = type(a)
+sys_descriptor	build/mac/final3/sources/programs/sys_descriptor.lm2	SysDescriptor\run	110	15	type( (встроенный)	if: y = type(b)
+sys_descriptor_interpreted	build/mac/final3/sources/programs/sys_descriptor_interpreted.lm2	-	110	7	type( (встроенный)	saved :lmx type(a)
+sys_descriptor_interpreted	build/mac/final3/sources/programs/sys_descriptor_interpreted.lm2	-	110	8	type( (встроенный)	x :@ sys.descriptor(type(a))
+sys_descriptor_interpreted	build/mac/final3/sources/programs/sys_descriptor_interpreted.lm2	-	110	11	type( (встроенный)	if: x = type(a)
+sys_descriptor_interpreted	build/mac/final3/sources/programs/sys_descriptor_interpreted.lm2	-	110	15	type( (встроенный)	if: y = type(b)
+signature_values	build/mac/final3/sources/tests/signature_values.lm2	SignatureValues\run	0	13	type( (встроенный)	if: type(f) != (int -> int)
+signature_values	build/mac/final3/sources/tests/signature_values.lm2	SignatureValues\run	0	26	type( (встроенный)	if: type(@G\go) != a
+signature_values_interpreted	build/mac/final3/sources/tests/signature_values_interpreted.lm2	-	0	12	type( (встроенный)	if: type(f) != (int -> int)
+signature_values_interpreted	build/mac/final3/sources/tests/signature_values_interpreted.lm2	-	0	25	type( (встроенный)	if: type(@G\go) != a
+slot_type_s2177_05a	build/mac/final3/sources/tests/slot_type_s2177_05a.lm2	SlotTypeS2177A\run	17	12	type( (встроенный)	return: 10 * (type(Current\value) = type(Other\value)) + previous@
+slot_type_s2177_05b	build/mac/final3/sources/tests/slot_type_s2177_05b.lm2	SlotTypeS2177B\run	7	12	type( (встроенный)	return: 10 * (type(Current\value) = type(Other\value)) + previous@
+slot_type_fields_differ	build/mac/final3/sources/tests/slot_type_fields_differ.lm2	SlotTypeFieldsDiffer\run	0	8	type( (встроенный)	return: type(Current\value) = type(Other\value)
+type_at	build/mac/final3/sources/programs/type_at.lm2	TypeAt\run	15	7	type( (встроенный)	return: type@(p) = type(model)
+type_at	build/mac/final3/sources/programs/type_at.lm2	TypeAt\run	15	18	type( (встроенный)	if: type@(p) = type(n)
+type_at	build/mac/final3/sources/programs/type_at.lm2	TypeAt\run	15	20	type( (встроенный)	if: type@(q) = type(n)
+type_at_interpreted	build/mac/final3/sources/programs/type_at_interpreted.lm2	-	15	7	type( (встроенный)	return: type@(p) = type(model)
+type_at_interpreted	build/mac/final3/sources/programs/type_at_interpreted.lm2	-	15	18	type( (встроенный)	if: type@(p) = type(n)
+type_at_interpreted	build/mac/final3/sources/programs/type_at_interpreted.lm2	-	15	20	type( (встроенный)	if: type@(q) = type(n)
+type_field_book	build/mac/final3/sources/programs/type_field_book.lm2	TYPE_FIELD_BOOK\run	1	13	type( (встроенный)	output[i] := type(source[i]@)
+type_field_book	build/mac/final3/sources/programs/type_field_book.lm2	TYPE_FIELD_BOOK\run	1	29	type( (встроенный)	return: length(refs) = 2 && refs[0] = type(Record\first)
+type_field_second	build/mac/final3/sources/programs/type_field_second.lm2	TYPE_FIELD_SECOND\run	1	13	type( (встроенный)	output[i] := type(source[i]@)
+type_field_second	build/mac/final3/sources/programs/type_field_second.lm2	TYPE_FIELD_SECOND\run	1	29	type( (встроенный)	return: refs[1] = type(Record\second)
+type_fields_differ	build/mac/final3/sources/programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	13	type( (встроенный)	output[i] := type(source[i]@)
+type_fields_differ	build/mac/final3/sources/programs/type_fields_differ.lm2	TYPE_FIELDS_DIFFER\run	0	28	type( (встроенный)	return: type(Record\first) = type(Record\second)
+type_field_same	build/mac/final3/sources/programs/type_field_same.lm2	TYPE_FIELD_SAME\run	1	13	type( (встроенный)	output[i] := type(source[i]@)
+type_field_same	build/mac/final3/sources/programs/type_field_same.lm2	TYPE_FIELD_SAME\run	1	28	type( (встроенный)	return: type(Record\first) = type(Record\first)
+type_field_pointer	build/mac/final3/sources/programs/type_field_pointer.lm2	TYPE_FIELD_POINTER\run	1	13	type( (встроенный)	output[i] := type(source[i]@)
+type_field_pointer	build/mac/final3/sources/programs/type_field_pointer.lm2	TYPE_FIELD_POINTER\run	1	29	type( (встроенный)	return: type(Record\b) = type(Record\b)
+type_field_bare	build/mac/final3/sources/programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	13	type( (встроенный)	output[i] := type(source[i]@)
+type_field_bare	build/mac/final3/sources/programs/type_field_bare.lm2	TYPE_FIELD_BARE\run	1	28	type( (встроенный)	return: refs[0] = type(first)
+array_input_type	build/mac/final3/sources/tests/array_input_type.lm2	ArrayInputType\run	0	10	type( (встроенный)	inside :lmx type(v)
+array_input_type	build/mac/final3/sources/tests/array_input_type.lm2	ArrayInputType\run	0	23	type( (встроенный)	x :lmx type(f)
+array_input_type	build/mac/final3/sources/tests/array_input_type.lm2	ArrayInputType\run	0	24	type( (встроенный)	y :lmx type(a)
+array_automatic	build/mac/final3/sources/tests/array_automatic.lm2	Probe\run	0	11	type( (встроенный)	if: A[1][2] != 6.0 || type(A) != type(b) || length(A) != 6U
+array_automatic_letter	build/mac/final3/sources/tests/array_automatic_letter.lm2	-	77	12	type( (встроенный)	if: A[1][2] != 6.0 || type(A) != type(b) || length(A) != 6U
+type_of_automatic_scalar	build/mac/final3/sources/programs/type_of_automatic_scalar.lm2	Probe\run	0	9	type( (встроенный)	if: type(A) != type(A)
+g1138_01a	build/mac/final3/sources/tests/g1138_01a.lm2	Probe\run	8	12	type( (встроенный)	return: Tree\(choose(type(x)))\value

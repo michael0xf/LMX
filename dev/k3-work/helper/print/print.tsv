@@ -2,8 +2,8 @@
 # run.out and run.err (the harness keeps both); the expected output is in the note. Entry PrPrint\run (compiled) or - (root twin).
 pr_print_number_run	../programs/pr_print_number_run.lm2	PrPrint\run	0	print(42): run.out holds 42
 pr_print_number_root	../programs/pr_print_number_root.lm2	-	0	root twin: run.out holds 42
-pr_print_values_run	../programs/pr_print_values_run.lm2	PrPrint\run	0	the group 6 9 (guide 417-418): run.out holds 6 9
-pr_print_values_root	../programs/pr_print_values_root.lm2	-	0	root twin: run.out holds 6 9
+pr_print_values_run	../programs/pr_print_values_run.lm2	PrPrint\run	0	one group (6 9), fable_pc's form (one input): run.out holds 6 9
+pr_print_values_root	../programs/pr_print_values_root.lm2	-	0	root twin of the one group: run.out holds 6 9
 pr_print_text_run	../programs/pr_print_text_run.lm2	PrPrint\run	0	a text prints its own bytes: run.out holds two
 pr_print_text_root	../programs/pr_print_text_root.lm2	-	0	root twin: run.out holds two
 pr_print_structure_run	../programs/pr_print_structure_run.lm2	PrPrint\run	0	a Structure prints the text sys.toLmx writes (opus): the two blocks of run.out are equal

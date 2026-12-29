@@ -1,9 +1,9 @@
-# print of an argument group (LMX_semantics_guide.en.md 417-418): print(1 + 2 + S1 S2 + 4) receives two arguments, 6 and 9 (S1 = 3, S2 = 5: 1 + 2 + S1 is 6,
-# S2 + 4 is 9). Expected: exit 0; run.out holds 6 9 (one space between the values, a line end at the end of the call).
+# print of one group (helper, 29 December 2026; fable_pc's decision: print takes one input, a value or one group written by the book): print((6 9)) is one group
+# with two elements (LMX_semantics 124 and 1210: f((a b)) is one group). The output is the two elements, one space between them, and the line end.
+# The guide's two-argument form print(1 + 2 + S1 S2 + 4) is not used here: the number of inputs is a question for the author (fable_pc).
+# Expected: exit 0; the output is 6 9.
 PrPrint:
     return: int
     run:
-        S1 :int 3
-        S2 :int 5
-        print(1 + 2 + S1 S2 + 4)
+        print((6 9))
         return: 0

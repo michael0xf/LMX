@@ -1,7 +1,5 @@
-# the root twin of pr_print_values_run (the same statements at root). Expected: exit 0; run.out holds 6 9.
-S1 :int 3
-S2 :int 5
-print(1 + 2 + S1 S2 + 4)
+# the root twin of pr_print_values_run (the same statement at root; one group (6 9), see the note there). Expected: exit 0; the output is 6 9.
+print((6 9))
 PrPick:
     x :int
     return: int

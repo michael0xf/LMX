@@ -1,0 +1,725 @@
+#							
+# ROOT-ENDTURN-20261229 (finder): корни, которые вызывают sys.endturn(); driver_kind: BookDriver | own_counter_in_root (a turns-like field in the file) | own_driver; how_root_knows_done: по эвристике (поиск return/счётчика); строки приёмки — по имени файла в tools/lmx_dev/acceptance_cases.tsv
+folder	file	first_endturn_line	endturn_count	driver_kind	how_root_knows_done	acceptance_rows_using_file_count	acceptance_rows_first3
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/answer_add.lm2	25	1	own_counter_in_root	not_read	1	answer_add
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/answer_step.lm2	25	1	own_counter_in_root	not_read	1	answer_step
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_automatic_letter.lm2	76	1	BookDriver	return statement after counter or result value	1	array_automatic_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_assign_dyn_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_axes_assign_dyn_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_assign_ok_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_axes_assign_ok_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_decl_dyn_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_axes_decl_dyn_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_decl_ok_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_axes_decl_ok_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_input_dyn_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	array_axes_input_dyn_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_input_ok_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	array_axes_input_ok_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_pointer_assign_dyn_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_axes_pointer_assign_dyn_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_pointer_assign_ok_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_axes_pointer_assign_ok_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_pointer_decl_dyn_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_axes_pointer_decl_dyn_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_pointer_decl_ok_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_axes_pointer_decl_ok_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_pointer_input_dyn_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	array_axes_pointer_input_dyn_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_pointer_input_ok_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	array_axes_pointer_input_ok_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_pointer_result_ok_letter.lm2	34	1	BookDriver	return statement after counter or result value	1	array_axes_pointer_result_ok_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_result_dyn_letter.lm2	34	1	BookDriver	return statement after counter or result value	1	array_axes_result_dyn_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_axes_result_ok_letter.lm2	34	1	BookDriver	return statement after counter or result value	1	array_axes_result_ok_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_flat_alias_letter.lm2	56	1	BookDriver	return statement after counter or result value	1	array_flat_alias_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_from_value_letter.lm2	66	1	BookDriver	return statement after counter or result value	1	array_from_value_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_group_inputs_interpreted.lm2	28	1	own_counter_in_root	not_read	1	array_group_inputs_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_queries_letter.lm2	66	1	BookDriver	return statement after counter or result value	1	array_queries_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_queries_letter_axis.lm2	35	1	BookDriver	return statement after counter or result value	1	array_queries_letter_axis
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_queries_letter_null.lm2	35	1	BookDriver	return statement after counter or result value	1	array_queries_letter_null
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/array_strides_letter.lm2	65	1	BookDriver	return statement after counter or result value	1	array_strides_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/arrow_values_interpreted.lm2	50	1	own_counter_in_root	not_read	1	arrow_values_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/astra_cycle.lm2	63	1	own_counter_in_root	not_read	1	astra_cycle
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/astra_mail_alias.lm2	44	1	own_counter_in_root	not_read	1	astra_mail_alias
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/astra_mail_kept.lm2	51	1	own_counter_in_root	not_read	1	astra_mail_kept
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/astra_owner.lm2	53	1	own_counter_in_root	not_read	1	astra_owner
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/bare_index_letter.lm2	81	1	BookDriver	return statement after counter or result value	1	bare_index_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/big_literal_interpreted.lm2	36	1	own_counter_in_root	not_read	1	big_literal_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/block_step_letter.lm2	75	1	BookDriver	return statement after counter or result value	1	block_step_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/bool_result_interpreted.lm2	28	1	own_counter_in_root	not_read	1	bool_result_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_merge_null_catch.lm2	47	1	own_driver	not_read	1	c225_merge_null_catch
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_n2_caller_catch.lm2	47	1	own_driver	not_read	1	c225_n2_caller_catch
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_s1834_02a_interp.lm2	48	1	own_driver	not_read	1	c225_s1834_02a_interp
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_s1852_01a.lm2	40	1	own_driver	not_read	1	c225_s1852_01a
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_s1852_01c.lm2	41	1	own_driver	not_read	1	c225_s1852_01c
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_t1_division.lm2	39	1	own_driver	not_read	1	c225_t1_division
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_t2_remainder.lm2	39	1	own_driver	not_read	1	c225_t2_remainder
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_t5_null_read.lm2	39	1	own_driver	not_read	1	c225_t5_null_read
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c225_t6_null_write.lm2	39	1	own_driver	not_read	1	c225_t6_null_write
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/cast_string_braces.lm2	41	1	own_driver	not_read	1	cast_string_braces
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/computed_index_letter.lm2	48	1	BookDriver	return statement after counter or result value	1	computed_index_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/computed_list_letter.lm2	46	1	BookDriver	return statement after counter or result value	1	computed_list_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/copied_reads.lm2	71	1	own_counter_in_root	not_read	1	copied_reads
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/copy_path_block.lm2	41	1	own_counter_in_root	not_read	1	copy_path_block
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/copy_path_inside.lm2	36	1	own_counter_in_root	not_read	1	copy_path_inside
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/copy_path_outside.lm2	40	1	own_counter_in_root	not_read	1	copy_path_outside
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/copy_path_stored.lm2	40	1	own_counter_in_root	not_read	1	copy_path_stored
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_atomic_load_4.lm2	37	1	own_driver	not_read	1	c_call_atomic_load_4
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_atomic_store_4.lm2	37	1	own_driver	not_read	1	c_call_atomic_store_4
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_compare_strcmp.lm2	37	1	own_driver	not_read	1	c_call_compare_strcmp
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_compare_strstr.lm2	36	1	own_driver	not_read	1	c_call_compare_strstr
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_fflush.lm2	36	1	own_driver	not_read	1	c_call_fflush
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_platforms.lm2	72	1	own_driver	not_read	1	c_call_platforms
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_printf_char.lm2	37	1	own_driver	not_read	1	c_call_printf_char
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_printf_double.lm2	40	1	own_driver	not_read	1	c_call_printf_double
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_printf_int.lm2	37	1	own_driver	not_read	1	c_call_printf_int
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_snprintf.lm2	37	1	own_driver	not_read	1	c_call_snprintf
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_strstr.lm2	37	1	own_driver	not_read	1	c_call_strstr
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_taken_assigned.lm2	38	1	own_driver	not_read	1	c_call_taken_assigned
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_taken_input.lm2	42	1	own_driver	not_read	1	c_call_taken_input
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_taken_pointee.lm2	38	1	own_driver	not_read	1	c_call_taken_pointee
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_call_taken_returned.lm2	36	1	own_driver	not_read	1	c_call_taken_returned
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_name_value.lm2	156	1	own_driver	not_read	1	c_name_value
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_nested_call.lm2	65	1	own_driver	not_read	1	c_nested_call
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_pointer_result.lm2	44	1	own_driver	not_read	1	c_pointer_result
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_signed_call.lm2	67	1	own_driver	not_read	1	c_signed_call
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/c_type_place.lm2	80	1	own_driver	not_read	1	c_type_place
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/decimal_fraction_power_interpreted.lm2	65	1	own_counter_in_root	not_read	1	decimal_fraction_power_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/decimal_round_interpreted.lm2	128	1	own_counter_in_root	not_read	1	decimal_round_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/document_long_suffix_interpreted.lm2	26	1	own_counter_in_root	not_read	1	document_long_suffix_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/door_road.lm2	15	1	own_counter_in_root	not_read	1	door_road
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/door_turns.lm2	56	1	own_counter_in_root	not_read	1	door_turns
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/endturn_deep.lm2	3	2	own_counter_in_root	not_read	1	endturn_deep
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/endturn_not_reached.lm2	3	2	own_driver	not_read	1	endturn_not_reached
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/endturn_past_catch.lm2	3	2	own_counter_in_root	not_read	1	endturn_past_catch
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/exchange_loop.lm2	4	2	own_driver	return statement after counter or result value	1	exchange_loop
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/f5_s0115_02b_in.lm2	34	1	own_driver	not_read	1	f5_s0115_02b_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/f5_s1140_04a_in.lm2	39	1	own_driver	not_read	1	f5_s1140_04a_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/f5_s1140_05a_in.lm2	34	1	own_driver	not_read	1	f5_s1140_05a_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/f5_s1140_05b_in.lm2	34	1	own_driver	not_read	1	f5_s1140_05b_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/f5_s2402_02a_in.lm2	34	1	own_driver	not_read	1	f5_s2402_02a_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/f5_s2402_02b_in.lm2	34	1	own_driver	not_read	1	f5_s2402_02b_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/field_automatic_letter.lm2	76	1	BookDriver	return statement after counter or result value	1	field_automatic_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/field_call_short_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	field_call_short_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/field_call_step_letter.lm2	42	1	BookDriver	return statement after counter or result value	1	field_call_step_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/field_of_group_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	field_of_group_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/finally_catch_once.lm2	18	1	own_counter_in_root	not_read	1	finally_catch_once
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/finally_stop.lm2	1	2	own_driver	not_read	1	finally_stop
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/finally_stop_far.lm2	12	1	own_driver	not_read	1	finally_stop_far
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/float_into_int_interpreted.lm2	22	1	own_counter_in_root	not_read	1	float_into_int_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/fx_array_letter.lm2	104	1	BookDriver	return statement after counter or result value	1	fx_array_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/group_values_interpreted.lm2	52	1	own_counter_in_root	not_read	1	group_values_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/interpreter_cell_next_turn.lm2	5	2	own_counter_in_root	not_read	1	interpreter_cell_next_turn
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/interpreter_check.lm2	280	8	own_counter_in_root	not_read	1	interpreter_check
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/interpreter_context_next_turn.lm2	110	1	own_counter_in_root	not_read	1	interpreter_context_next_turn
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/interpreter_field_slot.lm2	5	1	own_driver	not_read	1	interpreter_field_slot
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/interpreter_method_node.lm2	66	2	own_driver	not_read	1	interpreter_method_node
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/interpreter_stopped.lm2	20	1	own_driver	not_read	1	interpreter_stopped
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/interpreter_turns_hold.lm2	4	3	own_counter_in_root	not_read	1	interpreter_turns_hold
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/interpreter_twice_bracketed.lm2	46	1	own_driver	not_read	1	interpreter_twice_bracketed
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p10_in.lm2	44	2	own_driver	not_read	1	item10_p10_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p11_in.lm2	43	2	own_driver	not_read	1	item10_p11_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p1_in.lm2	45	2	own_driver	not_read	1	item10_p1_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p2_in.lm2	43	2	own_driver	not_read	1	item10_p2_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p3_in.lm2	43	2	own_driver	not_read	1	item10_p3_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p4_in.lm2	45	2	own_driver	not_read	1	item10_p4_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p5_in.lm2	43	2	own_driver	not_read	1	item10_p5_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p6_in.lm2	43	2	own_driver	not_read	1	item10_p6_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p7_in.lm2	42	2	own_driver	not_read	1	item10_p7_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p8_in.lm2	40	2	own_driver	not_read	1	item10_p8_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/item10_p9_in.lm2	44	2	own_driver	not_read	1	item10_p9_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/keep_bare.lm2	15	1	own_counter_in_root	not_read	1	keep_bare
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/keep_count.lm2	4	2	own_counter_in_root	not_read	1	keep_count
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/keep_outer.lm2	15	1	own_counter_in_root	not_read	1	keep_outer
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/l2_gap_cfield.lm2	47	1	own_driver	not_read	1	l2_gap_cfield
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/l2_gap_run.lm2	42	1	own_driver	not_read	1	l2_gap_run
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/long_numeral_decimal_interpreted.lm2	59	1	own_counter_in_root	not_read	1	long_numeral_decimal_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/mail_admit.lm2	5	2	own_counter_in_root	not_read	4	mail_admit_ends mail_admit_posts mail_admit_takes
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/math_linear_letter.lm2	70	1	BookDriver	return statement after counter or result value	1	math_linear_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/minus_of_minus_interpreted.lm2	25	1	own_counter_in_root	not_read	1	minus_of_minus_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/model_input.lm2	52	1	own_counter_in_root	not_read	1	model_input
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/model_place_interpreted.lm2	31	1	own_counter_in_root	return statement after counter or result value	1	model_place_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/open_operand_road_letter.lm2	106	1	BookDriver	return statement after counter or result value	1	open_operand_road_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/own_iterate_book.lm2	83	1	own_driver	not_read	1	own_iterate_book
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/p12a_in.lm2	40	2	own_driver	not_read	1	p12a_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/p12b_in.lm2	37	2	own_driver	not_read	1	p12b_in
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/package_deep_row.lm2	23	1	own_counter_in_root	not_read	1	package_deep_row
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_actual_fails.lm2	54	1	own_counter_in_root	not_read	1	post_actual_fails
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_address_refused.lm2	66	1	own_counter_in_root	not_read	1	post_address_refused
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_bare_number.lm2	38	1	own_counter_in_root	not_read	1	post_bare_number
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_catch.lm2	116	1	own_counter_in_root	not_read	1	post_catch
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_catch_values.lm2	72	1	own_counter_in_root	not_read	1	post_catch_values
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_ends_native.lm2	1	4	own_counter_in_root	not_read	1	post_ends_native
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_ends_turn.lm2	1	4	own_counter_in_root	not_read	1	post_ends_turn
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_graphs.lm2	51	1	own_counter_in_root	not_read	1	post_graphs
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_interpreted.lm2	125	1	own_counter_in_root	not_read	1	post_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_made_inside.lm2	59	1	own_counter_in_root	not_read	1	post_made_inside
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_main.lm2	2	4	own_counter_in_root	not_read	1	post_main
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_main_fails.lm2	3	5	own_counter_in_root	not_read	1	post_main_fails
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_named.lm2	61	1	own_counter_in_root	not_read	1	post_named
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_native_made.lm2	2	3	own_counter_in_root	not_read	1	post_native_made
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_nine.lm2	58	3	own_counter_in_root	not_read	1	post_nine
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_open_wait.lm2	32	1	own_counter_in_root	not_read	1	post_open_wait
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_result.lm2	50	1	own_counter_in_root	not_read	1	post_result
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_several.lm2	116	1	own_counter_in_root	not_read	1	post_several
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_timeout.lm2	121	1	own_counter_in_root	not_read	1	post_timeout
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_undelivered.lm2	89	1	own_counter_in_root	not_read	1	post_undelivered
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/post_values.lm2	66	1	own_counter_in_root	not_read	1	post_values
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/real_decimal_signs_interpreted.lm2	53	1	own_counter_in_root	not_read	1	real_decimal_signs_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/return_string_braces.lm2	43	1	own_driver	not_read	1	return_string_braces
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/root_turns_three.lm2	4	2	own_driver	not_read	1	root_turns_three
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/satisfies_static_s1081_02a.lm2	38	1	own_driver	not_read	1	satisfies_static_s1081_02a
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/satisfies_static_s1081_02b.lm2	38	1	own_driver	not_read	1	satisfies_static_s1081_02b
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/satisfies_static_s1414_01a.lm2	42	1	own_driver	not_read	1	satisfies_static_s1414_01a
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/satisfies_static_s1414_01b.lm2	42	1	own_driver	not_read	1	satisfies_static_s1414_01b
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/satisfies_static_s1419_01a.lm2	43	1	own_driver	not_read	1	satisfies_static_s1419_01a
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/satisfies_static_s1419_01b.lm2	43	1	own_driver	not_read	1	satisfies_static_s1419_01b
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/signature_values_interpreted.lm2	66	1	own_counter_in_root	not_read	1	signature_values_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/sizes_vector_letter.lm2	55	1	BookDriver	return statement after counter or result value	1	sizes_vector_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_fixed_letter.lm2	47	1	BookDriver	return statement after counter or result value	1	slice_fixed_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_flat_letter.lm2	49	1	BookDriver	return statement after counter or result value	1	slice_flat_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_list_fill_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	slice_list_fill_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_list_store_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	slice_list_store_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_only_road_letter.lm2	64	1	BookDriver	return statement after counter or result value	1	slice_only_road_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_operand_letter.lm2	94	1	BookDriver	return statement after counter or result value	1	slice_operand_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_operand_road_letter.lm2	124	1	BookDriver	return statement after counter or result value	1	slice_operand_road_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_row_letter.lm2	53	1	BookDriver	return statement after counter or result value	1	slice_row_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_store_letter.lm2	86	1	BookDriver	return statement after counter or result value	1	slice_store_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/slice_store_list_letter.lm2	62	1	BookDriver	return statement after counter or result value	1	slice_store_list_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/sljit_call_index.lm2	55	1	own_driver	not_read	1	sljit_call_index
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/sljit_decimal.lm2	78	1	own_driver	not_read	1	sljit_decimal
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/small_names2_bound_letter.lm2	34	1	BookDriver	return statement after counter or result value	1	small_names2_bound_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/small_names2_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	small_names2_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/small_names3_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	small_names3_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/success_write.lm2	5	2	own_driver	not_read	1	success_write
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/sys_descriptor_array_letter.lm2	54	1	BookDriver	return statement after counter or result value	1	sys_descriptor_array_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/sys_descriptor_parent_letter.lm2	50	1	BookDriver	return statement after counter or result value	1	sys_descriptor_parent_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/sys_descriptor_structure_letter.lm2	55	1	BookDriver	return statement after counter or result value	1	sys_descriptor_structure_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/sys_names_roundtrip_letter.lm2	47	1	BookDriver	return statement after counter or result value	1	L13_letter
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/thread_copied_throws.lm2	83	1	own_counter_in_root	not_read	1	thread_copied_throws
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/thread_of_read_graph.lm2	36	1	own_counter_in_root	not_read	1	thread_of_read_graph
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/turn_lent.lm2	5	2	own_driver	return statement after counter or result value	1	turn_lent
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/turn_lent_ground.lm2	178	1	own_driver	return statement after counter or result value	1	turn_lent_ground
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/turn_lent_root.lm2	5	2	own_counter_in_root	not_read	1	turn_lent_root
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/two_threads.lm2	44	1	own_counter_in_root	not_read	3	two_threads sqlite_two_threads group_two_threads
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/written_no_number_interpreted.lm2	22	1	own_counter_in_root	not_read	1	written_no_number_interpreted
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/yield_bigint_kept.lm2	29	1	own_counter_in_root	not_read	1	yield_bigint_kept
+lmx-dev/kernel-3/tests	lmx-dev/kernel-3/tests/yield_each_gc.lm2	2	2	own_counter_in_root	not_read	1	yield_each_gc
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/actual_assign_assign_alone_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	actual_assign_assign_alone_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/actual_assign_given_twice_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	actual_assign_given_twice_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/actual_assign_guarded_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	actual_assign_guarded_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/actual_assign_nested_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	actual_assign_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/actual_assign_pair_assign_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	actual_assign_pair_assign_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/actual_assign_pair_declare_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	actual_assign_pair_declare_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/address_typed.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	address_typed
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c1_bad_flat_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	admit_c1_bad_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c1_bad_nested_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	admit_c1_bad_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c1_flat_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	admit_c1_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c1_nested_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	admit_c1_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c2_bad_flat_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	admit_c2_bad_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c2_bad_nested_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	admit_c2_bad_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c2_flat_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	admit_c2_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c2_nested_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	admit_c2_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c3_bad_flat_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	admit_c3_bad_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c3_bad_nested_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	admit_c3_bad_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c3_flat_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	admit_c3_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c3_nested_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	admit_c3_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c4_bad_flat_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	admit_c4_bad_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c4_bad_nested_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	admit_c4_bad_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c4_flat_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	admit_c4_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c4_nested_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	admit_c4_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c5_bad_flat_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	admit_c5_bad_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c5_bad_nested_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	admit_c5_bad_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c5_flat_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	admit_c5_flat_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/admit_c5_nested_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	admit_c5_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/alpha_local_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	alpha_local_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/alpha_method_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	alpha_method_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_address_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_depth_assign_address_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_add_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_add_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_add_whole_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_add_whole_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_cells_whole_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_cells_whole_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_compare_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_compare_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_deref_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_deref_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_field_depth_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	array_depth_assign_field_depth_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_field_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_field_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_field_plus_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	array_depth_assign_field_plus_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_filled_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	array_depth_assign_filled_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_from_result_letter.lm2	34	1	BookDriver	return statement after counter or result value	1	array_depth_assign_from_result_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_grouped_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_grouped_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_group_address_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_depth_assign_group_address_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_group_array_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_group_array_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_group_value_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_depth_assign_group_value_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_input_depth_letter.lm2	37	1	BookDriver	return statement after counter or result value	1	array_depth_assign_input_depth_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_input_plus_letter.lm2	37	1	BookDriver	return statement after counter or result value	1	array_depth_assign_input_plus_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_mul_axes_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_mul_axes_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_mul_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_mul_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_no_depth_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_no_depth_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_plus_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_plus_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_product_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_depth_assign_product_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_depth_assign_slice_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_depth_assign_slice_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_deref_operand_field_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	array_deref_operand_field_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_deref_operand_input_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	array_deref_operand_input_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_deref_operand_left_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_deref_operand_left_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_deref_operand_local_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_deref_operand_local_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_deref_operand_matrix_vector_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_deref_operand_matrix_vector_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_deref_operand_open_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_deref_operand_open_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_deref_operand_product_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	array_deref_operand_product_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_deref_operand_right_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_deref_operand_right_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_own_assign_square_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	array_op_own_assign_square_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_own_compare_int_refused_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	array_op_own_compare_int_refused_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_own_vector_matrix_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_own_vector_matrix_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s0710_01a_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	array_op_s0710_01a_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s0710_02a_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	array_op_s0710_02a_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_add_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s1_add_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_assign_back_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s1_assign_back_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_compare_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	array_op_s1_compare_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_declared_place_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s1_declared_place_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_depth0_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s1_depth0_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_depth2_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s1_depth2_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_mul_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s1_mul_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_refuse_shape_depth_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s1_refuse_shape_depth_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_refuse_shape_mul_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s1_refuse_shape_mul_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s1_scalar_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	array_op_s1_scalar_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s3_assign_matrix_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s3_assign_matrix_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s3_matrix_matrix_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s3_matrix_matrix_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_op_s3_matrix_vector_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_op_s3_matrix_vector_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_pointer_compare_address_letter.lm2	49	1	BookDriver	return statement after counter or result value	1	array_pointer_compare_address_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_pointer_compare_arrays_stay_letter.lm2	41	1	BookDriver	return statement after counter or result value	1	array_pointer_compare_arrays_stay_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_pointer_compare_field_letter.lm2	46	1	BookDriver	return statement after counter or result value	1	array_pointer_compare_field_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_pointer_compare_input_letter.lm2	44	1	BookDriver	return statement after counter or result value	1	array_pointer_compare_input_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_pointer_compare_local_letter.lm2	45	1	BookDriver	return statement after counter or result value	1	array_pointer_compare_local_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_pointer_compare_result_letter.lm2	51	1	BookDriver	return statement after counter or result value	1	array_pointer_compare_result_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_assign_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	array_product_depth_assign_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_batch_matrix_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_batch_matrix_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_batch_vector_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_batch_vector_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_beyond_refused_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_beyond_refused_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_deep_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_deep_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_dot_cells_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_dot_cells_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_full_refused_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_full_refused_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_matrix_vector_three_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_matrix_vector_three_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_rows_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_rows_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_scalar_refused_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_scalar_refused_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_vector_matrix_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_vector_matrix_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/array_product_depth_walked_refused_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	array_product_depth_walked_refused_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/bare_deref_result.lm2	37	1	BookDriver	return statement after counter or result value	1	bare_deref_result
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/bigint_element_interpreted.lm2	24	1	own_driver	not_read	1	bigint_element_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/boundary_input_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	boundary_input_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/boundary_nested_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	boundary_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/boundary_nested_v2_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	boundary_nested_v2_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_assign_inside_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	canonical_assign_inside_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_conditional_letter.lm2	24	1	BookDriver	return statement after counter or result value	1	canonical_conditional_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_exact_name_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	canonical_exact_name_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_increment_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	canonical_increment_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_lazy_branch_letter.lm2	50	1	BookDriver	return statement after counter or result value	1	canonical_lazy_branch_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_own_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	canonical_own_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_plus_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	canonical_plus_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_statement_add_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	canonical_statement_add_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_statement_assign_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	canonical_statement_assign_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_statement_element_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	canonical_statement_element_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_statement_field_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	canonical_statement_field_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_statement_inc_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	canonical_statement_inc_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_statement_post_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	canonical_statement_post_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_statement_twice_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	canonical_statement_twice_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_update_element_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	canonical_update_element_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_update_field_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	canonical_update_field_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_update_index_once_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	canonical_update_index_once_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/canonical_update_plain_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	canonical_update_plain_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/debug_finished.lm2	67	1	own_counter_in_root	not_read	1	debug_finished
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/debug_live.lm2	62	1	own_counter_in_root	not_read	1	debug_live
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/debug_slice.lm2	161	1	own_counter_in_root	not_read	1	debug_slice
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/declaration_then_number_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	declaration_then_number_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/depth_no_input_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	depth_no_input_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/depth_once_letter.lm2	38	1	BookDriver	return statement after counter or result value	1	depth_once_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/depth_operand_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	depth_operand_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/depth_own_name_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	depth_own_name_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/depth_statement_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	depth_statement_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/depth_unused_letter.lm2	39	1	BookDriver	return statement after counter or result value	1	depth_unused_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/failure_payload_c_probe.lm2	44	2	own_driver	not_read	1	failure_payload_c_probe
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/fail_list_nested_letter.lm2	46	1	BookDriver	return statement after counter or result value	1	fail_list_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/fail_list_shared_letter.lm2	45	1	BookDriver	return statement after counter or result value	1	fail_list_shared_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/field_letter_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	L08_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/field_no_value_absent_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	field_no_value_absent_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/field_no_value_after_letter.lm2	36	1	BookDriver	return statement after counter or result value	1	field_no_value_after_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/field_no_value_array_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	field_no_value_array_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/field_no_value_int_letter.lm2	35	1	BookDriver	return statement after counter or result value	1	field_no_value_int_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/greek_name_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	L01_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/group_index_one_line_letter.lm2	25	1	BookDriver	return statement after counter or result value	1	group_index_one_line_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/group_index_other_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	group_index_other_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/group_index_read_write_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	group_index_read_write_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/group_index_write_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	group_index_write_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/group_letter.lm2	27	1	own_counter_in_root	return statement after counter or result value	2	group_letter field_of_group_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/group_letter_word.lm2	27	1	own_counter_in_root	return statement after counter or result value	1	group_letter_word
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/group_pointer_letter.lm2	28	1	own_counter_in_root	return statement after counter or result value	1	group_pointer_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/group_two_threads.lm2	2	3	own_counter_in_root	not_read	1	group_two_threads
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/import_named_method_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	import_named_method_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/import_slot_replaced.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	import_slot_replaced
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/independent_cut_interpreted.lm2	31	1	BookDriver	return statement after counter or result value	1	independent_cut_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/independent_own_interpreted.lm2	40	1	BookDriver	return statement after counter or result value	1	independent_own_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/independent_type_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	independent_type_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_declaration_double_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	inner_declaration_double_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_declaration_if_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	inner_declaration_if_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_declaration_read_after_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	inner_declaration_read_after_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_declaration_s0599_01a_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	inner_declaration_s0599_01a_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_declaration_s0599_01b_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	inner_declaration_s0599_01b_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_declaration_two_letter.lm2	25	1	BookDriver	return statement after counter or result value	1	inner_declaration_two_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_declaration_while_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	inner_declaration_while_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_assign_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	inner_every_assign_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_bool_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	inner_every_bool_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_call_declaration_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	inner_every_call_declaration_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_call_named_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	inner_every_call_named_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_cast_letter.lm2	25	1	BookDriver	return statement after counter or result value	1	inner_every_cast_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_char_letter.lm2	25	1	BookDriver	return statement after counter or result value	1	inner_every_char_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_condition_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	inner_every_condition_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_float_letter.lm2	25	1	BookDriver	return statement after counter or result value	1	inner_every_float_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_nested_letter.lm2	25	1	BookDriver	return statement after counter or result value	1	inner_every_nested_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_pointer_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	inner_every_pointer_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_return_letter.lm2	24	1	BookDriver	return statement after counter or result value	1	inner_every_return_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_struct_pointer_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	inner_every_struct_pointer_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_while_literal_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	inner_every_while_literal_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/inner_every_widths_letter.lm2	26	1	BookDriver	return statement after counter or result value	1	inner_every_widths_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/input_by_name_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	L06_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/input_by_path_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	L07_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreted_priority.lm2	27	1	BookDriver	return statement after counter or result value	1	interpreted_priority
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreted_program_names.lm2	39	1	BookDriver	return statement after counter or result value	1	interpreted_program_names
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreted_twice.lm2	32	1	BookDriver	return statement after counter or result value	1	interpreted_twice
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreter_bigint.lm2	82	1	own_driver	not_read	1	interpreter_bigint
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreter_decimal.lm2	70	1	own_driver	not_read	1	interpreter_decimal
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreter_decimal_no_package.lm2	23	1	own_driver	not_read	1	interpreter_decimal_no_package
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreter_decimal_refused.lm2	42	1	own_driver	not_read	1	interpreter_decimal_refused
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreter_number_steps.lm2	75	1	own_driver	not_read	1	interpreter_number_steps
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/interpreter_power.lm2	38	1	own_driver	not_read	1	interpreter_power
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/label_blocks_interpreted.lm2	79	1	own_counter_in_root	return statement after counter or result value	1	label_blocks_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/label_loops_interpreted.lm2	123	1	own_counter_in_root	return statement after counter or result value	1	label_loops_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/label_refused_interpreted.lm2	64	1	own_driver	not_read	1	label_refused_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/label_until_interpreted.lm2	85	1	own_counter_in_root	return statement after counter or result value	1	label_until_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/letters_bigint_failure.lm2	39	2	own_driver	not_read	1	letters_bigint_failure
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/letters_bigint_reply.lm2	33	2	own_driver	not_read	1	letters_bigint_reply
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/letters_library_numbers.lm2	62	1	own_driver	not_read	1	letters_library_numbers
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/library_path_own_letter.lm2	41	1	BookDriver	return statement after counter or result value	1	library_path_own_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_computed_fields_letter.lm2	41	1	BookDriver	return statement after counter or result value	1	literal_computed_fields_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_loop_addresses_letter.lm2	38	1	BookDriver	return statement after counter or result value	1	literal_loop_addresses_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_loop_copy_letter.lm2	38	1	BookDriver	return statement after counter or result value	1	literal_loop_copy_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_merge_added_field_letter.lm2	34	1	BookDriver	return statement after counter or result value	1	literal_merge_added_field_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_merge_double_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	literal_merge_double_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_merge_fields_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	literal_merge_fields_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_merge_group_first_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	literal_merge_group_first_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_merge_three_sources_letter.lm2	32	1	BookDriver	return statement after counter or result value	1	literal_merge_three_sources_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_order_once_letter.lm2	38	1	BookDriver	return statement after counter or result value	1	literal_order_once_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_return_as_input_letter.lm2	39	1	BookDriver	return statement after counter or result value	1	literal_return_as_input_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/literal_text_unchanged_letter.lm2	37	1	BookDriver	return statement after counter or result value	1	literal_text_unchanged_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/lmx_book_step_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	lmx_book_step_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/lmx_operand_eq_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	lmx_operand_eq_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/lmx_operand_mul_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	lmx_operand_mul_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/lmx_operand_neg_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	lmx_operand_neg_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/lmx_operand_unproven_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	lmx_operand_unproven_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/lmx_step_after_store_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	lmx_step_after_store_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/lmx_step_sum_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	lmx_step_sum_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/loop_label_letters_letter.lm2	41	1	BookDriver	return statement after counter or result value	1	L11_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_after_value_letter.lm2	27	1	own_counter_in_root	return statement after counter or result value	1	mark_after_value_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_cells_counted_letter.lm2	27	1	own_counter_in_root	return statement after counter or result value	1	mark_cells_counted_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_inside_before_sign_letter.lm2	27	1	own_counter_in_root	return statement after counter or result value	1	mark_inside_before_sign_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_inside_leading_letter.lm2	27	1	own_counter_in_root	return statement after counter or result value	1	mark_inside_leading_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_in_code_letter.lm2	29	1	own_counter_in_root	return statement after counter or result value	1	mark_in_code_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_in_sum_letter.lm2	27	1	own_counter_in_root	return statement after counter or result value	1	mark_in_sum_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_leading_text_letter.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	mark_leading_text_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_leading_value_letter.lm2	27	1	own_counter_in_root	return statement after counter or result value	1	mark_leading_value_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_line_in_method_letter.lm2	28	1	own_counter_in_root	return statement after counter or result value	1	mark_line_in_method_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/mark_then_value_letter.lm2	27	1	own_counter_in_root	return statement after counter or result value	1	mark_then_value_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/method_node_c_letter.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	method_node_c_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/method_node_twin_letter.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	method_node_twin_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/nest2_letter.lm2	36	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/nest_arg_letter.lm2	38	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/nest_array_letter.lm2	34	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/nest_default_letter.lm2	36	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/nest_method_letter.lm2	40	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/omicron_local_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	omicron_local_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/operator_thread_table.lm2	52	1	own_counter_in_root	not_read	1	operator_thread_table
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_a_letter.lm2	34	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_b_letter.lm2	34	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_c_letter.lm2	35	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_d1_letter.lm2	33	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_d2_letter.lm2	33	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_e_letter.lm2	38	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_f_letter.lm2	39	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_g_letter.lm2	35	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_i1_letter.lm2	37	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/order_i2_letter.lm2	38	1	BookDriver	return statement after counter or result value	0	
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/package_alias_root_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	package_alias_root_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/pi_double_letter.lm2	27	1	BookDriver	return statement after counter or result value	1	L10_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_design_10_18_en_180_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	place_design_10_18_en_180_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_design_10_18_en_181_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	place_design_10_18_en_181_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_design_10_18_en_182_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	place_design_10_18_en_182_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_design_19_23_en_154_letter.lm2	34	1	BookDriver	return statement after counter or result value	1	place_design_19_23_en_154_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_design_19_23_en_156_letter.lm2	34	1	BookDriver	return statement after counter or result value	1	place_design_19_23_en_156_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_perl_p22_56_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	place_perl_p22_56_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_regression_to_fable_en_2066_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	place_regression_to_fable_en_2066_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_regression_to_fable_en_2067_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	place_regression_to_fable_en_2067_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_regression_to_fable_en_2068_letter.lm2	30	1	BookDriver	return statement after counter or result value	1	place_regression_to_fable_en_2068_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/place_structures_lmx_94_letter.lm2	33	1	BookDriver	return statement after counter or result value	1	place_structures_lmx_94_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/post_interpreter_debug.lm2	17	1	own_driver	not_read	1	post_interpreter_debug
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/post_interpreter_debug_letter.lm2	26	1	own_driver	not_read	1	post_interpreter_debug_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/record_turn.lm2	1	2	own_counter_in_root	not_read	1	record_turn
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/restart_catch_interpreted.lm2	56	1	own_counter_in_root	return statement after counter or result value	1	restart_catch_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/restart_nested_interpreted.lm2	92	1	own_counter_in_root	return statement after counter or result value	1	restart_nested_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/restart_piece_interpreted.lm2	47	1	own_counter_in_root	return statement after counter or result value	1	restart_piece_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/restart_redo_loops_interpreted.lm2	73	1	own_counter_in_root	return statement after counter or result value	1	restart_redo_loops_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/restart_refused_interpreted.lm2	41	1	own_driver	not_read	1	restart_refused_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/restart_values_interpreted.lm2	65	1	own_counter_in_root	return statement after counter or result value	1	restart_values_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/root_letter_read.lm2	22	1	own_driver	not_read	1	root_letter_read
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/root_letter_write.lm2	31	1	own_driver	not_read	1	root_letter_write
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/root_turns.lm2	1	2	own_counter_in_root	not_read	1	root_turns
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/root_worker_array.lm2	31	1	own_counter_in_root	not_read	1	root_worker_array
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/root_worker_independent.lm2	33	1	own_counter_in_root	not_read	1	root_worker_independent
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/root_worker_read.lm2	30	1	own_counter_in_root	not_read	1	root_worker_read
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/root_worker_write.lm2	46	1	own_counter_in_root	not_read	1	root_worker_write
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/russian_name_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	L02_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/sqlite_two_threads.lm2	64	2	own_counter_in_root	not_read	1	sqlite_two_threads
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/start_asking.lm2	25	1	BookDriver	return statement after counter or result value	3	start_full start_no_word start_compact_asks
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/step_call_under_modifier_letter.lm2	31	1	BookDriver	return statement after counter or result value	1	step_call_under_modifier_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/step_modified_named_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	step_modified_named_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/step_under_immutable_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	step_under_immutable_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/step_under_modifier_letter.lm2	28	1	BookDriver	return statement after counter or result value	1	step_under_modifier_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/step_write_under_modifier_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	step_write_under_modifier_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/sys_descriptor_interpreted.lm2	37	1	BookDriver	return statement after counter or result value	1	sys_descriptor_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/sys_indexof_book_interpreted.lm2	43	1	BookDriver	return statement after counter or result value	1	sys_indexof_book_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/sys_indexof_interpreted.lm2	33	1	BookDriver	return statement after counter or result value	1	sys_indexof_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/sys_indexof_names_interpreted.lm2	48	1	own_counter_in_root	return statement after counter or result value	1	sys_indexof_names_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/sys_names_roundtrip_letter.lm2	47	1	BookDriver	return statement after counter or result value	1	L13_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/thread_copied_throws_program.lm2	41	2	own_driver	not_read	1	thread_copied_throws_program
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/type_at_interpreted.lm2	46	1	BookDriver	return statement after counter or result value	1	type_at_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/type_path_bare_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	type_path_bare_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/type_path_bare_through_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	type_path_bare_through_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/type_path_taken_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	type_path_taken_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/type_path_through_letter.lm2	29	1	BookDriver	return statement after counter or result value	1	type_path_through_letter
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/yield_letters_interpreted.lm2	102	1	own_counter_in_root	not_read	1	yield_letters_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/yield_recursive_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	yield_recursive_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/yield_resumed_interpreted.lm2	72	1	own_counter_in_root	return statement after counter or result value	1	yield_resumed_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/yield_stop_interpreted.lm2	55	1	own_counter_in_root	return statement after counter or result value	1	yield_stop_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/yield_turns.lm2	2	2	own_counter_in_root	not_read	1	yield_turns
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0030_01b_interpreted.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	rule_g0030_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0128_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_g0128_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0130_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_g0130_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0146_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_g0146_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0152_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_g0152_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0156_01a_interpreted.lm2	28	1	own_counter_in_root	return statement after counter or result value	1	rule_g0156_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0186_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_g0186_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0200_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_g0200_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0201_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_g0201_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0219_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_g0219_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0225_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_g0225_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0236_01a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_g0236_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0240_01a_interpreted.lm2	28	1	own_counter_in_root	return statement after counter or result value	1	rule_g0240_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0273_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_g0273_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0299_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_g0299_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0408_01a_interpreted.lm2	41	1	own_counter_in_root	return statement after counter or result value	1	rule_g0408_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0414_01a_interpreted.lm2	47	1	own_counter_in_root	return statement after counter or result value	1	rule_g0414_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0436_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_g0436_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0459_01a_interpreted.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	rule_g0459_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0464_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_g0464_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0565_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_g0565_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0598_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_g0598_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0616_01a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_g0616_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0741_01c_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_g0741_01c_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0745_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_g0745_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0779_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_g0779_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0848_01a_interpreted.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	rule_g0848_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0913_01b_interpreted.lm2	28	1	own_counter_in_root	return statement after counter or result value	1	rule_g0913_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0945_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_g0945_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0960_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_g0960_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g0969_01a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_g0969_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g1229_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_g1229_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/g1239_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_g1239_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0101_01a_interpreted.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	rule_s0101_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0101_01b_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0101_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0105_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0105_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0105_01b_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s0105_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0113_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s0113_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0113_01b_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s0113_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0119_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s0119_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0126_02a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s0126_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0126_02b_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s0126_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0128_03a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s0128_03a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0128_03b_interpreted.lm2	52	1	own_counter_in_root	return statement after counter or result value	1	rule_s0128_03b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0142_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s0142_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0151_01a_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s0151_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0173_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0173_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0184_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s0184_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0184_01b_interpreted.lm2	31	1	own_counter_in_root	return statement after counter or result value	1	rule_s0184_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0184_02a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0184_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0186_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0186_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0186_01b_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s0186_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0186_02a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s0186_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0186_02b_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s0186_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0191_01a_interpreted.lm2	44	1	own_counter_in_root	return statement after counter or result value	1	rule_s0191_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0191_01b_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0191_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0193_01a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s0193_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0193_01b_interpreted.lm2	45	1	own_counter_in_root	return statement after counter or result value	1	rule_s0193_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0195_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0195_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0195_01b_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0195_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0197_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s0197_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0197_01b_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s0197_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0207_02a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0207_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0209_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0209_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0209_02a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0209_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0209_02b_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0209_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0215_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s0215_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0215_01b_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0215_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0219_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0219_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0227_01a_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s0227_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0227_01b_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s0227_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0227_02a_interpreted.lm2	45	1	own_counter_in_root	return statement after counter or result value	1	rule_s0227_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0227_02b_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s0227_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0227_03a_interpreted.lm2	29	1	own_counter_in_root	return statement after counter or result value	1	rule_s0227_03a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0239_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s0239_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0239_01b_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0239_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0239_02a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s0239_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0239_02b_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s0239_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0245_01a_interpreted.lm2	41	1	own_counter_in_root	return statement after counter or result value	1	rule_s0245_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0247_03a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0247_03a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0247_03b_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0247_03b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0256_02a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s0256_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0265_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s0265_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0275_03a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s0275_03a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0298_01a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s0298_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0300_02b_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0300_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0304_01a_interpreted.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	rule_s0304_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0313_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s0313_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0320_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0320_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0322_01a_interpreted.lm2	41	1	own_counter_in_root	return statement after counter or result value	1	rule_s0322_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0342_01a_interpreted.lm2	41	1	own_counter_in_root	return statement after counter or result value	1	rule_s0342_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0358_01a_interpreted.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	rule_s0358_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0402_01a_interpreted.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	rule_s0402_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0407_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0407_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0432_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s0432_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0478_01a_interpreted.lm2	31	1	own_counter_in_root	return statement after counter or result value	1	rule_s0478_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0493_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s0493_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0506_01a_interpreted.lm2	41	1	own_counter_in_root	return statement after counter or result value	1	rule_s0506_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0575_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s0575_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0602_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s0602_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0680_01a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s0680_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0704_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s0704_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0732_01a_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s0732_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0900_01a_interpreted.lm2	41	1	own_counter_in_root	return statement after counter or result value	1	rule_s0900_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0902_01a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s0902_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0904_01a_interpreted.lm2	47	1	own_counter_in_root	return statement after counter or result value	1	rule_s0904_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0906_01a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s0906_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0906_01b_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s0906_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0909_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s0909_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0914_01a_interpreted.lm2	41	1	own_counter_in_root	return statement after counter or result value	1	rule_s0914_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0920_01a_interpreted.lm2	40	1	own_counter_in_root	return statement after counter or result value	1	rule_s0920_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0940_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s0940_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0981_01a_interpreted.lm2	40	1	own_counter_in_root	return statement after counter or result value	1	rule_s0981_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0981_01b_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s0981_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s0981_02a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s0981_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1008_01a_interpreted.lm2	30	1	own_counter_in_root	return statement after counter or result value	1	rule_s1008_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1016_01a_interpreted.lm2	45	1	own_counter_in_root	return statement after counter or result value	1	rule_s1016_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1041_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s1041_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1050_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s1050_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1084_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s1084_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1128_01a_interpreted.lm2	50	1	own_counter_in_root	return statement after counter or result value	1	rule_s1128_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1134_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s1134_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1184_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s1184_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1186_01a_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s1186_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1190_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s1190_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1207_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s1207_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1210_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1210_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1212_01a_interpreted.lm2	46	1	own_counter_in_root	return statement after counter or result value	1	rule_s1212_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1228_01a_interpreted.lm2	49	1	own_counter_in_root	return statement after counter or result value	1	rule_s1228_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1230_01a_interpreted.lm2	45	1	own_counter_in_root	return statement after counter or result value	1	rule_s1230_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1230_02b_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s1230_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1232_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s1232_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1234_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1234_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1236_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s1236_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1238_01b_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1238_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1240_01a_interpreted.lm2	40	1	own_counter_in_root	return statement after counter or result value	1	rule_s1240_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1316_01a_interpreted.lm2	47	1	own_counter_in_root	return statement after counter or result value	1	rule_s1316_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1338_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s1338_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1348_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s1348_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1352_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s1352_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1352_01b_interpreted.lm2	41	1	own_counter_in_root	return statement after counter or result value	1	rule_s1352_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1364_01a_interpreted.lm2	51	1	own_counter_in_root	return statement after counter or result value	1	rule_s1364_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1514_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s1514_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1598_01a_interpreted.lm2	47	1	own_counter_in_root	return statement after counter or result value	1	rule_s1598_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1608_01a_interpreted.lm2	51	1	own_counter_in_root	return statement after counter or result value	1	rule_s1608_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1653_01b_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s1653_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1653_02a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s1653_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1655_01a_interpreted.lm2	31	1	own_counter_in_root	return statement after counter or result value	1	rule_s1655_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1690_01a_interpreted.lm2	31	1	own_counter_in_root	return statement after counter or result value	1	rule_s1690_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1707_01a_interpreted.lm2	49	1	own_counter_in_root	return statement after counter or result value	1	rule_s1707_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1708_01a_interpreted.lm2	40	1	own_counter_in_root	return statement after counter or result value	1	rule_s1708_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1710_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s1710_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1711_01a_interpreted.lm2	45	1	own_counter_in_root	return statement after counter or result value	1	rule_s1711_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1712_01a_interpreted.lm2	44	1	own_counter_in_root	return statement after counter or result value	1	rule_s1712_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1738_01a_interpreted.lm2	53	1	own_counter_in_root	return statement after counter or result value	1	rule_s1738_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1742_01a_interpreted.lm2	48	1	own_counter_in_root	return statement after counter or result value	1	rule_s1742_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1742_01b_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s1742_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1834_01a_interpreted.lm2	57	1	own_counter_in_root	return statement after counter or result value	1	rule_s1834_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1840_01a_interpreted.lm2	58	1	own_counter_in_root	return statement after counter or result value	1	rule_s1840_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1843_01a_interpreted.lm2	46	1	own_counter_in_root	return statement after counter or result value	1	rule_s1843_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1847_01a_interpreted.lm2	50	1	own_counter_in_root	return statement after counter or result value	1	rule_s1847_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1863_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s1863_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1940_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s1940_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1942_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1942_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1950_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1950_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1952_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s1952_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1962_01a_interpreted.lm2	44	1	own_counter_in_root	return statement after counter or result value	1	rule_s1962_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1968_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s1968_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1970_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s1970_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1974_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s1974_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1976_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1976_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1976_02b_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1976_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1978_01a_interpreted.lm2	31	1	own_counter_in_root	return statement after counter or result value	1	rule_s1978_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1978_03a_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s1978_03a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1983_01a_interpreted.lm2	45	1	own_counter_in_root	return statement after counter or result value	1	rule_s1983_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1983_01b_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s1983_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1990_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s1990_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1990_01b_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s1990_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1994_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1994_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1994_01b_interpreted.lm2	31	1	own_counter_in_root	return statement after counter or result value	1	rule_s1994_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1994_02a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s1994_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1996_02a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s1996_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1996_03a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s1996_03a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s1998_02a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s1998_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2000_03a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s2000_03a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2026_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s2026_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2033_01b_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s2033_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2035_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s2035_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2037_01a_interpreted.lm2	44	1	own_counter_in_root	return statement after counter or result value	1	rule_s2037_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2037_01b_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s2037_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2066_01a_interpreted.lm2	40	1	own_counter_in_root	return statement after counter or result value	1	rule_s2066_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2089_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s2089_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2089_01b_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s2089_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2089_02a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s2089_02a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2093_01a_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s2093_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2097_01b_interpreted.lm2	31	1	own_counter_in_root	return statement after counter or result value	1	rule_s2097_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2099_01a_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s2099_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2139_01a_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s2139_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2141_01a_interpreted.lm2	39	1	own_counter_in_root	return statement after counter or result value	1	rule_s2141_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2152_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s2152_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2162_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s2162_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2171_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s2171_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2183_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s2183_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2204_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s2204_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2235_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s2235_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2271_01a_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s2271_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2275_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s2275_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2279_01a_interpreted.lm2	44	1	own_counter_in_root	return statement after counter or result value	1	rule_s2279_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2279_02b_interpreted.lm2	33	1	own_counter_in_root	return statement after counter or result value	1	rule_s2279_02b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2339_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s2339_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2348_01a_interpreted.lm2	45	1	own_counter_in_root	return statement after counter or result value	1	rule_s2348_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2372_01a_interpreted.lm2	37	1	own_counter_in_root	return statement after counter or result value	1	rule_s2372_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2374_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s2374_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2422_01a_interpreted.lm2	46	1	own_counter_in_root	return statement after counter or result value	1	rule_s2422_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2426_01b_interpreted.lm2	32	1	own_counter_in_root	return statement after counter or result value	1	rule_s2426_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2451_01a_interpreted.lm2	40	1	own_counter_in_root	return statement after counter or result value	1	rule_s2451_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2456_01a_interpreted.lm2	36	1	own_counter_in_root	return statement after counter or result value	1	rule_s2456_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2458_01a_interpreted.lm2	38	1	own_counter_in_root	return statement after counter or result value	1	rule_s2458_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2472_01a_interpreted.lm2	54	1	own_counter_in_root	return statement after counter or result value	1	rule_s2472_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2479_01a_interpreted.lm2	54	1	own_counter_in_root	return statement after counter or result value	1	rule_s2479_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2481_01a_interpreted.lm2	34	1	own_counter_in_root	return statement after counter or result value	1	rule_s2481_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2484_01a_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s2484_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2496_01a_interpreted.lm2	40	1	own_counter_in_root	return statement after counter or result value	1	rule_s2496_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s2989_01a_interpreted.lm2	44	1	own_counter_in_root	return statement after counter or result value	1	rule_s2989_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3155_01a.lm2	22	1	own_counter_in_root	not_read	1	rule_s3155_01a
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3159_01a.lm2	27	1	own_counter_in_root	not_read	1	rule_s3159_01a
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3198_01b.lm2	25	1	own_counter_in_root	not_read	1	rule_s3198_01b
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3208_01a.lm2	36	1	own_counter_in_root	not_read	1	rule_s3208_01a
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3208_01b.lm2	33	1	own_counter_in_root	not_read	1	rule_s3208_01b
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3210_01a.lm2	26	1	own_counter_in_root	not_read	1	rule_s3210_01a
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3222_01a.lm2	34	1	own_counter_in_root	not_read	1	rule_s3222_01a
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3672_01a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s3672_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3672_01b_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s3672_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3755_01a_interpreted.lm2	43	1	own_counter_in_root	return statement after counter or result value	1	rule_s3755_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3785_01a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s3785_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3863_01b_interpreted.lm2	35	1	own_counter_in_root	return statement after counter or result value	1	rule_s3863_01b_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s3956_01a_interpreted.lm2	42	1	own_counter_in_root	return statement after counter or result value	1	rule_s3956_01a_interpreted
+lmx-dev/kernel-3/programs	lmx-dev/kernel-3/programs/rules/s4045_01a.lm2	1	2	own_counter_in_root	not_read	1	rule_s4045_01a
+docs/com.mtk.map	docs/com.mtk.map/lmx_commander/native/tests/ide-thread/launch.lmx	43	1	own_counter_in_root	not_read	0	

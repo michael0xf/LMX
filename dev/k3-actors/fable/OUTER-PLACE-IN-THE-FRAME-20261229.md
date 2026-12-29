@@ -212,3 +212,134 @@ reads. The mark frees the kernel and most of Mix and little of a program that ke
 an actor and a letter are of the frame; the kernel was read and writes nothing into the creator's graph. What is open
 is only what a copy must carry so that the one machine code reads its outer data — and it may turn out that the used
 positions are the right price for a program that keeps its state above.
+
+## The author's question, and the direction it gives (29 December, my chat)
+
+To my «a compiled method fetches … by the cell numbers of the ancestors»: «а почему по номерам а не по адресам?»
+
+My answer to him: the machine code of a method is one for every copy of its Structure and for every actor, and the
+address of an outer place differs in each and is known only at run time; what the shared code can hold is the route
+(«two steps up from my graph, cell N»). A read by an address is possible where the address is handed in — the kernel
+does so at 580 places; the climb is left where nobody up the chain of calls holds the address (state of a module at
+the root, read from anywhere: nearly all of Commander).
+
+**The direction for the form (not written; waits for speed's numbers):** addresses, not numbers — at the entry into
+compiled code (the start of a turn, a letter's handler) the addresses of the outer places the code reads are found
+once and handed down as parameters. Then no cell number of an ancestor stands in the machine code for a data read,
+and a copy keeps no position for its sake. The price is the finding at every entry: the count of distinct outer
+places a program reads decides whether it is cheap. F6 (the kernel's names found by the cells of the root) is a
+separate step.
+
+## HIS WORDS THAT TURN THE PAGE: the graph holds addresses (29 December, my chat)
+
+- To my answer on numbers and addresses: «Адрес это просто смещение».
+- To my «the steps of a written path in the clean graph are the written names» (which I had just put into 13.1):
+  «нет, именами мы не пользуемся, при построении графа нам уже известны и адреса которые не меняются за время жизни,
+  и смещения».
+
+**What follows.** The graph holds addresses; a name lives only in the table address → name. 13.1 «An ordinary step
+holds a ready pointer» is his design and returns to the book. «A cell number» against «an address» was a false
+opposition of mine: a cell number is an offset, and the question is only «an offset from what».
+
+**Where the kernel deviates (read on 232, not run):** the steps of written paths hold written names; the interpreter
+finds a step by its name at execution (interpreter.lm2 :902); compiled code walks the chain of parents by offsets at
+every access, where the builder knew the address. The empty positions of the ancestors in a copy and the root's
+references to the kernel are consequences of this, not a price of the language.
+
+**What this does to the earlier sections of this page.** The form I withdrew («the ready resolution in the steps of a
+written path») was wrong in its reason and in its account — I had it ADD a resolved step beside the name for the sake
+of copies, and called it a duty of `merge`. By his words the BUILDER writes the address into the step when it builds
+the graph; a copier (merge, a made actor, a letter) builds a new graph and maps that address by its one map, like
+every other reference (14.3.3). Nothing is written into a clean graph for a frame operation. The mark of F1–F3 and
+«addresses found at the entry» are no longer the direction.
+
+**NO FORM YET. Numbers first (asked of speed, with finder):** what a step of a written path holds today, in bytes,
+and what it would hold with the address in place of the name (the count of 70 437 paths and +2.26 MB was for a
+resolved step BESIDE the name); who reads a step's name today, and whether the table address → name answers each of
+them; the steps that cannot hold an address at the building (a computed step, a first name that comes by an import,
+a name of a frame) and what they hold.
+
+## AN OFFSET IS C'S OFFSET; the unknown cases have the table of correspondences (his words, 29 December, later)
+
+- «В общем структура определяется смещениями, для заранее неизвестных случаев у нас была таблица соответствий, то
+  есть эта задача решаемая».
+- To my «an offset from what: the start of the graph's arena, or inside the Structure's own storage?»: «ответь мне
+  что означает смещение в структурах Си?» As in C: the offset of a field from the start of its own Structure, the same
+  for every instance; the address is the instance plus the offset.
+- 12 October 2026 (quotes.tsv row 67; the question was about carrying `Later.native` in `merge(Model; Later)`): «мы
+  делали таблицы соответствия адресов для каждого такого implements=true».
+
+**So, correcting the section above:** compiled code that goes instance + offset, step by step up the parents, is no
+deviation of the kernel: it is C's addressing, and one machine code serves every instance of the same layout. The
+deviation left is the names: the steps of written paths hold names and the interpreter looks a step up by its name.
+A copy of the same layout is read by the same offsets. Where the layout is not the one the code was built for — a
+Structure admitted by `implements`, a copy that holds only the used part — the table of correspondences answers.
+
+**Before any form:** finder searches where that table was specified and written (the old kernels, the drafts, the
+whole journal): dev/k3-work/finder/CORRESPONDENCE-TABLE-20261229.tsv. Then speed's numbers on the steps. The question
+the form must answer is narrow: a copy that keeps only the used part — does it keep the layout (positions with nothing
+behind the unused ones, as today) or get a table of correspondences, and what each costs in bytes and loads.
+
+**The first number for «the address in the step» (speed, dev/k3-work/speed/path-step/ADDRESS-IN-STEP.md; by reading,
+an upper bound):** a step of a written path costs 32 bytes today — the cell 8, the record of the `name` atom 8, its
+row in the table 16. With the address in the cell it costs 8: 24 bytes less a step, about 2.65 MB less over the
+kernel's 110 599 steps. So by his design the graph gets SMALLER, where my withdrawn form (a resolved step beside the
+name) added 2.26 MB. For compiled code a read through the step's record is about 2·depth + 3 loads against 9–12 of
+today's climb: not clearly cheaper (his ESTIMATE). Still to come: who reads a step's name, and the steps that cannot
+take an address at the building (finder).
+
+## THE RULE (the author, 29 December, his last word on it): F1–F6 are withdrawn whole
+
+«В общем граф это просто очень большая структура и все, никакой проблемы там нет. Кроме вашего умения
+программировать. Компилируемый нативный код строится от статичной структуры. То есть он знает смещения и адрес этой
+структуры. Всё. У нас обговорено что мутаций он не видит до новой компиляции. То же самое sljit. Больше ничего не
+нужно, все остальное это ваши ограничения».
+
+- The graph is one big structure. Native code — the translator's C and SLJIT — is built from a static structure and
+  knows its address and its offsets. A place is the address plus an offset. A mutation is not seen until a new
+  compilation.
+- **Ours, not the language's:** «the machine code must not know the address of its structure». From it came the graph
+  pointer handed from call to call, the climb through the parents at every access (9–12 loads a read, speed), the
+  root's references to the kernel, the positions of the ancestors kept in copies — and every form on this page.
+- **Everything above this section is history.** What stays true from it: nothing is written into a clean graph for a
+  frame operation; the kernel read (finder's tables) writes nothing into a creator's graph; a step holds an address
+  and that makes the graph smaller (speed: up to 2.65 MB).
+
+**The page of the form is owed by me, with measured numbers before and after.** Facts asked first:
+speed — dev/k3-work/speed/path-step/STATIC-STRUCTURE.md: every detour in the translator with its lines and counts; the
+loads of a read today and with «address + offset» (a constant of the C, or one base pointer read once); whether the
+graph of a product can be static data of the C; what SLJIT does already; what is compiled anew after a mutation.
+fifth — how a product gets its graph today and what stands in the way of static data. finder — the table of
+correspondences for the cases not known in advance (CORRESPONDENCE-TABLE-20261229.tsv).
+
+**For him, when the form is ready, as a list and not a change:** semantics :3609 «R0's graph pointer is local; there is
+no permanent global root pointer or static C mirror of the program data» — a sentence of the redaction that his rule
+seems to speak against.
+
+## «Static» is the built graph (his words, 29 December, to my «static data or built at start»)
+
+«ЧЕМ построение графа при fromLmx отличается от статичного? НИЧЕМ. У нас специально компиляция проходит _на
+построенном графе_».
+
+**Facts (speed, dev/k3-work/speed/path-step/STATIC-STRUCTURE.md, f707fe22f; by reading, no runs):**
+- A product does not hold its graph as data: at start `stub.load` reads the text beside the binary and builds the graph
+  in R0's arena (stub.lm2 :341); unit.lm2 :595, :1010 write `lm0_graph` and R0's pointer from the Thread.
+- SLJIT (docs/runtime_server/sljit, not in the kernel) already puts the addresses of records, rows, literals and bodies
+  into its code as constants (links.lm2 :230, :515–519, :570–601).
+- The kernel keeps no mark of stale code; code changes only by compiling again, which is the book's rule (:1546,
+  :2465, :3390) and his.
+- Loads of one read, by reading the emitted C: a climb of 3 up and 2 down is 7 loads and 5 calls where TinyCC does
+  not inline; a hidden formal 1–2 and the passing at every call; address + offset 1 load with the address a constant,
+  2 the first time and 1 after with one base read into a local.
+
+**So the place to mend is the translator to C:** it runs on a built graph, with the addresses and offsets in hand, and
+writes code as if they were unknown. Emitting the graph as C initialisers is not the direction.
+
+**Ours to settle, no question for him (asked of speed and fifth):** which build paths compile in the run where the
+built graph lives (constants) and which execute in a later process where the same text is built again (the same
+offsets, one base); and whether the builder's layout is the same from run to run.
+
+**His closing words on it (29 December):** «У нас специально вся вообще динамика только в кадре. Специально компиляция
+только на endturn и до него считается что граф не мутировал. ЭТО СЛОЖНЫЙ СЛУЧАЙ СИ СТРУКТУРЫ !!!!!» The page of the
+form is written from this and from nothing else: for native code the built graph is a C structure — its address and
+its offsets, taken at the compilation, which runs at `endturn`. No question on it goes to him again.

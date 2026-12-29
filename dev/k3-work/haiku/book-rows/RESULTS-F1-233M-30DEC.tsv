@@ -1,0 +1,15 @@
+name	result on tool 233M (30 December)	value or words	expected	note
+book_22_letter	PASS	value 102	102	value of the book
+book_23_letter	PASS	value 210	210	value of the book
+book_24_letter	PASS	value 193	193	value of the book
+book_25_letter	PASS	value 219	219	value of the book
+book_28_letter	PASS	value 150	150	value of the book
+book_31_letter	PASS	value 177	177	value of the book
+book_86_letter	PASS	value 154	154	value of the book
+book_87_letter	PASS	value 181	181	value of the book
+book_90_letter	PASS	value 221	221	value of the book
+book_91_letter	PASS	value 187	187	value of the book
+book_20_letter	PASS	refusal 126: the binding is const: nothing writes it by name (LMX_semantics :1648)	126	accepted by opus: refusal by the book's rule
+book_21_letter	PASS (wrong reason)	refusal 126: the name is declared more than once at this level; write (i)name	126	kernel gap: book :1656 combines const: immutable; the expected refusal is the write seal\tag := 31 by immutable (opus; mac-opus)
+book_122_letter	PASS	refusal 126: a change of the parent that would make a Structure its own ancestor (run.out)	126	refused in words, both roads
+book_122_run	PASS	exit 16; run.err: a change of the parent that would make a Structure its own ancestor	16	refused in words on the run road (haiku's earlier note that it gives 16 without refusal was wrong); the row should carry the words (opus, book :2403)

@@ -1,0 +1,2 @@
+receiver_control_run	receiver_control_run.lm2	Probe\run	30	positive control, run road: the receiver gives 3.0, the result 30 when called, 70 when not
+receiver_control_letter	receiver_control_letter.lm2	BookDriver\start	30	positive control, letter road: the receiver gives 3.0, the result 30 when called, 70 when not

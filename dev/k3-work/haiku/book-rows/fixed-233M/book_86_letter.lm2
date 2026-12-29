@@ -13,11 +13,13 @@ Probe:
     ---
     return: int
     bump:
+        return: int
         run:
             Probe\calls := Probe\calls + 1
             return: 7
     scale:
         amount :int Probe\bump\run()
+        return: int
         run:
             return: amount + Probe\calls
     run:

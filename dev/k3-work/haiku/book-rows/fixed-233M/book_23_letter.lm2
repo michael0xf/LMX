@@ -15,6 +15,7 @@ Probe:
     ---
     return: int
     get:
+        return: int
         run:
             return: cells[2] + link\tag + link\Inner\deep
     run:

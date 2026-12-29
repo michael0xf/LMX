@@ -1,0 +1,46 @@
+# receiver_control, letter road (haiku, 30 December 2026; positive control for the receiver of plan 74): the same program as receiver_control_run.lm2, asked as a letter
+# by BookDriver; expected 30 when the receiver is called, 70 when it is not
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+Probe:
+    ---
+    return: int
+    run:
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
+        seven :int 7
+        v :double seven
+        if: v = 3.0
+            return: 30
+        return: 70
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

@@ -1,0 +1,4 @@
+receiver_refused_run	receiver_refused_run.lm2	Probe\run	refused:11 the receiver of the conversion table's row gives no value	judge, run road: the receiver gives no value and refuses by its name; the code 11 is to be checked on the run
+receiver_refused_letter	receiver_refused_letter.lm2	BookDriver\start	126	judge, letter road: the twin of the refusal keeps 126
+receiver_removed_run	receiver_removed_run.lm2	Probe\run	0	judge, run road: third cell 0 again, the built-in conversion, no wrong place
+receiver_removed_letter	receiver_removed_letter.lm2	BookDriver\start	0	judge, letter road: third cell 0 again, the built-in conversion, no wrong place

@@ -14,6 +14,7 @@ Probe:
     total:
         count :int
         items :[count]int
+        return: int
         run:
             return: items[1] + items[2] + items[3]
     run:

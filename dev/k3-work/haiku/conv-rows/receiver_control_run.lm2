@@ -1,0 +1,23 @@
+# receiver_control, run road (haiku, 30 December 2026; positive control for the receiver of plan 74): the third cell of the new row names a method that gives 3.0,
+# so the int seven becomes 3.0 and the result is 30 when the receiver is called; if the receiver is not called the built-in conversion gives 7.0 and the result is 70
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+Probe:
+    ---
+    return: int
+    run:
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
+        seven :int 7
+        v :double seven
+        if: v = 3.0
+            return: 30
+        return: 70

@@ -13,6 +13,7 @@ Probe:
     return: int
     fill:
         count :int
+        return: int
         run:
             cells :[count + 1]int
             cells[1] := count + 17

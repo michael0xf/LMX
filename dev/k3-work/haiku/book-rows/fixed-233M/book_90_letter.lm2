@@ -13,6 +13,7 @@ Probe:
     return: int
     window:
         base :int
+        return: int
         run:
             cells :[base * 2 + 1]int
             cells[1] := base + 31

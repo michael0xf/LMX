@@ -1,0 +1,25 @@
+# receiver_removed, run road (haiku, 30 December 2026; judge of the receiver, plan 74): a row whose third cell names a method is made, then the third cell is 0 again,
+# so the built-in conversion stands: the seven becomes 7.0 and no place is wrong; expected: 0 (the run road)
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+Probe:
+    ---
+    return: int
+    run:
+        n :size_t length(sys.conversions)
+        sys.resize(sys.conversions, n + 3U)
+        r :size_t n / 3U
+        sys.conversions[r][0] := int
+        sys.conversions[r][1] := double
+        sys.conversions[r][2] := @Old\run
+        sys.conversions[r][2] := 0
+        seven :int 7
+        v :double seven
+        wrong :int 0
+        if: v != 7.0
+            wrong := 1
+        return: wrong

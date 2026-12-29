@@ -1,0 +1,39 @@
+acceptance_row	file_line	expression	kind	awaited
+-	build/texts/mc/f33/programs/im_ptr.lm2:9	p :@int @(Top\immutable\Data\n)	адрес примитива	неясно (программы нет в таблице 232)
+-	build/texts/mc/f33/programs/im_struct.lm2:9	d :lmx @(Top\immutable\Data)	адрес структуры	неясно (программы нет в таблице 232)
+merge_held_inside	build/texts/mc/f33/programs/merge_held_inside.lm2:9	link :@ @(Branch\in)	адрес структуры	отказ (код 1)
+merge_held_inside	build/texts/mc/f33/programs/merge_held_inside.lm2:16	return: (cast: (int) (m\link = @(Branch\in)))	адрес структуры	отказ (код 1)
+immutable_build_inside	build/texts/mc/f33/programs/immutable_build_inside.lm2:10	link :@ @(Branch\Inner)	адрес структуры	отказ (код 3)
+merge_held_one_only	build/texts/mc/f33/programs/merge_held_one_only.lm2:10	r :@ @(Ext\immutable\Calm)	адрес структуры	отказ (код 10)
+merge_held_one_only	build/texts/mc/f33/programs/merge_held_one_only.lm2:13	own :@ @(Ext\immutable\Calm)	адрес структуры	отказ (код 10)
+merge_held_one_only	build/texts/mc/f33/programs/merge_held_one_only.lm2:20	return: (cast: (int) (m\link = @Branch)) * 10 + (cast: (int) (m\own = @(Ext\immutable\Calm)))	адрес структуры	отказ (код 10)
+-	build/texts/mc/f33/programs/im_elem.lm2:9	p :@int @(Top\immutable\Data\row[1])	элемент массива	неясно (программы нет в таблице 232)
+parser_twice	build/texts/mc/f33/tests/parser_twice.lm2:12	Host :: @(ParserTwiceCheck\lexical)	адрес структуры	значение
+parser_twice	build/texts/mc/f33/tests/parser_twice.lm2:14	asking :@Host @(ParserTwiceCheck\lexical\asking)	неясно	значение
+exchange_loop	build/texts/mc/f33/tests/exchange_loop.lm2:10	Host :: @(ExchangeLoop\lexical)	адрес структуры	значение
+exchange_loop	build/texts/mc/f33/tests/exchange_loop.lm2:12	start :@Host @(ExchangeLoop\lexical\start)	неясно	значение
+exchange_loop	build/texts/mc/f33/tests/exchange_loop.lm2:21	runner_body :@Calls\Body @(ExchangeLoop\serve_body\run)	адрес структуры	значение
+exchange_loop	build/texts/mc/f33/tests/exchange_loop.lm2:22	lender_body :@Calls\Body @(ExchangeLoop\lend_body\run)	адрес структуры	значение
+exchange_loop	build/texts/mc/f33/tests/exchange_loop.lm2:85	carried :@@ ExchangeLoop\letter_cells\read(letter)	адрес структуры	значение
+exchange_loop	build/texts/mc/f33/tests/exchange_loop.lm2:141	carried :@@ ExchangeLoop\letter_cells\read(answer)	адрес структуры	значение
+executor	build/texts/mc/f33/tests/executor.lm2:6	Host :: @(ExecutorCheck\lexical)	адрес структуры	значение
+executor	build/texts/mc/f33/tests/executor.lm2:7	Body :: @(ExecutorCheck\arena_lexical_result)	адрес структуры	значение
+executor	build/texts/mc/f33/tests/executor.lm2:9	awaited :@Host @(ExecutorCheck\lexical\awaited)	неясно	значение
+executor	build/texts/mc/f33/tests/executor.lm2:10	refusing :@Body @(ExecutorCheck\arena_lexical_result\refusing)	неясно	значение
+turn_lent	build/texts/mc/f33/tests/turn_lent.lm2:11	Host :: @(TurnLentCheck\lexical)	адрес структуры	значение
+turn_lent	build/texts/mc/f33/tests/turn_lent.lm2:13	start :@Host @(TurnLentCheck\lexical\start)	неясно	значение
+turn_lent	build/texts/mc/f33/tests/turn_lent.lm2:23	runner_body :@Calls\Body @(TurnLentCheck\serve_body\run)	адрес структуры	значение
+turn_lent	build/texts/mc/f33/tests/turn_lent.lm2:24	lender_body :@Calls\Body @(TurnLentCheck\lend_body\run)	адрес структуры	значение
+thread	build/texts/mc/f33/tests/thread.lm2:6	Host :: @(ThreadCheck\lexical)	адрес структуры	значение
+thread	build/texts/mc/f33/tests/thread.lm2:7	Body :: @(ThreadCheck\arena_lexical_result)	адрес структуры	значение
+thread	build/texts/mc/f33/tests/thread.lm2:9	answer :@Host @(ThreadCheck\lexical\answer), success :@Host @(ThreadCheck\lexical\success)	неясно	значение
+thread	build/texts/mc/f33/tests/thread.lm2:9	answer :@Host @(ThreadCheck\lexical\answer), success :@Host @(ThreadCheck\lexical\success)	адрес структуры	значение
+thread	build/texts/mc/f33/tests/thread.lm2:10	fail :@Body @(ThreadCheck\arena_lexical_result\fail)	неясно	значение
+parser_service	build/texts/mc/f33/tests/parser_service.lm2:10	Host :: @(ParserServiceCheck\lexical)	адрес структуры	значение
+parser_service	build/texts/mc/f33/tests/parser_service.lm2:12	asking :@Host @(ParserServiceCheck\lexical\asking)	неясно	значение
+turn_lent_ground	build/texts/mc/f33/tests/turn_lent_ground.lm2:9	Host :: @(TurnLentGroundCheck\lexical)	адрес структуры	значение
+turn_lent_ground	build/texts/mc/f33/tests/turn_lent_ground.lm2:11	start :@Host @(TurnLentGroundCheck\lexical\start)	неясно	значение
+turn_lent_ground	build/texts/mc/f33/tests/turn_lent_ground.lm2:21	runner_body :@Calls\Body @(TurnLentGroundCheck\serve_body\run)	адрес структуры	значение
+turn_lent_ground	build/texts/mc/f33/tests/turn_lent_ground.lm2:22	lender_body :@Calls\Body @(TurnLentGroundCheck\lend_body\run)	адрес структуры	значение
+service_text	build/texts/mc/f33/tests/service_text.lm2:18	Host :: @(ServiceTextCheck\lexical)	адрес структуры	значение
+service_text	build/texts/mc/f33/tests/service_text.lm2:20	asking :@Host @(ServiceTextCheck\lexical\asking)	неясно	значение

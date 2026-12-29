@@ -58,14 +58,6 @@ def in_book(quotation):
             return True
     return False
 
-def decisions_paragraph_starts_with_author(lines, lineno):
-    if lineno < 1 or lineno > len(lines):
-        return False
-    s = lineno - 1
-    while s > 0 and lines[s - 1].strip() != '':
-        s -= 1
-    return lines[s].lstrip().startswith('**Слова автора')
-
 # 1. the existing table
 rows = []
 header = None
@@ -83,7 +75,31 @@ with QUOTES.open(encoding='utf-8', errors='replace') as fh:
         rows.append(f)
 existing = {(r[1], r[2]) for r in rows}
 
-decisions_lines = DECISIONS.read_text(encoding='utf-8', errors='replace').splitlines()
+def decisions_blocks():
+    # docs/DECISIONS.md cut into blocks: a block starts at a line that starts with «**», «#», «<a » or is empty (mac-sonnet, 30 December)
+    blocks, head, body = [], '', []
+    for ln in DECISIONS.read_text(encoding='utf-8', errors='replace').splitlines():
+        if ln.startswith(('**', '#', '<a ')) or ln.strip() == '':
+            blocks.append((head, body))
+            head, body = ln, []
+        else:
+            body.append(ln)
+    blocks.append((head, body))
+    return [(h, norm(' '.join([h] + b))) for h, b in blocks]
+
+DEC_BLOCKS = decisions_blocks()
+
+def in_author_block(quotation):
+    # the quotation (normalised), or a piece of at least 20 characters between «…», is in a block that starts with «**Слова автора»
+    q = norm_quote(quotation)
+    pieces = [norm_quote(x) for x in re.findall(r'«([^»]+)»', quotation)]
+    pieces = [x for x in pieces if len(x) >= 20]
+    if len(q) < 20 and not pieces:
+        return False
+    for head, text in DEC_BLOCKS:
+        if head.startswith('**Слова автора') and ((len(q) >= 20 and q in text) or any(x in text for x in pieces)):
+            return True
+    return False
 
 out_rows = []
 source_count = collections.Counter()
@@ -108,11 +124,7 @@ for r in rows:
             add(r, BOOKT if in_book(r[5]) else OPEN, source)
     elif file_.endswith('DECISIONS.md'):
         source = 'DECISIONS'
-        try:
-            ln = int(line_)
-        except ValueError:
-            ln = 0
-        if decisions_paragraph_starts_with_author(decisions_lines, ln):
+        if in_author_block(r[5]):
             add(r, HIS, source)
         else:
             add(r, BOOKT if in_book(r[5]) else OPEN, source)

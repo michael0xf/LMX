@@ -1,0 +1,11 @@
+# case	test file	entry	expected exit	note
+group_expand_reference_value	group_expand_reference_value.lm2	Probe\run	refused:15	the write xs[1] := @Other is not one of the admitted writes (LMX_semantics.en.md:2453-2459; 2445); today: check_file translate notTranslated 15, "a copy into an element of an Array of Structures held by value takes a declared Structure or another element n" (run 20261229-135139-2f1d0f7c0a6a)
+group_expand_reference_value	group_expand_reference_value_letter.lm2	-	126	the letter road: the refusal at run time (examples); no receipt under build/lmx_dev/runs, not reproduced: a run is needed; translate passes (exit 0), its Probe\run entry is notTranslated 15 as the translator road
+reference_copy	reference_copy.lm2	Probe\run	1	copy(@Other) transfers the address (LMX_semantics.en.md:2544, 2552, 2555, 2856); today: notTranslated 15 (element write), so the translator road does not give 1 yet
+reference_copy	reference_copy_letter.lm2	-	1	the same on the letter road: translate passes (exit 0); a run is needed
+reference_make	reference_make.lm2	Probe\run	7	FLAG for examples: 7 is also the default n of xs[1], so the row cannot show that make's value reached xs[1] (book: LMX_semantics_guide.en.md:1264-1275; html/LMX_semantics.en.md:2077); today: notTranslated 15
+reference_make	reference_make_letter.lm2	-	7	FLAG for examples, as the translator row; translate passes (exit 0); a run is needed
+reference_element	reference_element.lm2	Probe\run	7	FLAG for examples: xs[1] also defaults to n 7, so the row gives 7 even if the assignment is skipped (html/LMX_semantics.en.md:2077, 2445); today: translate passes (exit 0), run is needed
+reference_element	reference_element_letter.lm2	-	7	FLAG for examples, as the translator row; translate passes (exit 0); a run is needed
+reference_structure	reference_structure.lm2	Probe\run	1	admission and store of the value (html/LMX_semantics.en.md:2445, 2439, 1574; the element step is the book inference marked by the author); today: notTranslated 15 ("a copy into an element of an Array of Structures held by value from another Model Model")
+reference_structure	reference_structure_letter.lm2	-	1	the same on the letter road; translate passes (exit 0); a run is needed

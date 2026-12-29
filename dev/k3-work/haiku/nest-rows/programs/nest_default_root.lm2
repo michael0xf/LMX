@@ -1,0 +1,17 @@
+# the interpreted twin of nest_default_run: exit 47 = 4 * 10 + 7
+Model:
+    n :int 7
+Other:
+    n :int 4
+Reader:
+    q :@Model @Other
+    return: int
+    get:
+        return: q\n * 10
+v :int Reader\get() + Model\n
+Pick:
+    x :int
+    return: int
+    of:
+        return: x
+Pick\of(v)

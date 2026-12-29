@@ -1,0 +1,12 @@
+# rows for the nested-structure defect of 232 (haiku, 29 December 2026): each probe has a compiled twin (entry Probe\run, a method) and an interpreted twin (a root program, entry -); the pointer's target is Other, never Model; the expected exit is the value the place holds (the target's field)
+# format: case, test file, entry, expected exit, note (tab-separated, as tools/lmx_dev/acceptance_cases.tsv)
+nest2_run	../programs/nest2_run.lm2	Probe\run	17	two levels: p\outer\inner\n through a pointer typed Model and holding Other reads 1, the TYPE's Model reads 7
+nest2_root	../programs/nest2_root.lm2	-	17	the root twin of nest2_run
+nest_array_run	../programs/nest_array_run.lm2	Probe\run	63	a field-Array in a nested structure: p\detail\vals[1] is Other's 6
+nest_array_root	../programs/nest_array_root.lm2	-	63	the root twin of nest_array_run
+nest_arg_run	../programs/nest_arg_run.lm2	Probe\run	27	f(p :@Model) called with @Other: p\detail\n is Other's 2
+nest_arg_root	../programs/nest_arg_root.lm2	-	27	the root twin of nest_arg_run
+nest_method_run	../programs/nest_method_run.lm2	Probe\run	37	a method of a nested structure called through the reference runs in Other's detail: 3
+nest_method_root	../programs/nest_method_root.lm2	-	37	the root twin of nest_method_run
+nest_default_run	../programs/nest_default_run.lm2	Probe\run	47	an input with a pointer default: the default @Other gives 4
+nest_default_root	../programs/nest_default_root.lm2	-	47	the root twin of nest_default_run

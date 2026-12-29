@@ -1,0 +1,18 @@
+# the same two-level read as the root program (the interpreted twin of nest2_run): exit 17 = 1 * 10 + 7
+Model:
+    outer:
+        inner:
+            n :int 7
+Other:
+    outer:
+        inner:
+            n :int 1
+p :@Model 0
+p := @Other
+v :int p\outer\inner\n * 10 + Model\outer\inner\n
+Pick:
+    x :int
+    return: int
+    of:
+        return: x
+Pick\of(v)

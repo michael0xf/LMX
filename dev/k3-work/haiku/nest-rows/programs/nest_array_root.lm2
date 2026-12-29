@@ -1,0 +1,16 @@
+# the interpreted twin of nest_array_run: exit 63 = 6 * 10 + 3
+Model:
+    detail:
+        vals :[2]int [3 4]
+Other:
+    detail:
+        vals :[2]int [5 6]
+p :@Model 0
+p := @Other
+v :int p\detail\vals[1] * 10 + Model\detail\vals[0]
+Pick:
+    x :int
+    return: int
+    of:
+        return: x
+Pick\of(v)

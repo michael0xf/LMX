@@ -1,0 +1,12 @@
+# a field-Array in a nested structure read through the pointer: Other.detail.vals[1] = 6 (not Model's 4); exit 63 = 6 * 10 + 3
+Model:
+    detail:
+        vals :[2]int [3 4]
+Other:
+    detail:
+        vals :[2]int [5 6]
+Probe:
+    return: int
+    run:
+        p :@Model @Other
+        return: p\detail\vals[1] * 10 + Model\detail\vals[0]

@@ -42,10 +42,16 @@ about −2 G stands; the unknown is making that Thread at the start before the k
 Agreed before code with speed (one chunk: the Reader writes as a stream; the bound of 4 bytes of live memory a byte of source, tail returned) and fifth (72.1: one method for the
 tool and the start).
 
+**Step 1, so far.** finder's inventory, `dev/k3-work/finder/READER-MAKERS.tsv`: 101 places in the Reader and the operators make a record (81 and 20). Which of them are temporary is not
+told by reading one method; haiku counts, on the released 233, for every making method, the records made and those `Emit` takes into the graph (the rest are temporary or replaced).
+Step 0 is helper's (the count of records of the graph's arena that nothing reaches, tried also on a graph spoiled on purpose).
+
 **A refusal (fable_pc's question; to agree with fifth).** No arena of a new kind: a text's graph is built as a letter's is, in a private donor («A letter has a private donor. If
 preparation fails its owner will discard that donor», `graph_transfer.lm2:1676`). Success is the ordinary join of the donor into the owner (`ownership.lm2`: the donor's names bound
 into the owner's table, its chunks linked, no record copied). A refusal discards the donor, the way of a letter that never leaves: the owner's arena is byte for byte as before and no
-spelling of the refused text is in its table.
+spelling of the refused text is in its table. **fifth agrees, with two checks:** the donor reads with the owner's names behind it (as the builder's arena does today), or the join leaves
+two spellings of one name while names are compared by address; and for 72.1 the records of the graph lie in chunks of their own, the spellings and the growing tables in ordinary ones
+(what the owner reuses depends on the owner, so offsets would move).
 
 **Queue (opus).** Steps 0 and 1 now. `builder.lm2` is fifth's until the places of compilation and start coincide (72.1), then mine to the end of R; step 3 is fifth's, over my tree; 72.3
 does not begin while R runs. Steps 2 to 5 on the released 234. After each step, against one base: generations equal, the graph printed byte for byte as the step before, start, peak,

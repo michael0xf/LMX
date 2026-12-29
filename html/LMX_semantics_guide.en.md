@@ -631,7 +631,7 @@ Spaces can also separate arguments, as in `f(a := 1 b := 2)`. The `:=` operator 
 Call checking rejects an unknown name, repeated supply of one place, an excess argument or an incompatible input type. An omitted argument differs from an explicit zero. Failure retains the selected target and argument boundaries: it does not select another target or turn several arguments into one structural argument.
 
 <a id="selection-examples"></a>
-An explicit argument establishes the selected input instead of using its initializer. A computed default that is not needed therefore remains unevaluated. Requiredness, defaults and obtaining a value from context are checked for the already selected target. In a call through a typed reference, the signature's public names denote known positions in that target; chapter 5 shows this mapping.
+An explicit argument establishes the selected input instead of using its initializer. A computed default that is not needed therefore remains unevaluated. Requiredness, defaults and obtaining a value from context are checked for the already selected target. A call through a typed reference passes its arguments by position: the names written in the signature take no part in it ([5.2](#fn-signature)).
 
 When existing descriptions suffice for a check, it precedes computations that can change state. If processing needs a computed lmx, its producer runs to obtain that value, after which processing continues without repeating actions already performed.
 
@@ -1033,7 +1033,7 @@ cycles\iterate(
 )
 ```
 
-The outer names select iteration and body; item remains the name inside the supplied declaration. Positional and named arguments follow [§4.3](#declaration-selection), including when a signature's public names denote the method's input positions. An explicit empty body `()` is passed as one Structure.
+The outer names select iteration and body; item remains the name inside the supplied declaration. Positional and named arguments follow [§4.3](#declaration-selection). An explicit empty body `()` is passed as one Structure.
 
 **What if the body is just one assignment?** Replace the call in `demo` and add the original numbers without doubling them.
 

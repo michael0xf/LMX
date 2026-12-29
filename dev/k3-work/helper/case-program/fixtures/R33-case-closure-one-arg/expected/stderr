@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/case_closure.py", line 62, in <module>
+    print("\n".join(closure(*sys.argv[1:4])))
+TypeError: closure() missing 1 required positional argument: 'first'

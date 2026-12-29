@@ -1,0 +1,1 @@
+control: prog.sources names one C file; the recipe gets a sources line under each target of the kit's recipe, exit 0

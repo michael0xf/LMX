@@ -10,7 +10,7 @@ case "$ROAD" in list|single) ;; *) echo "run_measure: road is list or single" >&
 case "$PLACES" in 1|2|5|8) ;; *) echo "run_measure: places is 1, 2, 5 or 8" >&2; exit 2 ;; esac
 PREP=/tmp/k3-coder-lm3list-prep
 RUNS=/tmp/k3-coder-lm3list-runs
-TOOL=/tmp/k3-coder-fast-listN/generations/b/3/lmx
+TOOL=/tmp/k3-coder-fast-listR/generations/b/3/lmx
 DRV=/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/single_start
 TAG=$ROAD-$PLACES
 mkdir -p "$RUNS/$TAG" || exit 2

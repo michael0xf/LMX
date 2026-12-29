@@ -1,0 +1,1 @@
+R17 = TSV line 19, prepare_case.sh:80: cp of KERNEL3/kernel/*.lm2 finds no module (kernel/ has only NOTES.txt)

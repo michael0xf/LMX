@@ -1,0 +1,19 @@
+# the root twin of s1a_elem_swap_run: the same element at root; expected 92
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Other:
+    k :int 6
+    n :int 2
+xs :[2]@Model [@Model @S1aScrambled]
+first :int xs[1]\n
+xs[1] := @Other
+S1aPickES:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPickES\of(first * 10 + xs[1]\n)

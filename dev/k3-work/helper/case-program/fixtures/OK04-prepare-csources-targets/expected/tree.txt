@@ -1,0 +1,23 @@
+D ./case
+F ./case/beta.lm2 21 f881ecbc7735818f6999281c8cb40c59130547c84395ccc06c99cf6825bae1e4
+F ./case/prog.lm2 128 71e279c62e39bcd54a67d91155d42d9cb1e1be40e71fbdadf2ada11781e91a06
+F ./case/prog.sources 46 532506917cb23c28d14f85527cb54e15fc0cacc7ed99fe58d8ebce3c3d588302
+F ./driver.sh 213 4d50c8533d02ae67a130e362a99446c0e34466bd92d5db2e2ccad1a4165334d4
+D ./kernel3
+D ./kernel3/kernel
+F ./kernel3/kernel/alpha.lm2 118 9e5f37d612f75a7bc61e994555f94ffc7519ebb6c8fd778a89055428e3c4fc6f
+F ./kernel3/kernel/beta.lm2 21 f881ecbc7735818f6999281c8cb40c59130547c84395ccc06c99cf6825bae1e4
+F ./kernel3/recipe.lm2 225 3e3203cb269147213bfd52ae702c11355eb9730877e4da6a36921e81837cf590
+D ./sources
+F ./sources.packages 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+D ./sources/kernel
+F ./sources/kernel/alpha.lm2 118 9e5f37d612f75a7bc61e994555f94ffc7519ebb6c8fd778a89055428e3c4fc6f
+F ./sources/kernel/beta.lm2 21 f881ecbc7735818f6999281c8cb40c59130547c84395ccc06c99cf6825bae1e4
+F ./sources/program.lm2 12 83452881565973b176c389e213dfc6673f56677914c16ae33bac41ef8c10f90a
+F ./sources/recipe.lm2 329 361874e7ee258f4845b64ddb6112b92a81b1ed84b4ee5b5f4d692d4e141c6b58
+D ./sources/test
+F ./sources/test/beta.lm2 21 f881ecbc7735818f6999281c8cb40c59130547c84395ccc06c99cf6825bae1e4
+F ./sources/test/prog.lm2 128 71e279c62e39bcd54a67d91155d42d9cb1e1be40e71fbdadf2ada11781e91a06
+D ./vendor
+D ./vendor/decnumber
+F ./vendor/decnumber/decQuad.c 127 e54f054111883a38d240c7f5b419be3f5af81c5ce6d817746c044d7680913c39

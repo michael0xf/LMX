@@ -1,0 +1,15 @@
+# s1a element (helper, coder's addendum b: another order of fields gives the right value): xs[1] holds @S1aScrambled (declared with its own Structure in the list);
+# xs[1]\n reads 9, writes 5 into S1aScrambled, S1aScrambled\n gives 5: exit 95.
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        xs :[2]@Model [@Model @S1aScrambled]
+        first :int xs[1]\n
+        xs[1]\n := 5
+        return: first * 10 + S1aScrambled\n

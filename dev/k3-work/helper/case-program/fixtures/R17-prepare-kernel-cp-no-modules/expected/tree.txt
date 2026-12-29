@@ -1,0 +1,15 @@
+D ./case
+F ./case/prog.lm2 117 3705730d135b488e2a0781e07a628e6ecee4efed922963330bb319ef13003d74
+F ./driver.sh 213 4d50c8533d02ae67a130e362a99446c0e34466bd92d5db2e2ccad1a4165334d4
+D ./kernel3
+D ./kernel3/kernel
+F ./kernel3/kernel/NOTES.txt 15 0a803b541b7e2bcf49f0d26c2cc997bb0eb2688fea3239fa9b2f111959bdfbac
+F ./kernel3/recipe.lm2 225 3e3203cb269147213bfd52ae702c11355eb9730877e4da6a36921e81837cf590
+D ./sources
+F ./sources.packages 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+D ./sources/kernel
+D ./sources/test
+F ./sources/test/prog.lm2 117 3705730d135b488e2a0781e07a628e6ecee4efed922963330bb319ef13003d74
+D ./vendor
+D ./vendor/decnumber
+F ./vendor/decnumber/decQuad.c 127 e54f054111883a38d240c7f5b419be3f5af81c5ce6d817746c044d7680913c39

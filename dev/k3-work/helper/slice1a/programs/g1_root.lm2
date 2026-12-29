@@ -1,0 +1,23 @@
+# the root twin of s1a_g1_run: the interpreter gives the value by name; 4797 mod 256 = 189
+CoordinateModel:
+    x :int
+    y :int
+S1aScrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+Consume:
+    view :@CoordinateModel
+    return: int
+    touch:
+        before :int (view\x * 10 + view\y)
+        view\x := 9
+        return: before * 100 + view\x * 10 + view\y
+view :@CoordinateModel 0
+view := @S1aScrambled
+S1aPickG1:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPickG1\of(Consume\touch(view))

@@ -1,0 +1,19 @@
+# the root twin of s1a_t01_second_run: the second computation at root after the first; 9797 mod 256 = 69
+CoordinateModel:
+    x :int
+    y :int
+Scrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+view :@CoordinateModel 0
+view := @Scrambled
+before :int (view\x * 10 + view\y)
+view\x := 9
+before2 :int (view\x * 10 + view\y)
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPick\of(before2 * 100 + view\x * 10 + view\y)

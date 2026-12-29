@@ -1,0 +1,1 @@
+control: case_closure.py with the folder and the first file (two arguments, the library is optional): prints the closure, exit 0

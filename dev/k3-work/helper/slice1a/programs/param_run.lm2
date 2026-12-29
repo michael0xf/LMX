@@ -1,0 +1,19 @@
+# s1a parameter (helper, 29 December 2026): a formal p :@Model receives @S1aScrambled; p\n reads 9, p\n := 5 writes S1aScrambled, the reread gives 5: exit 95.
+# Page: a formal is tier 3 (the general step is not written): refused at the call, 15 by words. Expected 15.
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Writer:
+    p :@Model
+    return: int
+    put:
+        first :int p\n
+        p\n := 5
+        return: first * 10 + S1aScrambled\n
+Probe:
+    return: int
+    run:
+        return: Writer\put(@S1aScrambled)

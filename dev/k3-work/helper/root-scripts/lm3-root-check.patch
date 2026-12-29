@@ -1,0 +1,11 @@
+--- a/tools/lm3/check.sh
++++ b/tools/lm3/check.sh
+@@ -21,4 +21,8 @@
+ if [ "$out" = "lm3: the file cannot be read" ] && [ "$code" = 1 ]; then echo "ok: missing file (the sentence, exit 1)"; else echo "FAIL: missing file: output [$out] exit $code"; fail=1; fi
+ run "$HERE/checks/door.lm3"
+ if [ "$out" = "$(printf "ok\n0")" ] && [ "$code" = 0 ]; then echo "ok: C door (puts, exit 0)"; else echo "FAIL: C door: output [$out] exit $code"; fail=1; fi
++run "$HERE/checks/root_c.lm3"
++if [ "$out" = "lm3: this runner starts the last method of the text; a line of the root after it is not run: put it into a method, or run the text by the Commander" ] && [ "$code" = 1 ]; then echo "ok: a C line of the root after the last group (the sentence, exit 1)"; else echo "FAIL: a C line of the root after the last group: output [$out] exit $code"; fail=1; fi
++run "$HERE/checks/root_call.lm3"
++if [ "$out" = "lm3: this runner starts the last method of the text; a line of the root after it is not run: put it into a method, or run the text by the Commander" ] && [ "$code" = 1 ]; then echo "ok: a call of a method at the root (the sentence, exit 1)"; else echo "FAIL: a call of a method at the root: output [$out] exit $code"; fail=1; fi
+ exit $fail

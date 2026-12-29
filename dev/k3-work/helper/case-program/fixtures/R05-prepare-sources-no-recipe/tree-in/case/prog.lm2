@@ -1,0 +1,5 @@
+# a case whose entry calls Beta, a module of the case folder (beta.lm2)
+Case:
+    run:
+        return: int
+        Beta\value()

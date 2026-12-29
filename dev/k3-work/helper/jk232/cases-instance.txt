@@ -1,0 +1,11 @@
+instance_deep
+instance_grown
+instance_array_field
+instance_inner_pointer
+instance_listed_bare
+instance_method
+instance_method_outer
+instance_method_own
+instance_kept_branch
+astra_instance_storage
+instance_text_field

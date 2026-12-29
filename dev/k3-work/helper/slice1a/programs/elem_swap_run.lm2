@@ -1,0 +1,17 @@
+# s1a element (helper, coder's addendum c): xs[1] holds @S1aScrambled, read 9; then xs[1] := @Other (another order, n = 2); the second read finds n again: 2. Exit 9 * 10 + 2 = 92.
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Other:
+    k :int 6
+    n :int 2
+Probe:
+    return: int
+    run:
+        xs :[2]@Model [@Model @S1aScrambled]
+        first :int xs[1]\n
+        xs[1] := @Other
+        return: first * 10 + xs[1]\n

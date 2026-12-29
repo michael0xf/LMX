@@ -1,0 +1,17 @@
+# the root twin of s1a_reassign_run: the interpreter assigns by name; expected 95
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+p :@Model 0
+p := @S1aScrambled
+first :int p\n
+p\n := 5
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPick\of(first * 10 + S1aScrambled\n)

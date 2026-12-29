@@ -1,0 +1,6 @@
+include: "<stdio.h>"
+Main:
+    return: int
+    run:
+        return: 0
+c.puts("x")

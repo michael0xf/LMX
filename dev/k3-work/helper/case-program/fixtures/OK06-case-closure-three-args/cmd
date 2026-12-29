@@ -1,0 +1,1 @@
+python3 -B /mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/case_closure.py libraries/mylib/tests prog.lm2 libraries/mylib

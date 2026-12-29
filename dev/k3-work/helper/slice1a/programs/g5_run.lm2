@@ -1,0 +1,18 @@
+# s1a Rows for G (helper): Chooser\pick takes p (a bound local handed to a method: 15) and returns it as @Model (a result of it: by name later).
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Chooser:
+    p :@Model
+    return: @Model
+    pick:
+        return: p
+Probe:
+    return: int
+    run:
+        s :@Model @S1aScrambled
+        m :@Model Chooser\pick(s)
+        return: m\n

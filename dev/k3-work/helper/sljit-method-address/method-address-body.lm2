@@ -1,0 +1,48 @@
+# sljit_method_address (helper, 27 December 2026; sonnet's request for opus's task): the address of a method of the program, handed on and called by the
+# code SLJIT makes, without any method of the kernel. Three forms: an address passed as an actual of a call (`@(Probe\sum\run)`) to a method with an input
+# of the TYPE of M0; an address put into a local of that TYPE (`g :@M0 @(Probe\diff\run)`) and called; and a method with the input `f :@M0` that calls
+# `f(a b)`. `check` answers 0 where every answer holds (34 and 5). Methods of the kernel are not called. packages: number sljit
+Probe:
+    sum:
+        int: a b
+        return: int
+        run:
+            return: a * 10 + b
+    ---
+    diff:
+        int: a b
+        return: int
+        run:
+            return: a - b
+    ---
+SljitMethodAddress:
+    import: @layout
+    ShapeM:
+        int: a b
+        return: int
+    M0 :: @ShapeM
+    apply:
+        f :@M0
+        a :int
+        b :int
+        return: int
+        run:
+            return: f(a b)
+    passed:
+        return: int
+        run:
+            return: SljitMethodAddress\apply\run(@(Probe\sum\run) 3 4)
+    local:
+        return: int
+        run:
+            g :@M0 @(Probe\diff\run)
+            return: g(9 4)
+    check:
+        return: int
+        run:
+            if: SljitMethodAddress\passed\run() != 34
+                return: 1
+            if: SljitMethodAddress\local\run() != 5
+                return: 2
+            return: 0
+end: SljitMethodAddress

@@ -1,0 +1,25 @@
+names	names.lm2	NamesCheck\run	0	
+conversions	conversion_table.lm2	ConversionCheck\run	0	
+arrays	arrays.lm2	ArrayCheck\run	0	
+memory	memory.lm2	MemoryCheck\run	0	
+ownership	ownership.lm2	OwnershipCheck\run	0	
+names_index	names_index.lm2	NamesIndexCheck\run	0	
+thread_leave	thread_leave.lm2	ThreadLeaveCheck\run	0	
+thread	thread.lm2	ThreadCheck\run	0	
+thread_methods	thread_methods.lm2	ThreadMethodsCheck\run	0	methods of Thread that the translation shells call; PASS
+arrays_family	family/arrays_family.lm2	ArrayFamily\run	0	the matrix of Arrays of int, pointers and Structures: declaration, read, write, address, copy, list (haiku)
+arrays_control	control/arrays_control.lm2	ArrayFamily\run	1	its control: one expected value changed
+arrays_growth_int_m07	single/arrays_growth_int_m07.lm2	Cell\run	0	sys.resize of a dynamic []int: the program says a wrong length
+arrays_growth_pointer_m14	single/arrays_growth_pointer_m14.lm2	Cell\run	0	the pointer to an element is taken again after sys.resize
+arrays_growth_structure_m20	single/arrays_growth_structure_m20.lm2	Cell\run	0	sys.resize of []Model keeps what was written and makes new instances
+thread_stack	thread_stack.lm2	ThreadStackCheck\run	0	a Thread goes as deep as the main one: the kernel asks for its stack itself
+memory_returned	memory_returned.lm2	MemoryReturned\run	0	what a call by a letter takes is given back: 8000 walks and 1000 waits do not make the program grow; POSIX
+thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
+thread_graph	thread_graph.lm2	ThreadGraph\run	0	whole: the Thread field that holds the running root is read
+thread_of_read_graph	thread_of_read_graph.lm2	ReadThread\turn	0	a Thread of a branch of a graph read from a text while running, and a post to it
+thread_bare	../programs/thread_bare.lm2	Made\one	0	Thread and sys.thread without import: the names of the language
+names_plain	../programs/names_plain.lm2	Probe\run	4	a field x with the value 4, Names\x without a space (opus, 28 December)
+thread_copied_throws	thread_copied_throws.lm2	CopiedThrows\turn	0	a made Thread holds the failure list its method names; a post catch takes it, copied list or name, compiled and read
+thread_copied_throws_program	../programs/thread_copied_throws_program.lm2	-	0	a made Thread holds the failure list its method names (copied or written): a post catch takes the failure; compiled
+memory_many_comments	../programs/fence/memory_many_comments.lmx	Probe\run	0	4000 ordinary comments and no fence: the memory of before (674 MB), no growth per comment
+names_checkpoint	names_checkpoint.lm2	NamesCheckpoint\run	0	a table of names that grows inside a checkpoint: after the return the old names answer and the new ones are gone; after a kept one all answer

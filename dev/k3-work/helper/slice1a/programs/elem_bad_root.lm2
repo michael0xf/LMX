@@ -1,0 +1,16 @@
+# the root twin of s1a_elem_bad_run: the interpreter refuses at the access by name; the exit of that refusal is not known here: abort
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Bad:
+    m :int 2
+xs :[2]@Model [@Model @Bad]
+S1aPickEB:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPickEB\of(xs[1]\n)

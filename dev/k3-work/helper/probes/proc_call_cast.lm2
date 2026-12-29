@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        proc :@ c.GetProcAddress(0 "CreateSymbolicLinkW")
+        return: (cast: (@) proc)(1 2 3)

@@ -1,0 +1,19 @@
+# s1a Rows for G (helper): a handed pointer stored into a graph field: Keeper\keep receives p (a bound local handed to a method: 15) before the store kept := p.
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Keeper:
+    kept :@Model 0
+    p :@Model
+    return: int
+    keep:
+        kept := p
+        return: kept\n
+Probe:
+    return: int
+    run:
+        s :@Model @S1aScrambled
+        return: Keeper\keep(s)

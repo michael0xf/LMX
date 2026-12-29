@@ -1,0 +1,1 @@
+LMX_CASE_PACKAGES=pkgW LMX_PACKAGES=libs sh /mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh kernel3 sources case/prog.lm2 'Alpha\run'

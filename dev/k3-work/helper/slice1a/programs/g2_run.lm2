@@ -1,0 +1,23 @@
+# s1a Rows for G (helper): one method Consume\touch given two bound locals: a = @Own (the Model's own layout: tier 0) and b = @Longer (the same fields and one more
+# after them: tier 1, slice 1b). Both are bound locals handed to a method: 15 in slice 1a. After G: 12 + 34 = 46.
+CoordinateModel:
+    x :int
+    y :int
+Own:
+    x :int 1
+    y :int 2
+Longer:
+    x :int 3
+    y :int 4
+    extra :int 5
+Consume:
+    view :@CoordinateModel
+    return: int
+    touch:
+        return: view\x * 10 + view\y
+Probe:
+    return: int
+    run:
+        a :@CoordinateModel @Own
+        b :@CoordinateModel @Longer
+        return: Consume\touch(a) + Consume\touch(b)

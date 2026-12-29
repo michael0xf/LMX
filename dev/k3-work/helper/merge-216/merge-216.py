@@ -21,7 +21,8 @@ def read(path):
 
 
 def key(row):
-    return (row['name'], row['path'])
+    # the two tables spell an operator name differently (`->` against ->): the backticks are not part of the name
+    return (row['name'].strip('`'), row['path'])
 
 
 def translated_225(row):

@@ -1,0 +1,23 @@
+# s1a Rows for G (helper): the view handed on twice: Probe hands view to S1aOuter\pass, which hands it to S1aInner\read (reads n). A bound local handed to a method: 15.
+# After G: 9.
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+S1aInner:
+    view :@Model
+    return: int
+    read:
+        return: view\n
+S1aOuter:
+    view :@Model
+    return: int
+    pass:
+        return: S1aInner\read(view)
+Probe:
+    return: int
+    run:
+        view :@Model @S1aScrambled
+        return: S1aOuter\pass(view)

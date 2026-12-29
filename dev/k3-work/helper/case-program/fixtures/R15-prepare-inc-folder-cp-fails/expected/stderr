@@ -1,0 +1,1 @@
+cp: cannot overwrite non-directory 'sources/test/prog.inc' with directory '/tmp/helper-case-program/run/R15-prepare-inc-folder-cp-fails/case/prog.inc'

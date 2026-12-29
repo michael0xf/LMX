@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        values :[6]int [10 20 30 40 50 60]
+        p :@ @values
+        p[0] := 7
+        return: 0

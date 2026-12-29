@@ -1,0 +1,3 @@
+# a module of the kernel (fixture kit): prepare copies every module of kernel/ into the sources
+Alpha:
+    value: int

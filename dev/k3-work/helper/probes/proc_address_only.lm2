@@ -1,0 +1,4 @@
+Probe:
+    return: @
+    run:
+        return: @c.GetProcAddress(0 "CreateSymbolicLinkW")

@@ -1,0 +1,46 @@
+case	identical	stdout	stderr	exit	tree	closure_vs_python	program_exit	shell_exit	first_difference
+OK01-prepare-entry-long	no	differs	same	same	differs	same (program 0, python 0)	0	0	stdout: program 'beta.lm2' (2 lines); shell empty
+OK02-prepare-root-code-no-entry	no	differs	same	same	differs	same (program 0, python 0)	0	0	stdout: program 'prog.lm2' (1 lines); shell empty
+OK03-prepare-packages-ok	no	differs	same	same	differs	same (program 0, python 0)	0	0	stdout: program 'prog.lm2' (1 lines); shell empty
+OK04-prepare-csources-targets	no	differs	same	same	differs	same (program 0, python 0)	0	0	stdout: program 'beta.lm2' (2 lines); shell empty
+OK05-case-closure-two-args	yes	same	same	same	same	same (program 0, python 0)	0	0	none
+OK06-case-closure-three-args	no	differs	differs	differs	same	differs (program 2, python 0)	2	0	stdout: program empty; shell '../x.lm2' (3 lines)
+OK07-packages-write-ok	no	differs	same	same	same	n/a (no python closure reference for this case)	0	0	stdout: program 'pkgA.lm2' (1 lines); shell empty
+OK08-prepare-inc-folder-copied	no	differs	same	same	differs	same (program 0, python 0)	0	0	stdout: program 'prog.lm2' (1 lines); shell empty
+OK09-prepare-short-way	no	differs	same	same	differs	same (program 0, python 0)	0	0	stdout: program 'beta.lm2' (2 lines); shell empty
+R01-prepare-no-file	yes	same	same	same	same	n/a (no python closure reference for this case)	2	2	none
+R01b-prepare-no-kernel-folder	no	differs	differs	differs	same	n/a (no python closure reference for this case)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R02-prepare-no-entry-no-root	no	differs	same	differs	same	n/a (no python closure reference for this case)	0	20	stdout: program 'noroot.lm2' (1 lines); shell 'no entry and no root code: there is nothing to translate (give entry, the method' (1 lines)
+R03-prepare-package-folder-missing	no	same	same	same	differs	n/a (no python closure reference for this case)	2	2	tree: shell only D ./sources 
+R04-prepare-two-files-same-name	no	same	same	same	differs	differs (program 2, python 0)	2	2	tree: shell only D ./sources 
+R05-prepare-sources-no-recipe	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'beta.lm2' (2 lines); shell empty
+R06-prepare-recipe-target-shape	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R07-prepare-closure-python-fails	no	same	differs	same	differs	same (program 2, python 1)	2	2	stderr: program empty; shell 'Traceback (most recent call last):' (16 lines)
+R07b-prepare-closure-tool-fails	no	differs	differs	differs	differs	n/a (no python closure reference for this case)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R08-prepare-packages-sh-unsourceable	no	differs	differs	differs	same	n/a (no python closure reference for this case)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R09-prepare-dash-named-file-not-refused	no	same	differs	differs	differs	differs (program 2, python 0)	2	0	stderr: program empty; shell 'dirname: invalid option -- 'x'' (4 lines)
+R10-prepare-sources-is-file	no	differs	differs	differs	same	n/a (no python closure reference for this case)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R11-prepare-sources-packages-is-dir	no	differs	differs	differs	differs	n/a (no python closure reference for this case)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R12-prepare-package-module-mkdir-fails	no	differs	differs	differs	differs	n/a (no python closure reference for this case)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R13-prepare-second-package-fails	no	same	same	same	differs	n/a (no python closure reference for this case)	2	2	tree: shell only D ./sources 
+R14-prepare-test-cp-fails	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R15-prepare-inc-folder-cp-fails	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R16-prepare-kernel-mkdir-fails	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R17-prepare-kernel-cp-no-modules	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R18-prepare-recipe-write-fails	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R19-prepare-program-write-fails	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R20-prepare-program-cp-fails	no	differs	differs	differs	differs	same (program 0, python 0)	0	2	stdout: program 'prog.lm2' (1 lines); shell empty
+R21-packages-place-no-LMX_LIBRARIES	no	same	same	same	differs	n/a (no python closure reference for this case)	2	2	tree: shell only D ./sources 
+R22-packages-write-no-folder	no	same	differs	same	same	n/a (no python closure reference for this case)	2	2	stderr: program 'the case names the package pkgA and there is no folder nosuchdir' (1 lines); shell 'no folder nosuchdir' (1 lines)
+R23-packages-defines-bad-row	no	same	same	same	differs	n/a (no python closure reference for this case)	2	2	tree: shell only D ./sources 
+R24-packages-defines-two-rows	no	same	same	same	differs	n/a (no python closure reference for this case)	2	2	tree: shell only D ./sources 
+R25-packages-library-is-path	no	same	same	same	differs	n/a (no python closure reference for this case)	2	2	tree: shell only D ./sources 
+R26-packages-include-folder-missing	no	same	same	same	differs	n/a (no python closure reference for this case)	2	2	tree: shell only D ./sources 
+R27-packages-source-file-missing	no	same	same	same	differs	n/a (no python closure reference for this case)	2	2	tree: shell only D ./sources 
+R28-packages-defines-printf-fails	no	same	differs	same	differs	n/a (no python closure reference for this case)	2	2	stderr: program empty; shell '/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh: 78: printf: printf: I/O ' (1 lines)
+R29-packages-folder-printf-fails	no	same	differs	same	differs	n/a (no python closure reference for this case)	2	2	stderr: program empty; shell '/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh: 84: printf: printf: I/O ' (1 lines)
+R30-packages-libraries-printf-fails	no	same	differs	same	differs	n/a (no python closure reference for this case)	2	2	stderr: program empty; shell '/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh: 87: printf: printf: I/O ' (1 lines)
+R31-packages-include-printf-fails	no	same	differs	same	differs	n/a (no python closure reference for this case)	2	2	stderr: program empty; shell '/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh: 100: printf: printf: I/O' (1 lines)
+R32-packages-source-printf-fails	no	same	differs	same	differs	n/a (no python closure reference for this case)	2	2	stderr: program empty; shell '/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh: 108: printf: printf: I/O' (1 lines)
+R33-case-closure-one-arg	no	same	differs	differs	same	same (program 2, python 1)	2	1	stderr: program empty; shell 'Traceback (most recent call last):' (4 lines)
+R33b-case-closure-no-arg	no	same	differs	differs	same	same (program 2, python 1)	2	1	stderr: program empty; shell 'Traceback (most recent call last):' (4 lines)

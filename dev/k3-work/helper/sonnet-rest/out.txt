@@ -1,0 +1,27 @@
+== 232: peak resident of the start 116876 KiB
+== 232: start instructions 11212502023
+== 232: at the entry of Tool arena_launch: VmHWM:	  116604 kB VmRSS:	   73600 kB 
+== 232: dead records and bytes
+NAMES rows=897662 reached=755735 dead=141927 (structure=73210 string=0 value=19902 atom=48815)
+REST made - reached - tables - spellings = 9848497
+NAMES rows=897662 reached=755735 dead=141927 (structure=73210 string=0 value=19902 atom=48815)
+REST made - reached - tables - spellings = 9850681
+== after a small translation
+translation exit 0
+LITERALS in_cells=18615 parent_elsewhere=1012 of_them_unreached=530 at_arena_root=0
+STRUCTURES parent_elsewhere=0 of_them_unreached=0 walked=829570
+NAMES rows=916059 reached=755724 dead=160335 (structure=79022 string=12 value=25488 atom=55813)
+REST made - reached - tables - spellings = 33059381
+OWNER chunks=560 used=68994873 owner_entries=35888 made_bytes=69856185
+REACH records=829581 typeref=6636648 structures=402246 slots=826094 atoms=334104 strings=18639 values_and_headers=18785072 bytes=25421720
+MEMORY VmHWM:	  116504 kB
+MEMORY VmRSS:	   80616 kB
+MEMORY VmHWM:	  116504 kB
+MEMORY VmRSS:	   96836 kB
+== 233D: peak resident of the start 105988 KiB
+== 233D: start instructions 13327063089
+== 233D: at the entry of Tool arena_launch: VmHWM:	  105992 kB VmRSS:	   48412 kB 
+== 233D: dead records and bytes
+== after a small translation
+translation exit 127
+== rest_and_start exit 0

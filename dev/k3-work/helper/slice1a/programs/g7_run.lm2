@@ -1,0 +1,13 @@
+# s1a Rows for G, the last row (helper): a program with no such admission (no method takes the pointer, nothing is stored elsewhere): p\n * 10 + S1aScrambled\k = 94.
+# Its C must be byte-equal to the kernel's ready C (a translation check, not run here).
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        p :@Model @S1aScrambled
+        return: p\n * 10 + S1aScrambled\k

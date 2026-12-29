@@ -30,3 +30,9 @@ Status: the gdb script is not yet written in full. Nothing is run: no run before
 
 ## Outputs
 dev/k3-work/helper/graph-positions/ (both outputs, the comparison and the table) — to fable_pc (uds cc-msg-8297e51f34fca3633f6a6a929a4bccda) and to fifth.
+
+## Symbol names in the 233D build (nm, 29 December 11:20)
+- The names are cut to about 50 characters and carry a 16-digit hash, so the source names do not match the binary literally.
+- Stop point of the tool (Splice): l_Splice_arena_root_text_size_table_count__c1c539008e07afdf (t, static).
+- Fallback (Unit): l_Unit_arena_entries_declarations_methods__e4abcdfa284f729f (t, static).
+- The first try with the full source name exited with: Function "l_Splice_arena_root_text_size_table_count_to_int_held" not defined (kept in run-233g-try1-symbol-missing).

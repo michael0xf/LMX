@@ -1,0 +1,21 @@
+rows done by the first run: 786; rows in the rest table: 431
+judge of the one-start preparation (helper B): run helper-v2-rest, mode all
+when: 2026-12-26 07:26:40 -03
+table: /tmp/helper-case-program/judge/rest-table.tsv, 431 data rows (comment and blank lines skipped)
+old preparation: /mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh sha256 1a64159fa902bdfc
+new preparation: /mnt/c/Nyasha_Planet/LMX/tools/lm3/case/prepare_case_new.sh sha256 a76c67a1265302b4; LMX_DEV_TOOLS=/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev
+program: LMX_PREPARE=/tmp/helper-case-program/bin/v2 sha256 8cdc9c83b9a7332c
+KERNEL3=/tmp/k3-tree-opus-j221/lmx-dev/kernel-3; LMX_LIBRARIES=/tmp/k3-tree-opus-j221/third_party/lmx_c99_compact/vendor; LIMIT=0
+rows judged: 431; rows left out by mode all (their note gives packages): 0
+identical: 431
+different: 0
+messages differ (in the verdict since 26 December): 0
+exit codes differ: 0; sources differ (diff -r): 0; rows file differs (cmp): 0
+oldSeconds: 376.176
+newSeconds: 110.628
+exit codes, old: 0 x431; 
+exit codes, new: 0 x431; 
+folders kept for rows 1-10: /tmp/k3-coder-judge-prep-old/helper-v2-rest/ and /tmp/k3-coder-judge-prep-new/helper-v2-rest/
+rows table: /tmp/helper-case-program/judge/rows-helper-v2-rest.tsv; differing rows and messages: /tmp/helper-case-program/judge/differ.txt
+judge exit 0
+wsl exit 0

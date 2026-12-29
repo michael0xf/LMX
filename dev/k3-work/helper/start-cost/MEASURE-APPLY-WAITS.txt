@@ -1,0 +1,24 @@
+apply_waits (fifth's change), helper's measurement, 29 December 2026
+Method: callgrind total instructions (summary of the run) of the start of the product without arguments, from the same lmx.lmx.
+Two builds, each from its own lmx.c, rebuilt here only for the -g -O0 rows; the exact rows are the binaries as the generations built them.
+Base tree (fifth's wbaseg, 233 build) and waits tree (wwaitsg).
+
+Exact binaries (production flags of lmx.build):
+  base   total Ir 13 212 953 074
+  waits  total Ir 12 819 425 939
+  change        -393 527 135 (-2,98 %)
+
+-O0 -g rebuilds (different build; do not add to the exact rows):
+  base   total Ir 11 023 612 161
+  waits  total Ir 10 692 395 723
+  change        -331 216 438
+
+Owing (the -O0 -g build; counts from the same walks):
+  calls of owing                     base 17      waits 17
+  cells walked in the chain          base 53 754  waits 1 472
+  cells in the four steps            base 52 266  waits 0
+  cells closed (settle)              base 0       waits 0
+  inclusive Ir of owing (-O0 -g)     base 164 295 492 (1,49 % of 11 023 612 161)
+                                     waits 636 716 (0,01 % of 10 692 395 723)
+
+Source: the job bl0wr078q output (waits_count.sh base, then waits), 29 December 2026, 14:28 and 14:38.

@@ -1,0 +1,1 @@
+control: the case has prog.inc beside prog.lm2; cp -R copies it into SOURCES/test, exit 0

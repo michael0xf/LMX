@@ -1,0 +1,17 @@
+# s1a Rows for G (helper): a candidate without y (Lacks has z and x) handed to Consume\read, which reads y: a bound local handed to a method: 15.
+CoordinateModel:
+    x :int
+    y :int
+Lacks:
+    z :int 1
+    x :int 4
+Consume:
+    view :@CoordinateModel
+    return: int
+    read:
+        return: view\y
+Probe:
+    return: int
+    run:
+        view :@CoordinateModel @Lacks
+        return: Consume\read(view)

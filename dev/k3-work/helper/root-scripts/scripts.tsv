@@ -32,7 +32,16 @@ throws_int	throws_int.lm2	-	7	-	opus, 228: the smallest program: a method with t
 throws_double	throws_double.lm2	-	0	-	a double (no route to int) called last by the root with throws: the exit is 0 by the fallback return: 0; the C compiles
 throws_named_root	throws_named_root.lm2	-	7	-	acceptance empty_named_list (row 2177) with the root line EMPTY_NAMED_LIST\run() as its last line
 throws_operator_root	throws_operator_root.lm2	-	42	-	acceptance empty_operator_list (row 2178) with the root line EMPTY_OPERATOR_LIST\run() as its last line
-throws_caught_root	throws_caught_root.lm2	-	0	-	a method with a real throws: Missed, called last by the root in a --- block with catch:; exit 0 for now, pending fable_pc (whether a block with catch: gives its value to the root; 5 where it does)
+throws_caught_root	throws_caught_root.lm2	-	0	-	a method with a real throws: Missed, called last by the root in a --- block with catch:; exit 0 for now, pending fable_pc (whether a block with catch: gives its value to the root; 5 where it does); OUT OF 228 (opus): a root that begins with --- is not root code; returns with sections 75 and 76
 throws_short	throws_short.lm2	-	7	-	opus, 228: a method declared return: short with throws: copy(@Shared), called last by the root: its 7
 throws_nested	throws_nested.lm2	-	8	-	opus, 228: Twice\run(Probe\give()) with give declaring throws: copy(@Shared): 2 * 4
 throws_sum	throws_sum.lm2	-	5	-	opus, 228: Probe\give() + 1 with give declaring throws: the sum is written and returned: 4 + 1
+block_call_if	block_call_if.lm2	-	85	-	opus, 229: if: 1 with Probe\run() (85) as the last thing of the root
+block_call_if_false	block_call_if_false.lm2	-	0	-	opus, 229: the same with the condition false: the fallback return: 0
+block_if_else_true	block_if_else_true.lm2	-	85	-	opus, 229: if/else, the if way: its call is the value
+block_if_else_false	block_if_else_false.lm2	-	6	-	opus, 229: if/else, the else way: its call is the value (Probe\six() gives 6)
+block_call_while	block_call_while.lm2	-	0	-	opus, 229: a loop hands nothing down: while: 0 with the call in its body gives 0
+block_sum_if	block_sum_if.lm2	-	7	-	opus: i :int 3; if: 1; the expression i + 4 as the last thing of the root: 7
+return3_alone	return3_alone.lm2	-	3	-	section 76: a file of one line return: 3 gives 3
+return_bare	return_bare.lm2	-	0	-	section 76: a bare return supplies no value: 0 (old row root_return)
+return_text	return_text.lm2	-	0	-	section 76: a return of a text value (no route to int) gives 0

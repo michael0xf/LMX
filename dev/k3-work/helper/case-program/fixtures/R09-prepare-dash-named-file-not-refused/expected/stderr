@@ -1,0 +1,4 @@
+dirname: invalid option -- 'x'
+Try 'dirname --help' for more information.
+basename: invalid option -- 'x'
+Try 'basename --help' for more information.

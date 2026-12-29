@@ -1,0 +1,4 @@
+# a case with no module of its own: the entry is the only file the closure brings
+Case:
+    run:
+        return: int

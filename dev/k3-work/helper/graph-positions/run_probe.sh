@@ -20,7 +20,7 @@ else
   DRIVER="$GP/probe_tool.gdb"
 fi
 for r in 1 2; do
-  ( cd "$(dirname "$TOOL")" && gdb -batch -x "$DRIVER" --args "$TOOL" $ARGS > "$OUT/run$r.raw" 2>&1 )
+  ( mkdir -p "$OUT/cwd$r" && cd "$OUT/cwd$r" && gdb -batch -x "$DRIVER" --args "$TOOL" $ARGS > "$OUT/run$r.raw" 2>&1 )
   grep -P '^(R|R\.[0-9.]+)\t' "$OUT/run$r.raw" > "$OUT/run$r.tsv"
   grep '^# records' "$OUT/run$r.raw" > "$OUT/run$r.count"
 done

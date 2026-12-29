@@ -1,0 +1,25 @@
+# the root twin of s1a_g3_run: the interpreter by name; 9
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+S1aInner:
+    view :@Model
+    return: int
+    read:
+        return: view\n
+S1aOuter:
+    view :@Model
+    return: int
+    pass:
+        return: S1aInner\read(view)
+view :@Model 0
+view := @S1aScrambled
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPick\of(S1aOuter\pass(view))

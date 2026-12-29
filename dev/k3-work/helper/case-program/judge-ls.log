@@ -1,0 +1,26 @@
+== judge folder
+total 236
+drwxr-xr-x 2 mtk mtk   4096 Dec 26 06:30 .
+drwxr-xr-x 6 mtk mtk   4096 Dec 26 06:35 ..
+-rw-r--r-- 1 mtk mtk      0 Dec 26 06:30 differ.txt
+-rw-r--r-- 1 mtk mtk 173551 Dec 26 06:30 list-helper-v2.tsv
+-rw-r--r-- 1 mtk mtk  51791 Dec 26 06:55 rows-helper-v2.tsv
+== /tmp/helper-case-program/judge/rows-helper-v2.tsv: 786 rows
+   identical: 786; differing: 0
+== /tmp/judge-prep/rows-p1.tsv: 144 rows
+   identical: 144; differing: 0
+== /tmp/judge-prep/rows-p2.tsv: 143 rows
+   identical: 143; differing: 0
+== /tmp/judge-prep/rows-p3.tsv: 143 rows
+   identical: 143; differing: 0
+== /tmp/judge-prep/rows-p4.tsv: 143 rows
+   identical: 143; differing: 0
+== /tmp/judge-prep/rows-p5.tsv: 143 rows
+   identical: 143; differing: 0
+== /tmp/judge-prep/rows-p6.tsv: 143 rows
+   identical: 143; differing: 0
+== /tmp/judge-prep/rows-p7.tsv: 143 rows
+   identical: 143; differing: 0
+== /tmp/judge-prep/rows-p8.tsv: 143 rows
+   identical: 143; differing: 0
+== done

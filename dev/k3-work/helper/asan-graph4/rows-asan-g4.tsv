@@ -1,0 +1,29 @@
+memory	memory.lm2	MemoryCheck\run	0	
+ownership	ownership.lm2	OwnershipCheck\run	0	
+repair_graph	repair_graph.lm2	RepairGraphCheck\run	0	contract assertions of the new constructors; a wrong literal gives exit 2 (haiku probe, 22 Dec)
+names	names.lm2	NamesCheck\run	0	
+conversions	conversion_table.lm2	ConversionCheck\run	0	
+graph_tables	graph_tables.lm2	GraphTablesCheck\run	0	
+names_checkpoint	names_checkpoint.lm2	NamesCheckpoint\run	0	a table of names that grows inside a checkpoint: after the return the old names answer and the new ones are gone; after a kept one all answer
+translate_asked	translate_asked.lm2	TranslateAsked\run	0	sys.translate asked by a running program: errors as data with their numbers
+translate_own_initial	translate_own_initial.lm2	TranslateOwnInitial\run	0	a line of the top level declared by a call: sys.translate gives its answer or a refusal by words, and never falls
+translate_not_ready	translate_not_ready.lm2	TranslateNotReady\run	0	a place with no value that every run reads is refused by words, through a call by a path too
+translate_said	translate_said.lm2	TranslateSaid\run	0	packages: sljit; sys.translate while running: the smallest method runs, a wrong one is refused by words in errors
+translate_numbers	translate_numbers.lm2	TranslateNumbers\run	0	packages: number sljit; `**` and `decimal + decimal` are translated while running: the library above the translated Structure is reached from the root
+translate_spelled	translate_spelled.lm2	TranslateSpelled\run	0	packages: sljit; sys.translate while running: a record that only the header of a reached method spells is declared in the unit
+translate_bodies	translate_bodies.lm2	TranslateBodies\run	0	packages: sljit; sys.translate: a method of the kernel that the product was built without goes into the unit with its body, and the machine code calls it there
+translate_answer	translate_answer.lm2	TranslateAnswer\run	0	sys.translate: an answer of a post in a Structure that stands in no tree of the Thread is translated
+translate_same_path	translate_same_path.lm2	TranslateSamePath\run	0	sys.translate: a method of the selected Structure and a method of the kernel of one path, both reached, are refused in words
+record_compiled_owner	record_compiled_owner.lm2	RecordCompiledOwner\run	7	the interpreter inside a compiled owner says that it does not reach its place, and takes no copy (40 before)
+post_several	post_several.lm2	PostSeveral\turn	0	several asks in one post, every value to every answer; by the translator and by the interpreter
+letters_library_numbers	../programs/letters_library_numbers.lm2	-	0	packages: number; a decimal, a bigint and a real input by letters to a made Thread, each answer read back right
+letters_bigint_reply	../programs/letters_bigint_reply.lm2	-	0	packages: number; a bigint of several words over a letter and back, kept and read turns later
+letters_bigint_failure	../programs/letters_bigint_failure.lm2	-	0	packages: number; a made Thread throws a declared failure with a bigint over a letter
+copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	(a) a pointer place written as a path into the copied part: the copy's own target; the maker's cell stays 6
+copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	0	(b) a pointer place to a target outside the copied Structure: the target is copied too, read as 6 and written in the copy, the maker keeps 6
+copy_path_block	copy_path_block.lm2	PostCopyBlock\turn	0	a written pointer place first named in a block is the activation s
+copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	an explicit store into a pointer declared with 0, before the Thread is made: it aims at the copy's cell
+copy_path_shared	../programs/copy_path_shared.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` x in Probe\run	s2499/02a: a copy shares the records of its source, a write into the source is seen by the path of the copy
+copy_path_other	../programs/copy_path_other.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	s2499/02b: the other field
+copy_path_store	../programs/copy_path_store.lm2	Cps\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Cps\run	a store by the path of a copy goes into the shared record
+copy_path_read_refused	../programs/copy_path_read_refused.lm2	Probe\run	refused:11 a path into a Structure written as a `copy`: take it into the frame first, `c :@ (copy(..))` y in Probe\run	a path from outside into a Structure written as a copy (LMX_semantics 14.3, 17.3.11)

@@ -1,0 +1,3 @@
+# name TAB recipe TAB sources TAB program TAB product (WSL paths; the trial cases of helper, 26 December 2026)
+fork_probe	/tmp/share-trial-helper/cases/fork_probe/sources/recipe.lm2	/tmp/share-trial-helper/cases/fork_probe/sources	/tmp/share-trial-helper/cases/fork_probe/sources/program.lm2	/tmp/share-trial-helper/list/fork_probe/product
+p0	/tmp/share-trial-helper/cases/p0/sources/recipe.lm2	/tmp/share-trial-helper/cases/p0/sources	/tmp/share-trial-helper/cases/p0/sources/program.lm2	/tmp/share-trial-helper/list/p0/product

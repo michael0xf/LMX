@@ -1,0 +1,20 @@
+# s1a result passed on (helper, coder's addendum d): the result of Maker\make (@S1aScrambled) is handed straight on to Reader\get, which reads p\n: 9 (the field is found by name).
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Maker:
+    return: @Model
+    make:
+        return: @S1aScrambled
+Reader:
+    p :@Model
+    return: int
+    get:
+        return: p\n
+Probe:
+    return: int
+    run:
+        return: Reader\get(Maker\make())

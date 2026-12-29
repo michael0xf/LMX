@@ -1,0 +1,3 @@
+default.libraries=m
+linux.defines=-DPKG_A
+default.include=./inc

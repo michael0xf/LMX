@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/case_closure.py", line 62, in <module>
+    print("\n".join(closure(*sys.argv[1:4])))
+  File "/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/case_closure.py", line 49, in closure
+    names, defines, own, inner = read or tables(folder, library)
+  File "/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/case_closure.py", line 21, in tables
+    files = {path.name: code(path) for path in sorted(pathlib.Path(folder).glob("*.lm2"))}
+  File "/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/case_closure.py", line 21, in <dictcomp>
+    files = {path.name: code(path) for path in sorted(pathlib.Path(folder).glob("*.lm2"))}
+  File "/mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/case_closure.py", line 13, in code
+    text = path.read_text(encoding="utf-8", errors="replace")
+  File "/usr/lib/python3.10/pathlib.py", line 1134, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/usr/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+IsADirectoryError: [Errno 21] Is a directory: '/tmp/helper-case-program/run/R07-prepare-closure-python-fails/case/broken.lm2'

@@ -1,0 +1,6 @@
+# a case of the library: it calls Shared (in ../x.lm2) and Own (in x.lm2 of tests)
+Case:
+    run:
+        return: int
+        Shared\value()
+        Own\value()

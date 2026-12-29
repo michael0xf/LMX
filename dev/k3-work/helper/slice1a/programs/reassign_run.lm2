@@ -1,0 +1,15 @@
+# s1a reassignment (helper): a bound local p :@Model @Model is assigned @S1aScrambled (a bound local assigned another Structure: 15 by words). Expected 15.
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Probe:
+    return: int
+    run:
+        p :@Model @Model
+        p := @S1aScrambled
+        first :int p\n
+        p\n := 5
+        return: first * 10 + S1aScrambled\n

@@ -1,0 +1,20 @@
+D ./case
+F ./case/prog.lm2 117 3705730d135b488e2a0781e07a628e6ecee4efed922963330bb319ef13003d74
+F ./driver.sh 213 4d50c8533d02ae67a130e362a99446c0e34466bd92d5db2e2ccad1a4165334d4
+D ./kernel3
+D ./kernel3/kernel
+F ./kernel3/kernel/alpha.lm2 118 9e5f37d612f75a7bc61e994555f94ffc7519ebb6c8fd778a89055428e3c4fc6f
+F ./kernel3/kernel/beta.lm2 21 f881ecbc7735818f6999281c8cb40c59130547c84395ccc06c99cf6825bae1e4
+F ./kernel3/recipe.lm2 225 3e3203cb269147213bfd52ae702c11355eb9730877e4da6a36921e81837cf590
+D ./libs
+D ./libs/pkgF
+F ./libs/pkgF/advapi32.lib.def 17 d81a32eb7413b84a3fdc5a91bedda8000dd6894540fbc3900c56e07dca05fc56
+F ./libs/pkgF/pkgF.defines 29 5cdfbc772c1d73fe50bf691aaefee4699a4f5d860325d2382e76b3303142d975
+F ./libs/pkgF/pkgF.lm2 21 292ad10629dfef59328e9d01263e779cace18bcdc4d34721d972b64c58662d23
+D ./sources
+L ./sources.packages -> /dev/full
+D ./sources/pkgF
+F ./sources/pkgF/pkgF.lm2 21 292ad10629dfef59328e9d01263e779cace18bcdc4d34721d972b64c58662d23
+D ./vendor
+D ./vendor/decnumber
+F ./vendor/decnumber/decQuad.c 127 e54f054111883a38d240c7f5b419be3f5af81c5ce6d817746c044d7680913c39

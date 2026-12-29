@@ -1,0 +1,19 @@
+# s1a result (helper, coder's addendum b/c: a result with no candidate is a step by name): m :@Model Maker\make() takes the result (@S1aScrambled as return: @Model); the
+# reads and the write go through m: first 9, write 5 into S1aScrambled, S1aScrambled\n gives 5: exit 95.
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Maker:
+    return: @Model
+    make:
+        return: @S1aScrambled
+Probe:
+    return: int
+    run:
+        m :@Model Maker\make()
+        first :int m\n
+        m\n := 5
+        return: first * 10 + S1aScrambled\n

@@ -1,0 +1,3 @@
+# a module of the library mylib, one level above its tests folder: it defines Shared
+Shared:
+    value: int

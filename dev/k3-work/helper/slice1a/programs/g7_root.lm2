@@ -1,0 +1,15 @@
+# the root twin of s1a_g7_run: 94
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+p :@Model 0
+p := @S1aScrambled
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPick\of(p\n * 10 + S1aScrambled\k)

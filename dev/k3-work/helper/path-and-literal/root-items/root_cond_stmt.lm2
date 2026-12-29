@@ -1,0 +1,6 @@
+Sum:
+    n :int
+    return: int
+    run:
+        return: n * (n + 1) / 2
+Sum\run(100) = 5050 ? c.puts("yes") : c.puts("no")

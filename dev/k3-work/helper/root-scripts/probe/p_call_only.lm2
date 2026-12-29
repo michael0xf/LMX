@@ -1,0 +1,1 @@
+c.fopen("x.txt" "w")

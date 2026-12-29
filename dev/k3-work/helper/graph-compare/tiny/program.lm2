@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        u :size_t 0U
+        z :int 0
+        c :char '0'
+        f :int 5
+        return: z

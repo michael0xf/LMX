@@ -1,0 +1,1 @@
+control: packages_write of pkgA (direct call through driver.sh) writes the rows to rows.tsv, exit 0

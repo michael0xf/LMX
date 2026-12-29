@@ -1,0 +1,7 @@
+# name TAB recipe TAB sources TAB program TAB product (WSL paths; the six trial cases of helper, 26 December 2026)
+fork_probe	/tmp/share-trial-helper/cases/fork_probe/sources/recipe.lm2	/tmp/share-trial-helper/cases/fork_probe/sources	/tmp/share-trial-helper/cases/fork_probe/sources/program.lm2	/tmp/share-trial-helper/list6/fork_probe/product
+p0	/tmp/share-trial-helper/cases/p0/sources/recipe.lm2	/tmp/share-trial-helper/cases/p0/sources	/tmp/share-trial-helper/cases/p0/sources/program.lm2	/tmp/share-trial-helper/list6/p0/product
+p0k	/tmp/share-trial-helper/cases/p0k/sources/recipe.lm2	/tmp/share-trial-helper/cases/p0k/sources	/tmp/share-trial-helper/cases/p0k/sources/program.lm2	/tmp/share-trial-helper/list6/p0k/product
+p1a	/tmp/share-trial-helper/cases/p1a/sources/recipe.lm2	/tmp/share-trial-helper/cases/p1a/sources	/tmp/share-trial-helper/cases/p1a/sources/program.lm2	/tmp/share-trial-helper/list6/p1a/product
+p1b	/tmp/share-trial-helper/cases/p1b/sources/recipe.lm2	/tmp/share-trial-helper/cases/p1b/sources	/tmp/share-trial-helper/cases/p1b/sources/program.lm2	/tmp/share-trial-helper/list6/p1b/product
+p1c	/tmp/share-trial-helper/cases/p1c/sources/recipe.lm2	/tmp/share-trial-helper/cases/p1c/sources	/tmp/share-trial-helper/cases/p1c/sources/program.lm2	/tmp/share-trial-helper/list6/p1c/product

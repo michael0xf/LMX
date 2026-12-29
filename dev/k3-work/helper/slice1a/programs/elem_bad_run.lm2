@@ -1,0 +1,14 @@
+# s1a element (helper, coder's addendum a): xs :[2]@Model [@Model @Bad], Bad has no n: xs[1]\n is refused at this access, naming the field n: 11 (the page: a missing field is refused at the access that asks for it, by its name).
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Bad:
+    m :int 2
+Probe:
+    return: int
+    run:
+        xs :[2]@Model [@Model @Bad]
+        return: xs[1]\n

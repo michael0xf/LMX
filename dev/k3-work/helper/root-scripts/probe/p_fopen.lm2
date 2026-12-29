@@ -1,0 +1,2 @@
+include: "<stdio.h>"
+c.fopen("x.txt" "w")

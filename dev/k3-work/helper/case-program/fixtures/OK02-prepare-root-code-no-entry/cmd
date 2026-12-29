@@ -1,0 +1,1 @@
+sh /mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/prepare_case.sh kernel3 sources case/prog.lm2 -

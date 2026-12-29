@@ -1,0 +1,1 @@
+LMX_CASE_PACKAGES=pkgS LMX_PACKAGES=libs kernel3 sources case/prog.lm2 'Alpha\run'

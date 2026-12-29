@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        values :[6]int [10 20 30 40 50 60]
+        p :@ @values
+        got :int p[-1]
+        if: got != 0
+            return: 1
+        return: 0

@@ -1,0 +1,15 @@
+# the root twin of s1a_g6_run: the access view\y at root is refused by its name: 11 (a field the Model has and the candidate lacks)
+CoordinateModel:
+    x :int
+    y :int
+Lacks:
+    z :int 1
+    x :int 4
+view :@CoordinateModel 0
+view := @Lacks
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPick\of(view\y)

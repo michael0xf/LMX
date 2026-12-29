@@ -1,0 +1,105 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+# THE PREPARE PROGRAM (helper, 26 December 2026; protocol 3: the steps of prepare_case.sh are the program's own; store.lm2 has the file steps).
+# Standard input, one word a line. The first word is the mode.
+#   closure: FOLDER FIRST LIBRARY-or-dash. Prints the names the case takes, sorted, one a line (case_closure.py's listing). The two names with one
+#            base name are both listed: the listing judges nothing; prepare refuses such a pair when it copies.
+#   prepare: FILE KERNEL3 SOURCES ENTRY-or-dash WAY KERNELFLAG MACHINE LIBDIR-or-dash PKGDIR-or-dash N, then N package names.
+#            FILE: the case's first file as given. KERNEL3: the kernel-3 folder. SOURCES: the folder to make. WAY: long or short (LMX_CASE_WAY).
+#            KERNELFLAG: 1 when LMX_CASE_KERNEL is set. MACHINE: linux, mac, win or default (packages.sh's packages_machine). LIBDIR: the C
+#            libraries' folder (LMX_LIBRARIES). PKGDIR: the packages' folder (LMX_PACKAGES; empty takes KERNEL3/../libraries).
+#            The rows file is SOURCES.packages. On success it prints nothing.
+# The words and codes are those of prepare_case.sh and packages.sh (NOTES.md in the helper's folder lists each row with its place): the words go
+# to standard error and the code is 2, except row 4 (standard output, code 20). A step the shell would fail silently stops with 2 and no words.
+# A refusal leaves no half tree where the program can avoid it: the recipe is written whole, after its awk has passed.
+# LMX_CASE_CLOSURE is not read: the closure is the program's own, with the same rules as case_closure.py.
+Prepare:
+    return: int
+    run:
+        mode :@char c.malloc(8193U)
+        if: mode = 0 || c.scanf("%8192s" mode) != 1
+            return: 2
+        if: c.strcmp(mode "closure") = 0
+            return: Prepare\listing()
+        if: c.strcmp(mode "prepare") = 0
+            return: Prepare\prepare_case()
+        return: 2
+    listing:
+        wcap :size_t 8193U
+        folder :@char c.malloc(wcap)
+        first :@char c.malloc(wcap)
+        library :@char c.malloc(wcap)
+        if: folder = 0 || first = 0 || library = 0
+            return: 2
+        if: c.scanf("%8192s" folder) != 1 || c.scanf("%8192s" first) != 1 || c.scanf("%8192s" library) != 1
+            return: 2
+        if: library[0] = '-' && library[1] = '\0'
+            library[0] := '\0'
+        names :@char c.malloc(1048576U)
+        if: names = 0
+            return: 2
+        names[0] := '\0'
+        rc :int Case\closure(folder first library names)
+        if: rc != 0
+            return: rc
+        c.printf("%s" names)
+        return: 0
+    prepare_case:
+        zero :size_t 0U
+        one :size_t 1U
+        two :size_t 2U
+        wcap :size_t 8193U
+        pathcap :size_t 16384U
+        file :@char c.malloc(wcap)
+        kernel3 :@char c.malloc(wcap)
+        sources :@char c.malloc(wcap)
+        entry :@char c.malloc(wcap)
+        way :@char c.malloc(wcap)
+        kflag :@char c.malloc(wcap)
+        mach :@char c.malloc(wcap)
+        libdir :@char c.malloc(wcap)
+        pkgdir :@char c.malloc(wcap)
+        npword :@char c.malloc(wcap)
+        if: file = 0 || kernel3 = 0 || sources = 0 || entry = 0 || way = 0 || kflag = 0 || mach = 0 || libdir = 0 || pkgdir = 0 || npword = 0
+            return: 2
+        if: c.scanf("%8192s" file) != 1 || c.scanf("%8192s" kernel3) != 1 || c.scanf("%8192s" sources) != 1 || c.scanf("%8192s" entry) != 1 || c.scanf("%8192s" way) != 1 || c.scanf("%8192s" kflag) != 1 || c.scanf("%8192s" mach) != 1 || c.scanf("%8192s" libdir) != 1 || c.scanf("%8192s" pkgdir) != 1 || c.scanf("%8192s" npword) != 1
+            return: 2
+        if: entry[0] = '-' && entry[1] = '\0'
+            entry[0] := '\0'
+        if: libdir[0] = '-' && libdir[1] = '\0'
+            libdir[0] := '\0'
+        if: pkgdir[0] = '-' && pkgdir[1] = '\0'
+            pkgdir[0] := '\0'
+        digits :size_t one
+        nk :size_t zero
+        if: npword[0] = '\0'
+            digits := zero
+        while: npword[nk] != '\0'
+            if: npword[nk] < '0' || npword[nk] > '9'
+                digits := zero
+            nk := nk + one
+        if: digits = zero
+            return: 2
+        npint :int c.atoi(npword)
+        npn :size_t (cast: (size_t) npint)
+        pkgs :@char c.malloc(wcap * (npn + one))
+        if: pkgs = 0
+            return: 2
+        pidx :size_t zero
+        while: pidx < npn
+            if: c.scanf("%8192s" pkgs + pidx * wcap) != 1
+                return: 2
+            pidx := pidx + one
+        probe :size_t pathcap
+        return: 0
+
+FsAppend:
+    buf :@char
+    piece :@char
+    return: int
+    add:
+        n :size_t c.strlen(buf)
+        m :size_t c.strlen(piece)
+        c.memcpy(buf + n piece m + 1U)
+        return: 1

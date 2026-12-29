@@ -1,0 +1,4 @@
+# no root code: no line at column 0 is a call
+Case:
+    run:
+        return: int

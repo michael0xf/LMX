@@ -1,0 +1,12 @@
+Probe:
+    return: int
+    run:
+        zero :size_t 0U
+        one :size_t 1U
+        pathcap :size_t 16384U
+        npn :size_t 3U
+        pix :size_t zero
+        while: pix < npn
+            pix := pix + one
+        probe :size_t pathcap
+        return: 0

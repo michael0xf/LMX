@@ -1,0 +1,29 @@
+R01: program exit=2 (shell 2) exit=SAME stderr=SAME | err: no such file or no kernel folder
+R03: program exit=2 (shell 2) exit=SAME stderr=SAME | err: the case names the package nosuch and there is no folder libs/nosuch
+R04: program exit=2 (shell 2) exit=SAME stderr=SAME | err: two files of the case are named x.lm2
+R07: program exit=0 (shell 2) exit=DIFF stderr=DIFF stdout=DIFF | err: 
+R21: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgA and there is no folder libs/pkgA
+R23: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgR1 and there is no folder libs/pkgR1
+R24: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgR2 and there is no folder libs/pkgR2
+R25: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgR3 and there is no folder libs/pkgR3
+R26: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgR5 and there is no folder libs/pkgR5
+R27: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgR6 and there is no folder libs/pkgR6
+R28: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgW and there is no folder libs/pkgW
+R29: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgF and there is no folder libs/pkgF
+R30: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgL and there is no folder libs/pkgL
+R31: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgI and there is no folder libs/pkgI
+R32: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: the case names the package pkgS and there is no folder libs/pkgS
+R33: program exit=2 | err: 
+OK05: program exit=0 (shell 0) exit=SAME stderr=SAME stdout=SAME | err: 
+OK06: program exit=2 (shell 0) exit=DIFF stderr=DIFF stdout=DIFF | err: two files of the case are named x.lm2
+OK03: program exit=2 | err: the case names the package pkgA and there is no folder libs/pkgA
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/case-program/run_protocol.sh: 135: cannot open /tmp/helper-case-program/run/OK03-prepare-packages-ok/sources.packages: No such file
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/case-program/run_protocol.sh: 136: cannot open /tmp/helper-case-program/run/OK03-prepare-packages-ok/sources.packages: No such file
+OK03 rows file: DIFF shell=[] program=[ ]
+N1: program exit=0 | err: 
+N1 python closure: empty.lm2 
+N3: program exit=2 | err: no such file or no kernel folder
+N4: program exit=2 | err: the case names the package pkgE and there is no folder libs/pkgE
+N4 rows: 
+report: /tmp/helper-case-program/prot/report.txt
+wsl exit 0

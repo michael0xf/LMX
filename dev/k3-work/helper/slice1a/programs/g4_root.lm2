@@ -1,0 +1,17 @@
+# the root twin of s1a_g4_run: the interpreter stores by name; 9
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+kept :@Model 0
+p :@Model 0
+p := @S1aScrambled
+kept := p
+S1aPick\of(kept\n)

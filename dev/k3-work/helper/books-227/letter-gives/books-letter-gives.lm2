@@ -1,0 +1,202 @@
+include: "<stddef.h>"
+
+# the books LETTER texts run on the interpreter by gives, one call for each (helper, 28 December 2026): no post, so no refusal of a missing catch
+BooksLetter:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        Platform\text\line("row s2823/01a.lm2")
+        if: BooksLetter\text_expected\gives("F:\n    x :int\n    y :int 8\n    return: int\n    calc:\n        return: x + y\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        fn :@ partial(@(F\\calc), prefix := [5])\n        return: fn()\n" 13ULL) = 0
+            Platform\text\line("not right: no value 13 for s2823/01a.lm2")
+        Platform\text\line("row s2823/01b.lm2")
+        if: BooksLetter\text_expected\gives("F:\n    x :int\n    y :int 8\n    return: int\n    calc:\n        return: x + y\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        fn :@ partial(@(F\\calc), prefix := [5])\n        return: fn(0)\n" 5ULL) = 0
+            Platform\text\line("not right: no value 5 for s2823/01b.lm2")
+        Platform\text\line("row s2823/02a.lm2")
+        if: BooksLetter\text_expected\gives("F:\n    x :int\n    y :int (x + 1)\n    return: int\n    calc:\n        return: y\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        fn :@ partial(@(F\\calc), prefix := [5])\n        return: fn()\n" 6ULL) = 0
+            Platform\text\line("not right: no value 6 for s2823/02a.lm2")
+        Platform\text\line("row s2823/03a.lm2")
+        if: BooksLetter\text_expected\gives("F:\n    angle :int\n    side :int\n    return: int\n    calc:\n        return: angle * side\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        fn :@ partial(@(F\\calc), prefix := [90])\n        return: fn(1)\n" 90ULL) = 0
+            Platform\text\line("not right: no value 90 for s2823/03a.lm2")
+        Platform\text\line("row s2823/03b.lm2")
+        if: BooksLetter\text_expected\gives("F:\n    angle :int\n    side :int\n    return: int\n    calc:\n        return: angle * side\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        fn :@ partial(@(F\\calc), prefix := [120])\n        return: fn(1)\n" 120ULL) = 0
+            Platform\text\line("not right: no value 120 for s2823/03b.lm2")
+        Platform\text\line("row s2823/04a.lm2")
+        if: BooksLetter\text_expected\gives("F:\n    x :@int\n    y :int\n    return: int\n    calc:\n        return: x@ + y\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        v :int 5\n        fn :@ partial(@(F\\calc), prefix := [@v])\n        v := 8\n        return: fn(2)\n" 10ULL) = 0
+            Platform\text\line("not right: no value 10 for s2823/04a.lm2")
+        Platform\text\line("row s2823/04b.lm2")
+        if: BooksLetter\text_expected\gives("F:\n    x :@int\n    y :int\n    return: int\n    calc:\n        return: x@ + y\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        v :int 5\n        fn :@ partial(@(F\\calc), prefix := [@v])\n        v := 5\n        return: fn(2)\n" 7ULL) = 0
+            Platform\text\line("not right: no value 7 for s2823/04b.lm2")
+        Platform\text\line("row s1746/01a.lm2")
+        if: BooksLetter\text_expected\gives("Unselected:\n    return: int\n    fail:\n        throws: NotChosen\n        throw: NotChosen()\nProbe:\n    return: int\n    run:\n        throws: copy(@(Unselected\\fail\\throws))\n        return: 1 ? 42 : Unselected\\fail()\n" 42ULL) = 0
+            Platform\text\line("not right: no value 42 for s1746/01a.lm2")
+        Platform\text\line("row s0211/01a.lm2")
+        if: BooksLetter\text_expected\gives("Numbers: 0x7\nProbe:\n    return: int\n    run:\n        throws: copy(@(graph.names\\throws))\n        label :[]char graph.names(@Numbers)[0]\n        return: (cast: (int) length(label))\n" 3ULL) = 0
+            Platform\text\line("not right: no value 3 for s0211/01a.lm2")
+        Platform\text\line("row s0211/01b.lm2")
+        if: BooksLetter\text_expected\gives("Numbers: 7\nProbe:\n    return: int\n    run:\n        throws: copy(@(graph.names\\throws))\n        label :[]char graph.names(@Numbers)[0]\n        return: (cast: (int) length(label))\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s0211/01b.lm2")
+        Platform\text\line("row s0739/01a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@`.:`\\throws) copy(@(slice\\throws)) ReceiverIndex\n        values :[3]int [1 2 3]\n        values[:] .: [7]\n        return: values[2]\n" 7ULL) = 0
+            Platform\text\line("not right: no value 7 for s0739/01a.lm2")
+        Platform\text\line("row s0739/02a.lm2")
+        if: BooksLetter\text_expected\gives("Sum:\n    int: total item\n    return: int\n    add:\n        return: total + item\nProbe:\n    return: int\n    run:\n        throws: copy(@(scanl\\throws)) ReceiverIndex\n        items :[]int [2 3]\n        seed :int 1\n        values :@[]@ scanl(@items, @seed, @(Sum\\add))\n        if: length(values) != 3\n            return: 0\n        first :@int values[0]\n        middle :@int values[1]\n        last :@int values[2]\n        return: first@ * 10 + middle@ + last@\n" 19ULL) = 0
+            Platform\text\line("not right: no value 19 for s0739/02a.lm2")
+        Platform\text\line("row s0739/02b.lm2")
+        if: BooksLetter\text_expected\gives("Sum:\n    int: total item\n    return: int\n    add:\n        return: total + item\nProbe:\n    return: int\n    run:\n        throws: copy(@(scanl\\throws)) ReceiverIndex\n        items :[]int [2 3]\n        seed :int 2\n        values :@[]@ scanl(@items, @seed, @(Sum\\add))\n        if: length(values) != 3\n            return: 0\n        first :@int values[0]\n        middle :@int values[1]\n        last :@int values[2]\n        return: first@ * 10 + middle@ + last@\n" 31ULL) = 0
+            Platform\text\line("not right: no value 31 for s0739/02b.lm2")
+        Platform\text\line("row s0739/03a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(replaceRange\\throws)) ReceiverIndex\n        a :[]int [1 2 3]\n        addition :[]int [9]\n        result :@[]int replaceRange(@a, 1, 2, @addition)\n        a[0] := 5\n        return: 10 * length(result) + result[0]\n" 35ULL) = 0
+            Platform\text\line("not right: no value 35 for s0739/03a.lm2")
+        Platform\text\line("row s0739/03b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(splice\\throws)) ReceiverIndex\n        a :[]int [1 2 3]\n        addition :[]int [9]\n        result :@[]int splice(@a, 1, 2, @addition)\n        a[0] := 5\n        return: 10 * length(result) + result[0]\n" 12ULL) = 0
+            Platform\text\line("not right: no value 12 for s0739/03b.lm2")
+        Platform\text\line("row s0785/01a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@`[*]`\\throws) ReceiverIndex\n        a :[2][1][1]int [3 5]\n        b :[2][1][1]int [4 6]\n        p :[2][1][1]int (a [*] b)\n        return: p[0]\n" 12ULL) = 0
+            Platform\text\line("not right: no value 12 for s0785/01a.lm2")
+        Platform\text\line("row s0785/02a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@`[\\]`\\throws) ReceiverIndex\n        a :[2][2]double [1.0 0.0 0.0 1.0]\n        b :[2][2]double [1.0 2.0 2.0 4.0]\n        x :[2][2]double (a [\\] b)\n        return: x[3] = 4.0\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s0785/02a.lm2")
+        Platform\text\line("row s0785/03a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(math.linear\\norm\\throws)) copy(@(math.linear\\cond\\throws)) copy(@(math.linear\\slogdet\\throws))\n        a :[2][2]double [1.0 2.0 0.0 1.0]\n        n :double math.linear\\norm(a)\n        cnd :double math.linear\\cond(a)\n        d :@ math.linear\\slogdet(a)\n        if: n < 2.449 || n > 2.450 || cnd < 5.828 || cnd > 5.829\n            return: 0\n        if: d\\logAbsDet < -0.000001 || d\\logAbsDet > 0.000001\n            return: 0\n        return: 2 + d\\sign\n" 3ULL) = 0
+            Platform\text\line("not right: no value 3 for s0785/03a.lm2")
+        Platform\text\line("row s0785/03b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(math.linear\\norm\\throws)) copy(@(math.linear\\cond\\throws)) copy(@(math.linear\\slogdet\\throws))\n        a :[2][2]double [1.0 2.0 0.0 -1.0]\n        n :double math.linear\\norm(a)\n        cnd :double math.linear\\cond(a)\n        d :@ math.linear\\slogdet(a)\n        if: n < 2.449 || n > 2.450 || cnd < 5.828 || cnd > 5.829\n            return: 0\n        if: d\\logAbsDet < -0.000001 || d\\logAbsDet > 0.000001\n            return: 0\n        return: 2 + d\\sign\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s0785/03b.lm2")
+        Platform\text\line("row s0785/04a.lm2")
+        if: BooksLetter\text_expected\gives("FlatDepth:\n    return: @\n    run:\n        throws: copy(@`[*]`\\throws) copy(@`*`\\throws)\n        [2][2]int: a := [1 2 3 4], b := [5 6 7 8]\n        return: (a [*] b, a .(1)[*] b, a * b)\nProbe:\n    return: int\n    run:\n        throws: copy(@(FlatDepth\\run\\throws)) ReceiverIndex\n        g :@ FlatDepth\\run()\n        if: length(g) != 3\n            return: 0\n        return: g[0]\\[0] + g[1]\\[0] + g[2]\\[0]\n" 41ULL) = 0
+            Platform\text\line("not right: no value 41 for s0785/04a.lm2")
+        Platform\text\line("row s0785/04b.lm2")
+        if: BooksLetter\text_expected\gives("FlatDepth:\n    return: @\n    run:\n        throws: copy(@`[*]`\\throws) copy(@`*`\\throws)\n        [2][2]int: a := [1 2 3 4], b := [5 6 7 8]\n        return: (a [*] b, a .(1)[*] b, a * b)\nProbe:\n    return: int\n    run:\n        throws: copy(@(FlatDepth\\run\\throws)) ReceiverIndex\n        g :@ FlatDepth\\run()\n        if: length(g) != 3\n            return: 0\n        return: g[0]\\[1] + g[1]\\[1] + g[2]\\[1]\n" 87ULL) = 0
+            Platform\text\line("not right: no value 87 for s0785/04b.lm2")
+        Platform\text\line("row s0785/05a.lm2")
+        if: BooksLetter\text_expected\gives("Powers:\n    return: @\n    run:\n        throws: copy(@`[**]`\\throws)\n        a :[2][2]int [2 1 0 3]\n        return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 5)\nProbe:\n    return: int\n    run:\n        throws: copy(@(Powers\\run\\throws)) ReceiverIndex\n        g :@ Powers\\run()\n        if: length(g) != 5\n            return: 0\n        if: g[0]\\[0][1] != 0 || g[1]\\[0][1] != 1\n            return: 0\n        if: g[2]\\[0][1] != 5 || g[3]\\[0][1] != 19\n            return: 0\n        return: g[4]\\[0][1] = 211\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s0785/05a.lm2")
+        Platform\text\line("row s0785/05b.lm2")
+        if: BooksLetter\text_expected\gives("Powers:\n    return: @\n    run:\n        throws: copy(@`[**]`\\throws)\n        a :[2][2]int [2 1 0 3]\n        return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 4)\nProbe:\n    return: int\n    run:\n        throws: copy(@(Powers\\run\\throws)) ReceiverIndex\n        g :@ Powers\\run()\n        if: length(g) != 5\n            return: 0\n        if: g[0]\\[0][1] != 0 || g[1]\\[0][1] != 1\n            return: 0\n        if: g[2]\\[0][1] != 5 || g[3]\\[0][1] != 19\n            return: 0\n        return: g[4]\\[0][1] = 211\n" 0ULL) = 0
+            Platform\text\line("not right: no value 0 for s0785/05b.lm2")
+        Platform\text\line("row s2599/01a.lm2")
+        if: BooksLetter\text_expected\gives("Sub:\n    a :int\n    b :int\n    return: int\n    take:\n        return: a - b\nProbe:\n    return: int\n    run:\n        throws: copy(@(foldl\\throws))\n        a :[]int [5 2]\n        return: foldl(a 20 @(Sub\\take))\n" 13ULL) = 0
+            Platform\text\line("not right: no value 13 for s2599/01a.lm2")
+        Platform\text\line("row s2599/01b.lm2")
+        if: BooksLetter\text_expected\gives("Sub:\n    a :int\n    b :int\n    return: int\n    take:\n        return: a - b\nProbe:\n    return: int\n    run:\n        throws: copy(@(foldl\\throws))\n        a :[]int [5]\n        return: foldl(a 20 @(Sub\\take))\n" 15ULL) = 0
+            Platform\text\line("not right: no value 15 for s2599/01b.lm2")
+        Platform\text\line("row s2607/02a.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        f :@ partial(@(Calculator\\value), prefix := [4])\n        return: f(3)\n" 43ULL) = 0
+            Platform\text\line("not right: no value 43 for s2607/02a.lm2")
+        Platform\text\line("row s2607/02b.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        f :@ partial(@(Calculator\\value), prefix := [4])\n        return: f(0)\n" 40ULL) = 0
+            Platform\text\line("not right: no value 40 for s2607/02b.lm2")
+        Platform\text\line("row s2607/03a.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        handler :@ partial(@(Calculator\\value), prefix := [1])\n        return: handler(3)\n" 13ULL) = 0
+            Platform\text\line("not right: no value 13 for s2607/03a.lm2")
+        Platform\text\line("row s2607/03b.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        handler :@ partial(@(Calculator\\value), prefix := [2])\n        return: handler(3)\n" 23ULL) = 0
+            Platform\text\line("not right: no value 23 for s2607/03b.lm2")
+        Platform\text\line("row s2643/01a.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        f :@ partial(@(Calculator\\value), prefix := (2 3))\n        return: f()\n" 23ULL) = 0
+            Platform\text\line("not right: no value 23 for s2643/01a.lm2")
+        Platform\text\line("row s2643/02a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(optional\\throws)) copy(@(hasPrefix\\throws))\n        p :@ optional(\"a\")\n        return: hasPrefix(\"abc\" p)\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s2643/02a.lm2")
+        Platform\text\line("row s2772/01a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(replaceRange\\throws))\n        a :[]int [3 4 5]\n        v :[]int [8]\n        b :[]int replaceRange(a 1 2 v)\n        b[1] := 7\n        return: a[1]\n" 7ULL) = 0
+            Platform\text\line("not right: no value 7 for s2772/01a.lm2")
+        Platform\text\line("row s2772/01b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(replaceRange\\throws))\n        a :[]int [3 4 5]\n        v :[]int [8]\n        b :[]int replaceRange(a 1 2 v)\n        b[1] := 9\n        return: a[1]\n" 9ULL) = 0
+            Platform\text\line("not right: no value 9 for s2772/01b.lm2")
+        Platform\text\line("row s2772/02a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(splice\\throws))\n        a :[]int [3 4 5]\n        v :[]int [8]\n        b :[]int splice(a 1 2 v)\n        return: b[0]\n" 4ULL) = 0
+            Platform\text\line("not right: no value 4 for s2772/02a.lm2")
+        Platform\text\line("row s2772/02b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(splice\\throws))\n        a :[]int [3 4 5]\n        v :[]int [8]\n        b :[]int splice(a 1 2 v)\n        return: a[1]\n" 8ULL) = 0
+            Platform\text\line("not right: no value 8 for s2772/02b.lm2")
+        Platform\text\line("row s2772/03a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(splice\\throws))\n        a :[]int [3 4 5]\n        v :[]int [8]\n        b :[]int splice(a 1 1 v)\n        return: (cast: (int) length(b))\n" 0ULL) = 0
+            Platform\text\line("not right: no value 0 for s2772/03a.lm2")
+        Platform\text\line("row s2772/03b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(splice\\throws))\n        a :[]int [3 4 5]\n        v :[]int [8]\n        b :[]int splice(a 1 2 v)\n        return: (cast: (int) length(b))\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s2772/03b.lm2")
+        Platform\text\line("row s2781/01a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(hasPrefix\\throws))\n        s :[]char \"abcd\"\n        return: hasPrefix(s \"ab\")\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s2781/01a.lm2")
+        Platform\text\line("row s2781/01b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(hasPrefix\\throws))\n        s :[]char \"abcd\"\n        return: hasPrefix(s \"bc\")\n" 0ULL) = 0
+            Platform\text\line("not right: no value 0 for s2781/01b.lm2")
+        Platform\text\line("row s2781/02a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(hasSuffix\\throws))\n        s :[]char \"abcd\"\n        return: hasSuffix(s \"cd\")\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s2781/02a.lm2")
+        Platform\text\line("row s2781/02b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(hasSuffix\\throws))\n        s :[]char \"abcd\"\n        return: hasSuffix(s \"bc\")\n" 0ULL) = 0
+            Platform\text\line("not right: no value 0 for s2781/02b.lm2")
+        Platform\text\line("row s2790/01a.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        a :@ partial(@(Calculator\\value), prefix := [2])\n        b :@ partial(@(Calculator\\value), prefix := [5])\n        return: a(3)\n" 23ULL) = 0
+            Platform\text\line("not right: no value 23 for s2790/01a.lm2")
+        Platform\text\line("row s2790/01b.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        a :@ partial(@(Calculator\\value), prefix := [2])\n        b :@ partial(@(Calculator\\value), prefix := [5])\n        return: b(3)\n" 53ULL) = 0
+            Platform\text\line("not right: no value 53 for s2790/01b.lm2")
+        Platform\text\line("row s2790/03a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(replaceRange\\throws))\n        a :[]int [3 4 5]\n        v :[]int [8]\n        b :[]int replaceRange(a 1 2 v)\n        return: b[0]\n" 3ULL) = 0
+            Platform\text\line("not right: no value 3 for s2790/03a.lm2")
+        Platform\text\line("row s2790/03b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@(splice\\throws))\n        a :[]int [3 4 5]\n        v :[]int [8]\n        b :[]int splice(a 1 2 v)\n        return: b[0]\n" 4ULL) = 0
+            Platform\text\line("not right: no value 4 for s2790/03b.lm2")
+        Platform\text\line("row s2889/01a.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        f :@ partial(@(Calculator\\value), prefix := [5])\n        return: (cast: (int) (parent(f) != 0))\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s2889/01a.lm2")
+        Platform\text\line("row s2889/01b.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        f :@ partial(@(Calculator\\value), prefix := (2 3))\n        return: (cast: (int) (parent(f) != 0))\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s2889/01b.lm2")
+        Platform\text\line("row s2889/03a.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        x :int 1\n        f :@ partial(@(Calculator\\value), prefix := [x])\n        x := 4\n        g :@ partial(@(Calculator\\value), prefix := [x])\n        return: f(2)\n" 12ULL) = 0
+            Platform\text\line("not right: no value 12 for s2889/03a.lm2")
+        Platform\text\line("row s2889/03b.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        x :int 1\n        f :@ partial(@(Calculator\\value), prefix := [x])\n        x := 4\n        g :@ partial(@(Calculator\\value), prefix := [x])\n        return: g(2)\n" 42ULL) = 0
+            Platform\text\line("not right: no value 42 for s2889/03b.lm2")
+        Platform\text\line("row s2898/01a.lm2")
+        if: BooksLetter\text_expected\gives("Calculator:\n    first :int\n    second :int\n    return: int\n    value:\n        return: first * 10 + second\nProbe:\n    return: int\n    run:\n        throws: copy(@(partial\\throws))\n        f :@ partial(@(Calculator\\value), prefix := (3 7))\n        return: f()\n" 37ULL) = 0
+            Platform\text\line("not right: no value 37 for s2898/01a.lm2")
+        Platform\text\line("row s1976/01a.lm2")
+        if: BooksLetter\text_expected\gives("Copy:\n    return: @\n    make:\n        throws: copy(@`:=`\\throws) ReceiverIndex\n        destination :[]int [1 2 3]\n        source :[3]int [8 13 21]\n        destination := source\n        reference :@[]int @source\n        reference[0] := 99\n        return: (destination[0] source[0] reference[0])\nProbe:\n    return: int\n    run:\n        throws: copy(@(Copy\\make\\throws))\n        group :@ Copy\\make()\n        return: length(group) = 3 && group[0] = 8 && group[1] = 99 && group[2] = 99\n" 1ULL) = 0
+            Platform\text\line("not right: no value 1 for s1976/01a.lm2")
+        Platform\text\line("row s1976/01b.lm2")
+        if: BooksLetter\text_expected\gives("Copy:\n    return: @\n    make:\n        throws: copy(@`:=`\\throws) ReceiverIndex\n        destination :[]int [1 2 3]\n        source :[3]int [8 13 21]\n        destination := source\n        reference :@[]int @source\n        reference[0] := 98\n        return: (destination[0] source[0] reference[0])\nProbe:\n    return: int\n    run:\n        throws: copy(@(Copy\\make\\throws))\n        group :@ Copy\\make()\n        return: length(group) = 3 && group[0] = 8 && group[1] = 99 && group[2] = 99\n" 0ULL) = 0
+            Platform\text\line("not right: no value 0 for s1976/01b.lm2")
+        Platform\text\line("row s1976/02a.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@`:=`\\throws) ReceiverIndex\n        destination :[]int [1 2 3]\n        source :[3]int [8 13 21]\n        destination := source\n        reference :@[]int @source\n        reference[0] := 99\n        return: source[0]\n" 99ULL) = 0
+            Platform\text\line("not right: no value 99 for s1976/02a.lm2")
+        Platform\text\line("row s1976/02b.lm2")
+        if: BooksLetter\text_expected\gives("Probe:\n    return: int\n    run:\n        throws: copy(@`:=`\\throws) ReceiverIndex\n        destination :[]int [1 2 3]\n        source :[3]int [8 13 21]\n        destination := source\n        reference :@[]int @destination\n        reference[0] := 99\n        return: source[0]\n" 8ULL) = 0
+            Platform\text\line("not right: no value 8 for s1976/02b.lm2")
+        return: 0
+end: BooksLetter

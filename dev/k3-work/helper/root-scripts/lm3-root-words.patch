@@ -1,0 +1,21 @@
+--- a/tools/lm3/lm3.lm2
++++ b/tools/lm3/lm3.lm2
+@@ -227,7 +227,17 @@
+                 return: 1
+             moveField(graph script_record 0U)
+             cells :@@ (cast: (@@) graph\storage)
+-            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
++            # the runner runs the last method of the last group (helper, 27 December): the group is the last cell of the script that is no comment, no skip and no
++            # mark; a root line after the last group is not run by the runner, so the script is refused in words (the last cell taken for the group before made
++            # the method lookup read junk: exit 139)
++            last :size_t length(graph)
++            while: last > 0U && (Printer\arena_place\field(arena cells + (last - 1U)) = Printer\field\comment || Printer\arena_place\field(arena cells + (last - 1U)) = Printer\field\skip || Printer\arena_place\field(arena cells + (last - 1U)) = Printer\field\mark)
++                last := last - 1U
++            if: last = 0U || Records\value\type_of((cast: (@byte) cells[last - 1U])) != Types\arena_to_ref_lmx\structure(arena)
++                c.puts("lm3: this runner starts the last method of the text; a line of the root after it is not run: put it into a method, or run the text by the Commander")
++                Memory\address\free(text)
++                return: 1
++            group :@KernelLmx (cast: (@KernelLmx) cells[last - 1U])
+             method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+             result :int 1
+             value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))

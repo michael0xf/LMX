@@ -1,0 +1,26 @@
+# the root twin of s1a_g2_run: the interpreter by name; 12 + 34 = 46
+CoordinateModel:
+    x :int
+    y :int
+Own:
+    x :int 1
+    y :int 2
+Longer:
+    x :int 3
+    y :int 4
+    extra :int 5
+Consume:
+    view :@CoordinateModel
+    return: int
+    touch:
+        return: view\x * 10 + view\y
+a :@CoordinateModel 0
+a := @Own
+b :@CoordinateModel 0
+b := @Longer
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPick\of(Consume\touch(a) + Consume\touch(b))

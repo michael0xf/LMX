@@ -1,0 +1,21 @@
+# s1a Rows for G, T01 with the view handed to a method (helper): the bound local view (tier 2 at its declaration) is HANDED to Consume\touch, which reads and
+# writes x and y. A bound local handed to a method is refused by words in slice 1a: 15. After G (the page): 189 (4797 mod 256), and the second call 69 (9797 mod 256).
+CoordinateModel:
+    x :int
+    y :int
+S1aScrambled:
+    y :int 7
+    extra :int 91
+    x :int 4
+Consume:
+    view :@CoordinateModel
+    return: int
+    touch:
+        before :int (view\x * 10 + view\y)
+        view\x := 9
+        return: before * 100 + view\x * 10 + view\y
+CoordinateProbe:
+    return: int
+    run:
+        view :@CoordinateModel @S1aScrambled
+        return: Consume\touch(view)

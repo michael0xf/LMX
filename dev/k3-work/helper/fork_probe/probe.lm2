@@ -1,0 +1,14 @@
+# fork_probe/probe.lm2 (helper, 26 December 2026): does the C door of the LMX language pass the process calls
+# of the C library (c.getpid, c.fork) to the product's C text? Translated only; the product is not compiled here.
+include: "<unistd.h>"
+
+ForkProbe:
+    import: @layout
+    return: int
+    run:
+        if: c.getpid() < 0
+            return: 2
+        if: c.fork() < 0
+            return: 3
+        return: 0
+    ---

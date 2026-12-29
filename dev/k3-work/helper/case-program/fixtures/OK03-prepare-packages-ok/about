@@ -1,0 +1,1 @@
+control: one package with a module, linux.defines, default.include (./inc) and a source (./src.c); rows in sources.packages, exit 0

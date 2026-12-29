@@ -1,5 +1,5 @@
-keys: 229; on both sides: 215
-only on 225: 1; only on 226: 13
+keys: 228; on both sides: 216
+only on 225: 0; only on 226: 12
 keys listed twice on 225: 0; on 226: 0
 translation differs: 11
   defaults RxDefaults\defaults: 225 refused, 226 translated
@@ -14,8 +14,6 @@ translation differs: 11
   orElse FxOrElse\orElse: 225 refused, 226 translated
   flattenOption FxFlattenOption\flattenOption: 225 refused, 226 translated
 names with a difference: 11
-only on 225: `->` FxToTokens\`->`
-only on 226: -> FxToTokens\`->`
 only on 226: bind FxBindResult\bind
 only on 226: bind FxListBind\bind
 only on 226: range FxProfileRange\range

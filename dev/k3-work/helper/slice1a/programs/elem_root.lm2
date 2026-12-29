@@ -1,0 +1,16 @@
+# the root twin of s1a_elem_run: the same array at root; expected 95
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+xs :[2]@Model [@Model @S1aScrambled]
+first :int xs[1]\n
+xs[1]\n := 5
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPick\of(first * 10 + S1aScrambled\n)

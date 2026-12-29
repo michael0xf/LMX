@@ -1,0 +1,9 @@
+== kernel, tools, vendor: folder /tmp/k3-tree-opus-j221 (tool /tmp/k3-coder-fast-j221/generations/b/3/lmx); program /mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/case-program/prepare.lm2, entry Prepareun; target linux
+== prepare_case.sh, entry Prepare\run, packages none
+== tool, four arguments
+tool exit 0
+== flags (target_row.sh, packages.sh) and gcc -O1, without -Werror
+gcc exit 0
+BUILT: /tmp/helper-case-program/bin/v2 (target linux; kernel source folder /tmp/k3-tree-opus-j221; runner f1dba3dbcd33dc68409e60eb3613d79359b0f3af (HEAD); json f1dba3dbcd33dc68409e60eb3613d79359b0f3af (HEAD))
+build exit 0
+wsl exit 0

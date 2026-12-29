@@ -1,0 +1,68 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+
+# root_rows_literal.lm2 (helper, 28 December 2026; opus: "rows for later": a literal statement marks itself like any expression in the root's frame).
+# NOT in the green run of item 230: each row is expected to fail until the literal is evaluated in the root (interpreter.lm2:5635-5643 refuses it today;
+# mac-haiku mends that line). Expected: root_seven_last 7, root_text_last 0 (a text gives nothing), root_seven_then_call 5 (the call is the last).
+# Each row is a fresh arena of its own (the interpreter takes the first run of an arena as the program's root, interpreter.lm2:11299 and :5455): a graph
+# that holds a system prefix (one Structure `Sys:`) and then the row's text, read by `continued` into the same arena; the cells before `first` are the
+# system's (arena\system_end := first, as script.lm2 sets it); the run is of the root itself, group and method the graph, a method with no parent
+# (rooted, interpreter.lm2:11169). The value is the exit value in result (interpreter.lm2:8590: the root's last expression). One file, one run.
+# A row not right prints its name; exit 0 where all eight give their value, else the number of rows not right.
+RootRowsLiteral:
+    import: @layout
+    text_expected:
+        prefix :@char
+        text :@char
+        expected :ulonglong
+        words :@char 0
+        return: int
+        # 1 where the root of the text (after the prefix) gives the expected value
+        gives:
+            outer :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: outer = 0
+                return: 0
+            home :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(outer), outer\chunk_size)
+            if: home = 0
+                return: 0
+            root :@KernelLmx Graph\arena_parent_count\create(home 0 2U)
+            if: root = 0
+                return: 0
+            refusal :@P0Document 0
+            settled :size_t 0U
+            failed :int Builder\arena_root_bytes_count_refusal\continued(home root prefix Memory\text\measure(prefix) @refusal @settled)
+            if: failed != 0
+                return: 0
+            first :size_t length(root)
+            failed := Builder\arena_root_bytes_count_refusal\continued(home root text Memory\text\measure(text) @refusal @settled)
+            if: failed != 0
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            saved :size_t home\system_end
+            home\system_end := first
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(home root root 0 value @rule 0 0)
+            home\system_end := saved
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            if: right = 0
+                c.printf("answer %llu negative %d flow %d state %d\n" value\magnitude (cast: (int) value\negative) flow (cast: (int) value\state))
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        if: RootRowsLiteral\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "7\n", (cast: (ulonglong) 7) "") = 0
+            Platform\text\line("row root_seven_last: not 7")
+            failed := failed + 1
+        if: RootRowsLiteral\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "\"text\"\n", (cast: (ulonglong) 0) "") = 0
+            Platform\text\line("row root_text_last: not 0")
+            failed := failed + 1
+        if: RootRowsLiteral\text_expected\gives("Sys:\n    return: int\n    s:\n        return: 0\n", "Probe:\n    return: int\n    run:\n        return: 5\n7\nProbe\\run()\n", (cast: (ulonglong) 5) "") = 0
+            Platform\text\line("row root_seven_then_call: not 5")
+            failed := failed + 1
+        return: failed

@@ -1,0 +1,1 @@
+control: LMX_CASE_WAY=short: no kernel copy and no components line in the recipe, exit 0

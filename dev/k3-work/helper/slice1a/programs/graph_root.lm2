@@ -1,0 +1,17 @@
+# the root twin of s1a_graph_run: the interpreter stores by name into the root graph place ref; reads 9, writes 5: expected 95
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+ref :@Model 0
+ref := @S1aScrambled
+first :int ref\n
+ref\n := 5
+S1aPick:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPick\of(first * 10 + S1aScrambled\n)

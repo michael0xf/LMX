@@ -1,0 +1,1 @@
+R07 variant, prepare_case.sh:54 (LMX_CASE_CLOSURE path): the tool fails with --case-closure; closure-stub.sh stands in for the tool (the trial binary has no such flag)

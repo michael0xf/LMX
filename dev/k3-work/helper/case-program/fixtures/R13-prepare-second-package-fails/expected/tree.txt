@@ -1,0 +1,24 @@
+D ./case
+F ./case/prog.lm2 117 3705730d135b488e2a0781e07a628e6ecee4efed922963330bb319ef13003d74
+F ./driver.sh 213 4d50c8533d02ae67a130e362a99446c0e34466bd92d5db2e2ccad1a4165334d4
+D ./kernel3
+D ./kernel3/kernel
+F ./kernel3/kernel/alpha.lm2 118 9e5f37d612f75a7bc61e994555f94ffc7519ebb6c8fd778a89055428e3c4fc6f
+F ./kernel3/kernel/beta.lm2 21 f881ecbc7735818f6999281c8cb40c59130547c84395ccc06c99cf6825bae1e4
+F ./kernel3/recipe.lm2 225 3e3203cb269147213bfd52ae702c11355eb9730877e4da6a36921e81837cf590
+D ./libs
+D ./libs/pkgA
+F ./libs/pkgA/pkgA.defines 22 7d9171e4cb003813b1a18c2f59c7dd850d076cb8988e7f32356411287ac25ffb
+F ./libs/pkgA/pkgA.lm2 21 84bb170d4736e13bf59f037e8e87b7c1872f30f442585ce44df0dee2c08494df
+D ./libs/pkgB
+F ./libs/pkgB/pkgB.defines 23 931e5cce4530e35b8d47c990feac9565817aa0f1961a2840315a359720466b85
+F ./libs/pkgB/pkgB.lm2 21 fca5345dc48a3d38b5e3451c3cfd2e66c438a4e2ce39fe0a90714a5b11ed3869
+D ./sources
+F ./sources.packages 16 caa629de68580db38497af272ffc54294ae2a8dfaa78cd2a661cc9a6f1c89471
+D ./sources/pkgA
+F ./sources/pkgA/pkgA.lm2 21 84bb170d4736e13bf59f037e8e87b7c1872f30f442585ce44df0dee2c08494df
+D ./sources/pkgB
+F ./sources/pkgB/pkgB.lm2 21 fca5345dc48a3d38b5e3451c3cfd2e66c438a4e2ce39fe0a90714a5b11ed3869
+D ./vendor
+D ./vendor/decnumber
+F ./vendor/decnumber/decQuad.c 127 e54f054111883a38d240c7f5b419be3f5af81c5ce6d817746c044d7680913c39

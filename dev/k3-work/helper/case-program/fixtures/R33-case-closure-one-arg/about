@@ -1,0 +1,1 @@
+R33 = TSV line 35, case_closure.py:62 (__main__): one argument (the folder); closure() then has no 'first': TypeError traceback, exit 1

@@ -8,7 +8,7 @@ set disable-randomization off
 python import sys
 python sys.path.insert(0, "/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/graph-positions")
 python import walk
-break l_Splice_arena_root_text_size_table_count_to_int_held
+break l_Splice_arena_root_text_size_table_count__c1c539008e07afdf
 commands
 silent
 python walk.run("(struct KernelArena *)$rdi", "$rsi")

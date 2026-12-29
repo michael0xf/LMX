@@ -1,0 +1,16 @@
+held_value by a range check (sonnet, emit/apply_emit_mine.py): start cost, 29 December 2026.
+Source: the room run of sonnet's em.sh (room exit 0, 15:23:28), which calls rest_and_start.sh for the new tool, and the earlier one.sh run for the baseline tool.
+Method (the same for both tools): TinyCC by the switches of lmx.build (target_row.sh, lmx_target) plus -g; callgrind totals of ./lmx without arguments.
+
+  baseline tool 'one'   start instructions 13 222 121 230
+  new tool 'em'         start instructions 13 071 337 778
+  change                -150 783 452 (-1,14 %)
+  forecast (sonnet)     -0,19 G
+
+Calls (raw cg.out, sums of the calls= lines, helper's awk over both files):
+  held_value calls in total               one 1 971 590   em 766 650
+  from Emit_emit_value_to_int_met         one 1 205 020   em 0
+  calls of Emit_emit_value_to_int_met     one 1 272 813   em 1 272 946
+
+Memory (rest_and_start): peak resident of the start one 116 952 KiB (the earlier run) / em 101 504 KiB; VmHWM at arena_launch em 99 968 kB.
+Note: the peak figures of the two runs are not the same run; only the instructions are compared here.

@@ -203,6 +203,18 @@ Line:
             k := k + 1U
         return: k
 
+# the length of the first record of a git output written with -z (up to its NUL, or n): the names of the folder share's lists are
+# raw, so a newline in a name is no separator
+RecLen:
+    src :@char
+    n :size_t
+    return: size_t
+    run:
+        k :size_t 0U
+        while: k < n && src[k] != 0
+            k := k + 1U
+        return: k
+
 # a copy of n bytes of a C text with its NUL (the copy is kept by the caller)
 Dup:
     src :@char
@@ -530,6 +542,7 @@ FolderOne:
         if: ls = 1
             PreG\run(ctx := ctx)
             PutLit\run(ctx := ctx text := "ls-tree")
+            PutLit\run(ctx := ctx text := "-z")
             PutRaw\run(ctx := ctx src := o n := c.strlen(o))
             PutLit\run(ctx := ctx text := "--")
             PutRaw\run(ctx := ctx src := f n := c.strlen(f))
@@ -538,7 +551,7 @@ FolderOne:
                 ErrOut\run(ctx := ctx)
                 return: 2
             op :@char ctx\out
-            lk :size_t Line\run(src := op n := ctx\out_len)
+            lk :size_t RecLen\run(src := op n := ctx\out_len)
             sp1 :size_t 0U
             while: sp1 < lk && op[sp1] != ' '
                 sp1 := sp1 + 1U
@@ -548,16 +561,17 @@ FolderOne:
                 sp2 := sp2 + 1U
             if: sp2 + 41U > lk
                 return: 2
-            mode :@char Dup\run(src := op n := sp1)
-            sha :@char Dup\run(src := op + sp2 + 1U n := 40U)
-            ci :@char (cast: (@char) c.malloc(c.strlen(mode) + 48U + c.strlen(f)))
-            c.sprintf(ci "%s,%s,%s" mode sha f)
+            # the index input of git update-index -z --index-info (the script pipes the ls-tree line into it): the ls-tree record of f
+            # (mode SP type SP sha TAB path), copied with its NUL; the copy is needed because the next Exec frees the output
+            rec :@char Dup\run(src := op n := lk)
             PutEnv\run(ctx := ctx name := "GIT_INDEX_FILE" value := ctx\tmp)
             PreI\run(ctx := ctx)
             PutLit\run(ctx := ctx text := "update-index")
-            PutLit\run(ctx := ctx text := "--add")
-            PutLit\run(ctx := ctx text := "--cacheinfo")
-            PutRaw\run(ctx := ctx src := ci n := c.strlen(ci))
+            PutLit\run(ctx := ctx text := "-z")
+            PutLit\run(ctx := ctx text := "--index-info")
+            ctx\inbuf := rec
+            ctx\inn := lk + 1U
+            ctx\inuse := 1
             rc7 :int Exec\run(ctx := ctx)
             if: rc7 != 0 || ctx\status != 1 || ctx\code != 0
                 ErrOut\run(ctx := ctx)
@@ -575,6 +589,29 @@ FolderOne:
             return: 2
         return: 0
 
+# the AGENT of the folder share is the name of one folder (tools/k3_share.sh, lines 11 and 12): 1 when every character of it is an
+# ASCII letter, a digit, - or _; 0 for any other character (a dot, a slash, a space, a quote, a Cyrillic letter)
+AgentOk:
+    agent :@char
+    return: int
+    run:
+        n :size_t c.strlen(agent)
+        i :size_t 0U
+        while: i < n
+            ok :int 0
+            if: agent[i] >= 'a' && agent[i] <= 'z'
+                ok := 1
+            if: agent[i] >= 'A' && agent[i] <= 'Z'
+                ok := 1
+            if: agent[i] >= '0' && agent[i] <= '9'
+                ok := 1
+            if: agent[i] = '-' || agent[i] = '_'
+                ok := 1
+            if: ok = 0
+                return: 0
+            i := i + 1U
+        return: 1
+
 # the folder share (tools/k3_share.sh AGENT "message"; S2 to S14)
 FolderBody:
     ctx :@Ctx
@@ -587,6 +624,10 @@ FolderBody:
             return: 2
         if: c.strlen(agent) = 0U || c.strlen(msg) = 0U
             c.printf("usage: tools/k3_share.sh AGENT \"message\"\n")
+            return: 2
+        # the AGENT check (tools/k3_share.sh, lines 11 and 12): before the cd to the top of the checkout and before any git call
+        if: AgentOk\run(agent := agent) = 0
+            c.printf("REFUSED, nothing is done: %s is no name of an agent's folder (letters, digits, - and _)\n" agent)
             return: 2
         dpath :@char (cast: (@char) c.malloc(c.strlen(agent) + 32U))
         c.sprintf(dpath "dev/k3-work/%s" agent)
@@ -621,13 +662,15 @@ FolderBody:
         c.sprintf(lockp "%s/k3-share.lock" gdir)
         ctx\lock := lockp
         tmpp :@char (cast: (@char) c.malloc(c.strlen(gdir) + 32U))
-        c.sprintf(tmpp "%s/k3-share.%d" gdir c.getpid())
+        c.sprintf(tmpp "%s/k3-share.%d" gdir c.lmx_process_id())
         ctx\tmp := tmpp
         # S8: the lock
         lk :int Lock\run(ctx := ctx)
         if: lk != 0
             c.printf("STOP: %s is held; remove it if nobody runs this\n" lockp)
             return: lk
+        # the lock is taken: the signal guard of the C core (lmx_share_guard) gets the lock and the temporary index
+        c.lmx_share_guard(ctx\lock ctx\tmp)
         # S11: at most five attempts
         cc :@char 0
         attempt :int 0
@@ -686,10 +729,11 @@ FolderBody:
             if: ra != 0 || ctx\status != 1 || ctx\code != 0
                 ErrOut\run(ctx := ctx)
                 return: 6
-            # S11.5: g diff --no-renames --name-only HEAD $O -- $D
+            # S11.5: g diff --no-renames -z --name-only HEAD $O -- $D (the names come NUL-terminated: raw whatever characters they hold)
             PreG\run(ctx := ctx)
             PutLit\run(ctx := ctx text := "diff")
             PutLit\run(ctx := ctx text := "--no-renames")
+            PutLit\run(ctx := ctx text := "-z")
             PutLit\run(ctx := ctx text := "--name-only")
             PutLit\run(ctx := ctx text := "HEAD")
             PutRaw\run(ctx := ctx src := o n := c.strlen(o))
@@ -699,10 +743,10 @@ FolderBody:
             th :@char Dup\run(src := ctx\out n := ctx\out_len)
             thn :size_t ctx\out_len
             ctx\clashn := 0U
-            # S11.6: each file that main changed in the folder
+            # S11.6: each file that main changed in the folder (the -z list is split on its NUL)
             i :size_t 0U
             while: i < thn
-                k :size_t Line\run(src := th + i n := thn - i)
+                k :size_t RecLen\run(src := th + i n := thn - i)
                 f :@char Dup\run(src := th + i n := k)
                 r :int FolderOne\run(ctx := ctx f := f o := o)
                 if: r = 1
@@ -844,6 +888,15 @@ PathsBody:
             i := i + k + 1U
             if: k = 0U
                 continue
+            # P6a (26 December 2026): a PATH is a plain name from the root of the checkout, the rule of tools/k3_share_paths.sh (its line 22),
+            # checked before the disk, as the script does. A deletion is checked without its dash.
+            pn :@char p
+            if: p[0] = '-'
+                pn := p + 1U
+            if: Plain\run(path := pn) = 0
+                c.printf("REFUSED, nothing is done: %s is not a plain path from the root of the checkout (dev/k3-work/<agent>/file)\n" p)
+                refused := 1
+                continue
             if: p[0] = '-' && k >= 2U
                 ListAdd\run(ctx := ctx which := 4 s := p + 1U n := k - 1U)
             else:
@@ -868,12 +921,14 @@ PathsBody:
         c.sprintf(lockp "%s/k3-share.lock" gdir)
         ctx\lock := lockp
         tmpp :@char (cast: (@char) c.malloc(c.strlen(gdir) + 32U))
-        c.sprintf(tmpp "%s/k3-share.%d" gdir c.getpid())
+        c.sprintf(tmpp "%s/k3-share.%d" gdir c.lmx_process_id())
         ctx\tmp := tmpp
         lk :int Lock\run(ctx := ctx)
         if: lk != 0
             c.printf("STOP: %s is held; remove it if nobody runs this\n" lockp)
             return: lk
+        # the lock is taken: the signal guard of the C core (lmx_share_guard) gets the lock and the temporary index
+        c.lmx_share_guard(ctx\lock ctx\tmp)
         # P8: H=$(git rev-parse HEAD)
         PreP\run(ctx := ctx)
         PutLit\run(ctx := ctx text := "rev-parse")
@@ -1164,3 +1219,33 @@ Share:
             code := 2
         rel :int Release\run(ctx := @Ctx)
         return: code
+
+# P6a (26 December 2026): Plain\run(path) is 1 for a plain name from the root of the checkout, 0 for any other writing. The refused writings are the
+# script's case patterns (tools/k3_share_paths.sh, line 22): absolute (/*), a drive (?:*), ./ and ../ at the start, /./ and /../ inside, a trailing /.
+# or /.., the names . and .., // inside, and a backslash. The empty name is plain here: the disk check refuses it, as the script does.
+Plain:
+    path :@char
+    return: int
+    run:
+        n :size_t c.strlen(path)
+        if: n = 0U
+            return: 1
+        if: path[0] = '/'
+            return: 0
+        if: n >= 2U && path[1] = ':'
+            return: 0
+        if: path[0] = '.' && path[1] = '/'
+            return: 0
+        if: n >= 3U && path[0] = '.' && path[1] = '.' && path[2] = '/'
+            return: 0
+        if: c.strstr(path "/./") != 0 || c.strstr(path "/../") != 0 || c.strstr(path "//") != 0
+            return: 0
+        if: n >= 3U && c.strcmp(path + (n - 3U) "/..") = 0
+            return: 0
+        if: n >= 2U && c.strcmp(path + (n - 2U) "/.") = 0
+            return: 0
+        if: c.strcmp(path ".") = 0 || c.strcmp(path "..") = 0
+            return: 0
+        if: c.strchr(path '\\') != 0
+            return: 0
+        return: 1

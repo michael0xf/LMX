@@ -1,0 +1,87 @@
+R01: program exit=2 (shell 2) exit=SAME stderr=SAME | err: no such file or no kernel folder
+R03: program exit=2 (shell 2) exit=SAME stderr=SAME | err: the case names the package nosuch and there is no folder libs/nosuch
+R04: program exit=2 (shell 2) exit=SAME stderr=SAME | err: two files of the case are named x.lm2
+R07: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: 
+R21: program exit=2 (shell 2) exit=SAME stderr=SAME | err: a package names vendorhdr and LMX_LIBRARIES, the folder of the C libraries, is not set
+R23: program exit=2 (shell 2) exit=SAME stderr=SAME | err: /tmp/helper-case-program/run/R23-packages-defines-bad-row/libs/pkgR1/pkgR1.defines: a row it cannot read: this line is not a row
+R24: program exit=2 (shell 2) exit=SAME stderr=SAME | err: /tmp/helper-case-program/run/R24-packages-defines-two-rows/libs/pkgR2/pkgR2.defines: 2 rows linux.defines, one at most
+R25: program exit=2 (shell 2) exit=SAME stderr=SAME | err: /tmp/helper-case-program/run/R25-packages-library-is-path/libs/pkgR3/pkgR3.defines: a library is a name, not a path: a/b
+R26: program exit=2 (shell 2) exit=SAME stderr=SAME | err: /tmp/helper-case-program/run/R26-packages-include-folder-missing/libs/pkgR5/pkgR5.defines names the folder /tmp/helper-case-program/run/R26-packages-i
+R27: program exit=2 (shell 2) exit=SAME stderr=SAME | err: /tmp/helper-case-program/run/R27-packages-source-file-missing/libs/pkgR6/pkgR6.sources names the file /tmp/helper-case-program/run/R27-packages-source
+R28: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: 
+R29: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: 
+R30: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: 
+R31: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: 
+R32: program exit=2 (shell 2) exit=SAME stderr=DIFF | err: 
+R33: program exit=2 | err: 
+OK05: program exit=0 (shell 0) exit=SAME stderr=SAME stdout=SAME | err: 
+OK06: program exit=2 (shell 0) exit=DIFF stderr=DIFF stdout=DIFF | err: two files of the case are named x.lm2
+OK03: program exit=0 | err: 
+OK03 rows file: DIFF shell=[] program=[169 740597f123d254b7d3be729ddab1200eb65f92145764ba2c3c0191015282e3e5]
+N1: program exit=0 | err: 
+N1 python closure: empty.lm2 
+N3: program exit=2 | err: no such file or no kernel folder
+N4: program exit=0 | err: 
+N4 rows: folder	/tmp/helper-case-program/run/N4-empty-def/libs/pkgE|libraries	lib1|
+--- N1 stdout:
+empty.lm2
+--- N1 stderr:
+--- N3 stdout:
+--- N3 stderr:
+no such file or no kernel folder
+--- N4 stdout:
+prog.lm2
+--- N4 stderr:
+--- OK03 stdout:
+prog.lm2
+--- OK03 stderr:
+--- OK05 stdout:
+beta.lm2
+prog.lm2
+--- OK05 stderr:
+--- OK06 stdout:
+--- OK06 stderr:
+two files of the case are named x.lm2
+--- R01 stdout:
+--- R01 stderr:
+no such file or no kernel folder
+--- R03 stdout:
+--- R03 stderr:
+the case names the package nosuch and there is no folder libs/nosuch
+--- R04 stdout:
+--- R04 stderr:
+two files of the case are named x.lm2
+--- R07 stdout:
+--- R07 stderr:
+--- R21 stdout:
+--- R21 stderr:
+a package names vendorhdr and LMX_LIBRARIES, the folder of the C libraries, is not set
+--- R23 stdout:
+--- R23 stderr:
+/tmp/helper-case-program/run/R23-packages-defines-bad-row/libs/pkgR1/pkgR1.defines: a row it cannot read: this line is not a row
+--- R24 stdout:
+--- R24 stderr:
+/tmp/helper-case-program/run/R24-packages-defines-two-rows/libs/pkgR2/pkgR2.defines: 2 rows linux.defines, one at most
+--- R25 stdout:
+--- R25 stderr:
+/tmp/helper-case-program/run/R25-packages-library-is-path/libs/pkgR3/pkgR3.defines: a library is a name, not a path: a/b
+--- R26 stdout:
+--- R26 stderr:
+/tmp/helper-case-program/run/R26-packages-include-folder-missing/libs/pkgR5/pkgR5.defines names the folder /tmp/helper-case-program/run/R26-packages-include-folder-missing/libs/pkgR5/nosuch, which is not there
+--- R27 stdout:
+--- R27 stderr:
+/tmp/helper-case-program/run/R27-packages-source-file-missing/libs/pkgR6/pkgR6.sources names the file /tmp/helper-case-program/run/R27-packages-source-file-missing/libs/pkgR6/missing.c, which is not there
+--- R28 stdout:
+--- R28 stderr:
+--- R29 stdout:
+--- R29 stderr:
+--- R30 stdout:
+--- R30 stderr:
+--- R31 stdout:
+--- R31 stderr:
+--- R32 stdout:
+--- R32 stderr:
+--- R33 stdout:
+--- R33 stderr:
+report: /tmp/helper-case-program/prot/report.txt
+wsl exit 0

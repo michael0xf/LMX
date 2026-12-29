@@ -1,0 +1,1 @@
+control: case_closure.py with a library folder as the third argument: the library's x.lm2 comes as ../x.lm2, exit 0

@@ -1,0 +1,1 @@
+R09 = TSV line 11, prepare_case.sh:32: NOT REPRODUCED AS STATED. FILE starts with a dash: dirname and basename print their own option errors (empty output), cd with an empty argument succeeds, so prepare runs on with the run folder as its folder and an empty name, and exits 0. No refusal occurs: once the -f test on the same path has passed, the cd of its dirname cannot fail

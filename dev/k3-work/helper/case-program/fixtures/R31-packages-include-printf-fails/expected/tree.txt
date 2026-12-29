@@ -1,0 +1,21 @@
+D ./case
+F ./case/prog.lm2 117 3705730d135b488e2a0781e07a628e6ecee4efed922963330bb319ef13003d74
+F ./driver.sh 213 4d50c8533d02ae67a130e362a99446c0e34466bd92d5db2e2ccad1a4165334d4
+D ./kernel3
+D ./kernel3/kernel
+F ./kernel3/kernel/alpha.lm2 118 9e5f37d612f75a7bc61e994555f94ffc7519ebb6c8fd778a89055428e3c4fc6f
+F ./kernel3/kernel/beta.lm2 21 f881ecbc7735818f6999281c8cb40c59130547c84395ccc06c99cf6825bae1e4
+F ./kernel3/recipe.lm2 225 3e3203cb269147213bfd52ae702c11355eb9730877e4da6a36921e81837cf590
+D ./libs
+D ./libs/pkgI
+D ./libs/pkgI/inc
+F ./libs/pkgI/inc/pkgI.h 41 80290115932edef5b42c7541050f89436a69635b265f2c2af9314ea9abf4190b
+F ./libs/pkgI/pkgI.defines 20 4f3cee8042130e67bd76cdb380a757296aaa0a3ebe54132b1a3b9498ab3718a6
+F ./libs/pkgI/pkgI.lm2 21 8549f0b80e8f319b7c9f16603d7b94a0a2507447d386fc423ba203fe8ef79d26
+D ./sources
+L ./sources.packages -> /dev/full
+D ./sources/pkgI
+F ./sources/pkgI/pkgI.lm2 21 8549f0b80e8f319b7c9f16603d7b94a0a2507447d386fc423ba203fe8ef79d26
+D ./vendor
+D ./vendor/decnumber
+F ./vendor/decnumber/decQuad.c 127 e54f054111883a38d240c7f5b419be3f5af81c5ce6d817746c044d7680913c39

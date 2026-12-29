@@ -1,0 +1,6 @@
+case	identical	stdout	stderr	exit	tree	wrapper_exit	expected_exit	wrapper_stdout_line1	wrapper_stderr_line1	wrapper_stderr_last
+OK01-prepare-entry-long	yes	same	same	same	same	0	0			
+OK03-prepare-packages-ok	no	same	same	same	differs	0	0			
+R02-prepare-no-entry-no-root	yes	same	same	same	same	20	20	no entry and no root code: there is nothing to translate (give entry, the method the root calls)		
+R06-prepare-recipe-target-shape	yes	same	same	same	same	2	2		the kernel recipe has a target line of another shape:         win-x86: (a target is a name of letters, digits and underscores, then a colon)	the kernel recipe has a target line of another shape:         win-x86: (a target is a name of letters, digits and underscores, then a colon)
+R09-prepare-dash-named-file-not-refused	no	same	differs	differs	same	2	0		dirname: invalid option -- 'x'	prepare: the program refused the case (no words) and the old way prepared it: a divergence

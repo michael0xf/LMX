@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        pathcap :size_t 16384U
+        x :int 0
+
+        probe :size_t pathcap
+        return: 0

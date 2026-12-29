@@ -1,0 +1,20 @@
+# s1a graph field (helper, coder's addendum b/c: a place with no candidate is a step by name, not a refusal): S1aH\fill stores @S1aScrambled into the graph field ref :@Model;
+# the first read gives 9, the write S1aH\ref\n := 5 lands in S1aScrambled, S1aScrambled\n gives 5: exit 95.
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+S1aH:
+    ref :@Model 0
+    return: int
+    fill:
+        S1aH\ref := @S1aScrambled
+        first :int S1aH\ref\n
+        S1aH\ref\n := 5
+        return: first * 10 + S1aScrambled\n
+Probe:
+    return: int
+    run:
+        return: S1aH\fill()

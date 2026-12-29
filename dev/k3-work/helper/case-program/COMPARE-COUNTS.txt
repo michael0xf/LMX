@@ -1,0 +1,11 @@
+cases: 45
+identical (stdout, stderr, exit and tree all the same): 2
+different: 43
+success controls (OK): 9, identical: 1
+stdout differs: 24
+stderr differs: 26
+exit differs: 20
+tree differs: 34
+closure differs from python: 3
+closure same as python: 19
+closure not compared: 23

@@ -1,0 +1,1 @@
+R13 = TSV line 15, prepare_case.sh:44: packages_write fails for the second package pkgB (the first package's rows are written); packages.sh prints its own words first, then prepare exits 2 silently

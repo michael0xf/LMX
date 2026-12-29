@@ -1,0 +1,26 @@
+== start
+START runs=7 cpu_min=5.12 s wall_min=5.13 s resident=106920 KiB
+NAMES rows=444620 reached=444620 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 972095
+NAMES rows=448195 reached=448195 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 988952
+NAMES rows=448195 reached=448195 dead=0 (structure=0 string=0 value=0 atom=0)
+REST made - reached - tables - spellings = 991136
+START with the fixed threshold cpu_min=6.64 s
+== after a small translation
+translation exit 0
+APPEND from=758 length=758 nested=0;APPEND from=758 length=769 nested=0;APPEND from=758 length=760 nested=0;APPEND end;
+APPEND end
+LITERALS in_cells=18778 parent_elsewhere=0 of_them_unreached=0 at_arena_root=0
+STRUCTURES parent_elsewhere=0 of_them_unreached=0 walked=523564
+NAMES rows=467020 reached=448185 dead=18835 (structure=5949 string=12 value=5703 atom=7171)
+REST made - reached - tables - spellings = 24514490
+== judge.sh exit 0
+== grep of /tmp/k3-judge-rest-233D.txt (tail -6):
+MEMORY VmHWM:	   99404 kB
+MEMORY VmRSS:	   54032 kB
+MEMORY VmHWM:	   99404 kB
+MEMORY VmRSS:	   66804 kB
+MEMORY VmHWM:	   99404 kB
+MEMORY VmRSS:	   72176 kB
+== end

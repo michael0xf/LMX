@@ -1,0 +1,1 @@
+R07 = TSV line 9, prepare_case.sh:56 (python3 path): the closure fails (a case folder entry named broken.lm2 is a folder: IsADirectoryError)

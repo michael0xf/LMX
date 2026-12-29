@@ -1,0 +1,14 @@
+Today's start: 233M + apply_one_chunk + apply_emit_mine + apply_waits (fable_pc's request), 29 December 2026.
+Source: helper/start-cost/measure_composition.sh (archive of refs/opus/233M with lmx-dev tools third_party docs; the three patches applied in the order one_chunk, emit_mine, waits,
+which gives the same tree in the other order: checked by diff -r), generations (fast_check_wsl.sh, no cases; GENERATIONS EQUAL, FAST-DONE), then sonnet's
+rest_and_start.sh on the generation folder /tmp/k3-coder-fast-helper233mx/generations/b/3 (room job, output 15:43 - 15:55).
+Method (the same as the other rows of CONTRIBUTIONS.tsv): TinyCC by the switches of lmx.build (target_row.sh, lmx_target) plus -g; callgrind totals of ./lmx without arguments.
+
+  start instructions            12 653 200 270
+  change against em (13 071 337 778, 233M + one_chunk + emit_mine)   -418 137 508 (-3,20 %): apply_waits
+  distance to the target (232, 11 212 502 023)                        1 440 698 247 (1,44 G)
+  memory at rest (VmRSS at the entry of Tool arena_launch)            47 144 kB
+  memory at the peak (peak resident of the start)                     100 172 kB
+  dead name rows (judge)                                              0 in the NAMES rows of the start
+
+Compare: em at rest 47 916 kB, peak 101 504 kB (MEASURE-HELD-VALUE.txt).

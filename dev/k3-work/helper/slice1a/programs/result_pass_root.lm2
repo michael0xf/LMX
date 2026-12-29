@@ -1,0 +1,22 @@
+# the root twin of s1a_result_pass_run: the same expression at root (the interpreter finds the field by name); expected 9
+Model:
+    n :int 7
+    k :int 3
+S1aScrambled:
+    k :int 4
+    n :int 9
+Maker:
+    return: @Model
+    make:
+        return: @S1aScrambled
+Reader:
+    p :@Model
+    return: int
+    get:
+        return: p\n
+S1aPickRP:
+    x :int
+    return: int
+    of:
+        return: x
+S1aPickRP\of(Reader\get(Maker\make()))

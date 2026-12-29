@@ -1,0 +1,11 @@
+recipe:
+    components: kernel
+    product: "lmx.c"
+    targets:
+        default:
+            switches: "-pthread"
+            libraries: "m"
+        win:
+            switches: "-Werror"
+            libraries: ""
+    checks:

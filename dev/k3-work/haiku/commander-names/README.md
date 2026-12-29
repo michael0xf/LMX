@@ -6,6 +6,13 @@ and of the imports of Other too (NcGpsUi sees NcGrid's `filter` through `import:
 written by its owner (Opus, 28 December): the module itself when it declares the name, else the one direct import that declares it:
 `State\mode` becomes `NcGpsUi\State\mode`, `filter\set(line)` in NcGpsUi becomes `NcGpsPlan\filter\set(line)` (230 took that one).
 
+## Where to run it (a warning)
+
+Run `apply.py` only with ROOT = the Commander's native folder (`docs/com.mtk.map/lmx_commander/native`), or with the folder of a
+library that is compiled as a whole. Never with ROOT = the whole checkout: it scans every `.lm2` under ROOT and would write into
+`dev/` (on the night of 28 December it did; Opus restored the files). A dotted module name is taken by its last part: `crypto.sodium:`
+is the module `sodium`, `import: @store.MixData` is `MixData` (the lines of Opus, 29 December, in HEADER and IMPORT).
+
 ## The files
 
 - `apply.py ROOT [--check]`: finds the doubled names itself (the level of each module, transitively through its imports; a declaration is

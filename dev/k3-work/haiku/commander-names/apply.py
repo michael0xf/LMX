@@ -15,8 +15,8 @@ import os
 import re
 import sys
 
-HEADER = re.compile(r'^([A-Za-z_][A-Za-z0-9_]*):[ \t]*$')
-IMPORT = re.compile(r'^\s*import:\s*@([A-Za-z_][A-Za-z0-9_]*)\s*$')
+HEADER = re.compile(r'^(?:[a-z_][A-Za-z0-9_]*\.)*([A-Za-z_][A-Za-z0-9_]*):[ \t]*$')
+IMPORT = re.compile(r'^\s*import:\s*@(?:[a-z_][A-Za-z0-9_]*\.)*([A-Za-z_][A-Za-z0-9_]*)\s*$')
 CHILD = re.compile(r'^    ([A-Za-z_][A-Za-z0-9_]*):')
 GROUP_DECL = re.compile(r'^(\s*)([A-Za-z_][A-Za-z0-9_]*):(?!=)')
 VAR_DECL = re.compile(r'^(\s*)([A-Za-z_][A-Za-z0-9_]*)\s+:(?!=)')

@@ -127,3 +127,13 @@ row, as the start does today; afterwards the member is found by the ordinary ste
 So the two tables together are about 140 rows and a few kilobytes of declarations, against 114 MB of the kernel's graph at
 the start today. The question of point 5 (package TYPEs at the bring-up or at the first naming) falls away: a member is
 read at its first naming, and there are 41.
+
+## A constraint for the day this is opened again (the author, 28 December, night)
+
+Withdrawing the tool that deletes an actor's graph, he said: «Граф там используется как прототип класса и как статический
+объект практически. Без него язык не будет правильно работать. Это всё равно что вырезать часть языка только потому, что
+что-то не успели использовать.» So whatever a program can reach of the kernel — a package's Structures — is for that
+program a prototype (frames are made after it) and a static object (a path store changes it), not only an entry and a
+signature. The form above (a member as a declaration without a body, read at its first naming) was never checked against
+that: `copy`, `merge`, a store by a path into a package, `sys.thread(@S)` of a package's Structure. It is the second hole
+of this page, beside «how an application without the kernel's text builds another product».

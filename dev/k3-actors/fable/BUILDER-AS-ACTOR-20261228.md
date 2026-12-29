@@ -151,3 +151,23 @@ members by value in the kernel: DATA 334 ready, 351 without a value, 78 a comput
 group's members: builder.lm2 :2863, :2918; interpreter.lm2 :6048, :7625, :7670; unit.lm2 :2864; walk.lm2 :13733; the
 Writer by `colon_headed` and roles. Not ruled, and the case to rule when S2 comes: a member that is a computation.
 **The order of the author (same night): the arena — S1 — is the second many-fold work, ahead of the kernel's graph.**
+
+## S1 measured, and what was ruled on it (28 December, late night)
+
+**Measured** (sonnet; fifth and speed on sonnet's S1; the tool's start): equal generations. The owner's arena: created
+69.1 → 58.7 MB; records 799 477 → 489 027; rows of the name table 872 295 (141 296 dead) → 423 521 (3 417 dead: 3 416
+values, 1 Structure); beside records, tables and spellings 10.0 → 2.2 MB. Before the Emit the builder's arena holds 82 MB;
+the finished graph is 66 MB beside it; resident 180 at the peak, 130 after the builder's release. Instructions of the
+start 5.26 → 8.21 G, all of it the Emit, 1.25 G of it «who owns this address»; processor time 3.86 → 9.97 s.
+**fifth proposed** (a) the start as in 231 — in the owner's arena, one collection after the load — and S1 only for texts of
+a running program. **Refused (D):** it is the author's bug with a broom after it, the collection frees whole empty chunks
+only, and a start that builds otherwise than `sys.fromLmx` is two builders.
+**S1 is released when:** the invariants hold with numbers; at rest the process is under 100 MB (the builder's memory given
+back to the system; the owner's name table made once at its count, 33.8 → 16.8 MB); the Emit asks nobody «who owns this
+address» (a reference that leaves the builder's tree is marked where the builder resolved it). The second graph at the
+peak and the slower start that remain are accepted for that version by the author's rule («…speed должен найти и
+оптимизировать»), stated in the release's text.
+**The next slice, at once (it mends the peak and the time):** the Emit runs text by text and the builder's arena holds one
+text. The builder's search: its own document lexically, backward and upward; not found — the root names of the graph it
+builds, by a `find` that adds nothing; a name found there is marked as the owner's. Not a new device: a text appended
+later, and `sys.fromLmx` into a graph that exists, name what was emitted before, and that lives only in the owner's graph.

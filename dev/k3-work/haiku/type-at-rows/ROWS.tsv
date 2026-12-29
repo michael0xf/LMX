@@ -1,0 +1,17 @@
+name	road	file	entry	expected
+ret_arr	run	ret_arr_run.lm2	Probe\run	7
+ret_arr	letter	ret_arr_letter.lm2	BookDriver\start	7
+ret_arr3	run	ret_arr3_run.lm2	Probe\run	7
+ret_arr3	letter	ret_arr3_letter.lm2	BookDriver\start	7
+decl_arr	run	decl_arr_run.lm2	Probe\run	0
+decl_arr	letter	decl_arr_letter.lm2	BookDriver\start	0
+input_arr	run	input_arr_run.lm2	Probe\run	3
+input_arr	letter	input_arr_letter.lm2	BookDriver\start	3
+post_index	run	post_index_run.lm2	Probe\run	7
+post_index	letter	post_index_letter.lm2	BookDriver\start	7
+post_var	run	post_var_run.lm2	Probe\run	9
+post_var	letter	post_var_letter.lm2	BookDriver\start	9
+post_xs	run	post_xs_run.lm2	Probe\run	5
+post_xs	letter	post_xs_letter.lm2	BookDriver\start	5
+prefix_plus	run	prefix_plus_run.lm2	Probe\run	15
+prefix_plus	letter	prefix_plus_letter.lm2	BookDriver\start	15

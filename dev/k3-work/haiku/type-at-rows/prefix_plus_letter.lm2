@@ -1,0 +1,32 @@
+# prefix_plus: [+: 1:]A is the prefix sum along axis 1; A is [[1 2 3] [4 5 6]], so sums[1] is 15; expected 15
+Probe:
+    ---
+    return: int
+    run:
+        A :[2][3]int [1 2 3 4 5 6]
+        sums :[2]int
+        sums := [+: 1:]A
+        return: sums[1]
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

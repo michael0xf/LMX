@@ -1,0 +1,36 @@
+# conv_child_at_creation: run road, the Thread made after the Old row is written receives its maker's table as it stands, the creator reads its compiled built-in route of 7.0 here and the child's read of the same table is not observed by this driver; expected 70
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+Check:
+    x :double
+    ---
+    return: int
+    run:
+        if: x = 7.0
+            return: 70
+        if: x = 6.0
+            return: 60
+        if: x = 3.0
+            return: 30
+        return: 0
+Actor:
+    ---
+    return: int
+    read:
+        return: Check\run(x := 7)
+Probe:
+    ---
+    return: int
+    run:
+        n :int sys.length(sys.conversions)
+        sys.resize(sys.conversions, n + 1)
+        sys.conversions[n] := [int double @Old\run]
+        worker :@Thread sys.thread(@Actor)
+        post:
+            ask:
+                worker\read()
+        return: Check\run(x := 7)

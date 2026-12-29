@@ -1,0 +1,57 @@
+# conv_replace_row: letter road, one write replaces the whole added row so its receiver becomes New and the interpreter sees it at once, so Check reads 6.0; expected 60
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+New:
+    x :int
+    ---
+    return: double
+    run:
+        return: 6.0
+Check:
+    x :double
+    ---
+    return: int
+    run:
+        if: x = 7.0
+            return: 70
+        if: x = 6.0
+            return: 60
+        if: x = 3.0
+            return: 30
+        return: 0
+Probe:
+    ---
+    return: int
+    run:
+        n :int sys.length(sys.conversions)
+        sys.resize(sys.conversions, n + 1)
+        sys.conversions[n] := [int double @Old\run]
+        sys.conversions[n] := [int double @New\run]
+        return: Check\run(x := 7)
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

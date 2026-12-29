@@ -1,0 +1,51 @@
+# conv_later_change: run road, the creator writes New after the Thread is made and the Thread writes Other into its own copy, neither write is seen by the other, but compiled code keeps the built-in route so Check reads 7.0; expected 70
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+New:
+    x :int
+    ---
+    return: double
+    run:
+        return: 6.0
+Other:
+    x :int
+    ---
+    return: double
+    run:
+        return: 9.0
+Check:
+    x :double
+    ---
+    return: int
+    run:
+        if: x = 7.0
+            return: 70
+        if: x = 6.0
+            return: 60
+        if: x = 3.0
+            return: 30
+        return: 0
+Actor:
+    ---
+    return: int
+    change:
+        last :int sys.length(sys.conversions) - 1
+        sys.conversions[last][2] := @Other\run
+        return: Check\run(x := 7)
+Probe:
+    ---
+    return: int
+    run:
+        n :int sys.length(sys.conversions)
+        sys.resize(sys.conversions, n + 1)
+        sys.conversions[n] := [int double @Old\run]
+        worker :@Thread sys.thread(@Actor)
+        post:
+            ask:
+                worker\change()
+        sys.conversions[n][2] := @New\run
+        return: Check\run(x := 7)

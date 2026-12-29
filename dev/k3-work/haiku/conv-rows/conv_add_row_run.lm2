@@ -1,0 +1,15 @@
+# conv_add_row: run road, sys.resize adds one row and one write fills it, the count grows by exactly one so the difference returned is the old count plus 1 minus the old count; expected 1
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+Probe:
+    ---
+    return: int
+    run:
+        n :int sys.length(sys.conversions)
+        sys.resize(sys.conversions, n + 1)
+        sys.conversions[n] := [int double @Old\run]
+        return: sys.length(sys.conversions) - n

@@ -1,0 +1,15 @@
+name	road	file	entry	expected
+conv_retarget	run	conv_retarget_run.lm2	Probe\run	70
+conv_retarget	letter	conv_retarget_letter.lm2	BookDriver\start	60
+conv_add_row	run	conv_add_row_run.lm2	Probe\run	1
+conv_add_row	letter	conv_add_row_letter.lm2	BookDriver\start	1
+conv_replace_row	run	conv_replace_row_run.lm2	Probe\run	70
+conv_replace_row	letter	conv_replace_row_letter.lm2	BookDriver\start	60
+conv_remove_int_double	run	conv_remove_int_double_run.lm2	Probe\run	70
+conv_remove_int_double	letter	conv_remove_int_double_letter.lm2	BookDriver\start	70
+conv_child_at_creation	run	conv_child_at_creation_run.lm2	Probe\run	70
+conv_child_at_creation	letter	conv_child_at_creation_letter.lm2	BookDriver\start	30
+conv_later_change	run	conv_later_change_run.lm2	Probe\run	70
+conv_later_change	letter	conv_later_change_letter.lm2	BookDriver\start	60
+common_types	run	common_types_run.lm2	Probe\run	1
+common_types	letter	common_types_letter.lm2	BookDriver\start	1

@@ -1,0 +1,41 @@
+# aimed_late_translate: Model holds the method two in the field g; its text is made by sys.toLmx and read back at run time by sys.fromLmx, the copy's run is translated by sys.translate, and Probe returns 1 when the errors are empty and the L1 text contains two; expected 1
+Model:
+    two:
+        return: 2
+    g :@ @(\two)
+    ---
+    return: int
+    run:
+        return: g()
+Probe:
+    ---
+    return: int
+    run:
+        a :@Model sys.fromLmx(sys.toLmx(@Model))
+        answer :lmx sys.translate([@(a\run)])
+        if: length(answer@\errors) = 0 && contains(utf8Text(answer@\l1), "two") = 1
+            return: 1
+        return: 0
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

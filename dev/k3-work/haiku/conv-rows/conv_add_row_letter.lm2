@@ -1,0 +1,38 @@
+# conv_add_row: letter road, sys.resize adds one row and one write fills it, the count grows by exactly one so the difference returned is the old count plus 1 minus the old count; expected 1
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+Probe:
+    ---
+    return: int
+    run:
+        n :int sys.length(sys.conversions)
+        sys.resize(sys.conversions, n + 1)
+        sys.conversions[n] := [int double @Old\run]
+        return: sys.length(sys.conversions) - n
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

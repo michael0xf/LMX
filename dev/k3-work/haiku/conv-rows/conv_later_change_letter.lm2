@@ -1,0 +1,74 @@
+# conv_later_change: letter road, the creator writes New after the Thread is made and the Thread writes Other into its own copy, the creator sees its own New at once and the Thread write is not seen, so Check reads 6.0; expected 60
+Old:
+    x :int
+    ---
+    return: double
+    run:
+        return: 3.0
+New:
+    x :int
+    ---
+    return: double
+    run:
+        return: 6.0
+Other:
+    x :int
+    ---
+    return: double
+    run:
+        return: 9.0
+Check:
+    x :double
+    ---
+    return: int
+    run:
+        if: x = 7.0
+            return: 70
+        if: x = 6.0
+            return: 60
+        if: x = 3.0
+            return: 30
+        return: 0
+Actor:
+    ---
+    return: int
+    change:
+        last :int sys.length(sys.conversions) - 1
+        sys.conversions[last][2] := @Other\run
+        return: Check\run(x := 7)
+Probe:
+    ---
+    return: int
+    run:
+        n :int sys.length(sys.conversions)
+        sys.resize(sys.conversions, n + 1)
+        sys.conversions[n] := [int double @Old\run]
+        worker :@Thread sys.thread(@Actor)
+        post:
+            ask:
+                worker\change()
+        sys.conversions[n][2] := @New\run
+        return: Check\run(x := 7)
+
+BookDriver:
+    turns :int 0
+    result :int 126
+    receive:
+        value :int
+        put:
+            BookDriver\result := value
+    ---
+    return: int
+    start:
+        BookDriver\turns += 1
+        if: BookDriver\turns = 1
+            me :@ Thread.ref_lmx\current()
+            post:
+                ask:
+                    me\Probe\run()
+                answer:
+                    BookDriver\receive\put
+        if: BookDriver\turns < 20 && BookDriver\result = 126
+            sys.endturn()
+        return: BookDriver\result
+BookDriver\start()

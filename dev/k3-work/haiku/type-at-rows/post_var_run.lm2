@@ -1,0 +1,8 @@
+# post_var: v@ is postfix; v is a pointer to an int holding 9; expected 9
+Probe:
+    ---
+    return: int
+    run:
+        nine :int 9
+        v :@int @nine
+        return: v@

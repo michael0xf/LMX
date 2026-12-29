@@ -1,0 +1,9 @@
+# common_types: run road, one row written into sys.commonTypes as the C99 pair of int and double with double as common type, the table grows by exactly one row so the difference returned is 1; expected 1
+Probe:
+    ---
+    return: int
+    run:
+        n :int sys.length(sys.commonTypes)
+        sys.resize(sys.commonTypes, n + 1)
+        sys.commonTypes[n] := [int double double]
+        return: sys.length(sys.commonTypes) - n

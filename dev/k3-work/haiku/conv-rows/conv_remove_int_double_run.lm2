@@ -1,0 +1,32 @@
+# conv_remove_int_double: run road, the actor zeroes the first cell of each int to double row in its own copy so its conversion is refused, while the creator still converts with the built-in route and Check reads 7.0; expected 70
+Check:
+    x :double
+    ---
+    return: int
+    run:
+        if: x = 7.0
+            return: 70
+        if: x = 6.0
+            return: 60
+        if: x = 3.0
+            return: 30
+        return: 0
+Actor:
+    ---
+    return: int
+    drop:
+        i :int sys.length(sys.conversions) - 1
+        while: i >= 0
+            if: sys.conversions[i][0] = int && sys.conversions[i][1] = double
+                sys.conversions[i][0] := 0
+            i := i - 1
+        return: Check\run(x := 7)
+Probe:
+    ---
+    return: int
+    run:
+        worker :@Thread sys.thread(@Actor)
+        post:
+            ask:
+                worker\drop()
+        return: Check\run(x := 7)

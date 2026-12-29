@@ -27,6 +27,4 @@ docs/com.mtk.map/src/factory.lmx	290	MapFactorySetRun	method	setAndRun :@ @(MapF
 docs/com.mtk.map/src/factory.lmx	291	MapFactoryMethod	method	method :@ @(MapFactoryMethod\get)		CODE inside a method, or a reference inside a group that holds methods; not moved (opus 29 Dec: methods are not moved; the names are declared above in the method, or the group is a method holder)
 docs/com.mtk.map/src/native/pages.lm2	20	Anchor	circle	head :@Anchor 0	head :@\Anchor 0	circle: the name stands below and the declaration names the group back; one name written by its path (opus 29 Dec)
 docs/com.mtk.map/src/native/pages.lm2	21	Anchor	circle	tail :@Anchor 0	tail :@\Anchor 0	circle: the name stands below and the declaration names the group back; one name written by its path (opus 29 Dec)
-docs/com.mtk.map/src/native/pages.lm2		leaf	stale	links :@@ leaf\anchors		the text of the row is not in the current file: the scope row is stale, nothing to move
-docs/com.mtk.map/src/native/pages.lm2		leaf	stale	links :@@ leaf\anchors		the text of the row is not in the current file: the scope row is stale, nothing to move
 docs/com.mtk.map/src/native/pages.lm2	314	cells	code	c.memcpy(tail @cells[16] 16U * sizeof(@))		CODE or a reference inside a method holder; the visible declaration is above the line (verified by three independent readings, 29 Dec): not moved
